@@ -122,3 +122,15 @@ relocation destinations are recorded in `config/match-units.toml`; see
 [Curve path helper evidence](LASER_CURVE_PATH_HELPERS_EXACT.md). The large
 Curve command interpreter at `0x004D0380` remains nonexact and is the next
 parent owner to recover using these typed path dependencies.
+
+### Curve Laser command root
+
+The Curve path-state layout and its append/evaluate dependencies are now
+recovered as natural C++ owners; see
+[Curve path and command-dispatch reconstruction](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md).
+Continue the full `LaserCurveInf::slot_08 @ 0x004D0380` root from
+`src/LaserCurveRunCommands.cpp`. It is a source candidate only, not an exact
+match. Preserve the 3,817-byte body plus its 34-byte index table, 20-entry
+jump table and associated gaps as one complete compiler-contribution proof.
+After that, attack the separate 2,665-byte `LaserCurveInf::initialize_laser
+@ 0x004D3230` boss. Rebuild and replay only affected Curve path/root providers.
