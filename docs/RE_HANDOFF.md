@@ -134,3 +134,22 @@ match. Preserve the 3,817-byte body plus its 34-byte index table, 20-entry
 jump table and associated gaps as one complete compiler-contribution proof.
 After that, attack the separate 2,665-byte `LaserCurveInf::initialize_laser
 @ 0x004D3230` boss. Rebuild and replay only affected Curve path/root providers.
+
+## 2026-11-29 — LaserCurveInf command interpreter
+
+The Line command interpreter has a complete native C++ reconstruction and
+its affected source units pass strict replay. The Curve path dependencies
+(path-state constructor, allocator specialization, append-node helper and
+1,091-byte evaluator) also have strict local results; see
+[Laser Curve path equations](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md).
+
+The next large source candidate is `LaserCurveInf::slot_08` at `0x004D0380`
+(`src/LaserCurveRunCommands.cpp`). This is the C++ class used by the native
+type-2/Beam allocation branch; keep that factory label distinct from the
+`LaserCurveInf` class name. Its complete native body is 3,817 bytes.
+The first candidate comparison matches 3,480/3,480 ordinary bytes over a
+3,953-byte compiler contribution, but relocation review and the 20-byte
+trailing EH/funclet ownership at the provisional `0x004D12E0` boundary remain
+open. Do not add an exact match unit or exact credit yet. The next parent after
+this dispatcher is the 2,665-byte `LaserCurveInf` type-2 initializer at
+`0x004D3230` (vtable slot `+0x14`).

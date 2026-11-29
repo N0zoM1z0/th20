@@ -35,11 +35,13 @@ void LaserCurveInf::slot_08() {
         if (opcode == 0)
             return;
 
-        if (command->flags == 0) {
-            const std::uint64_t opcode_bit = std::uint64_t{1} << opcode;
-            if ((active_commands & opcode_bit) != 0)
-                return;
-        }
+        if (command->flags == 0 &&
+            (active_command_words.low != 0 || active_command_words.high != 0))
+            return;
+
+        const std::uint64_t opcode_bit = std::uint64_t{1} << opcode;
+        if ((active_commands & opcode_bit) != 0)
+            return;
 
         switch (opcode) {
         case 0:

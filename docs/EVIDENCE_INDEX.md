@@ -1881,3 +1881,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Exact Line Laser extended-command dispatcher](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,706B body, 3,818B switch contribution, separately anchored 55B EH code and 44B metadata; allocator local, legacy move, comparison order and single-bit assignment restore the original compiler frame.
 
 - [Curve Laser path equations and linked nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md) — complete append, allocator and motion evaluator; literal-expression compiler investigation.
+
+- [LaserCurveInf::slot_08 natural C++ reconstruction frontier](LASER_CURVE_SLOT08_RECONSTRUCTION.md) — complete dispatch audit, compiler structural comparison, relocation and EH-tail ownership still open.
