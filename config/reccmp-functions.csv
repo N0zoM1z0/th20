@@ -1999,3 +1999,6 @@ th20::LaserCurveInf::advance_command3,0x004D50A0,function
 th20::LaserLineInf::slot_08,0x004D1470,function
 th20::LaserLineInf::slot_08::unwind,0x00569C40,function
 th20::LaserLineInf::slot_08::eh_handler,0x00569C4D,function
+th20::DiagnosticAllocator::allocate_object<LaserCurvePathState>,0x004C7F90,function
+th20::LaserCurveInf::append_path_node,0x004D5A90,function
+th20::LaserCurvePathState::evaluate,0x004D6390,function

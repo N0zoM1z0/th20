@@ -1080,3 +1080,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004D5310,th20::LaserLineInf::advance_command3,609,matching,100.00,laser_line_advance_command3,CLAUDE/EXACT-009; docs/LASER_COMMAND_STEPPERS_RECONSTRUCTION.md
 0x004D50A0,th20::LaserCurveInf::advance_command3,609,matching,100.00,laser_curve_advance_command3,CLAUDE/EXACT-009; docs/LASER_COMMAND_STEPPERS_RECONSTRUCTION.md
 0x004D1470,th20::LaserLineInf::slot_08,3706,matching,100.00,laser_line_run_commands,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x004D5A90,th20::LaserCurveInf::append_path_node,126,matching,100.00,laser_curve_path_append,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
+0x004D6390,th20::LaserCurvePathState::evaluate,1091,matching,100.00,laser_curve_path_evaluate,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md

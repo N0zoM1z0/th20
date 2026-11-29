@@ -40,7 +40,8 @@ struct LaserType1Parameters {
     ~LaserType1Parameters();
     LaserType1Parameters& operator=(const LaserType1Parameters&);
 };
-struct CurveNode;
+struct LaserCurvePathState;
+using CurveNode = LaserCurvePathState;
 struct LaserType2Flags { std::uint32_t word; };
 struct LaserType2Parameters {
     Vector3 position;

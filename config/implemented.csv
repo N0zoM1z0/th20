@@ -1995,3 +1995,6 @@ th20::LaserCurveInf::advance_command3
 th20::LaserLineInf::slot_08
 th20::LaserLineInf::slot_08::unwind
 th20::LaserLineInf::slot_08::eh_handler
+th20::DiagnosticAllocator::allocate_object<LaserCurvePathState>
+th20::LaserCurveInf::append_path_node
+th20::LaserCurvePathState::evaluate

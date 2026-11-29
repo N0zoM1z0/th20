@@ -1879,3 +1879,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [ASCII text renderer typed unsigned-length source frontier](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md) — CORE/RECON-1182 resolves the original 16B 0x56CDD0 correction table and verifies the 574B natural-C++ candidate against all native call/data roles.
 - [ASCII text conversion controls and call-role validation](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md) — four bounded conversion/strict-FP controls retain the native frontier; a reproduced foreign-callee false pass is fixed with complete symbol-prefix checks. Public native replay scope zero.
 - [Exact Line Laser extended-command dispatcher](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,706B body, 3,818B switch contribution, separately anchored 55B EH code and 44B metadata; allocator local, legacy move, comparison order and single-bit assignment restore the original compiler frame.
+
+- [Curve Laser path equations and linked nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md) — complete append, allocator and motion evaluator; literal-expression compiler investigation.

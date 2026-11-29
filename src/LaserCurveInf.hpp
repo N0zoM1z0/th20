@@ -6,25 +6,27 @@
 
 namespace th20 {
 
-// The independently constructed 64-byte LaserCurveInf tail state at +0x1330.
-// Its native constructor initializes the five leading words, two Vector3
-// values, one Angle and the three trailing scalar lanes.
+// Native CurveEquationInf: a 60-byte doubly linked path node.
+// LaserCurveInf embeds the first node at +0x1330; the following word belongs to the enclosing Laser.
 struct LaserCurvePathState {
-    std::uint32_t field_00, field_04;
+    LaserCurvePathState* next;
+    LaserCurvePathState* previous;
     float field_08, field_0c;
     std::uint32_t field_10;
     Vector3 vector_14;
     Vector3 vector_20;
     Angle angle_2c;
     float field_30, field_34, field_38;
-    std::uint32_t field_3c;
 
     LaserCurvePathState() noexcept;
+    void evaluate(Vector3& output, float& speed, float& direction, float time);
 };
-static_assert(sizeof(LaserCurvePathState)==0x40);
+#if defined(_M_IX86)
+static_assert(sizeof(LaserCurvePathState)==0x3c);
 static_assert(offsetof(LaserCurvePathState,vector_14)==0x14);
 static_assert(offsetof(LaserCurvePathState,vector_20)==0x20);
 static_assert(offsetof(LaserCurvePathState,angle_2c)==0x2c);
+#endif
 
 // The native Curve path is a sequence of 0x20-byte records. Cancellation
 // consumes the leading Vector3; the remaining five words are retained as
@@ -41,6 +43,7 @@ static_assert(offsetof(LaserCurvePathPoint,position)==0);
 class LaserCurveInf : public Laser {
 public:
     LaserCurveInf() noexcept;
+    LaserCurvePathState* append_path_node(float time);
     std::int32_t cancel_rectangle(const Vector3& rectangle_center,
                                   const Vector3& rectangle_size,
                                   float rectangle_direction, std::int32_t mode,
@@ -60,6 +63,7 @@ public:
     LaserCurvePathPoint* point_data;
     std::uint32_t field_132c;
     LaserCurvePathState path_state;
+    std::uint32_t field_136c;
 };
 
 #if defined(_M_IX86)

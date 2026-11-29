@@ -9,8 +9,8 @@ session and `scripts/repo-python` for all repository Python. Keep compiler,
 Ghidra and replay jobs serial at reduced priority (`nice -n 15`). Ghidra work
 goes through `scripts/ghidra.py`; do not use REA or IDA.
 
-The current Line dispatcher checkpoint replays its three new units and the
-60 existing units in the 27-source Laser include closure.
+The current Curve path checkpoint replays 66 units in the 30-source
+Laser include closure, including the exact Line dispatcher and its EH units.
 
 ## Target and live status
 
@@ -32,6 +32,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 The current exact totals and origin review backlog come from the live ledger.
 
 ## Recent work
+
+- [Curve path equations and linked nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md):
+  exact 126B append and 1091B motion evaluator, plus a 57B allocator
+  instantiation (origin review). The actual 0x3C node layout is now shared.
 
 - [Line Laser command interpreter](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md):
   entire 3,706B body, two tables, 55B EH code and 44B EH metadata are exact.
@@ -58,7 +62,7 @@ The code-shape rules that settled these matches are collected in
 1. **Laser family.** About 35 virtuals in `0x004C9000..0x004D8000` are still
    unmatched. Their vtables are listed in the Laser note. The headers have
    include closures of 4 to 27 sources, so iteration is cheap. The Line slot-08 parent is complete. Continue with the 3,817B Curve slot-08
-   interpreter, its path-node dependencies, then other mid-size slots and
+   interpreter using the now-exact path-node dependencies, then other mid-size slots and
    2.6–3.8KB parents.
 2. **Remaining `mother.cpp`.** The 836B configuration loader `0x004DC1C0`
    (EH frame, `std::string`/`std::function` locals) and the 2,537B WinMain
