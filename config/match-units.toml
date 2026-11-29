@@ -36440,3 +36440,153 @@ relocations = [
   { offset = 0x249, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
   { offset = 0x256, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
 ]
+
+# GPTWEB/EXACT-LASER-LINE-01: entire Line slot-08 dispatcher, switch tables and EH code.
+
+[units.laser_line_run_commands]
+source = "src/LaserLineRunCommands.cpp"
+object = "build/gptweb-laser-session/Line.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserLineInf::slot_08"]
+symbol = "?slot_08@LaserLineInf@th20@@UAEXXZ"
+target_address = 0x004D1470
+size = 3706
+compare_size = 3818
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?slot_08@LaserLineInf@th20@@UAEXXZ", target = 0x00569C4D },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x39, type = "REL32", symbol = "?size@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x00486600 },
+  { offset = 0x6D, type = "REL32", symbol = "??A?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAUBulletCommand@th20@@I@Z", target = 0x0047C6C0 },
+  { offset = 0xC6, type = "DIR32", symbol = "$LN56", target = 0x004D2338 },
+  { offset = 0xCD, type = "DIR32", symbol = "$LN57", target = 0x004D22EC },
+  { offset = 0xFF, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x106, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x11C, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x15F, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x1A9, type = "REL32", symbol = "?select_bullet_aim@th20@@YAMHMABUVector3@1@MM@Z", target = 0x00485740 },
+  { offset = 0x1C5, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x1ED, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x1F4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x21C, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x241, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x269, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x292, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x2C3, type = "REL32", symbol = "?polar@th20@@YAXAAUVector3@1@MM@Z", target = 0x00439330 },
+  { offset = 0x2EF, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x2F4, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x351, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x39E, type = "REL32", symbol = "?select_bullet_aim@th20@@YAMHMABUVector3@1@MM@Z", target = 0x00485740 },
+  { offset = 0x3C3, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x3ED, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x3F4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x41B, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x440, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x468, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x491, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x4C2, type = "REL32", symbol = "?polar@th20@@YAXAAUVector3@1@MM@Z", target = 0x00439330 },
+  { offset = 0x4EE, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x4F3, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x539, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x572, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x59D, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x5A4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x5CC, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x5FE, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x603, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x649, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x665, type = "DIR32", symbol = "?native_minus_999@th20@@3MB", target = 0x0056FD7C },
+  { offset = 0x69F, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x6C6, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x6CD, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x6F4, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x725, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x749, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x777, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x7B5, type = "DIR32", symbol = "?native_zero_56e0e8@th20@@3MB", target = 0x0056E0E8 },
+  { offset = 0x7E2, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x81D, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x861, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x885, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x8B3, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x907, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x90E, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x963, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
+  { offset = 0x96A, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x9A1, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x9C9, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x9E1, type = "REL32", symbol = "?type_to_script@th20@@YAHH@Z", target = 0x004856C0 },
+  { offset = 0xA0C, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H@Z", target = 0x00438380 },
+  { offset = 0xA4F, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0xA54, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
+  { offset = 0xA78, type = "REL32", symbol = "?__autoclassinit2@?$shared_ptr@UEtamaArgInf@@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0xA85, type = "REL32", symbol = "??$allocate_shared@UEtamaArgInf@@U?$DebugAllocator@UEtamaArgInf@@@@$$V@std@@YA?AV?$shared_ptr@UEtamaArgInf@@@0@ABU?$DebugAllocator@UEtamaArgInf@@@@@Z", target = 0x0047B290 },
+  { offset = 0xA97, type = "REL32", symbol = "?get@?$_Ptr_base@UEtamaArgInf@@@std@@IBEPAUEtamaArgInf@@XZ", target = 0x0040C300 },
+  { offset = 0xAA2, type = "REL32", symbol = "??0ShotParameters@th20@@QAE@XZ", target = 0x0047BD20 },
+  { offset = 0xAC7, type = "REL32", symbol = "?polar@th20@@YAXAAUVector3@1@MM@Z", target = 0x00439330 },
+  { offset = 0xAD9, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
+  { offset = 0xB1C, type = "DIR32", symbol = "?native_selector_min@th20@@3MB", target = 0x0056FD80 },
+  { offset = 0xB3E, type = "DIR32", symbol = "?native_selector_player_lo@th20@@3MB", target = 0x0056FD54 },
+  { offset = 0xB4E, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0xB66, type = "REL32", symbol = "?direction_to@Player@th20@@QAEMABUVector3@2@@Z", target = 0x004FF350 },
+  { offset = 0xBA3, type = "DIR32", symbol = "?native_selector_min@th20@@3MB", target = 0x0056FD80 },
+  { offset = 0xC23, type = "REL32", symbol = "?size@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x00486600 },
+  { offset = 0xC3A, type = "REL32", symbol = "?_Unchecked_begin@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEPAUBulletCommand@th20@@XZ", target = 0x00414F30 },
+  { offset = 0xC4B, type = "REL32", symbol = "?_Unchecked_begin@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEPAUBulletCommand@th20@@XZ", target = 0x00414F30 },
+  { offset = 0xC6B, type = "REL32", symbol = "_memcpy", target = 0x00543E20 },
+  { offset = 0xC7C, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0xC96, type = "REL32", symbol = "??$move@AAV?$shared_ptr@UEtamaArgInf@@@std@@@std@@YA$$QAV?$shared_ptr@UEtamaArgInf@@@0@AAV10@@Z", target = 0x0040B280 },
+  { offset = 0xCA1, type = "REL32", symbol = "??0?$shared_ptr@UEtamaArgInf@@@std@@QAE@$$QAV01@@Z", target = 0x0047B820 },
+  { offset = 0xCB0, type = "REL32", symbol = "?fire@BulletController@th20@@QAEHABUShotParameters@2@V?$shared_ptr@UEtamaArgInf@@@std@@@Z", target = 0x00481780 },
+  { offset = 0xCF9, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047C300 },
+  { offset = 0xD0E, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047C300 },
+  { offset = 0xDF4, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E5B0 },
+  { offset = 0xE05, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E590 },
+  { offset = 0xE72, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0xE7C, type = "DIR32", symbol = "$LN10", target = 0x004D1541 },
+  { offset = 0xE80, type = "DIR32", symbol = "$LN11", target = 0x004D159D },
+  { offset = 0xE84, type = "DIR32", symbol = "$LN15", target = 0x004D196D },
+  { offset = 0xE88, type = "DIR32", symbol = "$LN17", target = 0x004D1A7D },
+  { offset = 0xE8C, type = "DIR32", symbol = "$LN18", target = 0x004D1BF9 },
+  { offset = 0xE90, type = "DIR32", symbol = "$LN40", target = 0x004D2240 },
+  { offset = 0xE94, type = "DIR32", symbol = "$LN26", target = 0x004D1E00 },
+  { offset = 0xE98, type = "DIR32", symbol = "$LN27", target = 0x004D1E2F },
+  { offset = 0xE9C, type = "DIR32", symbol = "$LN28", target = 0x004D1E9A },
+  { offset = 0xEA0, type = "DIR32", symbol = "$LN29", target = 0x004D1EA9 },
+  { offset = 0xEA4, type = "DIR32", symbol = "$LN22", target = 0x004D1D35 },
+  { offset = 0xEA8, type = "DIR32", symbol = "$LN30", target = 0x004D1EE2 },
+  { offset = 0xEAC, type = "DIR32", symbol = "$LN32", target = 0x004D2188 },
+  { offset = 0xEB0, type = "DIR32", symbol = "$LN33", target = 0x004D21B1 },
+  { offset = 0xEB4, type = "DIR32", symbol = "$LN41", target = 0x004D2251 },
+  { offset = 0xEB8, type = "DIR32", symbol = "$LN13", target = 0x004D176E },
+  { offset = 0xEBC, type = "DIR32", symbol = "$LN23", target = 0x004D1D88 },
+  { offset = 0xEC0, type = "DIR32", symbol = "$LN44", target = 0x004D2294 },
+  { offset = 0xEC4, type = "DIR32", symbol = "$LN5", target = 0x004D22B6 },
+]
+
+[units.laser_line_run_commands_eh_cleanup]
+source = "src/LaserLineRunCommands.cpp"
+object = "build/gptweb-laser-session/Line.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserLineInf::slot_08::unwind"]
+symbol = "__unwindfunclet$?slot_08@LaserLineInf@th20@@UAEXXZ$0"
+target_address = 0x00569C40
+size = 8
+compare_size = 13
+relocations = [
+  { offset = 0x4, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047C300 },
+]
+
+[units.laser_line_run_commands_eh_handler]
+source = "src/LaserLineRunCommands.cpp"
+object = "build/gptweb-laser-session/Line.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserLineInf::slot_08::eh_handler"]
+symbol = "__ehhandler$?slot_08@LaserLineInf@th20@@UAEXXZ"
+target_address = 0x00569C4D
+size = 42
+relocations = [
+  { offset = 0x12, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x1C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x21, type = "DIR32", symbol = "__ehfuncinfo$?slot_08@LaserLineInf@th20@@UAEXXZ", target = 0x005AAD04 },
+  { offset = 0x26, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
+]

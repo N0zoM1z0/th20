@@ -1198,7 +1198,7 @@ Compiler scores labelled "current" in historical entries below mean
 
 ## Large native Line and Curve Laser command interpreters
 
-- [Native Laser slot-08 command dispatchers](LASER_SLOT08_NATIVE_DISPATCH_AUDIT.md) — complete target-attested Line/Curve ranges, both 34-opcode compressed dispatch tables, exact case-head maps, real PMR-vector offsets, command/mask fields and the important Line-versus-Curve gate/copy differences. These are large unimplemented virtual parents, not newly accepted source or byte matches.
+- [Native Laser slot-08 command dispatchers](LASER_SLOT08_NATIVE_DISPATCH_AUDIT.md) — complete target-attested Line/Curve ranges, both 34-opcode compressed dispatch tables, exact case-head maps, real PMR-vector offsets, command/mask fields and the important Line-versus-Curve gate/copy differences. See the Line exact reconstruction for the accepted Line parent; the Curve parent remains open.
 
 ## Four complete original Laser parameter-class lifetimes and controller accessors game-owned exact
 
@@ -1878,3 +1878,4 @@ Compiler scores labelled "current" in historical entries below mean
 
 - [ASCII text renderer typed unsigned-length source frontier](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md) — CORE/RECON-1182 resolves the original 16B 0x56CDD0 correction table and verifies the 574B natural-C++ candidate against all native call/data roles.
 - [ASCII text conversion controls and call-role validation](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md) — four bounded conversion/strict-FP controls retain the native frontier; a reproduced foreign-callee false pass is fixed with complete symbol-prefix checks. Public native replay scope zero.
+- [Exact Line Laser extended-command dispatcher](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,706B body, 3,818B switch contribution, separately anchored 55B EH code and 44B metadata; allocator local, legacy move, comparison order and single-bit assignment restore the original compiler frame.

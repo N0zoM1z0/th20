@@ -26,7 +26,7 @@ std::int32_t Laser::advance_command3() { return 0; }
 
 std::int32_t LaserLineInf::advance_command1() {
     if (commands.at(1).timer.at_least(commands.at(1).word_30)) {
-        reinterpret_cast<std::uint32_t&>(active_commands) &= ~4u;
+        active_command_words.low &= ~4u;
         return 1;
     } else {
         float delta_speed = commands.at(1).scalar_10 * static_cast<float>(default_timer_clock);
@@ -46,7 +46,7 @@ std::int32_t LaserLineInf::advance_command1() {
 // The Curve body is identical and folds with the Line body at 0x004D58D0.
 std::int32_t LaserCurveInf::advance_command1() {
     if (commands.at(1).timer.at_least(commands.at(1).word_30)) {
-        reinterpret_cast<std::uint32_t&>(active_commands) &= ~4u;
+        active_command_words.low &= ~4u;
         return 1;
     } else {
         float delta_speed = commands.at(1).scalar_10 * static_cast<float>(default_timer_clock);
@@ -65,7 +65,7 @@ std::int32_t LaserCurveInf::advance_command1() {
 
 std::int32_t LaserLineInf::advance_command10() {
     if (commands.at(10).timer.at_least(commands.at(10).word_30)) {
-        reinterpret_cast<std::uint32_t&>(active_commands) &= ~2097152u;
+        active_command_words.low &= ~2097152u;
         return 1;
     } else {
         float delta_speed = commands.at(10).scalar_10 * static_cast<float>(default_timer_clock);
@@ -84,7 +84,7 @@ std::int32_t LaserLineInf::advance_command10() {
 
 std::int32_t LaserCurveInf::advance_command2() {
     if (commands.at(2).timer.at_least(commands.at(2).word_30)) {
-        reinterpret_cast<std::uint32_t&>(active_commands) &= ~8u;
+        active_command_words.low &= ~8u;
         return 1;
     } else {
         float a_delta = commands.at(2).scalar_14 * static_cast<float>(default_timer_clock);
@@ -113,7 +113,7 @@ std::int32_t LaserLineInf::advance_command3() {
         if (static_cast<std::int32_t>(commands.at(3).word_38) >=
             static_cast<std::int32_t>(commands.at(3).word_34)) {
             polar(velocity, angle, new_speed);
-            reinterpret_cast<std::uint32_t&>(active_commands) &= ~0x10u;
+            active_command_words.low &= ~0x10u;
             return 1;
         }
     } else {
@@ -139,7 +139,7 @@ std::int32_t LaserCurveInf::advance_command3() {
         if (static_cast<std::int32_t>(commands.at(3).word_38) >=
             static_cast<std::int32_t>(commands.at(3).word_34)) {
             polar(velocity, angle, new_speed);
-            reinterpret_cast<std::uint32_t&>(active_commands) &= ~0x10u;
+            active_command_words.low &= ~0x10u;
             return 1;
         }
     } else {

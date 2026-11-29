@@ -1114,3 +1114,6 @@ address,name,module,confidence,evidence
 0x004E15E0,th20::PlayerRecord::set_field_cc_clamped,PlayerRecord,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004FF710,th20::Angle::to_vector,Angle,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004AB610,th20::Animation::set_secondary_color,Animation,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004D1470,th20::LaserLineInf::slot_08,Laser,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x00569C40,th20::LaserLineInf::slot_08::unwind,CxxRuntime,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x00569C4D,th20::LaserLineInf::slot_08::eh_handler,CxxRuntime,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md

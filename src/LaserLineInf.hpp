@@ -11,6 +11,7 @@ namespace th20 {
 class LaserLineInf : public Laser {
 public:
     LaserLineInf() noexcept;
+    void slot_08() override;
     std::int32_t initialize_laser(const void* input) override;
     std::int32_t cancel_rectangle(const Vector3& rectangle_center,
                                   const Vector3& rectangle_size,

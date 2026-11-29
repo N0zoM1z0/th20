@@ -217,7 +217,16 @@ public:
     std::uint32_t field_84, field_88, handle;
     LaserExtendedCommands commands;
     std::uint32_t command_index, field_694;
-    std::uint64_t active_commands;
+    union {
+        std::uint64_t active_commands;
+        struct { std::uint32_t low, high; } active_command_words;
+        struct {
+            std::uint32_t low;
+            std::uint32_t bit_32 : 1;
+            std::uint32_t bit_33 : 1;
+            std::uint32_t upper_30 : 30;
+        } active_command_fields;
+    };
     std::uint32_t field_6a0, field_6a4, field_6a8;
     Timer timer_6ac, timer_6bc;
     std::uint32_t field_6cc, field_6d0, field_6d4;

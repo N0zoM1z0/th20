@@ -1992,3 +1992,6 @@ th20::LaserLineInf::advance_command10
 th20::LaserCurveInf::advance_command2
 th20::LaserLineInf::advance_command3
 th20::LaserCurveInf::advance_command3
+th20::LaserLineInf::slot_08
+th20::LaserLineInf::slot_08::unwind
+th20::LaserLineInf::slot_08::eh_handler

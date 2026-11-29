@@ -3954,7 +3954,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D0290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D0380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D12E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D1470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D1470,authored,Laser,authored,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Virtual slot +0x08 of the native Line vtable; complete game command/state protocol.
 0x004D2360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D2410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D2430,authored,LaserController,authored,high,"CORE/EXACT-182; docs/ENEMY_OPCODE_539_LASER_RESET_EXACT_RECONSTRUCTION.md; Complete 263-byte native LaserController thiscall int-reset method called from Enemy opcode539. Real active intrusive list at +0x10; initializes native 8-byte iterator with compiler autoclassinit2, caches list end once, resets every Laser Timer at +0x6AC via operator=(0), clears +0x6CC and calls real virtual erase(1,0) at vtable +0x44. Four 34-entry native beam vtables independently confirmed. 14 original native relocations, 21/21 complete affected cold replays (4148 bytes), 162 untouched canonical object receipts verified without rebuilding, 601 host scenarios on each GCC/Clang ASan/UBSan. Laser constructor/destructor, resource lifetimes, source name and entire 41967-byte Enemy boss dispatcher remain open; no root byte credit."
@@ -7052,6 +7052,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00569230,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
 0x00569238,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
 0x00569248,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
+0x00569C40,compiler,CxxRuntime,exclude,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Independently located EH code and state map.
+0x00569C4D,compiler,CxxRuntime,exclude,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Independently located EH code and state map.
 0x0056B248,compiler,CrtLocale,exclude,high,"docs/CRT_LOCALE_IMPLEMENTATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 8B body reviewed as __unwindfunclet$?_Init@locale@std@@CAPAV_Locimp@12@_N@Z$0; full CRT contribution or pinned header emission, original field/call roles, native control flow and owned EH/alignment are reconciled."
 0x0056B255,compiler,CrtLocale,exclude,high,"docs/CRT_LOCALE_IMPLEMENTATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 29B body reviewed as __ehhandler$?_Init@locale@std@@CAPAV_Locimp@12@_N@Z; full CRT contribution or pinned header emission, original field/call roles, native control flow and owned EH/alignment are reconciled."
 0x0056B272,compiler,CrtThrowUnexpected,exclude,high,"docs/CRT_THROW_UNEXPECTED_EH_REVIEW.md; Complete 29B __ehhandler$?CallUnexpected@@YAXPBU_s_ESTypeList@@@Z partition reviewed in whole throw/unexpected/compiler-handler contributions: 198B instructions, 6B INT3 and full 88B C++ EH metadata. Independent complete metadata identifies handler, rejecting 29 lookalikes; real RaiseException and WinRT/pure/rethrow protocol retained."
