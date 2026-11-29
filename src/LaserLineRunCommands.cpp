@@ -170,8 +170,7 @@ void LaserLineInf::slot_08() {
                         shot->commands.size() * sizeof(BulletCommand));
             context->bullet_controller()->fire(spawn, std::move(metadata));
             ++command_index;
-            if (erase_after == 0.0f) {
-            } else {
+            if (erase_after != 0) {
                 erase(0, 0);
                 continue;
             }
