@@ -113,3 +113,12 @@ removed: historical probes, decompiler exports and the private proofs of
 completed origin reviews (about 150MB in total). The CRT objects those reviews
 used can be extracted again from the pinned toolchain libraries. Raw Ghidra
 exports can be regenerated through `scripts/ghidra.py`.
+
+## 2026-11-29 GPT-WEB checkpoint — Curve path lifetime leaves
+
+The Curve path sentinel constructor, append owner and evaluator are now
+separately represented by exact affected-source units. Their layouts and
+relocation destinations are recorded in `config/match-units.toml`; see
+[Curve path helper evidence](LASER_CURVE_PATH_HELPERS_EXACT.md). The large
+Curve command interpreter at `0x004D0380` remains nonexact and is the next
+parent owner to recover using these typed path dependencies.

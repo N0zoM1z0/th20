@@ -43,6 +43,7 @@ static_assert(offsetof(LaserCurvePathPoint,position)==0);
 class LaserCurveInf : public Laser {
 public:
     LaserCurveInf() noexcept;
+    void slot_08() override;
     LaserCurvePathState* append_path_node(float time);
     std::int32_t cancel_rectangle(const Vector3& rectangle_center,
                                   const Vector3& rectangle_size,
