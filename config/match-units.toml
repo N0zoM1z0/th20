@@ -37914,3 +37914,87 @@ relocations = [
   { offset = 0x14, type = "DIR32", symbol = "__ehfuncinfo$??1LaserController@th20@@UAE@XZ", target = 0x005A91B8 },
   { offset = 0x19, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
+
+[units.laser_beam_default_destructor]
+source = "src/LaserBeamConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserBeamConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserBeamInf::~LaserBeamInf"]
+symbol = "??1LaserBeamInf@th20@@UAE@XZ"
+target_address = 0x004C8A40
+size = 48
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x1F, type = "REL32", symbol = "??1LaserType3Parameters@th20@@QAE@XZ", target = 0x0048B890 },
+  { offset = 0x27, type = "REL32", symbol = "??1Laser@th20@@UAE@XZ", target = 0x004C8AF0 },
+]
+
+[units.laser_beam_scalar_deleting_destructor]
+source = "src/LaserBeamConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserBeamConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserBeamInf::scalar_deleting_destructor"]
+symbol = "??_GLaserBeamInf@th20@@UAEPAXI@Z"
+target_address = 0x004C9190
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1LaserBeamInf@th20@@UAE@XZ", target = 0x004C8A40 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.laser_infinite_default_destructor]
+source = "src/LaserInfiniteConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserInfiniteConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserInfiniteInf::~LaserInfiniteInf"]
+symbol = "??1LaserInfiniteInf@th20@@UAE@XZ"
+target_address = 0x004C8C00
+size = 62
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x1F, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x2D, type = "REL32", symbol = "??1LaserType1Parameters@th20@@QAE@XZ", target = 0x0047C490 },
+  { offset = 0x35, type = "REL32", symbol = "??1Laser@th20@@UAE@XZ", target = 0x004C8AF0 },
+]
+
+[units.laser_infinite_scalar_deleting_destructor]
+source = "src/LaserInfiniteConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserInfiniteConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserInfiniteInf::scalar_deleting_destructor"]
+symbol = "??_GLaserInfiniteInf@th20@@UAEPAXI@Z"
+target_address = 0x004C9280
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1LaserInfiniteInf@th20@@UAE@XZ", target = 0x004C8C00 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.laser_line_default_destructor]
+source = "src/LaserLineConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserLineConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserLineInf::~LaserLineInf"]
+symbol = "??1LaserLineInf@th20@@UAE@XZ"
+target_address = 0x004C8C40
+size = 76
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x1F, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x2D, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x3B, type = "REL32", symbol = "??1LaserType0Parameters@th20@@QAE@XZ", target = 0x0047C4B0 },
+  { offset = 0x43, type = "REL32", symbol = "??1Laser@th20@@UAE@XZ", target = 0x004C8AF0 },
+]
+
+[units.laser_line_scalar_deleting_destructor]
+source = "src/LaserLineConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserLineConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserLineInf::scalar_deleting_destructor"]
+symbol = "??_GLaserLineInf@th20@@UAEPAXI@Z"
+target_address = 0x004C92C0
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1LaserLineInf@th20@@UAE@XZ", target = 0x004C8C40 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]

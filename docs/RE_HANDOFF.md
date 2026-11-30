@@ -23,71 +23,42 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Controller lifetime](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md):
-  complete 231-byte shutdown traversal, 129-byte destructor with five owned
-  INT3 bytes, and 97-byte value release match. Scalar deletion and shared
-  noexcept EH are exact compiler contributions. The constructor/destructor
-  vtables retain the vector-deleting weak external's scalar default.
-- Latest [Controller draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md): complete
-  263-byte group-12 traversal matches on the first candidate. Its folded EH
-  graph is independently anchored by existing canonical bindings. All nine
-  Controller provider units pass using one fresh object.
-- Latest [Controller frame work](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md):
-  complete 694-byte update, 39-byte unlink and 103-byte allocator reference
-  release match. Six canonical units, including STL/EH support, pass with one
-  fresh object. The five newly needed intrusive template folds and complete
-  44-byte Controller EH metadata are independently proved.
-- Latest [frame-parent work](LASER_FRAME_PARENTS_RECONSTRUCTION.md): Curve
-  update, all three draw parents and four shared operators/accessors match
-  complete native bodies. Their eight canonical units pass using three fresh
-  objects. Animation submission now has one shared Animation member contract;
-  the existing 26-byte wrapper and Graphics physical bindings are retained.
-- The [Line endpoint](LASER_DRAW_ENDPOINT_RECONSTRUCTION.md) is the complete
-  110-byte output helper at `0x004D6BD0`, forcing zero Z and translating X/Y
-  separately. The earlier [update-parent evidence](LASER_UPDATE_RECONSTRUCTION.md)
-  covers Infinite/Line +0x1C entries (235/268 bytes), joining motion, Player collision,
-  sprite scales and animation updates. Line retains its third animation and
-  postfix Timer advance.
-- Latest [player collision/graze work](LASER_PLAYER_COLLISION_RECONSTRUCTION.md):
-  complete Curve/Infinite/Line +0x4C consumers (720/930/817 bytes). The old
-  `cancel_all` virtual name is corrected; hit cancellation, selected graze
-  records, timing, tint and original dormant paths are retained.
-- The [hit-record builders](LASER_HIT_RECORD_RECONSTRUCTION.md) and 118-byte
-  runtime constructor are exact. The shared allocator remains open; see
-  [the runtime-state note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
-- All four parameter assignments are exact. The
-  [Type0/Type1/Type3 flag-view finding](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md)
-  recovers the aggregate-before-raw copy; Type2 retains its independently
-  recovered by-value result ABI. The initializers, +0x18 motion/culling
-  owners and Curve command/path helpers have passing focused evidence in
-  [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: the changed Laser declaration captures 104 existing
-  units across 52 sources; all pass filtered cold replay. Five new units
-  reuse their fresh object, for 109/109 units across 53 fresh objects.
-  Controller/Line/Curve EH metadata, family frame vtables and both Controller
-  vtables with their weak defaults pass. Evidence is
-  `.analysis/gpt61-laser-controller-lifetime/`. Other inputs retain their
-  passing evidence from earlier checkpoints.
-- Remaining stale providers predate this work and are outside the affected
-  closure. The current list is
+- Latest [default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md): Beam, Infinite
+  and Line default destructors and scalar deleting wrappers reproduce six
+  complete native contributions (333 bytes). Their compiler origin remains
+  separate from authored credit. Vtable +0x84 entries and weak defaults agree.
+- [Controller destruction](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md) is
+  exact: bulk shutdown, destructor with owned padding and by-value release,
+  plus compiler deletion/noexcept support. Its [frame update](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md)
+  and [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) are exact too.
+  The family frame, collision, parameter and hit-record evidence is linked
+  through [the index](EVIDENCE_INDEX.md).
+- Latest validation scope: no native inputs changed. Six new units and three
+  constructor units pass 9/9 canonical replay using the three objects freshly
+  built by the preceding Controller lifetime checkpoint. Cold replay scope
+  is zero. That checkpoint's 109/109 units, metadata and vtable evidence remain
+  valid for unchanged inputs. Current proof is
+  `.analysis/gpt61-laser-default-lifetimes/`.
+- Curve's implicit 62-byte destructor is not accepted; its native deleting
+  entry calls the provisional 122-byte body at `0x004C8A70`. The runtime-state
+  allocator's compiler preclear remains open in
+  [the focused note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
+- Remaining stale providers predate this work and are outside the prior
+  affected closure. The current list is
   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; earlier reasons
   are in `.analysis/gpt61-curve-session/unrelated-stale-reasons.txt`.
   Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
-1. **Laser family.** Controller update/draw, shutdown, destructor and both
-   allocator argument protocols are exact. Check the default destructors
-   already generated by the Beam/Infinite/Line constructor sources (48/62/76
-   bytes) and their native deleting entries (vtable slots +0x84 at
-   `0x004C9190`/`0x004C9280`/`0x004C92C0`). Their current constructor objects
-   are freshly rebuilt by this checkpoint. Curve's generated default is
-   62 bytes; inspect its native lifetime before accepting that model.
-   The shared 67-byte
-   allocator at `0x004C7FD0` still lacks its original compiler preclear.
-   Source controls and actual tail-flag evidence remain in the runtime note.
-   The incoming and runtime path chains share the 0x3C record layout, while
-   their allocations remain separate; copied backward pointers are retained.
+1. **Laser family.** Inspect Curve destructor `0x004C8A70` (provisional 122
+   bytes), called by deleting entry `0x004C91D0`. Recover its owned cleanup
+   before replacing the implicit default model. Beam/Infinite/Line lifetimes
+   and Controller lifetime/frame paths already have complete matching evidence.
+   The shared 67-byte allocator at `0x004C7FD0` still lacks its original
+   compiler preclear; retained controls are in the runtime-state note. Incoming
+   and runtime path chains share the 0x3C layout while their allocations remain
+   separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -146,6 +117,9 @@ Retain these useful private products of open questions and current proofs:
   canonical Controller object and receipt above.
 - Controller lifetime: `.analysis/gpt61-laser-controller-lifetime/` and
   canonical `build/gpt61-laser-controller-lifetime/Lifetime.obj` with receipt.
+- Default family lifetimes: `.analysis/gpt61-laser-default-lifetimes/` and
+  the existing Beam/Infinite/Line constructor objects/receipts named in the
+  canonical manifest.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

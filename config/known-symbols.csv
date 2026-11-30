@@ -1162,3 +1162,9 @@ address,name,module,confidence,evidence
 0x004C8B70,th20::LaserController::~LaserController,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C9250,th20::LaserController::scalar_deleting_destructor,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x00567600,th20::LaserController::destructor::noexcept_eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x004C8A40,th20::LaserBeamInf::~LaserBeamInf,LaserBeamInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
+0x004C9190,th20::LaserBeamInf::scalar_deleting_destructor,LaserBeamInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
+0x004C8C00,th20::LaserInfiniteInf::~LaserInfiniteInf,LaserInfiniteInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
+0x004C9280,th20::LaserInfiniteInf::scalar_deleting_destructor,LaserInfiniteInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
+0x004C8C40,th20::LaserLineInf::~LaserLineInf,LaserLineInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
+0x004C92C0,th20::LaserLineInf::scalar_deleting_destructor,LaserLineInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
