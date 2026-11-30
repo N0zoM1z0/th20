@@ -2017,3 +2017,7 @@ th20::LaserLineInf::slot_18,0x004D7750,function
 th20::LaserType0Parameters::operator=,0x004C8FE0,function
 th20::LaserType1Parameters::operator=,0x004C8E90,function
 th20::LaserType3Parameters::operator=,0x004C8C90,function
+th20::LaserRuntimeState::LaserRuntimeState,0x004C8240,function
+th20::LaserInfiniteInf::build_hit_records,0x004D5E50,function
+th20::LaserLineInf::build_hit_records,0x004D60A0,function
+th20::LaserCurveInf::build_hit_records,0x004D5C00,function

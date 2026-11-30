@@ -1096,3 +1096,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004C8FE0,th20::LaserType0Parameters::operator=,236,matching,100.00,laser_type0_parameters_assign,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004C8E90,th20::LaserType1Parameters::operator=,324,matching,100.00,laser_type1_parameters_assign,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004C8C90,th20::LaserType3Parameters::operator=,216,matching,100.00,laser_type3_parameters_assign,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004C8240,th20::LaserRuntimeState::LaserRuntimeState,118,matching,100.00,laser_runtime_state_ctor,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004D5E50,th20::LaserInfiniteInf::build_hit_records,579,matching,100.00,laser_infinite_hit_records,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004D60A0,th20::LaserLineInf::build_hit_records,573,matching,100.00,laser_line_hit_records,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004D5C00,th20::LaserCurveInf::build_hit_records,582,matching,100.00,laser_curve_hit_records,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md

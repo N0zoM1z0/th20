@@ -2014,3 +2014,7 @@ th20::LaserLineInf::slot_18
 th20::LaserType0Parameters::operator=
 th20::LaserType1Parameters::operator=
 th20::LaserType3Parameters::operator=
+th20::LaserRuntimeState::LaserRuntimeState
+th20::LaserInfiniteInf::build_hit_records
+th20::LaserLineInf::build_hit_records
+th20::LaserCurveInf::build_hit_records

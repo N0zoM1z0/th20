@@ -10,6 +10,7 @@ class LaserInfiniteInf : public Laser {
 public:
     LaserInfiniteInf() noexcept;
     void set_position(const Vector3& value) override;
+    std::int32_t build_hit_records(LaserRuntimeState* output) override;
     std::int32_t initialize_laser(const void* input) override;
     std::int32_t slot_18() override;
     void set_parameter_velocity(const Vector3& value);

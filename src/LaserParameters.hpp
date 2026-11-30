@@ -167,7 +167,7 @@ public:
     virtual void point_at_distance(float, Vector3&);      // slot 04
     virtual void slot_08() = 0;
     virtual void set_parameter_flag(std::uint32_t);       // slot 0C; common no-op for Line/Curve/Infinite
-    virtual void slot_10() = 0;
+    virtual std::int32_t build_hit_records(LaserRuntimeState* output) = 0; // slot 10
     virtual std::int32_t initialize_laser(const void* parameters) = 0; // Native slot +0x14; returns negative on failure
     virtual std::int32_t slot_18() = 0;
     virtual std::int32_t update() = 0;                    // slot 1C

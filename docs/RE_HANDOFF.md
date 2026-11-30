@@ -23,65 +23,36 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- The [Curve command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md)
-  at `0x004D0380` passes strict replay: complete 3,817-byte body, 3,934-byte
-  compiler contribution and two separate EH code units. All 114 root
-  relocation fields and the complete 44-byte EH metadata are independently
-  reconciled. The former 3,953-byte structural claim was unsupported and
-  has been replaced by fresh evidence.
-- [Curve path equations and nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md)
-  now include the exact 172-byte interval lookup at `0x004D62E0` and 843-byte
-  step evaluator at `0x004D6830`. Together with append and full evaluation,
-  they provide the initializer's actual linked-node motion protocol.
-- [Type2 parameter assignment](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md)
-  at `0x004C8D70` is now exact (278 bytes). Native ECX is the destination,
-  followed by hidden result and source-reference stack arguments; the operator
-  returns a complete parameter object by value and ends with RET 8.
-- The [Curve initializer and animation callback](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md)
-  now pass complete strict comparisons: 2,665 bytes at `0x004D3230` and
-  40 bytes at `0x004CF5C0`. The 0x20-byte sample and paired 28-byte vertex
-  records are typed, with the native allocation and node-copy protocol intact.
-- [Curve command draining and sample rebuild](LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md)
-  at `0x004D6C40` is now exact (1,600 bytes). It occupies vtable +0x18 and
-  restores the counted-return ABI of its virtual command steppers.
-- The [Line initializer](LASER_LINE_INITIALIZE_RECONSTRUCTION.md) at
-  `0x004D4150` now passes complete strict comparison (1,284 bytes). Native
-  width, planar radial displacement, length threshold and float scales replace
-  the old candidate's incorrect fields and conversions.
-- The [Infinite initializer](LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md)
-  at `0x004D3D70` now passes complete strict comparison (986 bytes). Its
-  planar offset, fixed width and command/handle order match the original;
-  the old candidate's added length-threshold and velocity work is removed.
-- [Infinite motion and phase advance](LASER_INFINITE_ADVANCE_RECONSTRUCTION.md)
-  at `0x004D7280` is exact: complete 1,207-byte body, one alignment byte and
-  four-entry table, 1,224 bytes in total. The native Infinite vtable +0x18
-  resolves its owner; the previous Beam label was incorrect.
-- [Line command draining, motion and culling](LASER_LINE_ADVANCE_RECONSTRUCTION.md)
-  at `0x004D7750` is exact (1,484 bytes). It restores the bit-21 command
-  stepper, paired float motion scales, length exhaustion and endpoint culling.
-- [Type0/Type1/Type3 parameter assignments](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md)
-  now match their complete 236/324/216-byte bodies. A four-byte aggregate
-  flag view fixes the first duplicate store while preserving the raw-word
-  copy, object layout and all three existing assignment bodies.
-- Latest replay scope: the rebuilt parameter provider owns three new and
-  12 existing units; the changed header's 40 other providers own 67 existing
-  units. All 82/82 pass across 41 fresh objects; Line/Curve EH metadata
-  and all three +0x18 vtables also pass. Evidence is
-  `.analysis/gpt61-laser-param-flags/` with complete
-  proofs, captured dependencies, replay logs and relevant metadata checks.
-  Earlier passing scopes remain in their focused notes.
-- A separate 98-provider receipt backlog concerns inputs already changed
-  before this session and does not intersect either affected set. The lists
-  and reasons are in `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
+- Latest [hit-record work](LASER_HIT_RECORD_RECONSTRUCTION.md): complete
+  118-byte runtime constructor and Curve/Infinite/Line +0x10 builders
+  (582/579/573 bytes). The optional output buffer, integer return and 0x3C
+  record flags replace the unresolved virtual signature. The allocator
+  remains open; see the [runtime-state note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
+- All four parameter assignments are exact. The
+  [Type0/Type1/Type3 flag-view finding](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md)
+  recovers the aggregate-before-raw copy; Type2 retains its independently
+  recovered by-value result ABI. The initializers, +0x18 motion/culling
+  owners and Curve command/path helpers have passing focused evidence in
+  [the index](EVIDENCE_INDEX.md).
+- Latest replay scope: four new units reuse their fresh pinned objects; the
+  five changed headers' captured closure contains 82 existing units across
+  41 sources. All 86/86 pass across 45 fresh objects; Line/Curve root EH
+  metadata and all three +0x10/+0x18 vtable checks pass. Evidence is
+  `.analysis/gpt61-laser-runtime/` with complete
+  proofs, affected lists, replay logs and relevant metadata/vtable checks.
+- A separate 98-provider receipt backlog predates these changes and does not
+  intersect the affected sets. Lists and reasons are in
+  `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
   Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
-1. **Laser family.** The Curve, Infinite and Line +0x18 owners and all
-   four parameter assignments are exact. Continue their remaining command
-   steppers or the shared 0x3C runtime-state constructor/factory at
-   `0x004C8240`/`0x004C7FD0`. Beam +0x18 names `0x00412540`, independently
-   checked in the native vtable.
+1. **Laser family.** Continue the runtime record consumers at `0x004D2750`
+   (720 bytes), `0x004D2A20` (930 bytes) and `0x004D2DD0` (817 bytes), or
+   remaining command steppers. The 118-byte runtime-state constructor is
+   exact, but the shared 67-byte allocator at `0x004C7FD0` still lacks its
+   native compiler preclear; failed class/pointer/defaulted controls and
+   actual tail-flag evidence are preserved in the runtime-state note.
    The incoming and runtime path chains share the 0x3C record layout, while
    their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
@@ -126,6 +97,8 @@ Retain these useful private products of open questions and current proofs:
 - Parameter flag views: `.analysis/gpt61-laser-param-flags/`; the canonical
   object/receipt are the existing `build/gpt61-player-state-canonical/LaserParameters.obj`
   and its adjacent receipt.
+- Hit records: `.analysis/gpt61-laser-runtime/` and canonical
+  `build/gpt61-laser-runtime/{Runtime,Curve,Infinite,Line}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Laser hit-record construction](LASER_HIT_RECORD_RECONSTRUCTION.md) — complete 118-byte constructor and Curve/Infinite/Line +0x10 builders (582/579/573 bytes); typed 0x3C flag-bearing records, optional output ABI and 51 independent relocation fields.
+
 - [Laser parameter flag views and exact assignments](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md) — complete Type0/Type1/Type3 assignments (236/324/216 bytes); aggregate-before-raw copy protocol and rejected full-width bitfield control.
 
 - [Line Laser command draining, motion and culling](LASER_LINE_ADVANCE_RECONSTRUCTION.md) — complete 1,484-byte body, all 427 native heads and 29 independent relocations; command retries, paired float scales and endpoint culling.

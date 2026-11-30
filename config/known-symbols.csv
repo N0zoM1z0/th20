@@ -1078,7 +1078,7 @@ address,name,module,confidence,evidence
 0x004D7DD0,th20::Laser::select_context,Laser,high,CORE/EXACT-1237; complete 54-byte body and two original relocations strictly replay; native function boundary and direct call/vtable evidence
 0x004856E0,th20::bullet_style,BulletStyle,high,CORE/EXACT-1239; complete 17-byte indexed accessor and original BulletStyle BSS relocation strictly replay
 0x004C7FD0,th20::DiagnosticAllocator::allocate_object<LaserRuntimeState>,LaserRuntimeState,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; native Line and Infinite callers allocate the same 0x3C state
-0x004C8240,th20::LaserRuntimeState::LaserRuntimeState,LaserRuntimeState,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; original two Vector3 and one Vector2 constructor relocations
+0x004C8240,th20::LaserRuntimeState::LaserRuntimeState,LaserRuntimeState,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
 0x004C8E90,th20::LaserType1Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004CF550,th20::laser_infinite_animation_script_callback,LaserInfiniteInf,high,CORE/EXACT-1238; docs/LASER_INFINITE_ANIMATION_CALLBACK_EXACT.md; original Animation::field_5E0 callback slot and two BulletStyle global relocations
 0x004D3D70,th20::LaserInfiniteInf::initialize_laser,LaserInfiniteInf,high,GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md
@@ -1131,3 +1131,6 @@ address,name,module,confidence,evidence
 0x004D7280,th20::LaserInfiniteInf::slot_18,LaserInfiniteInf,high,GPT61/EXACT-LASER-INFINITE-02; docs/LASER_INFINITE_ADVANCE_RECONSTRUCTION.md
 0x004D7750,th20::LaserLineInf::slot_18,LaserLineInf,high,GPT61/EXACT-LASER-LINE-02; docs/LASER_LINE_ADVANCE_RECONSTRUCTION.md
 0x004C8C90,th20::LaserType3Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004D5E50,th20::LaserInfiniteInf::build_hit_records,LaserInfiniteInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004D60A0,th20::LaserLineInf::build_hit_records,LaserLineInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004D5C00,th20::LaserCurveInf::build_hit_records,LaserCurveInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
