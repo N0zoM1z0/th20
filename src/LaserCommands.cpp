@@ -25,6 +25,13 @@ std::int32_t Laser::advance_command1() { return 0; }
 std::int32_t Laser::advance_command10() { return 0; }
 std::int32_t Laser::advance_command2() { return 0; }
 std::int32_t Laser::advance_command3() { return 0; }
+std::int32_t Laser::slot_50() { return 0; }
+std::int32_t Laser::slot_64() { return 0; }
+std::int32_t Laser::slot_68() { return 0; }
+std::int32_t Laser::slot_6c() { return 0; }
+std::int32_t Laser::slot_70() { return 0; }
+std::int32_t Laser::slot_74() { return 0; }
+std::int32_t Laser::slot_80() { return 0; }
 
 std::int32_t LaserLineInf::advance_command1() {
     if (commands.at(1).timer.at_least(commands.at(1).word_30)) {

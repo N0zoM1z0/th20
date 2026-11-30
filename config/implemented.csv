@@ -2068,3 +2068,4 @@ th20::LaserCurveInf::cancel_ellipse
 th20::LaserCurveInf::cancel_star
 th20::LaserCurveInf::cancel_segments::unwind
 th20::LaserCurveInf::cancel_segments::eh_handler
+th20::DiagnosticAllocator::allocate_object<LaserCurveInf>

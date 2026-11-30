@@ -2071,3 +2071,4 @@ th20::LaserCurveInf::cancel_ellipse,0x004CC690,function
 th20::LaserCurveInf::cancel_star,0x004CE8E0,function
 th20::LaserCurveInf::cancel_segments::unwind,0x00569B00,function
 th20::LaserCurveInf::cancel_segments::eh_handler,0x00569B0D,function
+th20::DiagnosticAllocator::allocate_object<LaserCurveInf>,0x004C8080,function

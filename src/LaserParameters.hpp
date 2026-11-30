@@ -206,19 +206,19 @@ public:
     void set_parameter_vector_704(const Vector3& value);
     void set_parameter_field_714(float value);
     void set_handle(std::uint32_t value);
-    virtual std::int32_t slot_50() = 0;
+    virtual std::int32_t slot_50();
     virtual std::int32_t advance_command1();      // slot 54; base returns 0
     virtual std::int32_t advance_command10();     // slot 58; base returns 0
     virtual std::int32_t advance_command2();      // slot 5C; base returns 0
     virtual std::int32_t advance_command3();      // slot 60; base returns 0
-    virtual std::int32_t slot_64() = 0;
-    virtual std::int32_t slot_68() = 0;
-    virtual std::int32_t slot_6c() = 0;
-    virtual std::int32_t slot_70() = 0;
-    virtual void slot_74() = 0;
+    virtual std::int32_t slot_64();
+    virtual std::int32_t slot_68();
+    virtual std::int32_t slot_6c();
+    virtual std::int32_t slot_70();
+    virtual std::int32_t slot_74();
     virtual std::int32_t slot_78() = 0;
     virtual std::int32_t slot_7c() = 0;
-    virtual void slot_80() = 0;
+    virtual std::int32_t slot_80();
     virtual ~Laser();                                     // slot 84
 
     std::uint32_t field_04;

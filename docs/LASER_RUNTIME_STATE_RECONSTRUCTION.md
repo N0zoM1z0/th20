@@ -32,8 +32,8 @@ Further controls in `.analysis/gpt61-runtime-preclear/` jointly reproduce the
 with a direct `void*` at either +0x30 or +0x34 emits all three complete native
 contributions under the existing locked `/Od /fp:strict /sdl /EHsc` profile.
 The existing operator-new, constructor and shared-helper anchors resolve all
-seven relocations. The original call graph confirms that this constructor is
-used only by the allocator, whose callers are Line and Infinite initialization.
+seven relocations. Attested direct-call references list this allocator as the
+sole constructor caller, with Line and Infinite initialization calling it.
 
 These two candidates leave the final flags word intact, but their identical
 output cannot identify which neutral word has pointer type. The reviewed

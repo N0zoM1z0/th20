@@ -16849,7 +16849,7 @@ relocations = [
   { offset = 0x171, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
   { offset = 0x179, type = "DIR32", symbol = "$SG79456", target = 0x00571550 },
   { offset = 0x17F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x184, type = "REL32", symbol = "?allocate_laser_beam@DiagnosticAllocator@th20@@QAEPAVLaser@2@PBD@Z", target = 0x004C8080 },
+  { offset = 0x184, type = "REL32", symbol = "??$allocate_object@VLaserCurveInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserCurveInf@1@PBD@Z", target = 0x004C8080 },
   { offset = 0x1C9, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
   { offset = 0x1DC, type = "DIR32", symbol = "$LN6", target = 0x004D484B },
   { offset = 0x1E0, type = "DIR32", symbol = "$LN9", target = 0x004D48AC },
@@ -38347,4 +38347,19 @@ relocations = [
   { offset = 0x151, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x1E3, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x1F3, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.laser_curve_allocate]
+source = "src/LaserCurveConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserCurveConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<LaserCurveInf>"]
+symbol = "??$allocate_object@VLaserCurveInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserCurveInf@1@PBD@Z"
+target_address = 0x004C8080
+size = 92
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@LaserCurveInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x43, type = "REL32", symbol = "??0LaserCurveInf@th20@@QAE@XZ", target = 0x004C8410 },
 ]

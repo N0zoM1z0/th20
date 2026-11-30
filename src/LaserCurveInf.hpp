@@ -52,7 +52,7 @@ static_assert(offsetof(LaserCurvePathPoint,speed)==0x1c);
 // member at +0x1328, advanced in 0x20-byte records by cancel_circle().
 class LaserCurveInf : public Laser {
 public:
-    LaserCurveInf() noexcept;
+    LaserCurveInf() noexcept = default;
     ~LaserCurveInf() override;
     std::int32_t slot_24() override;
     void slot_08() override;
@@ -95,10 +95,10 @@ public:
     LaserType2Parameters parameters;
     Animation animation_0;
     Animation animation_1;
-    float field_131c;
-    std::uint32_t field_1320, field_1324;
-    LaserCurvePathPoint* point_data;
-    SpriteTexturedVertex* field_132c;
+    float field_131c = 1.1f;
+    std::uint32_t field_1320 = 0, field_1324 = 0;
+    LaserCurvePathPoint* point_data = nullptr;
+    SpriteTexturedVertex* field_132c = nullptr;
     LaserCurvePathState path_state;
     std::uint32_t field_136c;
 };
