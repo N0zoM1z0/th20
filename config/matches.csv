@@ -1105,3 +1105,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004D2A20,th20::LaserInfiniteInf::check_player_collision,930,matching,100.00,laser_infinite_player_collision,GPT61/EXACT-LASER-HIT-02; docs/LASER_PLAYER_COLLISION_RECONSTRUCTION.md
 0x004CF940,th20::LaserInfiniteInf::update,235,matching,100.00,laser_infinite_update,GPT61/EXACT-LASER-UPDATE-01; docs/LASER_UPDATE_RECONSTRUCTION.md
 0x004CFA30,th20::LaserLineInf::update,268,matching,100.00,laser_line_update,GPT61/EXACT-LASER-UPDATE-01; docs/LASER_UPDATE_RECONSTRUCTION.md
+0x004D6BD0,th20::LaserLineInf::endpoint,110,matching,100.00,laser_line_endpoint,GPT61/EXACT-LASER-DRAW-01; docs/LASER_DRAW_ENDPOINT_RECONSTRUCTION.md

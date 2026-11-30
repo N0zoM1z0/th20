@@ -2023,3 +2023,4 @@ th20::LaserLineInf::check_player_collision
 th20::LaserInfiniteInf::check_player_collision
 th20::LaserInfiniteInf::update
 th20::LaserLineInf::update
+th20::LaserLineInf::endpoint

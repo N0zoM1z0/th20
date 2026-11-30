@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Line Laser endpoint and draw parent evidence](LASER_DRAW_ENDPOINT_RECONSTRUCTION.md) — complete 110-byte endpoint with explicit zero Z and translated X/Y; actual +0x20 parent addresses and the shared Animation submission contract to reconcile next.
+
 - [Laser update parents](LASER_UPDATE_RECONSTRUCTION.md) — complete Infinite/Line +0x1C methods (235/268 bytes), separate sprite scale lookups, animation sequence, postfix timer and Curve's remaining float Timer wrapper.
 
 - [Laser player collision and graze consumers](LASER_PLAYER_COLLISION_RECONSTRUCTION.md) — complete Curve/Infinite/Line +0x4C methods (720/930/817 bytes), 73 independently bound relocations, original dormant branch and radius writes, record selection and tint protocol.

@@ -1139,3 +1139,4 @@ address,name,module,confidence,evidence
 0x004D2A20,th20::LaserInfiniteInf::check_player_collision,LaserInfiniteInf,high,GPT61/EXACT-LASER-HIT-02; docs/LASER_PLAYER_COLLISION_RECONSTRUCTION.md
 0x004CF940,th20::LaserInfiniteInf::update,LaserInfiniteInf,high,GPT61/EXACT-LASER-UPDATE-01; docs/LASER_UPDATE_RECONSTRUCTION.md
 0x004CFA30,th20::LaserLineInf::update,LaserLineInf,high,GPT61/EXACT-LASER-UPDATE-01; docs/LASER_UPDATE_RECONSTRUCTION.md
+0x004D6BD0,th20::LaserLineInf::endpoint,LaserLineInf,high,GPT61/EXACT-LASER-DRAW-01; docs/LASER_DRAW_ENDPOINT_RECONSTRUCTION.md

@@ -2026,3 +2026,4 @@ th20::LaserLineInf::check_player_collision,0x004D2DD0,function
 th20::LaserInfiniteInf::check_player_collision,0x004D2A20,function
 th20::LaserInfiniteInf::update,0x004CF940,function
 th20::LaserLineInf::update,0x004CFA30,function
+th20::LaserLineInf::endpoint,0x004D6BD0,function
