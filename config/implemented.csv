@@ -2092,3 +2092,4 @@ th20::LaserType0Parameters::LaserType0Parameters(copy)
 th20::LaserLineInf::count_rectangle_hits
 th20::LaserInfiniteInf::count_rectangle_hits
 th20::LaserLineInf::slot_6c
+th20::LaserInfiniteInf::slot_08

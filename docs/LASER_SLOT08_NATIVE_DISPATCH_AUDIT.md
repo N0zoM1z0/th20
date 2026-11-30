@@ -19,6 +19,10 @@ the original PE.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Line | `0x004D1470` / 3,706 | `0x004D22EC`, 19 entries | `0x004D2338`, 34 entries | 906 | 19 |
 | Curve | `0x004D0380` / 3,817 | `0x004D126C`, 20 entries | `0x004D12BC`, 34 entries | 953 | 20 |
+| Infinite | `0x004D12E0` / 350 | `0x004D1440`, 5 entries | `0x004D1454`, 27 entries | 96 | 5 |
+
+Infinite's complete code, local tables and separate continuation are now covered
+by [its exact reconstruction](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md).
 
 The Line listing omitted one decoded instruction (`0x004D1F15: jmp 0x004D223B`);
 the complete PE range audit retained it. Curve's listing contains all 953

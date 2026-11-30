@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Infinite command dispatcher](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md) — complete 350-byte code and 399-byte contribution, including all switch tables; four opcodes, cursor limit and active-command gate.
 - [Line boundary reflection](LASER_LINE_BOUNDARY_REFLECTION_EXACT.md) — complete 1,717-byte opcode-6 step, 434 heads and 65 independent relocations; four edge tests, suppressed creation, real parameter mutation and command completion.
 - [Line and Infinite rectangle hit-count frontier](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md) — complete native behavior and natural source; both remain 36 bytes larger at a language-mode-sensitive nested call, without exact credit.
 - [Line and Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md) — complete 972/742-byte splitters, implicit Type0 copy, low-bit transfer and independently located EH code/data.

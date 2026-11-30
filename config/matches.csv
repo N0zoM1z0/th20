@@ -1148,3 +1148,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004CE510,th20::LaserLineInf::cancel_segments,972,matching,100.00,laser_line_cancel_segments,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x004CE220,th20::LaserInfiniteInf::cancel_segments,742,matching,100.00,laser_infinite_cancel_segments,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x004D49E0,th20::LaserLineInf::slot_6c,1717,matching,100.00,laser_line_boundary_reflection,GPT61/EXACT-LINE-BOUNDARY-REFLECTION-01; docs/LASER_LINE_BOUNDARY_REFLECTION_EXACT.md
+0x004D12E0,th20::LaserInfiniteInf::slot_08,350,matching,100.00,laser_infinite_run_commands,GPT61/EXACT-INFINITE-DISPATCH-01; docs/LASER_INFINITE_COMMAND_DISPATCH_EXACT.md

@@ -23,7 +23,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Line boundary reflection](LASER_LINE_BOUNDARY_REFLECTION_EXACT.md):
+- Latest [Infinite command dispatcher](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md):
+  complete 350-byte code and 399-byte contribution preserve all four opcodes,
+  cursor/active-command gates and the separate animation continuation. Its
+  one new provider passes fresh canonical replay and full code/table proof;
+  no existing provider changes. Evidence is in `.analysis/gpt61-infinite-dispatch/`.
+- [Line boundary reflection](LASER_LINE_BOUNDARY_REFLECTION_EXACT.md):
   the complete 1,717-byte +0x6C method preserves independent edge tests,
   creation suppression, real Type0 parameter mutation and opcode-6 completion.
   Its one new provider passes fresh complete canonical replay and independent
@@ -36,7 +41,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   shape but cannot use the current PMR interfaces directly. Two fresh candidate
   providers compile; no existing exact provider changed, so replay scope is
   zero. Evidence and controls are in `.analysis/gpt61-linear-rectangle/`.
-- Latest [Line/Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md):
+- [Line/Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md):
   complete 972/742-byte splitters preserve prefix trimming, distinct child
   creation rules and Type1-to-Type0 flag transfer. The implicit Type0 copy,
   both compiler cleanup/handler contributions and their full metadata graphs
@@ -76,10 +81,9 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family overrides.** Resolve the rectangle hit-count compiler
-   boundary documented above, then finish
-   Infinite command dispatch at `0x004D12E0`. Their legacy allocation
-   interfaces remain unresolved; require joint native 92-byte
+1. **Remaining family work.** Resolve the rectangle hit-count compiler
+   boundary documented above. Line/Infinite legacy allocation interfaces
+   remain unresolved; require joint native 92-byte
    allocation/constructor proof before replacing them. Beam and Curve now use
    the shared typed allocator directly. The 216-byte Type3 parameter copy is
    already exact and passed this replay; its old near-exact note is resolved
@@ -180,6 +184,8 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Infinite command dispatch: `.analysis/gpt61-infinite-dispatch/` and canonical
+  `build/gpt61-infinite-dispatch/Dispatch.obj` with its receipt.
 - Line boundary reflection: `.analysis/gpt61-line-command6/` and canonical
   `build/gpt61-line-command6/Command.obj` with its receipt.
 - Linear rectangle hit-count frontier: `.analysis/gpt61-linear-rectangle/`

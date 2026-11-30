@@ -38925,3 +38925,26 @@ relocations = [
   { offset = 0x699, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
   { offset = 0x6AD, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.laser_infinite_run_commands]
+source = "src/LaserInfiniteRunCommands.cpp"
+object = "build/gpt61-infinite-dispatch/Dispatch.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserInfiniteInf::slot_08"]
+symbol = "?slot_08@LaserInfiniteInf@th20@@UAEXXZ"
+target_address = 0x004D12E0
+size = 350
+compare_size = 399
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?size@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x00486600 },
+  { offset = 0x51, type = "REL32", symbol = "??A?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAUBulletCommand@th20@@I@Z", target = 0x0047C6C0 },
+  { offset = 0xB3, type = "DIR32", symbol = "$LN18", target = 0x004D1454 },
+  { offset = 0xBA, type = "DIR32", symbol = "$LN19", target = 0x004D1440 },
+  { offset = 0xEE, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E5B0 },
+  { offset = 0xFF, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E590 },
+  { offset = 0x160, type = "DIR32", symbol = "$LN12", target = 0x004D13AA },
+  { offset = 0x164, type = "DIR32", symbol = "$LN11", target = 0x004D139E },
+  { offset = 0x168, type = "DIR32", symbol = "$LN13", target = 0x004D13BB },
+  { offset = 0x16C, type = "DIR32", symbol = "$LN16", target = 0x004D13FE },
+  { offset = 0x170, type = "DIR32", symbol = "$LN5", target = 0x004D1420 },
+]
