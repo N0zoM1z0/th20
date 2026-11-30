@@ -33,6 +33,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   comparisons pass; sixteen supporting code/data checks cover the affected
   dispatch, lifetime and EH graphs. Evidence and selections are in
   `.analysis/gpt61-linear-segments/`.
+- [Shared family proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md): Line,
+  Infinite and Curve now define their native +0x48 override from one body.
+  All three complete 272-byte emissions and ten relocations agree with the
+  shared physical address; Curve remains the canonical owner. Only the one
+  proximity provider changed and its fresh canonical replay passes. Evidence
+  is in `.analysis/gpt61-linear-proximity/`.
 - [Line/Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md):
   six complete polygon/ellipse/star methods preserve 16-pixel sampling,
   distinct endpoint/effect/retirement rules and one-time star radius squaring.
@@ -58,7 +64,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 ## Next work
 
 1. **Remaining family overrides.** Finish Line/Infinite rectangle hit counts,
-   declared proximity overrides, Infinite command dispatch at `0x004D12E0`,
+   Infinite command dispatch at `0x004D12E0`,
    and Line +0x6C at `0x004D49E0`. Their legacy
    allocation interfaces remain unresolved; require joint native 92-byte
    allocation/constructor proof before replacing them. Beam and Curve now use
@@ -159,6 +165,8 @@ Retain these useful private products of open questions and current proofs:
   manifest, with their receipts.
 - Linear shape cancellation: `.analysis/gpt61-linear-cancellation/` and
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
+- Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
+  canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
 - Linear segment cancellation: `.analysis/gpt61-linear-segments/` and
   canonical `build/gpt61-linear-segments/{Line,Infinite}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and

@@ -41,8 +41,11 @@ temporaries, including the native handling of unordered float comparisons.
 
 Curve, Infinite and Line vtables all select `0x004D46E0` at +0x48. The base
 Laser and Beam instead select `0x00477CE0`. Curve supplies the accepted
-canonical 272-byte contribution here; the other derived source definitions
-can be checked against that physical fold when implemented.
+canonical 272-byte contribution. The three derived definitions now share one
+maintained body in `LaserCurveProximity.cpp`, expanded through a local macro.
+Each emits the same complete 272 bytes and ten relocations; the canonical
+physical owner and exact ledger entry remain Curve. Base and Beam retain
+their own zero-result implementation.
 
 ## Evidence and validation
 
@@ -60,3 +63,12 @@ the two new units and proximity source. Private evidence is
 proofs, captured include selection and scoped replay. Canonical providers are
 the existing `build/claude-canonical/LaserCommands.obj` and new
 `build/gpt61-curve-tracking/Proximity.obj`, each with its adjacent receipt.
+
+Completing the Line/Infinite definitions changes only the proximity provider.
+Its one canonical unit passes a fresh locked-compiler build and full replay.
+The two additional emitted overrides separately pass all 272 bytes and ten
+existing independent relocation bindings, and all three original family
+arrays agree at +0x48. The complete 16-byte sign mask also passes again.
+Evidence and the bounded replay log are in `.analysis/gpt61-linear-proximity/`.
+No shared headers or ledger inputs change, and the physical fold adds no
+duplicate authored credit.
