@@ -105,6 +105,8 @@ public:
                              std::int32_t mode, std::int32_t argument);
     std::int32_t reset_all_lasers();
     void register_laser(Laser* chosen);
+    void unlink_laser(Laser* chosen);
+    std::int32_t update();
     std::int32_t create_laser(std::int32_t type, const void* parameters);
 };
 
@@ -220,6 +222,12 @@ public:
             std::uint32_t bit_4 : 1;
             std::uint32_t reserved_5 : 27;
         } flag_fields;
+        struct {
+            std::uint32_t updated : 1;
+            std::uint32_t retirement_phase : 2;
+            std::uint32_t collision_only : 1;
+            std::uint32_t remaining : 28;
+        } frame_flags;
     };
     std::int32_t state;
     std::uint32_t field_24;

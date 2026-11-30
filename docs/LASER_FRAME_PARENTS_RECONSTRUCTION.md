@@ -95,13 +95,8 @@ alignment, `accept_frame.py`/`acceptance.log`, captured include closures and
 replay logs. Canonical objects and adjacent receipts are
 `build/gpt61-laser-frame/{Operators,Update,Draw}.obj`.
 
-The next controller update at `0x004CF680` uses the existing
-`IntrusiveIterator<Laser>` protocol. Its apparent `0x0040C080(local, 8)`
-call is the established MSVC iterator preclear, and `0x0040F160` is
-`node_access()`, rather than a unique_ptr operation inferred by Ghidra.
-The update increments Laser flag bits one and two as a two-bit field.
-Its 39-byte unlink helper at `0x004CFB80` detaches Laser +0x08 and decrements
-the controller count. The subsequent 103-byte lifetime helper at
-`0x004C7F20` still needs bounded attested review before reconstructing the
-complete 694-byte update and its EH region; see private `controller-next.txt`
-and the earlier attested listing in `.analysis/gpt61-laser-draw/draw.asm`.
+The later [Controller frame reconstruction](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md)
+recovers the complete 694-byte update, 39-byte unlink and 103-byte referenced
+allocator release, including the iterator, wrapped retirement field and
+complete EH ownership. The initial observations remain in private
+`controller-next.txt` and `.analysis/gpt61-laser-draw/draw.asm`.

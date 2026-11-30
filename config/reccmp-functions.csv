@@ -2035,3 +2035,9 @@ th20::LaserCurveInf::update,0x004CF5F0,function
 th20::LaserCurveInf::draw,0x004CFBB0,function
 th20::LaserInfiniteInf::draw,0x004D01D0,function
 th20::LaserLineInf::draw,0x004D0290,function
+std::destroy_at<th20::Laser>,0x004B9B60,function
+th20::DiagnosticAllocator::release_referenced_object<Laser>,0x004C7F20,function
+th20::LaserController::unlink_laser,0x004CFB80,function
+th20::LaserController::update,0x004CF680,function
+th20::LaserController::update::unwind,0x00569BC0,function
+th20::LaserController::update::eh_handler,0x00569BCD,function

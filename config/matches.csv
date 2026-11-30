@@ -1114,3 +1114,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004CFBB0,th20::LaserCurveInf::draw,1287,matching,100.00,laser_curve_draw,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004D01D0,th20::LaserInfiniteInf::draw,189,matching,100.00,laser_infinite_draw,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004D0290,th20::LaserLineInf::draw,226,matching,100.00,laser_line_draw,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
+0x004C7F20,th20::DiagnosticAllocator::release_referenced_object<Laser>,103,matching,100.00,laser_release_referenced,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x004CFB80,th20::LaserController::unlink_laser,39,matching,100.00,laser_controller_unlink,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x004CF680,th20::LaserController::update,694,matching,100.00,laser_controller_update,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md

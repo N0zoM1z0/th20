@@ -39,6 +39,16 @@ public:
         ::operator delete(memory);
     }
 
+    // Native lvalue protocol reloads the pointer after destruction and keeps
+    // the caller's storage unchanged. Destruction remains outside the lock.
+    template<class T>
+    void release_referenced_object(T* const& memory) {
+        if (!memory) return;
+        std::destroy_at(memory);
+        std::lock_guard<std::recursive_mutex> guard(process_locks.slot(1));
+        ::operator delete(memory);
+    }
+
     // Copy constructor arguments; an empty pack value-initializes the owner.
     template<class T, class... Args>
     T* allocate_object(const char*, Args... args);

@@ -2032,3 +2032,9 @@ th20::LaserCurveInf::update
 th20::LaserCurveInf::draw
 th20::LaserInfiniteInf::draw
 th20::LaserLineInf::draw
+std::destroy_at<th20::Laser>
+th20::DiagnosticAllocator::release_referenced_object<Laser>
+th20::LaserController::unlink_laser
+th20::LaserController::update
+th20::LaserController::update::unwind
+th20::LaserController::update::eh_handler
