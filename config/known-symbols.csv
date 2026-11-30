@@ -1096,7 +1096,6 @@ address,name,module,confidence,evidence
 0x0056F00C,native_six_56f00c,Math,high,CORE/RECON-1259; native Enemy opcode 629 Bullet-circle radius is exactly 6.0f at this original .rdata address
 0x00511870,th20::DiagnosticAllocator::allocate_object<StoneEnemyRecord>,CxxAllocator,medium,docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md
 0x00512F60,th20::StoneEnemyController::add_record,StoneEnemyController,medium,config/source-diagnostics.csv; docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md
-
 0x004751B0,th20::StageBackgroundFogOwner::execute_script,StageResource,medium,"CORE/RECON-1300; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original-PE CPU comparison 45,480/45,480 whole-state checks"
 0x00477480,th20::StageResourceOwner::interrupt_animations,StageResource,high,CORE/RECON-1301; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; complete 160-byte original body and both original event-bridge relocations strictly replayed
 0x00477790,th20::StageResourceOwner::set_primary_rotation_flag,StageResource,medium,CORE/RECON-1300; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original 45-byte Background owner flag helper and opcode-22 caller
@@ -1120,3 +1119,6 @@ address,name,module,confidence,evidence
 0x004C7F90,th20::DiagnosticAllocator::allocate_object<LaserCurvePathState>,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D5A90,th20::LaserCurveInf::append_path_node,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D6390,th20::LaserCurvePathState::evaluate,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
+0x004D0380,th20::LaserCurveInf::slot_08,Laser,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x00569C00,th20::LaserCurveInf::slot_08::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x00569C0D,th20::LaserCurveInf::slot_08::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md

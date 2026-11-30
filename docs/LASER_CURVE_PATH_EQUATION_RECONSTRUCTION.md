@@ -69,4 +69,5 @@ coverage credit.
 Private compiler controls and independent verification are preserved under
 `.analysis/laser-big-session/`. The 3817-byte Curve command interpreter
 can now use these real node operations instead of unresolved helpers.
-Its own full parent remains unmatched at this checkpoint.
+The full parent has since passed its own strict replay; see
+[the Curve interpreter proof](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md).

@@ -208,7 +208,14 @@ public:
     IntrusiveLink<Laser> link;                            // +08
     // The 24 actual 64-byte command records are constructed by the native
     // base constructor before its final whole-prefix zeroing pass.
-    std::uint32_t flags;
+    union {
+        std::uint32_t flags;
+        struct {
+            std::uint32_t reserved_0 : 4;
+            std::uint32_t bit_4 : 1;
+            std::uint32_t reserved_5 : 27;
+        } flag_fields;
+    };
     std::int32_t state;
     std::uint32_t field_24;
     Timer age;

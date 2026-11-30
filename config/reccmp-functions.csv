@@ -1828,7 +1828,6 @@ th20::EnemyState::spawn_from_opcode,0x00496FB0,function
 th20::DiagnosticAllocator::allocate_object<StoneEnemyRecord>,0x00511870,function
 th20::StoneEnemyController::add_record,0x00512F60,function
 th20::StageResourceOwner::select_record,0x004773C0,function
-
 th20::StageBackgroundFogOwner::execute_script,0x004751B0,function
 th20::StageResourceOwner::interrupt_animations,0x00477480,function
 th20::StageResourceOwner::set_primary_rotation_flag,0x00477790,function
@@ -2002,3 +2001,6 @@ th20::LaserLineInf::slot_08::eh_handler,0x00569C4D,function
 th20::DiagnosticAllocator::allocate_object<LaserCurvePathState>,0x004C7F90,function
 th20::LaserCurveInf::append_path_node,0x004D5A90,function
 th20::LaserCurvePathState::evaluate,0x004D6390,function
+th20::LaserCurveInf::slot_08,0x004D0380,function
+th20::LaserCurveInf::slot_08::unwind,0x00569C00,function
+th20::LaserCurveInf::slot_08::eh_handler,0x00569C0D,function

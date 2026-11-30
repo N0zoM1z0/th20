@@ -13,6 +13,7 @@ struct Angle {
     Angle();
     explicit Angle(float input);
     operator float() const;
+    float& reference() { return value; }
     void to_vector(Vector3& output, const Vector3* offset, float length);
     Angle& operator=(float input);
     Angle& operator+=(float input);

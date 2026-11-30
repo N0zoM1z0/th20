@@ -3952,7 +3952,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D00C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D01D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D0290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D0380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D0380,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x004D12E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D1470,authored,Laser,authored,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Virtual slot +0x08 of the native Line vtable; complete game command/state protocol.
 0x004D2360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -7052,6 +7052,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00569230,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
 0x00569238,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
 0x00569248,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
+0x00569C00,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x00569C0D,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x00569C40,compiler,CxxRuntime,exclude,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Independently located EH code and state map.
 0x00569C4D,compiler,CxxRuntime,exclude,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Independently located EH code and state map.
 0x0056B248,compiler,CrtLocale,exclude,high,"docs/CRT_LOCALE_IMPLEMENTATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 8B body reviewed as __unwindfunclet$?_Init@locale@std@@CAPAV_Locimp@12@_N@Z$0; full CRT contribution or pinned header emission, original field/call roles, native control flow and owned EH/alignment are reconciled."

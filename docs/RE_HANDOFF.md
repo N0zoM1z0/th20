@@ -1,155 +1,99 @@
 # TH20 reconstruction — current handoff
 
-## Start here
-
-Read [AGENTS.md](../AGENTS.md), then this page, then the focused note for the
-owner you pick from the [evidence index](EVIDENCE_INDEX.md). Inspect the
-complete live Git status first. Use the commit prefix the user gives for your
-session and `scripts/repo-python` for all repository Python. Keep compiler,
-Ghidra and replay jobs serial at reduced priority (`nice -n 15`). Ghidra work
-goes through `scripts/ghidra.py`; do not use REA or IDA.
-
-The current Curve path checkpoint replays 66 units in the 30-source
-Laser include closure, including the exact Line dispatcher and its EH units.
+Read [AGENTS.md](../AGENTS.md), then the focused owner note in
+[the evidence index](EVIDENCE_INDEX.md). Inspect staged, unstaged and untracked
+work before continuing. Use the session's requested commit prefix,
+`scripts/repo-python`, and low-priority serialized native jobs (`nice -n 15`).
+Ghidra queries go through `scripts/ghidra.py`; do not use REA or IDA.
 
 ## Target and live status
 
 Preserve the Japanese TH20 v1.00a Steamless target, `resources/th20.exe`,
-1,858,560B, SHA-256:
+1,858,560 bytes, SHA-256:
 
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`
 
-Its embedded title/replay label is 1.00c; both observations describe this same
-locked file. See [target provenance](TARGET_PROVENANCE.md). No playable build
-has been linked or runtime-validated.
-
-Read counts from the ledgers instead of copying them:
+The embedded title/replay label is 1.00c in this same file. See
+[target provenance](TARGET_PROVENANCE.md). No playable build has been linked
+or runtime-validated. Read current counts from the ledgers:
 
 ```bash
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
 
-The current exact totals and origin review backlog come from the live ledger.
+## Current work and verification
 
-## Recent work
-
-- [Curve path equations and linked nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md):
-  exact 126B append and 1091B motion evaluator, plus a 57B allocator
-  instantiation (origin review). The actual 0x3C node layout is now shared.
-
-- [Line Laser command interpreter](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md):
-  entire 3,706B body, two tables, 55B EH code and 44B EH metadata are exact.
-  The real allocator local and legacy move preserve the original compiler frame;
-  the command-mask bitfield restores the final scratch-register sequence.
-
-The 2026-11-28 session added 108 exact functions (+22,217 bytes) in nine
-batches, mostly from the Graphics owner's original TU, which the allocation
-labels name as `game/mother.cpp`:
-
-- WindowState [screen layout](WINDOW_LAYOUT_RECONSTRUCTION.md) and
-  [window creation and window procedure](WINDOW_CREATION_PROCEDURE_RECONSTRUCTION.md).
-- Graphics [viewport layout and configuration predicates](GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md),
-  [frame-chain registration, start-up, clears and surface passes](GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md),
-  and [scene transitions, update node, surface targets and shutdown](GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md).
-- [AnimationPoolOwner draw-chain callbacks](ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md).
-- [Laser command steppers and command array](LASER_COMMAND_STEPPERS_RECONSTRUCTION.md).
-
-The code-shape rules that settled these matches are collected in
-[the workflow guide](RE_WORKFLOW.md#observed-od-code-shape-rules).
+- The [Curve command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md)
+  at `0x004D0380` passes strict replay: complete 3,817-byte body, 3,934-byte
+  compiler contribution and two separate EH code units. All 114 root
+  relocation fields and the complete 44-byte EH metadata are independently
+  reconciled. The former 3,953-byte structural claim was unsupported and
+  has been replaced by fresh evidence.
+- [Curve path equations and nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md)
+  and the [Line interpreter](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md)
+  provide the shared protocol dependencies. Cases 2/3 use the real mutable
+  Angle reference accessor; the Laser flags expose bit 4 at `+0x1C`.
+- Replay scope: the new Curve source passes 3/3 units in one cold object.
+  The shared-header closure passes 1,071/1,071 units in 295 cold objects;
+  the directly affected path constructor, whose receipt was missing, also
+  passes 1/1 in a separate cold object. This covers 1,072 existing units in
+  296 objects. Logs are `.analysis/gpt61-curve-session/{affected,ctor}-replay.log`.
+  The new float definition compiles and matches all four native sentinel bytes.
+  None of this checkpoint's providers is stale. A separate 98-provider
+  receipt backlog concerns inputs already changed before this session;
+  it does not intersect the affected set. The lists and reasons are in
+  `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
+  Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
-1. **Laser family.** About 35 virtuals in `0x004C9000..0x004D8000` are still
-   unmatched. Their vtables are listed in the Laser note. The headers have
-   include closures of 4 to 27 sources, so iteration is cheap. The Line slot-08 parent is complete. Continue with the 3,817B Curve slot-08
-   interpreter using the now-exact path-node dependencies, then other mid-size slots and
-   2.6–3.8KB parents.
-2. **Remaining `mother.cpp`.** The 836B configuration loader `0x004DC1C0`
-   (EH frame, `std::string`/`std::function` locals) and the 2,537B WinMain
-   body `0x0041E7D0` (goto into a loop; about 35 callees, most now declared).
-   The window frame scheduler callers of `create_surface_targets_4dbd70` are
+1. **Curve Laser.** The 2,665-byte type-2 initializer at `0x004D3230`
+   (vtable `+0x14`) remains open. Smaller dependencies are the 172-byte path
+   lookup at `0x004D62E0` and 843-byte alternate evaluator at `0x004D6830`.
+   The borrowed input and owned runtime chains share the same 0x3C-byte record
+   type; preserve their separate allocation ownership.
+   Before the initializer, inspect its 278-byte parameter-assignment dependency
+   at `0x004C8D70`: the private export suggests a by-value 92-byte result
+   destroyed by `0x0048B8B0`. Confirm the native stack ABI before adding its
+   currently absent declaration. Existing private exports are in
+   `.analysis/laser-curve-session/`.
+2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
+   EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
+   bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
    in `0x00419xxx`.
-3. **AnimationPoolOwner constructor** `0x00447E00` (2,794B, EH). It needs the
-   full owner layout used by the overlay in `src/AnimationPoolDestructor138.cpp`.
-4. **Open large parents** stay as recorded: Animation Draw 5,993B (candidate
-   5,977B, four register-source reloads open), Particle Update 2,884B
-   (candidate 2,888B), Player state frame 4,043B (relocation bindings open).
-   See [the backlog](RE_OPEN_BOSS_BACKLOG.md).
-5. **Origin review.** The 35B candidate at `0x00542A0F` (deleting-destructor
-   pattern, vtable `0x00597124`) has a retained listing in
+3. **AnimationPoolOwner constructor** `0x00447E00` (2,794 bytes, EH): recover
+   the full layout used by `src/AnimationPoolDestructor138.cpp`.
+4. **Open large parents:** Animation Draw 5,993 bytes (candidate 5,977;
+   four register-source reloads), Particle Update 2,884 (candidate 2,888),
+   Player state frame 4,043 (relocation bindings). See
+   [the backlog](RE_OPEN_BOSS_BACKLOG.md).
+5. **Origin review:** the 35-byte deleting-destructor candidate at
+   `0x00542A0F`, vtable `0x00597124`, has a retained listing in
    `.analysis/origin-boundary/runtime-542a0f/`.
-
-To find work with no new dependencies, list unmapped functions whose direct
-callees are already mapped. Calls into still-unmatched inventoried functions
-are also fine: bind each REL32 or function-pointer DIR32 to the native call
-or immediate target, as 1,400+ existing relocations do.
 
 ## Protected products
 
-Preserve the target, `../game_exe/`, pinned `.tools/`, the game-specific Wine
-prefix, `ghidra-project/` and the Factory runtime configuration/cache. Every
-canonical object and receipt named in `config/match-units.toml` is protected;
-`scripts/prune-generated-artifacts.py` (dry run by default) enforces this.
+Preserve the target, `../game_exe/`, pinned `.tools/`, this game's Wine
+prefix, `ghidra-project/`, Factory runtime configuration/cache, and every
+canonical object/receipt named in `config/match-units.toml`. Use
+`scripts/prune-generated-artifacts.py` in dry-run mode before deleting outputs.
 
-Also keep these private products of open questions:
+Retain these useful private products of open questions and current proofs:
 
-- Player state frame: `build/gpt61-player-state-abi/` and
+- Curve: `.analysis/gpt61-curve-session/`, especially `accept_curve.py`,
+  `dispatch-audit.json`, the captured affected-source/unit selections and
+  both replay logs; canonical `build/gpt61-curve-session/Curve.obj` and receipt.
+- Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
-- Math bindings: `build/gpt61-origin-tangent-{canonical,before,after}/`.
-- Origin compiler probes: `build/gpt61-origin-{locale,allocation,exception-copy}/`
-  and the open candidate listing `.analysis/origin-boundary/runtime-542a0f/`.
+- Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.
+- Origins: `build/gpt61-origin-{locale,allocation,exception-copy}/` and
+  `.analysis/origin-boundary/runtime-542a0f/`.
 - Draw/Particle: `.analysis/draw-boss-session/`,
-  `.analysis/gptweb-particle2884-owner-lifetime/`, `build/gptweb-drawboss-session/`,
-  `build/gptweb-particle2884-owner-lifetime/`, `build/gptweb-particle2884-probe/`,
-  the C2 trace/VCTIP products, `build/gptweb-probe/` and `build/core835-probe/`.
+  `.analysis/gptweb-particle2884-owner-lifetime/`,
+  `build/gptweb-drawboss-session/`, `build/gptweb-particle2884-owner-lifetime/`,
+  `build/gptweb-particle2884-probe/`, C2 trace/VCTIP products,
+  `build/gptweb-probe/` and `build/core835-probe/`.
 
-Tooling reads `.analysis/{architecture,inventory,reference-functions,reference-review,progress,factory-runtime,bootstrap}`,
-`ghidra.lock`, the enemy opcode audit JSONs and
-`stage-resource-vm-cpu-compare.json`; keep them too.
-
-At this checkpoint, build directories holding only superseded objects were
-pruned (830 files, 51MB). Everything else under `.analysis/` was also
-removed: historical probes, decompiler exports and the private proofs of
-completed origin reviews (about 150MB in total). The CRT objects those reviews
-used can be extracted again from the pinned toolchain libraries. Raw Ghidra
-exports can be regenerated through `scripts/ghidra.py`.
-
-## 2026-11-29 GPT-WEB checkpoint — Curve path lifetime leaves
-
-The Curve path sentinel constructor, append owner and evaluator are now
-separately represented by exact affected-source units. Their layouts and
-relocation destinations are recorded in `config/match-units.toml`; see
-[Curve path helper evidence](LASER_CURVE_PATH_HELPERS_EXACT.md). The large
-Curve command interpreter at `0x004D0380` remains nonexact and is the next
-parent owner to recover using these typed path dependencies.
-
-### Curve Laser command root
-
-The Curve path-state layout and its append/evaluate dependencies are now
-recovered as natural C++ owners; see
-[Curve path and command-dispatch reconstruction](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md).
-Continue the full `LaserCurveInf::slot_08 @ 0x004D0380` root from
-`src/LaserCurveRunCommands.cpp`. It is a source candidate only, not an exact
-match. Preserve the 3,817-byte body plus its 34-byte index table, 20-entry
-jump table and associated gaps as one complete compiler-contribution proof.
-After that, attack the separate 2,665-byte `LaserCurveInf::initialize_laser
-@ 0x004D3230` boss. Rebuild and replay only affected Curve path/root providers.
-
-## 2026-11-29 — LaserCurveInf command interpreter
-
-The Line command interpreter has a complete native C++ reconstruction and
-its affected source units pass strict replay. The Curve path dependencies
-(path-state constructor, allocator specialization, append-node helper and
-1,091-byte evaluator) also have strict local results; see
-[Laser Curve path equations](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md).
-
-The next large source candidate is `LaserCurveInf::slot_08` at `0x004D0380`
-(`src/LaserCurveRunCommands.cpp`). This is the C++ class used by the native
-type-2/Beam allocation branch; keep that factory label distinct from the
-`LaserCurveInf` class name. Its complete native body is 3,817 bytes.
-The first candidate comparison matches 3,480/3,480 ordinary bytes over a
-3,953-byte compiler contribution, but relocation review and the 20-byte
-trailing EH/funclet ownership at the provisional `0x004D12E0` boundary remain
-open. Do not add an exact match unit or exact credit yet. The next parent after
-this dispatcher is the 2,665-byte `LaserCurveInf` type-2 initializer at
-`0x004D3230` (vtable slot `+0x14`).
+Keep the tool-consumed `.analysis/{architecture,inventory,reference-functions,reference-review,progress,factory-runtime,bootstrap}`,
+`ghidra.lock`, enemy opcode audit JSONs and `stage-resource-vm-cpu-compare.json`.
+See [the workflow guide](RE_WORKFLOW.md) for retention and scoped validation.

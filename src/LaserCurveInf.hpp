@@ -42,7 +42,6 @@ static_assert(offsetof(LaserCurvePathPoint,position)==0);
 // member at +0x1328, advanced in 0x20-byte records by cancel_circle().
 class LaserCurveInf : public Laser {
 public:
-    void slot_08() override;
     LaserCurveInf() noexcept;
     void slot_08() override;
     LaserCurvePathState* append_path_node(float time);
