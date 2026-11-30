@@ -2044,3 +2044,8 @@ th20::LaserController::update::eh_handler,0x00569BCD,function
 th20::LaserController::draw,0x004D00C0,function
 th20::LaserController::draw::unwind,0x00568380,function
 th20::LaserController::draw::eh_handler,0x0056838D,function
+th20::DiagnosticAllocator::release_object<Laser>,0x004B9AA0,function
+th20::LaserController::destroy_lasers,0x004BC480,function
+th20::LaserController::~LaserController,0x004C8B70,function
+th20::LaserController::scalar_deleting_destructor,0x004C9250,function
+th20::LaserController::destructor::noexcept_eh_handler,0x00567600,function

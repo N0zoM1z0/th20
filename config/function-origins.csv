@@ -3560,7 +3560,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B9740,unknown,FrontInf,review,pending,CORE/RECON-1207; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native branch and field semantics recovered; original source owner not proven and four bytes remain unmatched
 0x004B99C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B99F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B9AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B9AA0,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004B9B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B9B60,library,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004B9B80,unknown,Configuration,review,pending,REF-007; default member/bitfield initializer emission cannot distinguish explicit authored constructor from compiler synthesis
@@ -3580,7 +3580,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BBDE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BBF90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BC220,authored,Item,authored,high,"CORE/ORIGIN-535; docs/GAME_OWNER_CONSTRUCTION_6057_EXACT_ORIGIN_AUDIT.md; immutable native whole code/PE E8/HIGHLOW, dedicated original game-specific owner class and native replay; confidence high with original game caller provenance, medium where only unknown constructor wrappers, virtual dispatch or no direct E8 callers"
-0x004BC480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BC480,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004BC570,unknown,GameController,review,pending,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native transition target reached from the FrontInf dialogue -2 branch; full receiver ownership pending
 0x004BCCA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BCCC0,unknown,Session,review,pending,"EXACT-073: Twenty whole Session/PlayerTable construction, real process initializer, indexed/current-record/Controller lookups, mode/clamp queries, continue and flag updates add1167body/1177comparisonbytes. Complete560unit/101fresh-object graph replays98007disjointbytes. Actual704-byte BSS, original CRT registration, two real Contexts/two PlayerRecords, independent double-clock consumer, natural alignment gaps and complete EH/array helper establish the owned protocol. O2/UBSan checks run actual production lifetimes/lookups, whole-object preservation, signed/wrapped counters and retained flags. Whole Enemy readers, Player/card/game/Controller owners,41KB opcode root and whole-game link/runtime remain open; authored origins are not inferred. See docs/EXACT_SESSION_RECONSTRUCTION.md."
@@ -3890,7 +3890,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C8A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C8A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C8AF0,authored,Laser,authored,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native Laser vtable and shared 0x3C LaserRuntimeState factory/constructor establish +0x6D8 ownership
-0x004C8B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C8B70,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C8C00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C8C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C8C90,authored,LaserParameters,authored,high,"GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md; independent concrete Laser initializer, complete parameter layout and aggregate/raw flag-copy protocol"
@@ -3904,7 +3904,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C9190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C91D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C9210,compiler,Laser,review,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native scalar deleting wrapper is compiler-generated and strictly replays independently of authored destructor body
-0x004C9250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C9250,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C9280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C92C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C9300,authored,LaserController,authored,high,"CORE/EXACT-194; docs/LASER_REGISTRATION_NATIVE_EXACT_RECONSTRUCTION.md; native game-specific 75-byte Laser registration, original 474B creation has four independent registration call sites, intrusive link+8 / list+0x10 / count+0x28; full strict locked MSVC whole-function proof and 22/22 affected units."
@@ -7024,7 +7024,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005672F0,library,CRT,exclude,high,docs/CRT_INTEGER_ABI_ORIGIN_BOUNDARY_REVIEW.md; Complete 149B / 58-instruction native body equals the full libcmt.lib ulldvrm.obj contribution for __aulldvrm; no relocations or external control-flow edges.
 0x00567390,library,CRT,exclude,high,docs/CRT_INTEGER_ABI_ORIGIN_BOUNDARY_REVIEW.md; Complete 223B / 91-instruction native body equals the full libcmt.lib lldvrm.obj contribution for __alldvrm; no relocations or external control-flow edges.
 0x0056746F,library,CrtExceptionValidation,exclude,high,"docs/CRT_EXCEPTION_VALIDATION_NLG_REVIEW.md; Complete 119B __filter_x86_sse2_floating_point_exception_default partition reviewed in nine whole CRT validation/notification contributions: 518B instructions, 39B alignment and full 44B SEH/NLG data. All branches, relocation roles, exceptional ownership and actual shared tails retained."
-0x00567600,compiler,CrtGlobalLifetime,exclude,high,docs/CRT_GLOBAL_RETIREMENT_ORIGIN_REVIEW.md; Complete 29B native contribution and full control flow reviewed as __ehhandler$??1_Init_atexit@@QAE@XZ; original startup references and independent CRT object or pinned SDK-header emission corroborate origin.
+0x00567600,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x00567750,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership
 0x005679A0,compiler,CrtIosLifetime,exclude,high,docs/CRT_IOS_BASE_LIFETIME_ORIGIN_BOUNDARY_REVIEW.md; Complete 29B __ehhandler$?_Tidy@ios_base@std@@AAEXXZ and owned alignment/EH reviewed against full CRT ios.obj contribution and original instructions/relocation roles.
 0x00567CB0,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership

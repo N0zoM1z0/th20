@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Laser Controller destruction and bulk cleanup](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md) — complete 231-byte traversal, 129-byte destructor plus owned padding and 97-byte allocator release; sized deleting wrapper and shared noexcept EH remain compiler credit only.
+
 - [Laser Controller draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) — complete 263-byte group-12 draw traversal, shared Controller provider and independently anchored folded EH graph.
 
 - [Laser Controller frame and referenced release](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md) — complete 694-byte update, 39-byte unlink and 103-byte game allocator reference protocol; wrapped retirement phase, surviving iterator, virtual destruction and independent EH metadata.

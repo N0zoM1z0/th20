@@ -37819,3 +37819,98 @@ relocations = [
   { offset = 0x1E, type = "DIR32", symbol = "__ehfuncinfo$?draw@LaserController@th20@@QAEHXZ", target = 0x005A9E38 },
   { offset = 0x23, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
+
+[units.laser_release_value]
+source = "src/LaserControllerLifetime.cpp"
+object = "build/gpt61-laser-controller-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::release_object<Laser>"]
+symbol = "??$release_object@VLaser@th20@@@DiagnosticAllocator@th20@@QAEXPAVLaser@1@@Z"
+target_address = 0x004B9AA0
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VLaser@th20@@@std@@YAXQAVLaser@th20@@@Z", target = 0x004B9B60 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.laser_controller_destroy_lasers]
+source = "src/LaserControllerLifetime.cpp"
+object = "build/gpt61-laser-controller-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::destroy_lasers"]
+symbol = "?destroy_lasers@LaserController@th20@@QAEXXZ"
+target_address = 0x004BC480
+size = 231
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?destroy_lasers@LaserController@th20@@QAEXXZ", target = 0x0056838D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x3A, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VLaser@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x46, type = "REL32", symbol = "?begin@?$IntrusiveList@VLaser@th20@@@th20@@QAE?AV?$IntrusiveIterator@VLaser@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x55, type = "REL32", symbol = "?end@?$IntrusiveList@VLaser@th20@@@th20@@QAEPAV?$IntrusiveIterator@VLaser@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x62, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VLaser@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x6F, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VLaser@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x7E, type = "REL32", symbol = "?get@?$IntrusiveIterator@VLaser@th20@@@th20@@QAEPAV?$IntrusiveLink@VLaser@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x89, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VLaser@th20@@@th20@@QAEPAVLaser@2@XZ", target = 0x0040C300 },
+  { offset = 0x93, type = "REL32", symbol = "?detach@?$IntrusiveLink@VLaser@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+  { offset = 0x9B, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VLaser@th20@@@th20@@QAEPAVLaser@2@XZ", target = 0x0040C300 },
+  { offset = 0xA8, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xAD, type = "REL32", symbol = "??$release_object@VLaser@th20@@@DiagnosticAllocator@th20@@QAEXPAVLaser@1@@Z", target = 0x004B9AA0 },
+  { offset = 0xBF, type = "REL32", symbol = "??1?$IntrusiveIterator@VLaser@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0xDF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.laser_controller_destructor]
+source = "src/LaserControllerLifetime.cpp"
+object = "build/gpt61-laser-controller-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::~LaserController"]
+symbol = "??1LaserController@th20@@UAE@XZ"
+target_address = 0x004C8B70
+size = 129
+compare_size = 134
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1LaserController@th20@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7LaserController@th20@@6B@", target = 0x00571400 },
+  { offset = 0x30, type = "DIR32", symbol = "$SG79896", target = 0x00571424 },
+  { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x4A, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x57, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x5C, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x64, type = "REL32", symbol = "?destroy_lasers@LaserController@th20@@QAEXXZ", target = 0x004BC480 },
+  { offset = 0x6D, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.laser_controller_scalar_deleting_destructor]
+source = "src/LaserControllerLifetime.cpp"
+object = "build/gpt61-laser-controller-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::scalar_deleting_destructor"]
+symbol = "??_GLaserController@th20@@UAEPAXI@Z"
+target_address = 0x004C9250
+size = 46
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1LaserController@th20@@UAE@XZ", target = 0x004C8B70 },
+  { offset = 0x1E, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.laser_controller_noexcept_eh]
+source = "src/LaserControllerLifetime.cpp"
+object = "build/gpt61-laser-controller-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::destructor::noexcept_eh_handler"]
+symbol = "__ehhandler$??1LaserController@th20@@UAE@XZ"
+target_address = 0x00567600
+size = 29
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x14, type = "DIR32", symbol = "__ehfuncinfo$??1LaserController@th20@@UAE@XZ", target = 0x005A91B8 },
+  { offset = 0x19, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
+]

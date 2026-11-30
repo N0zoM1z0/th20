@@ -2041,3 +2041,8 @@ th20::LaserController::update::eh_handler
 th20::LaserController::draw
 th20::LaserController::draw::unwind
 th20::LaserController::draw::eh_handler
+th20::DiagnosticAllocator::release_object<Laser>
+th20::LaserController::destroy_lasers
+th20::LaserController::~LaserController
+th20::LaserController::scalar_deleting_destructor
+th20::LaserController::destructor::noexcept_eh_handler

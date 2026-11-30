@@ -1118,3 +1118,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004CFB80,th20::LaserController::unlink_laser,39,matching,100.00,laser_controller_unlink,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004CF680,th20::LaserController::update,694,matching,100.00,laser_controller_update,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004D00C0,th20::LaserController::draw,263,matching,100.00,laser_controller_draw,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
+0x004B9AA0,th20::DiagnosticAllocator::release_object<Laser>,97,matching,100.00,laser_release_value,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x004BC480,th20::LaserController::destroy_lasers,231,matching,100.00,laser_controller_destroy_lasers,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x004C8B70,th20::LaserController::~LaserController,129,matching,100.00,laser_controller_destructor,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
