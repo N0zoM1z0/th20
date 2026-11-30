@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Line Laser initialization](LASER_LINE_INITIALIZE_RECONSTRUCTION.md) — complete 1,284-byte body and 41 independently bound relocations; corrected width, planar radial offset, length predicate and float scales.
+
 - [Curve command draining and sample rebuild](LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md) — complete 1,600-byte +0x18 virtual, corrected counted-return ABI, 482 native heads including two omitted by Ghidra, and 21 independent relocations.
 
 - [Curve parameter assignment and initializer](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md) — complete 278-byte by-value assignment, 2,665-byte initializer and 40-byte animation callback; typed sample/vertex buffers, 67 initializer relocations and 74/74 affected-unit validation.

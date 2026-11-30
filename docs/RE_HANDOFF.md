@@ -44,12 +44,14 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 - [Curve command draining and sample rebuild](LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md)
   at `0x004D6C40` is now exact (1,600 bytes). It occupies vtable +0x18 and
   restores the counted-return ABI of its virtual command steppers.
-- Latest replay scope: the new sample-rebuild unit uses its fresh pinned
-  build; all 74 existing units in the two-header, 36-provider closure also
-  pass cold replay. All 75/75 pass, with both Line/Curve root EH metadata and
-  the new Curve vtable slot checked. Evidence is
-  `.analysis/gpt61-curve-rebuild/{new,consumer}-replay.log`,
-  `{line,curve}-metadata-check.log` and `vtable-check.txt`.
+- The [Line initializer](LASER_LINE_INITIALIZE_RECONSTRUCTION.md) at
+  `0x004D4150` now passes complete strict comparison (1,284 bytes). Native
+  width, planar radial displacement, length threshold and float scales replace
+  the old candidate's incorrect fields and conversions.
+- Latest replay scope: one Line initializer source, one fresh pinned object,
+  one exact unit. No shared inputs changed. Evidence is
+  `.analysis/gpt61-line-init/{acceptance,replay}.log` and the independent
+  complete proof in `accept_initialize.py`.
   Earlier passing scopes remain in their focused notes.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
@@ -58,10 +60,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Continue the Line initializer `0x004D4150` (1,284
-   bytes) and Infinite initializer `0x004D3D70` (986 bytes). Their existing
-   source candidates need the correct float views at +0x84/+0x88 and a full
-   instruction/call audit. The Beam +0x18 owner at `0x004D7280` (1,207 bytes)
+1. **Laser family.** Continue the Infinite initializer `0x004D3D70` (986 bytes). Its
+   existing source candidate needs the correct float views at +0x84/+0x88
+   and the same full instruction/call audit completed for Line. The Beam +0x18
+   owner at `0x004D7280` (1,207 bytes)
    is another close follow-up to the now-exact Curve +0x18 method; its return
    type is now correctly declared in the shared base.
    The incoming and runtime path chains share the 0x3C record layout, while
@@ -97,6 +99,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-curve-init/{Assign,Initialize,Callback}.obj` with their receipts.
 - Curve samples: `.analysis/gpt61-curve-rebuild/` and canonical
   `build/gpt61-curve-rebuild/Rebuild.obj` with its receipt.
+- Line initialization: `.analysis/gpt61-line-init/` and canonical
+  `build/gpt61-line-init/Initialize.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

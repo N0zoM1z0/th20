@@ -2007,3 +2007,4 @@ th20::LaserType2Parameters::operator=
 th20::LaserCurveInf::animation_script_callback
 th20::LaserCurveInf::initialize_laser
 th20::LaserCurveInf::slot_18
+th20::LaserLineInf::initialize_laser
