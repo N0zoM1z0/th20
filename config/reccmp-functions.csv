@@ -2094,3 +2094,4 @@ th20::LaserInfiniteInf::cancel_segments::eh_handler,0x00569B4D,function
 th20::LaserType0Parameters::LaserType0Parameters(copy),0x004C8940,function
 th20::LaserLineInf::count_rectangle_hits,0x004CBFA0,function
 th20::LaserInfiniteInf::count_rectangle_hits,0x004CB970,function
+th20::LaserLineInf::slot_6c,0x004D49E0,function

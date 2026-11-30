@@ -23,7 +23,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Line/Infinite rectangle hit-count frontier](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md):
+- Latest [Line boundary reflection](LASER_LINE_BOUNDARY_REFLECTION_EXACT.md):
+  the complete 1,717-byte +0x6C method preserves independent edge tests,
+  creation suppression, real Type0 parameter mutation and opcode-6 completion.
+  Its one new provider passes fresh complete canonical replay and independent
+  code/data proof; no existing provider changes. Evidence is in
+  `.analysis/gpt61-line-command6/`.
+- [Line/Infinite rectangle hit-count frontier](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md):
   natural source preserves the native dual-coordinate sampling, different local
   steps, Enemy null handling and hit weights. Both remain NONEXACT, 36 bytes
   larger around nested angle normalization. C++14 reproduces the isolated call
@@ -72,9 +78,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 1. **Remaining family overrides.** Resolve the rectangle hit-count compiler
    boundary documented above, then finish
-   Infinite command dispatch at `0x004D12E0`,
-   and Line +0x6C at `0x004D49E0`. Their legacy
-   allocation interfaces remain unresolved; require joint native 92-byte
+   Infinite command dispatch at `0x004D12E0`. Their legacy allocation
+   interfaces remain unresolved; require joint native 92-byte
    allocation/constructor proof before replacing them. Beam and Curve now use
    the shared typed allocator directly. The 216-byte Type3 parameter copy is
    already exact and passed this replay; its old near-exact note is resolved
@@ -175,6 +180,8 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Line boundary reflection: `.analysis/gpt61-line-command6/` and canonical
+  `build/gpt61-line-command6/Command.obj` with its receipt.
 - Linear rectangle hit-count frontier: `.analysis/gpt61-linear-rectangle/`
   and `build/gpt61-linear-rectangle/`, including the isolated language-mode
   controls and the two nonexact public-source candidates.
