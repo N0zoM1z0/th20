@@ -2058,3 +2058,4 @@ th20::LaserLineInf::scalar_deleting_destructor,0x004C92C0,function
 th20::LaserCurveInf::~LaserCurveInf,0x004C8A70,function
 th20::LaserCurveInf::slot_24,0x004D2360,function
 th20::LaserCurveInf::scalar_deleting_destructor,0x004C91D0,function
+th20::LaserCurveInf::slot_78,0x004D2540,function

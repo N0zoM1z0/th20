@@ -8,6 +8,8 @@
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 #include "SoundInf.hpp"
+#include "Player.hpp"
+#include "BulletVelocityMagnitude.hpp"
 
 namespace th20 {
 
@@ -148,6 +150,26 @@ std::int32_t LaserCurveInf::advance_command3() {
     }
     polar(velocity, angle, new_speed);
     commands.at(3).timer++;
+    return 0;
+}
+
+std::int32_t LaserCurveInf::slot_78() {
+    if (commands.at(7).timer.at_least(commands.at(7).word_30)) {
+        active_command_words.low &= ~0x80000000u;
+        return 1;
+    } else {
+        position = point_data[0].position;
+        float relative_direction = context->player()->direction_to(position);
+        float offset = commands.at(7).scalar_14;
+        float target_direction = add_angles(offset, relative_direction);
+        Vector3 target_velocity;
+        polar(target_velocity, target_direction, commands.at(7).scalar_10);
+        velocity += (target_velocity - velocity) * commands.at(7).vector_24.x;
+        velocity.z = 0.0f;
+        field_7c = bullet_velocity_magnitude(velocity);
+        angle = vector_direction(velocity);
+    }
+    commands.at(7).timer++;
     return 0;
 }
 

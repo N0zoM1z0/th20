@@ -23,7 +23,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Curve lifetime](LASER_CURVE_LIFETIME_RECONSTRUCTION.md): the authored
+- Latest [Curve command-7 step](LASER_CURVE_COMMAND7_EXACT.md): complete
+  526-byte player-homing interpolation at vtable +0x78. Opcode 31 seeds its
+  slot-7 state; the step uses sample zero as position and preserves the native
+  integer return, Timer expiry and unreachable else-join jump.
+- [Curve lifetime](LASER_CURVE_LIFETIME_RECONSTRUCTION.md): the authored
   destructor calls complete forward-chain/buffer cleanup before automatic
   member/base destruction. Both bodies and the compiler scalar wrapper match;
   the destructor comparison includes five owned original INT3 bytes. Cleanup
@@ -38,12 +42,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   and [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) are exact too.
   The family frame, collision, parameter and hit-record evidence is linked
   through [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: 115 existing units in the pre-edit Laser/Curve
-  include closure plus three new Curve lifetime units, across 54 source
-  providers: 118/118 canonical comparisons pass after fresh builds. Current
-  proof and complete shared allocator/noexcept bindings are in
-  `.analysis/gpt61-laser-curve-lifetime/`. Prior default-lifetime evidence remains
-  in `.analysis/gpt61-laser-default-lifetimes/`.
+- Latest replay scope: the pre-edit Curve-header closure's 31 existing units
+  plus its new command-7 unit: 32/32 canonical comparisons pass after 19 fresh
+  source-provider builds. The preceding
+  lifetime checkpoint passed 118/118 comparisons across 54 fresh providers;
+  unchanged providers retain that evidence. Current command proof is in
+  `.analysis/gpt61-curve-output/`, lifetime and complete shared allocator/EH
+  proof in `.analysis/gpt61-laser-curve-lifetime/`.
 - The runtime-state allocator's compiler preclear remains open in
   [the focused note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
 - Remaining stale providers predate this work and are disjoint from this
@@ -54,9 +59,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Curve lifetime and cleanup now have complete matching
-   evidence alongside Beam/Infinite/Line and Controller lifetimes. The shared
-   67-byte allocator at `0x004C7FD0` still lacks its original
+1. **Laser family.** Inspect Curve vtable +0x7C at `0x004D4660` (123 bytes)
+   and proximity +0x48 at `0x004D46E0` (272 bytes). Command-7 homing, Curve
+   lifetime and the other family/Controller lifetimes have matching evidence.
+   The shared 67-byte allocator at `0x004C7FD0` still lacks its original
    compiler preclear; retained controls are in the runtime-state note. Incoming
    and runtime path chains share the 0x3C layout while their allocations remain
    separate; copied backward pointers are retained.
@@ -123,6 +129,8 @@ Retain these useful private products of open questions and current proofs:
   canonical manifest.
 - Curve lifetime: `.analysis/gpt61-laser-curve-lifetime/` and canonical
   `build/gpt61-laser-curve-lifetime/Lifetime.obj` with its receipt.
+- Curve command 7: `.analysis/gpt61-curve-output/` and the existing canonical
+  `build/claude-canonical/LaserCommands.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Curve command-7 player homing](LASER_CURVE_COMMAND7_EXACT.md) — complete 526-byte step, first-sample origin, player-relative target velocity and interpolation; original unreachable else join, 32-bit return and 20 canonical relocations.
 - [Curve destruction and owned cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md) — authored 122-byte destructor with five owned INT3 bytes, 176-byte forward-chain/buffer cleanup and compiler deleting wrapper; full typed allocator/noexcept folds and corrected cleanup return ABI.
 - [Beam, Infinite and Line default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md) — six complete compiler-generated destructors/wrappers (333 bytes), natural member order, sized deletion and weak-default vtable slots.
 

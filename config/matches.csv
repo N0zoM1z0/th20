@@ -1123,3 +1123,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004C8B70,th20::LaserController::~LaserController,129,matching,100.00,laser_controller_destructor,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C8A70,th20::LaserCurveInf::~LaserCurveInf,122,matching,100.00,laser_curve_destructor,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004D2360,th20::LaserCurveInf::slot_24,176,matching,100.00,laser_curve_cleanup,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
+0x004D2540,th20::LaserCurveInf::slot_78,526,matching,100.00,laser_curve_advance_command7,GPT61/EXACT-LASER-CURVE-COMMAND7-01; docs/LASER_CURVE_COMMAND7_EXACT.md
