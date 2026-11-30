@@ -65,9 +65,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Shared allocator and Timer compiler frontiers.** The shared 67-byte
-   allocator at `0x004C7FD0` still lacks its original compiler preclear;
-   retained controls are in the runtime-state note. Integer Timer `+=`
+1. **Shared allocator and Timer compiler frontiers.** Private class controls
+   with a direct pointer at either runtime record +0x30 or +0x34 jointly match
+   the 67-byte allocator, 118-byte constructor and 31-byte preclear helper.
+   Both work, so independent field-type evidence is needed before choosing;
+   public types and exact credit remain unchanged. See the runtime-state note
+   and `.analysis/gpt61-runtime-preclear/`. Integer Timer `+=`
    remains a 33-byte candidate against 31 native bytes. The Base constructor
    is now exact; its old array/EH hypothesis is resolved.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,

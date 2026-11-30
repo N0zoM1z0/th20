@@ -27,8 +27,19 @@ Private controls in `.analysis/gpt61-laser-runtime/` narrow that question:
 - A nested aggregate pointer tail preserves the constructor but still omits
   the native factory preclear.
 
-The complete class/initialization rule behind the original preclear is still
-unresolved. The maintained source keeps the observed aggregate integer flags
-and explicit constructor, without an added zeroing helper or pointer view.
-`LaserRuntimeState` remains trivially destructible; the generic release path
-retains its ordinary destroy-at protocol and shared allocator lock.
+Further controls in `.analysis/gpt61-runtime-preclear/` jointly reproduce the
+118-byte constructor, 67-byte allocator and 31-byte compiler helper. A class
+with a direct `void*` at either +0x30 or +0x34 emits all three complete native
+contributions under the existing locked `/Od /fp:strict /sdl /EHsc` profile.
+The existing operator-new, constructor and shared-helper anchors resolve all
+seven relocations. The original call graph confirms that this constructor is
+used only by the allocator, whose callers are Line and Infinite initialization.
+
+These two candidates leave the final flags word intact, but their identical
+output cannot identify which neutral word has pointer type. The reviewed
+record builders and collision consumers do not resolve that choice. Seek an
+independent use of +0x30/+0x34 or another supported preclear trigger before
+changing the public type. The maintained integer fields and aggregate flags
+remain unchanged; the allocator receives no exact credit from these controls.
+`LaserRuntimeState` remains trivially destructible, and its release path
+retains the ordinary destroy-at protocol and shared allocator lock.
