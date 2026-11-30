@@ -76,6 +76,8 @@ public:
     std::int32_t advance_command2() override;
     std::int32_t advance_command3() override;
     std::int32_t slot_78() override;
+    std::int32_t slot_7c() override;
+    std::int32_t proximity(const Vector3& point, float radius) override;
 
     LaserType2Parameters parameters;
     Animation animation_0;

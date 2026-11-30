@@ -1124,3 +1124,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004C8A70,th20::LaserCurveInf::~LaserCurveInf,122,matching,100.00,laser_curve_destructor,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004D2360,th20::LaserCurveInf::slot_24,176,matching,100.00,laser_curve_cleanup,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004D2540,th20::LaserCurveInf::slot_78,526,matching,100.00,laser_curve_advance_command7,GPT61/EXACT-LASER-CURVE-COMMAND7-01; docs/LASER_CURVE_COMMAND7_EXACT.md
+0x004D4660,th20::LaserCurveInf::slot_7c,123,matching,100.00,laser_curve_advance_command11,GPT61/EXACT-LASER-CURVE-WAIT-PROXIMITY-01; docs/LASER_CURVE_WAIT_PROXIMITY_EXACT.md
+0x004D46E0,th20::LaserCurveInf::proximity,272,matching,100.00,laser_curve_proximity,GPT61/EXACT-LASER-CURVE-WAIT-PROXIMITY-01; docs/LASER_CURVE_WAIT_PROXIMITY_EXACT.md

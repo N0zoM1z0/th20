@@ -2059,3 +2059,5 @@ th20::LaserCurveInf::~LaserCurveInf,0x004C8A70,function
 th20::LaserCurveInf::slot_24,0x004D2360,function
 th20::LaserCurveInf::scalar_deleting_destructor,0x004C91D0,function
 th20::LaserCurveInf::slot_78,0x004D2540,function
+th20::LaserCurveInf::slot_7c,0x004D4660,function
+th20::LaserCurveInf::proximity,0x004D46E0,function

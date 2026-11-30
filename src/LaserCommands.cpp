@@ -173,4 +173,13 @@ std::int32_t LaserCurveInf::slot_78() {
     return 0;
 }
 
+std::int32_t LaserCurveInf::slot_7c() {
+    commands.at(11).timer--;
+    if (commands.at(11).timer.at_most(0)) {
+        active_command_words.low &= ~0x100u;
+        return 1;
+    }
+    return 0;
+}
+
 } // namespace th20
