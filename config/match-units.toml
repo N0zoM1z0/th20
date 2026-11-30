@@ -37185,3 +37185,39 @@ relocations = [
   { offset = 0x5B7, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
   { offset = 0x5C4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.laser_type0_parameters_assign]
+source = "src/LaserParameters.cpp"
+object = "build/gpt61-player-state-canonical/LaserParameters.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserType0Parameters::operator="]
+symbol = "??4LaserType0Parameters@th20@@QAEAAU01@ABU01@@Z"
+target_address = 0x004C8FE0
+size = 236
+relocations = [
+  { offset = 0xBB, type = "REL32", symbol = "??4?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAV01@ABV01@@Z", target = 0x0047C570 },
+]
+
+[units.laser_type1_parameters_assign]
+source = "src/LaserParameters.cpp"
+object = "build/gpt61-player-state-canonical/LaserParameters.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserType1Parameters::operator="]
+symbol = "??4LaserType1Parameters@th20@@QAEAAU01@ABU01@@Z"
+target_address = 0x004C8E90
+size = 324
+relocations = [
+  { offset = 0x12B, type = "REL32", symbol = "??4?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAV01@ABV01@@Z", target = 0x0047C570 },
+]
+
+[units.laser_type3_parameters_assign]
+source = "src/LaserParameters.cpp"
+object = "build/gpt61-player-state-canonical/LaserParameters.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserType3Parameters::operator="]
+symbol = "??4LaserType3Parameters@th20@@QAEAAU01@ABU01@@Z"
+target_address = 0x004C8C90
+size = 216
+relocations = [
+  { offset = 0xBF, type = "REL32", symbol = "??4?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAV01@ABV01@@Z", target = 0x0047C570 },
+]

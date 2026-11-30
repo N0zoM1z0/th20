@@ -1093,3 +1093,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004D3D70,th20::LaserInfiniteInf::initialize_laser,986,matching,100.00,laser_infinite_initialize,GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md
 0x004D7280,th20::LaserInfiniteInf::slot_18,1207,matching,100.00,laser_infinite_advance,GPT61/EXACT-LASER-INFINITE-02; docs/LASER_INFINITE_ADVANCE_RECONSTRUCTION.md
 0x004D7750,th20::LaserLineInf::slot_18,1484,matching,100.00,laser_line_advance,GPT61/EXACT-LASER-LINE-02; docs/LASER_LINE_ADVANCE_RECONSTRUCTION.md
+0x004C8FE0,th20::LaserType0Parameters::operator=,236,matching,100.00,laser_type0_parameters_assign,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004C8E90,th20::LaserType1Parameters::operator=,324,matching,100.00,laser_type1_parameters_assign,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004C8C90,th20::LaserType3Parameters::operator=,216,matching,100.00,laser_type3_parameters_assign,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md

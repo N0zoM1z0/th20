@@ -2014,3 +2014,6 @@ th20::LaserLineInf::initialize_laser,0x004D4150,function
 th20::LaserInfiniteInf::initialize_laser,0x004D3D70,function
 th20::LaserInfiniteInf::slot_18,0x004D7280,function
 th20::LaserLineInf::slot_18,0x004D7750,function
+th20::LaserType0Parameters::operator=,0x004C8FE0,function
+th20::LaserType1Parameters::operator=,0x004C8E90,function
+th20::LaserType3Parameters::operator=,0x004C8C90,function

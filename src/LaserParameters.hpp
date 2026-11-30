@@ -11,6 +11,10 @@ namespace th20 {
 
 struct LaserRuntimeState;
 
+// Aggregate view of the parameter flag word, also accessed through raw flags.
+struct LaserParameterFlags { std::uint32_t word; };
+static_assert(sizeof(LaserParameterFlags) == 4);
+
 // Four real dispatcher temporaries, with separate command-vector lifetimes.
 // Neutral field names retain unresolved opcode-specific roles.
 struct LaserType0Parameters {
@@ -19,7 +23,7 @@ struct LaserType0Parameters {
     std::uint32_t type, color;
     float radial_offset;
     std::uint32_t command_index;
-    union { std::uint32_t flags; std::uint32_t flags_alias_34; };
+    union { std::uint32_t flags; LaserParameterFlags flags_alias_34; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t field_48, field_4c, view_index;
     LaserType0Parameters() noexcept;
@@ -33,7 +37,7 @@ struct LaserType1Parameters {
     std::uint32_t handle;
     float radial_offset;
     std::uint32_t command_index, type, color;
-    union { std::uint32_t flags; std::uint32_t flags_alias_5c; };
+    union { std::uint32_t flags; LaserParameterFlags flags_alias_5c; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t view_index;
     LaserType1Parameters() noexcept;
@@ -67,7 +71,7 @@ struct LaserType3Parameters {
     std::uint32_t handle, field_2c;
     float field_30;
     std::uint32_t field_34;
-    union { std::uint32_t flags; std::uint32_t flags_alias_38; };
+    union { std::uint32_t flags; LaserParameterFlags flags_alias_38; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t view_index;
     LaserType3Parameters() noexcept;

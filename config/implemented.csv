@@ -2011,3 +2011,6 @@ th20::LaserLineInf::initialize_laser
 th20::LaserInfiniteInf::initialize_laser
 th20::LaserInfiniteInf::slot_18
 th20::LaserLineInf::slot_18
+th20::LaserType0Parameters::operator=
+th20::LaserType1Parameters::operator=
+th20::LaserType3Parameters::operator=

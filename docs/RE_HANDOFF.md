@@ -59,11 +59,16 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 - [Line command draining, motion and culling](LASER_LINE_ADVANCE_RECONSTRUCTION.md)
   at `0x004D7750` is exact (1,484 bytes). It restores the bit-21 command
   stepper, paired float motion scales, length exhaustion and endpoint culling.
-- Latest replay scope: the new Line advance unit uses its fresh pinned object;
-  the changed header's seven-provider closure contains 14 existing units.
-  All 15/15 pass across eight fresh objects.
-  Evidence is `.analysis/gpt61-line-advance/` with complete proof, affected
-  lists, replay logs, root EH metadata and constructor vtable checks.
+- [Type0/Type1/Type3 parameter assignments](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md)
+  now match their complete 236/324/216-byte bodies. A four-byte aggregate
+  flag view fixes the first duplicate store while preserving the raw-word
+  copy, object layout and all three existing assignment bodies.
+- Latest replay scope: the rebuilt parameter provider owns three new and
+  12 existing units; the changed header's 40 other providers own 67 existing
+  units. All 82/82 pass across 41 fresh objects; Line/Curve EH metadata
+  and all three +0x18 vtables also pass. Evidence is
+  `.analysis/gpt61-laser-param-flags/` with complete
+  proofs, captured dependencies, replay logs and relevant metadata checks.
   Earlier passing scopes remain in their focused notes.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
@@ -72,11 +77,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** The Curve, Infinite and Line +0x18 owners are exact.
-   Continue their remaining command steppers, or the Type0/Type1 parameter
-   assignments: each still differs in six compiler-scheduled bytes at its
-   first duplicate flags store; complete native extents are 236/324 bytes.
-   Beam +0x18 names `0x00412540`, independently checked in the native vtable.
+1. **Laser family.** The Curve, Infinite and Line +0x18 owners and all
+   four parameter assignments are exact. Continue their remaining command
+   steppers or the shared 0x3C runtime-state constructor/factory at
+   `0x004C8240`/`0x004C7FD0`. Beam +0x18 names `0x00412540`, independently
+   checked in the native vtable.
    The incoming and runtime path chains share the 0x3C record layout, while
    their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
@@ -118,6 +123,9 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-infinite-rebuild/Advance.obj` with its receipt.
 - Line advance: `.analysis/gpt61-line-advance/` and canonical
   `build/gpt61-line-advance/Advance.obj` with its receipt.
+- Parameter flag views: `.analysis/gpt61-laser-param-flags/`; the canonical
+  object/receipt are the existing `build/gpt61-player-state-canonical/LaserParameters.obj`
+  and its adjacent receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

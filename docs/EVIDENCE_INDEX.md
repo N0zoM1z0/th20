@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Laser parameter flag views and exact assignments](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md) — complete Type0/Type1/Type3 assignments (236/324/216 bytes); aggregate-before-raw copy protocol and rejected full-width bitfield control.
+
 - [Line Laser command draining, motion and culling](LASER_LINE_ADVANCE_RECONSTRUCTION.md) — complete 1,484-byte body, all 427 native heads and 29 independent relocations; command retries, paired float scales and endpoint culling.
 
 - [Infinite Laser motion and phase advance](LASER_INFINITE_ADVANCE_RECONSTRUCTION.md) — complete 1,207-byte body plus alignment and switch table; 37 independent relocation fields, native owner correction and four-phase timing protocol.
