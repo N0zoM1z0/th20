@@ -81,6 +81,9 @@ public:
     std::int32_t cancel_polygon(const Vector3& center, float radius,
                                float direction, std::int32_t sides,
                                std::int32_t mode, std::int32_t argument) override;
+    std::int32_t count_rectangle_hits(
+        const Vector3& center, const Vector3& size, float direction,
+        std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap) override;
 
     LaserType2Parameters parameters;
     Animation animation_0;

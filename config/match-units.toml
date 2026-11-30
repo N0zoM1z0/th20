@@ -38136,3 +38136,87 @@ relocations = [
   { offset = 0x219, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
   { offset = 0x2A1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.enemy_animation_vector_index]
+source = "src/EnemyAnimationSelection.cpp"
+object = "build/gpt61-curve-rectangle/EnemyAnimation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["std::pmr::vector<th20::EnemyAnimationLink>::operator[]"]
+symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z"
+target_address = 0x0048BCE0
+size = 33
+relocations = [
+]
+
+[units.enemy_animation_selection]
+source = "src/EnemyAnimationSelection.cpp"
+object = "build/gpt61-curve-rectangle/EnemyAnimation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::Enemy::animation"]
+symbol = "?animation@Enemy@th20@@QAEPAVAnimation@2@H@Z"
+target_address = 0x004D6B80
+size = 45
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
+  { offset = 0x23, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+]
+
+[units.laser_curve_rectangle_hits]
+source = "src/LaserCurveRectangleHits.cpp"
+object = "build/gpt61-curve-rectangle/Rectangle.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::count_rectangle_hits"]
+symbol = "?count_rectangle_hits@LaserCurveInf@th20@@UAEHABUVector3@2@0MHHPAH@Z"
+target_address = 0x004CB510
+size = 1116
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x41, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x49, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x51, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x71, type = "DIR32", symbol = "?native_screen_half_2_56c8d0@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x82, type = "REL32", symbol = "??KVector3@th20@@QBE?AU01@M@Z", target = 0x00452FF0 },
+  { offset = 0xA6, type = "REL32", symbol = "??GVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429440 },
+  { offset = 0xCA, type = "REL32", symbol = "??HVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429570 },
+  { offset = 0x139, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x146, type = "REL32", symbol = "?selected@EnemyController@th20@@QAEPAUEnemy@2@I@Z", target = 0x00485660 },
+  { offset = 0x153, type = "REL32", symbol = "?animation@Enemy@th20@@QAEPAVAnimation@2@H@Z", target = 0x004D6B80 },
+  { offset = 0x15A, type = "REL32", symbol = "?sprite_data@Animation@th20@@QAEPAUSpriteData@2@XZ", target = 0x00437CD0 },
+  { offset = 0x167, type = "DIR32", symbol = "?native_laser_enemy_sprite_scale_571788@th20@@3MB", target = 0x00571788 },
+  { offset = 0x17A, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x187, type = "REL32", symbol = "?selected@EnemyController@th20@@QAEPAUEnemy@2@I@Z", target = 0x00485660 },
+  { offset = 0x194, type = "REL32", symbol = "?animation@Enemy@th20@@QAEPAVAnimation@2@H@Z", target = 0x004D6B80 },
+  { offset = 0x19B, type = "REL32", symbol = "?sprite_data@Animation@th20@@QAEPAUSpriteData@2@XZ", target = 0x00437CD0 },
+  { offset = 0x1A8, type = "DIR32", symbol = "?native_laser_enemy_sprite_scale_571788@th20@@3MB", target = 0x00571788 },
+  { offset = 0x1BB, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x1C8, type = "REL32", symbol = "?selected@EnemyController@th20@@QAEPAUEnemy@2@I@Z", target = 0x00485660 },
+  { offset = 0x1CF, type = "REL32", symbol = "?position_ref@Enemy@th20@@QAEAAUVector3@2@XZ", target = 0x0047A2C0 },
+  { offset = 0x1E7, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x1F4, type = "REL32", symbol = "?selected@EnemyController@th20@@QAEPAUEnemy@2@I@Z", target = 0x00485660 },
+  { offset = 0x1FB, type = "REL32", symbol = "?position_ref@Enemy@th20@@QAEAAUVector3@2@XZ", target = 0x0047A2C0 },
+  { offset = 0x20C, type = "DIR32", symbol = "?native_16@th20@@3MB", target = 0x0056CD90 },
+  { offset = 0x214, type = "DIR32", symbol = "?native_screen_half_2_56c8d0@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x26A, type = "REL32", symbol = "?rectangle_circle@geometry@th20@@YA_NMMMMMMMM@Z", target = 0x00457610 },
+  { offset = 0x2D9, type = "REL32", symbol = "?rotated_rectangle_point@geometry@th20@@YA_NMMMMMMM@Z", target = 0x00458E90 },
+  { offset = 0x30C, type = "DIR32", symbol = "?native_laser_weight_speed_high_56f7a8@th20@@3MB", target = 0x0056F7A8 },
+  { offset = 0x326, type = "DIR32", symbol = "?native_four@th20@@3MB", target = 0x0056C8E0 },
+  { offset = 0x333, type = "DIR32", symbol = "?native_laser_weight_speed_high_56f7a8@th20@@3MB", target = 0x0056F7A8 },
+  { offset = 0x34E, type = "DIR32", symbol = "?native_four@th20@@3MB", target = 0x0056C8E0 },
+  { offset = 0x356, type = "DIR32", symbol = "?native_screen_duration_8_56d7bc@th20@@3MB", target = 0x0056D7BC },
+  { offset = 0x35E, type = "DIR32", symbol = "?native_screen_half_2_56c8d0@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x366, type = "DIR32", symbol = "?native_one_56c8cc@th20@@3MB", target = 0x0056C8CC },
+  { offset = 0x380, type = "DIR32", symbol = "?native_card_y_edge_96_56fe7c@th20@@3MB", target = 0x0056FE7C },
+  { offset = 0x38F, type = "DIR32", symbol = "?native_card_y_edge_96_56fe7c@th20@@3MB", target = 0x0056FE7C },
+  { offset = 0x397, type = "DIR32", symbol = "?native_16@th20@@3MB", target = 0x0056CD90 },
+  { offset = 0x39F, type = "DIR32", symbol = "?native_laser_weight_width_span_56fa30@th20@@3MB", target = 0x0056FA30 },
+  { offset = 0x3A7, type = "DIR32", symbol = "?native_three@th20@@3MB", target = 0x0056C8D8 },
+  { offset = 0x3B3, type = "DIR32", symbol = "?native_one_56c8cc@th20@@3MB", target = 0x0056C8CC },
+  { offset = 0x3CB, type = "DIR32", symbol = "?native_16@th20@@3MB", target = 0x0056CD90 },
+  { offset = 0x3D8, type = "DIR32", symbol = "?native_card_y_edge_96_56fe7c@th20@@3MB", target = 0x0056FE7C },
+  { offset = 0x3F3, type = "DIR32", symbol = "?native_16@th20@@3MB", target = 0x0056CD90 },
+  { offset = 0x3FB, type = "DIR32", symbol = "?native_laser_weight_width_span_56fa30@th20@@3MB", target = 0x0056FA30 },
+  { offset = 0x403, type = "DIR32", symbol = "?native_three@th20@@3MB", target = 0x0056C8D8 },
+  { offset = 0x40F, type = "DIR32", symbol = "?native_one_56c8cc@th20@@3MB", target = 0x0056C8CC },
+  { offset = 0x424, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserController@2@XZ", target = 0x0041CA90 },
+  { offset = 0x452, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

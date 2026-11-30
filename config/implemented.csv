@@ -2059,3 +2059,6 @@ th20::LaserCurveInf::slot_78
 th20::LaserCurveInf::slot_7c
 th20::LaserCurveInf::proximity
 th20::LaserCurveInf::cancel_polygon
+std::pmr::vector<th20::EnemyAnimationLink>::operator[]
+th20::Enemy::animation
+th20::LaserCurveInf::count_rectangle_hits

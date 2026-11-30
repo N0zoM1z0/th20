@@ -177,7 +177,9 @@ public:
     virtual std::int32_t update() = 0;                    // slot 1C
     virtual std::int32_t draw() = 0;                      // slot 20
     virtual std::int32_t slot_24() = 0;
-    virtual void slot_28() = 0;
+    virtual std::int32_t count_rectangle_hits(
+        const Vector3& center, const Vector3& size, float direction,
+        std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap) = 0; // slot 28
     virtual std::int32_t cancel_rectangle(const Vector3&, const Vector3&,
                                           float, std::int32_t, std::int32_t) = 0; // slot 2C
     // The native Curve vtable inherits this no-op default; the three other

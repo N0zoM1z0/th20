@@ -58,6 +58,7 @@ struct Enemy : EclManager {
     std::int32_t defeat();
     bool damage_marked();
     AnimationFile* animation_file(std::int32_t index);
+    Animation* animation(std::int32_t index);
 };
 
 #if defined(_M_IX86)

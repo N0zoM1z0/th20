@@ -47,19 +47,10 @@ after 56 fresh builds, including the new polygon provider. Private evidence is
 `.analysis/gpt61-curve-segments/`, with the canonical object and receipt at
 `build/gpt61-curve-segments/CancelPolygon.obj` and its adjacent receipt.
 
-## Next dependency: rectangle hit counting
+## Related rectangle path
 
-The same bounded analysis identified Curve +0x28 at `0x004CB510` (provisional
-1,116 bytes). It counts samples in a rotated rectangle, publishes an overlap
-result through an integer pointer and accumulates per-hit weights into the
-context's LaserController+0x4C. Its enemy-overlap test obtains selected Enemy
-zero's first animation and sprite dimensions, then checks the sample circle.
-
-The missing 45-byte selector at `0x004D6B80` indexes the vector at Enemy+0x94
-and resolves the leading AnimationHandle. The existing layout identifies
-that vector as `Enemy::state.animations`; the selector's return is consumed
-as an Animation pointer by the following `sprite_data` call. Recover the real
-Enemy member and its typed vector/handle dependencies before implementing
-the rectangle path. Capture the Enemy-header include closure before editing;
-this is a separate dependency from the polygon checkpoint. Attested parent
-and selector decompilations remain in the same private evidence directory.
+Curve +0x28 and its 45-byte Enemy animation-selector dependency now have
+[complete matching evidence](LASER_CURVE_RECTANGLE_HITS_EXACT.md). The earlier
+attested decompilations remain in this note's private evidence directory;
+the exact bodies, independent constants and compiler controls are retained
+with the rectangle checkpoint.

@@ -23,10 +23,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Curve polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md):
-  the complete 683-byte +0x34 method tests sample points, builds the original
-  mask and retires whole or partial paths. The shared declaration now preserves
-  its six stack arguments and 32-bit hit-count result.
+- Latest [Curve rectangle hits](LASER_CURVE_RECTANGLE_HITS_EXACT.md): complete
+  1,116-byte sample/Enemy-overlap/weight protocol and its 45-byte Enemy animation
+  selector. The emitted 33-byte vector index is library code. The +0x28
+  interface now preserves six stack arguments and an integer result.
+- [Curve polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md) is
+  exact, including its typed six-argument +0x34 interface and mask retirement.
 - Curve [wait/proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md),
   [command-7 homing](LASER_CURVE_COMMAND7_EXACT.md) and
   [owned destruction/cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md) are exact.
@@ -36,11 +38,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) have matching evidence.
   Family collision, command and hit-record notes are linked through
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: 121 existing units in the captured Laser/Curve-header
-  closure plus the polygon unit: 122/122 canonical comparisons pass after
-  56 fresh source-provider builds. Current proof and vtable checks are in
-  `.analysis/gpt61-curve-segments/`.
-  Unchanged providers retain earlier passing evidence.
+- Latest replay scope: 213 existing units in the captured Enemy/Laser/Curve
+  include closures plus three new units: 216/216 canonical comparisons pass
+  after 83 fresh source-provider builds. Current
+  full-byte, constant, vtable and compiler-control evidence is in
+  `.analysis/gpt61-curve-rectangle/`. Unchanged providers retain earlier evidence.
 - The runtime-state allocator's compiler preclear remains open in
   [the focused note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
 - Remaining stale providers predate this work and are disjoint from this
@@ -51,13 +53,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Curve +0x28 at `0x004CB510` (provisional 1,116 bytes)
-   needs the 45-byte Enemy animation selector at `0x004D6B80`. That selector
-   resolves `Enemy::state.animations[index].handle`; recover the real member
-   and capture Enemy-header consumers before editing. The focused polygon
-   note links this retained analysis. Curve +0x38, +0x3C and +0x40 remain open.
-   The shared 67-byte allocator at `0x004C7FD0` still lacks its original
-   compiler preclear; retained controls are in the runtime-state note.
+1. **Laser family.** Inspect Curve `cancel_segments` at vtable +0x38,
+   `0x004CDEF0` (provisional 802 bytes). Its circle, rectangle and polygon
+   cancellation callers already match. Then inspect +0x3C at `0x004CC690`
+   and +0x40 at `0x004CE8E0`. The shared 67-byte allocator at `0x004C7FD0`
+   still lacks its original compiler preclear; retained controls are in
+   the runtime-state note.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -127,6 +128,9 @@ Retain these useful private products of open questions and current proofs:
   above and canonical `build/gpt61-curve-tracking/Proximity.obj` with receipt.
 - Curve polygon/rectangle dependency: `.analysis/gpt61-curve-segments/` and
   canonical `build/gpt61-curve-segments/CancelPolygon.obj` with receipt.
+- Curve rectangle hits/Enemy selector: `.analysis/gpt61-curve-rectangle/` and
+  canonical `build/gpt61-curve-rectangle/{EnemyAnimation,Rectangle}.obj` with
+  their receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.
