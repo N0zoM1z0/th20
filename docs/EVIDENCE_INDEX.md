@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Infinite Laser initialization](LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md) — complete 986-byte body, 30 independent relocations and corrected planar offset and command/handle sequence.
+
 - [Line Laser initialization](LASER_LINE_INITIALIZE_RECONSTRUCTION.md) — complete 1,284-byte body and 41 independently bound relocations; corrected width, planar radial offset, length predicate and float scales.
 
 - [Curve command draining and sample rebuild](LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md) — complete 1,600-byte +0x18 virtual, corrected counted-return ABI, 482 native heads including two omitted by Ghidra, and 21 independent relocations.

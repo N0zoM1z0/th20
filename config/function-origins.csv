@@ -3965,7 +3965,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D3110,authored,LaserBeamInf,authored,high,CORE/EXACT-1234; docs/LASER_BEAM_INITIALIZE_EXACT.md; original native caller/vtable/member layout independently anchors the owner
 0x004D3230,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004D3CA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D3D70,authored,LaserInfiniteInf,authored,medium,CORE/RECON-1240; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md; native caller/factory boundary and object offsets independently grounded
+0x004D3D70,authored,LaserInfiniteInf,authored,high,"GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md; native Infinite vtable +0x14, full body and original subobject/helper ownership"
 0x004D4150,authored,LaserLineInf,authored,high,"GPT61/EXACT-LASER-LINE-01; docs/LASER_LINE_INITIALIZE_RECONSTRUCTION.md; native Line vtable +0x14, full body and original subobject/helper ownership"
 0x004D4660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D46E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

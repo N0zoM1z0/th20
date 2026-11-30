@@ -1090,3 +1090,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004D3230,th20::LaserCurveInf::initialize_laser,2665,matching,100.00,laser_curve_initialize,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004D6C40,th20::LaserCurveInf::slot_18,1600,matching,100.00,laser_curve_rebuild_samples,GPT61/EXACT-LASER-CURVE-05; docs/LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md
 0x004D4150,th20::LaserLineInf::initialize_laser,1284,matching,100.00,laser_line_initialize,GPT61/EXACT-LASER-LINE-01; docs/LASER_LINE_INITIALIZE_RECONSTRUCTION.md
+0x004D3D70,th20::LaserInfiniteInf::initialize_laser,986,matching,100.00,laser_infinite_initialize,GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md

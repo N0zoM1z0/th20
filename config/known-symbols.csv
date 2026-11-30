@@ -1081,7 +1081,7 @@ address,name,module,confidence,evidence
 0x004C8240,th20::LaserRuntimeState::LaserRuntimeState,LaserRuntimeState,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; original two Vector3 and one Vector2 constructor relocations
 0x004C8E90,th20::LaserType1Parameters::operator=,LaserParameters,medium,CORE/RECON-1242; docs/LASER_TYPE1_PARAMETERS_COPY_RECONSTRUCTION.md; native Infinite initializer copies the 0x74-byte Type1 parameter block
 0x004CF550,th20::laser_infinite_animation_script_callback,LaserInfiniteInf,high,CORE/EXACT-1238; docs/LASER_INFINITE_ANIMATION_CALLBACK_EXACT.md; original Animation::field_5E0 callback slot and two BulletStyle global relocations
-0x004D3D70,th20::LaserInfiniteInf::initialize_laser,LaserInfiniteInf,medium,"CORE/RECON-1240; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md; type-1 factory diagnostic, 0x1338 object layout, Animation offsets and 986-byte native body"
+0x004D3D70,th20::LaserInfiniteInf::initialize_laser,LaserInfiniteInf,high,GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md
 0x004C8FE0,th20::LaserType0Parameters::operator=,LaserParameters,medium,CORE/RECON-1243; docs/LASER_TYPE0_PARAMETERS_COPY_RECONSTRUCTION.md; native Line initializer copies the 0x54-byte Type0 parameter block
 0x004D4150,th20::LaserLineInf::initialize_laser,LaserLineInf,high,GPT61/EXACT-LASER-LINE-01; docs/LASER_LINE_INITIALIZE_RECONSTRUCTION.md
 0x004C9580,th20::LaserInfiniteInf::erase,LaserInfiniteInf,high,CORE/EXACT-1245; docs/LASER_INFINITE_ERASE_EXACT.md; original Infinite vtable slot +0x44 and whole 683-byte strict replay

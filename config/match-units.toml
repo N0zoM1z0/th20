@@ -37055,3 +37055,44 @@ relocations = [
   { offset = 0x4D8, type = "REL32", symbol = "??$allocate_object@ULaserRuntimeState@th20@@$$V@DiagnosticAllocator@th20@@QAEPAULaserRuntimeState@1@PBD@Z", target = 0x004C7FD0 },
   { offset = 0x4FA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.laser_infinite_initialize]
+source = "src/LaserInfiniteInitialize.cpp"
+object = "build/gpt61-infinite-init/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserInfiniteInf::initialize_laser"]
+symbol = "?initialize_laser@LaserInfiniteInf@th20@@UAEHPBX@Z"
+target_address = 0x004D3D70
+size = 986
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x21, type = "REL32", symbol = "??4LaserType1Parameters@th20@@QAEAAU01@ABU01@@Z", target = 0x004C8E90 },
+  { offset = 0x6B, type = "REL32", symbol = "?select_context@Laser@th20@@QAEXH@Z", target = 0x004D7DD0 },
+  { offset = 0x87, type = "REL32", symbol = "?bullet_style@th20@@YAPAUBulletStyle@1@H@Z", target = 0x004856E0 },
+  { offset = 0xAA, type = "REL32", symbol = "?bullet_style@th20@@YAPAUBulletStyle@1@H@Z", target = 0x004856E0 },
+  { offset = 0xE8, type = "REL32", symbol = "?reset@Animation@th20@@QAEXXZ", target = 0x004299D0 },
+  { offset = 0xF9, type = "DIR32", symbol = "?laser_infinite_animation_script_callback@th20@@YAHPAVAnimation@1@H@Z", target = 0x004CF550 },
+  { offset = 0x101, type = "REL32", symbol = "?set_field_5e0@Animation@th20@@QAEXP6AHPAV12@H@Z@Z", target = 0x00438A30 },
+  { offset = 0x11B, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserController@2@XZ", target = 0x0041CA90 },
+  { offset = 0x130, type = "REL32", symbol = "?type_to_script@th20@@YAHH@Z", target = 0x004856C0 },
+  { offset = 0x14C, type = "REL32", symbol = "?load_script@AnimationFile@th20@@QAEXPAVAnimation@2@H@Z", target = 0x004383A0 },
+  { offset = 0x162, type = "REL32", symbol = "?interrupt@Animation@th20@@QAEXH@Z", target = 0x004388F0 },
+  { offset = 0x170, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x17E, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x1C8, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserController@2@XZ", target = 0x0041CA90 },
+  { offset = 0x1F3, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H@Z", target = 0x00438380 },
+  { offset = 0x208, type = "REL32", symbol = "?interrupt@Animation@th20@@QAEXH@Z", target = 0x004388F0 },
+  { offset = 0x216, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x224, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x268, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x26D, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
+  { offset = 0x29F, type = "DIR32", symbol = "?native_zero_56e0e8@th20@@3MB", target = 0x0056E0E8 },
+  { offset = 0x2AD, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x2D8, type = "REL32", symbol = "?polar@th20@@YAXAAUVector3@1@MM@Z", target = 0x00439330 },
+  { offset = 0x31F, type = "DIR32", symbol = "?native_screen_half_2_56c8d0@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x373, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x385, type = "DIR32", symbol = "$SG175130", target = 0x005715E0 },
+  { offset = 0x38B, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x390, type = "REL32", symbol = "??$allocate_object@ULaserRuntimeState@th20@@$$V@DiagnosticAllocator@th20@@QAEPAULaserRuntimeState@1@PBD@Z", target = 0x004C7FD0 },
+  { offset = 0x3D0, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
