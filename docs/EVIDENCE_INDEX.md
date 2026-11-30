@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Line and Infinite rectangle hit-count frontier](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md) — complete native behavior and natural source; both remain 36 bytes larger at a language-mode-sensitive nested call, without exact credit.
 - [Line and Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md) — complete 972/742-byte splitters, implicit Type0 copy, low-bit transfer and independently located EH code/data.
 - [Line and Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md) — six complete polygon/ellipse/star methods, 7,279 bytes and 189 independent relocations; distinct endpoint/effect/full-hit handling and one-time star radius computation.
 - [Base defaults, Line clone and Beam creation](LASER_BASE_DISPATCH_EXACT.md) — Base/Curve/Beam 34-entry dispatch arrays, real Base link detach and derived polar ownership, pointer-returning 56-byte clone, 39-byte Beam retirement, exact unsigned-bit setter and joint 92/122-byte allocation/construction.

@@ -1206,3 +1206,5 @@ address,name,module,confidence,evidence
 0x00569B40,th20::LaserInfiniteInf::cancel_segments::unwind,CxxRuntime,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x00569B4D,th20::LaserInfiniteInf::cancel_segments::eh_handler,CxxRuntime,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x004C8940,th20::LaserType0Parameters::LaserType0Parameters(copy),LaserParameters,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
+0x004CBFA0,th20::LaserLineInf::count_rectangle_hits,LaserLineInf,high,GPT61/FRONTIER-LINEAR-RECTANGLE-HITS-01; docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md
+0x004CB970,th20::LaserInfiniteInf::count_rectangle_hits,LaserInfiniteInf,high,GPT61/FRONTIER-LINEAR-RECTANGLE-HITS-01; docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md

@@ -23,6 +23,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- Latest [Line/Infinite rectangle hit-count frontier](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md):
+  natural source preserves the native dual-coordinate sampling, different local
+  steps, Enemy null handling and hit weights. Both remain NONEXACT, 36 bytes
+  larger around nested angle normalization. C++14 reproduces the isolated call
+  shape but cannot use the current PMR interfaces directly. Two fresh candidate
+  providers compile; no existing exact provider changed, so replay scope is
+  zero. Evidence and controls are in `.analysis/gpt61-linear-rectangle/`.
 - Latest [Line/Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md):
   complete 972/742-byte splitters preserve prefix trimming, distinct child
   creation rules and Type1-to-Type0 flag transfer. The implicit Type0 copy,
@@ -63,7 +70,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family overrides.** Finish Line/Infinite rectangle hit counts,
+1. **Remaining family overrides.** Resolve the rectangle hit-count compiler
+   boundary documented above, then finish
    Infinite command dispatch at `0x004D12E0`,
    and Line +0x6C at `0x004D49E0`. Their legacy
    allocation interfaces remain unresolved; require joint native 92-byte
@@ -167,6 +175,9 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Linear rectangle hit-count frontier: `.analysis/gpt61-linear-rectangle/`
+  and `build/gpt61-linear-rectangle/`, including the isolated language-mode
+  controls and the two nonexact public-source candidates.
 - Linear segment cancellation: `.analysis/gpt61-linear-segments/` and
   canonical `build/gpt61-linear-segments/{Line,Infinite}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and
