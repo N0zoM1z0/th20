@@ -53,6 +53,8 @@ static_assert(offsetof(LaserCurvePathPoint,speed)==0x1c);
 class LaserCurveInf : public Laser {
 public:
     LaserCurveInf() noexcept;
+    ~LaserCurveInf() override;
+    std::int32_t slot_24() override;
     void slot_08() override;
     std::int32_t slot_18() override;
     std::int32_t update() override;

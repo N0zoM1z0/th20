@@ -2052,3 +2052,6 @@ th20::LaserInfiniteInf::~LaserInfiniteInf
 th20::LaserInfiniteInf::scalar_deleting_destructor
 th20::LaserLineInf::~LaserLineInf
 th20::LaserLineInf::scalar_deleting_destructor
+th20::LaserCurveInf::~LaserCurveInf
+th20::LaserCurveInf::slot_24
+th20::LaserCurveInf::scalar_deleting_destructor

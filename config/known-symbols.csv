@@ -1168,3 +1168,6 @@ address,name,module,confidence,evidence
 0x004C9280,th20::LaserInfiniteInf::scalar_deleting_destructor,LaserInfiniteInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C8C40,th20::LaserLineInf::~LaserLineInf,LaserLineInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C92C0,th20::LaserLineInf::scalar_deleting_destructor,LaserLineInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
+0x004C8A70,th20::LaserCurveInf::~LaserCurveInf,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
+0x004D2360,th20::LaserCurveInf::slot_24,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
+0x004C91D0,th20::LaserCurveInf::scalar_deleting_destructor,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md

@@ -176,7 +176,7 @@ public:
     virtual std::int32_t slot_18() = 0;
     virtual std::int32_t update() = 0;                    // slot 1C
     virtual std::int32_t draw() = 0;                      // slot 20
-    virtual void slot_24() = 0;
+    virtual std::int32_t slot_24() = 0;
     virtual void slot_28() = 0;
     virtual std::int32_t cancel_rectangle(const Vector3&, const Vector3&,
                                           float, std::int32_t, std::int32_t) = 0; // slot 2C

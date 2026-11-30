@@ -3888,7 +3888,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C88E0,authored,LaserLineInf,authored,high,"CORE/EXACT-1228; docs/LASER_LINE_CONSTRUCTOR_EXACT.md; source diagnostic in original create_laser path names LaserLineInf; native 0x18F8 factory allocation, vtable 0x00571148 and member construction offsets independently agree"
 0x004C8940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C8A40,compiler,LaserBeamInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
-0x004C8A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C8A70,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004C8AF0,authored,Laser,authored,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native Laser vtable and shared 0x3C LaserRuntimeState factory/constructor establish +0x6D8 ownership
 0x004C8B70,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C8C00,compiler,LaserInfiniteInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
@@ -3902,7 +3902,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C9130,authored,Angle,authored,high,"GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md; independent Laser family vtables/call sites, typed Timer/Angle/Animation fields and complete native control flow"
 0x004C9170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C9190,compiler,LaserBeamInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
-0x004C91D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C91D0,compiler,LaserCurveInf,exclude,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004C9210,compiler,Laser,review,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native scalar deleting wrapper is compiler-generated and strictly replays independently of authored destructor body
 0x004C9250,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C9280,compiler,LaserInfiniteInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
@@ -3955,7 +3955,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D0380,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x004D12E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D1470,authored,Laser,authored,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Virtual slot +0x08 of the native Line vtable; complete game command/state protocol.
-0x004D2360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D2360,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004D2410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D2430,authored,LaserController,authored,high,"CORE/EXACT-182; docs/ENEMY_OPCODE_539_LASER_RESET_EXACT_RECONSTRUCTION.md; Complete 263-byte native LaserController thiscall int-reset method called from Enemy opcode539. Real active intrusive list at +0x10; initializes native 8-byte iterator with compiler autoclassinit2, caches list end once, resets every Laser Timer at +0x6AC via operator=(0), clears +0x6CC and calls real virtual erase(1,0) at vtable +0x44. Four 34-entry native beam vtables independently confirmed. 14 original native relocations, 21/21 complete affected cold replays (4148 bytes), 162 untouched canonical object receipts verified without rebuilding, 601 host scenarios on each GCC/Clang ASan/UBSan. Laser constructor/destructor, resource lifetimes, source name and entire 41967-byte Enemy boss dispatcher remain open; no root byte credit."
 0x004D2540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

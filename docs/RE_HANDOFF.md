@@ -23,7 +23,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md): Beam, Infinite
+- Latest [Curve lifetime](LASER_CURVE_LIFETIME_RECONSTRUCTION.md): the authored
+  destructor calls complete forward-chain/buffer cleanup before automatic
+  member/base destruction. Both bodies and the compiler scalar wrapper match;
+  the destructor comparison includes five owned original INT3 bytes. Cleanup
+  returns int32 zero, correcting its provisional shared virtual declaration.
+- [Default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md): Beam, Infinite
   and Line default destructors and scalar deleting wrappers reproduce six
   complete native contributions (333 bytes). Their compiler origin remains
   separate from authored credit. Vtable +0x84 entries and weak defaults agree.
@@ -33,29 +38,25 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   and [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) are exact too.
   The family frame, collision, parameter and hit-record evidence is linked
   through [the index](EVIDENCE_INDEX.md).
-- Latest validation scope: no native inputs changed. Six new units and three
-  constructor units pass 9/9 canonical replay using the three objects freshly
-  built by the preceding Controller lifetime checkpoint. Cold replay scope
-  is zero. That checkpoint's 109/109 units, metadata and vtable evidence remain
-  valid for unchanged inputs. Current proof is
-  `.analysis/gpt61-laser-default-lifetimes/`.
-- Curve's implicit 62-byte destructor is not accepted; its native deleting
-  entry calls the provisional 122-byte body at `0x004C8A70`. The runtime-state
-  allocator's compiler preclear remains open in
+- Latest replay scope: 115 existing units in the pre-edit Laser/Curve
+  include closure plus three new Curve lifetime units, across 54 source
+  providers: 118/118 canonical comparisons pass after fresh builds. Current
+  proof and complete shared allocator/noexcept bindings are in
+  `.analysis/gpt61-laser-curve-lifetime/`. Prior default-lifetime evidence remains
+  in `.analysis/gpt61-laser-default-lifetimes/`.
+- The runtime-state allocator's compiler preclear remains open in
   [the focused note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
-- Remaining stale providers predate this work and are outside the prior
-  affected closure. The current list is
+- Remaining stale providers predate this work and are disjoint from this
+  checkpoint's captured include closure. The current list is
   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; earlier reasons
   are in `.analysis/gpt61-curve-session/unrelated-stale-reasons.txt`.
   Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
-1. **Laser family.** Inspect Curve destructor `0x004C8A70` (provisional 122
-   bytes), called by deleting entry `0x004C91D0`. Recover its owned cleanup
-   before replacing the implicit default model. Beam/Infinite/Line lifetimes
-   and Controller lifetime/frame paths already have complete matching evidence.
-   The shared 67-byte allocator at `0x004C7FD0` still lacks its original
+1. **Laser family.** Curve lifetime and cleanup now have complete matching
+   evidence alongside Beam/Infinite/Line and Controller lifetimes. The shared
+   67-byte allocator at `0x004C7FD0` still lacks its original
    compiler preclear; retained controls are in the runtime-state note. Incoming
    and runtime path chains share the 0x3C layout while their allocations remain
    separate; copied backward pointers are retained.
@@ -120,6 +121,8 @@ Retain these useful private products of open questions and current proofs:
 - Default family lifetimes: `.analysis/gpt61-laser-default-lifetimes/` and
   the existing Beam/Infinite/Line constructor objects/receipts named in the
   canonical manifest.
+- Curve lifetime: `.analysis/gpt61-laser-curve-lifetime/` and canonical
+  `build/gpt61-laser-curve-lifetime/Lifetime.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

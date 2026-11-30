@@ -9,7 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [Beam, Infinite and Line default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md) — six complete compiler-generated destructors/wrappers (333 bytes), natural member order, sized deletion and weak-default vtable slots; Curve's native cleanup remains open.
+- [Curve destruction and owned cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md) — authored 122-byte destructor with five owned INT3 bytes, 176-byte forward-chain/buffer cleanup and compiler deleting wrapper; full typed allocator/noexcept folds and corrected cleanup return ABI.
+- [Beam, Infinite and Line default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md) — six complete compiler-generated destructors/wrappers (333 bytes), natural member order, sized deletion and weak-default vtable slots.
 
 - [Laser Controller destruction and bulk cleanup](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md) — complete 231-byte traversal, 129-byte destructor plus owned padding and 97-byte allocator release; sized deleting wrapper and shared noexcept EH remain compiler credit only.
 

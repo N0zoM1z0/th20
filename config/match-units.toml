@@ -37998,3 +37998,53 @@ relocations = [
   { offset = 0xB, type = "REL32", symbol = "??1LaserLineInf@th20@@UAE@XZ", target = 0x004C8C40 },
   { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
 ]
+
+[units.laser_curve_destructor]
+source = "src/LaserCurveLifetime.cpp"
+object = "build/gpt61-laser-curve-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::~LaserCurveInf"]
+symbol = "??1LaserCurveInf@th20@@UAE@XZ"
+target_address = 0x004C8A70
+size = 122
+compare_size = 127
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1LaserCurveInf@th20@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7LaserCurveInf@th20@@6B@", target = 0x00571214 },
+  { offset = 0x33, type = "REL32", symbol = "?slot_24@LaserCurveInf@th20@@UAEHXZ", target = 0x004D2360 },
+  { offset = 0x42, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x50, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x5E, type = "REL32", symbol = "??1LaserType2Parameters@th20@@QAE@XZ", target = 0x0048B8B0 },
+  { offset = 0x66, type = "REL32", symbol = "??1Laser@th20@@UAE@XZ", target = 0x004C8AF0 },
+]
+
+[units.laser_curve_cleanup]
+source = "src/LaserCurveLifetime.cpp"
+object = "build/gpt61-laser-curve-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::slot_24"]
+symbol = "?slot_24@LaserCurveInf@th20@@UAEHXZ"
+target_address = 0x004D2360
+size = 176
+relocations = [
+  { offset = 0x29, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x2E, type = "REL32", symbol = "??$release_object@ULaserCurvePathState@th20@@@DiagnosticAllocator@th20@@QAEXPAULaserCurvePathState@1@@Z", target = 0x00413B70 },
+  { offset = 0x66, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x6B, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x94, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x99, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+]
+
+[units.laser_curve_scalar_deleting_destructor]
+source = "src/LaserCurveLifetime.cpp"
+object = "build/gpt61-laser-curve-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::scalar_deleting_destructor"]
+symbol = "??_GLaserCurveInf@th20@@UAEPAXI@Z"
+target_address = 0x004C91D0
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1LaserCurveInf@th20@@UAE@XZ", target = 0x004C8A70 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]

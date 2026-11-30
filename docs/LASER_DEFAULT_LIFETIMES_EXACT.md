@@ -38,11 +38,10 @@ Controller lifetime checkpoint; all native inputs and profiles are unchanged.
 Canonical replay covers all nine old/new constructor-provider units using
 those fresh objects. Cold replay scope for this checkpoint is zero.
 
-Curve remains a separate open lifetime: its generated default body is 62
-bytes, while its native deleting entry `0x004C91D0` calls `0x004C8A70`, whose
-provisional extent is 122 bytes. Inspect that real body and its owned
-resources before changing the Curve model. Its current implicit body
-receives no exact credit.
+Curve requires authored cleanup before automatic member destruction. Its
+previous implicit 62-byte body has been replaced by the complete native
+122-byte destructor and its owned padding; see
+[Curve destruction and cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md).
 
 Private evidence is `.analysis/gpt61-laser-default-lifetimes/`: attested
 body/wrapper listings, unique whole-body candidate and complete relocation
