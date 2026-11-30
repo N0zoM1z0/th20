@@ -23,7 +23,18 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Infinite command dispatcher](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md):
+- Latest [Line/Infinite typed creation](LASER_LINEAR_CREATION_EXACT.md):
+  joint 92-byte allocations and 88/87-byte defaulted constructors preserve
+  shared preclear and value initialization. All four family creation paths
+  now use the shared template; Controller and Line clone retain their full
+  comparisons. The two constructors retain exact units with compiler origin.
+  Captured Line/Infinite header closures and explicit consumer changes select
+  64 existing units in 31 sources; two new allocations select 66 units in the
+  same providers. All 66 fresh comparisons and eight supporting code/data
+  proofs pass. The two nonexact rectangle candidates are separately rebuilt
+  and retain their complete bytes and relocation records.
+  Evidence and selections are in `.analysis/gpt61-linear-creation/`.
+- [Infinite command dispatcher](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md):
   complete 350-byte code and 399-byte contribution preserve all four opcodes,
   cursor/active-command gates and the separate animation continuation. Its
   one new provider passes fresh canonical replay and full code/table proof;
@@ -82,12 +93,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 ## Next work
 
 1. **Remaining family work.** Resolve the rectangle hit-count compiler
-   boundary documented above. Line/Infinite legacy allocation interfaces
-   remain unresolved; require joint native 92-byte
-   allocation/constructor proof before replacing them. Beam and Curve now use
-   the shared typed allocator directly. The 216-byte Type3 parameter copy is
-   already exact and passed this replay; its old near-exact note is resolved
-   in [the flag-view evidence](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md).
+   boundary documented above. Its C++14 call shape cannot directly use the
+   current PMR interfaces. All four concrete allocation/constructor protocols
+   are now jointly exact; continue with independent runtime-state field
+   evidence rather than substituting layouts for its remaining allocator.
 2. **Shared allocator and Timer compiler frontiers.** Private class controls
    with a direct pointer at either runtime record +0x30 or +0x34 jointly match
    the 67-byte allocator, 118-byte constructor and 31-byte preclear helper.
@@ -184,6 +193,9 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Linear creation: `.analysis/gpt61-linear-creation/` and the existing
+  canonical Line/Infinite constructor, Controller and derived-default objects
+  named in the manifest, with their fresh receipts.
 - Infinite command dispatch: `.analysis/gpt61-infinite-dispatch/` and canonical
   `build/gpt61-infinite-dispatch/Dispatch.obj` with its receipt.
 - Line boundary reflection: `.analysis/gpt61-line-command6/` and canonical

@@ -16835,19 +16835,19 @@ size = 474
 compare_size = 492
 relocations = [
   { offset = 0x57, type = "DIR32", symbol = "$LN19", target = 0x004D49CC },
-  { offset = 0x5C, type = "DIR32", symbol = "$SG79444", target = 0x00571478 },
+  { offset = 0x5C, type = "DIR32", symbol = "$SG81973", target = 0x00571478 },
   { offset = 0x62, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x67, type = "REL32", symbol = "?allocate_laser_line@DiagnosticAllocator@th20@@QAEPAVLaser@2@PBD@Z", target = 0x004C8190 },
+  { offset = 0x67, type = "REL32", symbol = "??$allocate_object@VLaserLineInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserLineInf@1@PBD@Z", target = 0x004C8190 },
   { offset = 0xB2, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
-  { offset = 0xBD, type = "DIR32", symbol = "$SG79448", target = 0x005714C0 },
+  { offset = 0xBD, type = "DIR32", symbol = "$SG81977", target = 0x005714C0 },
   { offset = 0xC3, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0xC8, type = "REL32", symbol = "?allocate_laser_infinite@DiagnosticAllocator@th20@@QAEPAVLaser@2@PBD@Z", target = 0x004C8130 },
+  { offset = 0xC8, type = "REL32", symbol = "??$allocate_object@VLaserInfiniteInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserInfiniteInf@1@PBD@Z", target = 0x004C8130 },
   { offset = 0x113, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
-  { offset = 0x11E, type = "DIR32", symbol = "$SG79452", target = 0x00571508 },
+  { offset = 0x11E, type = "DIR32", symbol = "$SG81981", target = 0x00571508 },
   { offset = 0x124, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x129, type = "REL32", symbol = "??$allocate_object@VLaserBeamInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserBeamInf@1@PBD@Z", target = 0x004C8020 },
   { offset = 0x171, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
-  { offset = 0x179, type = "DIR32", symbol = "$SG79456", target = 0x00571550 },
+  { offset = 0x179, type = "DIR32", symbol = "$SG81985", target = 0x00571550 },
   { offset = 0x17F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x184, type = "REL32", symbol = "??$allocate_object@VLaserCurveInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserCurveInf@1@PBD@Z", target = 0x004C8080 },
   { offset = 0x1C9, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
@@ -38454,9 +38454,9 @@ symbol = "?clone@LaserLineInf@th20@@UAEPAVLaser@2@XZ"
 target_address = 0x004CFB40
 size = 56
 relocations = [
-  { offset = 0xA, type = "DIR32", symbol = "$SG81977", target = 0x005711D0 },
+  { offset = 0xA, type = "DIR32", symbol = "$SG82010", target = 0x005711D0 },
   { offset = 0x10, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x15, type = "REL32", symbol = "?allocate_laser_line@DiagnosticAllocator@th20@@QAEPAVLaser@2@PBD@Z", target = 0x004C8190 },
+  { offset = 0x15, type = "REL32", symbol = "??$allocate_object@VLaserLineInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserLineInf@1@PBD@Z", target = 0x004C8190 },
   { offset = 0x2A, type = "REL32", symbol = "_memcpy", target = 0x00543E20 },
 ]
 
@@ -38947,4 +38947,34 @@ relocations = [
   { offset = 0x168, type = "DIR32", symbol = "$LN13", target = 0x004D13BB },
   { offset = 0x16C, type = "DIR32", symbol = "$LN16", target = 0x004D13FE },
   { offset = 0x170, type = "DIR32", symbol = "$LN5", target = 0x004D1420 },
+]
+
+[units.laser_line_allocate]
+source = "src/LaserLineConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserLineConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<LaserLineInf>"]
+symbol = "??$allocate_object@VLaserLineInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserLineInf@1@PBD@Z"
+target_address = 0x004C8190
+size = 92
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@LaserLineInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x43, type = "REL32", symbol = "??0LaserLineInf@th20@@QAE@XZ", target = 0x004C88E0 },
+]
+
+[units.laser_infinite_allocate]
+source = "src/LaserInfiniteConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserInfiniteConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>"]
+symbol = "??$allocate_object@VLaserInfiniteInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserInfiniteInf@1@PBD@Z"
+target_address = 0x004C8130
+size = 92
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@LaserInfiniteInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x43, type = "REL32", symbol = "??0LaserInfiniteInf@th20@@QAE@XZ", target = 0x004C8880 },
 ]

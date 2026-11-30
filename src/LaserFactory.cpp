@@ -1,9 +1,10 @@
 // Complete native 0x004D47F0 LaserController four-type creator. The separately
 // native-verified registration method executes after each successful virtual
-// initializer. Curve and Beam use the shared typed allocator; Line and
-// Infinite retain their external native factory boundaries.
+// initializer. All four concrete families use the shared typed allocator.
 #include "LaserParameters.hpp"
 #include "LaserCurveInf.hpp"
+#include "LaserLineInf.hpp"
+#include "LaserInfiniteInf.hpp"
 #include "LaserBeamInf.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
@@ -14,7 +15,7 @@ std::int32_t LaserController::create_laser(std::int32_t kind,const void* paramet
     if (static_cast<std::int32_t>(next_handle) < 0x10000) next_handle=0x10000;
     switch (kind) {
     case 0: {
-        auto* beam=process_allocator->allocate_laser_line("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:296 LaserLineInf");
+        auto* beam=process_allocator->allocate_object<LaserLineInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:296 LaserLineInf");
         if (!beam) return 0;
         beam->handle=next_handle;
         if (beam->initialize_laser(parameters)<0) return 0;
@@ -22,7 +23,7 @@ std::int32_t LaserController::create_laser(std::int32_t kind,const void* paramet
         break;
     }
     case 1: {
-        auto* beam=process_allocator->allocate_laser_infinite("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:306 LaserInfiniteInf");
+        auto* beam=process_allocator->allocate_object<LaserInfiniteInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:306 LaserInfiniteInf");
         if (!beam) return 0;
         beam->handle=next_handle;
         if (beam->initialize_laser(parameters)<0) return 0;

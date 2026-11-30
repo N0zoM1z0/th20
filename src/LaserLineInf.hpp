@@ -10,7 +10,7 @@ namespace th20 {
 // subobjects, not a byte-array size surrogate.
 class LaserLineInf : public Laser {
 public:
-    LaserLineInf() noexcept;
+    LaserLineInf() noexcept = default;
     void point_at_distance(float distance, Vector3& output) override;
     std::int32_t slot_24() override;
     std::int32_t count_rectangle_hits(const Vector3& center, const Vector3& size,

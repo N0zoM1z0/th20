@@ -36,7 +36,7 @@ widths. Generic physical heads retain their existing origin classifications;
 the three newly registered generic defaults receive no authored credit.
 
 Line, Infinite and Beam have explicit declarations for their actual native
-overrides, including the still-unimplemented shape methods and Infinite
+overrides, including the subsequently completed shape methods and Infinite
 command dispatcher. This preserves the foreign implementation boundaries
 when Base becomes concrete. Their empty +0x24 overrides match the shared
 13-byte null-result head. The declaration-only methods gain no source credit.

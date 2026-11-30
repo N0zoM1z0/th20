@@ -35,7 +35,7 @@ std::int32_t LaserInfiniteInf::slot_24() { return 0; }
 std::int32_t LaserBeamInf::slot_24() { return 0; }
 
 Laser* LaserLineInf::clone() {
-    Laser* copy = process_allocator->allocate_laser_line("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.h:315 LaserLineInf");
+    Laser* copy = process_allocator->allocate_object<LaserLineInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.h:315 LaserLineInf");
     std::memcpy(copy, this, sizeof(LaserLineInf));
     return copy;
 }

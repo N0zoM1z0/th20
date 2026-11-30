@@ -1,8 +1,6 @@
 #include "LaserInfiniteInf.hpp"
+#include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
-
-LaserInfiniteInf::LaserInfiniteInf() noexcept
-    : Laser(), parameters(), field_76c(0), animation_0(), animation_1() {}
-
+template LaserInfiniteInf* DiagnosticAllocator::allocate_object<LaserInfiniteInf>(const char*);
 } // namespace th20

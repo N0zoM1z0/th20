@@ -26,8 +26,8 @@ by [its exact reconstruction](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md).
 
 The Line listing omitted one decoded instruction (`0x004D1F15: jmp 0x004D223B`);
 the complete PE range audit retained it. Curve's listing contains all 953
-instruction heads. Neither range has a direct branch leaving its audited extent.
-Each has one indirect call through a local stack slot. These are bounded
+instruction heads. No audited range has a direct branch leaving its extent.
+The Line and Curve bodies each have one indirect call through a local stack slot. These are bounded
 function-and-table audits, not accepted source extents or byte matches; the
 candidate function sizes remain subject to ownership review.
 

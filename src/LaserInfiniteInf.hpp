@@ -8,7 +8,7 @@ namespace th20 {
 // Infinite-family vtable 0x005712E8; the factory allocates 0x1338 bytes.
 class LaserInfiniteInf : public Laser {
 public:
-    LaserInfiniteInf() noexcept;
+    LaserInfiniteInf() noexcept = default;
     void point_at_distance(float distance, Vector3& output) override;
     std::int32_t slot_24() override;
     std::int32_t count_rectangle_hits(const Vector3& center, const Vector3& size,
@@ -42,7 +42,7 @@ public:
     std::int32_t erase(std::int32_t mode, std::int32_t argument) override;
 
     LaserType1Parameters parameters;
-    std::uint32_t field_76c;
+    std::uint32_t field_76c = 0;
     Animation animation_0;
     Animation animation_1;
 };

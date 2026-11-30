@@ -1210,3 +1210,5 @@ address,name,module,confidence,evidence
 0x004CB970,th20::LaserInfiniteInf::count_rectangle_hits,LaserInfiniteInf,high,GPT61/FRONTIER-LINEAR-RECTANGLE-HITS-01; docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md
 0x004D49E0,th20::LaserLineInf::slot_6c,LaserLineInf,high,GPT61/EXACT-LINE-BOUNDARY-REFLECTION-01; docs/LASER_LINE_BOUNDARY_REFLECTION_EXACT.md
 0x004D12E0,th20::LaserInfiniteInf::slot_08,LaserInfiniteInf,high,GPT61/EXACT-INFINITE-DISPATCH-01; docs/LASER_INFINITE_COMMAND_DISPATCH_EXACT.md
+0x004C8190,th20::DiagnosticAllocator::allocate_object<LaserLineInf>,DiagnosticAllocator,high,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
+0x004C8130,th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>,DiagnosticAllocator,high,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md

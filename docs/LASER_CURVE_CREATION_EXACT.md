@@ -53,8 +53,9 @@ HIGHLOW field. These aliases and compiler support add no authored byte credit.
 Controller's kind-two branch now calls
 `allocate_object<LaserCurveInf>` directly. Its former descriptive
 `allocate_laser_beam` declaration named this same physical boundary despite
-the original diagnostic naming `LaserCurveInf`. The other three factory
-interfaces remain unresolved. The changed call keeps its native target
+the original diagnostic naming `LaserCurveInf`. All four family paths now use the shared template;
+[Line/Infinite creation](LASER_LINEAR_CREATION_EXACT.md) supplies the remaining
+joint allocation/constructor proofs. The changed call keeps its native target
 `0x004C8080`; all 21 Controller code/table relocations, ordinary bytes,
 owned table/padding and full diagnostic literal contributions remain equal.
 

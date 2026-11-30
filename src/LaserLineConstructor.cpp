@@ -1,8 +1,6 @@
 #include "LaserLineInf.hpp"
+#include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
-
-LaserLineInf::LaserLineInf() noexcept
-    : Laser(), parameters(), animation_0(), animation_1(), animation_2() {}
-
+template LaserLineInf* DiagnosticAllocator::allocate_object<LaserLineInf>(const char*);
 } // namespace th20
