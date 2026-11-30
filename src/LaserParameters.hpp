@@ -165,7 +165,7 @@ public:
     virtual void set_parameter_flag(std::uint32_t);       // slot 0C; common no-op for Line/Curve/Infinite
     virtual void slot_10() = 0;
     virtual std::int32_t initialize_laser(const void* parameters) = 0; // Native slot +0x14; returns negative on failure
-    virtual void slot_18() = 0;
+    virtual std::int32_t slot_18() = 0;
     virtual std::int32_t update() = 0;                    // slot 1C
     virtual std::int32_t draw() = 0;                      // slot 20
     virtual void slot_24() = 0;
@@ -190,18 +190,18 @@ public:
     void set_parameter_vector_704(const Vector3& value);
     void set_parameter_field_714(float value);
     void set_handle(std::uint32_t value);
-    virtual void slot_50() = 0;
+    virtual std::int32_t slot_50() = 0;
     virtual std::int32_t advance_command1();      // slot 54; base returns 0
     virtual std::int32_t advance_command10();     // slot 58; base returns 0
     virtual std::int32_t advance_command2();      // slot 5C; base returns 0
     virtual std::int32_t advance_command3();      // slot 60; base returns 0
-    virtual void slot_64() = 0;
-    virtual void slot_68() = 0;
-    virtual void slot_6c() = 0;
-    virtual void slot_70() = 0;
+    virtual std::int32_t slot_64() = 0;
+    virtual std::int32_t slot_68() = 0;
+    virtual std::int32_t slot_6c() = 0;
+    virtual std::int32_t slot_70() = 0;
     virtual void slot_74() = 0;
-    virtual void slot_78() = 0;
-    virtual void slot_7c() = 0;
+    virtual std::int32_t slot_78() = 0;
+    virtual std::int32_t slot_7c() = 0;
     virtual void slot_80() = 0;
     virtual ~Laser();                                     // slot 84
 

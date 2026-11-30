@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Curve command draining and sample rebuild](LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md) — complete 1,600-byte +0x18 virtual, corrected counted-return ABI, 482 native heads including two omitted by Ghidra, and 21 independent relocations.
+
 - [Curve parameter assignment and initializer](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md) — complete 278-byte by-value assignment, 2,665-byte initializer and 40-byte animation callback; typed sample/vertex buffers, 67 initializer relocations and 74/74 affected-unit validation.
 
 - [Curve path interval lookup and step equations](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md) — complete 172-byte selector and 843-byte three-mode step evaluator; 31 independent relocation fields and 19/19 affected-source replay.

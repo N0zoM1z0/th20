@@ -2009,3 +2009,4 @@ th20::LaserCurvePathState::evaluate_step,0x004D6830,function
 th20::LaserType2Parameters::operator=,0x004C8D70,function
 th20::LaserCurveInf::animation_script_callback,0x004CF5C0,function
 th20::LaserCurveInf::initialize_laser,0x004D3230,function
+th20::LaserCurveInf::slot_18,0x004D6C40,function

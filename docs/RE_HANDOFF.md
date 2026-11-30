@@ -41,12 +41,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   now pass complete strict comparisons: 2,665 bytes at `0x004D3230` and
   40 bytes at `0x004CF5C0`. The 0x20-byte sample and paired 28-byte vertex
   records are typed, with the native allocation and node-copy protocol intact.
-- Latest replay scope: two new units reuse their just-completed pinned builds;
-  all 72 existing units in the two changed headers' 34-provider closure also
-  pass cold replay. All 74/74 pass, with both Line/Curve root EH metadata and
-  the new Curve vtable slot checked. Logs are
-  `.analysis/gpt61-curve-init/initialize-{new,consumer}-replay.log`,
-  `initialize-{line,curve}-metadata-check.log` and `initialize-vtable-check.txt`.
+- [Curve command draining and sample rebuild](LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md)
+  at `0x004D6C40` is now exact (1,600 bytes). It occupies vtable +0x18 and
+  restores the counted-return ABI of its virtual command steppers.
+- Latest replay scope: the new sample-rebuild unit uses its fresh pinned
+  build; all 74 existing units in the two-header, 36-provider closure also
+  pass cold replay. All 75/75 pass, with both Line/Curve root EH metadata and
+  the new Curve vtable slot checked. Evidence is
+  `.analysis/gpt61-curve-rebuild/{new,consumer}-replay.log`,
+  `{line,curve}-metadata-check.log` and `vtable-check.txt`.
   Earlier passing scopes remain in their focused notes.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
@@ -55,12 +58,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Continue the 1,600-byte sample rebuild owner at
-   `0x004D6C40`, whose independent zero-seed consumer is at `0x004D7050`.
-   Confirm its signature/callers, then use the exact path lookup and evaluators
-   with the typed sample records. The Line initializer `0x004D4150` (1,284
-   bytes) and Infinite initializer `0x004D3D70` (986 bytes) also remain nonexact;
-   their existing candidates must use the correct float views at +0x84/+0x88.
+1. **Laser family.** Continue the Line initializer `0x004D4150` (1,284
+   bytes) and Infinite initializer `0x004D3D70` (986 bytes). Their existing
+   source candidates need the correct float views at +0x84/+0x88 and a full
+   instruction/call audit. The Beam +0x18 owner at `0x004D7280` (1,207 bytes)
+   is another close follow-up to the now-exact Curve +0x18 method; its return
+   type is now correctly declared in the shared base.
    The incoming and runtime path chains share the 0x3C record layout, while
    their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
@@ -92,6 +95,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-curve-session/` named by the match manifest.
 - Curve initialization: `.analysis/gpt61-curve-init/` and canonical
   `build/gpt61-curve-init/{Assign,Initialize,Callback}.obj` with their receipts.
+- Curve samples: `.analysis/gpt61-curve-rebuild/` and canonical
+  `build/gpt61-curve-rebuild/Rebuild.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.
