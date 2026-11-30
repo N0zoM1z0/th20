@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Curve path interval lookup and step equations](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md) — complete 172-byte selector and 843-byte three-mode step evaluator; 31 independent relocation fields and 19/19 affected-source replay.
+
 - [Curve Laser command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,817-byte body, 3,934-byte contribution, 114 relocations and independent EH code/metadata anchors; literal argument lowering and native integer/mask semantics.
 
 - [VCRuntime FindHandler owner](CRT_FIND_HANDLER_OWNER_REVIEW.md) — one complete 930B/300-instruction parent plus INT3; every relocation independently bound, rethrow/specification replacement, next-try catch continuation and complete recursive/noexcept/foreign terminal paths.

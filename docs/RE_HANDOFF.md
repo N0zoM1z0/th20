@@ -30,26 +30,25 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   reconciled. The former 3,953-byte structural claim was unsupported and
   has been replaced by fresh evidence.
 - [Curve path equations and nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md)
-  and the [Line interpreter](LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md)
-  provide the shared protocol dependencies. Cases 2/3 use the real mutable
-  Angle reference accessor; the Laser flags expose bit 4 at `+0x1C`.
-- Replay scope: the new Curve source passes 3/3 units in one cold object.
-  The shared-header closure passes 1,071/1,071 units in 295 cold objects;
-  the directly affected path constructor, whose receipt was missing, also
-  passes 1/1 in a separate cold object. This covers 1,072 existing units in
-  296 objects. Logs are `.analysis/gpt61-curve-session/{affected,ctor}-replay.log`.
-  The new float definition compiles and matches all four native sentinel bytes.
-  None of this checkpoint's providers is stale. A separate 98-provider
-  receipt backlog concerns inputs already changed before this session;
-  it does not intersect the affected set. The lists and reasons are in
-  `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
+  now include the exact 172-byte interval lookup at `0x004D62E0` and 843-byte
+  step evaluator at `0x004D6830`. Together with append and full evaluation,
+  they provide the initializer's actual linked-node motion protocol.
+- Latest replay scope: two new units in two cold objects, plus all 17 existing
+  units in the Curve header's nine-provider closure. All 19/19 pass; the root
+  EH metadata is also rechecked on its rebuilt object. Logs are
+  `.analysis/gpt61-curve-session/path-{new,consumer}-replay.log`.
+  The earlier Angle/Laser-header checkpoint's broader passing evidence is
+  retained in the dispatcher note; unchanged providers were not rebuilt again.
+- A separate 98-provider receipt backlog concerns inputs already changed
+  before this session and does not intersect either affected set. The lists
+  and reasons are in `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
   Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
 1. **Curve Laser.** The 2,665-byte type-2 initializer at `0x004D3230`
-   (vtable `+0x14`) remains open. Smaller dependencies are the 172-byte path
-   lookup at `0x004D62E0` and 843-byte alternate evaluator at `0x004D6830`.
+   (vtable `+0x14`) remains open; its path append, lookup and both evaluators
+   are now exact.
    The borrowed input and owned runtime chains share the same 0x3C-byte record
    type; preserve their separate allocation ownership.
    Before the initializer, inspect its 278-byte parameter-assignment dependency
@@ -81,8 +80,9 @@ canonical object/receipt named in `config/match-units.toml`. Use
 Retain these useful private products of open questions and current proofs:
 
 - Curve: `.analysis/gpt61-curve-session/`, especially `accept_curve.py`,
-  `dispatch-audit.json`, the captured affected-source/unit selections and
-  both replay logs; canonical `build/gpt61-curve-session/Curve.obj` and receipt.
+  `accept_path.py`, `dispatch-audit.json`, the affected-source/unit selections
+  and replay logs; all three canonical objects and receipts under
+  `build/gpt61-curve-session/` named by the match manifest.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

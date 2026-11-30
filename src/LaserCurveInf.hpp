@@ -20,6 +20,12 @@ struct LaserCurvePathState {
 
     LaserCurvePathState() noexcept;
     void evaluate(Vector3& output, float& speed, float& direction, float time);
+    void evaluate_at(Vector3& output, float& speed, float& direction,
+                     const Vector3& input, float input_speed, float input_direction,
+                     float time, std::int32_t step);
+    void evaluate_step(Vector3& output, float& speed, float& direction,
+                       const Vector3& input, float input_speed,
+                       float input_direction, float time);
 };
 #if defined(_M_IX86)
 static_assert(sizeof(LaserCurvePathState)==0x3c);

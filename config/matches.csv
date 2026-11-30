@@ -1083,3 +1083,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004D5A90,th20::LaserCurveInf::append_path_node,126,matching,100.00,laser_curve_path_append,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D6390,th20::LaserCurvePathState::evaluate,1091,matching,100.00,laser_curve_path_evaluate,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D0380,th20::LaserCurveInf::slot_08,3817,matching,100.00,laser_curve_run_commands,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x004D62E0,th20::LaserCurvePathState::evaluate_at,172,matching,100.00,laser_curve_path_lookup,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
+0x004D6830,th20::LaserCurvePathState::evaluate_step,843,matching,100.00,laser_curve_path_step,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
