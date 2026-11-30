@@ -37764,3 +37764,58 @@ relocations = [
   { offset = 0x1E, type = "DIR32", symbol = "__ehfuncinfo$?update@LaserController@th20@@QAEHXZ", target = 0x005AADB4 },
   { offset = 0x23, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
+
+[units.laser_controller_draw]
+source = "src/LaserControllerFrame.cpp"
+object = "build/gpt61-laser-controller/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::draw"]
+symbol = "?draw@LaserController@th20@@QAEHXZ"
+target_address = 0x004D00C0
+size = 263
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?draw@LaserController@th20@@QAEHXZ", target = 0x0056838D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x34, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x39, type = "REL32", symbol = "?select_view@AnimationPoolOwner@th20@@QAEXH@Z", target = 0x004776A0 },
+  { offset = 0x48, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x4D, type = "REL32", symbol = "?perform_classification_44f3d0@NativeRendererClassificationOwner@th20@@QAEXHH@Z", target = 0x0044F3D0 },
+  { offset = 0x61, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VLaser@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x6D, type = "REL32", symbol = "?begin@?$IntrusiveList@VLaser@th20@@@th20@@QAE?AV?$IntrusiveIterator@VLaser@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x7C, type = "REL32", symbol = "?end@?$IntrusiveList@VLaser@th20@@@th20@@QAEPAV?$IntrusiveIterator@VLaser@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x89, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VLaser@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x96, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VLaser@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0xA5, type = "REL32", symbol = "?get@?$IntrusiveIterator@VLaser@th20@@@th20@@QAEPAV?$IntrusiveLink@VLaser@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0xB0, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VLaser@th20@@@th20@@QAEAAPAVLaser@2@XZ", target = 0x0040F160 },
+  { offset = 0xC0, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VLaser@th20@@@th20@@QAEAAPAVLaser@2@XZ", target = 0x0040F160 },
+  { offset = 0xE4, type = "REL32", symbol = "??1?$IntrusiveIterator@VLaser@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0xFF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.laser_controller_draw_eh_cleanup]
+source = "src/LaserControllerFrame.cpp"
+object = "build/gpt61-laser-controller/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::draw::unwind"]
+symbol = "__unwindfunclet$?draw@LaserController@th20@@QAEHXZ$0"
+target_address = 0x00568380
+size = 8
+compare_size = 13
+relocations = [
+  { offset = 0x4, type = "REL32", symbol = "??1?$IntrusiveIterator@VLaser@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+]
+
+[units.laser_controller_draw_eh_handler]
+source = "src/LaserControllerFrame.cpp"
+object = "build/gpt61-laser-controller/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserController::draw::eh_handler"]
+symbol = "__ehhandler$?draw@LaserController@th20@@QAEHXZ"
+target_address = 0x0056838D
+size = 39
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x19, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x1E, type = "DIR32", symbol = "__ehfuncinfo$?draw@LaserController@th20@@QAEHXZ", target = 0x005A9E38 },
+  { offset = 0x23, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
+]

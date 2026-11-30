@@ -2038,3 +2038,6 @@ th20::LaserController::unlink_laser
 th20::LaserController::update
 th20::LaserController::update::unwind
 th20::LaserController::update::eh_handler
+th20::LaserController::draw
+th20::LaserController::draw::unwind
+th20::LaserController::draw::eh_handler

@@ -107,6 +107,7 @@ public:
     void register_laser(Laser* chosen);
     void unlink_laser(Laser* chosen);
     std::int32_t update();
+    std::int32_t draw();
     std::int32_t create_laser(std::int32_t type, const void* parameters);
 };
 

@@ -23,6 +23,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- Latest [Controller draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md): complete
+  263-byte group-12 traversal matches on the first candidate. Its folded EH
+  graph is independently anchored by existing canonical bindings. All nine
+  Controller provider units pass using one fresh object.
 - Latest [Controller frame work](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md):
   complete 694-byte update, 39-byte unlink and 103-byte allocator reference
   release match. Six canonical units, including STL/EH support, pass with one
@@ -52,13 +56,14 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   recovered by-value result ABI. The initializers, +0x18 motion/culling
   owners and Curve command/path helpers have passing focused evidence in
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: `LaserParameters.hpp` and `DiagnosticAllocator.hpp`
-  expand to 445 existing units across 123 sources, captured before editing.
-  All pass filtered cold replay; combined with six new units, 451/451 pass
-  across 124 fresh objects. Complete Controller and Line/Curve EH metadata,
-  the new typed template folds and family vtable checks also pass.
-  Evidence is `.analysis/gpt61-laser-controller/`. The preceding
-  frame-parent checkpoint's other passing inputs remain unchanged.
+- Latest replay scope: the changed Laser declaration captures 101 existing
+  units across 52 sources. Nine Controller old/new units reuse their fresh
+  object; the other 95 units across 51 sources pass filtered cold replay.
+  Combined: 104/104 units across 52 fresh objects. Controller update and
+  both EH graphs, the independent Enemy EH fold, Line/Curve EH metadata and
+  family vtable checks pass. Evidence is
+  `.analysis/gpt61-laser-controller-draw/`. Other inputs retain their passing
+  evidence from the preceding 451/451 Controller checkpoint.
 - Remaining stale providers predate this work and are outside the affected
   closure. The current list is
   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; earlier reasons
@@ -67,10 +72,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Controller update, unlink and referenced allocator
-   release are exact, as are the family updates/draws. Inspect the Controller
-   draw candidate `0x004D00C0` (263 bytes), then remaining setup/lifetime
-   callers or command steppers. The shared 67-byte
+1. **Laser family.** Controller update/draw and referenced release are exact.
+   Review the Controller deleting-destructor entry `0x004C9250`
+   (46 bytes), independently read from constructor vtable `0x00571400`;
+   follow it to the actual destructor. The destructor is already declared,
+   so its maintained source may avoid another shared-header edit. Initial
+   evidence is private `gpt61-laser-controller-draw/next-lifetime.txt`.
+   The shared 67-byte
    allocator at `0x004C7FD0` still lacks its original compiler preclear.
    Source controls and actual tail-flag evidence remain in the runtime note.
    The incoming and runtime path chains share the 0x3C record layout, while
@@ -129,6 +137,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-laser-frame/{Operators,Update,Draw}.obj` with receipts.
 - Laser Controller frame: `.analysis/gpt61-laser-controller/` and canonical
   `build/gpt61-laser-controller/Frame.obj` with its receipt.
+- Controller draw: `.analysis/gpt61-laser-controller-draw/`; it shares the
+  canonical Controller object and receipt above.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.
