@@ -17,6 +17,7 @@ public:
     std::int32_t initialize_laser(const void* input) override;
     std::int32_t slot_18() override;
     std::int32_t update() override;
+    std::int32_t draw() override;
     void endpoint(Vector3& output);
     std::int32_t cancel_rectangle(const Vector3& rectangle_center,
                                   const Vector3& rectangle_size,

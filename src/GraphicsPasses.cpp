@@ -30,10 +30,8 @@ extern GameRandom native_random_5ba4fc;
 extern template Animation* DiagnosticAllocator::allocate_object<Animation>(const char*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
 
-// Non-owning view of a Graphics surface sprite. The 26B native member at
-// 0x0044C570 submits the sprite to the current AnimationPool draw queue.
+// Graphics-specific mode setter; draw submission belongs to Animation.
 struct NativeSurfaceSprite : Animation {
-    std::int32_t submit_draw_44c570();
     void set_mode_2_3_4dda30(std::uint8_t value);
 };
 
@@ -205,7 +203,7 @@ std::int32_t register_graphics_chain() {
 }
 
 
-std::int32_t NativeSurfaceSprite::submit_draw_44c570() {
+std::int32_t Animation::submit_draw() {
     return current_animation_pool->draw(this);
 }
 
@@ -219,7 +217,7 @@ std::int32_t __cdecl graphics_draw_scene_4d9120(void*) {
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_clip_41dce0(3);
-            static_cast<NativeSurfaceSprite*>(process_graphics.surface_sprite_0)->submit_draw_44c570();
+            process_graphics.surface_sprite_0->submit_draw();
             process_graphics.surface_sprite_0->set_packed_color(0xFFFFFFFF);
             static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->select_renderer_group_449e40(0x29);
             current_animation_pool->flush_draws();
@@ -238,7 +236,7 @@ std::int32_t __cdecl graphics_draw_overlay_4d8e90(void*) {
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_clip_41dce0(3);
-            static_cast<NativeSurfaceSprite*>(process_graphics.surface_sprite_1)->submit_draw_44c570();
+            process_graphics.surface_sprite_1->submit_draw();
             process_graphics.surface_sprite_1->set_packed_color(0xFFFFFFFF);
             current_animation_pool->flush_draws();
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
@@ -254,7 +252,7 @@ std::int32_t __cdecl graphics_draw_front_4d8f80(void*) {
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         graphics_disable_depth_writes(&process_graphics);
-        static_cast<NativeSurfaceSprite*>(process_graphics.surface_sprite_2)->submit_draw_44c570();
+        process_graphics.surface_sprite_2->submit_draw();
         current_animation_pool->flush_draws();
         process_graphics.surface_sprite_2->set_packed_color(0xFFFFFFFF);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
@@ -268,10 +266,10 @@ std::int32_t __cdecl graphics_draw_frame_4d9040(void*) {
         static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->perform_classification_44f3d0(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         if (process_graphics.field_b0c_value() == 7 || process_graphics.field_b0c_value() == 12) {
-            static_cast<NativeSurfaceSprite*>(process_graphics.surface_sprite_3)->submit_draw_44c570();
+            process_graphics.surface_sprite_3->submit_draw();
             process_graphics.surface_sprite_3->set_packed_color(0xFFFFFFFF);
         } else {
-            static_cast<NativeSurfaceSprite*>(process_graphics.surface_sprite_4)->submit_draw_44c570();
+            process_graphics.surface_sprite_4->submit_draw();
             process_graphics.surface_sprite_4->set_packed_color(0xFFFFFFFF);
         }
         current_animation_pool->flush_draws();

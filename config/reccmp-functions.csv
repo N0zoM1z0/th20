@@ -1980,7 +1980,7 @@ th20::graphics_draw_scene_4d9120,0x004D9120,function
 th20::graphics_draw_overlay_4d8e90,0x004D8E90,function
 th20::graphics_draw_front_4d8f80,0x004D8F80,function
 th20::graphics_draw_frame_4d9040,0x004D9040,function
-th20::NativeSurfaceSprite::submit_draw_44c570,0x0044C570,function
+th20::Animation::submit_draw,0x0044C570,function
 th20::Graphics::release_scenes_4dd730,0x004DD730,function
 th20::Graphics::update_scene_4da540,0x004DA540,function
 th20::graphics_update_4dc510,0x004DC510,function
@@ -2027,3 +2027,11 @@ th20::LaserInfiniteInf::check_player_collision,0x004D2A20,function
 th20::LaserInfiniteInf::update,0x004CF940,function
 th20::LaserLineInf::update,0x004CFA30,function
 th20::LaserLineInf::endpoint,0x004D6BD0,function
+th20::Angle::operator/,0x004C90D0,function
+th20::Timer::operator+=(float),0x004C9100,function
+th20::Angle::operator+=(const Angle&),0x004C9130,function
+th20::Animation::texture_v,0x004D6BB0,function
+th20::LaserCurveInf::update,0x004CF5F0,function
+th20::LaserCurveInf::draw,0x004CFBB0,function
+th20::LaserInfiniteInf::draw,0x004D01D0,function
+th20::LaserLineInf::draw,0x004D0290,function

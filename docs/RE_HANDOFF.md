@@ -23,12 +23,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Line endpoint](LASER_DRAW_ENDPOINT_RECONSTRUCTION.md): complete
-  110-byte output helper at `0x004D6BD0`, used by Line drawing. It forces
-  zero Z and translates X/Y separately; the three +0x20 parents are reviewed
-  but remain open pending the shared Animation submit interface.
-- Latest [update parents](LASER_UPDATE_RECONSTRUCTION.md): complete
-  Infinite/Line +0x1C entries (235/268 bytes), joining motion, Player collision,
+- Latest [frame-parent work](LASER_FRAME_PARENTS_RECONSTRUCTION.md): Curve
+  update, all three draw parents and four shared operators/accessors match
+  complete native bodies. Their eight canonical units pass using three fresh
+  objects. Animation submission now has one shared Animation member contract;
+  the existing 26-byte wrapper and Graphics physical bindings are retained.
+- The [Line endpoint](LASER_DRAW_ENDPOINT_RECONSTRUCTION.md) is the complete
+  110-byte output helper at `0x004D6BD0`, forcing zero Z and translating X/Y
+  separately. The earlier [update-parent evidence](LASER_UPDATE_RECONSTRUCTION.md)
+  covers Infinite/Line +0x1C entries (235/268 bytes), joining motion, Player collision,
   sprite scales and animation updates. Line retains its third animation and
   postfix Timer advance.
 - Latest [player collision/graze work](LASER_PLAYER_COLLISION_RECONSTRUCTION.md):
@@ -44,29 +47,26 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   recovered by-value result ABI. The initializers, +0x18 motion/culling
   owners and Curve command/path helpers have passing focused evidence in
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: one new unit reuses its fresh pinned object;
-  the changed Line header's captured closure contains 19 existing units
-  across 11 sources. All 20/20 pass across 12 fresh objects, with Line EH
-  metadata and constructor vtable checks. Evidence is
-  `.analysis/gpt61-laser-draw/`, with complete proof, dependencies, replay
-  logs and metadata/vtable checks. The preceding update/collision checkpoints'
-  33/33 and 88/88 evidence remains unchanged for their other inputs.
-- A separate 98-provider receipt backlog predates these changes and does not
-  intersect the affected sets. Lists and reasons are in
-  `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
+- Latest replay scope: six changed headers expand to 1,281 existing units
+  across 389 sources, captured before editing. All pass one filtered cold
+  replay; the eight new units reuse their three fresh objects. Combined:
+  1,289/1,289 units across 392 fresh objects. Line/Curve root EH metadata
+  and all three +0x10/+0x18/+0x1C/+0x20/+0x4C vtable checks also pass.
+  Complete evidence is `.analysis/gpt61-laser-frame/`, including dependency
+  captures, canonical replay logs and metadata/vtable checks.
+- Remaining stale providers are outside this affected closure and all predate
+  these changes. Their current list is
+  `.analysis/gpt61-laser-frame/remaining-stale-sources.txt`; earlier reasons
+  are in `.analysis/gpt61-curve-session/unrelated-stale-reasons.txt`.
   Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
-1. **Laser family.** The +0x4C player-collision consumers and Infinite/Line
-   +0x1C update parents are exact. Curve's update calls the 33-byte float
-   Timer wrapper at `0x004C9100`; add/review the missing overload together
-   with its captured shared-header consumers. The +0x20 parents are at
-   `0x004CFBB0`/`0x004D01D0`/`0x004D0290`. First reconcile the existing
-   26-byte Animation submission member, currently a Graphics-local view,
-   with the shared Animation interface and canonical caller bindings.
-   Line's 110-byte endpoint is already exact. The 118-byte runtime
-   constructor is exact; the shared 67-byte
+1. **Laser family.** Curve update and all three draw parents are exact.
+   Continue Controller update `0x004CF680` (694 bytes) and unlink
+   `0x004CFB80` (39 bytes), first reviewing lifetime helper `0x004C7F20`
+   (103 bytes). Existing iterator/preclear and flag-field findings are in
+   the frame-parent note and private `controller-next.txt`. The shared 67-byte
    allocator at `0x004C7FD0` still lacks its original compiler preclear.
    Source controls and actual tail-flag evidence remain in the runtime note.
    The incoming and runtime path chains share the 0x3C record layout, while
@@ -121,6 +121,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-laser-update/Updates.obj` with its receipt.
 - Laser draw evidence and Line endpoint: `.analysis/gpt61-laser-draw/` and
   `build/gpt61-laser-draw/Endpoint.obj` with its receipt.
+- Laser frame parents: `.analysis/gpt61-laser-frame/` and canonical
+  `build/gpt61-laser-frame/{Operators,Update,Draw}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

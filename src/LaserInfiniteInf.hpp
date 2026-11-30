@@ -15,6 +15,7 @@ public:
     std::int32_t initialize_laser(const void* input) override;
     std::int32_t slot_18() override;
     std::int32_t update() override;
+    std::int32_t draw() override;
     void set_parameter_velocity(const Vector3& value);
     void set_angular_velocity(float value);
     std::int32_t cancel_rectangle(const Vector3& rectangle_center,

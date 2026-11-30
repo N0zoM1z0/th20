@@ -39,6 +39,7 @@ struct Timer {
     std::int32_t operator*(std::int32_t factor) const;
     bool operator!=(std::int32_t value) const;
     void operator+=(std::int32_t amount);
+    void operator+=(float amount);
     void operator-=(std::int32_t amount);
     void operator++(int);
     void operator++();

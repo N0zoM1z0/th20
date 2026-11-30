@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Laser frame parents and shared interfaces](LASER_FRAME_PARENTS_RECONSTRUCTION.md) — complete Curve update and Curve/Infinite/Line draws; float Timer and Angle operators, texture V access and the shared Animation submission owner.
+
 - [Line Laser endpoint and draw parent evidence](LASER_DRAW_ENDPOINT_RECONSTRUCTION.md) — complete 110-byte endpoint with explicit zero Z and translated X/Y; actual +0x20 parent addresses and the shared Animation submission contract to reconcile next.
 
 - [Laser update parents](LASER_UPDATE_RECONSTRUCTION.md) — complete Infinite/Line +0x1C methods (235/268 bytes), separate sprite scale lookups, animation sequence, postfix timer and Curve's remaining float Timer wrapper.

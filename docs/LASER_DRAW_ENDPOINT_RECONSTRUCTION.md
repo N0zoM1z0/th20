@@ -41,14 +41,14 @@ the Laser angle plus half pi, and submit it through `0x0044C570`. They draw
 the second Animation only when Laser +0x80 equals the external zero.
 Line additionally places and submits its third Animation at the endpoint.
 
-The exact 26-byte submit wrapper is currently declared only on the
-`NativeSurfaceSprite` view local to `GraphicsPasses.cpp`. It forwards its
-Animation pointer to `current_animation_pool->draw`. Before reconstructing
-these parents, move that shared member contract to its Animation owner and
-review the affected header consumers and existing canonical symbol bindings.
-Curve additionally needs its angle divide/copy and strip-UV helper contracts.
+The later [frame-parent reconstruction](LASER_FRAME_PARENTS_RECONSTRUCTION.md)
+moves the existing 26-byte submission wrapper from the Graphics-local
+`NativeSurfaceSprite` view to Animation, retaining its physical target and
+body ownership. It adds all three complete draw parents, Angle division and
+accumulation, and the Animation corner-V accessor. Their shared-header
+consumers and existing canonical bindings are covered by that checkpoint.
 
 Private evidence is `.analysis/gpt61-laser-draw/`: attested `parents.c`,
 `linear-parents.asm` and `line-position.asm`, complete contribution proof
 `accept_endpoint.py`/`acceptance.log`, captured affected sets, replay logs,
-metadata and vtable checks. The three draw parents remain uncredited.
+metadata and vtable checks. Draw-parent evidence continues in the linked note.

@@ -222,6 +222,8 @@ public:
     void interrupt(std::int32_t event);
     void interrupt_offset_7(std::int32_t event);
     std::int32_t update();
+    std::int32_t submit_draw();
+    float texture_v(std::int32_t corner);
     bool is_active() const;
     void clear_flag_02();
     Vector3& position(Vector3& output);

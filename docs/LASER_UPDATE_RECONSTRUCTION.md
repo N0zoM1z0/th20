@@ -39,7 +39,7 @@ Private evidence is `.analysis/gpt61-laser-update/`: attested `update.c`,
 metadata/vtable checks. The canonical object and adjacent receipt are
 `build/gpt61-laser-update/Updates.obj` and `Updates.receipt.json`.
 
-## Curve's remaining float Timer wrapper
+## Curve update follow-up
 
 The separately reviewed Curve update at `0x004CF5F0` returns minus one on
 removal, updates two animations, then advances Timer +0x48 using the product
@@ -48,6 +48,6 @@ thiscall wrapper forwarding a float to the exact scaled `Timer::add` at
 `0x004530F0`; the attested listing is `timer-scale.asm`. This is distinct
 from the 59-byte unscaled advance at `0x00454110`.
 
-The current Timer header declares only integer `operator+=`. Recovering the
-float overload and Curve update together will require reviewing that shared
-header's captured consumers. Neither function receives exact credit here.
+The later [frame-parent reconstruction](LASER_FRAME_PARENTS_RECONSTRUCTION.md)
+adds the float overload and complete 138-byte Curve update. Their shared
+header consumers are covered by that checkpoint's combined replay.
