@@ -38115,3 +38115,24 @@ relocations = [
   { offset = 0xED, type = "DIR32", symbol = "?native_screen_half_2_56c8d0@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0x106, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.laser_curve_cancel_polygon]
+source = "src/LaserCurveCancelPolygon.cpp"
+object = "build/gpt61-curve-segments/CancelPolygon.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::cancel_polygon"]
+symbol = "?cancel_polygon@LaserCurveInf@th20@@UAEHABUVector3@2@MMHHH@Z"
+target_address = 0x004CD2D0
+size = 683
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x50, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x86, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x144, type = "REL32", symbol = "?regular_polygon_point@geometry@th20@@YA_NMMMMMMH@Z", target = 0x004570F0 },
+  { offset = 0x180, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x1C1, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x1C8, type = "REL32", symbol = "?animation_file@BulletController@th20@@QBEPAVAnimationFile@2@XZ", target = 0x004859B0 },
+  { offset = 0x207, type = "DIR32", symbol = "$SG89194", target = 0x0056FD14 },
+  { offset = 0x219, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x2A1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

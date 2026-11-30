@@ -23,23 +23,23 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Curve wait and proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md):
-  complete 123-byte slot-11 countdown and 272-byte rotated interval test.
-  Both preserve integer return values and original comparison/control flow.
-  Native Infinite/Line proximity slots share the Curve address; base Laser
-  and Beam select a different implementation.
-- [Curve command-7 homing](LASER_CURVE_COMMAND7_EXACT.md) and
+- Latest [Curve polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md):
+  the complete 683-byte +0x34 method tests sample points, builds the original
+  mask and retires whole or partial paths. The shared declaration now preserves
+  its six stack arguments and 32-bit hit-count result.
+- Curve [wait/proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md),
+  [command-7 homing](LASER_CURVE_COMMAND7_EXACT.md) and
   [owned destruction/cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md) are exact.
   Other family [default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md),
   [Controller destruction](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md),
   [frame update](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md) and
   [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) have matching evidence.
-  The family collision, command and hit-record notes are linked through
+  Family collision, command and hit-record notes are linked through
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: 32 existing units in the captured Curve-header closure
-  plus two new units: 34/34 canonical comparisons pass after 20 fresh
-  source-provider builds. Current proof, full sign-mask
-  data and vtable checks are in `.analysis/gpt61-curve-tracking/`.
+- Latest replay scope: 121 existing units in the captured Laser/Curve-header
+  closure plus the polygon unit: 122/122 canonical comparisons pass after
+  56 fresh source-provider builds. Current proof and vtable checks are in
+  `.analysis/gpt61-curve-segments/`.
   Unchanged providers retain earlier passing evidence.
 - The runtime-state allocator's compiler preclear remains open in
   [the focused note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
@@ -51,12 +51,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Inspect Curve vtable +0x28 at `0x004CB510` (1,116 bytes)
-   and +0x34 at `0x004CD2D0` (683 bytes). Slots +0x38, +0x3C and +0x40 also
-   remain open. The shared 67-byte allocator at `0x004C7FD0` still lacks its
-   original compiler preclear; retained controls are in the runtime-state
-   note. Incoming and runtime path chains share the 0x3C layout while their
-   allocations remain separate; copied backward pointers are retained.
+1. **Laser family.** Curve +0x28 at `0x004CB510` (provisional 1,116 bytes)
+   needs the 45-byte Enemy animation selector at `0x004D6B80`. That selector
+   resolves `Enemy::state.animations[index].handle`; recover the real member
+   and capture Enemy-header consumers before editing. The focused polygon
+   note links this retained analysis. Curve +0x38, +0x3C and +0x40 remain open.
+   The shared 67-byte allocator at `0x004C7FD0` still lacks its original
+   compiler preclear; retained controls are in the runtime-state note.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -124,6 +125,8 @@ Retain these useful private products of open questions and current proofs:
   `build/claude-canonical/LaserCommands.obj` with its receipt.
 - Curve wait/proximity: `.analysis/gpt61-curve-tracking/`, the command object
   above and canonical `build/gpt61-curve-tracking/Proximity.obj` with receipt.
+- Curve polygon/rectangle dependency: `.analysis/gpt61-curve-segments/` and
+  canonical `build/gpt61-curve-segments/CancelPolygon.obj` with receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

@@ -78,6 +78,9 @@ public:
     std::int32_t slot_78() override;
     std::int32_t slot_7c() override;
     std::int32_t proximity(const Vector3& point, float radius) override;
+    std::int32_t cancel_polygon(const Vector3& center, float radius,
+                               float direction, std::int32_t sides,
+                               std::int32_t mode, std::int32_t argument) override;
 
     LaserType2Parameters parameters;
     Animation animation_0;

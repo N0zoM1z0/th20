@@ -3930,7 +3930,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004CC690,690,0x004CC941,FUN_004cc690,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004CC950,1212,0x004CCE0B,FUN_004cc950,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004CCE10,1207,0x004CD2C6,FUN_004cce10,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x004CD2D0,683,0x004CD57A,FUN_004cd2d0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x004CD2D0,683,0x004CD57A,FUN_004cd2d0,th20::LaserCurveInf::cancel_polygon,LaserCurveInf,matching,100.00,__thiscall,?cancel_polygon@LaserCurveInf@th20@@UAEHABUVector3@2@MMHHH@Z,false,src/LaserCurveCancelPolygon.cpp,GPT61/EXACT-LASER-CURVE-POLYGON-01; docs/LASER_CURVE_POLYGON_CANCELLATION_EXACT.md,authored,"Complete 683-byte Curve polygon cancellation, 159 heads and ten independent relocations. Tests samples with the exact regular-polygon predicate, marks a 512-byte mask, updates cancellation count and periodic effects, then retires the full Laser or dispatches partial segments. Correct six-argument int32 virtual +0x34 ABI."
 0x004CD580,1205,0x004CDA34,FUN_004cd580,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004CDA40,1200,0x004CDEEF,FUN_004cda40,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x004CDEF0,802,0x004CE211,FUN_004cdef0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,

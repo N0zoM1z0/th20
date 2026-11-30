@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Curve polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md) — complete 683-byte sample/mask retirement protocol, six-argument virtual ABI and ten canonical relocations; identifies the Enemy animation-selector dependency for the remaining rectangle hit counter.
 - [Curve wait command and local proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md) — complete 123-byte countdown and 272-byte rotated interval test; full integer results, native comparison order, shared derived-family address and 14 canonical relocations.
 - [Curve command-7 player homing](LASER_CURVE_COMMAND7_EXACT.md) — complete 526-byte step, first-sample origin, player-relative target velocity and interpolation; original unreachable else join, 32-bit return and 20 canonical relocations.
 - [Curve destruction and owned cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md) — authored 122-byte destructor with five owned INT3 bytes, 176-byte forward-chain/buffer cleanup and compiler deleting wrapper; full typed allocator/noexcept folds and corrected cleanup return ABI.

@@ -184,7 +184,9 @@ public:
     // concrete Laser families override the slot with segment cancellation.
     virtual std::int32_t cancel_circle(const Vector3&, float,
                                        std::int32_t, std::int32_t); // slot 30
-    virtual void slot_34() = 0;
+    virtual std::int32_t cancel_polygon(const Vector3& center, float radius,
+                                       float direction, std::int32_t sides,
+                                       std::int32_t mode, std::int32_t argument) = 0; // slot 34
     virtual void cancel_segments(const std::uint8_t* segment_mask,
                                  std::int32_t segment_count) = 0; // slot 38
     virtual void slot_3c() = 0;

@@ -2058,3 +2058,4 @@ th20::LaserCurveInf::scalar_deleting_destructor
 th20::LaserCurveInf::slot_78
 th20::LaserCurveInf::slot_7c
 th20::LaserCurveInf::proximity
+th20::LaserCurveInf::cancel_polygon
