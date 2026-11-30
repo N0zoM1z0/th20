@@ -151,8 +151,8 @@ relocations = [{ offset = 0xF, type = "REL32", symbol = "?set@Timer@th20@@QAEXH@
 source = "src/Timer.cpp"
 object = "build/core141-canonical/Timer.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
-functions = ["th20::Timer::operator-="]
-symbol = "??ZTimer@th20@@QAEXH@Z"
+functions = ["th20::Timer::subtract"]
+symbol = "?subtract@Timer@th20@@QAEXH@Z"
 target_address = 0x00429E70
 size = 28
 relocations = [{ offset = 0x11, type = "REL32", symbol = "??YTimer@th20@@QAEXH@Z", target = 0x004297A0 }]
@@ -175,7 +175,7 @@ functions = ["th20::Timer::operator--"]
 symbol = "??FTimer@th20@@QAEXH@Z"
 target_address = 0x00429420
 size = 24
-relocations = [{ offset = 0xD, type = "REL32", symbol = "??ZTimer@th20@@QAEXH@Z", target = 0x00429E70 }]
+relocations = [{ offset = 0xD, type = "REL32", symbol = "?subtract@Timer@th20@@QAEXH@Z", target = 0x00429E70 }]
 
 
 # REF-019: shared Timer and physical button protocols observed in Ending.
@@ -38219,4 +38219,106 @@ relocations = [
   { offset = 0x40F, type = "DIR32", symbol = "?native_one_56c8cc@th20@@3MB", target = 0x0056C8CC },
   { offset = 0x424, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserController@2@XZ", target = 0x0041CA90 },
   { offset = 0x452, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.timer_subtract_assign_integer]
+source = "src/Timer.cpp"
+object = "build/core141-canonical/Timer.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Timer::operator-="]
+symbol = "??ZTimer@th20@@QAEXH@Z"
+target_address = 0x004C9170
+size = 26
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?subtract@Timer@th20@@QAEXH@Z", target = 0x00429E70 },
+]
+
+[units.laser_curve_cancel_segments]
+source = "src/LaserCurveSegmentCancellation.cpp"
+object = "build/gpt61-curve-split/Cancellation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::cancel_segments"]
+symbol = "?cancel_segments@LaserCurveInf@th20@@UAEHPAEH@Z"
+target_address = 0x004CDEF0
+size = 802
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?cancel_segments@LaserCurveInf@th20@@UAEHPAEH@Z", target = 0x00569B0D },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x119, type = "REL32", symbol = "??ZTimer@th20@@QAEXH@Z", target = 0x004C9170 },
+  { offset = 0x23C, type = "REL32", symbol = "??0LaserType2Parameters@th20@@QAE@ABU01@@Z", target = 0x004C84B0 },
+  { offset = 0x25F, type = "REL32", symbol = "?fraction@Timer@th20@@QBEMXZ", target = 0x00423BD0 },
+  { offset = 0x29A, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserController@2@XZ", target = 0x0041CA90 },
+  { offset = 0x2B1, type = "REL32", symbol = "?create_laser@LaserController@th20@@QAEHHPBX@Z", target = 0x004D47F0 },
+  { offset = 0x2C0, type = "REL32", symbol = "??1LaserType2Parameters@th20@@QAE@XZ", target = 0x0048B8B0 },
+  { offset = 0x318, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.laser_curve_cancel_ellipse]
+source = "src/LaserCurveSegmentCancellation.cpp"
+object = "build/gpt61-curve-split/Cancellation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::cancel_ellipse"]
+symbol = "?cancel_ellipse@LaserCurveInf@th20@@UAEHABUVector3@2@MMMHH@Z"
+target_address = 0x004CC690
+size = 690
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x50, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x86, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x14B, type = "REL32", symbol = "?ellipse_point@geometry@th20@@YA_NMMMMMMM@Z", target = 0x00457040 },
+  { offset = 0x187, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x1C8, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x1CF, type = "REL32", symbol = "?animation_file@BulletController@th20@@QBEPAVAnimationFile@2@XZ", target = 0x004859B0 },
+  { offset = 0x20E, type = "DIR32", symbol = "$SG89286", target = 0x0056FD14 },
+  { offset = 0x220, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x2A8, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.laser_curve_cancel_star]
+source = "src/LaserCurveSegmentCancellation.cpp"
+object = "build/gpt61-curve-split/Cancellation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::cancel_star"]
+symbol = "?cancel_star@LaserCurveInf@th20@@UAEHABUVector3@2@MMMHHH@Z"
+target_address = 0x004CE8E0
+size = 694
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x50, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x86, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x14F, type = "REL32", symbol = "?star_point@geometry@th20@@YA_NMMMMMMMH@Z", target = 0x00457380 },
+  { offset = 0x18B, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x1CC, type = "REL32", symbol = "?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ", target = 0x0040C300 },
+  { offset = 0x1D3, type = "REL32", symbol = "?animation_file@BulletController@th20@@QBEPAVAnimationFile@2@XZ", target = 0x004859B0 },
+  { offset = 0x212, type = "DIR32", symbol = "$SG89316", target = 0x0056FD14 },
+  { offset = 0x224, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x2AC, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.laser_curve_split_unwind]
+source = "src/LaserCurveSegmentCancellation.cpp"
+object = "build/gpt61-curve-split/Cancellation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::cancel_segments::unwind"]
+symbol = "__unwindfunclet$?cancel_segments@LaserCurveInf@th20@@UAEHPAEH@Z$0"
+target_address = 0x00569B00
+size = 8
+compare_size = 13
+relocations = [
+  { offset = 0x4, type = "REL32", symbol = "??1LaserType2Parameters@th20@@QAE@XZ", target = 0x0048B8B0 },
+]
+
+[units.laser_curve_split_eh_handler]
+source = "src/LaserCurveSegmentCancellation.cpp"
+object = "build/gpt61-curve-split/Cancellation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserCurveInf::cancel_segments::eh_handler"]
+symbol = "__ehhandler$?cancel_segments@LaserCurveInf@th20@@UAEHPAEH@Z"
+target_address = 0x00569B0D
+size = 42
+relocations = [
+  { offset = 0x12, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x1C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x21, type = "DIR32", symbol = "__ehfuncinfo$?cancel_segments@LaserCurveInf@th20@@UAEHPAEH@Z", target = 0x005AAD5C },
+  { offset = 0x26, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]

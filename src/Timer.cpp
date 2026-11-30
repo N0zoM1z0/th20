@@ -25,8 +25,12 @@ void Timer::operator+=(std::int32_t amount) {
     add(static_cast<float>(amount));
 }
 
-void Timer::operator-=(std::int32_t amount) {
+void Timer::subtract(std::int32_t amount) {
     *this += static_cast<std::int32_t>(-static_cast<std::uint32_t>(amount));
+}
+
+void Timer::operator-=(std::int32_t amount) {
+    subtract(amount);
 }
 
 void Timer::operator++() {
@@ -38,7 +42,7 @@ void Timer::operator++(int) {
 }
 
 void Timer::operator--(int) {
-    *this -= 1;
+    subtract(1);
 }
 
 bool Timer::at_least(std::int32_t value) const {

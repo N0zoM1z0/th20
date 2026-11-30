@@ -78,7 +78,7 @@ address,name,module,confidence,evidence
 0x00422D90,th20::Timer::Timer(),Timer,high,REF-019
 0x0040FF90,th20::Timer::operator int,Timer,high,REF-019
 0x00472040,th20::Timer::operator%,Timer,high,REF-019
-0x00429E70,th20::Timer::operator-=,Timer,high,REF-019
+0x00429E70,th20::Timer::subtract,Timer,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x00423540,th20::Timer::operator++,Timer,high,REF-019
 0x00429420,th20::Timer::operator--,Timer,high,REF-019
 0x004495A0,th20::InputButtonState::current_bits,InputState,high,REF-019
@@ -1178,3 +1178,9 @@ address,name,module,confidence,evidence
 0x0048BCE0,std::pmr::vector<th20::EnemyAnimationLink>::operator[],StdLibrary,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004D6B80,th20::Enemy::animation,Enemy,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004CB510,th20::LaserCurveInf::count_rectangle_hits,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
+0x004C9170,th20::Timer::operator-=,Timer,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004CDEF0,th20::LaserCurveInf::cancel_segments,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004CC690,th20::LaserCurveInf::cancel_ellipse,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004CE8E0,th20::LaserCurveInf::cancel_star,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x00569B00,th20::LaserCurveInf::cancel_segments::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x00569B0D,th20::LaserCurveInf::cancel_segments::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md

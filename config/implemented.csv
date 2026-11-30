@@ -76,7 +76,7 @@ th20::Vector3::operator+=
 th20::Timer::Timer()
 th20::Timer::operator int
 th20::Timer::operator%
-th20::Timer::operator-=
+th20::Timer::subtract
 th20::Timer::operator++
 th20::Timer::operator--
 th20::InputButtonState::current_bits
@@ -2062,3 +2062,9 @@ th20::LaserCurveInf::cancel_polygon
 std::pmr::vector<th20::EnemyAnimationLink>::operator[]
 th20::Enemy::animation
 th20::LaserCurveInf::count_rectangle_hits
+th20::Timer::operator-=
+th20::LaserCurveInf::cancel_segments
+th20::LaserCurveInf::cancel_ellipse
+th20::LaserCurveInf::cancel_star
+th20::LaserCurveInf::cancel_segments::unwind
+th20::LaserCurveInf::cancel_segments::eh_handler

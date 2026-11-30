@@ -189,10 +189,14 @@ public:
     virtual std::int32_t cancel_polygon(const Vector3& center, float radius,
                                        float direction, std::int32_t sides,
                                        std::int32_t mode, std::int32_t argument) = 0; // slot 34
-    virtual void cancel_segments(const std::uint8_t* segment_mask,
-                                 std::int32_t segment_count) = 0; // slot 38
-    virtual void slot_3c() = 0;
-    virtual void slot_40() = 0;
+    virtual std::int32_t cancel_segments(std::uint8_t* segment_mask,
+                                        std::int32_t segment_count) = 0; // slot 38
+    virtual std::int32_t cancel_ellipse(const Vector3& center, float axis_x,
+                                      float axis_y, float direction,
+                                      std::int32_t mode, std::int32_t argument) = 0; // slot 3C
+    virtual std::int32_t cancel_star(const Vector3& center, float radius_a,
+                                   float radius_b, float direction, std::int32_t sides,
+                                   std::int32_t mode, std::int32_t argument) = 0; // slot 40
     virtual std::int32_t erase(std::int32_t, std::int32_t) = 0; // slot 44
     virtual std::int32_t proximity(const Vector3&, float) = 0; // slot 48
     virtual std::int32_t check_player_collision(std::int32_t mode) = 0; // slot 4C

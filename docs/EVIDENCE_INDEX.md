@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Curve segment retirement and remaining shape cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md) — complete 802-byte mutable-mask splitter, 690/694-byte ellipse/star methods, corrected 28/26-byte Timer core/facade and full compiler EH code/data ownership.
 - [Curve rectangle hits and Enemy animation selection](LASER_CURVE_RECTANGLE_HITS_EXACT.md) — complete 1,116-byte hit/overlap/weight protocol, 45-byte real Enemy member and 33-byte library index; independent Line constant bindings, original query order and six-argument virtual ABI.
 - [Curve polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md) — complete 683-byte sample/mask retirement protocol, six-argument virtual ABI and ten canonical relocations.
 - [Curve wait command and local proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md) — complete 123-byte countdown and 272-byte rotated interval test; full integer results, native comparison order, shared derived-family address and 14 canonical relocations.

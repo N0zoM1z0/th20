@@ -1129,3 +1129,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004CD2D0,th20::LaserCurveInf::cancel_polygon,683,matching,100.00,laser_curve_cancel_polygon,GPT61/EXACT-LASER-CURVE-POLYGON-01; docs/LASER_CURVE_POLYGON_CANCELLATION_EXACT.md
 0x004D6B80,th20::Enemy::animation,45,matching,100.00,enemy_animation_selection,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004CB510,th20::LaserCurveInf::count_rectangle_hits,1116,matching,100.00,laser_curve_rectangle_hits,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
+0x00429E70,th20::Timer::subtract,28,matching,100.00,timer_subtract_integer,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004C9170,th20::Timer::operator-=,26,matching,100.00,timer_subtract_assign_integer,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004CDEF0,th20::LaserCurveInf::cancel_segments,802,matching,100.00,laser_curve_cancel_segments,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004CC690,th20::LaserCurveInf::cancel_ellipse,690,matching,100.00,laser_curve_cancel_ellipse,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x004CE8E0,th20::LaserCurveInf::cancel_star,694,matching,100.00,laser_curve_cancel_star,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md

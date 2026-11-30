@@ -77,7 +77,7 @@ th20::Vector3::operator+=,0x004296E0,function
 th20::Timer::Timer(),0x00422D90,function
 th20::Timer::operator int,0x0040FF90,function
 th20::Timer::operator%,0x00472040,function
-th20::Timer::operator-=,0x00429E70,function
+th20::Timer::subtract,0x00429E70,function
 th20::Timer::operator++,0x00423540,function
 th20::Timer::operator--,0x00429420,function
 th20::InputButtonState::current_bits,0x004495A0,function
@@ -2065,3 +2065,9 @@ th20::LaserCurveInf::cancel_polygon,0x004CD2D0,function
 std::pmr::vector<th20::EnemyAnimationLink>::operator[],0x0048BCE0,function
 th20::Enemy::animation,0x004D6B80,function
 th20::LaserCurveInf::count_rectangle_hits,0x004CB510,function
+th20::Timer::operator-=,0x004C9170,function
+th20::LaserCurveInf::cancel_segments,0x004CDEF0,function
+th20::LaserCurveInf::cancel_ellipse,0x004CC690,function
+th20::LaserCurveInf::cancel_star,0x004CE8E0,function
+th20::LaserCurveInf::cancel_segments::unwind,0x00569B00,function
+th20::LaserCurveInf::cancel_segments::eh_handler,0x00569B0D,function

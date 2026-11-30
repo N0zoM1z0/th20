@@ -84,6 +84,13 @@ public:
     std::int32_t count_rectangle_hits(
         const Vector3& center, const Vector3& size, float direction,
         std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap) override;
+    std::int32_t cancel_segments(std::uint8_t* segment_mask,
+                                 std::int32_t segment_count) override;
+    std::int32_t cancel_ellipse(const Vector3& center, float axis_x, float axis_y,
+                              float direction, std::int32_t mode, std::int32_t argument) override;
+    std::int32_t cancel_star(const Vector3& center, float radius_a, float radius_b,
+                           float direction, std::int32_t sides,
+                           std::int32_t mode, std::int32_t argument) override;
 
     LaserType2Parameters parameters;
     Animation animation_0;

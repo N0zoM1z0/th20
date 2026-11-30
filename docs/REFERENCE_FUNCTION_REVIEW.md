@@ -762,6 +762,11 @@ is 54 functions/3,930 bytes, source-present 83, exact-origin-pending 25.
 Dirty/sentinel Timer, signed conversion/remainder, four stepping operations and
 all thirty-two held indices/bit31/full-byte preservation tests pass.
 
+The subtraction core/facade roles and their authored-origin review have since
+been updated in [Curve segment cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md).
+That correction preserves the original postfix-decrement call and leaves the
+integer `+=` frontier open.
+
 EndingInf's actual 0x28 owner and Script's 0xF0 layout are corroborated, with
 three typed Timers, two five-handle arrays, two Vector3 values, four files,
 sixteen typed handles and a sixteen-byte Worker at 0xDC. Native construction,
