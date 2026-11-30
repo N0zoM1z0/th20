@@ -23,7 +23,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Curve segment/shape cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md):
+- Latest [Base Laser construction](LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md):
+  complete 522-byte body and five owned INT3 bytes, including aggregate
+  flag/word-pair initialization, real floating factors and the existing
+  24-element command wrapper. Shared noexcept EH and typed link folds agree.
+- [Curve segment/shape cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md):
   mutable-mask trimming and child-Curve creation at +0x38, plus ellipse/star
   cancellation at +0x3C/+0x40. The Timer assignment facade and arithmetic core
   are separated with their original bytes; postfix decrement retains its
@@ -39,7 +43,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) have matching evidence.
   Family collision, command and hit-record notes are linked through
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: the real Timer interface correction affects the
+- Base constructor replay scope: six units share its freshly built canonical
+  object; the new word-pair view affects 123 existing units in 57 other
+  providers. All 129 passed with 58 fresh objects, reusing the Base build;
+  thirteen supporting code/data and vtable checks passed. Proof and selections
+  are in
+  `.analysis/gpt61-laser-base-ctor/`.
+- Previous replay scope: the real Timer interface correction affects the
   captured 1,217 existing units in 376 providers. Six new units share the Timer
   object and one new cancellation object, selecting 1,223 units in 377 source
   providers. All 1,223 passed fresh canonical replay; twelve supporting
@@ -55,13 +65,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser foundation.** Compare the live `Laser::Laser()` candidate in
-   `src/LaserBase.cpp` with the 522-byte native constructor at `0x004C85B0`.
-   Reconcile its dedicated 24-element wrapper and EH ownership using current
-   objects; older candidate sizes in the constructor note predate later input
-   changes. The shared 67-byte allocator at `0x004C7FD0` still lacks its original
-   compiler preclear; retained controls are in the runtime-state note. Integer
-   Timer `+=` remains a 33-byte candidate against 31 native bytes.
+1. **Shared allocator and Timer compiler frontiers.** The shared 67-byte
+   allocator at `0x004C7FD0` still lacks its original compiler preclear;
+   retained controls are in the runtime-state note. Integer Timer `+=`
+   remains a 33-byte candidate against 31 native bytes. The Base constructor
+   is now exact; its old array/EH hypothesis is resolved.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -137,6 +145,8 @@ Retain these useful private products of open questions and current proofs:
 - Curve segment/shape cancellation: `.analysis/gpt61-curve-split/`, canonical
   `build/gpt61-curve-split/Cancellation.obj` and the existing
   `build/core141-canonical/Timer.obj`, with their receipts.
+- Base Laser construction: `.analysis/gpt61-laser-base-ctor/` and the existing
+  canonical `build/gpt61-player-state-canonical/LaserBase.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

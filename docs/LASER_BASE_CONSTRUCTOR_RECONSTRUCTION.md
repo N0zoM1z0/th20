@@ -1,10 +1,10 @@
 # `Laser::Laser()` — native common-prefix construction
 
-The base constructor at `0x004C85B0` owns the complete 522-byte native body.
-It initializes the common `Laser` object prefix of exactly `0x6F8` bytes. The
-natural C++ implementation is `src/LaserBase.cpp`; the object remains abstract
-and concrete family constructors install their own vtable immediately after
-this base constructor returns.
+The base constructor at `0x004C85B0` now reproduces all 522 native body bytes
+and five owned INT3 bytes. It initializes the common `Laser` object prefix of
+exactly `0x6F8` bytes. The natural C++ implementation is `src/LaserBase.cpp`;
+concrete family constructors install their own vtable after this base
+constructor returns.
 
 ## Recovered object boundaries
 
@@ -13,13 +13,15 @@ this base constructor returns.
 - The three base timers start at `+0x28`, `+0x38`, and `+0x48`.
 - Position and velocity are real three-float `Vector3` subobjects at `+0x58`
   and `+0x64`.
-- The scalar motion lanes span `+0x70` through `+0x80`; handle words occupy
-  `+0x84`, `+0x88`, and `+0x8C`.
+- The scalar motion lanes span `+0x70` through `+0x80`; the floating factors
+  at `+0x84` and `+0x88` are independently consumed by Line advance and Curve
+  update. The handle occupies `+0x8C`.
 - Twenty-four real `ExtendedCommand` objects occupy `+0x90..+0x68F`, each with
   a `0x40` stride. `command_index` is at `+0x690`, the 64-bit active-command
-  mask at `+0x698`, and the trailing timers at `+0x6AC` and `+0x6BC`.
+  mask at `+0x698`. Another two-word record starts at `+0x6A0`; its role
+  remains unresolved. The trailing timers start at `+0x6AC` and `+0x6BC`.
 - The controller/context tail begins at `+0x6CC`; the owned
-  `IntrusiveLink<EclRuntime>*` is at `+0x6D8`, followed by two neutral words.
+  `LaserRuntimeState*` is at `+0x6D8`, followed by two neutral words.
   The signed family/type discriminator is at `+0x6E4`, the sentinel word at
   `+0x6E8`, and `Context*` at `+0x6F0`. The last word at `+0x6F4` is also
   covered by the final clear.
@@ -30,27 +32,44 @@ initializers. It then calls `memset(this, 0, 0x6F8)` and finally performs the
 integer `Timer::operator=(0)` on the age timer at `+0x28`. Thus the pre-clear
 `+0x6E8 = -1` write is intentionally overwritten; the final object state has
 that word zero. The otherwise-uninitialized `+0x04` and `+0x6F4` words are
-also zeroed by the full-prefix clear. This ordering is retained in C++ rather
-than replacing the object with opaque padding or a fabricated initializer.
+also zeroed by the full-prefix clear. The C++ body preserves that ordering.
 
-## Targeted validation — deliberately NONEXACT
+## Initialization and compiler evidence
 
-The locked MSVC x86 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
-probe compiles `src/LaserBase.cpp` independently. Its natural COFF body is
-514 bytes versus the 522-byte native body. The remaining code-generation
-difference is not credited as a match: the original uses its own EH/security
-prologue and a separate 24-element constructor wrapper, while the current
-compiler emits its native array-construction helper. No assembly, dead jumps,
-NOPs or padding are added to imitate those eight bytes.
+The native instruction sequence clears the flag record and each
+word-pair with grouped stores. Aggregate initialization reproduces those
+operations. It also initializes `+0x84` and `+0x88` as floating values and
+leaves `+0x694` untouched until the whole-prefix clear. The two-word record
+at `+0x6A0` retains aliases for its existing scalar names.
 
-The 32-bit compile statically verifies the complete `Laser` size and all
-recovered member offsets. Targeted probes also compile `LaserParameters.cpp`,
-`LaserFactory.cpp`, `LaserRegistration.cpp`, and the Line, Beam and Infinite
-circle-cancellation implementations against the new base constructor. The
-Type0 parameter constructor is now explicitly `noexcept`, preserving its
-native no-extra-EH call boundary in the concrete Line constructor. The
-independent Beam and Infinite structural audits remain green, and the separate
-Curve path-state constructor remains a strict exact replay. This constructor is
-tracked as `reconstructed`, not `matching`; the class name and game-authored
-object lifecycle are supported by the family vtables/factories and native
-member construction, while original source spelling remains inferred.
+The preceding live object contained 552 complete contribution bytes. Older
+514/556-byte observations predate later shared-input changes and no longer
+describe that candidate. The earlier array/EH hypothesis is resolved: the
+accepted 24-element `LaserExtendedCommands` constructor supplies the native
+call at `0x004C81F0`. Correcting the initialization operations produces the
+native body with that existing wrapper and exception protocol.
+
+The locked MSVC 19.44.35211 x86 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
+/sdl /EHsc` build supplies a complete 527-byte COFF contribution. All 125
+instruction heads agree with the attested Ghidra listing, and all fourteen
+relocations replay from existing independent bindings. Five emitted INT3
+bytes match at `0x004C87BA..0x004C87BE`; the following alignment byte before
+the Controller constructor is outside this contribution.
+
+The emitted `IntrusiveLink<Laser>` constructor matches the complete 63-byte
+established DamageRegion specialization at `0x00418A10`. The complete
+29-byte noexcept handler folds with the existing handler at `0x00567600`.
+Its relocation-free 36-byte FuncInfo is independently located by its whole
+contents at `0x005A91B8`. These supporting folds add no authored credit.
+
+## Validation scope
+
+`laser_base_ctor` uses the existing canonical
+`build/gpt61-player-state-canonical/LaserBase.obj` and receipt. Its six exact
+units pass complete canonical replay after the fresh build. The new word-pair
+view in `LaserParameters.hpp` also affects 123 existing units in 57 other
+providers, selected from captured include closures. All 129 units passed with
+58 fresh objects; the six Base units reused the just-completed canonical
+build. Thirteen supporting code/data and vtable proofs also passed. Private
+listings, the initial candidate difference, independent proof, source selection and replay
+logs are retained under `.analysis/gpt61-laser-base-ctor/`.

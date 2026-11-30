@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Base Laser construction](LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md) — complete 522-byte body and five owned INT3 bytes, aggregate flag/word-pair initialization, floating factors and independent typed-link/noexcept EH support.
 - [Curve segment retirement and remaining shape cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md) — complete 802-byte mutable-mask splitter, 690/694-byte ellipse/star methods, corrected 28/26-byte Timer core/facade and full compiler EH code/data ownership.
 - [Curve rectangle hits and Enemy animation selection](LASER_CURVE_RECTANGLE_HITS_EXACT.md) — complete 1,116-byte hit/overlap/weight protocol, 45-byte real Enemy member and 33-byte library index; independent Line constant bindings, original query order and six-argument virtual ABI.
 - [Curve polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md) — complete 683-byte sample/mask retirement protocol, six-argument virtual ABI and ten canonical relocations.

@@ -260,7 +260,12 @@ public:
             std::uint32_t upper_30 : 30;
         } active_command_fields;
     };
-    std::uint32_t field_6a0, field_6a4, field_6a8;
+    // The native constructor clears this two-word record together.
+    union {
+        struct { std::uint32_t field_6a0, field_6a4; };
+        struct { std::uint32_t low, high; } field_6a0_words;
+    };
+    std::uint32_t field_6a8;
     Timer timer_6ac, timer_6bc;
     std::uint32_t field_6cc, field_6d0, field_6d4;
     LaserRuntimeState* runtime_state_6d8;
