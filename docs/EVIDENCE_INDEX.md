@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Line and Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md) — complete 972/742-byte splitters, implicit Type0 copy, low-bit transfer and independently located EH code/data.
 - [Line and Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md) — six complete polygon/ellipse/star methods, 7,279 bytes and 189 independent relocations; distinct endpoint/effect/full-hit handling and one-time star radius computation.
 - [Base defaults, Line clone and Beam creation](LASER_BASE_DISPATCH_EXACT.md) — Base/Curve/Beam 34-entry dispatch arrays, real Base link detach and derived polar ownership, pointer-returning 56-byte clone, 39-byte Beam retirement, exact unsigned-bit setter and joint 92/122-byte allocation/construction.
 - [Curve allocation and concrete virtual defaults](LASER_CURVE_CREATION_EXACT.md) — complete 92-byte typed allocation, defaulted 159-byte constructor, seven real Base defaults and all 34 Curve dispatch fields; unchanged 492-byte Controller caller and corrected compiler origin.

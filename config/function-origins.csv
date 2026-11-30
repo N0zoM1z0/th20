@@ -3886,7 +3886,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C87C0,authored,LaserParameters,authored,high,"CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Complete179-byte noexcept LaserInf constructor over genuine0x58 TaskInfo-derived storage, actual observed list, two Vector3 values, count0, initial handle65536, file/context pointers and diagnostic. Independent AV LaserInf/TaskInf hierarchy, native88-byte deleting size, full source layout and complete184-byte comparison including all5 emitted INT3 bytes establish the owner. Full flags5 support strictly replays. Resource lifetime and individual Laser owners remain open; custom diagnostic/handle protocol establishes authored origin."
 0x004C8880,authored,LaserInfiniteInf,authored,high,CORE/EXACT-1227; docs/LASER_INFINITE_CONSTRUCTOR_EXACT.md; vtable 0x005712E8 and 0x1338 factory allocation; exact base/Type1/Animation subobject offsets independently decoded
 0x004C88E0,authored,LaserLineInf,authored,high,"CORE/EXACT-1228; docs/LASER_LINE_CONSTRUCTOR_EXACT.md; source diagnostic in original create_laser path names LaserLineInf; native 0x18F8 factory allocation, vtable 0x00571148 and member construction offsets independently agree"
-0x004C8940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C8940,compiler,LaserParameters,exclude,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x004C8A40,compiler,LaserBeamInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C8A70,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004C8AF0,authored,Laser,authored,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native Laser vtable and shared 0x3C LaserRuntimeState factory/constructor establish +0x6D8 ownership
@@ -3934,8 +3934,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004CD580,authored,LaserInfiniteInf,authored,high,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
 0x004CDA40,authored,LaserLineInf,authored,high,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
 0x004CDEF0,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
-0x004CE220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004CE510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004CE220,authored,LaserInfiniteInf,authored,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
+0x004CE510,authored,LaserLineInf,authored,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x004CE8E0,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x004CEBA0,unknown,Laser,review,pending,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004CEBB0,authored,LaserInfiniteInf,authored,high,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
@@ -7056,6 +7056,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00569248,compiler,CxxRuntime,exclude,high,docs/CARD_START1896_STRICT_EXACT.md; whole compiler-owned Card-start EH contribution and independently anchored two-state map
 0x00569B00,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x00569B0D,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
+0x00569B40,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
+0x00569B4D,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
+0x00569B80,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
+0x00569B8D,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x00569BC0,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x00569BCD,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x00569C00,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md

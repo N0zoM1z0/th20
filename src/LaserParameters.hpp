@@ -15,6 +15,13 @@ struct LaserRuntimeState;
 struct LaserParameterFlags { std::uint32_t word; };
 static_assert(sizeof(LaserParameterFlags) == 4);
 
+// Aggregate Type0 flag view used by the Infinite-to-Line segment transfer.
+struct LaserType0FlagFields {
+    std::uint32_t bit_0 : 1;
+    std::uint32_t upper_31 : 31;
+};
+static_assert(sizeof(LaserType0FlagFields) == 4);
+
 // Four real dispatcher temporaries, with separate command-vector lifetimes.
 // Neutral field names retain unresolved opcode-specific roles.
 struct LaserType0Parameters {
@@ -23,7 +30,7 @@ struct LaserType0Parameters {
     std::uint32_t type, color;
     float radial_offset;
     std::uint32_t command_index;
-    union { std::uint32_t flags; LaserParameterFlags flags_alias_34; };
+    union { LaserType0FlagFields flags_alias_34; std::uint32_t flags; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t field_48, field_4c, view_index;
     LaserType0Parameters() noexcept;

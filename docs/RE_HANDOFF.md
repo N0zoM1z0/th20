@@ -23,14 +23,20 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Line/Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md):
+- Latest [Line/Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md):
+  complete 972/742-byte splitters preserve prefix trimming, distinct child
+  creation rules and Type1-to-Type0 flag transfer. The implicit Type0 copy,
+  both compiler cleanup/handler contributions and their full metadata graphs
+  are independently proved. Type0's shared flag view changes its captured
+  include closure: 144 existing units in 61 sources, plus seven new units in
+  two providers, select 151 units in 63 sources. All 151 fresh canonical
+  comparisons pass; sixteen supporting code/data checks cover the affected
+  dispatch, lifetime and EH graphs. Evidence and selections are in
+  `.analysis/gpt61-linear-segments/`.
+- [Line/Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md):
   six complete polygon/ellipse/star methods preserve 16-pixel sampling,
   distinct endpoint/effect/retirement rules and one-time star radius squaring.
-  Only the two new providers change; all six units passed with two fresh
-  objects and full instruction/relocation/literal proof. Existing providers
-  retain their prior evidence.
-  Full code/relocation proof and controls are in
-  `.analysis/gpt61-linear-cancellation/`.
+  Their six comparisons are included in the current header closure.
 - [Base dispatch and Beam creation](LASER_BASE_DISPATCH_EXACT.md):
   all 34 method fields agree independently for Base, Curve and Beam. Base
   owns its real defaults and +0x24 detach; four derived classes own the shared
@@ -43,12 +49,6 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   complete comparisons. Curve initialization, path/sample processing,
   cancellation, frame methods and lifetime proofs are linked through
   [the evidence index](EVIDENCE_INDEX.md), alongside Controller/family work.
-- Base/Beam replay scope: changed Base/family headers and existing providers
-  affect 130 existing units in 58 sources. Eight new physical units and the
-  moved polar provider select 138 units in 59 sources. All 138 fresh canonical
-  comparisons and fourteen supporting code/data/dispatch checks passed.
-  Full proofs and selections are in `.analysis/gpt61-laser-base-dispatch/`.
-  Unchanged providers retain their earlier evidence.
 - Remaining stale providers predate this work and are disjoint from this
   checkpoint's captured include closure. The list is
   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; earlier reasons
@@ -57,13 +57,9 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family overrides.** Implement Line and Infinite segment
-   cancellation at `0x004CE510`/`0x004CE220`; their native analysis is retained
-   in `.analysis/gpt61-linear-cancellation/native.c` and `shapes.asm`.
-   Reconcile the Type0 copy constructor at `0x004C8940` and complete split EH
-   before accepting the bodies. Then finish rectangle hit counts, the declared
-   proximity overrides, Infinite command
-   dispatch at `0x004D12E0`, and Line +0x6C at `0x004D49E0`. Their legacy
+1. **Remaining family overrides.** Finish Line/Infinite rectangle hit counts,
+   declared proximity overrides, Infinite command dispatch at `0x004D12E0`,
+   and Line +0x6C at `0x004D49E0`. Their legacy
    allocation interfaces remain unresolved; require joint native 92-byte
    allocation/constructor proof before replacing them. Beam and Curve now use
    the shared typed allocator directly. The 216-byte Type3 parameter copy is
@@ -163,6 +159,8 @@ Retain these useful private products of open questions and current proofs:
   manifest, with their receipts.
 - Linear shape cancellation: `.analysis/gpt61-linear-cancellation/` and
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
+- Linear segment cancellation: `.analysis/gpt61-linear-segments/` and
+  canonical `build/gpt61-linear-segments/{Line,Infinite}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

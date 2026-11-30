@@ -69,5 +69,5 @@ unchanged executable inputs and require no replay for this checkpoint.
 
 Private listings, source controls, complete relocation proof and replay log
 are in `.analysis/gpt61-linear-cancellation/`. The same folder retains bounded
-native segment-splitting analysis for the next step; those methods and their
-parameter-copy/EH ownership remain separate unfinished work.
+native segment-splitting analysis; the complete methods and parameter-copy/EH
+ownership are covered by [the segment note](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md).

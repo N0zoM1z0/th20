@@ -2085,3 +2085,10 @@ th20::LaserLineInf::cancel_star,0x004CF080,function
 th20::LaserInfiniteInf::cancel_polygon,0x004CD580,function
 th20::LaserInfiniteInf::cancel_ellipse,0x004CC950,function
 th20::LaserInfiniteInf::cancel_star,0x004CEBB0,function
+th20::LaserLineInf::cancel_segments,0x004CE510,function
+th20::LaserLineInf::cancel_segments::unwind,0x00569B80,function
+th20::LaserLineInf::cancel_segments::eh_handler,0x00569B8D,function
+th20::LaserInfiniteInf::cancel_segments,0x004CE220,function
+th20::LaserInfiniteInf::cancel_segments::unwind,0x00569B40,function
+th20::LaserInfiniteInf::cancel_segments::eh_handler,0x00569B4D,function
+th20::LaserType0Parameters::LaserType0Parameters(copy),0x004C8940,function

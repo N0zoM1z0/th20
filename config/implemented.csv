@@ -2082,3 +2082,10 @@ th20::LaserLineInf::cancel_star
 th20::LaserInfiniteInf::cancel_polygon
 th20::LaserInfiniteInf::cancel_ellipse
 th20::LaserInfiniteInf::cancel_star
+th20::LaserLineInf::cancel_segments
+th20::LaserLineInf::cancel_segments::unwind
+th20::LaserLineInf::cancel_segments::eh_handler
+th20::LaserInfiniteInf::cancel_segments
+th20::LaserInfiniteInf::cancel_segments::unwind
+th20::LaserInfiniteInf::cancel_segments::eh_handler
+th20::LaserType0Parameters::LaserType0Parameters(copy)
