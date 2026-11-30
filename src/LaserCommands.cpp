@@ -31,7 +31,7 @@ std::int32_t Laser::slot_68() { return 0; }
 std::int32_t Laser::slot_6c() { return 0; }
 std::int32_t Laser::slot_70() { return 0; }
 std::int32_t Laser::slot_74() { return 0; }
-std::int32_t Laser::slot_80() { return 0; }
+Laser* Laser::clone() { return nullptr; }
 
 std::int32_t LaserLineInf::advance_command1() {
     if (commands.at(1).timer.at_least(commands.at(1).word_30)) {

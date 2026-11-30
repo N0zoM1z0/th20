@@ -23,66 +23,40 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Curve creation](LASER_CURVE_CREATION_EXACT.md): the shared typed
-  allocator emits all 92 native bytes. Seven real Base null-result methods
-  complete Curve's 34-entry dispatch array. Its defaulted constructor retains
-  all 159 bytes and is now compiler-classified, removing its former authored
-  credit. Controller creation retains its complete 492-byte contribution.
-- [Base Laser construction](LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md):
-  complete 522-byte body and five owned INT3 bytes, including aggregate
-  flag/word-pair initialization, real floating factors and the existing
-  24-element command wrapper. Shared noexcept EH and typed link folds agree.
-- [Curve segment/shape cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md):
-  mutable-mask trimming and child-Curve creation at +0x38, plus ellipse/star
-  cancellation at +0x3C/+0x40. The Timer assignment facade and arithmetic core
-  are separated with their original bytes; postfix decrement retains its
-  existing direct core call. Split parameter lifetime has complete EH evidence.
-- [Curve rectangle hits](LASER_CURVE_RECTANGLE_HITS_EXACT.md) and
-  [polygon cancellation](LASER_CURVE_POLYGON_CANCELLATION_EXACT.md) are exact.
-- Curve [wait/proximity](LASER_CURVE_WAIT_PROXIMITY_EXACT.md),
-  [command-7 homing](LASER_CURVE_COMMAND7_EXACT.md) and
-  [owned destruction/cleanup](LASER_CURVE_LIFETIME_RECONSTRUCTION.md) are exact.
-  Other family [default lifetimes](LASER_DEFAULT_LIFETIMES_EXACT.md),
-  [Controller destruction](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md),
-  [frame update](LASER_CONTROLLER_FRAME_RECONSTRUCTION.md) and
-  [group-12 draw](LASER_CONTROLLER_DRAW_RECONSTRUCTION.md) have matching evidence.
-  Family collision, command and hit-record notes are linked through
-  [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: the Base/Curve declarations and three providers affect
-  129 existing units in 58 sources. Adding Curve allocation selects 130 units;
-  its two creation-provider units reuse the fresh object, while 128 consumers
-  use 57 cold builds. All 130 passed, as did fourteen supporting code/data and
-  dispatch checks. Proof and selections are in
-  `.analysis/gpt61-curve-creation/`.
-- Base constructor replay scope: six units share its freshly built canonical
-  object; the new word-pair view affects 123 existing units in 57 other
-  providers. All 129 passed with 58 fresh objects, reusing the Base build;
-  thirteen supporting code/data and vtable checks passed. Proof and selections
-  are in
-  `.analysis/gpt61-laser-base-ctor/`.
-- Previous replay scope: the real Timer interface correction affects the
-  captured 1,217 existing units in 376 providers. Six new units share the Timer
-  object and one new cancellation object, selecting 1,223 units in 377 source
-  providers. All 1,223 passed fresh canonical replay; twelve supporting
-  code/data and vtable checks also passed. Proof and compiler controls are in
-  `.analysis/gpt61-curve-split/`. Unchanged providers retain earlier evidence.
-- The runtime-state allocator's compiler preclear remains open in
-  [the focused note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
+- Latest [Base dispatch and Beam creation](LASER_BASE_DISPATCH_EXACT.md):
+  all 34 method fields agree independently for Base, Curve and Beam. Base
+  owns its real defaults and +0x24 detach; four derived classes own the shared
+  polar method, with Line as canonical physical owner. Line +0x80 is a
+  56-byte pointer-returning clone. Beam erase/setter match all 39/42 bytes;
+  typed allocation/defaulted construction match 92/122 bytes. The constructor
+  retains exactness with corrected compiler origin.
+- [Curve creation](LASER_CURVE_CREATION_EXACT.md) and
+  [Base construction](LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md) retain their
+  complete comparisons. Curve initialization, path/sample processing,
+  cancellation, frame methods and lifetime proofs are linked through
+  [the evidence index](EVIDENCE_INDEX.md), alongside Controller/family work.
+- Current replay scope: changed Base/family headers and existing providers
+  affect 130 existing units in 58 sources. Eight new physical units and the
+  moved polar provider select 138 units in 59 sources. All 138 fresh canonical
+  comparisons and fourteen supporting code/data/dispatch checks passed.
+  Full proofs and selections are in `.analysis/gpt61-laser-base-dispatch/`.
+  Unchanged providers retain their earlier evidence.
 - Remaining stale providers predate this work and are disjoint from this
-  checkpoint's captured include closure. The current list is
+  checkpoint's captured include closure. The list is
   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; earlier reasons
   are in `.analysis/gpt61-curve-session/unrelated-stale-reasons.txt`.
   Review those owners individually rather than replaying the whole graph.
 
 ## Next work
 
-1. **Base dispatch and remaining family creation.** The native Base +0x04
-   method is the empty two-argument head at `0x00414B60`, while all four
-   derived families use the 66-byte polar method at `0x004D67E0`. The current
-   source assigns that shared derived method to Base. Reconcile its canonical
-   ownership, Base +0x24 at `0x004D2410` and the remaining Base
-   defaults before claiming the Base dispatch array. Line/Infinite/Beam still
-   need their actual overrides and joint 92-byte allocation/constructor proof.
+1. **Remaining family overrides.** Implement Line and Infinite's declared
+   shape/segment/proximity overrides, Infinite command
+   dispatch at `0x004D12E0`, and Line +0x6C at `0x004D49E0`. Their legacy
+   allocation interfaces remain unresolved; require joint native 92-byte
+   allocation/constructor proof before replacing them. Beam and Curve now use
+   the shared typed allocator directly. The 216-byte Type3 parameter copy is
+   already exact and passed this replay; its old near-exact note is resolved
+   in [the flag-view evidence](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md).
 2. **Shared allocator and Timer compiler frontiers.** Private class controls
    with a direct pointer at either runtime record +0x30 or +0x34 jointly match
    the 67-byte allocator, 118-byte constructor and 31-byte preclear helper.
@@ -171,6 +145,10 @@ Retain these useful private products of open questions and current proofs:
 - Curve creation: `.analysis/gpt61-curve-creation/` and the existing canonical
   `build/gpt61-player-state-canonical/LaserCurveConstructor.obj` and
   `build/core195-canonical/LaserFactory.obj`, with their receipts.
+- Base/Beam dispatch: `.analysis/gpt61-laser-base-dispatch/`, canonical
+  `build/gpt61-laser-base-dispatch/Derived.obj` and the existing Base, Beam
+  constructor, command-method and Controller creator objects named in the
+  manifest, with their receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

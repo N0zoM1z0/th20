@@ -71,7 +71,14 @@ struct LaserType3Parameters {
     std::uint32_t handle, field_2c;
     float field_30;
     std::uint32_t field_34;
-    union { std::uint32_t flags; LaserParameterFlags flags_alias_38; };
+    union {
+        std::uint32_t flags;
+        LaserParameterFlags flags_alias_38;
+        struct {
+            std::uint32_t bit_0 : 1;
+            std::uint32_t upper_31 : 31;
+        } flag_fields;
+    };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t view_index;
     LaserType3Parameters() noexcept;
@@ -169,37 +176,37 @@ public:
     void select_context(std::int32_t index);
     virtual void set_position(const Vector3&);            // slot 00
     virtual void point_at_distance(float, Vector3&);      // slot 04
-    virtual void slot_08() = 0;
+    virtual void slot_08();
     virtual void set_parameter_flag(std::uint32_t);       // slot 0C; common no-op for Line/Curve/Infinite
-    virtual std::int32_t build_hit_records(LaserRuntimeState* output) = 0; // slot 10
-    virtual std::int32_t initialize_laser(const void* parameters) = 0; // Native slot +0x14; returns negative on failure
-    virtual std::int32_t slot_18() = 0;
-    virtual std::int32_t update() = 0;                    // slot 1C
-    virtual std::int32_t draw() = 0;                      // slot 20
-    virtual std::int32_t slot_24() = 0;
+    virtual std::int32_t build_hit_records(LaserRuntimeState* output); // slot 10
+    virtual std::int32_t initialize_laser(const void* parameters); // Native slot +0x14; returns negative on failure
+    virtual std::int32_t slot_18();
+    virtual std::int32_t update();                    // slot 1C
+    virtual std::int32_t draw();                      // slot 20
+    virtual std::int32_t slot_24();
     virtual std::int32_t count_rectangle_hits(
         const Vector3& center, const Vector3& size, float direction,
-        std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap) = 0; // slot 28
+        std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap); // slot 28
     virtual std::int32_t cancel_rectangle(const Vector3&, const Vector3&,
-                                          float, std::int32_t, std::int32_t) = 0; // slot 2C
-    // The native Curve vtable inherits this no-op default; the three other
+                                          float, std::int32_t, std::int32_t); // slot 2C
+    // The native Beam vtable inherits this no-op default; the three other
     // concrete Laser families override the slot with segment cancellation.
     virtual std::int32_t cancel_circle(const Vector3&, float,
                                        std::int32_t, std::int32_t); // slot 30
     virtual std::int32_t cancel_polygon(const Vector3& center, float radius,
                                        float direction, std::int32_t sides,
-                                       std::int32_t mode, std::int32_t argument) = 0; // slot 34
+                                       std::int32_t mode, std::int32_t argument); // slot 34
     virtual std::int32_t cancel_segments(std::uint8_t* segment_mask,
-                                        std::int32_t segment_count) = 0; // slot 38
+                                        std::int32_t segment_count); // slot 38
     virtual std::int32_t cancel_ellipse(const Vector3& center, float axis_x,
                                       float axis_y, float direction,
-                                      std::int32_t mode, std::int32_t argument) = 0; // slot 3C
+                                      std::int32_t mode, std::int32_t argument); // slot 3C
     virtual std::int32_t cancel_star(const Vector3& center, float radius_a,
                                    float radius_b, float direction, std::int32_t sides,
-                                   std::int32_t mode, std::int32_t argument) = 0; // slot 40
-    virtual std::int32_t erase(std::int32_t, std::int32_t) = 0; // slot 44
-    virtual std::int32_t proximity(const Vector3&, float) = 0; // slot 48
-    virtual std::int32_t check_player_collision(std::int32_t mode) = 0; // slot 4C
+                                   std::int32_t mode, std::int32_t argument); // slot 40
+    virtual std::int32_t erase(std::int32_t, std::int32_t); // slot 44
+    virtual std::int32_t proximity(const Vector3&, float); // slot 48
+    virtual std::int32_t check_player_collision(std::int32_t mode); // slot 4C
     void set_angle(float value);
     void set_speed(float value);
     void set_field_7c(float value);
@@ -216,9 +223,9 @@ public:
     virtual std::int32_t slot_6c();
     virtual std::int32_t slot_70();
     virtual std::int32_t slot_74();
-    virtual std::int32_t slot_78() = 0;
-    virtual std::int32_t slot_7c() = 0;
-    virtual std::int32_t slot_80();
+    virtual std::int32_t slot_78();
+    virtual std::int32_t slot_7c();
+    virtual Laser* clone();
     virtual ~Laser();                                     // slot 84
 
     std::uint32_t field_04;

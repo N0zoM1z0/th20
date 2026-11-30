@@ -1,5 +1,11 @@
 # `LaserBeamInf::LaserBeamInf()` — exact type-3 Beam constructor
 
+The [joint allocation and dispatch proof](LASER_BASE_DISPATCH_EXACT.md)
+establishes a defaulted constructor with member initializers and reproduces
+its 92-byte allocation boundary. This constructor remains exact and is now
+compiler-classified; its former authored credit is removed from the current
+ledger.
+
 The original type-3 branch diagnostic at `0x00571508` names the concrete
 class `LaserBeamInf`. Its native factory at `0x004C8020` allocates `0x1D30`
 bytes and calls the 122-byte constructor at `0x004C8390`. That constructor

@@ -16845,7 +16845,7 @@ relocations = [
   { offset = 0x113, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
   { offset = 0x11E, type = "DIR32", symbol = "$SG79452", target = 0x00571508 },
   { offset = 0x124, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x129, type = "REL32", symbol = "?allocate_laser_curve@DiagnosticAllocator@th20@@QAEPAVLaser@2@PBD@Z", target = 0x004C8020 },
+  { offset = 0x129, type = "REL32", symbol = "??$allocate_object@VLaserBeamInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserBeamInf@1@PBD@Z", target = 0x004C8020 },
   { offset = 0x171, type = "REL32", symbol = "?register_laser@LaserController@th20@@QAEXPAVLaser@2@@Z", target = 0x004C9300 },
   { offset = 0x179, type = "DIR32", symbol = "$SG79456", target = 0x00571550 },
   { offset = 0x17F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
@@ -31712,12 +31712,12 @@ size = 38
 relocations = []
 
 # CORE/EXACT-1236: shared polar point-at-distance helper.
-[units.laser_base_point_at_distance]
-source = "src/LaserBase.cpp"
-object = "build/gpt61-player-state-canonical/LaserBase.obj"
+[units.laser_derived_point_at_distance]
+source = "src/LaserDerivedDefaults.cpp"
+object = "build/gpt61-laser-base-dispatch/Derived.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Laser::point_at_distance"]
-symbol = "?point_at_distance@Laser@th20@@UAEXMAAUVector3@2@@Z"
+functions = ["th20::LaserLineInf::point_at_distance"]
+symbol = "?point_at_distance@LaserLineInf@th20@@UAEXMAAUVector3@2@@Z"
 target_address = 0x004D67E0
 size = 66
 relocations = [
@@ -31725,7 +31725,6 @@ relocations = [
   { offset = 0x37, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
 ]
 
-# CORE/EXACT-1237: Laser view index and Session Context binding.
 [units.laser_base_select_context]
 source = "src/LaserBase.cpp"
 object = "build/gpt61-player-state-canonical/LaserBase.obj"
@@ -38362,4 +38361,101 @@ relocations = [
   { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@LaserCurveInf@th20@@QAEXI@Z", target = 0x0040C080 },
   { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x43, type = "REL32", symbol = "??0LaserCurveInf@th20@@QAE@XZ", target = 0x004C8410 },
+]
+
+[units.laser_base_detach]
+source = "src/LaserBase.cpp"
+object = "build/gpt61-player-state-canonical/LaserBase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Laser::slot_24"]
+symbol = "?slot_24@Laser@th20@@UAEHXZ"
+target_address = 0x004D2410
+size = 24
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?detach@?$IntrusiveLink@VLaser@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+]
+
+[units.laser_base_cancel_rectangle_default]
+source = "src/LaserBase.cpp"
+object = "build/gpt61-player-state-canonical/LaserBase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Laser::cancel_rectangle"]
+symbol = "?cancel_rectangle@Laser@th20@@UAEHABUVector3@2@0MHH@Z"
+target_address = 0x004C9DA0
+size = 15
+relocations = [
+]
+
+[units.laser_base_rectangle_hits_default]
+source = "src/LaserBase.cpp"
+object = "build/gpt61-player-state-canonical/LaserBase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Laser::count_rectangle_hits"]
+symbol = "?count_rectangle_hits@Laser@th20@@UAEHABUVector3@2@0MHHPAH@Z"
+target_address = 0x004CB500
+size = 15
+relocations = [
+]
+
+[units.laser_base_cancel_star_default]
+source = "src/LaserBase.cpp"
+object = "build/gpt61-player-state-canonical/LaserBase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Laser::cancel_star"]
+symbol = "?cancel_star@Laser@th20@@UAEHABUVector3@2@MMMHHH@Z"
+target_address = 0x004CEBA0
+size = 15
+relocations = [
+]
+
+[units.laser_beam_erase]
+source = "src/LaserDerivedDefaults.cpp"
+object = "build/gpt61-laser-base-dispatch/Derived.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserBeamInf::erase"]
+symbol = "?erase@LaserBeamInf@th20@@UAEHHH@Z"
+target_address = 0x004C9350
+size = 39
+relocations = [
+]
+
+[units.laser_beam_set_parameter_flag]
+source = "src/LaserCommandMethods.cpp"
+object = "build/gpt61-player-state-canonical/LaserCommandMethods.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserBeamInf::set_parameter_flag"]
+symbol = "?set_parameter_flag@LaserBeamInf@th20@@UAEXI@Z"
+target_address = 0x004D7D20
+size = 42
+relocations = [
+]
+
+[units.laser_beam_allocate]
+source = "src/LaserBeamConstructor.cpp"
+object = "build/gpt61-player-state-canonical/LaserBeamConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<LaserBeamInf>"]
+symbol = "??$allocate_object@VLaserBeamInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserBeamInf@1@PBD@Z"
+target_address = 0x004C8020
+size = 92
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@LaserBeamInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x43, type = "REL32", symbol = "??0LaserBeamInf@th20@@QAE@XZ", target = 0x004C8390 },
+]
+
+[units.laser_line_clone]
+source = "src/LaserDerivedDefaults.cpp"
+object = "build/gpt61-laser-base-dispatch/Derived.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserLineInf::clone"]
+symbol = "?clone@LaserLineInf@th20@@UAEPAVLaser@2@XZ"
+target_address = 0x004CFB40
+size = 56
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "$SG81977", target = 0x005711D0 },
+  { offset = 0x10, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x15, type = "REL32", symbol = "?allocate_laser_line@DiagnosticAllocator@th20@@QAEPAVLaser@2@PBD@Z", target = 0x004C8190 },
+  { offset = 0x2A, type = "REL32", symbol = "_memcpy", target = 0x00543E20 },
 ]

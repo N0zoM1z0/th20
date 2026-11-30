@@ -913,13 +913,12 @@ address,name,size,status,match_percent,unit,evidence
 0x004C8AF0,th20::Laser::~Laser(),108,matching,100.00,laser_base_destructor,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; complete 108-byte body and five native alignment bytes strictly replay
 0x004C8880,th20::LaserInfiniteInf::LaserInfiniteInf(),87,matching,100.00,laser_infinite_ctor,CORE/EXACT-1227; docs/LASER_INFINITE_CONSTRUCTOR_EXACT.md; complete 87-byte constructor and five original relocations strictly replay
 0x004C88E0,th20::LaserLineInf::LaserLineInf(),88,matching,100.00,laser_line_ctor,CORE/EXACT-1228; docs/LASER_LINE_CONSTRUCTOR_EXACT.md; complete 88-byte constructor and six original relocations strictly replay
-0x004C8390,th20::LaserBeamInf::LaserBeamInf(),122,matching,100.00,laser_beam_ctor,CORE/EXACT-1229; docs/LASER_BEAM_CONSTRUCTOR_EXACT.md; complete 122-byte constructor and six original relocations strictly replay
 0x004CB060,th20::LaserLineInf::cancel_circle,1170,matching,100.00,laser_line_cancel_circle,"CORE/EXACT-1231; docs/LASER_LINE_CANCEL_CIRCLE_RECONSTRUCTION.md; scripts/verify-laser-line-cancel-circle-native.py; complete 1,170-byte body and all 30 original relocations strictly replay"
 0x004CA830,th20::LaserCurveInf::cancel_circle,647,matching,100.00,laser_curve_cancel_circle,CORE/EXACT-1232; complete 647-byte body and all 10 original relocations strictly replay
 0x004CABF0,th20::LaserInfiniteInf::cancel_circle,1123,matching,100.00,laser_infinite_cancel_circle,"CORE/EXACT-1233; complete 1,123-byte body and all 33 original relocations strictly replay"
 0x004D3110,th20::LaserBeamInf::initialize_laser,275,matching,100.00,laser_beam_initialize,CORE/EXACT-1234; complete 275-byte initializer and five original relocations strictly replay
 0x004D7D50,th20::Laser::set_position,38,matching,100.00,laser_base_set_position,CORE/EXACT-1235; complete 38-byte body strictly replayed with no relocations
-0x004D67E0,th20::Laser::point_at_distance,66,matching,100.00,laser_base_point_at_distance,CORE/EXACT-1236; complete 66-byte body and two original relocations strictly replay
+0x004D67E0,th20::LaserLineInf::point_at_distance,66,matching,100.00,laser_derived_point_at_distance,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004D7DD0,th20::Laser::select_context,54,matching,100.00,laser_base_select_context,CORE/EXACT-1237; complete 54-byte body and two original relocations strictly replay
 0x0049C500,th20::Laser::set_handle,25,matching,100.00,laser_set_handle,"CORE/EXACT-1252; strict exact replay; docs/LASER_MUTATION_SETTER_LEAVES_EXACT.md 25/25 bytes, zero relocations; Enemy opcode 710 calls after erase"
 0x0049C800,th20::Laser::set_parameter_vector_704,40,matching,100.00,laser_set_parameter_vector_704,"CORE/EXACT-1253; strict exact replay; docs/LASER_MUTATION_SETTER_LEAVES_EXACT.md 40/40 bytes, zero relocations; Enemy opcode 705 three-word Vector3 store"
@@ -1135,3 +1134,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004CE8E0,th20::LaserCurveInf::cancel_star,694,matching,100.00,laser_curve_cancel_star,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x004C85B0,th20::Laser::Laser(),522,matching,100.00,laser_base_ctor,GPT61/EXACT-LASER-BASE-CTOR-01; docs/LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md
 0x004C8080,th20::DiagnosticAllocator::allocate_object<LaserCurveInf>,92,matching,100.00,laser_curve_allocate,GPT61/EXACT-LASER-CURVE-CREATION-01; docs/LASER_CURVE_CREATION_EXACT.md
+0x004D2410,th20::Laser::slot_24,24,matching,100.00,laser_base_detach,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004C9350,th20::LaserBeamInf::erase,39,matching,100.00,laser_beam_erase,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004D7D20,th20::LaserBeamInf::set_parameter_flag,42,matching,100.00,laser_beam_set_parameter_flag,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004C8020,th20::DiagnosticAllocator::allocate_object<LaserBeamInf>,92,matching,100.00,laser_beam_allocate,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004CFB40,th20::LaserLineInf::clone,56,matching,100.00,laser_line_clone,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md

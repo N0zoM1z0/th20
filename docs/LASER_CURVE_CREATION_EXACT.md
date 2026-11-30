@@ -35,8 +35,10 @@ existing independently accepted helper, including its memset relocation.
 The original Base and Curve arrays point slots +0x50, +0x64, +0x68, +0x6C,
 +0x70, +0x74 and +0x80 to the shared 13-byte null-result head at `0x00412540`.
 That body returns zero in EAX with RET 0; these slots take no stack arguments.
-The declarations now retain that integer-compatible result and their real
-Base implementation, rather than making Curve abstract. Each complete
+The declarations retain their real Base implementation, making Curve
+concrete. The +0x80 default is now the pointer-returning `clone()` interface
+identified by [Line's native override](LASER_BASE_DISPATCH_EXACT.md); the other
+six defaults retain integer results. Each complete
 generated alias agrees with the existing physical contribution. The Curve
 frame consumer independently adds the results of +0x50/+0x64/+0x68/+0x6C/
 +0x70 to its transition count.

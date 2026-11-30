@@ -3871,7 +3871,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C7F20,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004C7F90,unknown,LaserCurve,review,pending,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md; Complete 57-byte allocator instantiation; operator new receives 60 bytes and invokes the independently matched path-node constructor. Template origin remains under review.
 0x004C7FD0,authored,LaserRuntimeState,authored,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; native caller/factory boundary and object offsets independently grounded
-0x004C8020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C8020,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C8080,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CURVE-CREATION-01; docs/LASER_CURVE_CREATION_EXACT.md
 0x004C80E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C8130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3879,7 +3879,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C81F0,authored,Laser,authored,high,CLAUDE/EXACT-009; docs/LASER_COMMAND_STEPPERS_RECONSTRUCTION.md; Laser extended-command member; vtable slot of LaserLineInf/LaserCurveInf or the command-array constructor called by the Laser base constructor; strict exact unit.
 0x004C8240,authored,LaserRuntimeState,authored,high,"GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md; native constructor/record producers, independently decoded family vtables and full geometry/flag protocol"
 0x004C82C0,authored,LaserCurve,authored,medium,CORE/EXACT-1222; docs/LASER_CURVE_PATH_STATE_CTOR_EXACT.md; called as a distinct 0x40-byte LaserCurveInf subobject at +0x1330 by the game-authored 159-byte Curve constructor
-0x004C8390,authored,LaserBeamInf,authored,high,CORE/EXACT-1229; docs/LASER_BEAM_CONSTRUCTOR_EXACT.md; original create_laser type-3 diagnostic string at 0x00571508 names LaserBeamInf; factory 0x004C8020 allocates 0x1D30 and calls this constructor; native vtable 0x00571374 independently confirms the base circle-cancel default
+0x004C8390,compiler,LaserBeamInf,exclude,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C8410,compiler,LaserCurveInf,exclude,high,GPT61/EXACT-LASER-CURVE-CREATION-01; docs/LASER_CURVE_CREATION_EXACT.md
 0x004C84B0,authored,LaserParameters,authored,high,"CORE/EXACT-1251; docs/LASER_TYPE2_PARAMETERS_COPY_EXACT.md; original Curve segment-splitting caller copies the full Type2 parameter object and its PMR command vector"
 0x004C85B0,authored,Laser,authored,high,GPT61/EXACT-LASER-BASE-CTOR-01; docs/LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md
@@ -3908,13 +3908,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C9280,compiler,LaserInfiniteInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C92C0,compiler,LaserLineInf,exclude,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C9300,authored,LaserController,authored,high,"CORE/EXACT-194; docs/LASER_REGISTRATION_NATIVE_EXACT_RECONSTRUCTION.md; native game-specific 75-byte Laser registration, original 474B creation has four independent registration call sites, intrusive link+8 / list+0x10 / count+0x28; full strict locked MSVC whole-function proof and 22/22 affected units."
-0x004C9350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C9350,authored,LaserBeamInf,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C9380,authored,LaserCurveInf,authored,high,"CORE/EXACT-1247; docs/LASER_CURVE_ERASE_EXACT.md; original Curve-family vtable slot +0x44 points directly to the complete 266-byte native path-point erasure handler"
 0x004C9490,unknown,LaserController,review,unknown,"CORE/RECON-1208; docs/LASER_CANCEL_ALL238_STRICT_EXACT.md; native receiver owns active list at +0x10; native virtual call is Laser vtable slot +0x44; original source spelling/authored provenance remain unproven"
 0x004C9580,authored,LaserInfiniteInf,authored,high,"CORE/EXACT-1245; docs/LASER_INFINITE_ERASE_EXACT.md; original Infinite-family vtable slot +0x44 points directly to the complete 683-byte native erasure and bullet-regeneration handler"
 0x004C9830,authored,LaserLineInf,authored,high,"CORE/EXACT-1246; docs/LASER_LINE_ERASE_EXACT.md; original Line-family vtable slot +0x44 points directly to the complete 635-byte native erasure and bullet-regeneration handler"
 0x004C9AB0,authored,LaserCurveInf,authored,high,"CORE/EXACT-1250; docs/LASER_CURVE_CANCEL_RECTANGLE_EXACT.md; original Curve-family vtable slot +0x2C and complete native 740-byte rectangle-cancellation path"
-0x004C9DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C9DA0,unknown,Laser,review,pending,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C9DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C9F10,authored,LaserInfiniteInf,authored,high,"CORE/EXACT-1248; docs/LASER_INFINITE_CANCEL_RECTANGLE_EXACT.md; original Infinite-family vtable slot +0x2C and complete native 1,131-byte rectangle-cancellation path"
 0x004CA380,authored,LaserLineInf,authored,high,"CORE/EXACT-1249; docs/LASER_LINE_CANCEL_RECTANGLE_EXACT.md; original Line-family vtable slot +0x2C and complete native 1,197-byte rectangle-cancellation path"
@@ -3923,7 +3923,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004CAAD0,authored,LaserController,authored,medium,CORE/EXACT-1218; docs/LASER_CONTROLLER_CANCEL_NEAR_EXACT.md
 0x004CABF0,authored,LaserInfiniteInf,authored,high,CORE/EXACT-1233; docs/LASER_INFINITE_CANCEL_CIRCLE_RECONSTRUCTION.md; scripts/verify-laser-infinite-cancel-circle-native.py; original type-1 create_laser diagnostic names LaserInfiniteInf; native vtable +0x30 target and all 1123 bytes/33 relocations strictly replay
 0x004CB060,authored,LaserLineInf,authored,high,"CORE/EXACT-1231; docs/LASER_LINE_CANCEL_CIRCLE_RECONSTRUCTION.md; scripts/verify-laser-line-cancel-circle-native.py; original create_laser diagnostic identifies LaserLineInf, native Line vtable +0x30 targets this complete 1,170-byte body, and factory allocates 0x18F8"
-0x004CB500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004CB500,unknown,Laser,review,pending,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004CB510,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004CB970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004CBFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3937,7 +3937,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004CE220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004CE510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004CE8E0,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
-0x004CEBA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004CEBA0,unknown,Laser,review,pending,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004CEBB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004CF080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004CF550,authored,LaserInfiniteInf,authored,high,CORE/EXACT-1238; docs/LASER_INFINITE_ANIMATION_CALLBACK_EXACT.md; native caller/factory boundary and object offsets independently grounded
@@ -3946,7 +3946,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004CF680,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004CF940,authored,LaserInfiniteInf,authored,high,"GPT61/EXACT-LASER-UPDATE-01; docs/LASER_UPDATE_RECONSTRUCTION.md; independent family vtable +0x1C, established Animation/Timer call roles and complete native control flow"
 0x004CFA30,authored,LaserLineInf,authored,high,"GPT61/EXACT-LASER-UPDATE-01; docs/LASER_UPDATE_RECONSTRUCTION.md; independent family vtable +0x1C, established Animation/Timer call roles and complete native control flow"
-0x004CFB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004CFB40,authored,LaserLineInf,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004CFB80,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004CFBB0,authored,LaserCurveInf,authored,high,"GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md; independent Laser family vtables/call sites, typed Timer/Angle/Animation fields and complete native control flow"
 0x004D00C0,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
@@ -3956,7 +3956,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D12E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D1470,authored,Laser,authored,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Virtual slot +0x08 of the native Line vtable; complete game command/state protocol.
 0x004D2360,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
-0x004D2410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D2410,authored,Laser,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004D2430,authored,LaserController,authored,high,"CORE/EXACT-182; docs/ENEMY_OPCODE_539_LASER_RESET_EXACT_RECONSTRUCTION.md; Complete 263-byte native LaserController thiscall int-reset method called from Enemy opcode539. Real active intrusive list at +0x10; initializes native 8-byte iterator with compiler autoclassinit2, caches list end once, resets every Laser Timer at +0x6AC via operator=(0), clears +0x6CC and calls real virtual erase(1,0) at vtable +0x44. Four 34-entry native beam vtables independently confirmed. 14 original native relocations, 21/21 complete affected cold replays (4148 bytes), 162 untouched canonical object receipts verified without rebuilding, 601 host scenarios on each GCC/Clang ASan/UBSan. Laser constructor/destructor, resource lifetimes, source name and entire 41967-byte Enemy boss dispatcher remain open; no root byte credit."
 0x004D2540,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-COMMAND7-01; docs/LASER_CURVE_COMMAND7_EXACT.md
 0x004D2750,authored,LaserCurveInf,authored,high,"GPT61/EXACT-LASER-HIT-02; docs/LASER_PLAYER_COLLISION_RECONSTRUCTION.md; independent family vtable +0x4C, complete hit-record/Player collision protocol and full native control flow"
@@ -3985,7 +3985,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D60A0,authored,LaserLineInf,authored,high,"GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md; native constructor/record producers, independently decoded family vtables and full geometry/flag protocol"
 0x004D62E0,authored,LaserCurvePathState,authored,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D6390,authored,LaserCurve,authored,high,"GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md; Complete 1091-byte authored piecewise path equation evaluator; all 315 instructions and 34 relocations verified, including the three motion modes and fractional final step."
-0x004D67E0,authored,Laser,authored,high,CORE/EXACT-1236; docs/LASER_BASE_VIRTUAL_HELPERS_EXACT.md; original native caller/vtable/member layout independently anchors the owner
+0x004D67E0,authored,LaserLineInf,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004D6830,authored,LaserCurvePathState,authored,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D6B80,authored,Enemy,authored,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004D6BB0,authored,Animation,authored,high,"GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md; independent Laser family vtables/call sites, typed Timer/Angle/Animation fields and complete native control flow"
@@ -3993,7 +3993,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D6C40,authored,LaserCurveInf,authored,high,GPT61/EXACT-LASER-CURVE-05; docs/LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md
 0x004D7280,authored,LaserInfiniteInf,authored,high,"GPT61/EXACT-LASER-INFINITE-02; docs/LASER_INFINITE_ADVANCE_RECONSTRUCTION.md; native Infinite vtable +0x18, Type1 fields and four-phase threshold control flow"
 0x004D7750,authored,LaserLineInf,authored,high,"GPT61/EXACT-LASER-LINE-02; docs/LASER_LINE_ADVANCE_RECONSTRUCTION.md; native Line vtable +0x18, Type0 fields, counted virtual transitions and complete motion/culling control flow"
-0x004D7D20,authored,LaserBeamInf,authored,high,CORE/RECON-1268; docs/LASER_MUTATION_SETTER_LEAVES_EXACT.md; type-3 Laser vtable slot +0x0C establishes the Beam flag-bit override
+0x004D7D20,authored,LaserBeamInf,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004D7D50,authored,Laser,authored,high,CORE/EXACT-1235; docs/LASER_BASE_VIRTUAL_HELPERS_EXACT.md; original native caller/vtable/member layout independently anchors the owner
 0x004D7D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D7DD0,authored,Laser,authored,high,CORE/EXACT-1237; docs/LASER_BASE_VIRTUAL_HELPERS_EXACT.md; original native caller/vtable/member layout independently anchors the owner

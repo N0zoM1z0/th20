@@ -13,15 +13,18 @@ namespace th20 {
 // zero-initialized storage, not opaque padding.
 class LaserBeamInf : public Laser {
 public:
-    LaserBeamInf() noexcept;
+    LaserBeamInf() noexcept = default;
+    void point_at_distance(float distance, Vector3& output) override;
+    std::int32_t slot_24() override;
+    std::int32_t erase(std::int32_t mode, std::int32_t argument) override;
     void set_parameter_flag(std::uint32_t value) override;
     std::int32_t initialize_laser(const void* input) override;
 
     LaserType3Parameters parameters;
     Animation animation_0;
-    float field_d2c;
-    float field_d30[0x200];
-    std::array<std::byte,0x800> field_1530;
+    float field_d2c = 0.0f;
+    float field_d30[0x200]{};
+    std::array<std::byte,0x800> field_1530{};
 };
 
 #if defined(_M_IX86)

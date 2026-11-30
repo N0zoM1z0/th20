@@ -1759,7 +1759,7 @@ th20::LaserBeamInf::LaserBeamInf()
 th20::LaserCurveInf::LaserCurveInf()
 th20::LaserBeamInf::initialize_laser
 th20::Laser::set_position
-th20::Laser::point_at_distance
+th20::LaserLineInf::point_at_distance
 th20::Laser::select_context
 th20::Laser::set_handle
 th20::Laser::set_parameter_vector_704
@@ -2069,3 +2069,10 @@ th20::LaserCurveInf::cancel_star
 th20::LaserCurveInf::cancel_segments::unwind
 th20::LaserCurveInf::cancel_segments::eh_handler
 th20::DiagnosticAllocator::allocate_object<LaserCurveInf>
+th20::Laser::slot_24
+th20::Laser::cancel_rectangle
+th20::Laser::count_rectangle_hits
+th20::Laser::cancel_star
+th20::LaserBeamInf::erase
+th20::DiagnosticAllocator::allocate_object<LaserBeamInf>
+th20::LaserLineInf::clone

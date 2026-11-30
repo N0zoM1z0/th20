@@ -1,9 +1,10 @@
 // Complete native 0x004D47F0 LaserController four-type creator. The separately
 // native-verified registration method executes after each successful virtual
-// initializer. Curve uses the shared typed allocator; the other three concrete
-// factories remain external native boundaries.
+// initializer. Curve and Beam use the shared typed allocator; Line and
+// Infinite retain their external native factory boundaries.
 #include "LaserParameters.hpp"
 #include "LaserCurveInf.hpp"
+#include "LaserBeamInf.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
 
@@ -29,7 +30,7 @@ std::int32_t LaserController::create_laser(std::int32_t kind,const void* paramet
         break;
     }
     case 3: {
-        auto* beam=process_allocator->allocate_laser_curve("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:317 LaserBeamInf");
+        auto* beam=process_allocator->allocate_object<LaserBeamInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:317 LaserBeamInf");
         if (!beam) return 0;
         beam->handle=next_handle;
         if (beam->initialize_laser(parameters)<0) return 0;

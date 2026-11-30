@@ -1,6 +1,5 @@
 #include "LaserParameters.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "MotionMath.hpp"
 #include "Session.hpp"
 #include "LaserRuntimeState.hpp"
 #include <cstring>
@@ -11,10 +10,7 @@ void Laser::set_position(const Vector3& value) {
     position=value;
 }
 
-void Laser::point_at_distance(float distance,Vector3& output) {
-    polar(output,angle,distance);
-    output+=position;
-}
+void Laser::point_at_distance(float, Vector3&) {}
 
 void Laser::select_context(std::int32_t index) {
     view_index=index;
@@ -42,5 +38,29 @@ Laser::Laser() noexcept
     std::memset(this,0,0x6f8);
     age=0;
 }
+
+void Laser::slot_08() {}
+std::int32_t Laser::build_hit_records(LaserRuntimeState*) { return 0; }
+std::int32_t Laser::initialize_laser(const void*) { return 0; }
+std::int32_t Laser::slot_18() { return 0; }
+std::int32_t Laser::update() { return 0; }
+std::int32_t Laser::draw() { return 0; }
+std::int32_t Laser::slot_24() { link.detach(); return 0; }
+std::int32_t Laser::count_rectangle_hits(const Vector3&, const Vector3&, float,
+    std::int32_t, std::int32_t, std::int32_t*) { return 0; }
+std::int32_t Laser::cancel_rectangle(const Vector3&, const Vector3&, float,
+    std::int32_t, std::int32_t) { return 0; }
+std::int32_t Laser::cancel_polygon(const Vector3&, float, float,
+    std::int32_t, std::int32_t, std::int32_t) { return 0; }
+std::int32_t Laser::cancel_segments(std::uint8_t*, std::int32_t) { return 0; }
+std::int32_t Laser::cancel_ellipse(const Vector3&, float, float, float,
+    std::int32_t, std::int32_t) { return 0; }
+std::int32_t Laser::cancel_star(const Vector3&, float, float, float,
+    std::int32_t, std::int32_t, std::int32_t) { return 0; }
+std::int32_t Laser::erase(std::int32_t, std::int32_t) { return 0; }
+std::int32_t Laser::proximity(const Vector3&, float) { return 0; }
+std::int32_t Laser::check_player_collision(std::int32_t) { return 0; }
+std::int32_t Laser::slot_78() { return 0; }
+std::int32_t Laser::slot_7c() { return 0; }
 
 } // namespace th20

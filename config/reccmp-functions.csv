@@ -1775,7 +1775,7 @@ th20::LaserBeamInf::LaserBeamInf(),0x004C8390,function
 th20::LaserCurveInf::LaserCurveInf(),0x004C8410,function
 th20::LaserBeamInf::initialize_laser,0x004D3110,function
 th20::Laser::set_position,0x004D7D50,function
-th20::Laser::point_at_distance,0x004D67E0,function
+th20::LaserLineInf::point_at_distance,0x004D67E0,function
 th20::Laser::select_context,0x004D7DD0,function
 th20::LaserBeamInf::set_parameter_flag,0x004D7D20,function
 th20::Laser::set_handle,0x0049C500,function
@@ -2072,3 +2072,10 @@ th20::LaserCurveInf::cancel_star,0x004CE8E0,function
 th20::LaserCurveInf::cancel_segments::unwind,0x00569B00,function
 th20::LaserCurveInf::cancel_segments::eh_handler,0x00569B0D,function
 th20::DiagnosticAllocator::allocate_object<LaserCurveInf>,0x004C8080,function
+th20::Laser::slot_24,0x004D2410,function
+th20::Laser::cancel_rectangle,0x004C9DA0,function
+th20::Laser::count_rectangle_hits,0x004CB500,function
+th20::Laser::cancel_star,0x004CEBA0,function
+th20::LaserBeamInf::erase,0x004C9350,function
+th20::DiagnosticAllocator::allocate_object<LaserBeamInf>,0x004C8020,function
+th20::LaserLineInf::clone,0x004CFB40,function

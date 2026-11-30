@@ -9,6 +9,21 @@ namespace th20 {
 class LaserInfiniteInf : public Laser {
 public:
     LaserInfiniteInf() noexcept;
+    void point_at_distance(float distance, Vector3& output) override;
+    std::int32_t slot_24() override;
+    std::int32_t count_rectangle_hits(const Vector3& center, const Vector3& size,
+                                      float direction, std::int32_t mode,
+                                      std::int32_t argument, std::int32_t* overlap) override;
+    std::int32_t cancel_polygon(const Vector3& center, float radius, float direction,
+                               std::int32_t sides, std::int32_t mode, std::int32_t argument) override;
+    std::int32_t cancel_segments(std::uint8_t* mask, std::int32_t count) override;
+    std::int32_t cancel_ellipse(const Vector3& center, float axis_x, float axis_y,
+                              float direction, std::int32_t mode, std::int32_t argument) override;
+    std::int32_t cancel_star(const Vector3& center, float radius_a, float radius_b,
+                           float direction, std::int32_t sides,
+                           std::int32_t mode, std::int32_t argument) override;
+    std::int32_t proximity(const Vector3& point, float radius) override;
+    void slot_08() override;
     void set_position(const Vector3& value) override;
     std::int32_t check_player_collision(std::int32_t mode) override;
     std::int32_t build_hit_records(LaserRuntimeState* output) override;

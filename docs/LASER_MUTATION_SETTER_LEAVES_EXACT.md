@@ -1,4 +1,4 @@
-# Laser mutation setter leaves — six strict exact C++ methods
+# Laser mutation setter leaves and Beam flag assignment
 
 **CORE/EXACT-1252 through CORE/EXACT-1257.** Six original Laser member
 setters called by Enemy ECL opcodes 705–710 now have independent strict match
@@ -38,18 +38,18 @@ LaserCommandMethods.cpp
 These are small leaf functions, not substitutes for the larger Enemy ECL
 caller work. Their original callers are the inline Enemy opcode 705–710
 fragments; see [the caller/source frontier](ENEMY_41967_705_710_LASER_MUTATIONS_SOURCE_FRONTIER.md).
-The Beam override is a separate reconstructed virtual method, not one of the
-six strict-exact setter leaves. Its Enemy opcode-714 caller is tracked as a
+The Beam override now has its own exact unit outside the original six
+setter leaves. Its Enemy opcode-714 caller is tracked as a
 separate inline branch rather than folded into this leaf inventory.
 The 41,967-byte `EnemyState::execute_opcode()` parent remains **NONEXACT**.
 
-## Opcode-714 virtual flag setter (reconstructed, not strict exact)
+## Opcode-714 virtual flag setter
 
 `LaserBeamInf::set_parameter_flag` at `0x004D7D20` is also implemented in
 natural C++ and masks only bit zero of `LaserBeamInf::parameters.flags` at
-`+0x730`. Its locked-profile COFF body matches **39/42 bytes**; the remaining
-three bytes are register-allocation differences (`or` destination and final
-store register). It is tracked as reconstructed rather than strict exact. The
+`+0x730`. Its earlier raw-OR source matched 39/42 bytes. The
+[unsigned one-bit view](LASER_BASE_DISPATCH_EXACT.md) now reproduces all
+42 bytes, including the OR destination and final store registers. The
 three non-Beam Laser vtables share the 13-byte no-op body at `0x0040EC90`,
 which is already physically tracked as `std::_Iterator_base0::_Adopt`; that
 folded address is not double-credited as a second authored function.

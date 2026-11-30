@@ -19,6 +19,7 @@ The pinned MSVC x86 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl
 original relocation destinations match: Type3 parameter assignment at
 `0x004C8C90`, Laser context selection at `0x004D7DD0`, the native 1.0f
 constant at `0x0056C8CC`, `Animation::reset` at `0x004299D0`, and the original
-byte-01 helper at `0x0045E5B0`. The Type3 parameter assignment is maintained
-as a separate natural C++ helper; its own duplicate +0x38 alias store has a
-six-byte register-scheduling difference and receives no exact credit.
+byte-01 helper at `0x0045E5B0`. The separately accepted
+[216-byte Type3 assignment](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md) preserves
+both +0x38 stores through aggregate and raw-word views; its old six-byte
+register-scheduling difference is resolved.
