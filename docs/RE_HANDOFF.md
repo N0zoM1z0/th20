@@ -56,11 +56,14 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   at `0x004D7280` is exact: complete 1,207-byte body, one alignment byte and
   four-entry table, 1,224 bytes in total. The native Infinite vtable +0x18
   resolves its owner; the previous Beam label was incorrect.
-- Latest replay scope: the new Infinite advance unit uses its fresh pinned
-  object; the changed header's six-provider closure contains 11 existing
-  units; all 12/12 pass across seven fresh objects. Evidence is
-  `.analysis/gpt61-infinite-rebuild/` with complete
-  proof, affected lists, replay logs and the constructor vtable check.
+- [Line command draining, motion and culling](LASER_LINE_ADVANCE_RECONSTRUCTION.md)
+  at `0x004D7750` is exact (1,484 bytes). It restores the bit-21 command
+  stepper, paired float motion scales, length exhaustion and endpoint culling.
+- Latest replay scope: the new Line advance unit uses its fresh pinned object;
+  the changed header's seven-provider closure contains 14 existing units.
+  All 15/15 pass across eight fresh objects.
+  Evidence is `.analysis/gpt61-line-advance/` with complete proof, affected
+  lists, replay logs, root EH metadata and constructor vtable checks.
   Earlier passing scopes remain in their focused notes.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
@@ -69,11 +72,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Continue the Line +0x18 owner at `0x004D7750`,
-   following the now-exact Curve and Infinite methods. Beam +0x18 instead
-   names `0x00412540`. The Type0/Type1 parameter assignments still differ in
-   six compiler-scheduled bytes at their first duplicate flags store; their
-   complete native extents are 236/324 bytes.
+1. **Laser family.** The Curve, Infinite and Line +0x18 owners are exact.
+   Continue their remaining command steppers, or the Type0/Type1 parameter
+   assignments: each still differs in six compiler-scheduled bytes at its
+   first duplicate flags store; complete native extents are 236/324 bytes.
+   Beam +0x18 names `0x00412540`, independently checked in the native vtable.
    The incoming and runtime path chains share the 0x3C record layout, while
    their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
@@ -113,6 +116,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-infinite-init/Initialize.obj` with its receipt.
 - Infinite advance: `.analysis/gpt61-infinite-rebuild/` and canonical
   `build/gpt61-infinite-rebuild/Advance.obj` with its receipt.
+- Line advance: `.analysis/gpt61-line-advance/` and canonical
+  `build/gpt61-line-advance/Advance.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

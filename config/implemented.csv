@@ -2010,3 +2010,4 @@ th20::LaserCurveInf::slot_18
 th20::LaserLineInf::initialize_laser
 th20::LaserInfiniteInf::initialize_laser
 th20::LaserInfiniteInf::slot_18
+th20::LaserLineInf::slot_18

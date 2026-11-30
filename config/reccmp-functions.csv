@@ -2013,3 +2013,4 @@ th20::LaserCurveInf::slot_18,0x004D6C40,function
 th20::LaserLineInf::initialize_laser,0x004D4150,function
 th20::LaserInfiniteInf::initialize_laser,0x004D3D70,function
 th20::LaserInfiniteInf::slot_18,0x004D7280,function
+th20::LaserLineInf::slot_18,0x004D7750,function

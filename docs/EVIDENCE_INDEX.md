@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Line Laser command draining, motion and culling](LASER_LINE_ADVANCE_RECONSTRUCTION.md) — complete 1,484-byte body, all 427 native heads and 29 independent relocations; command retries, paired float scales and endpoint culling.
+
 - [Infinite Laser motion and phase advance](LASER_INFINITE_ADVANCE_RECONSTRUCTION.md) — complete 1,207-byte body plus alignment and switch table; 37 independent relocation fields, native owner correction and four-phase timing protocol.
 
 - [Infinite Laser initialization](LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md) — complete 986-byte body, 30 independent relocations and corrected planar offset and command/handle sequence.
