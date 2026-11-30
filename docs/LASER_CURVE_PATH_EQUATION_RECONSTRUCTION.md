@@ -24,7 +24,13 @@ to the tail even on failure, matching the original null behavior.
 The final word formerly attributed to the path state belongs to the
 enclosing LaserCurveInf at +0x136C. Its meaning remains unknown; it
 is not initialized by the path constructor. The complete object remains
-0x1370 bytes. The parameter path pointer uses the same node type.
+0x1370 bytes. `LaserType2Parameters::path` uses `CurveNode`, an alias of
+`LaserCurvePathState`. The initializer copies each complete 0x3C-byte record
+from the borrowed input chain into the owned runtime chain. The shared record
+type does not make those two chains share allocation ownership.
+The runtime node's offsets are next/previous at +0x00/+0x04, interval
+start/end at +0x08/+0x0C, mode at +0x10, vectors at +0x14/+0x20, angle at
++0x2C and mode-dependent scalars at +0x30/+0x34/+0x38.
 
 ## Compiler behavior in the 1091-byte evaluator
 
