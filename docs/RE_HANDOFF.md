@@ -23,23 +23,25 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [hit-record work](LASER_HIT_RECORD_RECONSTRUCTION.md): complete
-  118-byte runtime constructor and Curve/Infinite/Line +0x10 builders
-  (582/579/573 bytes). The optional output buffer, integer return and 0x3C
-  record flags replace the unresolved virtual signature. The allocator
-  remains open; see the [runtime-state note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
+- Latest [player collision/graze work](LASER_PLAYER_COLLISION_RECONSTRUCTION.md):
+  complete Curve/Infinite/Line +0x4C consumers (720/930/817 bytes). The old
+  `cancel_all` virtual name is corrected; hit cancellation, selected graze
+  records, timing, tint and original dormant paths are retained.
+- The [hit-record builders](LASER_HIT_RECORD_RECONSTRUCTION.md) and 118-byte
+  runtime constructor are exact. The shared allocator remains open; see
+  [the runtime-state note](LASER_RUNTIME_STATE_RECONSTRUCTION.md).
 - All four parameter assignments are exact. The
   [Type0/Type1/Type3 flag-view finding](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md)
   recovers the aggregate-before-raw copy; Type2 retains its independently
   recovered by-value result ABI. The initializers, +0x18 motion/culling
   owners and Curve command/path helpers have passing focused evidence in
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: four new units reuse their fresh pinned objects; the
-  five changed headers' captured closure contains 82 existing units across
-  41 sources. All 86/86 pass across 45 fresh objects; Line/Curve root EH
-  metadata and all three +0x10/+0x18 vtable checks pass. Evidence is
-  `.analysis/gpt61-laser-runtime/` with complete
-  proofs, affected lists, replay logs and relevant metadata/vtable checks.
+- Latest replay scope: three new units reuse their fresh pinned objects;
+  the four changed headers' captured closure contains 85 existing units
+  across 44 sources. All 88/88 pass across 47 fresh objects, with Line/Curve
+  EH metadata and all three +0x10/+0x18/+0x4C vtables checked. Evidence is
+  `.analysis/gpt61-laser-hit-consumers/`
+  with complete proofs, dependencies, replay logs and metadata/vtable checks.
 - A separate 98-provider receipt backlog predates these changes and does not
   intersect the affected sets. Lists and reasons are in
   `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
@@ -47,12 +49,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Continue the runtime record consumers at `0x004D2750`
-   (720 bytes), `0x004D2A20` (930 bytes) and `0x004D2DD0` (817 bytes), or
-   remaining command steppers. The 118-byte runtime-state constructor is
-   exact, but the shared 67-byte allocator at `0x004C7FD0` still lacks its
-   native compiler preclear; failed class/pointer/defaulted controls and
-   actual tail-flag evidence are preserved in the runtime-state note.
+1. **Laser family.** The +0x4C player-collision consumers are exact.
+   Continue the +0x1C update and +0x20 draw parents, or remaining command
+   steppers. The 118-byte runtime constructor is exact; the shared 67-byte
+   allocator at `0x004C7FD0` still lacks its original compiler preclear.
+   Source controls and actual tail-flag evidence remain in the runtime note.
    The incoming and runtime path chains share the 0x3C record layout, while
    their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
@@ -99,6 +100,8 @@ Retain these useful private products of open questions and current proofs:
   and its adjacent receipt.
 - Hit records: `.analysis/gpt61-laser-runtime/` and canonical
   `build/gpt61-laser-runtime/{Runtime,Curve,Infinite,Line}.obj` with receipts.
+- Laser collision consumers: `.analysis/gpt61-laser-hit-consumers/` and
+  `build/gpt61-laser-hit-consumers/{Curve,Infinite,Line}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

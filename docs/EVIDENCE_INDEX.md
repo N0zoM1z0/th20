@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Laser player collision and graze consumers](LASER_PLAYER_COLLISION_RECONSTRUCTION.md) — complete Curve/Infinite/Line +0x4C methods (720/930/817 bytes), 73 independently bound relocations, original dormant branch and radius writes, record selection and tint protocol.
+
 - [Laser hit-record construction](LASER_HIT_RECORD_RECONSTRUCTION.md) — complete 118-byte constructor and Curve/Infinite/Line +0x10 builders (582/579/573 bytes); typed 0x3C flag-bearing records, optional output ABI and 51 independent relocation fields.
 
 - [Laser parameter flag views and exact assignments](LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md) — complete Type0/Type1/Type3 assignments (236/324/216 bytes); aggregate-before-raw copy protocol and rejected full-width bitfield control.

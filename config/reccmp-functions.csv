@@ -2021,3 +2021,6 @@ th20::LaserRuntimeState::LaserRuntimeState,0x004C8240,function
 th20::LaserInfiniteInf::build_hit_records,0x004D5E50,function
 th20::LaserLineInf::build_hit_records,0x004D60A0,function
 th20::LaserCurveInf::build_hit_records,0x004D5C00,function
+th20::LaserCurveInf::check_player_collision,0x004D2750,function
+th20::LaserLineInf::check_player_collision,0x004D2DD0,function
+th20::LaserInfiniteInf::check_player_collision,0x004D2A20,function

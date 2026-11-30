@@ -55,6 +55,7 @@ public:
     LaserCurveInf() noexcept;
     void slot_08() override;
     std::int32_t slot_18() override;
+    std::int32_t check_player_collision(std::int32_t mode) override;
     std::int32_t build_hit_records(LaserRuntimeState* output) override;
     std::int32_t initialize_laser(const void* input) override;
     static std::int32_t animation_script_callback(Animation* animation,

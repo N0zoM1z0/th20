@@ -1134,3 +1134,6 @@ address,name,module,confidence,evidence
 0x004D5E50,th20::LaserInfiniteInf::build_hit_records,LaserInfiniteInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
 0x004D60A0,th20::LaserLineInf::build_hit_records,LaserLineInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
 0x004D5C00,th20::LaserCurveInf::build_hit_records,LaserCurveInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004D2750,th20::LaserCurveInf::check_player_collision,LaserCurveInf,high,GPT61/EXACT-LASER-HIT-02; docs/LASER_PLAYER_COLLISION_RECONSTRUCTION.md
+0x004D2DD0,th20::LaserLineInf::check_player_collision,LaserLineInf,high,GPT61/EXACT-LASER-HIT-02; docs/LASER_PLAYER_COLLISION_RECONSTRUCTION.md
+0x004D2A20,th20::LaserInfiniteInf::check_player_collision,LaserInfiniteInf,high,GPT61/EXACT-LASER-HIT-02; docs/LASER_PLAYER_COLLISION_RECONSTRUCTION.md

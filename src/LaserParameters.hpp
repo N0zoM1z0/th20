@@ -187,7 +187,7 @@ public:
     virtual void slot_40() = 0;
     virtual std::int32_t erase(std::int32_t, std::int32_t) = 0; // slot 44
     virtual std::int32_t proximity(const Vector3&, float) = 0; // slot 48
-    virtual std::int32_t cancel_all(std::int32_t) = 0;   // slot 4C
+    virtual std::int32_t check_player_collision(std::int32_t mode) = 0; // slot 4C
     void set_angle(float value);
     void set_speed(float value);
     void set_field_7c(float value);

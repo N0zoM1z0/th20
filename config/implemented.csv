@@ -2018,3 +2018,6 @@ th20::LaserRuntimeState::LaserRuntimeState
 th20::LaserInfiniteInf::build_hit_records
 th20::LaserLineInf::build_hit_records
 th20::LaserCurveInf::build_hit_records
+th20::LaserCurveInf::check_player_collision
+th20::LaserLineInf::check_player_collision
+th20::LaserInfiniteInf::check_player_collision
