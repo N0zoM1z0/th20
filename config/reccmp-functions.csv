@@ -2007,3 +2007,5 @@ th20::LaserCurveInf::slot_08::eh_handler,0x00569C0D,function
 th20::LaserCurvePathState::evaluate_at,0x004D62E0,function
 th20::LaserCurvePathState::evaluate_step,0x004D6830,function
 th20::LaserType2Parameters::operator=,0x004C8D70,function
+th20::LaserCurveInf::animation_script_callback,0x004CF5C0,function
+th20::LaserCurveInf::initialize_laser,0x004D3230,function

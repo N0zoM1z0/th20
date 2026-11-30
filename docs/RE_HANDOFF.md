@@ -37,12 +37,17 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   at `0x004C8D70` is now exact (278 bytes). Native ECX is the destination,
   followed by hidden result and source-reference stack arguments; the operator
   returns a complete parameter object by value and ends with RET 8.
-- Latest replay scope: the new assignment unit plus all 71 existing units in
-  the `LaserParameters.hpp` include closure. All 72/72 pass in 34 cold objects;
-  Curve root EH metadata is also checked on the rebuilt object. Evidence is
-  `.analysis/gpt61-curve-init/assign-{new,consumer}-replay.log` and
-  `assign-root-metadata-check.log`. Earlier passing scopes remain in their
-  focused notes; unchanged providers were not rebuilt again.
+- The [Curve initializer and animation callback](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md)
+  now pass complete strict comparisons: 2,665 bytes at `0x004D3230` and
+  40 bytes at `0x004CF5C0`. The 0x20-byte sample and paired 28-byte vertex
+  records are typed, with the native allocation and node-copy protocol intact.
+- Latest replay scope: two new units reuse their just-completed pinned builds;
+  all 72 existing units in the two changed headers' 34-provider closure also
+  pass cold replay. All 74/74 pass, with both Line/Curve root EH metadata and
+  the new Curve vtable slot checked. Logs are
+  `.analysis/gpt61-curve-init/initialize-{new,consumer}-replay.log`,
+  `initialize-{line,curve}-metadata-check.log` and `initialize-vtable-check.txt`.
+  Earlier passing scopes remain in their focused notes.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
   and reasons are in `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
@@ -50,16 +55,14 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Curve Laser.** The 2,665-byte type-2 initializer at `0x004D3230`
-   (vtable `+0x14`) remains open; its path append, lookup and both evaluators
-   are now exact.
-   The borrowed input and owned runtime chains share the same 0x3C-byte record
-   type; preserve their separate allocation ownership.
-   The 278-byte parameter assignment is now exact and returns a 92-byte
-   temporary destroyed by `0x0048B8B0`. Preserve that expression lifetime in
-   the initializer. Continue with animation routing, the 0x20-byte point and
-   0x38-byte draw arrays, node copying and allocation failure paths. Existing
-   private exports are in `.analysis/laser-curve-session/`.
+1. **Laser family.** Continue the 1,600-byte sample rebuild owner at
+   `0x004D6C40`, whose independent zero-seed consumer is at `0x004D7050`.
+   Confirm its signature/callers, then use the exact path lookup and evaluators
+   with the typed sample records. The Line initializer `0x004D4150` (1,284
+   bytes) and Infinite initializer `0x004D3D70` (986 bytes) also remain nonexact;
+   their existing candidates must use the correct float views at +0x84/+0x88.
+   The incoming and runtime path chains share the 0x3C record layout, while
+   their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -88,7 +91,7 @@ Retain these useful private products of open questions and current proofs:
   and replay logs; all three canonical objects and receipts under
   `build/gpt61-curve-session/` named by the match manifest.
 - Curve initialization: `.analysis/gpt61-curve-init/` and canonical
-  `build/gpt61-curve-init/Assign.obj` with its receipt.
+  `build/gpt61-curve-init/{Assign,Initialize,Callback}.obj` with their receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

@@ -2004,3 +2004,5 @@ th20::LaserCurveInf::slot_08::eh_handler
 th20::LaserCurvePathState::evaluate_at
 th20::LaserCurvePathState::evaluate_step
 th20::LaserType2Parameters::operator=
+th20::LaserCurveInf::animation_script_callback
+th20::LaserCurveInf::initialize_laser

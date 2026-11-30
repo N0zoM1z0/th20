@@ -30,3 +30,4 @@ th20::native_ten_56e734,0x0056E734,data
 th20::native_six_56f00c,0x0056F00C,data
 th20::process_stage_resource,0x005C069C,data
 th20::native_curve_path_end_time_571790,0x00571790,data
+th20::native_curve_zero_velocity_571068,0x00571068,data

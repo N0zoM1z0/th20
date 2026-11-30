@@ -223,7 +223,9 @@ public:
     Timer timer_38, timer_48;
     Vector3 position, velocity;
     float angle, field_74, speed, field_7c, field_80;
-    std::uint32_t field_84, field_88, handle;
+    union { std::uint32_t field_84; float field_84_real; };
+    union { std::uint32_t field_88; float field_88_real; };
+    std::uint32_t handle;
     LaserExtendedCommands commands;
     std::uint32_t command_index, field_694;
     union {

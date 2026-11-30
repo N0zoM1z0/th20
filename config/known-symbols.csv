@@ -1125,3 +1125,5 @@ address,name,module,confidence,evidence
 0x004D62E0,th20::LaserCurvePathState::evaluate_at,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D6830,th20::LaserCurvePathState::evaluate_step,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004C8D70,th20::LaserType2Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-CURVE-03; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
+0x004CF5C0,th20::LaserCurveInf::animation_script_callback,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
+0x004D3230,th20::LaserCurveInf::initialize_laser,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md

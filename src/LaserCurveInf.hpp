@@ -34,15 +34,19 @@ static_assert(offsetof(LaserCurvePathState,vector_20)==0x20);
 static_assert(offsetof(LaserCurvePathState,angle_2c)==0x2c);
 #endif
 
-// The native Curve path is a sequence of 0x20-byte records. Cancellation
-// consumes the leading Vector3; the remaining five words are retained as
-// independently named fields until their other consumers are recovered.
+// Runtime samples hold position, velocity, direction and speed in 0x20 bytes.
+// The initializer seeds these records and passes their scalar outputs to the
+// interval/step evaluators; cancellation consumes the leading position.
 struct LaserCurvePathPoint {
     Vector3 position;
-    std::uint32_t field_0c, field_10, field_14, field_18, field_1c;
+    Vector3 velocity;
+    float direction, speed;
 };
 static_assert(sizeof(LaserCurvePathPoint)==0x20);
 static_assert(offsetof(LaserCurvePathPoint,position)==0);
+static_assert(offsetof(LaserCurvePathPoint,velocity)==0x0c);
+static_assert(offsetof(LaserCurvePathPoint,direction)==0x18);
+static_assert(offsetof(LaserCurvePathPoint,speed)==0x1c);
 
 // Native Curve family (vtable 0x00571214). The point-data pointer is a real
 // member at +0x1328, advanced in 0x20-byte records by cancel_circle().
@@ -50,6 +54,9 @@ class LaserCurveInf : public Laser {
 public:
     LaserCurveInf() noexcept;
     void slot_08() override;
+    std::int32_t initialize_laser(const void* input) override;
+    static std::int32_t animation_script_callback(Animation* animation,
+                                                   std::int32_t script);
     LaserCurvePathState* append_path_node(float time);
     std::int32_t cancel_rectangle(const Vector3& rectangle_center,
                                   const Vector3& rectangle_size,
@@ -68,7 +75,7 @@ public:
     float field_131c;
     std::uint32_t field_1320, field_1324;
     LaserCurvePathPoint* point_data;
-    std::uint32_t field_132c;
+    SpriteTexturedVertex* field_132c;
     LaserCurvePathState path_state;
     std::uint32_t field_136c;
 };
