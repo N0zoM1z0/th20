@@ -36869,3 +36869,16 @@ relocations = [
   { offset = 0x324, type = "REL32", symbol = "??GVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429440 },
   { offset = 0x341, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.laser_type2_parameters_assign]
+source = "src/LaserType2ParametersAssign.cpp"
+object = "build/gpt61-curve-init/Assign.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::LaserType2Parameters::operator="]
+symbol = "??4LaserType2Parameters@th20@@QAE?AU01@ABU01@@Z"
+target_address = 0x004C8D70
+size = 278
+relocations = [
+  { offset = 0x94, type = "REL32", symbol = "??4?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAV01@ABV01@@Z", target = 0x0047C570 },
+  { offset = 0x100, type = "REL32", symbol = "??0LaserType2Parameters@th20@@QAE@ABU01@@Z", target = 0x004C84B0 },
+]

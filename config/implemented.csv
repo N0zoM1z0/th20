@@ -2003,3 +2003,4 @@ th20::LaserCurveInf::slot_08::unwind
 th20::LaserCurveInf::slot_08::eh_handler
 th20::LaserCurvePathState::evaluate_at
 th20::LaserCurvePathState::evaluate_step
+th20::LaserType2Parameters::operator=

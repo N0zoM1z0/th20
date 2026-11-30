@@ -33,12 +33,16 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   now include the exact 172-byte interval lookup at `0x004D62E0` and 843-byte
   step evaluator at `0x004D6830`. Together with append and full evaluation,
   they provide the initializer's actual linked-node motion protocol.
-- Latest replay scope: two new units in two cold objects, plus all 17 existing
-  units in the Curve header's nine-provider closure. All 19/19 pass; the root
-  EH metadata is also rechecked on its rebuilt object. Logs are
-  `.analysis/gpt61-curve-session/path-{new,consumer}-replay.log`.
-  The earlier Angle/Laser-header checkpoint's broader passing evidence is
-  retained in the dispatcher note; unchanged providers were not rebuilt again.
+- [Type2 parameter assignment](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md)
+  at `0x004C8D70` is now exact (278 bytes). Native ECX is the destination,
+  followed by hidden result and source-reference stack arguments; the operator
+  returns a complete parameter object by value and ends with RET 8.
+- Latest replay scope: the new assignment unit plus all 71 existing units in
+  the `LaserParameters.hpp` include closure. All 72/72 pass in 34 cold objects;
+  Curve root EH metadata is also checked on the rebuilt object. Evidence is
+  `.analysis/gpt61-curve-init/assign-{new,consumer}-replay.log` and
+  `assign-root-metadata-check.log`. Earlier passing scopes remain in their
+  focused notes; unchanged providers were not rebuilt again.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
   and reasons are in `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
@@ -51,11 +55,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
    are now exact.
    The borrowed input and owned runtime chains share the same 0x3C-byte record
    type; preserve their separate allocation ownership.
-   Before the initializer, inspect its 278-byte parameter-assignment dependency
-   at `0x004C8D70`: the private export suggests a by-value 92-byte result
-   destroyed by `0x0048B8B0`. Confirm the native stack ABI before adding its
-   currently absent declaration. Existing private exports are in
-   `.analysis/laser-curve-session/`.
+   The 278-byte parameter assignment is now exact and returns a 92-byte
+   temporary destroyed by `0x0048B8B0`. Preserve that expression lifetime in
+   the initializer. Continue with animation routing, the 0x20-byte point and
+   0x38-byte draw arrays, node copying and allocation failure paths. Existing
+   private exports are in `.analysis/laser-curve-session/`.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -83,6 +87,8 @@ Retain these useful private products of open questions and current proofs:
   `accept_path.py`, `dispatch-audit.json`, the affected-source/unit selections
   and replay logs; all three canonical objects and receipts under
   `build/gpt61-curve-session/` named by the match manifest.
+- Curve initialization: `.analysis/gpt61-curve-init/` and canonical
+  `build/gpt61-curve-init/Assign.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

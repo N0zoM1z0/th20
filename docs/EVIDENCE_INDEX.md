@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Curve parameter assignment and initializer](LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md) — complete 278-byte assignment with native by-value result, hidden-return ABI and two independently bound calls; the 2,665-byte initializer remains open.
+
 - [Curve path interval lookup and step equations](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md) — complete 172-byte selector and 843-byte three-mode step evaluator; 31 independent relocation fields and 19/19 affected-source replay.
 
 - [Curve Laser command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,817-byte body, 3,934-byte contribution, 114 relocations and independent EH code/metadata anchors; literal argument lowering and native integer/mask semantics.

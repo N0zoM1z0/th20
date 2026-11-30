@@ -58,6 +58,7 @@ struct LaserType2Parameters {
     std::int32_t view_index;
     LaserType2Parameters() noexcept;
     LaserType2Parameters(const LaserType2Parameters& other);
+    LaserType2Parameters operator=(const LaserType2Parameters& other);
     ~LaserType2Parameters();
 };
 struct LaserType3Parameters {
