@@ -23,6 +23,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- Latest [update parents](LASER_UPDATE_RECONSTRUCTION.md): complete
+  Infinite/Line +0x1C entries (235/268 bytes), joining motion, Player collision,
+  sprite scales and animation updates. Line retains its third animation and
+  postfix Timer advance.
 - Latest [player collision/graze work](LASER_PLAYER_COLLISION_RECONSTRUCTION.md):
   complete Curve/Infinite/Line +0x4C consumers (720/930/817 bytes). The old
   `cancel_all` virtual name is corrected; hit cancellation, selected graze
@@ -36,12 +40,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   recovered by-value result ABI. The initializers, +0x18 motion/culling
   owners and Curve command/path helpers have passing focused evidence in
   [the index](EVIDENCE_INDEX.md).
-- Latest replay scope: three new units reuse their fresh pinned objects;
-  the four changed headers' captured closure contains 85 existing units
-  across 44 sources. All 88/88 pass across 47 fresh objects, with Line/Curve
-  EH metadata and all three +0x10/+0x18/+0x4C vtables checked. Evidence is
-  `.analysis/gpt61-laser-hit-consumers/`
-  with complete proofs, dependencies, replay logs and metadata/vtable checks.
+- Latest replay scope: two new units reuse one fresh pinned object;
+  the two changed headers' captured closure contains 31 existing units
+  across 19 sources. All 33/33 pass across 20 fresh objects, with Line EH
+  metadata and Infinite/Line +0x10/+0x18/+0x1C/+0x4C vtables checked.
+  Evidence is `.analysis/gpt61-laser-update/`, with complete proofs,
+  dependencies, replay logs and metadata/vtable checks. The preceding
+  collision checkpoint's 88/88 evidence remains unchanged.
 - A separate 98-provider receipt backlog predates these changes and does not
   intersect the affected sets. Lists and reasons are in
   `.analysis/gpt61-curve-session/{stale-sources-final,unrelated-stale-reasons}.txt`.
@@ -49,9 +54,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** The +0x4C player-collision consumers are exact.
-   Continue the +0x1C update and +0x20 draw parents, or remaining command
-   steppers. The 118-byte runtime constructor is exact; the shared 67-byte
+1. **Laser family.** The +0x4C player-collision consumers and Infinite/Line
+   +0x1C update parents are exact. Curve's update calls the 33-byte float
+   Timer wrapper at `0x004C9100`; add/review the missing overload together
+   with its captured shared-header consumers. Continue +0x20 draw parents
+   or remaining command steppers. The 118-byte runtime constructor is exact;
+   the shared 67-byte
    allocator at `0x004C7FD0` still lacks its original compiler preclear.
    Source controls and actual tail-flag evidence remain in the runtime note.
    The incoming and runtime path chains share the 0x3C record layout, while
@@ -102,6 +110,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-laser-runtime/{Runtime,Curve,Infinite,Line}.obj` with receipts.
 - Laser collision consumers: `.analysis/gpt61-laser-hit-consumers/` and
   `build/gpt61-laser-hit-consumers/{Curve,Infinite,Line}.obj` with receipts.
+- Laser update parents: `.analysis/gpt61-laser-update/` and
+  `build/gpt61-laser-update/Updates.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

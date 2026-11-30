@@ -2024,3 +2024,5 @@ th20::LaserCurveInf::build_hit_records,0x004D5C00,function
 th20::LaserCurveInf::check_player_collision,0x004D2750,function
 th20::LaserLineInf::check_player_collision,0x004D2DD0,function
 th20::LaserInfiniteInf::check_player_collision,0x004D2A20,function
+th20::LaserInfiniteInf::update,0x004CF940,function
+th20::LaserLineInf::update,0x004CFA30,function

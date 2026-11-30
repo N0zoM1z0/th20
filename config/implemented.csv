@@ -2021,3 +2021,5 @@ th20::LaserCurveInf::build_hit_records
 th20::LaserCurveInf::check_player_collision
 th20::LaserLineInf::check_player_collision
 th20::LaserInfiniteInf::check_player_collision
+th20::LaserInfiniteInf::update
+th20::LaserLineInf::update
