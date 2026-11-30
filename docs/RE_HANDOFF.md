@@ -23,7 +23,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Base dispatch and Beam creation](LASER_BASE_DISPATCH_EXACT.md):
+- Latest [Line/Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md):
+  six complete polygon/ellipse/star methods preserve 16-pixel sampling,
+  distinct endpoint/effect/retirement rules and one-time star radius squaring.
+  Only the two new providers change; all six units passed with two fresh
+  objects and full instruction/relocation/literal proof. Existing providers
+  retain their prior evidence.
+  Full code/relocation proof and controls are in
+  `.analysis/gpt61-linear-cancellation/`.
+- [Base dispatch and Beam creation](LASER_BASE_DISPATCH_EXACT.md):
   all 34 method fields agree independently for Base, Curve and Beam. Base
   owns its real defaults and +0x24 detach; four derived classes own the shared
   polar method, with Line as canonical physical owner. Line +0x80 is a
@@ -35,7 +43,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   complete comparisons. Curve initialization, path/sample processing,
   cancellation, frame methods and lifetime proofs are linked through
   [the evidence index](EVIDENCE_INDEX.md), alongside Controller/family work.
-- Current replay scope: changed Base/family headers and existing providers
+- Base/Beam replay scope: changed Base/family headers and existing providers
   affect 130 existing units in 58 sources. Eight new physical units and the
   moved polar provider select 138 units in 59 sources. All 138 fresh canonical
   comparisons and fourteen supporting code/data/dispatch checks passed.
@@ -49,8 +57,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family overrides.** Implement Line and Infinite's declared
-   shape/segment/proximity overrides, Infinite command
+1. **Remaining family overrides.** Implement Line and Infinite segment
+   cancellation at `0x004CE510`/`0x004CE220`; their native analysis is retained
+   in `.analysis/gpt61-linear-cancellation/native.c` and `shapes.asm`.
+   Reconcile the Type0 copy constructor at `0x004C8940` and complete split EH
+   before accepting the bodies. Then finish rectangle hit counts, the declared
+   proximity overrides, Infinite command
    dispatch at `0x004D12E0`, and Line +0x6C at `0x004D49E0`. Their legacy
    allocation interfaces remain unresolved; require joint native 92-byte
    allocation/constructor proof before replacing them. Beam and Curve now use
@@ -149,6 +161,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-laser-base-dispatch/Derived.obj` and the existing Base, Beam
   constructor, command-method and Controller creator objects named in the
   manifest, with their receipts.
+- Linear shape cancellation: `.analysis/gpt61-linear-cancellation/` and
+  canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.

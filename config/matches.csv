@@ -1139,3 +1139,9 @@ address,name,size,status,match_percent,unit,evidence
 0x004D7D20,th20::LaserBeamInf::set_parameter_flag,42,matching,100.00,laser_beam_set_parameter_flag,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C8020,th20::DiagnosticAllocator::allocate_object<LaserBeamInf>,92,matching,100.00,laser_beam_allocate,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004CFB40,th20::LaserLineInf::clone,56,matching,100.00,laser_line_clone,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004CDA40,th20::LaserLineInf::cancel_polygon,1200,matching,100.00,laser_line_cancel_polygon,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
+0x004CCE10,th20::LaserLineInf::cancel_ellipse,1207,matching,100.00,laser_line_cancel_ellipse,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
+0x004CF080,th20::LaserLineInf::cancel_star,1225,matching,100.00,laser_line_cancel_star,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
+0x004CD580,th20::LaserInfiniteInf::cancel_polygon,1205,matching,100.00,laser_infinite_cancel_polygon,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
+0x004CC950,th20::LaserInfiniteInf::cancel_ellipse,1212,matching,100.00,laser_infinite_cancel_ellipse,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md
+0x004CEBB0,th20::LaserInfiniteInf::cancel_star,1230,matching,100.00,laser_infinite_cancel_star,GPT61/EXACT-LINEAR-SHAPE-CANCELLATION-01; docs/LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md

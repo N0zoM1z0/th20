@@ -2079,3 +2079,9 @@ th20::Laser::cancel_star,0x004CEBA0,function
 th20::LaserBeamInf::erase,0x004C9350,function
 th20::DiagnosticAllocator::allocate_object<LaserBeamInf>,0x004C8020,function
 th20::LaserLineInf::clone,0x004CFB40,function
+th20::LaserLineInf::cancel_polygon,0x004CDA40,function
+th20::LaserLineInf::cancel_ellipse,0x004CCE10,function
+th20::LaserLineInf::cancel_star,0x004CF080,function
+th20::LaserInfiniteInf::cancel_polygon,0x004CD580,function
+th20::LaserInfiniteInf::cancel_ellipse,0x004CC950,function
+th20::LaserInfiniteInf::cancel_star,0x004CEBB0,function

@@ -2076,3 +2076,9 @@ th20::Laser::cancel_star
 th20::LaserBeamInf::erase
 th20::DiagnosticAllocator::allocate_object<LaserBeamInf>
 th20::LaserLineInf::clone
+th20::LaserLineInf::cancel_polygon
+th20::LaserLineInf::cancel_ellipse
+th20::LaserLineInf::cancel_star
+th20::LaserInfiniteInf::cancel_polygon
+th20::LaserInfiniteInf::cancel_ellipse
+th20::LaserInfiniteInf::cancel_star
