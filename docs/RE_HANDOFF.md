@@ -52,10 +52,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   at `0x004D3D70` now passes complete strict comparison (986 bytes). Its
   planar offset, fixed width and command/handle order match the original;
   the old candidate's added length-threshold and velocity work is removed.
-- Latest replay scope: one Infinite initializer source, one fresh pinned
-  object and one exact unit. No shared inputs changed. Evidence is
-  `.analysis/gpt61-infinite-init/{acceptance,replay}.log` and the independent
-  complete proof in `accept_initialize.py`.
+- [Infinite motion and phase advance](LASER_INFINITE_ADVANCE_RECONSTRUCTION.md)
+  at `0x004D7280` is exact: complete 1,207-byte body, one alignment byte and
+  four-entry table, 1,224 bytes in total. The native Infinite vtable +0x18
+  resolves its owner; the previous Beam label was incorrect.
+- Latest replay scope: the new Infinite advance unit uses its fresh pinned
+  object; the changed header's six-provider closure contains 11 existing
+  units; all 12/12 pass across seven fresh objects. Evidence is
+  `.analysis/gpt61-infinite-rebuild/` with complete
+  proof, affected lists, replay logs and the constructor vtable check.
   Earlier passing scopes remain in their focused notes.
 - A separate 98-provider receipt backlog concerns inputs already changed
   before this session and does not intersect either affected set. The lists
@@ -64,11 +69,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Laser family.** Continue the Beam +0x18 owner at `0x004D7280`
-   (1,207 bytes), following the now-exact Curve +0x18 method. Its return
-   type is correctly declared in the shared base. The Type0/Type1 parameter
-   assignments still differ in six compiler-scheduled bytes at their first
-   duplicate flags store; their complete native extents are 236/324 bytes.
+1. **Laser family.** Continue the Line +0x18 owner at `0x004D7750`,
+   following the now-exact Curve and Infinite methods. Beam +0x18 instead
+   names `0x00412540`. The Type0/Type1 parameter assignments still differ in
+   six compiler-scheduled bytes at their first duplicate flags store; their
+   complete native extents are 236/324 bytes.
    The incoming and runtime path chains share the 0x3C record layout, while
    their allocations remain separate; copied backward pointers are retained.
 2. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
@@ -106,6 +111,8 @@ Retain these useful private products of open questions and current proofs:
   `build/gpt61-line-init/Initialize.obj` with its receipt.
 - Infinite initialization: `.analysis/gpt61-infinite-init/` and canonical
   `build/gpt61-infinite-init/Initialize.obj` with its receipt.
+- Infinite advance: `.analysis/gpt61-infinite-rebuild/` and canonical
+  `build/gpt61-infinite-rebuild/Advance.obj` with its receipt.
 - Player: `build/gpt61-player-state-abi/` and
   `.analysis/player-state4043-{session,abi}/`.
 - Math: `build/gpt61-origin-tangent-{canonical,before,after}/`.
