@@ -1187,7 +1187,7 @@ th20::Player::clock_scale_value
 th20::DiagnosticAllocator::allocate_object<Animation>
 th20::VectorInterpolation::set_end
 th20::VectorInterpolation::set_duration
-std::pmr::vector<th20::BulletCommand>::~vector
+std::shared_ptr<EtamaArgInf>::~shared_ptr
 std::pmr::vector<th20::BulletCommand>::operator=(const std::pmr::vector<th20::BulletCommand>&)
 std::_Copy_memmove_n<BulletCommand*>
 std::_Uninitialized_copy_n<BulletCommand*>
@@ -2346,3 +2346,13 @@ std::_Seek_wrapped<th20::AnimationHandle*>
 "std::_Array_const_iterator<th20::Bullet,2001>::_Array_const_iterator"
 "std::_Array_const_iterator<th20::Bullet,2001>::operator++"
 "std::_Array_iterator<th20::Bullet,2001>::operator++"
+th20::BulletController::~BulletController
+th20::BulletController::scalar_deleting_destructor
+std::shared_ptr<EtamaArgInf>::shared_ptr()
+std::shared_ptr<EtamaArgInf>::swap
+std::shared_ptr<EtamaArgInf>::reset
+std::_Ptr_base<EtamaArgInf>::_Decref
+std::_Ptr_base<EtamaArgInf>::_Swap
+std::_Ref_count_base::_Decref
+std::_Ref_count_base::_Decwref
+std::swap<EtamaArgInf*>

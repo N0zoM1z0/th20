@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Bullet controller lifetime and shared metadata cleanup](BULLET_CONTROLLER_LIFETIME_EXACT.md) — complete 258-byte destructor plus owned alignment, sized deleting wrapper, full SDK cleanup chain and corrected former vector-destructor attribution.
 - [Bullet stage-reset storage and range protocol](BULLET_STAGE_RESET_EXACT.md) — actual SDK array ownership, complete 592-byte reset, seventeen SDK contributions and preserved complete shared-header consumers.
 - [Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) — complete loader and live-record/stage selectors, full structured stage data, one current-row owner and original prefetch transfer/order.
 - [Primary Progress profile](PROGRESS_PRIMARY_PROFILE_EXACT.md) — complete live profile lookup, canonical process pointer and actual ownership of Card fallback and dialogue metadata accessors.
@@ -1291,9 +1292,9 @@ Compiler scores labelled "current" in historical entries below mean
 
 - [CORE/EXACT-738 — full original 200B vector geometric reserve, 196B SEH-aware uninitialized-copy and 73B pointer memmove, 469B total STL exact](BULLET_COMMAND_PMR_CXX17_469_LIBRARY_EXACT.md) — pinned C++17 natural std::pmr::vector<BulletCommand> source gives **200/200, 196/196 and 73/73 original whole native strict** under one coherent native source provider; original 196B includes **2 physical PE HIGHLOW EH/security-cookie fields and 8 real E8**. Previously accepted 33B/41B/121B/20B template methods retain **4/4 exact** under C++17; one source-scoped cold replay **7/7 exact**. Original **470B _Assign_counted_range remains NONEXACT** (C++17 458B/170 vs native470B/174); original additional 12B includes actual **std::is_constant_evaluated** 7B E8 at 0x0047A99F. Do not mix divergent C++17/C++20 same-symbol COMDAT bodies.
 
-## Exact whole original Bullet command vector PMR STL helpers, 121B and 20B
+## Bullet command-vector copy and shared metadata cleanup
 
-- [CORE/EXACT-734 — genuine native std::pmr::vector<BulletCommand> copy assignment 121B and destructor 20B](BULLET_COMMAND_PMR_VECTOR_121_20_LIBRARY_EXACT.md) — real original 12,140B Bullet command Boss has **three E8 copies and two E8 cleanup calls** to two previously untracked entire native STL library functions. Actual pinned MSVC 19.44 typed source emits **121/121 and20/20 complete native exact** with original 5+1 E8 target roles, and four original 8B/19B/5B helper aliases independently reproduced by original-code-compatible STL templates. Rejected initial injection into ShotMetadata game source (changed 255B ctor to260B); accepted **same existing ShotMetadataVectorInstantiation.cpp owner**, one source-only **4/4 strict** (2 previous, 2 new). Both are **library-origin excluded from authored game credit**; separate 470B/32B child helper bodies remain NONEXACT and full Bullet 12,140B parent still source-absent NONEXACT.
+- [The historical 121/20-byte record](BULLET_COMMAND_PMR_VECTOR_121_20_LIBRARY_EXACT.md) retains the genuine 121-byte PMR vector copy and early source trials. The 20-byte cleanup wrapper is now correctly owned by shared_ptr destruction, with its full native decrement chain proved in [Bullet controller lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md). The former vector `_Tidy` role is retired without duplicate physical credit.
 
 ## Original Bullet shared_ptr<EtamaArgInf> move construction and pointer-base move, 100 native STL exact bytes
 

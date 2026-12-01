@@ -12,6 +12,7 @@ unit graph until their reviewed source and fresh public builds are accepted.
 
 | Protocol | Maintained source | Focused evidence |
 | --- | --- | --- |
+| Bullet controller reset/lifetime and shared metadata cleanup | Bullet.hpp, BulletController.cpp, BulletStageReset.cpp, BulletControllerLifetime.cpp, ShotMetadataVectorInstantiation.cpp | [Reset and true array storage](BULLET_STAGE_RESET_EXACT.md), [lifetime and corrected shared-pointer ownership](BULLET_CONTROLLER_LIFETIME_EXACT.md) |
 | Animation lifetime/parameters | Animation.hpp/cpp, AnimationFile.hpp/cpp, AnimationParameters.cpp | [Lifetime](EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md), [File/template arrays](ANIMATION_FILE_LIFETIME_RECONSTRUCTION.md), [PMR retirement](ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md), [descriptors/binding](ANIMATION_DESCRIPTOR_RECONSTRUCTION.md) |
 | Animation pool allocation and recycled slot | AnimationPoolAllocate.cpp, AnimationRuntimeOwner.hpp, Animation.hpp, IntrusiveLink.hpp | [Complete original 298B Animation pool allocate/reuse boss exact](ANIMATION_POOL_ALLOCATE_298_EXACT_RECONSTRUCTION.md), typed natural +0x6000718 free-list and folded helper roles, huge Renderer lifetime remains separate |
 | Direct Animation script loading and VM owner forwarding | AnimationFileScriptLoad.cpp, AnimationPoolUpdate.cpp, AnimationFile.hpp, AnimationRuntimeOwner.hpp | [338B native script load + 21B VM forward whole strict exact](ANIMATION_DIRECT_SCRIPT_359_EXACT_RECONSTRUCTION.md), two newly reconstructed native roots, giant Animation VM still NONEXACT |

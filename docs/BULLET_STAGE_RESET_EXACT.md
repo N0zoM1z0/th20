@@ -122,18 +122,15 @@ The captured include scopes and prior product copies remain in
 batch have finished. Future source-only additions should reuse unchanged
 consumer evidence and select only their actual affected providers.
 
-## Next lifetime boundary
+## Lifetime follow-up
 
-The locked PE's three BulletController vtable entries at `0x0056FC5C` are
+The [controller lifetime proof](BULLET_CONTROLLER_LIFETIME_EXACT.md) now
+accepts the 258-byte destructor, its owned alignment and compiler deleting
+wrapper. It also corrects the former vector attribution of the 20-byte shared
+metadata cleanup wrapper and verifies the complete decrement/swap chain.
+
+The original three BulletController vtable entries at `0x0056FC5C` are
 `0x0047C790`, `0x004216A0` and `0x00484260`. TaskInfo's table at `0x0056D4C0`
-contains `0x0041FE50`, `0x00421680` and `0x00421760`. The table identities
-already come from accepted constructor/destructor relocations;
-`.analysis/gpt61-bullet-reset/lifetime-next.txt` records the bounded data read.
-
-Bullet's enable slot therefore reaches the existing complete 53-byte callback
-body, while the base enable slot reaches the distinct complete 20-byte
-wrapper. These observations leave the source override spelling open; they
-do not support removing Bullet's override as an inherited-base cleanup. The
-49-byte deleting-wrapper candidate at `0x0047C790` is a useful next Ghidra
-query, followed by its destructor. Original override spelling and lifetime
-ownership remain open.
+contains `0x0041FE50`, `0x00421680` and `0x00421760`. The complete deleting
+wrapper is now proved; the distinction between Bullet's 53-byte enable body
+and the base 20-byte wrapper remains relevant to the next source work.

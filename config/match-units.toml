@@ -20705,17 +20705,6 @@ relocations = [
   { offset = 0x6C, type = "REL32", symbol = "??$_Assign_counted_range@PAUBulletCommand@th20@@@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@AAEXPAUBulletCommand@th20@@I@Z", target = 0x0047A8D0 },
 ]
 
-[units.shot_command_vector_dtor_library]
-source = "src/ShotMetadataVectorInstantiation.cpp"
-object = "build/core254-canonical/ShotMetadataVectorInstantiation.obj"
-profile = ["/nologo", "/c", "/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["std::pmr::vector<th20::BulletCommand>::~vector"]
-symbol = "??1?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAE@XZ"
-target_address = 0x0047C300
-size = 20
-relocations = [
-  { offset = 0xB, type = "REL32", symbol = "?_Tidy@?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@AAEXXZ", target = 0x00484570 },
-]
 
 # CORE/EXACT-738: original 470B Bullet STL counted-range helper has three
 # real full 200B/196B/73B native original helper callees. The whole
@@ -44237,4 +44226,162 @@ target_address = 0x0047C710
 size = 22
 relocations = [
   { offset = 0xB, type = "REL32", symbol = "??E?$_Array_const_iterator@UBullet@th20@@$0HNB@@std@@QAEAAV01@XZ", target = 0x0047C6F0 },
+]
+
+[units.bullet_controller_destructor]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::~BulletController"]
+symbol = "??1BulletController@th20@@UAE@XZ"
+target_address = 0x0047C340
+size = 258
+compare_size = 263
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1BulletController@th20@@UAE@XZ", target = 0x005682E0 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2D, type = "DIR32", symbol = "??_7BulletController@th20@@6B@", target = 0x0056FC5C },
+  { offset = 0x3E, type = "REL32", symbol = "?_Unchecked_begin@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x49, type = "REL32", symbol = "?_Unchecked_end@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x00484830 },
+  { offset = 0x76, type = "REL32", symbol = "?reset@?$shared_ptr@UEtamaArgInf@@@std@@QAEXXZ", target = 0x004862B0 },
+  { offset = 0x88, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x8D, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x9A, type = "REL32", symbol = "?set_bullet_controller@Context@th20@@QAEXPAUBulletController@2@@Z", target = 0x004117A0 },
+  { offset = 0x9F, type = "DIR32", symbol = "$SG88840", target = 0x0056FCC0 },
+  { offset = 0xA4, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xB4, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0xB9, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0xC6, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0xCB, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0xD5, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xDA, type = "REL32", symbol = "?retire_file_animations@NativeFileClearPoolView@th20@@QAEXHD@Z", target = 0x004863F0 },
+  { offset = 0xE6, type = "REL32", symbol = "??1?$array@UBullet@th20@@$0HNB@@std@@QAE@XZ", target = 0x0047C2A0 },
+  { offset = 0xEE, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.bullet_controller_scalar_deleting_destructor]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::scalar_deleting_destructor"]
+symbol = "??_GBulletController@th20@@UAEPAXI@Z"
+target_address = 0x0047C790
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1BulletController@th20@@UAE@XZ", target = 0x0047C340 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.shot_shared_ptr_destructor_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::shared_ptr<EtamaArgInf>::~shared_ptr"]
+symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ"
+target_address = 0x0047C300
+size = 20
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?_Decref@?$_Ptr_base@UEtamaArgInf@@@std@@IAEXXZ", target = 0x00484570 },
+]
+
+[units.shot_shared_ptr_default_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::shared_ptr<EtamaArgInf>::shared_ptr()"]
+symbol = "??0?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ"
+target_address = 0x0047B880
+size = 23
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0?$_Ptr_base@UEtamaArgInf@@@std@@IAE@XZ", target = 0x00414030 },
+]
+
+[units.shot_shared_ptr_swap_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::shared_ptr<EtamaArgInf>::swap"]
+symbol = "?swap@?$shared_ptr@UEtamaArgInf@@@std@@QAEXAAV12@@Z"
+target_address = 0x00486690
+size = 26
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?_Swap@?$_Ptr_base@UEtamaArgInf@@@std@@IAEXAAV12@@Z", target = 0x00484750 },
+]
+
+[units.shot_shared_ptr_reset_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::shared_ptr<EtamaArgInf>::reset"]
+symbol = "?reset@?$shared_ptr@UEtamaArgInf@@@std@@QAEXXZ"
+target_address = 0x004862B0
+size = 53
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "??0?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047B880 },
+  { offset = 0x24, type = "REL32", symbol = "?swap@?$shared_ptr@UEtamaArgInf@@@std@@QAEXAAV12@@Z", target = 0x00486690 },
+  { offset = 0x2C, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047C300 },
+]
+
+[units.shot_ptr_base_decref_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Ptr_base<EtamaArgInf>::_Decref"]
+symbol = "?_Decref@?$_Ptr_base@UEtamaArgInf@@@std@@IAEXXZ"
+target_address = 0x00484570
+size = 32
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "?_Decref@_Ref_count_base@std@@QAEXXZ", target = 0x00484590 },
+]
+
+[units.shot_ptr_base_swap_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Ptr_base<EtamaArgInf>::_Swap"]
+symbol = "?_Swap@?$_Ptr_base@UEtamaArgInf@@@std@@IAEXAAV12@@Z"
+target_address = 0x00484750
+size = 51
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "??$swap@PAUEtamaArgInf@@$0A@@std@@YAXAAPAUEtamaArgInf@@0@Z", target = 0x0040B5D0 },
+  { offset = 0x26, type = "REL32", symbol = "??$swap@PAV_Ref_count_base@std@@$0A@@std@@YAXAAPAV_Ref_count_base@0@0@Z", target = 0x0040B5D0 },
+]
+
+[units.shared_control_decref_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Ref_count_base::_Decref"]
+symbol = "?_Decref@_Ref_count_base@std@@QAEXXZ"
+target_address = 0x00484590
+size = 48
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "?_Decwref@_Ref_count_base@std@@QAEXXZ", target = 0x004845C0 },
+]
+
+[units.shared_control_decwref_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Ref_count_base::_Decwref"]
+symbol = "?_Decwref@_Ref_count_base@std@@QAEXXZ"
+target_address = 0x004845C0
+size = 41
+relocations = [
+]
+
+[units.shared_pointer_swap_library]
+source = "src/BulletControllerLifetime.cpp"
+object = "build/gpt61-bullet-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::swap<EtamaArgInf*>"]
+symbol = "??$swap@PAUEtamaArgInf@@$0A@@std@@YAXAAPAUEtamaArgInf@@0@Z"
+target_address = 0x0040B5D0
+size = 85
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x15, type = "REL32", symbol = "??$move@AAPAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@AAPAU1@@Z", target = 0x0040B280 },
+  { offset = 0x26, type = "REL32", symbol = "??$move@AAPAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@AAPAU1@@Z", target = 0x0040B280 },
+  { offset = 0x39, type = "REL32", symbol = "??$move@AAPAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@AAPAU1@@Z", target = 0x0040B280 },
+  { offset = 0x4D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]

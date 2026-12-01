@@ -17,11 +17,8 @@ std::vector<th20::BulletCommand,
             std::pmr::polymorphic_allocator<th20::BulletCommand>>::size()
     const noexcept;
 
-// The original 12,140-byte Bullet command runner copies and retires the
-// actual PMR vector of 44-byte BulletCommand values. Preserve both native
-// library template instantiations here, alongside its existing operator[]
-// and size() specializations, not as dummy game-owned wrapper functions.
-// The runtime's 121B copy and 20B destructor are distinct STL-origin code.
+// The original command runner copies the PMR vector through its 121-byte
+// assignment. Its 20-byte cleanup call belongs to shared_ptr<EtamaArgInf>,
+// whose full decrement chain is owned by BulletControllerLifetime.cpp.
 using BulletCommandVector = std::pmr::vector<th20::BulletCommand>;
 template BulletCommandVector& BulletCommandVector::operator=(const BulletCommandVector&);
-template BulletCommandVector::~vector();

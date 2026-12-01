@@ -1,5 +1,11 @@
 # CORE/EXACT-738 — recover 469 full native bytes of original Bullet PMR vector STL allocation and copy
 
+The [Bullet lifetime correction](BULLET_CONTROLLER_LIFETIME_EXACT.md)
+retires this provider's mistaken 20-byte vector destructor instantiation.
+All six genuine vector operations remain exact; the cleanup wrapper now has
+its actual shared-pointer source and complete decrement chain.
+
+
 **Three additional whole original standard-library methods used by the 12,140-byte Bullet command Boss are now strict exact under one coherent pinned-MSVC C++17 template source owner.** They account for 200 + 196 + 73 = **469 distinct original native code bytes**, without adding any game-authored functions or authored-byte credit. The surrounding original 470B counted-range helper remains NONEXACT.
 
 Locked Japanese TH20 v1.00a Steamless original PE, SHA-256 a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897.
