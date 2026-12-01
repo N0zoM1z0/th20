@@ -43370,3 +43370,218 @@ size = 19
 relocations = [
   { offset = 0xB, type = "REL32", symbol = "?field_08_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
 ]
+
+# GPT61/EXACT-ASCII-SCORE-QUEUE-01: complete queue, grouped formatter and SDK conversion contributions.
+
+[units.ascii_text_enqueue]
+source = "src/AsciiTextQueue.cpp"
+object = "build/gpt61-ascii-score-queue/Queue.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::enqueue_text"]
+symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z"
+target_address = 0x0046CA40
+size = 467
+compare_size = 496
+relocations = [
+  { offset = 0x3E, type = "DIR32", symbol = "$LN10", target = 0x0046CC14 },
+  { offset = 0x4C, type = "REL32", symbol = "?enqueue_shadow@AsciiInf@th20@@QAEXABUVector3@2@H@Z", target = 0x0046D090 },
+  { offset = 0x5D, type = "REL32", symbol = "?enqueue_shadow@AsciiInf@th20@@QAEXABUVector3@2@H@Z", target = 0x0046D090 },
+  { offset = 0x6E, type = "REL32", symbol = "?enqueue_shadow@AsciiInf@th20@@QAEXABUVector3@2@H@Z", target = 0x0046D090 },
+  { offset = 0x7F, type = "REL32", symbol = "?enqueue_shadow@AsciiInf@th20@@QAEXABUVector3@2@H@Z", target = 0x0046D090 },
+  { offset = 0x9D, type = "REL32", symbol = "??A?$array@UTextLine@th20@@$0BEA@@std@@QAEAAUTextLine@th20@@I@Z", target = 0x0046B210 },
+  { offset = 0xD9, type = "DIR32", symbol = "?native_texture_scale_5b8818@th20@@3MA", target = 0x005B8818 },
+  { offset = 0xEC, type = "REL32", symbol = "??XVector3@th20@@QAEAAU01@M@Z", target = 0x00429690 },
+  { offset = 0x1C0, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x1D4, type = "DIR32", symbol = "$LN6", target = 0x0046CA93 },
+  { offset = 0x1D8, type = "DIR32", symbol = "$LN7", target = 0x0046CAA4 },
+  { offset = 0x1DC, type = "DIR32", symbol = "$LN2", target = 0x0046CAC4 },
+  { offset = 0x1E0, type = "DIR32", symbol = "$LN2", target = 0x0046CAC4 },
+  { offset = 0x1E4, type = "DIR32", symbol = "$LN5", target = 0x0046CA82 },
+  { offset = 0x1E8, type = "DIR32", symbol = "$LN2", target = 0x0046CAC4 },
+  { offset = 0x1EC, type = "DIR32", symbol = "$LN8", target = 0x0046CAB5 },
+]
+
+[units.ascii_text_shadow]
+source = "src/AsciiTextQueue.cpp"
+object = "build/gpt61-ascii-score-queue/Queue.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::enqueue_shadow"]
+symbol = "?enqueue_shadow@AsciiInf@th20@@QAEXABUVector3@2@H@Z"
+target_address = 0x0046D090
+size = 220
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??A?$array@UTextLine@th20@@$0BEA@@std@@QAEAAUTextLine@th20@@I@Z", target = 0x0046B210 },
+  { offset = 0x60, type = "REL32", symbol = "??A?$array@UTextLine@th20@@$0BEA@@std@@QAEAAUTextLine@th20@@I@Z", target = 0x0046B210 },
+  { offset = 0x75, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0xBA, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.ascii_text_character]
+source = "src/AsciiTextQueue.cpp"
+object = "build/gpt61-ascii-score-queue/Queue.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_character"]
+symbol = "?render_character@AsciiInf@th20@@QAEXABUVector3@2@E@Z"
+target_address = 0x0046CC30
+size = 72
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x3D, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.ascii_text_score]
+source = "src/GroupedScore.cpp"
+object = "build/gpt61-ascii-score-queue/Score.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::format_grouped_score"]
+symbol = "?format_grouped_score@th20@@YAXPADH_J@Z"
+target_address = 0x00453500
+size = 1462
+relocations = [
+  { offset = 0x23, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x7D, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0_JH@Z", target = 0x00459240 },
+  { offset = 0xC7, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0xD2, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0xE0, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0xF8, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x120, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z", target = 0x00459210 },
+  { offset = 0x182, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x18D, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x19B, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x1A9, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x1C1, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x1CF, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x1DA, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x1E8, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x200, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x22C, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0_JH@Z", target = 0x00459240 },
+  { offset = 0x2A9, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x2B7, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x2C5, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x2DD, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x2EB, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x2F6, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x304, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x31C, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x32A, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x335, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x343, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x35B, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x387, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0_JH@Z", target = 0x00459240 },
+  { offset = 0x403, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x411, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x41F, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x430, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x448, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x456, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x464, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x472, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x48A, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x498, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x4A3, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x4B1, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x4C9, type = "REL32", symbol = "__alldiv", target = 0x00543050 },
+  { offset = 0x4D7, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x4E2, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x4F0, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x508, type = "REL32", symbol = "__allrem", target = 0x00543140 },
+  { offset = 0x534, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0_JH@Z", target = 0x00459240 },
+]
+
+[units.ascii_text_chars32]
+source = "src/GroupedScore.cpp"
+object = "build/gpt61-ascii-score-queue/Score.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Integer_to_chars<int>"]
+symbol = "??$_Integer_to_chars@H@std@@YA?AUto_chars_result@0@PADQADHH@Z"
+target_address = 0x004524F0
+size = 659
+compare_size = 728
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$_Integer_to_chars@H@std@@YA?AUto_chars_result@0@PADQADHH@Z", target = 0x00568760 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x31, type = "REL32", symbol = "??$_Adl_verify_range@PADPAD@std@@YAXABQAD0@Z", target = 0x0040C6B0 },
+  { offset = 0xAD, type = "DIR32", symbol = "$LN45", target = 0x004527A4 },
+  { offset = 0xB4, type = "DIR32", symbol = "$LN46", target = 0x00452784 },
+  { offset = 0x189, type = "DIR32", symbol = "?_Charconv_digits@std@@3QBDB", target = 0x0056E6A8 },
+  { offset = 0x1B7, type = "DIR32", symbol = "?_Charconv_digits@std@@3QBDB", target = 0x0056E6A8 },
+  { offset = 0x210, type = "DIR32", symbol = "?_Charconv_digits@std@@3QBDB", target = 0x0056E6A8 },
+  { offset = 0x25D, type = "REL32", symbol = "??$_Copy_n_unchecked4@PADHPAD@std@@YAPADPADH0@Z", target = 0x00452490 },
+  { offset = 0x28B, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x294, type = "DIR32", symbol = "$LN31", target = 0x004525E9 },
+  { offset = 0x298, type = "DIR32", symbol = "$LN36", target = 0x004526BE },
+  { offset = 0x29C, type = "DIR32", symbol = "$LN32", target = 0x0045260F },
+  { offset = 0x2A0, type = "DIR32", symbol = "$LN33", target = 0x0045263A },
+  { offset = 0x2A4, type = "DIR32", symbol = "$LN30", target = 0x004525A8 },
+  { offset = 0x2A8, type = "DIR32", symbol = "$LN34", target = 0x00452665 },
+  { offset = 0x2AC, type = "DIR32", symbol = "$LN35", target = 0x00452693 },
+  { offset = 0x2B0, type = "DIR32", symbol = "$LN41", target = 0x004526EA },
+]
+
+[units.ascii_text_chars64]
+source = "src/GroupedScore.cpp"
+object = "build/gpt61-ascii-score-queue/Score.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Integer_to_chars<int64_t>"]
+symbol = "??$_Integer_to_chars@_J@std@@YA?AUto_chars_result@0@PADQAD_JH@Z"
+target_address = 0x004527D0
+size = 1023
+compare_size = 1092
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$_Integer_to_chars@_J@std@@YA?AUto_chars_result@0@PADQAD_JH@Z", target = 0x00568790 },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x34, type = "REL32", symbol = "??$_Adl_verify_range@PADPAD@std@@YAXABQAD0@Z", target = 0x0040C6B0 },
+  { offset = 0xD2, type = "DIR32", symbol = "$LN51", target = 0x00452BF0 },
+  { offset = 0xD9, type = "DIR32", symbol = "$LN52", target = 0x00452BD0 },
+  { offset = 0xFD, type = "REL32", symbol = "__aullrem", target = 0x00543270 },
+  { offset = 0x114, type = "REL32", symbol = "__aulldiv", target = 0x00543200 },
+  { offset = 0x1C6, type = "REL32", symbol = "__aullshr", target = 0x00542E90 },
+  { offset = 0x1FD, type = "REL32", symbol = "__aullshr", target = 0x00542E90 },
+  { offset = 0x234, type = "REL32", symbol = "__aullshr", target = 0x00542E90 },
+  { offset = 0x267, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x270, type = "DIR32", symbol = "?_Charconv_digits@std@@3QBDB", target = 0x0056E6A8 },
+  { offset = 0x27F, type = "REL32", symbol = "__aullshr", target = 0x00542E90 },
+  { offset = 0x2B2, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x2BB, type = "DIR32", symbol = "?_Charconv_digits@std@@3QBDB", target = 0x0056E6A8 },
+  { offset = 0x2CA, type = "REL32", symbol = "__aullshr", target = 0x00542E90 },
+  { offset = 0x2F9, type = "REL32", symbol = "__aullrem", target = 0x00543270 },
+  { offset = 0x314, type = "REL32", symbol = "__aulldiv", target = 0x00543200 },
+  { offset = 0x340, type = "REL32", symbol = "__aullrem", target = 0x00543270 },
+  { offset = 0x34B, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x354, type = "DIR32", symbol = "?_Charconv_digits@std@@3QBDB", target = 0x0056E6A8 },
+  { offset = 0x369, type = "REL32", symbol = "__aulldiv", target = 0x00543200 },
+  { offset = 0x3BD, type = "REL32", symbol = "??$_Copy_n_unchecked4@PADHPAD@std@@YAPADPADH0@Z", target = 0x00452490 },
+  { offset = 0x3F7, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x400, type = "DIR32", symbol = "$LN36", target = 0x00452976 },
+  { offset = 0x404, type = "DIR32", symbol = "$LN41", target = 0x00452AB1 },
+  { offset = 0x408, type = "DIR32", symbol = "$LN37", target = 0x004529AD },
+  { offset = 0x40C, type = "DIR32", symbol = "$LN38", target = 0x004529E4 },
+  { offset = 0x410, type = "DIR32", symbol = "$LN35", target = 0x004528AD },
+  { offset = 0x414, type = "DIR32", symbol = "$LN39", target = 0x00452A1B },
+  { offset = 0x418, type = "DIR32", symbol = "$LN40", target = 0x00452A66 },
+  { offset = 0x41C, type = "DIR32", symbol = "$LN46", target = 0x00452AF8 },
+]
+
+[units.ascii_text_to_chars32]
+source = "src/GroupedScore.cpp"
+object = "build/gpt61-ascii-score-queue/Score.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::to_chars(int)"]
+symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z"
+target_address = 0x00459210
+size = 46
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "??$_Integer_to_chars@H@std@@YA?AUto_chars_result@0@PADQADHH@Z", target = 0x004524F0 },
+]
+
+[units.ascii_text_to_chars64]
+source = "src/GroupedScore.cpp"
+object = "build/gpt61-ascii-score-queue/Score.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::to_chars(int64_t)"]
+symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0_JH@Z"
+target_address = 0x00459240
+size = 50
+relocations = [
+  { offset = 0x1B, type = "REL32", symbol = "??$_Integer_to_chars@_J@std@@YA?AUto_chars_result@0@PADQAD_JH@Z", target = 0x004527D0 },
+]

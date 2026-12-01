@@ -2302,3 +2302,11 @@ th20::FrontInf::clear_handle_104,0x004B7DD0,function
 "th20::AnimationFile::spawn_flag4(const char*,int,int,Animation**)",0x004B8E30,function
 th20::Session::primary_profile_kind_forward,0x004B7F40,function
 th20::PlayerRecord::profile_kind,0x004989D0,function
+th20::AsciiInf::enqueue_text,0x0046CA40,function
+th20::AsciiInf::enqueue_shadow,0x0046D090,function
+th20::AsciiInf::render_character,0x0046CC30,function
+th20::format_grouped_score,0x00453500,function
+std::_Integer_to_chars<int>,0x004524F0,function
+std::_Integer_to_chars<int64_t>,0x004527D0,function
+std::to_chars(int),0x00459210,function
+std::to_chars(int64_t),0x00459240,function

@@ -2299,3 +2299,11 @@ th20::FrontInf::clear_handle_104
 "th20::AnimationFile::spawn_flag4(const char*,int,int,Animation**)"
 th20::Session::primary_profile_kind_forward
 th20::PlayerRecord::profile_kind
+th20::AsciiInf::enqueue_text
+th20::AsciiInf::enqueue_shadow
+th20::AsciiInf::render_character
+th20::format_grouped_score
+std::_Integer_to_chars<int>
+std::_Integer_to_chars<int64_t>
+std::to_chars(int)
+std::to_chars(int64_t)

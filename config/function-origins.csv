@@ -1418,8 +1418,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00452400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004524F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004527D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004524F0,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
+0x004527D0,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x00452C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1440,7 +1440,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004532C0,authored,MotionMath,authored,high,"EXACT-048: native collision shapes and vector dependencies. Complete flow/AL-cdecl or actual member ABI, actual Vector3 arrays, threshold0.01, finite sampling, signed count, collinear quirks and independent constants/callee/iterator anchors audited. Cold strict replay309units/61objects/41401disjointbytes and public C++20/UBSan geometry/threshold/alias/boundary checks pass. Names/origins pending. See docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md. CORE/ORIGIN-726: immutable original full 229B/71 x86 game-owned method, 5 physical original E8 and 1 true original PE HIGHLOW, 2 real original typed parent E8 paths, actual eight affected source providers cold rebuilt with 121/121 original strict units; original 9-method 1686B code intervals disjoint; compiler startup thunk not credited; docs/GAME_FOG_GEOMETRY_PLAYER_PBG_SESSION_1686_ORIGIN.md."
 0x004533B0,authored,Timer,authored,high,REF-002
-0x00453500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00453500,unknown,ScoreFormatting,review,pending,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x00453AC0,authored,Motion,authored,high,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent original native Enemy ECL/Enemy state/Motion gameplay caller, complete original E8/HIGHLOW/table and source whole exact"
 0x00453E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00453E40,authored,Motion,authored,high,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent original native Enemy ECL/Enemy state/Motion gameplay caller, complete original E8/HIGHLOW/table and source whole exact"
@@ -1492,8 +1492,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004590E0,unknown,MotionMath,review,pending,"EXACT-049: complete rectangle/segment neighborhood and planar dependencies. Complete flow/cdecl AL-bool or full-EAX status/ST0-float ABI, actual Vector2/Vector3 arrays, typed shared XY rotation, finite sampling, native shortcut/tolerance quirks and independent routing/constant/callee anchors audited. Cold strict replay330units/63objects/52160disjointbytes and public C++20/UBSan geometry/alias/boundary checks pass. Names/origins pending. See docs/EXACT_RECTANGLE_COLLISIONS_RECONSTRUCTION.md."
 0x00459190,unknown,MotionMath,review,pending,"EXACT-048: native collision shapes and vector dependencies. Complete flow/AL-cdecl or actual member ABI, actual Vector3 arrays, threshold0.01, finite sampling, signed count, collinear quirks and independent constants/callee/iterator anchors audited. Cold strict replay309units/61objects/41401disjointbytes and public C++20/UBSan geometry/threshold/alias/boundary checks pass. Names/origins pending. See docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md."
 0x004591F0,unknown,MotionUpdates,review,pending,"EXACT-045: complete shared Motion protocol dependency batch; independently attested native whole flow, returns, receiver/member offsets, constants, callees and table bindings. Cold strict replay259units/59objects/20892disjointbytes and finite C++20/UBSan protocol tests pass. Original spelling/origin pending. See docs/EXACT_MOTION_RECONSTRUCTION.md."
-0x00459210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00459240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00459210,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
+0x00459240,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x00459280,unknown,ScalarMath,review,pending,"REF-035: natural complete cdecl float/double CRT wrapper, independent full native decode/caller/CALL/error-name/fallback evidence before anchors;156-unit/44-object cold replay and C++20/UBSan finite identities/quadrants/signed-zero checks pass. Original spelling and authored/compiler/library origin pending; CRT implementation/startup/error/NaN domains not accepted. Gameplay/ECL remaining1147 bodies pending. See docs/REFERENCE_GAMEPLAY_ECL_REVIEW.md."
 0x004592B0,unknown,MotionMath,review,pending,"EXACT-045: complete shared Motion protocol dependency batch; independently attested native whole flow, returns, receiver/member offsets, constants, callees and table bindings. Cold strict replay259units/59objects/20892disjointbytes and finite C++20/UBSan protocol tests pass. Original spelling/origin pending. See docs/EXACT_MOTION_RECONSTRUCTION.md."
 0x004592E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1931,8 +1931,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046C210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C990,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
-0x0046CA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046CA40,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
+0x0046CC30,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x0046CC80,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CD40,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CD80,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
@@ -1941,7 +1941,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046CF00,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CFA0,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046D020,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
-0x0046D090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046D090,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x0046D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046D300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046E9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

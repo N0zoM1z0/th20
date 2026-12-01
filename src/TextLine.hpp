@@ -117,6 +117,8 @@ public:
     void set_shadow_alpha(std::uint8_t value);
     char* next_text_buffer();
     void enqueue_text(const Vector3& position);
+    void enqueue_shadow(const Vector3& position, std::int32_t shadow_font);
+    void render_character(const Vector3& position, std::uint8_t value);
     void render_score(const Vector3& position, std::int64_t score, std::int32_t continues);
     // The native charconv path preserves a signed decimal value.
     void render_number(const Vector3& position, std::int32_t value);

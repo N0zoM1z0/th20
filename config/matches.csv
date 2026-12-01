@@ -1285,3 +1285,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004F8840,th20::PlayerFeedback::draw,683,matching,100.00,front_draw_feedback_draw,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004B5BB0,th20::FrontInf::enable,1647,matching,100.00,front_enable_enable,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004B7DD0,th20::FrontInf::clear_handle_104,72,matching,100.00,front_enable_clear_handle_104,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CA40,th20::AsciiInf::enqueue_text,467,matching,100.00,ascii_text_enqueue,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046D090,th20::AsciiInf::enqueue_shadow,220,matching,100.00,ascii_text_shadow,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CC30,th20::AsciiInf::render_character,72,matching,100.00,ascii_text_character,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
