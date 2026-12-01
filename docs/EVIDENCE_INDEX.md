@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [WeaponStone activation private frontier](WEAPON_STONE_ACTIVATION_FRONTIER.md) — full private 252-byte enable and 116-byte component dispatch; independent byte/iterator helpers, preserved exact inputs and the separate 831/834 reset boundary.
 - [Shared task activation and real Bullet enable](TASK_CALLBACK_ACTIVATION_EXACT.md) — two complete source roles share one physical 53-byte owner; actual weak deleting fallbacks, full function-pointer slots and the 46-byte TaskInfo deleting entry are checked.
 - [Bullet creation and natural compiler preclear](BULLET_CREATION_EXACT.md) — complete typed allocation and factory, RTTI-supported class category, shared cleanup and a canonical SDK ownership-level check.
 - [Bullet draw-group argument staging](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) — fresh 283-byte baseline; direct arguments, scalar braces, permissive mode and private getter visibility remain nonexact with preserved full inputs.

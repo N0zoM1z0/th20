@@ -42,13 +42,22 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-WeaponStoneInfo declares enable/disable but has no definitions. Its independently
-anchored table at `0x00576228` has entries `0x00532AE0`, `0x005332B0`,
-`0x00533700`. Review the latter two through bounded attested Ghidra queries;
-do not substitute generic TaskInfo activation. The actual 0x84-byte owner,
-transition retirement, menu and handle consumers are already maintained.
-Player's missing enable is also a distinct native entry at `0x004FB420`
-(table `0x00572BAC`), rather than the shared 53-byte head.
+[WeaponStone activation](WEAPON_STONE_ACTIVATION_FRONTIER.md) has complete
+private matches for 252-byte enable, the 99-byte component dispatcher plus
+owned table/alignment (116), four 22-byte byte setters and the 27-byte cursor
+increment. Four reset helpers also match (20/18/64/64). The reset remains
+831 bytes against native 834: const/nonconst tables and `/Z7` all miss the
+three NOPs before table initialization. Do not add padding or repeat those
+variants. The play pointer reader remains an opaque non-owning interface.
+
+Preserved private contexts, sources, objects and original receipts are in
+`.analysis/gpt61-weapon-stone-activation/` and
+`build/gpt61-weapon-stone-activation/`. `reset-inputs/` preserves 20 original
+headers; `enable-inputs/` preserves 23. Public headers and native graph remain
+unchanged. A prospective four-header closure selects 561 existing units in
+100 providers; capture and re-derive it before promoting the coupled APIs.
+All jobs are terminal. Existing WeaponStone disable is already exact (20
+bytes); the earlier handoff's missing-disable claim was incorrect.
 
 [Bullet draw-group](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) remains
 nonexact: fresh public baseline 283 bytes against native 273. Direct arguments,
