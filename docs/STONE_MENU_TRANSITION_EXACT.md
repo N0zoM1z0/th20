@@ -4,11 +4,12 @@ Seventeen private contributions reproduce the complete StoneMenu transition,
 its configuration helpers and rendering support: 3,031 compared bytes including
 the PlayerRecord selector's switch table. Public acceptance is pending the
 current affected-only replay and full product/frontier checks. The candidates
-are configured in `match-units.toml` but have no new acceptance-ledger credit.
+are configured in `match-units.toml` and registered as source-present, with
+origins recorded separately. They have no new acceptance-ledger credit.
 
 The locked target is Japanese TH20 v1.00a Steamless. All candidates use MSVC
 19.44.35211 with `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
-/sdl /EHsc`. Current public drafts are `src/StoneMenuTransition.cpp`,
+/sdl /EHsc`. The maintained sources are `src/StoneMenuTransition.cpp`,
 `src/StoneMenuProgress.cpp` and `src/StoneMenuSupport.cpp`.
 
 ## Complete native protocol
@@ -21,8 +22,8 @@ lookup. Four component selections are copied into that record. All nine usage
 slots are reset, then components one, two and three are registered separately.
 
 The method creates effect 12 with position `(450,240,0)`, red packed color,
-`scalar_24` set to 192 and the observed zero scalar lanes. It resets the age Timer, sets
-the category count to five, sends handle event seven and assigns category zero.
+`scalar_24` set to 192 and the observed zero scalar lanes. It resets the age
+Timer, sets the category count to five, sends handle event seven and assigns category zero.
 The cursor assignment clamps to its current count and advances past excluded
 choices, wrapping to zero; a zero count permits direct assignment.
 
@@ -33,6 +34,11 @@ and current-color getter remain distinct calls. Mode zero also creates stone
 script 27 and selects state one. Mode one resets the Timer and selects state
 six. Mode two resets it, selects state eight, creates positioned flag-4 stone
 script one at `(1000,800,0)`, and sends descendant event four.
+
+The `OnStatusTextChange` label at `0x0044F9E0` is a spurious MFC signature
+match. The complete callee chain establishes an AnimationHandle packed-color
+bridge, including handle resolution, the null test and the real Animation
+setter's unsigned color operand.
 
 The event-four bridge at `0x00488920` is shared with Card's deferred tick. Its
 single maintained body now belongs to `AnimationHandle`; Card calls that
@@ -81,13 +87,16 @@ match completely. Card's migrated wrapper and its 34-byte callback retain
 their full contributions. No smaller extent is used to hide a difference.
 
 Nine changed public headers plus Card's owner migration select 1,489 old units
-in 458 captured providers. The current filtered replay covers 1,506 units and builds
-461 providers. After it finishes, run `prove.py --canonical`,
+in 458 captured providers. The current filtered replay covers 1,506 units
+and builds 461 providers. After it finishes, run `prove.py --canonical`,
 `check_products.py` and `recheck_frontiers.py` at reduced priority, serially.
 The runtime comparison permits only the exact old-to-new event-wrapper symbol
 rename; literal bytes, complete sections and all other roles must agree.
-Register origins separately: the SDK array accessor is library code, trivial
-range/forwarding/color/cursor support retains pending origins, and the three
-game-specific transition/availability/choice-update bodies are proposed authored
-entries. The generic Cursor exclusion predicate remains a declared interface;
+The source checkpoint records the SDK array accessor as library code and
+retains pending origins for trivial range/forwarding/color/cursor support. The
+three game-specific transition/availability/choice-update bodies have authored
+origin classifications, with their new exact credit deferred until the full
+validation completes. Two overload display names include their full parameter
+lists to distinguish them from existing canonical functions; this metadata
+change adds no compiler input or replay scope. The generic Cursor exclusion predicate remains a declared interface;
 its next private candidate is `CursorSelection.cpp` in the evidence directory.

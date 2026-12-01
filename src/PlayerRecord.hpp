@@ -179,6 +179,7 @@ struct PlayerRecord {
     void set_field_28(std::int32_t value);
     std::int32_t starting_power();
     std::int32_t starting_configuration(std::int32_t index);
+    void set_starting_configuration(std::int32_t index, std::int32_t value);
     std::int32_t field_0c_value();
     std::int32_t field_08_value();
     std::int32_t profile_kind();

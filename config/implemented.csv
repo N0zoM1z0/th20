@@ -1790,7 +1790,7 @@ std::_Func_impl_no_alloc<NativeCardTickCallback>::_Get
 std::_Func_impl_no_alloc<NativeCardTickCallback>::_Delete_this
 std::invoke<NativeCardTickCallback>
 th20::NativeCardTickCallback::operator()
-th20::NativeCardTickEventView::update_event_4
+th20::AnimationHandle::update_descendants_event4
 th20::IntrusiveList<T>::prepend
 th20::EnemyState::execute_opcode
 th20::EnemyAnimationLink::clear_flag0_recursively
@@ -2308,3 +2308,20 @@ std::_Integer_to_chars<int64_t>
 std::to_chars(int)
 std::to_chars(int64_t)
 th20::FrontInf::ensure_boss_profile_marker
+th20::StoneMenuInfo::transition
+th20::ProgressSaveManager::update_metadata
+th20::ProgressSaveManager::configuration_choice_forward
+th20::ProgressSaveManager::configuration_available
+th20::ProgressSaveManager::set_configuration_choice
+th20::ProgressSaveManager::set_used_stones
+th20::ProgressSaveManager::register_used_stone
+th20::ProgressMetadata::set_used_stones
+th20::ProgressMetadata::register_used_stone
+th20::PlayerRecord::set_starting_configuration
+"th20::Animation::interpolate_color(int,int,uint32_t,uint32_t)"
+th20::AnimationHandle::set_packed_color
+"th20::AnimationFile::spawn_flag4(const char*,int,const Vector3&,Animation**)"
+th20::Cursor::operator=(int32_t)
+"std::array<uint32_t,9>::at"
+th20::begin(ProgressComponents)
+th20::end(ProgressComponents)

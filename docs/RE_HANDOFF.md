@@ -6,12 +6,13 @@ low-priority native jobs. Ghidra access goes through `scripts/ghidra.py`.
 
 ## Current work and live validation
 
-The public worktree contains the uncommitted StoneMenu transition batch:
+The source checkpoint contains the StoneMenu transition batch:
 `StoneMenuTransition.cpp`, `StoneMenuProgress.cpp`, `StoneMenuSupport.cpp`, nine
 shared headers and the Card event-wrapper owner migration. Preserve and finish
 this work. The [focused evidence note](STONE_MENU_TRANSITION_EXACT.md) records
 seventeen complete private matches, 3,031 compared bytes, full EH graphs and
-the constructor-backed scalar-handle correction. No new acceptance credit has
+the constructor-backed scalar-handle correction. All seventeen entries are now
+registered as source-present, with separate origins. No new exact credit has
 been entered. The prior accepted native checkpoint remains `0dceb349`.
 
 An affected-only canonical replay is **currently running** at nice 15. It
@@ -36,11 +37,12 @@ nice -n 15 scripts/repo-python .analysis/gpt61-stone-menu-transition/recheck_fro
 ```
 
 Redirect their output to `canonical-proof.log`, `products-check.log` and
-`frontier-recheck.log` in that directory. Review all results before registering
-the seventeen entries from `units.json` in the source, origin, mapping and exact
-ledgers. The proposed authored entries are the 1,490-byte transition,
-167-byte availability predicate and 253-byte choice updater. The SDK `at`
-accessor is library code; other new support origins stay pending. Preserve the
+`frontier-recheck.log` in that directory. Review all results before promoting the seventeen source-present entries from
+`units.json` to matching status and adding the three authored entries to
+`matches.csv`. They are the 1,490-byte transition, 167-byte availability
+predicate and 253-byte choice updater. The SDK `at` accessor is library code;
+other new support origins stay pending. Origin classification has already been
+recorded independently from exactness. Preserve the
 existing event-four bridge's 22-byte authored credit once; its manifest and
 mapping name already move from the borrowed view to the real AnimationHandle
 member. Then validate changed ledgers, update the evidence note/handoff and

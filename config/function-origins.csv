@@ -1317,7 +1317,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F700,authored,Graphics,authored,high,"CORE/RECON-987; docs/ANIMATION_GRAPHICS_VIEWPORT_FORWARD30_STRICT_EXACT.md; whole native 30B/14-i386 game Graphics category viewport forward, two true 806B original parent E8 and distinct exact 280B callee, C++20 complete 30/30 strict"
 0x0044F720,authored,Graphics,authored,high,"CORE/RECON-986; docs/ANIMATION_GRAPHICS_VIEWPORT_SWITCH280_STRICT_EXACT.md; original whole 280B/66-i386 game viewport owner switch, real native ViewportState 0x16C stride and D3D9 SetViewport call, four physical pool HIGHLOW/two E8, original 806B parent four E8, natural C++20 strict 280/280"
 0x0044F840,authored,AnimationPool,authored,high,"CORE/RECON-977; docs/ANIMATION_QUEUE_RETIREMENT411_STRICT_EXACT.md; whole native 411B recursive game-specific Animation child queueing and retirement state, original 18 E8/2 HIGHLOW, self recursion, native 57B append, full C++20 411/411 original strict"
-0x0044F9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044F9E0,unknown,AnimationHandle,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0044FA10,authored,Animation,authored,high,"CORE/ORIGIN-507; docs/ANIMATION_FRAME_5527_EXACT_ORIGIN_AUDIT.md; native Animation VM 0x0042B5D0 original E8 callers, independent game owner state, old strict compiler unit, full 17-root PE verification"
 0x0044FA30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044FA70,authored,Animation,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
@@ -1722,9 +1722,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004613D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004614A0,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x004614E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00461510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00461510,unknown,ProgressRanges,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x00461530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004615D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004615D0,unknown,ProgressRanges,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x004615F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1770,7 +1770,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00464550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464580,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x004645E0,authored,AnimationHandle,authored,high,CORE/EXACT-439; docs/ANIMATION_HANDLE_MAIN_FRAME_FORWARDERS_EXACT_RECONSTRUCTION.md; game main frame actual source and separate native resolver/position callee reference
-0x00464600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464600,unknown,AnimationFile,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x00464640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004646E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3593,7 +3593,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BCF60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BD080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD080,library,ProgressArray,exclude,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x004BD0B0,authored,GameController,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x004BD0C0,authored,PlayerOption,authored,high,CORE/EXACT-436; docs/PLAYER_OPTION_MODE3_SUSPEND_237_EXACT_RECONSTRUCTION.md; independent original main Player frame parent and mode3 cancellation native callee ownership
 0x004BD1B0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
@@ -3698,13 +3698,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BEA50,unknown,PlayerRecord,review,pending,"REF-041: complete natural member on genuine PlayerRecord240, independently established through native array stride240/count2/constructor pointer, mixed scalar/byte fields and64-bit score/power consumers. All48 native ranges fully PE decode and agree with attested Ghidra;45 setter widths/offsets/clamp constants/RET4/calls verified independently. Native clamp471170 anchor precedes bulk probes. Complete221unit/51coldobject/15890byte canonical replay and24080 guarded/default/edge/full-byte C++20/UBSan checks pass. Two already canonical shared setter heads excluded from new credit. Original names/field roles/alignment declaration/origin and full Table/Session/Game/HUD/worker/resource owners remain open. No prefix, facade, copied reference source or helper credit. See docs/REFERENCE_GAME_LOADING_REVIEW.md."
 0x004BEAA0,unknown,PlayerRecord,review,pending,"REF-041: complete natural member on genuine PlayerRecord240, independently established through native array stride240/count2/constructor pointer, mixed scalar/byte fields and64-bit score/power consumers. All48 native ranges fully PE decode and agree with attested Ghidra;45 setter widths/offsets/clamp constants/RET4/calls verified independently. Native clamp471170 anchor precedes bulk probes. Complete221unit/51coldobject/15890byte canonical replay and24080 guarded/default/edge/full-byte C++20/UBSan checks pass. Two already canonical shared setter heads excluded from new credit. Original names/field roles/alignment declaration/origin and full Table/Session/Game/HUD/worker/resource owners remain open. No prefix, facade, copied reference source or helper credit. See docs/REFERENCE_GAME_LOADING_REVIEW.md."
 0x004BEAF0,unknown,PlayerRecord,review,pending,"REF-041: complete natural member on genuine PlayerRecord240, independently established through native array stride240/count2/constructor pointer, mixed scalar/byte fields and64-bit score/power consumers. All48 native ranges fully PE decode and agree with attested Ghidra;45 setter widths/offsets/clamp constants/RET4/calls verified independently. Native clamp471170 anchor precedes bulk probes. Complete221unit/51coldobject/15890byte canonical replay and24080 guarded/default/edge/full-byte C++20/UBSan checks pass. Two already canonical shared setter heads excluded from new credit. Original names/field roles/alignment declaration/origin and full Table/Session/Game/HUD/worker/resource owners remain open. No prefix, facade, copied reference source or helper credit. See docs/REFERENCE_GAME_LOADING_REVIEW.md."
-0x004BEB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BEB40,unknown,ProgressSaveManager,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x004BEB60,authored,ProgressIntegrity,authored,high,"CORE/EXACT-089: Whole native file protocol uses actual slot2 handle/IATs, slot3 PMR narrow log/error entry, slot20 SaveManager and real Profile/Metadata/default/RNG owners. Eight whole roots strictly replay1924 bytes and95 independently established relocations;23 entire SDK/EH support contributions receive no extra credit. Complete load574/native562, writer1274/native1198 and integrity125/native134 remain nonexact without partial units. Actual shared O2/UBSan protocol executes real threads, initializers, load/write/save, checksum, codec, allocator/log/I/O bodies over complete18-Profile/fallback/Metadata packets, backup ordering, reload, preservation, failure, short writes and real ordered malloc/free. Native write results are ignored and the closed process handle is not reset. Startup, pending resource read, Win32 and valid-input secure CRT remain explicit boundary fixtures. Full-body native custom record transformations, score.cpp diagnostics and independent game lock/handle/log state consumers corroborate authored origins; SDK helpers do not. Original range helper/source emission, Metadata sum expression, unchecked-access rejected hypothesis, CRT/global/resource startup and real disk/game runtime remain open. See docs/PROGRESS_FILE_IO_RECONSTRUCTION.md."
 0x004BEC10,unknown,PlayerRecord,review,pending,"REF-041: complete natural member on genuine PlayerRecord240, independently established through native array stride240/count2/constructor pointer, mixed scalar/byte fields and64-bit score/power consumers. All48 native ranges fully PE decode and agree with attested Ghidra;45 setter widths/offsets/clamp constants/RET4/calls verified independently. Native clamp471170 anchor precedes bulk probes. Complete221unit/51coldobject/15890byte canonical replay and24080 guarded/default/edge/full-byte C++20/UBSan checks pass. Two already canonical shared setter heads excluded from new credit. Original names/field roles/alignment declaration/origin and full Table/Session/Game/HUD/worker/resource owners remain open. No prefix, facade, copied reference source or helper credit. See docs/REFERENCE_GAME_LOADING_REVIEW.md."
 0x004BEC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BEC70,authored,GameController,authored,high,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
 0x004BED20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BED50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BED50,unknown,Cursor,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x004BEDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BEE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BEE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5151,7 +5151,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005198D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00519960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A0B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051A0B0,authored,StoneMenuInfo,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051A690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051A6C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051A740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5171,8 +5171,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051AF90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B0C0,unknown,ProgressSaveManager,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
+0x0051B160,unknown,ProgressMetadata,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051B1D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5205,7 +5205,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B960,unknown,ItemLifecycleProtocol,review,pending,"CORE/EXACT-115: Complete Item retirement70/effect344/activation381+19 table/alignment; actual Effect/Stone owner storage, Element wrapper23 and Stone enable20 independently corroborated by native constructors, consumers, vtables and sized deleting wrappers. Whole Record selector75+17 table/alignment preserves signed selection and default/case0 sharing. Original resource constructors/destructors, ANM VM, renderer handle retirement, sound request and full link/runtime remain undefined interfaces; actual owner/storage and integer return spellings are inferred. Maintained-body O2/ASan/UBSan passes651 RNG/callback/container/order cases with explicit API/lifetime fixtures. Three shared physical getter aliases add no duplicate credit. See docs/ITEM_UPDATE_RECONSTRUCTION.md. Frozen264-source graph passes772 strict units/149 fresh objects/145631 disjoint bytes. Eleven physical roots admitted; three main Item origins independently audited. Eight support origins remain pending."
 0x0051B970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BA40,unknown,ProgressSaveManager,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051BA60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5213,7 +5213,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051BB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BC10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BC10,authored,ProgressSaveManager,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051BCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BD50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5232,12 +5232,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051C4F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C6D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C6F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C6F0,unknown,Animation,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051C7A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C7E0,unknown,ProgressSaveManager,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
+0x0051C880,unknown,ProgressMetadata,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
+0x0051C8B0,unknown,PlayerRecord,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
+0x0051C920,authored,ProgressSaveManager,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051CA20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CA30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

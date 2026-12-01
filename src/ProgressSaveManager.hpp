@@ -23,7 +23,14 @@ struct ProgressSaveManager {
     ProgressProfile* fallback_profile();
     ProgressMetadata& metadata();
     std::int32_t verify_metadata();
+    void update_metadata();
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
+
+    std::int32_t configuration_choice_forward(std::int32_t component, std::int32_t player);
+    bool configuration_available(std::int32_t player, std::int32_t choice);
+    void set_configuration_choice(std::int32_t component, std::int32_t player, std::int32_t choice);
+    void set_used_stones(std::uint32_t choice, std::uint32_t count);
+    void register_used_stone(std::uint32_t choice);
 
     void load(void* argument);
     void save(void* argument);

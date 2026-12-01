@@ -13,6 +13,9 @@ struct IntegerIterator {
 // Their enum spelling is a hypothesis; only the native one-word ABI is proven.
 enum class ProgressCharacters : std::int32_t { all=0, count=2 };
 enum class ProgressProfiles : std::int32_t { all=0, count=9 };
+enum class ProgressComponents : std::int32_t { all=0, count=4 };
+inline IntegerIterator begin(ProgressComponents) { return IntegerIterator(0); }
+inline IntegerIterator end(ProgressComponents) { return IntegerIterator(4); }
 inline IntegerIterator begin(ProgressCharacters) { return IntegerIterator(0); }
 inline IntegerIterator end(ProgressCharacters) { return IntegerIterator(2); }
 inline IntegerIterator begin(ProgressProfiles) { return IntegerIterator(0); }

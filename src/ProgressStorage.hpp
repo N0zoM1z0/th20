@@ -33,6 +33,8 @@ struct ProgressMetadata {
 
     ProgressMetadata();
     void initialize();
+    void set_used_stones(std::uint32_t choice, std::uint32_t count);
+    void register_used_stone(std::uint32_t choice);
     std::uint8_t calculate_integrity() const;
     void update_integrity();
     std::int32_t verify_integrity();

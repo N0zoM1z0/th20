@@ -24,6 +24,8 @@ struct Cursor {
     Cursor();
     ~Cursor();
     void snapshot();
+    std::int32_t operator=(std::int32_t value);
+    bool is_excluded(std::int32_t value);
     std::int32_t changed() const;
     std::int32_t selected(std::int32_t index) const;
     void set_count(std::int32_t value);

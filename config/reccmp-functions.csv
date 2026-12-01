@@ -1807,7 +1807,7 @@ std::_Func_impl_no_alloc<NativeCardTickCallback>::_Get,0x0044B530,function
 std::_Func_impl_no_alloc<NativeCardTickCallback>::_Delete_this,0x0044B3A0,function
 std::invoke<NativeCardTickCallback>,0x00486AD0,function
 th20::NativeCardTickCallback::operator(),0x00486E50,function
-th20::NativeCardTickEventView::update_event_4,0x00488920,function
+th20::AnimationHandle::update_descendants_event4,0x00488920,function
 th20::IntrusiveList<T>::prepend,0x0044A6B0,function
 th20::EnemyState::execute_opcode,0x0048C010,function
 th20::EnemyAnimationLink::clear_flag0_recursively,0x00450120,function
@@ -2311,3 +2311,20 @@ std::_Integer_to_chars<int64_t>,0x004527D0,function
 std::to_chars(int),0x00459210,function
 std::to_chars(int64_t),0x00459240,function
 th20::FrontInf::ensure_boss_profile_marker,0x004B8F60,function
+th20::StoneMenuInfo::transition,0x0051A0B0,function
+th20::ProgressSaveManager::update_metadata,0x004BEB40,function
+th20::ProgressSaveManager::configuration_choice_forward,0x0051BA40,function
+th20::ProgressSaveManager::configuration_available,0x0051BC10,function
+th20::ProgressSaveManager::set_configuration_choice,0x0051C920,function
+th20::ProgressSaveManager::set_used_stones,0x0051C7E0,function
+th20::ProgressSaveManager::register_used_stone,0x0051B0C0,function
+th20::ProgressMetadata::set_used_stones,0x0051C880,function
+th20::ProgressMetadata::register_used_stone,0x0051B160,function
+th20::PlayerRecord::set_starting_configuration,0x0051C8B0,function
+"th20::Animation::interpolate_color(int,int,uint32_t,uint32_t)",0x0051C6F0,function
+th20::AnimationHandle::set_packed_color,0x0044F9E0,function
+"th20::AnimationFile::spawn_flag4(const char*,int,const Vector3&,Animation**)",0x00464600,function
+th20::Cursor::operator=(int32_t),0x004BED50,function
+"std::array<uint32_t,9>::at",0x004BD080,function
+th20::begin(ProgressComponents),0x00461510,function
+th20::end(ProgressComponents),0x004615D0,function

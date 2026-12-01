@@ -94,6 +94,8 @@ public:
     AnimationHandle spawn_flag8(const char* expected_stem,std::int32_t script,
                                const Vector3& position,float rotation,
                                std::int32_t layer,Animation** output);
+    AnimationHandle spawn_flag4(const char* expected_stem, std::int32_t script,
+                                const Vector3& position, Animation** output);
     // Full native VM creation supports a null position and optional output.
     AnimationHandle spawn(const char* expected_stem,std::int32_t script,
                           const Vector3* position,float rotation,std::int32_t layer,
