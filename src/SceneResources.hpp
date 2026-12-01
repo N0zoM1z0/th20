@@ -7,8 +7,7 @@ class WeaponStoneInfo;
 class StoneMenuInfo;
 
 namespace scene_resources {
-// These independently observed native interfaces remain undefined until their
-// owning subsystems are reconstructed. Pointer return types do not define layout.
+// Resource lifecycle interfaces shared by scene orchestration and subsystem owners.
 int initialize_hud();
 EffectInfo* create_effects(int view);
 WeaponStoneInfo* create_weapon_stone(int view);

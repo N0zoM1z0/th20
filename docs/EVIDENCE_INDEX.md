@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Context controller release protocol](CONTEXT_CONTROLLER_RELEASE_EXACT.md) — eight real owning slots and indexed release wrappers, shared virtual destruction and canonical scene-resource consumers.
 - [LaserController creation and frame entry points](LASER_CONTROLLER_CREATION_EXACT.md) — five complete Controller entries, context publication and clock gates; shared reset remains an explicit separate frontier.
 - [Line and Infinite typed creation](LASER_LINEAR_CREATION_EXACT.md) — joint 92-byte allocations and unchanged 88/87-byte defaulted constructors, shared preclear and complete Controller/clone consumers; corrected compiler origins.
 - [Infinite command dispatcher](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md) — complete 350-byte code and 399-byte contribution, including all switch tables; four opcodes, cursor limit and active-command gate.

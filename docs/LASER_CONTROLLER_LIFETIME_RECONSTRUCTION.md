@@ -81,26 +81,11 @@ EH/data anchors; the complete comparison proof in `accept_lifetime.py` and
 and scoped replay logs. Canonical products are
 `build/gpt61-laser-controller-lifetime/Lifetime.obj` and its adjacent receipt.
 
-## Context release frontier
+## Context-owned release
 
-The 48-byte entry at `0x004BD300` releases the Context's LaserController at
-+0x14, then clears that slot. Its 27-byte wrapper at `0x004D5BE0` selects the
-indexed Session Context and invokes the release. Both complete bodies match
-natural private source, with all five relocation fields independently bound.
-The existing 97-byte typed allocator release and 27-byte destruction helper
-also match their complete physical folds. Masked whole-code searches followed
-by full relocation replay locate each new entry uniquely.
-
-Private `Context::release_laser_controller` and `destroy_laser_controller`
-use the same ownership protocol as the maintained Bomb release. The private
-Context header adds only a nonvirtual declaration; the copied Session header
-keeps its include on that same private class definition. Public headers and
-canonical products are unchanged. These two bodies have no registered exact
-units or credit. Promote them with the next coherent Context ownership batch,
-after capturing its affected providers and completing canonical replay.
-
-The sources, attested listings, pinned build and `accept_release.py` proof are
-in `.analysis/gpt61-controller-release/`; the candidate object is
-`build/gpt61-controller-release/Release-private.obj`. The initial overlay build
-failed because Session included the public Context header as well; the complete
-private include chain resolves that duplicate-definition error.
+The 48-byte Context release at `0x004BD300` and its 27-byte indexed wrapper at
+`0x004D5BE0` are included in the [Context controller ownership protocol](CONTEXT_CONTROLLER_RELEASE_EXACT.md).
+They release the pointer at +0x14 through the common virtual TaskInfo protocol,
+then clear that slot. The earlier Laser-only proof remains in
+`.analysis/gpt61-controller-release/`; the current shared source, complete
+helper proof and canonical validation belong to `.analysis/gpt61-context-release/`.

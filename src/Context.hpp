@@ -29,6 +29,15 @@ struct Context {
     HitCtrlInf* hits;
     TaskInfo* overlay_owner;
     Context() noexcept;
+    void release_bullet_controller();
+    void release_card();
+    void release_effects();
+    void release_enemy_controller();
+    void release_hit_controller();
+    void release_item_controller();
+    void release_laser_controller();
+    void release_weapon_stone_info();
+
     ItemInf* item_controller();
     void set_item_controller(ItemInf* owner);
     Player* player();

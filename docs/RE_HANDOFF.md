@@ -23,6 +23,19 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Context controller releases](CONTEXT_CONTROLLER_RELEASE_EXACT.md):
+  eight owning-slot methods and eight indexed wrappers add 597 authored exact
+  bytes through the shared virtual TaskInfo protocol. Scene-resource wrappers
+  and Graphics now share canonical owners. The Context header closure plus
+  the scene consumer selects 503 existing units in 150 sources; 16 new units
+  select 519 units in 151 providers. All 519 fresh comparisons pass, along with
+  independent root/helper proof, seven complete scene consumers, their full
+  Graphics EH graph and 21 supporting code/data/EH checks. Both nonexact
+  rectangle candidates retain their full bytes and relocations after separate
+  builds. The target and 962 unaffected canonical products retain their hashes.
+  Evidence is in `.analysis/gpt61-context-release/`, including `replay.log`,
+  `canonical-proof.log`, `scene-consumer-proof.log`, `support-proof.log` and
+  `rectangle-rebuild.log`. Public storage and finalness are unchanged.
 - [Controller creation and callbacks](LASER_CONTROLLER_CREATION_EXACT.md):
   five authored entries add 530 exact bytes; the 26-byte Game draw predicate
   also matches with origin under review. Nonvirtual API additions to
@@ -108,10 +121,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family work.** The Context Controller release and indexed
-   destroy wrapper have complete private 48/27-byte matches; see the
-   [lifetime frontier](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md#context-release-frontier).
-   Promote them with the next Context ownership batch and its captured closure.
+1. **Remaining family work.**
    Investigate the shared 42-byte list reset
    register-store difference using natural source; C++14 alone does not fix it.
    Resolve the rectangle hit-count compiler
@@ -119,14 +129,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
    current PMR interfaces. All four concrete allocation/constructor protocols
    are now jointly exact; continue with independent runtime-state field
    evidence rather than substituting layouts for its remaining allocator.
-2. **Shared allocator and Timer compiler frontiers.** Private class controls
+2. **Shared allocator compiler frontier.** Private class controls
    with a direct pointer at either runtime record +0x30 or +0x34 jointly match
    the 67-byte allocator, 118-byte constructor and 31-byte preclear helper.
    Both work, so independent field-type evidence is needed before choosing;
    public types and exact credit remain unchanged. See the runtime-state note
-   and `.analysis/gpt61-runtime-preclear/`. Integer Timer `+=`
-   remains a 33-byte candidate against 31 native bytes. The Base constructor
-   is now exact; its old array/EH hypothesis is resolved.
+   and `.analysis/gpt61-runtime-preclear/`. The old integer Timer `+=`
+   frontier was stale: `timer_add_integer` already compares all 33 bytes
+   exactly under its existing canonical profile; its unchanged receipt and
+   complete comparison were rechecked. The Base constructor is also exact.
 3. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -215,8 +226,10 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
-- Controller release frontier: `.analysis/gpt61-controller-release/` and
-  `build/gpt61-controller-release/Release-private.obj`; private proof only.
+- Context release: `.analysis/gpt61-context-release/`, including the typed
+  finalness control, and canonical `build/gpt61-context-release/Release.obj`
+  with its receipt. Earlier Laser-only private proof remains in
+  `.analysis/gpt61-controller-release/`.
 - Controller creation: `.analysis/gpt61-controller-creation/` and canonical
   `build/gpt61-controller-creation/Creation.obj`, along with the existing
   Context, Game and Renderer providers selected by the captured closure.

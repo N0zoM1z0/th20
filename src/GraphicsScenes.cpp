@@ -12,6 +12,7 @@
 #include "Graphics.hpp"
 #include "LockRegistry.hpp"
 #include "Session.hpp"
+#include "SceneResources.hpp"
 #include "SoundInf.hpp"
 #include "TaskInfo.hpp"
 #include "WindowState.hpp"
@@ -39,8 +40,6 @@ void create_game_controller_4bec70(std::int32_t restart_mode);
 void create_stage_scene_52cfe0();
 void create_ending_scene_4a1010();
 TaskInfo* create_title_scene_4d85c0();
-void release_resources_49deb0(std::int32_t value);
-void release_resources_534110(std::int32_t value);
 
 extern InputInf* process_input_inf;
 
@@ -80,8 +79,8 @@ void Graphics::release_scenes_4dd730() {
     release_scene_task_4217c0(native_scene_task_5c4d2c);
     release_scene_task_4217c0(native_scene_task_5c49e8);
     release_scene_task_4217c0(native_scene_task_5c60fc);
-    release_resources_49deb0(0);
-    release_resources_534110(0);
+    scene_resources::release_effects(0);
+    scene_resources::release_weapon_stone(0);
     release_scene_task_4217c0(native_scene_task_5c4d24);
     release_scene_task_4217c0(native_scene_task_5c5b38);
     release_scene_task_4217c0(native_scene_task_5c6114);

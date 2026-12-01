@@ -660,7 +660,9 @@ is added. Timer assignment keeps the actual void/RET4 member and delegates to
 already accepted set at 0x00423F80. Its source spelling and origin remain pending.
 Cold replay passes 86/86 units over twenty-one objects, 5,556 complete bytes;
 authored credit is 56 functions/4,056 bytes, with 26 pending-origin and four
-library units. Integer += remains nonexact, 33 versus 31 bytes.
+library units. The integer += frontier recorded here was subsequently resolved
+by the complete 33-byte `timer_add_integer` unit; see
+[the defeat-state reconstruction](ENEMY_DEFEAT_STATE_RECONSTRUCTION.md).
 
 TrophyInf's native 0x54 owner contains its TaskInf base, animation-file pointer,
 checked 24-byte PMR deque with eight-byte proxy, three state words, Timer at
@@ -753,9 +755,9 @@ six Timer origins remain pending. The 17-byte `Timer::operator int` body at
 focused `Timer.cpp` cold replay passes all 21/21 configured units. Its source
 and byte identity are verified, but its original spelling and authored/shared
 origin remain pending, so it does not add authored exact coverage. Integer +=
-is maintained as a natural dependency
-but emits 33 bytes against 31 native bytes, including an extra XORPS; no shortened
-comparison or shaping is accepted. Subtraction uses defined modulo negation.
+was subsequently accepted as the complete 33-byte `timer_add_integer` unit; see
+[the defeat-state reconstruction](ENEMY_DEFEAT_STATE_RECONSTRUCTION.md).
+Subtraction uses defined modulo negation.
 Existing Timer/input contributions retain one body/profile per source. Complete
 cold replay passes 83/83 units across twenty objects, 5,404 bytes; authored credit
 is 54 functions/3,930 bytes, source-present 83, exact-origin-pending 25.
