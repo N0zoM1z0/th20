@@ -61,6 +61,7 @@ struct Session {
     Session() noexcept;
     bool field_70_is_two();
     std::int32_t primary_profile_kind();
+    std::int32_t primary_profile_kind_forward();
     std::int32_t primary_character_index();
     void set_stage(std::int32_t value);
     bool field_70_nonzero();

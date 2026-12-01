@@ -73,6 +73,7 @@ public:
     StoneMenuInfo();
     ~StoneMenuInfo() override;
     void enable() override;
+    void transition(std::int32_t mode);
     AnimationFile* animation_file();
 };
 extern StoneMenuInfo* process_stone_menu;

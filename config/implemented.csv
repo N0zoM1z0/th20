@@ -2294,3 +2294,8 @@ th20::current_progress_threshold
 th20::PlayerFeedback::combo_active
 th20::PlayerFeedback::draw
 th20::format_padded_integer
+th20::FrontInf::enable
+th20::FrontInf::clear_handle_104
+"th20::AnimationFile::spawn_flag4(const char*,int,int,Animation**)"
+th20::Session::primary_profile_kind_forward
+th20::PlayerRecord::profile_kind

@@ -1283,3 +1283,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004B7EC0,th20::Card::decode_time,126,matching,100.00,front_draw_decode_time,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004E15C0,th20::current_progress_threshold,29,matching,100.00,front_draw_current_progress_threshold,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004F8840,th20::PlayerFeedback::draw,683,matching,100.00,front_draw_feedback_draw,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B5BB0,th20::FrontInf::enable,1647,matching,100.00,front_enable_enable,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B7DD0,th20::FrontInf::clear_handle_104,72,matching,100.00,front_enable_clear_handle_104,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md; locked MSVC cold build and complete canonical relocation replay

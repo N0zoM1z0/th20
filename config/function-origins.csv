@@ -2671,7 +2671,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00498600,authored,Enemy,authored,medium,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent native PE E8 calls/real PE HIGHLOW, complete existing pinned MSVC source; real custom Enemy ECL/EnemyState/Motion logic and original callers; medium for no independently observed incoming original direct E8"
 0x00498950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00498970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004989D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004989D0,unknown,PlayerRecord,review,pending,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004989F0,unknown,Session,review,pending,"EXACT-073: Twenty whole Session/PlayerTable construction, real process initializer, indexed/current-record/Controller lookups, mode/clamp queries, continue and flag updates add1167body/1177comparisonbytes. Complete560unit/101fresh-object graph replays98007disjointbytes. Actual704-byte BSS, original CRT registration, two real Contexts/two PlayerRecords, independent double-clock consumer, natural alignment gaps and complete EH/array helper establish the owned protocol. O2/UBSan checks run actual production lifetimes/lookups, whole-object preservation, signed/wrapped counters and retained flags. Whole Enemy readers, Player/card/game/Controller owners,41KB opcode root and whole-game link/runtime remain open; authored origins are not inferred. See docs/EXACT_SESSION_RECONSTRUCTION.md."
 0x00498A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00498A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3370,7 +3370,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B5960,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B5AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B5B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B5BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B5BB0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B6220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6460,unknown,DialogueText,review,pending,"REF-033: natural Dialogue value/text protocol; complete native PE/control flow, independent constructor/caller/helper/BSS xrefs before canonical anchors.152-unit/43-object cold replay and C++20/UBSan dirty flags/all-byte/paired-SJIS/terminated-length checks pass. Global result storage remains externally declared; original spelling and authored/compiler/library origin pending. HUD134 individually reviewed; enclosing Dialogue/HUD resources/vtable/EH remain unclosed. See docs/REFERENCE_OVERLAY_HUD_SCORE_COMPLETION_REVIEW.md."
 0x004B64A0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md
@@ -3496,11 +3496,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B7D70,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B7D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7DD0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B7E20,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d8 clamp 0..7; std::clamp<int> call at +0x2A to 0x00471170.
 0x004B7E70,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d0 clamp 0..10; std::clamp<int> call at +0x2A to 0x00471170.
 0x004B7EC0,authored,Card,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
-0x004B7F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7F40,unknown,Session,review,pending,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B7F70,authored,Session,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B7FA0,unknown,Session,review,pending,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md
 0x004B7FC0,unknown,PlayerTable,review,pending,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md
@@ -3550,7 +3550,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8BF0,authored,FrontInf,authored,high,"CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x50 pointer array. Initializes the shared 28px offset, positions all seven markers, interrupts the active prefix with mode 2, applies the indexed 0/1/2 script frame through the +7 wrapper, assigns mode 3 to remaining filled slots and mode 5 to empty slots. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets."
 0x004B8D90,unknown,AsciiInf,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004B8DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B8E30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8E30,unknown,AnimationFile,review,pending,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B8E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B9050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

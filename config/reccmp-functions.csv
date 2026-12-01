@@ -2297,3 +2297,8 @@ th20::current_progress_threshold,0x004E15C0,function
 th20::PlayerFeedback::combo_active,0x004FF7E0,function
 th20::PlayerFeedback::draw,0x004F8840,function
 th20::format_padded_integer,0x004703C0,function
+th20::FrontInf::enable,0x004B5BB0,function
+th20::FrontInf::clear_handle_104,0x004B7DD0,function
+"th20::AnimationFile::spawn_flag4(const char*,int,int,Animation**)",0x004B8E30,function
+th20::Session::primary_profile_kind_forward,0x004B7F40,function
+th20::PlayerRecord::profile_kind,0x004989D0,function

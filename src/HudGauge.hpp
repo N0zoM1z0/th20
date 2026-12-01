@@ -114,6 +114,7 @@ public:
     static std::int32_t __cdecl draw_callback(void* owner);
     static std::int32_t __cdecl secondary_draw_callback(void* owner);
     void enable() override;
+    void clear_handle_104();
     std::int32_t has_dialogue();
     void release_stage_resources();
     std::int32_t dialogue_ready();
