@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [WeaponStone task callback](WEAPON_STONE_TASK_CALLBACK_EXACT.md) — complete thirteen-byte cdecl update bridge, native priority/userdata publication and preserved frame result; initialization owner remains open.
 - [WeaponStone progress-mesh update](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md) — complete 1,780-byte updater, preserved clipping alpha, live mesh reads, used radius constant, observable Angle arithmetic and all owned control flow.
 - [WeaponStone frame and flag width](WEAPON_STONE_FRAME_EXACT.md) — complete 1,018-byte update, observed AL consumption, shared phase cleanup, real cancellation argument temporaries and all owned control flow.
 - [WeaponStone requested selections and factories](WEAPON_STONE_CONFIGURATION_EXACT.md) — complete configuration delegates and component reader, independently bound two-by-nine function table, real inheritance of main selection and the full Weapon release chain.

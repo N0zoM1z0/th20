@@ -6,24 +6,29 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[WeaponStone progress-mesh update](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md)
-now matches all 1,780 bytes at 0x00533970, with 107 independently bound
-relocations and 67 HIGHLOW fields. It preserves live mesh reads, viewport
-alpha, unordered comparison branches, the used radius constant, frame-phase
-floating-point effects and repeated bound getters. All 444 instructions are
-compared, including the unreachable five-byte jump at 0x00533C92.
+[WeaponStone task callback](WEAPON_STONE_TASK_CALLBACK_EXACT.md) now matches
+all thirteen bytes at 0x00534070. Its initialization owner publishes this
+cdecl bridge at update priority 0x1B with WeaponStoneInfo userdata. The bridge
+calls the independently exact frame owner and preserves its integer result.
 
-Only this source and one new provider changed; no shared header changed.
-Replay scope was one fresh unit/provider. The target and 1,366 old canonical
-files retain their hashes. All six unchanged frontier closures retain valid
-receipts, so their previous evidence is reused. No whole-graph replay ran.
+Only its new source/provider changed in the latest checkpoint; no shared
+header changed. Replay scope was one fresh unit/provider. The target and
+1,368 old canonical files retain their hashes. All six unchanged frontier
+closures retain valid receipts. No whole-graph replay ran.
 
-Evidence is `.analysis/gpt61-weapon-stone-mesh/`: `native.asm`,
-`complete-native.asm`, `phase-flags-frame3.log`, `canonical-proof.log`,
-`replay.log` and `products-check.log`. The 1,675-byte baseline, 1,775/1,785-byte
-failed flow candidates and original receipts are retained. The canonical
-pair is `build/gpt61-weapon-stone-mesh/Mesh.obj` and `Mesh.receipt.json`.
+Evidence is `.analysis/gpt61-weapon-stone-task/`: `native.asm`,
+`callback-xrefs.txt`, `canonical-proof.log`, `replay.log` and
+`products-check.log`. Its canonical pair is
+`build/gpt61-weapon-stone-task/Callback.obj` and `Callback.receipt.json`.
 All jobs are terminal. Claims remains header-only.
+
+[WeaponStone progress-mesh update](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md)
+retains its complete 1,780-byte comparison, 107 independent relocations and
+67 HIGHLOW fields. It preserves live mesh reads, clipping alpha and unordered
+branches, real radius uses and observable frame-phase arithmetic. Its
+1,675-byte baseline, failed flow candidates and original receipts remain
+under `.analysis/gpt61-weapon-stone-mesh/` and
+`build/gpt61-weapon-stone-mesh/`; `Mesh.obj` is the accepted canonical object.
 
 [WeaponStone frame update](WEAPON_STONE_FRAME_EXACT.md) retains its complete
 1,018-byte comparison and observed Game bit-6 byte-return protocol. The latest
@@ -53,10 +58,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-WeaponStone frame, mesh and both effect initializers are now complete exact.
-The small adjacent function at 0x00534070 remains unclassified; review its
-actual code and callers before assigning an owner or origin. Continue through
-one bounded native owner/protocol at a time.
+WeaponStone frame, mesh, both effect initializers and the update bridge are
+now complete exact. The 237-byte initialization owner at 0x00532FB0 remains
+unclassified and source-missing. Its attested assembly and decompilation are
+in `.analysis/gpt61-weapon-stone-task/`. Review the actual Context bind/setter
+helpers at 0x005345D0/0x005347B0 and draw callback at 0x0049DEA0 before
+implementing its full resource/registration protocol. Native registration
+uses the direct update/draw APIs at priorities 0x1B/0x37.
 
 The sixteen 21-byte factory interfaces have independent native identities but
 no complete concrete storage/constructors or source bodies. Follow their
