@@ -1460,7 +1460,7 @@ th20::NativeCardStartFlagsView::set_spell_flag9_488960
 th20::NativeSpellRecordView::increment_attempt_488590
 th20::NativeHudAnimationView::start_stage_4888e0
 th20::NativeCardHudView::start_spell_effects_488a60
-th20::NativeCardHudView::report_spell_result_4b90e0
+th20::FrontInf::report_spell_result_4b90e0
 th20::AsciiInf::current_animation_file
 th20::NativeCardBombActiveView::active_478130
 th20::NativeCardTextPayload::NativeCardTextPayload
@@ -2252,3 +2252,8 @@ th20::front_task
 th20::pause_task_4bd590
 th20::GameController::prepare_stage_frame
 th20::GameController::initialize_first_frame
+th20::PlayerTable::clamped_continue_count
+th20::Session::clamped_continue_count
+th20::Session::flag3_value
+th20::Session::set_flag3
+th20::FrontInf::advance_frame

@@ -121,3 +121,8 @@ The three original `0x00437950` calls in the 1,522B HUD Boss now have a
 in the **same** canonical C++ provider. The parent still replays its
 complete 1,552B contribution; the generic getter retains uncertain
 original source ownership and does not add authored-game byte credit.
+
+The subsequent [Front score checkpoint](FRONT_SCORE_ADVANCE_EXACT.md) makes
+FrontInf the canonical owner of this method and uses its actual handle arrays,
+front file and state fields. The complete 1,552-byte contribution and callers
+retain their native bytes and destinations.

@@ -103,6 +103,7 @@ public:
     std::int32_t initialize();
     std::int32_t load_stage_resources();
     void advance_frame();
+    void report_spell_result_4b90e0(std::int32_t mode, std::int32_t capture_bonus);
     void clear_stage_handle();
     std::int32_t update();
     std::int32_t draw();

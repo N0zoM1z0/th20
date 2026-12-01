@@ -1,5 +1,6 @@
 #include "PlayerRecord.hpp"
 #include "NativeCardFinishViews.hpp"
+#include "HudGauge.hpp"
 #include <algorithm>
 namespace th20 {
 std::int32_t PlayerRecord::clamped_field_40() {
@@ -23,7 +24,7 @@ std::int32_t PlayerRecord::add_field_30_and_check(std::int32_t amount) {
     field_30+=amount;
     if (field_30>field_34) {
         field_30=field_34;
-        native_card_hud_5c06a4->report_spell_result_4b90e0(2,0);
+        current_front->report_spell_result_4b90e0(2,0);
     }
     return (field_30-amount)/field_38 != field_30/field_38;
 }

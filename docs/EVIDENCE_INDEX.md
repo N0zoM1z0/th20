@@ -12,6 +12,7 @@ not current facts when newer canonical units supersede them.
 - [Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) — complete loader and live-record/stage selectors, full structured stage data, one current-row owner and original prefetch transfer/order.
 - [Primary Progress profile](PROGRESS_PRIMARY_PROFILE_EXACT.md) — complete live profile lookup, canonical process pointer and actual ownership of Card fallback and dialogue metadata accessors.
 - [Card creation](CARD_CREATION_EXACT.md) — complete factory/allocation, class-key evidence for natural compiler preclear, actual Card initialization and queue-compatible C callbacks.
+- [Front displayed-score advance and publication](FRONT_SCORE_ADVANCE_EXACT.md) — complete mixed-width score progression, mutating continue snapshot, original bit-3 set/check sequence and typed result-HUD ownership.
 - [Game first-frame and delayed stage start](GAME_STAGE_START_EXACT.md) — complete normal/saved-background startup, original virtual task order, real spawn parameters, fade/handle helpers and direct Graphics worker ownership.
 - [Game frame entry points and draw resets](GAME_FRAME_EXACT.md) — complete update/draw callbacks, signed scene deadline, saved Background state, native input guard and ordered AnimationPool reset methods.
 - [Complete Game loading](GAME_LOADING_EXACT.md) — full 4,119-byte orchestration, owned switch table, live record/resource decisions, writable defaults and all success/failure transitions.

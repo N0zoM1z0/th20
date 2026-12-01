@@ -726,7 +726,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00488590,th20::NativeSpellRecordView::increment_attempt_488590,61,matching,100.00,card_start_attempt_counter_61,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
 0x004888E0,th20::NativeHudAnimationView::start_stage_4888e0,22,matching,100.00,card_start_vm_start_22,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
 0x00488A60,th20::NativeCardHudView::start_spell_effects_488a60,71,matching,100.00,card_start_hud_start_71,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x004B90E0,th20::NativeCardHudView::report_spell_result_4b90e0,1522,matching,100.00,card_hud_spell_result_boss_1522,CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md
+0x004B90E0,th20::FrontInf::report_spell_result_4b90e0,1522,matching,100.00,card_hud_spell_result_boss_1522,CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md
 0x00478130,th20::NativeCardBombActiveView::active_478130,42,matching,100.00,card_start_bomb_active_42,CORE/RECON-1006; docs/CARD_START_BOMB_ACTIVE42_STRICT_EXACT.md
 0x00470180,th20::NativeCardAsciiTaskQueueView::enqueue_470180,153,matching,100.00,card_ascii_task_queue_153,CORE/RECON-1027; docs/CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md
 0x0044C0B0,th20::NativeRendererTextureOwner::create_dynamic_texture_44c0b0,155,matching,100.00,animation_dynamic_texture_155,CORE/RECON-1032; docs/ANIMATION_DYNAMIC_TEXTURE_155_STRICT_EXACT.md
@@ -1264,3 +1264,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004A05D0,th20::AsciiInf::clear_loading_animation,42,matching,100.00,game_start_ascii_handle,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004BBF90,th20::GameController::prepare_stage_frame,656,matching,100.00,game_start_prepare,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004BA940,th20::GameController::initialize_first_frame,1013,matching,100.00,game_start_initialize,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B4490,th20::FrontInf::advance_frame,666,matching,100.00,front_score_advance,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md; locked MSVC cold build and complete canonical relocation replay

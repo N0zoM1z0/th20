@@ -1465,7 +1465,7 @@ th20::NativeCardStartFlagsView::set_spell_flag9_488960,0x00488960,function
 th20::NativeSpellRecordView::increment_attempt_488590,0x00488590,function
 th20::NativeHudAnimationView::start_stage_4888e0,0x004888E0,function
 th20::NativeCardHudView::start_spell_effects_488a60,0x00488A60,function
-th20::NativeCardHudView::report_spell_result_4b90e0,0x004B90E0,function
+th20::FrontInf::report_spell_result_4b90e0,0x004B90E0,function
 th20::AsciiInf::current_animation_file,0x00437950,function
 th20::NativeCardBombActiveView::active_478130,0x00478130,function
 th20::NativeCardTextPayload::NativeCardTextPayload,0x00486B70,function
@@ -2255,3 +2255,8 @@ th20::front_task,0x004BD560,function
 th20::pause_task_4bd590,0x004BD590,function
 th20::GameController::prepare_stage_frame,0x004BBF90,function
 th20::GameController::initialize_first_frame,0x004BA940,function
+th20::PlayerTable::clamped_continue_count,0x004B7FC0,function
+th20::Session::clamped_continue_count,0x004B7FA0,function
+th20::Session::flag3_value,0x004B8410,function
+th20::Session::set_flag3,0x004B8980,function
+th20::FrontInf::advance_frame,0x004B4490,function

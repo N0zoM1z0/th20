@@ -102,7 +102,7 @@ SYMBOL_TARGETS={
  '??A?$array@':0x00414580,
  '?retire@AnimationHandle@':0x0044FCD0,
  '?spawn@AnimationFile@':0x00450C70,
- '?current_file_437950@':0x00437950,
+ '?current_animation_file@AsciiInf@':0x00437950,
  '?set_digit_44bd70@':0x0044BD70,
  '?hide_leading_450120@':0x00450120,
  '?show_digit_44fa30@':0x0044FA30,
@@ -147,7 +147,7 @@ def verify():
     assert unit['matched_bytes']==SIZE and unit['matched_compared_bytes']==COMPARED
     # Use the PE for relocation roles, never solve an object field from the
     # target. The manifest then independently replays every original byte.
-    obj,relocs=coff.object_function(ROOT/unit['object'],'?report_spell_result_4b90e0@NativeCardHudView@th20@@QAEXHH@Z',COMPARED)
+    obj,relocs=coff.object_function(ROOT/unit['object'],'?report_spell_result_4b90e0@FrontInf@th20@@QAEXHH@Z',COMPARED)
     assert len(obj)==COMPARED and len(relocs)==70
     for row in relocs:
         offset=int(row['offset']);sym=str(row['symbol'])
@@ -162,7 +162,7 @@ def verify():
             if offset==0x22:assert sym.startswith('$LN') and dest==HEAD+SIZE+2
             elif offset>=SIZE+2:assert sym.startswith('$LN') and HEAD<=dest<HEAD+SIZE
             elif dest==0x00570638:assert sym.startswith('$SG')
-            else:assert dest==0x005C0698 and sym.startswith('?native_card_renderer_')
+            else:assert dest==0x005C0698 and sym.startswith('?current_ascii@')
     print('PASS canonical complete 1,522/1,522 body plus 1,552/1,552 table comparison, all 70 original relocations')
     print('PASS entire Card mode0/1/2/3/4/6 result and 8-digit bonus HUD source; no duplicate callee credit')
 if __name__=='__main__':verify()

@@ -23,59 +23,62 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current checkpoint
 
-[Game first-frame and delayed stage start](GAME_STAGE_START_EXACT.md) closes
-`0x004BA940` (1,013 bytes) and `0x004BBF90` (656 bytes). Loading failure,
-saved/current Background fades, delayed activation, original null paths,
-84-byte EnemySpawn, virtual TaskInfo dispatch, voice selection and handle
-cleanup retain their native order and returns.
+[Front displayed-score advance and publication](FRONT_SCORE_ADVANCE_EXACT.md)
+closes the complete 666-byte method at `0x004B4490`: 186 heads and 29 independent
+relocation fields. It preserves the initial low-word display casts, later signed
+narrowing, genuine 64-bit Session getter ABIs, repeated live observations, step
+bounds and the original bit-3 set/check sequence. Four complete counter/flag
+helpers retain unknown origins. Five new units contain 813 bytes; only the
+666-byte game-specific parent adds authored credit.
 
-The eight new complete units contain 1,889 bytes, 554 heads and 114 independent
-relocation fields. Six authored functions add 1,869 exact bytes. The two task
-getters retain unknown origins; folded index/assignment support has no duplicate
-credit. The existing 53-byte worker cleanup now belongs directly to Graphics,
-with its definition and four source consumers migrated together.
+The existing result HUD method now belongs to FrontInf and reads its actual
+handle arrays, front file and fields. All twelve existing units in four migrated
+providers retain their complete code, extents and destinations, including the
+full 1,552-byte result body/alignment/table contribution. No duplicate credit
+is added for the owner transfer or folded index.
 
-Five declaration headers and five implementation files select 364 old units in
-149 providers. **372/372 affected-only comparisons pass from 150 fresh
-providers**. Final Bullet declaration cleanup replays only its 133-unit,
-53-provider header subset. All old runtime sections and roles are retained after the one
-Graphics symbol migration in five providers. The VM, Dialogue and Draw
-candidates retain their previous full bytes/roles and remain nonexact. Five
-other recent candidates reuse unchanged closures. Game loading/default-data
-proof passes again; the unchanged Stage provider and table/static-storage proof
-retain prior evidence. The target, 1,018 unaffected canonical products and ten
-unchanged frontier object/receipt files retain their hashes. The renamed worker
-verifier's whole native smoke and obsolete-symbol rejection pass. No native job
-is live.
+Three declaration headers and four implementation files select 390 old units
+in 77 providers. **395/395 affected-only comparisons pass from 78 fresh
+providers**. Every old runtime section and role is preserved after the verified
+Front method/global/index aliases. Dialogue and Phase retain their previous
+complete candidate bytes/roles and remain nonexact; six unchanged recent
+candidates reuse their evidence. The complete loading/default-array and Stage
+table/static-storage proofs pass again. The native HUD verifier's full body/
+table smoke and obsolete-symbol rejection pass. The target, 1,164 unaffected
+canonical products and twelve unchanged frontier object/receipt files retain
+their hashes. No native job is live.
 
-Evidence is `.analysis/gpt61-game-start/`: `start.asm`, native interface and
-Background allocation/base exports, `main-string-xrefs.txt`, `replay.log`,
-`bullet-replay.log`,
-`canonical-proof.log`, `products-check.log`, `runtime-differences.json`,
-`frontier-recheck.log`, `loading-proof.log` and `worker-verifier.log`.
-The canonical Start object and refreshed VM/Dialogue/Draw candidates are in
-`build/gpt61-game-start/`. Private contexts and before-objects remain available.
-Replay only affected source providers and run `prove_start.py --canonical` for
-implementation changes; declaration changes require their captured closure.
+Evidence is `.analysis/gpt61-front-score/`: attested `advance.asm`,
+`interfaces.c`, `continue.c`, `replay.log`, `canonical-proof.log`,
+`products-check.log`, `runtime-differences.json`, `frontier-recheck.log`,
+`loading-proof.log`, `stage-proof.log` and `hud-verifier.log`. Canonical Advance
+and fresh Dialogue/Phase objects are in `build/gpt61-front-score/`. Private
+contexts and before-objects remain available. Replay affected source providers
+and run `prove_advance.py --canonical` for implementation changes; declaration
+changes require the captured closure. The result method retains its complete
+1,552-byte unit and native verifier.
 
-Earlier [Game frame entry points](GAME_FRAME_EXACT.md),
+Earlier [Game startup](GAME_STAGE_START_EXACT.md), [Game frame entry points](GAME_FRAME_EXACT.md),
 [complete Game loading](GAME_LOADING_EXACT.md), [Card creation](CARD_CREATION_EXACT.md),
 [primary Progress selection](PROGRESS_PRIMARY_PROFILE_EXACT.md) and
 [Front stage loading](FRONT_STAGE_LOADING_EXACT.md) retain their evidence.
 
 ## Next agent
 
-Continue with Front advancement at `0x004B4490` (666 bytes), called by the
-now-exact Game frame before its final flag checks. Its complete decompilation is
-`.analysis/gpt61-game-frame/frame-callees.c`. Inspect complete native control
-flow and interfaces through the attested Ghidra frontend before implementing it.
-Session current-score/field-60 getters are already proven 64-bit interfaces;
-review Front's narrower/sign-extending uses against native instructions before
-choosing its arithmetic expressions. The pause transition at `0x004E5F30`
-(359 bytes) is independently exported in
-`frame-interfaces.c` there. Bullet reset at `0x00483AD0` (592 bytes), called by
-both new startup methods, is in `.analysis/gpt61-game-start/interfaces.c` and
-remains pending; its maintained receiver and void result are now declared.
+Continue Front's main frame member at `0x004B2C90` (provisional 6,073 bytes).
+The exact Front creator registers its bridge; the score helper it calls from
+the Game frame is now implemented separately. Inspect complete native control
+flow, tables and callee ABIs through the attested Ghidra frontend before
+implementing the main frame. Its two draw members are `0x004B5790` (52 bytes)
+and `0x004B4730` (provisional 4,179 bytes).
+
+Front's result fields are now typed on the real owner. The remaining start/
+clear animation views use the `+0x88` pair; review those producers and types
+before migrating that separate interface. The pause transition at `0x004E5F30`
+(359 bytes) is exported in `.analysis/gpt61-game-frame/frame-interfaces.c`.
+Bullet reset at `0x00483AD0` (592 bytes) is in
+`.analysis/gpt61-game-start/interfaces.c` and remains pending; its receiver and
+void result are declared on BulletController only.
 
 The Background factory/allocation/base exports establish the `0x336C` owner
 and actual TaskInfo base. They also expose future creation/lifetime work at
@@ -111,7 +114,9 @@ their actual inputs individually rather than cold-replaying everything.
 Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
 receipt named in `config/match-units.toml`. Preserve
-`.analysis/gpt61-game-start/` and `build/gpt61-game-start/`, including the private
+`.analysis/gpt61-front-score/` and `build/gpt61-front-score/`, including private
+contexts, before-objects, canonical Advance and refreshed Dialogue/Phase
+products. Preserve `.analysis/gpt61-game-start/` and `build/gpt61-game-start/`, including the private
 contexts, before-objects, canonical Start product and three refreshed frontier
 candidates. Preserve `.analysis/gpt61-game-frame/` and
 `build/gpt61-game-frame/`, including private

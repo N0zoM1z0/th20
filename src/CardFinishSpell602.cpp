@@ -5,6 +5,7 @@
 // record access performs its own lookup. The whole body is C++20 native exact.
 #include "Card.hpp"
 #include "NativeCardFinishViews.hpp"
+#include "HudGauge.hpp"
 #include "ProgressSaveManager.hpp"
 #include "Session.hpp"
 #include "SoundInf.hpp"
@@ -24,7 +25,7 @@ void Card::finish_spell() {
     effect_handle.retire();
     if (((spell_flags.bits>>1)&1u)!=0) {
         session.add_score(static_cast<std::uint32_t>(bonus));
-        native_card_hud_5c06a4->report_spell_result_4b90e0(0,bonus);
+        current_front->report_spell_result_4b90e0(0,bonus);
         if (!native_card_play_5c60fc->is_paused_488800()) {
             // Capture kind is consumed before the same local is recycled for
             // the 113-record completion count, as observed in original x86.
@@ -52,7 +53,7 @@ void Card::finish_spell() {
         }
         process_sound.request_effect(0x2E,0);
     } else {
-        native_card_hud_5c06a4->report_spell_result_4b90e0(1,0);
+        current_front->report_spell_result_4b90e0(1,0);
     }
     if (reinterpret_cast<NativeCardEndFlagView*>(this)->requires_extra_sound_488880()) {
         process_sound.request_effect(0x45,0);

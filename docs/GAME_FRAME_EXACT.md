@@ -110,5 +110,6 @@ and Reset objects and the four refreshed frontier candidates are in
 Implementation edits require replay of the affected source providers and
 `prove_frame.py --canonical`; declaration edits require the captured consumer
 closure. The subsequent [Game startup checkpoint](GAME_STAGE_START_EXACT.md)
-implements first-frame initialization and stage preparation. Front advancement
-at `0x004B4490` and the pause transition at `0x004E5F30` remain separate work.
+implements first-frame initialization and stage preparation. The subsequent
+[Front score checkpoint](FRONT_SCORE_ADVANCE_EXACT.md) implements advancement
+at `0x004B4490`; the pause transition at `0x004E5F30` remains separate work.

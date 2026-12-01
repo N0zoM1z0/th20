@@ -79,7 +79,7 @@ void PlayerRecord::advance_progress_c4() {
     if (advance_progress_b8(1)!=0) {
         process_sound.request_effect(0x11,0);
         if (current_front!=nullptr)
-            reinterpret_cast<NativeCardHudView*>(current_front)->report_spell_result_4b90e0(4,0);
+            current_front->report_spell_result_4b90e0(4,0);
     }
     ++field_c4;
 }

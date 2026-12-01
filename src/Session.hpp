@@ -36,6 +36,7 @@ struct PlayerTable {
     std::int32_t field_218_value();
     void set_scaled_field_214(float value);
     void add_continue_count(std::int32_t delta);
+    std::int32_t clamped_continue_count();
     PlayerRecord& player(std::int32_t index);
     std::int32_t mode();
     std::int32_t clamped_field_1f8();
@@ -65,6 +66,9 @@ struct Session {
     bool field_70_nonzero();
     void clear_flag3();
     void capture_load_time();
+    std::int32_t clamped_continue_count();
+    std::uint32_t flag3_value() const;
+    void set_flag3();
     void set_flag2(std::uint32_t value);
     void set_field_60(std::uint64_t value);
     std::uint64_t field_60_value();
