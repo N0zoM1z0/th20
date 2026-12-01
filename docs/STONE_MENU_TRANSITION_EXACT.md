@@ -116,6 +116,33 @@ expand through captured include closures. Two overload display names include
 full parameter lists to distinguish them from existing functions. Changing
 those display names added no compiler input or replay scope.
 
-The Cursor exclusion predicate remains a declared interface at `0x0046A4D0`.
-Its next private `std::any_of` candidate is `CursorSelection.cpp` in the same
-evidence directory; this acceptance gives that source-absent callee no credit.
+## Cursor exclusion query
+
+`src/CursorSelection.cpp` closes the Cursor assignment's exclusion query at
+`0x0046A4D0`. All 122 bytes and 45 heads match. The source uses the actual PMR
+int vector and `std::any_of`, with the requested value captured by value. Its
+45-byte equality predicate at `0x0046B330` and the SDK's full 104-byte algorithm
+at `0x00469FC0` bring this separate comparison scope to 271 bytes.
+
+The 26-byte capture constructor, five-byte range verifier, full iterator
+begin/end and construction, pointer unwrapping and identity leaves also agree.
+Existing canonical ECL iterator providers independently bind the shared
+pointer-only ABI. The fresh Cursor provider reproduces these typed SDK
+contributions without replacing their implementations or adding old-head credit.
+
+The full 104-byte algorithm also matches at `0x004E1B30`. Attested callers
+separate the two physical copies: `0x0046A4D0` calls the selected head, while
+`0x004E1C30` calls the peer. The comparison records both whole copies rather
+than claiming a unique SDK match. The peer receives library classification
+only, with no additional source or exact ledger credit.
+
+All **3/3 complete canonical comparisons pass from one fresh provider**,
+`build/gpt61-stone-menu-transition/Cursor.obj`, with its fresh receipt. Evidence
+is `cursor-private-proof.log`, `cursor-replay.log`,
+`cursor-canonical-proof.log`, `cursor-library.asm`, `cursor-predicate.asm` and
+`cursor-algorithm-callers.txt`. The complete recipe is `cursor-proof.py
+--canonical`. No public header or existing provider input changed. The 157-byte assignment
+caller also passes an existing-object receipt/relocation recheck, recorded in
+`cursor-consumer-check.log`; the completed StoneMenu scope retains its evidence. The query
+and generic predicate retain pending origins; the algorithm is SDK library
+code. This step adds no authored-byte credit.

@@ -1867,7 +1867,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004694F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00469FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00469FC0,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0046A030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1882,7 +1882,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046A420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046A4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046A4D0,unknown,Cursor,review,pending,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0046A550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A570,unknown,Worker,review,pending,"CORE/EXACT-086: Actual1242D8 SaveManager composes two real Snapshots, a neutral zero word/64-byte interval and actual Worker. Five whole member-task/copy/merge units strictly replay463bytes and19 independently anchored relocations; full EH39/13/44 agrees without extra coverage. The three whole lifecycle roots remain nonexact: constructor198/native199, commit68/70, destructor262/299. No fake returns, duplicate shaping conditions, raw owner facade, assembly or shortened extents. Void one-word callback spelling is inferred from complete native producers/consumers; original identity and authored origins remain pending. Actual thread and complete Manager O2/UBSan tests check copied captures, replacement/lifetime, join-before-save, destructor wait, real four-buffer release and null-buffer teardown, nineteen-Profile/Metadata merge extents, unchanged buffer ownership and full signed parser results. Load/save/parse and allocator startup are explicit test fixtures and genuine production dependencies; disk/checksum/serialization/game runtime remain open. Frozen613units/119objects/119777disjointbytes;618source mappings include5whole nonexact methods. See docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md."
 0x0046A5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1915,7 +1915,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B2B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B2E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046B330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046B330,unknown,Cursor,review,pending,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0046B360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B4E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4169,7 +4169,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E1850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E18C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E1B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1B30,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md; Complete independently replayed 104-byte SDK peer; its separate native caller is 0x004E1C30. No source or exact ledger credit.
 0x004E1BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1CB0,unknown,PauseFlags,review,pending,REF-024: complete40-byte four-byte native Pause flag constructor; mode low2/practice bit2 cleared separately and upper29 retained. Independent Pause construction/consumers establish real value owner. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.

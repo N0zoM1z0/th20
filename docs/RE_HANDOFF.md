@@ -6,12 +6,13 @@ low-priority native jobs. Ghidra access goes through `scripts/ghidra.py`.
 
 ## Accepted state and validation scope
 
-The latest accepted batch is the [StoneMenu transition and configuration
-protocol](STONE_MENU_TRANSITION_EXACT.md). Seventeen complete units compare
-3,031 bytes. The transition, availability predicate and choice updater add
-1,910 authored bytes. Other support origins remain pending, except the SDK
-array accessor, which is library code. Source checkpoint `c57fcb25` contains
-the implementations and the Card event-wrapper transfer to AnimationHandle.
+The latest accepted work closes the [StoneMenu transition and Cursor exclusion
+protocol](STONE_MENU_TRANSITION_EXACT.md). The main batch has seventeen units
+and 3,031 compared bytes; transition/availability/choice update add 1,910
+authored bytes. Source checkpoint `c57fcb25` and exact acceptance `358e61f2`
+preserve that work. The follow-on Cursor query, value predicate and SDK loop
+add three complete units and 271 bytes from one fresh provider, with no new
+authored-byte credit. Its header and old consumers are unchanged.
 
 Nine shared headers and that transfer affect 1,489 old units in 458 captured
 providers. All 1,506/1,506 affected-only canonical comparisons pass from 461
@@ -44,13 +45,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-The Cursor exclusion predicate at `0x0046A4D0` remains source-absent. A small
-`std::any_of` candidate, capturing the requested integer by value, is prepared
-as `.analysis/gpt61-stone-menu-transition/CursorSelection.cpp`; it has not been
-compiled or compared. The attested `owner-leaves.asm` identifies its complete
-122-byte body, iterator begin/end and value-capture constructor call. Its
-public declaration is already present. A new implementation should affect
-only its own provider, without repeating the completed shared-header replay.
+Cursor's exclusion query is now accepted. Its exact recipe is
+`.analysis/gpt61-stone-menu-transition/cursor-proof.py --canonical`, and its
+new provider is `build/gpt61-stone-menu-transition/Cursor.obj`. Do not repeat
+the previous shared-header replay for changes confined to this source.
 
 Dialogue's interpreter at `0x004B0720` remains a reviewed interface. The
 [SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) retains the
@@ -61,7 +59,8 @@ runtime-record pointer hypotheses in `.analysis/gpt61-runtime-preclear/`.
 
 ## Retained products
 
-StoneMenu canonical products are `Menu.obj`, `Progress.obj`, `Support.obj` and
+StoneMenu canonical products are `Menu.obj`, `Progress.obj`, `Support.obj`,
+`Cursor.obj` and
 their fresh receipts under `build/gpt61-stone-menu-transition/`. The existing
 Card event wrapper/callback provider remains
 `build/core1037-canonical/CardTextCallback111.obj`. All eight latest frontier

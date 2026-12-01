@@ -43958,3 +43958,46 @@ size = 18
 relocations = [
   { offset = 0x9, type = "REL32", symbol = "??0IntegerIterator@th20@@QAE@H@Z", target = 0x004142A0 },
 ]
+
+# GPT61/EXACT-CURSOR-SELECTION-01: complete exclusion query, value predicate and SDK loop.
+
+[units.cursor_selection_excluded]
+source = "src/CursorSelection.cpp"
+object = "build/gpt61-stone-menu-transition/Cursor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Cursor::is_excluded"]
+symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z"
+target_address = 0x0046A4D0
+size = 122
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??0<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@QAE@ABH@Z", target = 0x0040B670 },
+  { offset = 0x31, type = "REL32", symbol = "?end@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@2@XZ", target = 0x00470550 },
+  { offset = 0x51, type = "REL32", symbol = "?begin@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@2@XZ", target = 0x004702B0 },
+  { offset = 0x6D, type = "REL32", symbol = "??$any_of@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@std@@YA_NV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@0V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@Z", target = 0x00469FC0 },
+]
+
+[units.cursor_selection_any_of]
+source = "src/CursorSelection.cpp"
+object = "build/gpt61-stone-menu-transition/Cursor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::any_of<Cursor exclusions>"]
+symbol = "??$any_of@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@std@@YA_NV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@0V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@Z"
+target_address = 0x00469FC0
+size = 104
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??$_Adl_verify_range@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@V12@@std@@YAXABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@0@Z", target = 0x0040C6B0 },
+  { offset = 0x1B, type = "REL32", symbol = "??$_Get_unwrapped@ABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@@std@@YA?A_TABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@@Z", target = 0x004690E0 },
+  { offset = 0x2A, type = "REL32", symbol = "??$_Get_unwrapped@ABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@@std@@YA?A_TABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@@Z", target = 0x004690E0 },
+  { offset = 0x51, type = "REL32", symbol = "??R<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@QBE@H@Z", target = 0x0046B330 },
+]
+
+[units.cursor_selection_predicate]
+source = "src/CursorSelection.cpp"
+object = "build/gpt61-stone-menu-transition/Cursor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Cursor::is_excluded::value_predicate"]
+symbol = "??R<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@QBE@H@Z"
+target_address = 0x0046B330
+size = 45
+relocations = [
+]

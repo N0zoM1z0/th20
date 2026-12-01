@@ -2325,3 +2325,6 @@ th20::Cursor::operator=(int32_t)
 "std::array<uint32_t,9>::at"
 th20::begin(ProgressComponents)
 th20::end(ProgressComponents)
+th20::Cursor::is_excluded
+std::any_of<Cursor exclusions>
+th20::Cursor::is_excluded::value_predicate

@@ -2328,3 +2328,6 @@ th20::Cursor::operator=(int32_t),0x004BED50,function
 "std::array<uint32_t,9>::at",0x004BD080,function
 th20::begin(ProgressComponents),0x00461510,function
 th20::end(ProgressComponents),0x004615D0,function
+th20::Cursor::is_excluded,0x0046A4D0,function
+std::any_of<Cursor exclusions>,0x00469FC0,function
+th20::Cursor::is_excluded::value_predicate,0x0046B330,function
