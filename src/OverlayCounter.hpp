@@ -15,6 +15,7 @@ struct OverlayCounter {
     std::int32_t threshold;
 
     OverlayCounter() noexcept;
+    void reset();
     void add_reward(const Vector3*,std::int32_t,std::int32_t);
 };
 

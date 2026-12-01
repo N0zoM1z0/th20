@@ -59,6 +59,8 @@ public:
     void configure_from_record(std::int32_t kind);
     ~WeaponStoneInfo() override;
     std::int32_t retire_for_transition();
+    std::int32_t reset_for_stage();
+    void clear_field_78();
     void enable() override;
     void disable() override;
     bool phase_one();

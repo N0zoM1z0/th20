@@ -44516,3 +44516,144 @@ relocations = [
   { offset = 0xB, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
   { offset = 0x1E, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
 ]
+
+[units.player_record_set_field_2c]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_field_2c"]
+symbol = "?set_field_2c@PlayerRecord@th20@@QAEXE@Z"
+target_address = 0x005344B0
+size = 22
+relocations = [
+]
+
+[units.player_record_set_field_2d]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_field_2d"]
+symbol = "?set_field_2d@PlayerRecord@th20@@QAEXE@Z"
+target_address = 0x005345B0
+size = 22
+relocations = [
+]
+
+[units.player_record_set_field_2e]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_field_2e"]
+symbol = "?set_field_2e@PlayerRecord@th20@@QAEXE@Z"
+target_address = 0x005348B0
+size = 22
+relocations = [
+]
+
+[units.player_record_set_field_2f]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_field_2f"]
+symbol = "?set_field_2f@PlayerRecord@th20@@QAEXE@Z"
+target_address = 0x005346E0
+size = 22
+relocations = [
+]
+
+[units.integer_iterator_increment]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::IntegerIterator::operator++"]
+symbol = "??EIntegerIterator@th20@@QAEAAU01@XZ"
+target_address = 0x00461860
+size = 27
+relocations = [
+]
+
+[units.weapon_stone_clear_field_78]
+source = "src/WeaponStoneStageReset.cpp"
+object = "build/gpt61-weapon-stone-activation/StageReset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::clear_field_78"]
+symbol = "?clear_field_78@WeaponStoneInfo@th20@@QAEXXZ"
+target_address = 0x00530580
+size = 18
+relocations = [
+]
+
+[units.player_record_clamped_field_5c]
+source = "src/WeaponStoneStageReset.cpp"
+object = "build/gpt61-weapon-stone-activation/StageReset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_5c"]
+symbol = "?clamped_field_5c@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00499520
+size = 64
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_clamped_field_60]
+source = "src/WeaponStoneStageReset.cpp"
+object = "build/gpt61-weapon-stone-activation/StageReset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_60"]
+symbol = "?clamped_field_60@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513E60
+size = 64
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_set_component_state]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_component_state"]
+symbol = "?set_component_state@PlayerRecord@th20@@QAEXHE@Z"
+target_address = 0x00534730
+size = 99
+compare_size = 116
+relocations = [
+  { offset = 0x1B, type = "DIR32", symbol = "$LN10", target = 0x00534794 },
+  { offset = 0x28, type = "REL32", symbol = "?set_field_2c@PlayerRecord@th20@@QAEXE@Z", target = 0x005344B0 },
+  { offset = 0x38, type = "REL32", symbol = "?set_field_2e@PlayerRecord@th20@@QAEXE@Z", target = 0x005348B0 },
+  { offset = 0x48, type = "REL32", symbol = "?set_field_2d@PlayerRecord@th20@@QAEXE@Z", target = 0x005345B0 },
+  { offset = 0x58, type = "REL32", symbol = "?set_field_2f@PlayerRecord@th20@@QAEXE@Z", target = 0x005346E0 },
+  { offset = 0x64, type = "DIR32", symbol = "$LN4", target = 0x0053474F },
+  { offset = 0x68, type = "DIR32", symbol = "$LN6", target = 0x0053475F },
+  { offset = 0x6C, type = "DIR32", symbol = "$LN7", target = 0x0053476F },
+  { offset = 0x70, type = "DIR32", symbol = "$LN8", target = 0x0053477F },
+]
+
+[units.weapon_stone_enable]
+source = "src/WeaponStoneActivation.cpp"
+object = "build/gpt61-weapon-stone-activation/Activation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::enable"]
+symbol = "?enable@WeaponStoneInfo@th20@@UAEXXZ"
+target_address = 0x005332B0
+size = 252
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x17, type = "REL32", symbol = "?enable@TaskInfo@th20@@UAEXXZ", target = 0x00421680 },
+  { offset = 0x1E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x28, type = "REL32", symbol = "?field_08_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
+  { offset = 0x31, type = "REL32", symbol = "?configure_from_record@WeaponStoneInfo@th20@@QAEXH@Z", target = 0x00534080 },
+  { offset = 0x38, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x3D, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x61, type = "REL32", symbol = "?begin@th20@@YA?AUIntegerIterator@1@W4ProgressComponents@1@@Z", target = 0x00461510 },
+  { offset = 0x73, type = "REL32", symbol = "?end@th20@@YA?AUIntegerIterator@1@W4ProgressComponents@1@@Z", target = 0x004615D0 },
+  { offset = 0x80, type = "REL32", symbol = "??EIntegerIterator@th20@@QAEAAU01@XZ", target = 0x00461860 },
+  { offset = 0x8D, type = "REL32", symbol = "??9IntegerIterator@th20@@QBE_NABU01@@Z", target = 0x00449460 },
+  { offset = 0x9C, type = "REL32", symbol = "??DIntegerIterator@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0xA6, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xB2, type = "DIR32", symbol = "?native_card_play_5c60fc@th20@@3PAUNativeCardPlayView@1@A", target = 0x005C60FC },
+  { offset = 0xB7, type = "REL32", symbol = "?saved_state_bytes@NativeCardPlayView@th20@@QBEPAEXZ", target = 0x00421810 },
+  { offset = 0xD5, type = "REL32", symbol = "?set_component_state@PlayerRecord@th20@@QAEXHE@Z", target = 0x00534730 },
+  { offset = 0xDF, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0xE9, type = "REL32", symbol = "?reset_for_stage@WeaponStoneInfo@th20@@QAEHXZ", target = 0x005333B0 },
+  { offset = 0xF4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

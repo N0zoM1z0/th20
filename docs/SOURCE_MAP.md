@@ -12,6 +12,7 @@ unit graph until their reviewed source and fresh public builds are accepted.
 
 | Protocol | Maintained source | Focused evidence |
 | --- | --- | --- |
+| WeaponStone activation and stage reset | WeaponStoneActivation.cpp, WeaponStoneStageReset.cpp, WeaponStoneInfo.hpp, PlayerRecord.hpp, OverlayCounter.hpp, NativeCardFinishViews.hpp | [Complete enable and component mapping; full reset retains three missing NOPs](WEAPON_STONE_ACTIVATION_FRONTIER.md) |
 | Shared task activation and Bullet enable | TaskInfo.cpp, TaskCallbackActivation.cpp, TaskInfo.hpp, Bullet.hpp | [One semantic body and physical owner, actual deleting fallback and all function slots](TASK_CALLBACK_ACTIVATION_EXACT.md) |
 | Bullet controller creation and lifetime protocols | Bullet.hpp, BulletController.cpp, BulletInitialize.cpp, BulletCreation.cpp, BulletStageReset.cpp, BulletControllerLifetime.cpp, ShotMetadataVectorInstantiation.cpp | [Creation and class category](BULLET_CREATION_EXACT.md), [initialization and callbacks](BULLET_INITIALIZATION_EXACT.md), [reset and true array storage](BULLET_STAGE_RESET_EXACT.md), [lifetime and corrected shared-pointer ownership](BULLET_CONTROLLER_LIFETIME_EXACT.md) |
 | Animation lifetime/parameters | Animation.hpp/cpp, AnimationFile.hpp/cpp, AnimationParameters.cpp | [Lifetime](EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md), [File/template arrays](ANIMATION_FILE_LIFETIME_RECONSTRUCTION.md), [PMR retirement](ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md), [descriptors/binding](ANIMATION_DESCRIPTOR_RECONSTRUCTION.md) |

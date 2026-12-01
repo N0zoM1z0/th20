@@ -1,10 +1,11 @@
-# WeaponStone activation: private exact callers and reset frontier
+# WeaponStone activation and stage-reset frontier
 
-The private `WeaponStoneInfo::enable` matches the complete 252-byte native
+`WeaponStoneInfo::enable` matches the complete 252-byte native
 entry at `0x005332B0`, including all 19 relocation fields. The component-state
 dispatcher at `0x00534730` matches 99 code bytes plus its owned alignment and
-four-entry switch table: 116 bytes with nine relocations. These sources and
-API additions remain private; no canonical exact credit is added yet.
+four-entry switch table: 116 bytes with nine relocations. WeaponStoneActivation.cpp
+owns these bodies, the four byte setters and the existing range protocol's
+increment. WeaponStoneStageReset.cpp owns the full nonexact reset and its support.
 
 Enable calls TaskInfo's real 20-byte virtual forwarder, configures from the
 live player record and conditionally restores four bytes when Game restart
@@ -15,7 +16,7 @@ IntegerIterator increment are independently matched before binding the
 caller's relocations. Switch labels use actual COFF offsets within the full
 116-byte contribution, rather than values solved from target pointer fields.
 
-The existing play-owner interface gains a private pointer-reader declaration.
+The existing play-owner interface gains a pointer-reader declaration.
 The native getter reads its `+24` pointer and folds with the existing complete
 17-byte pointer getter. Enable reads the four observed state bytes at saved
 buffer `+EC`. The play owner remains opaque; the declaration adds no storage
@@ -38,7 +39,7 @@ stage row. Current progress is halved; when it is at least cap minus 200, that v
 passed to the existing clamping setter. Repeated record lookups and the signed
 comparison are preserved.
 
-The four private support bodies match completely: counter reset 20 bytes,
+The four support bodies match completely: counter reset 20 bytes,
 byte-78 clear 18, and mutating record clamp readers at `0x00499520` / `0x00513E60`
 64 each. The readers clamp fields `+5C` to [0,10000] and `+60` to [0,5000].
 The counter clear shares the existing first-word zeroing head at `0x0049DA50`.
@@ -46,15 +47,17 @@ The counter clear shares the existing first-word zeroing head at `0x0049DA50`.
 The reset itself emits 831 bytes with all 40 relocation roles known. Its full
 comparison differs by a missing NOP before each of the three local table
 initializations. Const tables, nonconst tables and `/Z7` all retain that same
-831-byte result. No public reset source or exact unit has been accepted.
-Do not repeat those three variants as speculative fixes or add padding.
+831-byte result. The final conditional branch moves by the same three bytes
+and retains its instruction destination. The full source is maintained, with
+no reset exact unit or credit. Do not repeat those three variants as speculative
+fixes or add padding.
 
-## Retained inputs and promotion scope
+## Exact scope and retained inputs
 
 Evidence is `.analysis/gpt61-weapon-stone-activation/`: attested native/helper
-listings and decompilations, `enable-probe.log`, `reset-probe.log`,
-`reset-nonconst-probe.log`, `reset-debug-probe.log` and the source/probe scripts.
-All private jobs are terminal. Objects and original receipts are under
+listings and decompilations, `private-proof.log`, `canonical-proof.log`,
+`replay.log`, `products-check.log`, `frontier-recheck.log`, `reset-current.diff`
+and the retained earlier probes. Objects and original receipts are under
 `build/gpt61-weapon-stone-activation/`.
 
 `reset-inputs/` retains all 20 repository headers at the reset receipt's hashes;
@@ -65,10 +68,19 @@ separate context. Historical receipts are unchanged. The compiler is locked
 MSVC 19.44.35211 x86 C++20 with `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
 /sdl /EHsc`; the debug probe adds only `/Z7`.
 
-A prospective union for WeaponStoneInfo.hpp, OverlayCounter.hpp,
-PlayerRecord.hpp and NativeCardFinishViews.hpp selects 561 existing exact
-units in 100 providers from current captured includes. Capture the actual
-baseline and re-derive that closure before public promotion. Public native
-source is currently unchanged, so this private investigation's canonical
-replay scope is zero. Preserve the reset's nonexact status when promoting
-other complete functions, and check affected live frontier inputs separately.
+The captured union for WeaponStoneInfo.hpp, OverlayCounter.hpp, PlayerRecord.hpp
+and NativeCardFinishViews.hpp selects 561 existing units in 100 providers.
+Ten new physical units add 612 code bytes, with 629 bytes compared including
+the dispatcher's owned NOP and table. Only enable and the game-specific
+component mapping receive authored credit: 351 bytes. The eight primitive
+accessor/increment origins remain under review. Counter reset is an additional
+source role for the existing first-word clear, counted once.
+
+The scoped replay covers 571 units in 102 fresh providers. All 100 old
+providers retain complete runtime bytes and relocation roles. The target and
+1,154 unaffected canonical files retain their hashes. Of the eight existing
+nonexact frontier providers, only Dialogue, Phase and Progress include changed
+headers. Their fresh complete candidate contributions and all runtime sections
+remain identical; five unchanged source/include closures reuse valid receipts.
+All emitted iterator/range and SDK clamp/less bodies in the new providers also
+pass complete comparisons. No whole-graph replay is needed.

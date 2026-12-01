@@ -2366,3 +2366,14 @@ th20::DiagnosticAllocator::allocate_object<BulletController>,0x0047B5F0,function
 th20::create_bullet_controller,0x00486630,function
 std::_Mutex_base::_Verify_ownership_levels,0x0040C050,function
 th20::TaskInfo::scalar_deleting_destructor,0x0041FE50,function
+th20::PlayerRecord::set_field_2c,0x005344B0,function
+th20::PlayerRecord::set_field_2d,0x005345B0,function
+th20::PlayerRecord::set_field_2e,0x005348B0,function
+th20::PlayerRecord::set_field_2f,0x005346E0,function
+th20::IntegerIterator::operator++,0x00461860,function
+th20::WeaponStoneInfo::clear_field_78,0x00530580,function
+th20::PlayerRecord::clamped_field_5c,0x00499520,function
+th20::PlayerRecord::clamped_field_60,0x00513E60,function
+th20::PlayerRecord::set_component_state,0x00534730,function
+th20::WeaponStoneInfo::enable,0x005332B0,function
+th20::WeaponStoneInfo::reset_for_stage,0x005333B0,function

@@ -2363,3 +2363,14 @@ th20::DiagnosticAllocator::allocate_object<BulletController>
 th20::create_bullet_controller
 std::_Mutex_base::_Verify_ownership_levels
 th20::TaskInfo::scalar_deleting_destructor
+th20::PlayerRecord::set_field_2c
+th20::PlayerRecord::set_field_2d
+th20::PlayerRecord::set_field_2e
+th20::PlayerRecord::set_field_2f
+th20::IntegerIterator::operator++
+th20::WeaponStoneInfo::clear_field_78
+th20::PlayerRecord::clamped_field_5c
+th20::PlayerRecord::clamped_field_60
+th20::PlayerRecord::set_component_state
+th20::WeaponStoneInfo::enable
+th20::WeaponStoneInfo::reset_for_stage

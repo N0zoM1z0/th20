@@ -13,6 +13,7 @@ struct NativeCardHudView {
 struct NativeCardPlayView {
     std::int32_t is_paused_488800() const;
     void begin_stage();
+    std::uint8_t* saved_state_bytes() const;
 };
 struct NativeCardEndFlagView {
     std::uint32_t requires_extra_sound_488880();

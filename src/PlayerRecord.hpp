@@ -74,6 +74,13 @@ struct PlayerRecord {
     std::int32_t field_e8;
     std::int32_t field_ec;
     PlayerRecord();
+    void set_component_state(std::int32_t component, std::uint8_t value);
+    void set_field_2c(std::uint8_t value);
+    void set_field_2d(std::uint8_t value);
+    void set_field_2e(std::uint8_t value);
+    void set_field_2f(std::uint8_t value);
+    std::int32_t clamped_field_5c();
+    std::int32_t clamped_field_60();
     void reset_for_load(std::int32_t index);
     void frame_hook();
     void set_score(std::uint64_t value);
