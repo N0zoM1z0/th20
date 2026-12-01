@@ -43585,3 +43585,24 @@ size = 50
 relocations = [
   { offset = 0x1B, type = "REL32", symbol = "??$_Integer_to_chars@_J@std@@YA?AUto_chars_result@0@PADQAD_JH@Z", target = 0x004527D0 },
 ]
+
+# GPT61/EXACT-FRONT-PROFILE-MARKER-01: complete group-indexed marker creation.
+
+[units.front_profile_marker]
+source = "src/FrontProfileMarker.cpp"
+object = "build/gpt61-front-profile-marker/Marker.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::ensure_boss_profile_marker"]
+symbol = "?ensure_boss_profile_marker@FrontInf@th20@@QAEXXZ"
+target_address = 0x004B8F60
+size = 230
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?bullet_animation_handle_valid@th20@@YIHAAUAnimationHandle@1@@Z", target = 0x00485A10 },
+  { offset = 0x27, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x2C, type = "REL32", symbol = "?clamped_field_1fc@Session@th20@@QAEHXZ", target = 0x00499330 },
+  { offset = 0x3F, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0x57, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0x7D, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0x95, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0xD3, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+]

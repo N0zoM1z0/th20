@@ -3552,7 +3552,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8E30,unknown,AnimationFile,review,pending,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B8E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B8F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8F60,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-PROFILE-MARKER-01; docs/FRONT_PROFILE_MARKER_EXACT.md
 0x004B9050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B9090,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B90E0,authored,CardSpell,authored,high,"CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md; full six-case bonus number UI, real 10-digit handles/2-result slots, signed score thresholds and repeated live ANM spawn, original Card602 true parents; whole source 1552B strictly relocated exact including original 7-case pointer table; GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md"

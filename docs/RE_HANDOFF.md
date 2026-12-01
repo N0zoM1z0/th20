@@ -6,20 +6,22 @@ low-priority native jobs. Ghidra access goes through `scripts/ghidra.py`.
 
 ## Accepted state and validation scope
 
-The latest native batch accepts [Ascii submission and grouped-score
-formatting](ASCII_SCORE_QUEUE_EXACT.md): eight complete units, including owned
-switch tables and signed SDK conversion support. Three Ascii methods add
-759 authored bytes. The formatter's origin remains pending; the four SDK
-conversions receive library classification, separate from authored credit.
+The latest native batch accepts the complete 230-byte
+[Front boss-profile marker](FRONT_PROFILE_MARKER_EXACT.md). Independent Card,
+Front dialogue and marker indexing now support four 52-byte script/marker
+records in `StageDefinition`; its 308-byte row layout and complete 2,464-byte
+table remain unchanged. The previous checkpoint `dc9d9062` accepts
+[Ascii submission and grouped-score formatting](ASCII_SCORE_QUEUE_EXACT.md).
 
-The two declarations added to `TextLine.hpp` affect 79 old units in 14 captured
-providers. All 87/87 affected-only canonical comparisons pass from 16 fresh
-providers. The complete old runtime sections and relocation roles are unchanged.
-The one affected VM frontier retains its complete prior candidate; seven other
-frontier closures are unchanged. No whole-graph replay was run. Evidence is in
-`.analysis/gpt61-ascii-score-queue/`, especially `replay.log`,
-`canonical-proof.log`, `products-check.log` and `frontier-recheck.log`.
-No compiler, Ghidra or replay job is live.
+The changed `StageDefinition.hpp` and initializer affect 34 old units in seven
+captured providers. All 35/35 affected-only canonical comparisons pass from
+eight fresh providers. The complete old runtime sections and relocation roles
+are unchanged. The complete stage table and all 156 filename bindings pass.
+Dialogue retains its 622-byte nonexact candidate and 30 relocation roles;
+seven other frontier closures are unchanged. No whole-graph replay was run.
+Evidence is in `.analysis/gpt61-front-profile-marker/`: `replay.log`,
+`canonical-proof.log`, `stage-proof.log`, `products-check.log` and
+`frontier-recheck.log`. No compiler, Ghidra or replay job is live.
 
 Preserve the Japanese TH20 v1.00a Steamless target, `resources/th20.exe`,
 1,858,560 bytes, SHA-256:
@@ -36,13 +38,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-Front's `ensure_boss_profile_marker()` at `0x004B8F60` (230 bytes) reads
-StageDefinition words `+0x94/+0xC8`, suppresses negative values and otherwise
-spawns script `150 + word`. Its native interface is in
-`.analysis/gpt61-front-frame/interfaces-1.c`. Review direct maintained fields
-before changing the complete row layout. Dialogue's interpreter at `0x004B0720`
-remains a reviewed interface. StoneMenu's three-mode transition at `0x0051A0B0`
-(1,490 bytes) is exported in `.analysis/gpt61-front-enable/interfaces.c`.
+Dialogue's interpreter at `0x004B0720` remains a reviewed interface.
+StoneMenu's three-mode transition at `0x0051A0B0` (1,490 bytes) is exported in
+`.analysis/gpt61-front-enable/interfaces.c`. These are the next related large
+methods; Front's boss-profile marker is accepted. Reuse the existing typed
+stage groups and real owner interfaces when reviewing their native control flow.
 
 The [SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) retains
 the unresolved C++17/20 comparison and original private inputs. The eight
@@ -58,10 +58,11 @@ for remaining large functions.
 ## Retained products
 
 All canonical objects/receipts and useful native exports remain intact; the
-target and 1,302 unaffected canonical files retain their captured hashes.
-New Ascii/formatter products and the latest nonexact VM pair are in
-`build/gpt61-ascii-score-queue/`. Dialogue, Phase, Line, Infinite, Particle and
-Progress frontier pairs remain in `build/gpt61-front-enable/`; AnimationPool
+target and 1,320 unaffected canonical files retain their captured hashes.
+Marker products and the latest nonexact Dialogue pair are in
+`build/gpt61-front-profile-marker/`. Ascii/formatter products and the latest VM
+pair remain in `build/gpt61-ascii-score-queue/`. Phase, Line, Infinite, Particle
+and Progress frontier pairs remain in `build/gpt61-front-enable/`; AnimationPool
 Draw remains in `build/gpt61-front-frame/`. Derive future impact from these
 receipts. Preserve the supplied `../game_exe/`, pinned tools, game-specific
 Wine prefix and Ghidra project. Keep `config/claims.csv` header-only.

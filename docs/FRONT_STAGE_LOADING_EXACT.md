@@ -16,6 +16,11 @@ shared-buffer contract.
 
 ## Complete typed stage owner
 
+The later [Front marker reconstruction](FRONT_PROFILE_MARKER_EXACT.md) groups
+the script sets and their trailing marker words into four 52-byte records.
+It preserves every row value and rechecks the complete table. The separate-field
+model described below records the earlier checkpoint.
+
 `StageDefinition.hpp` describes all 308 bytes of a row. It contains actual
 filenames, voice identifiers, two three-word spell-background descriptors per
 script set and three two-word animation references. The marker words at

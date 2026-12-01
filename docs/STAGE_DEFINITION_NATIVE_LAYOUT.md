@@ -1,10 +1,11 @@
 # Native stage-row layout for loading and FrontInf
 
-The later [Front stage-loading checkpoint](FRONT_STAGE_LOADING_EXACT.md)
-introduces the complete maintained row with separately named marker words,
-unifies the current-row owner and implements the loader and selectors. The
-observations below remain the native evidence; the marker association itself
-is still intentionally unnamed.
+The [Front stage-loading checkpoint](FRONT_STAGE_LOADING_EXACT.md) introduced
+the complete maintained row and current-row owner. The later
+[Front marker reconstruction](FRONT_PROFILE_MARKER_EXACT.md) uses the native
+constant-index marker calculations together with Card's script-group indexing
+to model four 52-byte script/marker records. The observations below preserve
+the original layout investigation and its then-open association question.
 
 The stage table occupies eight complete 308-byte rows at `0x005B0038` through
 `0x005B09D8` exclusive. The writable process pointer at `0x005C6110` selects

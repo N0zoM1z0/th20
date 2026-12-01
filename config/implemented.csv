@@ -2307,3 +2307,4 @@ std::_Integer_to_chars<int>
 std::_Integer_to_chars<int64_t>
 std::to_chars(int)
 std::to_chars(int64_t)
+th20::FrontInf::ensure_boss_profile_marker
