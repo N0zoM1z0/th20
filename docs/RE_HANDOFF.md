@@ -71,11 +71,23 @@ replay, register these library units and compare them individually against the
 unchanged fresh `Bullet.obj`; do not cold-build it again. Keep their credit
 separate from the authored reset. They are not yet in the canonical ledgers.
 
+The one-off ledger writers are `register-extra-units.py` and `accept-reset.py`.
+Use the first only after the live consumer process is terminal and passing;
+write the six individual comparison results to `extra-replay.log`. The second
+checks the completed comparison sets and frontier/product results before
+accepting the eighteen units and one authored reset. Inspect their diff.
+
 The generic list reset/prepend helpers retain small register-order differences
 outside the new units; they receive no exact helper credit. Attested exports,
 failed parenthesized range comparison, private candidate and canonical proof
 remain under `.analysis/gpt61-bullet-reset/`. Current canonical new-source
 replay and Ghidra sessions have finished.
+
+The next Bullet lifetime query is the unclassified 49-byte deleting wrapper
+at `0x0047C790`. The focused note and `lifetime-next.txt` identify the actual
+vtable entries: Bullet enable reaches `0x004216A0` (53 bytes), whereas base
+TaskInfo enable reaches `0x00421680` (20 bytes). Preserve the distinction while
+investigating the derived destructor/enable source.
 
 Pause transition `0x004E5F30` (359 bytes) remains private analysis in
 `.analysis/gpt61-pause-transition/native.asm` and

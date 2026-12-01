@@ -78,7 +78,10 @@ canonical comparisons; another compiler run is unnecessary.
 
 The generic shared list reset/prepend implementations still have register-order differences;
 their original ABI and link operations are independently reviewed, but those
-two helpers receive no new exact credit.
+two helpers receive no new exact credit. The existing
+[prepend investigation](INTRUSIVE_LIST_PREPEND_66_SHARED_CALLER_FRONTIER.md)
+and [constructor/reset investigation](ANIMATION_RENDERER_LIST_HELPERS_40_42_NATIVE_FRONTIER.md)
+retain the specific ModRM differences and prior natural-source trials.
 
 ## Validation and next action
 
@@ -106,3 +109,19 @@ and whole-product check must finish before final exact acceptance. Baselines are
 commands are the source-filtered replay from `reset-sources.txt`, followed by
 `check-reset-products.py` and `recheck-reset-frontiers.py`. Heavy jobs remain
 serial and run at reduced priority.
+
+## Next lifetime boundary
+
+The locked PE's three BulletController vtable entries at `0x0056FC5C` are
+`0x0047C790`, `0x004216A0` and `0x00484260`. TaskInfo's table at `0x0056D4C0`
+contains `0x0041FE50`, `0x00421680` and `0x00421760`. The table identities
+already come from accepted constructor/destructor relocations;
+`.analysis/gpt61-bullet-reset/lifetime-next.txt` records the bounded data read.
+
+Bullet's enable slot therefore reaches the existing complete 53-byte callback
+body, while the base enable slot reaches the distinct complete 20-byte
+wrapper. These observations leave the source override spelling open; they
+do not support removing Bullet's override as an inherited-base cleanup. The
+49-byte deleting-wrapper candidate at `0x0047C790` is a useful next Ghidra query, followed
+by its destructor. Wait for the live compiler work before running that
+analysis or proposing lifetime source.
