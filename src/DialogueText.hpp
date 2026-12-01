@@ -50,6 +50,8 @@ struct Dialogue {
     explicit Dialogue(std::uint8_t* input);
     ~Dialogue();
     std::int32_t ready();
+    std::int32_t execute_frame();
+    std::int32_t update();
     void follow_box(Animation* animation);
 };
 

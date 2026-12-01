@@ -262,6 +262,9 @@ public:
     void set_width(float width);
     void select_sprite(std::int32_t index);
     void set_rotation(float angle);
+    void set_rotation_x(float angle);
+    void set_rotation_x_forward(float angle);
+    void set_sprite_from_previous_file(std::int32_t script);
     void set_rotation_z(float angle);
     float rotation_y_value() const;
     void set_rotation_y(float angle);

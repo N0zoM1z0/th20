@@ -68,8 +68,7 @@ public:
     std::array<AnimationHandle, 2> handles_48;
     NativePointerArray<Animation, 7> progress_handles_50;
     NativePointerArray<Animation, 7> progress_handles_6c;
-    std::int32_t field_88;
-    std::array<std::int32_t, 1> fields_8c;
+    NativePointerArray<Animation, 2> animations_88;
     AnimationHandle handle_90;
     std::array<AnimationHandle, 10> handles_94;
     std::array<AnimationHandle, 3> handles_bc;
@@ -103,6 +102,9 @@ public:
     std::int32_t initialize();
     std::int32_t load_stage_resources();
     void advance_frame();
+    void reset_transition();
+    AnimationFile* front_animation_file();
+    void ensure_boss_profile_marker();
     void report_spell_result_4b90e0(std::int32_t mode, std::int32_t capture_bonus);
     void clear_stage_handle();
     std::int32_t update();
@@ -139,6 +141,8 @@ static_assert(alignof(FrontInf) == 8);
 static_assert(sizeof(FrontProgressArray) == 0x1c);
 static_assert(offsetof(FrontInf, progress_handles_50) == 0x50);
 static_assert(offsetof(FrontInf, progress_handles_6c) == 0x6c);
+static_assert(offsetof(FrontInf, animations_88) == 0x88);
+static_assert(offsetof(FrontInf, handle_90) == 0x90);
 static_assert(offsetof(FrontInf, field_158) == 0x158);
 static_assert(offsetof(FrontInf, dialogue) == 0x1bc);
 static_assert(offsetof(FrontInf, boss_panels) == 0x1d0);

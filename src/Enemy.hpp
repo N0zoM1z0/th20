@@ -27,6 +27,9 @@ struct Enemy : EclManager {
     Enemy() noexcept;
     EnemyHealth* health_value();
     bool reward_multiplier_enabled();
+    bool hud_hidden();
+    std::int32_t hud_flag5_clear();
+    std::int32_t hud_flag0_clear();
     void set_damage_marker(std::uint32_t value);
     ~Enemy() override;
     Enemy* parent();

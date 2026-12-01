@@ -5,19 +5,14 @@
 // comparisons are necessary even when alternate inequalities are equivalent.
 #include "NativeCardFinishViews.hpp"
 #include "HudGauge.hpp"
+#include "NativeCardGlyphView.hpp"
 #include "AnimationFile.hpp"
 #include "TextLine.hpp"
 #include "AnimationHandle.hpp"
 #include <array>
 #include <cstdint>
 namespace th20 {
-// Narrow non-owning receiver for script/digit display; the original full
-// resource owner and original method spellings are not inferred here.
-struct NativeCardGlyphView {
-    void set_digit_44bd70(std::int32_t script);
-    void hide_leading_450120();
-    void show_digit_44fa30();
-};
+
 void FrontInf::report_spell_result_4b90e0(std::int32_t mode,
                                                     std::int32_t score) {
     // Retain original case sharing and source-order evaluations of the

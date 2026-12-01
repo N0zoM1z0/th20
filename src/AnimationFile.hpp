@@ -55,6 +55,7 @@ public:
     SpriteData* sprite(std::int32_t index);
     // Apply a file-owned SpriteData record to the native Animation state.
     std::int32_t apply_sprite(Animation* animation,std::int32_t sprite_index);
+    std::int32_t apply_sprite_forward(Animation* animation,std::int32_t script);
     std::int32_t initialize_sprite(Animation* animation, std::int32_t sprite_index);
     void apply_template(Animation* animation, std::int32_t script);
     AnimationFile();

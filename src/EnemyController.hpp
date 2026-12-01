@@ -44,6 +44,7 @@ struct EnemyController : TaskInfo {
     ~EnemyController() override;
     AnimationFile* animation_file(std::int32_t index);
     // A checked handle slot resolves through player 0.
+    std::uint32_t hud_disabled();
     Enemy* selected(std::uint32_t index);
     void set_selected(std::uint32_t index, Enemy* enemy);
     void set_field_84_bit_0(std::uint32_t input);

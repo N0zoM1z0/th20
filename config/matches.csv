@@ -1265,3 +1265,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004BBF90,th20::GameController::prepare_stage_frame,656,matching,100.00,game_start_prepare,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004BA940,th20::GameController::initialize_first_frame,1013,matching,100.00,game_start_initialize,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004B4490,th20::FrontInf::advance_frame,666,matching,100.00,front_score_advance,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B2C90,th20::FrontInf::update,6073,matching,100.00,front_frame_update,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B57D0,th20::FrontInf::reset_transition,72,matching,100.00,front_frame_reset_transition,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0049C050,th20::Enemy::hud_hidden,109,matching,100.00,front_frame_hud_hidden,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B4450,th20::Dialogue::update,53,matching,100.00,front_frame_dialogue_update,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
