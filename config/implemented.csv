@@ -2126,3 +2126,6 @@ th20::Session::flag2_value
 th20::Session::flag4_value
 th20::Session::set_flag4
 th20::PlayerTable::clamped_field_1f8
+th20::SoundEffectChannel::stop
+th20::SoundInf::clear_queued_track
+th20::SoundInf::clear_effect_requests

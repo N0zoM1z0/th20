@@ -23,6 +23,17 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Sound request/channel retirement](SOUND_RETIREMENT_EXACT.md):
+  complete 120/96/30-byte comparisons match GetStatus/Stop, the request sentinel
+  and 90-channel loop, and queued-track clearing. Two protocol bodies add
+  216 authored bytes; the setter's origin remains pending. The stop declaration
+  selects 78 existing units in 31 sources; three new units select 81 units in
+  32 providers. All 81 fresh canonical comparisons pass, along with complete
+  23/20-byte accessor folds and the affected Game/Graphics code, vtable and
+  EH data. The target and 1,206 unaffected canonical products retain their
+  hashes. Rectangles do not consume this header, so their prior evidence is
+  reused. Evidence is in `.analysis/gpt61-sound-retirement/`, including
+  `replay.log`, `canonical-proof.log`, `game-proof.log` and `graphics-proof.log`.
 - [Game destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md):
   the complete 1,214-byte authored destructor and five owned padding bytes,
   generated 49-byte deletion, shared 29-byte handler/36-byte FuncInfo and three
@@ -161,8 +172,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
    frontier was stale: `timer_add_integer` already compares all 33 bytes
    exactly under its existing canonical profile; its unchanged receipt and
    complete comparison were rechecked. The Base constructor is also exact.
-3. **Game and mother.cpp parents.** Continue the remaining lifetime callees,
-   starting with Sound queue/channel cleanup or the Game factory at
+3. **Game and mother.cpp parents.** Sound retirement is exact. Continue
+   Front/Enemy/Effect/WeaponStone retirement or the Game factory at
    `0x004BEC70`. Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
@@ -251,6 +262,8 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Sound retirement: `.analysis/gpt61-sound-retirement/` and canonical
+  `build/gpt61-sound-retirement/Retirement.obj` with its receipt.
 - Game lifetime: `.analysis/gpt61-game-controller-lifetime/`, including failed
   selector and bit-mask controls, canonical `build/gpt61-game-controller-lifetime/Lifetime.obj`
   and the fresh Session/Graphics objects selected by the captured closure.

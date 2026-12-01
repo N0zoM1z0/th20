@@ -1,0 +1,27 @@
+#include "SoundInf.hpp"
+
+namespace th20 {
+void SoundEffectChannel::stop() {
+    was_playing = 0;
+    if (buffer) {
+        DWORD status;
+        // Preserve the native HRESULT write before storing the playback bit.
+        was_playing = buffer->GetStatus(&status);
+        was_playing = status & DSBSTATUS_PLAYING;
+        buffer->Stop();
+    }
+}
+
+void SoundInf::clear_queued_track() {
+    queued_track[0] = '\0';
+}
+
+void SoundInf::clear_effect_requests() {
+    auto& queue = requests;
+    queue[0].id = -1;
+    for (std::int32_t index = 0; index < 90; ++index) {
+        auto& channels = effects;
+        channels[index].stop();
+    }
+}
+} // namespace th20

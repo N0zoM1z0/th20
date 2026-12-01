@@ -39536,3 +39536,41 @@ size = 73
 relocations = [
   { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
 ]
+
+[units.sound_effect_channel_stop]
+source = "src/SoundRetirement.cpp"
+object = "build/gpt61-sound-retirement/Retirement.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundEffectChannel::stop"]
+symbol = "?stop@SoundEffectChannel@th20@@QAEXXZ"
+target_address = 0x00428810
+size = 120
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x70, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_clear_queued_track]
+source = "src/SoundRetirement.cpp"
+object = "build/gpt61-sound-retirement/Retirement.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::clear_queued_track"]
+symbol = "?clear_queued_track@SoundInf@th20@@QAEXXZ"
+target_address = 0x004BD960
+size = 30
+relocations = [
+]
+
+[units.sound_clear_effect_requests]
+source = "src/SoundRetirement.cpp"
+object = "build/gpt61-sound-retirement/Retirement.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::clear_effect_requests"]
+symbol = "?clear_effect_requests@SoundInf@th20@@QAEXXZ"
+target_address = 0x004BA440
+size = 96
+relocations = [
+  { offset = 0x18, type = "REL32", symbol = "??A?$array@USoundEffectRequest@th20@@$0M@@std@@QAEAAUSoundEffectRequest@th20@@I@Z", target = 0x004260B0 },
+  { offset = 0x4E, type = "REL32", symbol = "??A?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEAAUSoundEffectChannel@th20@@I@Z", target = 0x004260F0 },
+  { offset = 0x55, type = "REL32", symbol = "?stop@SoundEffectChannel@th20@@QAEXXZ", target = 0x00428810 },
+]

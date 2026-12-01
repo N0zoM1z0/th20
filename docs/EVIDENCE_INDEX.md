@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Sound request and channel retirement](SOUND_RETIREMENT_EXACT.md) — complete GetStatus/Stop lifecycle, request sentinel and 90-channel cleanup; distinct from COM ownership release.
 - [GameController destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md) — complete scene-dependent retirement, real owner interfaces, shared noexcept data and generated deletion.
 - [Context controller release protocol](CONTEXT_CONTROLLER_RELEASE_EXACT.md) — eight real owning slots and indexed release wrappers, shared virtual destruction and canonical scene-resource consumers.
 - [LaserController creation and frame entry points](LASER_CONTROLLER_CREATION_EXACT.md) — five complete Controller entries, context publication and clock gates; shared reset remains an explicit separate frontier.

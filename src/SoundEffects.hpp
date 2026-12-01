@@ -35,6 +35,7 @@ struct SoundEffectChannel {
     std::int32_t id, pan, was_playing;
     SoundEffectChannel();
     void release();
+    void stop();
     // Original 22-byte scalar sound-channel cooldown setter folds to
     // the existing original EnemyPattern::set_base_kind physical code.
     void set_cooldown(std::int32_t value);
