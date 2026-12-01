@@ -1,11 +1,12 @@
-# WeaponStone activation and stage-reset frontier
+# WeaponStone activation and stage reset
 
 `WeaponStoneInfo::enable` matches the complete 252-byte native
 entry at `0x005332B0`, including all 19 relocation fields. The component-state
 dispatcher at `0x00534730` matches 99 code bytes plus its owned alignment and
 four-entry switch table: 116 bytes with nine relocations. WeaponStoneActivation.cpp
 owns these bodies, the four byte setters and the existing range protocol's
-increment. WeaponStoneStageReset.cpp owns the full nonexact reset and its support.
+increment. WeaponStoneStageReset.cpp now also matches the complete 834-byte
+stage reset at `0x005333B0`, with all 40 relocations.
 
 Enable calls TaskInfo's real 20-byte virtual forwarder, configures from the
 live player record and conditionally restores four bytes when Game restart
@@ -44,13 +45,24 @@ byte-78 clear 18, and mutating record clamp readers at `0x00499520` / `0x00513E6
 64 each. The readers clamp fields `+5C` to [0,10000] and `+60` to [0,5000].
 The counter clear shares the existing first-word zeroing head at `0x0049DA50`.
 
-The reset itself emits 831 bytes with all 40 relocation roles known. Its full
-comparison differs by a missing NOP before each of the three local table
-initializations. Const tables, nonconst tables and `/Z7` all retain that same
-831-byte result. The final conditional branch moves by the same three bytes
-and retains its instruction destination. The full source is maintained, with
-no reset exact unit or credit. Do not repeat those three variants as speculative
-fixes or add padding.
+The table lifetimes resolve the former three-byte gap. Each record-selected
+threshold table lives only in its configuration block. The stage table shares
+a block with the ensuing current-progress adjustment and the return. Locked
+MSVC naturally emits the three original NOPs while preserving the native
+`0xA4` frame, ESI use, array locations and final conditional destination.
+
+The complete 834-byte contribution has 232 instructions, 40 independently
+bound relocations and one PE HIGHLOW field. Its whole relocated body has a
+unique location in the locked target. Every local branch lands on a reviewed
+instruction head; no extent is shortened.
+
+Useful failed forms remain under `.analysis/gpt61-weapon-stone-activation/`:
+
+| Table lifetime | Full reset | Observation |
+| --- | ---: | --- |
+| Unscoped const, nonconst or `/Z7` | 831 | Three missing NOPs before table initialization |
+| Three separate table-only blocks | 835 | Required NOPs appear, but the last block adds one before progress adjustment |
+| Two threshold blocks and one complete stage-progress block | 834 | Complete zero-difference comparison |
 
 ## Exact scope and retained inputs
 
@@ -76,11 +88,25 @@ component mapping receive authored credit: 351 bytes. The eight primitive
 accessor/increment origins remain under review. Counter reset is an additional
 source role for the existing first-word clear, counted once.
 
-The scoped replay covers 571 units in 102 fresh providers. All 100 old
-providers retain complete runtime bytes and relocation roles. The target and
+The activation checkpoint's scoped replay covers 571 units in 102 fresh
+providers. All 100 old providers retain complete runtime bytes and relocation roles. The target and
 1,154 unaffected canonical files retain their hashes. Of the eight existing
 nonexact frontier providers, only Dialogue, Phase and Progress include changed
 headers. Their fresh complete candidate contributions and all runtime sections
 remain identical; five unchanged source/include closures reuse valid receipts.
 All emitted iterator/range and SDK clamp/less bodies in the new providers also
 pass complete comparisons. No whole-graph replay is needed.
+
+The subsequent reset change touches only WeaponStoneStageReset.cpp. Its three
+existing units and new reset unit pass `4/4` from one fresh provider. Every
+other runtime byte and relocation role in that object is unchanged. The target
+and 1,356 unaffected canonical files retain their hashes, including activation's
+provider. All eight frontier objects, receipts and source/include closures are
+unchanged and reuse their prior complete comparisons. The reset adds 834
+authored bytes, with no new source-present mapping or duplicate helper credit.
+
+Reset acceptance evidence is `.analysis/gpt61-weapon-stone-reset/`:
+`private-proof.log`, `canonical-proof.log`, `replay.log`, `products-check.log`
+and `reset-unit.toml`. Its `before/` retains the actual 831-byte public object,
+receipt and source from the activation checkpoint; earlier receipts are intact.
+The accepted object remains `build/gpt61-weapon-stone-activation/StageReset.obj`.

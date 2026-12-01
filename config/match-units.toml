@@ -44657,3 +44657,54 @@ relocations = [
   { offset = 0xE9, type = "REL32", symbol = "?reset_for_stage@WeaponStoneInfo@th20@@QAEHXZ", target = 0x005333B0 },
   { offset = 0xF4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.weapon_stone_reset_for_stage]
+source = "src/WeaponStoneStageReset.cpp"
+object = "build/gpt61-weapon-stone-activation/StageReset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::reset_for_stage"]
+symbol = "?reset_for_stage@WeaponStoneInfo@th20@@QAEHXZ"
+target_address = 0x005333B0
+size = 834
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x20, type = "REL32", symbol = "?set_field_9c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BDD10 },
+  { offset = 0x27, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x37, type = "REL32", symbol = "?set_field_a0@PlayerRecord@th20@@QAEXH@Z", target = 0x004BEC10 },
+  { offset = 0x3E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x4E, type = "REL32", symbol = "?set_field_a4@PlayerRecord@th20@@QAEXE@Z", target = 0x004BE990 },
+  { offset = 0x55, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x65, type = "REL32", symbol = "?set_field_a5@PlayerRecord@th20@@QAEXE@Z", target = 0x004BE190 },
+  { offset = 0x6C, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x7C, type = "REL32", symbol = "?set_field_a8@PlayerRecord@th20@@QAEXH@Z", target = 0x004BEAF0 },
+  { offset = 0x83, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x93, type = "REL32", symbol = "?set_field_b0@PlayerRecord@th20@@QAEXE@Z", target = 0x004BDC40 },
+  { offset = 0x10E, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x11B, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x132, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x147, type = "REL32", symbol = "?reset@OverlayCounter@th20@@QAEXXZ", target = 0x0049DA50 },
+  { offset = 0x14F, type = "REL32", symbol = "?clear_field_78@WeaponStoneInfo@th20@@QAEXXZ", target = 0x00530580 },
+  { offset = 0x18F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x19C, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1A6, type = "REL32", symbol = "?field_0c_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
+  { offset = 0x1B9, type = "REL32", symbol = "?set_field_54@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE9B0 },
+  { offset = 0x1FC, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x209, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x213, type = "REL32", symbol = "?field_0c_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
+  { offset = 0x229, type = "REL32", symbol = "?set_field_50@PlayerRecord@th20@@QAEXH@Z", target = 0x004BEA00 },
+  { offset = 0x281, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x28C, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0x2A4, type = "REL32", symbol = "?set_field_60@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE710 },
+  { offset = 0x2AB, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2B8, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2C2, type = "REL32", symbol = "?clamped_field_5c@PlayerRecord@th20@@QAEHXZ", target = 0x00499520 },
+  { offset = 0x2D6, type = "REL32", symbol = "?set_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE620 },
+  { offset = 0x2DE, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2E8, type = "REL32", symbol = "?clamped_field_5c@PlayerRecord@th20@@QAEHXZ", target = 0x00499520 },
+  { offset = 0x2F1, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2FB, type = "REL32", symbol = "?clamped_field_60@PlayerRecord@th20@@QAEHXZ", target = 0x00513E60 },
+  { offset = 0x30B, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x318, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x322, type = "REL32", symbol = "?clamped_field_60@PlayerRecord@th20@@QAEHXZ", target = 0x00513E60 },
+  { offset = 0x336, type = "REL32", symbol = "?set_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE620 },
+]

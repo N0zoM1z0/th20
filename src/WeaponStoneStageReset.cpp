@@ -35,15 +35,21 @@ std::int32_t WeaponStoneInfo::reset_for_stage() {
     phase=0;
     counter.reset();
     clear_field_78();
-    const std::int32_t first_values[8]={30,30,40,65,100,60,70,20};
-    player_record(0)->set_field_54(first_values[player_record(0)->field_0c_value()]);
-    const std::int32_t second_values[8]={130,130,150,150,180,130,130,150};
-    player_record(0)->set_field_50(second_values[player_record(0)->field_0c_value()]);
-    const std::int32_t stage_values[8]={0,1100,1200,1300,1400,1400,1400,1400};
-    player_record(0)->set_field_60(stage_values[current_stage_definition->stage]);
-    player_record(0)->set_field_5c(player_record(0)->clamped_field_5c()/2);
-    if (player_record(0)->clamped_field_5c()>=player_record(0)->clamped_field_60()-200)
-        player_record(0)->set_field_5c(player_record(0)->clamped_field_60()-200);
-    return 0;
+    {
+        const std::int32_t first_values[8]={30,30,40,65,100,60,70,20};
+        player_record(0)->set_field_54(first_values[player_record(0)->field_0c_value()]);
+    }
+    {
+        const std::int32_t second_values[8]={130,130,150,150,180,130,130,150};
+        player_record(0)->set_field_50(second_values[player_record(0)->field_0c_value()]);
+    }
+    {
+        const std::int32_t stage_values[8]={0,1100,1200,1300,1400,1400,1400,1400};
+        player_record(0)->set_field_60(stage_values[current_stage_definition->stage]);
+        player_record(0)->set_field_5c(player_record(0)->clamped_field_5c()/2);
+        if (player_record(0)->clamped_field_5c()>=player_record(0)->clamped_field_60()-200)
+            player_record(0)->set_field_5c(player_record(0)->clamped_field_60()-200);
+        return 0;
+    }
 }
 }

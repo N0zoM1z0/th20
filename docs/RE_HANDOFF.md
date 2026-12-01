@@ -6,36 +6,39 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[WeaponStone activation](WEAPON_STONE_ACTIVATION_FRONTIER.md) now supplies the
-complete 252-byte enable and 99-byte component-state dispatcher, including
-its owned NOP and four-entry table (116 compared bytes). Four byte setters,
-the iterator increment, marker clear and two mutating clamp readers also
-pass complete comparisons. Ten physical units add 351 authored bytes; the
-eight primitive origins stay under review. The counter reset shares an
-existing physical clear and receives no duplicate unit or credit.
+[WeaponStone stage reset](WEAPON_STONE_ACTIVATION_FRONTIER.md) now matches all
+834 native bytes, with 232 instructions, 40 independently bound relocations and
+one PE HIGHLOW field. Two threshold-table lifetimes and one stage-progress
+block naturally reproduce the three formerly missing NOPs. Three table-only
+blocks emitted 835 bytes; extending the final lifetime through progress
+adjustment and return yields the complete native body.
 
-Four public headers gain nonvirtual declarations without layout changes.
-The actual captured include closure contains 561 old units in 100 providers.
-The complete scoped replay passes 571 units in 102 fresh providers, and all
-100 old providers retain every runtime byte and relocation role. The target
-and 1,154 unaffected canonical files retain their hashes. Dialogue, Phase and
-Progress are the only affected existing nonexact frontier providers; their
-fresh complete candidates and runtime sections remain identical. Five unchanged
-frontier providers reuse their valid source/include closures and receipts.
-No whole-graph replay was used. Claims remains header-only.
+The only changed native input is WeaponStoneStageReset.cpp. Its three existing
+units and the new reset unit pass `4/4` from one fresh provider. Every other
+runtime byte and role in that object is unchanged. The target and 1,356
+unaffected canonical files retain their hashes. All eight existing nonexact
+frontier objects, receipts and source/include closures are unchanged, so prior
+complete evidence is reused. No header changes or whole-graph replay.
 
-Evidence is `.analysis/gpt61-weapon-stone-activation/`: `canonical-proof.log`,
-`replay.log`, `products-check.log`, `frontier-recheck.log`, `reset-current.diff`
-and attested native listings. New canonical objects and the three refreshed
-frontiers are under `build/gpt61-weapon-stone-activation/`. The earlier private
-source contexts retain 20 reset and 23 enable headers at their original receipt
-hashes. Historical receipts remain unchanged.
-All jobs in this checkpoint are terminal; do not restart their old handles.
+Evidence is `.analysis/gpt61-weapon-stone-reset/`: `canonical-proof.log`,
+`replay.log`, `products-check.log` and `reset-unit.toml`. Its `before/` retains
+the actual former 831-byte public object, receipt and source. Failed and
+successful private scope probes remain under
+`.analysis/gpt61-weapon-stone-activation/`, with original 20-header reset and
+23-header enable contexts. Historical receipts are intact. All jobs are
+terminal; do not restart old handles. Claims remains header-only.
 
-[Shared task activation](TASK_CALLBACK_ACTIVATION_EXACT.md) retains one real
-semantic body for TaskInfo's helper and Bullet's enable override, one physical
-53-byte owner, the separate 20-byte virtual wrapper and the compiler deleting
-entry. [Bullet creation](BULLET_CREATION_EXACT.md),
+The preceding [WeaponStone activation](WEAPON_STONE_ACTIVATION_FRONTIER.md)
+checkpoint accepted 252-byte enable, 99-byte component mapping plus its complete
+116-byte owned contribution, and eight primitive helpers. It passed the captured
+four-header closure: 571 units from 102 fresh providers, including all 100
+old providers' complete runtime contributions. Only enable and the component
+mapping received authored credit; the primitive origins remain under review.
+Counter reset shares an existing clear and is counted once.
+
+[Shared task activation](TASK_CALLBACK_ACTIVATION_EXACT.md) retains TaskInfo's
+helper and Bullet's real override from one semantic body and physical 53-byte
+owner. [Bullet creation](BULLET_CREATION_EXACT.md),
 [initialization](BULLET_INITIALIZATION_EXACT.md),
 [lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) and
 [stage reset](BULLET_STAGE_RESET_EXACT.md) retain their complete comparisons.
@@ -47,15 +50,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-WeaponStone's full public reset remains 831 bytes against native 834, with
-40 known relocation roles and three missing NOPs before local table
-initializations. Const/nonconst tables and `/Z7` preserve that frontier; do not
-repeat them or add padding. A private ResetScoped.cpp limits each table to its
-configuration block. It is prepared but uncompiled; the existing corner/ribbon
-scope evidence motivates this bounded lifetime hypothesis. The play pointer
-reader remains an opaque non-owning interface, and configure_from_record's
-134-byte body still needs its actual four delegates reconstructed. WeaponStone
-disable is already exact (20 bytes).
+WeaponStone enable and reset are exact. The 134-byte configure_from_record
+body still needs its actual four delegates reconstructed (`0x00534420`,
+`0x005347D0`, `0x005344D0`, `0x00534600`) and their record getter roles reviewed.
+Use a bounded attested Ghidra query. The saved-state pointer reader remains
+an opaque non-owning play interface. WeaponStone disable is already exact
+(20 bytes).
 
 [Bullet draw-group](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) remains
 nonexact: fresh public baseline 283 bytes against native 273. Direct arguments,
