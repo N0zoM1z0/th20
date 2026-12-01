@@ -6,36 +6,30 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[WeaponStone frame update](WEAPON_STONE_FRAME_EXACT.md) now matches the
-complete 1,018-byte native method at 0x00532B20, with 49 independently bound
-relocations and eleven HIGHLOW fields. Its positive Game/Front gate, shared
-phase completion, conditional boolean policy and direct cancellation calls
-naturally reproduce the native 0x48 frame and radius-evaluation order.
+[WeaponStone progress-mesh update](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md)
+now matches all 1,780 bytes at 0x00533970, with 107 independently bound
+relocations and 67 HIGHLOW fields. It preserves live mesh reads, viewport
+alpha, unordered comparison branches, the used radius constant, frame-phase
+floating-point effects and repeated bound getters. All 444 instructions are
+compared, including the unreachable five-byte jump at 0x00533C92.
 
-The bit-6 getter's sole attested caller consumes AL. GameController.hpp and
-GameControllerFlag6.cpp now use a byte return; its complete 26-byte code stays
-identical and its primitive origin stays pending. This source protocol models
-the observed caller without claiming the original typedef spelling. All
-316 frame instructions are compared, including the unreachable five-byte jump
-at 0x00532C52. Reachability agrees with the 315 heads in the attested listing.
+Only this source and one new provider changed; no shared header changed.
+Replay scope was one fresh unit/provider. The target and 1,366 old canonical
+files retain their hashes. All six unchanged frontier closures retain valid
+receipts, so their previous evidence is reused. No whole-graph replay ran.
 
-The actual GameController.hpp include closure selects 96 old units in
-24 providers. All 97 scoped units pass from 25 fresh providers. Every old
-runtime byte and role is retained after accounting for the bit-6 return-type
-symbol alone. The target and 1,316 unaffected canonical files keep their
-hashes. Only Dialogue and VM require frontier builds; their full 622/39764-byte
-candidates and runtime contributions remain unchanged. Four unchanged frontier
-closures reuse valid receipts. No whole-graph replay was run.
+Evidence is `.analysis/gpt61-weapon-stone-mesh/`: `native.asm`,
+`complete-native.asm`, `phase-flags-frame3.log`, `canonical-proof.log`,
+`replay.log` and `products-check.log`. The 1,675-byte baseline, 1,775/1,785-byte
+failed flow candidates and original receipts are retained. The canonical
+pair is `build/gpt61-weapon-stone-mesh/Mesh.obj` and `Mesh.receipt.json`.
+All jobs are terminal. Claims remains header-only.
 
-Evidence is `.analysis/gpt61-weapon-stone-frame/`: `native.asm`, `full-range.asm`,
-`flag6-callers.txt`, `canonical-proof.log`, `replay.log`, `products-check.log` and
-`frontier-recheck.log`. Its `baseline-inputs/` retains 36 headers at the original
-1,023-byte public-baseline receipt's hashes; `narrow-inputs/` retains the separate
-private ABI context. The first structured 1,018-byte candidate was nonexact
-and is retained. Historical receipts are intact. Current `Frame.obj` and the
-latest Dialogue/VM pairs are under `build/gpt61-weapon-stone-frame/`; the flag
-provider retains its existing canonical path. All jobs are terminal. Claims
-remains header-only.
+[WeaponStone frame update](WEAPON_STONE_FRAME_EXACT.md) retains its complete
+1,018-byte comparison and observed Game bit-6 byte-return protocol. The latest
+Dialogue/VM frontier pairs remain under `build/gpt61-weapon-stone-frame/`;
+Draw, Infinite, Line and Particle keep their existing Bullet frontier paths.
+The preserved frame baseline and narrow ABI contexts remain useful evidence.
 
 [WeaponStone configuration](WEAPON_STONE_CONFIGURATION_EXACT.md) retains the
 complete delegates, requested-choice reader, typed 72-byte factory table and
@@ -59,14 +53,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-The 1,780-byte WeaponStone update_progress_mesh at 0x00533970 remains
-nonexact. Its latest documented candidate was 1,675 bytes; take a current
-private baseline and review the complete native extent, actual Angle/timer
-work, radius storage and vertex evaluation before changing source. The old
-unused-Angle interpretation needs native liveness/effect review; do not add
-inert locals or padding to close a size gap. Both 467/581-byte effect
-initializers and the 1,018-byte frame caller are now complete exact, despite
-older sibling-status text in the mesh note.
+WeaponStone frame, mesh and both effect initializers are now complete exact.
+The small adjacent function at 0x00534070 remains unclassified; review its
+actual code and callers before assigning an owner or origin. Continue through
+one bounded native owner/protocol at a time.
 
 The sixteen 21-byte factory interfaces have independent native identities but
 no complete concrete storage/constructors or source bodies. Follow their
