@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [StoneBlueReimu2Inf phase update](STONE_BLUE_REIMU2_PHASE_EXACT.md) — complete 493-byte derived Weapon update, independently established 0x40-byte layout/vtable slot, animation follow and ordered rectangle cancellation; all 147 instructions and 27 relocations match.
 - [LaserController rectangle cancellation](LASER_RECTANGLE_CANCELLATION_EXACT.md) — complete 338-byte state/flag-filtered virtual traversal, independently bound shared iterator EH graph and preserved BlueReimu2 phase consumer.
 - [WeaponStone creation and destruction](WEAPON_STONE_CREATION_LIFETIME_EXACT.md) — complete creator/destructor, real virtual failure cleanup, allocation EH graph and all three vtable method slots; two omitted compiler entries inventoried.
 - [WeaponStone initialization](WEAPON_STONE_INITIALIZATION_EXACT.md) — complete 237-byte setup, Context binding/publication, resource wrapper and enabled callback protocol; simple support origins remain pending.

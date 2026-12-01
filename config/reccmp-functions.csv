@@ -2400,3 +2400,4 @@ th20::scene_resources::create_weapon_stone,0x00534DD0,function
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind,0x0056B0E0,function
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler,0x0056B0F7,function
 th20::LaserController::cancel_in_rectangle,0x004C9DB0,function
+th20::StoneBlueReimu2Inf::update_phase,0x005307E0,function

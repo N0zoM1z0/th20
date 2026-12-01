@@ -1,9 +1,11 @@
 # TH20 reconstruction handoff
 
-The latest native work is the complete LaserController rectangle-cancellation
-method at `0x004C9DB0`. Its affected-only fresh replay passes 191/191 units in
-71 providers; the two affected nonexact Laser rectangle-hit frontiers retain
-their complete candidates and runtime sections. All native jobs are terminal.
+The latest native work is the complete StoneBlueReimu2Inf phase update at
+`0x005307E0`, following the LaserController rectangle-cancellation checkpoint
+`f6df6e5d`. Its single-provider fresh canonical comparison passes 493/493 bytes.
+The preceding affected-only replay passes 191/191 units in 71 providers; the
+two affected nonexact Laser rectangle-hit frontiers retain their complete
+candidates and runtime sections. All native jobs are terminal.
 Continue using `gpt-6.1-sol:` checkpoints.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status, and use
@@ -12,6 +14,11 @@ use REA or another game's database/prefix. Keep heavy work serial and at
 reduced priority. Continue using the session's requested commit prefix.
 
 ## Current accepted work
+
+[StoneBlueReimu2Inf phase update](STONE_BLUE_REIMU2_PHASE_EXACT.md) matches all
+493 bytes, 147 instructions and 27 relocations. It preserves the complete
+Timer/progress/animation-follow/rectangle-cancellation protocol, including the
+unreachable jump omitted by Ghidra. Only its new provider was rebuilt.
 
 [LaserController rectangle cancellation](LASER_RECTANGLE_CANCELLATION_EXACT.md)
 matches all 338 bytes and thirteen relocations, including the complete shared
@@ -53,9 +60,15 @@ allocation at `0x00530610` and 53-byte constructor at `0x005306A0`. The class
 directly extends Weapon with AnimationHandle +0x38 and float +0x3C. Its vtable
 at `0x00575958` assigns the complete 493-byte entry at `0x005307E0` to
 update_phase. It updates progress and animated Y, then calls the now exact
-Bullet/Laser rectangle cancellation pair. Natural source remains next work.
+Bullet/Laser rectangle cancellation pair. That update is now exact; the
+constructor, factory, reset and other phase/shooting bodies remain source-missing.
 Preserve the unreachable jump at `0x00530818`, omitted by Ghidra's inferred
 body. Attested owner/decompiler/listing evidence is in the directory above.
+
+For another larger owner, trace the Yellow Reimu factories at `0x005357F0`
+and `0x00536D50` before assigning the 726-byte update at `0x00536280`.
+Its initial decompilation is retained in `decompile.txt`; the option-position,
+animation, cancellation and callback protocols need typed review.
 
 The adjacent 217-byte entry at 0x005330A0 and 198-byte entry at 0x005331E0
 remain unclassified. Review actual callers, arguments and receiver fields

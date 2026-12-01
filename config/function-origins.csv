@@ -5506,7 +5506,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005306E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005307E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005307E0,authored,Weapon,authored,high,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md
 0x005309D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

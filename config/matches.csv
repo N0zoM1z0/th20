@@ -1317,3 +1317,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00532970,th20::WeaponStoneInfo::~WeaponStoneInfo,274,matching,100.00,weapon_stone_destructor,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md; fresh locked MSVC build and complete canonical relocation replay
 0x00534DD0,th20::scene_resources::create_weapon_stone,82,matching,100.00,weapon_stone_create,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md; fresh locked MSVC build and complete canonical relocation replay
 0x004C9DB0,th20::LaserController::cancel_in_rectangle,338,matching,100.00,laser_cancel_rectangle,GPT61/LASER-RECTANGLE-01; docs/LASER_RECTANGLE_CANCELLATION_EXACT.md; fresh locked build and complete canonical replay
+0x005307E0,th20::StoneBlueReimu2Inf::update_phase,493,matching,100.00,stone_blue_reimu2_update_phase,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md; fresh locked build and complete canonical replay
