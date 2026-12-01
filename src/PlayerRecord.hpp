@@ -74,6 +74,8 @@ struct PlayerRecord {
     std::int32_t field_e8;
     std::int32_t field_ec;
     PlayerRecord();
+    void reset_for_load(std::int32_t index);
+    void set_score(std::uint64_t value);
     void add_score(std::uint64_t amount);
     std::int32_t consume_power(std::int32_t amount);
     std::int32_t clamped_field_d4();

@@ -6,7 +6,7 @@ namespace th20 {
 struct SessionFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t bit0:1, bit1:1, retained:30; } fields;
+        struct { std::uint32_t bit0:1, bit1:1, bit2:1, retained:29; } fields;
         struct {
             std::uint32_t retained_low:4, bit4:1, retained_high:27;
         } flag4_fields;
@@ -20,6 +20,16 @@ struct PlayerTable {
     std::int32_t field_200, field_204, field_208, field_20c, field_210;
     std::int32_t field_214, field_218, field_21c, field_220;
     PlayerTable() noexcept;
+    void reset_for_load();
+    void set_mode(std::int32_t value);
+    void set_continue_count(std::int32_t value);
+    void set_field_1ec(std::int32_t value);
+    void set_field_1f0(std::int32_t value);
+    void set_field_1f8(std::int32_t value);
+    void set_field_218(std::int32_t value);
+    void set_field_21c(std::int32_t value);
+    std::int32_t field_218_value();
+    void set_scaled_field_214(float value);
     void add_continue_count(std::int32_t delta);
     PlayerRecord& player(std::int32_t index);
     std::int32_t mode();
@@ -44,6 +54,17 @@ struct Session {
     std::int32_t field_2b8, field_2bc;
     Session() noexcept;
     bool field_70_is_two();
+    bool field_70_nonzero();
+    void clear_flag3();
+    void set_flag2(std::uint32_t value);
+    void set_field_60(std::uint64_t value);
+    std::uint64_t field_60_value();
+    void set_field_68(std::int32_t value);
+    std::uint64_t current_score();
+    void set_primary_score(std::uint32_t value);
+    void set_mode(std::int32_t value);
+    void set_continue_count(std::int32_t value);
+    void set_field_1f8(std::int32_t value);
     std::int32_t flag5_value() const;
     std::uint32_t flag2_value() const;
     std::uint32_t flag4_value() const;
