@@ -19,6 +19,8 @@ struct ProgressSaveManager {
     std::int32_t copy_current_to_backup();
     std::int32_t merge_current();
     ProgressProfile* profile(std::int32_t kind, std::int32_t index);
+    ProgressProfile* primary_profile();
+    ProgressProfile* fallback_profile();
     ProgressMetadata& metadata();
     std::int32_t verify_metadata();
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
@@ -28,6 +30,8 @@ struct ProgressSaveManager {
     std::int32_t write(const char* filename, ProgressSnapshot* snapshot);
     std::int32_t parse(ProgressSnapshot* snapshot);
 };
+
+extern ProgressSaveManager* progress_save_manager_5c6108;
 
 // The member-task specialization belongs to the Worker TU and its own profile.
 extern template void Worker::start<ProgressSaveManager,

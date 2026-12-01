@@ -10,6 +10,7 @@ not current facts when newer canonical units supersede them.
 ## Start here: current state and remaining Bosses
 
 - [Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) — complete loader and live-record/stage selectors, full structured stage data, one current-row owner and original prefetch transfer/order.
+- [Primary Progress profile](PROGRESS_PRIMARY_PROFILE_EXACT.md) — complete live profile lookup, canonical process pointer and actual ownership of Card fallback and dialogue metadata accessors.
 - [Native stage-row layout](STAGE_DEFINITION_NATIVE_LAYOUT.md) — complete row extent and filename/voice fields, independently corroborated script-group stride, unchecked selectors and shared message-path behavior; full type remains pending.
 - [ItemInf and FrontInf creation](ITEM_FRONT_CREATION_EXACT.md) — complete typed allocation, distinct factory failure paths, Front initialization and three frame bridges; allocation EH and append-only diagnostics preserved.
 - [Game loading Progress selection](GAME_LOADING_PROGRESS_EXACT.md) — complete profile bounds, mode-selected configuration tables, recursive integrity checks and signed -2 window exit request.

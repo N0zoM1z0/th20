@@ -20,7 +20,6 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern ProgressSaveManager* progress_save_manager_5c6108;
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c06a0;
 extern void* native_scene_task_5c60bc;

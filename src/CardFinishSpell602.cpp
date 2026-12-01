@@ -5,6 +5,7 @@
 // record access performs its own lookup. The whole body is C++20 native exact.
 #include "Card.hpp"
 #include "NativeCardFinishViews.hpp"
+#include "ProgressSaveManager.hpp"
 #include "Session.hpp"
 #include "SoundInf.hpp"
 #include "AnimationHandle.hpp"
@@ -29,21 +30,21 @@ void Card::finish_spell() {
             // the 113-record completion count, as observed in original x86.
             std::int32_t capture_progress = session.field_70_is_two()?1:0;
             auto* primary = reinterpret_cast<NativeSpellRecordArrayView*>(
-                reinterpret_cast<std::uint8_t*>(native_primary_records_50fc50(native_card_records_5c6108))+0xB08);
+                reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->primary_profile())+0xB08);
             std::int32_t primary_spell_index = spell_index;
             primary->record_486e10(primary_spell_index)->increment_capture_488510(capture_progress);
             auto* secondary = reinterpret_cast<NativeSpellRecordArrayView*>(
-                native_card_records_5c6108->secondary_488700()+0xB08);
+                reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08);
             std::int32_t secondary_spell_index = spell_index;
             secondary->record_486e10(secondary_spell_index)->increment_capture_488510(capture_progress);
             capture_progress=0;
             for (int i=0;i<113;i++) {
                 if ((*reinterpret_cast<std::int32_t(*)[2]>(reinterpret_cast<std::uint8_t*>(
                     reinterpret_cast<NativeSpellRecordArrayView*>(
-                        native_card_records_5c6108->secondary_488700()+0xB08)->record_486e10(i))+0xC0))[0]!=0 ||
+                        reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08)->record_486e10(i))+0xC0))[0]!=0 ||
                     (*reinterpret_cast<std::int32_t(*)[2]>(reinterpret_cast<std::uint8_t*>(
                        reinterpret_cast<NativeSpellRecordArrayView*>(
-                        native_card_records_5c6108->secondary_488700()+0xB08)->record_486e10(i))+0xC0))[1]!=0) {
+                        reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08)->record_486e10(i))+0xC0))[1]!=0) {
                     ++capture_progress;
                 }
             }

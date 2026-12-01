@@ -5,6 +5,7 @@
 #include "StageDefinition.hpp"
 #include "NativeCardStartFlagsView.hpp"
 #include "NativeCardFinishViews.hpp"
+#include "ProgressSaveManager.hpp"
 #include "NativeCardSpellViews.hpp"
 #include "NativeCardTextPayload.hpp"
 #include "NativeCardAsciiTaskQueueView.hpp"
@@ -66,12 +67,10 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
         const std::int32_t attempt_kind = session.field_70_is_two() ? 1 : 0;
         strcpy_s(reinterpret_cast<char*>(
                      reinterpret_cast<NativeSpellRecordArrayView*>(
-                         reinterpret_cast<std::uint8_t*>(native_primary_records_50fc50(
-                             native_card_records_5c6108))+0xB08)->record_486e10(index)),
+                         reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->primary_profile())+0xB08)->record_486e10(index)),
                  0xC0,spell_name);
         auto* main_records = reinterpret_cast<NativeSpellRecordArrayView*>(
-            reinterpret_cast<std::uint8_t*>(native_primary_records_50fc50(
-                native_card_records_5c6108))+0xB08);
+            reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->primary_profile())+0xB08);
         main_records->record_486e10(index)->increment_attempt_488590(attempt_kind);
 
         // As with the primary record, retain the secondary archive/record
@@ -79,11 +78,11 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
         // argument evaluation reproduces the original call ordering.
         strcpy_s(reinterpret_cast<char*>(
                      reinterpret_cast<NativeSpellRecordArrayView*>(
-                         native_card_records_5c6108->secondary_488700()+0xB08)
+                         reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08)
                          ->record_486e10(index)),
                  0xC0,spell_name);
         auto* alternate = reinterpret_cast<NativeSpellRecordArrayView*>(
-            native_card_records_5c6108->secondary_488700()+0xB08);
+            reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08);
         alternate->record_486e10(index)->increment_attempt_488590(attempt_kind);
     }
 

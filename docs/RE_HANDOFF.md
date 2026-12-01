@@ -23,42 +23,37 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current checkpoint
 
-[Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) adds seven complete
-exact functions, totaling 642 bytes: the 370-byte loader, two 34-byte live-record
-selectors and four stage-selection methods. `StageDefinition.cpp` also restores
-all eight complete rows: 2,464 bytes and 156 non-null filename relocations.
-Marker words remain separate named fields rather than an assumed script-group
-association. Current-row and prefetched-message pointers use their actual
-four-byte zero-filled storage. No dynamic initializer is introduced.
+[Primary Progress profile selection](PROGRESS_PRIMARY_PROFILE_EXACT.md) adds
+one complete 55-byte exact function at `0x0050FC50`, preserving live
+character-before-kind selection and the returned profile pointer. Card start,
+finish and draw use the real `ProgressSaveManager`; dialogue voice marking
+uses its metadata reference. The process slot at `0x005C6108` now has one typed
+four-byte zero-filled definition. The existing fallback and metadata leaves
+move to this owner without new credit, and the borrowed archive/free-function
+interfaces are removed.
 
-Card start and Front dialogue now share one typed current-row owner. The loader
-preserves prefetched-first transfer, live selector ordering, both file failures,
-append-only diagnostics, Timer/score updates and the two -1 sentinels. Its path
-builder remains a declared shared-buffer interface. Primary record lookup uses
-`contexts[0].player_record()` and the observed constant-index calculation.
+The captured scope selects 66 old units in 19 providers; **67/67 affected-only
+canonical comparisons pass from 19 fresh providers**. All old runtime sections
+and relocation roles remain after the verified additions, fallback transfer and
+duplicate metadata removal. Linker directive token multisets and SafeSEH handler
+identities agree despite order/index changes. The target and 1,270 unaffected
+canonical products retain their hashes. The only affected recent nonexact
+frontier, Front dialogue, retains all 622 bytes and 30 roles. No native job is live.
 
-The captured closure selects 414 old units in 68 providers. With the new units,
-421/421 affected-only canonical comparisons pass from 71 fresh providers.
-Sixty-six old COFF files retain complete contents apart from timestamps/literal
-labels. Card retains every section and relocation role after renaming its
-stage pointer. A single old-header HudGauge compile confirms unchanged runtime
-sections and roles; section order and compiler bookkeeping differ. The fresh
-Front dialogue/Phase candidates retain all 622/580 bytes and 30/37 roles; both
-remain nonexact. Other recent frontier inputs are unchanged. The target and
-1,166 unaffected canonical products retain their hashes. No native job is live.
+Evidence is `.analysis/gpt61-progress-primary/`: `replay.log`,
+`canonical-proof.log`, `products-check.log`, `runtime-differences.json`,
+`dialogue-check.log` and attested `native.asm`. The selection object remains
+`build/gpt61-game-load-profile/Selection.obj`; the latest dialogue candidate is
+`build/gpt61-progress-primary/Dialogue-context.obj`.
 
-Evidence is `.analysis/gpt61-front-stage-load/`: `stage-replay.log`,
-`canonical-proof.log`, `products-check.log`, `frontier-recheck.log`,
-`hud-before-build.log`, attested `native.c`/`native.asm` and captured selections.
-Canonical Stage, Primary and Front objects, plus the latest dialogue and Phase
-candidates, are in `build/gpt61-front-stage-load/`. Keep the private before-context
-inputs while reviewing this checkpoint's COFF bookkeeping result.
-
-Earlier [Item/Front creation](ITEM_FRONT_CREATION_EXACT.md),
+Earlier [Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) restores
+all eight complete stage rows, the 370-byte loader, live Session selectors and
+stage-selection methods. Its 2,464-byte table, 156 filename relocations and
+static-storage proof remain valid. [Item/Front creation](ITEM_FRONT_CREATION_EXACT.md),
 [Progress selection](GAME_LOADING_PROGRESS_EXACT.md),
 [live-record reset](GAME_LOADING_STATE_EXACT.md) and
-[Game creation/deferred loading](GAME_CREATION_EXACT.md) evidence remains valid.
-The 4,119-byte Game loading parent itself is still pending.
+[Game creation/deferred loading](GAME_CREATION_EXACT.md) evidence also remains
+valid. The 4,119-byte Game loading parent itself is still pending.
 
 ## Next agent
 
@@ -74,11 +69,10 @@ Front's stage loader and complete stage storage are now maintained. Changes to
 2,464-byte table/156-relocation/static-storage proof in `prove_stage_load.py`.
 Preserve every original pointer reload in the two migrated indexed readers.
 Remaining loading dependencies include the 55-byte shared message-path builder,
-primary Progress profile selection, remaining resource factories and transitions.
+resource factories and transitions.
 
-Primary-profile selector evidence is
-`.analysis/gpt61-game-load-profile/profile.c`. Its live Session selectors are now
-implemented. Factory/allocator evidence is in
+Primary-profile and live Session selectors are now implemented.
+Factory/allocator evidence is in
 `.analysis/gpt61-game-load-factories/{factories,allocations}.c`; use constructor
 identity and allocation sizes rather than guessing owners. The 64-byte animation
 prefetch producer at `0x004B5920` still has no maintained body. Front's three
@@ -102,7 +96,10 @@ Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
 receipt named in `config/match-units.toml`. Preserve the current loading-state
 evidence and products above. Preserve `.analysis/gpt61-front-stage-load/` and
-`build/gpt61-front-stage-load/`, including the latest dialogue/Phase candidates.
+`build/gpt61-front-stage-load/`, including the Phase candidate.
+Preserve `.analysis/gpt61-progress-primary/`
+and `build/gpt61-progress-primary/`, including the latest dialogue candidate and
+the before-objects used to check the owner transfers.
 Preserve `.analysis/gpt61-game-load-profile/`,
 `.analysis/gpt61-game-load-state/` and their `build/` products for Draw and earlier
 completed state/profile evidence. Earlier creation evidence and

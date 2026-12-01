@@ -1447,7 +1447,7 @@ th20::particle_float_is_zero
 th20::NativeRendererTextureOwner::create_render_target_44c150
 th20::NativeCardUiDirtyView::mark_finished_4883a0
 th20::NativeSpellRecordView::increment_capture_488510
-th20::NativeCardRecordArchive::secondary_488700
+th20::ProgressSaveManager::fallback_profile
 th20::NativeSpellRecordArrayView::record_486e10
 th20::NativeCardPlayView::is_paused_488800
 th20::NativeCardEndFlagView::requires_extra_sound_488880
@@ -1799,7 +1799,7 @@ th20::AnimationFile::spawn_flag2_position
 th20::set_enemy_state_flag_04_bit_9
 th20::EffectInfo::spawn_effect_at_position
 th20::NativeCardStageVoiceFlagsView::slot_411c10
-th20::NativeCardStageVoiceOwnerView::stage_voice_flags_640e0
+th20::ProgressSaveManager::metadata
 th20::Graphics::play_front_dialogue_voice_4d9b50
 th20::LaserController::cancel_all
 th20::SoundInf::enqueue
@@ -2225,3 +2225,4 @@ th20::Session::set_stage
 th20::Session::primary_profile_kind
 th20::Session::primary_character_index
 th20::FrontInf::load_stage_resources
+th20::ProgressSaveManager::primary_profile

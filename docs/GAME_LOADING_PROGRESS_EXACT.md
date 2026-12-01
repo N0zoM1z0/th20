@@ -69,6 +69,9 @@ Evidence under `.analysis/gpt61-game-load-profile/` includes
 for `src/ProgressSelection.cpp`; header edits require the captured consumer
 closure as well.
 
-The remaining loading work includes stage-row selection, primary-profile
-selection through the live PlayerRecord, resource factories and the complete
-success/failure transitions. Native `0x004BAD40` remains pending.
+[Stage-row selection](FRONT_STAGE_LOADING_EXACT.md) and
+[primary-profile selection](PROGRESS_PRIMARY_PROFILE_EXACT.md) are now complete.
+The metadata accessor has one canonical implementation in `ProgressSelection.cpp`;
+dialogue voice marking uses it directly. Remaining loading work includes the
+message-path builder, resource factories and complete success/failure transitions.
+Native `0x004BAD40` remains pending.

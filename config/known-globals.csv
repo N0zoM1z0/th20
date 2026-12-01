@@ -25,7 +25,7 @@ address,name,module,confidence,evidence
 0x005BA830,th20::process_sound,SoundInf,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; native SoundInf owner and command queue
 0x005C4D40,th20::process_graphics,Graphics,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; Graphics owner supplies preloaded-music predicate
 0x005C60BC,th20::native_screen_dialogue_transition_5c60bc,void*,unknown,"CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; pointer passed to native 0x004E5BD0 transition, pointee owner unresolved"
-0x005C6108,native_card_records_5c6108,NativeCardRecordArchive*,unknown,CORE/RECON-1207; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; shared stage/card-data owner supplies secondary records and voice-used byte region at +0x91F48+0x36
+0x005C6108,th20::progress_save_manager_5c6108,ProgressSaveManager,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md; actual four-byte zero-filled process pointer shared by Game lifetime and primary/fallback/metadata consumers
 0x005C6110,th20::native_card_script_table_5c6110,const std::uint8_t*,medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; table supplies FrontInf voice file and voice-id records
 0x005706F8,th20::front_dialogue_allocator_label_5706f8,const char[],medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native FrontInf dialogue factory allocation diagnostic label
 0x0056E734,th20::native_ten_56e734,float,high,CORE/RECON-1259; original 10.0f radius used by Enemy opcode 629 Player overlap and WeaponStone progress-mesh updater

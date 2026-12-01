@@ -1452,7 +1452,7 @@ th20::NativeRendererTextureOwner::create_render_target_44c150,0x0044C150,functio
 th20::NativeRendererTextureOwner::create_dynamic_texture_44c0b0,0x0044C0B0,function
 th20::NativeCardUiDirtyView::mark_finished_4883a0,0x004883A0,function
 th20::NativeSpellRecordView::increment_capture_488510,0x00488510,function
-th20::NativeCardRecordArchive::secondary_488700,0x00488700,function
+th20::ProgressSaveManager::fallback_profile,0x00488700,function
 th20::NativeSpellRecordArrayView::record_486e10,0x00486E10,function
 th20::Card::finish_spell,0x004878B0,function
 th20::NativeCardPlayView::is_paused_488800,0x00488800,function
@@ -1816,7 +1816,7 @@ th20::AnimationFile::spawn_flag2_position,0x0049CBB0,function
 th20::set_enemy_state_flag_04_bit_9,0x00497240,function
 th20::EffectInfo::spawn_effect_at_position,0x004974D0,function
 th20::NativeCardStageVoiceFlagsView::slot_411c10,0x00411C10,function
-th20::NativeCardStageVoiceOwnerView::stage_voice_flags_640e0,0x004640E0,function
+th20::ProgressSaveManager::metadata,0x004640E0,function
 th20::Graphics::play_front_dialogue_voice_4d9b50,0x004D9B50,function
 th20::LaserController::cancel_all,0x004C9490,function
 th20::SoundInf::enqueue,0x00428C90,function
@@ -2228,3 +2228,4 @@ th20::Session::set_stage,0x004BE360,function
 th20::Session::primary_profile_kind,0x004B7F70,function
 th20::Session::primary_character_index,0x004B8340,function
 th20::FrontInf::load_stage_resources,0x004B5960,function
+th20::ProgressSaveManager::primary_profile,0x0050FC50,function

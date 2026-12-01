@@ -5,11 +5,19 @@
 
 namespace th20 {
 
+ProgressSaveManager* progress_save_manager_5c6108;
+
 ProgressProfile* ProgressSaveManager::profile(std::int32_t kind, std::int32_t index) {
     if (kind < 0 || kind >= 2 || index < 0 || index >= 9)
         return nullptr;
     return &current.profiles[kind][index];
 }
+
+ProgressProfile* ProgressSaveManager::primary_profile() {
+    return profile(session.primary_profile_kind(), session.primary_character_index());
+}
+
+ProgressProfile* ProgressSaveManager::fallback_profile() { return &current.fallback; }
 
 ProgressMetadata& ProgressSaveManager::metadata() { return current.metadata; }
 
