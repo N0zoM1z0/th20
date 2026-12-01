@@ -23,6 +23,18 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Enemy transition retirement](ENEMY_TRANSITION_RETIREMENT_EXACT.md):
+  the complete 362-byte body, 107 heads and 21 relocations agree, together
+  with its full iterator EH and PMR string-vector support graph. The genuine
+  EnemyHandle value constructor shares the existing 24-byte word fold.
+  Its header selects 107 existing units in 27 sources; eight new units select
+  115 units in 28 providers. All 115 fresh canonical comparisons pass, along
+  with twelve consumer EH graphs and complete Game destruction/vtable proof.
+  Twenty old objects retain their complete COFF contents except timestamps;
+  the target and 1,224 unaffected products retain their hashes. Both rectangle
+  candidates retain their complete bytes/relocations after fresh builds.
+  Evidence is in `.analysis/gpt61-enemy-transition/`. The next bounded Game
+  dependency is Ascii transition-animation creation at `0x004A0AA0`.
 - [Effect lifetime and request initialization](EFFECT_LIFETIME_EXACT.md):
   complete 211/190/158-byte owner bodies, generated deletion, two arrays,
   fill graph, vtable and four shared EH graphs agree, including owned padding.
@@ -36,9 +48,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   phase/progress remain one byte short. Rectangles do not consume these
   headers. Evidence is in `.analysis/gpt61-game-dependent-retirement/`,
   including `effect-replay.log`, `effect-canonical-proof.log` and
-  `effect-frontier-consumers.log`. The next bounded Game dependency is Enemy
-  transition retirement at `0x004A80F0`; the STL Seek helper remains 15/24
-  bytes with no exact credit.
+  `effect-frontier-consumers.log`. The STL Seek helper remains 15/24 bytes
+  with no exact credit.
 - [WeaponStone transition retirement](WEAPON_STONE_RETIREMENT_EXACT.md):
   the complete 103-byte method and 55-byte shared file-retirement entry agree,
   including the 22-byte array accessor and 97-byte mesh allocator fold.

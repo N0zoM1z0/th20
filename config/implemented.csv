@@ -2140,3 +2140,11 @@ th20::EffectInfo::scalar_deleting_destructor
 "std::array<EffectAnimationHandle,1024>::array"
 "std::array<EffectRequest,1024>::fill"
 "std::fill_n<EffectRequest*,uint32_t,EffectRequest>"
+th20::EnemyController::retire_for_transition
+"std::array<AnimationFile*,8>::size"
+"std::array<EnemyHandle,16>::fill"
+std::pmr::vector<std::pmr::string>::clear
+std::_Destroy_range<pmr::string>
+std::allocator_traits<pmr::polymorphic_allocator<pmr::string>>::destroy
+std::destroy_at<pmr::string>
+std::pmr::string::scalar_deleting_destructor

@@ -1179,3 +1179,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0049CE80,th20::EffectInfo::EffectInfo,211,matching,100.00,effect_info_construct,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
 0x0049D2F0,th20::EffectInfo::~EffectInfo,190,matching,100.00,effect_info_destroy,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
 0x0049D400,th20::EffectInfo::reset_requests,158,matching,100.00,effect_info_reset_requests,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
+0x004A80F0,th20::EnemyController::retire_for_transition,362,matching,100.00,enemy_transition_retirement,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
