@@ -2,11 +2,10 @@
 
 ## Current result
 
-`src/WeaponStoneProgressEffect.cpp` reconstructs the native initializer at
-`0x005348D0` as natural C++. The native body is 467 bytes through RET at
-`0x00534AA2`; the local `/Od /Ob0 /GS /sdl` candidate contributes 466 bytes.
-It is therefore tracked as `reconstructed`, not `matching`, and no original
-byte or authored-origin credit is claimed.
+`src/WeaponStoneProgressEffect.cpp` now matches the complete 467-byte native
+initializer at `0x005348D0`, through RET at `0x00534AA2`. See
+[complete initializer evidence](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md)
+for all 33 relocations, corrected diagnostic and canonical allocator ownership.
 
 ## Behavior
 
@@ -30,22 +29,17 @@ The 48 particle requests are independent of the RenderMesh vertex update.
 The 12x12 mesh geometry is initialized by the separately reconstructed
 `WeaponStoneInfo::update_progress_mesh()` routine on the animation callback.
 
-## One-byte native boundary difference
+## Resolved source differences
 
-The native code contains a single `NOP` at `0x00534945`, immediately after the
-callback publication call. Removing that one byte from the native body makes
-its 466-byte sequence align with the candidate: all 334 non-relocation bytes
-match, and the candidate has 33 relocation fields. The source intentionally
-does not add an empty statement, inline assembly, or padding to manufacture
-that byte. The candidate remains NONEXACT until the native instruction can be
-explained by a genuine source-level construct.
+The EffectParameters/Angle block after callback publication naturally emits
+the NOP at `0x00534945`. The earlier 466-byte frontier also used the wrong
+allocation diagnostic: native code references `weaponstone.cpp:482 RenderMeshInf`,
+rather than `effect.cpp:430 SprtID`. Comparing the whole relocated contribution
+exposed that separate data error. Both differences are corrected.
 
 ## Targeted validation
 
-- The source compiles to i386 COFF with the original x86 MSVC `/Od` and `/GS`
-  profile.
-- The callback setter and callback chain it installs have separate strict
-  exact replays; this initializer itself is not admitted to
-  `match-units.toml` and is not cold-replayed.
-- `scripts/validate-tracking.py --skip-target-bytes` validates the provisional
-  function/source mapping.
+The locked MSVC C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl
+/EHsc` build passes the complete canonical comparison. Only this provider
+and the related phase initializer are fresh-built; the existing callback,
+allocator and all other canonical products retain their prior evidence.

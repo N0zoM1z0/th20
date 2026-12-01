@@ -101,8 +101,10 @@ The subsequent reset change touches only WeaponStoneStageReset.cpp. Its three
 existing units and new reset unit pass `4/4` from one fresh provider. Every
 other runtime byte and relocation role in that object is unchanged. The target
 and 1,356 unaffected canonical files retain their hashes, including activation's
-provider. All eight frontier objects, receipts and source/include closures are
-unchanged and reuse their prior complete comparisons. The reset adds 834
+provider. At reset acceptance, all eight frontier objects, receipts and source/include
+closures were unchanged and reused their prior complete comparisons. The later
+[effect initializer checkpoint](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md) closes
+the Phase and Progress frontiers. The reset adds 834
 authored bytes, with no new source-present mapping or duplicate helper credit.
 
 Reset acceptance evidence is `.analysis/gpt61-weapon-stone-reset/`:

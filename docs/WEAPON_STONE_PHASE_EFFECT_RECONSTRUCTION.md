@@ -35,14 +35,12 @@ use the actual session-0 `EffectInfo` and the existing type-6 spawn path.
 
 ## Exactness status
 
-The natural `/Od /Ob0 /GS /sdl` i386 COFF function contribution is 580 bytes;
-the native body is 581 bytes. After the callback publication call, the native
-compiler emits a one-byte NOP at `0x00534B81`; the natural candidate proceeds
-directly to the next local construction. The candidate is tracked as
-`reconstructed`, not `matching`. No assembly, inert statement, NOP, padding,
-byte credit, or original-origin claim is added to close the difference. The
-source is compiled as i386 COFF and the function remains outside
-`match-units.toml`.
+The complete 581-byte body is now canonical exact. A real parameter/Angle
+lifetime after callback publication emits the native NOP at `0x00534B81`.
+Full comparison also restores the native Player-first branch when mode is
+not 7; the earlier 580-byte frontier description omitted that branch-order
+difference. See [complete initializer evidence](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md)
+for all 37 relocations, allocator ownership and the two-provider scoped replay.
 
 ## Adjacent open work
 

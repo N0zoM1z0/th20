@@ -12,6 +12,7 @@ unit graph until their reviewed source and fresh public builds are accepted.
 
 | Protocol | Maintained source | Focused evidence |
 | --- | --- | --- |
+| WeaponStone mesh and particle rings | WeaponStonePhaseEffect.cpp, WeaponStoneProgressEffect.cpp, MeshResourceAccess.cpp | [Complete 581/467-byte roots and canonical allocator ownership](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md) |
 | WeaponStone activation and stage reset | WeaponStoneActivation.cpp, WeaponStoneStageReset.cpp, WeaponStoneInfo.hpp, PlayerRecord.hpp, OverlayCounter.hpp, NativeCardFinishViews.hpp | [Complete enable, component mapping and 834-byte reset with scoped configuration tables](WEAPON_STONE_ACTIVATION_FRONTIER.md) |
 | Shared task activation and Bullet enable | TaskInfo.cpp, TaskCallbackActivation.cpp, TaskInfo.hpp, Bullet.hpp | [One semantic body and physical owner, actual deleting fallback and all function slots](TASK_CALLBACK_ACTIVATION_EXACT.md) |
 | Bullet controller creation and lifetime protocols | Bullet.hpp, BulletController.cpp, BulletInitialize.cpp, BulletCreation.cpp, BulletStageReset.cpp, BulletControllerLifetime.cpp, ShotMetadataVectorInstantiation.cpp | [Creation and class category](BULLET_CREATION_EXACT.md), [initialization and callbacks](BULLET_INITIALIZATION_EXACT.md), [reset and true array storage](BULLET_STAGE_RESET_EXACT.md), [lifetime and corrected shared-pointer ownership](BULLET_CONTROLLER_LIFETIME_EXACT.md) |

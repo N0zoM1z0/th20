@@ -6,39 +6,45 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[WeaponStone stage reset](WEAPON_STONE_ACTIVATION_FRONTIER.md) now matches all
-834 native bytes, with 232 instructions, 40 independently bound relocations and
-one PE HIGHLOW field. Two threshold-table lifetimes and one stage-progress
-block naturally reproduce the three formerly missing NOPs. Three table-only
-blocks emitted 835 bytes; extending the final lifetime through progress
-adjustment and return yields the complete native body.
+[WeaponStone effect initialization](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md)
+now matches the complete 581-byte phase and 467-byte progress roots: 1,048
+authored bytes, 70 independently bound relocations and 30 PE HIGHLOW fields. EffectParameters
+and Angle have a real scoped lifetime after callback publication. Full
+comparison also restores the phase function's Player-first branch and fixes
+progress's diagnostic to weaponstone.cpp:482 RenderMeshInf; the old one-NOP
+frontier notes omitted those separate differences.
 
-The only changed native input is WeaponStoneStageReset.cpp. Its three existing
-units and the new reset unit pass `4/4` from one fresh provider. Every other
-runtime byte and role in that object is unchanged. The target and 1,356
-unaffected canonical files retain their hashes. All eight existing nonexact
-frontier objects, receipts and source/include closures are unchanged, so prior
-complete evidence is reused. No header changes or whole-graph replay.
+Only two source providers change, with no public header changes or existing
+exact consumers. Both whole units pass from two fresh providers. The target
+and all 1,358 existing canonical files retain their hashes. Six remaining
+nonexact frontier objects, receipts and source/include closures are unchanged,
+so prior evidence is reused. No whole-graph replay was run.
 
-Evidence is `.analysis/gpt61-weapon-stone-reset/`: `canonical-proof.log`,
-`replay.log`, `products-check.log` and `reset-unit.toml`. Its `before/` retains
-the actual former 831-byte public object, receipt and source. Failed and
-successful private scope probes remain under
-`.analysis/gpt61-weapon-stone-activation/`, with original 20-header reset and
-23-header enable contexts. Historical receipts are intact. All jobs are
-terminal; do not restart old handles. Claims remains header-only.
+Both callers declare the four-argument RenderMesh allocator specialization
+extern. MeshResourceAccess.cpp remains its explicit canonical C++17 owner,
+whose complete 213-byte unit is independently rechecked. The local C++20
+145-byte instantiation, class preclear and allocation EH support are suppressed. Other
+runtime contributions are preserved, apart from the corrected progress literal;
+linker-removed volatile metadata changes are retained. Emitted support matches
+completely except the unchanged 63-byte SDK mutex lock and 28-byte unlock,
+which still need independent CRT/throw bindings and receive no exact credit.
 
-The preceding [WeaponStone activation](WEAPON_STONE_ACTIVATION_FRONTIER.md)
-checkpoint accepted 252-byte enable, 99-byte component mapping plus its complete
-116-byte owned contribution, and eight primitive helpers. It passed the captured
-four-header closure: 571 units from 102 fresh providers, including all 100
-old providers' complete runtime contributions. Only enable and the component
-mapping received authored credit; the primitive origins remain under review.
-Counter reset shares an existing clear and is counted once.
+Evidence is `.analysis/gpt61-weapon-stone-effect-scopes/`: attested `native.asm`,
+`canonical-proof.log`, `replay.log`, `products-check.log`, retained failed sources,
+runtime removal records and `before/`. Canonical `Phase.obj` and `Progress.obj`
+and their fresh receipts are under `build/gpt61-weapon-stone-effect-scopes/`.
+All jobs are terminal; do not restart their old handles. Claims remains
+header-only.
 
-[Shared task activation](TASK_CALLBACK_ACTIVATION_EXACT.md) retains TaskInfo's
-helper and Bullet's real override from one semantic body and physical 53-byte
-owner. [Bullet creation](BULLET_CREATION_EXACT.md),
+[WeaponStone activation and reset](WEAPON_STONE_ACTIVATION_FRONTIER.md) retain
+complete 252-byte enable, 99-byte component mapping with its 116-byte owned
+contribution, and 834-byte reset. The reset's three missing NOPs are resolved through table
+lifetimes. Its latest replay was four units from one fresh provider; the
+preceding four-header activation closure passed 571 units from 102 providers.
+Preserve their objects/receipts and the original private header contexts.
+
+[Shared task activation](TASK_CALLBACK_ACTIVATION_EXACT.md),
+[Bullet creation](BULLET_CREATION_EXACT.md),
 [initialization](BULLET_INITIALIZATION_EXACT.md),
 [lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) and
 [stage reset](BULLET_STAGE_RESET_EXACT.md) retain their complete comparisons.
@@ -84,7 +90,8 @@ build has been linked or runtime-validated. Shared task activation products are
 `build/core142-canonical/TaskInfo.obj`, with their fresh receipts. Creation and
 the unchanged Infinite, Line, Particle and VM frontier pairs
 remain in `build/gpt61-bullet-creation/`; unchanged Draw remains under
-`build/gpt61-bullet-reset/`. The latest Dialogue, Phase and Progress pairs are
-under `build/gpt61-weapon-stone-activation/`. Other canonical products retain
+`build/gpt61-bullet-reset/`. The latest Dialogue frontier pair is
+under `build/gpt61-weapon-stone-activation/`; Phase and Progress are now canonical
+in `build/gpt61-weapon-stone-effect-scopes/`. Other canonical products retain
 their existing paths. Preserve supplied `../game_exe/`, pinned tools, this game's
 Wine prefix and Ghidra project.

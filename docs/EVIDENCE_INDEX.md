@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [WeaponStone mesh and particle rings](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md) — complete 581/467-byte initializers; real parameter lifetimes, corrected branch/literal evidence and existing canonical allocator ownership.
 - [WeaponStone activation and stage reset](WEAPON_STONE_ACTIVATION_FRONTIER.md) — complete 252-byte enable, 116-byte component dispatch and 834-byte reset; scoped table lifetimes close the former three-NOP gap with one-provider replay.
 - [Shared task activation and real Bullet enable](TASK_CALLBACK_ACTIVATION_EXACT.md) — two complete source roles share one physical 53-byte owner; actual weak deleting fallbacks, full function-pointer slots and the 46-byte TaskInfo deleting entry are checked.
 - [Bullet creation and natural compiler preclear](BULLET_CREATION_EXACT.md) — complete typed allocation and factory, RTTI-supported class category, shared cleanup and a canonical SDK ownership-level check.
