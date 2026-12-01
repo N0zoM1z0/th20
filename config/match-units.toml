@@ -9346,8 +9346,8 @@ relocations = [
 source = "src/BulletController.cpp"
 object = "build/gpt61-player-state-canonical/BulletController.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::BulletPool::BulletPool"]
-symbol = "??0BulletPool@th20@@QAE@XZ"
+functions = ["std::array<th20::Bullet,2001>::array"]
+symbol = "??0?$array@UBullet@th20@@$0HNB@@std@@QAE@XZ"
 target_address = 0x0047B790
 size = 44
 relocations = [
@@ -9360,13 +9360,13 @@ relocations = [
 source = "src/BulletController.cpp"
 object = "build/gpt61-player-state-canonical/BulletController.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::BulletHandles::BulletHandles"]
-symbol = "??0BulletHandles@th20@@QAE@XZ"
+functions = ["std::array<th20::AnimationHandle,2001>::array"]
+symbol = "??0?$array@UAnimationHandle@th20@@$0HNB@@std@@QAE@XZ"
 target_address = 0x0047B7C0
 size = 78
 compare_size = 83
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0BulletHandles@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0?$array@UAnimationHandle@th20@@$0HNB@@std@@QAE@XZ", target = 0x00567600 },
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x27, type = "DIR32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x37, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
@@ -9388,8 +9388,8 @@ relocations = [
   { offset = 0x33, type = "DIR32", symbol = "??_7BulletController@th20@@6B@", target = 0x0056FC5C },
   { offset = 0x9D, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
   { offset = 0xA8, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
-  { offset = 0xB3, type = "REL32", symbol = "??0BulletPool@th20@@QAE@XZ", target = 0x0047B790 },
-  { offset = 0xC1, type = "REL32", symbol = "??0BulletHandles@th20@@QAE@XZ", target = 0x0047B7C0 },
+  { offset = 0xB3, type = "REL32", symbol = "??0?$array@UBullet@th20@@$0HNB@@std@@QAE@XZ", target = 0x0047B790 },
+  { offset = 0xC1, type = "REL32", symbol = "??0?$array@UAnimationHandle@th20@@$0HNB@@std@@QAE@XZ", target = 0x0047B7C0 },
   { offset = 0xCF, type = "REL32", symbol = "??0?$IntrusiveList@UBullet@th20@@@th20@@QAE@XZ", target = 0x00418A50 },
   { offset = 0xDD, type = "REL32", symbol = "??0?$IntrusiveList@UBullet@th20@@@th20@@QAE@XZ", target = 0x00418A50 },
   { offset = 0x164, type = "DIR32", symbol = "$SG85599", target = 0x0056FC68 },
@@ -9400,13 +9400,13 @@ relocations = [
 source = "src/BulletController.cpp"
 object = "build/gpt61-player-state-canonical/BulletController.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::BulletPool::~BulletPool"]
-symbol = "??1BulletPool@th20@@QAE@XZ"
+functions = ["std::array<th20::Bullet,2001>::~array"]
+symbol = "??1?$array@UBullet@th20@@$0HNB@@std@@QAE@XZ"
 target_address = 0x0047C2A0
 size = 78
 compare_size = 83
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1BulletPool@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1?$array@UBullet@th20@@$0HNB@@std@@QAE@XZ", target = 0x00567600 },
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x27, type = "DIR32", symbol = "??1Bullet@th20@@QAE@XZ", target = 0x0047C470 },
   { offset = 0x3A, type = "REL32", symbol = "??_M@YGXPAXIIP6EX0@Z@Z", target = 0x00542F23 },
@@ -9423,8 +9423,8 @@ size = 131
 relocations = [
   { offset = 0x19, type = "REL32", symbol = "?disable@FunctionChainNode@th20@@QAEXXZ", target = 0x004127F0 },
   { offset = 0x2E, type = "REL32", symbol = "?disable@FunctionChainNode@th20@@QAEXXZ", target = 0x004127F0 },
-  { offset = 0x40, type = "REL32", symbol = "?begin@BulletPool@th20@@QAEPAUBullet@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x4B, type = "REL32", symbol = "?end@BulletPool@th20@@QAEPAUBullet@2@XZ", target = 0x00484830 },
+  { offset = 0x40, type = "REL32", symbol = "?_Unchecked_begin@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x4B, type = "REL32", symbol = "?_Unchecked_end@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x00484830 },
   { offset = 0x78, type = "REL32", symbol = "?reset@?$shared_ptr@UEtamaArgInf@@@std@@QAEXXZ", target = 0x004862B0 },
 ]
 

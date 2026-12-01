@@ -581,10 +581,10 @@ th20::GameController::clear_flag_6
 th20::Bullet::Bullet
 th20::Bullet::~Bullet
 th20::BulletExtendedCommands::BulletExtendedCommands
-th20::BulletPool::BulletPool
-th20::BulletHandles::BulletHandles
+"std::array<th20::Bullet,2001>::array"
+"std::array<th20::AnimationHandle,2001>::array"
 th20::BulletController::BulletController
-th20::BulletPool::~BulletPool
+"std::array<th20::Bullet,2001>::~array"
 th20::BulletController::disable
 th20::BulletController::count
 th20::BulletController::select_context

@@ -8,6 +8,7 @@
 #include "ShotMetadata.hpp"
 #include "Context.hpp"
 #include <memory>
+#include <array>
 #include <functional>
 namespace th20 {
 // EXACT-078: native BulletInf and its typed 2001-entry pool. Offset names
@@ -112,17 +113,8 @@ struct Bullet {
     std::int32_t reflect_at_right_x();
     std::int32_t reflect_at_left_x();
 };
-struct BulletPool {
-    Bullet slots[2001];
-    BulletPool();
-    ~BulletPool();
-    Bullet* begin();
-    Bullet* end();
-};
-struct BulletHandles {
-    AnimationHandle slots[2001];
-    BulletHandles() noexcept;
-};
+using BulletPool = std::array<Bullet,2001>;
+using BulletHandles = std::array<AnimationHandle,2001>;
 struct BulletController final : TaskInfo {
     Bullet* next_bullet;
     Bullet* draw_heads[6];
