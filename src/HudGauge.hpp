@@ -103,6 +103,7 @@ public:
     std::int32_t initialize();
     std::int32_t load_stage_resources();
     void advance_frame();
+    void clear_stage_handle();
     std::int32_t update();
     std::int32_t draw();
     std::int32_t draw_secondary();

@@ -55,9 +55,6 @@ struct NativeScenePool : AnimationPoolOwner {
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
 };
-struct NativeTickGraphicsView : Graphics {
-    void bail_out_4d9e30();
-};
 extern void* native_scene_task_5c4a00;
 
 // Non-owning PlayerTable view for the remaining table-selection member.
@@ -280,7 +277,7 @@ std::int32_t shutdown_graphics_4dd490() {
     while (static_cast<NativeSceneSound&>(process_sound).update_4277f0() != 0) {
     }
     process_graphics.worker_1.close_and_join();
-    static_cast<NativeTickGraphicsView&>(process_graphics).bail_out_4d9e30();
+    process_graphics.bail_out_4d9e30();
     if (process_graphics.dynamic_buffer != nullptr) {
         TH20_RELEASE_BYTES_AND_RESET(process_graphics.dynamic_buffer);
         process_graphics.dynamic_buffer = nullptr;

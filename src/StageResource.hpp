@@ -224,6 +224,8 @@ struct StageResourceOwner {
 
     AnimationFile* animation_file();
     std::uint32_t flag_3_value() const;
+    void begin_fade_out();
+    void begin_fade_in();
     void select_record(std::int32_t identifier);
     void set_fog(std::int32_t duration, std::int32_t mode,
                  const FogValue& target);

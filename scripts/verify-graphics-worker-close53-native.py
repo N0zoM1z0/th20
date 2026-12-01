@@ -12,7 +12,7 @@ pe=load('workerclose53_pe','scripts/verify-animation-draw-boss-native.py')
 HEAD=0x004D9E30
 SIZE=53
 SHA='6b70ab34d6c494c1230f2f3328ddc8907caee1ed9cfab5fc01ce7fd62732f903'
-SYM='?bail_out_4d9e30@NativeTickGraphicsView@th20@@QAEXXZ'
+SYM='?bail_out_4d9e30@Graphics@th20@@QAEXXZ'
 def main():
  exe=cf.verified_target();base,sections=pe.parse_sections(exe)
  original=pe.raw_at(exe,base,sections,HEAD,SIZE)

@@ -5,6 +5,11 @@ Original TH20 Japanese Steamless v1.00a at 0x004D9E30:
 6b70ab34d6c494c1230f2f3328ddc8907caee1ed9cfab5fc01ce7fd62732f903.
 It has three original E8 calls and one PE HIGHLOW data reference.
 
+The subsequent [Game startup checkpoint](GAME_STAGE_START_EXACT.md) makes
+`Graphics::bail_out_4d9e30` the canonical method directly on the real owner.
+Its definition, four source consumers and verifier migrate together; the
+complete native code and relocation destinations remain unchanged.
+
 Maintained src/GraphicsWorkerClose53.cpp uses the authentic Graphics
 owner. It reports the original SyncCloseSubThread diagnostic string
 from physical 0x00571E48, then operates on the real Worker at

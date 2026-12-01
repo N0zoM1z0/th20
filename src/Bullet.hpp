@@ -143,6 +143,7 @@ struct BulletController final : TaskInfo {
     ~BulletController() override;
     void enable() override;
     void disable() override;
+    void reset_for_stage();
     void select_context(std::int32_t index);
     AnimationFile* animation_file() const;
     void set_vector_4c(float x, float y);

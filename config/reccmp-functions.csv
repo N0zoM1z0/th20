@@ -1637,7 +1637,7 @@ th20::NativeWindowFrameScheduleView::frame_controller_step_419c20,0x00419C20,fun
 th20::NativeWindowFrameScheduleView::frame_controller_no_wait_419de0,0x00419DE0,function
 th20::NativeWindowFrameScheduleView::frame_controller_paced_41a030,0x0041A030,function
 th20::NativeGraphicsModeAction::set_clip_41dce0,0x0041DCE0,function
-th20::NativeTickGraphicsView::bail_out_4d9e30,0x004D9E30,function
+th20::Graphics::bail_out_4d9e30,0x004D9E30,function
 th20::NativeGraphicsModeAction::prepare_device_4da120,0x004DA120,function
 th20::NativeGraphicsModeAction::recompute_current_4da1f0,0x004DA1F0,function
 th20::native_tan_439850,0x00439850,function
@@ -2247,3 +2247,11 @@ th20::GameController::update,0x004BA4A0,function
 th20::GameController::draw,0x004BA870,function
 th20::game_update_callback,0x004BD0B0,function
 th20::game_draw_callback,0x004BD3C0,function
+th20::StageResourceOwner::begin_fade_out,0x00477910,function
+th20::StageResourceOwner::begin_fade_in,0x004778E0,function
+th20::FrontInf::clear_stage_handle,0x004BD8F0,function
+th20::AsciiInf::clear_loading_animation,0x004A05D0,function
+th20::front_task,0x004BD560,function
+th20::pause_task_4bd590,0x004BD590,function
+th20::GameController::prepare_stage_frame,0x004BBF90,function
+th20::GameController::initialize_first_frame,0x004BA940,function

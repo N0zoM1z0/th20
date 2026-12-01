@@ -17,7 +17,6 @@ struct NativeAnimationPoolStagingView:AnimationPoolOwner {
 };
 struct NativeTickGraphicsView {
     void setup_view_41dce0(int view);
-    void bail_out_4d9e30();
 };
 extern const double native_frame_thousand_56cd88;
 extern const double native_frame_sleep_threshold_56cd70;
@@ -45,11 +44,11 @@ std::int32_t NativeWindowFrameScheduleView::frame_controller_no_wait_419de0() {
         VIEW().setup_view_41dce0(2);
         int status=process_chain->update();
         if (status==0) {
-            VIEW().bail_out_4d9e30();
+            process_graphics.bail_out_4d9e30();
             return 1;
         } else {
             if (status==-1) {
-                VIEW().bail_out_4d9e30();
+                process_graphics.bail_out_4d9e30();
                 return 2;
             }
         }
