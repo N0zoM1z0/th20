@@ -1,9 +1,10 @@
 # TH20 reconstruction handoff
 
-The workspace is ready for another agent. The latest native checkpoint is
-`b9d568d4` (`gpt-6.1-sol:`). All native jobs started in this session are
-terminal. Subsequent handoff cleanup changes documentation and disposable
-outputs only; its native replay scope is zero.
+The latest native work is the complete LaserController rectangle-cancellation
+method at `0x004C9DB0`. Its affected-only fresh replay passes 191/191 units in
+71 providers; the two affected nonexact Laser rectangle-hit frontiers retain
+their complete candidates and runtime sections. All native jobs are terminal.
+Continue using `gpt-6.1-sol:` checkpoints.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status, and use
 `scripts/repo-python`. Query Ghidra only through `scripts/ghidra.py`; do not
@@ -11,6 +12,11 @@ use REA or another game's database/prefix. Keep heavy work serial and at
 reduced priority. Continue using the session's requested commit prefix.
 
 ## Current accepted work
+
+[LaserController rectangle cancellation](LASER_RECTANGLE_CANCELLATION_EXACT.md)
+matches all 338 bytes and thirteen relocations, including the complete shared
+iterator EH graph. Evidence and the canonical provider are under
+`.analysis/gpt61-weapon-concrete/` and `build/gpt61-weapon-concrete/`.
 
 [WeaponStone creation and destruction](WEAPON_STONE_CREATION_LIFETIME_EXACT.md)
 now match the complete 82/274-byte bodies. Six units compare 597 bytes,
@@ -42,6 +48,15 @@ final extent clarification reused those receipts. No old provider was rebuilt.
 
 ## Next reconstruction work
 
+The concrete StoneBlueReimu2Inf factory at `0x00530AE0` leads to the 0x40-byte
+allocation at `0x00530610` and 53-byte constructor at `0x005306A0`. The class
+directly extends Weapon with AnimationHandle +0x38 and float +0x3C. Its vtable
+at `0x00575958` assigns the complete 493-byte entry at `0x005307E0` to
+update_phase. It updates progress and animated Y, then calls the now exact
+Bullet/Laser rectangle cancellation pair. Natural source remains next work.
+Preserve the unreachable jump at `0x00530818`, omitted by Ghidra's inferred
+body. Attested owner/decompiler/listing evidence is in the directory above.
+
 The adjacent 217-byte entry at 0x005330A0 and 198-byte entry at 0x005331E0
 remain unclassified. Review actual callers, arguments and receiver fields
 before assigning an owner or protocol. The sixteen concrete Weapon factory
@@ -67,8 +82,8 @@ Its embedded title/replay label is 1.00c in the same locked file. Preserve
 `../game_exe/`, pinned tools, this game's Wine prefix and Ghidra project.
 No playable whole build has been linked or runtime-validated.
 
-All manifest object/receipt pairs are retained. The current Dialogue,
-Infinite, Line, Particle and VM frontier pairs are in
+All manifest object/receipt pairs are retained. The current Infinite and Line
+frontier pairs are in `build/gpt61-weapon-concrete/`; Dialogue, Particle and VM remain in
 `build/gpt61-weapon-stone-initialize/`; Draw remains in
 `build/gpt61-bullet-reset/`. Phase/Progress canonical pairs remain in
 `build/gpt61-weapon-stone-effect-scopes/`. Other canonical paths are unchanged.

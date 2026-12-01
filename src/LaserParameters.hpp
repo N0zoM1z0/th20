@@ -120,6 +120,8 @@ public:
     std::int32_t cancel_all(std::int32_t mode, std::int32_t argument);
     std::int32_t cancel_near(const Vector3& center, float radius,
                              std::int32_t mode, std::int32_t argument);
+    std::int32_t cancel_in_rectangle(const Vector3& center, const Vector3& dimensions,
+                                     float angle, std::int32_t mode, std::int32_t argument);
     std::int32_t reset_all_lasers();
     void register_laser(Laser* chosen);
     void unlink_laser(Laser* chosen);

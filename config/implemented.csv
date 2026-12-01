@@ -2396,3 +2396,4 @@ th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>
 th20::scene_resources::create_weapon_stone
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler
+th20::LaserController::cancel_in_rectangle
