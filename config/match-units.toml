@@ -9082,13 +9082,13 @@ source = "src/Card.cpp"
 object = "build/gpt61-player-state-canonical/Card.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::card"]
-symbol = "?card@th20@@YAPAUCard@1@H@Z"
+symbol = "?card@th20@@YAPAVCard@1@H@Z"
 target_address = 0x00478EA0
 size = 26
 relocations = [
   { offset = 0x8, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xD, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
-  { offset = 0x14, type = "REL32", symbol = "?card@Context@th20@@QAEPAUCard@2@XZ", target = 0x00411700 },
+  { offset = 0x14, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCard@2@XZ", target = 0x00411700 },
 ]
 
 [units.player_option_ctor]
@@ -26479,7 +26479,7 @@ source = "src/CardTextPayloadNative.cpp"
 object = "build/gpt61-player-state-canonical/CardTextPayloadNative.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::NativeCardTextPayload::NativeCardTextPayload"]
-symbol = "??0NativeCardTextPayload@th20@@QAE@PAUCard@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@1@@Z"
+symbol = "??0NativeCardTextPayload@th20@@QAE@PAVCard@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@1@@Z"
 target_address = 0x00486B70
 size = 56
 relocations = [
@@ -26722,7 +26722,7 @@ target_address = 0x00486E80
 size = 111
 relocations = [
   { offset = 0x11, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
-  { offset = 0x37, type = "REL32", symbol = "??0NativeCardTickCallback@th20@@QAE@PAUCard@1@@Z", target = 0x004142A0 },
+  { offset = 0x37, type = "REL32", symbol = "??0NativeCardTickCallback@th20@@QAE@PAVCard@1@@Z", target = 0x004142A0 },
   { offset = 0x3F, type = "REL32", symbol = "??$?0UNativeCardTickCallback@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUNativeCardTickCallback@th20@@@Z", target = 0x00486740 },
   { offset = 0x5D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x63, type = "REL32", symbol = "?draw_44b020@NativeTextSubmitOwner@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044B020 },
@@ -28843,18 +28843,18 @@ relocations = []
 source = "src/CardRegisterCallbacks121.cpp"
 object = "build/gpt61-player-state-canonical/CardRegisterCallbacks121.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeCardSetupView::register_callbacks_487b10"]
-symbol = "?register_callbacks_487b10@NativeCardSetupView@th20@@QAEHH@Z"
+functions = ["th20::Card::initialize"]
+symbol = "?initialize@Card@th20@@QAEHH@Z"
 target_address = 0x00487B10
 size = 121
 relocations = [
   { offset = 0x11, type = "REL32", symbol = "?bind_context@Card@th20@@QAEXH@Z", target = 0x00488A20 },
   { offset = 0x1A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1F, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
-  { offset = 0x2E, type = "REL32", symbol = "?set_card@Context@th20@@QAEXPAUCard@2@@Z", target = 0x00412DA0 },
-  { offset = 0x37, type = "DIR32", symbol = "?card_tick_callback_4885d0@th20@@YAHPAUNativeCardTickView@1@@Z", target = 0x004885D0 },
+  { offset = 0x2E, type = "REL32", symbol = "?set_card@Context@th20@@QAEXPAVCard@2@@Z", target = 0x00412DA0 },
+  { offset = 0x37, type = "DIR32", symbol = "?card_tick_callback_4885d0@th20@@YAHPAX@Z", target = 0x004885D0 },
   { offset = 0x3E, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
-  { offset = 0x50, type = "DIR32", symbol = "?card_draw_callback_488680@th20@@YAHPAUNativeCardDrawView@1@@Z", target = 0x00488680 },
+  { offset = 0x50, type = "DIR32", symbol = "?card_draw_callback_488680@th20@@YAHPAX@Z", target = 0x00488680 },
   { offset = 0x57, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
   { offset = 0x6D, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
 ]
@@ -28865,7 +28865,7 @@ source = "src/CardCallbackBridges13.cpp"
 object = "build/core1119-canonical/CardCallbackBridges13.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::card_tick_callback_4885d0"]
-symbol = "?card_tick_callback_4885d0@th20@@YAHPAUNativeCardTickView@1@@Z"
+symbol = "?card_tick_callback_4885d0@th20@@YAHPAX@Z"
 target_address = 0x004885D0
 size = 13
 relocations = [
@@ -28878,7 +28878,7 @@ source = "src/CardCallbackBridges13.cpp"
 object = "build/core1119-canonical/CardCallbackBridges13.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::card_draw_callback_488680"]
-symbol = "?card_draw_callback_488680@th20@@YAHPAUNativeCardDrawView@1@@Z"
+symbol = "?card_draw_callback_488680@th20@@YAHPAX@Z"
 target_address = 0x00488680
 size = 13
 relocations = [
@@ -29033,8 +29033,8 @@ symbol = "?card_clock_update_487560@th20@@YAXXZ"
 target_address = 0x00487560
 size = 37
 relocations = [
-  { offset = 0x6, type = "REL32", symbol = "?card@th20@@YAPAUCard@1@H@Z", target = 0x00478EA0 },
-  { offset = 0x14, type = "REL32", symbol = "?card@th20@@YAPAUCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x6, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x14, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
   { offset = 0x1E, type = "REL32", symbol = "?process_clock_4872d0@NativeCardClockView@th20@@QAEXXZ", target = 0x004872D0 },
 ]
 
@@ -33065,7 +33065,7 @@ relocations = [
   { offset = 0x2C8, type = "REL32", symbol = "?__autoclassinit2@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
   { offset = 0x2D4, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@QBD@Z", target = 0x0046A830 },
   { offset = 0x2FA, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
-  { offset = 0x30E, type = "REL32", symbol = "??0NativeCardTextPayload@th20@@QAE@PAUCard@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@1@@Z", target = 0x00486B70 },
+  { offset = 0x30E, type = "REL32", symbol = "??0NativeCardTextPayload@th20@@QAE@PAVCard@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@1@@Z", target = 0x00486B70 },
   { offset = 0x326, type = "REL32", symbol = "??$?0UNativeCardTextPayload@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUNativeCardTextPayload@th20@@@Z", target = 0x00486800 },
   { offset = 0x32C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x331, type = "REL32", symbol = "?enqueue_470180@NativeCardAsciiTaskQueueView@th20@@QAEXV?$function@$$A6AXXZ@std@@@Z", target = 0x00470180 },
@@ -41125,4 +41125,35 @@ relocations = [
   { offset = 0x17, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1C, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
   { offset = 0x2F, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+]
+
+[units.card_allocate]
+source = "src/CardCreation.cpp"
+object = "build/gpt61-card-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<Card>"]
+symbol = "??$allocate_object@VCard@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVCard@1@PBD@Z"
+target_address = 0x00486A80
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@Card@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0Card@th20@@QAE@XZ", target = 0x00486BB0 },
+]
+
+[units.card_create]
+source = "src/CardCreation.cpp"
+object = "build/gpt61-card-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_card"]
+symbol = "?create_card@th20@@YAPAVCard@1@H@Z"
+target_address = 0x00488B20
+size = 92
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG78507", target = 0x0056FDBC },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VCard@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVCard@1@PBD@Z", target = 0x00486A80 },
+  { offset = 0x29, type = "REL32", symbol = "?initialize@Card@th20@@QAEHH@Z", target = 0x00487B10 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]

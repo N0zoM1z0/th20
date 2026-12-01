@@ -3,7 +3,7 @@
 #include <memory_resource>
 #include <string>
 namespace th20 {
-struct Card;
+class Card;
 class Animation;
 // Original 36-byte payload captured by Card::start_spell's deferred text
 // pathway. Real standard-library PMR string occupies bytes 4..31; its

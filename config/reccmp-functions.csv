@@ -1608,7 +1608,7 @@ th20::NativeAnimationReadView::vector_484_44cb00,0x0044CB00,function
 th20::NativeCardBit8GetterView::flag8_value_4888a0,0x004888A0,function
 th20::NativeCardTickView::update_486f60,0x00486F60,function
 th20::NativeCardTickUiView::clear_ui_flag0_487b90,0x00487B90,function
-th20::NativeCardSetupView::register_callbacks_487b10,0x00487B10,function
+th20::Card::initialize,0x00487B10,function
 th20::card_tick_callback_4885d0,0x004885D0,function
 th20::card_draw_callback_488680,0x00488680,function
 th20::NativeCardDrawView::draw_487590,0x00487590,function
@@ -2229,3 +2229,5 @@ th20::Session::primary_profile_kind,0x004B7F70,function
 th20::Session::primary_character_index,0x004B8340,function
 th20::FrontInf::load_stage_resources,0x004B5960,function
 th20::ProgressSaveManager::primary_profile,0x0050FC50,function
+th20::DiagnosticAllocator::allocate_object<Card>,0x00486A80,function
+th20::create_card,0x00488B20,function

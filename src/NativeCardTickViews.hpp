@@ -12,7 +12,6 @@ struct NativeCardTickBombView { bool active_478130() const; };
 // Update enters the exact 875B Card tick; draw enters the now exact
 // 797B Card Draw. Both bridges are distinct strict-exact 13B heads.
 struct NativeCardDrawView { std::int32_t draw_487590(); };
-struct NativeCardSetupView { std::int32_t register_callbacks_487b10(std::int32_t index); };
-std::int32_t __cdecl card_tick_callback_4885d0(NativeCardTickView* card);
-std::int32_t __cdecl card_draw_callback_488680(NativeCardDrawView* card);
+std::int32_t __cdecl card_tick_callback_4885d0(void* card);
+std::int32_t __cdecl card_draw_callback_488680(void* card);
 }

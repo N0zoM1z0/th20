@@ -3,6 +3,10 @@
 Batch counts and open-work statements describe the checkpoint documented here.
 For present acceptance and remaining work, read the [current handoff](RE_HANDOFF.md).
 
+The later [Card creation checkpoint](CARD_CREATION_EXACT.md) corrects the class
+key using native RTTI and locked-compiler evidence, completes the allocation
+and factory, and moves initialization to the actual Card owner.
+
 EXACT-075 reconstructs the complete native Card owner and six complete callable
 contributions required by the Enemy reader dependency graph. Source and exact
 comparison do not establish whole Card gameplay, disposal or a playable game.

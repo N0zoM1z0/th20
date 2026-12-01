@@ -7,7 +7,7 @@ class ItemInf;
 struct EnemyController;
 struct BulletController;
 struct PlayerRecord;
-struct Card;
+class Card;
 class HitCtrlInf;
 class BombController;
 class WeaponStoneInfo;

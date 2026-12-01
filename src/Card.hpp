@@ -16,7 +16,8 @@ struct CardFlags {
 
 // Actual CardInf owner: five typed handles, Timer, name, scalar state, two
 // aligned double clocks and a real Vector3. Alignment supplies the gaps.
-struct Card final : TaskInfo {
+class Card final : public TaskInfo {
+public:
     AnimationHandle background_handle;
     AnimationHandle info_handles[3];
     AnimationHandle effect_handle;
@@ -33,6 +34,7 @@ struct Card final : TaskInfo {
     std::int32_t player_index;
     Context* context;
     Card() noexcept;
+    std::int32_t initialize(std::int32_t index);
     // Native cleanup is declared separately; construction is not disposal.
     ~Card() override;
     void encode_time(std::int32_t seconds, std::int32_t hundredths);
