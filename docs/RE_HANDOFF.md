@@ -65,8 +65,14 @@ The immediate Front dependency is `load_stage_resources` at `0x004B5960`
 (370 bytes), retained as `front-reset.c` in the current evidence directory.
 It consumes the current 308-byte stage row at `0x005C6110`, the two-by-eight
 message-file table, prefetched message bytes and live primary-record profile
-selectors. Recover the actual complete stage-row type rather than adding a
-padded prefix. The separate 64-byte animation-prefetch producer at `0x004B5920`
+selectors. [Native stage-row evidence](STAGE_DEFINITION_NATIVE_LAYOUT.md)
+reconciles the full eight-row extent, filename/voice fields, Card/Front script
+stride and the unchecked advance/restore paths. The group-marker association
+and complete maintained type remain pending; migrate both byte-pointer
+consumers to one canonical owner when resolving them. The 55-byte message-path
+helper uses an actual shared 260-byte buffer, not an identity path function.
+This follow-up analysis changes no native inputs: replay scope is zero.
+The separate 64-byte animation-prefetch producer at `0x004B5920`
 sets readiness only after successful loading; `prefetch.c` and `ready-xrefs.txt`
 retain that protocol. Front's three frame bodies remain declared interfaces.
 

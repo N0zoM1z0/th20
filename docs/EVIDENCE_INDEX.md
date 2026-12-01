@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Native stage-row layout](STAGE_DEFINITION_NATIVE_LAYOUT.md) — complete row extent and filename/voice fields, independently corroborated script-group stride, unchecked selectors and shared message-path behavior; full type remains pending.
 - [ItemInf and FrontInf creation](ITEM_FRONT_CREATION_EXACT.md) — complete typed allocation, distinct factory failure paths, Front initialization and three frame bridges; allocation EH and append-only diagnostics preserved.
 - [Game loading Progress selection](GAME_LOADING_PROGRESS_EXACT.md) — complete profile bounds, mode-selected configuration tables, recursive integrity checks and signed -2 window exit request.
 - [Game loading state and live-record reset](GAME_LOADING_STATE_EXACT.md) — complete PlayerRecord/PlayerTable reset protocol and Session load-state accessors, with the original 32-to-64-bit score ABI and scaled-bound ordering.
