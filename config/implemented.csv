@@ -2155,3 +2155,11 @@ std::destroy_at<StoneEnemyController>
 th20::DiagnosticAllocator::release_object<StoneEnemyController>
 th20::destroy_stone_enemy_controller
 th20::StoneEnemyController::~StoneEnemyController::noexcept_handler
+th20::Context::release_player
+th20::Context::release_reward_popup_queue
+th20::destroy_player
+th20::destroy_reward_popup_queue
+th20::ItemRewardPopupQueue::ItemRewardPopupQueue
+th20::ItemRewardPopupQueue::~ItemRewardPopupQueue
+th20::ItemRewardPopupQueue::scalar_deleting_destructor
+th20::ItemRewardPopupQueue::enable

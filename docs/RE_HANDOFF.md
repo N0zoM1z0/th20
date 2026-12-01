@@ -23,6 +23,23 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Context player and popup lifetime](CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md):
+  complete 48/48-byte slot methods and 39/27-byte indexed wrappers preserve
+  hit-before-player retirement. Popup's 201/132-byte lifecycle, generated
+  deletion, enable, full vtable and EH agree, including owned padding. Its
+  actual TaskInfo/Animation/two-eighteen-record layout shares ScoreEntry;
+  enqueue remains a ten-slot producer and its getter now uses Context.
+  The three header closures select 535 old units in 153 sources; eight new
+  units select 543 units in 154 providers. All 543 fresh comparisons, 45
+  consumer EH graphs and complete Game/Graphics support proofs pass.
+  Of the old providers, 113 retain their entire COFF contents except timestamps;
+  the target and 978 unaffected products retain their hashes. Six fresh
+  frontier candidates retain their complete bytes/relocations. Evidence is in
+  `.analysis/gpt61-game-final-retirement/`, especially `context-replay.log`
+  and the Context/popup/consumer proof logs. Next recover popup allocation,
+  callback registration and its 1,326/200-byte update/draw methods. Check the
+  original SmallScoreInf class tag and allocation initialization when closing
+  that factory.
 - [StoneEnemyController lifetime](STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md):
   Game's former HUD-named call is actual Stone controller retirement. The
   complete 186/191-byte destructor, 32-byte global wrapper, deletion/allocator
@@ -30,8 +47,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   destruction. No shared header changes: 9/9 fresh canonical comparisons in
   two providers and full independent Stone/Game proofs pass. The target and
   1,280 unaffected products retain their hashes. Evidence is in
-  `.analysis/gpt61-game-final-retirement/`. Next complete the player and popup
-  Context slot methods and wrappers at `0x004FEFF0`/`0x00510830`.
+  `.analysis/gpt61-game-final-retirement/`.
 - [Ascii transition-animation creation](ASCII_TRANSITION_ANIMATION_EXACT.md):
   complete 174-byte creation and the existing 20-byte getter agree. The
   getter now belongs to actual AsciiInf; Card and VM share its single body

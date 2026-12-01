@@ -1,11 +1,9 @@
 #include "ItemRewardPopupQueue.hpp"
 #include "Session.hpp"
-#include "Player.hpp"
 namespace th20 {
 extern const float native_one_56c8cc;
 ItemRewardPopupQueue* __cdecl item_reward_popup_queue(std::int32_t index) {
-    return reinterpret_cast<ItemRewardPopupQueue*>(
-        reinterpret_cast<Player*>(&session.context(index))->animation_file_ref());
+    return session.context(index).item_reward_popup_queue();
 }
 void ItemRewardPopupQueue::enqueue(const Vector3* position,std::int32_t amount,std::uint32_t color) {
     if (current>=10) current=0;
@@ -27,11 +25,11 @@ void ItemRewardPopupQueue::enqueue(const Vector3* position,std::int32_t amount,s
         entry->digits[count]=0;
         ++count;
     }
-    entry->digit_count=count;
+    entry->length=count;
     entry->color=color;
-    entry->timer=0;
+    entry->age=0;
     entry->position=*position;
-    entry->clock_value=native_one_56c8cc;
+    entry->speed=native_one_56c8cc;
     ++current;
 }
 }

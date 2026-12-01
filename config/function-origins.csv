@@ -2865,7 +2865,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0A20,authored,InputState,authored,high,"REF-019; Physical input frame producer REF-006 establishes current word and thirty-two held counters; independent Ending VM and frame consumers gate the actual counter member on current bits. Original member thiscall, full uint32 result, RET4 and array-index anchor independently established. Valid receiver and indices 0..31; original OS polling and enclosing input controller remain unresolved. Bespoke input methods are distinct from their shared STL array-index callee."
-0x004A0A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0A70,unknown,ItemRewardPopupQueue,review,pending,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x004A0AA0,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-TRANSITION-01; docs/ASCII_TRANSITION_ANIMATION_EXACT.md
 0x004A0B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3604,8 +3604,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD2A0,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004BD2D0,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004BD300,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
-0x004BD330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BD360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD330,authored,Context,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x004BD360,authored,Context,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x004BD390,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004BD3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD3D0,authored,GameController,authored,high,GPT61/EXACT-GAME-CONTROLLER-RELEASE-01; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release
@@ -4692,7 +4692,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FEF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FEFB0,authored,Player,authored,high,CORE/EXACT-303; docs/PLAYER_DRAW_EXACT_RECONSTRUCTION.md; original draw method callback adapter
 0x004FEFC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FEFF0,authored,Context,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x004FF020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FF060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FF090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4986,16 +4986,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050FCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050FD00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050FD50,unknown,ScoreEntry,review,pending,"REF-032: complete natural constructor on actual68/8/8-byte display/overlay values, independently confirmed by native enclosing-owner construction and float/record consumers.149-unit/41-object cold canonical replay and dirty-storage C++20/UBSan checks pass. Original spelling and authored/compiler origin pending.672-body batch ongoing; see docs/REFERENCE_OVERLAY_HUD_SCORE_COMPLETION_REVIEW.md."
-0x0050FDD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050FEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050FF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050FDD0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x0050FEA0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x0050FF30,compiler,ItemRewardPopupQueue,exclude,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x0050FF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00510110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00510640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00510710,authored,Item,authored,high,"CORE/RECON-1143; docs/ITEM_REWARD_POPUP_QUEUE_EXACT.md Whole native 255B Item reward-number queue enqueue. Rotates ten 0x44 records at +0x600, converts signed integer to decimal digit bytes including negative marker, resets Timer, copies Vector3, writes original 1.0 clock global. Both native relocations match: Timer assignment at +0xBD and native_one_56c8cc at +0xE1."
 0x00510810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00510820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00510830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00510830,authored,Context,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x00510850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00510870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00510890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

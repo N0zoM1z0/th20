@@ -2158,3 +2158,11 @@ std::destroy_at<StoneEnemyController>,0x00511900,function
 th20::DiagnosticAllocator::release_object<StoneEnemyController>,0x00511770,function
 th20::destroy_stone_enemy_controller,0x00513CC0,function
 th20::StoneEnemyController::~StoneEnemyController::noexcept_handler,0x00568D50,function
+th20::Context::release_player,0x004BD330,function
+th20::Context::release_reward_popup_queue,0x004BD360,function
+th20::destroy_player,0x004FEFF0,function
+th20::destroy_reward_popup_queue,0x00510830,function
+th20::ItemRewardPopupQueue::ItemRewardPopupQueue,0x0050FDD0,function
+th20::ItemRewardPopupQueue::~ItemRewardPopupQueue,0x0050FEA0,function
+th20::ItemRewardPopupQueue::scalar_deleting_destructor,0x0050FF30,function
+th20::ItemRewardPopupQueue::enable,0x004A0A70,function

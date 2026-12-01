@@ -1183,3 +1183,9 @@ address,name,size,status,match_percent,unit,evidence
 0x004A0AA0,th20::AsciiInf::create_transition_animation,174,matching,100.00,ascii_transition_animation,GPT61/EXACT-ASCII-TRANSITION-01; docs/ASCII_TRANSITION_ANIMATION_EXACT.md
 0x00511A30,th20::StoneEnemyController::~StoneEnemyController,186,matching,100.00,stone_enemy_controller_destroy,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
 0x00513CC0,th20::destroy_stone_enemy_controller,32,matching,100.00,stone_enemy_controller_destroy_global,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
+0x004BD330,th20::Context::release_player,48,matching,100.00,context_release_player,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x004BD360,th20::Context::release_reward_popup_queue,48,matching,100.00,context_release_reward_popup_queue,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x004FEFF0,th20::destroy_player,39,matching,100.00,destroy_context_player,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x00510830,th20::destroy_reward_popup_queue,27,matching,100.00,destroy_context_reward_popup_queue,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x0050FDD0,th20::ItemRewardPopupQueue::ItemRewardPopupQueue,201,matching,100.00,popup_queue_construct,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x0050FEA0,th20::ItemRewardPopupQueue::~ItemRewardPopupQueue,132,matching,100.00,popup_queue_destroy,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md

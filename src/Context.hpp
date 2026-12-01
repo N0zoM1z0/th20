@@ -36,6 +36,8 @@ struct Context {
     void release_hit_controller();
     void release_item_controller();
     void release_laser_controller();
+    void release_player();
+    void release_reward_popup_queue();
     void release_weapon_stone_info();
 
     ItemInf* item_controller();

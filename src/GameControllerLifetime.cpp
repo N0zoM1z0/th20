@@ -26,8 +26,6 @@ extern void* native_scene_task_5c06a0;
 extern void* native_scene_task_5c60bc;
 extern void* native_scene_task_5c6114;
 void release_scene_task_4217c0(void* task);
-void destroy_player_4feff0(std::int32_t index);
-void destroy_reward_popup_queue_510830(std::int32_t index);
 void destroy_stone_enemy_controller();
 TaskInfo* pause_task_4bd590();
 
@@ -66,11 +64,11 @@ GameController::~GameController() {
         release_scene_task_4217c0(native_scene_task_5c06a0);
         release_scene_task_4217c0(native_scene_task_5c60bc);
         release_scene_task_4217c0(current_front);
-        destroy_player_4feff0(0);
+        destroy_player(0);
         destroy_bullet_controller(0);
         destroy_item_controller(0);
         destroy_laser_controller(0);
-        destroy_reward_popup_queue_510830(0);
+        destroy_reward_popup_queue(0);
         destroy_stone_enemy_controller();
     } else {
         current_front->release_stage_resources();

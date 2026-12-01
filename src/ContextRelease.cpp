@@ -10,9 +10,23 @@
 #include "LaserParameters.hpp"
 #include "SceneResources.hpp"
 #include "DiagnosticAllocator.hpp"
+#include "Player.hpp"
+#include "ItemRewardPopupQueue.hpp"
 
 namespace th20 {
 // Context owns these objects through TaskInfo's virtual destruction protocol.
+void Context::release_player() {
+    if (object_04) {
+        process_allocator->release_object<TaskInfo>(static_cast<Player*>(object_04));
+        object_04 = nullptr;
+    }
+}
+void Context::release_reward_popup_queue() {
+    if (object_1c) {
+        process_allocator->release_object<TaskInfo>(static_cast<ItemRewardPopupQueue*>(object_1c));
+        object_1c = nullptr;
+    }
+}
 void Context::release_bullet_controller() {
     if (primary_owner) {
         process_allocator->release_object<TaskInfo>(primary_owner);
@@ -84,5 +98,12 @@ void destroy_laser_controller(std::int32_t index) {
 }
 void scene_resources::release_weapon_stone(std::int32_t index) {
     session.context(index).release_weapon_stone_info();
+}
+void destroy_player(std::int32_t index) {
+    destroy_hit_controller(index);
+    session.context(index).release_player();
+}
+void destroy_reward_popup_queue(std::int32_t index) {
+    session.context(index).release_reward_popup_queue();
 }
 } // namespace th20

@@ -1,14 +1,14 @@
 # Item reward-number queue — exact native owner and lookup
 
-The 4757B ItemInf update and its four reward helpers publish floating score/power/life text through the selected player's Context `+0x1C` object. The native producer is now represented by a typed `ItemRewardPopupQueue` with an independently exact 255B enqueue method and the exact 26B indexed Session lookup.
+The 4757B ItemInf update and its four reward helpers publish floating score/power/life text through the selected player's Context `+0x1C` object. Its producer has an exact 255B enqueue method and 26B indexed Session lookup. The [complete owner lifetime](CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md) establishes the TaskInfo base, Animation and two eighteen-record arrays; enqueue uses only ten slots in the first array.
 
 ## Native storage observed
 
-- Context `+0x1C` points to the reward-number queue; `item_reward_popup_queue(index)` follows the original Session::context route and reuses the original shared `+0x1C` accessor head at `0x00421810` (also named `Player::animation_file_ref`).
+- Context `+0x1C` points to the reward-number queue; `item_reward_popup_queue(index)` follows Session::context and the actual Context accessor, sharing the physical `+0x1C` head at `0x00421810` with `Player::animation_file_ref`.
 - Queue cursor is at `+0x14` and wraps to zero when it reaches 10.
-- Ten records begin at `+0x600`, each exactly `0x44` bytes.
+- Eighteen records begin at `+0x600`, each exactly `0x44` bytes; this producer cycles through the first ten. A second eighteen-record array begins at `+0xAC8`.
 - Record fields confirmed by original stores: decimal digit bytes at `+0x00`, Vector3 position at `+0x0C`, clock float at `+0x18`, color at `+0x1C`, Timer at `+0x20`, active byte at `+0x38`, digit count at `+0x39`.
-- Unassigned storage remains named by offsets; no claim is made about its semantics.
+- Both arrays use the existing ScoreEntry layout and constructor. The former partial ItemRewardPopupEntry view is now an alias of that value type.
 
 ## Exact source
 
