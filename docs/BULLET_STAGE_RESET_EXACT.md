@@ -87,8 +87,10 @@ The new handle declaration affects 1,269 existing units in 433 captured
 providers and all eight retained nonexact frontiers. The separate new-source
 replay passes 12/12 units from one fresh provider in `reset-new-replay.log`;
 `canonical-proof.log` records the complete dependency and control-flow checks.
-The old consumers still need their scoped replay and whole-product comparison
-before final exact acceptance. Baselines are retained in `reset-before/`,
+The old consumers are undergoing their scoped replay; the fresh handle
+provider already retains every old runtime byte and role, adding only the
+complete 24-byte value-constructor fold. The remaining consumer comparisons
+and whole-product check must finish before final exact acceptance. Baselines are retained in `reset-before/`,
 `reset-affected-before.json` and `reset-protected-before.json`. The intended
 commands are the source-filtered replay from `reset-sources.txt`, followed by
 `check-reset-products.py` and `recheck-reset-frontiers.py`. Heavy jobs remain

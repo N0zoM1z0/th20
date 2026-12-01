@@ -49,9 +49,15 @@ be replayed. The twelve new units already pass from one fresh provider; reuse
 that result while their inputs remain unchanged. Combined acceptance scope
 is 1,281 units in 434 providers, with no whole-graph replay.
 
-The pending serial commands are the filtered replay, then
+The filtered consumer replay is live in tool session `92936`, writing
+`.analysis/gpt61-bullet-reset/reset-consumer-replay.log`. Resume that session;
+do not start another replay while it is active. The handle provider has
+already rebuilt: all old runtime bytes and roles are retained, and its only
+new section is the complete 24-byte PackedColor-folded value constructor.
+
+After the consumer replay finishes, run
 `check-reset-products.py` and `recheck-reset-frontiers.py` in that analysis
-directory. Keep the original strict product-comparison diagnostic if a literal
+directory, one heavy job at a time. Keep the original strict product-comparison diagnostic if a literal
 storage move needs review. The new value constructor adds one 24-byte runtime
 section in the existing handle provider; prove its complete PackedColor fold.
 Do not restart a live replay or mix compiler/Ghidra jobs. Once all consumers
