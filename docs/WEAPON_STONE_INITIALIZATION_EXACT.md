@@ -89,6 +89,7 @@ private include context. The first private compile exposed mixed private and
 public include paths; closing the quoted-include context fixed that probe
 setup without changing maintained code or compiler flags.
 
-This closes initialization, not creation or resource-owning destruction.
-Continue from those actual native callers and lifetime bodies. Claims remains
-header-only; the simple support functions receive no authored credit.
+[Creation and resource-owning destruction](WEAPON_STONE_CREATION_LIFETIME_EXACT.md)
+now have their own complete units, including the actual initialization-failure
+cleanup. Claims remains header-only; the simple support functions above
+receive no authored credit.

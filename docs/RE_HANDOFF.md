@@ -6,28 +6,35 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[WeaponStone initialization](WEAPON_STONE_INITIALIZATION_EXACT.md) now matches
-all 237 bytes at 0x00532FB0 and the 48-byte Context selector. Four complete
-support units cover Context publication, the real draw continuation/bridge
-and the resource-load forwarding layer; their origins remain pending. The
-initializer preserves Context publication before file failure, enabled
-0x1B/0x37 callback registration, configuration order and Timer resets.
+[WeaponStone creation and destruction](WEAPON_STONE_CREATION_LIFETIME_EXACT.md)
+now match the complete 82/274-byte native bodies. Six units compare 597
+code/alignment bytes, including the allocator, scalar deleting entry and
+allocation cleanup/handler. The destructor owns five INT3 bytes; the cleanup
+is eighteen code bytes plus five owned INT3 bytes. Two formerly omitted EH
+entries are now inventoried as compiler code. Only creation and destruction
+add authored coverage; allocation origin stays pending.
 
-Three headers gained only nonvirtual declarations. Their captured include
-closure selected 748 old units in 194 providers. All 754 scoped units pass
-from 196 fresh providers. Every old runtime byte and relocation role is
-retained; the target and 982 unaffected canonical files keep their hashes.
-Five affected frontiers retain their complete candidate/runtime contents;
-unchanged Draw reuses its valid receipt. No whole-graph replay ran.
+No existing source or header changed. Two fresh providers supply all six
+passing units; the final owned-extent replay reuses those valid receipts.
+The target, 1,374 old canonical files and twelve frontier files retain their
+hashes. All six unchanged frontier receipts remain valid. The existing
+constructor's deleting fallback and all three vtable method slots agree.
+No old provider, frontier or whole-graph cold replay was run.
 
-Evidence is `.analysis/gpt61-weapon-stone-initialize/`: `helpers.asm`,
-`draw-and-resource.asm`, `canonical-proof.log`, `replay.log`,
-`products-check.log` and `frontier-recheck.log`. The initializer's attested
-listing is in `.analysis/gpt61-weapon-stone-task/native.asm`. The first
-238-byte private source/object/receipt and the three baseline public headers
-are preserved. Canonical pairs are `Initialize.obj` and `LoadForward.obj`
-under `build/gpt61-weapon-stone-initialize/`. All jobs are terminal; claims
-remains header-only.
+Evidence is `.analysis/gpt61-weapon-stone-lifetime/`: `native.asm`,
+`allocation-eh.asm`, `canonical-proof.log`, `replay.log`,
+`owned-replay.log` and `products-check.log`. The first private source used
+`shutdown`; native evidence requires `shitdown`, and that original failed
+source/object/receipt is retained. The complete allocation graph includes
+23-byte cleanup contribution, 29-byte handler and 44-byte metadata. Canonical
+pairs are `Creation.obj` and `Lifetime.obj` under
+`build/gpt61-weapon-stone-lifetime/`. All jobs are terminal; claims remains
+header-only.
+
+[Initialization](WEAPON_STONE_INITIALIZATION_EXACT.md) retains its complete
+237-byte protocol and Context selector/publication helpers. Context is
+published before file failure, callbacks register enabled at 0x1B/0x37,
+configuration stays in kind-1 then kind-0 order, and the two Timers reset.
 
 The prior [update task bridge](WEAPON_STONE_TASK_CALLBACK_EXACT.md) keeps its
 complete thirteen-byte comparison. The latest Dialogue, Infinite, Line,
@@ -68,12 +75,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-WeaponStone initialization, frame, mesh, both effect initializers and update
-bridge are now complete exact. Follow the creation entry at 0x00534DD0,
-independently called by shared scene setup, through actual allocation,
-initialization failure and cleanup. Review the unclassified lifetime bodies
-around 0x00532970/0x00532AE0 before assigning source or compiler ownership;
-do not infer destruction from the separate transition-retirement method.
+WeaponStone creation, initialization, frame, mesh and resource-owning
+teardown are now complete exact. The adjacent 217-byte entry at 0x005330A0
+and 198-byte entry at 0x005331E0 remain unclassified. Review their actual
+callers, arguments and receiver fields before assigning an owner or protocol.
+The scalar deleting entry and its weak vector fallback are already checked;
+do not count that compiler code again when completing other owners.
 
 The sixteen 21-byte factory interfaces have independent native identities but
 no complete concrete storage/constructors or source bodies. Follow their

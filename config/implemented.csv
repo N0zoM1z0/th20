@@ -2390,3 +2390,9 @@ th20::WeaponStoneInfo::select_context
 th20::Context::set_weapon_stone_info
 th20::NativeRendererAnmFindOrLoadView::load_file
 th20::WeaponStoneInfo::initialize
+th20::WeaponStoneInfo::~WeaponStoneInfo
+th20::WeaponStoneInfo::scalar_deleting_destructor
+th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>
+th20::scene_resources::create_weapon_stone
+th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind
+th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler

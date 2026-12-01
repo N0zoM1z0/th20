@@ -2393,3 +2393,9 @@ th20::WeaponStoneInfo::select_context,0x005345D0,function
 th20::Context::set_weapon_stone_info,0x005347B0,function
 th20::NativeRendererAnmFindOrLoadView::load_file,0x0044EE50,function
 th20::WeaponStoneInfo::initialize,0x00532FB0,function
+th20::WeaponStoneInfo::~WeaponStoneInfo,0x00532970,function
+th20::WeaponStoneInfo::scalar_deleting_destructor,0x00532AE0,function
+th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>,0x005327B0,function
+th20::scene_resources::create_weapon_stone,0x00534DD0,function
+th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind,0x0056B0E0,function
+th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler,0x0056B0F7,function

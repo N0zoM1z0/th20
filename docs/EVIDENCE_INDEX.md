@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [WeaponStone creation and destruction](WEAPON_STONE_CREATION_LIFETIME_EXACT.md) — complete creator/destructor, real virtual failure cleanup, allocation EH graph and all three vtable method slots; two omitted compiler entries inventoried.
 - [WeaponStone initialization](WEAPON_STONE_INITIALIZATION_EXACT.md) — complete 237-byte setup, Context binding/publication, resource wrapper and enabled callback protocol; simple support origins remain pending.
 - [WeaponStone task callback](WEAPON_STONE_TASK_CALLBACK_EXACT.md) — complete thirteen-byte cdecl update bridge, native priority/userdata publication and preserved frame result, independently corroborated by the now exact initialization owner.
 - [WeaponStone progress-mesh update](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md) — complete 1,780-byte updater, preserved clipping alpha, live mesh reads, used radius constant, observable Angle arithmetic and all owned control flow.

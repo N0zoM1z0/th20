@@ -45258,3 +45258,110 @@ relocations = [
   { offset = 0xD4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0xE1, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
 ]
+
+[units.weapon_stone_destructor]
+source = "src/WeaponStoneLifetime.cpp"
+object = "build/gpt61-weapon-stone-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::~WeaponStoneInfo"]
+symbol = "??1WeaponStoneInfo@th20@@UAE@XZ"
+target_address = 0x00532970
+size = 274
+compare_size = 279
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1WeaponStoneInfo@th20@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7WeaponStoneInfo@th20@@6B@", target = 0x00576228 },
+  { offset = 0x38, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x3D, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x54, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x59, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x70, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x75, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x8C, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x91, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0xA8, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xAD, type = "REL32", symbol = "??$release_object@VRenderMesh@th20@@@DiagnosticAllocator@th20@@QAEXPAVRenderMesh@1@@Z", target = 0x004A2800 },
+  { offset = 0xBC, type = "DIR32", symbol = "$SG81411", target = 0x0057625C },
+  { offset = 0xC1, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xD1, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0xD6, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0xE3, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0xE8, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0xF0, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xF5, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0xFE, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.weapon_stone_scalar_deleting_destructor]
+source = "src/WeaponStoneLifetime.cpp"
+object = "build/gpt61-weapon-stone-lifetime/Lifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::scalar_deleting_destructor"]
+symbol = "??_GWeaponStoneInfo@th20@@UAEPAXI@Z"
+target_address = 0x00532AE0
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1WeaponStoneInfo@th20@@UAE@XZ", target = 0x00532970 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.weapon_stone_allocate]
+source = "src/WeaponStoneCreation.cpp"
+object = "build/gpt61-weapon-stone-lifetime/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>"]
+symbol = "??$allocate_object@VWeaponStoneInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWeaponStoneInfo@1@PBD@Z"
+target_address = 0x005327B0
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VWeaponStoneInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWeaponStoneInfo@1@PBD@Z", target = 0x0056B0F7 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@WeaponStoneInfo@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x56, type = "REL32", symbol = "??0WeaponStoneInfo@th20@@QAE@XZ", target = 0x00532880 },
+]
+
+[units.weapon_stone_create]
+source = "src/WeaponStoneCreation.cpp"
+object = "build/gpt61-weapon-stone-lifetime/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::scene_resources::create_weapon_stone"]
+symbol = "?create_weapon_stone@scene_resources@th20@@YAPAVWeaponStoneInfo@2@H@Z"
+target_address = 0x00534DD0
+size = 82
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG81014", target = 0x00576278 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VWeaponStoneInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWeaponStoneInfo@1@PBD@Z", target = 0x005327B0 },
+  { offset = 0x1F, type = "REL32", symbol = "?initialize@WeaponStoneInfo@th20@@QAEHH@Z", target = 0x00532FB0 },
+  { offset = 0x3C, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x41, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.weapon_stone_allocate_unwind]
+source = "src/WeaponStoneCreation.cpp"
+object = "build/gpt61-weapon-stone-lifetime/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind"]
+symbol = "__unwindfunclet$??$allocate_object@VWeaponStoneInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWeaponStoneInfo@1@PBD@Z$0"
+target_address = 0x0056B0E0
+size = 18
+compare_size = 23
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.weapon_stone_allocate_eh_handler]
+source = "src/WeaponStoneCreation.cpp"
+object = "build/gpt61-weapon-stone-lifetime/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler"]
+symbol = "__ehhandler$??$allocate_object@VWeaponStoneInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWeaponStoneInfo@1@PBD@Z"
+target_address = 0x0056B0F7
+size = 29
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x14, type = "DIR32", symbol = "__ehfuncinfo$??$allocate_object@VWeaponStoneInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWeaponStoneInfo@1@PBD@Z", target = 0x005ABDE8 },
+  { offset = 0x19, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
+]
