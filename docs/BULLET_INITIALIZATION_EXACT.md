@@ -61,7 +61,5 @@ bytes. Native class-category evidence and the private compiler trial support
 the maintained class declaration and its natural preclear; complete linked
 RTTI naming remains separate work.
 
-The remaining enable slot points to the shared 53-byte callback body at
-`0x004216A0`, while TaskInfo's virtual wrapper occupies 20 bytes at
-`0x00421680`. Preserve one semantic callback implementation when resolving
-that distinction. Whole-program RTTI and COMDAT selection remain open.
+[Shared activation](TASK_CALLBACK_ACTIVATION_EXACT.md) now defines the real
+Bullet enable override while preserving TaskInfo's distinct virtual wrapper.

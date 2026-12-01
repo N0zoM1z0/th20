@@ -91,8 +91,7 @@ flow and the shared EH records. Original vector source/object/receipt copies
 and the retired unit block retain the evidence for the corrected attribution;
 historical receipts are unchanged.
 
-[Initialization and both callbacks](BULLET_INITIALIZATION_EXACT.md) are now
-exact. The controller's enable override remains open. Its enable slot reaches the 53-byte callback body at `0x004216A0`, while
-base TaskInfo enable uses the distinct 20-byte wrapper at `0x00421680`.
-The existing class/RTTI spelling is still neutral; this batch accepts the
-listed code and EH contributions, not a linked whole-game image.
+[Initialization and both callbacks](BULLET_INITIALIZATION_EXACT.md) and the
+[real enable override](TASK_CALLBACK_ACTIVATION_EXACT.md) are now exact. The
+shared activation retains one physical owner and TaskInfo's separate virtual
+wrapper. Original RTTI spelling and complete linked metadata remain open.

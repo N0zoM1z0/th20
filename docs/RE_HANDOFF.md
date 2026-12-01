@@ -6,36 +6,35 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[Bullet creation](BULLET_CREATION_EXACT.md) now matches its complete 92 bytes,
-with the real 73-byte allocation and a 44-byte SDK ownership-level check.
-Only creation adds authored credit: 92 bytes. Allocation origin stays under
-review; the SDK leaf is library code. The original `.?AVBulletInf@@` descriptor
-and private 60/73-byte trials support the class declaration and its natural
-compiler preclear. Public inheritance, member access and layout are preserved.
+[Shared task activation](TASK_CALLBACK_ACTIVATION_EXACT.md) now supplies the
+real Bullet enable override. TaskInfo's helper and Bullet's override emit
+identical complete 53-byte bodies from one semantic implementation in
+TaskCallbackActivation.cpp. The canonical head stays with TaskInfo and is
+counted once; its separate 20-byte virtual wrapper is preserved. TaskInfo's
+complete 46-byte compiler deleting entry is also accepted without authored
+credit. Authored totals do not increase for this shared-role completion.
 
-Bullet.hpp and Context.hpp select 690 existing units in 176 providers through
-captured include closures. Main replay passes 692/692 units from 177 fresh
-providers; the SDK leaf compares using that same fresh object, for 693 scoped
-units without another build. Every old provider retains all runtime bytes and
-relocation roles except two supported Bullet class-category descriptor bytes.
-The target and 998 unaffected canonical files retain their hashes. Seven
-captured nonexact frontier providers are freshly rebuilt and retain complete
-candidate bytes, relocations and runtime sections. Draw inputs and its receipt
-are unchanged. No whole-graph replay was needed; claims.csv is header-only.
+Six complete units pass from two fresh providers. No public header changes.
+TaskInfo retains every other runtime byte and role; only the shared helper
+moves unchanged, with one internal reference becoming external. The target
+and 1,350 unaffected canonical files retain their hashes. All eight nonexact
+frontier source/include closures and receipts are unchanged, so their previous
+full comparisons are reused. No whole-graph replay or frontier cold build was
+needed. Claims remains header-only.
 
-Evidence under `.analysis/gpt61-bullet-creation/` includes `canonical-proof.log`,
-`replay.log`, `extra-replay.log`, `products-check.log`,
-`runtime-differences.json`, `frontier-recheck.log`, `native.asm` and
-`support-and-draw.asm`. Private struct/class contexts and `class-key.diff`
-retain the actual compiler trial. All jobs in this batch are terminal;
-do not poll their old handles or restart them.
+Evidence in `.analysis/gpt61-bullet-enable/` includes `canonical-proof.log`,
+`replay.log`, `products-check.log`, `runtime-differences.json`, `native.asm`
+and `deleting.asm`. The private proof independently resolves the complete
+46/49-byte deleting bodies and actual kind-1 no-library weak fallbacks, then
+checks all three function-pointer slots in both owners' constructor/destructor
+providers. Linked RTTI and whole-program COMDAT selection remain open.
+All jobs in this batch are terminal; do not poll or restart their old handles.
 
-[Initialization and callbacks](BULLET_INITIALIZATION_EXACT.md),
+[Bullet creation](BULLET_CREATION_EXACT.md),
+[initialization](BULLET_INITIALIZATION_EXACT.md),
 [lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) and
-[stage reset](BULLET_STAGE_RESET_EXACT.md) retain their complete comparisons.
-The lifetime source owns the true shared-pointer cleanup at `0x0047C300`;
-the earlier vector-destructor attribution is corrected. Generate current
-progress from canonical ledgers:
+[stage reset](BULLET_STAGE_RESET_EXACT.md) retain their full comparisons.
+Generate current progress from canonical ledgers:
 
 ```bash
 scripts/repo-python scripts/report-reconstruction-status.py --summary
@@ -43,26 +42,26 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-[Bullet draw-group](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) remains
-nonexact: the fresh public baseline is 283 bytes against native 273. Direct
-arguments, scalar braces, `/permissive` and private Angle getter visibility all
-emit 293 bytes with both arguments staged. Five full objects/receipts and 21
-baseline headers are retained under `.analysis/gpt61-bullet-draw-group/` and
-`build/gpt61-bullet-draw-group/`. Public source is unchanged, exact replay scope
-is zero, and all jobs are terminal. Do not repeat those forms or the missing
-historical core371–375 profile matrix as speculative fixes.
+WeaponStoneInfo declares enable/disable but has no definitions. Its independently
+anchored table at `0x00576228` has entries `0x00532AE0`, `0x005332B0`,
+`0x00533700`. Review the latter two through bounded attested Ghidra queries;
+do not substitute generic TaskInfo activation. The actual 0x84-byte owner,
+transition retirement, menu and handle consumers are already maintained.
+Player's missing enable is also a distinct native entry at `0x004FB420`
+(table `0x00572BAC`), rather than the shared 53-byte head.
 
-The remaining enable slot points to `0x004216A0`, the existing 53-byte callback
-body, whereas base TaskInfo enable uses the separate 20-byte wrapper at
-`0x00421680`. Preserve that distinction and one shared semantic body. Try a
-private source-level factoring before changing the high-fanout TaskInfo header.
-Original RTTI spelling and whole-program COMDAT selection remain open.
+[Bullet draw-group](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) remains
+nonexact: fresh public baseline 283 bytes against native 273. Direct arguments,
+scalar braces, `/permissive` and private Angle getter visibility all emit
+293 bytes with both arguments staged. Five complete objects/receipts and
+21 baseline headers are retained under `.analysis/gpt61-bullet-draw-group/`
+and `build/gpt61-bullet-draw-group/`. Do not repeat those forms or the missing
+historical core371–375 profile matrix as speculative fixes.
 
 Generic list reset/prepend retain their known ModRM differences; read the
 investigations linked from the reset note before repeating trials. Pause
-transition `0x004E5F30` (359 bytes) remains private analysis in
-`.analysis/gpt61-pause-transition/native.asm` and needs a real Pause owner.
-Dialogue and the deeper SDK copy chain remain open; see
+transition `0x004E5F30` (359 bytes) needs a real Pause owner. Dialogue and
+the deeper SDK copy chain remain open; see
 [Ascii private frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md).
 
 ## Protected products
@@ -73,11 +72,10 @@ Preserve the Japanese TH20 v1.00a Steamless target, `resources/th20.exe`,
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`
 
 The embedded title/replay label is 1.00c in this same file. No playable whole
-build has been linked or runtime-validated. New creation products are
-`build/gpt61-bullet-creation/Creation.obj` and its receipt. Seven latest frontier
-pairs are now in that directory; unchanged Draw remains under
-`build/gpt61-bullet-reset/`. Existing initialization, reset and lifetime units
-retain their paths with fresh receipts. The six vector operations remain at
-`build/core254-canonical/ShotMetadataVectorInstantiation.obj`. Preserve all
-other canonical products, supplied `../game_exe/`, pinned tools, this game's
+build has been linked or runtime-validated. Current activation products are
+`build/gpt61-bullet-enable/Activation.obj` and
+`build/core142-canonical/TaskInfo.obj`, with their fresh receipts. Creation and
+seven latest frontier pairs remain in `build/gpt61-bullet-creation/`; unchanged
+Draw remains under `build/gpt61-bullet-reset/`. Other canonical products retain
+their existing paths. Preserve supplied `../game_exe/`, pinned tools, this game's
 Wine prefix and Ghidra project.

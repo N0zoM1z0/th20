@@ -2365,3 +2365,4 @@ th20::bullet_draw_callback,0x00485310,function
 th20::DiagnosticAllocator::allocate_object<BulletController>,0x0047B5F0,function
 th20::create_bullet_controller,0x00486630,function
 std::_Mutex_base::_Verify_ownership_levels,0x0040C050,function
+th20::TaskInfo::scalar_deleting_destructor,0x0041FE50,function

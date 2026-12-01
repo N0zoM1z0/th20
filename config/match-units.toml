@@ -614,8 +614,8 @@ size = 15
 relocations = []
 
 [units.task_enable_callbacks]
-source = "src/TaskInfo.cpp"
-object = "build/core142-canonical/TaskInfo.obj"
+source = "src/TaskCallbackActivation.cpp"
+object = "build/gpt61-bullet-enable/Activation.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/Gd"]
 functions = ["th20::TaskInfo::enable_callbacks"]
 symbol = "?enable_callbacks@TaskInfo@th20@@QAEXXZ"
@@ -44502,4 +44502,17 @@ symbol = "?_Verify_ownership_levels@_Mutex_base@std@@IAE_NXZ"
 target_address = 0x0040C050
 size = 44
 relocations = [
+]
+
+[units.task_scalar_deleting_destructor]
+source = "src/TaskInfo.cpp"
+object = "build/core142-canonical/TaskInfo.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/Gd"]
+functions = ["th20::TaskInfo::scalar_deleting_destructor"]
+symbol = "??_GTaskInfo@th20@@UAEPAXI@Z"
+target_address = 0x0041FE50
+size = 46
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+  { offset = 0x1E, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
 ]

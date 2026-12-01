@@ -81,6 +81,6 @@ support contributions, control flow and the independently bound literal. Canonic
 The [initializer and callbacks](BULLET_INITIALIZATION_EXACT.md),
 [lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) and
 [stage reset](BULLET_STAGE_RESET_EXACT.md) remain the same semantic owners.
-The remaining enable-slot distinction is still open: native Bullet reaches
-the shared 53-byte callback body, while base TaskInfo has a 20-byte virtual
-forwarder. Resolve that through one shared implementation.
+[Shared activation](TASK_CALLBACK_ACTIVATION_EXACT.md) now resolves the
+Bullet enable role through one implementation while preserving TaskInfo's
+separate virtual forwarder.
