@@ -2210,3 +2210,11 @@ th20::ProgressSaveManager::verify_metadata
 th20::ProgressSaveManager::configuration_choice
 th20::ProgressMetadata::verify_integrity
 th20::WindowState::request_integrity_exit
+th20::DiagnosticAllocator::allocate_object<FrontInf>
+th20::DiagnosticAllocator::allocate_object<ItemInf>
+th20::create_front_controller
+th20::FrontInf::initialize
+th20::FrontInf::update_callback
+th20::FrontInf::draw_callback
+th20::FrontInf::secondary_draw_callback
+th20::create_item_controller

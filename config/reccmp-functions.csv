@@ -2213,3 +2213,11 @@ th20::ProgressSaveManager::verify_metadata,0x00463FB0,function
 th20::ProgressSaveManager::configuration_choice,0x00464100,function
 th20::ProgressMetadata::verify_integrity,0x00463FE0,function
 th20::WindowState::request_integrity_exit,0x00464530,function
+th20::DiagnosticAllocator::allocate_object<FrontInf>,0x004AE8A0,function
+th20::DiagnosticAllocator::allocate_object<ItemInf>,0x004C2130,function
+th20::create_front_controller,0x004B9090,function
+th20::FrontInf::initialize,0x004B5820,function
+th20::FrontInf::update_callback,0x004B7C00,function
+th20::FrontInf::draw_callback,0x004B7D70,function
+th20::FrontInf::secondary_draw_callback,0x004B7D60,function
+th20::create_item_controller,0x004C5010,function

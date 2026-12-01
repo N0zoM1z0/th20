@@ -40863,3 +40863,131 @@ target_address = 0x00464530
 size = 21
 relocations = [
 ]
+
+# Game loading: complete ItemInf and FrontInf creation protocol.
+
+[units.front_allocate]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<FrontInf>"]
+symbol = "??$allocate_object@VFrontInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVFrontInf@1@PBD@Z"
+target_address = 0x004AE8A0
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VFrontInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVFrontInf@1@PBD@Z", target = 0x00569827 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@FrontInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x56, type = "REL32", symbol = "??0FrontInf@th20@@QAE@XZ", target = 0x004AEF90 },
+]
+
+[units.item_controller_allocate]
+source = "src/ItemCreation.cpp"
+object = "build/gpt61-game-load-factories/Item.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<ItemInf>"]
+symbol = "??$allocate_object@VItemInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVItemInf@1@PBD@Z"
+target_address = 0x004C2130
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@ItemInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0ItemInf@th20@@QAE@XZ", target = 0x004C22E0 },
+]
+
+[units.front_create]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_front_controller"]
+symbol = "?create_front_controller@th20@@YAPAVFrontInf@1@XZ"
+target_address = 0x004B9090
+size = 78
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG170128", target = 0x00570694 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VFrontInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVFrontInf@1@PBD@Z", target = 0x004AE8A0 },
+  { offset = 0x1B, type = "REL32", symbol = "?initialize@FrontInf@th20@@QAEHXZ", target = 0x004B5820 },
+  { offset = 0x38, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x3D, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.front_initialize]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::initialize"]
+symbol = "?initialize@FrontInf@th20@@QAEHXZ"
+target_address = 0x004B5820
+size = 192
+relocations = [
+  { offset = 0xB, type = "DIR32", symbol = "?native_front_animation_ready_5c4a18@th20@@3IA", target = 0x005C4A18 },
+  { offset = 0x16, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
+  { offset = 0x1E, type = "DIR32", symbol = "$SG170139", target = 0x00570658 },
+  { offset = 0x26, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x2B, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x45, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x4A, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x4F, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x5F, type = "REL32", symbol = "?load_stage_resources@FrontInf@th20@@QAEHXZ", target = 0x004B5960 },
+  { offset = 0x71, type = "DIR32", symbol = "?update_callback@FrontInf@th20@@SAHPAX@Z", target = 0x004B7C00 },
+  { offset = 0x78, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0x8A, type = "DIR32", symbol = "?draw_callback@FrontInf@th20@@SAHPAX@Z", target = 0x004B7D70 },
+  { offset = 0x91, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0xA3, type = "DIR32", symbol = "?secondary_draw_callback@FrontInf@th20@@SAHPAX@Z", target = 0x004B7D60 },
+  { offset = 0xAA, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+]
+
+[units.front_update_callback]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::update_callback"]
+symbol = "?update_callback@FrontInf@th20@@SAHPAX@Z"
+target_address = 0x004B7C00
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update@FrontInf@th20@@QAEHXZ", target = 0x004B2C90 },
+]
+
+[units.front_draw_callback]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::draw_callback"]
+symbol = "?draw_callback@FrontInf@th20@@SAHPAX@Z"
+target_address = 0x004B7D70
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw@FrontInf@th20@@QAEHXZ", target = 0x004B5790 },
+]
+
+[units.front_secondary_draw_callback]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::secondary_draw_callback"]
+symbol = "?secondary_draw_callback@FrontInf@th20@@SAHPAX@Z"
+target_address = 0x004B7D60
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw_secondary@FrontInf@th20@@QAEHXZ", target = 0x004B4730 },
+]
+
+[units.item_controller_create]
+source = "src/ItemCreation.cpp"
+object = "build/gpt61-game-load-factories/Item.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_item_controller"]
+symbol = "?create_item_controller@th20@@YAPAVItemInf@1@H@Z"
+target_address = 0x004C5010
+size = 92
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG80209", target = 0x00570D74 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VItemInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVItemInf@1@PBD@Z", target = 0x004C2130 },
+  { offset = 0x29, type = "REL32", symbol = "?initialize@ItemInf@th20@@QAEHH@Z", target = 0x004C3C00 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]
