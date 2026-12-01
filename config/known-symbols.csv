@@ -1235,3 +1235,4 @@ address,name,module,confidence,evidence
 0x004C47A0,th20::destroy_item_controller,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004D5BE0,th20::destroy_laser_controller,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00534110,th20::scene_resources::release_weapon_stone,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
+0x004BD3D0,th20::destroy_game_controller_4bd3d0,GameController,high,GPT61/EXACT-GAME-CONTROLLER-RELEASE-01; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release

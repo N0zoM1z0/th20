@@ -7,6 +7,7 @@
 #include "ArchiveOwner.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "GameController.hpp"
+#include "GameControllerRelease.hpp"
 #include "GraphicsPasses.hpp"
 #include "InputInf.hpp"
 #include "Graphics.hpp"
@@ -35,7 +36,6 @@ extern void* native_scene_task_5c6124;
 extern std::int32_t native_stage_entry_mode_5c6128;
 
 void release_scene_task_4217c0(void* task);
-void destroy_game_controller_4bd3d0(GameController* controller);
 void create_game_controller_4bec70(std::int32_t restart_mode);
 void create_stage_scene_52cfe0();
 void create_ending_scene_4a1010();

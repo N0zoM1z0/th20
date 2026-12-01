@@ -39300,3 +39300,17 @@ relocations = [
   { offset = 0xD, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
   { offset = 0x14, type = "REL32", symbol = "?release_weapon_stone_info@Context@th20@@QAEXXZ", target = 0x004BD390 },
 ]
+
+[units.game_controller_release]
+source = "src/GameControllerRelease.cpp"
+object = "build/gpt61-game-controller-release/Release.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::destroy_game_controller_4bd3d0"]
+symbol = "?destroy_game_controller_4bd3d0@th20@@YAXPAUGameController@1@@Z"
+target_address = 0x004BD3D0
+size = 52
+relocations = [
+  { offset = 0xC, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+  { offset = 0x20, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x25, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]

@@ -1781,7 +1781,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [EXACT-048: native collision shapes and vector dependencies](EXACT_COLLISION_SHAPES_RECONSTRUCTION.md)
 - [Actual Enemy Controller and Task construction](EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md)
 - [Damage Region routing and configuration](EXACT_DAMAGE_REGION_RECONSTRUCTION.md)
-- [Actual Game construction and state](EXACT_GAME_CONTROLLER_RECONSTRUCTION.md)
+- [Actual Game construction, state and owner release](EXACT_GAME_CONTROLLER_RECONSTRUCTION.md)
 - [EXACT-046: shared easing and interpolation evaluation](EXACT_INTERPOLATION_RECONSTRUCTION.md)
 - [Intrusive observation and nonthrowing Region construction](EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md)
 - [Shared locks, callback nodes and random stream state](EXACT_LOCK_RANDOM_RECONSTRUCTION.md)

@@ -131,3 +131,32 @@ Inventory and gzip proof are private. Total batch savings are 275,919 bytes;
 cumulative retired products are 2,540 files /1,002,339,503 bytes, with separate
 archival savings of 12,865,565 bytes. Analysis is about 74 MiB and build 4.7 MiB;
 installed tools/game/reference/Ghidra stay protected.
+
+## Game owner release
+
+The complete 52-byte owner release at `0x004BD3D0` is exact in
+`src/GameControllerRelease.cpp`, covering 16 instruction heads and three
+independently bound relocation fields. It first clears the shared input latch
+at `0x005B8858`, even for a null argument. It then conditionally releases its
+local owner through the existing virtual TaskInfo protocol and clears that
+local pointer. The wrapper has no store to the current-Game global; the actual
+Game destructor remains a separate open body.
+
+The separate Pause path at `0x004E5B70` reads the same 32-bit latch, saves it at
+Pause +0xEC, then writes one at `0x004E5B7C`. Those attested instructions and
+HIGHLOW fields bind the global independently of the release entry. Complete
+27-byte virtual destruction and 97-byte allocator folds are checked before
+the full-body unique code search admits the wrapper. No new helper credit is
+added. The original by-value argument, null branch and local reset remain.
+
+Graphics now includes the shared `GameControllerRelease.hpp` declaration.
+Only this consumer and the new provider change: all six units pass fresh
+canonical replay in two serial low-priority builds. The Graphics switch tables,
+13-byte cleanup including owned padding, 39-byte handler and 44-byte FuncInfo
+graph also pass full comparison. The target and 1,262 unaffected canonical
+objects/receipts retain their hashes; earlier unchanged proofs are reused.
+
+Attested exports, independent Pause/global anchors, private source and complete
+proofs are in `.analysis/gpt61-game-controller-release/`, with `replay.log`,
+`canonical-proof.log` and `graphics-proof.log`. The canonical object is
+`build/gpt61-game-controller-release/Release.obj` with its adjacent receipt.

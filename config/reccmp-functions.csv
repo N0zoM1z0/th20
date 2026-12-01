@@ -2121,3 +2121,4 @@ th20::destroy_hit_controller,0x004C0CC0,function
 th20::destroy_item_controller,0x004C47A0,function
 th20::destroy_laser_controller,0x004D5BE0,function
 th20::scene_resources::release_weapon_stone,0x00534110,function
+th20::destroy_game_controller_4bd3d0,0x004BD3D0,function

@@ -2118,3 +2118,4 @@ th20::destroy_hit_controller
 th20::destroy_item_controller
 th20::destroy_laser_controller
 th20::scene_resources::release_weapon_stone
+th20::destroy_game_controller_4bd3d0

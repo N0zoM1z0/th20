@@ -23,6 +23,14 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Game owner release](EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release):
+  the complete 52-byte wrapper clears the shared input latch before its null
+  branch, retires the by-value owner virtually and clears its local pointer.
+  Pause independently binds the latch. Graphics shares its public declaration;
+  all six units in two fresh providers pass canonical replay, complete helper
+  proof and full Graphics code/table/EH comparison. The target and 1,262
+  unaffected canonical products retain their hashes. Evidence is in
+  `.analysis/gpt61-game-controller-release/`; Game destruction itself is open.
 - [Context controller releases](CONTEXT_CONTROLLER_RELEASE_EXACT.md):
   eight owning-slot methods and eight indexed wrappers add 597 authored exact
   bytes through the shared virtual TaskInfo protocol. Scene-resource wrappers
@@ -138,7 +146,9 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
    frontier was stale: `timer_add_integer` already compares all 33 bytes
    exactly under its existing canonical profile; its unchanged receipt and
    complete comparison were rechecked. The Base constructor is also exact.
-3. **Remaining mother.cpp.** Configuration loader `0x004DC1C0` (836 bytes,
+3. **Game and mother.cpp parents.** Follow Game vtable deletion entry
+   `0x004BA400` to the actual GameController destructor; its owner-release
+   wrapper is now exact. Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
    in `0x00419xxx`.
@@ -226,6 +236,8 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Game owner release: `.analysis/gpt61-game-controller-release/` and canonical
+  `build/gpt61-game-controller-release/Release.obj` with its receipt.
 - Context release: `.analysis/gpt61-context-release/`, including the typed
   finalness control, and canonical `build/gpt61-context-release/Release.obj`
   with its receipt. Earlier Laser-only private proof remains in
