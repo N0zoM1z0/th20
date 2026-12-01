@@ -188,6 +188,11 @@ struct PlayerRecord {
     std::int32_t starting_configuration(std::int32_t index);
     void set_starting_configuration(std::int32_t index, std::int32_t value);
     std::int32_t field_0c_value();
+    std::int32_t field_1c_value();
+    std::int32_t field_24_value();
+    std::int32_t field_20_value();
+    std::int32_t field_28_value();
+    std::int32_t component_weapon_choice(std::int32_t component);
     std::int32_t field_08_value();
     std::int32_t profile_kind();
     std::int32_t field_18_value();

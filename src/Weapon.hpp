@@ -46,6 +46,8 @@ public:
     Weapon() noexcept;
     ~Weapon();
     void set_passive(std::uint8_t value);
+    void set_role(std::int32_t value);
+    void set_stone_id(std::int32_t value);
 };
 #if defined(_M_IX86)
 static_assert(sizeof(Weapon)==0x38);

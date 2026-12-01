@@ -57,6 +57,11 @@ public:
     void update_progress_mesh();
     std::int32_t update_main();
     void configure_from_record(std::int32_t kind);
+    void configure_main_weapon(std::int32_t character, std::int32_t choice);
+    void configure_unfocused_weapon(std::int32_t character, std::int32_t choice);
+    void configure_focused_weapon(std::int32_t character, std::int32_t choice);
+    void configure_passive_weapon(std::int32_t character, std::int32_t choice);
+
     ~WeaponStoneInfo() override;
     std::int32_t retire_for_transition();
     std::int32_t reset_for_stage();

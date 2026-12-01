@@ -12,6 +12,7 @@ unit graph until their reviewed source and fresh public builds are accepted.
 
 | Protocol | Maintained source | Focused evidence |
 | --- | --- | --- |
+| WeaponStone requested selections and configuration | WeaponStoneConfiguration.cpp, WeaponFactory.hpp, WeaponStoneInfo.hpp, PlayerRecord.hpp, Weapon.hpp | [Complete delegates, typed factory table and Weapon release chain](WEAPON_STONE_CONFIGURATION_EXACT.md) |
 | WeaponStone mesh and particle rings | WeaponStonePhaseEffect.cpp, WeaponStoneProgressEffect.cpp, MeshResourceAccess.cpp | [Complete 581/467-byte roots and canonical allocator ownership](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md) |
 | WeaponStone activation and stage reset | WeaponStoneActivation.cpp, WeaponStoneStageReset.cpp, WeaponStoneInfo.hpp, PlayerRecord.hpp, OverlayCounter.hpp, NativeCardFinishViews.hpp | [Complete enable, component mapping and 834-byte reset with scoped configuration tables](WEAPON_STONE_ACTIVATION_FRONTIER.md) |
 | Shared task activation and Bullet enable | TaskInfo.cpp, TaskCallbackActivation.cpp, TaskInfo.hpp, Bullet.hpp | [One semantic body and physical owner, actual deleting fallback and all function slots](TASK_CALLBACK_ACTIVATION_EXACT.md) |

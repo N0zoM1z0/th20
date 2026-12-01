@@ -18,12 +18,12 @@ caller's relocations. Switch labels use actual COFF offsets within the full
 116-byte contribution, rather than values solved from target pointer fields.
 
 The existing play-owner interface gains a pointer-reader declaration.
-The native getter reads its `+24` pointer and folds with the existing complete
+The native getter reads its `+1C` pointer and folds with the existing complete
 17-byte pointer getter. Enable reads the four observed state bytes at saved
 buffer `+EC`. The play owner remains opaque; the declaration adds no storage
-or speculative padding. Its complete reconstruction and the 134-byte
-`configure_from_record` implementation remain separate work. The latter
-already has a genuine declaration and established call binding.
+or speculative padding. The play owner's complete reconstruction remains
+separate work. The 134-byte `configure_from_record` implementation is now
+covered by the [complete configuration protocol](WEAPON_STONE_CONFIGURATION_EXACT.md).
 
 Enable finally re-queries `weapon_stone_info(0)` and invokes the stage reset
 on that live receiver, rather than assuming it is the entry receiver.
