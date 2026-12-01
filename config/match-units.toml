@@ -44001,3 +44001,170 @@ target_address = 0x0046B330
 size = 45
 relocations = [
 ]
+
+[units.bullet_stage_reset]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::reset_for_stage"]
+symbol = "?reset_for_stage@BulletController@th20@@QAEXXZ"
+target_address = 0x00483AD0
+size = 592
+relocations = [
+  { offset = 0x1A, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x31, type = "REL32", symbol = "?retire_file_animations@NativeFileClearPoolView@th20@@QAEXHD@Z", target = 0x004863F0 },
+  { offset = 0x43, type = "REL32", symbol = "?data@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x49, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x57, type = "REL32", symbol = "?data@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x73, type = "REL32", symbol = "??A?$array@UBullet@th20@@$0HNB@@std@@QAEAAUBullet@th20@@I@Z", target = 0x0047C6A0 },
+  { offset = 0x8F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@I@Z", target = 0x004142A0 },
+  { offset = 0x98, type = "REL32", symbol = "?fill@?$array@UAnimationHandle@th20@@$0HNB@@std@@QAEXABUAnimationHandle@th20@@@Z", target = 0x00485360 },
+  { offset = 0xAF, type = "REL32", symbol = "?reset@?$IntrusiveList@UBullet@th20@@@th20@@QAEXPAUBullet@2@@Z", target = 0x0044A640 },
+  { offset = 0xC6, type = "REL32", symbol = "??$?RAAV?$array@UBullet@th20@@$0HNB@@std@@@_Cpo@_Begin@ranges@std@@SA?A_PAAV?$array@UBullet@th20@@$0HNB@@3@@Z", target = 0x0047A820 },
+  { offset = 0xDF, type = "REL32", symbol = "?size@?$array@UBullet@th20@@$0HNB@@std@@QBEIXZ", target = 0x004865F0 },
+  { offset = 0xF1, type = "REL32", symbol = "?size@?$array@UBullet@th20@@$0HNB@@std@@QBEIXZ", target = 0x004865F0 },
+  { offset = 0x10D, type = "REL32", symbol = "??0?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAE@V?$_Array_iterator@UBullet@th20@@$0HNB@@1@H@Z", target = 0x0045F310 },
+  { offset = 0x11E, type = "DIR32", symbol = "?default_sentinel@std@@3Udefault_sentinel_t@1@B", target = 0x0056F348 },
+  { offset = 0x13C, type = "REL32", symbol = "??$?0V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QAE@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@2@Udefault_sentinel_t@2@@Z", target = 0x00467F50 },
+  { offset = 0x14C, type = "REL32", symbol = "?__autoclassinit2@?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x158, type = "REL32", symbol = "?begin@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QBE?AV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@3@XZ", target = 0x00451620 },
+  { offset = 0x164, type = "REL32", symbol = "?end@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QBE?AUdefault_sentinel_t@3@XZ", target = 0x00470540 },
+  { offset = 0x16F, type = "REL32", symbol = "??E?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAEAAV01@XZ", target = 0x0047C730 },
+  { offset = 0x17E, type = "REL32", symbol = "??8std@@YA_NABV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@0@Udefault_sentinel_t@0@@Z", target = 0x0046B1E0 },
+  { offset = 0x190, type = "REL32", symbol = "??D?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAE@XZ", target = 0x0046B250 },
+  { offset = 0x1A5, type = "REL32", symbol = "?initialize@?$IntrusiveLink@UBullet@th20@@@th20@@QAEXPAUBullet@2@@Z", target = 0x0044A670 },
+  { offset = 0x1D4, type = "REL32", symbol = "?prepend@?$IntrusiveList@UBullet@th20@@@th20@@QAEXPAV?$IntrusiveLink@UBullet@th20@@@2@@Z", target = 0x0044A6B0 },
+  { offset = 0x1ED, type = "REL32", symbol = "?reset@?$IntrusiveList@UBullet@th20@@@th20@@QAEXPAUBullet@2@@Z", target = 0x0044A640 },
+  { offset = 0x207, type = "REL32", symbol = "?set_vector_4c@BulletController@th20@@QAEXMM@Z", target = 0x00486480 },
+  { offset = 0x245, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.bullet_stage_counted_ctor]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::counted_iterator<Bullet pool>::counted_iterator"]
+symbol = "??0?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAE@V?$_Array_iterator@UBullet@th20@@$0HNB@@1@H@Z"
+target_address = 0x0045F310
+size = 44
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??$move@AAV?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@YA$$QAV?$_Array_iterator@UBullet@th20@@$0HNB@@0@AAV10@@Z", target = 0x0040B280 },
+]
+
+[units.bullet_stage_subrange_ctor]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::ranges::subrange<CountedBulletIterator,default_sentinel>::subrange"]
+symbol = "??$?0V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QAE@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@2@Udefault_sentinel_t@2@@Z"
+target_address = 0x00467F50
+size = 72
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??$move@AAV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@@std@@YA$$QAV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@0@AAV10@@Z", target = 0x0040B280 },
+  { offset = 0x25, type = "REL32", symbol = "??$move@AAUdefault_sentinel_t@std@@@std@@YA$$QAUdefault_sentinel_t@0@AAU10@@Z", target = 0x0040B280 },
+  { offset = 0x38, type = "REL32", symbol = "??$_Adl_verify_range@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@@std@@YAXABV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@0@ABUdefault_sentinel_t@0@@Z", target = 0x0040C6B0 },
+]
+
+[units.bullet_stage_begin_cpo]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::ranges::begin<Bullet pool>"]
+symbol = "??$?RAAV?$array@UBullet@th20@@$0HNB@@std@@@_Cpo@_Begin@ranges@std@@SA?A_PAAV?$array@UBullet@th20@@$0HNB@@3@@Z"
+target_address = 0x0047A820
+size = 30
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?begin@?$array@UBullet@th20@@$0HNB@@std@@QAE?AV?$_Array_iterator@UBullet@th20@@$0HNB@@2@XZ", target = 0x004849B0 },
+]
+
+[units.bullet_stage_pool_size]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::Bullet,2001>::size"]
+symbol = "?size@?$array@UBullet@th20@@$0HNB@@std@@QBEIXZ"
+target_address = 0x004865F0
+size = 16
+relocations = [
+]
+
+[units.bullet_stage_pool_index]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::Bullet,2001>::operator[]"]
+symbol = "??A?$array@UBullet@th20@@$0HNB@@std@@QAEAAUBullet@th20@@I@Z"
+target_address = 0x0047C6A0
+size = 23
+relocations = [
+]
+
+[units.bullet_stage_handle_fill]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::AnimationHandle,2001>::fill"]
+symbol = "?fill@?$array@UAnimationHandle@th20@@$0HNB@@std@@QAEXABUAnimationHandle@th20@@@Z"
+target_address = 0x00485360
+size = 34
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "??$fill_n@PAUAnimationHandle@th20@@IU12@@std@@YAPAUAnimationHandle@th20@@PAU12@IABU12@@Z", target = 0x0045D430 },
+]
+
+[units.bullet_stage_counted_advance]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::counted_iterator<Bullet pool>::operator++"]
+symbol = "??E?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAEAAV01@XZ"
+target_address = 0x0047C730
+size = 37
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??E?$_Array_iterator@UBullet@th20@@$0HNB@@std@@QAEAAV01@XZ", target = 0x0047C710 },
+]
+
+[units.bullet_stage_counted_dereference]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::counted_iterator<Bullet pool>::operator*"]
+symbol = "??D?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAE@XZ"
+target_address = 0x0046B250
+size = 19
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??D?$_Array_iterator@UBullet@th20@@$0HNB@@std@@QBEAAUBullet@th20@@XZ", target = 0x0045F420 },
+]
+
+[units.bullet_stage_sentinel_equality]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::operator==<CountedBulletIterator,default_sentinel>"]
+symbol = "??8std@@YA_NABV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@0@Udefault_sentinel_t@0@@Z"
+target_address = 0x0046B1E0
+size = 37
+relocations = [
+]
+
+[units.bullet_stage_subrange_begin]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::ranges::subrange<CountedBulletIterator,default_sentinel>::begin"]
+symbol = "?begin@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QBE?AV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@3@XZ"
+target_address = 0x00451620
+size = 32
+relocations = [
+]
+
+[units.bullet_stage_subrange_end]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::ranges::subrange<CountedBulletIterator,default_sentinel>::end"]
+symbol = "?end@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QBE?AUdefault_sentinel_t@3@XZ"
+target_address = 0x00470540
+size = 16
+relocations = [
+]

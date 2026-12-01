@@ -14,6 +14,7 @@ struct AnimationHandle {
     std::uint32_t value;
 
     AnimationHandle() noexcept;
+    explicit AnimationHandle(std::uint32_t input);
     // Native word assignment; the shared physical head is audited separately.
     void operator=(std::uint32_t input);
     Animation* resolve();

@@ -6,6 +6,9 @@ namespace th20 {
 
 AnimationHandle::AnimationHandle() noexcept : value(0) {}
 
+// This four-byte value constructor shares the existing PackedColor head.
+AnimationHandle::AnimationHandle(std::uint32_t input) : value(input) {}
+
 void AnimationHandle::operator=(std::uint32_t input) { value = input; }
 
 Animation* AnimationHandle::find_child(std::int32_t identifier, std::int32_t ordinal) {

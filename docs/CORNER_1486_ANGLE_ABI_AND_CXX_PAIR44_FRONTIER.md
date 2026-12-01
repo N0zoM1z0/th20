@@ -36,6 +36,12 @@ inserting an artificial NOP or declaring the Boss whole exact.
 
 ## Original C++ 44B /18-i386 dual-word helper `0x0045F310`
 
+The [Bullet stage-reset investigation](BULLET_STAGE_RESET_EXACT.md) now
+reproduces this complete body with the SDK `counted_iterator` constructor and
+its real out-of-line `std::move` boundary. Its new canonical unit passes;
+shared-header consumer validation is pending. The scalar/pair trials below
+record the earlier unsuccessful owner hypothesis.
+
 The new independent, **original-PE-only**
 [`scripts/verify-cxx-pair44-native.py`](../scripts/verify-cxx-pair44-native.py)
 authenticates its entire original 44B extent and final `ret 8`, the one

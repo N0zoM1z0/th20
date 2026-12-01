@@ -2328,3 +2328,15 @@ th20::end(ProgressComponents)
 th20::Cursor::is_excluded
 std::any_of<Cursor exclusions>
 th20::Cursor::is_excluded::value_predicate
+th20::BulletController::reset_for_stage
+std::counted_iterator<Bullet pool>::counted_iterator
+"std::ranges::subrange<CountedBulletIterator,default_sentinel>::subrange"
+std::ranges::begin<Bullet pool>
+"std::array<th20::Bullet,2001>::size"
+"std::array<th20::Bullet,2001>::operator[]"
+"std::array<th20::AnimationHandle,2001>::fill"
+std::counted_iterator<Bullet pool>::operator++
+std::counted_iterator<Bullet pool>::operator*
+"std::operator==<CountedBulletIterator,default_sentinel>"
+"std::ranges::subrange<CountedBulletIterator,default_sentinel>::begin"
+"std::ranges::subrange<CountedBulletIterator,default_sentinel>::end"

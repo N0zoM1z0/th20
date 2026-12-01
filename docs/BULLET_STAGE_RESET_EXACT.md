@@ -48,11 +48,26 @@ preserves the observed left-to-right evaluation. The parenthesized trial was
 instantiations restore the original 8-byte forwarding boundaries in the
 44-byte counted-iterator and 72-byte subrange constructors.
 
-The private candidate is `.analysis/gpt61-bullet-reset/src/BulletReset.cpp`.
-It still needs the maintained value-taking handle constructor, independent
-remaining role bindings and complete canonical acceptance. It has no exact
-credit yet. Ghidra's MFC names for several range helpers are false library
-identifications; the typed SDK bodies explain their complete instructions.
+The maintained candidate is `src/BulletStageReset.cpp`. Twelve fresh canonical
+units compare all 952 bytes, including the full 592-byte reset and eleven
+SDK contributions. Reset has 182 instruction heads and 27 independently
+reviewed relocations. Every local jump and PE HIGHLOW site agrees. Acceptance
+of the new authored bytes waits for the changed handle declaration's consumers.
+
+`AnimationHandle(std::uint32_t)` is now defined in `AnimationHandle.cpp`. Its
+24-byte body shares the existing PackedColor physical head at `0x004142A0`,
+without duplicate credit. The handle fill chain matches the already owned
+123-byte `fill_n` body; an explicit out-of-line pointer `std::forward`
+instantiation also restores its 24-byte `_Seek_wrapped` helper. The complete
+array/iterator/forwarding chain is checked in `prove-reset.py`. The one-byte
+sentinel at `0x0056F348` has four callers outside reset; the separate
+sentinel-terminated range at `0x004ED640` corroborates its role.
+
+Ghidra's MFC names for several range helpers are false library identifications.
+The typed SDK bodies explain their complete instructions. The generic shared
+list reset/prepend implementations still have register-order differences;
+their original ABI and link operations are independently reviewed, but those
+two helpers receive no new exact credit.
 
 ## Validation and next action
 
@@ -65,8 +80,16 @@ all code and every reference agree. The checker rejects changed payloads and
 wrong reference offsets. The target and 1,238 unaffected canonical files
 retain their hashes. Evidence
 is `.analysis/gpt61-bullet-reset/storage-replay.log`,
-`storage-affected-before.json`, `storage-aliases.json` and
-`storage-runtime-differences.json` and `storage-products-check.log`. The next checkpoint should add the real
-handle value constructor and stage-reset source, derive that declaration's
-include closure, and replay only the affected providers. Preserve the private candidate and current native range exports until that
-comparison is finished.
+`storage-affected-before.json`, `storage-aliases.json`,
+`storage-runtime-differences.json` and `storage-products-check.log`.
+
+The new handle declaration affects 1,269 existing units in 433 captured
+providers and all eight retained nonexact frontiers. The separate new-source
+replay passes 12/12 units from one fresh provider in `reset-new-replay.log`;
+`canonical-proof.log` records the complete dependency and control-flow checks.
+The old consumers still need their scoped replay and whole-product comparison
+before final exact acceptance. Baselines are retained in `reset-before/`,
+`reset-affected-before.json` and `reset-protected-before.json`. The intended
+commands are the source-filtered replay from `reset-sources.txt`, followed by
+`check-reset-products.py` and `recheck-reset-frontiers.py`. Heavy jobs remain
+serial and run at reduced priority.

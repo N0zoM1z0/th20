@@ -32,25 +32,37 @@ replay for unchanged inputs. Generate current totals from the ledgers:
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
 
-## Next useful action
+## Active reset validation
 
-The private reset candidate in
-`.analysis/gpt61-bullet-reset/src/BulletReset.cpp` reproduces the complete
-592-byte instruction layout with array iterators, braced counted-iterator /
-subrange construction and real free-list operations. It is not yet a
-canonical unit. Complete the remaining independent library/global role
-bindings, add the real value-taking `AnimationHandle` constructor and accept
-the full function through the canonical manifest. The new declaration's
-captured include closure is 1,269 units in 433 providers; derive and snapshot
-it again before editing, then run only that affected scope. The private
-candidate also retains explicit out-of-line forwarding instantiations for
-native SDK boundaries. Check its fill helper's forwarding path in full.
+`src/BulletStageReset.cpp` and the real value-taking `AnimationHandle`
+constructor are now source-present. The new provider passes 12/12 canonical
+units and the complete 952-byte proof; its main reset contributes 592 bytes,
+182 instruction heads and 27 relocations. All SDK dependencies are reviewed,
+including the existing 123-byte fill body and the genuine forwarding calls.
+No new authored exact credit is accepted yet.
 
-Attested reset/range exports and the unsuccessful 580-byte parenthesized
-trial's comparison are in `.analysis/gpt61-bullet-reset/`. The initial wrapper
-experiment inserted extra forwarding constructors; the actual array aliases
-remove those boundaries. Current native builds are finished; old tool session
-handles are terminal.
+The changed `AnimationHandle.hpp` declaration affects 1,269 existing units in
+433 captured providers and eight nonexact frontiers. Snapshots are in
+`.analysis/gpt61-bullet-reset/reset-before/`, `reset-affected-before.json` and
+`reset-protected-before.json`. Only the sources in `reset-sources.txt` should
+be replayed. The twelve new units already pass from one fresh provider; reuse
+that result while their inputs remain unchanged. Combined acceptance scope
+is 1,281 units in 434 providers, with no whole-graph replay.
+
+The pending serial commands are the filtered replay, then
+`check-reset-products.py` and `recheck-reset-frontiers.py` in that analysis
+directory. Keep the original strict product-comparison diagnostic if a literal
+storage move needs review. The new value constructor adds one 24-byte runtime
+section in the existing handle provider; prove its complete PackedColor fold.
+Do not restart a live replay or mix compiler/Ghidra jobs. Once all consumers
+pass, rerun tracking, accept the new rows and authored reset in the canonical
+ledgers, update the focused note and commit/push.
+
+The generic list reset/prepend helpers retain small register-order differences
+outside the new units; they receive no exact helper credit. Attested exports,
+failed parenthesized range comparison, private candidate and canonical proof
+remain under `.analysis/gpt61-bullet-reset/`. Current canonical new-source
+replay and Ghidra sessions have finished.
 
 Pause transition `0x004E5F30` (359 bytes) remains private analysis in
 `.analysis/gpt61-pause-transition/native.asm` and

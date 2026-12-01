@@ -2331,3 +2331,15 @@ th20::end(ProgressComponents),0x004615D0,function
 th20::Cursor::is_excluded,0x0046A4D0,function
 std::any_of<Cursor exclusions>,0x00469FC0,function
 th20::Cursor::is_excluded::value_predicate,0x0046B330,function
+th20::BulletController::reset_for_stage,0x00483AD0,function
+std::counted_iterator<Bullet pool>::counted_iterator,0x0045F310,function
+"std::ranges::subrange<CountedBulletIterator,default_sentinel>::subrange",0x00467F50,function
+std::ranges::begin<Bullet pool>,0x0047A820,function
+"std::array<th20::Bullet,2001>::size",0x004865F0,function
+"std::array<th20::Bullet,2001>::operator[]",0x0047C6A0,function
+"std::array<th20::AnimationHandle,2001>::fill",0x00485360,function
+std::counted_iterator<Bullet pool>::operator++,0x0047C730,function
+std::counted_iterator<Bullet pool>::operator*,0x0046B250,function
+"std::operator==<CountedBulletIterator,default_sentinel>",0x0046B1E0,function
+"std::ranges::subrange<CountedBulletIterator,default_sentinel>::begin",0x00451620,function
+"std::ranges::subrange<CountedBulletIterator,default_sentinel>::end",0x00470540,function
