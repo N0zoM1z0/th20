@@ -1,112 +1,87 @@
 # TH20 reconstruction — current handoff
 
-Read [AGENTS.md](../AGENTS.md), then the focused owner note in
-[the evidence index](EVIDENCE_INDEX.md). Inspect staged, unstaged and untracked
-work before continuing. Use the session's requested commit prefix,
-`scripts/repo-python`, and low-priority serialized native jobs (`nice -n 15`).
-Ghidra queries go through `scripts/ghidra.py`; do not use REA or IDA.
+Read [AGENTS.md](../AGENTS.md), inspect the complete Git status, then read the
+[private Ascii queue/score frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md).
+Use the current session's commit prefix, `scripts/repo-python`, and serialized
+low-priority native jobs. Ghidra access goes through `scripts/ghidra.py`.
 
-## Target and live status
+## Accepted state
+
+The last native checkpoint is `f048992e`, [Front enable](FRONT_ENABLE_EXACT.md).
+It adds five complete units, including the 1,647-byte enable method and its
+72-byte handle cleanup. Its affected-only replay passed 816/816 units from
+186 fresh providers; old runtime contents and seven affected nonexact
+candidates were unchanged. Native source, compiler profiles, canonical units
+and acceptance ledgers have not changed during this handoff cleanup.
 
 Preserve the Japanese TH20 v1.00a Steamless target, `resources/th20.exe`,
 1,858,560 bytes, SHA-256:
 
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`
 
-The embedded title/replay label is 1.00c in this same file. See
-[target provenance](TARGET_PROVENANCE.md). No playable build has been linked
-or runtime-validated. Read current counts from the ledgers:
+Its embedded title/replay label is 1.00c in the same locked file. No playable
+whole-game build has been linked or runtime-validated. Read current counts
+from the canonical ledgers rather than historical checkpoint totals:
 
 ```bash
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
 
-## Current checkpoint
+## In-progress private work
 
-[Front callback/resource enable](FRONT_ENABLE_EXACT.md) closes
-`FrontInf::enable()` at `0x004B5BB0`: all 1,647 bytes, 457 instruction heads
-and 84 independently bound relocation fields. Four supporting heads bring
-this checkpoint to five complete units and 1,829 bytes. The enable entry and
-72-byte handle cleanup add 1,719 authored bytes; the three forwarders retain
-pending origins.
+`.analysis/gpt61-ascii-score-queue/context/src/` contains the unpromoted
+`AsciiTextQueue.cpp`, `GroupedScore.cpp` and modified `TextLine.hpp`.
+The full private include closure and original build receipts are retained.
+Eight private contributions pass complete comparisons, including the enqueue
+jump table and the int32/int64 conversion backends' tables and EH support.
+They have **no canonical acceptance or new ledger credit**. The focused
+[frontier note](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) gives all addresses,
+extents, commands, useful failed source and the unresolved C++17/20 copy-chain
+question. No compiler, Ghidra or probe job is live.
 
-The real Front vtable's enable slot now has a maintained implementation.
-It preserves the base/secondary callbacks, conditional seven/seven/two
-Animation creation loops, separate pointer/handle arrays, recursive flag
-clearing, byte viewport mode, live progress clamps, state/restart/continue
-marker gate, menu transition and ordered final resets. The new flag-4 spawn
-wrapper takes an explicit layer, unlike the existing fixed-layer wrapper.
-The primary profile path preserves its distinct PlayerRecord forwarding
-step and full signed EAX result. StoneMenu transition remains a reviewed
-`void(int32)` interface on its real owner.
+Resume by reviewing the drafts and regenerating the C++20 proposal with
+`prove.py`; the old experimental acceptance fragments were removed.
+C++17 experiments now leave acceptance metadata untouched. Promote reviewed
+source and declarations only when ready to build the public providers and
+replay their actual affected include closure. Preserve complete owned sizes,
+independent bindings and separate origin classifications. The generic grouped
+formatter's origin remains pending; SDK conversion code adds no authored credit.
 
-Five public declaration headers select 811 old units in 185 providers.
-**816/816 affected-only canonical comparisons pass from 186 fresh providers.**
-All 185 old providers retain complete runtime sections and relocation roles,
-without semantic aliases or runtime differences. Existing EH/table/data
-bindings therefore retain their complete contents. Seven affected VM,
-Dialogue, Phase, Line, Infinite, Particle and Progress frontier candidates
-retain their complete prior code/roles and remain nonexact. AnimationPool
-Draw reuses its unchanged include closure. The target, 958 unaffected
-canonical files and sixteen prior frontier files retain their hashes.
-Tracking validation passes. No native job is live.
+The latest nonexact VM, Dialogue, Phase, Line, Infinite, Particle and Progress
+objects/receipts are in `build/gpt61-front-enable/`. AnimationPool Draw remains
+in `build/gpt61-front-frame/`. Derive future impact from these receipts.
+Canonical Front Draw/Support products remain in `build/gpt61-front-draw/`.
 
-Evidence is `.analysis/gpt61-front-enable/`: `enable.asm`, `support.asm`,
-`profile-leaf.asm`, `interfaces.c`, `replay.log`, `canonical-proof.log`,
-`products-check.log`, `runtime-differences.json` and `frontier-recheck.log`.
-The full producer export is also in `.analysis/gpt61-front-frame/producer.c`.
-Canonical Enable and the seven refreshed frontier objects/receipts are in
-`build/gpt61-front-enable/`. AnimationPool Draw remains in
-`build/gpt61-front-frame/`. Retain the private source context and complete
-before-object comparison inputs. Future implementation changes need the
-selected source filters and `prove_enable.py --canonical`; header changes
-expand through current captured include closures.
+## Other open work
 
-Earlier [Front drawing](FRONT_DRAW_EXACT.md), [Front frame](FRONT_FRAME_EXACT.md)
-and [score publication](FRONT_SCORE_ADVANCE_EXACT.md) retain their full exact
-results. Draw/Support canonical products remain in `build/gpt61-front-draw/`.
-The complete Game loading and Stage table retain their prior bindings;
-this checkpoint verifies unchanged full runtime contents, including data and
-relocations, in their fresh providers.
+Front's `ensure_boss_profile_marker()` at `0x004B8F60` (230 bytes) needs a
+natural model for its indexed StageDefinition words. Dialogue's interpreter
+at `0x004B0720` remains a reviewed interface. StoneMenu's three-mode transition
+at `0x0051A0B0` (1,490 bytes) is exported in
+`.analysis/gpt61-front-enable/interfaces.c`.
 
-## Next agent
+Pause transition `0x004E5F30` (359 bytes) is in
+`.analysis/gpt61-game-frame/frame-interfaces.c`; Bullet reset `0x00483AD0`
+(592 bytes) is in `.analysis/gpt61-game-start/interfaces.c`. Keep the two
+unproven runtime-record pointer hypotheses in `.analysis/gpt61-runtime-preclear/`.
+Use the [backlog](RE_OPEN_BOSS_BACKLOG.md) and [evidence index](EVIDENCE_INDEX.md)
+for the remaining large functions. Front frame, drawing, enable and Game
+loading are accepted, rather than open work.
 
-Continue Front's remaining frame/resource children. The grouped-score
-formatter at `0x00453500` (1,462 bytes) and Ascii text enqueue at `0x0046CA40`
-(provisional 467-byte code span) remain reviewed interfaces. Reconcile the
-enqueue switch tables before accepting its extent. StoneMenu transition at
-`0x0051A0B0` (1,490 bytes) is newly exported in
-`.analysis/gpt61-front-enable/interfaces.c`; preserve the full three-mode
-behavior when implementing it, including mode zero's profile updates.
+## Retained products and cleanup scope
 
-Main-frame children `FrontInf::ensure_boss_profile_marker()` at `0x004B8F60`
-(230 bytes) and `Dialogue::execute_frame()` at `0x004B0720` have reviewed
-interfaces only. The marker helper's indexed StageDefinition words need a
-natural storage model before matching its debug index arithmetic. Existing
-start/clear spell methods still use borrowed Front views; their two Animation
-pointers are now established on the real owner.
+All 665 canonical object/receipt pairs, the latest frontier pairs, the target,
+active Ascii private context/products and useful native exports remain intact.
+Their protected hashes were checked during cleanup. The supplied `../game_exe/`,
+pinned tools, this game's complete Wine prefix and Ghidra project are preserved.
 
-The pause transition at `0x004E5F30` (359 bytes) remains in
-`.analysis/gpt61-game-frame/frame-interfaces.c`. Bullet reset at `0x00483AD0`
-(592 bytes) remains in `.analysis/gpt61-game-start/interfaces.c`. Other open
-questions are in [the backlog](RE_OPEN_BOSS_BACKLOG.md). Preserve the actual
-Background owner and earlier allocation/preclear evidence. The two runtime-
-record pointer hypotheses in `.analysis/gpt61-runtime-preclear/` remain
-unproven.
+Completed Front frame/draw/enable/score private build copies, stale frontier
+copies, duplicate source contexts, before-objects and obsolete proposal/
+registration files were retired. Their maintained source, canonical products,
+focused knowledge and native exports remain. Historical transient paths are
+not retention requirements; consult this handoff for current retained inputs.
 
-## Protected products
-
-Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's
-Wine prefix, `ghidra-project/`, shared Factory runtime/cache and all canonical
-objects/receipts named by `config/match-units.toml`. Preserve the useful native
-exports, private contexts, before-objects and current frontier products in
-`.analysis/gpt61-front-enable/` and `build/gpt61-front-enable/`, together with
-Draw/Support canonical products in `build/gpt61-front-draw/` and the unchanged
-AnimationPool Draw candidate in `build/gpt61-front-frame/`.
-
-Earlier score, Game frame/start/loading, Card creation and Front loading
-contexts remain useful evidence. Do not replace their historical receipts.
-Keep `config/claims.csv` header-only. Native source changes require complete
-owned extents and canonical relocations; documentation alone needs diff
-review and no compiler replay. Follow [the workflow](RE_WORKFLOW.md) and
-[shared tools instructions](SHARED_TOOLS.md).
+This documentation/artifact cleanup changes zero native compiler inputs and
+has **zero replay units**. No compiler, analyzer, CI or canonical replay was
+run for cleanup. Progress was regenerated from the unchanged ledgers. Keep
+`config/claims.csv` header-only and do not rewrite historical receipts.

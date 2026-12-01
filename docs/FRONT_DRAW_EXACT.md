@@ -88,13 +88,13 @@ Evidence lives in `.analysis/gpt61-front-draw/`:
   float readers bind data and call targets. No drawing relocation is solved
   from its own target field. See `data-xrefs.txt` and `digits-xrefs.txt`.
 
-The unsigned hypothesis and its private object remain available under
-`unsigned-context/` and `build/gpt61-front-draw/Support-private.obj`. Switching
-to C++17 fails the real Worker header's `std::jthread`; no compatibility header
-or feature macro was substituted. Correct signed conversion reproduces the
-whole backend with C++20. A deeper current-SDK `_Copy_memmove_n<char*>` remains
-61 bytes against the native 72-byte implementation, so that helper receives
-no exact credit and this result does not establish a global language mode.
+The unsigned hypothesis was disproved by the native negative-sign path; its
+obsolete private build copies have been retired. Switching this full support
+translation unit to C++17 fails the real Worker header's `std::jthread`. The
+later [isolated score experiment](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
+compiles without that header and records both language modes. Correct signed
+conversion reproduces the whole backend with C++20, while the deeper copy
+chain still needs its own profile/provider evidence.
 
 Braced construction of the shifted progress position preserves X evaluation
 before the Y/Z constructor arguments. Parenthesized construction changes that
@@ -117,6 +117,8 @@ their hashes. Canonical objects and receipts are
 Future implementation changes need the affected filters and full owned
 support proof; shared-header changes expand through current include closures.
 
-Next work is Front enable/resource loading at `0x004B5BB0`, the grouped-score
-formatter and text enqueue. The boss-profile marker helper, Dialogue
-interpreter and full pause owner remain separate reviewed frontiers.
+Front [enable/resource activation](FRONT_ENABLE_EXACT.md) is now accepted.
+The grouped-score formatter and text enqueue have [private complete
+candidates](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) awaiting canonical
+integration. The boss-profile marker, Dialogue interpreter and full pause
+owner remain separate reviewed frontiers.

@@ -98,7 +98,8 @@ reuses its existing proof.
 
 Implementation changes require the affected source filters and
 `prove_frame.py --canonical`. Shared-header changes expand through captured
-include closures. Front's two draw members, the 230-byte boss-profile marker
-helper and Dialogue's interpreter remain next work; the latter two have
-reviewed native interfaces only. The start/clear spell methods still use their
-existing borrowed Front views, now corroborated by the real pointer pair.
+include closures. Front's [two draw members](FRONT_DRAW_EXACT.md) and
+[enable protocol](FRONT_ENABLE_EXACT.md) are now accepted. The 230-byte
+boss-profile marker helper and Dialogue interpreter retain reviewed interfaces.
+The start/clear spell methods still use their existing borrowed Front views,
+now corroborated by the real pointer pair.

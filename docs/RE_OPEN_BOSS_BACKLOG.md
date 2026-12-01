@@ -12,6 +12,11 @@ source/byte mismatches; some old status prose predates later commits.
 
 ## A. Major source-present, still NONEXACT game functions
 
+Game loading is closed: [the complete 4,119-byte body and 4,152-byte owned
+contribution](GAME_LOADING_EXACT.md) have canonical exact proof. Front frame,
+drawing and enable are also accepted. The [Ascii queue/score candidates](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
+remain private results awaiting canonical integration.
+
 The [2,227B GDI text core](GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and
 [2,245B glyph compositor](GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md) are now
 whole exact. The [151B insertion and allocator construction](GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md)
@@ -30,7 +35,6 @@ canonically accepted.
 
 | Original physical Boss | What is recovered; genuine next work |
 | --- | --- |
-| **Game loading** `0x004BAD40`, **4,119B** | Undefined `GameController::load` interface; original signed zero/-1 returns and shared failure path are retained in `.analysis/gpt61-game-creation/`. Its factory, callback, allocation and Graphics launch now have [complete scoped exact proofs](GAME_CREATION_EXACT.md). Reconstruct the parent without treating those children as parent credit. |
 | **Animation main Draw** `0x00443880`, **5,993B/1,501 native i386** | `src/AnimationDrawBoss.cpp` retains all 123 ordered E8 roles and both switch-table partitions. Current retained build: **5,977B/1,497**, native **0x204 frame**, **84/123** physical E8 sites and **23/32** HIGHLOW site/target pairs. The first-result stores and frame discrepancy are closed. Four scalar register-source reloads remain, accounting for the 16B deficit. [Current C2 scorecard and source proof](ANIMATION_DRAW_BOSS_C2_DEBUG_TRACE.md#2026-11-27-current-parent-scorecard-after-first-result-local-recovery). **NONEXACT**, zero parent exact credit. |
 | **Renderer ANM resource group decoder** `0x0044EBF0`, **336B/83-i386** | `src/AnimationFileGroupParse336.cpp` now leaves the actual reader-size output uninitialized, as in native code. The earlier 336B candidate zeroed the wrong slot: native entry zero is at `[ebp-0x120]`, output is `[ebp-0x10C]`. Current candidate **326B/82**, with all six call/eight data roles and the remaining instruction/branch protocol preserved; the unmatched 10B zero store and four-byte frame allocation remain open. No inert local is added. The 1,022B loader and 269B preloader retain their exact evidence. [Native slot and source proof](ANIMATION_FILE_GROUP336_NATIVE_FRONTIER.md). |
 | **ASCII text render and submit** `0x0044B020` **578B**, `0x0044FFF0` **294B** | `src/AsciiTextRender578.cpp` and `src/AsciiTextSubmit294.cpp` remain NONEXACT. The 578B renderer's 574B candidate has five SSE operand-byte differences; the 294B submit's 292B candidate lacks two original compiler NOPs after cleanup. Owned submit EH code and metadata are independently exact. [578B conversion controls](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md), [294B cleanup controls](ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md). |

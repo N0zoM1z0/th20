@@ -53,9 +53,10 @@ view to the actual three-element member; its whole 22-byte folded head is
 already independently accepted at `0x00414580`. These owner/index/global
 alias changes add no physical exact credit.
 
-The other start/clear HUD animation interfaces remain separate borrowed views;
-their `+0x88` pair needs its own type/producer review before a broader field
-migration.
+The other start/clear HUD animation interfaces remain separate borrowed views.
+The later [Front frame](FRONT_FRAME_EXACT.md) and [enable](FRONT_ENABLE_EXACT.md)
+proofs establish the `+0x88` pair as real borrowed Animation pointers; owner
+transfer can now use that evidence.
 
 ## Compiler and evidence
 
@@ -99,12 +100,14 @@ priority.
 
 Evidence is `replay.log`, `canonical-proof.log`, `products-check.log`,
 `runtime-differences.json`, `frontier-recheck.log`, `loading-proof.log`,
-`stage-proof.log` and `hud-verifier.log`. The canonical Advance object and fresh
-Dialogue/Phase candidates are in `build/gpt61-front-score/`. Private contexts,
-before-objects and bounded compiler observations remain available.
+`stage-proof.log` and `hud-verifier.log`. The canonical Advance object remains
+in `build/gpt61-front-score/`. Current frontier paths are in
+[the handoff](RE_HANDOFF.md); the completed private contexts, before-objects
+and superseded candidates have been retired.
 
 Implementation changes require the affected source filters and
 `prove_advance.py --canonical`. Shared declaration changes require the captured
 consumer closure; result-body changes require the complete 1,552-byte result
-unit and its native verifier. Front's main frame callback at `0x004B2C90`,
-its two draw methods, and the pause/Bullet interfaces remain pending.
+unit and its native verifier. Front's [main frame](FRONT_FRAME_EXACT.md),
+[draw methods](FRONT_DRAW_EXACT.md) and [enable](FRONT_ENABLE_EXACT.md) now have
+complete exact proofs. Pause and Bullet reset remain separate interfaces.

@@ -136,9 +136,10 @@ These held across the CLAUDE/EXACT-001..009 matches (WindowState, Graphics,
 AnimationPool callbacks, Laser commands) under the locked compiler. Treat them
 as starting hypotheses; the native bytes decide.
 
-- New sources use `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:strict /sdl /EHsc`.
-  `/fp:precise` folds float constant expressions such as
-  `(640.0f - 384.0f) / 2.0f`, which the native code evaluates at run time.
+- Use the verified per-unit profile, including its language and floating-point
+  modes. Both `/fp:strict` and `/fp:precise` occur in accepted units; neither is
+  a global default. In the cited older probes, `/fp:precise` folded expressions
+  such as `(640.0f - 384.0f) / 2.0f` that native evaluated at run time.
 - A `nop` follows a call when the next statement opens or closes a block or
   starts an `if`, `switch` or `do`. To place or drop one, use braces
   (`{ ... }`), the forms `if ((r = f()) != 0)` versus `r = f(); if (r)`, or
