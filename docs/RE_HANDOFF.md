@@ -64,6 +64,13 @@ Do not restart a live replay or mix compiler/Ghidra jobs. Once all consumers
 pass, rerun tracking, accept the new rows and authored reset in the canonical
 ledgers, update the focused note and commit/push.
 
+Six additional SDK dependency identities now have complete 170-byte proof in
+`extra-proof.log`; their proposed units are in `extra-units.toml` and metadata
+in `extra-units.json`. The focused note identifies each head. After the live
+replay, register these library units and compare them individually against the
+unchanged fresh `Bullet.obj`; do not cold-build it again. Keep their credit
+separate from the authored reset. They are not yet in the canonical ledgers.
+
 The generic list reset/prepend helpers retain small register-order differences
 outside the new units; they receive no exact helper credit. Attested exports,
 failed parenthesized range comparison, private candidate and canonical proof

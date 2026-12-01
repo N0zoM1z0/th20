@@ -64,8 +64,19 @@ sentinel at `0x0056F348` has four callers outside reset; the separate
 sentinel-terminated range at `0x004ED640` corroborates its role.
 
 Ghidra's MFC names for several range helpers are false library identifications.
-The typed SDK bodies explain their complete instructions. The generic shared
-list reset/prepend implementations still have register-order differences;
+The typed SDK bodies explain their complete instructions.
+
+The same fresh provider also proves six previously unclassified SDK heads:
+`_Seek_wrapped` at `0x004185E0` (24 bytes), array `begin` at `0x004849B0`
+(30), iterator construction at `0x0047B710` (33), const-iterator construction
+at `0x0047B6F0` (31), const-iterator advance at `0x0047C6F0` (30) and iterator
+advance at `0x0047C710` (22). All 170 bytes, complete relocations and local
+control flow agree. `prove-extra.py --canonical`, `extra-proof.log` and
+`extra-units.toml` preserve that proof. Register these six SDK units after the
+live consumer replay, using the unchanged fresh provider and individual
+canonical comparisons; another compiler run is unnecessary.
+
+The generic shared list reset/prepend implementations still have register-order differences;
 their original ABI and link operations are independently reviewed, but those
 two helpers receive no new exact credit.
 
