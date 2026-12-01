@@ -56,6 +56,7 @@ public:
     void initialize_phase_effect();
     void update_progress_mesh();
     std::int32_t update_main();
+    void configure_from_record(std::int32_t kind);
     ~WeaponStoneInfo() override;
     std::int32_t retire_for_transition();
     void enable() override;

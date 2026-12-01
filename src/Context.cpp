@@ -16,6 +16,7 @@ LaserController* Context::laser_controller() { return object_14; }
 void Context::set_bullet_controller(BulletController* value) {primary_owner=value;}
 EnemyController* Context::enemy_controller() { return enemies; }
 PlayerRecord* Context::player_record() { return current_player; }
+void Context::set_player_record(PlayerRecord* value) { current_player = value; }
 Card* Context::card() { return card_owner; }
 void Context::set_card(Card* value) { card_owner=value; }
 HitCtrlInf* Context::hit_controller() { return hits; }

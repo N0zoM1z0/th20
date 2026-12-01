@@ -11,6 +11,9 @@ static_assert(sizeof(NativeFrameTimePair)==8);
 // ignores that value. A separate 113B frame-pipeline method remains open.
 struct NativeFrameDeviceClockView {
     std::int32_t frame_seconds_4abd50();
+    void reset_time_slot(std::int32_t index);
+    double set_time_30(double value);
+    double set_time_28(double value);
     NativeFrameTimePair* frame_pipeline_4ac0e0();
 };
 extern NativeFrameDeviceClockView* native_frame_device_5c4a00;

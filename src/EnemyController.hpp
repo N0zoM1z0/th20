@@ -56,6 +56,7 @@ struct EnemyController : TaskInfo {
     Enemy* create(const char* name, const EnemySpawn& parameters, Enemy* parent);
     void clear();
     void retire_for_transition();
+    std::int32_t reset_for_stage(const char* filename);
     void clear_matching(std::int32_t field_30);
     void clear_variant_565();
     void clear_variant_573();

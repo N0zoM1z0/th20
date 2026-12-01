@@ -80,6 +80,9 @@ struct Graphics : NativeGraphicsModeAction {
     std::uint32_t vsync_disabled() const;
     std::uint32_t text_detection_disabled() const;
     void reset_view_selection();
+    std::int32_t preload_stage_music(std::int32_t index, const char* filename);
+    void finish_load();
+    void fail_load();
     std::int32_t stop_background_music();
     void initialize_viewports();
     void set_view_offset(std::int32_t x, std::int32_t y);

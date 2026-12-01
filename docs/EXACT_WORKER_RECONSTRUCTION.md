@@ -93,12 +93,14 @@ file paths and has a separate 32-byte extent. Fourteen otherwise unreferenced
 jumps in the body still route to the shared failure path at 4BBD18; they are
 included in the complete native audit. Failure marks flag bit 3, resets graphics
 state, requests close/detach on the actual graphics Worker and invokes the
-owner's virtual `TaskInfo::enable` slot at +4. Success likewise detaches that worker and performs
-the observed state/resource transitions before enabling the task nodes and returning
-zero. The body includes actual configuration copying, callback registration,
-record/replay decisions, resource factories and view/state globals. Its full
-owner, allocator, resources and cleanup interfaces remain pending, so it is
-not maintained as an artificial layout facade and receives no exact credit.
+owner's virtual `TaskInfo::enable` slot at +4. Success likewise detaches that
+worker and performs the observed state/resource transitions before enabling
+the task nodes and returning zero. The later
+[complete Game loading checkpoint](GAME_LOADING_EXACT.md) maintains the body
+using the actual owners and reviewed native interfaces, including configuration
+copying, callback registration, record/replay decisions, resource factories and
+view/state globals. Its complete code, alignment and switch table now match;
+the remaining callee implementations are tracked separately.
 
 The complete graphics launch 4B99F0/164, graphics close 4D9E30/53 and snapshot
 capture 4DE040/425 are also audited. Graphics close is a receiver method using

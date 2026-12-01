@@ -2228,3 +2228,4 @@ th20::FrontInf::load_stage_resources
 th20::ProgressSaveManager::primary_profile
 th20::DiagnosticAllocator::allocate_object<Card>
 th20::create_card
+th20::GameController::load

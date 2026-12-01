@@ -33,6 +33,7 @@ public:
     EffectInfo() noexcept;
     ~EffectInfo() override;
     void reset_requests();
+    void wait_until_ready();
     AnimationFile* animation_file(std::int32_t index);
     std::int32_t select_handle_slot();
     std::uint32_t publish_handle(std::uint32_t handle);

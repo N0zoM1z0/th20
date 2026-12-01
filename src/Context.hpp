@@ -53,6 +53,7 @@ struct Context {
     void set_bullet_controller(BulletController* value);
     EnemyController* enemy_controller();
     PlayerRecord* player_record();
+    void set_player_record(PlayerRecord* value);
     Card* card();
     void set_card(Card* value);
     BombController* bomb_controller();

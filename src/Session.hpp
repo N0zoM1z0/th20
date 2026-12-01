@@ -62,6 +62,7 @@ struct Session {
     void set_stage(std::int32_t value);
     bool field_70_nonzero();
     void clear_flag3();
+    void capture_load_time();
     void set_flag2(std::uint32_t value);
     void set_field_60(std::uint64_t value);
     std::uint64_t field_60_value();

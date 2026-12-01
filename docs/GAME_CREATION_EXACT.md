@@ -83,7 +83,8 @@ Logs are `creation-replay.log`, `creation-canonical-proof.log`,
 `frontier-recheck.log`, `vm-probe-controls.log` and `products-check.log` under
 `.analysis/gpt61-game-creation/`. No native job remains live.
 
-The 4,119-byte loading member itself remains unimplemented. `loading.c` and
-`load-return.asm` retain its current evidence, including success/failure returns
-and the shared failure path. It is the next bounded parent; exact creation and
-launch do not give it exact credit.
+The later [complete Game loading checkpoint](GAME_LOADING_EXACT.md) implements
+the 4,119-byte loading member, including its owned switch table, all failure
+routes and signed results. `loading.c` and `load-return.asm` retain the earlier
+native evidence. Remaining interfaces below that orchestration are tracked
+separately from its exact body.
