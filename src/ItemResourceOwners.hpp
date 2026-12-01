@@ -30,7 +30,7 @@ public:
     std::array<EffectRequest,1024> requests;
     std::int32_t view_index;
     Context* context;
-    EffectInfo();
+    EffectInfo() noexcept;
     ~EffectInfo() override;
     void reset_requests();
     AnimationFile* animation_file(std::int32_t index);

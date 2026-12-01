@@ -2135,3 +2135,11 @@ th20::SoundInf::clear_effect_requests,0x004BA440,function
 th20::FrontInf::release_stage_resources,0x004B64A0,function
 th20::NativeFileClearPoolView::retire_file_animations,0x004863F0,function
 th20::WeaponStoneInfo::retire_for_transition,0x00532F40,function
+th20::EffectInfo::EffectInfo,0x0049CE80,function
+th20::EffectInfo::~EffectInfo,0x0049D2F0,function
+th20::EffectInfo::reset_requests,0x0049D400,function
+th20::EffectInfo::scalar_deleting_destructor,0x0049D3C0,function
+"std::array<EffectRequest,1024>::array",0x0049CD70,function
+"std::array<EffectAnimationHandle,1024>::array",0x0049CDD0,function
+"std::array<EffectRequest,1024>::fill",0x0049DED0,function
+"std::fill_n<EffectRequest*,uint32_t,EffectRequest>",0x0049CCE0,function

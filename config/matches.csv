@@ -1176,3 +1176,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004BA440,th20::SoundInf::clear_effect_requests,96,matching,100.00,sound_clear_effect_requests,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004B64A0,th20::FrontInf::release_stage_resources,183,matching,100.00,front_release_stage_resources,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md
 0x00532F40,th20::WeaponStoneInfo::retire_for_transition,103,matching,100.00,weapon_stone_retirement,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
+0x0049CE80,th20::EffectInfo::EffectInfo,211,matching,100.00,effect_info_construct,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
+0x0049D2F0,th20::EffectInfo::~EffectInfo,190,matching,100.00,effect_info_destroy,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
+0x0049D400,th20::EffectInfo::reset_requests,158,matching,100.00,effect_info_reset_requests,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md

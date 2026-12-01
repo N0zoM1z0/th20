@@ -20,7 +20,7 @@ struct PackedColor {
         PackedColorChannels channels;
     };
     PackedColor();
-    explicit PackedColor(std::uint32_t value);
+    explicit PackedColor(std::uint32_t value) noexcept;
     std::uint32_t operator=(std::uint32_t input);
 };
 
@@ -33,24 +33,22 @@ struct SelectionPulse {
 // Named neutral scalar lanes are interpreted differently by individual effects.
 struct EffectParameters {
     Vector3 vector_00, vector_0c;
-    float scalar_18, scalar_1c;
-    PackedColor color;
-    float scalar_24;
-    std::uint8_t enabled;
+    float scalar_18 = 0, scalar_1c = 0;
+    PackedColor color{0};
+    float scalar_24 = 0;
+    std::uint8_t enabled = 1;
     Vector3 vector_2c;
-    EffectParameters();
 };
 
 class Animation;
 struct EffectRequest {
-    std::int32_t type;
-    const EffectParameters* original_parameters;
+    std::int32_t type = -1;
+    const EffectParameters* original_parameters = nullptr;
     // Native EffectRequest+8 is an optional existing Animation* passed to
     // the actual spawn frame; the +0xc word is the independent delay timer.
-    Animation* animation;
-    std::int32_t delay;
+    Animation* animation = nullptr;
+    std::int32_t delay = 0;
     EffectParameters parameters;
-    EffectRequest();
 };
 
 static_assert(sizeof(PackedColor) == 4);

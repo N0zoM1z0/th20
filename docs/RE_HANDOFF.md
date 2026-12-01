@@ -23,6 +23,22 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Effect lifetime and request initialization](EFFECT_LIFETIME_EXACT.md):
+  complete 211/190/158-byte owner bodies, generated deletion, two arrays,
+  fill graph, vtable and four shared EH graphs agree, including owned padding.
+  Aggregate member defaults retain the original 106/65-byte constructor bodies
+  in the real lifetime provider. The two shared headers select 111 old units
+  in 20 sources; eight new units select 119 units in 21 final providers.
+  All 119 fresh canonical comparisons and full independent proof pass.
+  Fifteen old objects retain their entire COFF contents except timestamps;
+  the target and 1,236 unaffected products retain their hashes. Fresh Particle
+  and VM candidates retain their complete bytes/relocations; WeaponStone
+  phase/progress remain one byte short. Rectangles do not consume these
+  headers. Evidence is in `.analysis/gpt61-game-dependent-retirement/`,
+  including `effect-replay.log`, `effect-canonical-proof.log` and
+  `effect-frontier-consumers.log`. The next bounded Game dependency is Enemy
+  transition retirement at `0x004A80F0`; the STL Seek helper remains 15/24
+  bytes with no exact credit.
 - [WeaponStone transition retirement](WEAPON_STONE_RETIREMENT_EXACT.md):
   the complete 103-byte method and 55-byte shared file-retirement entry agree,
   including the 22-byte array accessor and 97-byte mesh allocator fold.
@@ -31,8 +47,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   objects retain their complete COFF contents except timestamps, including
   EH code/data. The target and 1,262 unaffected products retain their hashes.
   Evidence is in `.analysis/gpt61-game-dependent-retirement/`, including
-  `weapon-replay.log` and `weapon-canonical-proof.log`. Effect's inline
-  default-record initialization is the next unresolved source question.
+  `weapon-replay.log` and `weapon-canonical-proof.log`.
 - [Front stage-resource retirement](FRONT_STAGE_RETIREMENT_EXACT.md):
   the complete 183-byte method, 45 heads and 11 relocations agree, including
   duplicate pointer resets and the independently proved 97-byte Dialogue

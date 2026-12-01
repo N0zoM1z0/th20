@@ -11,6 +11,7 @@ not current facts when newer canonical units supersede them.
 
 - [Front stage-resource retirement](FRONT_STAGE_RETIREMENT_EXACT.md) — complete 183-byte dialogue and Session-gated file/message cleanup; shared allocator fold independently verified.
 - [WeaponStone transition retirement](WEAPON_STONE_RETIREMENT_EXACT.md) — complete 103-byte lifecycle and shared 55-byte Renderer file-retirement entry.
+- [Effect lifetime and request initialization](EFFECT_LIFETIME_EXACT.md) — aggregate defaults preserve both default constructors and complete owner construction, destruction and 1,024-request reset.
 - [Sound request and channel retirement](SOUND_RETIREMENT_EXACT.md) — complete GetStatus/Stop lifecycle, request sentinel and 90-channel cleanup; distinct from COM ownership release.
 - [GameController destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md) — complete scene-dependent retirement, real owner interfaces, shared noexcept data and generated deletion.
 - [Context controller release protocol](CONTEXT_CONTROLLER_RELEASE_EXACT.md) — eight real owning slots and indexed release wrappers, shared virtual destruction and canonical scene-resource consumers.

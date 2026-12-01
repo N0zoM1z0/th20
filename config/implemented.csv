@@ -2132,3 +2132,11 @@ th20::SoundInf::clear_effect_requests
 th20::FrontInf::release_stage_resources
 th20::NativeFileClearPoolView::retire_file_animations
 th20::WeaponStoneInfo::retire_for_transition
+th20::EffectInfo::EffectInfo
+th20::EffectInfo::~EffectInfo
+th20::EffectInfo::reset_requests
+th20::EffectInfo::scalar_deleting_destructor
+"std::array<EffectRequest,1024>::array"
+"std::array<EffectAnimationHandle,1024>::array"
+"std::array<EffectRequest,1024>::fill"
+"std::fill_n<EffectRequest*,uint32_t,EffectRequest>"
