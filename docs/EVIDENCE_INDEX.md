@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [WeaponStone frame and flag width](WEAPON_STONE_FRAME_EXACT.md) — complete 1,018-byte update, observed AL consumption, shared phase cleanup, real cancellation argument temporaries and all owned control flow.
 - [WeaponStone requested selections and factories](WEAPON_STONE_CONFIGURATION_EXACT.md) — complete configuration delegates and component reader, independently bound two-by-nine function table, real inheritance of main selection and the full Weapon release chain.
 - [WeaponStone mesh and particle rings](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md) — complete 581/467-byte initializers; real parameter lifetimes, corrected branch/literal evidence and existing canonical allocator ownership.
 - [WeaponStone activation and stage reset](WEAPON_STONE_ACTIVATION_FRONTIER.md) — complete 252-byte enable, 116-byte component dispatch and 834-byte reset; scoped table lifetimes close the former three-NOP gap with one-provider replay.

@@ -47,17 +47,17 @@ dispatches, not calls to guessed concrete implementations.
 
 ## Exactness status
 
-The natural `/Od /Ob0 /GS /sdl` i386 COFF contribution is 1,008 bytes versus the
-1,018-byte native function. It is tracked as `reconstructed`, not `matching`.
-The ten-byte difference is left visible; no NOP, padding, inert statement, or
-assembly is added. The source compiles as i386 COFF. The exact GameController
-helpers were replayed separately; the main function itself is not admitted to
-`match-units.toml` and no full cold replay was run for this nonexact candidate.
+The complete 1,018-byte body is now canonical exact, including all 49
+relocations and the owned unreachable jump. The old 1,008-byte observation
+was stale; the current unmodified baseline emitted 1,023 bytes. See
+[the complete frame evidence](WEAPON_STONE_FRAME_EXACT.md) for the positive
+Game/Front gate, byte-return flag protocol, natural boolean selection and
+argument evaluation that restore the native body and its 0x48 frame.
 
 ## Related boundaries
 
-- `WeaponStoneInfo::initialize_phase_effect()` — 581-byte native boundary,
-  574-byte natural C++ candidate.
+- `WeaponStoneInfo::initialize_phase_effect()` — complete 581-byte exact;
+  see [effect initializer evidence](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md).
 - `WeaponStoneInfo::update_progress_mesh()` — 1,780-byte native boundary,
   1,223-byte natural C++ candidate.
 - `LaserController::cancel_near()` — 288-byte native boundary,

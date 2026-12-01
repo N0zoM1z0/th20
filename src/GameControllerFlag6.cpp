@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-std::uint32_t GameController::flag_6_set() const {
+std::uint8_t GameController::flag_6_set() const {
     return (game_flags.bits>>6)&1u;
 }
 

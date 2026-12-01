@@ -5585,7 +5585,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532A90,authored,WeaponStoneProgressCallback,authored,high,CORE/EXACT-1203
 0x00532AB0,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x00532AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532B20,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md
 0x00532F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532F40,authored,WeaponStoneInfo,authored,high,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
 0x00532FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5607,7 +5607,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00534210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005342B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00534300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory; GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md
 0x00534320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534390,authored,PlayerRecord,authored,high,CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md Returns the raw unsigned byte at PlayerRecord +0xA4. All 21 bytes match.
 0x005343B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
