@@ -2152,3 +2152,9 @@ std::allocator_traits<pmr::polymorphic_allocator<pmr::string>>::destroy,0x004A29
 std::destroy_at<pmr::string>,0x004A29B0,function
 std::pmr::string::scalar_deleting_destructor,0x004A4000,function
 th20::AsciiInf::create_transition_animation,0x004A0AA0,function
+th20::StoneEnemyController::~StoneEnemyController,0x00511A30,function
+th20::StoneEnemyController::scalar_deleting_destructor,0x00512090,function
+std::destroy_at<StoneEnemyController>,0x00511900,function
+th20::DiagnosticAllocator::release_object<StoneEnemyController>,0x00511770,function
+th20::destroy_stone_enemy_controller,0x00513CC0,function
+th20::StoneEnemyController::~StoneEnemyController::noexcept_handler,0x00568D50,function

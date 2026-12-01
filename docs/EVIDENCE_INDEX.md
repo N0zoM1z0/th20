@@ -14,6 +14,7 @@ not current facts when newer canonical units supersede them.
 - [Effect lifetime and request initialization](EFFECT_LIFETIME_EXACT.md) — aggregate defaults preserve both default constructors and complete owner construction, destruction and 1,024-request reset.
 - [Enemy transition retirement](ENEMY_TRANSITION_RETIREMENT_EXACT.md) — complete 362-byte mutation-aware deletion and ordered resource/callback reset, with its full iterator EH and PMR name-vector graph.
 - [Ascii transition-animation creation](ASCII_TRANSITION_ANIMATION_EXACT.md) — complete 174-byte transition and canonical 20-byte member-file getter shared by Card and VM consumers.
+- [StoneEnemyController lifetime](STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md) — typed 186-byte destructor, 32-byte global retirement and complete deletion/allocator/EH graph; closes Game's former unidentified HUD call.
 - [Sound request and channel retirement](SOUND_RETIREMENT_EXACT.md) — complete GetStatus/Stop lifecycle, request sentinel and 90-channel cleanup; distinct from COM ownership release.
 - [GameController destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md) — complete scene-dependent retirement, real owner interfaces, shared noexcept data and generated deletion.
 - [Context controller release protocol](CONTEXT_CONTROLLER_RELEASE_EXACT.md) — eight real owning slots and indexed release wrappers, shared virtual destruction and canonical scene-resource consumers.

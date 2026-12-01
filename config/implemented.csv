@@ -2149,3 +2149,9 @@ std::allocator_traits<pmr::polymorphic_allocator<pmr::string>>::destroy
 std::destroy_at<pmr::string>
 std::pmr::string::scalar_deleting_destructor
 th20::AsciiInf::create_transition_animation
+th20::StoneEnemyController::~StoneEnemyController
+th20::StoneEnemyController::scalar_deleting_destructor
+std::destroy_at<StoneEnemyController>
+th20::DiagnosticAllocator::release_object<StoneEnemyController>
+th20::destroy_stone_enemy_controller
+th20::StoneEnemyController::~StoneEnemyController::noexcept_handler

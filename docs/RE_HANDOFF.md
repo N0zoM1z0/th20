@@ -23,6 +23,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [StoneEnemyController lifetime](STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md):
+  Game's former HUD-named call is actual Stone controller retirement. The
+  complete 186/191-byte destructor, 32-byte global wrapper, deletion/allocator
+  graph and 39-byte handler/36-byte FuncInfo agree. Records retain trivial
+  destruction. No shared header changes: 9/9 fresh canonical comparisons in
+  two providers and full independent Stone/Game proofs pass. The target and
+  1,280 unaffected products retain their hashes. Evidence is in
+  `.analysis/gpt61-game-final-retirement/`. Next complete the player and popup
+  Context slot methods and wrappers at `0x004FEFF0`/`0x00510830`.
 - [Ascii transition-animation creation](ASCII_TRANSITION_ANIMATION_EXACT.md):
   complete 174-byte creation and the existing 20-byte getter agree. The
   getter now belongs to actual AsciiInf; Card and VM share its single body
@@ -33,8 +42,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   proof. The fresh VM retains all 39,764 candidate bytes and 719 relocation
   records after the two owner-symbol substitutions. The target and 1,264
   unaffected products retain their hashes. Evidence is in
-  `.analysis/gpt61-ascii-transition/`. Next review the remaining Game player,
-  reward-popup and HUD retirement wrappers, starting with `0x004FEFF0`.
+  `.analysis/gpt61-ascii-transition/`.
 - [Enemy transition retirement](ENEMY_TRANSITION_RETIREMENT_EXACT.md):
   the complete 362-byte body, 107 heads and 21 relocations agree, together
   with its full iterator EH and PMR string-vector support graph. The genuine
