@@ -12,7 +12,7 @@ class HitCtrlInf;
 class BombController;
 class WeaponStoneInfo;
 class LaserController;
-struct ItemRewardPopupQueue;
+class ItemRewardPopupQueue;
 struct Player;
 // Twelve independent context slots. Unresolved pointer roles retain offsets.
 struct Context {

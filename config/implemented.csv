@@ -2163,3 +2163,8 @@ th20::ItemRewardPopupQueue::ItemRewardPopupQueue
 th20::ItemRewardPopupQueue::~ItemRewardPopupQueue
 th20::ItemRewardPopupQueue::scalar_deleting_destructor
 th20::ItemRewardPopupQueue::enable
+th20::ItemRewardPopupQueue::select_context
+th20::ItemRewardPopupQueue::tick
+th20::update_item_reward_popup_queue
+th20::DiagnosticAllocator::allocate_object<ItemRewardPopupQueue>
+th20::create_item_reward_popup_queue

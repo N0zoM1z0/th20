@@ -2166,3 +2166,8 @@ th20::ItemRewardPopupQueue::ItemRewardPopupQueue,0x0050FDD0,function
 th20::ItemRewardPopupQueue::~ItemRewardPopupQueue,0x0050FEA0,function
 th20::ItemRewardPopupQueue::scalar_deleting_destructor,0x0050FF30,function
 th20::ItemRewardPopupQueue::enable,0x004A0A70,function
+th20::ItemRewardPopupQueue::select_context,0x00510890,function
+th20::ItemRewardPopupQueue::tick,0x0050FF70,function
+th20::update_item_reward_popup_queue,0x00510810,function
+th20::DiagnosticAllocator::allocate_object<ItemRewardPopupQueue>,0x0050FD00,function
+th20::create_item_reward_popup_queue,0x005108D0,function

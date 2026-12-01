@@ -1189,3 +1189,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00510830,th20::destroy_reward_popup_queue,27,matching,100.00,destroy_context_reward_popup_queue,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x0050FDD0,th20::ItemRewardPopupQueue::ItemRewardPopupQueue,201,matching,100.00,popup_queue_construct,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x0050FEA0,th20::ItemRewardPopupQueue::~ItemRewardPopupQueue,132,matching,100.00,popup_queue_destroy,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
+0x00510890,th20::ItemRewardPopupQueue::select_context,54,matching,100.00,popup_select_context,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0050FF70,th20::ItemRewardPopupQueue::tick,413,matching,100.00,popup_tick,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x00510810,th20::update_item_reward_popup_queue,13,matching,100.00,popup_update_callback,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x005108D0,th20::create_item_reward_popup_queue,92,matching,100.00,popup_create,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md; locked MSVC cold build and complete canonical relocation replay

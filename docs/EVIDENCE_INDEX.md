@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Popup allocation and update](ITEM_REWARD_POPUP_RUNTIME_EXACT.md) — complete 73/413/13/54/92-byte contributions, original class initialization and the shared thirteen-plus-five record traversal.
 - [Front stage-resource retirement](FRONT_STAGE_RETIREMENT_EXACT.md) — complete 183-byte dialogue and Session-gated file/message cleanup; shared allocator fold independently verified.
 - [WeaponStone transition retirement](WEAPON_STONE_RETIREMENT_EXACT.md) — complete 103-byte lifecycle and shared 55-byte Renderer file-retirement entry.
 - [Effect lifetime and request initialization](EFFECT_LIFETIME_EXACT.md) — aggregate defaults preserve both default constructors and complete owner construction, destruction and 1,024-request reset.

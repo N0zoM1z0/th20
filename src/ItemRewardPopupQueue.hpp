@@ -9,8 +9,10 @@ struct Context;
 using ItemRewardPopupEntry = ScoreEntry;
 // Native SmallScoreInf owns two arrays of eighteen records. Enqueue cycles
 // through the first ten slots of the first array.
-struct ItemRewardPopupQueue : TaskInfo {
-    std::int32_t field_10, current, field_18;
+class ItemRewardPopupQueue : public TaskInfo {
+public:
+    AnimationFile* animation_file;
+    std::int32_t current, field_18;
     Animation animation_1c;
     ScoreEntry entries[18];
     ScoreEntry secondary_entries[18];
@@ -19,6 +21,10 @@ struct ItemRewardPopupQueue : TaskInfo {
     ItemRewardPopupQueue() noexcept;
     ~ItemRewardPopupQueue() override;
     void enable() override;
+    std::int32_t initialize(std::int32_t index);
+    void select_context(std::int32_t index);
+    std::int32_t tick();
+    std::int32_t draw();
     void enqueue(const Vector3* position, std::int32_t amount, std::uint32_t color);
 };
 #if defined(_M_IX86)
@@ -31,4 +37,5 @@ static_assert(offsetof(ItemRewardPopupQueue, view_index) == 0xf90);
 static_assert(offsetof(ItemRewardPopupQueue, context) == 0xf94);
 #endif
 ItemRewardPopupQueue* item_reward_popup_queue(std::int32_t index);
+ItemRewardPopupQueue* create_item_reward_popup_queue(std::int32_t index);
 }

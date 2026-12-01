@@ -30854,13 +30854,13 @@ source = "src/ItemRewardPopupQueue.cpp"
 object = "build/gpt61-player-state-canonical/ItemRewardPopupQueue.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::item_reward_popup_queue"]
-symbol = "?item_reward_popup_queue@th20@@YAPAUItemRewardPopupQueue@1@H@Z"
+symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z"
 target_address = 0x004BD5A0
 size = 26
 relocations = [
   { offset = 8, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 13, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
-  { offset = 20, type = "REL32", symbol = "?item_reward_popup_queue@Context@th20@@QAEPAUItemRewardPopupQueue@2@XZ", target = 0x00421810 },
+  { offset = 20, type = "REL32", symbol = "?item_reward_popup_queue@Context@th20@@QAEPAVItemRewardPopupQueue@2@XZ", target = 0x00421810 },
 ]
 
 # CORE/RECON-1144: original Item life/power reward helper, full call order.
@@ -30879,7 +30879,7 @@ relocations = [
   { offset = 42, type = "REL32", symbol = "?clamped_option_cap@PlayerRecord@th20@@QAEHXZ", target = 0x004B8210 },
   { offset = 53, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 63, type = "REL32", symbol = "?clamped_field_40@PlayerRecord@th20@@QAEHXZ", target = 0x004C4B30 },
-  { offset = 105, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAUItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
+  { offset = 105, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
   { offset = 138, type = "REL32", symbol = "?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z", target = 0x00510710 },
   { offset = 147, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 152, type = "REL32", symbol = "?add_score@Session@th20@@QAEXI@Z", target = 0x00488550 },
@@ -30889,7 +30889,7 @@ relocations = [
   { offset = 198, type = "REL32", symbol = "?add_field_30_and_check@PlayerRecord@th20@@QAEHH@Z", target = 0x004E1410 },
   { offset = 214, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
   { offset = 230, type = "REL32", symbol = "?rebuild_option_animations@Player@th20@@QAEXH@Z", target = 0x004FACA0 },
-  { offset = 237, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAUItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
+  { offset = 237, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
   { offset = 268, type = "REL32", symbol = "?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z", target = 0x00510710 },
   { offset = 292, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 297, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
@@ -40137,4 +40137,80 @@ size = 34
 relocations = [
   { offset = 0xE, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x19, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+]
+
+[units.popup_select_context]
+source = "src/ItemRewardPopupRuntime.cpp"
+object = "build/gpt61-popup-runtime/Runtime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ItemRewardPopupQueue::select_context"]
+symbol = "?select_context@ItemRewardPopupQueue@th20@@QAEXH@Z"
+target_address = 0x00510890
+size = 54
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.popup_tick]
+source = "src/ItemRewardPopupRuntime.cpp"
+object = "build/gpt61-popup-runtime/Runtime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ItemRewardPopupQueue::tick"]
+symbol = "?tick@ItemRewardPopupQueue@th20@@QAEHXZ"
+target_address = 0x0050FF70
+size = 413
+relocations = [
+  { offset = 0x15, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1A, type = "REL32", symbol = "?select_view@AnimationPoolOwner@th20@@QAEXH@Z", target = 0x004776A0 },
+  { offset = 0x5D, type = "DIR32", symbol = "?default_timer_clock@th20@@3UClockScalar@1@A", target = 0x005AEFE4 },
+  { offset = 0x62, type = "REL32", symbol = "??BClockScalar@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0xA6, type = "DIR32", symbol = "?popup_speed_decay_57178c@th20@@3MB", target = 0x0057178C },
+  { offset = 0xC1, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0xD5, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+  { offset = 0x12D, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x141, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+]
+
+[units.popup_update_callback]
+source = "src/ItemRewardPopupRuntime.cpp"
+object = "build/gpt61-popup-runtime/Runtime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::update_item_reward_popup_queue"]
+symbol = "?update_item_reward_popup_queue@th20@@YAHPAX@Z"
+target_address = 0x00510810
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?tick@ItemRewardPopupQueue@th20@@QAEHXZ", target = 0x0050FF70 },
+]
+
+[units.popup_allocate]
+source = "src/ItemRewardPopupRuntime.cpp"
+object = "build/gpt61-popup-runtime/Runtime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<ItemRewardPopupQueue>"]
+symbol = "??$allocate_object@VItemRewardPopupQueue@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVItemRewardPopupQueue@1@PBD@Z"
+target_address = 0x0050FD00
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@ItemRewardPopupQueue@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0ItemRewardPopupQueue@th20@@QAE@XZ", target = 0x0050FDD0 },
+]
+
+[units.popup_create]
+source = "src/ItemRewardPopupRuntime.cpp"
+object = "build/gpt61-popup-runtime/Runtime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_item_reward_popup_queue"]
+symbol = "?create_item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z"
+target_address = 0x005108D0
+size = 92
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG80544", target = 0x00573998 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VItemRewardPopupQueue@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVItemRewardPopupQueue@1@PBD@Z", target = 0x0050FD00 },
+  { offset = 0x29, type = "REL32", symbol = "?initialize@ItemRewardPopupQueue@th20@@QAEHH@Z", target = 0x00510640 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]

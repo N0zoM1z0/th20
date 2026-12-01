@@ -4,7 +4,7 @@
 
 namespace th20 {
 ItemRewardPopupQueue::ItemRewardPopupQueue() noexcept
-    : field_10(0), current(0), field_18(0), view_index(0), context(nullptr) {
+    : animation_file(nullptr), current(0), field_18(0), view_index(0), context(nullptr) {
     ecl_diagnostic_hint("initialize SmallScoreInf\n");
 }
 void ItemRewardPopupQueue::enable() {
