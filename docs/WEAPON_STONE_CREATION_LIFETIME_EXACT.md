@@ -38,7 +38,9 @@ This file-slot release differs from transition retirement's animation-retire
 wrapper. The destructor does not clear the Session Context slot. Both details
 are retained. The initial private candidate used `shutdown`; independent
 literal lookup rejected it, exposing the original diagnostic's spelling.
-That source and its original object/receipt remain available.
+The failed source remains as
+`.analysis/gpt61-weapon-stone-lifetime/Lifetime-shutdown.cpp`; its superseded
+object and receipt are disposable.
 
 All 76 destructor instructions match. Its complete COFF contribution also
 owns five INT3 bytes after the return, so the canonical unit compares 279

@@ -14,8 +14,10 @@ source/byte mismatches; some old status prose predates later commits.
 
 Game loading is closed: [the complete 4,119-byte body and 4,152-byte owned
 contribution](GAME_LOADING_EXACT.md) have canonical exact proof. Front frame,
-drawing and enable are also accepted. The [Ascii queue/score candidates](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
-remain private results awaiting canonical integration.
+drawing and enable are also accepted. The
+[Ascii queue/score roots](ASCII_SCORE_QUEUE_EXACT.md) are accepted;
+the [deeper SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
+remains private and nonexact.
 
 The [2,227B GDI text core](GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and
 [2,245B glyph compositor](GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md) are now

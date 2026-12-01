@@ -12,6 +12,8 @@ unit graph until their reviewed source and fresh public builds are accepted.
 
 | Protocol | Maintained source | Focused evidence |
 | --- | --- | --- |
+| WeaponStone creation, initialization and resource-owning destruction | WeaponStoneCreation.cpp, WeaponStoneInitialize.cpp, WeaponStoneLifetime.cpp, AnimationFileLoadForward.cpp | [Complete creation/destruction and EH graph](WEAPON_STONE_CREATION_LIFETIME_EXACT.md), [initialization protocol](WEAPON_STONE_INITIALIZATION_EXACT.md) |
+| WeaponStone mesh update and task bridges | WeaponStoneProgressMesh.cpp, WeaponStoneTaskCallback.cpp, WeaponStoneProgressCallback.cpp | [Complete mesh update](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md), [frame task bridge](WEAPON_STONE_TASK_CALLBACK_EXACT.md) |
 | WeaponStone frame and Game bit-6 return | WeaponStoneUpdateMain.cpp, GameControllerFlag6.cpp, GameController.hpp | [Complete 1,018-byte state update and byte-return caller protocol](WEAPON_STONE_FRAME_EXACT.md) |
 | WeaponStone requested selections and configuration | WeaponStoneConfiguration.cpp, WeaponFactory.hpp, WeaponStoneInfo.hpp, PlayerRecord.hpp, Weapon.hpp | [Complete delegates, typed factory table and Weapon release chain](WEAPON_STONE_CONFIGURATION_EXACT.md) |
 | WeaponStone mesh and particle rings | WeaponStonePhaseEffect.cpp, WeaponStoneProgressEffect.cpp, MeshResourceAccess.cpp | [Complete 581/467-byte roots and canonical allocator ownership](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md) |
@@ -81,8 +83,8 @@ become authored exact functions.
 
 The current handoff and generated progress separate physical strict units,
 mapped whole nonexact functions and authored coverage. Private diagnostic/support probes
-are not production admission. File::clear and the two Renderer texture creators
-have reviewed authored origins without maintained bodies or source mappings.
+are not production admission. AnimationFile::clear is now maintained in
+AnimationFileClear284.cpp and has a complete canonical unit.
 The complete [922B AnimationFile spawn producer](ANIMATION_FILE_SPAWN_922_STRICT_EXACT.md) is now source-present and strict exact. The five existing MeshResourceAccess helper
 origins are reviewed in [the resource audit](MESH_RESOURCE_ORIGIN_AUDIT.md).
 EnemyMesh.cpp owns nested mesh retirement and typed scalar release;

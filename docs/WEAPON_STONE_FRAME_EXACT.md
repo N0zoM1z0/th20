@@ -56,17 +56,17 @@ Dialogue and VM are the only affected existing frontier providers; their
 complete candidates and runtime contributions remain unchanged. Four valid
 unchanged closures reuse their evidence. No whole-graph replay is used.
 
-The earlier 1,008-byte note is stale: the current unmodified public baseline
-emits 1,023 bytes. A first structured private candidate had the native length
+The earlier 1,008-byte note is stale: the pre-fix public baseline
+emitted 1,023 bytes. A first structured private candidate had the native length
 but a `0x44` frame, integer logical-expression temporary, extra jumps and
 different radius evaluation. Complete comparison rejected it. The refined
 source matches all code and relocations.
 
 Evidence is `.analysis/gpt61-weapon-stone-frame/`: attested `native.asm`,
 `full-range.asm`, `flag6-callers.txt`, private/canonical proof logs, replay.log,
-products-check.log, frontier-recheck.log and retained source/object baselines.
-`baseline-inputs/` retains 36 local headers at the original baseline receipt's
-hashes; `narrow-inputs/` retains the separate private ABI hypothesis. Historical
-receipts are unchanged. The frame profile is locked MSVC 19.44.35211 x86
+products-check.log, frontier-recheck.log and retained private source baselines.
+`baseline-inputs/` retains the 36 original local headers; `narrow-inputs/`
+retains the separate private ABI hypothesis. Historical receipt contents were
+not edited. The frame profile is locked MSVC 19.44.35211 x86
 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`; the existing
 getter retains its `/GS-` profile.

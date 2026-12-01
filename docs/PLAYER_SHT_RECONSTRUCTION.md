@@ -118,27 +118,21 @@ The complete native 237-byte Overlay initializer at `532FB0` selects its view
 through `5345D0`, reads its Context pointer at `+80` and publishes its own
 `this` through `5347B0`. The complete setter stores that pointer at Context
 `+2C`. This independently corroborates the typed getter's ownership precondition.
-The initializer's ANM loading, Weapon selection and enabled update/draw
-registration at priorities 27/55 remain native evidence; no initializer body
-or additional exact contribution is claimed.
+Its ANM loading, Weapon selection and enabled update/draw registration at
+priorities 27/55 now have a separate [complete initialization proof](WEAPON_STONE_INITIALIZATION_EXACT.md).
+[Creation and resource-owning destruction](WEAPON_STONE_CREATION_LIFETIME_EXACT.md),
+[activation/reset](WEAPON_STONE_ACTIVATION_FRONTIER.md) and the
+[frame update](WEAPON_STONE_FRAME_EXACT.md) are also accepted separately.
+The constructor scope recorded here receives no duplicate credit.
 
-## Semantic checks and open lifetime boundaries
+## Historical semantic checks and remaining boundaries
 
-O2/ASan/UBSan checks execute actual maintained Player/Overlay construction in
-dirty storage, actual archive/SHT relocation and the complete cap consumer.
-Public fixtures construct synthetic resources with the real 121-by-three
-schema and 160-entry table; private checks use both original assets. Together
-768 cap selections cover both tables, multiple independent rows, phases and
-focus byte values. Signed sentinels, zero-count and missing-resource exits pass.
-Actual shared Context/Record getters and Overlay callback disabling execute.
-Temporary host binaries are removed automatically.
-
-All 66 public tests pass. Six older narrow Context fixtures use function/data
-sections and linker reclamation for the uncalled typed getter, preserving UBSan
-checks on exercised bodies. Protected interim/final retirement removes 479
-obsolete products and saves 13,104,441 net bytes after lossless archives.
-All 718 existing-object results remain identical to the frozen proof; all 282
-canonical object/receipt hashes and 250 source hashes remain unchanged.
+The retired O2/ASan/UBSan fixtures exercised maintained Player/Overlay
+construction in dirty storage, archive/SHT relocation and the cap consumer.
+They covered both source tables, multiple rows, phases and focus values,
+including signed sentinels and missing-resource exits. Narrow fixtures used
+linker reclamation for the uncalled typed Context getter. These were historical
+host experiments; the current workflow uses affected native comparisons.
 
 The public test uses actual archive, cipher, LZSS and resource bodies with
 explicit OS/process bindings. Original Player and Overlay destruction/activation
@@ -150,9 +144,11 @@ nor original character gameplay.
 
 The whole 449-byte Player ordinary destructor depends on original ANM ownership
 and resource retirement. Its actual owner declaration/lifetime remains open.
-Overlay destruction/activation, Player frame/activation and the whole
-1,707-byte damage query remain open. These interfaces have no fabricated
-production bodies, empty receiver classes or ABI casts. Function-level canonical
+Overlay lifetime, activation and frame processing have since been accepted
+in the evidence linked above. Separate Player state-frame, activation and
+whole 1,707-byte damage-query work remains outside this constructor proof.
+These interfaces have no fabricated production bodies, empty receiver classes
+or ABI casts. Function-level canonical
 acceptance of the maintained constructor/resource consumer scope is separate
 from those remaining protocols and whole-game compile/link/runtime.
 

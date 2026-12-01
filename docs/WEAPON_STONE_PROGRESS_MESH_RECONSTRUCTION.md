@@ -72,9 +72,10 @@ mesh field under comparison.
 The public baseline emitted 1,675 bytes. After the behavior corrections, an
 empty clipping branch emitted 1,775; adding both an explicit skip and an
 unnecessary `else` emitted 1,785. A direct skip followed by the radius test
-emits the complete 1,780-byte native body. These private candidates and their
-original receipts remain available under `.analysis/gpt61-weapon-stone-mesh/`
-and `build/gpt61-weapon-stone-mesh/`.
+emits the complete 1,780-byte native body. Their private sources and generation
+recipe remain under
+`.analysis/gpt61-weapon-stone-mesh/`; superseded objects and receipts are
+disposable outputs. The accepted object/receipt pair is retained.
 
 The canonical object and receipt are `build/gpt61-weapon-stone-mesh/Mesh.obj`
 and `Mesh.receipt.json`. Evidence in `.analysis/gpt61-weapon-stone-mesh/`

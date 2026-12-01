@@ -69,8 +69,9 @@ Useful failed forms remain under `.analysis/gpt61-weapon-stone-activation/`:
 Evidence is `.analysis/gpt61-weapon-stone-activation/`: attested native/helper
 listings and decompilations, `private-proof.log`, `canonical-proof.log`,
 `replay.log`, `products-check.log`, `frontier-recheck.log`, `reset-current.diff`
-and the retained earlier probes. Objects and original receipts are under
-`build/gpt61-weapon-stone-activation/`.
+and the retained private probe sources. Canonical objects and receipts are
+under `build/gpt61-weapon-stone-activation/`; closed probe outputs and old
+provider snapshots are disposable.
 
 `reset-inputs/` retains all 20 repository headers at the reset receipt's hashes;
 `enable-inputs/` retains the 23 headers used by enable. The original reset

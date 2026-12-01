@@ -42,10 +42,9 @@ not 7; the earlier 580-byte frontier description omitted that branch-order
 difference. See [complete initializer evidence](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md)
 for all 37 relocations, allocator ownership and the two-provider scoped replay.
 
-## Adjacent open work
+## Related accepted work
 
-The caller at `0x00532B20` is a separate 1,018-byte WeaponStone frame/update
-function, now represented by a natural but nonexact reconstruction in
-`src/WeaponStoneUpdateMain.cpp`. Its phase-state, timing, cancellation, and
-four-weapon virtual-dispatch behavior are tracked independently; this
-initializer claims none of the caller's bytes.
+The 1,018-byte [frame caller](WEAPON_STONE_FRAME_EXACT.md), 1,780-byte
+[mesh updater](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md) and separate
+467-byte progress initializer now have their own complete exact units.
+Their acceptance remains separate from this initializer.

@@ -140,13 +140,15 @@ as starting hypotheses; the native bytes decide.
   modes. Both `/fp:strict` and `/fp:precise` occur in accepted units; neither is
   a global default. In the cited older probes, `/fp:precise` folded expressions
   such as `(640.0f - 384.0f) / 2.0f` that native evaluated at run time.
-- A `nop` follows a call when the next statement opens or closes a block or
-  starts an `if`, `switch` or `do`. To place or drop one, use braces
-  (`{ ... }`), the forms `if ((r = f()) != 0)` versus `r = f(); if (r)`, or
-  `return g();` from an `int` wrapper instead of a `void` wrapper.
-- An unreachable native `jmp` inside a switch is an orphan `break;`. An
-  explicit `case N:` sharing the default body can be what turns a compare
-  chain into a jump table.
+- Real local lifetimes, control flow and return expressions can change `/Od`
+  NOP emission. Recover the actual protocol and compare the complete body;
+  braces alone do not justify a match. The WeaponStone reset's table scopes
+  and initialization's Context-reference scope reproduce native NOPs through
+  used values and bounded lifetimes, without padding or inert locals.
+- Unreachable jumps can survive real `break` or `goto` structure. Retain
+  their complete owned bytes and infer the source from control flow. An
+  explicit `case N:` sharing the default body can turn a compare chain into
+  a jump table; it is a hypothesis to verify, not a general rule.
 - Operand order matters. `array[k].field + (int)f` computes the address
   before the float term; the reversed sum keeps its length but moves
   instructions and relocations.

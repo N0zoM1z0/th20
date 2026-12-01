@@ -49,7 +49,7 @@ dispatches, not calls to guessed concrete implementations.
 
 The complete 1,018-byte body is now canonical exact, including all 49
 relocations and the owned unreachable jump. The old 1,008-byte observation
-was stale; the current unmodified baseline emitted 1,023 bytes. See
+was stale; the pre-fix public baseline emitted 1,023 bytes. See
 [the complete frame evidence](WEAPON_STONE_FRAME_EXACT.md) for the positive
 Game/Front gate, byte-return flag protocol, natural boolean selection and
 argument evaluation that restore the native body and its 0x48 frame.
@@ -58,9 +58,9 @@ argument evaluation that restore the native body and its 0x48 frame.
 
 - `WeaponStoneInfo::initialize_phase_effect()` — complete 581-byte exact;
   see [effect initializer evidence](WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md).
-- `WeaponStoneInfo::update_progress_mesh()` — 1,780-byte native boundary,
-  1,223-byte natural C++ candidate.
-- `LaserController::cancel_near()` — 288-byte native boundary,
-  281-byte natural C++ candidate.
+- `WeaponStoneInfo::update_progress_mesh()` — complete 1,780-byte exact;
+  see [mesh evidence](WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md).
+- `LaserController::cancel_near()` — complete 288-byte exact;
+  see [cancellation evidence](LASER_CONTROLLER_CANCEL_NEAR_EXACT.md).
 - `GameController::update_node_enabled()` — 56/56 exact.
 - `FunctionChainNode::enabled()` — 22/22 exact.
