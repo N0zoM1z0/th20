@@ -1461,7 +1461,7 @@ th20::NativeSpellRecordView::increment_attempt_488590
 th20::NativeHudAnimationView::start_stage_4888e0
 th20::NativeCardHudView::start_spell_effects_488a60
 th20::NativeCardHudView::report_spell_result_4b90e0
-th20::NativeCardRendererFileView::current_file_437950
+th20::AsciiInf::current_animation_file
 th20::NativeCardBombActiveView::active_478130
 th20::NativeCardTextPayload::NativeCardTextPayload
 th20::NativeCardTextPayload::~NativeCardTextPayload
@@ -2148,3 +2148,4 @@ std::_Destroy_range<pmr::string>
 std::allocator_traits<pmr::polymorphic_allocator<pmr::string>>::destroy
 std::destroy_at<pmr::string>
 std::pmr::string::scalar_deleting_destructor
+th20::AsciiInf::create_transition_animation

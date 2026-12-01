@@ -6,7 +6,7 @@
 #include "Card.hpp"
 #include "Animation.hpp"
 #include "Session.hpp"
-#include "NativeCardRendererFileView.hpp"
+#include "TextLine.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "NativeParticleAnimationAccess.hpp"
 #include "NativeCardTickViews.hpp"
@@ -18,7 +18,7 @@ extern const float native_card_x_266_56fe80;
 extern const float native_card_x_282_56fe84;
 extern const float native_card_x_360_56fe88;
 extern const float native_card_y_37_56fe78;
-#define CARD_DRAW_ASCII reinterpret_cast<NativeCardAsciiDrawView*>(native_card_renderer_5c0698)
+#define CARD_DRAW_ASCII reinterpret_cast<NativeCardAsciiDrawView*>(current_ascii)
 #define CARD_RECORD() reinterpret_cast<NativeSpellRecordArrayView*>(reinterpret_cast<std::uint8_t*>(native_primary_records_50fc50(native_card_records_5c6108))+0xB08)->record_486e10(reinterpret_cast<Card*>(this)->spell_index)
 #define CARD_CAPTURE() reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(CARD_RECORD())+0xC0)[which]
 #define CARD_ATTEMPT() reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(CARD_RECORD())+0xC8)[which]

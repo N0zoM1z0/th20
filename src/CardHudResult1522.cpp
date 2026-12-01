@@ -5,6 +5,7 @@
 // comparisons are necessary even when alternate inequalities are equivalent.
 #include "NativeCardFinishViews.hpp"
 #include "AnimationFile.hpp"
+#include "TextLine.hpp"
 #include "AnimationHandle.hpp"
 #include <array>
 #include <cstdint>
@@ -16,15 +17,6 @@ struct NativeCardGlyphView {
     void hide_leading_450120();
     void show_digit_44fa30();
 };
-// Original getter is a true 20B native field accessor; the observed
-// field at +0x1A244 is a borrowed AnimationFile pointer, not a new owner.
-struct NativeCardRendererFileView {
-    AnimationFile* current_file_437950();
-};
-extern NativeCardRendererFileView* native_card_renderer_5c0698;
-AnimationFile* NativeCardRendererFileView::current_file_437950() {
-    return *reinterpret_cast<AnimationFile**>(reinterpret_cast<std::uint8_t*>(this)+0x1A244);
-}
 void NativeCardHudView::report_spell_result_4b90e0(std::int32_t mode,
                                                     std::int32_t score) {
     // Retain original case sharing and source-order evaluations of the
@@ -38,7 +30,7 @@ void NativeCardHudView::report_spell_result_4b90e0(std::int32_t mode,
         std::int32_t visible=0;
         for (std::int32_t i=0;i<8;++i) {
             (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[i].retire();
-            (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[i]=native_card_renderer_5c0698->current_file_437950()->spawn(nullptr,i+4,-1,nullptr);
+            (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[i]=current_ascii->current_animation_file()->spawn(nullptr,i+4,-1,nullptr);
             if(remaining/divisor!=0) visible=1;
             reinterpret_cast<NativeCardGlyphView*>(&(*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[i])->set_digit_44bd70(remaining/divisor+0xEF);
             if (!visible) {
@@ -51,12 +43,12 @@ void NativeCardHudView::report_spell_result_4b90e0(std::int32_t mode,
         }
         (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[8].retire();
         if(score>=1000000) {
-            (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[8]=native_card_renderer_5c0698->current_file_437950()->spawn(nullptr,0xC,-1,nullptr);
+            (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[8]=current_ascii->current_animation_file()->spawn(nullptr,0xC,-1,nullptr);
             reinterpret_cast<NativeCardGlyphView*>(&(*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[8])->set_digit_44bd70(0xFD);
         }
         (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[9].retire();
         if(score>=1000) {
-            (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[9]=native_card_renderer_5c0698->current_file_437950()->spawn(nullptr,0xD,-1,nullptr);
+            (*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[9]=current_ascii->current_animation_file()->spawn(nullptr,0xD,-1,nullptr);
             reinterpret_cast<NativeCardGlyphView*>(&(*reinterpret_cast<std::array<AnimationHandle,10>*>(reinterpret_cast<std::uint8_t*>(this)+0x94))[9])->set_digit_44bd70(0xFD);
         }
         *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x138)=1;

@@ -23,6 +23,18 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Ascii transition-animation creation](ASCII_TRANSITION_ANIMATION_EXACT.md):
+  complete 174-byte creation and the existing 20-byte getter agree. The
+  getter now belongs to actual AsciiInf; Card and VM share its single body
+  and `current_ascii`. The obsolete getter view is removed. The header and
+  consumer changes select 33 old units in eight sources; one new unit selects
+  34 units in nine providers. All 34 fresh canonical comparisons pass, along
+  with nine complete consumer EH graphs and full Game destruction/vtable
+  proof. The fresh VM retains all 39,764 candidate bytes and 719 relocation
+  records after the two owner-symbol substitutions. The target and 1,264
+  unaffected products retain their hashes. Evidence is in
+  `.analysis/gpt61-ascii-transition/`. Next review the remaining Game player,
+  reward-popup and HUD retirement wrappers, starting with `0x004FEFF0`.
 - [Enemy transition retirement](ENEMY_TRANSITION_RETIREMENT_EXACT.md):
   the complete 362-byte body, 107 heads and 21 relocations agree, together
   with its full iterator EH and PMR string-vector support graph. The genuine
@@ -33,8 +45,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   Twenty old objects retain their complete COFF contents except timestamps;
   the target and 1,224 unaffected products retain their hashes. Both rectangle
   candidates retain their complete bytes/relocations after fresh builds.
-  Evidence is in `.analysis/gpt61-enemy-transition/`. The next bounded Game
-  dependency is Ascii transition-animation creation at `0x004A0AA0`.
+  Evidence is in `.analysis/gpt61-enemy-transition/`.
 - [Effect lifetime and request initialization](EFFECT_LIFETIME_EXACT.md):
   complete 211/190/158-byte owner bodies, generated deletion, two arrays,
   fill graph, vtable and four shared EH graphs agree, including owned padding.

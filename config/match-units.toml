@@ -26386,8 +26386,8 @@ relocations = [
   { offset = 0x81, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$01@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0xCE, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0xD5, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0xDC, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
-  { offset = 0xE1, type = "REL32", symbol = "?current_file_437950@NativeCardRendererFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
+  { offset = 0xDC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xE1, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
   { offset = 0x100, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x11D, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x14C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
@@ -26398,16 +26398,16 @@ relocations = [
   { offset = 0x1AB, type = "REL32", symbol = "?show_digit_44fa30@NativeCardGlyphView@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x1DF, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x1E6, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0x1F6, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
-  { offset = 0x1FB, type = "REL32", symbol = "?current_file_437950@NativeCardRendererFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
+  { offset = 0x1F6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1FB, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
   { offset = 0x215, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x230, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x24B, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x25B, type = "REL32", symbol = "?set_digit_44bd70@NativeCardGlyphView@th20@@QAEXH@Z", target = 0x0044BD70 },
   { offset = 0x271, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x278, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0x288, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
-  { offset = 0x28D, type = "REL32", symbol = "?current_file_437950@NativeCardRendererFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
+  { offset = 0x288, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x28D, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
   { offset = 0x2A7, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x2C1, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x2DC, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
@@ -26453,11 +26453,11 @@ relocations = [
 # CORE/RECON-1005: original 20B/9-i386 Renderer AnimationFile borrowed getter,
 # 3 independent E8 from original 1,522B Card result HUD Boss.
 [units.card_hud_renderer_file_getter_20]
-source = "src/CardHudResult1522.cpp"
-object = "build/core1004-canonical/CardHudResult1522.obj"
+source = "src/AsciiTransition.cpp"
+object = "build/gpt61-ascii-transition/Transition.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeCardRendererFileView::current_file_437950"]
-symbol = "?current_file_437950@NativeCardRendererFileView@th20@@QAEPAVAnimationFile@2@XZ"
+functions = ["th20::AsciiInf::current_animation_file"]
+symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ"
 target_address = 0x00437950
 size = 20
 relocations = []
@@ -28897,24 +28897,24 @@ size = 797
 relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x31, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
-  { offset = 0x46, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x46, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x4B, type = "REL32", symbol = "?set_font_488b00@NativeCardAsciiDrawView@th20@@QAEXH@Z", target = 0x00488B00 },
-  { offset = 0x53, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x53, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x58, type = "REL32", symbol = "?set_layer_488a00@NativeCardAsciiDrawView@th20@@QAEXH@Z", target = 0x00488A00 },
   { offset = 0x60, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
-  { offset = 0x71, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x71, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x76, type = "REL32", symbol = "?set_color_alpha_488940@NativeCardAsciiDrawView@th20@@QAEXE@Z", target = 0x00488940 },
   { offset = 0x96, type = "DIR32", symbol = "?native_card_y_37_56fe78@th20@@3MB", target = 0x0056FE78 },
   { offset = 0xA4, type = "DIR32", symbol = "?native_card_x_266_56fe80@th20@@3MB", target = 0x0056FE80 },
   { offset = 0xB1, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
-  { offset = 0xC6, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0xC6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0xCB, type = "REL32", symbol = "?render_number_46cd40@NativeCardAsciiDrawView@th20@@QAEXABUVector3@2@IHD@Z", target = 0x0046CD40 },
   { offset = 0xE0, type = "DIR32", symbol = "?native_card_y_37_56fe78@th20@@3MB", target = 0x0056FE78 },
   { offset = 0xEE, type = "DIR32", symbol = "?native_card_x_282_56fe84@th20@@3MB", target = 0x0056FE84 },
   { offset = 0xFB, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x106, type = "DIR32", symbol = "$SG54914", target = 0x0056FDF8 },
   { offset = 0x10B, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
-  { offset = 0x115, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x115, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x11A, type = "REL32", symbol = "?render_text_46ce90@NativeCardAsciiDrawView@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
   { offset = 0x12D, type = "DIR32", symbol = "?native_card_y_37_56fe78@th20@@3MB", target = 0x0056FE78 },
   { offset = 0x13B, type = "DIR32", symbol = "?native_card_x_360_56fe88@th20@@3MB", target = 0x0056FE88 },
@@ -28926,7 +28926,7 @@ relocations = [
   { offset = 0x197, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
   { offset = 0x1AE, type = "DIR32", symbol = "$SG54917", target = 0x0056FDFC },
   { offset = 0x1B3, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
-  { offset = 0x1BD, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x1BD, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x1C2, type = "REL32", symbol = "?render_text_46ce90@NativeCardAsciiDrawView@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
   { offset = 0x1CE, type = "DIR32", symbol = "?native_card_records_5c6108@th20@@3PAUNativeCardRecordArchive@1@A", target = 0x005C6108 },
   { offset = 0x1D3, type = "REL32", symbol = "?native_primary_records_50fc50@th20@@YIPAUNativeCardRecordArchive@1@PAU21@@Z", target = 0x0050FC50 },
@@ -28935,7 +28935,7 @@ relocations = [
   { offset = 0x208, type = "REL32", symbol = "?native_primary_records_50fc50@th20@@YIPAUNativeCardRecordArchive@1@PAU21@@Z", target = 0x0050FC50 },
   { offset = 0x225, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
   { offset = 0x23B, type = "DIR32", symbol = "$SG54920", target = 0x0056FE04 },
-  { offset = 0x244, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x244, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x24A, type = "REL32", symbol = "?render_format_46c990@NativeCardAsciiDrawView@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
   { offset = 0x258, type = "DIR32", symbol = "?native_card_records_5c6108@th20@@3PAUNativeCardRecordArchive@1@A", target = 0x005C6108 },
   { offset = 0x25D, type = "REL32", symbol = "?native_primary_records_50fc50@th20@@YIPAUNativeCardRecordArchive@1@PAU21@@Z", target = 0x0050FC50 },
@@ -28944,13 +28944,13 @@ relocations = [
   { offset = 0x292, type = "REL32", symbol = "?native_primary_records_50fc50@th20@@YIPAUNativeCardRecordArchive@1@PAU21@@Z", target = 0x0050FC50 },
   { offset = 0x2AF, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
   { offset = 0x2C9, type = "DIR32", symbol = "$SG54921", target = 0x0056FE10 },
-  { offset = 0x2D2, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x2D2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x2D8, type = "REL32", symbol = "?render_format_46c990@NativeCardAsciiDrawView@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
-  { offset = 0x2E3, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x2E3, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x2E8, type = "REL32", symbol = "?set_font_488b00@NativeCardAsciiDrawView@th20@@QAEXH@Z", target = 0x00488B00 },
-  { offset = 0x2F0, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x2F0, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x2F5, type = "REL32", symbol = "?set_layer_488a00@NativeCardAsciiDrawView@th20@@QAEXH@Z", target = 0x00488A00 },
-  { offset = 0x300, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x300, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x305, type = "REL32", symbol = "?set_color_alpha_488940@NativeCardAsciiDrawView@th20@@QAEXE@Z", target = 0x00488940 },
   { offset = 0x315, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -33052,22 +33052,22 @@ relocations = [
   { offset = 0x1B7, type = "REL32", symbol = "?start_spell_effects_488a60@NativeCardHudView@th20@@QAEXXZ", target = 0x00488A60 },
   { offset = 0x1CD, type = "REL32", symbol = "?bomb_controller@th20@@YAPAVBombController@1@H@Z", target = 0x00478040 },
   { offset = 0x1D7, type = "REL32", symbol = "?active_478130@NativeCardStartBombView@th20@@QBE_NXZ", target = 0x00478130 },
-  { offset = 0x20F, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
-  { offset = 0x214, type = "REL32", symbol = "?current_file_437950@NativeCardRendererFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
+  { offset = 0x20F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x214, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
   { offset = 0x22E, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
-  { offset = 0x245, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x245, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x24A, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00470670 },
   { offset = 0x269, type = "DIR32", symbol = "$SG209907", target = 0x0056FE1C },
   { offset = 0x278, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
-  { offset = 0x28F, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
-  { offset = 0x294, type = "REL32", symbol = "?current_file_437950@NativeCardRendererFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
+  { offset = 0x28F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x294, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
   { offset = 0x2AE, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x2C8, type = "REL32", symbol = "?__autoclassinit2@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
   { offset = 0x2D4, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@QBD@Z", target = 0x0046A830 },
   { offset = 0x2FA, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
   { offset = 0x30E, type = "REL32", symbol = "??0NativeCardTextPayload@th20@@QAE@PAUCard@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@1@@Z", target = 0x00486B70 },
   { offset = 0x326, type = "REL32", symbol = "??$?0UNativeCardTextPayload@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUNativeCardTextPayload@th20@@@Z", target = 0x00486800 },
-  { offset = 0x32C, type = "DIR32", symbol = "?native_card_renderer_5c0698@th20@@3PAUNativeCardRendererFileView@1@A", target = 0x005C0698 },
+  { offset = 0x32C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x331, type = "REL32", symbol = "?enqueue_470180@NativeCardAsciiTaskQueueView@th20@@QAEXV?$function@$$A6AXXZ@std@@@Z", target = 0x00470180 },
   { offset = 0x340, type = "REL32", symbol = "??1NativeCardTextPayload@th20@@QAE@XZ", target = 0x0046ADE0 },
   { offset = 0x34A, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
@@ -39892,4 +39892,23 @@ size = 46
 relocations = [
   { offset = 0xB, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
   { offset = 0x1E, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.ascii_transition_animation]
+source = "src/AsciiTransition.cpp"
+object = "build/gpt61-ascii-transition/Transition.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::create_transition_animation"]
+symbol = "?create_transition_animation@AsciiInf@th20@@QAEXMM@Z"
+target_address = 0x004A0AA0
+size = 174
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x25, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x38, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x46, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x5C, type = "REL32", symbol = "??8AnimationHandle@th20@@QBE_NI@Z", target = 0x00449430 },
+  { offset = 0x6B, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
+  { offset = 0x8F, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0xA4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]

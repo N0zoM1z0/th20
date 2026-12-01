@@ -1,5 +1,6 @@
 #include "Animation.hpp"
 #include "ParticleEffectInfoLookup26.hpp"
+#include "TextLine.hpp"
 #include "ItemResourceOwners.hpp"
 #include "Vector2.hpp"
 #include "AnimationVector2CoordinateNormalize95.hpp"
@@ -16,7 +17,6 @@
 #include "AnimationCornerProjectionOwner.hpp"
 #include "AnimationHandle.hpp"
 #include "NativeAnimationLegacyFileView.hpp"
-#include "NativeCardRendererFileView.hpp"
 #include "Motion.hpp"
 #include "Interpolation.hpp"
 #include "ClockScalar.hpp"
@@ -366,7 +366,7 @@ LAB_0042c528:
           local_d8 = (*local_5e4)(this,local_d8);
         }
         if ((int)local_d8 < 0) {
-          reinterpret_cast<AnimationFile*>(native_card_renderer_5c0698->current_file_437950())->apply_sprite(this, 0x120);
+          reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
           local_5ec = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
@@ -402,7 +402,7 @@ LAB_0042c528:
           local_e8 = (*local_5f0)(this,local_130);
         }
         if ((int)local_e8 < 0) {
-          reinterpret_cast<AnimationFile*>(native_card_renderer_5c0698->current_file_437950())->apply_sprite(this, 0x120);
+          reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
           local_5f8 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
@@ -455,7 +455,7 @@ LAB_0042c528:
           local_ec = (*local_6e4)(this,random_value % local_138 + local_13c);
         }
         if (local_ec < 0) {
-          reinterpret_cast<AnimationFile*>(native_card_renderer_5c0698->current_file_437950())->apply_sprite(this, 0x120);
+          reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
           local_604 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();

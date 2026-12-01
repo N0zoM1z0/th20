@@ -4,7 +4,6 @@
 #include "Card.hpp"
 #include "NativeCardStartFlagsView.hpp"
 #include "NativeCardFinishViews.hpp"
-#include "NativeCardRendererFileView.hpp"
 #include "NativeCardSpellViews.hpp"
 #include "NativeCardTextPayload.hpp"
 #include "NativeCardAsciiTaskQueueView.hpp"
@@ -99,11 +98,11 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
     // resource via its original 20B member getter. The text handle instead
     // uses the 16B getter for the independent shared text-file owner.
     // All three reads and spawns are independent original E8 calls.
-    info_handles[0] = native_card_renderer_5c0698->current_file_437950()->spawn(
+    info_handles[0] = current_ascii->current_animation_file()->spawn(
         nullptr,0,-1,nullptr);
-    info_handles[1] = reinterpret_cast<AsciiInf*>(native_card_renderer_5c0698)
+    info_handles[1] = current_ascii
         ->text_animation_file()->spawn("text",player_index+0x16,-1,nullptr);
-    info_handles[2] = native_card_renderer_5c0698->current_file_437950()->spawn(
+    info_handles[2] = current_ascii->current_animation_file()->spawn(
         nullptr,1,-1,nullptr);
 
     // The original PMR display name outlives its captured text payload,
@@ -112,7 +111,7 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
     // is a temporary consumed by std::function; it is destroyed immediately
     // after enqueue, before sound and effect operations.
     std::pmr::string display_name(spell_name);
-    reinterpret_cast<NativeCardAsciiTaskQueueView*>(native_card_renderer_5c0698)->
+    reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)->
         enqueue_470180(std::function<void()>(NativeCardTextPayload(
             this,display_name,info_handles[1].resolve())));
     process_sound.request_effect(0x21,0);

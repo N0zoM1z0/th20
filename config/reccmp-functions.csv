@@ -1466,7 +1466,7 @@ th20::NativeSpellRecordView::increment_attempt_488590,0x00488590,function
 th20::NativeHudAnimationView::start_stage_4888e0,0x004888E0,function
 th20::NativeCardHudView::start_spell_effects_488a60,0x00488A60,function
 th20::NativeCardHudView::report_spell_result_4b90e0,0x004B90E0,function
-th20::NativeCardRendererFileView::current_file_437950,0x00437950,function
+th20::AsciiInf::current_animation_file,0x00437950,function
 th20::NativeCardBombActiveView::active_478130,0x00478130,function
 th20::NativeCardTextPayload::NativeCardTextPayload,0x00486B70,function
 th20::NativeCardTextPayload::~NativeCardTextPayload,0x0046ADE0,function
@@ -2151,3 +2151,4 @@ std::_Destroy_range<pmr::string>,0x004A18A0,function
 std::allocator_traits<pmr::polymorphic_allocator<pmr::string>>::destroy,0x004A2980,function
 std::destroy_at<pmr::string>,0x004A29B0,function
 std::pmr::string::scalar_deleting_destructor,0x004A4000,function
+th20::AsciiInf::create_transition_animation,0x004A0AA0,function
