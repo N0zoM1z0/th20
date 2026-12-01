@@ -1,4 +1,50 @@
-# CORE/RECON-304 — complete typed Bullet single-group drawing loop (nonexact)
+# Bullet single-group drawing: argument staging frontier
+
+## Current pinned-compiler result
+
+The maintained draw-group still emits 283 bytes against the complete 273-byte
+native function at `0x0047DB70`. A fresh baseline reproduces the two extra
+SSE offset spills and the 24-byte frame; native uses a 20-byte frame. All eight
+external relocation roles are independently known. Simplifying the named
+`offset` into the call argument increases the candidate to 293 bytes: current
+MSVC stores both argument values before filling the outgoing argument stack.
+The native sequence pushes pi/two directly, calls the Angle conversion and
+pushes its x87 result before `add_angles`.
+
+These are complete current-header probes with locked MSVC 19.44.35211 x86:
+
+| Source/profile change | Complete bytes | Result |
+| --- | ---: | --- |
+| Public source with named offset | 283 | Nonexact baseline |
+| Direct pi/two argument | 293 | Adds staging for both arguments |
+| Direct arguments with scalar braces | 293 | Same staging |
+| Direct argument plus `/permissive` | 293 | Same staging |
+| Direct argument with private in-class Angle getter definition | 293 | Same staging |
+
+The common profile is C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
+/sdl /EHsc`. The inline trial changes definition visibility only; its body is
+the existing `return value`, with no invented exception specification. These
+results reject those specific source forms under this profile. They do not
+justify changing the public getter ABI or moving a shared definition.
+
+Evidence is `.analysis/gpt61-bullet-draw-group/{probe.py,probe.log,native.asm}`,
+the five objects and receipts in `build/gpt61-bullet-draw-group/`, and retained
+source files. `baseline-context/` contains all 21 repository headers at the
+baseline receipt's hashes and the three source forms; `inline-context/`
+preserves the separate getter hypothesis. Permissive uses DirectArgument.cpp
+with its recorded extra flag. The native listing was exported through the
+attested Ghidra workflow during Bullet creation.
+
+Public native source and the canonical graph are unchanged by these probes;
+replay scope is zero and no exact credit is added. The target retains its
+locked hash and canonical objects retain their last build-receipt hashes;
+see `products-check.log`. All probe jobs are terminal.
+
+## Earlier investigations
+
+The sections below describe historical checkpoints. Their core371–375 raw
+probe files are no longer present; the fresh inputs above are retained for
+reproduction. Avoid repeating the new argument forms as speculative fixes.
 
 ## CORE/RECON-375 — native byte bitfield and full affected-only regression
 

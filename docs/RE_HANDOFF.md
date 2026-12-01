@@ -43,14 +43,14 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-The fresh native listing includes the complete 273-byte Bullet draw-group at
-`0x0047DB70`. Its pi/two result is pushed directly before the Angle accessor;
-maintained source has a named offset and two extra SSE spills (283 bytes).
-Read [the existing frontier](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) before
-a private current-header baseline and a bounded direct-argument expression
-trial. The old core371–375 raw probe files cited there are no longer present;
-do not repeat their floating-point/profile matrix without new evidence.
-The new listing is `.analysis/gpt61-bullet-creation/support-and-draw.asm`.
+[Bullet draw-group](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md) remains
+nonexact: the fresh public baseline is 283 bytes against native 273. Direct
+arguments, scalar braces, `/permissive` and private Angle getter visibility all
+emit 293 bytes with both arguments staged. Five full objects/receipts and 21
+baseline headers are retained under `.analysis/gpt61-bullet-draw-group/` and
+`build/gpt61-bullet-draw-group/`. Public source is unchanged, exact replay scope
+is zero, and all jobs are terminal. Do not repeat those forms or the missing
+historical core371–375 profile matrix as speculative fixes.
 
 The remaining enable slot points to `0x004216A0`, the existing 53-byte callback
 body, whereas base TaskInfo enable uses the separate 20-byte wrapper at
