@@ -44385,3 +44385,79 @@ relocations = [
   { offset = 0x39, type = "REL32", symbol = "??$move@AAPAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@AAPAU1@@Z", target = 0x0040B280 },
   { offset = 0x4D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.bullet_controller_initialize]
+source = "src/BulletInitialize.cpp"
+object = "build/gpt61-bullet-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::initialize"]
+symbol = "?initialize@BulletController@th20@@QAEHH@Z"
+target_address = 0x00480FA0
+size = 602
+relocations = [
+  { offset = 0x1A, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x27, type = "DIR32", symbol = "$SG97334", target = 0x0056FC80 },
+  { offset = 0x2F, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x34, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x4E, type = "DIR32", symbol = "$SG97335", target = 0x0056FC8C },
+  { offset = 0x53, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x58, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x6C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x71, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x80, type = "REL32", symbol = "?set_bullet_controller@Context@th20@@QAEXPAUBulletController@2@@Z", target = 0x004117A0 },
+  { offset = 0x8C, type = "REL32", symbol = "?select_context@BulletController@th20@@QAEXH@Z", target = 0x00486530 },
+  { offset = 0x9C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xA1, type = "REL32", symbol = "?select_view@AnimationPoolOwner@th20@@QAEXH@Z", target = 0x004776A0 },
+  { offset = 0xAC, type = "REL32", symbol = "?data@?$array@UBullet@th20@@$0HNB@@std@@QAEPAUBullet@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0xC8, type = "REL32", symbol = "??A?$array@UBullet@th20@@$0HNB@@std@@QAEAAUBullet@th20@@I@Z", target = 0x0047C6A0 },
+  { offset = 0xD8, type = "DIR32", symbol = "?bullet_update_callback@th20@@YAHPAX@Z", target = 0x004849D0 },
+  { offset = 0xDF, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0xF1, type = "DIR32", symbol = "?bullet_draw_callback@th20@@YAHPAX@Z", target = 0x00485310 },
+  { offset = 0xF8, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0x117, type = "REL32", symbol = "?reset@?$IntrusiveList@UBullet@th20@@@th20@@QAEXPAUBullet@2@@Z", target = 0x0044A640 },
+  { offset = 0x12C, type = "REL32", symbol = "?reset@?$IntrusiveList@UBullet@th20@@@th20@@QAEXPAUBullet@2@@Z", target = 0x0044A640 },
+  { offset = 0x143, type = "REL32", symbol = "??$?RAAV?$array@UBullet@th20@@$0HNB@@std@@@_Cpo@_Begin@ranges@std@@SA?A_PAAV?$array@UBullet@th20@@$0HNB@@3@@Z", target = 0x0047A820 },
+  { offset = 0x15C, type = "REL32", symbol = "?size@?$array@UBullet@th20@@$0HNB@@std@@QBEIXZ", target = 0x004865F0 },
+  { offset = 0x16E, type = "REL32", symbol = "?size@?$array@UBullet@th20@@$0HNB@@std@@QBEIXZ", target = 0x004865F0 },
+  { offset = 0x18A, type = "REL32", symbol = "??0?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAE@V?$_Array_iterator@UBullet@th20@@$0HNB@@1@H@Z", target = 0x0045F310 },
+  { offset = 0x19A, type = "DIR32", symbol = "?default_sentinel@std@@3Udefault_sentinel_t@1@B", target = 0x0056F348 },
+  { offset = 0x1B8, type = "REL32", symbol = "??$?0V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QAE@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@2@Udefault_sentinel_t@2@@Z", target = 0x00467F50 },
+  { offset = 0x1C8, type = "REL32", symbol = "?__autoclassinit2@?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x1D4, type = "REL32", symbol = "?begin@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QBE?AV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@3@XZ", target = 0x00451620 },
+  { offset = 0x1E0, type = "REL32", symbol = "?end@?$subrange@V?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@Udefault_sentinel_t@2@$00@ranges@std@@QBE?AUdefault_sentinel_t@3@XZ", target = 0x00470540 },
+  { offset = 0x1EB, type = "REL32", symbol = "??E?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAEAAV01@XZ", target = 0x0047C730 },
+  { offset = 0x1FA, type = "REL32", symbol = "??8std@@YA_NABV?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@0@Udefault_sentinel_t@0@@Z", target = 0x0046B1E0 },
+  { offset = 0x20C, type = "REL32", symbol = "??D?$counted_iterator@V?$_Array_iterator@UBullet@th20@@$0HNB@@std@@@std@@QAE@XZ", target = 0x0046B250 },
+  { offset = 0x23E, type = "REL32", symbol = "?prepend@?$IntrusiveList@UBullet@th20@@@th20@@QAEXPAV?$IntrusiveLink@UBullet@th20@@@2@@Z", target = 0x0044A6B0 },
+  { offset = 0x24D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.bullet_controller_update_callback]
+source = "src/BulletInitialize.cpp"
+object = "build/gpt61-bullet-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::bullet_update_callback"]
+symbol = "?bullet_update_callback@th20@@YAHPAX@Z"
+target_address = 0x004849D0
+size = 65
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0xE, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x13, type = "REL32", symbol = "?update_suppressed@GameController@th20@@QBEHXZ", target = 0x00424030 },
+  { offset = 0x3B, type = "REL32", symbol = "?rebuild_active_bullets@BulletController@th20@@QAEHXZ", target = 0x0047D600 },
+]
+
+[units.bullet_controller_draw_callback]
+source = "src/BulletInitialize.cpp"
+object = "build/gpt61-bullet-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::bullet_draw_callback"]
+symbol = "?bullet_draw_callback@th20@@YAHPAX@Z"
+target_address = 0x00485310
+size = 44
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0xE, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x13, type = "REL32", symbol = "?draw_suppressed@GameController@th20@@QBEIXZ", target = 0x00485AE0 },
+  { offset = 0x26, type = "REL32", symbol = "?draw_groups@BulletController@th20@@QAEHXZ", target = 0x0047DC90 },
+]

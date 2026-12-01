@@ -2359,3 +2359,6 @@ std::_Ptr_base<EtamaArgInf>::_Swap,0x00484750,function
 std::_Ref_count_base::_Decref,0x00484590,function
 std::_Ref_count_base::_Decwref,0x004845C0,function
 std::swap<EtamaArgInf*>,0x0040B5D0,function
+th20::BulletController::initialize,0x00480FA0,function
+th20::bullet_update_callback,0x004849D0,function
+th20::bullet_draw_callback,0x00485310,function

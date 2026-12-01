@@ -91,8 +91,8 @@ flow and the shared EH records. Original vector source/object/receipt copies
 and the retired unit block retain the evidence for the corrected attribution;
 historical receipts are unchanged.
 
-The controller's enable override and startup/callback registration remain
-open. Its enable slot reaches the 53-byte callback body at `0x004216A0`, while
+[Initialization and both callbacks](BULLET_INITIALIZATION_EXACT.md) are now
+exact. The controller's enable override remains open. Its enable slot reaches the 53-byte callback body at `0x004216A0`, while
 base TaskInfo enable uses the distinct 20-byte wrapper at `0x00421680`.
 The existing class/RTTI spelling is still neutral; this batch accepts the
 listed code and EH contributions, not a linked whole-game image.

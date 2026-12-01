@@ -131,10 +131,11 @@ struct BulletController final : TaskInfo {
     std::int32_t view_index;
     Context* context;
     BulletController() noexcept;
-    // Whole callback registration and controller retirement remain open.
+    // Callback registration and retirement use the live indexed Session Context.
     ~BulletController() override;
     void enable() override;
     void disable() override;
+    std::int32_t initialize(std::int32_t index);
     void reset_for_stage();
     void select_context(std::int32_t index);
     AnimationFile* animation_file() const;

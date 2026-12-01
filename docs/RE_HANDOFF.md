@@ -6,38 +6,31 @@ native jobs. Query Ghidra only through `scripts/ghidra.py`.
 
 ## Accepted work and evidence
 
-[Bullet controller lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) is now exact:
-258 destructor code bytes plus five owned INT3 bytes, with its complete
-49-byte compiler deleting wrapper. The full SDK metadata cleanup chain also
-matches, including the native 85-byte pointer swap and both atomic count
-releases. All eleven units in `src/BulletControllerLifetime.cpp` compare 691
-bytes. Only the game-specific destructor adds authored credit: 258 bytes.
+[Bullet initialization and frame callbacks](BULLET_INITIALIZATION_EXACT.md)
+now match all 602/65/44 bytes, adding 711 authored bytes. Initialization
+loads slot 7, preserves its failure diagnostic, publishes the live indexed
+Context, registers disabled update/draw nodes and fills the free pool with
+2,000 indexed slots. Update advances age only after Game suppression passes.
 
-The old 20-byte vector-destructor attribution at `0x0047C300` was wrong. Its
-entire 32-byte callee is shared-pointer control release. Canonical ownership
-is now `shot_shared_ptr_destructor_library` in the lifetime source; the old
-vector instantiation and its 158-byte `_Tidy` are retired. This transfer adds
-no duplicate physical credit. The vector source's six remaining operations
-retain every runtime byte and relocation role.
+The added Bullet member declaration selects 162 existing units in 55 providers
+through captured include closures. With the new source, **165/165 complete
+comparisons pass from 56 fresh providers**. Every old provider retains all
+runtime bytes and relocation roles. The target and 1,238 unaffected canonical
+files retain their hashes. All eight nonexact frontier source/include closures
+and receipts are unchanged; prior comparisons are reused without cold builds.
+No whole-graph replay was needed. `config/claims.csv` remains header-only.
 
-Validation is 17/17 complete units in two fresh providers, plus ten complete
-existing-object comparisons for the known shared-destructor consumers. No
-shared header changed. All other 1,344 canonical files and the target retain
-their hashes. Eight nonexact frontier source/include closures and receipts
-are unchanged, so their prior complete comparisons are reused. No whole-graph
-or frontier cold replay was needed. `config/claims.csv` remains header-only.
+Evidence in `.analysis/gpt61-bullet-initialize/` includes `canonical-proof.log`,
+`replay.log`, `products-check.log`, `runtime-differences.json` and the attested
+native/callback listings. `prove.py --canonical` covers every emitted function,
+all new control flow and the unchanged two generic-list helper differences.
+All jobs in this batch are terminal; do not poll their old session handles.
 
-Evidence is in `.analysis/gpt61-bullet-lifetime/`: `canonical-proof.log`,
-`replay.log`, `consumer-recheck.log`, `products-check.log`,
-`vector-runtime-differences.json` and the attested native/EH/support listings.
-`prove.py --canonical` reproduces every emitted function and the shared EH
-records. Old vector source/object/receipt copies and the retired unit block
-preserve the corrected attribution's evidence. All jobs from this batch are
-terminal; do not restart or poll their old session handles.
-
-The earlier [Bullet stage reset](BULLET_STAGE_RESET_EXACT.md) and
-[StoneMenu/Cursor](STONE_MENU_TRANSITION_EXACT.md) comparisons remain valid.
-Generate current progress from the canonical ledgers:
+[Bullet lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) and
+[stage reset](BULLET_STAGE_RESET_EXACT.md) retain their full comparisons.
+The lifetime source owns the true shared-pointer cleanup at `0x0047C300`;
+the earlier vector-destructor attribution is corrected. Generate current
+progress from the canonical ledgers:
 
 ```bash
 scripts/repo-python scripts/report-reconstruction-status.py --summary
@@ -45,19 +38,25 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-Review Bullet initialization at `0x00480FA0`, its allocator/factory at
-`0x0047B5F0` and the remaining enable protocol through attested Ghidra.
-The actual enable slot points to `0x004216A0`, the existing 53-byte callback
-body, whereas base TaskInfo enable points to the separate 20-byte wrapper at
-`0x00421680`. Preserve that distinction and the shared semantic owner.
-Original RTTI spelling and whole-program template/COMDAT selection remain
-separate from the accepted code/EH extents.
+Continue the same Bullet creation protocol: its 92-byte factory at
+`0x00486630` and 73-byte allocation at `0x0047B5F0`. Allocation requests
+`0x286DA8`, checks null, preclears and constructs. Native RTTI string
+`.?AVBulletInf@@` at `0x005B47E0` supports a private class-key trial like Card;
+public BulletController still uses struct. Preserve the private header context
+and derive the actual captured include closure before changing forward
+references or mangled bindings. The factory's earlier decompilation is in
+`.analysis/gpt61-game-load-factories/factories.c`.
 
-The generic list reset/prepend helpers still have ModRM differences. Follow
-the existing investigations linked from the reset note before repeating
-source trials. Pause transition `0x004E5F30` (359 bytes) remains private
-analysis in `.analysis/gpt61-pause-transition/native.asm` and needs a real
-Pause owner. Dialogue and the deeper SDK copy chain remain open; see
+The remaining enable slot points to `0x004216A0`, the existing 53-byte callback
+body, whereas base TaskInfo enable points to the separate 20-byte wrapper at
+`0x00421680`. Preserve that distinction and one shared semantic owner.
+Original RTTI spelling and whole-program COMDAT selection remain open.
+
+The generic list reset/prepend helpers retain their known ModRM differences;
+read the investigations linked from the reset note before repeating trials.
+Pause transition `0x004E5F30` (359 bytes) remains private analysis in
+`.analysis/gpt61-pause-transition/native.asm` and needs a real Pause owner.
+Dialogue and the deeper SDK copy chain remain open; see
 [Ascii private frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md).
 
 ## Protected products
@@ -68,9 +67,11 @@ Preserve the Japanese TH20 v1.00a Steamless target, `resources/th20.exe`,
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`
 
 The embedded title/replay label is 1.00c in this same locked file. No playable
-whole-game build has been linked or runtime-validated. New lifetime products
-are `build/gpt61-bullet-lifetime/Lifetime.obj` and its receipt. The six vector
-operations retain `build/core254-canonical/ShotMetadataVectorInstantiation.obj`.
-The reset provider and all eight latest frontier pairs remain under
-`build/gpt61-bullet-reset/`. Preserve all other canonical products, supplied
-`../game_exe/`, pinned tools, this game's Wine prefix and Ghidra project.
+whole-game build has been linked or runtime-validated. New initialization
+products are `build/gpt61-bullet-initialize/Initialize.obj` and its receipt.
+Existing lifetime/reset providers retain their canonical paths with fresh
+receipts. The six vector operations remain at
+`build/core254-canonical/ShotMetadataVectorInstantiation.obj`; all eight latest
+frontier pairs remain under `build/gpt61-bullet-reset/`. Preserve all other
+canonical products, supplied `../game_exe/`, pinned tools, this game's Wine
+prefix and Ghidra project.

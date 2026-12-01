@@ -2356,3 +2356,6 @@ std::_Ptr_base<EtamaArgInf>::_Swap
 std::_Ref_count_base::_Decref
 std::_Ref_count_base::_Decwref
 std::swap<EtamaArgInf*>
+th20::BulletController::initialize
+th20::bullet_update_callback
+th20::bullet_draw_callback
