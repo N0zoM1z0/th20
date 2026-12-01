@@ -1,11 +1,10 @@
 # StoneMenu transition and configuration protocol
 
-Seventeen private contributions reproduce the complete StoneMenu transition,
-its configuration helpers and rendering support: 3,031 compared bytes including
-the PlayerRecord selector's switch table. Public acceptance is pending the
-current affected-only replay and full product/frontier checks. The candidates
-are configured in `match-units.toml` and registered as source-present, with
-origins recorded separately. They have no new acceptance-ledger credit.
+Seventeen complete canonical units reproduce the StoneMenu transition,
+configuration helpers and rendering support: 3,031 compared bytes, including
+the PlayerRecord selector's complete switch table. The transition, availability
+predicate and choice updater add 1,910 authored bytes. The SDK accessor retains
+library classification; other new support origins remain pending.
 
 The locked target is Japanese TH20 v1.00a Steamless. All candidates use MSVC
 19.44.35211 with `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
@@ -70,7 +69,7 @@ matches all 36 native bytes at `0x005745A0`. Independent consumers at
 bindings use unique four-byte-aligned constant storage, plus existing canonical
 roles. Only the aligned 800.0 occurrence is used as the float binding.
 
-## Evidence and pending validation
+## Evidence and validation
 
 Evidence is under `.analysis/gpt61-stone-menu-transition/`. `native.asm`,
 `support.asm`, `owner-leaves.asm`, `leaf.asm`, `constructor.c`, `remaining.c`
@@ -87,16 +86,36 @@ match completely. Card's migrated wrapper and its 34-byte callback retain
 their full contributions. No smaller extent is used to hide a difference.
 
 Nine changed public headers plus Card's owner migration select 1,489 old units
-in 458 captured providers. The current filtered replay covers 1,506 units
-and builds 461 providers. After it finishes, run `prove.py --canonical`,
-`check_products.py` and `recheck_frontiers.py` at reduced priority, serially.
-The runtime comparison permits only the exact old-to-new event-wrapper symbol
-rename; literal bytes, complete sections and all other roles must agree.
-The source checkpoint records the SDK array accessor as library code and
-retains pending origins for trivial range/forwarding/color/cursor support. The
-three game-specific transition/availability/choice-update bodies have authored
-origin classifications, with their new exact credit deferred until the full
-validation completes. Two overload display names include their full parameter
-lists to distinguish them from existing canonical functions; this metadata
-change adds no compiler input or replay scope. The generic Cursor exclusion predicate remains a declared interface;
-its next private candidate is `CursorSelection.cpp` in the evidence directory.
+in 458 captured providers. All **1,506/1,506 affected-only comparisons pass
+from 461 fresh providers**. `canonical-proof.log` verifies all seventeen new
+units, their EH graphs and the transferred Card callback through fresh public
+objects. Canonical products are `build/gpt61-stone-menu-transition/Menu.obj`,
+`Progress.obj`, `Support.obj` and their original fresh receipts.
+
+The full runtime-section comparison preserves all 456 other old providers,
+allowing only the precise Card event-wrapper name transfer. Two providers have
+reviewed CString storage reorderings. ProgressFileWrite moves its three local
+diagnostics ahead of filename and SDK formatting strings; Curve rectangle
+cancellation swaps its allocation diagnostic and `bullet` literal. Each changes
+one zero alignment byte. The bounded check verifies the complete byte-block
+moves, all symbol offsets, unchanged code and every reference role, and rejects
+a changed payload byte or a one-byte reference misbinding. The initial failure
+is retained in `products-check-initial.log`; the successful review is in
+`products-check.log` and `runtime-differences.json`.
+
+All eight affected frontier candidates retain their complete prior code and
+relocation roles, including the 39,764-byte VM, 6,300-byte AnimationPool draw
+and 622-byte Dialogue candidates. They remain nonexact. New pairs are under
+`build/gpt61-stone-menu-transition/`; `frontier-recheck.log` records their full
+comparisons. The target and 420 unaffected canonical files retain their hashes.
+No whole-graph replay was run.
+
+`prove.py --canonical` remains the complete new-unit/EH proof recipe. Source
+changes require its current affected source filters; shared-header changes
+expand through captured include closures. Two overload display names include
+full parameter lists to distinguish them from existing functions. Changing
+those display names added no compiler input or replay scope.
+
+The Cursor exclusion predicate remains a declared interface at `0x0046A4D0`.
+Its next private `std::any_of` candidate is `CursorSelection.cpp` in the same
+evidence directory; this acceptance gives that source-absent callee no credit.
