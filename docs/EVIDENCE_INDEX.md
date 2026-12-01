@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Bullet creation and natural compiler preclear](BULLET_CREATION_EXACT.md) — complete typed allocation and factory, RTTI-supported class category, shared cleanup and a canonical SDK ownership-level check.
 - [Bullet initialization and frame callbacks](BULLET_INITIALIZATION_EXACT.md) — complete 602-byte resource/Context/free-pool setup, disabled scheduler registration and both suppression-aware callbacks.
 - [Bullet controller lifetime and shared metadata cleanup](BULLET_CONTROLLER_LIFETIME_EXACT.md) — complete 258-byte destructor plus owned alignment, sized deleting wrapper, full SDK cleanup chain and corrected former vector-destructor attribution.
 - [Bullet stage-reset storage and range protocol](BULLET_STAGE_RESET_EXACT.md) — actual SDK array ownership, complete 592-byte reset, seventeen SDK contributions and preserved complete shared-header consumers.

@@ -115,7 +115,8 @@ struct Bullet {
 };
 using BulletPool = std::array<Bullet,2001>;
 using BulletHandles = std::array<AnimationHandle,2001>;
-struct BulletController final : TaskInfo {
+class BulletController final : public TaskInfo {
+public:
     Bullet* next_bullet;
     Bullet* draw_heads[6];
     Bullet* draw_tails[6];

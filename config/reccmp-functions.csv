@@ -2362,3 +2362,6 @@ std::swap<EtamaArgInf*>,0x0040B5D0,function
 th20::BulletController::initialize,0x00480FA0,function
 th20::bullet_update_callback,0x004849D0,function
 th20::bullet_draw_callback,0x00485310,function
+th20::DiagnosticAllocator::allocate_object<BulletController>,0x0047B5F0,function
+th20::create_bullet_controller,0x00486630,function
+std::_Mutex_base::_Verify_ownership_levels,0x0040C050,function

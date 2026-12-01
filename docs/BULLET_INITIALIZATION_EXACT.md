@@ -54,15 +54,12 @@ Canonical products are `build/gpt61-bullet-initialize/Initialize.obj` and its
 receipt. Earlier [lifetime](BULLET_CONTROLLER_LIFETIME_EXACT.md) and reset
 products retain their complete comparisons.
 
-## Next allocation and enable questions
+## Allocation follow-up and remaining enable question
 
-The separate allocator at `0x0047B5F0` requests `0x286DA8` bytes, checks null,
-invokes the native preclear helper and then constructs BulletController.
-Its original `.?AVBulletInf@@` descriptor string is at `0x005B47E0`; no
-`.?AUBulletInf@@` descriptor occurs. This supports testing a genuine `class`
-key, as with [Card allocation](CARD_CREATION_EXACT.md), before implementing
-explicit clearing. The maintained struct spelling and neutral RTTI name are
-unchanged by this initialization checkpoint.
+[Creation and allocation](BULLET_CREATION_EXACT.md) now match all 92/73
+bytes. Native class-category evidence and the private compiler trial support
+the maintained class declaration and its natural preclear; complete linked
+RTTI naming remains separate work.
 
 The remaining enable slot points to the shared 53-byte callback body at
 `0x004216A0`, while TaskInfo's virtual wrapper occupies 20 bytes at

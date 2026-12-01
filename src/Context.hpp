@@ -5,7 +5,7 @@ class Player;
 class EffectInfo;
 class ItemInf;
 struct EnemyController;
-struct BulletController;
+class BulletController;
 struct PlayerRecord;
 class Card;
 class HitCtrlInf;
