@@ -23,65 +23,71 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current checkpoint
 
-[Front frame update](FRONT_FRAME_EXACT.md) closes `FrontInf::update()` at
-`0x004B2C90`: the complete 6,073-byte contribution, 1,496 instruction heads
-and 256 independent relocation fields. Fourteen supporting heads add 606
-bytes. Fifteen new units contain 6,679 bytes; the parent, transition reset,
-Enemy HUD suppression and Dialogue update add 6,307 authored bytes. Primitive
-accessors and forwarders retain unknown origins.
+[Front drawing and signed numeric text](FRONT_DRAW_EXACT.md) closes both Front
+draw members at `0x004B5790` (52 bytes) and `0x004B4730` (4,179 bytes). The
+secondary draw has 1,046 heads and 354 independently bound relocation fields.
+Twenty supporting heads add 2,393 bytes. The 22 new units contain 6,624 bytes;
+fourteen game-specific methods add 6,173 authored bytes. Primitive helpers and
+the generic pad formatter retain pending origins.
 
-The `+0x88` pair now contains real borrowed Animation pointers, corroborated
-by the separate producer at `0x004B5BB0`. The existing pointer-array model
-preserves the complete Front constructor. The frame retains timer ordering,
-live lookups, digit sprites, two boss panels, marker-fraction snapshots,
-distance hysteresis, Dialogue release and phase-health thresholds. The full
-shared getter establishes EnemyHealth `+0x08`, distinct from its `+0x10`
-threshold word. Dialogue update returns a full integer; Enemy HUD suppression
-returns bool. Two folded health getters add no duplicate physical credit.
+The source preserves elapsed/saved spell clocks, mixed-width score snapshots,
+live progress/power fractions, repeated text/shadow alpha observations and the
+gated boss clock. PlayerFeedback's complete 683-byte draw preserves combo
+catch-up, color cycling, singular/plural text and ordered Ascii restoration.
+The Ascii numeric overloads use signed int32 values: the native charconv
+backend handles a negative sign. The earlier padded overload declaration is
+corrected, preserving its old caller's bytes and physical target. The genuine
+320-row queue, scratch buffer, shadow color lane and mutex slot 18 remain on
+the real owner. Text enqueue and grouped-score formatting remain interfaces.
 
-Eight public headers and two existing implementations select 954 old units
-in 303 providers. **969/969 affected-only comparisons pass from 305 fresh
-providers**. All old providers retain every runtime section and relocation
-role, without semantic alias changes. All eight affected recent frontier
-candidates retain their complete prior code/roles and remain nonexact.
-The complete Game loading/default-array proof passes. The target, 714
-unaffected canonical object/receipt files and sixteen prior frontier files
-retain their hashes; the unchanged Stage table reuses its existing proof.
-Tracking validation passes. No native job is live.
+Six public headers select 578 old units in 117 providers. **600/600 affected-
+only canonical comparisons pass from 119 fresh providers.** All 117 old
+providers retain their complete runtime contents and relocation roles after
+normalizing the independently proven padded-int32 symbol change. The four
+affected VM, Dialogue, Phase and Progress frontier candidates retain their
+complete prior code/roles and remain nonexact; four other candidates reuse
+unchanged include-closure evidence. The complete Game load/default-array proof
+passes. The target, 1,090 unaffected canonical files and sixteen prior frontier
+files retain their captured hashes. The unchanged Stage table retains its
+complete runtime content and reuses its existing binding proof.
 
-Evidence is `.analysis/gpt61-front-frame/`: `update.asm`, `support.asm`,
-`support-extra.asm`, `interfaces-1.c`, `producer.c`, `constant-xrefs.txt`,
-`replay.log`, `canonical-proof.log`, `products-check.log`,
-`runtime-differences.json`, `frontier-recheck.log` and `loading-proof.log`.
-Canonical Frame/Support objects and the latest VM, Dialogue, Phase, Line,
-Infinite, Particle, Progress and Draw candidate objects/receipts are in
-`build/gpt61-front-frame/`. Private contexts and before-objects remain useful
-for the complete comparison. Future implementation changes need the affected
-source filters and `prove_frame.py --canonical`; header changes expand through
-captured include closures. Derive future frontier impact from their latest
-receipts.
+The new-unit proof covers both formatters' full EH code/data and the signed
+converter's complete 728-byte code/table contribution, 39-byte handler and
+36-byte FuncInfo. The current SDK's deeper char-pointer copy helper remains
+nonexact. Tracking validation passes. No native job is live.
 
-Earlier [score publication](FRONT_SCORE_ADVANCE_EXACT.md),
+Evidence is `.analysis/gpt61-front-draw/`: `draw.asm`, `support-full.asm`,
+`charconv-eh.asm`, `children.c`, `charconv.c`, `charconv-peer.c`,
+`data-xrefs.txt`, `digits-xrefs.txt`, `replay.log`, `canonical-proof.log`,
+`products-check.log`, `runtime-differences.json`, `frontier-recheck.log` and
+`loading-proof.log`. Canonical Draw/Support objects and the latest affected
+VM, Dialogue, Phase and Progress objects/receipts are in
+`build/gpt61-front-draw/`. Line, Infinite, Particle and AnimationPool Draw
+remain in `build/gpt61-front-frame/`. Preserve private contexts, the failed
+unsigned hypothesis and before-objects. Future implementation changes need
+the affected filters and `prove_draw.py --canonical`; header changes expand
+through current captured closures.
+
+Earlier [Front frame](FRONT_FRAME_EXACT.md), [score publication](FRONT_SCORE_ADVANCE_EXACT.md),
 [Game startup](GAME_STAGE_START_EXACT.md), [Game frame](GAME_FRAME_EXACT.md)
-and [Game loading](GAME_LOADING_EXACT.md) retain their evidence. The real
-Front result method keeps its complete 1,552-byte body/alignment/table unit.
-Its existing glyph method interface now has one shared declaration header.
+and [Game loading](GAME_LOADING_EXACT.md) retain their evidence. Front's real
+result method keeps its complete 1,552-byte body/alignment/table unit.
 
 ## Next agent
 
-Continue Front's draw members at `0x004B5790` (52 bytes) and `0x004B4730`
-(provisional 4,179 bytes). Inspect their complete native flow and call ABIs
-through the attested frontend before implementing them. Main-frame children
-`FrontInf::ensure_boss_profile_marker()` at `0x004B8F60` (230 bytes) and
-`Dialogue::execute_frame()` at `0x004B0720` have reviewed interfaces only.
-The marker helper's indexed StageDefinition words need a natural storage
-model before matching its debug index arithmetic.
+Continue Front's enable/resource protocol at `0x004B5BB0` (1,647 bytes),
+already exported in `.analysis/gpt61-front-frame/producer.c`. It corroborates
+the real Animation pointer pair at `+0x88`. The new drawing support leaves
+`format_grouped_score` at `0x00453500` (1,462 bytes) and Ascii text enqueue at
+`0x0046CA40` (provisional 467-byte code span) as reviewed interfaces. Reconcile
+the enqueue switch tables before accepting its extent.
 
-The complete 1,647-byte producer at `0x004B5BB0` is exported in
-`producer.c`; Front's full enable/resource protocol remains separate work.
-Existing start/clear spell methods still use borrowed
-Front views. Their two Animation pointers are now established on the real
-owner, so a later owner transfer can use that evidence.
+Main-frame children `FrontInf::ensure_boss_profile_marker()` at `0x004B8F60`
+(230 bytes) and `Dialogue::execute_frame()` at `0x004B0720` have reviewed
+interfaces only. The marker helper's indexed StageDefinition words need a
+natural storage model before matching its debug index arithmetic. Existing
+start/clear spell methods still use borrowed Front views; their two Animation
+pointers are now established on the real owner.
 
 The pause transition at `0x004E5F30` (359 bytes) remains in
 `.analysis/gpt61-game-frame/frame-interfaces.c`. Bullet reset at `0x00483AD0`
@@ -97,7 +103,8 @@ Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's
 Wine prefix, `ghidra-project/`, shared Factory runtime/cache and all canonical
 objects/receipts named by `config/match-units.toml`. Preserve the useful native
 exports, private contexts, before-objects and current frontier products in
-`.analysis/gpt61-front-frame/` and `build/gpt61-front-frame/`.
+`.analysis/gpt61-front-draw/` and `build/gpt61-front-draw/`, together with
+the still-current unaffected frontier products in `build/gpt61-front-frame/`.
 
 Earlier score, Game frame/start/loading, Card creation and Front loading
 contexts remain useful evidence. Do not replace their historical receipts.

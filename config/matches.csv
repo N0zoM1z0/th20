@@ -1269,3 +1269,17 @@ address,name,size,status,match_percent,unit,evidence
 0x004B57D0,th20::FrontInf::reset_transition,72,matching,100.00,front_frame_reset_transition,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x0049C050,th20::Enemy::hud_hidden,109,matching,100.00,front_frame_hud_hidden,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004B4450,th20::Dialogue::update,53,matching,100.00,front_frame_dialogue_update,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B5790,th20::FrontInf::draw,52,matching,100.00,front_draw_primary,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B4730,th20::FrontInf::draw_secondary,4179,matching,100.00,front_draw_secondary,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x00470620,th20::AsciiInf::next_text_buffer,78,matching,100.00,front_draw_next_text_buffer,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046C990,th20::AsciiInf::render_format,170,matching,100.00,front_draw_render_format,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CC80,th20::AsciiInf::render_number,190,matching,100.00,front_draw_render_integer,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CD40,th20::AsciiInf::render_number(padded),64,matching,100.00,front_draw_render_padded,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CD80,th20::AsciiInf::render_number(suffix),124,matching,100.00,front_draw_render_suffix,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CFA0,th20::AsciiInf::render_number(prefix),124,matching,100.00,front_draw_render_prefix,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CF00,"th20::AsciiInf::render_number(prefix,suffix)",147,matching,100.00,front_draw_render_around,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046CE90,th20::AsciiInf::render_text,104,matching,100.00,front_draw_render_text,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x0046D020,th20::AsciiInf::render_score,103,matching,100.00,front_draw_render_score,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004B7EC0,th20::Card::decode_time,126,matching,100.00,front_draw_decode_time,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004E15C0,th20::current_progress_threshold,29,matching,100.00,front_draw_current_progress_threshold,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004F8840,th20::PlayerFeedback::draw,683,matching,100.00,front_draw_feedback_draw,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md; locked MSVC cold build and complete canonical relocation replay

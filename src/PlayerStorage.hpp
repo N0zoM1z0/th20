@@ -76,6 +76,8 @@ struct PlayerFeedback : Timer {
     void update();
     void operator+=(std::int32_t amount);
     void record_hit(std::int32_t value);
+    void draw();
+    std::int32_t combo_active();
     std::int32_t count_value();
 };
 struct PlayerCollisionBounds {

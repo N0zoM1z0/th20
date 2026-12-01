@@ -28908,7 +28908,7 @@ relocations = [
   { offset = 0xA4, type = "DIR32", symbol = "?native_card_x_266_56fe80@th20@@3MB", target = 0x0056FE80 },
   { offset = 0xB1, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0xC6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
-  { offset = 0xCB, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@IHD@Z", target = 0x0046CD40 },
+  { offset = 0xCB, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HHD@Z", target = 0x0046CD40 },
   { offset = 0xE0, type = "DIR32", symbol = "?native_card_y_37_56fe78@th20@@3MB", target = 0x0056FE78 },
   { offset = 0xEE, type = "DIR32", symbol = "?native_card_x_282_56fe84@th20@@3MB", target = 0x0056FE84 },
   { offset = 0xFB, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
@@ -42494,4 +42494,730 @@ size = 53
 relocations = [
   { offset = 0xD, type = "REL32", symbol = "?execute_frame@Dialogue@th20@@QAEHXZ", target = 0x004B0720 },
   { offset = 0x2B, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+]
+
+# Complete Front drawing and the signed Ascii numeric queue protocol.
+# GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md.
+
+[units.front_draw_primary]
+source = "src/FrontDraw.cpp"
+object = "build/gpt61-front-draw/Draw.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::draw"]
+symbol = "?draw@FrontInf@th20@@QAEHXZ"
+target_address = 0x004B5790
+size = 52
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xF, type = "REL32", symbol = "?set_clip_41dce0@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x0041DCE0 },
+  { offset = 0x16, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x20, type = "REL32", symbol = "?feedback_value@Player@th20@@QAEPAUPlayerFeedback@2@XZ", target = 0x004AAA60 },
+  { offset = 0x27, type = "REL32", symbol = "?draw@PlayerFeedback@th20@@QAEXXZ", target = 0x004F8840 },
+]
+
+[units.front_draw_secondary]
+source = "src/FrontDraw.cpp"
+object = "build/gpt61-front-draw/Draw.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::draw_secondary"]
+symbol = "?draw_secondary@FrontInf@th20@@QAEHXZ"
+target_address = 0x004B4730
+size = 4179
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x35, type = "DIR32", symbol = "__real@43100000", target = 0x00570AD4 },
+  { offset = 0x43, type = "DIR32", symbol = "__real@43600000", target = 0x0056ED14 },
+  { offset = 0x50, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x5E, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x68, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x8A, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0xB0, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0xC1, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xC6, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0xCE, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xD3, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0xDB, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xE0, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0xE7, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0xF1, type = "REL32", symbol = "?last_frames_value@Card@th20@@QAEHXZ", target = 0x00426370 },
+  { offset = 0x115, type = "DIR32", symbol = "$SG213012", target = 0x005706D4 },
+  { offset = 0x11F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x125, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x130, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x13E, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x149, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x14E, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x15B, type = "DIR32", symbol = "__real@42300000", target = 0x00570ACC },
+  { offset = 0x16D, type = "DIR32", symbol = "__real@40c00000", target = 0x0056F00C },
+  { offset = 0x179, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x183, type = "REL32", symbol = "?last_frames_value@Card@th20@@QAEHXZ", target = 0x00426370 },
+  { offset = 0x1A8, type = "DIR32", symbol = "$SG213013", target = 0x005706DC },
+  { offset = 0x1B2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1B8, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x1C3, type = "DIR32", symbol = "__real@43600000", target = 0x0056ED14 },
+  { offset = 0x1D0, type = "DIR32", symbol = "__real@43200000", target = 0x0056FB80 },
+  { offset = 0x1E0, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1E5, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x1ED, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x1FE, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x203, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x20C, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x21A, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x225, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x22A, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x231, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x24D, type = "REL32", symbol = "?decode_time@Card@th20@@QAEXPAH0@Z", target = 0x004B7EC0 },
+  { offset = 0x256, type = "DIR32", symbol = "$SG213014", target = 0x005706D4 },
+  { offset = 0x260, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x266, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x271, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x27F, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x28A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x28F, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x29C, type = "DIR32", symbol = "__real@42300000", target = 0x00570ACC },
+  { offset = 0x2AE, type = "DIR32", symbol = "__real@40c00000", target = 0x0056F00C },
+  { offset = 0x2BC, type = "DIR32", symbol = "$SG213015", target = 0x005706DC },
+  { offset = 0x2C6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x2CC, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x2D7, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x2E5, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x2F0, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x2F5, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x300, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x305, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x30D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x312, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x31A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x31F, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0x327, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x32C, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x335, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x33A, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x345, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x34A, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x352, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x357, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0x35F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x364, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0x376, type = "DIR32", symbol = "__real@42280000", target = 0x00570AC8 },
+  { offset = 0x384, type = "DIR32", symbol = "__real@441b0000", target = 0x00570AF4 },
+  { offset = 0x391, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x39C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x3A1, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x3AC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x3B1, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0x3CA, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x3D1, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x3E2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x3E7, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x3FA, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x401, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x412, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x417, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x41C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x421, type = "REL32", symbol = "?field_60_value@Session@th20@@QAE_KXZ", target = 0x004B8030 },
+  { offset = 0x432, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x437, type = "REL32", symbol = "?field_68_value@Session@th20@@QAEHXZ", target = 0x004B8010 },
+  { offset = 0x44E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x453, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0x46D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x472, type = "REL32", symbol = "?render_score@AsciiInf@th20@@QAEXABUVector3@2@_JH@Z", target = 0x0046D020 },
+  { offset = 0x47A, type = "DIR32", symbol = "__real@42800000", target = 0x0056FA28 },
+  { offset = 0x48A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x48F, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x49A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x49F, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0x4B2, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x4B9, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x4CA, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x4CF, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x4E2, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x4E9, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x4FA, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x4FF, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x504, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x509, type = "REL32", symbol = "?clamped_continue_count@Session@th20@@QAEHXZ", target = 0x004B7FA0 },
+  { offset = 0x53F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x544, type = "REL32", symbol = "?render_score@AsciiInf@th20@@QAEXABUVector3@2@_JH@Z", target = 0x0046D020 },
+  { offset = 0x54E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x553, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0x559, type = "REL32", symbol = "?current_progress_threshold@th20@@YAIXZ", target = 0x004E15C0 },
+  { offset = 0x566, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0x57D, type = "DIR32", symbol = "__real@44100000", target = 0x00570AEC },
+  { offset = 0x594, type = "DIR32", symbol = "__real@42f00000", target = 0x00570AD0 },
+  { offset = 0x5AA, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x5C4, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x5D2, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x5DD, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x5E2, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x5ED, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x5F2, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x5FA, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x5FF, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0x612, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x619, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x62A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x62F, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x642, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x649, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x65A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x65F, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x665, type = "REL32", symbol = "?current_progress_threshold@th20@@YAIXZ", target = 0x004E15C0 },
+  { offset = 0x673, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x67D, type = "REL32", symbol = "?clamped_field_c0@PlayerRecord@th20@@QAEHXZ", target = 0x004B8150 },
+  { offset = 0x692, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x697, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HHD@Z", target = 0x0046CD40 },
+  { offset = 0x6A4, type = "DIR32", symbol = "__real@41a80000", target = 0x00570AC0 },
+  { offset = 0x6AE, type = "REL32", symbol = "?current_progress_threshold@th20@@YAIXZ", target = 0x004E15C0 },
+  { offset = 0x6BF, type = "DIR32", symbol = "$SG213020", target = 0x005706E4 },
+  { offset = 0x6C4, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x6CE, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x6D3, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@H@Z", target = 0x0046CFA0 },
+  { offset = 0x6DB, type = "DIR32", symbol = "$SG213021", target = 0x005706E8 },
+  { offset = 0x6E4, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x6EA, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x6FF, type = "DIR32", symbol = "__real@431e0000", target = 0x00570AD8 },
+  { offset = 0x70D, type = "DIR32", symbol = "__real@44100000", target = 0x00570AEC },
+  { offset = 0x71D, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x741, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x748, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x759, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x75E, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x771, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x778, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x789, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x78E, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x797, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x7A5, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x7B0, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x7B5, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x7BC, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x7C6, type = "REL32", symbol = "?clamped_field_d0@PlayerRecord@th20@@QAEHXZ", target = 0x004B7E70 },
+  { offset = 0x7DB, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x7E0, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HHD@Z", target = 0x0046CD40 },
+  { offset = 0x7ED, type = "DIR32", symbol = "__real@41a80000", target = 0x00570AC0 },
+  { offset = 0x7FE, type = "DIR32", symbol = "$SG213022", target = 0x005706E4 },
+  { offset = 0x803, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x80D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x812, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@H@Z", target = 0x0046CFA0 },
+  { offset = 0x81C, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x82A, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x835, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x83A, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x84D, type = "DIR32", symbol = "__real@43360000", target = 0x00570ADC },
+  { offset = 0x85B, type = "DIR32", symbol = "__real@44070000", target = 0x00570AE8 },
+  { offset = 0x86B, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x887, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x88C, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x897, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x89C, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0x8AF, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x8B6, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x8C7, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x8CC, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x8E5, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0x8EC, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0x8FD, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x902, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x90A, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x914, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
+  { offset = 0x924, type = "DIR32", symbol = "$SG213023", target = 0x00570624 },
+  { offset = 0x929, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x93A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x93F, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HV?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CD80 },
+  { offset = 0x949, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x957, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x962, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x967, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x974, type = "DIR32", symbol = "__real@41a00000", target = 0x0056EC8C },
+  { offset = 0x986, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0x992, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x99C, type = "REL32", symbol = "?clamped_option_units@PlayerRecord@th20@@QAEHXZ", target = 0x004993B0 },
+  { offset = 0x9A5, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x9AF, type = "REL32", symbol = "?starting_power@PlayerRecord@th20@@QAEHXZ", target = 0x004B81D0 },
+  { offset = 0x9C0, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x9CA, type = "REL32", symbol = "?starting_power@PlayerRecord@th20@@QAEHXZ", target = 0x004B81D0 },
+  { offset = 0x9EC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x9F1, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HHD@Z", target = 0x0046CD40 },
+  { offset = 0x9FA, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xA08, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xA13, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xA18, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xA25, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0xA37, type = "DIR32", symbol = "__real@41600000", target = 0x0056F7AC },
+  { offset = 0xA43, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xA4D, type = "REL32", symbol = "?clamped_option_cap@PlayerRecord@th20@@QAEHXZ", target = 0x004B8210 },
+  { offset = 0xA56, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xA60, type = "REL32", symbol = "?starting_power@PlayerRecord@th20@@QAEHXZ", target = 0x004B81D0 },
+  { offset = 0xA77, type = "DIR32", symbol = "$SG213024", target = 0x00570624 },
+  { offset = 0xA7C, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0xA8D, type = "DIR32", symbol = "$SG213025", target = 0x005706E4 },
+  { offset = 0xA92, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0xA9C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xAA1, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@H1@Z", target = 0x0046CF00 },
+  { offset = 0xAAF, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0xAC1, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0xACF, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0xADD, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0xAE8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xAED, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xAF8, type = "DIR32", symbol = "$SG213026", target = 0x005706EC },
+  { offset = 0xAFD, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0xB07, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB0C, type = "REL32", symbol = "?render_text@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
+  { offset = 0xB16, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xB24, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xB2F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB34, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xB3E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB43, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0xB4E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB53, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xB5E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB63, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0xB7C, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0xB83, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0xB94, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB99, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0xBB2, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$06@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0xBB9, type = "REL32", symbol = "?color_ref_45d0e0@NativeParticleAnimationAccess@th20@@QAEAAIXZ", target = 0x0045D0E0 },
+  { offset = 0xBCA, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xBCF, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0xBE2, type = "DIR32", symbol = "__real@434c0000", target = 0x00570AE4 },
+  { offset = 0xBF0, type = "DIR32", symbol = "__real@44180000", target = 0x00570AF0 },
+  { offset = 0xC00, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0xC18, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xC22, type = "REL32", symbol = "?clamped_field_44@PlayerRecord@th20@@QAEHXZ", target = 0x004B82C0 },
+  { offset = 0xC2B, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xC35, type = "REL32", symbol = "?clamped_field_48@PlayerRecord@th20@@QAEHXZ", target = 0x004B8300 },
+  { offset = 0xC4C, type = "DIR32", symbol = "$SG213027", target = 0x00570624 },
+  { offset = 0xC51, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0xC62, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xC67, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HV?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CD80 },
+  { offset = 0xC71, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0xC7F, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0xC8A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xC8F, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xC9C, type = "DIR32", symbol = "__real@41400000", target = 0x0056F7A8 },
+  { offset = 0xCAE, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0xCBA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xCC4, type = "REL32", symbol = "?clamped_field_44@PlayerRecord@th20@@QAEHXZ", target = 0x004B82C0 },
+  { offset = 0xCCD, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xCD7, type = "REL32", symbol = "?clamped_field_48@PlayerRecord@th20@@QAEHXZ", target = 0x004B8300 },
+  { offset = 0xCE8, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xCF2, type = "REL32", symbol = "?clamped_field_48@PlayerRecord@th20@@QAEHXZ", target = 0x004B8300 },
+  { offset = 0xD14, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xD19, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HHD@Z", target = 0x0046CD40 },
+  { offset = 0xD22, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xD30, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xD3B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xD40, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xD4D, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0xD5F, type = "DIR32", symbol = "__real@41600000", target = 0x0056F7AC },
+  { offset = 0xD6E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xD73, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0xD7C, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xD8A, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xD95, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xD9A, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xDA2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDA7, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xDB2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDB7, type = "REL32", symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AB0 },
+  { offset = 0xDC2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDC7, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0xDCF, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDD4, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0xDDC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDE1, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0xDE9, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0xE0B, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0xE21, type = "REL32", symbol = "?selected@EnemyController@th20@@QAEPAUEnemy@2@I@Z", target = 0x00485660 },
+  { offset = 0xE30, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0xE3A, type = "REL32", symbol = "?hud_disabled@EnemyController@th20@@QAEIXZ", target = 0x004B83F0 },
+  { offset = 0xE4A, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0xE58, type = "DIR32", symbol = "?native_screen_dialogue_transition_5c60bc@th20@@3PAUNativeScreenDialogueTransitionView@1@A", target = 0x005C60BC },
+  { offset = 0xE5D, type = "REL32", symbol = "?hud_hidden_value@NativeScreenDialogueTransitionView@th20@@QAEHXZ", target = 0x004B8430 },
+  { offset = 0xE6B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0xE70, type = "REL32", symbol = "?flag16_value@GameController@th20@@QAEIXZ", target = 0x004B8450 },
+  { offset = 0xE94, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$01@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0xE9B, type = "REL32", symbol = "?position_ref@Animation@th20@@QAEAAUVector3@2@XZ", target = 0x0044CB60 },
+  { offset = 0xEA8, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
+  { offset = 0xECB, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$01@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0xED2, type = "REL32", symbol = "?position_ref@Animation@th20@@QAEAAUVector3@2@XZ", target = 0x0044CB60 },
+  { offset = 0xEDE, type = "DIR32", symbol = "__real@41800000", target = 0x0056CD90 },
+  { offset = 0xF13, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0xF2F, type = "REL32", symbol = "?slot@?$NativePointerArray@VAnimation@th20@@$01@th20@@QAEPAPAVAnimation@2@H@Z", target = 0x00414580 },
+  { offset = 0xF36, type = "REL32", symbol = "?animation_draw_color_490@th20@@YIIPAVAnimation@1@@Z", target = 0x004456E0 },
+  { offset = 0xF49, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xF4E, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xF56, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xF5B, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0xF63, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xF68, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0xF6D, type = "DIR32", symbol = "$SG213029", target = 0x00570624 },
+  { offset = 0xF77, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xF7D, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0xF8D, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0xF9F, type = "DIR32", symbol = "__real@40c00000", target = 0x0056F00C },
+  { offset = 0xFAD, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0xFBB, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0xFC6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xFCB, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0xFDA, type = "DIR32", symbol = "$SG213030", target = 0x005706F0 },
+  { offset = 0xFE4, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xFEA, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0xFF5, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x1003, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x100E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1013, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x101B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1020, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x1028, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x102D, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0x1035, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x103A, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x104B, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.front_draw_set_scale]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::set_scale"]
+symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z"
+target_address = 0x004B8D90
+size = 45
+relocations = [
+]
+
+[units.front_draw_set_shadow_color]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::set_shadow_color"]
+symbol = "?set_shadow_color@AsciiInf@th20@@QAEXI@Z"
+target_address = 0x00470AB0
+size = 25
+relocations = [
+]
+
+[units.front_draw_set_shadow_alpha]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::set_shadow_alpha"]
+symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z"
+target_address = 0x004B8600
+size = 25
+relocations = [
+]
+
+[units.front_draw_next_text_buffer]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::next_text_buffer"]
+symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ"
+target_address = 0x00470620
+size = 78
+relocations = [
+  { offset = 0x40, type = "REL32", symbol = "??A?$array@UTextLine@th20@@$0BEA@@std@@QAEAAUTextLine@th20@@I@Z", target = 0x0046B210 },
+]
+
+[units.front_draw_render_format]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_format"]
+symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ"
+target_address = 0x0046C990
+size = 170
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x005679CD },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x30, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x39, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x48, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x67, type = "REL32", symbol = "_vsprintf_s", target = 0x00439880 },
+  { offset = 0x76, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+  { offset = 0x8C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xA2, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.front_draw_render_integer]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_number"]
+symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@H@Z"
+target_address = 0x0046CC80
+size = 190
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?render_number@AsciiInf@th20@@QAEXABUVector3@2@H@Z", target = 0x005676ED },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x4B, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x74, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z", target = 0x00459210 },
+  { offset = 0x8F, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+  { offset = 0x9E, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xB4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.front_draw_render_padded]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_number(padded)"]
+symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HHD@Z"
+target_address = 0x0046CD40
+size = 64
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x26, type = "REL32", symbol = "?format_padded_integer@th20@@YAHPADHHD@Z", target = 0x004703C0 },
+  { offset = 0x35, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.front_draw_render_suffix]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_number(suffix)"]
+symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@HV?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z"
+target_address = 0x0046CD80
+size = 124
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x36, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z", target = 0x00459210 },
+  { offset = 0x49, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x56, type = "REL32", symbol = "?copy@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIQADII@Z", target = 0x00470310 },
+  { offset = 0x5E, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x71, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.front_draw_render_prefix]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_number(prefix)"]
+symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@H@Z"
+target_address = 0x0046CFA0
+size = 124
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x1A, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x27, type = "REL32", symbol = "?copy@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIQADII@Z", target = 0x00470310 },
+  { offset = 0x44, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x4D, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z", target = 0x00459210 },
+  { offset = 0x71, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.front_draw_render_around]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_number(prefix,suffix)"]
+symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@H1@Z"
+target_address = 0x0046CF00
+size = 147
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x1A, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x27, type = "REL32", symbol = "?copy@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIQADII@Z", target = 0x00470310 },
+  { offset = 0x44, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x4D, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z", target = 0x00459210 },
+  { offset = 0x60, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x6D, type = "REL32", symbol = "?copy@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIQADII@Z", target = 0x00470310 },
+  { offset = 0x75, type = "REL32", symbol = "?size@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEIXZ", target = 0x0040FF90 },
+  { offset = 0x88, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.front_draw_render_text]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_text"]
+symbol = "?render_text@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z"
+target_address = 0x0046CE90
+size = 104
+relocations = [
+  { offset = 0x34, type = "REL32", symbol = "??A?$array@UTextLine@th20@@$0BEA@@std@@QAEAAUTextLine@th20@@I@Z", target = 0x0046B210 },
+  { offset = 0x3F, type = "REL32", symbol = "?data@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEPBDXZ", target = 0x0040C300 },
+  { offset = 0x4E, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x5D, type = "REL32", symbol = "?enqueue_text@AsciiInf@th20@@QAEXABUVector3@2@@Z", target = 0x0046CA40 },
+]
+
+[units.front_draw_render_score]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_score"]
+symbol = "?render_score@AsciiInf@th20@@QAEXABUVector3@2@_JH@Z"
+target_address = 0x0046D020
+size = 103
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?next_text_buffer@AsciiInf@th20@@QAEPADXZ", target = 0x00470620 },
+  { offset = 0x22, type = "REL32", symbol = "__allmul", target = 0x00543100 },
+  { offset = 0x3E, type = "REL32", symbol = "?format_grouped_score@th20@@YAXPADH_J@Z", target = 0x00453500 },
+  { offset = 0x4F, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x5B, type = "REL32", symbol = "?render_text@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
+]
+
+[units.front_draw_field_68_value]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::field_68_value"]
+symbol = "?field_68_value@Session@th20@@QAEHXZ"
+target_address = 0x004B8010
+size = 17
+relocations = [
+]
+
+[units.front_draw_last_frames_value]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Card::last_frames_value"]
+symbol = "?last_frames_value@Card@th20@@QAEHXZ"
+target_address = 0x00426370
+size = 20
+relocations = [
+]
+
+[units.front_draw_decode_time]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Card::decode_time"]
+symbol = "?decode_time@Card@th20@@QAEXPAH0@Z"
+target_address = 0x004B7EC0
+size = 126
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?invalid_encoded_time@Card@th20@@QAEHXZ", target = 0x004885E0 },
+]
+
+[units.front_draw_clamped_field_c4]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_c4"]
+symbol = "?clamped_field_c4@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x004E1570
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.front_draw_current_progress_threshold]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::current_progress_threshold"]
+symbol = "?current_progress_threshold@th20@@YAIXZ"
+target_address = 0x004E15C0
+size = 29
+relocations = [
+  { offset = 0x6, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x10, type = "REL32", symbol = "?clamped_field_c4@PlayerRecord@th20@@QAEHXZ", target = 0x004E1570 },
+  { offset = 0x17, type = "DIR32", symbol = "?native_item_progress_thresholds_standard@th20@@3QBHB", target = 0x005AFED8 },
+]
+
+[units.front_draw_combo_active]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerFeedback::combo_active"]
+symbol = "?combo_active@PlayerFeedback@th20@@QAEHXZ"
+target_address = 0x004FF7E0
+size = 32
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+]
+
+[units.front_draw_feedback_draw]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerFeedback::draw"]
+symbol = "?draw@PlayerFeedback@th20@@QAEXXZ"
+target_address = 0x004F8840
+size = 683
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "?combo_active@PlayerFeedback@th20@@QAEHXZ", target = 0x004FF7E0 },
+  { offset = 0x4B, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x6B, type = "DIR32", symbol = "__real@42900000", target = 0x00573168 },
+  { offset = 0x79, type = "DIR32", symbol = "__real@42600000", target = 0x0056FC04 },
+  { offset = 0x86, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x91, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x96, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x9F, type = "REL32", symbol = "?combo_active@PlayerFeedback@th20@@QAEHXZ", target = 0x004FF7E0 },
+  { offset = 0xB6, type = "REL32", symbol = "??LTimer@th20@@QBEHH@Z", target = 0x00472040 },
+  { offset = 0xC6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xCB, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xD9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x105, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x10A, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x130, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x135, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x13D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x142, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x14A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x14F, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0x158, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x166, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x171, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x176, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x180, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x185, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0x196, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x19B, type = "REL32", symbol = "?render_number@AsciiInf@th20@@QAEXABUVector3@2@H@Z", target = 0x0046CC80 },
+  { offset = 0x1A5, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1AA, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0x1B3, type = "DIR32", symbol = "__real@3f4ccccd", target = 0x00573160 },
+  { offset = 0x1C1, type = "DIR32", symbol = "__real@3f4ccccd", target = 0x00573160 },
+  { offset = 0x1CC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1D1, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x1E5, type = "DIR32", symbol = "$SG93069", target = 0x00572C90 },
+  { offset = 0x1EA, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x1F4, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1F9, type = "REL32", symbol = "?render_text@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
+  { offset = 0x206, type = "DIR32", symbol = "$SG93070", target = 0x00572C98 },
+  { offset = 0x20B, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x215, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x21A, type = "REL32", symbol = "?render_text@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
+  { offset = 0x224, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x232, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x23D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x242, type = "REL32", symbol = "?set_scale@AsciiInf@th20@@QAEXMM@Z", target = 0x004B8D90 },
+  { offset = 0x24A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x24F, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x25A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x25F, type = "REL32", symbol = "?set_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x00488940 },
+  { offset = 0x26A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x26F, type = "REL32", symbol = "?set_shadow_alpha@AsciiInf@th20@@QAEXE@Z", target = 0x004B8600 },
+  { offset = 0x277, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x27C, type = "REL32", symbol = "?set_layer@AsciiInf@th20@@QAEXH@Z", target = 0x00488A00 },
+  { offset = 0x286, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x28B, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
+  { offset = 0x293, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x298, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x2A3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.front_draw_format_padded_integer]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::format_padded_integer"]
+symbol = "?format_padded_integer@th20@@YAHPADHHD@Z"
+target_address = 0x004703C0
+size = 214
+relocations = [
+  { offset = 0x29, type = "REL32", symbol = "?to_chars@std@@YA?AUto_chars_result@1@QAD0HH@Z", target = 0x00459210 },
 ]

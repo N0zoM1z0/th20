@@ -40,6 +40,8 @@ public:
     void encode_time(std::int32_t seconds, std::int32_t hundredths);
     std::int32_t invalid_encoded_time();
     bool active();
+    std::int32_t last_frames_value();
+    void decode_time(std::int32_t* seconds, std::int32_t* hundredths);
     void request_flag_3();
     void request_flag_4();
     void set_flag_8(std::uint32_t value);

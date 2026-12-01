@@ -19,6 +19,7 @@ struct NativeGameControllerDialogueTransitionView {
 struct NativeScreenDialogueTransitionView {
     void finish_dialogue_4e5bd0();
     void request_pause();
+    std::int32_t hud_hidden_value();
 };
 
 extern NativeScreenDialogueTransitionView* native_screen_dialogue_transition_5c60bc;

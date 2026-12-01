@@ -69,7 +69,7 @@ public:
     std::array<TextLine, 320> lines;
     std::int32_t line_count;
     union { std::uint32_t color; AnimationColorChannels color_channels; };
-    std::uint32_t shadow_color;
+    union { std::uint32_t shadow_color; AnimationColorChannels shadow_channels; };
     std::uint32_t field_1a1c8;
     float scale_x;
     float scale_y;
@@ -112,8 +112,19 @@ public:
     void set_alpha(std::uint8_t value);
     void set_color(std::uint32_t value);
     void set_alignment(std::uint32_t x, std::uint32_t y);
-    void render_number(const Vector3& position, std::uint32_t value,
-                       std::int32_t precision, char pad);
+    void set_scale(float x, float y);
+    void set_shadow_color(std::uint32_t value);
+    void set_shadow_alpha(std::uint8_t value);
+    char* next_text_buffer();
+    void enqueue_text(const Vector3& position);
+    void render_score(const Vector3& position, std::int64_t score, std::int32_t continues);
+    // The native charconv path preserves a signed decimal value.
+    void render_number(const Vector3& position, std::int32_t value);
+    void render_number(const Vector3& position, std::int32_t value, std::string_view suffix);
+    void render_number(const Vector3& position, std::string_view prefix, std::int32_t value);
+    void render_number(const Vector3& position, std::string_view prefix, std::int32_t value, std::string_view suffix);
+    void render_number(const Vector3& position, std::int32_t value,
+                       std::int32_t width, char pad);
     void render_text(const Vector3& position, std::string_view text);
     void __cdecl render_format(const Vector3& position, const char* format, ...);
 };

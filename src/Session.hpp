@@ -73,6 +73,7 @@ struct Session {
     void set_field_60(std::uint64_t value);
     std::uint64_t field_60_value();
     void set_field_68(std::int32_t value);
+    std::int32_t field_68_value();
     std::uint64_t current_score();
     void set_primary_score(std::uint32_t value);
     void set_mode(std::int32_t value);

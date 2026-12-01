@@ -847,7 +847,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00426170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004262F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00426330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00426370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00426370,unknown,Card,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x00426390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004263E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00426760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1930,17 +1930,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046C080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046C990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046C990,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046CC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CD40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046CC80,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x0046CD40,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x0046CD80,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CE00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046CFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046D020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046CE90,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x0046CF00,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x0046CFA0,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x0046D020,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046D090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046D300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1991,7 +1991,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004703A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004703C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004703C0,unknown,FrontDraw,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004704A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004704B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004704F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2001,7 +2001,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470550,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 67-byte end contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x004705A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470620,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x00470670,unknown,AsciiInf,review,pending,"CORE/EXACT-160; docs/ASCII_OWNER_RECONSTRUCTION.md; Complete16-byte thiscall member returns the shared AnimationFile pointer at5C5880, ignoring instance state. Independent4D8350 resource publication and4DE360/4DE430 calls to the actual File::spawn identify the slot; it is distinct from AsciiInf::animation_file at+1A244. Maintained genuine complete owner, no adapter receiver; origin/spelling remain pending."
 0x00470680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004708E0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
@@ -2013,7 +2013,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470AB0,unknown,AsciiInf,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x00470AD0,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470AF0,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 38-byte game-owned Animation position base vector assignment: actual AnimationBase::vector_2c, all three native 32-bit lanes copied from real Vector3, zero relocations, 38/38 original bytes."
 0x00470B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3360,8 +3360,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B2C90,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B4450,authored,Dialogue,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B4490,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md
-0x004B4730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B5790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B4730,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x004B5790,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004B57D0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B5820,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B58E0,authored,InputButtonState,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
@@ -3499,12 +3499,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B7DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7E20,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d8 clamp 0..7; std::clamp<int> call at +0x2A to 0x00471170.
 0x004B7E70,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d0 clamp 0..10; std::clamp<int> call at +0x2A to 0x00471170.
-0x004B7EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7EC0,authored,Card,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004B7F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7F70,authored,Session,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B7FA0,unknown,Session,review,pending,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md
 0x004B7FC0,unknown,PlayerTable,review,pending,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md
-0x004B8010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8010,unknown,Session,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004B8030,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004B8050,authored,Player,authored,high,"CORE/RECON-1140; docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md; Player::motion_parameters.field_10 getter, native Player+0x2090, exact 20B, called by ItemInf update"
 0x004B8070,unknown,HudGauge,review,pending,"CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Complete20-byte actual FrontInf getter returns field+1BC. Full owner, original member partition and pointer width are preserved; full strict replay. Null and live-pointer behavior remain distinct from ready-state access. Origin pending."
@@ -3535,7 +3535,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B85A0,authored,Animation,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 29B Animation event-offset wrapper. Adds 7 to the supplied event and forwards through the real Animation::interrupt member at 0x004388F0; all 25 non-relocation bytes identical and the sole original REL32 target is preserved.
 0x004B85C0,unknown,FrontAnimation,review,pending,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B85E0,unknown,FrontAnimation,review,pending,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
-0x004B8600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8600,unknown,AsciiInf,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004B8620,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x004B8650,authored,FrontInf,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x6C pointer array. Shares the exact 348-byte body shape with the +0x50 variant but uses its distinct original script table at 0x0057078C. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets.
 0x004B87F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3548,7 +3548,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B89A0,authored,Dialogue,authored,high,"CORE/EXACT-163; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Full 387-byte follow-box from real child lookup, nullable result, Vector3 position, independent 2/WindowState.scale ratio on X/Y, three placement modes and animation position write. 24 native relocations including WindowState +20C0 match. Exact /fp:strict profile; guard for unresolved child and preserve Z. Real-child fixture exercises live tree and invalid lookups; actual file/handle backend remains external."
 0x004B8B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8BF0,authored,FrontInf,authored,high,"CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x50 pointer array. Initializes the shared 28px offset, positions all seven markers, interrupts the active prefix with mode 2, applies the indexed 0/1/2 script frame through the +7 wrapper, assigns mode 3 to remaining filled slots and mode 5 to empty slots. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets."
-0x004B8D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8D90,unknown,AsciiInf,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004B8DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8E30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4160,8 +4160,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E1410,authored,PlayerRecord,authored,high,"CORE/RECON-1142; docs/ITEM_UPDATE_PLAYER_RECORD_ACCESSORS_EXACT.md Complete 146B PlayerRecord progress/threshold update. Adds field_30 only while below field_34, caps to field_34, calls NativeCardHudView::report_spell_result_4b90e0(2,0) on overflow, and returns whether integer division by field_38 crosses a threshold. Both original relocations preserved: FrontInf/HUD pointer at +0x4B and method call at +0x50. 146/146 whole-body exact."
 0x004E14B0,unknown,DamageQueryProtocol,review,pending,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay."
 0x004E1510,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 86B PlayerRecord progress-step boundary. Advances +0xB8 through the full cap/clamp updater, emits sound 0x11, notifies the native card HUD with result mode 4 when the increment succeeds, then increments the +0xC4 threshold-table cursor. All 62 non-relocation bytes match and all 6 native relocation targets resolve."
-0x004E1570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E15C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1570,unknown,PlayerRecord,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
+0x004E15C0,authored,FrontDraw,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004E15E0,authored,PlayerRecord,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004E1680,authored,PlayerRecord,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004E1710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4556,7 +4556,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F8420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F86C0,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004F86F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F8840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F8840,authored,PlayerFeedback,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004F8AF0,authored,Player,authored,high,CORE/EXACT-301; docs/PLAYER_DRAW_EXACT_RECONSTRUCTION.md; unique Player and Renderer draw protocol
 0x004F8B90,authored,Player,authored,high,CORE/EXACT-347; docs/PLAYER_BULLET_GRAZE_FEEDBACK_EXACT_RECONSTRUCTION.md; whole original Player native graze collision feedback called by exact Bullet collision root
 0x004F8CE0,authored,Player,authored,high,"CORE/EXACT-268; docs/PLAYER_COLLISION_RECTANGLE_EXACT_RECONSTRUCTION.md; Complete original 777B/212-instruction Player rectangle hit and graze gameplay boss, 35 independently PE-disassembled original relocations. Genuine PlayerCollisionBounds normal_extent at +209C, focus_extent at +20A8, player position at +614, actual 8-byte two-lane Vector2 rect and original true 48.0f graze width at 0x0056FB7C, 2.0f divisor, expanded rectangle rewrites original locals before second short-circuit test. Real FrontInf dialogue at 0x005C06A4, Player state getter alias 0x00411700, original Timer+2050 greater-than test and full external 336B Player hit handler 0x004F86F0. All 777/777 native bytes exact and 35/35 anchors; 9 old Player.hpp-affected objects/35 prior strict units freshly recompiled exact; new+old 36/36 strict units over 10 cold objects. The parent 2018B Bullet collision and alternative Player circle 466B remain separate nonexact roots."
@@ -4713,7 +4713,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FF710,unknown,,review,unknown,"docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; exact generic polar-vector method, historical source origin unresolved"
 0x004FF760,authored,PlayerOptions,authored,high,CORE/EXACT-322; docs/PLAYER_OPTION_COUNT_AND_WEAPON_EXACT_RECONSTRUCTION.md; native Player option state/count/virtual interface
 0x004FF7A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FF7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FF7E0,unknown,PlayerFeedback,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004FF800,authored,Player,authored,high,"CORE/EXACT-273; docs/PLAYER_COLLISION_CIRCLE_EXACT_RECONSTRUCTION.md; Full original 23-byte Player entity_flags bit4 extraction using right shift and mask, true 23/23 native bytes, zero relocations, consumes real Player+0x14 flag and called by 466B Player circle boss."
 0x004FF820,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004FF840,unknown,Player,review,pending,"CORE/EXACT-102: Twelve complete actual Player construction/arrays, SHT resource relocation, damage-cap/focus selection and Overlay construction/phase/disable/typed Context roots add1810 disjoint compared bytes/70 independent relocations. Actual Player0x1485C/Overlay0x84 storage, untouched14850, actual121-by-three SHT schema and global Context0 lookup are preserved. Four independently exact store-only scalar default constructors are nonthrowing; actual TaskInfo destructor and enclosing potentially-throwing Overlay constructor/EHsc profile are preserved. Full EH, array helper, getter aliases and deleting destructors replay as support; no duplicate byte credit. Frozen250-file source passes718 strict units/141 fresh objects/137378 disjoint bytes; synthetic/original768 cap selections pass O2/ASan/UBSan with explicit unresolved lifetime/startup fixtures. Native whole Overlay initializer/setter corroborate typed publication; initializer remains undefined. Original noexcept/template/finalness/RTTI spelling and strong vector deleting slot/full-link resolution remain unknown. Original Player/Overlay/ANM lifetime, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit unchanged. See docs/PLAYER_SHT_RECONSTRUCTION.md."

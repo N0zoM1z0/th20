@@ -134,6 +134,7 @@ struct PlayerRecord {
     void set_field_d0(std::int32_t value);
     void set_field_c0(std::int32_t value);
     void set_field_c4(std::int32_t value);
+    std::int32_t clamped_field_c4();
     void set_field_e4(std::int32_t value);
     void add_field_e4(std::int32_t amount);
     void set_field_4c(std::int32_t value);
