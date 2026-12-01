@@ -22,6 +22,7 @@ struct GameController final : TaskInfo {
     ~GameController() override;
     int update_suppressed() const;
     int animation_frozen() const;
+    std::uint32_t draw_suppressed() const;
     std::int32_t update_node_enabled() const;
     std::uint32_t flag_6_set() const;
     std::uint32_t flag_19_set() const;

@@ -23,7 +23,23 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-- Latest [Line/Infinite typed creation](LASER_LINEAR_CREATION_EXACT.md):
+- [Controller creation and callbacks](LASER_CONTROLLER_CREATION_EXACT.md):
+  five authored entries add 530 exact bytes; the 26-byte Game draw predicate
+  also matches with origin under review. Nonvirtual API additions to
+  LaserParameters, Context and Game headers plus two Renderer source edits
+  select 575 existing units in 190 sources; six new units select 581 units
+  in 191 final providers. All 581 fresh comparisons pass. The initial run
+  built one extra Game predicate output; its unit now uses the existing fresh
+  GameController object and passes a separate comparison without rebuilding.
+  Complete dependency/literal proof and 21 supporting code/data/EH checks
+  pass. Both nonexact rectangle candidates retain their complete bytes and
+  relocations after separate rebuilds. The target and 880 unaffected canonical
+  products retain their hashes. Evidence is in
+  `.analysis/gpt61-controller-creation/`, including `replay.log`,
+  `canonical-proof.log`, `support-proof.log` and `rectangle-rebuild.log`.
+  The shared 42-byte list reset still differs by one register-store byte;
+  its source is tracked without an exact unit or credit.
+- [Line/Infinite typed creation](LASER_LINEAR_CREATION_EXACT.md):
   joint 92-byte allocations and 88/87-byte defaulted constructors preserve
   shared preclear and value initialization. All four family creation paths
   now use the shared template; Controller and Line clone retain their full
@@ -92,7 +108,9 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family work.** Resolve the rectangle hit-count compiler
+1. **Remaining family work.** Investigate the shared 42-byte list reset
+   register-store difference using natural source; C++14 alone does not fix it.
+   Resolve the rectangle hit-count compiler
    boundary documented above. Its C++14 call shape cannot directly use the
    current PMR interfaces. All four concrete allocation/constructor protocols
    are now jointly exact; continue with independent runtime-state field
@@ -193,6 +211,9 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Controller creation: `.analysis/gpt61-controller-creation/` and canonical
+  `build/gpt61-controller-creation/Creation.obj`, along with the existing
+  Context, Game and Renderer providers selected by the captured closure.
 - Linear creation: `.analysis/gpt61-linear-creation/` and the existing
   canonical Line/Infinite constructor, Controller and derived-default objects
   named in the manifest, with their fresh receipts.

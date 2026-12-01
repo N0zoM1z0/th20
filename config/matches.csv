@@ -1149,3 +1149,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004D12E0,th20::LaserInfiniteInf::slot_08,350,matching,100.00,laser_infinite_run_commands,GPT61/EXACT-INFINITE-DISPATCH-01; docs/LASER_INFINITE_COMMAND_DISPATCH_EXACT.md
 0x004C8190,th20::DiagnosticAllocator::allocate_object<LaserLineInf>,92,matching,100.00,laser_line_allocate,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
 0x004C8130,th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>,92,matching,100.00,laser_infinite_allocate,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
+0x004C80E0,th20::DiagnosticAllocator::allocate_object<LaserController>,67,matching,100.00,laser_controller_allocate,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D5B10,th20::LaserController::update_callback,150,matching,100.00,laser_controller_update_callback,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D5BB0,th20::LaserController::draw_callback,35,matching,100.00,laser_controller_draw_callback,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D3CA0,th20::LaserController::initialize,186,matching,100.00,laser_controller_initialize,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D7E40,th20::create_laser_controller,92,matching,100.00,laser_controller_create,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md

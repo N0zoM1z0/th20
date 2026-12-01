@@ -37,6 +37,7 @@ struct Context {
     ItemRewardPopupQueue* item_reward_popup_queue();
     BulletController* bullet_controller();
     LaserController* laser_controller();
+    void set_laser_controller(LaserController* value);
     void set_bullet_controller(BulletController* value);
     EnemyController* enemy_controller();
     PlayerRecord* player_record();

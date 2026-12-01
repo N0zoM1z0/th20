@@ -1,7 +1,7 @@
 // Original native 269B game Renderer ANM file preload and registration.
 // One real owner: the live Renderer, with 42 indexed AnimationFile slots.
 // The full original C++/EH byte matching is independently verified.
-#include "NativeAnimationFileLoadView.hpp"
+#include "NativeRendererAnmFindOrLoadView.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
@@ -12,9 +12,6 @@
 namespace th20 {
 extern const char native_anm_preload_format_56e378[];
 extern const char native_anm_slots_error_56e38c[];
-struct NativeRendererAnmPreloadView : NativeRendererAnmGroupView {
-    NativeAnimationFileLoadView* preload_anm_44ed40(std::uint32_t index,const char* filename);
-};
 NativeAnimationFileLoadView* NativeRendererAnmPreloadView::preload_anm_44ed40(
         std::uint32_t index,const char* filename) {
     ecl_diagnostic_hint(native_anm_preload_format_56e378,filename);

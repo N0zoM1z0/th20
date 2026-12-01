@@ -2098,3 +2098,10 @@ th20::LaserLineInf::slot_6c,0x004D49E0,function
 th20::LaserInfiniteInf::slot_08,0x004D12E0,function
 th20::DiagnosticAllocator::allocate_object<LaserLineInf>,0x004C8190,function
 th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>,0x004C8130,function
+th20::GameController::draw_suppressed,0x00485AE0,function
+th20::DiagnosticAllocator::allocate_object<LaserController>,0x004C80E0,function
+th20::LaserController::update_callback,0x004D5B10,function
+th20::LaserController::draw_callback,0x004D5BB0,function
+th20::LaserController::initialize,0x004D3CA0,function
+th20::create_laser_controller,0x004D7E40,function
+th20::IntrusiveList<Laser>::reset,0x0044A640,function

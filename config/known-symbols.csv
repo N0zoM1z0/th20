@@ -1212,3 +1212,10 @@ address,name,module,confidence,evidence
 0x004D12E0,th20::LaserInfiniteInf::slot_08,LaserInfiniteInf,high,GPT61/EXACT-INFINITE-DISPATCH-01; docs/LASER_INFINITE_COMMAND_DISPATCH_EXACT.md
 0x004C8190,th20::DiagnosticAllocator::allocate_object<LaserLineInf>,DiagnosticAllocator,high,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
 0x004C8130,th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>,DiagnosticAllocator,high,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
+0x00485AE0,th20::GameController::draw_suppressed,GameController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004C80E0,th20::DiagnosticAllocator::allocate_object<LaserController>,DiagnosticAllocator,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D5B10,th20::LaserController::update_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D5BB0,th20::LaserController::draw_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D3CA0,th20::LaserController::initialize,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D7E40,th20::create_laser_controller,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x0044A640,th20::IntrusiveList<Laser>::reset,IntrusiveLink,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md

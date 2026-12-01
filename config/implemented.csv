@@ -2095,3 +2095,10 @@ th20::LaserLineInf::slot_6c
 th20::LaserInfiniteInf::slot_08
 th20::DiagnosticAllocator::allocate_object<LaserLineInf>
 th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>
+th20::GameController::draw_suppressed
+th20::DiagnosticAllocator::allocate_object<LaserController>
+th20::LaserController::update_callback
+th20::LaserController::draw_callback
+th20::LaserController::initialize
+th20::create_laser_controller
+th20::IntrusiveList<Laser>::reset

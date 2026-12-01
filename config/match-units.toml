@@ -38978,3 +38978,109 @@ relocations = [
   { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x43, type = "REL32", symbol = "??0LaserInfiniteInf@th20@@QAE@XZ", target = 0x004C8880 },
 ]
+
+[units.game_controller_draw_suppressed]
+source = "src/GameController.cpp"
+object = "build/gpt61-player-state-canonical/GameController.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::GameController::draw_suppressed"]
+symbol = "?draw_suppressed@GameController@th20@@QBEIXZ"
+target_address = 0x00485AE0
+size = 26
+relocations = [
+]
+
+[units.laser_controller_allocate]
+source = "src/LaserControllerCreation.cpp"
+object = "build/gpt61-controller-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::DiagnosticAllocator::allocate_object<LaserController>"]
+symbol = "??$allocate_object@VLaserController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserController@1@PBD@Z"
+target_address = 0x004C80E0
+size = 67
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x22, type = "REL32", symbol = "?__autoclassinit2@LaserController@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x2A, type = "REL32", symbol = "??0LaserController@th20@@QAE@XZ", target = 0x004C87C0 },
+]
+
+[units.laser_controller_update_callback]
+source = "src/LaserControllerCreation.cpp"
+object = "build/gpt61-controller-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::LaserController::update_callback"]
+symbol = "?update_callback@LaserController@th20@@SAHPAX@Z"
+target_address = 0x004D5B10
+size = 150
+relocations = [
+  { offset = 0x8, type = "DIR32", symbol = "?current_game_controller@th20@@3PAUGameController@1@A", target = 0x005BA828 },
+  { offset = 0xD, type = "REL32", symbol = "?update_suppressed@GameController@th20@@QBEHXZ", target = 0x00424030 },
+  { offset = 0x1D, type = "DIR32", symbol = "?current_game_controller@th20@@3PAUGameController@1@A", target = 0x005BA828 },
+  { offset = 0x38, type = "DIR32", symbol = "?current_game_controller@th20@@3PAUGameController@1@A", target = 0x005BA828 },
+  { offset = 0x3D, type = "REL32", symbol = "?animation_frozen@GameController@th20@@QBEHXZ", target = 0x00424060 },
+  { offset = 0x46, type = "DIR32", symbol = "?default_timer_clock@th20@@3UClockScalar@1@A", target = 0x005AEFE4 },
+  { offset = 0x4B, type = "REL32", symbol = "??BClockScalar@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x5C, type = "DIR32", symbol = "?default_timer_clock@th20@@3UClockScalar@1@A", target = 0x005AEFE4 },
+  { offset = 0x61, type = "REL32", symbol = "?set@ClockScalar@th20@@QAEXM@Z", target = 0x004292A0 },
+  { offset = 0x69, type = "REL32", symbol = "?update@LaserController@th20@@QAEHXZ", target = 0x004CF680 },
+  { offset = 0x7C, type = "DIR32", symbol = "?default_timer_clock@th20@@3UClockScalar@1@A", target = 0x005AEFE4 },
+  { offset = 0x81, type = "REL32", symbol = "?set@ClockScalar@th20@@QAEXM@Z", target = 0x004292A0 },
+  { offset = 0x8E, type = "REL32", symbol = "?update@LaserController@th20@@QAEHXZ", target = 0x004CF680 },
+]
+
+[units.laser_controller_draw_callback]
+source = "src/LaserControllerCreation.cpp"
+object = "build/gpt61-controller-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::LaserController::draw_callback"]
+symbol = "?draw_callback@LaserController@th20@@SAHPAX@Z"
+target_address = 0x004D5BB0
+size = 35
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "?current_game_controller@th20@@3PAUGameController@1@A", target = 0x005BA828 },
+  { offset = 0xA, type = "REL32", symbol = "?draw_suppressed@GameController@th20@@QBEIXZ", target = 0x00485AE0 },
+  { offset = 0x1D, type = "REL32", symbol = "?draw@LaserController@th20@@QAEHXZ", target = 0x004D00C0 },
+]
+
+[units.laser_controller_initialize]
+source = "src/LaserControllerCreation.cpp"
+object = "build/gpt61-controller-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::LaserController::initialize"]
+symbol = "?initialize@LaserController@th20@@QAEHH@Z"
+target_address = 0x004D3CA0
+size = 186
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "$SG82756", target = 0x0056FC80 },
+  { offset = 0x12, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x17, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x2E, type = "DIR32", symbol = "$SG82758", target = 0x0056FC8C },
+  { offset = 0x33, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x38, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x49, type = "DIR32", symbol = "?update_callback@LaserController@th20@@SAHPAX@Z", target = 0x004D5B10 },
+  { offset = 0x50, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0x62, type = "DIR32", symbol = "?draw_callback@LaserController@th20@@SAHPAX@Z", target = 0x004D5BB0 },
+  { offset = 0x69, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0x7B, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x80, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x8F, type = "REL32", symbol = "?set_laser_controller@Context@th20@@QAEXPAVLaserController@2@@Z", target = 0x0041DE50 },
+  { offset = 0x9B, type = "REL32", symbol = "?select_context@LaserController@th20@@QAEXH@Z", target = 0x004D7E10 },
+  { offset = 0xAE, type = "REL32", symbol = "?reset@?$IntrusiveList@VLaser@th20@@@th20@@QAEXPAVLaser@2@@Z", target = 0x0044A640 },
+]
+
+[units.laser_controller_create]
+source = "src/LaserControllerCreation.cpp"
+object = "build/gpt61-controller-creation/Creation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::create_laser_controller"]
+symbol = "?create_laser_controller@th20@@YAPAVLaserController@1@H@Z"
+target_address = 0x004D7E40
+size = 92
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG82743", target = 0x00571438 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VLaserController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVLaserController@1@PBD@Z", target = 0x004C80E0 },
+  { offset = 0x29, type = "REL32", symbol = "?initialize@LaserController@th20@@QAEHH@Z", target = 0x004D3CA0 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$release_object@VLaserController@th20@@@DiagnosticAllocator@th20@@QAEXPAVLaserController@1@@Z", target = 0x0041F7C0 },
+]

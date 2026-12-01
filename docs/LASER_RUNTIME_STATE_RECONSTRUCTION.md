@@ -43,3 +43,10 @@ changing the public type. The maintained integer fields and aggregate flags
 remain unchanged; the allocator receives no exact credit from these controls.
 `LaserRuntimeState` remains trivially destructible, and its release path
 retains the ordinary destroy-at protocol and shared allocator lock.
+
+A later complete reference query, including non-call references, still finds
+only the allocator as constructor user and the same two allocation callers.
+The neighboring 67-byte factory at `0x004C80E0` instead constructs the 88-byte
+LaserController; it does not distinguish the RuntimeState tail fields. Its
+[creation protocol](LASER_CONTROLLER_CREATION_EXACT.md) is a separate owner.
+The attested query is retained in `.analysis/gpt61-controller-creation/`.

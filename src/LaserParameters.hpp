@@ -112,6 +112,9 @@ public:
 
     LaserController() noexcept;
     ~LaserController() override;
+    std::int32_t initialize(std::int32_t index);
+    static std::int32_t update_callback(void* owner);
+    static std::int32_t draw_callback(void* owner);
     void select_context(std::int32_t index);
     Laser* find_laser(std::int32_t handle);
     std::int32_t cancel_all(std::int32_t mode, std::int32_t argument);
@@ -127,6 +130,7 @@ public:
 };
 
 LaserController* laser_controller(std::int32_t index);
+LaserController* create_laser_controller(std::int32_t index);
 
 static_assert(sizeof(LaserType2Flags) == 4);
 #if defined(_M_IX86)

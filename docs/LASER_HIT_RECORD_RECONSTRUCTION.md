@@ -26,7 +26,8 @@ three. Their actual writes support the integer aggregate view. A separate
 native consumer at `0x004D2750` iterates records with a 0x3C stride, passes
 the center/extent/direction to collision logic and selects a record for the
 later graze operation. Its attested decompile is retained as context; the
-720-byte consumer is not yet reconstructed.
+720-byte consumer is now covered by
+[the collision-consumer reconstruction](LASER_PLAYER_COLLISION_RECONSTRUCTION.md).
 
 ## Three concrete builders
 

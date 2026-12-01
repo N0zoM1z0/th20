@@ -18,4 +18,6 @@ void GameController::set_field_34(std::uint32_t value) {
     session.table.set_field_1fc(static_cast<std::int32_t>(value));
     field_34 = value;
 }
+std::uint32_t GameController::draw_suppressed() const { return (game_flags.bits >> 2) & 1u; }
+
 }
