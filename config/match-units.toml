@@ -41532,3 +41532,245 @@ relocations = [
   { offset = 0x1030, type = "DIR32", symbol = "$LN42", target = 0x004BB91D },
   { offset = 0x1034, type = "DIR32", symbol = "$LN42", target = 0x004BB91D },
 ]
+
+[units.renderer_frame_common]
+source = "src/RendererStageDrawReset.cpp"
+object = "build/gpt61-game-frame/Reset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeAnimationResetHooks::common_init_475170"]
+symbol = "?common_init_475170@NativeAnimationResetHooks@th20@@QAEXXZ"
+target_address = 0x00475170
+size = 63
+relocations = [
+]
+
+[units.renderer_frame_cache]
+source = "src/RendererStageDrawReset.cpp"
+object = "build/gpt61-game-frame/Reset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeAnimationResetHooks::reset_draw_cache_475120"]
+symbol = "?reset_draw_cache_475120@NativeAnimationResetHooks@th20@@QAEXXZ"
+target_address = 0x00475120
+size = 37
+relocations = [
+]
+
+[units.renderer_frame_invalidate]
+source = "src/RendererStageDrawReset.cpp"
+object = "build/gpt61-game-frame/Reset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeAnimationResetHooks::invalidate_draw_owner_475150"]
+symbol = "?invalidate_draw_owner_475150@NativeAnimationResetHooks@th20@@QAEXXZ"
+target_address = 0x00475150
+size = 17
+relocations = [
+]
+
+[units.renderer_frame_mode]
+source = "src/RendererStageDrawReset.cpp"
+object = "build/gpt61-game-frame/Reset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeAnimationResetHooks::set_draw_mode_477770"]
+symbol = "?set_draw_mode_477770@NativeAnimationResetHooks@th20@@QAEXE@Z"
+target_address = 0x00477770
+size = 25
+relocations = [
+]
+
+[units.renderer_frame_reset]
+source = "src/RendererStageDrawReset.cpp"
+object = "build/gpt61-game-frame/Reset.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeAnimationResetHooks::reset_after_stage_draw_4750a0"]
+symbol = "?reset_after_stage_draw_4750a0@NativeAnimationResetHooks@th20@@QAEXXZ"
+target_address = 0x004750A0
+size = 119
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?restart_state_41db80@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DB80 },
+  { offset = 0x13, type = "REL32", symbol = "?reset_sprite_cache_424080@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x00424080 },
+  { offset = 0x1B, type = "REL32", symbol = "?restart_state_41dba0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBA0 },
+  { offset = 0x23, type = "REL32", symbol = "?restart_state_41db60@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DB60 },
+  { offset = 0x2B, type = "REL32", symbol = "?restart_state_41db40@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DB40 },
+  { offset = 0x33, type = "REL32", symbol = "?reset_color_cache_4240a0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x004240A0 },
+  { offset = 0x3B, type = "REL32", symbol = "?common_init_475170@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x00475170 },
+  { offset = 0x43, type = "REL32", symbol = "?restart_state_41dbc0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBC0 },
+  { offset = 0x4B, type = "REL32", symbol = "?reset_draw_cache_475120@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x00475120 },
+  { offset = 0x53, type = "REL32", symbol = "?invalidate_draw_owner_475150@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x00475150 },
+]
+
+[units.game_frame_flag7]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::GameController::flag_7_value"]
+symbol = "?flag_7_value@GameController@th20@@QBEEXZ"
+target_address = 0x004AB270
+size = 26
+relocations = [
+]
+
+[units.game_frame_stage_flag3]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::flag_3_value"]
+symbol = "?flag_3_value@StageResourceOwner@th20@@QBEIXZ"
+target_address = 0x004BD710
+size = 26
+relocations = [
+]
+
+[units.game_frame_add_1ec]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::add_field_1ec"]
+symbol = "?add_field_1ec@PlayerTable@th20@@QAEXH@Z"
+target_address = 0x004BCDB0
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.game_frame_add_1f0]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::add_field_1f0"]
+symbol = "?add_field_1f0@PlayerTable@th20@@QAEXH@Z"
+target_address = 0x004BCD50
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.game_frame_request_scene]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::request_scene"]
+symbol = "?request_scene@Graphics@th20@@QAEXH@Z"
+target_address = 0x004A0FB0
+size = 57
+relocations = [
+]
+
+[units.game_frame_screen_priority]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::screen_effect_priority"]
+symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z"
+target_address = 0x004250C0
+size = 39
+relocations = [
+  { offset = 0x1E, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAUNativeScreenInf@1@HIIIIHI@Z", target = 0x004250F0 },
+]
+
+[units.game_frame_update]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::GameController::update"]
+symbol = "?update@GameController@th20@@QAEHXZ"
+target_address = 0x004BA4A0
+size = 972
+relocations = [
+  { offset = 0x19, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0x26, type = "REL32", symbol = "?add_field_1f0@PlayerTable@th20@@QAEXH@Z", target = 0x004BCD50 },
+  { offset = 0x2C, type = "DIR32", symbol = "?native_renderer_async_mode_5c5888@th20@@3IA", target = 0x005C5888 },
+  { offset = 0x43, type = "REL32", symbol = "?flag_7_value@GameController@th20@@QBEEXZ", target = 0x004AB270 },
+  { offset = 0x86, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x9C, type = "DIR32", symbol = "?native_screen_dialogue_transition_5c60bc@th20@@3PAUNativeScreenDialogueTransitionView@1@A", target = 0x005C60BC },
+  { offset = 0xA1, type = "REL32", symbol = "?request_pause@NativeScreenDialogueTransitionView@th20@@QAEXXZ", target = 0x004E5F30 },
+  { offset = 0xAA, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xCE, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x004250C0 },
+  { offset = 0xD9, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xF1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xF6, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x102, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x107, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
+  { offset = 0x111, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x116, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
+  { offset = 0x12A, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
+  { offset = 0x139, type = "REL32", symbol = "?initialize_first_frame@GameController@th20@@QAEHXZ", target = 0x004BA940 },
+  { offset = 0x15C, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
+  { offset = 0x16B, type = "REL32", symbol = "?prepare_stage_frame@GameController@th20@@QAEHXZ", target = 0x004BBF90 },
+  { offset = 0x172, type = "DIR32", symbol = "?native_scene_task_5c06a0@th20@@3PAXA", target = 0x005C06A0 },
+  { offset = 0x17B, type = "DIR32", symbol = "?native_scene_task_5c06a0@th20@@3PAXA", target = 0x005C06A0 },
+  { offset = 0x180, type = "REL32", symbol = "?flag_3_value@StageResourceOwner@th20@@QBEIXZ", target = 0x004BD710 },
+  { offset = 0x18A, type = "DIR32", symbol = "?native_scene_task_5c06a0@th20@@3PAXA", target = 0x005C06A0 },
+  { offset = 0x190, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
+  { offset = 0x1A6, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
+  { offset = 0x1B3, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+  { offset = 0x1F0, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x20E, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x21F, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x22F, type = "REL32", symbol = "?current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004495A0 },
+  { offset = 0x27B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x280, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
+  { offset = 0x297, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
+  { offset = 0x2AF, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x004250C0 },
+  { offset = 0x2CA, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
+  { offset = 0x2D8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2DD, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
+  { offset = 0x2E4, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x2E9, type = "REL32", symbol = "?advance_frame@FrontInf@th20@@QAEXXZ", target = 0x004B4490 },
+  { offset = 0x326, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x32B, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x331, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x336, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x33C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x341, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x347, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x34C, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x353, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x35D, type = "REL32", symbol = "?frame_hook@PlayerRecord@th20@@QAEXXZ", target = 0x0040E5E0 },
+  { offset = 0x362, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0x36F, type = "REL32", symbol = "?add_field_1ec@PlayerTable@th20@@QAEXH@Z", target = 0x004BCDB0 },
+  { offset = 0x374, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0x381, type = "REL32", symbol = "?add_field_1f0@PlayerTable@th20@@QAEXH@Z", target = 0x004BCD50 },
+  { offset = 0x388, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x005BA518 },
+  { offset = 0x391, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x005BA518 },
+  { offset = 0x39A, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x005BA518 },
+  { offset = 0x3AD, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x3B2, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0x3BF, type = "REL32", symbol = "?add_field_1ec@PlayerTable@th20@@QAEXH@Z", target = 0x004BCDB0 },
+]
+
+[units.game_frame_draw]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::GameController::draw"]
+symbol = "?draw@GameController@th20@@QAEHXZ"
+target_address = 0x004BA870
+size = 52
+relocations = [
+  { offset = 0x9, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xE, type = "REL32", symbol = "?common_init_475170@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x00475170 },
+]
+
+[units.game_frame_update_callback]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::game_update_callback"]
+symbol = "?game_update_callback@th20@@YAHPAX@Z"
+target_address = 0x004BD0B0
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update@GameController@th20@@QAEHXZ", target = 0x004BA4A0 },
+]
+
+[units.game_frame_draw_callback]
+source = "src/GameControllerFrame.cpp"
+object = "build/gpt61-game-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::game_draw_callback"]
+symbol = "?game_draw_callback@th20@@YAHPAX@Z"
+target_address = 0x004BD3C0
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw@GameController@th20@@QAEHXZ", target = 0x004BA870 },
+]

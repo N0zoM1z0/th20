@@ -82,6 +82,7 @@ struct Graphics : NativeGraphicsModeAction {
     void reset_view_selection();
     std::int32_t preload_stage_music(std::int32_t index, const char* filename);
     void finish_load();
+    void request_scene(std::int32_t scene);
     void fail_load();
     std::int32_t stop_background_music();
     void initialize_viewports();

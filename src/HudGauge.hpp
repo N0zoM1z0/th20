@@ -102,6 +102,7 @@ public:
     ~FrontInf() override;
     std::int32_t initialize();
     std::int32_t load_stage_resources();
+    void advance_frame();
     std::int32_t update();
     std::int32_t draw();
     std::int32_t draw_secondary();

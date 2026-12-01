@@ -22,6 +22,11 @@ public:
     // Native retirement coordinates the scene and Session ownership protocols.
     ~GameController() override;
     std::int32_t load();
+    std::int32_t update();
+    std::int32_t draw();
+    std::uint8_t flag_7_value() const;
+    std::int32_t initialize_first_frame();
+    std::int32_t prepare_stage_frame();
     void set_flag_23(std::uint32_t value);
     int update_suppressed() const;
     int animation_frozen() const;

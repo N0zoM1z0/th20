@@ -23,40 +23,43 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current checkpoint
 
-[Complete Game loading](GAME_LOADING_EXACT.md) adds the full 4,119-byte exact
-orchestrator at `0x004BAD40`. Its comparison owns 4,152 bytes, including the
-alignment NOP and complete eight-entry switch table. All 1,064 instruction
-heads, 363 independently bound relocations and fourteen orphan failure jumps
-agree. Live record/configuration reads, resource decisions, waits, graphics/
-worker transitions, virtual TaskInfo enable and signed zero/-1 results remain
-intact. Three complete writable default arrays add 72 proven data bytes.
+[Game frame entry points and draw resets](GAME_FRAME_EXACT.md) closes the
+complete 972-byte update, 52-byte draw and two 13-byte C callbacks. The frame
+retains all 0/1/3 results, loading/freeze/demo transitions, signed scene deadline,
+real saved Background release and counter/timer order. Draw retains the flag
+branch omitted by the decompiler, even though both paths return 1.
 
-Five ordinary setters now bind the real Context/PlayerRecord fields to existing
-folded heads without duplicate credit. New declarations preserve receiver/argument
-ABIs, including the double-returning frame-time setters and unused ECL argument.
-The existing typed Graphics draw hooks are cleared to null.
+The complete related protocol adds fifteen exact units: 1,633 bytes,
+495 instruction heads and 77 independently bound relocations. Eight authored
+functions add 1,280 exact bytes. Seven isolated accessors/wrappers retain unknown
+origins. The complete empty PlayerRecord hook binds an existing folded head
+without duplicate credit. Five methods in the existing AnimationPool reset
+source now match, including the actual four-field write order.
 
-The captured declaration/implementation closure selects 850 old units in
-257 providers; **851/851 affected-only canonical comparisons pass from 258 fresh
-providers**. Of the old providers, 255 retain complete COFF contents apart from
-timestamps/literal labels. The other two retain every old runtime section and
-role, adding only the five verified setter bodies. All eight recent frontier
-candidates retain their complete previous bytes and roles; they remain nonexact.
-The complete Stage table/static-storage proof passes again. The target and
-796 unaffected canonical products retain their hashes. No native job is live.
+Eight declaration headers select 607 old units in 172 providers;
+**622/622 affected-only canonical comparisons pass from 174 fresh providers**.
+A final correction preserves the stage-preparation method's 32-bit return;
+its 56-unit, 17-provider Game-header subset passes again. All old providers
+retain complete runtime sections and relocation roles. The fresh VM, Dialogue,
+Phase and Draw candidates retain their previous bytes and roles and remain
+nonexact. Line, Infinite, Particle and Progress have unchanged
+captured closures and reuse their evidence. The complete Game loading/default
+arrays and Stage table/static-storage proofs pass again. The target, 968
+unaffected canonical products and eight unchanged frontier object/receipt files
+retain their hashes. No native job is live.
 
-Evidence is `.analysis/gpt61-game-loading/`: `loading.asm`, native interface/
-peer exports, `replay.log`, `canonical-proof.log`, `products-check.log`,
-`runtime-differences.json`, `stage-proof.log` and `frontier-recheck.log`.
-The canonical loading object and latest VM, Dialogue, Phase, Line, Infinite,
-Particle, Progress and Draw candidates are in `build/gpt61-game-loading/`.
-Private source/header contexts and the rejected setter-return probe remain
-available. Loading implementation changes require source-filtered replay and
-`prove_loading.py --canonical` for the full 72-byte data contribution and
-folded bindings as well as the complete code/table. Header changes require
-the captured consumer closure.
+Evidence is `.analysis/gpt61-game-frame/`: attested `frame.asm`,
+`frame-interfaces.c`, `scene-request.c`, `reset.asm`, `frame-callees.c`,
+`replay.log`, `interface-replay.log`, `canonical-proof.log`, `products-check.log`,
+`runtime-differences.json`, `frontier-recheck.log`, `loading-proof.log`
+and `stage-proof.log`. Canonical Frame/Reset objects and the four refreshed
+frontier candidates are in `build/gpt61-game-frame/`. The private context,
+`input-mode-attempts.md` and before-objects remain available. Replay only the
+affected source providers and run `prove_frame.py --canonical` for
+implementation changes; declaration changes require their captured closure.
 
-Earlier [Card creation](CARD_CREATION_EXACT.md),
+Earlier [complete Game loading](GAME_LOADING_EXACT.md),
+[Card creation](CARD_CREATION_EXACT.md),
 [primary Progress selection](PROGRESS_PRIMARY_PROFILE_EXACT.md),
 [Front stage loading](FRONT_STAGE_LOADING_EXACT.md),
 [Item/Front creation](ITEM_FRONT_CREATION_EXACT.md),
@@ -66,20 +69,22 @@ Earlier [Card creation](CARD_CREATION_EXACT.md),
 
 ## Next agent
 
-Continue the Game owner with its frame member at `0x004BA4A0` (972 bytes),
-draw member at `0x004BA870` (52 bytes), and the two 13-byte C callback bridges
-at `0x004BD0B0` / `0x004BD3C0`. The exact loader registers these bridges at
-priorities 19/2. Their native callback disassembly is in
-`.analysis/gpt61-game-loading/interfaces.asm`; inspect complete member control
-flow through the attested Ghidra workflow before implementing them.
+Continue the Game owner with its first-frame initializer at `0x004BA940`
+(1,013 bytes) and stage-frame preparation at `0x004BBF90` (656 bytes). Their
+independent native bodies, together with Front advancement at `0x004B4490`
+(666 bytes), are in `.analysis/gpt61-game-frame/frame-callees.c`. The complete
+frame calls the initializer at timer zero and preparation at timer 30. Preserve
+its native return, null and control-flow paths when implementing these bodies.
+The 359-byte pause-screen transition at `0x004E5F30` is independently exported
+in `frame-interfaces.c` and remains pending.
 
 The loader's remaining child interfaces are also concrete work. Whole native
 callee/ABI evidence is `.analysis/gpt61-game-loading/interfaces-1.c` and
 `interfaces.asm`, with factory/allocator evidence in
 `.analysis/gpt61-game-load-factories/{factories,allocations}.c`. The earlier
 `.analysis/gpt61-card-creation/game-loading-call-state.json` lists the 219
-calls to 101 heads; it predates the newly maintained parent but its 21 missing
-callee implementations remain pending. Preserve original allocation/null paths
+calls to 101 heads; it predates the maintained parent. Check individual callee
+entries against the live ledgers before selecting work. Preserve allocation/null paths
 and infer owners from their constructors rather than equal allocation sizes.
 
 Front's maintained loader and complete stage storage retain their evidence.
@@ -102,9 +107,11 @@ their actual inputs individually rather than cold-replaying everything.
 Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
 receipt named in `config/match-units.toml`. Preserve
-`.analysis/gpt61-game-loading/` and `build/gpt61-game-loading/`, including the
-private contexts, before-objects, canonical loading object and all eight latest
-frontier candidates.
+`.analysis/gpt61-game-frame/` and `build/gpt61-game-frame/`, including private
+contexts, before-objects, canonical Frame/Reset products and the four refreshed
+frontier candidates. Preserve `.analysis/gpt61-game-loading/` and
+`build/gpt61-game-loading/`, including private contexts, before-objects, the
+canonical loading object and the eight preceding frontier candidates.
 
 Keep `.analysis/gpt61-card-creation/` and `build/gpt61-card-creation/` for the
 class-key/preclear investigation; `.analysis/gpt61-front-stage-load/` and its

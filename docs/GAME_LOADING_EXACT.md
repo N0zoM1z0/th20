@@ -106,7 +106,8 @@ candidates are in `build/gpt61-game-loading/`.
 For a loading implementation change, replay
 `--source src/GameControllerLoading.cpp`, then run `prove_loading.py --canonical`
 for all 72 data bytes and folded bindings as well as the complete code/table.
-Shared-header changes require their captured consumer closure. The remaining
-21 loading callee bodies are still separate interfaces; Game update/draw and
-their two registered callbacks also remain pending. This checkpoint establishes
-the complete loading orchestrator and its default data.
+Shared-header changes require their captured consumer closure. At this
+checkpoint, 21 loading callee bodies remained separate interfaces. The
+subsequent
+[Game frame checkpoint](GAME_FRAME_EXACT.md) closes update/draw and their
+two registered callbacks.
