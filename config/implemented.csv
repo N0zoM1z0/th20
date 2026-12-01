@@ -2205,3 +2205,8 @@ th20::Session::set_primary_score
 th20::Session::set_mode
 th20::Session::set_continue_count
 th20::Session::set_field_1f8
+th20::ProgressSaveManager::profile
+th20::ProgressSaveManager::verify_metadata
+th20::ProgressSaveManager::configuration_choice
+th20::ProgressMetadata::verify_integrity
+th20::WindowState::request_integrity_exit

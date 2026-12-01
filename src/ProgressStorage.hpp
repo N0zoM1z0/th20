@@ -24,7 +24,8 @@ struct ProgressMetadata {
     std::uint8_t field_16[32]{}, field_36[32]{}, field_56[2]{}, field_58[8]{};
     std::int64_t field_60=0;
     std::uint8_t field_68[128]{}, field_e8[64]{};
-    std::int32_t choices[16]={0,8,8,8,1,8,8,8,0,8,8,8,1,8,8,8};
+    std::int32_t choices[2][4]={{0,8,8,8},{1,8,8,8}};
+    std::int32_t extra_choices[2][4]={{0,8,8,8},{1,8,8,8}};
     std::array<std::uint32_t,9> stones={0,0,0,0,0,0,0,0,9};
     std::array<std::uint32_t,9> used_stones{};
     std::uint8_t salt_1b0[32]{};
@@ -34,6 +35,7 @@ struct ProgressMetadata {
     void initialize();
     std::uint8_t calculate_integrity() const;
     void update_integrity();
+    std::int32_t verify_integrity();
 };
 
 // The enclosing save manager releases these buffers. Snapshot construction
@@ -55,6 +57,7 @@ static_assert(offsetof(ProgressMetadata, field_16)==0x16);
 static_assert(offsetof(ProgressMetadata, field_60)==0x60);
 static_assert(offsetof(ProgressMetadata, field_68)==0x68);
 static_assert(offsetof(ProgressMetadata, choices)==0x128);
+static_assert(offsetof(ProgressMetadata, extra_choices)==0x148);
 static_assert(offsetof(ProgressMetadata, stones)==0x168);
 static_assert(offsetof(ProgressMetadata, used_stones)==0x18c);
 static_assert(offsetof(ProgressMetadata, salt_1b0)==0x1b0);

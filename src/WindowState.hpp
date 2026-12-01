@@ -83,6 +83,7 @@ struct WindowState {
     void set_device_reset(std::uint32_t value);
     void set_reset_delay(std::uint32_t value);
     void restore_system_settings();
+    void request_integrity_exit();
 
     // Screen layout members; several bodies fold with identical game getters
     // and setters that are already credited under other class aliases.

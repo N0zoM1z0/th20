@@ -18,6 +18,10 @@ struct ProgressSaveManager {
     std::int32_t commit();
     std::int32_t copy_current_to_backup();
     std::int32_t merge_current();
+    ProgressProfile* profile(std::int32_t kind, std::int32_t index);
+    ProgressMetadata& metadata();
+    std::int32_t verify_metadata();
+    std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 
     void load(void* argument);
     void save(void* argument);

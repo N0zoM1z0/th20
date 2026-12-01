@@ -40782,3 +40782,84 @@ size = 39
 relocations = [
   { offset = 0x1C, type = "REL32", symbol = "?set_field_1f8@PlayerTable@th20@@QAEXH@Z", target = 0x004BE3F0 },
 ]
+
+# Game loading: Progress selection and integrity failure protocol.
+
+[units.progress_profile_select]
+source = "src/ProgressSelection.cpp"
+object = "build/gpt61-game-load-profile/Selection.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressSaveManager::profile"]
+symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z"
+target_address = 0x004BD460
+size = 64
+relocations = [
+]
+
+[units.progress_verify_metadata]
+source = "src/ProgressSelection.cpp"
+object = "build/gpt61-game-load-profile/Selection.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressSaveManager::verify_metadata"]
+symbol = "?verify_metadata@ProgressSaveManager@th20@@QAEHXZ"
+target_address = 0x00463FB0
+size = 26
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
+  { offset = 0x12, type = "REL32", symbol = "?verify_integrity@ProgressMetadata@th20@@QAEHXZ", target = 0x00463FE0 },
+]
+
+[units.progress_configuration_choice]
+source = "src/ProgressSelection.cpp"
+object = "build/gpt61-game-load-profile/Selection.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressSaveManager::configuration_choice"]
+symbol = "?configuration_choice@ProgressSaveManager@th20@@QAEHHH@Z"
+target_address = 0x00464100
+size = 208
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?configuration_choice@ProgressSaveManager@th20@@QAEHHH@Z", target = 0x0056808D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x4B, type = "REL32", symbol = "?verify_metadata@ProgressSaveManager@th20@@QAEHXZ", target = 0x00463FB0 },
+  { offset = 0x51, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x56, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x63, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
+  { offset = 0x83, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
+  { offset = 0xAE, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xC6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.progress_metadata_verify_integrity]
+source = "src/ProgressSelection.cpp"
+object = "build/gpt61-game-load-profile/Selection.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressMetadata::verify_integrity"]
+symbol = "?verify_integrity@ProgressMetadata@th20@@QAEHXZ"
+target_address = 0x00463FE0
+size = 159
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?verify_integrity@ProgressMetadata@th20@@QAEHXZ", target = 0x0056808D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2F, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x34, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3D, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x56, type = "REL32", symbol = "?calculate_integrity@ProgressMetadata@th20@@QBEEXZ", target = 0x00463F20 },
+  { offset = 0x62, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x67, type = "REL32", symbol = "?request_integrity_exit@WindowState@th20@@QAEXXZ", target = 0x00464530 },
+  { offset = 0x7E, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x97, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.window_request_integrity_exit]
+source = "src/ProgressSelection.cpp"
+object = "build/gpt61-game-load-profile/Selection.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WindowState::request_integrity_exit"]
+symbol = "?request_integrity_exit@WindowState@th20@@QAEXXZ"
+target_address = 0x00464530
+size = 21
+relocations = [
+]

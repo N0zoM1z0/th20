@@ -2208,3 +2208,8 @@ th20::Session::set_primary_score,0x004BE270,function
 th20::Session::set_mode,0x004BE1B0,function
 th20::Session::set_continue_count,0x004BDB00,function
 th20::Session::set_field_1f8,0x004BE3C0,function
+th20::ProgressSaveManager::profile,0x004BD460,function
+th20::ProgressSaveManager::verify_metadata,0x00463FB0,function
+th20::ProgressSaveManager::configuration_choice,0x00464100,function
+th20::ProgressMetadata::verify_integrity,0x00463FE0,function
+th20::WindowState::request_integrity_exit,0x00464530,function

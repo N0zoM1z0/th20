@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Game loading Progress selection](GAME_LOADING_PROGRESS_EXACT.md) — complete profile bounds, mode-selected configuration tables, recursive integrity checks and signed -2 window exit request.
 - [Game loading state and live-record reset](GAME_LOADING_STATE_EXACT.md) — complete PlayerRecord/PlayerTable reset protocol and Session load-state accessors, with the original 32-to-64-bit score ABI and scaled-bound ordering.
 - [Game creation and deferred loading](GAME_CREATION_EXACT.md) — complete 73/17/175/164-byte allocation, callback, creation and Graphics launch; actual return types, class preclear and both full EH graphs.
 - [Popup initialization and drawing](ITEM_REWARD_POPUP_DRAW_EXACT.md) — complete 200/1,326-byte methods, draw callback and seven rendering helpers; disabled registration, actual Ascii owner and direct quad submission.
