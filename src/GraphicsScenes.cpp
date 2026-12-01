@@ -60,9 +60,8 @@ struct NativeTickGraphicsView : Graphics {
 };
 extern void* native_scene_task_5c4a00;
 
-// Non-owning PlayerTable view for two members still under review.
+// Non-owning PlayerTable view for the remaining table-selection member.
 struct NativeScenePlayerTable : PlayerTable {
-    std::int32_t selection_4bd5c0();
     void select_card_table_4dd8d0();
 };
 
@@ -177,12 +176,12 @@ std::int32_t Graphics::update_scene_4da540() {
             break;
         case 24:
             if (player_table().clamped_field_1f4() !=
-                static_cast<NativeScenePlayerTable&>(player_table()).selection_4bd5c0()) {
+                player_table().clamped_field_1f8()) {
                 field_b0c = 7;
             }
             destroy_game_controller_4bd3d0(current_game_controller);
             if (player_table().clamped_field_1f4() ==
-                static_cast<NativeScenePlayerTable&>(player_table()).selection_4bd5c0()) {
+                player_table().clamped_field_1f8()) {
                 field_b0c = 7;
             }
             field_b18 = 1;

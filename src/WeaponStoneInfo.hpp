@@ -57,6 +57,7 @@ public:
     void update_progress_mesh();
     std::int32_t update_main();
     ~WeaponStoneInfo() override;
+    std::int32_t retire_for_transition();
     void enable() override;
     void disable() override;
     bool phase_one();

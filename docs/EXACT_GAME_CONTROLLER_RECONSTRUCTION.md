@@ -2,6 +2,8 @@
 
 Batch counts and open-work statements describe the checkpoint documented here.
 For present acceptance and remaining work, read the [current handoff](RE_HANDOFF.md).
+The complete native Game destructor and its support are now reconstructed
+separately; see [Game destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md).
 
 EXACT-077 establishes the real Game owner required by the Enemy readers'
 restart-state dependency. Five complete construction/state contributions add

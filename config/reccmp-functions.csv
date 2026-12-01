@@ -2122,3 +2122,10 @@ th20::destroy_item_controller,0x004C47A0,function
 th20::destroy_laser_controller,0x004D5BE0,function
 th20::scene_resources::release_weapon_stone,0x00534110,function
 th20::destroy_game_controller_4bd3d0,0x004BD3D0,function
+th20::GameController::~GameController,0x004B9EF0,function
+th20::GameController::scalar_deleting_destructor,0x004BA400,function
+th20::GameController::~GameController::shared_noexcept_handler,0x005682E0,function
+th20::Session::flag2_value,0x004BD760,function
+th20::Session::flag4_value,0x004B8370,function
+th20::Session::set_flag4,0x004BDAD0,function
+th20::PlayerTable::clamped_field_1f8,0x004BD5C0,function

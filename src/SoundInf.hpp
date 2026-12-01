@@ -62,6 +62,8 @@ struct SoundInf {
     std::int32_t load_track(std::int32_t);
     std::int32_t find_track(const char*);
     void stop_stream();
+    void clear_queued_track();
+    void clear_effect_requests();
     void fade_out(float);
     void free_preload(std::int32_t);
     std::int32_t reopen_track(const char*);

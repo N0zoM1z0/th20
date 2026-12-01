@@ -7,6 +7,9 @@ struct SessionFlags {
     union {
         std::uint32_t bits;
         struct { std::uint32_t bit0:1, bit1:1, retained:30; } fields;
+        struct {
+            std::uint32_t retained_low:4, bit4:1, retained_high:27;
+        } flag4_fields;
     };
 };
 // Two real PlayerRecord values; alignment supplies the trailing four-byte gap.
@@ -20,6 +23,7 @@ struct PlayerTable {
     void add_continue_count(std::int32_t delta);
     PlayerRecord& player(std::int32_t index);
     std::int32_t mode();
+    std::int32_t clamped_field_1f8();
     std::int32_t clamped_field_1e4();
     void set_field_1fc(std::int32_t value);
     std::int32_t clamped_field_1fc();
@@ -41,6 +45,9 @@ struct Session {
     Session() noexcept;
     bool field_70_is_two();
     std::int32_t flag5_value() const;
+    std::uint32_t flag2_value() const;
+    std::uint32_t flag4_value() const;
+    void set_flag4(std::uint32_t value);
     std::uint32_t flag0_value() const;
     void add_score(std::uint32_t amount);
     void increment_continue_count();

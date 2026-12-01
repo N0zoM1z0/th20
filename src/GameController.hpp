@@ -18,7 +18,7 @@ struct GameController final : TaskInfo {
     std::int32_t restart_mode;
     std::uint32_t field_10c;
     GameController() noexcept;
-    // Native destruction/cleanup is a separate, still open protocol.
+    // Native retirement coordinates the scene and Session ownership protocols.
     ~GameController() override;
     int update_suppressed() const;
     int animation_frozen() const;

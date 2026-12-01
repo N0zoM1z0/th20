@@ -102,6 +102,7 @@ public:
     AsciiInf() noexcept;
     ~AsciiInf() override;
     void enable() override;
+    void create_transition_animation(float width, float height);
     AnimationFile* text_animation_file();
 };
 

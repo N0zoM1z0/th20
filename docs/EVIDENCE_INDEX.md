@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [GameController destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md) — complete scene-dependent retirement, real owner interfaces, shared noexcept data and generated deletion.
 - [Context controller release protocol](CONTEXT_CONTROLLER_RELEASE_EXACT.md) — eight real owning slots and indexed release wrappers, shared virtual destruction and canonical scene-resource consumers.
 - [LaserController creation and frame entry points](LASER_CONTROLLER_CREATION_EXACT.md) — five complete Controller entries, context publication and clock gates; shared reset remains an explicit separate frontier.
 - [Line and Infinite typed creation](LASER_LINEAR_CREATION_EXACT.md) — joint 92-byte allocations and unchanged 88/87-byte defaulted constructors, shared preclear and complete Controller/clone consumers; corrected compiler origins.

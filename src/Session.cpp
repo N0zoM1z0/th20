@@ -52,4 +52,13 @@ void Session::increment_continue_count() { table.add_continue_count(1); }
 void Session::set_flag0(std::uint32_t value) { flags.fields.bit0 = value; }
 void Session::set_flag1(std::uint32_t value) { flags.fields.bit1 = value; }
 
+std::uint32_t Session::flag2_value() const { return (flags.bits >> 2) & 1u; }
+std::uint32_t Session::flag4_value() const { return (flags.bits >> 4) & 1u; }
+void Session::set_flag4(std::uint32_t value) {
+    flags.flag4_fields.bit4 = value;
+}
+std::int32_t PlayerTable::clamped_field_1f8() {
+    field_1f8 = std::clamp(field_1f8, 0, 999); return field_1f8;
+}
+
 } // namespace th20

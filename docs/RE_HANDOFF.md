@@ -23,6 +23,20 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Game destruction and Session gates](GAME_CONTROLLER_LIFETIME_EXACT.md):
+  the complete 1,214-byte authored destructor and five owned padding bytes,
+  generated 49-byte deletion, shared 29-byte handler/36-byte FuncInfo and three
+  vtable slots agree. Four helper bodies match with origin pending. The real
+  API additions and Graphics clamp routing select 433 existing units in 113
+  sources; seven new units select 440 units in 114 providers. All 440 fresh
+  comparisons pass, as does the final five-unit Graphics confirmation and its
+  full code/table/EH proof. Complete Game proof and 21 supporting checks pass;
+  both nonexact rectangle candidates retain their full bytes and relocations.
+  The target and 1,040 unaffected canonical products retain their hashes.
+  The old Sound profile-only staleness is resolved by the scoped fresh build.
+  Evidence is in `.analysis/gpt61-game-controller-lifetime/`, including
+  `replay.log`, `canonical-proof.log`, `graphics-final-replay.log`,
+  `graphics-proof.log`, `support-proof.log` and `rectangle-rebuild.log`.
 - [Game owner release](EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release):
   the complete 52-byte wrapper clears the shared input latch before its null
   branch, retires the by-value owner virtually and clears its local pointer.
@@ -30,7 +44,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   all six units in two fresh providers pass canonical replay, complete helper
   proof and full Graphics code/table/EH comparison. The target and 1,262
   unaffected canonical products retain their hashes. Evidence is in
-  `.analysis/gpt61-game-controller-release/`; Game destruction itself is open.
+  `.analysis/gpt61-game-controller-release/`; core destruction is the current
+  lifetime checkpoint.
 - [Context controller releases](CONTEXT_CONTROLLER_RELEASE_EXACT.md):
   eight owning-slot methods and eight indexed wrappers add 597 authored exact
   bytes through the shared virtual TaskInfo protocol. Scene-resource wrappers
@@ -146,9 +161,9 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
    frontier was stale: `timer_add_integer` already compares all 33 bytes
    exactly under its existing canonical profile; its unchanged receipt and
    complete comparison were rechecked. The Base constructor is also exact.
-3. **Game and mother.cpp parents.** Follow Game vtable deletion entry
-   `0x004BA400` to the actual GameController destructor; its owner-release
-   wrapper is now exact. Configuration loader `0x004DC1C0` (836 bytes,
+3. **Game and mother.cpp parents.** Continue the remaining lifetime callees,
+   starting with Sound queue/channel cleanup or the Game factory at
+   `0x004BEC70`. Configuration loader `0x004DC1C0` (836 bytes,
    EH and std::string/std::function locals), WinMain `0x0041E7D0` (2,537
    bytes), and frame scheduler callers of `create_surface_targets_4dbd70`
    in `0x00419xxx`.
@@ -236,6 +251,9 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Game lifetime: `.analysis/gpt61-game-controller-lifetime/`, including failed
+  selector and bit-mask controls, canonical `build/gpt61-game-controller-lifetime/Lifetime.obj`
+  and the fresh Session/Graphics objects selected by the captured closure.
 - Game owner release: `.analysis/gpt61-game-controller-release/` and canonical
   `build/gpt61-game-controller-release/Release.obj` with its receipt.
 - Context release: `.analysis/gpt61-context-release/`, including the typed

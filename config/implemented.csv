@@ -2119,3 +2119,10 @@ th20::destroy_item_controller
 th20::destroy_laser_controller
 th20::scene_resources::release_weapon_stone
 th20::destroy_game_controller_4bd3d0
+th20::GameController::~GameController
+th20::GameController::scalar_deleting_destructor
+th20::GameController::~GameController::shared_noexcept_handler
+th20::Session::flag2_value
+th20::Session::flag4_value
+th20::Session::set_flag4
+th20::PlayerTable::clamped_field_1f8
