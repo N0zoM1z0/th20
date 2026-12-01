@@ -49,6 +49,9 @@ public:
     std::int32_t view_index;
     Context* context;
     WeaponStoneInfo();
+    std::int32_t initialize(std::int32_t index);
+    void select_context(std::int32_t index);
+    std::int32_t draw();
     void record_damage(const Vector3*,std::int32_t,std::int32_t);
     void process_item_drop(std::int32_t amount);
     void complete_item_progress();

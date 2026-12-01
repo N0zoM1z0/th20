@@ -2387,3 +2387,9 @@ th20::WeaponStoneInfo::configure_focused_weapon,0x005344D0,function
 th20::WeaponStoneInfo::configure_passive_weapon,0x00534600,function
 th20::WeaponStoneInfo::configure_from_record,0x00534080,function
 th20::weapon_stone_update_callback,0x00534070,function
+th20::WeaponStoneInfo::draw,0x00478BF0,function
+th20::weapon_stone_draw_callback,0x0049DEA0,function
+th20::WeaponStoneInfo::select_context,0x005345D0,function
+th20::Context::set_weapon_stone_info,0x005347B0,function
+th20::NativeRendererAnmFindOrLoadView::load_file,0x0044EE50,function
+th20::WeaponStoneInfo::initialize,0x00532FB0,function

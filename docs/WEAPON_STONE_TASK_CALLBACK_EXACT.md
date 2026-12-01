@@ -16,11 +16,11 @@ the stored callback indirectly. Its decompiler's parameterless `void`
 prototype is superseded by the actual stack-to-ECX transfer and registration
 protocol.
 
-The 237-byte initialization owner remains outside source and exact acceptance.
-It binds/publishes Context, loads `aura.anm`, handles failure, registers update
-and draw nodes, configures kinds 1 then 0, and clears two Timers. Continue from
-its actual helper bodies and draw callback before implementing that whole
-owner. This checkpoint adds only the complete update bridge.
+The [237-byte initialization owner](WEAPON_STONE_INITIALIZATION_EXACT.md)
+now has its own complete exact unit, including Context publication, resource
+loading and the real enabled callback registration. Its exact credit is
+separate from this bridge. The draw bridge and constant-return body are also
+compared there, with their origins kept pending.
 
 The maintained source is `src/WeaponStoneTaskCallback.cpp`; the canonical unit
 is `weapon_stone_update_callback`. Object and receipt are under

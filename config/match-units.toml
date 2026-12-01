@@ -45168,3 +45168,93 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?update_main@WeaponStoneInfo@th20@@QAEHXZ", target = 0x00532B20 },
 ]
+
+[units.weapon_stone_draw_default]
+source = "src/WeaponStoneInitialize.cpp"
+object = "build/gpt61-weapon-stone-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::draw"]
+symbol = "?draw@WeaponStoneInfo@th20@@QAEHXZ"
+target_address = 0x00478BF0
+size = 16
+relocations = [
+]
+
+[units.weapon_stone_draw_callback]
+source = "src/WeaponStoneInitialize.cpp"
+object = "build/gpt61-weapon-stone-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::weapon_stone_draw_callback"]
+symbol = "?weapon_stone_draw_callback@th20@@YAHPAX@Z"
+target_address = 0x0049DEA0
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw@WeaponStoneInfo@th20@@QAEHXZ", target = 0x00478BF0 },
+]
+
+[units.weapon_stone_select_context]
+source = "src/WeaponStoneInitialize.cpp"
+object = "build/gpt61-weapon-stone-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::select_context"]
+symbol = "?select_context@WeaponStoneInfo@th20@@QAEXH@Z"
+target_address = 0x005345D0
+size = 48
+relocations = [
+  { offset = 0x18, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x1D, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.context_set_weapon_stone_info]
+source = "src/WeaponStoneInitialize.cpp"
+object = "build/gpt61-weapon-stone-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Context::set_weapon_stone_info"]
+symbol = "?set_weapon_stone_info@Context@th20@@QAEXPAVWeaponStoneInfo@2@@Z"
+target_address = 0x005347B0
+size = 22
+relocations = [
+]
+
+[units.animation_file_load_forward]
+source = "src/AnimationFileLoadForward.cpp"
+object = "build/gpt61-weapon-stone-initialize/LoadForward.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeRendererAnmFindOrLoadView::load_file"]
+symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z"
+target_address = 0x0044EE50
+size = 29
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+]
+
+[units.weapon_stone_initialize]
+source = "src/WeaponStoneInitialize.cpp"
+object = "build/gpt61-weapon-stone-initialize/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::initialize"]
+symbol = "?initialize@WeaponStoneInfo@th20@@QAEHH@Z"
+target_address = 0x00532FB0
+size = 237
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "$SG81862", target = 0x00576234 },
+  { offset = 0xF, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x1E, type = "REL32", symbol = "?select_context@WeaponStoneInfo@th20@@QAEXH@Z", target = 0x005345D0 },
+  { offset = 0x36, type = "REL32", symbol = "?set_weapon_stone_info@Context@th20@@QAEXPAVWeaponStoneInfo@2@@Z", target = 0x005347B0 },
+  { offset = 0x40, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x45, type = "REL32", symbol = "?select_view@AnimationPoolOwner@th20@@QAEXH@Z", target = 0x004776A0 },
+  { offset = 0x4B, type = "DIR32", symbol = "$SG81863", target = 0x00576250 },
+  { offset = 0x53, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x58, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EE50 },
+  { offset = 0x6F, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x74, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x79, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x8A, type = "DIR32", symbol = "?weapon_stone_update_callback@th20@@YAHPAX@Z", target = 0x00534070 },
+  { offset = 0x91, type = "REL32", symbol = "?register_update@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004122C0 },
+  { offset = 0xA3, type = "DIR32", symbol = "?weapon_stone_draw_callback@th20@@YAHPAX@Z", target = 0x0049DEA0 },
+  { offset = 0xAA, type = "REL32", symbol = "?register_draw@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412360 },
+  { offset = 0xBD, type = "REL32", symbol = "?configure_from_record@WeaponStoneInfo@th20@@QAEXH@Z", target = 0x00534080 },
+  { offset = 0xC7, type = "REL32", symbol = "?configure_from_record@WeaponStoneInfo@th20@@QAEXH@Z", target = 0x00534080 },
+  { offset = 0xD4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0xE1, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]

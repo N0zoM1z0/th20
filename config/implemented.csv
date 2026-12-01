@@ -2384,3 +2384,9 @@ th20::WeaponStoneInfo::configure_focused_weapon
 th20::WeaponStoneInfo::configure_passive_weapon
 th20::WeaponStoneInfo::configure_from_record
 th20::weapon_stone_update_callback
+th20::WeaponStoneInfo::draw
+th20::weapon_stone_draw_callback
+th20::WeaponStoneInfo::select_context
+th20::Context::set_weapon_stone_info
+th20::NativeRendererAnmFindOrLoadView::load_file
+th20::WeaponStoneInfo::initialize

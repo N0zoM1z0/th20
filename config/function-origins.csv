@@ -1302,7 +1302,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044EB30,authored,AnimationFile,authored,high,"CORE/RECON-1098; docs/ANIMATION_FILE_FIND_OR_LOAD182_STRICT_EXACT.md; real original 182B/64 complete Renderer file find-or-load/wait, actual stage atomic bool conversion, all 7 original E8/4 HIGHLOW and strict entire native bytes"
 0x0044EBF0,authored,AnimationFile,review,high,CORE/RECON-1095; docs/ANIMATION_FILE_GROUP336_NATIVE_FRONTIER.md; native zero slot EBP-0x120 differs from reader size output EBP-0x10C. Corrected caller output ownership yields 326B/82 candidate versus 336B/83 native. Authored origin retained; NONEXACT with no exact game credit.
 0x0044ED40,authored,AnimationFile,authored,high,"CORE/RECON-1097; docs/ANIMATION_FILE_PRELOAD269_STRICT_EXACT.md; whole original 269B/79 native Renderer preload; exact 10 E8/9 HIGHLOW under real lock17, checked array and 1022B load, full whole canonical source"
-0x0044EE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044EE50,unknown,AnimationPoolOwner,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x0044EE70,authored,AnimationPool,authored,high,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md; Game draw-chain callback registered by the AnimationPoolOwner constructor 0x00447E00 (or its owner view reset); strict exact unit.
 0x0044EE90,authored,AnimationPool,authored,high,CORE/EXACT-449; docs/ANIMATION_POOL_INTERRUPT_246_EXACT_RECONSTRUCTION.md; independently original AnimationPoolOwner and AnimationHandle ABI with full exception aware child walk
 0x0044EF90,authored,AnimationPool,authored,high,CORE/EXACT-449; docs/ANIMATION_POOL_INTERRUPT_246_EXACT_RECONSTRUCTION.md; independently original AnimationPoolOwner and AnimationHandle ABI with full exception aware child walk
@@ -2145,7 +2145,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00478610,authored,BombAnimation,authored,high,"CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md; Native 39B callback reads Animation.user_data (+0x5C8), derives true Bomb+0xB8 position and relays to Animation at 0x00450320."
 0x00478640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00478680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00478BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00478BF0,unknown,WeaponStoneInfo,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x00478C00,authored,Bomb,authored,high,"CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; real Bomb-derived vtable 0x0056FB10, two genuine AnimationFile spawn/Callback protocol, Card and Player integration; whole native 500B source frontier NONEXACT"
 0x00478E00,unknown,DamageQueryProtocol,review,pending,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay."
 0x00478E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2801,7 +2801,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049DCF0,authored,Effect,authored,high,CORE/EXACT-362; docs/EFFECT_SPAWN_FLAG4_VARIANT_EXACT_RECONSTRUCTION.md; original typed EffectInfo and AnimationFile flag4 virtual/lifecycle spawn route
 0x0049DDC0,authored,RenderMesh,authored,high,"CORE/EXACT-129: Native constructor/Enemy deformation and screen-surface callers establish the actual nine-word mesh, Session Context, per-view Window offsets, scaled UV conversion and28-byte adjacent-column Animation strip publication. These coupled TH20 owner/global/resource operations establish application-authored logic independently of byte matching; they are not generic SDK iteration or memory-copy helpers. Complete194-byte root strictly replays from fresh locked production objects with unchanged native boundaries and independently established relocations. Original source spelling, renderer state meaning, startup/native rendering and playable whole-game integration remain open. See docs/MESH_FLAGS_EXACT_RECONSTRUCTION.md."
 0x0049DE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049DEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049DEA0,unknown,WeaponStoneInfo,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x0049DEB0,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x0049DED0,library,EffectLifetimeSupport,exclude,high,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
 0x0049DF00,authored,MeshInterfaces,authored,high,"CORE/EXACT-129: Native mesh/UV producers pass the independently established process WindowState receiver, reading its per-view X/Y arrays at38/40 or scaled dimensions20A0/20A4. These offsets belong to the game window owner, and complete custom grid/UV/render consumers establish application-defined accessors independently of byte equality; no installed SDK owner has this storage protocol. Complete23-byte root strictly replays from fresh locked production objects with unchanged native boundaries and independently established relocations. Original source spelling, renderer state meaning, startup/native rendering and playable whole-game integration remain open. See docs/MESH_FLAGS_EXACT_RECONSTRUCTION.md."
@@ -5588,7 +5588,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532B20,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md
 0x00532F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532F40,authored,WeaponStoneInfo,authored,high,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
-0x00532FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532FB0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x005330A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00533180,authored,WeaponStoneOptions,authored,high,CORE/EXACT-326; docs/WEAPON_STONE_OPTION_DISPATCH_EXACT_RECONSTRUCTION.md; full original WeaponStone option virtual flow
 0x005331E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5615,12 +5615,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005344B0,unknown,PlayerRecord,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005344D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x005345B0,unknown,PlayerRecord,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
-0x005345D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005345D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x00534600,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x005346E0,unknown,PlayerRecord,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x00534700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534730,authored,PlayerRecord,authored,high,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
-0x005347B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005347B0,unknown,Context,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x005347D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x005348B0,unknown,PlayerRecord,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005348D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-EFFECTS-01; docs/WEAPON_STONE_EFFECT_INITIALIZERS_EXACT.md
