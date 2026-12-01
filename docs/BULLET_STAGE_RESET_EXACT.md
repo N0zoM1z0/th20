@@ -30,7 +30,7 @@ Replacing only a wrapper's raw member with `std::array` is insufficient: it
 introduces extra 23-byte constructor and 20-byte destructor forwarding bodies.
 Using direct array aliases removes those invented owner boundaries.
 
-## Reset investigation
+## Exact reset protocol
 
 The attested listing is `.analysis/gpt61-bullet-reset/native.asm`. Reset first
 retires animation file slot 7, clears all `0x284DA8` Bullet storage bytes, sets
@@ -48,11 +48,11 @@ preserves the observed left-to-right evaluation. The parenthesized trial was
 instantiations restore the original 8-byte forwarding boundaries in the
 44-byte counted-iterator and 72-byte subrange constructors.
 
-The maintained candidate is `src/BulletStageReset.cpp`. Twelve fresh canonical
-units compare all 952 bytes, including the full 592-byte reset and eleven
-SDK contributions. Reset has 182 instruction heads and 27 independently
-reviewed relocations. Every local jump and PE HIGHLOW site agrees. Acceptance
-of the new authored bytes waits for the changed handle declaration's consumers.
+`src/BulletStageReset.cpp` now supplies eighteen accepted canonical units,
+comparing all 1,122 bytes. The 592-byte game-specific reset adds authored exact
+credit; the seventeen SDK contributions remain library credit. Reset has
+182 instruction heads and 27 independently reviewed relocations. Every local
+jump and PE HIGHLOW site agrees.
 
 `AnimationHandle(std::uint32_t)` is now defined in `AnimationHandle.cpp`. Its
 24-byte body shares the existing PackedColor physical head at `0x004142A0`,
@@ -66,49 +66,61 @@ sentinel-terminated range at `0x004ED640` corroborates its role.
 Ghidra's MFC names for several range helpers are false library identifications.
 The typed SDK bodies explain their complete instructions.
 
-The same fresh provider also proves six previously unclassified SDK heads:
+Six additional SDK dependencies are accepted from the same fresh provider:
 `_Seek_wrapped` at `0x004185E0` (24 bytes), array `begin` at `0x004849B0`
 (30), iterator construction at `0x0047B710` (33), const-iterator construction
 at `0x0047B6F0` (31), const-iterator advance at `0x0047C6F0` (30) and iterator
 advance at `0x0047C710` (22). All 170 bytes, complete relocations and local
 control flow agree. `prove-extra.py --canonical`, `extra-proof.log` and
-`extra-units.toml` preserve that proof. Register these six SDK units after the
-live consumer replay, using the unchanged fresh provider and individual
-canonical comparisons; another compiler run is unnecessary.
+`extra-replay.log` preserve that proof. Their six individual canonical
+comparisons reused the unchanged fresh provider without another compiler run.
 
-The generic shared list reset/prepend implementations still have register-order differences;
+The generic shared list reset/prepend implementations still have
+register-order differences;
 their original ABI and link operations are independently reviewed, but those
 two helpers receive no new exact credit. The existing
 [prepend investigation](INTRUSIVE_LIST_PREPEND_66_SHARED_CALLER_FRONTIER.md)
 and [constructor/reset investigation](ANIMATION_RENDERER_LIST_HELPERS_40_42_NATIVE_FRONTIER.md)
 retain the specific ModRM differences and prior natural-source trials.
 
-## Validation and next action
+## Scoped validation
 
-Storage-only impact is 133 existing units in 53 captured providers; all pass
-fresh canonical comparison. Complete runtime contents and roles are retained
-with one reviewed CString storage move: `LaserCurveCancelRectangle.obj` changes
-from 68 to 67 bytes by placing its 60-byte diagnostic before `bullet\0` and
-removing one zero alignment byte. Both string payloads, their symbol offsets,
-all code and every reference agree. The checker rejects changed payloads and
-wrong reference offsets. The target and 1,238 unaffected canonical files
-retain their hashes. Evidence
-is `.analysis/gpt61-bullet-reset/storage-replay.log`,
-`storage-affected-before.json`, `storage-aliases.json`,
-`storage-runtime-differences.json` and `storage-products-check.log`.
+The storage migration first replayed its 133 affected units in 53 providers.
+Its complete runtime comparison reviewed one CString move:
+`LaserCurveCancelRectangle.obj` changed from 68 to 67 bytes by placing its
+60-byte diagnostic before `bullet\0` and removing one zero alignment byte.
+Both payloads, symbol offsets, all code and every reference agree; changed
+payload and wrong-reference probes are rejected. Evidence is in
+`storage-replay.log`, `storage-products-check.log` and
+`storage-runtime-differences.json` under `.analysis/gpt61-bullet-reset/`.
 
-The new handle declaration affects 1,269 existing units in 433 captured
-providers and all eight retained nonexact frontiers. The separate new-source
-replay passes 12/12 units from one fresh provider in `reset-new-replay.log`;
-`canonical-proof.log` records the complete dependency and control-flow checks.
-The old consumers are undergoing their scoped replay; the fresh handle
-provider already retains every old runtime byte and role, adding only the
-complete 24-byte value-constructor fold. The remaining consumer comparisons
-and whole-product check must finish before final exact acceptance. Baselines are retained in `reset-before/`,
-`reset-affected-before.json` and `reset-protected-before.json`. The intended
-commands are the source-filtered replay from `reset-sources.txt`, followed by
-`check-reset-products.py` and `recheck-reset-frontiers.py`. Heavy jobs remain
-serial and run at reduced priority.
+The value-taking handle declaration affects 1,269 existing units in 433
+captured providers. Every scoped comparison passes from a fresh locked build.
+The twelve new-source units also pass from one fresh provider; the six
+additional SDK units reuse that provider. Combined acceptance covers
+1,287 units in 434 fresh providers, without a whole-graph replay.
+
+All old runtime bytes, data and relocation roles are retained after the
+storage checkpoint. The only added runtime section is the complete 24-byte
+handle value constructor at the existing PackedColor head. The target and
+478 unaffected canonical files retain their hashes. All eight nonexact
+frontiers retain their complete candidate code and relocation roles; their
+new object/receipt pairs are in `build/gpt61-bullet-reset/`.
+
+Evidence in `.analysis/gpt61-bullet-reset/`:
+
+- `reset-consumer-replay.log`: 1,269 complete existing-unit comparisons.
+- `reset-new-replay.log`, `canonical-proof.log`, `extra-proof.log` and
+  `extra-replay.log`: complete new code, dependencies and control flow.
+- `reset-products-check.log` and empty `reset-runtime-differences.json`:
+  complete retained runtime contents and protected-file hashes.
+- `reset-frontier-recheck.log`: all eight bounded nonexact contributions.
+
+The captured include scopes and prior product copies remain in
+`reset-affected-before.json`, `reset-before/` and
+`reset-protected-before.json`. All compiler, replay and Ghidra jobs from this
+batch have finished. Future source-only additions should reuse unchanged
+consumer evidence and select only their actual affected providers.
 
 ## Next lifetime boundary
 
@@ -122,6 +134,6 @@ Bullet's enable slot therefore reaches the existing complete 53-byte callback
 body, while the base enable slot reaches the distinct complete 20-byte
 wrapper. These observations leave the source override spelling open; they
 do not support removing Bullet's override as an inherited-base cleanup. The
-49-byte deleting-wrapper candidate at `0x0047C790` is a useful next Ghidra query, followed
-by its destructor. Wait for the live compiler work before running that
-analysis or proposing lifetime source.
+49-byte deleting-wrapper candidate at `0x0047C790` is a useful next Ghidra
+query, followed by its destructor. Original override spelling and lifetime
+ownership remain open.

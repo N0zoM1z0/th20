@@ -44168,3 +44168,73 @@ target_address = 0x00470540
 size = 16
 relocations = [
 ]
+
+[units.bullet_stage_fill_seek]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Seek_wrapped<th20::AnimationHandle*>"]
+symbol = "??$_Seek_wrapped@PAUAnimationHandle@th20@@AAPAU12@@std@@YAXAAPAUAnimationHandle@th20@@0@Z"
+target_address = 0x004185E0
+size = 24
+relocations = [
+  { offset = 0x8, type = "REL32", symbol = "??$forward@AAPAUAnimationHandle@th20@@@std@@YAAAPAUAnimationHandle@th20@@AAPAU12@@Z", target = 0x0040B280 },
+]
+
+[units.bullet_stage_array_begin]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::Bullet,2001>::begin"]
+symbol = "?begin@?$array@UBullet@th20@@$0HNB@@std@@QAE?AV?$_Array_iterator@UBullet@th20@@$0HNB@@2@XZ"
+target_address = 0x004849B0
+size = 30
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??0?$_Array_iterator@UBullet@th20@@$0HNB@@std@@QAE@PAUBullet@th20@@I@Z", target = 0x0047B710 },
+]
+
+[units.bullet_stage_array_iterator_ctor]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Array_iterator<th20::Bullet,2001>::_Array_iterator"]
+symbol = "??0?$_Array_iterator@UBullet@th20@@$0HNB@@std@@QAE@PAUBullet@th20@@I@Z"
+target_address = 0x0047B710
+size = 33
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "??0?$_Array_const_iterator@UBullet@th20@@$0HNB@@std@@QAE@PBUBullet@th20@@I@Z", target = 0x0047B6F0 },
+]
+
+[units.bullet_stage_array_const_iterator_ctor]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Array_const_iterator<th20::Bullet,2001>::_Array_const_iterator"]
+symbol = "??0?$_Array_const_iterator@UBullet@th20@@$0HNB@@std@@QAE@PBUBullet@th20@@I@Z"
+target_address = 0x0047B6F0
+size = 31
+relocations = [
+]
+
+[units.bullet_stage_array_const_iterator_advance]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Array_const_iterator<th20::Bullet,2001>::operator++"]
+symbol = "??E?$_Array_const_iterator@UBullet@th20@@$0HNB@@std@@QAEAAV01@XZ"
+target_address = 0x0047C6F0
+size = 30
+relocations = [
+]
+
+[units.bullet_stage_array_iterator_advance]
+source = "src/BulletStageReset.cpp"
+object = "build/gpt61-bullet-reset/Bullet.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Array_iterator<th20::Bullet,2001>::operator++"]
+symbol = "??E?$_Array_iterator@UBullet@th20@@$0HNB@@std@@QAEAAV01@XZ"
+target_address = 0x0047C710
+size = 22
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??E?$_Array_const_iterator@UBullet@th20@@$0HNB@@std@@QAEAAV01@XZ", target = 0x0047C6F0 },
+]

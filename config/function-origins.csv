@@ -551,7 +551,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004182A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004184B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004185E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004185E0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x00418600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2242,8 +2242,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047B690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B6C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B6F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047B6F0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
+0x0047B710,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047B740,unknown,Bullet,review,pending,"EXACT-078: Eleven whole Bullet/Controller/array/resource/context contributions add1471body/1491comparisonbytes. Frozen591unit/108fresh-object graph strictly replays102474disjointbytes. Native286DA8allocation, BulletInf RTTI/vtable/original literal, Context slot0 publication, 528stride/2001Bullet pool, 14realExtendedCommands and2001typedhandles, full array construction/destruction/EH, genuine shared_ptr<ShotMetadata> ownership and two six-pointer draw arrays establish actual owner. Controller4992F0 reads its count at44, reached by478E80 and direct40C300; it is not Game or Enemy storage. Owned O2/UBSan checks cover all2001dirty records/natural gaps, real sentinel lists, two Context routes, complete count/binding mutation boundaries, actual callback disabling and whole shared metadata release including the final pool slot and actual pool destruction. Controller destruction/enable are explicit fixtures; startup/factory/initialize/update/draw, renderer/whole readers/opcode root remain open. No reference pointer-reference/value ABI substitution, flattened layouts or Services suffix is imported. Authored origins remain pending. See docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md."
 0x0047B790,compiler,Bullet,exclude,high,GPT61/BULLET-ARRAY-OWNER-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047B7C0,compiler,Bullet,exclude,high,GPT61/BULLET-ARRAY-OWNER-01; docs/BULLET_STAGE_RESET_EXACT.md
@@ -2281,8 +2281,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047C680,authored,Bullet,authored,high,CORE/EXACT-214; docs/BULLET_REFLECTION_EXACT_RECONSTRUCTION.md; game-defined Bullet/Controller command-slot or field ownership with independent original caller/producer evidence; source spelling inferred; native complete exact body and independent relocations
 0x0047C6A0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047C6C0,library,Bullet,exclude,high,"CORE/LIB-254; docs/BULLET_EMITTER_VECTOR_STL_ORIGIN_AUDIT.md; Real MSVC std::pmr::vector<BulletCommand> indexed access with native 44-byte element and original vector storage at +4, directly called by full 3735B Bullet shot emitter 3 times. Independently generated with explicit actual STL template instantiation and full 33/33 strict zero-relocation native replay. STL library origin: excluded from game-authored exact credit."
-0x0047C6F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047C710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047C6F0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
+0x0047C710,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047C730,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047C760,library,EnemyShotAllocation,exclude,high,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md. Original std RTTI, installed headers and actual control/factory ABI independently establish library association; no authored credit."
 0x0047C790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2344,7 +2344,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004848B0,unknown,DebugAllocator,review,pending,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md."
 0x00484940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00484980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004849B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004849B0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x004849D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00484A20,authored,Bullet,authored,high,"CORE/EXACT-283; docs/BULLET_COLLISION_2018_EXACT_RECONSTRUCTION.md; Complete original 2018-byte, 532-instruction Bullet collision/graze boss: original rectangle and circular Player hit classification 0/1/2, real BulletFlags bit1/4/6 checks, hit-state animation and handle, native 10.0f motion, true PlayerRecord graze rewards and 10/17 RNG choices, original 208-alpha fade and 96..255 clamp, natural global visual jitter, full Timer restart/advance and actual shared epilogue. Independent original PE semantic opcode decoding attests all 81 relocations (68 REL32 and 13 DIR32); whole native 2018/2018 strict exact, 1694/1694 non-relocation bytes exact. Original one-word BulletColor getter 0x0040C300 shares a prior physically exact generic 16B getter; no duplicate credited physical bytes. Real Player/PlayerRecord/Bullet methods are external ABI not invented object layouts. Three changed shared headers actual receipt union covers 52 old sources/298 exact old units, all strictly cold replayed. With one new original body 299/299 strictly matched native units across 53 cold objects; no unfiltered all-repo cold replay. The 332B graze reward child, 336B player-hit handler, 1404B command11, 3735B emitter and 12140B command sequencer remain separate nonexact."
 0x00485210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

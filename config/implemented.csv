@@ -2340,3 +2340,9 @@ std::counted_iterator<Bullet pool>::operator*
 "std::operator==<CountedBulletIterator,default_sentinel>"
 "std::ranges::subrange<CountedBulletIterator,default_sentinel>::begin"
 "std::ranges::subrange<CountedBulletIterator,default_sentinel>::end"
+std::_Seek_wrapped<th20::AnimationHandle*>
+"std::array<th20::Bullet,2001>::begin"
+"std::_Array_iterator<th20::Bullet,2001>::_Array_iterator"
+"std::_Array_const_iterator<th20::Bullet,2001>::_Array_const_iterator"
+"std::_Array_const_iterator<th20::Bullet,2001>::operator++"
+"std::_Array_iterator<th20::Bullet,2001>::operator++"

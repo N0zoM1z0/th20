@@ -38,8 +38,7 @@ inserting an artificial NOP or declaring the Boss whole exact.
 
 The [Bullet stage-reset investigation](BULLET_STAGE_RESET_EXACT.md) now
 reproduces this complete body with the SDK `counted_iterator` constructor and
-its real out-of-line `std::move` boundary. Its new canonical unit passes;
-shared-header consumer validation is pending. The scalar/pair trials below
+its real out-of-line `std::move` boundary. Its complete canonical unit and all affected shared-header consumers pass. The scalar/pair trials below
 record the earlier unsuccessful owner hypothesis.
 
 The new independent, **original-PE-only**

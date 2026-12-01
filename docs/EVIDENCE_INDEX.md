@@ -9,7 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [Bullet stage-reset storage and range protocol](BULLET_STAGE_RESET_EXACT.md) — actual SDK array ownership, complete 592-byte reset and eleven SDK candidates; shared-header consumer validation remains pending.
+- [Bullet stage-reset storage and range protocol](BULLET_STAGE_RESET_EXACT.md) — actual SDK array ownership, complete 592-byte reset, seventeen SDK contributions and preserved complete shared-header consumers.
 - [Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) — complete loader and live-record/stage selectors, full structured stage data, one current-row owner and original prefetch transfer/order.
 - [Primary Progress profile](PROGRESS_PRIMARY_PROFILE_EXACT.md) — complete live profile lookup, canonical process pointer and actual ownership of Card fallback and dialogue metadata accessors.
 - [Card creation](CARD_CREATION_EXACT.md) — complete factory/allocation, class-key evidence for natural compiler preclear, actual Card initialization and queue-compatible C callbacks.

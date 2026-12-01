@@ -2343,3 +2343,9 @@ std::counted_iterator<Bullet pool>::operator*,0x0046B250,function
 "std::operator==<CountedBulletIterator,default_sentinel>",0x0046B1E0,function
 "std::ranges::subrange<CountedBulletIterator,default_sentinel>::begin",0x00451620,function
 "std::ranges::subrange<CountedBulletIterator,default_sentinel>::end",0x00470540,function
+std::_Seek_wrapped<th20::AnimationHandle*>,0x004185E0,function
+"std::array<th20::Bullet,2001>::begin",0x004849B0,function
+"std::_Array_iterator<th20::Bullet,2001>::_Array_iterator",0x0047B710,function
+"std::_Array_const_iterator<th20::Bullet,2001>::_Array_const_iterator",0x0047B6F0,function
+"std::_Array_const_iterator<th20::Bullet,2001>::operator++",0x0047C6F0,function
+"std::_Array_iterator<th20::Bullet,2001>::operator++",0x0047C710,function
