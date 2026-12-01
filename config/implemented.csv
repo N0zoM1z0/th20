@@ -2178,3 +2178,7 @@ th20::Animation::set_position_x
 th20::Animation::set_position_y
 th20::AsciiInf::set_color
 th20::AsciiInf::set_alignment
+th20::DiagnosticAllocator::allocate_object<GameController>
+th20::load_game_controller
+th20::create_game_controller
+th20::Graphics::start_background_task

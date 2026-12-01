@@ -8,7 +8,8 @@ namespace th20 {
 
 // Full aggregate zeroing is distinct from the inherited Task flag word.
 struct GameFlagWord { std::uint32_t bits; };
-struct GameController final : TaskInfo {
+class GameController final : public TaskInfo {
+public:
     Timer frame_timer, secondary_timer;
     std::uint32_t load_stage, field_34;
     Configuration configuration;
@@ -20,6 +21,7 @@ struct GameController final : TaskInfo {
     GameController() noexcept;
     // Native retirement coordinates the scene and Session ownership protocols.
     ~GameController() override;
+    std::int32_t load();
     int update_suppressed() const;
     int animation_frozen() const;
     std::uint32_t draw_suppressed() const;

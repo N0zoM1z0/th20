@@ -21,8 +21,10 @@ Start acquires slot 6, calls the separate guarded detach member, assigns false
 to the close flag, constructs a temporary jthread from the function and argument
 references, moves its ownership into the member, destroys the temporary and
 releases the guard. Native callers pass a function address and the address of a
-stored argument pointer. The maintained specialization uses `int(void*)` and
-`void*`; original template/class spelling remains unknown. Argument capture
+stored argument pointer. The original maintained specialization uses `int(void*)` and `void*`. The
+[Game launch checkpoint](GAME_CREATION_EXACT.md) also verifies a natural
+`void(void*)` instance against the same complete physical Worker function;
+original template/class spelling remains unknown. Argument capture
 uses the actual standard thread implementation, with no callback adapter or
 substitute thread service.
 
@@ -101,7 +103,8 @@ not maintained as an artificial layout facade and receives no exact credit.
 The complete graphics launch 4B99F0/164, graphics close 4D9E30/53 and snapshot
 capture 4DE040/425 are also audited. Graphics close is a receiver method using
 Worker at +D90 and a diagnostic call before detach-then-join; it is not a Worker
-member. Launch also belongs to that graphics owner. Snapshot capture closes
+member. Launch also belongs to that graphics owner and now has a complete 164-byte
+implementation with both owned EH graphs in the Game launch checkpoint. Snapshot capture closes
 another Worker at +DA0 and preserves surface/allocator/copy/release semantics.
 Reference merged free helpers cannot establish these receiver or lifetime ABIs.
 Original graphics, surface, resource and process-global ownership stays open.

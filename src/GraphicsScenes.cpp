@@ -7,6 +7,7 @@
 #include "ArchiveOwner.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "GameController.hpp"
+#include "GameControllerCreation.hpp"
 #include "GameControllerRelease.hpp"
 #include "GraphicsPasses.hpp"
 #include "InputInf.hpp"
@@ -36,7 +37,6 @@ extern void* native_scene_task_5c6124;
 extern std::int32_t native_stage_entry_mode_5c6128;
 
 void release_scene_task_4217c0(void* task);
-void create_game_controller_4bec70(std::int32_t restart_mode);
 void create_stage_scene_52cfe0();
 void create_ending_scene_4a1010();
 TaskInfo* create_title_scene_4d85c0();
@@ -144,7 +144,7 @@ std::int32_t Graphics::update_scene_4da540() {
                 release_scene_task_4217c0(native_scene_task_5c6124);
             }
             field_b18 = 1;
-            create_game_controller_4bec70(0);
+            create_game_controller(0);
             break;
         case 13:
             switch (field_b08) {
@@ -153,7 +153,7 @@ std::int32_t Graphics::update_scene_4da540() {
             }
             field_b0c = 7;
             field_b18 = 1;
-            create_game_controller_4bec70(1);
+            create_game_controller(1);
             break;
         case 12: {
             std::int32_t restart_mode = current_game_controller->restart();
@@ -163,7 +163,7 @@ std::int32_t Graphics::update_scene_4da540() {
                 destroy_game_controller_4bd3d0(current_game_controller);
             }
             field_b0c = 7;
-            create_game_controller_4bec70(restart_mode);
+            create_game_controller(restart_mode);
             break;
         }
         case 10:
@@ -172,7 +172,7 @@ std::int32_t Graphics::update_scene_4da540() {
             field_b18 = 1;
             field_b1c = 0;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller_4bec70(0);
+            create_game_controller(0);
             break;
         case 24:
             if (player_table().clamped_field_1f4() !=
@@ -187,13 +187,13 @@ std::int32_t Graphics::update_scene_4da540() {
             field_b18 = 1;
             field_b1c = 0;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller_4bec70(0);
+            create_game_controller(0);
             break;
         case 22:
             destroy_game_controller_4bd3d0(current_game_controller);
             field_b0c = 7;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller_4bec70(0);
+            create_game_controller(0);
             break;
         case 11:
             destroy_game_controller_4bd3d0(current_game_controller);
@@ -201,7 +201,7 @@ std::int32_t Graphics::update_scene_4da540() {
             field_b1c = 0;
             field_b0c = 7;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller_4bec70(1);
+            create_game_controller(1);
             break;
         case 19:
             destroy_game_controller_4bd3d0(current_game_controller);
@@ -209,13 +209,13 @@ std::int32_t Graphics::update_scene_4da540() {
             field_b1c = 1;
             field_b0c = 7;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller_4bec70(0);
+            create_game_controller(0);
             break;
         case 14:
             destroy_game_controller_4bd3d0(current_game_controller);
             field_b18 = 1;
             field_b0c = 7;
-            create_game_controller_4bec70(0);
+            create_game_controller(0);
             break;
         case 15:
             switch (field_b08) {

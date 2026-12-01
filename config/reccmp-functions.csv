@@ -2181,3 +2181,7 @@ th20::Animation::set_position_x,0x00510850,function
 th20::Animation::set_position_y,0x00510870,function
 th20::AsciiInf::set_color,0x00470AD0,function
 th20::AsciiInf::set_alignment,0x004B8620,function
+th20::DiagnosticAllocator::allocate_object<GameController>,0x004B9B10,function
+th20::load_game_controller,0x004BCCA0,function
+th20::create_game_controller,0x004BEC70,function
+th20::Graphics::start_background_task,0x004B99F0,function

@@ -21,54 +21,61 @@ or runtime-validated. Read current counts from the ledgers:
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
 
-## Current work and verification
+## Current checkpoint
 
-[Popup initialization and drawing](ITEM_REWARD_POPUP_DRAW_EXACT.md) completes
-the registered path alongside the preceding allocation/update and lifetime
-checkpoints. Ten authored functions add 2,141 exact bytes: initialization,
-draw, callback and seven rendering helpers. Both nodes register disabled and
-are activated by owner enable. Digits use the existing 97-byte quad renderer;
-Ascii state uses the actual owner, shared with Card Draw. Context publication
-uses its existing 22-byte setter fold. Its former 13-byte handoff label was
-wrong; no canonical extent or credit changed.
+[Game creation and deferred loading](GAME_CREATION_EXACT.md) is complete for its
+bounded protocol: allocation 73, callback 17, creation 175 and Graphics launch
+164 bytes. The void Worker instance shares the already-owned 176-byte function;
+both complete 52-byte code/44-byte data EH graphs agree. Game now uses its
+original class tag and public layout. Graphics callers share the actual
+pointer-returning factory declaration; the callback discards the signed load
+result without an incompatible function-pointer cast.
 
-The captured header closure selects 1,039 old units in 321 sources; ten new
-units give 1,049/1,049 fresh canonical comparisons in 322 providers. Of the old
-providers, 264 retain complete COFF contents except timestamps. All 54 changed
-consumer EH graphs, full Game/Graphics/Popup support paths, three migrated Ascii
-setters and Card Draw pass complete independent comparison. The Card verifier
-passes actual manifest outputs and rejects foreign-owner/byte-change controls.
-Nine nonexact frontiers retain their complete bytes and relocation roles,
-including the general draw's full 6,300-byte code/table contribution. Text
-render/submit reused already rebuilt objects; seven other probes were compiled
-separately. The target and 646 unaffected products retain their hashes.
+The captured header closure selects 197 old units in 86 providers. Four new
+units give 201/201 passing fresh canonical comparisons in 88 providers. Of the
+old providers, 64 retain complete COFF contents except timestamps. All 13
+changed consumer EH graphs and complete Game/Graphics support paths pass.
+Fresh VM and Draw candidates retain all 39,764/6,300 bytes and 719/235 relocation
+roles. Other recent frontier inputs were unchanged and not rebuilt. The target
+and 1,118 unaffected canonical products retain their hashes. The VM probe now
+uses the class-kind symbol; its real-object check and stale-symbol rejection
+control pass without another compile.
 
-Evidence is in `.analysis/gpt61-popup-draw/`: `draw-replay.log`,
-`draw-canonical-proof.log`, `consumer-proof.log`, `game-proof.log`,
-`graphics-proof.log`, `lifetime-proof.log`, `card-verifier-controls.log`,
-`frontier-recheck.log`, `products-check.log` and the captured selections/hashes.
-No heavy job remains live. Derive overall progress from the ledgers.
+Evidence is in `.analysis/gpt61-game-creation/`: `creation-replay.log`,
+`creation-canonical-proof.log`, `consumer-proof.log`, `game-proof.log`,
+`graphics-proof.log`, `frontier-recheck.log`, `vm-probe-controls.log`,
+`products-check.log` and the captured selections. No compiler, Ghidra or replay
+job remains live. The user stopped autonomous reconstruction for handoff.
 
-## Next work
+Documentation and artifact cleanup after this checkpoint change no native
+inputs: replay scope is zero. Do not cold-replay the graph just to resume or
+refresh this handoff. Inspect live Git state, then use the normal reconstruction
+preflight when actually changing code or evidence. Derive overall progress from
+the canonical ledgers, not historical batch totals.
 
-1. Continue Game creation at `0x004BEC70` and its remaining owner dependencies,
-   or another bounded parent from [the backlog](RE_OPEN_BOSS_BACKLOG.md).
-   Popup's allocation, initialization, update, drawing and release now have
-   coherent typed sources and full comparisons. Extra bonus-record producers
-   and whole executable linkage remain separate work.
-2. Parked compiler questions: Line/Infinite rectangle angle lowering and the
-   shared 42-byte list reset; Animation Draw, Particle update, VM update and
-   WeaponStone phase/progress. Two ambiguous runtime-record pointer hypotheses
-   remain private under `.analysis/gpt61-runtime-preclear/`; neither establishes
-   field identity. Other stale providers are listed in
-   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; inspect their
-   actual inputs individually.
+## Next agent
+
+Start with Game's loading member at `0x004BAD40` (4,119 bytes). It remains an
+undefined interface with no exact credit. Current bounded evidence is
+`.analysis/gpt61-game-creation/loading.c` and `load-return.asm`; older native
+control-flow analysis is linked through [the Worker note](EXACT_WORKER_RECONSTRUCTION.md).
+Preserve signed zero/-1 results, callback result discard and all routes through
+failure `0x004BBD18`. Source/header changes need their complete captured closure;
+replay only affected sources, with low-priority serial jobs.
+
+Other questions are in [the backlog](RE_OPEN_BOSS_BACKLOG.md): Line/Infinite
+rectangle angle lowering, shared list reset, general Draw, Particle, VM and
+WeaponStone phase/progress. The two runtime-record pointer hypotheses under
+`.analysis/gpt61-runtime-preclear/` remain unproven. Other stale providers are
+listed in `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; inspect
+their actual inputs individually rather than cold-replaying everything.
 
 ## Protected products
 
 Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
-receipt named in `config/match-units.toml`. Current popup drawing evidence is under `.analysis/gpt61-popup-draw/`;
+receipt named in `config/match-units.toml`. Current creation evidence and candidates are under `.analysis/gpt61-game-creation/`
+and `build/gpt61-game-creation/`. Popup drawing evidence is under `.analysis/gpt61-popup-draw/`;
 keep `.analysis/gpt61-popup-runtime/` allocation/update evidence; retain the existing
 `.analysis/gpt61-game-final-retirement/` lifetime proofs and baseline frontier
 objects under `build/gpt61-game-final-retirement/`.

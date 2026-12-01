@@ -207,7 +207,7 @@ def compile_candidate(original_targets):
  expected_owner_relocations={
   '?default_timer_clock@th20@@3UClockScalar@1@A':7,
   '?native_polygon_random_5ba4c4@th20@@3UGameRandom@1@A':6,
-  '?current_game_controller@th20@@3PAUGameController@1@A':2,
+  '?current_game_controller@th20@@3PAVGameController@1@A':2,
   '?native_zero_position@th20@@3UVector3@1@B':6,
   '?native_pi@th20@@3MB':8,
   '?native_four@th20@@3MB':6,

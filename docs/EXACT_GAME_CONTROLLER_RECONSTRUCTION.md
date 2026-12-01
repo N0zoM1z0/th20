@@ -7,8 +7,7 @@ separately; see [Game destruction and Session gates](GAME_CONTROLLER_LIFETIME_EX
 
 EXACT-077 establishes the real Game owner required by the Enemy readers'
 restart-state dependency. Five complete construction/state contributions add
-362 body /367 comparison bytes. Complete Game loading, updates, cleanup and
-whole-game runtime remain open.
+362 body /367 comparison bytes. Game loading, updates and whole-game runtime remain open.
 
 ## Native owner and original identity
 
@@ -27,14 +26,15 @@ distinct from the inherited Task flags at `04`. Three scalar words occupy
 mode and the last scalar word begin at `108`/`10C`. Natural double alignment
 gives the observed whole size without an explicit padding field or Services
 suffix. Independent factory `4BEC70` publishes the owner at `5BA828`, stores
-the restart argument and sets flag bit2 before scheduling loading. That
-factory is evidence; it is not a newly accepted source implementation.
+the restart argument and sets flag bit2 before scheduling loading. The
+[Game creation checkpoint](GAME_CREATION_EXACT.md) now supplies its complete
+175-byte source, allocator, callback and Graphics launch.
 
 `src/GameController.hpp/.cpp` maintains this storage and its construction/state
 methods. Original names beyond the established roles are uncertain; offset
 labels retain that uncertainty. Vtable/RTTI identity independently anchors the
 constructor relocation, without claiming linked reconstruction of all original
-RTTI data or disposal.
+RTTI data or whole-game execution.
 
 ## Complete comparisons
 
@@ -78,10 +78,9 @@ unrelated high flags; full snapshots check that both queries preserve the whole
 owner and bit6 clearing changes only its flag word. Signed restart extremes
 are observed without mutation.
 
-The Game destructor is an explicitly declared fixture that performs no native
-Game retirement. Native subsystem cleanup, callbacks, graphics/audio, global
-publication/retirement, loading and updates are not verified by this test.
-Native EH and x86 layout are independently checked by complete exact replay.
+Those historical host checks used a destructor fixture. Production retirement
+now has a [complete native implementation and support proof](GAME_CONTROLLER_LIFETIME_EXACT.md).
+The historical semantic suite is retired; it is not a current checkpoint gate.
 
 ## Corrected shared getter routing and remaining work
 
@@ -111,8 +110,7 @@ storage and the wrapper's complete source protocol remain separate work.
 
 Player's untouched `+14850` original declaration remains unresolved; its full
 owner is not accepted. Both complete Enemy readers, the 41 KB opcode root,
-Game startup/loading/update/disposal and whole-game linking/runtime remain
-open. The real Game constructor and restart dependency are now available to
+Game loading/update and whole-game linking/runtime remain open. The real Game constructor and restart dependency are now available to
 that work without substituting a partial owner.
 
 Private evidence includes `core077-game-owner.asm`, `core077-game-support.asm`,
