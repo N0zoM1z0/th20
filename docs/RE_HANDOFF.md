@@ -23,66 +23,53 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
-[Popup allocation and update](ITEM_REWARD_POPUP_RUNTIME_EXACT.md) is the current
-bounded owner. Natural C++ matches the complete 73-byte allocation, 413-byte
-update, 13-byte callback, 54-byte Context selection and 92-byte creator.
-Original SmallScoreInf RTTI and allocator evidence require a public `class`
-declaration; queue `+0x10` is an AnimationFile pointer. The two update loops
-share the first array, traversing thirteen number records and five bonus-text
-records. The allocator remains origin-review; the other four entries add
-572 authored exact bytes.
+[Popup initialization and drawing](ITEM_REWARD_POPUP_DRAW_EXACT.md) completes
+the registered path alongside the preceding allocation/update and lifetime
+checkpoints. Ten authored functions add 2,141 exact bytes: initialization,
+draw, callback and seven rendering helpers. Both nodes register disabled and
+are activated by owner enable. Digits use the existing 97-byte quad renderer;
+Ascii state uses the actual owner, shared with Card Draw. Context publication
+uses its existing 22-byte setter fold. Its former 13-byte handoff label was
+wrong; no canonical extent or credit changed.
 
-The changed Context/queue headers and lifetime source select 543 old units
-in 154 providers. Five new units select 548 comparisons in 155 providers.
-All 548 fresh canonical comparisons pass. Of the old providers, 150 retain
-complete COFF contents except timestamps; only Popup, Context, queue lookup
-and Item reward helpers change. The two changed popup EH graphs, full lifetime
-vtable/support graph, shared allocation helpers and actual 17-byte Context
-getter also pass independent complete comparison. Six separately rebuilt
-nonexact candidates retain all their bytes and relocation records. The target
-and 978 unaffected canonical products retain their hashes.
+The captured header closure selects 1,039 old units in 321 sources; ten new
+units give 1,049/1,049 fresh canonical comparisons in 322 providers. Of the old
+providers, 264 retain complete COFF contents except timestamps. All 54 changed
+consumer EH graphs, full Game/Graphics/Popup support paths, three migrated Ascii
+setters and Card Draw pass complete independent comparison. The Card verifier
+passes actual manifest outputs and rejects foreign-owner/byte-change controls.
+Nine nonexact frontiers retain their complete bytes and relocation roles,
+including the general draw's full 6,300-byte code/table contribution. Text
+render/submit reused already rebuilt objects; seven other probes were compiled
+separately. The target and 646 unaffected products retain their hashes.
 
-Private proof and selections are in `.analysis/gpt61-popup-runtime/`:
-`runtime-replay.log`, `runtime-canonical-proof.log`, `lifetime-proof.log`,
-`consumer-proof.log`, `frontier-recheck.log`, `products-check.log`,
-`affected-before.json` and `affected-sources.txt`. No heavy job remains live.
-
-The preceding [Context/popup lifetime](CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md)
-and [Stone controller lifetime](STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md)
-remain independently proved. Other completed owner checkpoints are linked
-through the evidence index; derive current progress from the ledgers.
+Evidence is in `.analysis/gpt61-popup-draw/`: `draw-replay.log`,
+`draw-canonical-proof.log`, `consumer-proof.log`, `game-proof.log`,
+`graphics-proof.log`, `lifetime-proof.log`, `card-verifier-controls.log`,
+`frontier-recheck.log`, `products-check.log` and the captured selections/hashes.
+No heavy job remains live. Derive overall progress from the ledgers.
 
 ## Next work
 
-1. Complete popup initialization at `0x00510640` (200 bytes) and draw at
-   `0x00510110` (1,326 bytes), then its draw callback. Existing attested listings
-   and callee decompilation are in `.analysis/gpt61-popup-runtime/`. The runtime
-   note records the actual priorities, sprite binder, distance alpha and
-   variadic text arguments. Native `0x00510930` allocates StageClearInf, not
-   this owner. Keep the creator's initialization callee distinct from exact
-   acceptance of its own body.
-2. Add the missing methods to actual Animation, AnimationFile and AsciiInf.
-   For Ascii state, migrate the one Card Draw consumer and its three setters
-   from NativeCardAsciiDrawView to the real owner rather than adding another
-   borrowed view. Bind Context publication through its real `+0x1C` setter;
-   the physical 13-byte store already has a canonical owner. Capture the union
-   of affected include closures before editing, and replay only those sources.
-3. Parked compiler questions remain in [the backlog](RE_OPEN_BOSS_BACKLOG.md):
-   Line/Infinite rectangle angle lowering and the shared 42-byte list reset;
-   Animation Draw (5,977 versus 5,993), Particle update (2,888 versus 2,884),
-   VM update (39,764 versus 39,470), and WeaponStone phase/progress. The two
-   ambiguous runtime-record pointer hypotheses remain private under
-   `.analysis/gpt61-runtime-preclear/`; neither is established field evidence.
-   Remaining stale providers outside this work are listed in
-   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; review their
+1. Continue Game creation at `0x004BEC70` and its remaining owner dependencies,
+   or another bounded parent from [the backlog](RE_OPEN_BOSS_BACKLOG.md).
+   Popup's allocation, initialization, update, drawing and release now have
+   coherent typed sources and full comparisons. Extra bonus-record producers
+   and whole executable linkage remain separate work.
+2. Parked compiler questions: Line/Infinite rectangle angle lowering and the
+   shared 42-byte list reset; Animation Draw, Particle update, VM update and
+   WeaponStone phase/progress. Two ambiguous runtime-record pointer hypotheses
+   remain private under `.analysis/gpt61-runtime-preclear/`; neither establishes
+   field identity. Other stale providers are listed in
+   `.analysis/gpt61-laser-controller/remaining-stale-sources.txt`; inspect their
    actual inputs individually.
 
 ## Protected products
 
 Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
-receipt named in `config/match-units.toml`. Current popup evidence and compiler
-controls are under `.analysis/gpt61-popup-runtime/`; retain the existing
+receipt named in `config/match-units.toml`. Current popup drawing evidence is under `.analysis/gpt61-popup-draw/`;
+keep `.analysis/gpt61-popup-runtime/` allocation/update evidence; retain the existing
 `.analysis/gpt61-game-final-retirement/` lifetime proofs and baseline frontier
 objects under `build/gpt61-game-final-retirement/`.
 

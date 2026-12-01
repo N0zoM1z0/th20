@@ -46,6 +46,7 @@ struct Context {
     EffectInfo* effect_info();
     WeaponStoneInfo* weapon_stone_info();
     ItemRewardPopupQueue* item_reward_popup_queue();
+    void set_item_reward_popup_queue(ItemRewardPopupQueue* value);
     BulletController* bullet_controller();
     LaserController* laser_controller();
     void set_laser_controller(LaserController* value);

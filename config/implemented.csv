@@ -1596,9 +1596,9 @@ th20::NativeCardSetupView::register_callbacks_487b10
 th20::card_tick_callback_4885d0
 th20::card_draw_callback_488680
 th20::NativeCardDrawView::draw_487590
-th20::NativeCardAsciiDrawView::set_font_488b00
-th20::NativeCardAsciiDrawView::set_layer_488a00
-th20::NativeCardAsciiDrawView::set_color_alpha_488940
+th20::AsciiInf::set_font
+th20::AsciiInf::set_layer
+th20::AsciiInf::set_alpha
 th20::NativeCardClockView::process_clock_4872d0
 th20::card_clock_update_487560
 th20::NativeCardTimeSaveArchiveView::primary_record_488740
@@ -2168,3 +2168,13 @@ th20::ItemRewardPopupQueue::tick
 th20::update_item_reward_popup_queue
 th20::DiagnosticAllocator::allocate_object<ItemRewardPopupQueue>
 th20::create_item_reward_popup_queue
+th20::ItemRewardPopupQueue::initialize
+th20::ItemRewardPopupQueue::draw
+th20::draw_item_reward_popup_queue
+th20::AnimationFile::initialize_sprite
+th20::Animation::select_sprite
+th20::Animation::set_width
+th20::Animation::set_position_x
+th20::Animation::set_position_y
+th20::AsciiInf::set_color
+th20::AsciiInf::set_alignment

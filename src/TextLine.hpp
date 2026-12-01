@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <functional>
 #include <list>
+#include <string_view>
 #include <type_traits>
 
 namespace th20 {
@@ -67,7 +68,7 @@ public:
     Animation animation_bd8;
     std::array<TextLine, 320> lines;
     std::int32_t line_count;
-    std::uint32_t color;
+    union { std::uint32_t color; AnimationColorChannels color_channels; };
     std::uint32_t shadow_color;
     std::uint32_t field_1a1c8;
     float scale_x;
@@ -105,6 +106,15 @@ public:
     void create_transition_animation(float width, float height);
     AnimationFile* current_animation_file();
     AnimationFile* text_animation_file();
+    void set_font(std::int32_t value);
+    void set_layer(std::int32_t value);
+    void set_alpha(std::uint8_t value);
+    void set_color(std::uint32_t value);
+    void set_alignment(std::uint32_t x, std::uint32_t y);
+    void render_number(const Vector3& position, std::uint32_t value,
+                       std::int32_t precision, char pad);
+    void render_text(const Vector3& position, std::string_view text);
+    void __cdecl render_format(const Vector3& position, const char* format, ...);
 };
 
 extern AsciiInf* current_ascii;

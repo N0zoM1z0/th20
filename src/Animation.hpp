@@ -243,6 +243,8 @@ public:
     void set_slowdown(float value);
     void stop();
     void set_position(const Vector3& position);
+    void set_position_x(float x);
+    void set_position_y(float y);
     void activate_display(std::int32_t value);
     void set_collision_color_mode(std::uint8_t value);
     void set_base_position(const Vector3& value);
@@ -257,6 +259,8 @@ public:
     float inherited_scale_x();
     float height();
     float width();
+    void set_width(float width);
+    void select_sprite(std::int32_t index);
     void set_rotation(float angle);
     void set_rotation_z(float angle);
     float rotation_y_value() const;

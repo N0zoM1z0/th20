@@ -73,19 +73,9 @@ roles and PE HIGHLOW fields. Existing native owners independently establish the
 shared 31-byte initializer, 97-byte allocator release and 27-byte virtual
 destroy-at bodies, which are also checked in the new object.
 
-The 200-byte initializer at `0x00510640` and 1,326-byte draw method at
-`0x00510110` remain the next source targets. Initialization registers update at
-priority 25 and draw at priority 51, binds sprite 289 through AnimationFile's
-native `0x004708E0` method, then publishes through Context `+0x1C`. That file
-method resets the Animation, sets its file ID and applies the sprite; it is
-separate from the existing script/template binders. Do not confuse the nearby
-73-byte allocator at `0x00510930` with popup allocation: it creates StageClearInf.
-
-The existing draw listing also resolves details hidden by decompilation:
-a signed 32-bit local holds squared distance and then alpha, with byte
-conversion deferred to `set_alpha`; the three digit sprite bases are 289, 300 and 310. Bonus text copies the full
-Vector3, adds `(192.0f + 32.0f)` to X and `16.0f` to Y, renders
-`"BONUS %.1f"` with the float multiplier promoted to double, then moves down
-11.0f and renders `"%d"` with the signed bonus. Negative bonuses render
-`"NO BONUS"`. Preserve the two separate Player position getter calls and
-Ascii state restoration when reconstructing this body.
+The [initialization and draw reconstruction](ITEM_REWARD_POPUP_DRAW_EXACT.md)
+now supplies the 200-byte initializer, 1,326-byte draw, draw callback and their
+native rendering helpers. That note records disabled registration, the direct
+quad call, shared Ascii interface and complete current validation. The nearby
+73-byte allocator at `0x00510930` creates StageClearInf and remains a separate
+owner.

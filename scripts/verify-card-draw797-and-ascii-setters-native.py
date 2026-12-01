@@ -24,7 +24,9 @@ HEAD=0x00487590
 SIZE=797
 SHA='d2db56d68307f6ab895a94c9b44cc8e73c88a2b11de030d2240882efb453f7e6'
 SYM='?draw_487590@NativeCardDrawView@th20@@QAEHXZ'
-OBJ=ROOT/'build/core1120-canonical/CardDrawBoss797.obj'
+from project import load_manifest
+UNITS=load_manifest('match-units.toml')['units']
+OBJ=ROOT/UNITS['card_draw_boss_797']['object']
 # Original E8 destination addresses, independently disassembled from the
 # SHA-pinned target executable. Each key is the E8 instruction offset.
 NATIVE_E8={
@@ -53,23 +55,23 @@ NATIVE_DATA={
 }
 E8_ROLES={
  '?resolve@AnimationHandle@':0x0044CED0,
- '?set_font_488b00@':0x00488B00,
- '?set_layer_488a00@':0x00488A00,
+ '?set_font@AsciiInf@th20@@':0x00488B00,
+ '?set_layer@AsciiInf@th20@@':0x00488A00,
  '?color_ref_45d0e0@':0x0045D0E0,
- '?set_color_alpha_488940@':0x00488940,
+ '?set_alpha@AsciiInf@th20@@':0x00488940,
  '??0Vector3@':0x00422DD0,
- '?render_number_46cd40@':0x0046CD40,
+ '?render_number@AsciiInf@th20@@':0x0046CD40,
  '??0?$basic_string_view@':0x0040DDD0,
- '?render_text_46ce90@':0x0046CE90,
+ '?render_text@AsciiInf@th20@@':0x0046CE90,
  '?field_70_is_two@':0x00488850,
  '?native_primary_records_50fc50@':0x0050FC50,
  '?record_486e10@':0x00486E10,
- '?render_format_46c990@':0x0046C990,
+ '?render_format@AsciiInf@th20@@':0x0046C990,
  '@__security_check_cookie@4':0x005429EE,
 }
 DATA_ROLES={
  '___security_cookie':0x005B25C0,
- '?native_card_renderer_5c0698@':0x005C0698,
+ '?current_ascii@th20@@3PAVAsciiInf@1@A':0x005C0698,
  '?native_card_y_37_56fe78@':0x0056FE78,
  '?native_card_x_266_56fe80@':0x0056FE80,
  '?native_card_x_282_56fe84@':0x0056FE84,
@@ -85,11 +87,11 @@ ORIGINAL_STRINGS={
 }
 SETTERS=(
   ('card_draw_ascii_font_25',0x00488B00,'373f84ea8dfffcd36c71b5cc4df03a0e377f745ba0fe6cb59d44e358e33e5b3e',
-   '?set_font_488b00@NativeCardAsciiDrawView@th20@@QAEXH@Z','eax + 0x1a1e0',0x04A,0x2E7),
+   '?set_font@AsciiInf@th20@@QAEXH@Z','eax + 0x1a1e0',0x04A,0x2E7),
   ('card_draw_ascii_layer_25',0x00488A00,'5affdc06ec3161551bc9e70b56bf3a650a0f439896e96d656ff23e4d15cc02b7',
-   '?set_layer_488a00@NativeCardAsciiDrawView@th20@@QAEXH@Z','eax + 0x1a1ec',0x057,0x2F4),
+   '?set_layer@AsciiInf@th20@@QAEXH@Z','eax + 0x1a1ec',0x057,0x2F4),
   ('card_draw_ascii_alpha_25',0x00488940,'25bd78db0359144c1512e78b54fdd3dc3c4ada038213f069119d2d0e1d64224b',
-   '?set_color_alpha_488940@NativeCardAsciiDrawView@th20@@QAEXE@Z','eax + 0x1a1c3',0x075,0x304),
+   '?set_alpha@AsciiInf@th20@@QAEXE@Z','eax + 0x1a1c3',0x075,0x304),
 )
 
 def main():
@@ -152,7 +154,7 @@ def main():
         assert not any(i.bytes[0]==0xe8 and i.size==5 for i in ins)
         assert not any(addr<=p<addr+25 for p in highlow)
         assert NATIVE_E8[site1]==NATIVE_E8[site2]==addr
-        code,rr=coff.object_function(ROOT/'build/core1120-canonical/CardDrawAsciiSetters75.obj',symbol,25)
+        code,rr=coff.object_function(ROOT/UNITS[unit]['object'],symbol,25)
         assert bytes(code)==original and not rr
         exact=coff.compare_unit(unit)
         assert exact['result']=='exact' and exact['matched_bytes']==25
@@ -163,5 +165,5 @@ def main():
     e8=pe.raw_at(exe,base,sections,0x00488686,5)
     assert e8[0]==0xe8 and 0x00488686+5+struct.unpack('<i',e8[1:])[0]==HEAD
     print('PASS native 13B registered Card draw callback remains whole exact and points to the complete accepted 797B Boss')
-    print('PASS four newly credited original game heads, 797B+25B+25B+25B=872B; no duplicate old callback credit')
+    print('PASS complete Card Draw and three canonical Ascii state setters; registered callback verified')
 if __name__=='__main__':main()

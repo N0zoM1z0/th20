@@ -1,5 +1,9 @@
 # Card Draw: 797B whole-native Boss and three 25B AsciiInf setters, strict exact
 
+The current Ascii declarations and setter bodies belong to actual AsciiInf.
+See [popup drawing and the shared Ascii interface](ITEM_REWARD_POPUP_DRAW_EXACT.md)
+for that migration; the physical Card and setter heads below are unchanged.
+
 The Japanese Steamless TH20 v1.00a target is pinned to SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 Its entire Card Draw Boss `0x00487590..0x004878AC` has original SHA-256
@@ -47,13 +51,13 @@ with 10 instructions and no relocations, are reconstructed together in
 
 | Native head | Source method | Original field |
 | --- | --- | --- |
-| `0x00488B00` | `set_font_488b00` | AsciiInf `font` at +`0x1A1E0` |
-| `0x00488A00` | `set_layer_488a00` | AsciiInf `layer` at +`0x1A1EC` |
-| `0x00488940` | `set_color_alpha_488940` | Packed AsciiInf color alpha byte at +`0x1A1C3` |
+| `0x00488B00` | `AsciiInf::set_font` | AsciiInf `font` at +`0x1A1E0` |
+| `0x00488A00` | `AsciiInf::set_layer` | AsciiInf `layer` at +`0x1A1EC` |
+| `0x00488940` | `AsciiInf::set_alpha` | Packed AsciiInf color alpha byte at +`0x1A1C3` |
 
-The borrowed [`NativeCardAsciiDrawView.hpp`](../src/NativeCardAsciiDrawView.hpp)
-adds no AsciiInf storage; the retained `AsciiInf` offsets are statically
-checked. The original Card Draw Boss calls every setter twice.
+The actual [`AsciiInf`](../src/TextLine.hpp) owns these methods. Packed color
+and BGRA channels share the same four bytes; alpha stores to the original
+`+0x1A1C3` lane. The Card Draw Boss calls every setter twice.
 
 ## Canonical strict replay and physical attribution
 
@@ -67,7 +71,8 @@ comparison accepts the entire parent, and three independent original
 the previously accepted 121B Card callback setup, continues to point
 at this **now exact** 797B parent; no second credit is awarded for it.
 
-Only the two new translation units were cold built:
+The original checkpoint cold-built the two then-new translation units. The
+current header-closure validation is recorded in the popup drawing note:
 
 ```text
 card_draw_boss_797: exact (797/797 bytes)

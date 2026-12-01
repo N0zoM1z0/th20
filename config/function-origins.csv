@@ -2004,7 +2004,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470670,unknown,AsciiInf,review,pending,"CORE/EXACT-160; docs/ASCII_OWNER_RECONSTRUCTION.md; Complete16-byte thiscall member returns the shared AnimationFile pointer at5C5880, ignoring instance state. Independent4D8350 resource publication and4DE360/4DE430 calls to the actual File::spawn identify the slot; it is distinct from AsciiInf::animation_file at+1A244. Maintained genuine complete owner, no adapter receiver; origin/spelling remain pending."
 0x00470680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004708E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004708E0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470920,unknown,Rectangle,review,pending,"REF-022; Complete72-byte cdecl bool/AL helper independently observed in atlas470680; inclusive touching edges, signed comparisons after modulo32 endpoint additions. Natural body uses unsigned additions rather than signed-overflow UB or helper partition. Original helper spelling and authored versus generic/library provenance remain pending; exact credit is kept separate from authored credit. Public lattice intersections and overflow fixtures pass UBSan."
 0x00470970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004709D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2014,7 +2014,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470AD0,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470AF0,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 38-byte game-owned Animation position base vector assignment: actual AnimationBase::vector_2c, all three native 32-bit lanes copied from real Vector3, zero relocations, 38/38 original bytes."
 0x00470B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2022,7 +2022,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470E50,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x00470E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470ED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470ED0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00471050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004710C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3536,7 +3536,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B85C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B85E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B8620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8620,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x004B8650,authored,FrontInf,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x6C pointer array. Shares the exact 348-byte body shape with the +0x50 variant but uses its distinct original script table at 0x0057078C. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets.
 0x004B87F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4864,7 +4864,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506DE0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00506E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4990,14 +4990,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050FEA0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x0050FF30,compiler,ItemRewardPopupQueue,exclude,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x0050FF70,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
-0x00510110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00510640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00510110,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
+0x00510640,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00510710,authored,Item,authored,high,"CORE/RECON-1143; docs/ITEM_REWARD_POPUP_QUEUE_EXACT.md Whole native 255B Item reward-number queue enqueue. Rotates ten 0x44 records at +0x600, converts signed integer to decimal digit bytes including negative marker, resets Timer, copies Vector3, writes original 1.0 clock global. Both native relocations match: Timer assignment at +0xBD and native_one_56c8cc at +0xE1."
 0x00510810,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
-0x00510820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00510820,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00510830,authored,Context,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
-0x00510850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00510870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00510850,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
+0x00510870,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00510890,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
 0x005108D0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
 0x00510930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
