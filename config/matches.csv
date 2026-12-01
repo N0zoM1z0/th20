@@ -1174,3 +1174,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004B9EF0,th20::GameController::~GameController,1214,matching,100.00,game_controller_destructor,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x00428810,th20::SoundEffectChannel::stop,120,matching,100.00,sound_effect_channel_stop,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004BA440,th20::SoundInf::clear_effect_requests,96,matching,100.00,sound_clear_effect_requests,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
+0x004B64A0,th20::FrontInf::release_stage_resources,183,matching,100.00,front_release_stage_resources,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md

@@ -23,6 +23,15 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [Front stage-resource retirement](FRONT_STAGE_RETIREMENT_EXACT.md):
+  the complete 183-byte method, 45 heads and 11 relocations agree, including
+  duplicate pointer resets and the independently proved 97-byte Dialogue
+  allocator fold. Only the new provider changes: 1/1 fresh canonical replay
+  passes. No shared header changes; existing consumer evidence is reused.
+  The target and 1,270 existing canonical products retain their hashes.
+  Evidence is in `.analysis/gpt61-game-dependent-retirement/`, including
+  `front-replay.log` and `front-canonical-proof.log`. Effect request clearing
+  and WeaponStone transition retirement are the next bounded dependencies.
 - [Sound request/channel retirement](SOUND_RETIREMENT_EXACT.md):
   complete 120/96/30-byte comparisons match GetStatus/Stop, the request sentinel
   and 90-channel loop, and queued-track clearing. Two protocol bodies add

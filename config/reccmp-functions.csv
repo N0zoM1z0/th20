@@ -2132,3 +2132,4 @@ th20::PlayerTable::clamped_field_1f8,0x004BD5C0,function
 th20::SoundEffectChannel::stop,0x00428810,function
 th20::SoundInf::clear_queued_track,0x004BD960,function
 th20::SoundInf::clear_effect_requests,0x004BA440,function
+th20::FrontInf::release_stage_resources,0x004B64A0,function
