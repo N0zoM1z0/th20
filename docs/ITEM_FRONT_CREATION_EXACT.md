@@ -70,8 +70,9 @@ unaffected canonical products retain their hashes. Logs are
 `creation-replay.log`, `canonical-proof.log` and `products-check.log` under
 the same evidence directory.
 
-The actual FrontInf stage-resource loader at `0x004B5960` and frame methods at
+The actual FrontInf stage-resource loader at `0x004B5960` is completed in the
+later [stage-loading checkpoint](FRONT_STAGE_LOADING_EXACT.md). Frame methods at
 `0x004B2C90`, `0x004B5790` and `0x004B4730` remain declared interfaces. The
 callbacks forward their actual results through typed `void*` C entry points,
-without incompatible function-pointer casts. The prefetched message/stage-row
-protocol and the complete Game loading member remain the next work.
+without incompatible function-pointer casts. The complete Game loading member
+remains pending.

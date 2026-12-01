@@ -3367,7 +3367,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B58E0,authored,InputButtonState,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004B5900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B5920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B5960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B5960,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B5AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B5B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B5BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3501,7 +3501,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B7E70,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d0 clamp 0..10; std::clamp<int> call at +0x2A to 0x00471170.
 0x004B7EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7F70,authored,Session,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B7FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3520,7 +3520,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8290,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004B82C0,authored,PlayerRecord,authored,high,"CORE/RECON-1141; docs/ITEM_UPDATE_PLAYER_RECORD_ACCESSORS_EXACT.md PlayerRecord field_44 clamped to [0,1000000], native 64B; std::clamp REL32 at +0x27 targets 0x471170."
 0x004B8300,authored,PlayerRecord,authored,high,"CORE/RECON-1141; docs/ITEM_UPDATE_PLAYER_RECORD_ACCESSORS_EXACT.md PlayerRecord field_48 clamped to [5000,10000], native 64B; std::clamp REL32 at +0x27 targets 0x471170."
-0x004B8340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8340,authored,Session,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B8370,unknown,Session,review,pending,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x004B8390,authored,Session,authored,high,"CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; Genuine native opcode548 and independent Graphics/Session/FrontInf owner/storage, complete pinned MSVC whole-body replay and short-circuit exercise: Whole native 23-byte Session.flags.bits bit5 getter, shifts actual Session+0x6C word right5 and masks bit0, no relocations. Enemy opcode548 queries only if Graphics.mode != 8, uses real process Session at 0x005BA568. Full scope 199 exact whole units after 29 protected fresh builds."
 0x004B83B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3627,7 +3627,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD820,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BD850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BD8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD8A0,authored,PlayerTable,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004BD8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD920,unknown,GameController,review,pending,"EXACT-077: Five whole Game construction/state contributions add362body/367comparisonbytes. Frozen580unit/106fresh-object graph replays100983disjointbytes. Native110allocation, GameInf RTTI/vtable, GameTaskInf literal, Task/twoTimer/Configuration ownership, two actual double fields and complete nonthrowing EH establish genuine272-byte owner. Full-width int flag observations preserve original EAX ABI; restart and bit6clear touch actual storage. O2/UBSan dirty guards, retained Configuration high bits/natural gaps,512flagstates, signed restart extremes and whole-state snapshots pass. Game destruction is an explicit fixture; allocation/startup/loading/update/cleanup, Player tail/whole owner, both whole readers and41KB opcode root remain open. 4992F0+44 is reached through Context slot0 both directly and via process478E80; the real primary owner remains unresolved. Actual EnemyController process lookup is478060. No Game or EnemyController storage attribution follows from these reader routes. Source-only Services are not imported; authored origins stay pending. See docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md."
 0x004BD940,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
@@ -3671,8 +3671,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BE2B0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE2D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BE340,unknown,PlayerRecord,review,pending,"REF-041: complete natural member on genuine PlayerRecord240, independently established through native array stride240/count2/constructor pointer, mixed scalar/byte fields and64-bit score/power consumers. All48 native ranges fully PE decode and agree with attested Ghidra;45 setter widths/offsets/clamp constants/RET4/calls verified independently. Native clamp471170 anchor precedes bulk probes. Complete221unit/51coldobject/15890byte canonical replay and24080 guarded/default/edge/full-byte C++20/UBSan checks pass. Two already canonical shared setter heads excluded from new credit. Original names/field roles/alignment declaration/origin and full Table/Session/Game/HUD/worker/resource owners remain open. No prefix, facade, copied reference source or helper credit. See docs/REFERENCE_GAME_LOADING_REVIEW.md."
-0x004BE360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BE390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BE360,authored,Session,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
+0x004BE390,authored,PlayerTable,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004BE3C0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE3F0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE440,unknown,PlayerRecord,review,pending,"REF-041: complete natural member on genuine PlayerRecord240, independently established through native array stride240/count2/constructor pointer, mixed scalar/byte fields and64-bit score/power consumers. All48 native ranges fully PE decode and agree with attested Ghidra;45 setter widths/offsets/clamp constants/RET4/calls verified independently. Native clamp471170 anchor precedes bulk probes. Complete221unit/51coldobject/15890byte canonical replay and24080 guarded/default/edge/full-byte C++20/UBSan checks pass. Two already canonical shared setter heads excluded from new credit. Original names/field roles/alignment declaration/origin and full Table/Session/Game/HUD/worker/resource owners remain open. No prefix, facade, copied reference source or helper credit. See docs/REFERENCE_GAME_LOADING_REVIEW.md."
@@ -4082,7 +4082,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DD730,authored,Graphics,authored,high,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md; Graphics (game/mother.cpp) scene transition or update-node function; strict exact unit.
 0x004DD820,authored,AnimationPool,authored,high,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md; AnimationPool per-frame layer-marker reset called by the Graphics frame-start callback 0x004DC5F0; strict exact unit.
 0x004DD840,authored,Graphics,authored,high,"CORE/RECON-1145; docs/GRAPHICS_D3D_RESOURCE_RELEASE136_STRICT_EXACT.md; game-authored real Graphics global D3D9 resources at +0x19C/1A0/1A4; native whole 136B/35 i386 strict source exact, 13 PE HIGHLOW with true Graphics base COFF addends"
-0x004DD8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DD8D0,authored,PlayerTable,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004DD910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DDA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DDA30,authored,Animation,authored,high,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md; Animation/AnimationFile game member used by Graphics surface-target setup; strict exact unit.

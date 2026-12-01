@@ -93,8 +93,8 @@ file paths and has a separate 32-byte extent. Fourteen otherwise unreferenced
 jumps in the body still route to the shared failure path at 4BBD18; they are
 included in the complete native audit. Failure marks flag bit 3, resets graphics
 state, requests close/detach on the actual graphics Worker and invokes the
-owner's virtual cleanup. Success likewise detaches that worker and performs
-the observed state/resource transitions before virtual cleanup and returning
+owner's virtual `TaskInfo::enable` slot at +4. Success likewise detaches that worker and performs
+the observed state/resource transitions before enabling the task nodes and returning
 zero. The body includes actual configuration copying, callback registration,
 record/replay decisions, resource factories and view/state globals. Its full
 owner, allocator, resources and cleanup interfaces remain pending, so it is

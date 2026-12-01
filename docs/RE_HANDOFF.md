@@ -23,65 +23,71 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current checkpoint
 
-[ItemInf and FrontInf creation](ITEM_FRONT_CREATION_EXACT.md) adds six complete
-exact game functions, totaling 401 bytes: the 92-byte Item factory, 78-byte
-Front factory, 192-byte Front initializer and three 13-byte frame bridges.
-The genuine typed allocators compare all 73/135 bytes but retain unreviewed
-origins. Both shared preclear/release paths and the complete Front allocation
-EH graph (23-byte cleanup, 29-byte handler, 44-byte metadata) agree.
+[Front stage-resource loading](FRONT_STAGE_LOADING_EXACT.md) adds seven complete
+exact functions, totaling 642 bytes: the 370-byte loader, two 34-byte live-record
+selectors and four stage-selection methods. `StageDefinition.cpp` also restores
+all eight complete rows: 2,464 bytes and 156 non-null filename relocations.
+Marker words remain separate named fields rather than an assumed script-group
+association. Current-row and prefetched-message pointers use their actual
+four-byte zero-filled storage. No dynamic initializer is introduced.
 
-Item checks allocation before initialization; Front does not. Front waits for
-animation readiness, loads slot-5 fronttr.anm, calls its stage-resource loader
-and registers disabled priorities 42/58/52. Its resource diagnostic uses the
-append-only logger, preserving the separate log error flag.
+Card start and Front dialogue now share one typed current-row owner. The loader
+preserves prefetched-first transfer, live selector ordering, both file failures,
+append-only diagnostics, Timer/score updates and the two -1 sentinels. Its path
+builder remains a declared shared-buffer interface. Primary record lookup uses
+`contexts[0].player_record()` and the observed constant-index calculation.
 
-The captured HudGauge header closure selects 55 old units in 11 providers.
-Including the new units, 63/63 affected-only canonical comparisons pass from
-13 fresh providers. All old COFF contents agree apart from timestamps/literal
-label numbers. Recent nonexact frontier inputs are unchanged. The target and
-1,276 unaffected canonical products retain their hashes. No native job remains
-live.
+The captured closure selects 414 old units in 68 providers. With the new units,
+421/421 affected-only canonical comparisons pass from 71 fresh providers.
+Sixty-six old COFF files retain complete contents apart from timestamps/literal
+labels. Card retains every section and relocation role after renaming its
+stage pointer. A single old-header HudGauge compile confirms unchanged runtime
+sections and roles; section order and compiler bookkeeping differ. The fresh
+Front dialogue/Phase candidates retain all 622/580 bytes and 30/37 roles; both
+remain nonexact. Other recent frontier inputs are unchanged. The target and
+1,166 unaffected canonical products retain their hashes. No native job is live.
 
-Evidence is `.analysis/gpt61-game-load-factories/`: `creation-replay.log`,
-`canonical-proof.log`, `products-check.log`, `creation.asm`, the bounded
-factory/allocation/Front decompilations and readiness xrefs. Canonical objects
-are `build/gpt61-game-load-factories/{Front,Item}.obj`.
+Evidence is `.analysis/gpt61-front-stage-load/`: `stage-replay.log`,
+`canonical-proof.log`, `products-check.log`, `frontier-recheck.log`,
+`hud-before-build.log`, attested `native.c`/`native.asm` and captured selections.
+Canonical Stage, Primary and Front objects, plus the latest dialogue and Phase
+candidates, are in `build/gpt61-front-stage-load/`. Keep the private before-context
+inputs while reviewing this checkpoint's COFF bookkeeping result.
 
-Earlier [Progress selection](GAME_LOADING_PROGRESS_EXACT.md),
+Earlier [Item/Front creation](ITEM_FRONT_CREATION_EXACT.md),
+[Progress selection](GAME_LOADING_PROGRESS_EXACT.md),
 [live-record reset](GAME_LOADING_STATE_EXACT.md) and
-[Game creation/deferred loading](GAME_CREATION_EXACT.md) checkpoints retain
-valid evidence. They close the previously identified state, score, profile,
-integrity, Game factory and Worker launch dependencies. The 4,119-byte loading
-parent itself is still pending.
+[Game creation/deferred loading](GAME_CREATION_EXACT.md) evidence remains valid.
+The 4,119-byte Game loading parent itself is still pending.
 
 ## Next agent
 
 Continue Game's loading member at `0x004BAD40` (4,119 bytes). It remains an
-undefined interface with no exact credit. Current whole-parent evidence is
+undefined interface with no exact credit. Whole-parent evidence is
 `.analysis/gpt61-game-creation/loading.c` and `load-return.asm`; preserve signed
 zero/-1 results, callback result discard and every failure route to `0x004BBD18`.
+Its final virtual +4 call is the already-proven `TaskInfo::enable` at `0x00421680`
+on both success and failure, not destruction or cleanup.
 
-The immediate Front dependency is `load_stage_resources` at `0x004B5960`
-(370 bytes), retained as `front-reset.c` in the current evidence directory.
-It consumes the current 308-byte stage row at `0x005C6110`, the two-by-eight
-message-file table, prefetched message bytes and live primary-record profile
-selectors. [Native stage-row evidence](STAGE_DEFINITION_NATIVE_LAYOUT.md)
-reconciles the full eight-row extent, filename/voice fields, Card/Front script
-stride and the unchecked advance/restore paths. The group-marker association
-and complete maintained type remain pending; migrate both byte-pointer
-consumers to one canonical owner when resolving them. The 55-byte message-path
-helper uses an actual shared 260-byte buffer, not an identity path function.
-This follow-up analysis changes no native inputs: replay scope is zero.
-The separate 64-byte animation-prefetch producer at `0x004B5920`
-sets readiness only after successful loading; `prefetch.c` and `ready-xrefs.txt`
-retain that protocol. Front's three frame bodies remain declared interfaces.
+Front's stage loader and complete stage storage are now maintained. Changes to
+`StageDefinition.cpp` require both its canonical code replay and the full
+2,464-byte table/156-relocation/static-storage proof in `prove_stage_load.py`.
+Preserve every original pointer reload in the two migrated indexed readers.
+Remaining loading dependencies include the 55-byte shared message-path builder,
+primary Progress profile selection, remaining resource factories and transitions.
 
-Primary-profile selector evidence remains in
-`.analysis/gpt61-game-load-profile/profile.c`. Other loading factories are
-bounded in the new `factories.c` and `allocations.c`; use their constructor
-identity and allocation sizes rather than guessing owners from addresses.
-Source/header changes need their complete captured closure; replay only
-affected sources with low-priority serial jobs.
+Primary-profile selector evidence is
+`.analysis/gpt61-game-load-profile/profile.c`. Its live Session selectors are now
+implemented. Factory/allocator evidence is in
+`.analysis/gpt61-game-load-factories/{factories,allocations}.c`; use constructor
+identity and allocation sizes rather than guessing owners. The 64-byte animation
+prefetch producer at `0x004B5920` still has no maintained body. Front's three
+frame methods remain declared interfaces. Stage-native observations and message
+builder behavior are in [the layout note](STAGE_DEFINITION_NATIVE_LAYOUT.md).
+
+Source/header changes need their complete captured closure. Replay only affected
+sources with low-priority serialized jobs, and recheck known nonexact consumers
+when their captured inputs change.
 
 Other questions are in [the backlog](RE_OPEN_BOSS_BACKLOG.md): Line/Infinite
 rectangle angle lowering, shared list reset, general Draw, Particle, VM and
@@ -95,9 +101,11 @@ their actual inputs individually rather than cold-replaying everything.
 Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
 receipt named in `config/match-units.toml`. Preserve the current loading-state
-evidence and products above. Preserve `.analysis/gpt61-game-load-profile/`,
-`.analysis/gpt61-game-load-state/` and their `build/` products for the latest
-Draw and Phase baselines. Earlier creation evidence and
+evidence and products above. Preserve `.analysis/gpt61-front-stage-load/` and
+`build/gpt61-front-stage-load/`, including the latest dialogue/Phase candidates.
+Preserve `.analysis/gpt61-game-load-profile/`,
+`.analysis/gpt61-game-load-state/` and their `build/` products for Draw and earlier
+completed state/profile evidence. Earlier creation evidence and
 candidates are under `.analysis/gpt61-game-creation/` and
 `build/gpt61-game-creation/`; the latter retains the latest VM baseline.
 The latest Draw baseline is now in `build/gpt61-game-load-profile/`. Popup drawing evidence and the Line, Infinite, Particle, phase and

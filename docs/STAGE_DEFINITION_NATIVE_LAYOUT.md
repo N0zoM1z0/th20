@@ -1,5 +1,11 @@
 # Native stage-row layout for loading and FrontInf
 
+The later [Front stage-loading checkpoint](FRONT_STAGE_LOADING_EXACT.md)
+introduces the complete maintained row with separately named marker words,
+unifies the current-row owner and implements the loader and selectors. The
+observations below remain the native evidence; the marker association itself
+is still intentionally unnamed.
+
 The stage table occupies eight complete 308-byte rows at `0x005B0038` through
 `0x005B09D8` exclusive. The writable process pointer at `0x005C6110` selects
 the current row. Native selection, advancement and restoration all multiply
@@ -83,7 +89,8 @@ Evidence under `.analysis/gpt61-game-load-factories/` is `stage-layout.json`,
 the locked file and database. The historical reference type and its throwing
 selection helper were read only as comparison evidence; neither was imported.
 
-Next reconcile the complete script-group/marker layout and live primary-record
-selectors, then implement Front's stage loader under the actual owner. This
-investigation changes no native source, manifest or acceptance state; its replay
-scope is zero and it adds no exact credit.
+The maintained definition keeps each observed script set and marker word
+separate, leaving the marker association open for the larger Front consumers.
+The later checkpoint implements live primary-record selection and Front loading;
+its source validation is recorded there. This original investigation changed no
+native input and required zero replay.

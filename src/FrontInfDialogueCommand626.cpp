@@ -18,7 +18,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
         if (session.field_70_is_two() && current_game_controller->restart() == 0) {
             char queued_voice_path[0x100];
             strcpy_s(queued_voice_path, 0x100, *reinterpret_cast<const char* const*>(
-                native_card_script_table_5c6110 + 0x0c + selector * 4));
+                reinterpret_cast<const std::uint8_t*>(current_stage_definition) + 0x0c + selector * 4));
             char* suffix = queued_voice_path + std::strlen(queued_voice_path);
             suffix[0] = '.';
             suffix[1] = 'w';
@@ -32,7 +32,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
 
         process_graphics.play_front_dialogue_voice_4d9b50(selector,
             *reinterpret_cast<const std::int32_t*>(
-                native_card_script_table_5c6110 + 0x58 + selector * 4));
+                reinterpret_cast<const std::uint8_t*>(current_stage_definition) + 0x58 + selector * 4));
         auto* file = reinterpret_cast<NativeFrontInfMessageFileView*>(current_front)
             ->message_file_4b8270();
         file->spawn(nullptr, selector + 1, -1, nullptr);

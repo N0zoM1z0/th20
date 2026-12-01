@@ -174,6 +174,7 @@ struct PlayerRecord {
     std::int32_t starting_power();
     std::int32_t starting_configuration(std::int32_t index);
     std::int32_t field_0c_value();
+    std::int32_t field_08_value();
     std::int32_t field_18_value();
 };
 static_assert(sizeof(PlayerRecord) == 240);

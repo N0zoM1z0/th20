@@ -2221,3 +2221,10 @@ th20::FrontInf::update_callback,0x004B7C00,function
 th20::FrontInf::draw_callback,0x004B7D70,function
 th20::FrontInf::secondary_draw_callback,0x004B7D60,function
 th20::create_item_controller,0x004C5010,function
+th20::PlayerTable::set_stage,0x004BE390,function
+th20::PlayerTable::advance_stage,0x004BD8A0,function
+th20::PlayerTable::restore_stage,0x004DD8D0,function
+th20::Session::set_stage,0x004BE360,function
+th20::Session::primary_profile_kind,0x004B7F70,function
+th20::Session::primary_character_index,0x004B8340,function
+th20::FrontInf::load_stage_resources,0x004B5960,function

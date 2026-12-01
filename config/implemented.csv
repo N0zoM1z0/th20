@@ -2218,3 +2218,10 @@ th20::FrontInf::update_callback
 th20::FrontInf::draw_callback
 th20::FrontInf::secondary_draw_callback
 th20::create_item_controller
+th20::PlayerTable::set_stage
+th20::PlayerTable::advance_stage
+th20::PlayerTable::restore_stage
+th20::Session::set_stage
+th20::Session::primary_profile_kind
+th20::Session::primary_character_index
+th20::FrontInf::load_stage_resources

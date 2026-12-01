@@ -2,7 +2,7 @@
 #include "Context.hpp"
 #include "PlayerRecord.hpp"
 namespace th20 {
-// Native flags expose two independent low-bit setters; higher roles are unknown.
+// Native low-bit setters preserve the other flags.
 struct SessionFlags {
     union {
         std::uint32_t bits;
@@ -22,6 +22,9 @@ struct PlayerTable {
     PlayerTable() noexcept;
     void reset_for_load();
     void set_mode(std::int32_t value);
+    void set_stage(std::int32_t value);
+    void advance_stage();
+    void restore_stage();
     void set_continue_count(std::int32_t value);
     void set_field_1ec(std::int32_t value);
     void set_field_1f0(std::int32_t value);
@@ -54,6 +57,9 @@ struct Session {
     std::int32_t field_2b8, field_2bc;
     Session() noexcept;
     bool field_70_is_two();
+    std::int32_t primary_profile_kind();
+    std::int32_t primary_character_index();
+    void set_stage(std::int32_t value);
     bool field_70_nonzero();
     void clear_flag3();
     void set_flag2(std::uint32_t value);

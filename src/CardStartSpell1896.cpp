@@ -2,6 +2,7 @@
 // HIGHLOW fields. Preserve the temporary capture/zero-position lifetimes,
 // live script-table reads and their indexed three-word descriptors.
 #include "Card.hpp"
+#include "StageDefinition.hpp"
 #include "NativeCardStartFlagsView.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "NativeCardSpellViews.hpp"
@@ -38,7 +39,6 @@ struct NativeCardStartBombView { bool active_478130() const; };
 // The original table is reached through the process-owned pointer at
 // 0x005C6110; it has a 0x34-byte group stride and 0x0C-byte subrecords.
 // The temporary view below does not assert ownership or a larger class ABI.
-extern const std::uint8_t* native_card_script_table_5c6110;
 
 // Each native descriptor is three indexed int32 words: file id, script,
 // then the group published to Card flag 9.
@@ -47,7 +47,7 @@ static_assert(sizeof(NativeCardScriptEntry)==0xC);
 
 // Deliberately re-evaluate the native global table pointer at each of
 // its seven actual uses; no artificial cached table snapshot.
-#define CARD_SCRIPT_ENTRY(stage,option) (*reinterpret_cast<const NativeCardScriptEntry*>(native_card_script_table_5c6110+0x64+(stage)*0x34+(option)*0xC))
+#define CARD_SCRIPT_ENTRY(stage,option) (*reinterpret_cast<const NativeCardScriptEntry*>(reinterpret_cast<const std::uint8_t*>(current_stage_definition)+0x64+(stage)*0x34+(option)*0xC))
 
 void Card::start_spell(std::int32_t index, const char* spell_name,
                        std::int32_t duration_frames, std::int32_t group) {
