@@ -108,7 +108,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next work
 
-1. **Remaining family work.** Investigate the shared 42-byte list reset
+1. **Remaining family work.** The Context Controller release and indexed
+   destroy wrapper have complete private 48/27-byte matches; see the
+   [lifetime frontier](LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md#context-release-frontier).
+   Promote them with the next Context ownership batch and its captured closure.
+   Investigate the shared 42-byte list reset
    register-store difference using natural source; C++14 alone does not fix it.
    Resolve the rectangle hit-count compiler
    boundary documented above. Its C++14 call shape cannot directly use the
@@ -211,6 +215,8 @@ Retain these useful private products of open questions and current proofs:
   canonical `build/gpt61-linear-cancellation/{Line,Infinite}.obj` with receipts.
 - Shared family proximity: `.analysis/gpt61-linear-proximity/` and existing
   canonical `build/gpt61-curve-tracking/Proximity.obj` with its receipt.
+- Controller release frontier: `.analysis/gpt61-controller-release/` and
+  `build/gpt61-controller-release/Release-private.obj`; private proof only.
 - Controller creation: `.analysis/gpt61-controller-creation/` and canonical
   `build/gpt61-controller-creation/Creation.obj`, along with the existing
   Context, Game and Renderer providers selected by the captured closure.
