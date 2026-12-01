@@ -158,19 +158,20 @@ as starting hypotheses; the native bytes decide.
 
 ## Binding relocations and avoiding header churn
 
-Build each relocation list from the object's COFF relocations and the native
-field, then check every symbol against independent evidence: `__real@`/
+Take relocation positions from the object's COFF records, then establish every
+destination from independent evidence rather than solving the compared field: `__real@`/
 `__xmm@` constant bytes, `$SG` literal bytes, `$LN` label offsets, PE import
-names for `__imp_` symbols, and existing manifest bindings. Calls to
-inventoried functions that have no unit yet bind to the native call target.
+names for `__imp_` symbols, and existing manifest bindings. Use independently
+identified callee addresses for inventoried functions that have no unit yet.
 Folded identical bodies already credited under another name are bound by
 address; overlapping alias units are rejected by `validate-tracking.py`.
 
-A shared header edit costs a replay of its include closure: about 90 sources
-for `Graphics.hpp`/`WindowState.hpp` and 186 for `Animation.hpp`. Batch such
-edits. For members of other owners that are still unmatched, use a local
-non-owning overlay view (for example `struct NativeSurfaceSprite : Animation`)
-instead of editing the owner's header.
+Derive each shared-header replay scope from captured include closures and
+manifest dependencies; old source-count estimates are not current bounds.
+Batch coherent API changes on the actual maintained owner, with one semantic
+body and canonical physical owner. An existing non-owning interface can describe
+an unresolved layout when its ABI has native evidence; do not invent overlays
+merely to avoid the affected replay.
 
 ## Repository size and basic checks
 
@@ -210,7 +211,8 @@ including owned extents and relocations. Exactness comes from that comparison.
 
 The public workflow runs `scripts/repo-python scripts/ci.py --full` in a clean
 checkout. It checks syntax, ledgers, build configuration, source profiles,
-private artifacts and synthetic exact-oracle cases. Use the same command for
-oracle changes. Run other tool tests when their inputs change. Reports,
-progress generation, native replay and reference-review suites are scoped
-to the work being validated.
+private artifacts and synthetic exact-oracle cases. Tool changes need relevant
+positive/negative cases and a bounded real smoke. Run the broader suite only
+when explicitly requested or when demonstrated impact cannot be narrowed;
+state that reason first. Reports, progress generation, native replay and
+reference-review suites are scoped to the work being validated.

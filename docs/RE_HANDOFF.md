@@ -74,11 +74,15 @@ their actual inputs individually rather than cold-replaying everything.
 
 Preserve the target, supplied `../game_exe/`, pinned `.tools/`, this game's Wine
 prefix, `ghidra-project/`, Factory runtime/cache and every canonical object and
-receipt named in `config/match-units.toml`. Current creation evidence and candidates are under `.analysis/gpt61-game-creation/`
-and `build/gpt61-game-creation/`. Popup drawing evidence is under `.analysis/gpt61-popup-draw/`;
-keep `.analysis/gpt61-popup-runtime/` allocation/update evidence; retain the existing
-`.analysis/gpt61-game-final-retirement/` lifetime proofs and baseline frontier
-objects under `build/gpt61-game-final-retirement/`.
+receipt named in `config/match-units.toml`. Current creation evidence and
+candidates are under `.analysis/gpt61-game-creation/` and
+`build/gpt61-game-creation/`; the latter contains the latest VM and Draw
+baselines. Popup drawing evidence and the Line, Infinite, Particle, phase and
+progress baselines are under `.analysis/gpt61-popup-draw/` and
+`build/gpt61-popup-draw/`. Keep `.analysis/gpt61-popup-runtime/`
+allocation/update evidence and `.analysis/gpt61-game-final-retirement/`
+lifetime proofs. Superseded noncanonical build objects have been removed;
+historical command recipes can recreate their disposable outputs.
 
 Keep useful unresolved native evidence: `.analysis/player-state4043-{session,abi}/`,
 `build/gpt61-player-state-abi/`, `.analysis/gpt61-runtime-preclear/`,

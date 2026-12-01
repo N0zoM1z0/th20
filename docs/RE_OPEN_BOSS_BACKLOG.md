@@ -1,6 +1,7 @@
 # TH20 — open native reconstruction Bosses and source frontiers
 
-**Current navigation reviewed 2026-11-26.** This is a *working priority map*;
+This is a working priority map; the [current handoff](RE_HANDOFF.md) selects
+the next bounded task. Historical measurements retain their evidence dates;
 original native addresses/sizes and status are corroborated against
 `config/functions.csv` and the original PE evidence named below.
 For authoritative admission status, consult `config/match-units.toml`,
