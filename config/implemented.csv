@@ -2130,3 +2130,5 @@ th20::SoundEffectChannel::stop
 th20::SoundInf::clear_queued_track
 th20::SoundInf::clear_effect_requests
 th20::FrontInf::release_stage_resources
+th20::NativeFileClearPoolView::retire_file_animations
+th20::WeaponStoneInfo::retire_for_transition

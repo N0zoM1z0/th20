@@ -23,6 +23,16 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Current work and verification
 
+- [WeaponStone transition retirement](WEAPON_STONE_RETIREMENT_EXACT.md):
+  the complete 103-byte method and 55-byte shared file-retirement entry agree,
+  including the 22-byte array accessor and 97-byte mesh allocator fold.
+  The existing file-teardown header selects five existing providers; with
+  the two new providers, 7/7 fresh canonical comparisons pass. All five old
+  objects retain their complete COFF contents except timestamps, including
+  EH code/data. The target and 1,262 unaffected products retain their hashes.
+  Evidence is in `.analysis/gpt61-game-dependent-retirement/`, including
+  `weapon-replay.log` and `weapon-canonical-proof.log`. Effect's inline
+  default-record initialization is the next unresolved source question.
 - [Front stage-resource retirement](FRONT_STAGE_RETIREMENT_EXACT.md):
   the complete 183-byte method, 45 heads and 11 relocations agree, including
   duplicate pointer resets and the independently proved 97-byte Dialogue
@@ -30,8 +40,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
   passes. No shared header changes; existing consumer evidence is reused.
   The target and 1,270 existing canonical products retain their hashes.
   Evidence is in `.analysis/gpt61-game-dependent-retirement/`, including
-  `front-replay.log` and `front-canonical-proof.log`. Effect request clearing
-  and WeaponStone transition retirement are the next bounded dependencies.
+  `front-replay.log` and `front-canonical-proof.log`.
 - [Sound request/channel retirement](SOUND_RETIREMENT_EXACT.md):
   complete 120/96/30-byte comparisons match GetStatus/Stop, the request sentinel
   and 90-channel loop, and queued-track clearing. Two protocol bodies add
