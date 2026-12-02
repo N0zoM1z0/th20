@@ -105,9 +105,12 @@ units, while the 22B state setter shares an existing canonical head. The
 power-consumption method returns a full integer, correcting Ghidra's bool
 inference. Feedback update returns void, while shot-controller update returns
 an integer. See [the exact helper and ABI evidence](PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md).
-Bomb start, death entry, Identifier32 damage-flag, feedback and shot
-implementations remain separate work; their declarations let the complete
-parent compile without substituting stubs.
+The [outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) now binds
+native call site `0x004F83D5` independently. The maintained caller uses
+shots.update_frame(); its 4,072-byte context conserves complete runtime under
+that single symbol correction, and all ordinary bytes and relocation sites
+still agree. This closes the Shot call identity; the parent remains nonexact.
+Other open owners and data bindings require their own independent evidence.
 
 Existing canonical bindings cover many constants through aliases. Bounded
 attested cross-reference queries provide other consumers for the 512, 64,

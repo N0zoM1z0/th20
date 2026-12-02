@@ -2563,3 +2563,9 @@ th20::PlayerShotController::group_count
 th20::PlayerShotController::emit_record
 th20::PlayerShotController::fire
 th20::PlayerShotController::fire_at_position
+th20::GameController::primary_enemies_empty
+th20::Player::shot_enabled
+th20::WeaponStoneInfo::update_shot_activity
+th20::PlayerShotController::update_frame::iterator_cleanup
+th20::PlayerShotController::update_frame::eh_handler
+th20::PlayerShotController::update_frame

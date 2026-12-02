@@ -1,21 +1,23 @@
 # TH20 reconstruction handoff
 
-The [Shot record dispatch batch](PLAYER_SHOT_RECORD_DISPATCH.md) is canonical.
-Five authored roots add 888 exact bytes. Fresh locked builds and complete
-canonical replay pass 342/342 affected units in 103 providers. All 102 old
-providers and both live contexts conserve full runtime; all 1,972 protected
-files and four original isolated ABI header contexts retain their hashes.
-Evidence is `.analysis/gpt61-shot-group-publication/`: `replay.log`,
-`contexts.log`, `canonical-proof.log`, `products-proof.log` and `accept.log`.
-Derive current progress from the canonical ledgers.
+The [outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) is canonical.
+Four authored roots add 947 exact bytes, with complete 13/39/44-byte EH ownership.
+Fresh locked replay passes 463/463 affected units in 137 providers. All 135 old
+providers and four live contexts conserve complete runtime under the single
+independently proved Player state-frame call identity correction. All 1,908
+protected files and four original isolated ABI header contexts retain hashes.
+Evidence is `.analysis/gpt61-shot-frame-publication/`: `replay.log`,
+`contexts.log`, `canonical-proof.log`, `state-caller-proof.log`,
+`products-proof.log` and `accept.log`. Derive current progress from ledgers.
 
-Changed inputs are five nonvirtual declarations in PlayerStorage.hpp and the
-new PlayerShotRecordDispatch.cpp owner. Captured includes select 337 old units /
-102 providers; the completed scope is 342 / 103 plus two private contexts.
-The initializer invocation is declared, but its implementation remains private.
-Closed publication preimages/drivers and unused header copies are removed;
-retained products keep their hashes. Final documentation and cleanup have zero
-additional replay scope. No compiler or replay job is running.
+Changed inputs are four nonvirtual declarations in PlayerStorage.hpp,
+Player.hpp, GameController.hpp and WeaponStoneInfo.hpp, two new source owners
+and the nonexact state-frame's corrected update_frame() call. Captured includes
+select 457 old units / 135 providers; the completed scope is 463 / 137 plus
+four private contexts. The main Shot initializer remains private and nonexact.
+Closed preimages and drivers are removed; retained products keep their hashes.
+Final documentation and cleanup add zero replay
+units. No compiler or replay job is running.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
@@ -30,14 +32,14 @@ native class preclear and value initialization without adding noexcept. The
 canonical constructor and full 86/29/36-byte pool graph retain their previous
 bytes. Private struct hypotheses and their exact receipts stay intact.
 
-The [outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) has a complete
-private proof: four roots / 947 bytes and the full 13/39/44-byte EH graph.
-Publish it next with four nonvirtual declarations in PlayerStorage.hpp,
-Player.hpp, GameController.hpp and WeaponStoneInfo.hpp. Captured includes select
-457 old units / 135 providers; six new units in two providers make the planned
-scope 463 / 137 plus affected valid private contexts. Preserve frozen
-`.analysis/gpt61-shot-frame-audit/` inputs, proof and both private object pairs.
-Postfix Timer increments and the firing-phase scope preserve the native frame.
+Preserve `.analysis/gpt61-shot-frame-audit/`, its frozen inputs and both
+private object pairs. The postfix Timer operators, firing-phase scope,
+full-EAX Player permission and existing Weapon virtual slots reproduce the
+native frame. Its EH cleanup includes five INT3 bytes absent from Ghidra's
+instruction listing. The [state-frame caller](PLAYER_STATE4043_NATIVE_FRONTIER.md)
+now reaches this outer frame instead of the inner firing-cycle update;
+other state-frame bindings remain open. Continue with a bounded open Shot
+owner or independent readonly evidence, reusing these completed proofs.
 
 Preserve `.analysis/gpt61-shot-group-protocol/`, its frozen inputs and
 Groups-private.obj pair. The independently located main initializer keeps both
@@ -102,6 +104,7 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including
+`build/gpt61-shot-frame-publication/Frame.obj` and Interfaces.obj,
 `build/gpt61-shot-group-publication/Groups.obj`,
 `build/gpt61-shot-acquire-publication/Caller.obj` and Allocation.obj, Last.obj,
 Position.obj, Angles.obj and the

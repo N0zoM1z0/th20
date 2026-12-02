@@ -3626,7 +3626,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD760,unknown,Session,review,pending,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x004BD780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD820,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
-0x004BD850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD850,authored,GameController,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
 0x004BD8A0,authored,PlayerTable,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004BD8F0,authored,FrontInf,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x004BD920,unknown,GameController,review,pending,"EXACT-077: Five whole Game construction/state contributions add362body/367comparisonbytes. Frozen580unit/106fresh-object graph replays100983disjointbytes. Native110allocation, GameInf RTTI/vtable, GameTaskInf literal, Task/twoTimer/Configuration ownership, two actual double fields and complete nonthrowing EH establish genuine272-byte owner. Full-width int flag observations preserve original EAX ABI; restart and bit6clear touch actual storage. O2/UBSan dirty guards, retained Configuration high bits/natural gaps,512flagstates, signed restart extremes and whole-state snapshots pass. Game destruction is an explicit fixture; allocation/startup/loading/update/cleanup, Player tail/whole owner, both whole readers and41KB opcode root remain open. 4992F0+44 is reached through Context slot0 both directly and via process478E80; the real primary owner remains unresolved. Actual EnemyController process lookup is478060. No Game or EnemyController storage attribution follows from these reader routes. Source-only Services are not imported; authored origins stay pending. See docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md."
@@ -4798,7 +4798,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00504160,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00504180,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x005041B0,unknown,DiagnosticAllocator,review,pending,GPT61/SHOT-ACQUIRE-01; docs/PLAYER_SHOT_ACQUISITION.md
-0x00504210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00504210,authored,PlayerShotController,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
 0x00504480,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00504950,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00504A60,unknown,GameRandom,review,pending,GPT61/SHOT-ANGLE-INITIALIZE-01; docs/PLAYER_SHOT_ANGLE_INITIALIZATION.md
@@ -4842,7 +4842,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506910,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x00506930,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x00506950,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
-0x00506970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506970,authored,Player,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
 0x005069A0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x005069E0,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x00506A00,authored,Animation,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
@@ -5589,7 +5589,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532F40,authored,WeaponStoneInfo,authored,high,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
 0x00532FB0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
-0x005330A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005330A0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
 0x00533180,authored,WeaponStoneOptions,authored,high,CORE/EXACT-326; docs/WEAPON_STONE_OPTION_DISPATCH_EXACT_RECONSTRUCTION.md; full original WeaponStone option virtual flow
 0x005331E0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x005332B0,authored,WeaponStone,authored,high,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
@@ -7027,6 +7027,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00567600,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x00567750,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership
 0x005679A0,compiler,CrtIosLifetime,exclude,high,docs/CRT_IOS_BASE_LIFETIME_ORIGIN_BOUNDARY_REVIEW.md; Complete 29B __ehhandler$?_Tidy@ios_base@std@@AAEXXZ and owned alignment/EH reviewed against full CRT ios.obj contribution and original instructions/relocation roles.
+0x00567C00,compiler,CxxRuntime,exclude,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
+0x00567C0D,compiler,CxxRuntime,exclude,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
 0x00567C80,compiler,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-FORWARDING-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00567C8D,compiler,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-FORWARDING-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00567CB0,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership

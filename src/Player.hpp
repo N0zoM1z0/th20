@@ -73,6 +73,7 @@ public:
     PlayerShotData* shot_data_value();
     std::int32_t load_shot_data(PlayerShotData** output,const char* path);
     bool focused_mode();
+    std::int32_t shot_enabled();
     std::int32_t state_value() const;
     float motion_parameter_00_value() const;
     float motion_parameter_04_value() const;

@@ -2566,3 +2566,9 @@ th20::PlayerShotController::group_count,0x00506190,function
 th20::PlayerShotController::emit_record,0x00505D90,function
 th20::PlayerShotController::fire,0x00504D40,function
 th20::PlayerShotController::fire_at_position,0x00505E40,function
+th20::GameController::primary_enemies_empty,0x004BD850,function
+th20::Player::shot_enabled,0x00506970,function
+th20::WeaponStoneInfo::update_shot_activity,0x005330A0,function
+th20::PlayerShotController::update_frame::iterator_cleanup,0x00567C00,function
+th20::PlayerShotController::update_frame::eh_handler,0x00567C0D,function
+th20::PlayerShotController::update_frame,0x00504210,function

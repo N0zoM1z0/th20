@@ -228,6 +228,7 @@ struct PlayerShotController {
     PlayerShotController();
     void initialize(std::int32_t index);
     void select_context(std::int32_t index);
+    std::int32_t update_frame();
     std::int32_t shot_frame() const;
     std::int32_t pattern_frame() const;
     float angle_value() const;

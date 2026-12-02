@@ -207,7 +207,7 @@ death_state:
     } else animation.set_scale(native_one, native_one);
     timer_644++;
     timer_654++;
-    shots.update();
+    shots.update_frame();
     feedback.update();
     return 1;
 }
