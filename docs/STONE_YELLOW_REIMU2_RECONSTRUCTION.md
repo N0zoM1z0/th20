@@ -95,19 +95,26 @@ control flow, all relocation fields and the single owned unreachable jump
 are checked. No following inter-function INT3 gap is part of these emitted
 code contributions. Public fresh comparison passes all five selected units
 in four providers: the four new gameplay bodies and the corrected existing
-388-byte consumer. Shared-header consumer validation remains pending at the
-source checkpoint; no new authored exact credit is accepted yet.
+388-byte consumer. The remaining affected replay passes 1,342/1,342 units in
+450 fresh providers. The complete affected scope is therefore 1,347 units in
+454 providers; four new authored units add 1,353 exact code bytes.
 
 Player.hpp, PlayerStorage.hpp, AnimationHandle.hpp and Bullet.hpp select
 1,343 existing units in 451 providers from captured include closures. The
-four new units add three providers. Validate the corrected 388-byte consumer
-and the three new providers first, then replay only the remaining 450 old
-providers; reuse those four fresh providers. All six recorded nonexact
-frontier providers also include a changed header and require fresh candidate
-and runtime comparisons.
+four new units add three providers. The corrected 388-byte consumer and
+three new providers were built first and reused while the remaining 450 old
+providers replayed. All 451 existing providers retain their complete runtime
+bytes and relocation roles after the reviewed callback symbol correction.
+The target and 480 unaffected canonical files retain their hashes.
+
+All six recorded nonexact frontiers were freshly rebuilt. Dialogue, Draw,
+Infinite, Line, Particle and VM retain their complete 622/6,300/1,606/1,808/
+2,888/39,764-byte candidates, 30/235/63/73/124/719 relocations and complete
+runtime contributions. They remain nonexact.
 
 Evidence is `.analysis/gpt61-yellow-reimu/`: attested factory, owner,
 interface, native, array and shot queries; `private-proof.log`; the private
-interface/callback controls; `new-replay.log`; and the captured affected
+interface/callback controls; `new-replay.log`, `remaining-replay.log`,
+`frontier-recheck.log`, `products-check.log`; and the captured affected
 providers. Canonical outputs are `Phase.obj`, `Options.obj` and
 `DamageRetire.obj` under `build/gpt61-yellow-reimu/`.

@@ -1,15 +1,11 @@
 # TH20 reconstruction handoff
 
-The current source checkpoint restores StoneYellowReimu2Inf's complete
-726-byte phase update, 75-byte callback, 513-byte option updater and 39-byte
-DamageHandle retirement wrapper. Public fresh comparison passes all five
-selected units in four providers, including the corrected existing 388-byte
-Bullet consumer. New authored exact credit remains pending the shared-header
-consumer replay. The source checkpoint is `4b58c913`, already pushed.
-The remaining consumer replay is running at reduced priority: exec session
-`43587`, process `2673481`. Poll that existing session or inspect the actual
-process and `.analysis/gpt61-yellow-reimu/remaining-replay.log`; do not start
-another replay while it is live. The new-provider build jobs are terminal.
+The complete YellowReimu2 option/phase protocol is now accepted: four authored
+units match 1,353 bytes. Its affected-only validation passes 1,347 units in
+454 fresh providers, plus six nonexact frontier rebuilds with unchanged
+complete candidates and runtime contributions. All native jobs are terminal.
+The source checkpoint is `4b58c913`; the final acceptance checkpoint follows
+this handoff update. Continue using `gpt-6.1-sol:` commits.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
 `scripts/repo-python`. Query only the attested `scripts/ghidra.py` project.
@@ -30,19 +26,27 @@ A private named control matches the original complete 102-byte constructor
 and its EH graph to establish the binding; it adds no exact credit. Preserve
 that source/ABI frontier and the controls in `.analysis/gpt61-yellow-reimu/`.
 
-Four changed shared headers select 1,343 existing units in 451 providers.
-The corrected Bullet provider and three new providers have already been
-freshly built and replayed, so do not rebuild those unchanged inputs. Run
-`.analysis/gpt61-yellow-reimu/replay-remaining.py` is the active source-filtered
-run for the remaining 1,342 units in 450 providers. After it completes, run
-`recheck-frontiers.py` serially at reduced priority for the six recorded
-nonexact frontiers, then `check-products.py` against `before/` and
-`protected.json`. The corrected Bullet provider's complete runtime comparison
-already passes; the other old providers still need the final check. Accept
-the four new authored units only after success.
-The captured scope is `affected-before.json`; fresh selected results are
-`new-replay.log`. Canonical new objects/receipts are `Phase.obj`, `Options.obj`
-and `DamageRetire.obj` in `build/gpt61-yellow-reimu/`.
+Four changed shared headers selected 1,343 existing units in 451 providers.
+The corrected Bullet provider and three new providers passed five units
+first; their unchanged inputs were reused during the remaining
+1,342-unit/450-provider replay. All 451 old providers retain complete runtime
+bytes and relocation roles after the reviewed callback symbol correction;
+the target and 480 unaffected canonical files retain their hashes. Reuse this
+passing evidence for unchanged inputs.
+
+Evidence is `.analysis/gpt61-yellow-reimu/`: `new-replay.log`,
+`remaining-replay.log`, `frontier-recheck.log`, `products-check.log` and the
+private native/interface/callback proofs. Canonical objects/receipts are
+`Phase.obj`, `Options.obj` and `DamageRetire.obj` in
+`build/gpt61-yellow-reimu/`. The fresh six frontier pairs are in the same
+build directory.
+
+Next, test the documented private attribute-availability control for the
+93/native-102 SDK producer. This is a local compiler-profile question; only
+the Phase provider and its two exact gameplay units need replay if its
+recipe changes. Do not repeat the completed shared-header closure. The
+constructor remains source-present/NONEXACT until a maintained reproducible
+unit and complete canonical comparison establish otherwise.
 
 Recent accepted checkpoints remain:
 
@@ -73,9 +77,9 @@ Its embedded title/replay label is 1.00c in the same locked file. Keep
 `../game_exe/`, pinned tools, this game's Wine prefix and Ghidra project.
 No playable whole build has been linked or runtime-validated.
 
-Keep all manifest object/receipt pairs and active private controls. The current
-Infinite and Line frontier pairs remain in `build/gpt61-weapon-concrete/`;
-Dialogue, Particle and VM remain in `build/gpt61-weapon-stone-initialize/`;
-Draw remains in `build/gpt61-bullet-reset/`. The new scope captures their
-baselines before rechecking. Phase/Progress canonical pairs remain in
+Keep all manifest object/receipt pairs and active private controls. The six
+current Dialogue, Draw, Infinite, Line, Particle and VM frontier pairs are in
+`build/gpt61-yellow-reimu/`. Their previous pairs and the affected canonical
+preimages are captured under `.analysis/gpt61-yellow-reimu/before/` for the
+completed runtime comparison. Phase/Progress canonical pairs remain in
 `build/gpt61-weapon-stone-effect-scopes/`. Claims remains header-only.
