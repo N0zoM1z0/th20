@@ -140,6 +140,11 @@ struct PlayerShot {
     std::int32_t update_growing_beam();
     std::int32_t hit_effect(const Vector3&,const Vector2*,float,float);
     std::int32_t finish_hit();
+    std::int32_t initialize_no_target(std::int32_t);
+    std::int32_t update_acceleration_step();
+    std::int32_t update_inactive_gate();
+    std::int32_t hit_standard(const Vector3&, const Vector2*, float, float);
+    std::int32_t hit_sound(const Vector3&, const Vector2*, float, float);
     std::int32_t hit_beam(const Vector3&, const Vector2*, float, float);
     std::int32_t hit_continuous(const Vector3&, const Vector2*, float, float);
     std::int32_t hit_explosion(const Vector3&, const Vector2*, float, float);
@@ -196,6 +201,8 @@ struct PlayerShotController {
     void initialize(std::int32_t index);
     void select_context(std::int32_t index);
     std::int32_t shot_frame() const;
+    void set_group_shot(std::int32_t index, PlayerShot* shot);
+    bool reduced_shot_scale();
     void set_reduced_shot_scale(std::uint32_t value);
     std::int32_t update();
     std::int32_t fire_at_position(std::int32_t script, std::int32_t frame,

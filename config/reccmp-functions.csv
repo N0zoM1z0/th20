@@ -2504,3 +2504,17 @@ th20::AnimationHandle::set_rotation,0x00450560,function
 th20::geometry::beam_circle_intersections,0x004AAA80,function
 th20::PlayerShot::hit_beam,0x00503450,function
 th20::geometry::line_circle_intersections,0x00454480,function
+th20::Player::shot_option,0x005060A0,function
+th20::PlayerRecord::clamped_field_9c,0x005061C0,function
+th20::PlayerRecord::clamped_field_a0,0x005064F0,function
+th20::Player::option_previous_fixed,0x005062F0,function
+th20::PlayerShotController::set_group_shot,0x00506BC0,function
+th20::Player::option_angle,0x00506310,function
+th20::PlayerShotController::reduced_shot_scale,0x005069A0,function
+th20::DamageRegion::set_value_b4,0x00506BA0,function
+th20::DamageRegion::set_value_90,0x00506D20,function
+th20::PlayerShot::initialize_no_target,0x00500270,function
+th20::PlayerShot::update_acceleration_step,0x00501BA0,function
+th20::PlayerShot::update_inactive_gate,0x00501F30,function
+th20::PlayerShot::hit_standard,0x00504160,function
+th20::PlayerShot::hit_sound,0x00504180,function

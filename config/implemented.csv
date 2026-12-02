@@ -2501,3 +2501,17 @@ th20::AnimationHandle::set_rotation
 th20::geometry::beam_circle_intersections
 th20::PlayerShot::hit_beam
 th20::geometry::line_circle_intersections
+th20::Player::shot_option
+th20::PlayerRecord::clamped_field_9c
+th20::PlayerRecord::clamped_field_a0
+th20::Player::option_previous_fixed
+th20::PlayerShotController::set_group_shot
+th20::Player::option_angle
+th20::PlayerShotController::reduced_shot_scale
+th20::DamageRegion::set_value_b4
+th20::DamageRegion::set_value_90
+th20::PlayerShot::initialize_no_target
+th20::PlayerShot::update_acceleration_step
+th20::PlayerShot::update_inactive_gate
+th20::PlayerShot::hit_standard
+th20::PlayerShot::hit_sound

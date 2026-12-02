@@ -93,7 +93,8 @@ sound hit at `0x00504180` first requests sound 40 using the supplied position.x,
 then returns finish_hit(). Natural members with the established four-argument
 hit signature reproduce both complete bodies, four independently bound
 relocations and RET 16 under the locked C++20 beam profile. The private header
-adds only these two nonvirtual declarations; public native inputs are unchanged.
+added only these two nonvirtual declarations. Both bodies are now canonically
+published with the shared helper batch.
 
 This establishes a base-address binding for the initializer's hit-table
 reference. The complete array extent remains open: the following zero word is
@@ -104,10 +105,10 @@ Evidence is `.analysis/gpt61-hit-table/`: `inputs/PlayerStorage.hpp`,
 `inputs/Hits.cpp`, `final-build.log`, `prove.py` and `proof.log`. The retained
 private pair is `build/gpt61-hit-table/Hits-private.obj` and its receipt.
 Native callback listings and attestation are reused from
-`.analysis/gpt61-beam-circle/native.txt` and `native-query.log`. Publication
-requires maintained member declarations, captured consumer-closure validation
-and canonical callback units. This investigation has zero canonical replay
-units, two complete private function comparisons and the data-prefix proof.
+`.analysis/gpt61-beam-circle/native.txt` and `native-query.log`. The later
+[helper publication](PLAYER_SHOT_INITIALIZATION_HELPERS.md) validates both
+canonical callback bodies and their captured consumers; the data prefix remains
+independent analysis evidence.
 
 ## Independent initialize and update bases
 
@@ -134,8 +135,8 @@ is adopted as an array terminator or as the zero-only callback table.
 Evidence is `.analysis/gpt61-shot-callback-tables/`: attested `native.txt`,
 `inputs/`, `build.log`, `prove.py` and `proof.log`. Retain the private pair
 `build/gpt61-shot-callback-tables/Callbacks-private.obj` and its receipt until
-publication. Public native inputs and acceptance remain unchanged, with zero
-canonical replay units. Remaining initializer bindings are the zero-only table
+publication. The later helper batch publishes all three canonical members.
+Remaining initializer bindings are the zero-only table
 and its own zero-vector reference. The migrated candidate is described below.
 
 ## Initializer migration to current public interfaces
@@ -161,13 +162,12 @@ The new private pair is
 `initialize-inputs/`, `initialize-final-build.log`, `prove-initialize.py` and
 `initialize-comparison.log` retain its source context and proof. These are not
 canonical acceptance: the zero-only table and independent origin remain open.
-The eight unpublished helper interfaces now have complete private owner
-controls, documented with two additional Player dependencies in
+The eight helper interfaces now have canonical owner units and consumer
+validation, documented with two additional Player dependencies in
 [initializer helper owners](PLAYER_SHOT_INITIALIZATION_HELPERS.md):
 PlayerRecord's two clamped reward getters, Player's previous-option-position
 and angle getters, the controller's group-Shot setter and reduced-scale query,
-and DamageRegion's +0xB4/+0x90 setters. Public native inputs remain unchanged;
-this migration has zero canonical replay units.
+and DamageRegion's +0xB4/+0x90 setters. The initializer itself remains private.
 
 The newer helper-owner probe also corrects two borrowed call identities: the
 Shot option selector is not the primary-only Player::option, and the Shot

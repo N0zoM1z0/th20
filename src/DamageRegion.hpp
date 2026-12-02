@@ -66,6 +66,8 @@ public:
     std::int32_t damage_value() const;
     float width_value() const;
     void set_value_a0(std::int32_t value);
+    void set_value_b4(std::int32_t value);
+    void set_value_90(std::int32_t value);
     void set_bit6(std::uint32_t value);
     void set_speed(float value);
     void set_motion(const Motion& value);

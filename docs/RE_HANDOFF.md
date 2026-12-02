@@ -1,63 +1,53 @@
 # TH20 reconstruction handoff
 
-The public native graph remains at `b83efc79`: beam hit, its interfaces and the
-322-byte circle-intersection dependency are canonically accepted. Later
-checkpoints retain independent initializer bindings and private owner proofs;
-they change no public native input or acceptance ledger. No validation job is
-running. Derive current progress from the canonical ledgers and status script.
+The initializer-helper and callback publication is canonically accepted:
+fourteen authored physical roots add 622 bytes. Fresh locked builds and complete
+canonical replay pass 733/733 units in 159 providers. All 156 old provider
+runtime contributions and three affected nonexact contexts are conserved.
+The 17-byte Shot-file getter and 22-byte pointer-array indexer reuse folded
+heads and add no duplicate credit. No validation job remains running. Derive
+current totals from the canonical ledgers and status script.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries, and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
-checkpoints. Compiler and attested `scripts/ghidra.py` jobs remain serial and
-at reduced priority. Replay only affected units.
+checkpoints. Compiler and attested Ghidra jobs remain serial and at reduced
+priority. Replay only affected units.
 
-## Current initializer work
+## Current evidence and next work
 
-[Ten private helper/dependency matches](PLAYER_SHOT_INITIALIZATION_HELPERS.md)
-reproduce 553 bytes, including an already folded 17-byte getter. The option
-bridges call the dual-set selector at `0x005060A0`, not primary-only
-Player::option at `0x005357C0`. The Shot animation file comes from Player +0x24,
-not the primary animation-file getter at +0x1C. The typed +0x24 pointer and
-constructor initialization conserve the complete existing Player provider
-runtime. The PlayerRecord clamped getters write back before returning.
+[Initializer helper owners](PLAYER_SHOT_INITIALIZATION_HELPERS.md) records the
+publication, source paths and ABI distinctions. Canonical pairs are Helpers.obj,
+Callbacks.obj and Hits.obj under `build/gpt61-shot-publication/`. Its analysis
+directory contains `build.log`, `replay.log`, `products-proof.log` and `accept.log`.
+Four changed headers and Player.cpp selected 719 old units in 156 providers;
+the fourteen new units occupy three providers. Unchanged inputs reuse their
+prior evidence. Target and 1,186 unaffected/protected files retain their hashes.
+The earlier private prose sum was 100 bytes too large; individual extents and
+comparisons were correct. Current helper totals are 453 including the folded
+getter and 436 excluding it; callbacks add 186 physical bytes.
 
-The latest private initializer matches 124/126 independently bound relocation
-fields and 2,964/2,972 bytes, including its owned switch table and padding.
-Exactly two four-byte fields remain unresolved: the zero-only callback table
-at contribution +0x1B7 and independent origin at +0x21D. This is a diagnostic,
-not complete exact acceptance. The beam origin binding depends on this
-initializer and cannot prove its origin in return.
+Keep primary-only Player::option at `0x005357C0` separate from the dual-set
+shot_option at `0x005060A0`. The Shot animation file is Player +0x24; the primary
+animation_file_ref remains +0x1C. The clamped PlayerRecord getters write back.
+The state-2 frame callback preserves both native zero-return paths.
 
-Keep `.analysis/gpt61-shot-initialize-helpers/inputs/`, the rejected binding
-controls, native attestation logs and `initialize-proof.log`. Its current
-Helpers-private.obj, Initialize-private.obj and Player-control.obj pairs are
-under `build/gpt61-shot-initialize-helpers/`. The earlier migrated initializer
-and its exact source/header differences remain under
-`.analysis/gpt61-shot-callback-tables/` and its build directory.
+The latest private initializer still has exactly two unresolved four-byte data
+fields: the zero-only table at contribution +0x1B7 and independent origin at
++0x21D. Its diagnostic agrees on 124/126 relocation fields and 2,964/2,972 bytes,
+including the owned switch table and padding. It is not canonical acceptance.
+The beam origin binding depends on this initializer and cannot prove its origin
+in return. Investigate these independent data identities next; complete array
+bounds also remain open.
 
-## Next useful work
-
-Publish the proven helpers and five private callbacks as a coherent shared
-interface batch, checking existing consumers. Captured includes for
-PlayerStorage.hpp, Player.hpp, PlayerRecord.hpp and DamageRegion.hpp select
-719 old units in 156 providers before adding new units; rederive the scope if
-inputs change. Public Player.cpp also needs the typed +0x24 constructor member
-name. The complete private Player control provides conservation evidence.
-The initializer itself still needs both unresolved data identities.
-
-The [initializer frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) records the
+The [initializer frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) records
 independent initialize/update/hit bases at `0x00573178`, `0x00573200` and
-`0x00573248`, plus unique float 995 at `0x005732CC`. Proven prefixes do not
-establish complete array bounds. The current three-word group setter, hit
-Vector2-pointer signature and bit-6 owner are retained in the migrated source.
-
-Private callbacks at `0x00504160`, `0x00504180`, `0x00500270`, `0x00501BA0` and
-`0x00501F30` reproduce 186 bytes. Preserve `.analysis/gpt61-hit-table/inputs/`,
-`.analysis/gpt61-shot-callback-tables/inputs/` and their private object/receipt
-pairs. The state-2 frame member retains two native zero-return branches.
-This session has zero canonical replay units; only the private probes and
-Player runtime control were built. Other open owners are in the
-[backlog](RE_OPEN_BOSS_BACKLOG.md).
+`0x00573248`, plus unique float 995 at `0x005732CC`. Preserve its typed-prefix
+sources under `.analysis/gpt61-hit-table/` and
+`.analysis/gpt61-shot-callback-tables/`, with their private object/receipt pairs.
+Keep `.analysis/gpt61-shot-initialize-helpers/inputs/` and its current
+Initialize-private.obj pair: that isolated context preserves the latest
+initializer hypothesis. Earlier initializer/ABI baselines remain intact.
+Other open owners are in the [backlog](RE_OPEN_BOSS_BACKLOG.md).
 
 ## Protected products
 

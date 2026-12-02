@@ -26,7 +26,8 @@ public:
     PlayerWordFlags entity_flags;
     Angle direction;
     AnimationFile* animation_file;
-    std::uint32_t field_20, field_24;
+    std::uint32_t field_20;
+    AnimationFile* shot_animation_file_value;
     Animation animation;
     AnimationHandle handle_60c, handle_610;
     Vector3 position;
@@ -59,6 +60,8 @@ public:
     std::uint32_t field_14850;
     std::int32_t view_index;
     Context* context;
+    IntPoint& option_previous_fixed(std::int32_t index);
+    float option_angle(std::int32_t index);
     Player() noexcept;
     AnimationFile* animation_file_ref() const;
     std::int32_t draw();
@@ -89,6 +92,8 @@ public:
     std::int32_t damage_limit();
     PlayerFeedback* feedback_value();
     PlayerOption* option(std::int32_t index);
+    PlayerOption* shot_option(std::int32_t index);
+    AnimationFile* shot_animation_file() const;
     PlayerShotController* shot_controller();
     void clear_option_animations();
     // Separate whole native 237B mode-3 sweep: sets entity flag bit 1.

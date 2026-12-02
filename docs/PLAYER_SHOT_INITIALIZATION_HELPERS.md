@@ -1,9 +1,11 @@
 # PlayerShot initializer helper owners
 
-Eight initializer helpers and two Player dependencies now have complete private
-matches under locked MSVC 19.44.35211 x86 C++20 with
-`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`. Their 553 bytes include
-an already folded 17-byte getter head; no canonical or authored credit is added.
+Eight initializer helpers and two Player dependencies now have complete
+maintained C++ matches under locked MSVC 19.44.35211 x86 C++20 with
+`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`. Their 453 bytes include
+an already folded 17-byte getter head. Nine new physical helper units add 436
+authored bytes. Together with five callbacks adding 186 bytes, this publication
+accepts fourteen authored roots / 622 bytes without duplicate folded credit.
 
 | Native head | Bytes | Recovered operation |
 | --- | ---: | --- |
@@ -54,7 +56,33 @@ Evidence is `.analysis/gpt61-shot-initialize-helpers/`: attested native listings
 the rejected primary-file binding log, and Player control inputs/proof. Keep
 Helpers-private.obj, Initialize-private.obj and Player-control.obj with receipts
 under `build/gpt61-shot-initialize-helpers/`. Earlier private initializer inputs
-and products remain unchanged. Public source and acceptance inputs are unchanged,
-so canonical replay scope is zero. Publication still needs the shared-header
-consumer closure and canonical units; the two unresolved data identities also
-remain necessary for accepting the initializer.
+and products remain unchanged. The two unresolved data identities remain
+necessary for accepting the initializer.
+
+## Canonical shared-interface publication
+
+Canonical providers are Helpers.obj, Callbacks.obj and Hits.obj under
+`build/gpt61-shot-publication/`, from PlayerShotInitializationHelpers.cpp,
+PlayerShotBasicCallbacks.cpp and PlayerShotBasicHits.cpp. The five callback
+bodies reproduce 31/59/29/21/46 bytes; the state-2 member retains both observed
+zero-return paths. Their signatures preserve RET 4, RET 0 and RET 16 respectively.
+The partial callback data prefixes are analysis evidence and are not published
+as complete game arrays.
+
+Four changed shared headers and the typed Player constructor select 719 old
+units in 156 captured providers. With fourteen new units and three providers,
+fresh locked builds and complete canonical replay pass 733/733 units in 159
+providers. All 156 old providers conserve their complete runtime sections and
+relocation identities, including Player construction and EH metadata. Three
+affected nonexact contexts conserve complete runtime and valid receipts. The
+new helper provider also conserves the complete private runtime, including the
+17-byte getter and library indexer. Target and 1,186 unaffected/protected files
+retain their hashes, as do all captured headers of four original isolated
+baselines. The unchanged graph outside this closure reuses existing evidence.
+
+Publication evidence is `.analysis/gpt61-shot-publication/`: `items.json`,
+`build.log`, `replay.log`, `products-proof.log` and `accept.log`. Counts are
+computed from the individual extents: the earlier private prose totals of
+553 and 536 bytes were each 100 too large; the correct helper totals are 453
+including the folded getter and 436 excluding it. Individual function sizes
+and byte comparisons were unchanged.

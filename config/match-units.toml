@@ -47752,3 +47752,172 @@ relocations = [
   { offset = 0xF4, type = "REL32", symbol = "?square_root@scalar_math@th20@@YAMM@Z", target = 0x00446B30 },
   { offset = 0x13A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.shot_init_player_shot_option]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::shot_option"]
+symbol = "?shot_option@Player@th20@@QAEPAUPlayerOption@2@H@Z"
+target_address = 0x005060A0
+size = 82
+relocations = [
+  { offset = 0x25, type = "REL32", symbol = "?at@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEAAUPlayerOption@2@H@Z", target = 0x004BA3E0 },
+  { offset = 0x42, type = "REL32", symbol = "?at@?$PlayerValues@UPlayerOption@th20@@$09@th20@@QAEAAUPlayerOption@2@H@Z", target = 0x004BA3E0 },
+]
+
+[units.shot_init_playerrecord_clamped_field_9c]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_9c"]
+symbol = "?clamped_field_9c@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x005061C0
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.shot_init_playerrecord_clamped_field_a0]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_a0"]
+symbol = "?clamped_field_a0@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x005064F0
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.shot_init_player_option_previous_fixed]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::option_previous_fixed"]
+symbol = "?option_previous_fixed@Player@th20@@QAEAAUIntPoint@2@H@Z"
+target_address = 0x005062F0
+size = 28
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?shot_option@Player@th20@@QAEPAUPlayerOption@2@H@Z", target = 0x005060A0 },
+]
+
+[units.shot_init_playershotcontroller_set_group_shot]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::set_group_shot"]
+symbol = "?set_group_shot@PlayerShotController@th20@@QAEXHPAUPlayerShot@2@@Z"
+target_address = 0x00506BC0
+size = 43
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@PAUPlayerShot@th20@@$0BO@@std@@QAEAAPAUPlayerShot@th20@@I@Z", target = 0x00414580 },
+]
+
+[units.shot_init_player_option_angle]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::option_angle"]
+symbol = "?option_angle@Player@th20@@QAEMH@Z"
+target_address = 0x00506310
+size = 37
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?shot_option@Player@th20@@QAEPAUPlayerOption@2@H@Z", target = 0x005060A0 },
+  { offset = 0x1B, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+]
+
+[units.shot_init_playershotcontroller_reduced_shot_scale]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::reduced_shot_scale"]
+symbol = "?reduced_shot_scale@PlayerShotController@th20@@QAE_NXZ"
+target_address = 0x005069A0
+size = 50
+relocations = [
+]
+
+[units.shot_init_damageregion_set_value_b4]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageRegion::set_value_b4"]
+symbol = "?set_value_b4@DamageRegion@th20@@QAEXH@Z"
+target_address = 0x00506BA0
+size = 25
+relocations = [
+]
+
+[units.shot_init_damageregion_set_value_90]
+source = "src/PlayerShotInitializationHelpers.cpp"
+object = "build/gpt61-shot-publication/Helpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageRegion::set_value_90"]
+symbol = "?set_value_90@DamageRegion@th20@@QAEXH@Z"
+target_address = 0x00506D20
+size = 25
+relocations = [
+]
+
+[units.shot_init_playershot_initialize_no_target]
+source = "src/PlayerShotBasicCallbacks.cpp"
+object = "build/gpt61-shot-publication/Callbacks.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::initialize_no_target"]
+symbol = "?initialize_no_target@PlayerShot@th20@@QAEHH@Z"
+target_address = 0x00500270
+size = 31
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "??4EnemyHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+]
+
+[units.shot_init_playershot_update_acceleration_step]
+source = "src/PlayerShotBasicCallbacks.cpp"
+object = "build/gpt61-shot-publication/Callbacks.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::update_acceleration_step"]
+symbol = "?update_acceleration_step@PlayerShot@th20@@QAEHXZ"
+target_address = 0x00501BA0
+size = 59
+relocations = [
+  { offset = 0x23, type = "DIR32", symbol = "__real@3e99999a", target = 0x0056E71C },
+  { offset = 0x30, type = "REL32", symbol = "?accelerate@Motion@th20@@QAEXM@Z", target = 0x00506050 },
+]
+
+[units.shot_init_playershot_update_inactive_gate]
+source = "src/PlayerShotBasicCallbacks.cpp"
+object = "build/gpt61-shot-publication/Callbacks.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::update_inactive_gate"]
+symbol = "?update_inactive_gate@PlayerShot@th20@@QAEHXZ"
+target_address = 0x00501F30
+size = 29
+relocations = [
+]
+
+[units.shot_init_playershot_hit_standard]
+source = "src/PlayerShotBasicHits.cpp"
+object = "build/gpt61-shot-publication/Hits.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::hit_standard"]
+symbol = "?hit_standard@PlayerShot@th20@@QAEHABUVector3@2@PBUVector2@2@MM@Z"
+target_address = 0x00504160
+size = 21
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?finish_hit@PlayerShot@th20@@QAEHXZ", target = 0x00504AF0 },
+]
+
+[units.shot_init_playershot_hit_sound]
+source = "src/PlayerShotBasicHits.cpp"
+object = "build/gpt61-shot-publication/Hits.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::hit_sound"]
+symbol = "?hit_sound@PlayerShot@th20@@QAEHABUVector3@2@PBUVector2@2@MM@Z"
+target_address = 0x00504180
+size = 46
+relocations = [
+  { offset = 0x17, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x1C, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
+  { offset = 0x24, type = "REL32", symbol = "?finish_hit@PlayerShot@th20@@QAEHXZ", target = 0x00504AF0 },
+]
