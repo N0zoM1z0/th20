@@ -32,17 +32,16 @@ No new exact credit is assigned.
 - The independent damage bridge at `0x004BFCD0` resolves the Shot, then calls
   +0x4C with four stack words and consumes its integer return. Callback
   `0x005032D0` uses `RET 16`, despite Ghidra's initial no-argument void
-  hypothesis. The position reference and two floats are corroborated;
-  the second argument's integer label remains provisional. The later
-  [1,652-byte hit-callback query](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
-  tests that word for null and dereferences two float words, motivating a
-  nullable Vector2-pointer review. The +0x48 signature remains unresolved.
-  The [beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) now
-  corroborates the size pointer through both geometry paths and the separate
-  query caller; its complete source remains private pending compiler matching.
+  hypothesis. The [beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md)
+  corroborates a position reference, nullable Vector2 size pointer and two
+  floats through both geometry paths and the separate query caller. The
+  following-beam batch uses that declaration publicly. The +0x48 signature
+  remains unresolved; the complete live-shot initializer remains private.
 - Setter `0x00506BF0` stores one low word but uses `RET 12`; the initializer
-  pushes index, 1 and 0. A 64-bit value parameter is a private hypothesis.
-  Check its other callers before publishing that declaration.
+  pushes index, 1 and 0. The [following-beam batch](PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md)
+  reviews all three native callers and preserves index, count and an ignored
+  final stack word. The private initializer retains its earlier uint64 value
+  hypothesis and needs migration to this public contract before publication.
 
 ## Compiler evidence and remaining work
 

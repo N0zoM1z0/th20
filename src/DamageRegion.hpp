@@ -61,6 +61,8 @@ public:
     void set_dimensions(const Vector2& value);
     void set_damage(std::int32_t value);
     void set_position(const Vector3&);
+    void set_length(float value);
+    void set_beam_angle(float value);
 };
 
 static_assert(sizeof(DamageRegionFlags) == 4);

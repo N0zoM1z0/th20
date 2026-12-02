@@ -260,6 +260,7 @@ public:
     float height();
     float width();
     void set_width(float width);
+    void set_beam_fraction(float value);
     void select_sprite(std::int32_t index);
     void set_rotation(float angle);
     void set_rotation_x(float angle);

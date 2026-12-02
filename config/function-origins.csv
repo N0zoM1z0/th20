@@ -867,7 +867,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004286B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428810,authored,SoundEffects,authored,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
-0x00428890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00428890,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00428990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -888,8 +888,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00429060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00429090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00429060,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
+0x00429090,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x004290F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429120,unknown,CxxRuntime,review,pending,CORE/RECON-1094; docs/ANIMATION_FILE_PATH_PMR_NINE_STRICT_EXACT.md; complete original 39B generic native helper with real parent original complete 1022B AnimationFile loader E8+0x41; zero authored-game exact credit
 0x00429150,authored,Animation,authored,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original opcode 0x55 constructs three-byte RGB values. The natural constructor accepts red/green/blue and writes native B/G/R storage; full 43/43 bytes, RET 0x0C."
@@ -1811,7 +1811,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00466C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466FB0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00466FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2016,7 +2016,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470AB0,unknown,AsciiInf,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x00470AD0,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470AF0,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 38-byte game-owned Animation position base vector assignment: actual AnimationBase::vector_2c, all three native 32-bit lanes copied from real Vector3, zero relocations, 38/38 original bytes."
-0x00470B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470B20,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00470B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470B60,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x00470B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4778,7 +4778,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00501BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00501BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00501F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00501F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00501F50,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00502550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00502A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00502AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4813,14 +4813,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00505F80,unknown,PlayerShot,review,medium,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00505FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506010,unknown,Motion,review,medium,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506050,unknown,Motion,review,medium,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005060A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506140,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005061C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4831,17 +4831,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506360,authored,PlayerShotController,authored,high,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay. CORE/ORIGIN-726: immutable original full 246B/76 x86 game-owned method, 11 physical original E8 and 2 true original PE HIGHLOW, 1 real original typed parent E8 paths, actual eight affected source providers cold rebuilt with 121/121 original strict units; original 9-method 1686B code intervals disjoint; compiler startup thunk not credited; docs/GAME_FOG_GEOMETRY_PLAYER_PBG_SESSION_1686_ORIGIN.md."
 0x00506460,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00506480,authored,Player,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
-0x005064B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005064B0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x005064D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005064F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506540,authored,PlayerShotController,authored,high,CORE/EXACT-402; docs/PLAYER_SHOT_RETIRE_166_EXACT_RECONSTRUCTION.md; independent native PlayerShot ownership lifecycle and controller free-list
 0x00506570,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
-0x00506880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005068A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506880,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
+0x005068A0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x005068F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506950,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005069A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005069E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4854,11 +4854,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506AF0,authored,PlayerShotController,authored,high,CORE/EXACT-402; docs/PLAYER_SHOT_RETIRE_166_EXACT_RECONSTRUCTION.md; independent native PlayerShot ownership lifecycle and controller free-list
 0x00506BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506BC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506BF0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506C80,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506CD0,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00506CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4866,7 +4866,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506D80,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00506DE0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00506E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506E40,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5604,7 +5604,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00534110,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00534130,authored,WeaponStoneOptions,authored,high,CORE/EXACT-326; docs/WEAPON_STONE_OPTION_DISPATCH_EXACT_RECONSTRUCTION.md; full original WeaponStone option virtual flow
 0x00534180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00534210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534210,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00534260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005342B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory; GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md

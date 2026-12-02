@@ -14,7 +14,8 @@ struct PlayerShotRecord {
     std::uint16_t word_30;
     std::int8_t secondary_interval, secondary_phase;
     std::int32_t animation_end_frame, group;
-    std::uint32_t words_3c[3];
+    std::int32_t beam_lifetime;
+    std::uint32_t words_40[2];
     std::uint32_t initialize_callback, update_callback, callback_50, hit_callback;
     std::uint32_t words_58[8];
 };

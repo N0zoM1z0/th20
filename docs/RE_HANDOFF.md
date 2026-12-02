@@ -1,13 +1,12 @@
 # TH20 reconstruction handoff
 
-The current [beam-hit callback investigation](PLAYER_SHOT_BEAM_HIT_FRONTIER.md)
-has a complete natural private implementation for `0x00503450` (1,652 native
-bytes). Its baseline is 1,645 bytes / 72 relocations. Eight private interface
-controls match complete contributions, but this parent remains nonexact.
-Public native source and the canonical graph are unchanged in this checkpoint;
-replay scope is zero. The previous controller initialization/dispatch batch
-remains accepted. All native jobs are terminal. Use `gpt-6.1-sol:` commits
-and push stable checkpoints.
+The [PlayerShot beam frame](PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md) is
+accepted. Fifteen authored roots add 2,362 exact bytes, including the complete
+1,534-byte frame and 255-byte sound cancellation. The generic 26-byte Motion
+utility matches with origin under review. All 1,135 affected configured units
+pass in 335 fresh providers, with complete runtime content conserved in all
+332 old providers and all seven nonexact frontiers. Use `gpt-6.1-sol:` commits
+and push stable checkpoints. All native jobs are terminal.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Keep native writes, MSVC and headless
@@ -16,39 +15,49 @@ Ghidra serial and at reduced priority. Query only the attested
 
 ## Current evidence and next work
 
-Current evidence is `.analysis/gpt61-shot-hit/`: complete `inputs/Hit.cpp` and
-Interfaces.cpp; valid Hit-private.obj and Interfaces-private.obj receipts
-under `build/gpt61-shot-hit/`; `control-proof.log`, `ordinary-diff.log`, exact
-ABI/source hypothesis diffs, and attested interface/geometry/caller queries.
-The 416-instruction native export and original decompilation are in
-`.analysis/gpt61-shot-controller/hit-callback-503450.*`.
+Current evidence is `.analysis/gpt61-shot-frame/`: attested native/interface
+queries, `inputs/`, `public-before/`, independent float-consumer and group
+setter evidence, `control-flow.txt`, private/canonical proofs,
+`affected-replay.log`, `new-replay.log` and `products-check.log`. Canonical
+pairs are Frame.obj, Interfaces.obj and Sound.obj under
+`build/gpt61-shot-frame/`. Five array aliases retain their physical owners.
+The frame has 433 raw instructions, including ten jumps omitted by Ghidra's
+listing, and resolves uniquely from its complete source and independent roles.
 
-Reconcile the Motion position-copy temporary and EffectInfo registration
-protocol before changing shared headers. The baseline passes the returned
-Vector3 pointer in EAX; the target takes its stack address. The native also
-has a NOP after registration. A const snapshot and class-valued publication
-control reproduces the 416 instruction operations in order but has different
-stack homes and 1,664 bytes. Keep this as an unverified ABI hypothesis.
-C++14/C++20 position probes produce identical 32-byte bodies; the full C++17
-candidate fails on the actual Worker's std::jthread. Reuse these controls.
+Validation covered the eight changed headers' captured include closure:
+1,119 old units / 332 providers, plus sixteen new units / three providers.
+All seven known nonexact context/state-frame pairs were rebuilt unchanged.
+The target and 760 unaffected canonical/frontier/private files retain their
+hashes. Reuse this evidence for unchanged inputs. Closed duplicate preimages
+were removed after checking 1,453 retained product hashes; the source
+hypotheses and useful native evidence remain.
 
-The nullable two-float size pointer is corroborated by both geometry paths
-and the independent query caller at `0x004C0480`. The public +0x4C integer
-parameter is still provisional. This callback provides another consumer of
-zero Vector3 `0x00573278`, passed to animation position interpolation.
-The largest next frame callback is table index 4 at `0x00501F50`, provisionally
-1,534 bytes. Its attested decompilation is `frame-callback-501f50.txt` in the
-current evidence directory. Reconstructing callback members also helps bind
-the initializer's tables independently.
+Next reconstruct frame-table index 5 at `0x00502550`, provisionally 1,230
+bytes. Its attested decompilation and bounded native export are
+`frame-callback-502550.txt` and `frame-callback-502550.asm` in this batch.
+`sibling-interfaces.txt` confirms that its remaining selector at `0x004FF6D0`
+returns WeaponStoneInfo's phase word at +0x54.
+It shares the accepted anchor/Angle/beam-growth/sound protocol, but copies
+Motion position after adding the SHT offset, uses a 0.1 smoothing factor and
+has different retirement predicates. Review complete control flow before
+reusing the first frame source. Matching callback members also helps bind
+arrays for the 2,949-byte live-shot initializer independently.
+
+The [beam-hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) remains private:
+1,645 source bytes versus 1,652 native bytes. Its position temporary and
+registration-call layout remain open. The 27-byte handle getter and 26-byte
+DamageRegion length setter now have public canonical owners in this batch;
+its public +0x4C size parameter is now a nullable const Vector2 pointer.
+Its older private header hypothesis remains isolated and receives no credit.
 
 The [2,949-byte live-shot initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
 and [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
-remain private. Their current object/receipt pairs are respectively
+remain private. Preserve their current source and object/receipt pairs:
 `build/gpt61-player-shot-fire/Initialize-private.obj` and
-`build/gpt61-shot-controller/Update-private.obj`; preserve their private source
-and recorded failed attempts. The initializer still needs independent table
-identities and the RET 12 group setter's other callers. The controller's
-856-byte baseline still differs in jump layout. Neither receives exact credit.
+`build/gpt61-shot-controller/Update-private.obj`. The initializer still needs
+independent table identities and migration from its private uint64 setter
+hypothesis to the public three-word contract. The controller's 856-byte
+baseline still differs in jump layout. Neither receives exact credit.
 
 ## Protected products
 
@@ -58,10 +67,10 @@ Its embedded title/replay label is 1.00c in the same file. Keep `../game_exe/`,
 shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
-Keep all manifest object/receipt pairs. The accepted controller pairs are
-Initialize.obj and Dispatch.obj under `build/gpt61-shot-controller/`.
-Six nonexact context pairs remain under `build/gpt61-yellow-reimu/`; the
-current maintained nonexact state-frame pair is
-`build/gpt61-player-shot-fire/StateFrame.obj` and its receipt. Claims stays
-header-only. Generate progress from the canonical ledgers with
+Keep all manifest object/receipt pairs. Six nonexact context pairs remain
+under `build/gpt61-yellow-reimu/`; the current maintained nonexact state-frame
+pair is `build/gpt61-player-shot-fire/StateFrame.obj` and its receipt. Keep
+current private baselines under `build/gpt61-shot-hit/` and
+`build/gpt61-shot-frame/`. Claims stays header-only. Generate progress from
+canonical ledgers with
 `scripts/repo-python scripts/report-reconstruction-status.py --summary`.

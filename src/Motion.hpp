@@ -38,6 +38,7 @@ struct Motion {
     Vector3& position_ref();
     Vector3 position_copy() const;
     void set_position(const Vector3& input);
+    void add_position(const Vector3& input);
     float position_x() const;
     float position_y() const;
     void set_position_x(float value);

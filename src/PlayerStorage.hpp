@@ -55,6 +55,8 @@ struct PlayerOption {
     Context* context;
     PlayerOption() noexcept;
     Vector3& previous_position_ref();
+    IntPoint& previous_fixed_ref();
+    std::uint32_t slot_index() const;
     void update_yellow_marisa2_motion();
     void update_yellow_reimu2_motion();
 #if defined(_M_IX86)
@@ -100,7 +102,7 @@ struct PlayerShot {
     int (PlayerShot::*field_40)(std::int32_t);
     int (PlayerShot::*field_44)();
     std::uint32_t field_48;
-    std::int32_t (PlayerShot::*field_4c)(const Vector3&, std::int32_t, float, float);
+    std::int32_t (PlayerShot::*field_4c)(const Vector3&, const Vector2*, float, float);
     Motion motion;
     Angle angle_98;
     std::uint32_t field_9c;
@@ -119,6 +121,8 @@ struct PlayerShot {
     PlayerShotController* owner;
     Context* context;
     PlayerShot();
+    std::int32_t update_follow_beam();
+    AnimationHandle animation_handle();
     void initialize_storage(std::int32_t index);
     void select_player(std::int32_t index);
     std::int32_t update();
@@ -171,6 +175,9 @@ struct PlayerShotController {
     void return_to_free(PlayerShot* shot);
     void set_flag0(std::uint32_t flag);
     PlayerShot* find(std::int32_t identifier);
+    std::uint32_t flag0_value() const;
+    // Native callers pass three stack words. The final word is ignored.
+    void set_group_count(std::int32_t group,std::uint32_t count,std::uint32_t);
 };
 // No explicit padding fields: byte flags and pointers use native alignment.
 static_assert(sizeof(PlayerOptionState)==8);

@@ -53,6 +53,8 @@ struct SoundInf {
     std::uint32_t field_57e4 = 0;
     SoundInf() noexcept;
     ~SoundInf();
+    void set_effect_pan_at(std::int32_t id,float position);
+    void cancel_effect(std::int32_t id);
     void request_effect(std::int32_t id, std::int32_t pan);
     void request_effect_at(std::int32_t id, float x);
     void enqueue(std::int32_t type, std::int32_t argument, const char* name);

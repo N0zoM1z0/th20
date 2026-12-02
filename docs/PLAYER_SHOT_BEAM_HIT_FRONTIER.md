@@ -14,8 +14,9 @@ The four stack arguments are a position reference, nullable two-float size
 pointer, direction and radius. This is corroborated by the independent
 `0x004C0480` query caller and its `0x004BFCD0` forwarding bridge. A null size
 selects circle intersection; otherwise the two size lanes expand the rectangle
-by the DamageRegion's width. The public Shot +0x4C integer parameter remains
-a provisional declaration to revise with a validated native source batch.
+by the DamageRegion's width. The [following-beam batch](PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md)
+uses this nullable `const Vector2*` in the public Shot +0x4C declaration;
+the 16-byte stack contract is unchanged.
 
 Shot +0xA4 is set to 1. On the first hit, +0xA8 gates a mode-2 animation
 interrupt and is then set to 1. The SHT record lookup and DamageHandle
@@ -59,7 +60,9 @@ The rotation owner method calls `resolve_handle(index)`, returns early on
 failure and sets the Animation's z rotation. Direct handle resolution in a
 free function produces a different protocol. The circle wrapper forwards to
 the independently decompiled 322-byte geometry routine at `0x00454480`.
-These private controls receive no new canonical units or authored credit.
+The following-beam batch publishes the 27-byte Shot handle getter and
+26-byte DamageRegion length setter. The other controls remain private or
+reuse shared physical owners; this investigation adds no separate credit.
 
 ## Remaining compiler evidence
 

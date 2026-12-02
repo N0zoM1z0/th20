@@ -46387,3 +46387,274 @@ relocations = [
   { offset = 0xAE, type = "REL32", symbol = "?shot_controller@Player@th20@@QAEPAUPlayerShotController@2@XZ", target = 0x004FF6B0 },
   { offset = 0xBB, type = "REL32", symbol = "?set_reduced_shot_scale@PlayerShotController@th20@@QAEXI@Z", target = 0x00534700 },
 ]
+
+[units.beam_option_previous_fixed]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerOption::previous_fixed_ref"]
+symbol = "?previous_fixed_ref@PlayerOption@th20@@QAEAAUIntPoint@2@XZ"
+target_address = 0x00466FB0
+size = 17
+relocations = [
+]
+
+[units.beam_option_slot]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerOption::slot_index"]
+symbol = "?slot_index@PlayerOption@th20@@QBEIXZ"
+target_address = 0x00506140
+size = 20
+relocations = [
+]
+
+[units.beam_shot_animation_handle]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::animation_handle"]
+symbol = "?animation_handle@PlayerShot@th20@@QAE?AUAnimationHandle@2@XZ"
+target_address = 0x005064B0
+size = 27
+relocations = [
+]
+
+[units.beam_motion_add_position]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Motion::add_position"]
+symbol = "?add_position@Motion@th20@@QAEXABUVector3@2@@Z"
+target_address = 0x00506010
+size = 26
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
+]
+
+[units.beam_region_length]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageRegion::set_length"]
+symbol = "?set_length@DamageRegion@th20@@QAEXM@Z"
+target_address = 0x00470B20
+size = 26
+relocations = [
+]
+
+[units.beam_region_angle]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageRegion::set_beam_angle"]
+symbol = "?set_beam_angle@DamageRegion@th20@@QAEXM@Z"
+target_address = 0x00506C80
+size = 66
+relocations = [
+  { offset = 0x21, type = "REL32", symbol = "?set_angle@Motion@th20@@QAEXM@Z", target = 0x0047A560 },
+  { offset = 0x37, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+]
+
+[units.beam_animation_fraction]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_beam_fraction"]
+symbol = "?set_beam_fraction@Animation@th20@@QAEXM@Z"
+target_address = 0x00506E40
+size = 47
+relocations = [
+]
+
+[units.beam_controller_flag0]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::flag0_value"]
+symbol = "?flag0_value@PlayerShotController@th20@@QBEIXZ"
+target_address = 0x00506880
+size = 23
+relocations = [
+]
+
+[units.beam_controller_group_count]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::set_group_count"]
+symbol = "?set_group_count@PlayerShotController@th20@@QAEXHII@Z"
+target_address = 0x00506BF0
+size = 43
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@I$0BO@@std@@QAEAAII@Z", target = 0x00414580 },
+]
+
+[units.beam_weapon_script_index]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::shot_script_index"]
+symbol = "?shot_script_index@WeaponStoneInfo@th20@@QAEHXZ"
+target_address = 0x00534210
+size = 77
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x14, type = "REL32", symbol = "?focused_mode@Player@th20@@QAE_NXZ", target = 0x004FF5E0 },
+]
+
+[units.beam_weapon_suppressed]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::beam_suppressed"]
+symbol = "?beam_suppressed@WeaponStoneInfo@th20@@QBEEXZ"
+target_address = 0x00506950
+size = 18
+relocations = [
+]
+
+[units.beam_record_available]
+source = "src/PlayerShotBeamInterfaces.cpp"
+object = "build/gpt61-shot-frame/Interfaces.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::beam_record_available"]
+symbol = "?beam_record_available@th20@@YA_NPAUPlayerShotData@1@IH@Z"
+target_address = 0x005068A0
+size = 78
+relocations = [
+]
+
+[units.beam_sound_channel_pan]
+source = "src/SoundEffectBeam.cpp"
+object = "build/gpt61-shot-frame/Sound.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundEffectChannel::set_pan"]
+symbol = "?set_pan@SoundEffectChannel@th20@@QAEXH@Z"
+target_address = 0x00429060
+size = 48
+relocations = [
+]
+
+[units.beam_sound_pan]
+source = "src/SoundEffectBeam.cpp"
+object = "build/gpt61-shot-frame/Sound.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::set_effect_pan_at"]
+symbol = "?set_effect_pan_at@SoundInf@th20@@QAEXHM@Z"
+target_address = 0x00429090
+size = 83
+relocations = [
+  { offset = 0x12, type = "DIR32", symbol = "?sound_pan_scale@th20@@3MB", target = 0x0056CDB0 },
+  { offset = 0x1A, type = "DIR32", symbol = "?sound_pan_range@th20@@3MB", target = 0x0056E050 },
+  { offset = 0x39, type = "REL32", symbol = "??A?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEAAUSoundEffectChannel@th20@@I@Z", target = 0x004260F0 },
+  { offset = 0x48, type = "REL32", symbol = "?set_pan@SoundEffectChannel@th20@@QAEXH@Z", target = 0x00429060 },
+]
+
+[units.beam_sound_cancel]
+source = "src/SoundEffectBeam.cpp"
+object = "build/gpt61-shot-frame/Sound.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::cancel_effect"]
+symbol = "?cancel_effect@SoundInf@th20@@QAEXH@Z"
+target_address = 0x00428890
+size = 255
+relocations = [
+  { offset = 0x3B, type = "REL32", symbol = "??A?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEAAUSoundEffectChannel@th20@@I@Z", target = 0x004260F0 },
+  { offset = 0x42, type = "REL32", symbol = "?stop@SoundEffectChannel@th20@@QAEXXZ", target = 0x00428810 },
+  { offset = 0x62, type = "REL32", symbol = "?_Unchecked_begin@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEPAUSoundEffectRequest@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x6D, type = "REL32", symbol = "?_Unchecked_end@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEPAUSoundEffectRequest@th20@@XZ", target = 0x00428C40 },
+  { offset = 0xD4, type = "REL32", symbol = "??A?$array@USoundEffectRequest@th20@@$0M@@std@@QAEAAUSoundEffectRequest@th20@@I@Z", target = 0x004260B0 },
+  { offset = 0xEE, type = "REL32", symbol = "??A?$array@USoundEffectRequest@th20@@$0M@@std@@QAEAAUSoundEffectRequest@th20@@I@Z", target = 0x004260B0 },
+]
+
+[units.player_shot_follow_beam]
+source = "src/PlayerShotFollowBeam.cpp"
+object = "build/gpt61-shot-frame/Frame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::update_follow_beam"]
+symbol = "?update_follow_beam@PlayerShot@th20@@QAEHXZ"
+target_address = 0x00501F50
+size = 1534
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x3B, type = "REL32", symbol = "?shot_record@Player@th20@@QAEPAUPlayerShotRecord@2@H@Z", target = 0x00506480 },
+  { offset = 0x46, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x4E, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x69, type = "REL32", symbol = "?previous_fixed_ref@PlayerOption@th20@@QAEAAUIntPoint@2@XZ", target = 0x00466FB0 },
+  { offset = 0x78, type = "REL32", symbol = "?to_vector3@IntPoint@th20@@QBEXAAUVector3@2@@Z", target = 0x004FEE00 },
+  { offset = 0x89, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x90, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0xB6, type = "REL32", symbol = "?set_position@Motion@th20@@QAEXABUVector3@2@@Z", target = 0x004393F0 },
+  { offset = 0xF0, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0xFF, type = "REL32", symbol = "?add_position@Motion@th20@@QAEXABUVector3@2@@Z", target = 0x00506010 },
+  { offset = 0x10B, type = "REL32", symbol = "?angle_ref@Motion@th20@@QAEAAUAngle@2@XZ", target = 0x00421830 },
+  { offset = 0x126, type = "REL32", symbol = "??0Angle@th20@@QAE@M@Z", target = 0x00429210 },
+  { offset = 0x13A, type = "REL32", symbol = "??GAngle@th20@@QBE?AU01@ABU01@@Z", target = 0x004294E0 },
+  { offset = 0x141, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x14A, type = "REL32", symbol = "?absolute@scalar_math@th20@@YAMM@Z", target = 0x0047A630 },
+  { offset = 0x15C, type = "DIR32", symbol = "__real@3a83126f", target = 0x0056E714 },
+  { offset = 0x17A, type = "REL32", symbol = "??GAngle@th20@@QBE?AU01@ABU01@@Z", target = 0x004294E0 },
+  { offset = 0x186, type = "DIR32", symbol = "__real@3ecccccd", target = 0x0056E728 },
+  { offset = 0x19A, type = "REL32", symbol = "??DAngle@th20@@QBE?AU01@M@Z", target = 0x00429390 },
+  { offset = 0x1B0, type = "REL32", symbol = "??HAngle@th20@@QBE?AU01@ABU01@@Z", target = 0x00429610 },
+  { offset = 0x1B7, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x1C3, type = "REL32", symbol = "?set_angle@Motion@th20@@QAEXM@Z", target = 0x0047A560 },
+  { offset = 0x1D7, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x1E3, type = "REL32", symbol = "?set_angle@Motion@th20@@QAEXM@Z", target = 0x0047A560 },
+  { offset = 0x205, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x20C, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x21D, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x222, type = "REL32", symbol = "?set_effect_pan_at@SoundInf@th20@@QAEXHM@Z", target = 0x00429090 },
+  { offset = 0x22E, type = "DIR32", symbol = "__real@44000000", target = 0x0056F114 },
+  { offset = 0x24A, type = "DIR32", symbol = "?beam_growth@th20@@3MB", target = 0x00572644 },
+  { offset = 0x263, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x285, type = "REL32", symbol = "?set_length@DamageRegion@th20@@QAEXM@Z", target = 0x00470B20 },
+  { offset = 0x299, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x2A9, type = "REL32", symbol = "?angle_ref@Motion@th20@@QAEAAUAngle@2@XZ", target = 0x00421830 },
+  { offset = 0x2B0, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x2D2, type = "REL32", symbol = "?polar@th20@@YAXAAUVector3@1@MM@Z", target = 0x00439330 },
+  { offset = 0x2E1, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
+  { offset = 0x2F8, type = "REL32", symbol = "?animation_handle@PlayerShot@th20@@QAE?AUAnimationHandle@2@XZ", target = 0x005064B0 },
+  { offset = 0x2FF, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x321, type = "REL32", symbol = "?set_width@Animation@th20@@QAEXM@Z", target = 0x00506DE0 },
+  { offset = 0x334, type = "DIR32", symbol = "__real@44000000", target = 0x0056F114 },
+  { offset = 0x342, type = "REL32", symbol = "?set_beam_fraction@Animation@th20@@QAEXM@Z", target = 0x00506E40 },
+  { offset = 0x351, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x366, type = "REL32", symbol = "?set_position@DamageRegion@th20@@QAEXABUVector3@2@@Z", target = 0x004C2030 },
+  { offset = 0x376, type = "REL32", symbol = "?set_damage@DamageRegion@th20@@QAEXH@Z", target = 0x00506A90 },
+  { offset = 0x381, type = "REL32", symbol = "?angle_ref@Motion@th20@@QAEAAUAngle@2@XZ", target = 0x00421830 },
+  { offset = 0x388, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x394, type = "REL32", symbol = "?set_beam_angle@DamageRegion@th20@@QAEXM@Z", target = 0x00506C80 },
+  { offset = 0x3C8, type = "REL32", symbol = "?animation_handle@PlayerShot@th20@@QAE?AUAnimationHandle@2@XZ", target = 0x005064B0 },
+  { offset = 0x3CF, type = "REL32", symbol = "?cancel_animation_handle_mode3@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486350 },
+  { offset = 0x404, type = "REL32", symbol = "?shot_frame@PlayerShotController@th20@@QBEHXZ", target = 0x00506460 },
+  { offset = 0x420, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x427, type = "REL32", symbol = "?state_value@Player@th20@@QBEHXZ", target = 0x00411700 },
+  { offset = 0x444, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x44B, type = "REL32", symbol = "?state_value@Player@th20@@QBEHXZ", target = 0x00411700 },
+  { offset = 0x468, type = "REL32", symbol = "?flag0_value@PlayerShotController@th20@@QBEIXZ", target = 0x00506880 },
+  { offset = 0x47C, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x485, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x48A, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0x4A6, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x4D5, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x4F9, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x503, type = "REL32", symbol = "?shot_script_index@WeaponStoneInfo@th20@@QAEHXZ", target = 0x00534210 },
+  { offset = 0x514, type = "REL32", symbol = "?slot_index@PlayerOption@th20@@QBEIXZ", target = 0x00506140 },
+  { offset = 0x521, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x52B, type = "REL32", symbol = "?shot_data_value@Player@th20@@QAEPAUPlayerShotData@2@XZ", target = 0x00506340 },
+  { offset = 0x53F, type = "REL32", symbol = "?beam_record_available@th20@@YA_NPAUPlayerShotData@1@IH@Z", target = 0x005068A0 },
+  { offset = 0x554, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x55E, type = "REL32", symbol = "?beam_suppressed@WeaponStoneInfo@th20@@QBEEXZ", target = 0x00506950 },
+  { offset = 0x57B, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x58C, type = "REL32", symbol = "?retire@DamageRegion@th20@@QAEXXZ", target = 0x004C1F30 },
+  { offset = 0x5A9, type = "REL32", symbol = "?animation_handle@PlayerShot@th20@@QAE?AUAnimationHandle@2@XZ", target = 0x005064B0 },
+  { offset = 0x5B0, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x5D0, type = "REL32", symbol = "?set_group_count@PlayerShotController@th20@@QAEXHII@Z", target = 0x00506BF0 },
+  { offset = 0x5D7, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x5DC, type = "REL32", symbol = "?cancel_effect@SoundInf@th20@@QAEXH@Z", target = 0x00428890 },
+  { offset = 0x5F6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
