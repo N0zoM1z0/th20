@@ -204,3 +204,30 @@ and preserved private contexts.
 The [original SHT selector audit](PLAYER_SHOT_RESOURCE_SELECTORS.md) finds zero
 in record +0x50 for all 856 supplied records. This corroborates resource use
 but does not independently locate the zero-only table or establish array bounds.
+
+## Readonly origin construction control
+
+With the current Vector3 declaration, `const Vector3 constructed_origin{}`
+emits a writable twelve-byte BSS object, a sixteen-byte dynamic initializer
+and a four-byte CRT registration. A C++20 `constinit` origin initialized through
+`std::bit_cast` is rejected with C2127. These two controls use a frozen copy of
+the public header under `.analysis/gpt61-shot-readonly-probe/`.
+
+A separate frozen header under `literal/` gives the same default-constructor
+body a constexpr definition. It emits a twelve-byte readonly origin without
+CRT registration. Its ordinary runtime factory also emits the complete
+46-byte default constructor, which independently and uniquely matches the
+canonical `0x00422E10` body. The locked profile is MSVC 19.44.35211 x86 C++20,
+`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
+
+Evidence is `Constructed.cpp`, `BitCast.cpp`, `literal/Literal.cpp`, both frozen
+headers, `constructed.log`, `bitcast.log`, `literal.log`, `check-constants.py`
+and `inspect.log` in that directory. Keep Constructed.obj and Literal.obj with
+their receipts under `build/gpt61-shot-readonly-probe/`. Both controls retained
+complete runtime when their header contexts were frozen separately.
+
+The next step is a private whole readonly-producer experiment using that
+constructor control and the independently reviewed callback tables. The
+public Vector3 declaration and constructor owner remain unchanged. Any later
+public header change needs its captured include closure and an explicit
+constructor owner; these controls alone do not locate the shared zero object.

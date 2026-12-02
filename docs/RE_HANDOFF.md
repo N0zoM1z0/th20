@@ -26,8 +26,14 @@ All nonzero functions in the reviewed initialize prefix are now canonical.
 The compiled prefix covers entries 0..31 / 128 bytes at `0x00573178`; complete
 bounds remain open. Keep `.analysis/gpt61-shot-last-initialize/` and its frozen
 inputs, proof and Last-private.obj pair. The next useful action is a bounded
-private probe of the genuine readonly data producers, including constant
-Vector3 initialization, to seek independent bindings for the two zero objects.
+private whole readonly-producer experiment using the reviewed callback tables
+and the [constant-origin control](PLAYER_SHOT_INITIALIZATION_FRONTIER.md#readonly-origin-construction-control).
+The ordinary const Vector3 emits BSS/CRT initialization; constinit bit_cast is
+rejected. A frozen constexpr default-constructor body emits readonly storage
+and the same complete 46-byte native constructor at `0x00422E10`. Keep both
+header contexts and object/receipt pairs in the `gpt61-shot-readonly-probe`
+directories. Public Vector3 inputs are unchanged; these controls have zero
+additional canonical replay scope and do not yet bind either zero object.
 
 Keep `.analysis/gpt61-shot-position-initialize/`, its frozen inputs, complete
 proof and Position-private.obj pair. The two target callbacks retain common
