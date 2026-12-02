@@ -9,7 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [PlayerShot motion callback frontier](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) — six complete private matches totaling 1,024 bytes, typed motion-parameter producer/consumer evidence, and a 165-byte initializer pending an independent constant binding. Public publication and scoped replay remain pending.
+- [PlayerShot motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) — seven exact roots add 1,189 authored bytes; independent float-18 identity, grouped two-float/six-word storage and 272/272 scoped comparisons in 83 fresh providers, with complete runtime/context preservation.
 
 - [PlayerShot delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md) — exact 711-byte authored callback and complete 39-byte origin-pending Motion frozen setter; 522/522 scoped comparisons in 146 fresh providers, with complete runtime and context preservation.
 

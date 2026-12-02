@@ -95,6 +95,12 @@ struct PlayerShotController;
 struct PlayerShotRecord;
 struct PlayerShotData;
 class AnimationFile;
+struct PlayerShotMotionParameters {
+    std::array<float,2> values;
+    std::array<std::uint32_t,6> words_08;
+};
+static_assert(sizeof(PlayerShotMotionParameters)==0x20);
+static_assert(offsetof(PlayerShotMotionParameters,words_08)==8);
 struct PlayerShot {
     IntrusiveLink<PlayerShot> link;
     std::uint32_t state_14;
@@ -111,7 +117,7 @@ struct PlayerShot {
     EnemyHandle handle_a0;
     std::int32_t field_a4,field_a8,field_ac;
     Vector2 extent;
-    std::array<std::uint32_t,8> words_b8;
+    PlayerShotMotionParameters parameters_b8;
     std::uint32_t record_index;
     DamageHandle damage;
     std::array<std::uint32_t,8> words_e0;
@@ -124,6 +130,13 @@ struct PlayerShot {
     Context* context;
     PlayerShot();
     std::int32_t update_cancellation_strip();
+    std::int32_t update_boundary_reflection();
+    std::int32_t update_accelerating();
+    std::int32_t update_short_decelerating();
+    std::int32_t update_downward_steering();
+    std::int32_t update_delayed_acceleration();
+    std::int32_t update_wandering();
+    std::int32_t initialize_wandering(std::int32_t frame);
     std::int32_t update_homing();
     std::int32_t update_targeted_sweep();
     Timer& secondary_timer_ref();

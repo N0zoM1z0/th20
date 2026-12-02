@@ -1,13 +1,13 @@
-# PlayerShot motion callback frontier
+# PlayerShot motion callbacks
 
-Six natural private C++ callbacks reproduce 1,024 complete native bytes and
-54 independently bound relocations under locked MSVC 19.44.35211 x86 C++20,
-`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`. Their fresh private
-receipt and complete instruction ranges pass. Public source publication and
-canonical replay are pending; this investigation adds no exact credit.
+Seven natural C++ callbacks reproduce 1,189 complete native bytes and
+63 independently bound relocations. All seven are canonical exact, adding
+1,189 authored exact bytes. Locked MSVC 19.44.35211 x86 C++20 uses
+`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
 
-| Entry | Private method | Bytes | Native heads | Behavior |
+| Entry | Method | Bytes | Native heads | Behavior |
 | --- | --- | ---: | ---: | --- |
+| `0x005015A0` | initialize_wandering | 165 | 43 | Set byte +0x114, choose direction near negative half pi, and clear both motion parameters; preserve the ignored frame argument. |
 | `0x00502A20` | update_boundary_reflection | 174 | 47 | In state 1, reflect direction when X is outside [-192,192]. |
 | `0x00502AD0` | update_accelerating | 59 | 20 | In state 1, add 0.1 to speed. |
 | `0x00502B10` | update_short_decelerating | 92 | 31 | In state 1, subtract 0.22 from speed; return -1 at Timer >=20 regardless of state. |
@@ -25,49 +25,56 @@ Shot-state guard. Acceleration runs when speed >=2 or the increment >=0.
 Negating an apparent slow-and-negative test changes unordered behavior and
 branch layout. The native zero constant is an existing canonical object.
 
-The scalar -0.22 and -0.95 literals have unique complete float payloads in
-`.rdata`, independently locating `0x005732D4` and `0x005732D8`. All other
-constant/callee bindings already exist in canonical units. The complete
-22-byte float-array getter independently matches the shared `0x00414580`
-head and receives no duplicate credit. No callback owns tables, shared tails
-or EH code. All six complete instruction-head sets match the attested listings.
+Shot +0xB8 index 0 is an angular step and index 1 a speed increment. A bounded
+decoded-operand query identifies their initializer at `0x005015A0`, which sets
+byte +0x114 and chooses `random * (pi/18) + negative_pi/2` before clearing both
+parameters. Its complete RET 4 preserves the ignored frame argument.
 
-Shot +0xB8 index 0 is an angular step and index 1 a speed increment. The private
-header models the existing 32-byte parameter region as `std::array<float,8>`.
-Only the first two element roles are established here; the getter's identical
-code does not prove the array bound or the remaining element roles. The
-isolated PlayerStorage constructor/provider preserves every runtime section
-and relocation identity under this hypothesis. Review the region's ownership
-before publishing its type; keep the public header unchanged until then.
+Keep the two known float lanes and six remaining unknown words in one
+32-byte `PlayerShotMotionParameters` aggregate. Separate two-float and six-word
+members make the existing constructor 422 bytes instead of 413, changing
+zero-initialization staging and subsequent registers. The grouped aggregate
+retains complete PlayerStorage runtime content and the seven callback bodies.
+The unknown word roles remain explicit; an eight-float array is unnecessary.
 
-## Independent initializer and remaining anchor
+The complete 22-byte `std::array<float,2>` getter independently matches the
+shared `0x00414580` physical head and receives no duplicate credit. The earlier
+eight-float private getter also matches that head, so getter bytes alone do
+not establish an array bound. The initializer and consumer establish the two
+indexed float lanes used by the maintained source.
 
-A bounded decoded-operand query finds another +0xB8 consumer at `0x005015A0`.
-Its complete 165-byte initializer sets Shot byte +0x114, chooses direction
-`random * (pi/18) + negative_pi/2`, and clears the two parameters. RET 4
-preserves the ignored frame argument. This independently corroborates the
-producer/consumer relationship.
+## Independent constant binding and complete extents
 
-The initializer candidate has the full 165-byte extent. Every byte outside
-one unresolved DIR32 field agrees, with all other relocations independently
-bound. Float 18.0 occurs at both `0x0056C77C` and `0x00572644`; resolve that
-constant from independent evidence before accepting this seventh entry.
-Neither address is selected from the initializer field under comparison.
+The -0.22 and -0.95 literals have unique float payloads in `.rdata`, locating
+`0x005732D4` and `0x005732D8`. Float 18.0 has two payload matches, at
+`0x0056C77C` and `0x00572644`. Its scalar identity is independently known from
+the accepted following/phase beam's `beam_growth` object at `0x00572644`.
+Reuse that canonical object for the literal binding; the initializer's
+compared relocation does not select an address. The additional attested
+cross-reference query supplies other consumers for navigation.
 
-## Evidence and next publication
+All seven complete instruction-head sets agree with the attested native
+listings. Every internal branch target is a reviewed head. No callback owns
+switch tables, shared tails or EH contributions. Complete relocation replay
+also checks all PE HIGHLOW positions. Earlier nested-state guards, a ternary
+return and negated float predicates are failed controls; the maintained early
+returns and positive ordered predicates retain the original flow.
 
-Evidence is `.analysis/gpt61-shot-retirement/`: attested decompilation and
-native listings, `parameter-consumers.txt`, isolated `inputs/`,
-`private-check.log`, `complete-proof.log`, `storage-proof.log`,
-`initializer-diagnostic.log` and `affected-units.json`. Keep the current
-Frames-private.obj and Storage-control.obj pairs under
-`build/gpt61-shot-retirement/`; their private header context is still active.
-Frames.cpp includes the pending initializer as well as the six proved callbacks.
-Split that initializer out before publishing a provider for only the six.
+## Evidence and validation scope
 
-The captured public PlayerStorage.hpp closure has 265 old units in 82 providers.
-Publishing six methods in one new source would therefore require 271 scoped
-comparisons in 83 providers, plus the actual affected nonexact consumers.
-Reconcile any additional executable inputs before validation. No public native
-input or acceptance ledger changed in this checkpoint, so its canonical replay
-scope is zero. Target and canonical products retain their hashes.
+Evidence is `.analysis/gpt61-shot-retirement/`: attested listings and queries,
+`grouped-proof.log`, `grouped-complete-proof.log`, `canonical-proof.log`,
+`scoped-replay.log` and `products-check.log`. Constructor controls preserve
+the grouped/split finding. The maintained source is
+`src/PlayerShotMotionCallbacks.cpp`; its canonical object/receipt pair is
+`build/gpt61-shot-retirement/Frames.obj`. Canonical products supersede the
+closed private hypotheses and their isolated include contexts.
+
+Changed executable inputs are PlayerStorage.hpp, its constructor initializer
+in PlayerStorage.cpp and the new callback source. Captured dependencies select
+265 old units in 82 providers. Seven new roots add one provider: fresh scoped
+replay passes 272/272 units in 83 providers. Every old provider retains its
+complete runtime sections and relocation identities. The affected StateFrame
+was rebuilt unchanged; all seven known context/state-frame receipts remain
+valid. The target and 1,298 unaffected canonical/frontier/private files retain
+their hashes. All validation jobs are terminal.

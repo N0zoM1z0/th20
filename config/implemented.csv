@@ -2470,3 +2470,10 @@ th20::PlayerShot::update_targeted_sweep::eh_handler
 th20::Motion::set_frozen
 th20::PlayerShot::update_cancellation_strip
 th20::PlayerShotController::update
+th20::PlayerShot::update_boundary_reflection
+th20::PlayerShot::update_accelerating
+th20::PlayerShot::update_short_decelerating
+th20::PlayerShot::update_downward_steering
+th20::PlayerShot::update_delayed_acceleration
+th20::PlayerShot::update_wandering
+th20::PlayerShot::initialize_wandering

@@ -12,7 +12,7 @@ PlayerMotionParameters::PlayerMotionParameters() noexcept
     :field_00(0),field_04(0),field_08(0),field_0c(0),field_10(0) {}
 PlayerShot::PlayerShot()
     :state_14(0),flags_3c{},field_40(0),field_44(0),field_48(0),field_4c(0),
-     field_9c(0),field_a4(1),field_a8(0),field_ac(0),words_b8{},record_index(0),damage(0),
+     field_9c(0),field_a4(1),field_a8(0),field_ac(0),parameters_b8{},record_index(0),damage(0),
      words_e0{},field_10c(0),field_110(0),byte_114(0),player_index(0),owner(nullptr),context(nullptr) {}
 PlayerShotPool::PlayerShotPool() noexcept {}
 PlayerShotController::PlayerShotController()

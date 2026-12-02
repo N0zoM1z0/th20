@@ -2473,3 +2473,10 @@ th20::PlayerShot::update_targeted_sweep::eh_handler,0x0056A5DD,function
 th20::Motion::set_frozen,0x00506E70,function
 th20::PlayerShot::update_cancellation_strip,0x00502F70,function
 th20::PlayerShotController::update,0x00505A30,function
+th20::PlayerShot::update_boundary_reflection,0x00502A20,function
+th20::PlayerShot::update_accelerating,0x00502AD0,function
+th20::PlayerShot::update_short_decelerating,0x00502B10,function
+th20::PlayerShot::update_downward_steering,0x00503240,function
+th20::PlayerShot::update_delayed_acceleration,0x00502B70,function
+th20::PlayerShot::update_wandering,0x00502C50,function
+th20::PlayerShot::initialize_wandering,0x005015A0,function

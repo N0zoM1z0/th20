@@ -1,10 +1,10 @@
 # TH20 reconstruction handoff
 
-The [motion callback frontier](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) now
-contains six complete private matches totaling 1,024 bytes and 54 independently
-bound relocations. Public source and canonical acceptance are pending. The
-independent 165-byte parameter initializer still needs its float-18 anchor.
-No public native graph changed this checkpoint; replay scope is zero.
+The [seven Shot motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md)
+are accepted: 1,189 authored exact bytes and 63 independently bound
+relocations. The float-18 binding uses the independently accepted beam_growth
+object. Two known float lanes and six unknown words share one real parameter
+aggregate, preserving the complete old constructor. All validation jobs are terminal.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -14,42 +14,24 @@ MSVC and headless Ghidra serial and at reduced priority. Use only the attested
 
 ## Latest evidence and validation
 
-Current private evidence is `.analysis/gpt61-shot-retirement/`: attested
-listings, complete/private proof logs, parameter consumers, storage control
-and the captured future header closure. Preserve its `inputs/` and both
-Frames-private.obj / Storage-control.obj pairs with their receipts. All jobs
-are terminal. Six callbacks agree completely; the extra initializer has a
-separate unresolved relocation and receives no exact credit.
+Evidence is `.analysis/gpt61-shot-retirement/`: attested listings,
+`grouped-complete-proof.log`, `canonical-proof.log`, `scoped-replay.log` and
+`products-check.log`. The canonical callback pair is Frames.obj under
+`build/gpt61-shot-retirement/`. The existing canonical PlayerStorage provider
+retains its complete runtime under the grouped parameter declaration.
 
-Before publication, review Shot +0xB8 storage and split the pending initializer
-out of Frames.cpp. The current PlayerStorage.hpp closure is 265 old units in
-82 providers; six new roots would use one more provider. Reuse earlier proof
-for unchanged inputs and derive nonexact consumers from captured includes.
+Replay scope is PlayerStorage.hpp, its constructor source and one new source:
+272 units in 83 fresh providers, all passing. All 82 old providers retain
+complete runtime sections and relocation identities. StateFrame is the only
+affected nonexact context and is rebuilt unchanged. All seven known context/
+state-frame receipts remain valid. The target and 1,298 unaffected canonical/
+frontier/private files retain their hashes.
 
-
-Evidence is `.analysis/gpt61-shot-strip/`: attested native listings, private
-and canonical proof logs, `scoped-replay.log` and `products-check.log`.
-Canonical pairs are Strip.obj and Freeze.obj under `build/gpt61-shot-strip/`.
-The callback identifies the signed SHT +0x40 cancellation frame, native Motion
-bit-5 setter, overlapping movement/cancellation endpoint and rectangle modes.
-
-Replay scope is the three-header closure and two new sources: 522 units in
-146 fresh providers, all passing. All 144 old providers retain complete runtime
-content. Four affected nonexact contexts were rebuilt unchanged; all seven
-known context/state-frame receipts remain valid. The target and 1,164
-unaffected canonical/frontier/private files retain their hashes.
-
-The Controller follow-up evidence is `.analysis/gpt61-shot-controller-frame/`;
-its canonical pair is `build/gpt61-shot-controller/Update.obj`. No shared header
-changed. Complete 853-byte canonical replay and runtime comparison pass, the
-target and all 1,440 old canonical object/receipt files retain their hashes,
-and all seven known context/state-frame receipts remain valid.
-
-Closed strip object preimages, private product duplicates and isolated include
-copies were removed after checking retained hashes. Unique native queries,
-proof logs and failed-attempt findings remain. Reuse passing evidence for
-unchanged inputs. Documentation and cleanup after validation have replay scope
-zero.
+Private products and isolated include contexts for this closed motion batch
+are superseded by canonical providers. Keep unique native queries, successful
+proof logs and the failed split/grouped finding. Reuse passing evidence for
+unchanged executable inputs. Subsequent documentation and artifact cleanup
+have replay scope zero.
 
 ## Next useful native work
 
@@ -58,8 +40,8 @@ remains private, with a complete 2,972-byte contribution including its switch
 table. Independently identify all four callback tables and the zero Vector3;
 zero bytes alone cannot identify the +0x48 table. Migrate its old uint64 setter
 hypothesis to the public three-word contract before publication. The accepted
-follow/phase/homing/sweep/cancellation callbacks provide independent member
-identities.
+follow/phase/homing/sweep/cancellation and motion callbacks provide independent
+member identities.
 
 The [1,652-byte beam-hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) has a
 1,645-byte private candidate. Position-temporary materialization and the
@@ -67,11 +49,13 @@ registration-call layout remain open. The public +0x4C size parameter is a
 nullable const Vector2 pointer; retain the older private header in isolation.
 Neither remaining parent has exact credit.
 
-The six bounded motion callbacks, including `0x00503240`, are now ready for
-publication after the parameter-storage review. Resolve the separate initializer
-constant through another consumer or data owner; do not solve its compared field.
-Other large open owners are listed in the [backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live progress from the canonical
-ledgers with `scripts/repo-python scripts/report-reconstruction-status.py --summary`.
+For a fresh bounded callback, continue at `0x00502DB0` (447 bytes). Its
+attested decompilation is retained in
+`.analysis/gpt61-shot-strip/dependencies.c`. Reconcile the complete boundary
+and DamageRegion/Animation dependencies before publication. Other large open
+owners are listed in the [backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live
+progress from the canonical ledgers with
+`scripts/repo-python scripts/report-reconstruction-status.py --summary`.
 
 ## Protected products
 
