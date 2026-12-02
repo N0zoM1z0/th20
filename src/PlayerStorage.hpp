@@ -143,6 +143,8 @@ struct PlayerShot {
     std::int32_t initialize_no_target(std::int32_t);
     std::int32_t initialize_nearest_target(std::int32_t);
     std::int32_t initialize_wave_angle(std::int32_t);
+    std::int32_t initialize_horizontal_target(std::int32_t);
+    std::int32_t initialize_targeted_sweep(std::int32_t);
     std::int32_t initialize_zero_length_mode1(std::int32_t);
     std::int32_t initialize_zero_length_mode4(std::int32_t);
     std::int32_t initialize_random_five_degrees(std::int32_t);

@@ -1,12 +1,13 @@
 # Horizontal target and sweep initialization
 
-Natural C++ privately reproduces the complete 590-byte callback at
+Natural C++ canonically reproduces the complete 590-byte callback at
 `0x00500380`, its four EnemyState boolean queries and the 46-byte sweep
 initializer at `0x00500EC0`. These six game-specific bodies total 737 bytes.
 A separate 24-byte scalar forwarding layer is also complete, with original
 authorship still under review. The owned compiler graph has an eight-byte
-cleanup, five INT3 bytes, a 39-byte handler and 44-byte metadata. Canonical
-publication is pending.
+cleanup, five INT3 bytes, a 39-byte handler and 44-byte metadata. Fresh locked
+builds, complete canonical replay and the complete EH comparison pass for all
+453 affected units in 131 providers, accepting six authored roots / 737 bytes.
 
 All comparisons use locked MSVC 19.44.35211 x86 C++20,
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
@@ -71,10 +72,25 @@ body is in `.analysis/gpt61-shot-data-identities/native.txt`. Retain
 Horizontal-private.obj and StateAccessor.obj with receipts under
 `build/gpt61-shot-horizontal-initialize/`.
 
-EnemyState.hpp and PlayerStorage.hpp need only nonvirtual declarations.
-Captured includes select 444 old units in 130 providers; with nine new units,
-publication requires 453 units in 131 providers. Current valid noncanonical
-receipts select StateFrame.obj, Movement.obj, Infinite-context.obj and
-Line-context.obj. Public native inputs and acceptance remain unchanged in this
-private investigation, with zero canonical replay. The current scope and
-contexts are retained as `publication-scope.json` and `context-candidates.json`.
+The canonical owner is `src/PlayerShotHorizontalInitialization.cpp`, built as
+`build/gpt61-shot-horizontal-publication/Horizontal.obj` with the profile above.
+EnemyState.hpp and PlayerStorage.hpp gain only nonvirtual declarations.
+Captured includes select 444 old units in 130 providers. With nine new units,
+fresh locked builds and complete canonical replay pass 453/453 units in 131
+providers. All 130 old providers retain complete runtime sections and relocation
+identities. StateFrame.obj, Movement.obj, Infinite-context.obj and Line-context.obj
+are refreshed and retain complete runtime and valid receipts.
+
+The new provider conserves all private runtime, EH metadata and constants;
+only the independently proved 48-byte analysis prefix is omitted. The target
+and 1,252 unaffected/protected files retain their hashes, as do all captured
+headers of four original isolated ABI baselines. Scalar forwarding remains
+origin-pending; compiler code receives no authored credit.
+
+Publication evidence is `.analysis/gpt61-shot-horizontal-publication/`:
+`old.json`, `items.json`, `contexts.json`, `build.log`, `replay.log`,
+`canonical-graph-proof.log`, `products-proof.log` and `accept.log` for
+GPT61/SHOT-HORIZONTAL-INITIALIZE-01. The additional graph proof invokes
+`prove.py build/gpt61-shot-horizontal-publication/Horizontal.obj` after the
+fresh build, covering the complete 44-byte metadata and its links to both
+canonical code entries.

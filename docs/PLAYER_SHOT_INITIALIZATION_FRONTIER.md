@@ -154,6 +154,11 @@ Its three independently bound HIGHLOW fields and complete compiled pattern
 again locate `0x00573178` uniquely. It preserves the same base binding without
 assuming the array's remaining extent.
 
+The [horizontal/sweep batch](PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md) extends
+the compiled initialize prefix to twelve entries / 48 bytes and eleven HIGHLOW
+fields, again locating the same base independently. Its two callbacks and four
+flag queries are canonical; full array bounds remain open.
+
 ## Initializer migration to current public interfaces
 
 The new private initializer uses current public headers, with only the missing

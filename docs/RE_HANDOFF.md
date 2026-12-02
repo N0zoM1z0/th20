@@ -1,15 +1,17 @@
 # TH20 reconstruction handoff
 
-The [six length/spread initializers](PLAYER_SHOT_SPREAD_INITIALIZATION.md)
-are canonical, adding 1,017 authored exact bytes. Fresh locked builds and
-complete canonical replay pass 304/304 affected units in 95 providers. All
-94 previous providers retain their complete runtime, as do both affected contexts.
-Evidence is `.analysis/gpt61-shot-spread-publication/`: `build.log`,
-`replay.log`, `products-proof.log` and `accept.log`. Derive current progress
-from the canonical ledgers. No compiler or replay job is running.
+The [horizontal/sweep batch](PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md) is
+canonical: six game-owned roots add 737 exact bytes. The 24-byte scalar
+forwarder is exact with origin pending; two compiler entries and the whole
+13/39/44-byte EH graph also pass. Fresh locked builds and complete canonical
+replay pass 453/453 affected units in 131 providers. All previous runtime
+contributions and four affected contexts are conserved. Evidence is
+`.analysis/gpt61-shot-horizontal-publication/`: `build.log`, `replay.log`,
+`canonical-graph-proof.log`, `products-proof.log` and `accept.log`. Derive current
+progress from the canonical ledgers. No compiler or replay job is running.
 
 Closed publication preimages and one-off drivers have been removed after
-verification. All retained products keep their hashes. Cleanup and the final
+verification. Retained products keep their hashes. Cleanup and final
 documentation edits have zero additional replay scope.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries, and use
@@ -19,16 +21,15 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-Publish the [horizontal/sweep batch](PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md)
-next. Complete private matches cover the 590/46-byte callbacks, four boolean
-flag queries, 24-byte scalar forwarding and the whole 13/39/44-byte EH graph.
-Only six game-owned bodies / 737 bytes are eligible for authored credit.
-Two header declarations select 444 old units in 130 providers; the full scope
-with nine new units is 453 / 131 plus four contexts. The twelve-entry typed
-prefix now proves 48 initialize-table bytes. Keep its private source, failed
-comparison forms and both object/receipt pairs under the matching
-`gpt61-shot-horizontal-initialize` directories. Public native inputs and
-acceptance remain unchanged in this investigation; canonical replay is zero.
+The next callback is the 608-byte initializer at `0x005009F0`, initialize-table
+entry 12 used by pl01.sht. Start with bounded attested instruction evidence and
+recover its complete owner/relocation scope. The now-proved twelve-entry prefix
+covers entries 0..11. Keep the horizontal/sweep private source, failed comparison
+forms and both object/receipt pairs under the matching
+`gpt61-shot-horizontal-initialize` directories: its compiled data prefix remains
+independent evidence. Iteration must end before return zero in the horizontal
+callback; retaining the cursor through return changes the frame. Future changes
+to that canonical source need the whole 44-byte metadata proof alongside replay.
 
 Keep the length/spread private source,
 failed expression attempts and Spread-private.obj pair under the matching
@@ -88,6 +89,7 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including the new
+`build/gpt61-shot-horizontal-publication/Horizontal.obj`,
 `build/gpt61-shot-spread-publication/Spread.obj`,
 `build/gpt61-target-wave-publication/Initialize.obj` and canonical
 `build/gpt61-player-state-canonical/Angle.obj`. Preserve all six

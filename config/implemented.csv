@@ -2525,3 +2525,12 @@ th20::PlayerShot::initialize_random_five_degrees
 th20::PlayerShot::initialize_nearest_random_five_degrees
 th20::PlayerShot::initialize_random_four_degrees
 th20::PlayerShot::initialize_record_angle_spread
+th20::EnemyState::flag_00_bit_0
+th20::EnemyState::flag_00_bit_5
+th20::EnemyState::flag_04_bit_11
+th20::EnemyState::flag_04_bit_10
+th20::scalar_math::absolute_forward
+th20::PlayerShot::initialize_horizontal_target::iterator_cleanup
+th20::PlayerShot::initialize_horizontal_target::eh_handler
+th20::PlayerShot::initialize_horizontal_target
+th20::PlayerShot::initialize_targeted_sweep

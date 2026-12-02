@@ -4661,7 +4661,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FE790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE850,unknown,ScalarMath,review,pending,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x004FE870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE8D0,authored,PlayerRecord,authored,high,CORE/EXACT-348; docs/PLAYER_GRAZE_COUNTER_ADD_EXACT_RECONSTRUCTION.md; real original Player bullet graze counter callee and native clamp
@@ -4750,7 +4750,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00500230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500270,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00500290,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
-0x00500380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00500380,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x005005D0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
 0x00500660,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
 0x005006F0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
@@ -4760,7 +4760,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005009F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500C50,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
 0x00500DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00500EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00500EC0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x00500EF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00501040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4838,13 +4838,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506570,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506880,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x005068A0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
-0x005068F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005068F0,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
+0x00506910,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
+0x00506930,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x00506950,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005069A0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
-0x005069E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005069E0,authored,EnemyState,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x00506A00,authored,Animation,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
 0x00506A20,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506A50,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
@@ -7051,6 +7051,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005682E0,compiler,CxxRuntime,exclude,high,"docs/CRT_MBSTOWCS_SECURE_ORIGIN_REVIEW.md; Complete 29B __ehhandler$?_mbstowcs_l_helper@@YAIPA_WPBDIAAV__crt_cached_ptd_host@@@Z body reviewed in four whole SDK mbstowcs contributions, all 763 instruction bytes/five INT3 and full 36B FuncInfo. Original counts/error/callee/import/HIGHLOW roles and conversion direction retained.; GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md"
 0x00568380,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
 0x0056838D,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
+0x005683C0,compiler,CxxRuntime,exclude,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
+0x005683CD,compiler,CxxRuntime,exclude,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x005686F0,compiler,CxxRuntime,exclude,high,docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md; Complete 8B compiler-owned body and 13B contribution replay as ascii_text_submit_unwind_8. Full 44B one-state metadata independently located and compared; the 294B game parent remains NONEXACT.
 0x005686FD,compiler,CxxRuntime,exclude,high,docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md; Complete 29B compiler-owned body and 29B contribution replay as ascii_text_submit_eh_handler_29. Full 44B one-state metadata independently located and compared; the 294B game parent remains NONEXACT.
 0x00568D50,compiler,StoneLifetimeSupport,exclude,high,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md

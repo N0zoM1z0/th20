@@ -2528,3 +2528,12 @@ th20::PlayerShot::initialize_random_five_degrees,0x005006F0,function
 th20::PlayerShot::initialize_nearest_random_five_degrees,0x00500790,function
 th20::PlayerShot::initialize_random_four_degrees,0x005008C0,function
 th20::PlayerShot::initialize_record_angle_spread,0x00500950,function
+th20::EnemyState::flag_00_bit_0,0x00506910,function
+th20::EnemyState::flag_00_bit_5,0x005068F0,function
+th20::EnemyState::flag_04_bit_11,0x00506930,function
+th20::EnemyState::flag_04_bit_10,0x005069E0,function
+th20::scalar_math::absolute_forward,0x004FE850,function
+th20::PlayerShot::initialize_horizontal_target::iterator_cleanup,0x005683C0,function
+th20::PlayerShot::initialize_horizontal_target::eh_handler,0x005683CD,function
+th20::PlayerShot::initialize_horizontal_target,0x00500380,function
+th20::PlayerShot::initialize_targeted_sweep,0x00500EC0,function

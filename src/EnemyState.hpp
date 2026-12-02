@@ -114,6 +114,10 @@ struct EnemyState {
     int clear_all_bullets_for_enemy_clear();
     void combine_movements();
     bool flag_04_bit_30();
+    bool flag_00_bit_0();
+    bool flag_00_bit_5();
+    bool flag_04_bit_11();
+    bool flag_04_bit_10();
     std::int32_t targeting_disabled();
     int update_movements();
     void update_mesh();
