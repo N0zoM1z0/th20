@@ -16,12 +16,13 @@ only affected units. Documentation and cleanup have replay scope zero.
 
 ## Current work and next actions
 
-The earlier receipt audit found eighteen stale providers. Six were inside the
-beam scope and have now been rebuilt and compared. Twelve outside that scope
-still need focused verification: the selection is
-`.analysis/gpt61-baseline-receipt-refresh/scope.json`, covering 38 units. Refresh
-only these providers and compare all their canonical units before reusing them.
-Their existing products remain intact.
+All eighteen previously identified stale providers have been refreshed. Six
+passed inside the beam scope; the other twelve pass 38/38 complete canonical
+comparisons and preserve their complete runtime. Evidence is
+`.analysis/gpt61-baseline-receipt-refresh/refresh.log`, with the selected units
+and original failure reasons in `scope.json`. The target and 1,450 unaffected
+canonical/private files retain their hashes. No source or acceptance input
+changed for this repair, and it adds no exact credit.
 
 Beam evidence is `.analysis/gpt61-beam-hit-list/`: `canonical-proof.log`,
 `resume-build.log`, `resume-replay.log`, `products-check.log` and `accept.log`.
@@ -30,6 +31,11 @@ movement consumer, scalar EffectInfo publication API and signed SHT +0x2E.
 Effect creation/publication share a scope; position.z clears before motion.z.
 Complete canonical and consumer comparisons now verify these choices with the
 real public source paths.
+
+Closed replay caches, restored-product preimages and duplicate publication
+copies have been removed after verification. Canonical products, native evidence,
+failed-expression controls and unresolved private baselines remain. Cleanup and
+this handoff update have replay scope zero.
 
 The beam origin is independently bound by the initializer's anchor-six setter
 at `0x005050AC`; this edge cannot accept the initializer's own relocation. The
