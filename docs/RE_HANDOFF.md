@@ -37,16 +37,24 @@ canonical/frontier/private files retain their hashes. Reuse passing evidence
 for unchanged inputs. Closed object preimages and completed type controls were
 removed after checking 1,481 retained hashes; source hypotheses remain.
 
-Next resolve the adjacent 844-byte callback at `0x00501BE0`. Its complete
-private candidate is 846 bytes. Native exports, isolated source and the
-Selection diff are in this batch. Review the ordered Y/X float comparisons,
-call-site NOPs and the second-Timer forwarding bridge at `0x00505FA0`.
-The proposed integer Timer forwarding method yields 37 bytes against the
-native 29; a void-return form does not fix it. Keep the unverified Timer and
-flag interfaces private until their complete source/ABI is established.
-Preserve Selection-private.obj and Interfaces-private.obj with their receipts.
-The 711-byte frame at `0x00502F70` is another bounded callback-table target
-if this ABI question needs further independent evidence.
+The [844-byte targeted sweep](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md)
+now passes complete private comparison with its two 29-byte Timer bridges
+and full 13/39/44-byte EH graph. Evidence is `.analysis/gpt61-shot-sweep/`;
+retain Frame-private.obj, Controls-private.obj, Timer.obj and PlayerStorage.obj
+with their receipts under `build/gpt61-shot-sweep/`. The integer conversion
+at `0x004297A0` is modeled as Timer::add(int); the 26-byte forwarding operator
+shares `0x0045C300`. Both full old providers retain runtime content under this
+role rename. Direct getter comparison and actual transition expressions close
+the remaining load-order and NOP gaps. No return ABI is changed.
+
+Next publish the three headers, two existing Timer/Storage source corrections
+and two new providers, then replay the captured closure: 1,554 old units /
+457 providers plus five new units / two providers. All seven known
+context/state-frame pairs are affected. Inventory the two compiler entries
+at `0x0056A5D0` and `0x0056A5DD`; their unique metadata is `0x005AB4DC`.
+Keep the Timer provider's original /GS- profile. Canonical acceptance is still
+pending, so the authored ledger has no new sweep credit. This knowledge-only
+checkpoint changes no native graph and requires zero replay units.
 
 The [beam-hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) remains private:
 1,645 source bytes versus 1,652 native bytes. Its position temporary and

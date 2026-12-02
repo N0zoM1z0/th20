@@ -104,9 +104,9 @@ sets speed zero and saves the Enemy position. At Timer value 4 it selects
 angle zero or negative pi from the saved X, sets speed 14 and advances mode.
 The second Timer advances through the original `0x00505FA0` bridge.
 
-The complete private candidate is 846 bytes against 844 native bytes. Its
-ordered float branches, call-site NOPs and second-Timer wrapper remain open.
-The proposed integer Timer forwarding member produces 37 bytes against the
-native bridge's 29; a void-return form does not close that gap. These private
-interfaces are not published. Keep `Selection-private.obj`,
-`Interfaces-private.obj`, their receipts and isolated headers for this question.
+The first private candidate was 846 bytes against 844 native bytes. A later
+[targeted-sweep reconstruction](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md)
+closes its ordered float branches, transition expression boundaries and Timer
+protocol. The complete 844-byte body and 29-byte bridges now pass privately;
+canonical acceptance remains pending. The earlier ordinary integer forwarding
+method produced 37 bytes, and a void-return form did not close that gap.
