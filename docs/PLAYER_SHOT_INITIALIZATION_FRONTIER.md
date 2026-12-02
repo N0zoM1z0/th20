@@ -175,3 +175,7 @@ animation file comes from Player +0x24 rather than +0x1C. Its initializer
 comparison independently agrees on 124/126 relocation fields and 2,964/2,972
 bytes. See the helper document for the two explicitly unresolved data fields
 and preserved private contexts.
+
+The [original SHT selector audit](PLAYER_SHOT_RESOURCE_SELECTORS.md) finds zero
+in record +0x50 for all 856 supplied records. This corroborates resource use
+but does not independently locate the zero-only table or establish array bounds.
