@@ -2515,3 +2515,7 @@ th20::PlayerShot::update_acceleration_step
 th20::PlayerShot::update_inactive_gate
 th20::PlayerShot::hit_standard
 th20::PlayerShot::hit_sound
+th20::PlayerShotController::pattern_frame
+th20::Angle::operator*=
+th20::PlayerShot::initialize_nearest_target
+th20::PlayerShot::initialize_wave_angle

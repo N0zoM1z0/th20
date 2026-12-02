@@ -134,10 +134,17 @@ is adopted as an array terminator or as the zero-only callback table.
 
 Evidence is `.analysis/gpt61-shot-callback-tables/`: attested `native.txt`,
 `inputs/`, `build.log`, `prove.py` and `proof.log`. Retain the private pair
-`build/gpt61-shot-callback-tables/Callbacks-private.obj` and its receipt until
-publication. The later helper batch publishes all three canonical members.
+`build/gpt61-shot-callback-tables/Callbacks-private.obj` and its receipt for
+the independent data-prefix evidence. The later helper batch publishes all
+three canonical members.
 Remaining initializer bindings are the zero-only table
 and its own zero-vector reference. The migrated candidate is described below.
+
+The [target/wave batch](PLAYER_SHOT_TARGET_INITIALIZATION.md) extends the
+initialize prefix to sixteen bytes: null, no-target, wave and nearest-target.
+Its three independently bound HIGHLOW fields and complete compiled pattern
+again locate `0x00573178` uniquely. It preserves the same base binding without
+assuming the array's remaining extent.
 
 ## Initializer migration to current public interfaces
 

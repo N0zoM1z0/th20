@@ -7,7 +7,7 @@ struct PlayerShotRecord {
     std::int16_t damage;
     float offset_x, offset_y, width, height;
     float angle, angular_velocity, speed, acceleration;
-    std::uint32_t word_24;
+    float wave_amplitude;
     std::int8_t anchor, kind;
     std::int16_t animation_script, sound;
     std::int16_t word_2e;

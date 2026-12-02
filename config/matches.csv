@@ -1421,3 +1421,6 @@ address,name,size,status,match_percent,unit,evidence
 0x00501F30,th20::PlayerShot::update_inactive_gate,29,matching,100.00,shot_init_playershot_update_inactive_gate,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md; complete locked canonical replay
 0x00504160,th20::PlayerShot::hit_standard,21,matching,100.00,shot_init_playershot_hit_standard,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md; complete locked canonical replay
 0x00504180,th20::PlayerShot::hit_sound,46,matching,100.00,shot_init_playershot_hit_sound,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md; complete locked canonical replay
+0x00506100,th20::PlayerShotController::pattern_frame,25,matching,100.00,shot_target_pattern_frame,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md; complete locked canonical replay
+0x00500290,th20::PlayerShot::initialize_nearest_target,228,matching,100.00,shot_target_initialize_nearest_target,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md; complete locked canonical replay
+0x00500C50,th20::PlayerShot::initialize_wave_angle,374,matching,100.00,shot_target_initialize_wave_angle,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md; complete locked canonical replay

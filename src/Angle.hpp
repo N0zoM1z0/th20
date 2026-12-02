@@ -21,6 +21,7 @@ struct Angle {
     Angle& operator+=(float input);
     Angle& operator+=(const Angle& other);
     Angle& operator-=(float input);
+    Angle& operator*=(float input);
     Angle operator+(float input) const;
     Angle operator-(float input) const;
     Angle operator+(const Angle& other) const;

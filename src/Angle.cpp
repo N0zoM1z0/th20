@@ -49,3 +49,10 @@ Angle Angle::operator*(float factor) const { return Angle(value*factor); }
 } // namespace th20
 
 namespace th20 { float add_angles(float first, float second) { return normalize_angle(first + second); } }
+
+namespace th20 {
+Angle& Angle::operator*=(float input) {
+    value = normalize_angle(value * input);
+    return *this;
+}
+} // namespace th20

@@ -2518,3 +2518,7 @@ th20::PlayerShot::update_acceleration_step,0x00501BA0,function
 th20::PlayerShot::update_inactive_gate,0x00501F30,function
 th20::PlayerShot::hit_standard,0x00504160,function
 th20::PlayerShot::hit_sound,0x00504180,function
+th20::PlayerShotController::pattern_frame,0x00506100,function
+th20::Angle::operator*=,0x00466A20,function
+th20::PlayerShot::initialize_nearest_target,0x00500290,function
+th20::PlayerShot::initialize_wave_angle,0x00500C50,function
