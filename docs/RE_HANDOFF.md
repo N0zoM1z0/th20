@@ -24,11 +24,15 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-Review initialize-table entries 29/31 next: `0x00501770` / `0x005017C0`.
-Entry 30 repeats the accepted byte-114 setter. The independently compiled
-prefix now covers entries 0..28 / 116 bytes at `0x00573178`; complete bounds
-remain open. Use bounded attested disassembly before accepting the next
-provisional extents or extending the prefix.
+The [last reviewed random initializers](PLAYER_SHOT_RANDOM_TAIL_INITIALIZATION.md)
+have a complete private 164-byte proof. The independently compiled prefix now
+covers entries 0..31 / 128 bytes at `0x00573178`, including all nonzero heads
+in that interval. Later zeros do not establish bounds or another object's
+identity. Publish the two callbacks next. PlayerStorage.hpp gains two
+nonvirtual declarations; captured includes select 332 old units / 99 providers.
+With two new units, the planned validation scope is 334 / 100 plus valid
+private contexts. Keep `.analysis/gpt61-shot-last-initialize/` and its
+Last-private.obj pair. Private proof adds no exact credit.
 
 Keep `.analysis/gpt61-shot-position-initialize/`, its frozen inputs, complete
 proof and Position-private.obj pair. The two target callbacks retain common
