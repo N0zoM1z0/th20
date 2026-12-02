@@ -25,18 +25,21 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-Review `0x005011D0` and the larger adjacent initializers next. The attested
-`native.txt` and `helpers.txt` under `.analysis/gpt61-shot-angle-initialize/`
-already cover this callback, `0x005010A0` and the 32-byte position-X addition
-at `0x00506030`. Reconcile their complete protocols before adding a Motion
-interface and expanding its include closure. The independently compiled
-initialize prefix covers entries 0..17 / 72 bytes at `0x00573178`; complete
-array bounds remain open.
+The [position and retained-target batch](PLAYER_SHOT_POSITION_INITIALIZATION.md)
+has a complete private proof: eight natural contributions / 1,375 bytes, 382
+instruction heads and 76 independent relocations. The typed initialize prefix
+now covers entries 0..28 / 116 bytes at `0x00573178`; complete bounds remain
+open. Publish this batch next. Changed declarations belong to PlayerStorage.hpp,
+Motion.hpp and Player.hpp. Captured includes select 591 old units / 165
+providers; with eight new units the validation scope is 599 / 166, plus seven
+valid private contexts. Keep `.analysis/gpt61-shot-position-initialize/` and
+its Position-private.obj pair. Private proof adds no exact credit.
 
-Keep the angle batch's frozen `inputs/Angles.cpp`, captured headers, proof and
-Angles-private.obj pair. The native RNG expression retains subtraction by pi
-inside its denominator. The player-relative callback uses Shot minus Player,
-adds signed two-degree spread and sets speed 16. Coincident XY uses pi/2.
+The target callbacks retain common-return goto joins, including eight native
+jumps absent from Ghidra's listings. The biased callback retains its nested
+ternary and the second Player vector getter; Player +0x20C4's wider role is
+unknown. Keep the preceding angle batch's frozen inputs, proof and private
+object pair: its eighteen-entry prefix remains useful independent evidence.
 
 The [main initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) remains private.
 Its latest contribution has exactly two unresolved four-byte data fields:
