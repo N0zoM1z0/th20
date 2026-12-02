@@ -72,6 +72,14 @@ source-present/nonexact, with no exact or authored credit. The private
 102-byte control proves the original binding and ABI; it does not replace
 the maintained source. Keep this forwarding question open.
 
+The pinned 14.44.35207 headers explain the current boundary: `type_traits`
+marks both forward overloads and move with `_MSVC_INTRINSIC`.
+`yvals_core.h` selects that macro from `__has_cpp_attribute(msvc::intrinsic)`.
+A private attribute-availability control can test this compiler/header choice
+without changing the anonymous capture. It has not run; wait for the active
+consumer replay before compiling another probe. If useful, its affected
+canonical scope is only the Phase provider and its two gameplay units.
+
 ## Compiler findings and validation scope
 
 Locked MSVC 19.44.35211 x86 C++20 with `/Od /Ob0 /GS /Gy /Zl /arch:SSE2
