@@ -1,10 +1,11 @@
 # PlayerShot target selection and horizontal sweep
 
-The complete callback at `0x00501BE0` now matches a private natural C++ build:
-844 bytes and 47 independently bound relocations. Its two 29-byte second-Timer
-bridges also match. The complete owned EH graph adds an eight-byte cleanup,
-five INT3 bytes, a 39-byte handler and 44-byte metadata. Canonical acceptance
-awaits the three-header include closure; no new exact credit is recorded yet.
+Natural C++ reproduces the complete callback at `0x00501BE0`: 844 bytes and
+47 independently bound relocations. It and two 29-byte second-Timer bridges
+are accepted canonical units, adding 902 authored exact bytes. The complete
+owned EH graph includes an eight-byte cleanup, five INT3 bytes, a 39-byte
+handler and 44-byte metadata. The two compiler entries receive no authored
+credit.
 
 ## Timer protocol and source ordering
 
@@ -14,6 +15,13 @@ it converts to float and calls the existing floating add. The separate
 `Timer::operator+=`. Its complete code is shared with the existing
 PlayerFeedback forwarding member. This distinguishes two native operations
 that the provisional source assigned to the same integer operator role.
+
+A complete-provider scan also found the old integer call inside the particle
+event's unconfigured forwarding helper. The corrected Timer interface makes
+its aggregate adapter unnecessary: the group now owns Timer directly.
+The event's 51 bytes and folded 26-byte operation remain unchanged under the
+shared operator identity. Complete constructor, allocation, configuration and
+current nonexact update controls also preserve every runtime contribution.
 
 With that interface, `timer_2c += amount` generates the entire 29-byte Shot
 bridge at `0x00505FA0`. An ordinary `timer_2c.add(amount)` call had produced
@@ -66,14 +74,22 @@ cleanup head. Complete locked-target decoding and the unique emitted graph
 establish the two compiler entries missing from the provisional inventory.
 
 Evidence is `.analysis/gpt61-shot-sweep/`: isolated `inputs/`, bounded native
-queries, `private-proof.log`, `timer-role-control.log` and focused failed
-controls. Successful private pairs are Frame-private.obj and Controls-private.obj
-under `build/gpt61-shot-sweep/`. The frame profile is locked MSVC 19.44.35211
-x86 C++20, `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
+queries, private and canonical proof logs, `timer-role-control.log`,
+`particle-role-control.log`, scoped replay logs and `products-check.log`.
+Canonical pairs are Frame.obj and Controls.obj with their receipts under
+`build/gpt61-shot-sweep/`. The frame profile is locked MSVC 19.44.35211 x86
+C++20, `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
 
-Timer.hpp, PlayerStorage.hpp and EnemyController.hpp have 1,554 old units in
-457 captured providers. The two new source providers add five units: three
-authored roots totaling 902 bytes and two compiler entries. All seven known
-context/state-frame pairs are affected. Replay this closure with source
-filters and retain the old provider content under the reviewed Timer role
-rename; unrelated inputs reuse their passing evidence.
+Timer.hpp, PlayerStorage.hpp, EnemyController.hpp and the particle-group
+header have 1,554 old units in 457 captured providers. The extra particle
+header adds no providers beyond Timer's closure. The two new sources add five
+units in two providers: three authored roots and two compiler entries.
+
+Fresh scoped replay passes all 1,559 units in 459 providers. All 457 old
+providers conserve complete runtime content under the reviewed integer-add
+role correction and removal of the identical particle forwarding adapter.
+All seven affected context/state-frame providers were rebuilt, retain their
+complete runtime content and have valid receipts. Both new canonical providers
+retain the validated private runtime. The target and 560 unaffected
+canonical/frontier/private files retain their hashes. All validation jobs
+are terminal; unchanged inputs reuse this passing evidence.

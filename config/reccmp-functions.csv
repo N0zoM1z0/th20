@@ -967,7 +967,7 @@ th20::PlayerRecord::add_reward,0x004A9DE0,function
 th20::EclManager::set_subroutine_index,0x00540530,function
 th20::EclLoader::select_index,0x00540230,function
 th20::EclManager::select_subroutine_index,0x005401D0,function
-th20::Timer::operator+=,0x004297A0,function
+th20::Timer::add(int),0x004297A0,function
 th20::PlayerFeedback::record_hit,0x004FB3A0,function
 th20::EnemyState::integer_argument_destination,0x004AA9E0,function
 th20::EnemyState::float_argument_destination,0x004AA980,function
@@ -2465,3 +2465,8 @@ th20::Enemy::targeting_disabled,0x0047A3E0,function
 th20::EnemyState::targeting_disabled,0x0047A370,function
 th20::PlayerShot::update_homing,0x00501820,function
 th20::EnemyController::nearest_target,0x004AAC00,function
+th20::PlayerShot::set_secondary_timer,0x00506A70,function
+th20::PlayerShot::advance_secondary_timer,0x00505FA0,function
+th20::PlayerShot::update_targeted_sweep,0x00501BE0,function
+th20::PlayerShot::update_targeted_sweep::iterator_cleanup,0x0056A5D0,function
+th20::PlayerShot::update_targeted_sweep::eh_handler,0x0056A5DD,function

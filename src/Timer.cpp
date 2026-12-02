@@ -21,12 +21,12 @@ std::int32_t Timer::operator%(std::int32_t divisor) const {
     return current % divisor;
 }
 
-void Timer::operator+=(std::int32_t amount) {
+void Timer::add(std::int32_t amount) {
     add(static_cast<float>(amount));
 }
 
 void Timer::subtract(std::int32_t amount) {
-    *this += static_cast<std::int32_t>(-static_cast<std::uint32_t>(amount));
+    add(static_cast<std::int32_t>(-static_cast<std::uint32_t>(amount)));
 }
 
 void Timer::operator-=(std::int32_t amount) {

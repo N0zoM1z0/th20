@@ -52,6 +52,7 @@ struct Timer {
     void set_from_current(const Timer& source);
     void set(float value);
     void add(float delta);
+    void add(std::int32_t amount);
     // Direct VM fractional advance; intentionally bypasses clock/mode scaling.
     void add_unscaled(float delta);
     std::int32_t tick();

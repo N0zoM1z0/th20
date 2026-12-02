@@ -52,6 +52,7 @@ struct EnemyController : TaskInfo {
     Enemy* find(std::uint32_t identifier);
     bool has_identifier(std::uint32_t identifier);
     EnemyHandle nearest_target(const Vector3& position, float radius);
+    IntrusiveList<Enemy>& enemy_list();
     bool graze_reward_active();
     std::int32_t count() const;
     std::int32_t capacity() const;

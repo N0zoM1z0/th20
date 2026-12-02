@@ -965,7 +965,7 @@ th20::PlayerRecord::add_reward
 th20::EclManager::set_subroutine_index
 th20::EclLoader::select_index
 th20::EclManager::select_subroutine_index
-th20::Timer::operator+=
+th20::Timer::add(int)
 th20::PlayerFeedback::record_hit
 th20::EnemyState::integer_argument_destination
 th20::EnemyState::float_argument_destination
@@ -2462,3 +2462,8 @@ th20::Enemy::targeting_disabled
 th20::EnemyState::targeting_disabled
 th20::PlayerShot::update_homing
 th20::EnemyController::nearest_target
+th20::PlayerShot::set_secondary_timer
+th20::PlayerShot::advance_secondary_timer
+th20::PlayerShot::update_targeted_sweep
+th20::PlayerShot::update_targeted_sweep::iterator_cleanup
+th20::PlayerShot::update_targeted_sweep::eh_handler

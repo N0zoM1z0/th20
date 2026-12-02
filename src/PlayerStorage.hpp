@@ -26,6 +26,7 @@ struct PlayerWordFlags {
         struct { std::uint32_t low1:1, focused:1, high30:30; } focus_view;
         // Native bits 6..7 store the current two-bit Player movement mode.
         struct { std::uint32_t low6:6, mode:2, high24:24; } mode_6_view;
+        struct { std::uint32_t low2:2, mode:4, high26:26; } shot_target_view;
     };
 };
 static_assert(sizeof(PlayerWordFlags) == 4);
@@ -123,6 +124,10 @@ struct PlayerShot {
     Context* context;
     PlayerShot();
     std::int32_t update_homing();
+    std::int32_t update_targeted_sweep();
+    Timer& secondary_timer_ref();
+    void set_secondary_timer(std::int32_t value);
+    void advance_secondary_timer(std::int32_t amount);
     Timer& timer_ref();
     std::int32_t update_follow_beam();
     std::int32_t update_phase_beam();
