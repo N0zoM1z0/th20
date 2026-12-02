@@ -1,10 +1,11 @@
 # TH20 reconstruction handoff
 
-The [seven Shot motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md)
-are accepted: 1,189 authored exact bytes and 63 independently bound
-relocations. The float-18 binding uses the independently accepted beam_growth
-object. Two known float lanes and six unknown words share one real parameter
-aggregate, preserving the complete old constructor. All validation jobs are terminal.
+The [growing-beam callback](PLAYER_SHOT_GROWING_BEAM_RECONSTRUCTION.md)
+at `0x00502DB0` now has complete private 447-byte proof, with 28 independent
+relocations. C++14 sequencing and braced Vector2 materialization resolve the
+C++20 argument-staging gap without changing shared ABIs. The 47-byte scale
+setter also agrees. Public publication and canonical acceptance are pending.
+At this private-evidence checkpoint, canonical replay scope is zero.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -13,6 +14,14 @@ MSVC and headless Ghidra serial and at reduced priority. Use only the attested
 `scripts/ghidra.py` project for analysis.
 
 ## Latest evidence and validation
+
+Current private evidence is `.analysis/gpt61-shot-growing-beam/`: native
+listings, actual-interface argument probes and `private-proof.log`. Preserve
+`inputs/`, Frame-cpp14.obj, Frame-modern.obj, Argument14.obj and Argument20.obj
+with their receipts until publication. The parent uses a C++14 profile and the
+setter the existing C++20 profile. Do not migrate the shared Motion getter or
+normalization contract: those private controls did not close the mismatch.
+
 
 Evidence is `.analysis/gpt61-shot-retirement/`: attested listings,
 `grouped-complete-proof.log`, `canonical-proof.log`, `scoped-replay.log` and
@@ -50,13 +59,11 @@ registration-call layout remain open. The public +0x4C size parameter is a
 nullable const Vector2 pointer; retain the older private header in isolation.
 Neither remaining parent has exact credit.
 
-For a fresh bounded callback, continue at `0x00502DB0` (447 bytes). Its
-attested decompilation is retained in
-`.analysis/gpt61-shot-strip/dependencies.c`. Reconcile the complete boundary
-and DamageRegion/Animation dependencies before publication. Other large open
-owners are listed in the [backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live
-progress from the canonical ledgers with
-`scripts/repo-python scripts/report-reconstruction-status.py --summary`.
+Publish the growing-beam callback and configure its existing scale setter.
+PlayerStorage.hpp currently has 272 old units in 83 providers. The two new
+providers would give 274 scoped comparisons in 85 providers, plus the
+include-affected nonexact context. Derive the closure from current receipts.
+Other large open owners remain in the [backlog](RE_OPEN_BOSS_BACKLOG.md).
 
 ## Protected products
 
