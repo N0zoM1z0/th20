@@ -1,76 +1,66 @@
 # TH20 reconstruction handoff
 
-The [PlayerShot homing protocol](PLAYER_SHOT_HOMING_RECONSTRUCTION.md) is
-accepted. The complete 887-byte callback, 386-byte nearest-target search and
-two target filters add 1,395 authored exact bytes. The 17-byte Motion getter
-matches with origin under review. All 516 affected units pass in 143 fresh
-providers. Complete runtime is conserved under ten reviewed Enemy ID relocation
-roles and the getter return identity. Use `gpt-6.1-sol:` commits and push stable
-checkpoints. All native jobs are terminal.
+The [targeted-sweep callback](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md)
+is accepted in `9f34a235`: the complete 844-byte body and two 29-byte Timer
+bridges add 902 authored exact bytes. The owned cleanup, handler and metadata
+also pass. All validation jobs are terminal. This session ends with handoff
+and storage cleanup; no further native reconstruction was started.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
-Python through `scripts/repo-python`. Keep native writes, MSVC and headless
-Ghidra serial and at reduced priority. Query only the attested
-`scripts/ghidra.py` project.
+Python through `scripts/repo-python`. Use the current session's
+`gpt-6.1-sol:` commit prefix and push stable checkpoints. Keep native writes,
+MSVC and headless Ghidra serial and at reduced priority. Use only the attested
+`scripts/ghidra.py` project for analysis.
 
-## Current evidence and next work
+## Latest evidence and validation
 
-Current evidence is `.analysis/gpt61-shot-homing/`: attested native/interface
-queries, isolated `inputs/`, `before-enemy-types/`, `public-before/`,
-private/canonical proofs, `type-controls.log`, `type-role-changes.json`,
-`affected-replay.log`, `new-replay.log` and `products-check.log`. Canonical
-pairs are Homing.obj, Nearest.obj and Controls.obj under
-`build/gpt61-shot-homing/`. The callback has 236 raw instructions, including
-four jumps omitted by Ghidra, and all 50 relocations agree. Its Timer predicate
-is less-than-60; after that threshold the valid-target speed path has no cap.
+Evidence is `.analysis/gpt61-shot-sweep/`: attested native queries, isolated
+`inputs/`, `public-before/`, private/canonical proof logs, Timer and particle
+role controls, scoped replay logs and `products-check.log`. Canonical pairs
+are Frame.obj and Controls.obj under `build/gpt61-shot-sweep/`.
 
-EnemyState's own/parent IDs, EnemySpawn +0x50 and the Enemy getter now use
-EnemyHandle consistently. Eight full private provider controls and canonical
-replay preserve all code bytes under ten constructor/assignment/read/return
-role corrections. The separate state ID at +0x188 stays Identifier32.
+The 33-byte integer conversion at `0x004297A0` is `Timer::add(int)`. The
+26-byte forwarding operator at `0x0045C300` shares PlayerFeedback's existing
+physical head. The particle group now owns Timer directly; its redundant
+aggregate adapter is removed. Direct getter comparison and real transition
+expression boundaries reproduce the sweep's load order and NOP placement.
+The Timer provider retains its original `/GS-` profile.
 
-Validation covered six changed headers and the getter definition: 511 old
-units / 140 providers, plus five new units / three providers. Infinite/Line/VM
-context and Player state-frame were rebuilt unchanged. All seven known
-context/state-frame receipts remain valid. The target and 1,186 unaffected
-canonical/frontier/private files retain their hashes. Reuse passing evidence
-for unchanged inputs. Closed object preimages and completed type controls were
-removed after checking 1,481 retained hashes; source hypotheses remain.
+Four headers and Timer/Storage/particle sources affected 1,554 old units in
+457 providers; five new units use two providers. Fresh scoped replay passes
+all 1,559 units in 459 providers. Complete old runtime is conserved under the
+reviewed Timer role correction and identical adapter removal. All seven known
+context/state-frame providers were rebuilt unchanged and retain valid receipts.
+The target and 560 unaffected product files retain their hashes.
 
-The [844-byte targeted sweep](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md)
-now passes complete private comparison with its two 29-byte Timer bridges
-and full 13/39/44-byte EH graph. Evidence is `.analysis/gpt61-shot-sweep/`;
-retain Frame-private.obj, Controls-private.obj, Timer.obj and PlayerStorage.obj
-with their receipts under `build/gpt61-shot-sweep/`. The integer conversion
-at `0x004297A0` is modeled as Timer::add(int); the 26-byte forwarding operator
-shares `0x0045C300`. Both full old providers retain runtime content under this
-role rename. Direct getter comparison and actual transition expressions close
-the remaining load-order and NOP gaps. No return ABI is changed.
+The handoff cleanup changes documentation and generated progress only, with
+replay scope zero. Closed object preimages and resolved private probes were
+removed after checking retained hashes. Source hypotheses, unique native
+queries, proof logs and unresolved compiler contexts remain. Reuse passing
+evidence for unchanged inputs.
 
-Next publish the three headers, two existing Timer/Storage source corrections
-and two new providers, then replay the captured closure: 1,554 old units /
-457 providers plus five new units / two providers. All seven known
-context/state-frame pairs are affected. Inventory the two compiler entries
-at `0x0056A5D0` and `0x0056A5DD`; their unique metadata is `0x005AB4DC`.
-Keep the Timer provider's original /GS- profile. Canonical acceptance is still
-pending, so the authored ledger has no new sweep credit. This knowledge-only
-checkpoint changes no native graph and requires zero replay units.
-
-The [beam-hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) remains private:
-1,645 source bytes versus 1,652 native bytes. Its position temporary and
-registration-call layout remain open. The handle getter and DamageRegion
-length setter have public canonical owners; the public +0x4C size parameter
-is a nullable const Vector2 pointer. Its older private header stays isolated.
+## Next useful native work
 
 The [2,949-byte live-shot initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
-and [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
-remain private. Preserve `build/gpt61-player-shot-fire/Initialize-private.obj`
-and `build/gpt61-shot-controller/Update-private.obj` with their receipts. The
-initializer needs independent callback-table identities and migration from
-its private uint64 setter hypothesis to the public three-word contract.
-The controller's 856-byte baseline differs in jump layout. Neither has exact
-credit. The accepted follow/phase/homing callbacks supply more independent
-member identities for the initializer's tables.
+remains private, with a complete 2,972-byte contribution including its switch
+table. Independently identify all four callback tables and the zero Vector3;
+zero bytes alone cannot identify the +0x48 table. Migrate its old uint64 setter
+hypothesis to the public three-word contract before publication. The accepted
+follow/phase/homing/sweep callbacks provide independent member identities.
+
+The [1,652-byte beam-hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) has a
+1,645-byte private candidate. Position-temporary materialization and the
+registration-call layout remain open. The public +0x4C size parameter is a
+nullable const Vector2 pointer; retain the older private header in isolation.
+The [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
+has a 856-byte private baseline with an unresolved jump-layout difference.
+None of these three parents has exact credit.
+
+For a fresh bounded callback, inspect the provisional 711-byte entry at
+`0x00502F70`; reconcile its complete boundary and dependencies before choosing
+source or acceptance scope. Other large open owners are listed in the
+[backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live progress from the canonical
+ledgers with `scripts/repo-python scripts/report-reconstruction-status.py --summary`.
 
 ## Protected products
 
@@ -80,10 +70,16 @@ Its embedded title/replay label is 1.00c in the same file. Keep `../game_exe/`,
 shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
-Keep all manifest object/receipt pairs. Six nonexact context pairs remain
-under `build/gpt61-yellow-reimu/`; the current nonexact state-frame pair is
-`build/gpt61-player-shot-fire/StateFrame.obj` and its receipt. Keep current
-private baselines under `build/gpt61-shot-hit/`, `build/gpt61-shot-frame/`,
-`build/gpt61-shot-phase/` and `build/gpt61-shot-homing/`. Claims stays
-header-only. Generate progress from canonical ledgers with
-`scripts/repo-python scripts/report-reconstruction-status.py --summary`.
+Keep every manifest object/receipt pair, the six nonexact context pairs in
+`build/gpt61-yellow-reimu/`, and the current nonexact StateFrame.obj pair in
+`build/gpt61-player-shot-fire/`. Retain these unresolved Shot baselines with
+their receipts and private source/include contexts:
+
+- `build/gpt61-player-shot-fire/Initialize-private.obj`;
+- `build/gpt61-shot-controller/Update-private.obj`;
+- `build/gpt61-shot-hit/Hit-private.obj`, Interfaces-private.obj and Position-cpp20.obj.
+
+Other open Draw, particle, Bullet argument-staging and SDK copy-chain contexts
+remain retained. Closed follow/phase/homing/sweep private object duplicates
+are superseded by their canonical providers. `config/claims.csv` stays
+header-only.

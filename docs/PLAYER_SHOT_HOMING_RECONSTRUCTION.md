@@ -92,7 +92,7 @@ Evidence is `.analysis/gpt61-shot-homing/`: attested queries, isolated
 `type-controls.log`, captured role changes and scoped validation logs. The
 source, compiler and complete canonical comparison determine acceptance.
 
-## Adjacent 844-byte callback remains private
+## Adjacent targeted sweep is accepted
 
 The target-selection callback at `0x00501BE0` uses Shot flag bits 2 through 5,
 the same target filter and the real Enemy intrusive-list lifetime. Its trigger
@@ -107,6 +107,7 @@ The second Timer advances through the original `0x00505FA0` bridge.
 The first private candidate was 846 bytes against 844 native bytes. A later
 [targeted-sweep reconstruction](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md)
 closes its ordered float branches, transition expression boundaries and Timer
-protocol. The complete 844-byte body and 29-byte bridges now pass privately;
-canonical acceptance remains pending. The earlier ordinary integer forwarding
-method produced 37 bytes, and a void-return form did not close that gap.
+protocol. The complete 844-byte body and two 29-byte bridges now pass canonical
+replay, including the full owned EH graph and the four-header consumer closure. The
+earlier ordinary integer forwarding method produced 37 bytes; the separate
+native Timer add/operator roles resolve that bridge.

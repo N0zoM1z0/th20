@@ -88,7 +88,7 @@ static/live call flow rather than names guessed from nearby telemetry.
 2. Follow the eight C2 worker threads from their task-entry/dispatch path and locate the per-function compile work.
 3. Identify the C2 functions responsible for SSE scalar lowering, physical-register selection, and spill insertion, then inspect their live operands/register state for the four residual mode35/36/45/46 scale expressions.
 4. Keep all compiler probes targeted to `AnimationDrawBoss.cpp`; do not run a full cold replay for each experiment.
-5. Preserve each useful source/codegen frontier in a local commit with the required `gpt-web:` prefix. A successful compile or commit is not exactness evidence; only the repository's canonical targeted replay can establish accepted exactness.
+5. Preserve each useful source/codegen frontier in a local commit with the commit prefix requested for the current session. A successful compile or commit is not exactness evidence; only the repository's canonical targeted replay can establish accepted exactness.
 
 ## 2026-11-27 typed-IL segment and worker-dispatch follow-up
 
