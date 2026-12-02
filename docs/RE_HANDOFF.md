@@ -32,6 +32,31 @@ shot_option at `0x005060A0`. The Shot animation file is Player +0x24; the primar
 animation_file_ref remains +0x1C. The clamped PlayerRecord getters write back.
 The state-2 frame callback preserves both native zero-return paths.
 
+The next source publication is the [target/wave initialization batch](PLAYER_SHOT_TARGET_INITIALIZATION.md):
+228/374-byte callbacks, a 25-byte pattern getter and 47-byte Angle multiplication
+match all 674 bytes, 195 native heads and 41 independent relocations privately.
+A compiled four-entry prefix independently locates the initialize table base
+without using the initializer operand; full array bounds remain open.
+The generic Angle operation's authored origin remains unreviewed.
+The Angle operation also matches under its existing canonical /GS- /fp:strict
+profile, so keep it in Angle.cpp. The pattern getter uses controller +0x12580;
+existing shot_frame at +0x12400 remains separate. The wave initializer uses the
+SHT +0x24 float amplitude for selector 2 and the process player-0 pattern clock.
+
+Keep `.analysis/gpt61-shot-target-initialize/inputs/`, the failed sine-first
+expression, native attestation/proofs and both private build pairs in
+`build/gpt61-shot-target-initialize/`. Captured includes for Angle.hpp,
+PlayerStorage.hpp and PlayerShotRecord.hpp select 1,454 old units in 408
+providers before new units. Use `publication-scope.json` and rederive if inputs
+change. Public native inputs and acceptance ledgers remain unchanged by this
+investigation; canonical replay scope is zero.
+
+Read-only [SHT resource evidence](PLAYER_SHOT_RESOURCE_SELECTORS.md) finds 856
+records in the two hash-verified original members. All unknown selectors are
+zero; the 43 selector-2 amplitudes are approximately three degrees. This does
+not locate the zero-only table or prove complete array bounds. Preserve the
+small ignored extraction/probe context under `.analysis/gpt61-sht-selectors/`.
+
 The latest private initializer still has exactly two unresolved four-byte data
 fields: the zero-only table at contribution +0x1B7 and independent origin at
 +0x21D. Its diagnostic agrees on 124/126 relocation fields and 2,964/2,972 bytes,
