@@ -72,7 +72,10 @@ at `0x0057324C..0x00573270`. The 458-byte explosion appears twice, at
 confirms complete 46-byte and 21-byte bodies: the former requests sound 40 at
 the supplied position.x before returning finish_hit(), while the latter only
 returns finish_hit(). Both retain the ECX Shot receiver, return EAX and use
-RET 16. Their natural member declarations and canonical builds remain open;
+RET 16. Both now have complete private natural-member matches and independently
+locate the hit-table base through a compiled typed prefix; see the
+[initializer evidence](PLAYER_SHOT_INITIALIZATION_FRONTIER.md#independent-hit-table-identity).
+Maintained member declarations and canonical builds remain open;
 the listing and attestation are `.analysis/gpt61-beam-circle/native.txt` and
 `native-query.log`. The data neighborhood is retained in
 `hit-table-neighbors.txt`. Complete array extents and the null-only callback

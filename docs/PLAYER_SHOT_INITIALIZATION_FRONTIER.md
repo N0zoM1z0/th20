@@ -53,7 +53,8 @@ DamageRegion, lookup and constructor controls preserve complete runtime bytes
 under the reviewed tags. The [frame batch](PLAYER_SHOT_FRAME_RECONSTRUCTION.md)
 now publishes the coherent value types and validates their captured closure.
 
-All four callback-table identities need independent evidence. In particular,
+The hit-table base now has independent evidence, described below. The other
+three callback-table identities still need independent evidence. In particular,
 the +0x48 selector references a zero-only table near the other arrays;
 zero bytes alone cannot identify its address. Complete canonical replay must
 include the owned switch table and all 126 relocations. The zero Vector3 at
@@ -73,3 +74,36 @@ hypothesis. The current object and receipt are
 `build/gpt61-player-shot-fire/Initialize-private.obj` and its receipt.
 The initializer remains private. Its shared type corrections use the frame
 batch's replay scope; its unresolved callback tables receive no exact credit.
+
+## Independent hit-table identity
+
+A compiled typed member-pointer prefix uniquely locates the hit table at
+`0x00573248` without using the initializer's table-load operand. Its eleven
+four-byte entries are null, effect hit, beam hit, continuous hit, explosion,
+sound hit, expanding explosion, visual hit, growing visual hit, standard hit
+and explosion again. Seven distinct canonical callback bodies establish eight
+entries; two complete private callback matches establish the remaining two
+nonzero entries. All ten data relocations agree with the native HIGHLOW sites.
+The full 44-byte pattern occurs once in read-only data.
+
+The 21-byte standard hit at `0x00504160` returns finish_hit(). The 46-byte
+sound hit at `0x00504180` first requests sound 40 using the supplied position.x,
+then returns finish_hit(). Natural members with the established four-argument
+hit signature reproduce both complete bodies, four independently bound
+relocations and RET 16 under the locked C++20 beam profile. The private header
+adds only these two nonvirtual declarations; public native inputs are unchanged.
+
+This establishes a base-address binding for the initializer's hit-table
+reference. The complete array extent remains open: the following zero word is
+not included in the proven prefix. The other three table identities, origin
+identity and setter migration remain open. Neither private callback receives
+canonical or authored exact credit yet.
+
+Evidence is `.analysis/gpt61-hit-table/`: `inputs/PlayerStorage.hpp`,
+`inputs/Hits.cpp`, `final-build.log`, `prove.py` and `proof.log`. The retained
+private pair is `build/gpt61-hit-table/Hits-private.obj` and its receipt.
+Native callback listings and attestation are reused from
+`.analysis/gpt61-beam-circle/native.txt` and `native-query.log`. Publication
+requires maintained member declarations, captured consumer-closure validation
+and canonical callback units. This investigation has zero canonical replay
+units, two complete private function comparisons and the data-prefix proof.

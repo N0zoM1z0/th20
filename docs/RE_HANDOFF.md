@@ -47,10 +47,19 @@ Circle.obj and its receipt under `build/gpt61-beam-circle/` are canonical.
 The beam origin is independently bound by the initializer's anchor-six setter
 at `0x005050AC`; this edge cannot accept the initializer's own relocation. The
 [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) still needs
-independent callback-table/origin identities and migration from its old uint64
-setter hypothesis. The remaining bounded callbacks are `0x00504180` and
+three independent callback-table identities, its origin identity and migration
+from the old uint64 setter hypothesis. The hit-table base is now independently
+located at `0x00573248` by a compiled typed 44-byte prefix; the initializer's own
+operand is not used. Full array bounds remain open. Evidence and private inputs
+are `.analysis/gpt61-hit-table/`, with Hits-private.obj and its receipt under
+`build/gpt61-hit-table/`. Preserve this active private context. Public native
+inputs and acceptance ledgers are unchanged by this investigation; its canonical
+replay scope is zero.
+
+The remaining bounded callbacks are `0x00504180` and
 `0x00504160`: attested complete 46-byte sound-40-and-finish and 21-byte
-finish-only members, both RET 16. Their maintained declarations and canonical
+finish-only members, both RET 16 and privately matched in full. Their maintained
+declarations and canonical
 builds remain open; see the
 [hit-member neighborhood](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md).
 Other open owners are in the
