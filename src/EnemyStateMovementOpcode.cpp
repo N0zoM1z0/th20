@@ -343,7 +343,7 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         break;
     case 427:
         for (std::int32_t i = 0; i < static_cast<std::int32_t>(state.movements.size()) - 1; ++i) {
-            state.position_ref() += state.movements[i + 1].motion.position_copy();
+            state.position_ref() += state.movements[i + 1].motion.operator Vector3();
         }
         state.movements.resize(1);
         state.movements[0].motion.set_position({});

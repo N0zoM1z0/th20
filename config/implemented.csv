@@ -359,7 +359,7 @@ th20::IntrusiveIterator<DamageRegion>::advance
 th20::IntrusiveIterator<DamageRegion>::differs
 th20::DamageRegion::DamageRegion
 th20::DamageRegion::update
-th20::Motion::position_copy
+th20::Motion::operator Vector3
 th20::Vector3::operator/=
 th20::FunctionChainNode::FunctionChainNode
 th20::FunctionChainNode::shutdown_callback_value
@@ -2495,3 +2495,8 @@ th20::PlayerShot::hit_visual
 th20::PlayerShot::hit_growing_visual
 th20::PlayerShot::hit_explosion
 th20::PlayerShot::hit_expanding_explosion
+th20::DamageRegion::width_value
+th20::AnimationPoolOwner::set_handle_rotation
+th20::AnimationHandle::set_rotation
+th20::geometry::beam_circle_intersections
+th20::PlayerShot::hit_beam

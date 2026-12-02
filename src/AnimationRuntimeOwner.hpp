@@ -34,6 +34,7 @@ struct AnimationPoolOwner : NativeAnimationResetHooks {
     // Native 246-byte pool-owner interruption: handle ID then event code.
     // The whole 456-byte resolve_handle remains a separate open function.
     void interrupt_handle(std::uint32_t index, std::int32_t event);
+    void set_handle_rotation(std::uint32_t index, float value);
     void set_handle_position(std::uint32_t index, const Vector3& position);
 };
 static_assert(std::is_empty_v<NativeAnimationResetHooks>);

@@ -64,6 +64,7 @@ public:
     void set_length(float value);
     void set_beam_angle(float value);
     std::int32_t damage_value() const;
+    float width_value() const;
     void set_value_a0(std::int32_t value);
     void set_bit6(std::uint32_t value);
     void set_speed(float value);

@@ -360,7 +360,7 @@ th20::IntrusiveIterator<DamageRegion>::advance,0x00411C30,function
 th20::IntrusiveIterator<DamageRegion>::differs,0x00411BB0,function
 th20::DamageRegion::DamageRegion,0x004BFFB0,function
 th20::DamageRegion::update,0x004C03D0,function
-th20::Motion::position_copy,0x0048BD70,function
+th20::Motion::operator Vector3,0x0048BD70,function
 th20::Vector3::operator/=,0x004C0240,function
 th20::FunctionChainNode::FunctionChainNode,0x00411A70,function
 th20::FunctionChainNode::shutdown_callback_value,0x00411700,function
@@ -2498,3 +2498,8 @@ th20::PlayerShot::hit_visual,0x00503EE0,function
 th20::PlayerShot::hit_growing_visual,0x00503FC0,function
 th20::PlayerShot::hit_explosion,0x00503B70,function
 th20::PlayerShot::hit_expanding_explosion,0x00503D40,function
+th20::DamageRegion::width_value,0x004C4B70,function
+th20::AnimationPoolOwner::set_handle_rotation,0x00450520,function
+th20::AnimationHandle::set_rotation,0x00450560,function
+th20::geometry::beam_circle_intersections,0x004AAA80,function
+th20::PlayerShot::hit_beam,0x00503450,function

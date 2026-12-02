@@ -9,7 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [PlayerShot beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) — complete private 1,652-byte callback and four controls totaling 1,820 bytes. Motion value conversion, effect publication scope and z-store order close all 416 parent instructions and 72 relocations. Independent initializer evidence binds the origin for this beam comparison. The interrupted canonical run and candidate caches are preserved; the public graph is restored and acceptance remains pending.
+- [PlayerShot beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) — canonical 1,652-byte callback and four controls totaling 1,820 bytes; four authored roots add 1,769 bytes and geometry origin remains pending. Motion value conversion, effect publication scope and ordered z stores close all 416 parent instructions and 72 relocations. Independent initializer evidence binds the beam origin. All 1,540 affected units pass in 511 providers, with complete old runtime and eight nonexact contexts preserved.
 
 - [PlayerShot continuous, explosion and visual hits](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md) — ten exact roots add 1,809 bytes, with all 536 native instruction heads and 106 relocations checked. Recovers SHT radius-growth storage and natural list arguments, and gives the existing scale-range body its actual Animation owner. All 946 affected units pass in 293 fresh providers, with complete old runtime and VM/context preservation.
 

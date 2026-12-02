@@ -36,7 +36,8 @@ struct Motion {
     Motion();
     Motion& operator=(const Vector3& input);
     Vector3& position_ref();
-    Vector3 position_copy() const;
+    // Returns a copy of the current position.
+    operator Vector3() const;
     void set_position(const Vector3& input);
     void add_position(const Vector3& input);
     float position_x() const;

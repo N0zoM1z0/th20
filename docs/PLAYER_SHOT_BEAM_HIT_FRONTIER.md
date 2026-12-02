@@ -1,14 +1,15 @@
 # PlayerShot beam-hit reconstruction
 
-The complete hit callback at `0x00503450` now privately reproduces all 1,652
+The complete hit callback at `0x00503450` now canonically reproduces all 1,652
 native bytes, 416 reviewed instruction heads and 72 independently bound
 relocations. Four interface controls add 168 bytes, giving five complete
-private contributions totaling 1,820 bytes. The existing 38-byte Motion copy
+contributions totaling 1,820 bytes. The existing 38-byte Motion copy
 head also matches as a position-value conversion. All use locked MSVC
 19.44.35211 x86 C++20, `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-The public graph was restored for the requested handoff after validation was
-interrupted. Canonical publication and acceptance remain pending; no new exact
-credit is added.
+Fresh locked builds and complete canonical replay pass all 1,540 affected units
+in 511 providers. Four authored roots add 1,769 exact bytes; the complete
+51-byte geometry bridge retains its unresolved origin and receives no authored
+credit.
 
 ## Recovered hit protocol
 
@@ -95,11 +96,12 @@ handle, Timer, length and damage controls reuse their canonical owners.
 
 ## Evidence and publication scope
 
-Evidence is `.analysis/gpt61-beam-hit-list/`: `phase-proof.log`,
+Evidence is `.analysis/gpt61-beam-hit-list/`: `canonical-proof.log`,
+`resume-build.log`, `resume-replay.log`, `products-check.log`, `phase-proof.log`,
 `consumer-proof.log`, the independent origin export and attestation log,
-`phase-inputs/`, conversion probes and `rejected-expression-controls.patch`. Keep
-PhaseHit.obj, PhaseInterfaces.obj, TypedMotion.obj, PhaseEnemy.obj and the
-movement/probe pairs under `build/gpt61-beam-hit-list/` until acceptance.
+conversion probes and `rejected-expression-controls.patch`. Canonical providers
+are Hit.obj and Interfaces.obj under `build/gpt61-beam-hit-list/`; Movement.obj
+retains the nonexact movement consumer with its real public source path.
 The original 1,645-byte baseline and its isolated headers remain unchanged.
 Original callback and geometry evidence is retained under
 `.analysis/gpt61-shot-controller/` and `.analysis/gpt61-shot-hit/`.
@@ -107,9 +109,14 @@ Original callback and geometry evidence is retained under
 Publication changes six shared headers, Motion.cpp and the maintained movement
 consumer, and adds two sources. Captured dependencies select 1,535 old units in
 509 providers. Five new physical entries give 1,540 scoped comparisons in 511
-providers, plus eight affected nonexact contexts, including the movement
-consumer. The interrupted run passed 504 comparisons; 108 fresh provider pairs
-are cached with the exact candidate patch and source/configuration copies. The
-public graph and its old products were then restored. The [handoff](RE_HANDOFF.md)
-describes resuming with those caches and records existing stale receipts.
-Cleanup itself changes no native inputs and has replay scope zero.
+providers, plus eight affected nonexact contexts. The resumed run reused 108
+hash-checked provider pairs, freshly built the remaining 403 providers and
+completed every selected comparison with `--existing-objects`.
+
+All 509 old providers retain their complete runtime sections and relocation
+identities under only the proven Motion symbol rename. All eight nonexact
+contexts also retain complete runtime and valid receipts; the movement consumer
+needs no anonymous-namespace substitution with its real source path. Both new
+canonical providers conserve the validated private runtime. The target and 452
+unaffected product files retain their hashes, as do all captured inputs of the
+four isolated unresolved Shot baselines.

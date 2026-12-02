@@ -10,7 +10,7 @@ struct PlayerShotRecord {
     std::uint32_t word_24;
     std::int8_t anchor, kind;
     std::int16_t animation_script, sound;
-    std::uint16_t word_2e;
+    std::int16_t word_2e;
     std::uint16_t word_30;
     std::int8_t secondary_interval, secondary_phase;
     std::int32_t animation_end_frame, group;
