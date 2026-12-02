@@ -68,6 +68,14 @@ The later [beam-hit proof](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) uses this
 initializer's anchor-six branch as independent evidence for the beam's origin
 reference. That evidence does not establish this initializer's own relocation.
 
+A bounded attested xref review, corroborated by PE HIGHLOW entries, finds only
+the initializer referencing `0x005731FC`, and only initializer and beam
+referencing the origin or its interior. The adjacent `plyshot.cpp:184 ShotInf`
+label at `0x00573284` belongs to the controller's free-list exhaustion allocation
+path at `0x00506210`; its adjacency does not bind the origin. Evidence is
+`.analysis/gpt61-shot-data-identities/`: `xrefs.txt`, `native.txt`, query logs,
+`scan.py` and `scan.log`. No additional direct consumer resolves either field.
+
 Evidence is `.analysis/gpt61-player-shot-fire/`: `owner-fire.txt`,
 `interfaces-frame.txt`, `shot-interfaces.txt`, `shot-update-callbacks.txt`,
 `shot-hit-dispatch.txt` and their attested logs; `native.asm` contains the

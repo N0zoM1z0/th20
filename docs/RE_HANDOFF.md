@@ -20,7 +20,16 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The next useful work is the [main initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md).
+Publish the [six length/spread initializers](PLAYER_SHOT_SPREAD_INITIALIZATION.md)
+next. Their private proof covers 1,017 complete bytes, 292 native heads and
+60 independent relocation fields. The two header changes select 298 old units
+in 94 providers; with six new units the scope is 304 units / 95 providers,
+plus StateFrame.obj and Movement.obj. Public native inputs and acceptance
+remain unchanged in this investigation, with zero canonical replay. Keep the
+private source, failed expression attempts and Spread-private.obj pair under
+the matching `gpt61-shot-spread-initialize` analysis/build directories.
+
+The [main initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) remains private.
 Its latest private contribution still has exactly two unresolved four-byte
 data fields: the zero-only callback table at +0x1B7 and independent origin at
 +0x21D. The diagnostic agrees on 124/126 relocation fields and 2,964/2,972
