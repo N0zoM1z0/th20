@@ -28,7 +28,9 @@ and the [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#th
 The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) retains a
 private NONEXACT candidate and needs independent table identities. The
 [1,652-byte hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) now has a complete
-private byte/relocation proof; canonical publication and acceptance are pending.
+private byte/relocation proof. Canonical validation was interrupted for the
+requested handoff; the full candidate and partial build cache are preserved,
+and public source is restored. Publication and acceptance remain pending.
 
 The [2,227B GDI text core](GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and
 [2,245B glyph compositor](GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md) are now

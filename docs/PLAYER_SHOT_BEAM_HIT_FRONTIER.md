@@ -6,7 +6,9 @@ relocations. Four interface controls add 168 bytes, giving five complete
 private contributions totaling 1,820 bytes. The existing 38-byte Motion copy
 head also matches as a position-value conversion. All use locked MSVC
 19.44.35211 x86 C++20, `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-Canonical publication and acceptance are pending; no new exact credit is added.
+The public graph was restored for the requested handoff after validation was
+interrupted. Canonical publication and acceptance remain pending; no new exact
+credit is added.
 
 ## Recovered hit protocol
 
@@ -45,7 +47,7 @@ rename. The independent damage-query caller also consumes EAX for its three-word
 assignment. The position-copy operation has one maintained body.
 
 A scope containing effect creation and handle publication supplies the native
-NOP after registration. The published EffectInfo interface stays a scalar word.
+NOP after registration. The maintained EffectInfo interface stays a scalar word.
 A by-value AnimationHandle alternative matches the complete 79-byte callee but
 shrinks the independently exact Enemy caller from 1,371 to 1,362 bytes, so it is
 rejected. With the scalar interface, the complete Enemy provider, including EH
@@ -95,7 +97,7 @@ handle, Timer, length and damage controls reuse their canonical owners.
 
 Evidence is `.analysis/gpt61-beam-hit-list/`: `phase-proof.log`,
 `consumer-proof.log`, the independent origin export and attestation log,
-`phase-inputs/`, conversion probes and failed expression controls. Keep
+`phase-inputs/`, conversion probes and `rejected-expression-controls.patch`. Keep
 PhaseHit.obj, PhaseInterfaces.obj, TypedMotion.obj, PhaseEnemy.obj and the
 movement/probe pairs under `build/gpt61-beam-hit-list/` until acceptance.
 The original 1,645-byte baseline and its isolated headers remain unchanged.
@@ -105,5 +107,9 @@ Original callback and geometry evidence is retained under
 Publication changes six shared headers, Motion.cpp and the maintained movement
 consumer, and adds two sources. Captured dependencies select 1,535 old units in
 509 providers. Five new physical entries give 1,540 scoped comparisons in 511
-providers, plus affected nonexact contexts. Current public native inputs are
-unchanged, so this private-evidence checkpoint has canonical replay scope zero.
+providers, plus eight affected nonexact contexts, including the movement
+consumer. The interrupted run passed 504 comparisons; 108 fresh provider pairs
+are cached with the exact candidate patch and source/configuration copies. The
+public graph and its old products were then restored. The [handoff](RE_HANDOFF.md)
+describes resuming with those caches and records existing stale receipts.
+Cleanup itself changes no native inputs and has replay scope zero.
