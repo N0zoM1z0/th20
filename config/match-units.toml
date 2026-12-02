@@ -45431,7 +45431,7 @@ relocations = [
 [units.stone_yellow_reimu2_phase]
 source = "src/StoneYellowReimu2Phase.cpp"
 object = "build/gpt61-yellow-reimu/Phase.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
 functions = ["th20::StoneYellowReimu2Inf::update_phase"]
 symbol = "?update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ"
 target_address = 0x00536280
@@ -45484,7 +45484,7 @@ relocations = [
 [units.stone_yellow_reimu2_phase_callback]
 source = "src/StoneYellowReimu2Phase.cpp"
 object = "build/gpt61-yellow-reimu/Phase.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
 functions = ["th20::StoneYellowReimu2Inf::update_phase::<lambda>::operator()"]
 symbol = "??R<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@QBE@AAUVector3@3@@Z"
 target_address = 0x00535C50
@@ -45550,4 +45550,47 @@ relocations = [
   { offset = 0xB, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
   { offset = 0x17, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
   { offset = 0x1E, type = "REL32", symbol = "?retire@DamageRegion@th20@@QAEXXZ", target = 0x004C1F30 },
+]
+
+[units.stone_yellow_reimu2_callback_constructor]
+source = "src/StoneYellowReimu2Phase.cpp"
+object = "build/gpt61-yellow-reimu/Phase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::function<int(th20::Vector3&)>::function<StoneYellowReimu2Inf::phase_predicate&>"]
+symbol = "??$?0AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@$0A@@?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z"
+target_address = 0x00535900
+size = 102
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$?0AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@$0A@@?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z", target = 0x00567C8D },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0?$_Func_class@HAAUVector3@th20@@@std@@QAE@XZ", target = 0x00413F80 },
+  { offset = 0x3A, type = "REL32", symbol = "??$forward@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@std@@YAAAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@AAV1?8??234@UAEHXZ@@Z", target = 0x0040B280 },
+  { offset = 0x46, type = "REL32", symbol = "??$_Reset@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@?$_Func_class@HAAUVector3@th20@@@std@@IAEXAAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z", target = 0x00535A80 },
+]
+
+[units.stone_yellow_reimu2_callback_unwind]
+source = "src/StoneYellowReimu2Phase.cpp"
+object = "build/gpt61-yellow-reimu/Phase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::StoneYellowReimu2Inf::phase_callback::unwind"]
+symbol = "__unwindfunclet$??$?0AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@$0A@@?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z$0"
+target_address = 0x00567C80
+size = 8
+compare_size = 13
+relocations = [
+  { offset = 0x4, type = "REL32", symbol = "??1?$_Func_class@HAAUVector3@th20@@@std@@QAE@XZ", target = 0x00414310 },
+]
+
+[units.stone_yellow_reimu2_callback_eh_handler]
+source = "src/StoneYellowReimu2Phase.cpp"
+object = "build/gpt61-yellow-reimu/Phase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::StoneYellowReimu2Inf::phase_callback::eh_handler"]
+symbol = "__ehhandler$??$?0AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@$0A@@?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z"
+target_address = 0x00567C8D
+size = 29
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x14, type = "DIR32", symbol = "__ehfuncinfo$??$?0AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@$0A@@?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z", target = 0x005A985C },
+  { offset = 0x19, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]

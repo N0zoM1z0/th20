@@ -66,19 +66,33 @@ self-referential EH metadata independently identify the constructor at
 `0x00535900`. No relocation field in either gameplay parent selects its own
 destination.
 
-The maintained anonymous closure emits a **93-byte** constructor: current
-MSVC makes its forwarding calls intrinsic. This SDK producer is recorded as
-source-present/nonexact, with no exact or authored credit. The private
-102-byte control proves the original binding and ABI; it does not replace
-the maintained source. Keep this forwarding question open.
+The maintained anonymous producer now matches under the Phase-only
+`config/msvc-out-of-line-utility.hpp` compatibility input. The pinned
+14.44.35207 `type_traits` marks forward and move with `_MSVC_INTRINSIC`;
+the native code retains their ordinary out-of-line calls. Forced inclusion
+of the small configuration header disables that optimization annotation
+before the stock template definitions are parsed. The C++ bodies and the
+installed SDK are unchanged. This recipe is scoped to the observed Phase
+translation unit; it does not establish the original game's global SDK or
+compiler settings.
 
-The pinned 14.44.35207 headers explain the current boundary: `type_traits`
-marks both forward overloads and move with `_MSVC_INTRINSIC`.
-`yvals_core.h` selects that macro from `__has_cpp_attribute(msvc::intrinsic)`.
-A private attribute-availability control can test this compiler/header choice
-without changing the anonymous capture. It has not run; wait for the active
-consumer replay before compiling another probe. If useful, its affected
-canonical scope is only the Phase provider and its two gameplay units.
+The default recipe emitted a 93-byte constructor, 75-byte reset and 32-byte
+call dispatcher. A command-line override of `__has_cpp_attribute` left the
+intrinsic annotation active and changed no runtime bytes. Redeclaring the
+primary forward templates with noinline after their definitions also changed
+nothing. Explicitly removing the annotation restored the complete 102-byte
+constructor, 90-byte reset, 53-byte implementation constructors and 41-byte
+dispatcher. All six complete virtual contributions match. Move's emitted
+109 bytes are the native 104-byte code body plus five compiler-owned INT3
+bytes, all compared; those bytes must not be discarded as a mismatch.
+
+Three canonical producer/EH units compare 139 code bytes and five owned
+INT3 bytes. The complete 44-byte metadata record, including both cleanup and
+self references, also matches. The two omitted compiler entries are now
+inventoried separately. They and the library constructor add no authored
+credit. Fresh Phase compilation preserves the two accepted 726/75-byte game
+bodies, and all five units pass canonical replay. This input has exactly one
+captured provider; the completed shared-header scope is reused.
 
 ## Compiler findings and validation scope
 
@@ -116,5 +130,7 @@ Evidence is `.analysis/gpt61-yellow-reimu/`: attested factory, owner,
 interface, native, array and shot queries; `private-proof.log`; the private
 interface/callback controls; `new-replay.log`, `remaining-replay.log`,
 `frontier-recheck.log`, `products-check.log`; and the captured affected
-providers. Canonical outputs are `Phase.obj`, `Options.obj` and
+scope. Forwarding evidence is `forwarding-canonical-proof.log`,
+`forwarding-replay.log` and `forwarding-products-check.log`, with the bounded
+attribute/forwarding controls. Canonical outputs are `Phase.obj`, `Options.obj` and
 `DamageRetire.obj` under `build/gpt61-yellow-reimu/`.

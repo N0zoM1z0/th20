@@ -4,8 +4,7 @@ The complete YellowReimu2 option/phase protocol is now accepted: four authored
 units match 1,353 bytes. Its affected-only validation passes 1,347 units in
 454 fresh providers, plus six nonexact frontier rebuilds with unchanged
 complete candidates and runtime contributions. All native jobs are terminal.
-The source checkpoint is `4b58c913`; the final acceptance checkpoint follows
-this handoff update. Continue using `gpt-6.1-sol:` commits.
+The source checkpoint is `4b58c913`; authored acceptance is `fbf4f8fa`. Continue using `gpt-6.1-sol:` commits.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
 `scripts/repo-python`. Query only the attested `scripts/ghidra.py` project.
@@ -21,10 +20,13 @@ correcting the former const-reference callback declaration. The center
 parameter stays const. The existing 388-byte cancellation body retains all
 bytes and relocation roles under the corrected type.
 
-The maintained anonymous-lambda SDK constructor is still 93/native 102 bytes.
-A private named control matches the original complete 102-byte constructor
-and its EH graph to establish the binding; it adds no exact credit. Preserve
-that source/ABI frontier and the controls in `.analysis/gpt61-yellow-reimu/`.
+The anonymous-lambda SDK producer now matches under the Phase-only
+`config/msvc-out-of-line-utility.hpp` compatibility input. Three canonical
+constructor/EH units compare 139 code bytes plus five owned INT3 bytes, with
+the complete 44-byte metadata graph independently matched. One fresh Phase
+provider preserves its two game units and passes all five canonical units.
+Library/compiler support adds no authored credit. Other providers reuse the
+completed shared-header evidence.
 
 Four changed shared headers selected 1,343 existing units in 451 providers.
 The corrected Bullet provider and three new providers passed five units
@@ -41,12 +43,19 @@ private native/interface/callback proofs. Canonical objects/receipts are
 `build/gpt61-yellow-reimu/`. The fresh six frontier pairs are in the same
 build directory.
 
-Next, test the documented private attribute-availability control for the
-93/native-102 SDK producer. This is a local compiler-profile question; only
-the Phase provider and its two exact gameplay units need replay if its
-recipe changes. Do not repeat the completed shared-header closure. The
-constructor remains source-present/NONEXACT until a maintained reproducible
-unit and complete canonical comparison establish otherwise.
+Forwarding validation is `forwarding-canonical-proof.log`,
+`forwarding-profile-build.log`, `forwarding-replay.log` and
+`forwarding-products-check.log`. The compatibility input is captured by
+exactly one canonical provider. The constructor's six virtual contributions
+and 44-byte metadata also match in the independent full-object proof.
+
+Next, continue a larger concrete Weapon owner with the now established
+mutable callback ABI and native forwarding boundaries. The adjacent Yellow
+Marisa2 factory is `0x005381B0`; trace its allocation, constructor and vtable
+before assigning the 726-byte update at `0x00537730`. Reuse reviewed interfaces
+where actual receivers agree. The remaining Yellow Reimu2 gameplay/lifetime
+methods are also open. Do not repeat the completed shared-header closure for
+unchanged inputs.
 
 Recent accepted checkpoints remain:
 
@@ -79,7 +88,8 @@ No playable whole build has been linked or runtime-validated.
 
 Keep all manifest object/receipt pairs and active private controls. The six
 current Dialogue, Draw, Infinite, Line, Particle and VM frontier pairs are in
-`build/gpt61-yellow-reimu/`. Their previous pairs and the affected canonical
-preimages are captured under `.analysis/gpt61-yellow-reimu/before/` for the
-completed runtime comparison. Phase/Progress canonical pairs remain in
+`build/gpt61-yellow-reimu/`. The completed provider preimages and superseded frontier pairs were removed
+after checking retained hashes. The old callback ABI pair remains under
+`.analysis/gpt61-yellow-reimu/before/`; `profile-before/` retains the useful
+93-byte producer baseline. Native evidence and the independent controls remain. Phase/Progress canonical pairs remain in
 `build/gpt61-weapon-stone-effect-scopes/`. Claims remains header-only.

@@ -5651,7 +5651,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005358C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535900,library,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
+0x00535900,library,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-FORWARDING-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005359B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -7027,6 +7027,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00567600,compiler,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x00567750,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership
 0x005679A0,compiler,CrtIosLifetime,exclude,high,docs/CRT_IOS_BASE_LIFETIME_ORIGIN_BOUNDARY_REVIEW.md; Complete 29B __ehhandler$?_Tidy@ios_base@std@@AAEXXZ and owned alignment/EH reviewed against full CRT ios.obj contribution and original instructions/relocation roles.
+0x00567C80,compiler,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-FORWARDING-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
+0x00567C8D,compiler,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-FORWARDING-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00567CB0,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership
 0x00567CBD,compiler,CxxRuntime,exclude,high,docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md; complete queue constructor/guard compiler EH ownership
 0x00567CE0,compiler,CxxRuntime,exclude,high,"docs/GLYPH_OFFSET_PMR_FIVE_PARENTS_NATIVE_FRONTIER.md; Complete 13B contribution strictly replays as glyph_growth_eh_cleanup_13, including all relocation fields. Growth EH handler, padded cleanup and full 44B state metadata independently checked. No authored-game credit."
