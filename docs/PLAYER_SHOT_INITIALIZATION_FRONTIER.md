@@ -1,0 +1,60 @@
+# PlayerShot initialization frontier
+
+The 2,949-byte function at `0x00504E90` initializes a `PlayerShot`, not its
+controller. Its full contribution is 2,972 bytes: the body, three alignment
+bytes and five switch destinations at `0x00505A18`. The private C++20
+`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` candidate has
+that extent and 126 relocation fields under locked compiler 19.44.35211.
+Every byte outside those fields agrees with the Japanese Steamless target.
+No new exact credit is assigned.
+
+## Native ownership and ABI findings
+
+- `0x00506D80` binds Shot+0x118 to the player index, +0x120 to Context and
+  +0x11C to the Player's controller. `0x00506480` selects a 0x78-byte record:
+  the signed packed identifier shifts arithmetically by eight to index the
+  existing 0x5D4-byte SHT tail; its low byte selects the record in that group.
+- Shot+0x110 retains the option pointer; +0x10C retains the animation file.
+  Shot+0x98 is an Angle, assigned through `0x00452F20`. Controller+0x12560
+  is also an Angle, assigned by the 333-byte initialization at `0x00504BD0`.
+  Controller+0x124E0 stores Shot pointers; +0x12558 stores the SHT pointer.
+- The signed anchor byte is masked to four bits. Zero uses the supplied
+  position, six uses the zero vector at `0x00573278`, and other values select
+  Option+0x78, the previous fixed position, before IntPoint conversion.
+- The angle branches test `>=1000`, then `>=995`; reversed less-than tests
+  change unordered floating-point behavior. Animation orientation reads
+  Base+0x4A2 bits 5..7. Type 2 scales by 1.0; other types use 0.8 with the
+  controller flag or 1.1 without it.
+- Shot+0x40 takes a frame argument in addition to its ECX receiver and returns
+  an integer. The 1,198-byte Shot update at `0x00504480` calls +0x44 without
+  stack arguments and retires the shot on a nonzero result. The nearby
+  853-byte `0x00505A30` is the controller update.
+- The independent damage bridge at `0x004BFCD0` resolves the Shot, then calls
+  +0x4C with a position reference, an integer and two floats, consuming its
+  integer return. Callback `0x005032D0` uses `RET 16`, despite Ghidra's initial
+  no-argument void hypothesis. The +0x48 signature remains unresolved.
+- Setter `0x00506BF0` stores one low word but uses `RET 12`; the initializer
+  pushes index, 1 and 0. A 64-bit value parameter is a private hypothesis.
+  Check its other callers before publishing that declaration.
+
+## Compiler evidence and remaining work
+
+The final five ordinary-byte differences were in copying the returned damage
+identifier into Shot+0xDC. A coherent private DamageHandle return/storage
+hypothesis removes them. A builtin bit-cast of the aggregate instead adds
+locals and produces a 2,996-byte contribution. Preserve both observations;
+compare the existing Hit controller, DamageRegion, lookup and constructor
+providers before changing the public types.
+
+All four callback-table identities need independent evidence. In particular,
+the +0x48 selector references a zero-only table near the other arrays;
+zero bytes alone cannot identify its address. Complete canonical replay must
+include the owned switch table and all 126 relocations.
+
+Evidence is `.analysis/gpt61-player-shot-fire/`: `owner-fire.txt`,
+`interfaces-frame.txt`, `shot-interfaces.txt`, `shot-update-callbacks.txt`,
+`shot-hit-dispatch.txt` and their attested logs; `native.asm` contains the
+initializer instructions. `inputs/` retains the private source and header
+hypothesis. The current object and receipt are
+`build/gpt61-player-shot-fire/Initialize-private.obj` and its receipt.
+The public reconstruction graph is unchanged; replay scope is zero.

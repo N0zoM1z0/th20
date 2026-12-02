@@ -40,15 +40,19 @@ orbit and 33/70/94-byte geometry operations. Its complete 1,747-unit header
 replay and six frontier rebuilds remain valid for unchanged inputs. The
 old PlayerStorage ABI pair remains in that batch's private before directory.
 
-Next, trace the larger provisional 2,949-byte function at `0x00504E90`,
-with the adjacent PlayerShotController firing path at `0x00504D40`,
-`0x00505D90` and `0x00505E40`, before assigning its owner or source API.
-The attested `shot-and-scale.txt` in `.analysis/gpt61-yellow-reimu/` already
-covers `0x00505E40`; reuse it. The maintained PlayerShotData prefix in
-`src/ShotData.hpp` is 0x5D4 with 121 three-word rows and a relocatable offset
-tail. Preserve its established schema while reviewing the actual callers,
-0x78-byte records and controller field +0x12558. No new claim is assigned to
-that larger function yet.
+The next [PlayerShot initialization frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
+now has a complete private 2,972-byte contribution: the 2,949-byte body,
+three alignment bytes and its 20-byte switch table. All non-relocation bytes
+agree. No public source, type or acceptance input has changed for this work;
+its replay scope is zero. Preserve `.analysis/gpt61-player-shot-fire/inputs/`
+and the private Initialize object/receipt under `build/gpt61-player-shot-fire/`.
+Next compare the coherent DamageHandle return/storage hypothesis against the
+existing Hit controller, DamageRegion, lookup and constructor providers;
+check the setter's RET 12 contract and independently identify the callback
+tables, especially the zero-only +0x48 selector. Do not accept the parent
+from ordinary-byte agreement. Its actual 1,198-byte Shot update is `0x00504480`;
+`0x00505A30` is the controller update. Reuse the attested firing-path evidence,
+including `shot-and-scale.txt` under `.analysis/gpt61-yellow-reimu/`.
 
 ## Protected products
 
