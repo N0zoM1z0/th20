@@ -30,6 +30,15 @@ native class preclear and value initialization without adding noexcept. The
 canonical constructor and full 86/29/36-byte pool graph retain their previous
 bytes. Private struct hypotheses and their exact receipts stay intact.
 
+The [outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) has a complete
+private proof: four roots / 947 bytes and the full 13/39/44-byte EH graph.
+Publish it next with four nonvirtual declarations in PlayerStorage.hpp,
+Player.hpp, GameController.hpp and WeaponStoneInfo.hpp. Captured includes select
+457 old units / 135 providers; six new units in two providers make the planned
+scope 463 / 137 plus affected valid private contexts. Preserve frozen
+`.analysis/gpt61-shot-frame-audit/` inputs, proof and both private object pairs.
+Postfix Timer increments and the firing-phase scope preserve the native frame.
+
 Preserve `.analysis/gpt61-shot-group-protocol/`, its frozen inputs and
 Groups-private.obj pair. The independently located main initializer keeps both
 unknown data fields held out, without using a dispatch caller operand. The
