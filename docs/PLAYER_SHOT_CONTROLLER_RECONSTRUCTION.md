@@ -1,4 +1,4 @@
-# PlayerShotController initialization and weapon dispatch
+# PlayerShotController initialization, firing and weapon dispatch
 
 The controller's complete 333-byte initialization at `0x00504BD0` matches
 natural C++, including all 17 relocation fields. It binds the selected
@@ -7,6 +7,10 @@ initializes all 256 Shot objects before appending them to the free list.
 The primary and secondary firing timers start at -1; the remaining initial
 values include an Angle computed from the native negative-pi and 2.0 globals.
 All 301 affected configured comparisons pass in 89 fresh providers.
+
+The complete 853-byte firing update at `0x00505A30` is also accepted, with
+243 native instruction heads and 39 independently bound relocations. Its
+source-only replay needs one fresh provider; see the control-flow finding below.
 
 | Native function | Bytes | Relocations |
 | --- | ---: | ---: |
@@ -81,40 +85,50 @@ providers and the affected Player state-frame, with unchanged target and
 receipts remain valid. Canonical objects and receipts are Initialize.obj and
 Dispatch.obj under `build/gpt61-shot-controller/`.
 
-## The 853-byte firing frontier
+## The 853-byte controller update
 
-The adjacent controller update at `0x00505A30` remains private. It latches
-input bit 1, gates firing on Player state 1 and suppression bit 2, dispatches
-only when the primary Timer reports a change, and cycles the primary and
-secondary timers at 14 and 119. Input is queried afresh at each decision;
-only the view index is cached. `Timer::changed()` returns a full integer,
-not the boolean type inferred by the decompiler.
+The controller update at `0x00505A30` is canonical exact. It latches input
+bit 1, gates firing on Player state 1 and suppression bit 2, dispatches only
+when the primary Timer reports a change, and cycles the primary and secondary
+timers at 14 and 119. Input is queried afresh at each decision; only the view
+index is cached. `Timer::changed()` returns a full integer. An inactive Player
+clears the two observed controller fields and sets the primary Timer to -1.
 
-The natural nested-if candidate is 856 bytes with 39 relocations. Its
-remaining layout difference is the pair of branches near `0x00505B6C`:
-the target includes an unreachable short jump at `0x00505B6E`, omitted by
-Ghidra's inferred function body. Complete raw-byte inspection preserves it.
-The candidate emits an unreachable long jump instead, shifting the remaining
-code by three bytes. A negative-guard form produces 854 bytes but changes
-block order, so its smaller size does not improve instruction fidelity.
+The activation branch resets the secondary Timer only if negative, resets
+the primary Timer and jumps into the same primary-processing stage used by an
+already active cycle. Place that label inside the active-cycle `else` arm.
+Ordinary completion of an unsuccessful activation then skips primary processing
+and continues with the secondary Timer. This natural join reproduces both
+short jumps at `0x00505B6C` and `0x00505B6E`, including the unreachable second
+one omitted from Ghidra's inferred body, followed by the single long jump at
+`0x00505B70`.
 
-Bracing, label scope, a single-case switch, a constant-condition loop,
-explicit extra gotos, C++17, removing `/sdl` and `/Os` did not reproduce the
-native layout. The C++14 probe could not build the actual PMR interface.
-Reuse these observations and the preserved baseline before trying further
-compiler-context hypotheses. This parent has no new source or exact credit.
+The older 856-byte body puts a secondary-stage goto in the activation's inner
+`else`. It emits two long jumps instead. Adding a primary goto while retaining
+that inner `else` emits 860 bytes; moving the fallback goto outside it emits
+858. Joining inside the active-cycle arm gives all 853 bytes. The earlier
+negative-guard, bracing, constant-loop, switch, language-version and flag probes
+remain useful failed controls; the mismatch is resolved by the actual stage
+boundary without changing shared ABIs or the compiler profile.
 
-The largest unreconstructed hit callback in the reviewed table is index 2,
-`0x00503450`, provisionally 1,652 bytes. Its next bounded decompilation is
-`hit-callback-503450.txt` with an attested query log in this batch's private
-evidence directory. The bounded native export contains all 416 instructions,
-ending in RET 16. Reconstructing that body will also help identify the
-live-shot initializer's callback table independently.
+Locked MSVC 19.44.35211 x86 C++20 with
+`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` emits only the complete
+853-byte function: no tables, tails or EH contributions. All 243 instruction
+heads, internal branch destinations, 39 relocation fields and PE HIGHLOW
+positions agree. Callee and global bindings come from prior canonical owners.
 
-That decompilation tests the second callback argument for null and reads its
-first two float words. The earlier integer label from the opaque forwarding
-bridge is therefore a provisional semantic type; the 16-byte stack contract
-is unchanged. Review the geometry helper and native callers for a nullable
-Vector2 pointer before changing the public callback declaration. This body
-also passes `0x00573278` to an animation movement operation, providing another
-consumer to review for the initializer's unresolved zero-vector identity.
+Evidence is `.analysis/gpt61-shot-controller-frame/`: `private-proof.log`,
+`canonical-proof.log`, `scoped-replay.log` and `products-check.log`. The original
+attested listing is `.analysis/gpt61-player-shot-fire/native.asm`; complete
+locked-target decoding includes its omitted short jump. The stage-join source
+hypothesis and failed variants remain under
+`.analysis/gpt61-shot-controller/inputs/`. The canonical object/receipt pair is
+`build/gpt61-shot-controller/Update.obj`.
+
+Only the new `src/PlayerShotControllerUpdate.cpp` and its unit are executable
+inputs changed by this batch. Fresh source-filtered replay passes 1/1 unit in
+one provider. The canonical provider retains the complete private runtime;
+the target and all 1,440 old canonical object/receipt files retain their hashes.
+All seven known nonexact context/state-frame receipts remain valid. Canonical
+source supersedes the old 856-byte baseline and closed transition-probe product
+pairs, which were removed after checking retained hashes.

@@ -2469,3 +2469,4 @@ th20::PlayerShot::update_targeted_sweep::iterator_cleanup
 th20::PlayerShot::update_targeted_sweep::eh_handler
 th20::Motion::set_frozen
 th20::PlayerShot::update_cancellation_strip
+th20::PlayerShotController::update

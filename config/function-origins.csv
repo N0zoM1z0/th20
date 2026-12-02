@@ -4807,7 +4807,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00504D20,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00504D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00504E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00505A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00505A30,authored,PlayerShotController,authored,high,GPT61/SHOT-CONTROLLER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00505D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505F80,unknown,PlayerShot,review,medium,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md

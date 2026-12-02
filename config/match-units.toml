@@ -47034,3 +47034,53 @@ relocations = [
   { offset = 0x2B2, type = "REL32", symbol = "?cancel_in_rectangle@LaserController@th20@@QAEHABUVector3@2@0MHH@Z", target = 0x004C9DB0 },
   { offset = 0x2BF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.player_shot_controller_update]
+source = "src/PlayerShotControllerUpdate.cpp"
+object = "build/gpt61-shot-controller/Update.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::update"]
+symbol = "?update@PlayerShotController@th20@@QAEHXZ"
+target_address = 0x00505A30
+size = 853
+relocations = [
+  { offset = 0xB, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x10, type = "REL32", symbol = "?flag_19_set@GameController@th20@@QBEIXZ", target = 0x004AB2E0 },
+  { offset = 0x2B, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x30, type = "REL32", symbol = "?for_view@InputInf@th20@@QAEHH@Z", target = 0x00498FB0 },
+  { offset = 0x43, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x50, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x5D, type = "REL32", symbol = "?replay_current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004973A0 },
+  { offset = 0x92, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x99, type = "REL32", symbol = "?state_value@Player@th20@@QBEHXZ", target = 0x00411700 },
+  { offset = 0xAA, type = "REL32", symbol = "?shot_frame@PlayerShotController@th20@@QBEHXZ", target = 0x00506460 },
+  { offset = 0xC2, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0xCF, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0xDC, type = "REL32", symbol = "?replay_current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004973A0 },
+  { offset = 0x115, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
+  { offset = 0x12C, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x137, type = "REL32", symbol = "?reset_timer_12400@PlayerShotController@th20@@QAEXH@Z", target = 0x00506CD0 },
+  { offset = 0x14F, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
+  { offset = 0x161, type = "REL32", symbol = "?weapon_stone_info@Context@th20@@QAEPAVWeaponStoneInfo@2@XZ", target = 0x00464250 },
+  { offset = 0x172, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x179, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
+  { offset = 0x18A, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x19B, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x1B2, type = "REL32", symbol = "?shoot@WeaponStoneInfo@th20@@QAEXHHH@Z", target = 0x005331E0 },
+  { offset = 0x1C8, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x1DF, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x1EC, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x1F9, type = "REL32", symbol = "?replay_current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004973A0 },
+  { offset = 0x22C, type = "REL32", symbol = "??ZTimer@th20@@QAEXH@Z", target = 0x004C9170 },
+  { offset = 0x23F, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x258, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x26F, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x290, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x2A7, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x2B4, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x2C1, type = "REL32", symbol = "?replay_current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004973A0 },
+  { offset = 0x2F4, type = "REL32", symbol = "??ZTimer@th20@@QAEXH@Z", target = 0x004C9170 },
+  { offset = 0x307, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x320, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x34A, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]

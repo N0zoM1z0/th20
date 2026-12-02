@@ -2472,3 +2472,4 @@ th20::PlayerShot::update_targeted_sweep::iterator_cleanup,0x0056A5D0,function
 th20::PlayerShot::update_targeted_sweep::eh_handler,0x0056A5DD,function
 th20::Motion::set_frozen,0x00506E70,function
 th20::PlayerShot::update_cancellation_strip,0x00502F70,function
+th20::PlayerShotController::update,0x00505A30,function

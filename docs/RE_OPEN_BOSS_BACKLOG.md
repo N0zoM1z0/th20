@@ -20,11 +20,11 @@ the [deeper SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
 remains private and nonexact.
 
 PlayerShot's frame/bounds and following/phase/homing/sweep/cancellation callbacks are
-accepted. The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md),
-[1,652-byte hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) and
-[853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-firing-frontier)
-retain private NONEXACT candidates. The initializer needs independent table
-identities; the hit and controller bodies still differ in compiler layout.
+accepted, as is the [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update).
+The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) and
+[1,652-byte hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) retain private
+NONEXACT candidates. The initializer needs independent table identities; the
+hit body still differs in temporary materialization and registration layout.
 
 The [2,227B GDI text core](GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and
 [2,245B glyph compositor](GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md) are now
