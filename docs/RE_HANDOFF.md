@@ -21,12 +21,17 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The next initialize-table entries are 16/17, pointing to `0x00500FE0` and
-`0x00501110`. Review their complete control flow before accepting the provisional
-86/182-byte sizes. The independently proved prefix now covers entries 0..15.
-Keep the record-driven private source, failed separate-statement form and
-Record-private.obj pair under the matching `gpt61-shot-record-initialize`
-directories: its compiled data prefix remains useful. The vertical callback
+The [random-angle initialization batch](PLAYER_SHOT_ANGLE_INITIALIZATION.md)
+now has a complete private proof: 495 bytes across three Shot callbacks and
+one RNG helper, with 127 instruction heads and 30 independent relocations.
+The eighteen-entry typed prefix independently proves entries 16/17. Publish
+this bounded batch next, using captured PlayerStorage.hpp/GameRandom.hpp
+closures and complete runtime conservation. Private proof does not add exact
+credit. Keep `.analysis/gpt61-shot-angle-initialize/` and its Angles-private.obj
+pair. The RNG denominator retains its native subtraction by pi.
+
+Keep the record-driven private source and Record-private.obj pair under the
+matching `gpt61-shot-record-initialize` directories. The vertical callback
 consumes a random draw for every improving signed Y difference. The Option
 callback's three operations stay in one comma-return sequence. Changes to its
 canonical source also require the full 44-byte EH metadata proof and no-op
