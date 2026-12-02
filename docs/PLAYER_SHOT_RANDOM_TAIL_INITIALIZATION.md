@@ -2,9 +2,10 @@
 
 Two natural C++ callbacks reproduce 164 complete native bytes, 45 instruction
 heads and eleven independent relocations in the locked Japanese TH20 Steamless
-target. The private MSVC 19.44.35211 x86 profile is C++20 with
+target. The canonical MSVC 19.44.35211 x86 profile is C++20 with
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-Canonical publication is next; this checkpoint adds no exact credit.
+Fresh locked builds and complete canonical replay pass 334/334 affected units
+in 100 providers, adding both authored roots / 164 exact bytes.
 
 | Head | Bytes | Recovered operation |
 | --- | ---: | --- |
@@ -32,8 +33,24 @@ and `prepare.log`. The private pair is
 `build/gpt61-shot-last-initialize/Last-private.obj` with its receipt; the source
 is `inputs/Last.cpp`.
 
-Publication adds two nonvirtual declarations to PlayerStorage.hpp and the
-canonical source owner. Captured includes select 332 old units in 99 providers.
-The planned scope is 334 units / 100 fresh providers plus the valid affected
-private contexts. Compare the complete new provider and preserve all old runtime
-sections, relocations and protected products before accepting both roots.
+The canonical owner is `src/PlayerShotRandomTailInitialization.cpp`, built as
+`build/gpt61-shot-last-publication/Last.obj`. PlayerStorage.hpp gains two
+nonvirtual declarations. Captured includes select 332 old units in 99 providers;
+with the two new units, fresh builds and complete replay pass 334/334 units
+in 100 providers. All 99 old providers conserve complete runtime sections and
+relocation identities. Movement and StateFrame are refreshed and retain full
+runtime and valid receipts.
+
+The new provider preserves all private runtime except the 128-byte analysis
+prefix. All 1,948 protected files keep their hashes, as do captured headers of
+four original isolated ABI baselines. Evidence is
+`.analysis/gpt61-shot-last-publication/`: `old.json`, `items.json`,
+`contexts.json`, `replay.log` (including fresh builds), `contexts.log`,
+`driver.log`, `canonical-proof.log`, `products-proof.log` and `accept.log` for
+GPT61/SHOT-LAST-INITIALIZE-01.
+
+All nonzero functions in the reviewed initialize prefix are now canonical.
+The main initializer still needs independent identities for its zero-only
+callback table and shared origin. A bounded probe of natural readonly data
+producers is the next useful action; additional zero words are not evidence
+of array bounds.

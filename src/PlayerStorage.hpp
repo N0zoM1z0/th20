@@ -146,6 +146,8 @@ struct PlayerShot {
     std::int32_t initialize_horizontal_target(std::int32_t);
     std::int32_t initialize_vertical_target_spread(std::int32_t);
     std::int32_t initialize_noop(std::int32_t);
+    std::int32_t initialize_random_ten_degree_advance(std::int32_t);
+    std::int32_t initialize_quarter_scaled_random_angle(std::int32_t);
     std::int32_t initialize_horizontal_jitter_scale(std::int32_t);
     std::int32_t initialize_bottom_horizontal_jitter(std::int32_t);
     std::int32_t initialize_retained_target(std::int32_t);

@@ -1,21 +1,19 @@
 # TH20 reconstruction handoff
 
-The [position and retained-target batch](PLAYER_SHOT_POSITION_INITIALIZATION.md)
-is canonical. Seven authored roots add 1,343 exact bytes; the complete 32-byte
-Motion helper remains origin-pending. Fresh locked builds and complete
-canonical replay pass 599/599 affected units in 166 providers. All 165 old
-providers and seven private contexts conserve their complete runtime and
-relocation identities. All 1,802 protected files retain their hashes. Evidence
-is `.analysis/gpt61-shot-position-publication/`: `build.log`, `replay.log`,
+The [last reviewed random initializers](PLAYER_SHOT_RANDOM_TAIL_INITIALIZATION.md)
+are canonical, adding two authored roots / 164 exact bytes. Fresh locked builds
+and complete canonical replay pass 334/334 affected units in 100 providers.
+All 99 old providers and both live contexts conserve complete runtime and
+relocation identities. All 1,948 protected files retain their hashes. Evidence
+is `.analysis/gpt61-shot-last-publication/`: `replay.log`, `contexts.log`,
 `canonical-proof.log`, `products-proof.log` and `accept.log`. Derive current
 progress from the canonical ledgers.
 
-Changed inputs are six nonvirtual declarations in PlayerStorage.hpp, one each
-in Motion.hpp/Player.hpp and the new PlayerShotPositionInitialization.cpp owner.
-Captured includes select 591 old units / 165 providers; eight new units make
-the completed scope 599 / 166. No compiler or replay job is running. Closed
-publication preimages and one-off drivers are removed; retained products keep
-their hashes. Final documentation and cleanup have zero additional replay scope.
+Changed inputs are two nonvirtual PlayerStorage.hpp declarations and the new
+PlayerShotRandomTailInitialization.cpp owner. Captured includes select 332 old
+units / 99 providers; the completed scope with two new units is 334 / 100.
+No compiler or replay job is running. Final documentation and cleanup have zero
+additional replay scope.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
@@ -24,15 +22,12 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The [last reviewed random initializers](PLAYER_SHOT_RANDOM_TAIL_INITIALIZATION.md)
-have a complete private 164-byte proof. The independently compiled prefix now
-covers entries 0..31 / 128 bytes at `0x00573178`, including all nonzero heads
-in that interval. Later zeros do not establish bounds or another object's
-identity. Publish the two callbacks next. PlayerStorage.hpp gains two
-nonvirtual declarations; captured includes select 332 old units / 99 providers.
-With two new units, the planned validation scope is 334 / 100 plus valid
-private contexts. Keep `.analysis/gpt61-shot-last-initialize/` and its
-Last-private.obj pair. Private proof adds no exact credit.
+All nonzero functions in the reviewed initialize prefix are now canonical.
+The compiled prefix covers entries 0..31 / 128 bytes at `0x00573178`; complete
+bounds remain open. Keep `.analysis/gpt61-shot-last-initialize/` and its frozen
+inputs, proof and Last-private.obj pair. The next useful action is a bounded
+private probe of the genuine readonly data producers, including constant
+Vector3 initialization, to seek independent bindings for the two zero objects.
 
 Keep `.analysis/gpt61-shot-position-initialize/`, its frozen inputs, complete
 proof and Position-private.obj pair. The two target callbacks retain common
@@ -80,9 +75,8 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including the new
-`build/gpt61-shot-position-publication/Position.obj`, Angles.obj and previous
-Record, Horizontal,
-Spread, target-wave and Angle canonical providers. Preserve all six
+`build/gpt61-shot-last-publication/Last.obj`, Position.obj, Angles.obj and the
+Record, Horizontal, Spread, target-wave and Angle canonical providers. Preserve all six
 `build/gpt61-yellow-reimu/` context pairs, StateFrame.obj and Movement.obj.
 Keep the original isolated `build/gpt61-player-shot-fire/Initialize-private.obj`
 and `build/gpt61-shot-hit/Hit-private.obj`, Interfaces-private.obj and

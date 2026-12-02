@@ -48669,3 +48669,36 @@ relocations = [
   { offset = 0xE8, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0x10A, type = "REL32", symbol = "?set_angle@Motion@th20@@QAEXM@Z", target = 0x0047A560 },
 ]
+
+[units.shot_last_initialize_random_ten_degree_advance]
+source = "src/PlayerShotRandomTailInitialization.cpp"
+object = "build/gpt61-shot-last-publication/Last.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::initialize_random_ten_degree_advance"]
+symbol = "?initialize_random_ten_degree_advance@PlayerShot@th20@@QAEHH@Z"
+target_address = 0x00501770
+size = 78
+relocations = [
+  { offset = 0x13, type = "DIR32", symbol = "?process_bullet_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x18, type = "REL32", symbol = "?signed_unit@GameRandom@th20@@QAEMXZ", target = 0x004298E0 },
+  { offset = 0x28, type = "DIR32", symbol = "?native_pi@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x30, type = "DIR32", symbol = "__real@41900000", target = 0x00572644 },
+  { offset = 0x42, type = "REL32", symbol = "?advance_angle@Motion@th20@@QAEXM@Z", target = 0x0047A240 },
+]
+
+[units.shot_last_initialize_quarter_scaled_random_angle]
+source = "src/PlayerShotRandomTailInitialization.cpp"
+object = "build/gpt61-shot-last-publication/Last.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::initialize_quarter_scaled_random_angle"]
+symbol = "?initialize_quarter_scaled_random_angle@PlayerShot@th20@@QAEHH@Z"
+target_address = 0x005017C0
+size = 86
+relocations = [
+  { offset = 0x13, type = "DIR32", symbol = "?process_bullet_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x18, type = "REL32", symbol = "?centered_radians@GameRandom@th20@@QAEMXZ", target = 0x00504A60 },
+  { offset = 0x28, type = "DIR32", symbol = "__real@3e800000", target = 0x0056E718 },
+  { offset = 0x30, type = "DIR32", symbol = "?native_negative_pi@th20@@3MB", target = 0x0056E0F8 },
+  { offset = 0x38, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x4A, type = "REL32", symbol = "?set_angle@Motion@th20@@QAEXM@Z", target = 0x0047A560 },
+]

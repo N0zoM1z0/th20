@@ -4772,8 +4772,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00501580,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-POSITION-INITIALIZE-01; docs/PLAYER_SHOT_POSITION_INITIALIZATION.md
 0x005015A0,authored,PlayerShot,authored,high,GPT61/SHOT-MOTION-01; docs/PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md
 0x00501650,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-POSITION-INITIALIZE-01; docs/PLAYER_SHOT_POSITION_INITIALIZATION.md
-0x00501770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005017C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00501770,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-LAST-INITIALIZE-01; docs/PLAYER_SHOT_RANDOM_TAIL_INITIALIZATION.md
+0x005017C0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-LAST-INITIALIZE-01; docs/PLAYER_SHOT_RANDOM_TAIL_INITIALIZATION.md
 0x00501820,authored,PlayerShot,authored,high,GPT61/SHOT-HOMING-01; docs/PLAYER_SHOT_HOMING_RECONSTRUCTION.md
 0x00501BA0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00501BE0,authored,PlayerShot,authored,high,GPT61/SHOT-SWEEP-01; docs/PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md
