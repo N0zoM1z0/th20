@@ -37,6 +37,9 @@ No new exact credit is assigned.
   [1,652-byte hit-callback query](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
   tests that word for null and dereferences two float words, motivating a
   nullable Vector2-pointer review. The +0x48 signature remains unresolved.
+  The [beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) now
+  corroborates the size pointer through both geometry paths and the separate
+  query caller; its complete source remains private pending compiler matching.
 - Setter `0x00506BF0` stores one low word but uses `RET 12`; the initializer
   pushes index, 1 and 0. A 64-bit value parameter is a private hypothesis.
   Check its other callers before publishing that declaration.
