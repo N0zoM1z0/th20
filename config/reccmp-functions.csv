@@ -2482,3 +2482,9 @@ th20::PlayerShot::update_wandering,0x00502C50,function
 th20::PlayerShot::initialize_wandering,0x005015A0,function
 th20::PlayerShot::update_growing_beam,0x00502DB0,function
 th20::Animation::set_scale_x,0x004777F0,function
+th20::Animation::set_red,0x00506C60,function
+th20::Animation::set_green,0x00506C40,function
+th20::Animation::set_blue,0x00506C20,function
+th20::Animation::interrupt_mode1,0x00506A00,function
+th20::PlayerShot::finish_hit,0x00504AF0,function
+th20::PlayerShot::hit_effect,0x005032D0,function

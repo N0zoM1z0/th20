@@ -4788,7 +4788,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00502DB0,authored,PlayerShot,authored,high,GPT61/SHOT-GROWING-BEAM-01; docs/PLAYER_SHOT_GROWING_BEAM_RECONSTRUCTION.md
 0x00502F70,authored,PlayerShot,authored,high,GPT61/SHOT-STRIP-01; docs/PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md
 0x00503240,authored,PlayerShot,authored,high,GPT61/SHOT-MOTION-01; docs/PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md
-0x005032D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005032D0,authored,PlayerShot,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
 0x00503450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00503AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00503B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4802,7 +4802,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00504480,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00504950,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00504A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00504AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00504AF0,authored,PlayerShot,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
 0x00504BD0,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00504D20,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00504D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4845,7 +4845,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005069A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005069E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506A00,authored,Animation,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
 0x00506A20,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506A50,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506A70,authored,PlayerShot,authored,high,GPT61/SHOT-SWEEP-01; docs/PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md
@@ -4855,9 +4855,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506BC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506BF0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
-0x00506C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506C20,authored,Animation,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
+0x00506C40,authored,Animation,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
+0x00506C60,authored,Animation,authored,high,GPT61/SHOT-EFFECT-HIT-01; docs/PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md
 0x00506C80,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506CD0,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00506CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

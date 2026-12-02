@@ -284,6 +284,10 @@ public:
     void interpolate_color(std::int32_t duration, std::int32_t mode, const Color3& color);
     void interpolate_color(std::int32_t duration, std::int32_t mode,
                            std::uint32_t from, std::uint32_t to);
+    void set_red(std::uint8_t value);
+    void set_green(std::uint8_t value);
+    void set_blue(std::uint8_t value);
+    void interrupt_mode1();
     void set_alpha(std::uint8_t alpha);
     void interpolate_alpha(std::int32_t duration, std::int32_t mode, std::uint8_t alpha);
     void set_alpha_494(std::uint8_t alpha);

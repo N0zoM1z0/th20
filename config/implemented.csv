@@ -2479,3 +2479,9 @@ th20::PlayerShot::update_wandering
 th20::PlayerShot::initialize_wandering
 th20::PlayerShot::update_growing_beam
 th20::Animation::set_scale_x
+th20::Animation::set_red
+th20::Animation::set_green
+th20::Animation::set_blue
+th20::Animation::interrupt_mode1
+th20::PlayerShot::finish_hit
+th20::PlayerShot::hit_effect

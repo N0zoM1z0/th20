@@ -1,12 +1,12 @@
 # PlayerShot effect hit and damage completion
 
-Six natural C++ entries privately reproduce 693 complete native bytes:
+Six natural C++ entries canonically reproduce 693 complete native bytes:
 the 380-byte hit callback at `0x005032D0`, 216-byte damage completion at
 `0x00504AF0`, three 25-byte color setters and the 22-byte event-1 bridge.
 All 208 instruction heads and 43 independently bound relocations agree under
 locked MSVC 19.44.35211 x86 C++20,
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-Public publication and canonical replay remain pending; no exact credit is added.
+Fresh locked builds and complete canonical replay accept all six entries.
 
 ## Hit effect and completion protocol
 
@@ -28,9 +28,9 @@ damage after those side effects. A nonzero byte skips completion but still
 returns damage. Preserve the native unchecked animation handling.
 
 The native gate uses MOVSX, establishing signed byte storage for +0x114.
-Current public consumers only initialize that field or assign 1; the private
-header corrects its provisional uint8 type to int8. Keep the public declaration
-unchanged until its entire captured include closure has passed.
+Previously accepted consumers only initialize that field or assign 1. The
+public declaration now uses int8 instead of the provisional uint8. Complete
+comparison of its captured include closure preserves all old runtime code.
 
 The three new setters write only Animation color bytes +0x492, +0x491 and
 +0x490. They do not set dirty flags. The event bridge calls the existing
@@ -56,13 +56,22 @@ comparisons include all HIGHLOW sites; no entry owns a table, shared tail
 or EH contribution.
 
 Evidence is `.analysis/gpt61-shot-basic-hit/`: attested native listings,
-`inputs/`, `private-proof.log`, `complete-proof.log` and the failed expression
-controls. Current private object/receipt pairs are Hit-private.obj,
-Finish-private.obj and Controls-private.obj under `build/gpt61-shot-basic-hit/`.
-Preserve their isolated header context until publication.
+`private-proof.log`, `complete-proof.log`, `canonical-proof.log`,
+`scoped-replay.log`, `products-check.log` and the failed expression controls.
+Canonical object/receipt pairs are Hit.obj, Finish.obj and Controls.obj under
+`build/gpt61-shot-basic-hit/`.
 
-Future publication changes Animation.hpp and PlayerStorage.hpp. The captured
-closure currently has 883 old units in 280 providers; six new units in three
-providers would require 889 scoped comparisons in 283 providers, plus the
-actual affected nonexact consumers. This private-evidence checkpoint leaves
-the public native graph unchanged and has canonical replay scope zero.
+Changed executable inputs are Animation.hpp, PlayerStorage.hpp and three new
+source files. Captured dependencies select 883 old units in 280 providers.
+Including six new roots in three providers, all 889 units pass in 283 fresh
+providers. All 280 old providers retain complete runtime sections and relocation
+identities. Six affected nonexact contexts retain their complete runtime, and
+all seven known context/state-frame receipts remain valid. The target and 898
+unaffected canonical/frontier/private files retain their hashes. The notification
+alias uses one maintained body in PlayerShotHitControls.cpp; reuse it when migrating
+the larger beam-hit candidate instead of copying the old private definition.
+
+Closed object preimages, copied input trees and superseded private pairs were
+removed after acceptance. All 1,477 retained product files preserve their hashes;
+canonical products, unique native evidence and failed expression controls remain.
+The unchanged native graph needs no replay for this documentation and cleanup.

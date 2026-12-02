@@ -124,7 +124,7 @@ struct PlayerShot {
     Vector3 vector_100;
     AnimationFile* field_10c;
     PlayerOption* field_110;
-    std::uint8_t byte_114;
+    std::int8_t byte_114;
     std::int32_t player_index;
     PlayerShotController* owner;
     Context* context;
@@ -138,6 +138,8 @@ struct PlayerShot {
     std::int32_t update_wandering();
     std::int32_t initialize_wandering(std::int32_t frame);
     std::int32_t update_growing_beam();
+    std::int32_t hit_effect(const Vector3&,const Vector2*,float,float);
+    std::int32_t finish_hit();
     std::int32_t update_homing();
     std::int32_t update_targeted_sweep();
     Timer& secondary_timer_ref();
