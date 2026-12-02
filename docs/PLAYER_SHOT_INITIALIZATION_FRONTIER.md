@@ -61,6 +61,10 @@ include the owned switch table and all 126 relocations. The zero Vector3 at
 review corroborates RET 4 for 27 distinct initializer heads, RET 0 for 14
 frame heads and RET 16 for nine hit heads; it does not establish array bounds.
 
+The later [beam-hit proof](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) uses this
+initializer's anchor-six branch as independent evidence for the beam's origin
+reference. That evidence does not establish this initializer's own relocation.
+
 Evidence is `.analysis/gpt61-player-shot-fire/`: `owner-fire.txt`,
 `interfaces-frame.txt`, `shot-interfaces.txt`, `shot-update-callbacks.txt`,
 `shot-hit-dispatch.txt` and their attested logs; `native.asm` contains the

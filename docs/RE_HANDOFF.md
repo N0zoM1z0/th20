@@ -1,67 +1,56 @@
 # TH20 reconstruction handoff
 
-The [secondary-hit protocol](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md) is
-exact: ten roots add 1,809 bytes, comprising five hit callbacks and five
-DamageRegion controls. All 536 native instruction heads and 106 independently
-bound relocations agree under C++20. SHT +0x68 is the observed radius-growth
-float. The existing 51-byte scale-range wrapper now belongs to Animation;
-its single maintained body retains its previous physical credit.
+The [beam-hit protocol](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) now has a complete
+private 1,652-byte match, all 416 reviewed instruction heads and 72 independently
+bound relocations. Four controls add 168 bytes. Motion's existing 38-byte copy
+head matches a position-value conversion; scalar EffectInfo publication is
+preserved. Canonical publication and acceptance are pending.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
-`gpt-6.1-sol:` commit prefix and push stable checkpoints. Keep native writes,
-MSVC and headless Ghidra serial and at reduced priority. Use only the attested
-`scripts/ghidra.py` project for analysis.
+`gpt-6.1-sol:` prefix and push stable checkpoints. Keep native writes, compiler
+and Ghidra jobs serial and at reduced priority. Use only attested
+`scripts/ghidra.py` analysis.
 
 ## Latest evidence and validation
 
-Evidence is `.analysis/gpt61-shot-secondary-hit/`: attested native listings,
-`private-proof.log`, `complete-proof.log`, `canonical-proof.log`,
-`scoped-replay.log`, `products-check.log` and failed expression controls.
-Canonical pairs are Basic.obj, Effects.obj, Explosions.obj and Interfaces.obj
-under `build/gpt61-shot-secondary-hit/`, all using C++20. The scale wrapper
-remains in its existing AnimationVector2ConfigLeaves153.obj provider.
+Private evidence is `.analysis/gpt61-beam-hit-list/`: `phase-proof.log`,
+`consumer-proof.log`, independent origin export/log, `phase-inputs/` and failed
+controls. Active pairs are PhaseHit.obj, PhaseInterfaces.obj, TypedMotion.obj,
+PhaseEnemy.obj and movement/probe objects under `build/gpt61-beam-hit-list/`.
+The old 1,645-byte baseline and isolated inputs remain untouched.
 
-Changed inputs are five shared headers, the existing scale wrapper and VM caller,
-and four new sources. Captured dependencies select 936 old units in 289
-providers; ten new roots in four providers give 946 scoped comparisons in 293
-fresh providers, all passing. All 289 old providers and six affected nonexact
-contexts retain complete runtime sections and relocation identities under the
-independently proven scale-range symbol rename. This includes the complete VM
-caller; the VM parent remains nonexact. All seven known context/state-frame
-receipts remain valid. The target and 886 unaffected canonical/frontier/private
-files preserve their hashes. The four unresolved Shot baselines retain their
-isolated input hashes. Tracking validation passes and progress is generated
-from the canonical ledgers.
-
-Closed object preimages, copied inputs and superseded private pairs were removed
-after acceptance. All 1,485 retained product files keep their hashes. Unique
-native evidence and useful expression controls remain. Documentation and cleanup
-have replay scope zero after this validated checkpoint; reuse passing evidence
-for unchanged executable inputs.
+The full Enemy caller provider retains complete runtime, including EH code and
+metadata. The movement consumer retains all 143 runtime sections after only the
+Motion symbol and private source-copy anonymous namespace hash substitutions.
+Publication must verify the real source path without that namespace substitution.
+The native graph is unchanged; this private-evidence checkpoint has canonical
+replay scope zero. Previous canonical products and passing evidence remain valid.
 
 ## Next useful native work
 
-Revisit the [1,652-byte beam hit](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) using the
-secondary-hit control: direct list arguments remove six bytes of saved reference
-pointers in C++20, whereas explicit temporary expressions retain them. Test the
-Motion position-copy argument in a new private context while preserving the
-1,645-byte baseline and its source. A by-value AnimationHandle registration
-hypothesis must also match its complete callee and known callers before any
-public signature change. Reuse the canonical damage getter and notification
-hook; do not copy their old private definitions into maintained source.
+Publish the beam hit and four controls. Change the existing Motion getter to
+its value-conversion owner, update the movement consumer with explicit member
+invocation, preserve the scalar publication API and signed SHT +0x2E. Keep effect
+creation/publication together and clear position.z before motion.z. The generic
+circle wrapper remains origin-pending; do not assign it authored credit.
 
-The independent hit-member data neighborhood in `hit-table-neighbors.txt`
-points to `0x00504180` and `0x00504160`, provisionally 46 and 21 bytes, as the
-next bounded hit entries. Review their complete native extents and four-word
-contract. The explosion callback appears at two data slots; array bounds remain
-unproven.
+Six shared headers select 1,535 old units in 509 captured providers; five new
+entries in two providers give a replay scope of 1,540 units in 511 providers,
+plus actual affected nonexact contexts and the changed movement consumer. Check
+the complete old runtime under the single Motion owner rename and preserve all
+unresolved private baselines until canonical acceptance.
 
-The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) still
-needs independent callback-table and zero-Vector3 identities, and migration
-from its old uint64 setter hypothesis to the public three-word contract.
-Neither large private parent has exact credit. Larger open owners remain in
-the [backlog](RE_OPEN_BOSS_BACKLOG.md).
+The beam origin binding comes from the initializer's independent anchor-six
+path at `0x005050AC`. That evidence cannot be reused to accept the initializer's
+own field. The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
+still needs independent callback-table/own-origin identities and migration from
+its old uint64 setter hypothesis to the public three-word contract.
+
+The [hit-member data neighborhood](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md)
+also identifies `0x00504180` and `0x00504160`, provisionally 46 and 21 bytes,
+for the next bounded callback review. Larger open owners remain in the
+[backlog](RE_OPEN_BOSS_BACKLOG.md).
 
 ## Protected products
 

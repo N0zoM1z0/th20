@@ -1,117 +1,109 @@
-# PlayerShot beam-hit callback
+# PlayerShot beam-hit reconstruction
 
-The complete hit callback at `0x00503450` computes beam length against a
-circle or rotated rectangle, updates its DamageRegion, spawns impact effects
-every two changed frames and returns damage every four. The attested native
-range is `0x00503450..0x00503AC3`: 1,652 bytes, 416 instructions and RET 16.
-It is hit-table index 2. The full natural private candidate is 1,645 bytes
-with 72 relocations. The remaining temporary/reference and registration-call
-differences keep this parent nonexact; no ledger credit is added.
+The complete hit callback at `0x00503450` now privately reproduces all 1,652
+native bytes, 416 reviewed instruction heads and 72 independently bound
+relocations. Four interface controls add 168 bytes, giving five complete
+private contributions totaling 1,820 bytes. The existing 38-byte Motion copy
+head also matches as a position-value conversion. All use locked MSVC
+19.44.35211 x86 C++20, `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
+Canonical publication and acceptance are pending; no new exact credit is added.
 
-## Recovered protocol
+## Recovered hit protocol
 
-The four stack arguments are a position reference, nullable two-float size
-pointer, direction and radius. This is corroborated by the independent
-`0x004C0480` query caller and its `0x004BFCD0` forwarding bridge. A null size
-selects circle intersection; otherwise the two size lanes expand the rectangle
-by the DamageRegion's width. The [following-beam batch](PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md)
-uses this nullable `const Vector2*` in the public Shot +0x4C declaration;
-the 16-byte stack contract is unchanged.
+The four stack arguments are a position reference, nullable Vector2 size
+pointer, direction and radius. Both geometry paths, the independent damage
+query and `0x004BFCD0` forwarding bridge corroborate this contract and RET 16.
+Shot +0xA4 is set to 1. On the first hit, +0xA8 gates an event-2 interrupt
+and is then set to 1. Record lookup and DamageHandle resolution retain their
+existing canonical owners.
 
-Shot +0xA4 is set to 1. On the first hit, +0xA8 gates a mode-2 animation
-interrupt and is then set to 1. The SHT record lookup and DamageHandle
-resolution use their existing canonical protocols.
+A null size selects circle intersection and stores entry distance plus 8.
+Otherwise the size lanes expand the rectangle by the region width. The forward
+intersection branch uses entry distance plus 8; the other angular branch uses
+zero plus the shared 8.0 constant. A miss uses distance minus 24 and sets
+region length to that result plus 16. Negative lengths clamp using the native
+comparison. Keep `absolute(difference) < pi/2`, including its unordered behavior.
 
-The circle path stores the entry distance plus 8. The rectangle path first
-tests the actual intersection result. For a forward intersection it uses the
-entry distance plus 8; the other angular branch uses zero plus the native
-8.0 global. A miss uses distance minus 24 and sets the DamageRegion's length
-to that result plus 16. Negative lengths clamp to zero using the original
-floating comparison. The angular comparison is `absolute(difference) < pi/2`;
-reversing it changes unordered behavior and block order.
+Every two changed frames, the callback spawns an effect at the beam endpoint
+plus the Shot position. It uses the signed SHT word at +0x2E, polar motion of
+length 64 and clears position.z before motion.z. It creates and publishes the
+handle in one scope, then rotates the animation through its pool owner and
+interpolates motion for 20 frames in mode 4 from the shared origin. Every four
+changed frames it notifies 100 and returns resolved region damage, or zero if
+resolution fails.
 
-Impact effects use the signed SHT word at +0x2E. Their spawn position is the
-beam endpoint plus the Shot's copied position; motion is polar length 64,
-with both z lanes reset to zero. The handle is registered with EffectInfo,
-rotated through the global AnimationPoolOwner and interpolated for 20 frames
-in mode 4 from the zero vector at `0x00573278`. This is a second native
-consumer of the live-shot initializer's unresolved zero-vector address.
-The four-frame path passes 100 to a folded no-op hook before returning the
-resolved DamageRegion's damage, or zero if resolution fails.
+## Position conversion and publication boundary
 
-## Complete interface controls
+The native `0x0048BD70` head copies the first three Motion floats into its hidden
+result and returns that pointer. Its full 38 bytes match a Motion-to-Vector3
+conversion with the same value-return ABI. Implicit conversion in
+`effect_position += motion` materializes the temporary address with LEA, matching
+native code. A named getter call passes EAX directly and is six bytes shorter
+in this frame. Explicit conversion-member invocation retains that EAX protocol;
+it preserves the maintained Enemy movement consumer's runtime under the symbol
+rename. The independent damage-query caller also consumes EAX for its three-word
+assignment. The position-copy operation has one maintained body.
 
-Eight private controls compare all owned bytes, relocation fields and PE
-HIGHLOW positions under locked MSVC 19.44.35211 x86, C++20,
-`/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
+A scope containing effect creation and handle publication supplies the native
+NOP after registration. The published EffectInfo interface stays a scalar word.
+A by-value AnimationHandle alternative matches the complete 79-byte callee but
+shrinks the independently exact Enemy caller from 1,371 to 1,362 bytes, so it is
+rejected. With the scalar interface, the complete Enemy provider, including EH
+code and metadata, is conserved. The movement consumer retains all 143 runtime
+sections after the Motion symbol rename and the private source-copy anonymous
+namespace hash substitution.
+
+Complete byte comparison also exposes two reversed z stores that an earlier
+stack-slot-normalized diagnostic hid. The native order is position.z, then
+motion.z. Correcting that order closes the remaining ordinary-byte differences.
+All original internal branches and PE HIGHLOW sites agree; no table, shared
+tail or EH contribution belongs to this callback.
+
+Direct list arguments, const return, an inline const-reference cast,
+`/fp:strict` and permissive mode do not change the old 1,645-byte getter-based
+candidate. The [secondary-hit Vector2 result](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md)
+does not generalize to this value-copy expression. The earlier named const
+snapshot and typed-registration candidate has all 416 operations but 1,664 bytes
+and different stack homes; preserve its failed hypothesis as evidence.
+
+## Independent external bindings
+
+The origin address is selected from the initializer's separate anchor-six
+path, not from the beam's field being compared. The attested native block
+`0x00505094..0x005050BA` masks the SHT anchor, compares it with 6, selects Shot
+Motion at +0x50 and passes the global to the independently exact Motion setter
+at `0x004393F0`. Its PUSH at `0x005050AC` identifies `0x00573278`; all twelve
+read-only data bytes are zero. This evidence anchors the beam's shared-origin
+reference. It must not be recycled to accept the initializer's own relocation.
+The 8.0 binding comes from the already accepted damage-completion divisor.
+
+Four complete private controls anchor the remaining new calls:
 
 | Native head | Interface | Bytes |
 | --- | --- | ---: |
-| `0x005064B0` | Shot animation-handle value | 27 |
-| `0x00421830` | Shot +0x1C Timer reference, shared physical head | 17 |
-| `0x00470B20` | DamageRegion length setter, dimensions.x | 26 |
-| `0x004C4B70` | DamageRegion width getter, dimensions.y | 17 |
-| `0x00506120` | DamageRegion damage getter | 20 |
-| `0x00450560` | AnimationHandle rotation forwarding | 42 |
+| `0x004C4B70` | DamageRegion width, dimensions.y | 17 |
 | `0x00450520` | AnimationPoolOwner resolve-and-rotate | 58 |
+| `0x00450560` | AnimationHandle rotation forwarding | 42 |
 | `0x004AAA80` | Circle-intersection forwarding | 51 |
 
-The rotation owner method calls `resolve_handle(index)`, returns early on
-failure and sets the Animation's z rotation. Direct handle resolution in a
-free function produces a different protocol. The circle wrapper forwards to
-the independently decompiled 322-byte geometry routine at `0x00454480`.
-The following-beam batch publishes the 27-byte Shot handle getter and
-26-byte DamageRegion length setter; the [secondary-hit batch](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md)
-publishes the 20-byte damage getter. The other controls remain private or
-reuse shared physical owners; this investigation adds no separate credit.
+The pool method resolves the handle, returns on failure and sets z rotation.
+The circle wrapper calls the independently reviewed 322-byte geometry routine
+at `0x00454480`. Generic geometry authorship remains under review. Existing Shot
+handle, Timer, length and damage controls reuse their canonical owners.
 
-## Remaining compiler evidence
+## Evidence and publication scope
 
-The native endpoint-position addition takes the address of the returned
-Vector3 temporary after calling `0x0048BD70`; the current candidate passes
-EAX directly. The target also has a NOP after EffectInfo registration.
-The baseline's missing address formation and NOP account for its seven-byte
-size gap, with subsequent register allocation differences.
+Evidence is `.analysis/gpt61-beam-hit-list/`: `phase-proof.log`,
+`consumer-proof.log`, the independent origin export and attestation log,
+`phase-inputs/`, conversion probes and failed expression controls. Keep
+PhaseHit.obj, PhaseInterfaces.obj, TypedMotion.obj, PhaseEnemy.obj and the
+movement/probe pairs under `build/gpt61-beam-hit-list/` until acceptance.
+The original 1,645-byte baseline and its isolated headers remain unchanged.
+Original callback and geometry evidence is retained under
+`.analysis/gpt61-shot-controller/` and `.analysis/gpt61-shot-hit/`.
 
-A named const position snapshot plus a by-value AnimationHandle publication
-hypothesis reproduces all 416 instruction operations in order, but changes
-stack homes and produces 1,664 bytes. This is a diagnostic control, not an
-ABI correction. A named mutable snapshot, reference binding, const return,
-conversion operator, rvalue-reference parameter, braced value and explicit
-void discard do not close the complete comparison. A nonconst-reference
-argument fails to bind the returned temporary.
-
-The Motion copy head has two native callers: this callback and `0x004C0480`.
-The latter consumes its returned pointer. A minimal probe using the actual
-Vector3/Motion declarations produces identical 32-byte code and two
-relocations in C++14 and C++20, including direct EAX forwarding. The full
-C++17 candidate cannot compile the actual Worker header's `std::jthread`.
-The locked PE has linker version 14.44 and no Rich header; that does not
-identify the exact frontend patch or flags. Do not force a public signature
-from these temporary-materialization experiments.
-
-The later 410-byte secondary-hit match distinguishes direct list arguments
-from explicit Vector2 temporary expressions: the former removes six bytes of
-saved reference pointers under C++20. Apply that control to the beam endpoint's
-Motion-copy argument before changing its ABI. Preserve the 1,645-byte baseline
-and isolate any by-value AnimationHandle registration hypothesis; its callee
-and other callers still need independent comparison.
-
-## Reproducible evidence and next work
-
-Evidence is `.analysis/gpt61-shot-hit/`: `inputs/Hit.cpp` and Interfaces.cpp,
-`abi-hypotheses.diff`, `const-value-hypothesis.diff`, `control-proof.log`,
-`ordinary-diff.log`, the position probe and its proof, and attested interface,
-geometry and caller queries. The original callback decompilation and full
-native export are under `.analysis/gpt61-shot-controller/`.
-Current baseline object/receipt pairs are Hit-private.obj and
-Interfaces-private.obj under `build/gpt61-shot-hit/`; both receipts are valid.
-Public native source and canonical products are unchanged, so replay scope
-for this knowledge checkpoint is zero.
-
-Reconcile the position temporary and registration protocol against complete
-callers before changing shared headers. The other large callback ready for
-reconstruction is frame-table index 4 at `0x00501F50`, provisionally 1,534
-bytes; its attested decompilation is retained in this batch. Matching callback
-members also supplies independent identities for the 2,949-byte initializer's
-tables.
+Publication changes six shared headers, Motion.cpp and the maintained movement
+consumer, and adds two sources. Captured dependencies select 1,535 old units in
+509 providers. Five new physical entries give 1,540 scoped comparisons in 511
+providers, plus affected nonexact contexts. Current public native inputs are
+unchanged, so this private-evidence checkpoint has canonical replay scope zero.
