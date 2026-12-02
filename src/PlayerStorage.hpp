@@ -122,6 +122,8 @@ struct PlayerShot {
     PlayerShotController* owner;
     Context* context;
     PlayerShot();
+    std::int32_t update_homing();
+    Timer& timer_ref();
     std::int32_t update_follow_beam();
     std::int32_t update_phase_beam();
     AnimationHandle animation_handle();

@@ -48,6 +48,7 @@ struct Motion {
     void accelerate(float amount);
     void set_angle(float value) noexcept;
     void set_speed(float value);
+    float speed() const;
     void select_linear();
     void select_orbit();
     void select_elliptic();

@@ -7,6 +7,7 @@
 #include "EnemyMovement.hpp"
 #include "EnemyPattern.hpp"
 #include "Identifier32.hpp"
+#include "EnemyHandle.hpp"
 #include "ShotMetadata.hpp"
 #include <cstddef>
 #include <cstdint>
@@ -69,7 +70,7 @@ struct EnemyStateFlags {
 // Actual 752-byte subobject at Enemy+88. Neutral scalar names retain unresolved
 // roles. The update callback uses the observed single-inheritance member ABI.
 struct EnemyState {
-    Identifier32 identifier, identifier_04;
+    EnemyHandle identifier, identifier_04;
     Enemy* entity;
     std::pmr::vector<EnemyAnimationLink> animations;
     std::int32_t field_1c, field_20, field_24, field_28, field_2c, field_30, field_34;
@@ -113,6 +114,7 @@ struct EnemyState {
     int clear_all_bullets_for_enemy_clear();
     void combine_movements();
     bool flag_04_bit_30();
+    std::int32_t targeting_disabled();
     int update_movements();
     void update_mesh();
     Vector3& position_ref();

@@ -2460,3 +2460,8 @@ th20::SoundInf::cancel_effect,0x00428890,function
 th20::PlayerShot::update_follow_beam,0x00501F50,function
 th20::WeaponStoneInfo::phase_value,0x004FF6D0,function
 th20::PlayerShot::update_phase_beam,0x00502550,function
+th20::Motion::speed,0x0047A320,function
+th20::Enemy::targeting_disabled,0x0047A3E0,function
+th20::EnemyState::targeting_disabled,0x0047A370,function
+th20::PlayerShot::update_homing,0x00501820,function
+th20::EnemyController::nearest_target,0x004AAC00,function

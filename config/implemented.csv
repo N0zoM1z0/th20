@@ -2457,3 +2457,8 @@ th20::SoundInf::cancel_effect
 th20::PlayerShot::update_follow_beam
 th20::WeaponStoneInfo::phase_value
 th20::PlayerShot::update_phase_beam
+th20::Motion::speed
+th20::Enemy::targeting_disabled
+th20::EnemyState::targeting_disabled
+th20::PlayerShot::update_homing
+th20::EnemyController::nearest_target

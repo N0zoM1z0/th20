@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-Identifier32 Enemy::identifier_value() { return state.identifier; }
+EnemyHandle Enemy::identifier_value() { return state.identifier; }
 
 std::int32_t Enemy::integer_argument_value(std::int32_t index, std::int32_t value) {
     auto& runtime = *current_runtime;

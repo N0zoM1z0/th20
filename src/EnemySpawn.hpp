@@ -1,7 +1,7 @@
 #pragma once
 
 #include "EnemyCounters.hpp"
-#include "Identifier32.hpp"
+#include "EnemyHandle.hpp"
 #include "Vector3.hpp"
 #include <cstddef>
 #include <cstdint>
@@ -17,12 +17,12 @@ struct EnemySpawn {
     std::uint32_t flags_18;
     SpawnFlags flags_1c;
     EnemyCounters variables;
-    Identifier32 field_50;
+    EnemyHandle field_50;
 
     EnemySpawn();
 };
 
-static_assert(sizeof(Identifier32) == 4);
+static_assert(sizeof(EnemyHandle) == 4);
 static_assert(sizeof(SpawnFlags) == 4);
 static_assert(sizeof(EnemySpawn) == 84);
 static_assert(offsetof(EnemySpawn, field_0c) == 0x0c);

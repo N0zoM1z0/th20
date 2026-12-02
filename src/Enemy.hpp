@@ -38,6 +38,7 @@ struct Enemy : EclManager {
     // Session::player_table and receives no duplicate physical byte credit.
     EnemyState& state_value();
     Vector3& position_ref();
+    std::int32_t targeting_disabled();
     std::int32_t execute_opcode() override;
     std::int32_t read_integer(std::int32_t index) override;
     std::int32_t* integer_destination(std::int32_t index) override;
@@ -47,7 +48,7 @@ struct Enemy : EclManager {
     float float_argument(std::int32_t index);
     std::int32_t* integer_argument_destination(std::int32_t index);
     float* float_argument_destination(std::int32_t index);
-    Identifier32 identifier_value();
+    EnemyHandle identifier_value();
     std::int32_t integer_argument_value(std::int32_t index, std::int32_t value);
     float float_argument_value(std::int32_t index, float value);
     void select_context(std::int32_t index);
