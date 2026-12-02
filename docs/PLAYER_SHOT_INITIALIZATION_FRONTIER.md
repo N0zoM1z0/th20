@@ -248,6 +248,18 @@ are candidate extents, not established native array bounds. Evidence is
 `.analysis/gpt61-shot-readonly-owner/`: frozen `inputs/Readonly.cpp`,
 `Readonly32.cpp`, constexpr Vector3 header, `build.log`, `build32.log`,
 `prove.py` and `proof.log`; retain both matching object/receipt pairs.
-The [acquisition path](PLAYER_SHOT_ACQUISITION.md) provides the independent
-allocation-label consumer and a concrete class-construction protocol to
-review next.
+The [acquisition path](PLAYER_SHOT_ACQUISITION.md) and
+[record dispatch](PLAYER_SHOT_RECORD_DISPATCH.md) now have independent proofs.
+The reviewed loader and dispatchers supply no callback-selector bounds.
+
+## Embedded debug metadata
+
+The locked PE's debug directory contains a CodeView RSDS reference to
+`D:\cygwin\home\zun\prog\th20\bin\Release\th20.pdb`, GUID
+`56a9f350-4047-4207-bb83-cbde0df5c5c8`, age 8. Its COFF symbol pointer and
+count are both zero. The 872-byte POGO GCTL payload contains 44 section groups.
+Both unresolved zero objects lie inside the ordinary `.rdata` group starting
+at `0x0056C460`, size `0x36E20`; these entries supply no object or translation-unit
+boundary for the callback arrays. Thus the embedded metadata does not resolve
+the producer ambiguity. The bounded raw-PE extraction is retained as
+`.analysis/gpt61-shot-group-protocol/pe-debug.py` and `pe-debug.log`.

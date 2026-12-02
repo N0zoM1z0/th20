@@ -1,10 +1,10 @@
 # PlayerShot record dispatch and group reuse
 
 Five natural C++ functions reproduce 888 complete native bytes, 294 instruction
-heads and sixteen independent relocations. The private locked profile is MSVC
-19.44.35211 x86 C++20 with
+heads and sixteen independent relocations. Fresh canonical replay passes all
+five roots. The locked profile is MSVC 19.44.35211 x86 C++20 with
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-Canonical publication is next; these results add no exact credit yet.
+The five authored roots are accepted in the canonical ledgers.
 
 | Head | Bytes | Operation |
 | --- | ---: | --- |
@@ -50,16 +50,26 @@ entry offsets. These dispatchers test timing and record kind; neither reads or
 limits callback selectors. This reviewed path supplies no independent callback
 array bound. Both initializer data identities remain open.
 
-## Evidence and planned publication
+## Evidence and canonical publication
 
 Evidence is `.analysis/gpt61-shot-group-protocol/`: frozen `inputs/`, attested
 `native.txt`, `getters.txt`, both query logs, `build.log`,
-`identify-initializer.py`, `prove.py`, `proof.log`, `items.json` and
-`prepare.log`. Keep Groups-private.obj and its receipt under the matching build
-directory, plus the older initializer/helper pairs used for identity evidence.
+`identify-initializer.py`, `prove.py`, `proof.log`, `items.json`,
+`prepare.log`, `pe-debug.py` and `pe-debug.log`. Keep Groups-private.obj and its
+receipt under the matching build directory, plus the older initializer/helper
+pairs used for identity evidence.
 
-Publication adds five nonvirtual declarations to PlayerStorage.hpp, including
-the initializer invocation declaration. Its implementation remains private.
-The five new definitions have one canonical source owner. Captured includes
-select 337 old units in 102 providers. Five new units make the planned scope
-342 units / 103 fresh providers, plus valid affected private contexts.
+The canonical owner is src/PlayerShotRecordDispatch.cpp with
+build/gpt61-shot-group-publication/Groups.obj. Five nonvirtual declarations in
+PlayerStorage.hpp include the initializer invocation; its implementation
+remains private. Captured includes select 337 old units in 102 providers. With
+the five new units, fresh locked builds and complete canonical replay pass
+342/342 units in 103 providers, including all owned extents and relocations.
+All 102 old providers conserve complete runtime bytes and relocation identities.
+The two live contexts are refreshed with identical runtime and valid receipts;
+all 1,972 protected files and the four original isolated ABI header contexts
+retain their hashes. The complete public provider also agrees with the private
+proof. Evidence is `.analysis/gpt61-shot-group-publication/`: `old.json`,
+`items.json`, `contexts.json`, `replay.log`, `contexts.log`,
+`canonical-proof.log`, `products-proof.log` and `accept.log`.
+Documentation and closed-artifact cleanup add zero replay units.

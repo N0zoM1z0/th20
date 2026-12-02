@@ -2561,3 +2561,8 @@ th20::PlayerShot::initialize_quarter_scaled_random_angle,0x005017C0,function
 th20::PlayerShotController::advance_identifier,0x00505FC0,function
 th20::PlayerShotController::acquire,0x00506210,function
 th20::DiagnosticAllocator::allocate_object<PlayerShot>,0x005041B0,function
+th20::PlayerShotController::group_shot,0x00506160,function
+th20::PlayerShotController::group_count,0x00506190,function
+th20::PlayerShotController::emit_record,0x00505D90,function
+th20::PlayerShotController::fire,0x00504D40,function
+th20::PlayerShotController::fire_at_position,0x00505E40,function

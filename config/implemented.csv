@@ -2558,3 +2558,8 @@ th20::PlayerShot::initialize_quarter_scaled_random_angle
 th20::PlayerShotController::advance_identifier
 th20::PlayerShotController::acquire
 th20::DiagnosticAllocator::allocate_object<PlayerShot>
+th20::PlayerShotController::group_shot
+th20::PlayerShotController::group_count
+th20::PlayerShotController::emit_record
+th20::PlayerShotController::fire
+th20::PlayerShotController::fire_at_position

@@ -130,6 +130,8 @@ public:
     PlayerShotController* owner = nullptr;
     Context* context = nullptr;
     PlayerShot() = default;
+    std::int32_t initialize(std::int32_t packed_record, std::int32_t frame,
+        const Vector3& position, PlayerOption* option, std::int32_t index);
     std::int32_t update_cancellation_strip();
     std::int32_t update_boundary_reflection();
     std::int32_t update_accelerating();
@@ -240,6 +242,11 @@ struct PlayerShotController {
     void reset_timer_12400(std::int32_t value);
     void reset_all();
     PlayerShot* acquire();
+    std::int32_t fire(std::int32_t frame, std::int32_t secondary_frame, std::int32_t script);
+    std::int32_t emit_record(std::int32_t packed_record, std::int32_t frame,
+        const Vector3& position, PlayerOption* option);
+    PlayerShot* group_shot(std::int32_t group);
+    std::uint32_t group_count(std::int32_t group, std::uint32_t);
     void advance_identifier();
     // Return a native non-heap Shot to the original free intrusive list.
     void return_to_free(PlayerShot* shot);

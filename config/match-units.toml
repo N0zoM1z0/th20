@@ -48752,3 +48752,74 @@ relocations = [
   { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x43, type = "REL32", symbol = "??0PlayerShot@th20@@QAE@XZ", target = 0x004F4CB0 },
 ]
+
+[units.shot_dispatch_group_shot]
+source = "src/PlayerShotRecordDispatch.cpp"
+object = "build/gpt61-shot-group-publication/Groups.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::group_shot"]
+symbol = "?group_shot@PlayerShotController@th20@@QAEPAVPlayerShot@2@H@Z"
+target_address = 0x00506160
+size = 40
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@PAVPlayerShot@th20@@$0BO@@std@@QAEAAPAVPlayerShot@th20@@I@Z", target = 0x00414580 },
+]
+
+[units.shot_dispatch_group_count]
+source = "src/PlayerShotRecordDispatch.cpp"
+object = "build/gpt61-shot-group-publication/Groups.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::group_count"]
+symbol = "?group_count@PlayerShotController@th20@@QAEIHI@Z"
+target_address = 0x00506190
+size = 40
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@I$0BO@@std@@QAEAAII@Z", target = 0x00414580 },
+]
+
+[units.shot_dispatch_emit_record]
+source = "src/PlayerShotRecordDispatch.cpp"
+object = "build/gpt61-shot-group-publication/Groups.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::emit_record"]
+symbol = "?emit_record@PlayerShotController@th20@@QAEHHHABUVector3@2@PAUPlayerOption@2@@Z"
+target_address = 0x00505D90
+size = 174
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x22, type = "REL32", symbol = "?shot_record@Player@th20@@QAEPAUPlayerShotRecord@2@H@Z", target = 0x00506480 },
+  { offset = 0x42, type = "REL32", symbol = "?group_count@PlayerShotController@th20@@QAEIHI@Z", target = 0x00506190 },
+  { offset = 0x55, type = "REL32", symbol = "?group_shot@PlayerShotController@th20@@QAEPAVPlayerShot@2@H@Z", target = 0x00506160 },
+  { offset = 0x6A, type = "REL32", symbol = "?acquire@PlayerShotController@th20@@QAEPAVPlayerShot@2@XZ", target = 0x00506210 },
+  { offset = 0x99, type = "REL32", symbol = "?initialize@PlayerShot@th20@@QAEHHHABUVector3@2@PAUPlayerOption@2@H@Z", target = 0x00504E90 },
+]
+
+[units.shot_dispatch_fire]
+source = "src/PlayerShotRecordDispatch.cpp"
+object = "build/gpt61-shot-group-publication/Groups.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::fire"]
+symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z"
+target_address = 0x00504D40
+size = 326
+relocations = [
+  { offset = 0xD0, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0xEF, type = "REL32", symbol = "?shot_option@Player@th20@@QAEPAUPlayerOption@2@H@Z", target = 0x005060A0 },
+  { offset = 0x104, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x10B, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x122, type = "REL32", symbol = "?emit_record@PlayerShotController@th20@@QAEHHHABUVector3@2@PAUPlayerOption@2@@Z", target = 0x00505D90 },
+]
+
+[units.shot_dispatch_fire_at_position]
+source = "src/PlayerShotRecordDispatch.cpp"
+object = "build/gpt61-shot-group-publication/Groups.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::fire_at_position"]
+symbol = "?fire_at_position@PlayerShotController@th20@@QAEHHHHABUVector3@2@@Z"
+target_address = 0x00505E40
+size = 308
+relocations = [
+  { offset = 0xD0, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0xEF, type = "REL32", symbol = "?shot_option@Player@th20@@QAEPAUPlayerOption@2@H@Z", target = 0x005060A0 },
+  { offset = 0x110, type = "REL32", symbol = "?emit_record@PlayerShotController@th20@@QAEHHHABUVector3@2@PAUPlayerOption@2@@Z", target = 0x00505D90 },
+]

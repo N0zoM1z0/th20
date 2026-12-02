@@ -1,24 +1,21 @@
 # TH20 reconstruction handoff
 
-The [Shot acquisition/class batch](PLAYER_SHOT_ACQUISITION.md) is canonical.
-Two authored roots add 293 exact bytes; the complete 92-byte generic factory
-remains origin-pending. Fresh locked builds and complete canonical replay pass
-393/393 affected units in 110 providers. All 108 old providers and both live
-contexts conserve full runtime under the reviewed class-key symbol correction.
-All 1,954 protected files retain their hashes. Evidence is
-`.analysis/gpt61-shot-acquire-publication/`: `replay.log`, `contexts.log`,
-`canonical-proof.log`, `products-proof.log` and `accept.log`. Derive current
-progress from the canonical ledgers.
+The [Shot record dispatch batch](PLAYER_SHOT_RECORD_DISPATCH.md) is canonical.
+Five authored roots add 888 exact bytes. Fresh locked builds and complete
+canonical replay pass 342/342 affected units in 103 providers. All 102 old
+providers and both live contexts conserve full runtime; all 1,972 protected
+files and four original isolated ABI header contexts retain their hashes.
+Evidence is `.analysis/gpt61-shot-group-publication/`: `replay.log`,
+`contexts.log`, `canonical-proof.log`, `products-proof.log` and `accept.log`.
+Derive current progress from the canonical ledgers.
 
-Changed inputs are PlayerStorage.hpp's class key/member defaults, the removed
-out-of-line constructor body in PlayerStorage.cpp, DamageRegion.hpp's forward
-declaration and two new source owners. Captured includes select 390 old units /
-108 providers; the completed scope is 393 / 110 plus two private contexts.
-The constructor remains potentially throwing; the caller uses EHsc and its
-separate generic factory uses EHs-c-. No compiler or replay job is running.
+Changed inputs are five nonvirtual declarations in PlayerStorage.hpp and the
+new PlayerShotRecordDispatch.cpp owner. Captured includes select 337 old units /
+102 providers; the completed scope is 342 / 103 plus two private contexts.
+The initializer invocation is declared, but its implementation remains private.
 Closed publication preimages/drivers and unused header copies are removed;
 retained products keep their hashes. Final documentation and cleanup have zero
-additional replay scope.
+additional replay scope. No compiler or replay job is running.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
@@ -33,19 +30,14 @@ native class preclear and value initialization without adding noexcept. The
 canonical constructor and full 86/29/36-byte pool graph retain their previous
 bytes. Private struct hypotheses and their exact receipts stay intact.
 
-The [record dispatch batch](PLAYER_SHOT_RECORD_DISPATCH.md) has a complete
-private proof: five roots / 888 bytes, 294 heads and sixteen independent
-relocations. Publish this bounded batch next. Five nonvirtual declarations in
-PlayerStorage.hpp include the genuine initializer invocation; its body remains
-private. Captured includes select 337 old units / 102 providers. The planned
-scope with five new units is 342 / 103 plus valid private contexts. Preserve
-`.analysis/gpt61-shot-group-protocol/` and its Groups-private.obj pair.
-
-The canonical SHT loader and these dispatchers supply no callback-selector
-bounds. They relocate entry offsets, test signed timing and reuse kind-2 groups.
-The initializer's identity is independently rechecked with its two unknown data
-fields held out. No caller operand is used and the initializer remains nonexact.
-Continue seeking stronger readonly ownership evidence after publication.
+Preserve `.analysis/gpt61-shot-group-protocol/`, its frozen inputs and
+Groups-private.obj pair. The independently located main initializer keeps both
+unknown data fields held out, without using a dispatch caller operand. The
+canonical SHT loader and dispatchers supply no callback-selector bounds.
+Embedded PE debug metadata identifies the PDB and section groups but supplies
+no readonly object boundary; the bounded extraction is retained in that context.
+Continue with independent readonly ownership evidence or another bounded Shot
+owner; do not repeat the equally matching producer experiment unchanged.
 
 The [whole readonly-producer control](PLAYER_SHOT_INITIALIZATION_FRONTIER.md#whole-readonly-contribution-ambiguity)
 found two equally matching 268-byte contributions with 57 identical relocation
@@ -100,7 +92,8 @@ Its embedded 1.00c label belongs to the same file. Preserve `../game_exe/`,
 shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
-Keep every manifest object/receipt pair, including the new
+Keep every manifest object/receipt pair, including
+`build/gpt61-shot-group-publication/Groups.obj`,
 `build/gpt61-shot-acquire-publication/Caller.obj` and Allocation.obj, Last.obj,
 Position.obj, Angles.obj and the
 Record, Horizontal, Spread, target-wave and Angle canonical providers. Preserve all six
