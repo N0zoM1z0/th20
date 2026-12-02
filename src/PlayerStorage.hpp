@@ -1,6 +1,7 @@
 #pragma once
 #include "AnimationHandle.hpp"
 #include "DamageHandle.hpp"
+#include "EnemyHandle.hpp"
 #include "Context.hpp"
 #include "Identifier32.hpp"
 #include "IntrusiveLink.hpp"
@@ -106,7 +107,7 @@ struct PlayerShot {
     Motion motion;
     Angle angle_98;
     std::uint32_t field_9c;
-    AnimationHandle handle_a0;
+    EnemyHandle handle_a0;
     std::int32_t field_a4,field_a8,field_ac;
     Vector2 extent;
     std::array<std::uint32_t,8> words_b8;
@@ -122,6 +123,7 @@ struct PlayerShot {
     Context* context;
     PlayerShot();
     std::int32_t update_follow_beam();
+    std::int32_t update_phase_beam();
     AnimationHandle animation_handle();
     void initialize_storage(std::int32_t index);
     void select_player(std::int32_t index);

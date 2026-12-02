@@ -75,6 +75,7 @@ public:
     void enable() override;
     void disable() override;
     bool phase_one();
+    std::int32_t phase_value() const;
     Weapon* passive_weapon();
     std::int32_t option_script_variant();
     void initialize_option_pair(PlayerOption* option, std::int32_t index);

@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [PlayerShot phase beam and target identifier](PLAYER_SHOT_PHASE_BEAM_RECONSTRUCTION.md) — exact 1,230-byte frame and 17-byte phase getter; independently corroborated EnemyHandle at Shot +0xA0, one constructor relocation role correction, and 316/316 affected comparisons in 93 fresh providers with complete runtime/frontier preservation.
 - [PlayerShot beam frame](PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md) — exact 1,534-byte frame, complete sound cancellation and SHT/weapon/geometry interfaces; fifteen authored roots add 2,362 bytes, with 1,135/1,135 affected comparisons in 335 fresh providers and all seven nonexact frontiers preserved.
 - [PlayerShot beam-hit callback frontier](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) — complete natural 1,645-byte private candidate for the 1,652-byte circle/rectangle callback; recovered effect/damage protocol, eight complete private interface controls, and bounded temporary-materialization evidence. No new exact credit.
 - [PlayerShotController initialization and weapon dispatch](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md) — complete 333-byte pool initialization, 198-byte virtual weapon dispatch and six associated interfaces; eight authored heads add 785 bytes, with 301/301 affected comparisons in 89 fresh providers. The 853-byte firing layout remains private; the next large hit callback is 1,652 bytes.

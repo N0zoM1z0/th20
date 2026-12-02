@@ -2455,3 +2455,5 @@ th20::SoundEffectChannel::set_pan
 th20::SoundInf::set_effect_pan_at
 th20::SoundInf::cancel_effect
 th20::PlayerShot::update_follow_beam
+th20::WeaponStoneInfo::phase_value
+th20::PlayerShot::update_phase_beam
