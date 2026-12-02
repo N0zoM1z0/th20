@@ -33,11 +33,19 @@ native class preclear and value initialization without adding noexcept. The
 canonical constructor and full 86/29/36-byte pool graph retain their previous
 bytes. Private struct hypotheses and their exact receipts stay intact.
 
-The next useful work is independent evidence for the two initializer data
-objects. Review SHT loading/selector consumers for any folded callback bounds,
-or stronger original readonly ownership evidence; direct zero-object xrefs
-have already been exhausted. Keep the compared initializer operands out of
-the binding evidence.
+The [record dispatch batch](PLAYER_SHOT_RECORD_DISPATCH.md) has a complete
+private proof: five roots / 888 bytes, 294 heads and sixteen independent
+relocations. Publish this bounded batch next. Five nonvirtual declarations in
+PlayerStorage.hpp include the genuine initializer invocation; its body remains
+private. Captured includes select 337 old units / 102 providers. The planned
+scope with five new units is 342 / 103 plus valid private contexts. Preserve
+`.analysis/gpt61-shot-group-protocol/` and its Groups-private.obj pair.
+
+The canonical SHT loader and these dispatchers supply no callback-selector
+bounds. They relocate entry offsets, test signed timing and reuse kind-2 groups.
+The initializer's identity is independently rechecked with its two unknown data
+fields held out. No caller operand is used and the initializer remains nonexact.
+Continue seeking stronger readonly ownership evidence after publication.
 
 The [whole readonly-producer control](PLAYER_SHOT_INITIALIZATION_FRONTIER.md#whole-readonly-contribution-ambiguity)
 found two equally matching 268-byte contributions with 57 identical relocation
