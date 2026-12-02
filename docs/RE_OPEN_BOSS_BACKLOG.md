@@ -20,7 +20,8 @@ the [deeper SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
 remains private and nonexact.
 
 PlayerShot's frame/bounds, following/phase/homing/sweep/cancellation callbacks
-and [seven motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) are
+[seven motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) and the
+[growing beam](PLAYER_SHOT_GROWING_BEAM_RECONSTRUCTION.md) are
 accepted, as is the [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update).
 The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) and
 [1,652-byte hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) retain private

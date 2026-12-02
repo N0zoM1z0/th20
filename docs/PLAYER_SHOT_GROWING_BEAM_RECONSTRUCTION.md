@@ -1,10 +1,9 @@
 # PlayerShot growing beam
 
-Natural C++ privately reproduces the complete 447-byte callback at
-`0x00502DB0`: all 128 instruction heads and 28 independently bound relocations.
-Its 47-byte `Animation::set_scale_x` dependency also agrees completely.
-Canonical publication and affected replay remain pending; no new exact credit
-is assigned at this checkpoint.
+Natural C++ reproduces the complete 447-byte callback at `0x00502DB0`: all
+128 instruction heads and 28 independently bound relocations. It and the
+complete 47-byte `Animation::set_scale_x` are canonical exact, adding
+494 authored exact bytes.
 
 ## Native behavior
 
@@ -55,8 +54,19 @@ table, shared tail or EH graph. All branches target reviewed instruction heads;
 complete replay includes every PE HIGHLOW position.
 
 Evidence is `.analysis/gpt61-shot-growing-beam/`: attested native listings,
-`inputs/`, the C++14/C++20 argument probes, profile controls and
-`private-proof.log`. The active parent pair is
-`build/gpt61-shot-growing-beam/Frame-cpp14.obj`; the full same-source modern
-control is Frame-modern.obj. Keep the isolated source/header context until
-canonical providers supersede it.
+`private-proof.log`, `canonical-proof.log`, `scoped-replay.log` and
+`products-check.log`, plus `ArgumentProbe.cpp` and `argument-proof.log` for the language-mode
+control. Closed private objects, copied headers and old object preimages were
+removed after checking retained hashes. Canonical pairs are
+Frame.obj and Animation.obj under `build/gpt61-shot-growing-beam/`. The parent
+is maintained in `src/PlayerShotGrowingBeam.cpp`; the setter retains its
+existing owner in `src/AnimationObjectDrawLeaves.cpp`.
+
+Only PlayerStorage.hpp gains the new method declaration; shared Motion/Vector
+interfaces and existing source bodies remain unchanged. Its captured closure
+has 272 old units in 83 providers. The two new providers bring fresh scoped
+replay to 274/274 units in 85 providers. All old providers preserve complete
+runtime sections and relocation identities. StateFrame is the only affected
+nonexact context and is rebuilt unchanged; all seven known context/state-frame
+receipts remain valid. The target and 1,298 unaffected canonical/frontier/
+private files retain their hashes. All validation jobs are terminal.

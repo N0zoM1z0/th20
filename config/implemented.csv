@@ -2477,3 +2477,5 @@ th20::PlayerShot::update_downward_steering
 th20::PlayerShot::update_delayed_acceleration
 th20::PlayerShot::update_wandering
 th20::PlayerShot::initialize_wandering
+th20::PlayerShot::update_growing_beam
+th20::Animation::set_scale_x

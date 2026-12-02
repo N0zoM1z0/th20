@@ -137,6 +137,7 @@ struct PlayerShot {
     std::int32_t update_delayed_acceleration();
     std::int32_t update_wandering();
     std::int32_t initialize_wandering(std::int32_t frame);
+    std::int32_t update_growing_beam();
     std::int32_t update_homing();
     std::int32_t update_targeted_sweep();
     Timer& secondary_timer_ref();

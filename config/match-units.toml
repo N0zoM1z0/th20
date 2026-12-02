@@ -47224,3 +47224,53 @@ relocations = [
   { offset = 0x76, type = "REL32", symbol = "??A?$array@M$01@std@@QAEAAMI@Z", target = 0x00414580 },
   { offset = 0x92, type = "REL32", symbol = "??A?$array@M$01@std@@QAEAAMI@Z", target = 0x00414580 },
 ]
+
+[units.player_shot_growing_beam]
+source = "src/PlayerShotGrowingBeam.cpp"
+object = "build/gpt61-shot-growing-beam/Frame.obj"
+profile = ["/std:c++14", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::update_growing_beam"]
+symbol = "?update_growing_beam@PlayerShot@th20@@QAEHXZ"
+target_address = 0x00502DB0
+size = 447
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x21, type = "DIR32", symbol = "__real@3dcccccd", target = 0x0056EF28 },
+  { offset = 0x2E, type = "REL32", symbol = "?accelerate@Motion@th20@@QAEXM@Z", target = 0x00506050 },
+  { offset = 0x36, type = "DIR32", symbol = "__real@41800000", target = 0x0056CD90 },
+  { offset = 0x50, type = "REL32", symbol = "?find_child@AnimationHandle@th20@@QAEPAVAnimation@2@HH@Z", target = 0x0044C670 },
+  { offset = 0x64, type = "REL32", symbol = "?speed@Motion@th20@@QBEMXZ", target = 0x0047A320 },
+  { offset = 0x79, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
+  { offset = 0x94, type = "REL32", symbol = "?set_scale_x@Animation@th20@@QAEXM@Z", target = 0x004777F0 },
+  { offset = 0x9C, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
+  { offset = 0xAD, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0xC2, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0xCA, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
+  { offset = 0xD6, type = "DIR32", symbol = "__xmm@80000000800000008000000080000000", target = 0x0056D7D0 },
+  { offset = 0xDE, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0xEF, type = "REL32", symbol = "?motion_vector@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x004562C0 },
+  { offset = 0xF9, type = "REL32", symbol = "?normalize_to_length@th20@@YAXAAUVector3@1@ABU21@M@Z", target = 0x004532C0 },
+  { offset = 0x107, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x110, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
+  { offset = 0x11C, type = "REL32", symbol = "?set_position@DamageRegion@th20@@QAEXABUVector3@2@@Z", target = 0x004C2030 },
+  { offset = 0x127, type = "REL32", symbol = "?angle_ref@Motion@th20@@QAEAAUAngle@2@XZ", target = 0x00421830 },
+  { offset = 0x12E, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x13A, type = "REL32", symbol = "?set_angle@DamageRegion@th20@@QAEXM@Z", target = 0x00506A20 },
+  { offset = 0x144, type = "DIR32", symbol = "__real@41e00000", target = 0x0056FD48 },
+  { offset = 0x15C, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x174, type = "REL32", symbol = "?set_dimensions@DamageRegion@th20@@QAEXABUVector2@2@@Z", target = 0x00506A50 },
+  { offset = 0x186, type = "REL32", symbol = "?set_damage@DamageRegion@th20@@QAEXH@Z", target = 0x00506A90 },
+  { offset = 0x19D, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x1B7, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.animation_scale_x_set]
+source = "src/AnimationObjectDrawLeaves.cpp"
+object = "build/gpt61-shot-growing-beam/Animation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_scale_x"]
+symbol = "?set_scale_x@Animation@th20@@QAEXM@Z"
+target_address = 0x004777F0
+size = 47
+relocations = [
+]
