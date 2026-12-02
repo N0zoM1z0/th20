@@ -2410,3 +2410,5 @@ th20::StoneYellowMarisa2Inf::update_unfocused_options
 th20::StoneYellowMarisa2Inf::update_main
 th20::StoneYellowMarisa2Inf::update_passive
 th20::StoneYellowMarisa2Inf::update_passive::<lambda>::operator()
+th20::StoneYellowReimu2Inf::update_main
+th20::StoneYellowReimu2Inf::update_passive

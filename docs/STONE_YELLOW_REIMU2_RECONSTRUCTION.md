@@ -134,3 +134,35 @@ scope. Forwarding evidence is `forwarding-canonical-proof.log`,
 `forwarding-replay.log` and `forwarding-products-check.log`, with the bounded
 attribute/forwarding controls. Canonical outputs are `Phase.obj`, `Options.obj` and
 `DamageRetire.obj` under `build/gpt61-yellow-reimu/`.
+
+## Main and passive frame updates
+
+The complete main update at `0x00535D00` and passive update at `0x00535E20`
+now match 279/332 bytes, 87/104 instructions and 18 relocation fields each.
+Their behavior agrees with the separately established
+[Marisa2 frame protocol](STONE_YELLOW_MARISA2_RECONSTRUCTION.md#main-and-passive-frame-updates).
+`YellowStoneSecondFrame.hpp` maintains one C++ body for each method while
+preserving the direct concrete owners and their distinct local closures.
+The main callback folds to the accepted 75-byte body; the passive callback
+folds to the separately accepted 84-byte body that sets Weapon+0x35. Neither
+callback receives duplicate physical credit.
+
+Original CalcMain/CalcSub closure descriptors at `0x005B3E20`/`0x005B3DD8`
+select implementation descriptors `0x005B6308`/`0x005B6378` and callable
+tables `0x00576520`/`0x0057653C`. Complete callee-first matching independently
+identifies the two 102-byte constructors at `0x00535850`/`0x005359B0`, their
+six virtual contributions, implementation constructors, reset bodies and
+complete shared EH graph. Parent fields supply none of those bindings.
+
+Fresh canonical replay passes five affected units in two providers: the
+three prior Marisa2 frame/callback units and these two new Reimu2 methods.
+The entire existing Marisa2 runtime retains its bytes and relocation roles;
+the complete new Reimu2 runtime agrees with its successful private proof.
+The target and 1,392 unaffected canonical files retain their hashes. This
+adds 611 authored bytes with no shared ABI-header change. Phase, Options and
+nonexact frontier inputs are unchanged and reuse their prior evidence.
+
+Evidence is the `reimu-frame-*` queries, proofs, affected capture, protected
+hashes, replay and products check in `.analysis/gpt61-yellow-marisa/`, plus
+`refactored-marisa-frame-proof.log`. The new canonical pair is
+`build/gpt61-yellow-reimu/Frame.obj` and its receipt.

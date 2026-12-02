@@ -133,3 +133,10 @@ is `frame.txt`, `frame-native.asm`, `frame-invoke.asm`, the bounded failed
 source probes, `frame-private-proof.log`, `frame-canonical-proof.log`,
 `frame-replay.log` and `frame-products-check.log` in the same private directory.
 The canonical pair is `build/gpt61-yellow-marisa/Frame.obj` and its receipt.
+
+The later Reimu2 frame checkpoint extracts both frame methods into
+`YellowStoneSecondFrame.hpp`. Its scoped five-unit/two-provider replay and
+complete runtime comparison preserve all three Marisa2 units; see the
+[Reimu2 frame evidence](STONE_YELLOW_REIMU2_RECONSTRUCTION.md#main-and-passive-frame-updates).
+The current Frame receipt captures this shared body. Other providers reuse
+their passing evidence.

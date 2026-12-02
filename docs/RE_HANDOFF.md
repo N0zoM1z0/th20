@@ -1,11 +1,12 @@
 # TH20 reconstruction handoff
 
-Yellow Marisa2 now has exact 726/513-byte phase/option updates and
-279/332/84-byte main/passive/callback bodies. The first checkpoint is
-`73d390ef` and passes 8/8 affected units in four fresh providers. Frame adds
-one new provider, passes 3/3 units and changes no existing native input; its
-full private/canonical runtime agrees. The target and 1,392 existing canonical
-files retain their hashes. All native jobs are terminal.
+Both Yellow second-variant owners now have exact 726/513-byte phase/option
+updates and 279/332-byte main/passive updates. Their shared callbacks retain
+one physical owner each (75 and 84 bytes). Marisa2 checkpoints `73d390ef`
+and `108b71a1` pass 8/8 and 3/3 scoped units. Reimu2 frame acceptance adds
+611 bytes; its shared-body extraction passes 5/5 units in two fresh providers
+and preserves the complete Marisa2 runtime. The target and 1,392 unaffected
+canonical files retain their hashes. All native jobs are terminal.
 Continue using `gpt-6.1-sol:` commits.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
@@ -65,12 +66,15 @@ six nonexact frontiers reuse their completed evidence. The new shared body
 headers are captured by those four providers only. Do not repeat the previous
 large shared-header closure for unchanged inputs.
 
-Main/passive frame validation is `frame-replay.log`,
-`frame-canonical-proof.log` and `frame-products-check.log`. The canonical pair
-is `build/gpt61-yellow-marisa/Frame.obj` and its receipt. The passive callback
-at `0x00535CA0` sets Weapon+0x35 after firing; it is a distinct 84-byte body,
-not the existing 75-byte phase/main callback. The complete callable graph
-caught that difference before acceptance.
+The current frame validation is `reimu-frame-replay.log`,
+`reimu-frame-canonical-proof.log`, `refactored-marisa-frame-proof.log` and
+`reimu-frame-products-check.log`. Canonical Frame pairs are in
+`build/gpt61-yellow-reimu/` and `build/gpt61-yellow-marisa/`. One shared
+`YellowStoneSecondFrame.hpp` preserves the concrete owners and closure types.
+The passive callback at `0x00535CA0` sets Weapon+0x35 after firing; it is a
+distinct 84-byte body, separately owned from the 75-byte phase/main callback.
+The shared frame header selects these two providers only; Phase/Options,
+shared ABI headers and frontier candidates reuse unchanged evidence.
 
 Next, trace the 671-byte Marisa option-motion callback at `0x00537EC0` through
 its initializer and actual PlayerOption receiver. Its +0xD4 field has Angle

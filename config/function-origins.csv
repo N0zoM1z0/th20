@@ -5663,8 +5663,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535C50,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535CA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
-0x00535D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535D00,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
+0x00535E20,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
