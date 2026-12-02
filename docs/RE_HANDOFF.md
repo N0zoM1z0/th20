@@ -1,10 +1,12 @@
 # TH20 reconstruction handoff
 
-The complete YellowReimu2 option/phase protocol is now accepted: four authored
-units match 1,353 bytes. Its affected-only validation passes 1,347 units in
-454 fresh providers, plus six nonexact frontier rebuilds with unchanged
-complete candidates and runtime contributions. All native jobs are terminal.
-The source checkpoint is `4b58c913`; authored acceptance is `fbf4f8fa`. Continue using `gpt-6.1-sol:` commits.
+Yellow Marisa2 now adds two complete authored exact bodies: the 726-byte phase
+update and 513-byte option updater. The shared implementation preserves the
+concrete Reimu2 and Marisa2 owners and their separate closure types/storage.
+Affected-only replay passes all eight units in four fresh providers. Both old
+providers retain complete runtime contributions; the target and 1,384 other
+canonical files retain their hashes. All native jobs are terminal.
+Continue using `gpt-6.1-sol:` commits.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
 `scripts/repo-python`. Query only the attested `scripts/ghidra.py` project.
@@ -45,17 +47,28 @@ build directory.
 
 Forwarding validation is `forwarding-canonical-proof.log`,
 `forwarding-profile-build.log`, `forwarding-replay.log` and
-`forwarding-products-check.log`. The compatibility input is captured by
-exactly one canonical provider. The constructor's six virtual contributions
+`forwarding-products-check.log`. The compatibility input was captured by
+one canonical provider at that checkpoint; Marisa2 Phase now also uses it. The constructor's six virtual contributions
 and 44-byte metadata also match in the independent full-object proof.
 
-Next, continue a larger concrete Weapon owner with the now established
-mutable callback ABI and native forwarding boundaries. The adjacent Yellow
-Marisa2 factory is `0x005381B0`; trace its allocation, constructor and vtable
-before assigning the 726-byte update at `0x00537730`. Reuse reviewed interfaces
-where actual receivers agree. The remaining Yellow Reimu2 gameplay/lifetime
-methods are also open. Do not repeat the completed shared-header closure for
-unchanged inputs.
+[Yellow Marisa2 evidence](STONE_YELLOW_MARISA2_RECONSTRUCTION.md) records the
+factory/allocation/constructor/vtable owner chain, independent native RTTI and
+complete producer/EH comparisons. Evidence is `.analysis/gpt61-yellow-marisa/`:
+`replay.log`, `canonical-proof.log` and `products-check.log`. New canonical
+pairs are `build/gpt61-yellow-marisa/Phase.obj` and `Options.obj`. The 75-byte
+callback, 41-byte dispatcher and constructor EH graph share existing physical
+owners and receive no duplicate credit.
+
+The current replay scope is six existing Reimu2 units in two providers plus
+two new Marisa2 units in two providers. The unchanged shared ABI headers and
+six nonexact frontiers reuse their completed evidence. The new shared body
+headers are captured by those four providers only. Do not repeat the previous
+large shared-header closure for unchanged inputs.
+
+Next, inspect the larger remaining concrete-owner frame methods. Marisa2
+update_main at `0x005371A0` and its focused/passive update at `0x005372C0`
+belong to the reviewed vtable; their closure bodies need separate receiver
+and source ownership analysis. The reset/lifetime methods remain open too.
 
 Recent accepted checkpoints remain:
 
@@ -86,7 +99,9 @@ Its embedded title/replay label is 1.00c in the same locked file. Keep
 `../game_exe/`, pinned tools, this game's Wine prefix and Ghidra project.
 No playable whole build has been linked or runtime-validated.
 
-Keep all manifest object/receipt pairs and active private controls. The six
+Keep all manifest object/receipt pairs and active private controls. The new
+Marisa2 canonical pairs are in `build/gpt61-yellow-marisa/`; its captured
+Reimu2 preimages remain useful until the shared-body checkpoint is closed. The six
 current Dialogue, Draw, Infinite, Line, Particle and VM frontier pairs are in
 `build/gpt61-yellow-reimu/`. The completed provider preimages and superseded frontier pairs were removed
 after checking retained hashes. The old callback ABI pair remains under

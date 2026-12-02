@@ -2405,3 +2405,5 @@ th20::DamageHandle::retire
 std::function<int(th20::Vector3&)>::function<StoneYellowReimu2Inf::phase_predicate&>
 th20::StoneYellowReimu2Inf::phase_callback::unwind
 th20::StoneYellowReimu2Inf::phase_callback::eh_handler
+th20::StoneYellowMarisa2Inf::update_phase
+th20::StoneYellowMarisa2Inf::update_unfocused_options

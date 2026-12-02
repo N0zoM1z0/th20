@@ -5710,10 +5710,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005375D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005376A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005376C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00537730,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00537A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00537A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00537AA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00537CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00537CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00537D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

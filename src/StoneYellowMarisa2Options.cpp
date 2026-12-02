@@ -1,0 +1,9 @@
+#include "StoneYellowMarisa2.hpp"
+
+#define TH20_YELLOW_STONE_OWNER StoneYellowMarisa2Inf
+#define TH20_YELLOW_STONE_ANIMATIONS yellow_marisa2_phase_animations
+#define TH20_YELLOW_STONE_DAMAGE_HANDLES yellow_marisa2_damage_handles
+#include "YellowStoneSecondOptions.hpp"
+#undef TH20_YELLOW_STONE_DAMAGE_HANDLES
+#undef TH20_YELLOW_STONE_ANIMATIONS
+#undef TH20_YELLOW_STONE_OWNER
