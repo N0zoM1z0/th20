@@ -9,7 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [PlayerShot continuous, explosion and visual hits](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md) — five complete private callbacks and five DamageRegion interfaces total 1,809 bytes; complete 536-head/106-relocation proof, SHT radius-growth storage and a natural list-initialization boundary. Canonical publication is pending.
+- [PlayerShot continuous, explosion and visual hits](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md) — ten exact roots add 1,809 bytes, with all 536 native instruction heads and 106 relocations checked. Recovers SHT radius-growth storage and natural list arguments, and gives the existing scale-range body its actual Animation owner. All 946 affected units pass in 293 fresh providers, with complete old runtime and VM/context preservation.
 
 - [PlayerShot effect hit and damage completion](PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md) — exact 380/216-byte parents, RGB/event controls and signed Shot +0x114 storage; six roots add 693 bytes. All 889 affected units pass in 283 fresh providers, with complete old runtime and context preservation.
 

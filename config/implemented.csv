@@ -1634,7 +1634,7 @@ th20::NativeAnimationResetHooks::restart_state_41dba0
 th20::NativeAnimationResetHooks::restart_state_41dbc0
 th20::NativeAnimationFadeConfig86::interpolate_channel_438c60
 th20::NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0
-th20::NativeAnimationVector2ConfigView::interpolate_primary_scale_438df0
+th20::Animation::interpolate_scale_range
 th20::NativeAnimationVector2ConfigView::interpolate_uv_scale_438e30
 th20::NativeAnimationColorConfigView::interpolate_secondary_alpha_438bd0
 th20::NativeAnimationColorConfigView::interpolate_rgb_438cc0
@@ -2485,3 +2485,13 @@ th20::Animation::set_blue
 th20::Animation::interrupt_mode1
 th20::PlayerShot::finish_hit
 th20::PlayerShot::hit_effect
+th20::DamageRegion::damage_value
+th20::DamageRegion::set_value_a0
+th20::DamageRegion::set_bit6
+th20::DamageRegion::set_speed
+th20::DamageRegion::set_motion
+th20::PlayerShot::hit_continuous
+th20::PlayerShot::hit_visual
+th20::PlayerShot::hit_growing_visual
+th20::PlayerShot::hit_explosion
+th20::PlayerShot::hit_expanding_explosion

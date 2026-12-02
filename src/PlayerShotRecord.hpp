@@ -18,9 +18,12 @@ struct PlayerShotRecord {
     std::int32_t cancellation_frame;
     std::uint32_t word_44;
     std::uint32_t initialize_callback, update_callback, callback_50, hit_callback;
-    std::uint32_t words_58[8];
+    std::uint32_t words_58[4];
+    float hit_radius_growth;
+    std::uint32_t words_6c[3];
 };
 static_assert(sizeof(PlayerShotRecord)==0x78);
+static_assert(offsetof(PlayerShotRecord,hit_radius_growth)==0x68);
 static_assert(offsetof(PlayerShotRecord,cancellation_frame)==0x40);
 static_assert(offsetof(PlayerShotRecord,initialize_callback)==0x48);
 }

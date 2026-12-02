@@ -1406,7 +1406,7 @@ LAB_0042df8e:
         else {
           local_280 = this->integer_value((&instruction->first_operand)[0]);
         }
-        reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_primary_scale_438df0(local_280,local_6b4,base.vector_50,Vector2(local_27c,local_278));
+        this->interpolate_scale_range(local_280,local_6b4,base.vector_50,Vector2(local_27c,local_278));
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }

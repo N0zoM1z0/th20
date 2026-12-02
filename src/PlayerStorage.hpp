@@ -140,6 +140,11 @@ struct PlayerShot {
     std::int32_t update_growing_beam();
     std::int32_t hit_effect(const Vector3&,const Vector2*,float,float);
     std::int32_t finish_hit();
+    std::int32_t hit_continuous(const Vector3&, const Vector2*, float, float);
+    std::int32_t hit_explosion(const Vector3&, const Vector2*, float, float);
+    std::int32_t hit_expanding_explosion(const Vector3&, const Vector2*, float, float);
+    std::int32_t hit_visual(const Vector3&, const Vector2*, float, float);
+    std::int32_t hit_growing_visual(const Vector3&, const Vector2*, float, float);
     std::int32_t update_homing();
     std::int32_t update_targeted_sweep();
     Timer& secondary_timer_ref();

@@ -63,6 +63,11 @@ public:
     void set_position(const Vector3&);
     void set_length(float value);
     void set_beam_angle(float value);
+    std::int32_t damage_value() const;
+    void set_value_a0(std::int32_t value);
+    void set_bit6(std::uint32_t value);
+    void set_speed(float value);
+    void set_motion(const Motion& value);
 };
 
 static_assert(sizeof(DamageRegionFlags) == 4);

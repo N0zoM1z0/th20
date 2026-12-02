@@ -1,10 +1,11 @@
 # PlayerShot continuous, explosion and visual hits
 
-Five hit callbacks and five DamageRegion interfaces privately reproduce 1,809
+Five hit callbacks and five DamageRegion interfaces canonically reproduce 1,809
 complete native bytes under locked MSVC 19.44.35211 x86 C++20,
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`. All 536 native
 instruction heads and 106 independently bound relocations agree, including
-complete branch destinations and HIGHLOW sites. Public acceptance is pending.
+complete branch destinations and HIGHLOW sites. Fresh locked builds and complete
+canonical replay accept all ten entries.
 
 ## Hit protocols
 
@@ -49,10 +50,10 @@ The five DamageRegion bodies are the 20-byte damage getter at `0x00506120`,
 copy at `0x004C2060`. The bit setter masks the input to one bit and preserves
 all other flags. The scalar +0xA0 gameplay meaning remains unresolved.
 
-The existing 51-byte primary-scale wrapper at `0x00438DF0` also privately
-matches as Animation::interpolate_scale_range. Publication will move this body
-from the borrowed receiver view to its actual Animation owner, update the VM
-caller and keep one maintained body without new physical credit.
+The existing 51-byte primary-scale wrapper at `0x00438DF0` now matches as
+Animation::interpolate_scale_range. It belongs to the actual Animation owner;
+the borrowed receiver declaration is removed and the VM calls this member
+directly. There is one maintained body and no additional physical credit.
 
 Discarding the ordinary visual spawn's returned handle emits 199 bytes without
 the native GS protocol; retaining the real spawn output reproduces all 219
@@ -60,20 +61,38 @@ bytes. Default construction followed by assignment adds constructor/copy work
 absent from the growing variant. Explicit Vector2 temporary expressions produce
 416 bytes and a 0x44 frame because C++20 saves both returned reference pointers.
 Direct list arguments `{1.0f,1.0f}` and `{3.0f,3.0f}` preserve the native 410
-bytes and 0x3C frame. No inert locals or shared Vector2 ABI changes are needed.
+bytes and 0x3C frame using the existing Vector2 ABI.
 A C++14 attempt cannot compile the actual EffectInfo Worker::jthread storage;
 the complete matching sources all use C++20.
+
+The independently matched hit addresses locate their original PE data entries
+at `0x0057324C..0x00573270`. The 458-byte explosion appears twice, at
+`0x00573258` and `0x00573270`. The intervening words at `0x0057325C` and
+`0x0057326C` point to `0x00504180` and `0x00504160`; those are the next
+bounded hit members to review. The data neighborhood is retained in
+`hit-table-neighbors.txt`. Complete array extents and the null-only callback
+array's independent identity remain open for the live-shot initializer.
 
 ## Evidence and publication scope
 
 Evidence is `.analysis/gpt61-shot-secondary-hit/`: attested decompilations and
-native listings, `private-proof.log`, `complete-proof.log`, `inputs/` and the
-failed expression controls. Keep Basic-private.obj, Effects-private.obj,
-Explosions-private.obj and Interfaces-private.obj with their receipts under
-`build/gpt61-shot-secondary-hit/` until canonical acceptance.
+native listings, `private-proof.log`, `complete-proof.log`,
+`canonical-proof.log`, `scoped-replay.log`, `products-check.log` and the failed
+expression controls. Canonical object/receipt pairs are Basic.obj, Effects.obj,
+Explosions.obj and Interfaces.obj under `build/gpt61-shot-secondary-hit/`.
+The scale-range body remains in the existing AnimationVector2ConfigLeaves153.obj
+provider recorded by its unit.
 
-The captured closure of the proposed shared-header and owner changes contains
-936 old units in 289 providers. Ten new units in four providers would require
-946 scoped comparisons in 293 providers, plus affected nonexact contexts.
-Current public native inputs are unchanged; this private-evidence checkpoint
-has canonical replay scope zero and adds no exact credit.
+Five changed shared headers select 936 old units in 289 captured providers.
+With ten new units in four providers, all 946 units pass in 293 fresh providers.
+All 289 old providers retain complete runtime sections and relocation identities
+under the independently proven scale-range symbol rename. Six affected nonexact
+contexts retain complete runtime, including the VM caller, and all seven known
+context/state-frame receipts remain valid. The target and 886 unaffected
+canonical/frontier/private files preserve their hashes. The four unresolved
+Shot baselines also retain their isolated input hashes.
+
+Closed object preimages, copied input trees and superseded private pairs were
+removed after acceptance. All 1,485 retained product files keep their hashes;
+canonical products, unique native evidence and expression controls remain.
+Documentation and cleanup after this native checkpoint have replay scope zero.

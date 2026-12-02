@@ -1,10 +1,11 @@
 # TH20 reconstruction handoff
 
-The [secondary-hit protocol](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md) now
-has ten complete private matches totaling 1,809 bytes: five hit callbacks and
-five DamageRegion controls. All 536 instruction heads and 106 independently
-bound relocations agree under C++20. The existing 51-byte scale-range wrapper
-also matches with its actual Animation receiver. Public acceptance is pending.
+The [secondary-hit protocol](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md) is
+exact: ten roots add 1,809 bytes, comprising five hit callbacks and five
+DamageRegion controls. All 536 native instruction heads and 106 independently
+bound relocations agree under C++20. SHT +0x68 is the observed radius-growth
+float. The existing 51-byte scale-range wrapper now belongs to Animation;
+its single maintained body retains its previous physical credit.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -14,41 +15,53 @@ MSVC and headless Ghidra serial and at reduced priority. Use only the attested
 
 ## Latest evidence and validation
 
-Current private evidence is `.analysis/gpt61-shot-secondary-hit/`: native
-listings, `private-proof.log`, `complete-proof.log`, `inputs/` and failed
-expression controls. Preserve Basic-private.obj, Effects-private.obj,
-Explosions-private.obj and Interfaces-private.obj with their receipts under
-`build/gpt61-shot-secondary-hit/` until publication.
+Evidence is `.analysis/gpt61-shot-secondary-hit/`: attested native listings,
+`private-proof.log`, `complete-proof.log`, `canonical-proof.log`,
+`scoped-replay.log`, `products-check.log` and failed expression controls.
+Canonical pairs are Basic.obj, Effects.obj, Explosions.obj and Interfaces.obj
+under `build/gpt61-shot-secondary-hit/`, all using C++20. The scale wrapper
+remains in its existing AnimationVector2ConfigLeaves153.obj provider.
 
-The native graph is unchanged, so this private-evidence checkpoint has canonical
-replay scope zero. The preceding [effect-hit batch](PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md)
-remains accepted, with its canonical products and passing evidence retained.
-The proposed shared-header and owner changes select 936 old units in 289
-captured providers; ten new units in four providers give a publication scope
-of 946 units in 293 providers, plus actual affected nonexact contexts.
+Changed inputs are five shared headers, the existing scale wrapper and VM caller,
+and four new sources. Captured dependencies select 936 old units in 289
+providers; ten new roots in four providers give 946 scoped comparisons in 293
+fresh providers, all passing. All 289 old providers and six affected nonexact
+contexts retain complete runtime sections and relocation identities under the
+independently proven scale-range symbol rename. This includes the complete VM
+caller; the VM parent remains nonexact. All seven known context/state-frame
+receipts remain valid. The target and 886 unaffected canonical/frontier/private
+files preserve their hashes. The four unresolved Shot baselines retain their
+isolated input hashes. Tracking validation passes and progress is generated
+from the canonical ledgers.
+
+Closed object preimages, copied inputs and superseded private pairs were removed
+after acceptance. All 1,485 retained product files keep their hashes. Unique
+native evidence and useful expression controls remain. Documentation and cleanup
+have replay scope zero after this validated checkpoint; reuse passing evidence
+for unchanged executable inputs.
 
 ## Next useful native work
 
-Publish the five hits and five DamageRegion controls together. Correct SHT
-+0x68 to its observed radius-growth float while preserving the 0x78 record.
-Move the existing primary-scale wrapper to Animation::interpolate_scale_range,
-remove the borrowed receiver declaration/body and update its VM caller. Give
-this owner correction no new physical credit. Compare the VM's complete
-runtime after the independently proven symbol rename.
+Revisit the [1,652-byte beam hit](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) using the
+secondary-hit control: direct list arguments remove six bytes of saved reference
+pointers in C++20, whereas explicit temporary expressions retain them. Test the
+Motion position-copy argument in a new private context while preserving the
+1,645-byte baseline and its source. A by-value AnimationHandle registration
+hypothesis must also match its complete callee and known callers before any
+public signature change. Reuse the canonical damage getter and notification
+hook; do not copy their old private definitions into maintained source.
 
-Preserve the two explosion paths' different Motion-copy owners and retirement
-order, both controller lookups and early exits. Direct list arguments close
-the growing visual hit's native 0x3C frame in C++20; explicit Vector2 temporary
-expressions retain an extra six bytes. All five hit entries retain RET 16.
+The independent hit-member data neighborhood in `hit-table-neighbors.txt`
+points to `0x00504180` and `0x00504160`, provisionally 46 and 21 bytes, as the
+next bounded hit entries. Review their complete native extents and four-word
+contract. The explosion callback appears at two data slots; array bounds remain
+unproven.
 
 The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) still
 needs independent callback-table and zero-Vector3 identities, and migration
 from its old uint64 setter hypothesis to the public three-word contract.
-The [1,652-byte beam-hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) retains a
-1,645-byte private candidate with position-temporary and registration-call
-differences. Its old private header stays isolated; reuse the canonical
-notification hook when migrating it. Neither parent has exact credit. Larger
-open owners remain in the [backlog](RE_OPEN_BOSS_BACKLOG.md).
+Neither large private parent has exact credit. Larger open owners remain in
+the [backlog](RE_OPEN_BOSS_BACKLOG.md).
 
 ## Protected products
 

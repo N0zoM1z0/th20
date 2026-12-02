@@ -1650,7 +1650,7 @@ th20::NativeAnimationResetHooks::restart_state_41dba0,0x0041DBA0,function
 th20::NativeAnimationResetHooks::restart_state_41dbc0,0x0041DBC0,function
 th20::NativeAnimationFadeConfig86::interpolate_channel_438c60,0x00438C60,function
 th20::NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0,0x00438DB0,function
-th20::NativeAnimationVector2ConfigView::interpolate_primary_scale_438df0,0x00438DF0,function
+th20::Animation::interpolate_scale_range,0x00438DF0,function
 th20::NativeAnimationVector2ConfigView::interpolate_uv_scale_438e30,0x00438E30,function
 th20::NativeAnimationColorConfigView::interpolate_secondary_alpha_438bd0,0x00438BD0,function
 th20::NativeAnimationColorConfigView::interpolate_rgb_438cc0,0x00438CC0,function
@@ -2488,3 +2488,13 @@ th20::Animation::set_blue,0x00506C20,function
 th20::Animation::interrupt_mode1,0x00506A00,function
 th20::PlayerShot::finish_hit,0x00504AF0,function
 th20::PlayerShot::hit_effect,0x005032D0,function
+th20::DamageRegion::damage_value,0x00506120,function
+th20::DamageRegion::set_value_a0,0x0047A4E0,function
+th20::DamageRegion::set_bit6,0x00506CF0,function
+th20::DamageRegion::set_speed,0x00506E10,function
+th20::DamageRegion::set_motion,0x004C2060,function
+th20::PlayerShot::hit_continuous,0x00503AD0,function
+th20::PlayerShot::hit_visual,0x00503EE0,function
+th20::PlayerShot::hit_growing_visual,0x00503FC0,function
+th20::PlayerShot::hit_explosion,0x00503B70,function
+th20::PlayerShot::hit_expanding_explosion,0x00503D40,function

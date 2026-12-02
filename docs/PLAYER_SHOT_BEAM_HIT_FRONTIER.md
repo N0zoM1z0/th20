@@ -61,7 +61,8 @@ failure and sets the Animation's z rotation. Direct handle resolution in a
 free function produces a different protocol. The circle wrapper forwards to
 the independently decompiled 322-byte geometry routine at `0x00454480`.
 The following-beam batch publishes the 27-byte Shot handle getter and
-26-byte DamageRegion length setter. The other controls remain private or
+26-byte DamageRegion length setter; the [secondary-hit batch](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md)
+publishes the 20-byte damage getter. The other controls remain private or
 reuse shared physical owners; this investigation adds no separate credit.
 
 ## Remaining compiler evidence
@@ -88,6 +89,13 @@ C++17 candidate cannot compile the actual Worker header's `std::jthread`.
 The locked PE has linker version 14.44 and no Rich header; that does not
 identify the exact frontend patch or flags. Do not force a public signature
 from these temporary-materialization experiments.
+
+The later 410-byte secondary-hit match distinguishes direct list arguments
+from explicit Vector2 temporary expressions: the former removes six bytes of
+saved reference pointers under C++20. Apply that control to the beam endpoint's
+Motion-copy argument before changing its ABI. Preserve the 1,645-byte baseline
+and isolate any by-value AnimationHandle registration hypothesis; its callee
+and other callers still need independent comparison.
 
 ## Reproducible evidence and next work
 

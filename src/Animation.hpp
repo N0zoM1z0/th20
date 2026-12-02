@@ -278,6 +278,8 @@ public:
     void set_scale_y(float y);
     void set_scale_58(float x, float y);
     void interpolate_scale(std::int32_t duration, std::int32_t mode, float x, float y);
+    void interpolate_scale_range(std::int32_t duration, std::int32_t mode,
+                                 const Vector2& from, const Vector2& to);
     void set_packed_color(std::uint32_t color);
     void set_secondary_color(std::uint32_t color);
     void set_color(std::uint8_t red, std::uint8_t green, std::uint8_t blue);
