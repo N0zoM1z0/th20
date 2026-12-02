@@ -1,10 +1,10 @@
 # TH20 reconstruction handoff
 
-The [targeted-sweep callback](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md)
-is accepted in `9f34a235`: the complete 844-byte body and two 29-byte Timer
-bridges add 902 authored exact bytes. The owned cleanup, handler and metadata
-also pass. All validation jobs are terminal. This session ends with handoff
-and storage cleanup; no further native reconstruction was started.
+The [delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md)
+at `0x00502F70` now has a complete private 711-byte match with 36 independent
+relocations. Its 39-byte Motion frozen setter also agrees. Public source and
+exact acceptance remain pending; continue from `.analysis/gpt61-shot-strip/`.
+No public native inputs have changed at this checkpoint, so replay scope is zero.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -56,9 +56,9 @@ The [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
 has a 856-byte private baseline with an unresolved jump-layout difference.
 None of these three parents has exact credit.
 
-For a fresh bounded callback, inspect the provisional 711-byte entry at
-`0x00502F70`; reconcile its complete boundary and dependencies before choosing
-source or acceptance scope. Other large open owners are listed in the
+Publish the proved strip callback, frozen setter and signed SHT +0x40 field.
+Its captured shared-header closure is 520 old units in 144 providers; inspect
+`frontiers.json` and `other-contexts.json` before validation. Other large open owners are listed in the
 [backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live progress from the canonical
 ledgers with `scripts/repo-python scripts/report-reconstruction-status.py --summary`.
 
