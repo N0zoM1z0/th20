@@ -1,0 +1,41 @@
+#include "StoneYellowMarisa2.hpp"
+#include "Player.hpp"
+#include "PlayerRecord.hpp"
+#include "Session.hpp"
+#include "Bullet.hpp"
+#include "LaserParameters.hpp"
+#include "ItemResourceOwners.hpp"
+
+namespace th20 {
+void StoneYellowMarisa2Inf::update_main() {
+    if (cancel_timer.greater_than(0)) {
+        auto predicate=[this](Vector3& hit_position) {
+            player(0)->shot_controller()->fire_at_position(stone_id*20+15,0,0,hit_position);
+            return 1;
+        };
+        float radius=(60.0f-cancel_timer.fraction())*10.0f;
+        bullet_controller(0)->cancel_near_if(player(0)->position_ref(),radius,predicate);
+        laser_controller(0)->cancel_near(player(0)->position_ref(),radius,0,1);
+        cancel_timer--;
+    }
+}
+
+void StoneYellowMarisa2Inf::update_passive() {
+    passive=0;
+    if (shot_timer.changed()) {
+        for (std::int32_t index=0;index<player_record(0)->available_option_count();++index) {
+            std::int32_t interval=player_record(0)->field_2f_value() ? 22 : 16;
+            if (static_cast<std::int32_t>(shot_timer)%interval==index<<2) {
+                Vector3 position=player(0)->option(index)->previous_position_ref();
+                auto predicate=[this](Vector3& hit_position) {
+                    player(0)->shot_controller()->fire_at_position(stone_id*20+15,0,0,hit_position);
+                    passive=1;
+                    return 1;
+                };
+                bullet_controller(0)->cancel_near_if(position,3.0f,predicate);
+            }
+        }
+    }
+    shot_timer++;
+}
+}

@@ -2,7 +2,8 @@
 
 The complete Yellow Marisa second-variant phase update at `0x00537730`
 reproduces 726 bytes, and its option updater at `0x00537AA0` reproduces 513.
-Both concrete owners use the shared C++ implementations in
+The separate main/passive frame methods and the passive callback also match
+279/332/84 bytes. Both concrete owners use the shared phase/option implementations in
 `YellowStoneSecondPhase.hpp` and `YellowStoneSecondOptions.hpp`. Each remains
 a direct Weapon subclass, with its own local closure type and global arrays.
 The small inclusion parameters select that actual owner and storage; they
@@ -83,4 +84,52 @@ Evidence is `.analysis/gpt61-yellow-marisa/`: attested factory/owner/native
 queries, `private-proof.log`, `canonical-proof.log`, `replay.log`,
 `products-check.log`, captured affected units and protected hashes. Canonical
 outputs are `build/gpt61-yellow-marisa/Phase.obj` and `Options.obj`. Factory,
-allocation, constructor and other gameplay methods are still open.
+allocation, constructor and the other gameplay methods remain open.
+
+## Main and passive frame updates
+
+The 279-byte main update at `0x005371A0` acts only while cancel_timer is
+positive. Its radius is `(60.0f - cancel_timer.fraction()) * 10.0f`; it
+performs filtered Bullet cancellation and Laser cancellation at the Player's
+current position, then decrements that Timer. Its callback is the existing
+75-byte physical body at `0x00535C50`.
+
+The 332-byte passive update at `0x005372C0` clears the passive flag, then
+visits the live available-option count when shot_timer changes. The period
+is 22 when PlayerRecord field_2f is nonzero, otherwise 16. An option is
+processed when the current shot frame modulo that period equals index << 2.
+The radius-3 filtered cancellation uses the option's previous position. The
+shot Timer increments after the gate, including frames when it does not fire.
+
+This callback differs from the phase/main callback: after firing the shot,
+it sets the captured Weapon's passive flag to one. The complete 84-byte
+physical body is `0x00535CA0`, shared by concrete closures and accepted once
+from this provider. The independent callable graph exposed the missing flag
+write in the first source probe: the native dispatcher called the separate
+17-byte invoke at `0x00535BF0`, rather than `0x00535BD0`. Reproducing the flag
+write restores both complete bodies. Parent size alone could not detect this
+behavioral difference.
+
+The original CalcMain/CalcSub closure descriptors are `0x005B3EF8` and
+`0x005B3EB0`; implementation descriptors are `0x005B6480` and `0x005B64F0`.
+Their independent callable tables are `0x00576644` and `0x00576660`. Complete
+constructor comparisons identify `0x00536DB0` and `0x00536F10`, both 102 bytes.
+Each full six-slot producer graph and 44-byte EH metadata record match,
+including the physically shared cleanup/handler and owned Move padding.
+These comparisons provide bindings without additional library/compiler credit.
+
+A plain if/else interval assignment produced a 326-byte passive update.
+The natural `field_2f_value() ? 22 : 16` initializer preserves the native
+conditional temporary and its value copy, recovering all 332 bytes without
+an inert local. The final three game ranges contain 87/104/30 instructions
+and 18/18/3 relocation fields. All original control flow is reachable and
+fully covered by the attested listing and complete comparison.
+
+Frame validation adds one new provider and changes no existing native input.
+Fresh canonical replay passes all three units, adding 695 authored bytes;
+full canonical runtime contributions agree with the successful private object.
+The target and 1,392 existing canonical files retain their hashes. Evidence
+is `frame.txt`, `frame-native.asm`, `frame-invoke.asm`, the bounded failed
+source probes, `frame-private-proof.log`, `frame-canonical-proof.log`,
+`frame-replay.log` and `frame-products-check.log` in the same private directory.
+The canonical pair is `build/gpt61-yellow-marisa/Frame.obj` and its receipt.

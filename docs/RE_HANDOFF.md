@@ -1,11 +1,11 @@
 # TH20 reconstruction handoff
 
-Yellow Marisa2 now adds two complete authored exact bodies: the 726-byte phase
-update and 513-byte option updater. The shared implementation preserves the
-concrete Reimu2 and Marisa2 owners and their separate closure types/storage.
-Affected-only replay passes all eight units in four fresh providers. Both old
-providers retain complete runtime contributions; the target and 1,384 other
-canonical files retain their hashes. All native jobs are terminal.
+Yellow Marisa2 now has exact 726/513-byte phase/option updates and
+279/332/84-byte main/passive/callback bodies. The first checkpoint is
+`73d390ef` and passes 8/8 affected units in four fresh providers. Frame adds
+one new provider, passes 3/3 units and changes no existing native input; its
+full private/canonical runtime agrees. The target and 1,392 existing canonical
+files retain their hashes. All native jobs are terminal.
 Continue using `gpt-6.1-sol:` commits.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
@@ -65,10 +65,19 @@ six nonexact frontiers reuse their completed evidence. The new shared body
 headers are captured by those four providers only. Do not repeat the previous
 large shared-header closure for unchanged inputs.
 
-Next, inspect the larger remaining concrete-owner frame methods. Marisa2
-update_main at `0x005371A0` and its focused/passive update at `0x005372C0`
-belong to the reviewed vtable; their closure bodies need separate receiver
-and source ownership analysis. The reset/lifetime methods remain open too.
+Main/passive frame validation is `frame-replay.log`,
+`frame-canonical-proof.log` and `frame-products-check.log`. The canonical pair
+is `build/gpt61-yellow-marisa/Frame.obj` and its receipt. The passive callback
+at `0x00535CA0` sets Weapon+0x35 after firing; it is a distinct 84-byte body,
+not the existing 75-byte phase/main callback. The complete callable graph
+caught that difference before acceptance.
+
+Next, trace the 671-byte Marisa option-motion callback at `0x00537EC0` through
+its initializer and actual PlayerOption receiver. Its +0xD4 field has Angle
+consumers, whereas the current public storage calls it Identifier32. Preserve
+a private ABI/source hypothesis before any shared-header change, and derive
+the real affected closure before replay. Other concrete Weapon methods remain
+open; the reset/lifetime methods are independently bounded alternatives.
 
 Recent accepted checkpoints remain:
 
