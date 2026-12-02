@@ -40,8 +40,9 @@ No new exact credit is assigned.
 - Setter `0x00506BF0` stores one low word but uses `RET 12`; the initializer
   pushes index, 1 and 0. The [following-beam batch](PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md)
   reviews all three native callers and preserves index, count and an ignored
-  final stack word. The private initializer retains its earlier uint64 value
-  hypothesis and needs migration to this public contract before publication.
+  final stack word. The original private baseline retains its earlier uint64 hypothesis. The
+  migrated private candidate now uses this public three-word contract without
+  changing any ordinary bytes; see the migration evidence below.
 
 ## Compiler evidence and remaining work
 
@@ -53,7 +54,8 @@ DamageRegion, lookup and constructor controls preserve complete runtime bytes
 under the reviewed tags. The [frame batch](PLAYER_SHOT_FRAME_RECONSTRUCTION.md)
 now publishes the coherent value types and validates their captured closure.
 
-The hit-table base now has independent evidence, described below. The initialize and update bases also have independent prefix evidence below.
+The hit, initialize and update table bases now have independent prefix evidence
+below.
 Only the zero-only callback-table identity still needs independent evidence:
 the +0x48 selector references a zero-only table near the other arrays;
 zero bytes alone cannot identify its address. Complete canonical replay must
@@ -95,8 +97,8 @@ adds only these two nonvirtual declarations; public native inputs are unchanged.
 
 This establishes a base-address binding for the initializer's hit-table
 reference. The complete array extent remains open: the following zero word is
-not included in the proven prefix. The zero-only table identity, origin identity and setter migration remain open. Neither private callback receives
-canonical or authored exact credit yet.
+not included in the proven prefix. The zero-only table and origin identities
+remain open.
 
 Evidence is `.analysis/gpt61-hit-table/`: `inputs/PlayerStorage.hpp`,
 `inputs/Hits.cpp`, `final-build.log`, `prove.py` and `proof.log`. The retained
@@ -134,4 +136,33 @@ Evidence is `.analysis/gpt61-shot-callback-tables/`: attested `native.txt`,
 `build/gpt61-shot-callback-tables/Callbacks-private.obj` and its receipt until
 publication. Public native inputs and acceptance remain unchanged, with zero
 canonical replay units. Remaining initializer bindings are the zero-only table
-and its own zero-vector reference; setter migration also remains open.
+and its own zero-vector reference. The migrated candidate is described below.
+
+## Initializer migration to current public interfaces
+
+The new private initializer uses current public headers, with only the missing
+nonvirtual member declarations added privately. It passes group index, count 1
+and the ignored zero word to the canonical set_group_count interface; uses the
+established Vector2-pointer hit contract and public DamageRegion::set_bit6; and
+leaves Shot +0x48 and its zero-only table as uninterpreted uint32 words. The
+original uint64/private-signature baseline and its inputs remain unchanged.
+
+A fresh locked compile retains the entire 2,972-byte contribution. All 2,468
+non-relocation bytes agree with both the original baseline and target,
+including the owned switch table and padding. All 126 relocation sites retain
+their offsets and kinds. Four changed external names correspond exactly to the
+unknown slot, hit-pointer signature, group setter and bit-6 owner migrations.
+The independently located initialize, update and hit bases now reproduce their
+three initializer reference fields. The 995.0 literal is independently unique
+at `0x005732CC` and its reference also agrees.
+
+The new private pair is
+`build/gpt61-shot-callback-tables/Initialize-migrated.obj` and its receipt;
+`initialize-inputs/`, `initialize-final-build.log`, `prove-initialize.py` and
+`initialize-comparison.log` retain its source context and proof. These are not
+canonical acceptance: the zero-only table and independent origin remain open.
+Eight unpublished helper interfaces also need owner controls/publication:
+PlayerRecord's two clamped reward getters, Player's previous-option-position
+and angle getters, the controller's group-Shot setter and reduced-scale query,
+and DamageRegion's +0xB4/+0x90 setters. Public native inputs remain unchanged;
+this migration has zero canonical replay units.

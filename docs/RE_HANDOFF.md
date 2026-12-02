@@ -47,8 +47,10 @@ Circle.obj and its receipt under `build/gpt61-beam-circle/` are canonical.
 The beam origin is independently bound by the initializer's anchor-six setter
 at `0x005050AC`; this edge cannot accept the initializer's own relocation. The
 [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) still needs
-the zero-only callback-table identity, its origin identity and migration
-from the old uint64 setter hypothesis. The hit-table base is now independently
+the zero-only callback-table identity and its own independent origin. A new
+private candidate uses the current three-word setter contract without ordinary
+byte differences; eight unpublished helper interfaces also need owner controls
+and publication. The hit-table base is now independently
 located at `0x00573248` by a compiled typed 44-byte prefix; the initializer's own
 operand is not used. Full array bounds remain open. Evidence and private inputs
 are `.analysis/gpt61-hit-table/`, with Hits-private.obj and its receipt under
@@ -63,6 +65,15 @@ bytes, including the state-2 member's two native zero-return paths. Preserve
 under `build/gpt61-shot-callback-tables/`. Proof and attested listing are in the
 same analysis directory. The eight- and 68-byte prefixes do not establish full
 array bounds. Canonical replay scope remains zero.
+
+The migrated initializer retains all 2,468 ordinary bytes of its complete
+2,972-byte contribution and all 126 relocation sites. Its three independently
+bound table fields and unique float-995 binding also agree. Preserve
+`initialize-inputs/` in `.analysis/gpt61-shot-callback-tables/` and the
+Initialize-migrated.obj pair in `build/gpt61-shot-callback-tables/`, alongside
+the original initializer baseline. See `initialize-comparison.log` and the
+focused initializer document for remaining helper interfaces. Canonical replay
+scope is zero; no exact credit was added.
 
 The remaining bounded callbacks are `0x00504180` and
 `0x00504160`: attested complete 46-byte sound-40-and-finish and 21-byte
