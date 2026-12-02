@@ -21,10 +21,18 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The next callback is the 608-byte initializer at `0x005009F0`, initialize-table
-entry 12 used by pl01.sht. Start with bounded attested instruction evidence and
-recover its complete owner/relocation scope. The now-proved twelve-entry prefix
-covers entries 0..11. Keep the horizontal/sweep private source, failed comparison
+Publish the [record-driven initialization batch](PLAYER_SHOT_RECORD_INITIALIZATION.md)
+next. Its private proof covers 1,115 game-owned bytes across 608/236/226-byte
+callbacks and 25/20-byte controller accessors, plus the full 13/39/44-byte EH
+graph. A 15-byte no-op aliases the existing ECL default without extra credit.
+PlayerStorage.hpp selects 313 old units in 96 providers; with seven new units,
+the replay scope is 320 / 97 plus StateFrame.obj and Movement.obj. The compiled
+initialize prefix now covers sixteen entries / 64 bytes. Keep the private
+source, failed separate-statement form and Record-private.obj pair under the
+matching `gpt61-shot-record-initialize` directories. Public native inputs and
+acceptance are unchanged by this investigation; canonical replay is zero.
+
+Keep the horizontal/sweep private source, failed comparison
 forms and both object/receipt pairs under the matching
 `gpt61-shot-horizontal-initialize` directories: its compiled data prefix remains
 independent evidence. Iteration must end before return zero in the horizontal
