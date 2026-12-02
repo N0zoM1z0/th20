@@ -231,3 +231,23 @@ constructor control and the independently reviewed callback tables. The
 public Vector3 declaration and constructor owner remain unchanged. Any later
 public header change needs its captured include closure and an explicit
 constructor owner; these controls alone do not locate the shared zero object.
+
+## Whole readonly contribution ambiguity
+
+Two natural producer candidates both compile to one 268-byte readonly section
+with the same 57 DIR32 fields, matching uniquely at `0x00573178`. One gives the
+initialize array a final null entry; the other ends at the 32 reviewed entries.
+Compiler alignment makes their complete section bytes and relocation sites
+identical, but the following zero-only object's symbol is at +132 versus +128.
+Thus these equally matching contributions bind it to `0x005731FC` and
+`0x005731F8` respectively. Neither compared initializer operand was used.
+
+The producer match alone cannot choose the zero-only identity. Keep the
+initializer nonexact and avoid a public Vector3 change on that basis. These
+are candidate extents, not established native array bounds. Evidence is
+`.analysis/gpt61-shot-readonly-owner/`: frozen `inputs/Readonly.cpp`,
+`Readonly32.cpp`, constexpr Vector3 header, `build.log`, `build32.log`,
+`prove.py` and `proof.log`; retain both matching object/receipt pairs.
+The [acquisition path](PLAYER_SHOT_ACQUISITION.md) provides the independent
+allocation-label consumer and a concrete class-construction protocol to
+review next.
