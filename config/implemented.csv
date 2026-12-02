@@ -2541,3 +2541,7 @@ th20::PlayerShotController::angle_value
 th20::PlayerShotController::spread_factor
 th20::PlayerShot::initialize_local_nearest_target
 th20::PlayerShot::initialize_option_pattern_angle
+th20::GameRandom::centered_radians
+th20::PlayerShot::initialize_half_scaled_random_angle
+th20::PlayerShot::initialize_fifth_scaled_random_angle
+th20::PlayerShot::initialize_player_aim_spread

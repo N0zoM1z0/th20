@@ -2544,3 +2544,7 @@ th20::PlayerShotController::angle_value,0x004FF6F0,function
 th20::PlayerShotController::spread_factor,0x005064D0,function
 th20::PlayerShot::initialize_local_nearest_target,0x00500EF0,function
 th20::PlayerShot::initialize_option_pattern_angle,0x00500DD0,function
+th20::GameRandom::centered_radians,0x00504A60,function
+th20::PlayerShot::initialize_half_scaled_random_angle,0x00500FE0,function
+th20::PlayerShot::initialize_fifth_scaled_random_angle,0x00501040,function
+th20::PlayerShot::initialize_player_aim_spread,0x00501110,function

@@ -30,6 +30,7 @@ struct GameRandom {
     float range(float limit);
     float signed_unit();
     float radians();
+    float centered_radians();
     float signed_range(float limit);
 };
 
