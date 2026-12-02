@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [PlayerShot motion callback frontier](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) — six complete private matches totaling 1,024 bytes, typed motion-parameter producer/consumer evidence, and a 165-byte initializer pending an independent constant binding. Public publication and scoped replay remain pending.
+
 - [PlayerShot delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md) — exact 711-byte authored callback and complete 39-byte origin-pending Motion frozen setter; 522/522 scoped comparisons in 146 fresh providers, with complete runtime and context preservation.
 
 - [PlayerShot targeted sweep and integer Timer protocol](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md) — exact 844-byte callback, two 29-byte bridges and independently located 13/39/44-byte EH graph; three authored roots add 902 bytes. All 1,559 affected units pass in 459 fresh providers, with complete old runtime and frontier preservation under the Timer role correction and redundant particle-adapter removal.

@@ -1,14 +1,10 @@
 # TH20 reconstruction handoff
 
-The [delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md)
-at `0x00502F70` is accepted: 711 authored exact bytes and 36 independently
-bound relocations. Its complete 39-byte Motion frozen setter is also exact,
-with utility authorship pending.
-
-The [853-byte Controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
-at `0x00505A30` is now accepted too. A primary-stage join closes the old
-three-byte jump-layout gap. Source-only replay passes one unit in one fresh
-provider; all old inputs reuse passing evidence. All validation jobs are terminal.
+The [motion callback frontier](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) now
+contains six complete private matches totaling 1,024 bytes and 54 independently
+bound relocations. Public source and canonical acceptance are pending. The
+independent 165-byte parameter initializer still needs its float-18 anchor.
+No public native graph changed this checkpoint; replay scope is zero.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -17,6 +13,19 @@ MSVC and headless Ghidra serial and at reduced priority. Use only the attested
 `scripts/ghidra.py` project for analysis.
 
 ## Latest evidence and validation
+
+Current private evidence is `.analysis/gpt61-shot-retirement/`: attested
+listings, complete/private proof logs, parameter consumers, storage control
+and the captured future header closure. Preserve its `inputs/` and both
+Frames-private.obj / Storage-control.obj pairs with their receipts. All jobs
+are terminal. Six callbacks agree completely; the extra initializer has a
+separate unresolved relocation and receives no exact credit.
+
+Before publication, review Shot +0xB8 storage and split the pending initializer
+out of Frames.cpp. The current PlayerStorage.hpp closure is 265 old units in
+82 providers; six new roots would use one more provider. Reuse earlier proof
+for unchanged inputs and derive nonexact consumers from captured includes.
+
 
 Evidence is `.analysis/gpt61-shot-strip/`: attested native listings, private
 and canonical proof logs, `scoped-replay.log` and `products-check.log`.
@@ -58,7 +67,9 @@ registration-call layout remain open. The public +0x4C size parameter is a
 nullable const Vector2 pointer; retain the older private header in isolation.
 Neither remaining parent has exact credit.
 
-For a fresh bounded callback, inspect provisional `0x00503240` (142 bytes).
+The six bounded motion callbacks, including `0x00503240`, are now ready for
+publication after the parameter-storage review. Resolve the separate initializer
+constant through another consumer or data owner; do not solve its compared field.
 Other large open owners are listed in the [backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live progress from the canonical
 ledgers with `scripts/repo-python scripts/report-reconstruction-status.py --summary`.
 
