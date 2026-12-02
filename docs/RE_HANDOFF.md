@@ -5,7 +5,11 @@ The current source checkpoint restores StoneYellowReimu2Inf's complete
 DamageHandle retirement wrapper. Public fresh comparison passes all five
 selected units in four providers, including the corrected existing 388-byte
 Bullet consumer. New authored exact credit remains pending the shared-header
-consumer replay. All jobs run so far are terminal.
+consumer replay. The source checkpoint is `4b58c913`, already pushed.
+The remaining consumer replay is running at reduced priority: exec session
+`43587`, process `2673481`. Poll that existing session or inspect the actual
+process and `.analysis/gpt61-yellow-reimu/remaining-replay.log`; do not start
+another replay while it is live. The new-provider build jobs are terminal.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
 `scripts/repo-python`. Query only the attested `scripts/ghidra.py` project.
@@ -29,10 +33,13 @@ that source/ABI frontier and the controls in `.analysis/gpt61-yellow-reimu/`.
 Four changed shared headers select 1,343 existing units in 451 providers.
 The corrected Bullet provider and three new providers have already been
 freshly built and replayed, so do not rebuild those unchanged inputs. Run
-`.analysis/gpt61-yellow-reimu/replay-remaining.py` under `nice -n 15` for the
-remaining 1,342 units in 450 providers. Then recheck the six recorded nonexact
-frontiers, compare complete runtime contributions against `before/`, verify
-`protected.json`, and accept the four new authored units only after success.
+`.analysis/gpt61-yellow-reimu/replay-remaining.py` is the active source-filtered
+run for the remaining 1,342 units in 450 providers. After it completes, run
+`recheck-frontiers.py` serially at reduced priority for the six recorded
+nonexact frontiers, then `check-products.py` against `before/` and
+`protected.json`. The corrected Bullet provider's complete runtime comparison
+already passes; the other old providers still need the final check. Accept
+the four new authored units only after success.
 The captured scope is `affected-before.json`; fresh selected results are
 `new-replay.log`. Canonical new objects/receipts are `Phase.obj`, `Options.obj`
 and `DamageRetire.obj` in `build/gpt61-yellow-reimu/`.
