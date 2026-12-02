@@ -15,10 +15,12 @@ struct PlayerShotRecord {
     std::int8_t secondary_interval, secondary_phase;
     std::int32_t animation_end_frame, group;
     std::int32_t beam_lifetime;
-    std::uint32_t words_40[2];
+    std::int32_t cancellation_frame;
+    std::uint32_t word_44;
     std::uint32_t initialize_callback, update_callback, callback_50, hit_callback;
     std::uint32_t words_58[8];
 };
 static_assert(sizeof(PlayerShotRecord)==0x78);
+static_assert(offsetof(PlayerShotRecord,cancellation_frame)==0x40);
 static_assert(offsetof(PlayerShotRecord,initialize_callback)==0x48);
 }

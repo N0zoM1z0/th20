@@ -4786,7 +4786,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00502B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00502C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00502DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00502F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00502F70,authored,PlayerShot,authored,high,GPT61/SHOT-STRIP-01; docs/PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md
 0x00503240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005032D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00503450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4867,7 +4867,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506DE0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00506E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506E40,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
-0x00506E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506E70,unknown,Motion,review,unknown,GPT61/SHOT-STRIP-01; docs/PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md
 0x00506EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

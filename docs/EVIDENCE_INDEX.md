@@ -9,7 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [PlayerShot delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md) — complete private 711-byte callback and 39-byte Motion frozen setter with independently bound relocations; canonical publication and the 520-unit shared-header closure remain pending.
+- [PlayerShot delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md) — exact 711-byte authored callback and complete 39-byte origin-pending Motion frozen setter; 522/522 scoped comparisons in 146 fresh providers, with complete runtime and context preservation.
 
 - [PlayerShot targeted sweep and integer Timer protocol](PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md) — exact 844-byte callback, two 29-byte bridges and independently located 13/39/44-byte EH graph; three authored roots add 902 bytes. All 1,559 affected units pass in 459 fresh providers, with complete old runtime and frontier preservation under the Timer role correction and redundant particle-adapter removal.
 - [PlayerShot homing and nearest Enemy selection](PLAYER_SHOT_HOMING_RECONSTRUCTION.md) — exact 887/386-byte bodies and full-EAX target filters; coherent EnemyHandle ownership, four authored roots add 1,395 bytes, with 516/516 affected comparisons in 143 fresh providers and complete runtime/frontier preservation.

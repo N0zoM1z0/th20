@@ -123,6 +123,7 @@ struct PlayerShot {
     PlayerShotController* owner;
     Context* context;
     PlayerShot();
+    std::int32_t update_cancellation_strip();
     std::int32_t update_homing();
     std::int32_t update_targeted_sweep();
     Timer& secondary_timer_ref();

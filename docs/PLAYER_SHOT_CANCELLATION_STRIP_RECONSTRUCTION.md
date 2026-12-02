@@ -1,10 +1,10 @@
 # PlayerShot delayed cancellation strip
 
-Natural C++ privately reproduces the complete 711-byte Shot callback at
-`0x00502F70`, including all 216 instruction heads and 36 independently bound
-relocations. A separate 39-byte `Motion::set_frozen(uint32_t)` body at
-`0x00506E70` also agrees completely. Canonical publication and the affected
-shared-header replay remain pending; neither entry has new exact credit.
+Natural C++ reproduces the complete 711-byte Shot callback at `0x00502F70`,
+including all 216 instruction heads and 36 independently bound relocations.
+Canonical acceptance adds 711 authored exact bytes. The separate 39-byte
+`Motion::set_frozen(uint32_t)` at `0x00506E70` also passes complete canonical
+comparison; utility authorship remains under review.
 
 ## Timing and geometry
 
@@ -39,13 +39,17 @@ the callback dependency. All other callees, constants and process SoundInf
 already have canonical identities. No parent field supplies a binding.
 
 Evidence is `.analysis/gpt61-shot-strip/`: attested decompilation and complete
-native listings, isolated `inputs/`, failed 763-byte baseline observations,
-`private-proof.log` and the captured dependency closure. The private pairs are
-`build/gpt61-shot-strip/Strip-private.obj` and `Freeze-private.obj` with their
-receipts. Preserve them until canonical products supersede this context.
+native listings, `failed-attempts.md`, `private-proof.log`,
+`canonical-proof.log`, `scoped-replay.log` and `products-check.log`. Canonical
+pairs are Strip.obj and Freeze.obj with their receipts under
+`build/gpt61-shot-strip/`. Canonical providers supersede the closed private
+products and isolated include copies; those duplicates and old object
+preimages were removed after checking retained hashes.
 
-Publication changes PlayerStorage.hpp, Motion.hpp and PlayerShotRecord.hpp.
-Their captured closure contains 520 old units in 144 providers. Keep this
-scope and the known nonexact context/state-frame consumers explicit when
-validating. Motion utility authorship remains under review, consistent with
-its existing configuration methods; the game-specific Shot callback is authored.
+The PlayerStorage.hpp, Motion.hpp and PlayerShotRecord.hpp closure contains
+520 old units in 144 providers. Including the two new sources, fresh scoped
+replay passes 522/522 units in 146 providers. Every old provider retains its
+complete runtime sections and relocation identities. Four affected nonexact
+contexts were rebuilt unchanged; all seven known context/state-frame receipts
+remain valid. The target and 1,164 unaffected canonical/frontier/private files
+retain their hashes. All validation jobs are terminal.

@@ -2467,3 +2467,5 @@ th20::PlayerShot::advance_secondary_timer
 th20::PlayerShot::update_targeted_sweep
 th20::PlayerShot::update_targeted_sweep::iterator_cleanup
 th20::PlayerShot::update_targeted_sweep::eh_handler
+th20::Motion::set_frozen
+th20::PlayerShot::update_cancellation_strip

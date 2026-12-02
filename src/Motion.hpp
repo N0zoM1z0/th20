@@ -56,6 +56,7 @@ struct Motion {
     int is_elliptic() const;
     void set_parameter_20(float value);
     void set_parameter_24(float value);
+    void set_frozen(std::uint32_t value);
     void clear();
     Vector3& motion_vector();
     void set_motion_z(float value);

@@ -1,10 +1,9 @@
 # TH20 reconstruction handoff
 
 The [delayed cancellation strip](PLAYER_SHOT_CANCELLATION_STRIP_RECONSTRUCTION.md)
-at `0x00502F70` now has a complete private 711-byte match with 36 independent
-relocations. Its 39-byte Motion frozen setter also agrees. Public source and
-exact acceptance remain pending; continue from `.analysis/gpt61-shot-strip/`.
-No public native inputs have changed at this checkpoint, so replay scope is zero.
+at `0x00502F70` is accepted: 711 authored exact bytes and 36 independently
+bound relocations. Its complete 39-byte Motion frozen setter is also exact,
+with utility authorship pending. All validation jobs are terminal.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -14,30 +13,23 @@ MSVC and headless Ghidra serial and at reduced priority. Use only the attested
 
 ## Latest evidence and validation
 
-Evidence is `.analysis/gpt61-shot-sweep/`: attested native queries, isolated
-`inputs/`, `public-before/`, private/canonical proof logs, Timer and particle
-role controls, scoped replay logs and `products-check.log`. Canonical pairs
-are Frame.obj and Controls.obj under `build/gpt61-shot-sweep/`.
+Evidence is `.analysis/gpt61-shot-strip/`: attested native listings, private
+and canonical proof logs, `scoped-replay.log` and `products-check.log`.
+Canonical pairs are Strip.obj and Freeze.obj under `build/gpt61-shot-strip/`.
+The callback identifies the signed SHT +0x40 cancellation frame, native Motion
+bit-5 setter, overlapping movement/cancellation endpoint and rectangle modes.
 
-The 33-byte integer conversion at `0x004297A0` is `Timer::add(int)`. The
-26-byte forwarding operator at `0x0045C300` shares PlayerFeedback's existing
-physical head. The particle group now owns Timer directly; its redundant
-aggregate adapter is removed. Direct getter comparison and real transition
-expression boundaries reproduce the sweep's load order and NOP placement.
-The Timer provider retains its original `/GS-` profile.
+Replay scope is the three-header closure and two new sources: 522 units in
+146 fresh providers, all passing. All 144 old providers retain complete runtime
+content. Four affected nonexact contexts were rebuilt unchanged; all seven
+known context/state-frame receipts remain valid. The target and 1,164
+unaffected canonical/frontier/private files retain their hashes.
 
-Four headers and Timer/Storage/particle sources affected 1,554 old units in
-457 providers; five new units use two providers. Fresh scoped replay passes
-all 1,559 units in 459 providers. Complete old runtime is conserved under the
-reviewed Timer role correction and identical adapter removal. All seven known
-context/state-frame providers were rebuilt unchanged and retain valid receipts.
-The target and 560 unaffected product files retain their hashes.
-
-The handoff cleanup changes documentation and generated progress only, with
-replay scope zero. Closed object preimages and resolved private probes were
-removed after checking retained hashes. Source hypotheses, unique native
-queries, proof logs and unresolved compiler contexts remain. Reuse passing
-evidence for unchanged inputs.
+Closed strip object preimages, private product duplicates and isolated include
+copies were removed after checking retained hashes. Unique native queries,
+proof logs and failed-attempt findings remain. Reuse passing evidence for
+unchanged inputs. Documentation and cleanup after validation have replay scope
+zero.
 
 ## Next useful native work
 
@@ -56,9 +48,9 @@ The [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
 has a 856-byte private baseline with an unresolved jump-layout difference.
 None of these three parents has exact credit.
 
-Publish the proved strip callback, frozen setter and signed SHT +0x40 field.
-Its captured shared-header closure is 520 old units in 144 providers; inspect
-`frontiers.json` and `other-contexts.json` before validation. Other large open owners are listed in the
+For a fresh bounded callback, inspect provisional `0x00503240` (142 bytes).
+The controller frontier also warrants a narrowly scoped primary-stage jump
+probe using the retained private baseline. Other large open owners are listed in the
 [backlog](RE_OPEN_BOSS_BACKLOG.md). Generate live progress from the canonical
 ledgers with `scripts/repo-python scripts/report-reconstruction-status.py --summary`.
 
