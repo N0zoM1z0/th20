@@ -2417,3 +2417,7 @@ th20::Angle::operator=(const Vector2&)
 th20::IntPoint::to_vector2
 th20::Vector3::operator*=(Angle)
 th20::StoneYellowMarisa2Inf::initialize_focused_option
+th20::PlayerOption::update_yellow_reimu2_motion
+th20::StoneYellowReimu2Inf::initialize_focused_option
+th20::StoneYellowReimu2Inf::initialize_unfocused_option
+th20::StoneYellowMarisa2Inf::initialize_unfocused_option

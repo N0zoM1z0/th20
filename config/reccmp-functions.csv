@@ -2420,3 +2420,7 @@ th20::Angle::operator=(const Vector2&),0x00537170,function
 th20::IntPoint::to_vector2,0x00538160,function
 th20::Vector3::operator*=(Angle),0x00453040,function
 th20::StoneYellowMarisa2Inf::initialize_focused_option,0x005376A0,function
+th20::PlayerOption::update_yellow_reimu2_motion,0x00536AC0,function
+th20::StoneYellowReimu2Inf::initialize_focused_option,0x005361F0,function
+th20::StoneYellowReimu2Inf::initialize_unfocused_option,0x00536580,function
+th20::StoneYellowMarisa2Inf::initialize_unfocused_option,0x00537A10,function

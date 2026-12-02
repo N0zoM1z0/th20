@@ -95,17 +95,11 @@ Completed duplicate provider/frontier preimages were removed after checking
 retained hashes; the old PlayerStorage ABI pair and public-header preimages
 remain with the private inputs.
 
-## Next related callback
+## Related Reimu2 callback
 
-A bounded Capstone scan of the locked PE also finds the Reimu2 initializer
-at `0x005361F0` assigning `0x00536AC0` to PlayerOption+0x11C. The provisional
-652-byte destination contains 163 decoded instructions and calls the same
-Angle assignment, conversion and multiplication operations. This independently
-corroborates the +0xD4 storage correction in a second concrete Weapon path.
-The Reimu orbit uses x = sin(angle) * 40 and y = sin(angle * 2) * 8,
-without the Marisa orientation/rotation helpers. Its focus branches differ
-in the constant angle step: the unfocused base divides by 1000; the focused
-base divides by 3000 at `0x00536CCE`. The random term still divides by 1000
-in both branches, including `0x00536D01`. Preserve that asymmetry in the next
-source hypothesis. Next, query these two addresses through the attested
-Ghidra frontend, then reconstruct and compare the complete Reimu2 callback.
+The related [Reimu2 motion and secondary initializers](PLAYER_OPTION_YELLOW_REIMU2_MOTION.md)
+are now accepted separately. Its 652-byte callback uses x = sin(angle) * 40
+and y = sin(angle * 2) * 8 with fixed axes. The focused base step divides by
+3000 while its random term still divides by 1000. Both variants preserve the
+actual primary/secondary member fields at +0x11C/+0x120. The initializer
+symbols and callback bodies retain their separate canonical owners.

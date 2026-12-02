@@ -63,6 +63,7 @@ struct PlayerOption {
     PlayerOption() noexcept;
     Vector3& previous_position_ref();
     void update_yellow_marisa2_motion();
+    void update_yellow_reimu2_motion();
 #if defined(_M_IX86)
     static_assert(sizeof(decltype(field_11c)) == 4);
     static_assert(sizeof(decltype(field_120)) == 4);

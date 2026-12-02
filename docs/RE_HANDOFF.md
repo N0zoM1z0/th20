@@ -1,12 +1,11 @@
 # TH20 reconstruction handoff
 
-The Yellow Marisa2 PlayerOption motion batch is accepted: five authored
-units match 894 code bytes, including the complete 671-byte callback.
-All 1,747 affected units pass in 515 fresh providers. Six affected nonexact
-frontiers retain their complete candidates and runtime contributions; all
-512 old providers preserve runtime bytes and relocation roles apart from
-the reviewed constructor type tag. All native jobs are terminal.
-Use `gpt-6.1-sol:` commits.
+Both Yellow second-variant PlayerOption motion protocols are now accepted.
+The latest Reimu2 batch adds a complete 652-byte callback and three 26-byte
+initializers, totaling 730 authored bytes. All 224 affected units pass in
+70 fresh providers; all 68 old runtime contributions are unchanged. Six
+unaffected nonexact frontiers reuse valid receipts and their completed
+native evidence. All native jobs are terminal. Use `gpt-6.1-sol:` commits.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and use
 `scripts/repo-python`. Query only the attested `scripts/ghidra.py` project.
@@ -14,37 +13,42 @@ Keep native writes, MSVC and headless Ghidra serial and at reduced priority.
 
 ## Current evidence and next work
 
-[PlayerOption motion evidence](PLAYER_OPTION_YELLOW_MARISA2_MOTION.md)
-records the actual member receiver, +0xD4 Angle correction, complete geometry
-operations, expression evaluation order and initializer boundary. The
-constructor's relocation +0xBC retains native `0x00447DE0`; its source tag
-changes from Identifier32 to Angle. The original 440-byte body and five
-owned INT3 bytes remain exact. The initializer owns 26 bytes through RET 8;
-six INT3 alignment bytes follow before the next function.
+[Reimu2 motion evidence](PLAYER_OPTION_YELLOW_REIMU2_MOTION.md) records its
+163 instructions, 44 independently bound relocations and the focused base
+step /3000 with random term /1000. All three initializers preserve their
+original concrete vtable slots and actual PlayerOption member pointers:
+primary at +0x11C, secondary at +0x120. The complete callback is independently
+matched before either Reimu initializer pointer is compared.
 
-Evidence is `.analysis/gpt61-yellow-option-motion/`: `new-replay.log`,
-`remaining-replay.log`, `canonical-proof.log`, `new-products-check.log`,
-`frontier-recheck.log`, `products-check.log`, captured scope and the exact
-ABI hypothesis diff. Private source/headers, failed probes and attested
-queries remain in `.analysis/gpt61-yellow-marisa/`. Completed duplicate
-preimages were removed after retained-hash checks; the old PlayerStorage ABI
-pair and public-header preimages remain. Reuse this evidence for unchanged
-inputs; do not repeat the completed header closure for documentation changes.
+Evidence is `.analysis/gpt61-yellow-reimu-option-motion/`: attested owner,
+native, initializer and xref queries; private source/headers; the exact header
+hypothesis; `private-proof.log`, `canonical-proof.log`, `new-replay.log`,
+`affected-replay.log` and `products-check.log`. Current canonical pairs are
+Motion.obj and Initializers.obj under `build/gpt61-yellow-reimu-option-motion/`.
+Completed duplicate preimages were removed after checking retained hashes.
 
-Next, review the related Reimu2 initializer `0x005361F0` and its provisional
-652-byte PlayerOption callback `0x00536AC0` through Ghidra. A bounded locked-PE
-scan shows x = sin(angle) * 40 and y = sin(angle * 2) * 8. The focused base
-angle step divides by 3000, but its random term still divides by 1000. The
-unfocused branch uses 1000 for both. Preserve that asymmetry and the separate
-Context/Player coordinate lookups. Attested decompilation and compiler proof
-for this body remain next; no source or exact credit has been assigned to it.
+Only PlayerStorage.hpp gained a member declaration. Its captured include
+closure selected 220 old units / 68 providers; four new units added two
+providers. All 68 old complete runtime contributions retain bytes and
+relocation roles, without normalization. The six frontier receipts omit this
+header. Reuse that evidence; do not repeat the preceding four-header scope
+or cold-build unaffected frontiers.
 
-The accepted [Yellow Reimu2](STONE_YELLOW_REIMU2_RECONSTRUCTION.md) and
-[Marisa2](STONE_YELLOW_MARISA2_RECONSTRUCTION.md) phase/option/frame protocols
-retain their separate concrete owners and shared semantic bodies. Their
-physical callbacks receive credit once. Source checkpoints `73d390ef`,
-`108b71a1` and `54717e1f` are pushed; their consumers are covered by the
-completed current header replay.
+The preceding [Marisa2 motion checkpoint](PLAYER_OPTION_YELLOW_MARISA2_MOTION.md)
+is `db9f66cb`, pushed. It established +0xD4 as Angle, the 671-byte oriented
+orbit and 33/70/94-byte geometry operations. Its complete 1,747-unit header
+replay and six frontier rebuilds remain valid for unchanged inputs. The
+old PlayerStorage ABI pair remains in that batch's private before directory.
+
+Next, trace the larger provisional 2,949-byte function at `0x00504E90`,
+with the adjacent PlayerShotController firing path at `0x00504D40`,
+`0x00505D90` and `0x00505E40`, before assigning its owner or source API.
+The attested `shot-and-scale.txt` in `.analysis/gpt61-yellow-reimu/` already
+covers `0x00505E40`; reuse it. The maintained PlayerShotData prefix in
+`src/ShotData.hpp` is 0x5D4 with 121 three-word rows and a relocatable offset
+tail. Preserve its established schema while reviewing the actual callers,
+0x78-byte records and controller field +0x12558. No new claim is assigned to
+that larger function yet.
 
 ## Protected products
 
@@ -55,12 +59,12 @@ Its embedded title/replay label is 1.00c in the same locked file. Keep
 `../game_exe/`, pinned shared tools, this game's Wine prefix and Ghidra
 project. No playable whole build has been linked or runtime-validated.
 
-Keep every manifest object/receipt pair and useful private native controls.
-The new OptionMotion, OptionGeometry and OptionMotionInitializer pairs are
-in `build/gpt61-yellow-marisa/`. Current six frontier pairs are in
-`build/gpt61-yellow-reimu/`; current Frame/Phase/Options pairs retain their
-canonical locations in those directories. The target and 372 unaffected
-canonical files retain their hashes. Claims stays header-only.
+Keep every manifest object/receipt pair and useful private native inputs.
+Current six frontier pairs remain in `build/gpt61-yellow-reimu/`; current
+Frame/Phase/Options and Marisa2 motion pairs retain their canonical locations.
+The target and 1,278 unaffected canonical/frontier files retain their hashes;
+all retained canonical/frontier hashes were also checked after duplicate
+preimage removal. Claims stays header-only.
 
 Generate progress from canonical ledgers with
 `scripts/repo-python scripts/report-reconstruction-status.py --summary`.
