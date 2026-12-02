@@ -1,11 +1,10 @@
 # TH20 reconstruction handoff
 
-The [growing-beam callback](PLAYER_SHOT_GROWING_BEAM_RECONSTRUCTION.md)
-at `0x00502DB0` is accepted: 447 bytes and 28 independently bound relocations.
-Its 47-byte Animation X-scale setter is accepted too, adding 494 authored
-exact bytes. C++14 argument sequencing and braced Vector2 materialization
-close the parent without changing shared Motion/Vector ABIs. All validation
-jobs are terminal.
+The [effect-hit protocol](PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md) now has
+six complete private matches totaling 693 bytes: the 380-byte callback,
+216-byte damage completion and four Animation controls. Private proofs retain
+all 208 instruction heads and 43 independently bound relocations. Public source
+and canonical acceptance remain pending; this checkpoint's replay scope is zero.
 
 Read [AGENTS.md](../AGENTS.md), inspect the entire live Git status and invoke
 Python through `scripts/repo-python`. Use the current session's
@@ -14,6 +13,13 @@ MSVC and headless Ghidra serial and at reduced priority. Use only the attested
 `scripts/ghidra.py` project for analysis.
 
 ## Latest evidence and validation
+
+Current private evidence is `.analysis/gpt61-shot-basic-hit/`: native listings,
+`private-proof.log`, `complete-proof.log` and `inputs/`. Keep Hit-private.obj,
+Finish-private.obj and Controls-private.obj with their receipts. The public
+Animation and PlayerStorage headers are unchanged. Review the signed +0x114
+byte correction with their whole captured closure before publication.
+
 
 Evidence is `.analysis/gpt61-shot-growing-beam/`: native listings,
 `private-proof.log`, `canonical-proof.log`, `scoped-replay.log` and
@@ -50,11 +56,12 @@ registration-call layout remain open. The public +0x4C size parameter is a
 nullable const Vector2 pointer; retain the older private header in isolation.
 Neither remaining parent has exact credit.
 
-For another bounded hit callback, inspect `0x005032D0` (380 provisional bytes).
-Its RET 16 contract is already corroborated in the initializer/forwarding
-investigation; retain the public position-reference, nullable size-pointer
-and two-float protocol while reviewing complete control flow. Larger open
-owners remain in the [backlog](RE_OPEN_BOSS_BACKLOG.md).
+Publish the effect hit, completion and four Animation controls as one protocol.
+Animation.hpp and PlayerStorage.hpp have 883 old units in 280 captured providers;
+six new units in three providers give 889 scoped comparisons in 283 providers,
+plus affected nonexact contexts. Keep the notification alias without duplicate
+credit and rederive the actual closure before validation. Larger open owners
+remain in the [backlog](RE_OPEN_BOSS_BACKLOG.md).
 
 ## Protected products
 

@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [PlayerShot effect hit and damage completion](PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md) — complete private 380/216-byte parents, RGB/event controls and signed Shot +0x114 evidence; six roots total 693 bytes, with canonical publication pending.
+
 - [PlayerShot growing beam](PLAYER_SHOT_GROWING_BEAM_RECONSTRUCTION.md) — exact 447-byte callback and 47-byte scale setter; C++14 argument sequencing and braced Vector2 materialization close the parent without shared ABI changes. All 274 affected units pass in 85 fresh providers, with complete runtime/context preservation.
 
 - [PlayerShot motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) — seven exact roots add 1,189 authored bytes; independent float-18 identity, grouped two-float/six-word storage and 272/272 scoped comparisons in 83 fresh providers, with complete runtime/context preservation.
