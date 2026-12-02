@@ -1,0 +1,23 @@
+#pragma once
+#include <cstddef>
+#include <cstdint>
+namespace th20 {
+struct PlayerShotRecord {
+    std::int8_t interval, phase;
+    std::int16_t damage;
+    float offset_x, offset_y, width, height;
+    float angle, angular_velocity, speed, acceleration;
+    std::uint32_t word_24;
+    std::int8_t anchor, kind;
+    std::int16_t animation_script, sound;
+    std::uint16_t word_2e;
+    std::uint16_t word_30;
+    std::int8_t secondary_interval, secondary_phase;
+    std::int32_t animation_end_frame, group;
+    std::uint32_t words_3c[3];
+    std::uint32_t initialize_callback, update_callback, callback_50, hit_callback;
+    std::uint32_t words_58[8];
+};
+static_assert(sizeof(PlayerShotRecord)==0x78);
+static_assert(offsetof(PlayerShotRecord,initialize_callback)==0x48);
+}

@@ -5,6 +5,7 @@
 #include "Timer.hpp"
 #include "IntrusiveLink.hpp"
 #include "Identifier32.hpp"
+#include "DamageHandle.hpp"
 #include <cstddef>
 #include <cstdint>
 
@@ -35,7 +36,7 @@ public:
     Vector2 dimensions;
     Motion motion;
     Timer timer;
-    Identifier32 identifier;
+    DamageHandle identifier;
     std::int32_t value_90, damage, value_98, value_9c, value_a0;
     Identifier32 target;
     std::int32_t cooldown, group;
@@ -56,6 +57,9 @@ public:
     bool is_heap();
     std::uint32_t configure_rectangle(const Vector3&,float,float,float,std::int32_t,std::int32_t);
     std::uint32_t configure_circle(const Vector3&,float,float,std::int32_t,std::int32_t);
+    void set_angle(float value);
+    void set_dimensions(const Vector2& value);
+    void set_damage(std::int32_t value);
     void set_position(const Vector3&);
 };
 

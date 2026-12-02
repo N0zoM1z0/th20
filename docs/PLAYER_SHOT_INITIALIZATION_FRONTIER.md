@@ -42,14 +42,18 @@ No new exact credit is assigned.
 The final five ordinary-byte differences were in copying the returned damage
 identifier into Shot+0xDC. A coherent private DamageHandle return/storage
 hypothesis removes them. A builtin bit-cast of the aggregate instead adds
-locals and produces a 2,996-byte contribution. Preserve both observations;
-compare the existing Hit controller, DamageRegion, lookup and constructor
-providers before changing the public types.
+locals and produces a 2,996-byte contribution. Five private Hit controller,
+DamageRegion, lookup and constructor controls preserve complete runtime bytes
+under the reviewed tags. The [frame batch](PLAYER_SHOT_FRAME_RECONSTRUCTION.md)
+now publishes the coherent value types and validates their captured closure.
 
 All four callback-table identities need independent evidence. In particular,
 the +0x48 selector references a zero-only table near the other arrays;
 zero bytes alone cannot identify its address. Complete canonical replay must
-include the owned switch table and all 126 relocations.
+include the owned switch table and all 126 relocations. The zero Vector3 at
+`0x00573278` also needs an independent identity. A bounded callback-tail
+review corroborates RET 4 for 27 distinct initializer heads, RET 0 for 14
+frame heads and RET 16 for nine hit heads; it does not establish array bounds.
 
 Evidence is `.analysis/gpt61-player-shot-fire/`: `owner-fire.txt`,
 `interfaces-frame.txt`, `shot-interfaces.txt`, `shot-update-callbacks.txt`,
@@ -57,4 +61,5 @@ Evidence is `.analysis/gpt61-player-shot-fire/`: `owner-fire.txt`,
 initializer instructions. `inputs/` retains the private source and header
 hypothesis. The current object and receipt are
 `build/gpt61-player-shot-fire/Initialize-private.obj` and its receipt.
-The public reconstruction graph is unchanged; replay scope is zero.
+The initializer remains private. Its shared type corrections use the frame
+batch's replay scope; its unresolved callback tables receive no exact credit.

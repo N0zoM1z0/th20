@@ -41,7 +41,7 @@ void HitCtrlInf::advance_handle() {
     if (!(next&=0xffffu)) next=1;
     next_handle=next;
 }
-DamageRegion* HitCtrlInf::find(Identifier32 handle) {
+DamageRegion* HitCtrlInf::find(DamageHandle handle) {
     if (!handle.get()) return nullptr;
     {
         auto& list=active;
@@ -91,9 +91,9 @@ std::int32_t HitCtrlInf::update() {
 std::int32_t HitCtrlInf::update_callback(void* owner) {
     return static_cast<HitCtrlInf*>(owner)->update();
 }
-Identifier32 HitCtrlInf::create_rectangle(const Vector3& position,float width,float height,float angle,
+DamageHandle HitCtrlInf::create_rectangle(const Vector3& position,float width,float height,float angle,
                                         std::int32_t duration,std::int32_t damage) {
-    Identifier32 result(next_handle);
+    DamageHandle result(next_handle);
     auto* region=allocate();
     if (region) {
         region->select_context(view_index);
@@ -102,9 +102,9 @@ Identifier32 HitCtrlInf::create_rectangle(const Vector3& position,float width,fl
     } else result=0u;
     return result;
 }
-Identifier32 HitCtrlInf::create_circle(const Vector3& position,float radius,float growth,
+DamageHandle HitCtrlInf::create_circle(const Vector3& position,float radius,float growth,
                                      std::int32_t duration,std::int32_t damage) {
-    Identifier32 result(next_handle);
+    DamageHandle result(next_handle);
     auto* region=allocate();
     if (region) {
         region->select_context(view_index);

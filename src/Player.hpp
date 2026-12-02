@@ -63,6 +63,7 @@ public:
     AnimationFile* animation_file_ref() const;
     std::int32_t draw();
     std::int32_t frame_changed();
+    PlayerShotRecord* shot_record(std::int32_t packed_record);
     PlayerShot* find_shot(std::int32_t identifier);
     ~Player() override;
     void enable() override;

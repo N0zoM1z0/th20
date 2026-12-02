@@ -2421,3 +2421,12 @@ th20::PlayerOption::update_yellow_reimu2_motion
 th20::StoneYellowReimu2Inf::initialize_focused_option
 th20::StoneYellowReimu2Inf::initialize_unfocused_option
 th20::StoneYellowMarisa2Inf::initialize_unfocused_option
+th20::Player::shot_record
+th20::Motion::advance_angle
+th20::Motion::accelerate
+th20::Angle::operator-(float)
+th20::DamageRegion::set_angle
+th20::DamageRegion::set_dimensions
+th20::DamageRegion::set_damage
+th20::shot_corners_outside_view
+th20::PlayerShot::update

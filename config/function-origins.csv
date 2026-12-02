@@ -1430,7 +1430,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00452F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452F20,unknown,Angle,review,pending,"EXACT-045: complete shared Motion protocol dependency batch; independently attested native whole flow, returns, receiver/member offsets, constants, callees and table bindings. Cold strict replay259units/59objects/20892disjointbytes and finite C++20/UBSan protocol tests pass. Original spelling/origin pending. See docs/EXACT_MOTION_RECONSTRUCTION.md."
 0x00452F50,unknown,ClockScalar,review,unknown,REF-002
-0x00452F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00452F80,unknown,Angle,review,medium,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00452FC0,unknown,Angle,review,pending,"EXACT-045: complete shared Motion protocol dependency batch; independently attested native whole flow, returns, receiver/member offsets, constants, callees and table bindings. Cold strict replay259units/59objects/20892disjointbytes and finite C++20/UBSan protocol tests pass. Original spelling/origin pending. See docs/EXACT_MOTION_RECONSTRUCTION.md."
 0x00452FF0,unknown,Vector3,review,pending,"EXACT-048: native collision shapes and vector dependencies. Complete flow/AL-cdecl or actual member ABI, actual Vector3 arrays, threshold0.01, finite sampling, signed count, collinear quirks and independent constants/callee/iterator anchors audited. Cold strict replay309units/61objects/41401disjointbytes and public C++20/UBSan geometry/threshold/alias/boundary checks pass. Names/origins pending. See docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md."
 0x00453040,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
@@ -2177,7 +2177,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047A1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A1F0,unknown,Motion,review,pending,"REF-031: actual72-byte Motion member; update calls velocity then position at independently audited native thiscall boundaries, left undefined. Bounds returns fullEAX0/1, confirmed by479360 caller, preserves strict outside comparisons and unordered behavior. Complete native flow and independent PE2.0 anchor audited.146-unit/38-object cold replay and C++20/UBSan tests pass. Origin pending; related884-body review ongoing; see docs/REFERENCE_PLAYER_BOMB_ITEM_REVIEW.md."
 0x0047A210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047A240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047A240,unknown,Motion,review,medium,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x0047A2A0,authored,Bullet,authored,high,"CORE/EXACT-242; docs/BULLET_COMMAND_VELOCITY_EXACT_RECONSTRUCTION.md; original Bullet game-owned Motion/Timer/Angle protocol and original 0.0001f threshold, 25 whole bytes, strict relocation anchored and full typed native caller/callee evidence"
 0x0047A2C0,unknown,Enemy,review,pending,"EXACT-061: Whole Enemy movement update1675 and fourteen actual owner/interface functions; native Graphics0xDE8/Viewport0x16C/Configuration0xB0/AnimationFile0x70/Context0x30 and typed parent/controller/file protocol. Independent definitions, SDK/atomic/array/global consumers, complete flags5 EH and strict float-to-double CRT fabs are audited. Full frozen-source cold replay442units/84objects/84017disjointbytes; owned C++20/O2/UBSan movement/order/bounds/initialization checks pass. Fourteen supporting aliases/library/EH contributions have no duplicate credit. New origins pending; whole Enemy dispatcher, unresolved production lifetimes/resolution/spawn/global definitions and whole-game linkage remain open. See docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md."
 0x0047A2E0,unknown,EnemyDefeat,review,unknown,CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete55-byte XY direction from second-first coordinate differences through existing scalar atan2. Z is not consumed. Native float result and argument order are preserved. Broader origin pending.
@@ -4799,7 +4799,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00504180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005041B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00504210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00504480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00504480,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00504950,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00504A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00504AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4815,7 +4815,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00505FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506050,unknown,Motion,review,medium,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005060A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4830,12 +4830,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506360,authored,PlayerShotController,authored,high,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay. CORE/ORIGIN-726: immutable original full 246B/76 x86 game-owned method, 11 physical original E8 and 2 true original PE HIGHLOW, 1 real original typed parent E8 paths, actual eight affected source providers cold rebuilt with 121/121 original strict units; original 9-method 1686B code intervals disjoint; compiler startup thunk not credited; docs/GAME_FOG_GEOMETRY_PLAYER_PBG_SESSION_1686_ORIGIN.md."
 0x00506460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506480,authored,Player,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x005064B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005064D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005064F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506540,authored,PlayerShotController,authored,high,CORE/EXACT-402; docs/PLAYER_SHOT_RETIRE_166_EXACT_RECONSTRUCTION.md; independent native PlayerShot ownership lifecycle and controller free-list
-0x00506570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506570,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005068A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005068F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4846,10 +4846,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005069A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005069E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506A50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506A20,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
+0x00506A50,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506A90,authored,DamageRegion,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00506AB0,authored,PlayerShotController,authored,high,CORE/EXACT-402; docs/PLAYER_SHOT_RETIRE_166_EXACT_RECONSTRUCTION.md; independent native PlayerShot ownership lifecycle and controller free-list
 0x00506AF0,authored,PlayerShotController,authored,high,CORE/EXACT-402; docs/PLAYER_SHOT_RETIRE_166_EXACT_RECONSTRUCTION.md; independent native PlayerShot ownership lifecycle and controller free-list
 0x00506BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

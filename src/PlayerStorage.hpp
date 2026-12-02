@@ -1,5 +1,6 @@
 #pragma once
 #include "AnimationHandle.hpp"
+#include "DamageHandle.hpp"
 #include "Context.hpp"
 #include "Identifier32.hpp"
 #include "IntrusiveLink.hpp"
@@ -20,22 +21,13 @@ struct PlayerWordFlags {
         std::uint32_t bits;
         struct { std::uint32_t lower:10, bit_10:1, upper:21; } fields;
         struct { std::uint32_t bit0:1, remaining:31; } bit0_view;
+        struct { std::uint32_t low1:1, focused:1, high30:30; } focus_view;
         // Native bits 6..7 store the current two-bit Player movement mode.
         struct { std::uint32_t low6:6, mode:2, high24:24; } mode_6_view;
     };
 };
 static_assert(sizeof(PlayerWordFlags) == 4);
 struct PlayerOptionState { std::uint32_t flags; std::uint8_t focused; };
-// Shot +0xdc is a damage identifier, independently resolved by the native
-// consumer. This scalar constructor shares PackedColor's physical head.
-class DamageRegion;
-struct DamageHandle {
-    std::uint32_t value;
-    explicit DamageHandle(std::uint32_t initial=0);
-    // Native complete 67-byte hit-controller lookup, separately strict exact.
-    DamageRegion* resolve();
-    void retire();
-};
 struct PlayerOption {
     std::uint32_t state;
     Vector3 position, previous_position, vectors_1c[7];
@@ -95,15 +87,21 @@ struct PlayerMotionParameters {
     PlayerMotionParameters() noexcept;
 };
 struct PlayerShotController;
+struct PlayerShotRecord;
+struct PlayerShotData;
+class AnimationFile;
 struct PlayerShot {
     IntrusiveLink<PlayerShot> link;
     std::uint32_t state_14;
     AnimationHandle handle_18;
     Timer timer_1c,timer_2c;
     PlayerWordFlags flags_3c;
-    std::uint32_t field_40,field_44,field_48,field_4c;
+    int (PlayerShot::*field_40)(std::int32_t);
+    int (PlayerShot::*field_44)();
+    std::uint32_t field_48;
+    std::int32_t (PlayerShot::*field_4c)(const Vector3&, std::int32_t, float, float);
     Motion motion;
-    Identifier32 identifier_98;
+    Angle angle_98;
     std::uint32_t field_9c;
     AnimationHandle handle_a0;
     std::int32_t field_a4,field_a8,field_ac;
@@ -113,12 +111,14 @@ struct PlayerShot {
     DamageHandle damage;
     std::array<std::uint32_t,8> words_e0;
     Vector3 vector_100;
-    std::uint32_t field_10c,field_110;
+    AnimationFile* field_10c;
+    PlayerOption* field_110;
     std::uint8_t byte_114;
     std::int32_t player_index;
     PlayerShotController* owner;
     Context* context;
     PlayerShot();
+    std::int32_t update();
     // Native original 0x00506AF0 retirement, resolved separately from the
     // calling PlayerShotController reset; full 166-byte original now
     // reconstructed separately, with ownership and damage retirement.
@@ -138,11 +138,12 @@ struct PlayerShotController {
     Timer timer_12400,timer_12410,timer_12420;
     IntrusiveList<PlayerShot> active,free;
     std::uint32_t field_12460,field_12464;
-    // Actual native std::array<uint32_t,30>::fill call at 0x00506080.
-    std::array<std::uint32_t,30> counters_12468,counters_124e0;
-    std::uint32_t field_12558;
+    // Native counters are filled as uint32_t; the parallel slots store Shots.
+    std::array<std::uint32_t,30> counters_12468;
+    std::array<PlayerShot*,30> counters_124e0;
+    PlayerShotData* field_12558;
     PlayerWordFlags flags_1255c;
-    Identifier32 identifier_12560;
+    Angle angle_12560;
     float field_12564;
     Timer timer_12568;
     std::uint32_t field_12578;

@@ -23,13 +23,13 @@ public:
     std::int32_t initialize(std::int32_t index);
     void select_context(std::int32_t index);
     void advance_handle();
-    DamageRegion* find(Identifier32 handle);
+    DamageRegion* find(DamageHandle handle);
     DamageRegion* allocate();
     void detach(DamageRegion* region);
     std::int32_t update();
     static std::int32_t update_callback(void* owner);
-    Identifier32 create_rectangle(const Vector3&,float,float,float,std::int32_t,std::int32_t);
-    Identifier32 create_circle(const Vector3&,float,float,std::int32_t,std::int32_t);
+    DamageHandle create_rectangle(const Vector3&,float,float,float,std::int32_t,std::int32_t);
+    DamageHandle create_circle(const Vector3&,float,float,std::int32_t,std::int32_t);
 };
 HitCtrlInf* hit_controller(std::int32_t index);
 HitCtrlInf* create_hit_controller(std::int32_t index);

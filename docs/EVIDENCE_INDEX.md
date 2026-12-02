@@ -9,7 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [PlayerShot initialization frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) — full 2,972-byte private contribution, including its switch table, agrees outside 126 relocation fields; typed damage return and independent callback-table identities remain under review.
+- [PlayerShot frame and corner bounds](PLAYER_SHOT_FRAME_RECONSTRUCTION.md) — exact 1,198-byte frame, 781-byte predicate and typed damage protocol; six authored roots add 2,116 bytes, with 1,373 affected units in 379 fresh providers and complete runtime/frontier preservation.
+- [PlayerShot initialization frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) — full 2,972-byte private contribution, including its switch table, agrees outside 126 relocation fields; independent callback-table and zero-vector identities remain open.
 - [Yellow Reimu2 PlayerOption motion](PLAYER_OPTION_YELLOW_REIMU2_MOTION.md) — exact 652-byte callback and three 26-byte member-pointer initializers; 224/224 affected units in 70 fresh providers, with all old runtime contributions preserved.
 - [Yellow Marisa2 PlayerOption motion](PLAYER_OPTION_YELLOW_MARISA2_MOTION.md) — exact 671-byte callback, 33/70/94-byte geometry and 26-byte initializer; Angle storage correction, 1,747/1,747 affected-unit replay and six unchanged nonexact frontiers.
 - [StoneYellowMarisa2Inf option and phase protocol](STONE_YELLOW_MARISA2_RECONSTRUCTION.md) — exact 726/513-byte phase/option bodies and 279/332/84-byte frame/callback bodies; independent closure/producer graphs, shared Reimu2 implementation and scoped 8/8 plus 3/3 replay.
