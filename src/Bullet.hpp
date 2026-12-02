@@ -161,7 +161,7 @@ public:
     std::int32_t cancel_near_limited(const Vector3& center, float radius,
                                      std::int32_t mode, std::int32_t limit, std::uint32_t effects);
     std::int32_t cancel_near_if(const Vector3& center, float radius,
-                                std::function<std::int32_t(const Vector3&)> predicate);
+                                std::function<std::int32_t(Vector3&)> predicate);
 };
 BulletController* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)

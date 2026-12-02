@@ -2398,3 +2398,8 @@ th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler
 th20::LaserController::cancel_in_rectangle
 th20::StoneBlueReimu2Inf::update_phase
+th20::StoneYellowReimu2Inf::update_phase
+th20::StoneYellowReimu2Inf::update_phase::<lambda>::operator()
+th20::StoneYellowReimu2Inf::update_unfocused_options
+th20::DamageHandle::retire
+std::function<int(th20::Vector3&)>::function<StoneYellowReimu2Inf::phase_predicate&>

@@ -2401,3 +2401,8 @@ th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind,0x0056B0E0,f
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler,0x0056B0F7,function
 th20::LaserController::cancel_in_rectangle,0x004C9DB0,function
 th20::StoneBlueReimu2Inf::update_phase,0x005307E0,function
+th20::StoneYellowReimu2Inf::update_phase,0x00536280,function
+th20::StoneYellowReimu2Inf::update_phase::<lambda>::operator(),0x00535C50,function
+th20::StoneYellowReimu2Inf::update_unfocused_options,0x00536610,function
+th20::DamageHandle::retire,0x004C1F00,function
+std::function<int(th20::Vector3&)>::function<StoneYellowReimu2Inf::phase_predicate&>,0x00535900,function

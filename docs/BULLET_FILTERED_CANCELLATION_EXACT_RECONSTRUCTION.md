@@ -1,5 +1,11 @@
 # CORE/EXACT-231 — complete 388-byte Bullet std::function-filtered cancel boss
 
+The [Yellow Reimu2 producer review](STONE_YELLOW_REIMU2_RECONSTRUCTION.md)
+corrects the callback to `std::function<int(Vector3&)>` from original RTTI.
+The writable-reference declaration preserves this complete 388-byte body and
+all relocation roles. The center argument remains const; historical
+const-reference callback wording below is superseded.
+
 Immutable original: Japanese TH20 v1.00a Steamless PE, SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The whole native `0x0047D240..0x0047D3C3` function is **388 bytes**

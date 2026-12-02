@@ -86,6 +86,8 @@ public:
     void set_entity_flag_10(std::uint32_t value);
     std::int32_t damage_limit();
     PlayerFeedback* feedback_value();
+    PlayerOption* option(std::int32_t index);
+    PlayerShotController* shot_controller();
     void clear_option_animations();
     // Separate whole native 237B mode-3 sweep: sets entity flag bit 1.
     void suspend_option_animations();

@@ -34,6 +34,7 @@ struct DamageHandle {
     explicit DamageHandle(std::uint32_t initial=0);
     // Native complete 67-byte hit-controller lookup, separately strict exact.
     DamageRegion* resolve();
+    void retire();
 };
 struct PlayerOption {
     std::uint32_t state;
@@ -59,6 +60,7 @@ struct PlayerOption {
     std::int32_t player_index;
     Context* context;
     PlayerOption() noexcept;
+    Vector3& previous_position_ref();
 #if defined(_M_IX86)
     static_assert(sizeof(decltype(field_11c)) == 4);
     static_assert(sizeof(decltype(field_120)) == 4);
@@ -147,6 +149,8 @@ struct PlayerShotController {
     Context* context;
     PlayerShotController();
     std::int32_t update();
+    std::int32_t fire_at_position(std::int32_t script, std::int32_t frame,
+                                  std::int32_t secondary_frame, const Vector3& position);
     // Native 32-byte wrapper for the owner +0x12400 Timer assignment.
     void reset_timer_12400(std::int32_t value);
     void reset_all();

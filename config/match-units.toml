@@ -17375,11 +17375,11 @@ source = "src/BulletFilteredCancellation.cpp"
 object = "build/gpt61-player-state-canonical/BulletFilteredCancellation.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::BulletController::cancel_near_if"]
-symbol = "?cancel_near_if@BulletController@th20@@QAEHABUVector3@2@MV?$function@$$A6AHABUVector3@th20@@@Z@std@@@Z"
+symbol = "?cancel_near_if@BulletController@th20@@QAEHABUVector3@2@MV?$function@$$A6AHAAUVector3@th20@@@Z@std@@@Z"
 target_address = 0x0047D240
 size = 388
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?cancel_near_if@BulletController@th20@@QAEHABUVector3@2@MV?$function@$$A6AHABUVector3@th20@@@Z@std@@@Z", target = 0x005690D5 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?cancel_near_if@BulletController@th20@@QAEHABUVector3@2@MV?$function@$$A6AHAAUVector3@th20@@@Z@std@@@Z", target = 0x005690D5 },
   { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x3D, type = "REL32", symbol = "?active_list@BulletController@th20@@QAEAAU?$IntrusiveList@UBullet@th20@@@2@XZ", target = 0x00485970 },
   { offset = 0x4A, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@UBullet@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
@@ -17391,10 +17391,10 @@ relocations = [
   { offset = 0x9A, type = "REL32", symbol = "?node_value@?$IntrusiveLink@UBullet@th20@@@th20@@QAEPAUBullet@2@XZ", target = 0x0040C300 },
   { offset = 0xCC, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0xE7, type = "REL32", symbol = "?bullet_distance_within@th20@@YAHABUVector3@1@0M@Z", target = 0x00485A60 },
-  { offset = 0xFD, type = "REL32", symbol = "??R?$_Func_class@HABUVector3@th20@@@std@@QBEHABUVector3@th20@@@Z", target = 0x00449630 },
+  { offset = 0xFD, type = "REL32", symbol = "??R?$_Func_class@HAAUVector3@th20@@@std@@QBEHAAUVector3@th20@@@Z", target = 0x00449630 },
   { offset = 0x11D, type = "REL32", symbol = "?cancel@Bullet@th20@@QAEHH@Z", target = 0x0047C8F0 },
   { offset = 0x14C, type = "REL32", symbol = "??1?$IntrusiveIterator@UBullet@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
-  { offset = 0x162, type = "REL32", symbol = "??1?$function@$$A6AHABUVector3@th20@@@Z@std@@QAE@XZ", target = 0x00414400 },
+  { offset = 0x162, type = "REL32", symbol = "??1?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@XZ", target = 0x00414400 },
   { offset = 0x17A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -45426,4 +45426,128 @@ relocations = [
   { offset = 0x1C4, type = "REL32", symbol = "?cancel_in_rectangle@LaserController@th20@@QAEHABUVector3@2@0MHH@Z", target = 0x004C9DB0 },
   { offset = 0x1D8, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
   { offset = 0x1E5, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.stone_yellow_reimu2_phase]
+source = "src/StoneYellowReimu2Phase.cpp"
+object = "build/gpt61-yellow-reimu/Phase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneYellowReimu2Inf::update_phase"]
+symbol = "?update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ"
+target_address = 0x00536280
+size = 726
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x26, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x43, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x50, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x5A, type = "REL32", symbol = "?clamped_field_50@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
+  { offset = 0x67, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x6F, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x85, type = "REL32", symbol = "?set_field_4c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE940 },
+  { offset = 0x9F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xA9, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
+  { offset = 0xB9, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0xCB, type = "REL32", symbol = "?option@Player@th20@@QAEPAUPlayerOption@2@H@Z", target = 0x005357C0 },
+  { offset = 0xD2, type = "REL32", symbol = "?previous_position_ref@PlayerOption@th20@@QAEAAUVector3@2@XZ", target = 0x00421970 },
+  { offset = 0xEC, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0xF1, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xFE, type = "REL32", symbol = "??8AnimationHandle@th20@@QBE_NI@Z", target = 0x00449430 },
+  { offset = 0x111, type = "REL32", symbol = "??0EffectParameters@th20@@QAE@XZ", target = 0x0047BA30 },
+  { offset = 0x118, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x122, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x13A, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInfo@1@H@Z", target = 0x00437520 },
+  { offset = 0x157, type = "REL32", symbol = "?spawn_effect@EffectInfo@th20@@QAE?AUAnimationHandle@2@HABUEffectParameters@2@PAVAnimation@2@@Z", target = 0x0049DB70 },
+  { offset = 0x165, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0x16A, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x178, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0x17D, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x189, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x197, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0x1A4, type = "REL32", symbol = "?set_scale@AnimationHandle@th20@@QAEXMM@Z", target = 0x004506B0 },
+  { offset = 0x1AE, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0x1B3, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1C2, type = "REL32", symbol = "?set_position_forward@AnimationHandle@th20@@QAEXABUVector3@2@@Z", target = 0x004645E0 },
+  { offset = 0x1CC, type = "REL32", symbol = "?__autoclassinit2@<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x1D8, type = "REL32", symbol = "??0<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@QAE@PAV23@@Z", target = 0x004142A0 },
+  { offset = 0x205, type = "REL32", symbol = "?bullet_controller@th20@@YAPAVBulletController@1@H@Z", target = 0x00478E80 },
+  { offset = 0x21F, type = "REL32", symbol = "??$?0AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@$0A@@?$function@$$A6AHAAUVector3@th20@@@Z@std@@QAE@AAV<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@@Z", target = 0x00535900 },
+  { offset = 0x228, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x239, type = "REL32", symbol = "?cancel_near_if@BulletController@th20@@QAEHABUVector3@2@MV?$function@$$A6AHAAUVector3@th20@@@Z@std@@@Z", target = 0x0047D240 },
+  { offset = 0x278, type = "REL32", symbol = "?laser_controller@th20@@YAPAVLaserController@1@H@Z", target = 0x00478EE0 },
+  { offset = 0x28E, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x2A2, type = "REL32", symbol = "?cancel_near@LaserController@th20@@QAEHABUVector3@2@MHH@Z", target = 0x004CAAD0 },
+  { offset = 0x2C1, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+  { offset = 0x2CE, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.stone_yellow_reimu2_phase_callback]
+source = "src/StoneYellowReimu2Phase.cpp"
+object = "build/gpt61-yellow-reimu/Phase.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneYellowReimu2Inf::update_phase::<lambda>::operator()"]
+symbol = "??R<lambda_1>@?8??update_phase@StoneYellowReimu2Inf@th20@@UAEHXZ@QBE@AAUVector3@3@@Z"
+target_address = 0x00535C50
+size = 75
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x16, type = "REL32", symbol = "?shot_controller@Player@th20@@QAEPAUPlayerShotController@2@XZ", target = 0x004FF6B0 },
+  { offset = 0x3C, type = "REL32", symbol = "?fire_at_position@PlayerShotController@th20@@QAEHHHHABUVector3@2@@Z", target = 0x00505E40 },
+]
+
+[units.stone_yellow_reimu2_unfocused_options]
+source = "src/StoneYellowReimu2Options.cpp"
+object = "build/gpt61-yellow-reimu/Options.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneYellowReimu2Inf::update_unfocused_options"]
+symbol = "?update_unfocused_options@StoneYellowReimu2Inf@th20@@QAEXH@Z"
+target_address = 0x00536610
+size = 513
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x34, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x46, type = "REL32", symbol = "?option@Player@th20@@QAEPAUPlayerOption@2@H@Z", target = 0x005357C0 },
+  { offset = 0x4D, type = "REL32", symbol = "?previous_position_ref@PlayerOption@th20@@QAEAAUVector3@2@XZ", target = 0x00421970 },
+  { offset = 0x67, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0x6C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x79, type = "REL32", symbol = "??8AnimationHandle@th20@@QBE_NI@Z", target = 0x00449430 },
+  { offset = 0x8C, type = "REL32", symbol = "??0EffectParameters@th20@@QAE@XZ", target = 0x0047BA30 },
+  { offset = 0x93, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x9D, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0xB5, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInfo@1@H@Z", target = 0x00437520 },
+  { offset = 0xCF, type = "REL32", symbol = "?spawn_effect@EffectInfo@th20@@QAE?AUAnimationHandle@2@HABUEffectParameters@2@PAVAnimation@2@@Z", target = 0x0049DB70 },
+  { offset = 0xDD, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0xE2, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xF0, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0xF5, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x101, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x10F, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0x11C, type = "REL32", symbol = "?set_scale@AnimationHandle@th20@@QAEXMM@Z", target = 0x004506B0 },
+  { offset = 0x126, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0x12B, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x13A, type = "REL32", symbol = "?set_position_forward@AnimationHandle@th20@@QAEXABUVector3@2@@Z", target = 0x004645E0 },
+  { offset = 0x163, type = "REL32", symbol = "?bullet_controller@th20@@YAPAVBulletController@1@H@Z", target = 0x00478E80 },
+  { offset = 0x17B, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x18C, type = "REL32", symbol = "?cancel_near_limited@BulletController@th20@@QAEHABUVector3@2@MHHI@Z", target = 0x0047CF60 },
+  { offset = 0x1C9, type = "DIR32", symbol = "?yellow_reimu2_phase_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6984 },
+  { offset = 0x1CE, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$03@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1D5, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x1DE, type = "DIR32", symbol = "?yellow_reimu2_damage_handles@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C6998 },
+  { offset = 0x1E3, type = "REL32", symbol = "??A?$array@UDamageHandle@th20@@$03@std@@QAEAAUDamageHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1EA, type = "REL32", symbol = "?retire@DamageHandle@th20@@QAEXXZ", target = 0x004C1F00 },
+  { offset = 0x1F7, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.damage_handle_retire]
+source = "src/DamageHandleRetire.cpp"
+object = "build/gpt61-yellow-reimu/DamageRetire.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageHandle::retire"]
+symbol = "?retire@DamageHandle@th20@@QAEXXZ"
+target_address = 0x004C1F00
+size = 39
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x17, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x1E, type = "REL32", symbol = "?retire@DamageRegion@th20@@QAEXXZ", target = 0x004C1F30 },
 ]

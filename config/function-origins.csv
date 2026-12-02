@@ -3765,7 +3765,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C1D80,authored,DamageRegion,authored,high,"CORE/EXACT-131: Independent creation/query consumers establish game circle radius/growth, damage, lifetime and identifier configuration. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
 0x004C1E90,unknown,DamageQueryProtocol,review,pending,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay."
 0x004C1EB0,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Actual active/free lists, heap identifier test and Region retirement establish game pool return. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
-0x004C1F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C1F00,authored,DamageHandle,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x004C1F30,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Actual Context controller, identifier bit24, observer-aware detach and pool/heap consumers establish game retirement. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
 0x004C1FC0,unknown,DamageQueryProtocol,review,pending,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay."
 0x004C1FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5651,7 +5651,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005358C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535900,library,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005359B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5661,7 +5661,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535C50,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535CA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5671,11 +5671,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00536120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005361F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536280,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00536560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005365A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536610,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00536820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

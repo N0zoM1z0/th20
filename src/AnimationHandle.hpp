@@ -39,6 +39,7 @@ struct AnimationHandle {
     // no second physical original body is credited.
     bool operator==(std::uint32_t input) const;
     void set_position(const Vector3& position);
+    void set_scale(float x, float y);
     void set_packed_color(std::uint32_t color);
     void update_descendants_event4();
 };
