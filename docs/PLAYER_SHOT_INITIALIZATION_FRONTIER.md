@@ -161,8 +161,17 @@ The new private pair is
 `initialize-inputs/`, `initialize-final-build.log`, `prove-initialize.py` and
 `initialize-comparison.log` retain its source context and proof. These are not
 canonical acceptance: the zero-only table and independent origin remain open.
-Eight unpublished helper interfaces also need owner controls/publication:
+The eight unpublished helper interfaces now have complete private owner
+controls, documented with two additional Player dependencies in
+[initializer helper owners](PLAYER_SHOT_INITIALIZATION_HELPERS.md):
 PlayerRecord's two clamped reward getters, Player's previous-option-position
 and angle getters, the controller's group-Shot setter and reduced-scale query,
 and DamageRegion's +0xB4/+0x90 setters. Public native inputs remain unchanged;
 this migration has zero canonical replay units.
+
+The newer helper-owner probe also corrects two borrowed call identities: the
+Shot option selector is not the primary-only Player::option, and the Shot
+animation file comes from Player +0x24 rather than +0x1C. Its initializer
+comparison independently agrees on 124/126 relocation fields and 2,964/2,972
+bytes. See the helper document for the two explicitly unresolved data fields
+and preserved private contexts.
