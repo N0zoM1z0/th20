@@ -2534,3 +2534,10 @@ th20::PlayerShot::initialize_horizontal_target::iterator_cleanup
 th20::PlayerShot::initialize_horizontal_target::eh_handler
 th20::PlayerShot::initialize_horizontal_target
 th20::PlayerShot::initialize_targeted_sweep
+th20::PlayerShot::initialize_vertical_target_spread::iterator_cleanup
+th20::PlayerShot::initialize_vertical_target_spread::eh_handler
+th20::PlayerShot::initialize_vertical_target_spread
+th20::PlayerShotController::angle_value
+th20::PlayerShotController::spread_factor
+th20::PlayerShot::initialize_local_nearest_target
+th20::PlayerShot::initialize_option_pattern_angle

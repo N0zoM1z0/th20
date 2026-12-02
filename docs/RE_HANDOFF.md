@@ -1,12 +1,12 @@
 # TH20 reconstruction handoff
 
-The [horizontal/sweep batch](PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md) is
-canonical: six game-owned roots add 737 exact bytes. The 24-byte scalar
-forwarder is exact with origin pending; two compiler entries and the whole
-13/39/44-byte EH graph also pass. Fresh locked builds and complete canonical
-replay pass 453/453 affected units in 131 providers. All previous runtime
-contributions and four affected contexts are conserved. Evidence is
-`.analysis/gpt61-shot-horizontal-publication/`: `build.log`, `replay.log`,
+The [record-driven initialization batch](PLAYER_SHOT_RECORD_INITIALIZATION.md)
+is canonical, adding five authored roots / 1,115 exact bytes. Two compiler
+entries, the whole 13/39/44-byte EH graph and the folded no-op also pass, with
+no duplicate credit. Fresh builds and complete canonical replay pass 320/320
+affected units in 97 providers. All previous runtime contributions and both
+affected contexts are conserved. Evidence is
+`.analysis/gpt61-shot-record-publication/`: `build.log`, `replay.log`,
 `canonical-graph-proof.log`, `products-proof.log` and `accept.log`. Derive current
 progress from the canonical ledgers. No compiler or replay job is running.
 
@@ -21,16 +21,16 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-Publish the [record-driven initialization batch](PLAYER_SHOT_RECORD_INITIALIZATION.md)
-next. Its private proof covers 1,115 game-owned bytes across 608/236/226-byte
-callbacks and 25/20-byte controller accessors, plus the full 13/39/44-byte EH
-graph. A 15-byte no-op aliases the existing ECL default without extra credit.
-PlayerStorage.hpp selects 313 old units in 96 providers; with seven new units,
-the replay scope is 320 / 97 plus StateFrame.obj and Movement.obj. The compiled
-initialize prefix now covers sixteen entries / 64 bytes. Keep the private
-source, failed separate-statement form and Record-private.obj pair under the
-matching `gpt61-shot-record-initialize` directories. Public native inputs and
-acceptance are unchanged by this investigation; canonical replay is zero.
+The next initialize-table entries are 16/17, pointing to `0x00500FE0` and
+`0x00501110`. Review their complete control flow before accepting the provisional
+86/182-byte sizes. The independently proved prefix now covers entries 0..15.
+Keep the record-driven private source, failed separate-statement form and
+Record-private.obj pair under the matching `gpt61-shot-record-initialize`
+directories: its compiled data prefix remains useful. The vertical callback
+consumes a random draw for every improving signed Y difference. The Option
+callback's three operations stay in one comma-return sequence. Changes to its
+canonical source also require the full 44-byte EH metadata proof and no-op
+control alongside unit replay.
 
 Keep the horizontal/sweep private source, failed comparison
 forms and both object/receipt pairs under the matching
@@ -97,6 +97,7 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including the new
+`build/gpt61-shot-record-publication/Record.obj`,
 `build/gpt61-shot-horizontal-publication/Horizontal.obj`,
 `build/gpt61-shot-spread-publication/Spread.obj`,
 `build/gpt61-target-wave-publication/Initialize.obj` and canonical

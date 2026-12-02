@@ -1,11 +1,12 @@
 # Record-driven target and Option initialization
 
-Five natural C++ private contributions reproduce 1,115 complete native bytes:
+Five canonical natural C++ contributions reproduce 1,115 complete native bytes:
 three launch callbacks and two controller accessors. Their owned compiler
 graph includes an eight-byte cleanup, five INT3 bytes, a 39-byte handler and
 44-byte metadata. All seven new code entries match 340 instruction heads and
 72 relocations; the metadata adds two independently bound HIGHLOW fields.
-Canonical publication is pending.
+Fresh locked builds, complete canonical replay and the full EH graph comparison
+pass all 320 affected units in 97 providers, accepting five authored exact roots.
 
 | Head | Bytes | Recovered operation |
 | --- | ---: | --- |
@@ -74,9 +75,24 @@ Evidence is `.analysis/gpt61-shot-record-initialize/`: attested `native.txt`,
 `SeparateStatements.cpp` and its instruction diff. Keep Record-private.obj
 and its receipt under `build/gpt61-shot-record-initialize/` for the typed prefix.
 
-Only PlayerStorage.hpp needs six nonvirtual declarations, including the folded
-no-op. Captured includes select 313 existing units in 96 providers. Seven new
-units bring publication to 320 units in 97 providers, plus the current valid
-StateFrame.obj and Movement.obj contexts. `publication-scope.json` and
-`contexts.json` retain this selection. Public native inputs and acceptance
-remain unchanged in this private investigation; canonical replay is zero.
+The canonical owner is `src/PlayerShotRecordInitialization.cpp`, built as
+`build/gpt61-shot-record-publication/Record.obj` with the profile above.
+PlayerStorage.hpp gains six nonvirtual declarations, including the folded
+no-op. Captured includes select 313 old units in 96 providers. With seven new
+units, fresh builds and complete canonical replay pass 320/320 units in 97
+providers. All 96 old providers conserve their complete runtime sections and
+relocation identities. StateFrame.obj and Movement.obj are refreshed and retain
+complete runtime and valid receipts.
+
+The new provider preserves all private callback/no-op runtime, EH metadata and
+constants; only the independently proved 64-byte analysis prefix is omitted.
+The target and 1,328 unaffected/protected files retain their hashes, as do all
+captured headers of four original isolated ABI baselines. Compiler code and the
+folded no-op add no authored credit.
+
+Evidence is `.analysis/gpt61-shot-record-publication/`: `old.json`,
+`items.json`, `contexts.json`, `build.log`, `replay.log`,
+`canonical-graph-proof.log`, `products-proof.log` and `accept.log` for
+GPT61/SHOT-RECORD-INITIALIZE-01. The graph proof invokes
+`prove.py build/gpt61-shot-record-publication/Record.obj` after the fresh build
+to verify the entire metadata and its links, together with the folded no-op.

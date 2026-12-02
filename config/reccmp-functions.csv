@@ -2537,3 +2537,10 @@ th20::PlayerShot::initialize_horizontal_target::iterator_cleanup,0x005683C0,func
 th20::PlayerShot::initialize_horizontal_target::eh_handler,0x005683CD,function
 th20::PlayerShot::initialize_horizontal_target,0x00500380,function
 th20::PlayerShot::initialize_targeted_sweep,0x00500EC0,function
+th20::PlayerShot::initialize_vertical_target_spread::iterator_cleanup,0x0056A610,function
+th20::PlayerShot::initialize_vertical_target_spread::eh_handler,0x0056A61D,function
+th20::PlayerShot::initialize_vertical_target_spread,0x005009F0,function
+th20::PlayerShotController::angle_value,0x004FF6F0,function
+th20::PlayerShotController::spread_factor,0x005064D0,function
+th20::PlayerShot::initialize_local_nearest_target,0x00500EF0,function
+th20::PlayerShot::initialize_option_pattern_angle,0x00500DD0,function

@@ -159,6 +159,11 @@ the compiled initialize prefix to twelve entries / 48 bytes and eleven HIGHLOW
 fields, again locating the same base independently. Its two callbacks and four
 flag queries are canonical; full array bounds remain open.
 
+The [record-driven batch](PLAYER_SHOT_RECORD_INITIALIZATION.md) extends that
+prefix to sixteen entries / 64 bytes and fifteen HIGHLOW fields. Its three
+callbacks and two controller views are canonical. The no-op at index 13
+independently matches the existing ECL default head without duplicate credit.
+
 ## Initializer migration to current public interfaces
 
 The new private initializer uses current public headers, with only the missing

@@ -4709,7 +4709,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FF690,authored,Player,authored,high,CORE/EXACT-307; docs/PLAYER_OPTION_RESET_EXACT_RECONSTRUCTION.md; native typed Player option and scalar consumer
 0x004FF6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FF6D0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-PHASE-BEAM-01; docs/PLAYER_SHOT_PHASE_BEAM_RECONSTRUCTION.md
-0x004FF6F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FF6F0,authored,PlayerShotController,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x004FF710,unknown,,review,unknown,"docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; exact generic polar-vector method, historical source origin unresolved"
 0x004FF760,authored,PlayerOptions,authored,high,CORE/EXACT-322; docs/PLAYER_OPTION_COUNT_AND_WEAPON_EXACT_RECONSTRUCTION.md; native Player option state/count/virtual interface
 0x004FF7A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4757,11 +4757,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00500790,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
 0x005008C0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
 0x00500950,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
-0x005009F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005009F0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x00500C50,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
-0x00500DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00500DD0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x00500EC0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
-0x00500EF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00500EF0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x00500FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00501040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005010A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4832,7 +4832,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506460,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00506480,authored,Player,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x005064B0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
-0x005064D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005064D0,authored,PlayerShotController,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x005064F0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00506540,authored,PlayerShotController,authored,high,CORE/EXACT-402; docs/PLAYER_SHOT_RETIRE_166_EXACT_RECONSTRUCTION.md; independent native PlayerShot ownership lifecycle and controller free-list
 0x00506570,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
@@ -7073,6 +7073,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00569C4D,compiler,CxxRuntime,exclude,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md; Independently located EH code and state map.
 0x0056A5D0,compiler,CxxRuntime,exclude,high,GPT61/SHOT-SWEEP-01; docs/PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md
 0x0056A5DD,compiler,CxxRuntime,exclude,high,GPT61/SHOT-SWEEP-01; docs/PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md
+0x0056A610,compiler,CxxRuntime,exclude,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
+0x0056A61D,compiler,CxxRuntime,exclude,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x0056B0E0,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md
 0x0056B0F7,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md
 0x0056B248,compiler,CrtLocale,exclude,high,"docs/CRT_LOCALE_IMPLEMENTATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 8B body reviewed as __unwindfunclet$?_Init@locale@std@@CAPAV_Locimp@12@_N@Z$0; full CRT contribution or pinned header emission, original field/call roles, native control flow and owned EH/alignment are reconciled."

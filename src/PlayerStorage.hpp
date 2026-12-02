@@ -144,6 +144,10 @@ struct PlayerShot {
     std::int32_t initialize_nearest_target(std::int32_t);
     std::int32_t initialize_wave_angle(std::int32_t);
     std::int32_t initialize_horizontal_target(std::int32_t);
+    std::int32_t initialize_vertical_target_spread(std::int32_t);
+    std::int32_t initialize_noop(std::int32_t);
+    std::int32_t initialize_option_pattern_angle(std::int32_t);
+    std::int32_t initialize_local_nearest_target(std::int32_t);
     std::int32_t initialize_targeted_sweep(std::int32_t);
     std::int32_t initialize_zero_length_mode1(std::int32_t);
     std::int32_t initialize_zero_length_mode4(std::int32_t);
@@ -212,6 +216,8 @@ struct PlayerShotController {
     void select_context(std::int32_t index);
     std::int32_t shot_frame() const;
     std::int32_t pattern_frame() const;
+    float angle_value() const;
+    float spread_factor() const;
     void set_group_shot(std::int32_t index, PlayerShot* shot);
     bool reduced_shot_scale();
     void set_reduced_shot_scale(std::uint32_t value);
