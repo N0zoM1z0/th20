@@ -4797,7 +4797,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00503FC0,authored,PlayerShot,authored,high,GPT61/SHOT-SECONDARY-HIT-01; docs/PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md
 0x00504160,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00504180,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
-0x005041B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005041B0,unknown,DiagnosticAllocator,review,pending,GPT61/SHOT-ACQUIRE-01; docs/PLAYER_SHOT_ACQUISITION.md
 0x00504210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00504480,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00504950,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
@@ -4812,7 +4812,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00505E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505F80,unknown,PlayerShot,review,medium,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00505FA0,authored,PlayerShot,authored,high,GPT61/SHOT-SWEEP-01; docs/PLAYER_SHOT_TARGETED_SWEEP_RECONSTRUCTION.md
-0x00505FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00505FC0,authored,PlayerShotController,authored,high,GPT61/SHOT-ACQUIRE-01; docs/PLAYER_SHOT_ACQUISITION.md
 0x00506010,unknown,Motion,review,medium,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506030,unknown,Motion,review,pending,GPT61/SHOT-POSITION-INITIALIZE-01; docs/PLAYER_SHOT_POSITION_INITIALIZATION.md
 0x00506050,unknown,Motion,review,medium,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
@@ -4824,7 +4824,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005061C0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
-0x00506210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506210,authored,PlayerShotController,authored,high,GPT61/SHOT-ACQUIRE-01; docs/PLAYER_SHOT_ACQUISITION.md
 0x005062F0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00506310,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00506340,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md

@@ -101,34 +101,35 @@ struct PlayerShotMotionParameters {
 };
 static_assert(sizeof(PlayerShotMotionParameters)==0x20);
 static_assert(offsetof(PlayerShotMotionParameters,words_08)==8);
-struct PlayerShot {
+class PlayerShot {
+public:
     IntrusiveLink<PlayerShot> link;
-    std::uint32_t state_14;
+    std::uint32_t state_14 = 0;
     AnimationHandle handle_18;
     Timer timer_1c,timer_2c;
-    PlayerWordFlags flags_3c;
-    int (PlayerShot::*field_40)(std::int32_t);
-    int (PlayerShot::*field_44)();
-    std::uint32_t field_48;
-    std::int32_t (PlayerShot::*field_4c)(const Vector3&, const Vector2*, float, float);
+    PlayerWordFlags flags_3c{};
+    int (PlayerShot::*field_40)(std::int32_t) = nullptr;
+    int (PlayerShot::*field_44)() = nullptr;
+    std::uint32_t field_48 = 0;
+    std::int32_t (PlayerShot::*field_4c)(const Vector3&, const Vector2*, float, float) = nullptr;
     Motion motion;
     Angle angle_98;
-    std::uint32_t field_9c;
+    std::uint32_t field_9c = 0;
     EnemyHandle handle_a0;
-    std::int32_t field_a4,field_a8,field_ac;
+    std::int32_t field_a4 = 1, field_a8 = 0, field_ac = 0;
     Vector2 extent;
-    PlayerShotMotionParameters parameters_b8;
-    std::uint32_t record_index;
-    DamageHandle damage;
-    std::array<std::uint32_t,8> words_e0;
+    PlayerShotMotionParameters parameters_b8{};
+    std::uint32_t record_index = 0;
+    DamageHandle damage{0};
+    std::array<std::uint32_t,8> words_e0{};
     Vector3 vector_100;
-    AnimationFile* field_10c;
-    PlayerOption* field_110;
-    std::int8_t byte_114;
-    std::int32_t player_index;
-    PlayerShotController* owner;
-    Context* context;
-    PlayerShot();
+    AnimationFile* field_10c = nullptr;
+    PlayerOption* field_110 = nullptr;
+    std::int8_t byte_114 = 0;
+    std::int32_t player_index = 0;
+    PlayerShotController* owner = nullptr;
+    Context* context = nullptr;
+    PlayerShot() = default;
     std::int32_t update_cancellation_strip();
     std::int32_t update_boundary_reflection();
     std::int32_t update_accelerating();
@@ -238,6 +239,8 @@ struct PlayerShotController {
     // Native 32-byte wrapper for the owner +0x12400 Timer assignment.
     void reset_timer_12400(std::int32_t value);
     void reset_all();
+    PlayerShot* acquire();
+    void advance_identifier();
     // Return a native non-heap Shot to the original free intrusive list.
     void return_to_free(PlayerShot* shot);
     void set_flag0(std::uint32_t flag);

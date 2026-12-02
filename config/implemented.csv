@@ -2555,3 +2555,6 @@ th20::PlayerShot::initialize_flag_114
 th20::PlayerShot::initialize_motion_biased_angle
 th20::PlayerShot::initialize_random_ten_degree_advance
 th20::PlayerShot::initialize_quarter_scaled_random_angle
+th20::PlayerShotController::advance_identifier
+th20::PlayerShotController::acquire
+th20::DiagnosticAllocator::allocate_object<PlayerShot>

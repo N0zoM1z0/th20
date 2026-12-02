@@ -9170,7 +9170,7 @@ symbol = "??0PlayerShot@th20@@QAE@XZ"
 target_address = 0x004F4CB0
 size = 413
 relocations = [
-  { offset = 0xD, type = "REL32", symbol = "??0?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00418A10 },
+  { offset = 0xD, type = "REL32", symbol = "??0?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00418A10 },
   { offset = 0x22, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x2D, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x38, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -9211,8 +9211,8 @@ relocations = [
   { offset = 0x19, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x27, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x35, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
-  { offset = 0x43, type = "REL32", symbol = "??0?$IntrusiveList@UPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00418A50 },
-  { offset = 0x51, type = "REL32", symbol = "??0?$IntrusiveList@UPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00418A50 },
+  { offset = 0x43, type = "REL32", symbol = "??0?$IntrusiveList@VPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00418A50 },
+  { offset = 0x51, type = "REL32", symbol = "??0?$IntrusiveList@VPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00418A50 },
   { offset = 0x7E, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x93, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0xBD, type = "REL32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
@@ -11942,11 +11942,11 @@ source = "src/DamageQueryProtocol.cpp"
 object = "build/gpt61-player-state-canonical/DamageQueryProtocol.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::Player::find_shot"]
-symbol = "?find_shot@Player@th20@@QAEPAUPlayerShot@2@H@Z"
+symbol = "?find_shot@Player@th20@@QAEPAVPlayerShot@2@H@Z"
 target_address = 0x004C0FB0
 size = 38
 relocations = [
-  { offset = 28, type = "REL32", symbol = "?find@PlayerShotController@th20@@QAEPAUPlayerShot@2@H@Z", target = 0x00506360 },
+  { offset = 28, type = "REL32", symbol = "?find@PlayerShotController@th20@@QAEPAVPlayerShot@2@H@Z", target = 0x00506360 },
 ]
 
 [units.player_shot_find]
@@ -11954,22 +11954,22 @@ source = "src/DamageQueryProtocol.cpp"
 object = "build/gpt61-player-state-canonical/DamageQueryProtocol.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::PlayerShotController::find"]
-symbol = "?find@PlayerShotController@th20@@QAEPAUPlayerShot@2@H@Z"
+symbol = "?find@PlayerShotController@th20@@QAEPAVPlayerShot@2@H@Z"
 target_address = 0x00506360
 size = 246
 relocations = [
-  { offset = 6, type = "DIR32", symbol = "__ehhandler$?find@PlayerShotController@th20@@QAEPAUPlayerShot@2@H@Z", target = 0x0056838D },
+  { offset = 6, type = "DIR32", symbol = "__ehhandler$?find@PlayerShotController@th20@@QAEPAVPlayerShot@2@H@Z", target = 0x0056838D },
   { offset = 21, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 73, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
-  { offset = 85, type = "REL32", symbol = "?begin@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAE?AV?$IntrusiveIterator@UPlayerShot@th20@@@2@XZ", target = 0x00412280 },
-  { offset = 100, type = "REL32", symbol = "?end@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveIterator@UPlayerShot@th20@@@2@XZ", target = 0x00412540 },
-  { offset = 113, type = "REL32", symbol = "?advance@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
-  { offset = 126, type = "REL32", symbol = "?differs@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
-  { offset = 141, type = "REL32", symbol = "?get@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveLink@UPlayerShot@th20@@@2@XZ", target = 0x0040C300 },
-  { offset = 152, type = "REL32", symbol = "?node_access@?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAEAAPAUPlayerShot@2@XZ", target = 0x0040F160 },
-  { offset = 170, type = "REL32", symbol = "?node_access@?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAEAAPAUPlayerShot@2@XZ", target = 0x0040F160 },
-  { offset = 190, type = "REL32", symbol = "??1?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
-  { offset = 212, type = "REL32", symbol = "??1?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 73, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 85, type = "REL32", symbol = "?begin@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAE?AV?$IntrusiveIterator@VPlayerShot@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 100, type = "REL32", symbol = "?end@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveIterator@VPlayerShot@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 113, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 126, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 141, type = "REL32", symbol = "?get@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveLink@VPlayerShot@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 152, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEAAPAVPlayerShot@2@XZ", target = 0x0040F160 },
+  { offset = 170, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEAAPAVPlayerShot@2@XZ", target = 0x0040F160 },
+  { offset = 190, type = "REL32", symbol = "??1?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 212, type = "REL32", symbol = "??1?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
   { offset = 236, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -11978,13 +11978,13 @@ source = "src/DamageQueryProtocol.cpp"
 object = "build/gpt61-player-state-canonical/DamageQueryProtocol.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::DamageRegion::player_shot"]
-symbol = "?player_shot@DamageRegion@th20@@QAEPAUPlayerShot@2@XZ"
+symbol = "?player_shot@DamageRegion@th20@@QAEPAVPlayerShot@2@XZ"
 target_address = 0x004C0F70
 size = 55
 relocations = [
   { offset = 13, type = "REL32", symbol = "?context_value@DamageRegion@th20@@QAEPAUContext@2@XZ", target = 0x004C0FE0 },
   { offset = 20, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
-  { offset = 47, type = "REL32", symbol = "?find_shot@Player@th20@@QAEPAUPlayerShot@2@H@Z", target = 0x004C0FB0 },
+  { offset = 47, type = "REL32", symbol = "?find_shot@Player@th20@@QAEPAVPlayerShot@2@H@Z", target = 0x004C0FB0 },
 ]
 
 [units.enemy_controller_find]
@@ -19423,15 +19423,15 @@ size = 269
 relocations = [
   { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?reset_all@PlayerShotController@th20@@QAEXXZ", target = 0x0056863D },
   { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x3C, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
-  { offset = 0x48, type = "REL32", symbol = "?begin@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAE?AV?$IntrusiveIterator@UPlayerShot@th20@@@2@XZ", target = 0x00412280 },
-  { offset = 0x57, type = "REL32", symbol = "?end@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveIterator@UPlayerShot@th20@@@2@XZ", target = 0x00412540 },
-  { offset = 0x64, type = "REL32", symbol = "?advance@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
-  { offset = 0x71, type = "REL32", symbol = "?differs@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
-  { offset = 0x80, type = "REL32", symbol = "?get@?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveLink@UPlayerShot@th20@@@2@XZ", target = 0x0040C300 },
-  { offset = 0x8B, type = "REL32", symbol = "?node_access@?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAEAAPAUPlayerShot@2@XZ", target = 0x0040F160 },
+  { offset = 0x3C, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x48, type = "REL32", symbol = "?begin@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAE?AV?$IntrusiveIterator@VPlayerShot@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x57, type = "REL32", symbol = "?end@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveIterator@VPlayerShot@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x64, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x71, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x80, type = "REL32", symbol = "?get@?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveLink@VPlayerShot@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x8B, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEAAPAVPlayerShot@2@XZ", target = 0x0040F160 },
   { offset = 0x92, type = "REL32", symbol = "?retire@PlayerShot@th20@@QAEXXZ", target = 0x00506AF0 },
-  { offset = 0xA4, type = "REL32", symbol = "??1?$IntrusiveIterator@UPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0xA4, type = "REL32", symbol = "??1?$IntrusiveIterator@VPlayerShot@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
   { offset = 0xAF, type = "REL32", symbol = "?reset_timer_12400@PlayerShotController@th20@@QAEXH@Z", target = 0x00506CD0 },
   { offset = 0xBF, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0xCF, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
@@ -19468,10 +19468,10 @@ relocations = [
   { offset = 0x2C, type = "REL32", symbol = "?hit_controller@Context@th20@@QAEPAVHitCtrlInf@2@XZ", target = 0x00412710 },
   { offset = 0x3E, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
   { offset = 0x4F, type = "REL32", symbol = "?retire@DamageRegion@th20@@QAEXXZ", target = 0x004C1F30 },
-  { offset = 0x58, type = "REL32", symbol = "?detach@?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
-  { offset = 0x70, type = "REL32", symbol = "?return_to_free@PlayerShotController@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x00506AB0 },
+  { offset = 0x58, type = "REL32", symbol = "?detach@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+  { offset = 0x70, type = "REL32", symbol = "?return_to_free@PlayerShotController@th20@@QAEXPAVPlayerShot@2@@Z", target = 0x00506AB0 },
   { offset = 0x98, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x9D, type = "REL32", symbol = "??$release_object@UPlayerShot@th20@@@DiagnosticAllocator@th20@@QAEXPAUPlayerShot@1@@Z", target = 0x00413B70 },
+  { offset = 0x9D, type = "REL32", symbol = "??$release_object@VPlayerShot@th20@@@DiagnosticAllocator@th20@@QAEXPAVPlayerShot@1@@Z", target = 0x00413B70 },
 ]
 
 # CORE/EXACT-402: complete native original 55B PlayerShot
@@ -19481,12 +19481,12 @@ source = "src/PlayerShotReset.cpp"
 object = "build/gpt61-player-state-canonical/PlayerShotReset.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::PlayerShotController::return_to_free"]
-symbol = "?return_to_free@PlayerShotController@th20@@QAEXPAUPlayerShot@2@@Z"
+symbol = "?return_to_free@PlayerShotController@th20@@QAEXPAVPlayerShot@2@@Z"
 target_address = 0x00506AB0
 size = 55
 relocations = [
   { offset = 0xD, type = "REL32", symbol = "?heap_owned@PlayerShot@th20@@QBE_NXZ", target = 0x00506540 },
-  { offset = 0x2C, type = "REL32", symbol = "?prepend@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@UPlayerShot@th20@@@2@@Z", target = 0x0044A6B0 },
+  { offset = 0x2C, type = "REL32", symbol = "?prepend@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@VPlayerShot@th20@@@2@@Z", target = 0x0044A6B0 },
 ]
 
 # CORE/EXACT-402: complete native original 41B PlayerShot
@@ -46264,7 +46264,7 @@ source = "src/PlayerShotControllerInitialization.cpp"
 object = "build/gpt61-shot-controller/Initialize.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::PlayerShotPool::end"]
-symbol = "?end@PlayerShotPool@th20@@QAEPAUPlayerShot@2@XZ"
+symbol = "?end@PlayerShotPool@th20@@QAEPAVPlayerShot@2@XZ"
 target_address = 0x00505F80
 size = 19
 relocations = [
@@ -46333,13 +46333,13 @@ relocations = [
   { offset = 0x11, type = "REL32", symbol = "?select_context@PlayerShotController@th20@@QAEXH@Z", target = 0x00506D40 },
   { offset = 0x1F, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
   { offset = 0x26, type = "REL32", symbol = "?shot_data_value@Player@th20@@QAEPAUPlayerShotData@2@XZ", target = 0x00506340 },
-  { offset = 0x44, type = "REL32", symbol = "?reset@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x0044A640 },
-  { offset = 0x5A, type = "REL32", symbol = "?reset@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x0044A640 },
-  { offset = 0x69, type = "REL32", symbol = "?begin@PlayerShotPool@th20@@QAEPAUPlayerShot@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x74, type = "REL32", symbol = "?end@PlayerShotPool@th20@@QAEPAUPlayerShot@2@XZ", target = 0x00505F80 },
+  { offset = 0x44, type = "REL32", symbol = "?reset@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEXPAVPlayerShot@2@@Z", target = 0x0044A640 },
+  { offset = 0x5A, type = "REL32", symbol = "?reset@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEXPAVPlayerShot@2@@Z", target = 0x0044A640 },
+  { offset = 0x69, type = "REL32", symbol = "?begin@PlayerShotPool@th20@@QAEPAVPlayerShot@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x74, type = "REL32", symbol = "?end@PlayerShotPool@th20@@QAEPAVPlayerShot@2@XZ", target = 0x00505F80 },
   { offset = 0x9E, type = "REL32", symbol = "?initialize_storage@PlayerShot@th20@@QAEXH@Z", target = 0x00504D20 },
-  { offset = 0xB0, type = "REL32", symbol = "?initialize@?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x0044A670 },
-  { offset = 0xC7, type = "REL32", symbol = "?append@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@UPlayerShot@th20@@@2@@Z", target = 0x00411EA0 },
+  { offset = 0xB0, type = "REL32", symbol = "?initialize@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEXPAVPlayerShot@2@@Z", target = 0x0044A670 },
+  { offset = 0xC7, type = "REL32", symbol = "?append@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@VPlayerShot@th20@@@2@@Z", target = 0x00411EA0 },
   { offset = 0xD4, type = "REL32", symbol = "?reset_timer_12400@PlayerShotController@th20@@QAEXH@Z", target = 0x00506CD0 },
   { offset = 0xE4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0xF4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
@@ -47807,11 +47807,11 @@ source = "src/PlayerShotInitializationHelpers.cpp"
 object = "build/gpt61-shot-publication/Helpers.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::PlayerShotController::set_group_shot"]
-symbol = "?set_group_shot@PlayerShotController@th20@@QAEXHPAUPlayerShot@2@@Z"
+symbol = "?set_group_shot@PlayerShotController@th20@@QAEXHPAVPlayerShot@2@@Z"
 target_address = 0x00506BC0
 size = 43
 relocations = [
-  { offset = 0x1C, type = "REL32", symbol = "??A?$array@PAUPlayerShot@th20@@$0BO@@std@@QAEAAPAUPlayerShot@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@PAVPlayerShot@th20@@$0BO@@std@@QAEAAPAVPlayerShot@th20@@I@Z", target = 0x00414580 },
 ]
 
 [units.shot_init_player_option_angle]
@@ -48701,4 +48701,54 @@ relocations = [
   { offset = 0x30, type = "DIR32", symbol = "?native_negative_pi@th20@@3MB", target = 0x0056E0F8 },
   { offset = 0x38, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0x4A, type = "REL32", symbol = "?set_angle@Motion@th20@@QAEXM@Z", target = 0x0047A560 },
+]
+
+[units.shot_acquire_next_identifier]
+source = "src/PlayerShotAcquisition.cpp"
+object = "build/gpt61-shot-acquire-publication/Caller.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::advance_identifier"]
+symbol = "?advance_identifier@PlayerShotController@th20@@QAEXXZ"
+target_address = 0x00505FC0
+size = 79
+relocations = [
+]
+
+[units.shot_acquire]
+source = "src/PlayerShotAcquisition.cpp"
+object = "build/gpt61-shot-acquire-publication/Caller.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::acquire"]
+symbol = "?acquire@PlayerShotController@th20@@QAEPAVPlayerShot@2@XZ"
+target_address = 0x00506210
+size = 214
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?front@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEPAV?$IntrusiveLink@VPlayerShot@th20@@@2@XZ", target = 0x004859F0 },
+  { offset = 0x24, type = "REL32", symbol = "?detach@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+  { offset = 0x3B, type = "REL32", symbol = "?prepend@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@VPlayerShot@th20@@@2@@Z", target = 0x0044A6B0 },
+  { offset = 0x4F, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEPAVPlayerShot@2@XZ", target = 0x0040C300 },
+  { offset = 0x5D, type = "REL32", symbol = "?advance_identifier@PlayerShotController@th20@@QAEXXZ", target = 0x00505FC0 },
+  { offset = 0x65, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEPAVPlayerShot@2@XZ", target = 0x0040C300 },
+  { offset = 0x6C, type = "DIR32", symbol = "$SG79757", target = 0x00573284 },
+  { offset = 0x72, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x77, type = "REL32", symbol = "??$allocate_object@VPlayerShot@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVPlayerShot@1@PBD@Z", target = 0x005041B0 },
+  { offset = 0x8C, type = "REL32", symbol = "?initialize@?$IntrusiveLink@VPlayerShot@th20@@@th20@@QAEXPAVPlayerShot@2@@Z", target = 0x0044A670 },
+  { offset = 0xA4, type = "REL32", symbol = "?prepend@?$IntrusiveList@VPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@VPlayerShot@th20@@@2@@Z", target = 0x0044A6B0 },
+  { offset = 0xC3, type = "REL32", symbol = "?select_player@PlayerShot@th20@@QAEXH@Z", target = 0x00506D80 },
+  { offset = 0xCB, type = "REL32", symbol = "?advance_identifier@PlayerShotController@th20@@QAEXXZ", target = 0x00505FC0 },
+]
+
+[units.shot_acquire_factory]
+source = "src/PlayerShotAllocation.cpp"
+object = "build/gpt61-shot-acquire-publication/Allocation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHs-c-"]
+functions = ["th20::DiagnosticAllocator::allocate_object<PlayerShot>"]
+symbol = "??$allocate_object@VPlayerShot@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVPlayerShot@1@PBD@Z"
+target_address = 0x005041B0
+size = 92
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@PlayerShot@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x43, type = "REL32", symbol = "??0PlayerShot@th20@@QAE@XZ", target = 0x004F4CB0 },
 ]

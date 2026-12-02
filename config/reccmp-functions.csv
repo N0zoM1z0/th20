@@ -2558,3 +2558,6 @@ th20::PlayerShot::initialize_flag_114,0x00501580,function
 th20::PlayerShot::initialize_motion_biased_angle,0x00501650,function
 th20::PlayerShot::initialize_random_ten_degree_advance,0x00501770,function
 th20::PlayerShot::initialize_quarter_scaled_random_angle,0x005017C0,function
+th20::PlayerShotController::advance_identifier,0x00505FC0,function
+th20::PlayerShotController::acquire,0x00506210,function
+th20::DiagnosticAllocator::allocate_object<PlayerShot>,0x005041B0,function

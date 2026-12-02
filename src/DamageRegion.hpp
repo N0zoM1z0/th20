@@ -25,7 +25,7 @@ struct DamageRegionFlags {
 };
 // Opaque native owner, corroborated by allocation and dispatch consumers.
 struct Context;
-struct PlayerShot;
+class PlayerShot;
 class DamageRegion {
 public:
     IntrusiveLink<DamageRegion> link;

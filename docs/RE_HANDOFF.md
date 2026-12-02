@@ -1,18 +1,23 @@
 # TH20 reconstruction handoff
 
-The [last reviewed random initializers](PLAYER_SHOT_RANDOM_TAIL_INITIALIZATION.md)
-are canonical, adding two authored roots / 164 exact bytes. Fresh locked builds
-and complete canonical replay pass 334/334 affected units in 100 providers.
-All 99 old providers and both live contexts conserve complete runtime and
-relocation identities. All 1,948 protected files retain their hashes. Evidence
-is `.analysis/gpt61-shot-last-publication/`: `replay.log`, `contexts.log`,
+The [Shot acquisition/class batch](PLAYER_SHOT_ACQUISITION.md) is canonical.
+Two authored roots add 293 exact bytes; the complete 92-byte generic factory
+remains origin-pending. Fresh locked builds and complete canonical replay pass
+393/393 affected units in 110 providers. All 108 old providers and both live
+contexts conserve full runtime under the reviewed class-key symbol correction.
+All 1,954 protected files retain their hashes. Evidence is
+`.analysis/gpt61-shot-acquire-publication/`: `replay.log`, `contexts.log`,
 `canonical-proof.log`, `products-proof.log` and `accept.log`. Derive current
 progress from the canonical ledgers.
 
-Changed inputs are two nonvirtual PlayerStorage.hpp declarations and the new
-PlayerShotRandomTailInitialization.cpp owner. Captured includes select 332 old
-units / 99 providers; the completed scope with two new units is 334 / 100.
-No compiler or replay job is running. Final documentation and cleanup have zero
+Changed inputs are PlayerStorage.hpp's class key/member defaults, the removed
+out-of-line constructor body in PlayerStorage.cpp, DamageRegion.hpp's forward
+declaration and two new source owners. Captured includes select 390 old units /
+108 providers; the completed scope is 393 / 110 plus two private contexts.
+The constructor remains potentially throwing; the caller uses EHsc and its
+separate generic factory uses EHs-c-. No compiler or replay job is running.
+Closed publication preimages/drivers and unused header copies are removed;
+retained products keep their hashes. Final documentation and cleanup have zero
 additional replay scope.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries and use
@@ -22,17 +27,17 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The [acquisition/class batch](PLAYER_SHOT_ACQUISITION.md) has a complete private
-proof: 214/79/92-byte roots, the existing 413-byte Shot constructor and complete
-86/29/36-byte pool graph. Preserve all three private class/struct contexts and
-`class-model.diff` before public adoption. The class remains potentially
-throwing; its generic allocation factory uses a separate EHs-c- profile.
-PlayerStorage.hpp's class key/member defaults, PlayerStorage.cpp's constructor
-body and DamageRegion.hpp's forward declaration are the changed inputs.
-Captured includes select 390 old units / 108 providers. Three new units make
-the planned scope 393 / 110 plus valid private contexts. UPlayerShot to
-VPlayerShot symbol identities require a reviewed correction and complete
-runtime conservation.
+Preserve the three frozen class/struct acquisition contexts and
+`class-model.diff` under `.analysis/gpt61-shot-acquire*`. They explain the
+native class preclear and value initialization without adding noexcept. The
+canonical constructor and full 86/29/36-byte pool graph retain their previous
+bytes. Private struct hypotheses and their exact receipts stay intact.
+
+The next useful work is independent evidence for the two initializer data
+objects. Review SHT loading/selector consumers for any folded callback bounds,
+or stronger original readonly ownership evidence; direct zero-object xrefs
+have already been exhausted. Keep the compared initializer operands out of
+the binding evidence.
 
 The [whole readonly-producer control](PLAYER_SHOT_INITIALIZATION_FRONTIER.md#whole-readonly-contribution-ambiguity)
 found two equally matching 268-byte contributions with 57 identical relocation
@@ -88,7 +93,8 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including the new
-`build/gpt61-shot-last-publication/Last.obj`, Position.obj, Angles.obj and the
+`build/gpt61-shot-acquire-publication/Caller.obj` and Allocation.obj, Last.obj,
+Position.obj, Angles.obj and the
 Record, Horizontal, Spread, target-wave and Angle canonical providers. Preserve all six
 `build/gpt61-yellow-reimu/` context pairs, StateFrame.obj and Movement.obj.
 Keep the original isolated `build/gpt61-player-shot-fire/Initialize-private.obj`

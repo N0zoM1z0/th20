@@ -1,10 +1,11 @@
 # PlayerShot pool and heap acquisition
 
-Three private natural C++ roots reproduce 385 complete native bytes, 113
+Three canonical natural C++ roots reproduce 385 complete native bytes, 113
 instruction heads and seventeen independent relocations. The existing
 413-byte Shot constructor, 86-byte padded pool constructor, 29-byte handler
-and 36-byte pool metadata also agree in full. Public adoption is next; these
-private results add no exact credit.
+and 36-byte pool metadata also agree in full. Fresh locked builds and complete
+canonical replay pass 393/393 affected units in 110 providers. Two authored
+roots add 293 exact bytes; the 92-byte generic factory remains origin-pending.
 
 | Head | Bytes | Operation |
 | --- | ---: | --- |
@@ -49,9 +50,25 @@ The earlier struct and defaulted-struct controls remain under
 headers and the failed WithElse.cpp. Attested disassembly and query log are
 under `.analysis/gpt61-shot-acquire/`.
 
-Public adoption changes PlayerStorage.hpp's class key, member defaults and
+Canonical adoption changes PlayerStorage.hpp's class key, member defaults and
 constructor declaration, removes the duplicate out-of-line constructor body,
 and corrects DamageRegion.hpp's forward declaration. Captured includes select
-390 old units in 108 providers; three new units make the planned scope 393
-units in 110 providers, plus valid private contexts. Review the UPlayerShot to
-VPlayerShot symbol correction separately from machine-byte conservation.
+390 old units in 108 providers; with three new units, all 393/393 pass after
+fresh builds in 110 providers. All 108 old providers conserve complete runtime
+under the reviewed UPlayerShot-to-VPlayerShot identity correction. Both live
+contexts, Movement and StateFrame, retain complete runtime and fresh valid
+receipts. Both new canonical providers preserve their complete private runtime.
+All 1,954 protected files and all captured headers of four original isolated
+ABI baselines retain their hashes.
+
+The caller owner is `src/PlayerShotAcquisition.cpp`, built as
+`build/gpt61-shot-acquire-publication/Caller.obj` with EHsc. The factory owner
+is `src/PlayerShotAllocation.cpp`, built as Allocation.obj with EHs-c-. The
+constructor retains its existing canonical owner in PlayerStorage.cpp: its
+body is now supplied once by the defaulted class definition. No layout or
+constructor exception-trait change is introduced.
+
+Evidence is `.analysis/gpt61-shot-acquire-publication/`: `old.json`,
+`items.json`, `contexts.json`, `replay.log` (including fresh builds),
+`contexts.log`, `canonical-proof.log`, `products-proof.log` and `accept.log`
+for GPT61/SHOT-ACQUIRE-01. The initializer's two data identities remain open.
