@@ -22,9 +22,10 @@ directory contains `build.log`, `replay.log`, `products-proof.log` and `accept.l
 Four changed headers and Player.cpp selected 719 old units in 156 providers;
 the fourteen new units occupy three providers. Unchanged inputs reuse their
 prior evidence. Target and 1,186 unaffected/protected files retain their hashes.
-The earlier private prose sum was 100 bytes too large; individual extents and
-comparisons were correct. Current helper totals are 453 including the folded
-getter and 436 excluding it; callbacks add 186 physical bytes.
+Closed publication preimages and one-off publication drivers have been removed
+after verification. Current canonical/context/private pairs retain their
+hashes; unique native evidence and active initializer inputs remain. Cleanup
+and this handoff edit have zero replay scope.
 
 Keep primary-only Player::option at `0x005357C0` separate from the dual-set
 shot_option at `0x005060A0`. The Shot animation file is Player +0x24; the primary
