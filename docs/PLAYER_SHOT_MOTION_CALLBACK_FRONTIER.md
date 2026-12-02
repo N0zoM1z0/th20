@@ -68,7 +68,9 @@ Evidence is `.analysis/gpt61-shot-retirement/`: attested listings and queries,
 the grouped/split finding. The maintained source is
 `src/PlayerShotMotionCallbacks.cpp`; its canonical object/receipt pair is
 `build/gpt61-shot-retirement/Frames.obj`. Canonical products supersede the
-closed private hypotheses and their isolated include contexts.
+closed private hypotheses and their isolated include contexts. Closed object
+preimages, private product duplicates and copied headers were removed after
+checking retained hashes; unique native evidence and failed-split source remain.
 
 Changed executable inputs are PlayerStorage.hpp, its constructor initializer
 in PlayerStorage.cpp and the new callback source. Captured dependencies select

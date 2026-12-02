@@ -27,9 +27,10 @@ affected nonexact context and is rebuilt unchanged. All seven known context/
 state-frame receipts remain valid. The target and 1,298 unaffected canonical/
 frontier/private files retain their hashes.
 
-Private products and isolated include contexts for this closed motion batch
-are superseded by canonical providers. Keep unique native queries, successful
-proof logs and the failed split/grouped finding. Reuse passing evidence for
+Closed motion object preimages, private product duplicates and isolated include
+contexts were removed after checking retained hashes. Canonical providers,
+unique native queries, successful proof logs and the failed split/grouped
+finding remain. Reuse passing evidence for
 unchanged executable inputs. Subsequent documentation and artifact cleanup
 have replay scope zero.
 
