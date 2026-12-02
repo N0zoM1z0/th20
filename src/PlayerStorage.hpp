@@ -42,7 +42,8 @@ struct PlayerOption {
     IntPoint fixed_position, previous_fixed_position, offsets[7];
     IntPoint point_b8,point_c0;
     Vector3 vector_c8;
-    Identifier32 identifier_d4;
+    // Native motion assigns radians and rotates through this Angle value.
+    Angle direction_d4;
     float field_d8;
     AnimationHandle handle_dc,handle_e0;
     Timer timer_e4;
@@ -61,6 +62,7 @@ struct PlayerOption {
     Context* context;
     PlayerOption() noexcept;
     Vector3& previous_position_ref();
+    void update_yellow_marisa2_motion();
 #if defined(_M_IX86)
     static_assert(sizeof(decltype(field_11c)) == 4);
     static_assert(sizeof(decltype(field_120)) == 4);
@@ -163,6 +165,7 @@ struct PlayerShotController {
 static_assert(sizeof(PlayerOptionState)==8);
 #if defined(_M_IX86)
 static_assert(sizeof(PlayerOption)==0x12c);
+static_assert(offsetof(PlayerOption,direction_d4)==0xd4);
 static_assert(offsetof(PlayerOption,state_100)==0x100);
 static_assert(offsetof(PlayerOption,context)==0x128);
 static_assert(sizeof(PlayerFeedback)==0x5c);

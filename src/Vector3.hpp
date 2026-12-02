@@ -4,6 +4,8 @@
 
 namespace th20 {
 
+struct Angle;
+
 // REF-018: Card position and native vector arithmetic use three float lanes.
 struct Vector3 {
     float x;
@@ -22,6 +24,7 @@ struct Vector3 {
     Vector3 operator/(float divisor) const;
     Vector3& operator/=(float divisor);
     Vector3& operator*=(float factor);
+    Vector3& operator*=(Angle direction);
     Vector3& operator+=(const Vector3& other);
 };
 

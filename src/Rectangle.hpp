@@ -25,6 +25,7 @@ struct IntPoint {
     // Original 70-byte signed fixed-coordinate to presentation vector.
     void to_vector3(Vector3& output) const;
     void assign_scaled(const Vector2& position);
+    Vector2 to_vector2() const;
 };
 
 // Native two-lane comparison against the same signed scalar.

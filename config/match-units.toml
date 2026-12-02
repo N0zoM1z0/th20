@@ -9114,7 +9114,7 @@ relocations = [
   { offset = 0x92, type = "REL32", symbol = "??0IntPoint@th20@@QAE@XZ", target = 0x00414030 },
   { offset = 0xA0, type = "REL32", symbol = "??0IntPoint@th20@@QAE@XZ", target = 0x00414030 },
   { offset = 0xAE, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
-  { offset = 0xBC, type = "REL32", symbol = "??0Identifier32@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0xBC, type = "REL32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
   { offset = 0xD8, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0xE6, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0xF4, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -45819,4 +45819,112 @@ relocations = [
   { offset = 0x120, type = "REL32", symbol = "?cancel_near_if@BulletController@th20@@QAEHABUVector3@2@MV?$function@$$A6AHAAUVector3@th20@@@Z@std@@@Z", target = 0x0047D240 },
   { offset = 0x139, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0x144, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.player_option_yellow_marisa2_motion]
+source = "src/PlayerOptionYellowMarisa2Motion.cpp"
+object = "build/gpt61-yellow-marisa/OptionMotion.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerOption::update_yellow_marisa2_motion"]
+symbol = "?update_yellow_marisa2_motion@PlayerOption@th20@@QAEXXZ"
+target_address = 0x00537EC0
+size = 671
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x24, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
+  { offset = 0x30, type = "DIR32", symbol = "?process_bullet_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x35, type = "REL32", symbol = "?radians@GameRandom@th20@@QAEMXZ", target = 0x004297D0 },
+  { offset = 0x47, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+  { offset = 0x50, type = "REL32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0x58, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x62, type = "REL32", symbol = "?focused_mode@Player@th20@@QAE_NXZ", target = 0x004FF5E0 },
+  { offset = 0x8A, type = "REL32", symbol = "?to_vector2@IntPoint@th20@@QBE?AUVector2@2@XZ", target = 0x00538160 },
+  { offset = 0x93, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@ABUVector2@1@@Z", target = 0x00537170 },
+  { offset = 0xB7, type = "REL32", symbol = "?to_vector2@IntPoint@th20@@QBE?AUVector2@2@XZ", target = 0x00538160 },
+  { offset = 0xC0, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@ABUVector2@1@@Z", target = 0x00537170 },
+  { offset = 0xC9, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0xD7, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0xE0, type = "REL32", symbol = "?sin@@YAMM@Z", target = 0x00439530 },
+  { offset = 0xF3, type = "DIR32", symbol = "__real@41c80000", target = 0x00576678 },
+  { offset = 0x10C, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x11D, type = "REL32", symbol = "??DAngle@th20@@QBE?AU01@M@Z", target = 0x00429390 },
+  { offset = 0x124, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x12D, type = "REL32", symbol = "?sin@@YAMM@Z", target = 0x00439530 },
+  { offset = 0x140, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x151, type = "REL32", symbol = "??XVector3@th20@@QAEAAU01@UAngle@1@@Z", target = 0x00453040 },
+  { offset = 0x15F, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x166, type = "REL32", symbol = "?fixed_position_ref@Player@th20@@QAEAAUIntPoint@2@XZ", target = 0x004FF690 },
+  { offset = 0x173, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x18D, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x194, type = "REL32", symbol = "?fixed_position_ref@Player@th20@@QAEAAUIntPoint@2@XZ", target = 0x004FF690 },
+  { offset = 0x1A1, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x1B5, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1BF, type = "REL32", symbol = "?focused_mode@Player@th20@@QAE_NXZ", target = 0x004FF5E0 },
+  { offset = 0x1E8, type = "REL32", symbol = "??YIntPoint@th20@@QAE?AU01@ABU01@@Z", target = 0x004F70F0 },
+  { offset = 0x20D, type = "REL32", symbol = "??YIntPoint@th20@@QAE?AU01@ABU01@@Z", target = 0x004F70F0 },
+  { offset = 0x216, type = "DIR32", symbol = "?native_pi@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x21E, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x226, type = "DIR32", symbol = "__real@447a0000", target = 0x0056CDB0 },
+  { offset = 0x22B, type = "DIR32", symbol = "?process_bullet_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x235, type = "REL32", symbol = "?unit@GameRandom@th20@@QAEMXZ", target = 0x00429830 },
+  { offset = 0x245, type = "DIR32", symbol = "?native_pi@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x24D, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x259, type = "DIR32", symbol = "__real@447a0000", target = 0x0056CDB0 },
+  { offset = 0x276, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x28C, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x297, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.angle_assign_vector2]
+source = "src/PlayerOptionGeometry.cpp"
+object = "build/gpt61-yellow-marisa/OptionGeometry.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Angle::operator=(const Vector2&)"]
+symbol = "??4Angle@th20@@QAEAAU01@ABUVector2@1@@Z"
+target_address = 0x00537170
+size = 33
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?vector_direction@th20@@YAMABUVector2@1@@Z", target = 0x00456210 },
+]
+
+[units.int_point_to_vector2]
+source = "src/PlayerOptionGeometry.cpp"
+object = "build/gpt61-yellow-marisa/OptionGeometry.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::IntPoint::to_vector2"]
+symbol = "?to_vector2@IntPoint@th20@@QBE?AUVector2@2@XZ"
+target_address = 0x00538160
+size = 70
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
+  { offset = 0x1A, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x31, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+]
+
+[units.vector3_rotate_by_angle]
+source = "src/PlayerOptionGeometry.cpp"
+object = "build/gpt61-yellow-marisa/OptionGeometry.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Vector3::operator*=(Angle)"]
+symbol = "??XVector3@th20@@QAEAAU01@UAngle@1@@Z"
+target_address = 0x00453040
+size = 94
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x17, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x1F, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x30, type = "REL32", symbol = "??$rotate_xy@UVector3@th20@@@th20@@YAXAAUVector3@0@ABU10@M@Z", target = 0x00458FA0 },
+  { offset = 0x54, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.stone_yellow_marisa2_initialize_focused_option]
+source = "src/StoneYellowMarisa2OptionMotionInitializer.cpp"
+object = "build/gpt61-yellow-marisa/OptionMotionInitializer.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneYellowMarisa2Inf::initialize_focused_option"]
+symbol = "?initialize_focused_option@StoneYellowMarisa2Inf@th20@@UAEXPAUPlayerOption@2@H@Z"
+target_address = 0x005376A0
+size = 26
+relocations = [
+  { offset = 0x10, type = "DIR32", symbol = "?update_yellow_marisa2_motion@PlayerOption@th20@@QAEXXZ", target = 0x00537EC0 },
 ]

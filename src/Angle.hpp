@@ -2,6 +2,7 @@
 
 namespace th20 {
 struct Vector3;
+struct Vector2;
 
 // Native reduction is bounded to 34 steps, including for infinite input.
 float normalize_angle(float value);
@@ -16,6 +17,7 @@ struct Angle {
     float& reference() { return value; }
     void to_vector(Vector3& output, const Vector3* offset, float length);
     Angle& operator=(float input);
+    Angle& operator=(const Vector2& input);
     Angle& operator+=(float input);
     Angle& operator+=(const Angle& other);
     Angle& operator-=(float input);

@@ -24,7 +24,10 @@ ShotController and actual Animation storage. The reference's Services suffix
 and raw memset constructors do not establish this owner or its original ABI.
 
 The maintained Option is `0x12C` bytes. It contains actual Vector3, IntPoint,
-Identifier32, AnimationHandle and Timer subobjects in native call order.
+Angle, AnimationHandle and Timer subobjects in native call order. The later
+[motion consumer proof](PLAYER_OPTION_YELLOW_MARISA2_MOTION.md) establishes
+Angle at `D4`, correcting the earlier Identifier32 tag while preserving the
+physical zero constructor at `0x00447DE0`.
 Floating-point stores establish the scalar types at `D8` and `110`. Its state
 at `100` is an eight-byte flags/focus aggregate; the aggregate initialization
 also covers the natural gap following its byte member. Unknown gameplay roles

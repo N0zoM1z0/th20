@@ -9,6 +9,7 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Yellow Marisa2 PlayerOption motion](PLAYER_OPTION_YELLOW_MARISA2_MOTION.md) — exact 671-byte callback, 33/70/94-byte geometry and 26-byte initializer; Angle storage correction, 1,747/1,747 affected-unit replay and six unchanged nonexact frontiers.
 - [StoneYellowMarisa2Inf option and phase protocol](STONE_YELLOW_MARISA2_RECONSTRUCTION.md) — exact 726/513-byte phase/option bodies and 279/332/84-byte frame/callback bodies; independent closure/producer graphs, shared Reimu2 implementation and scoped 8/8 plus 3/3 replay.
 - [StoneYellowReimu2Inf option and phase protocol](STONE_YELLOW_REIMU2_RECONSTRUCTION.md) — complete exact 726/513-byte option/phase and 279/332-byte frame bodies, 75-byte callback and 39-byte handle retirement; original RTTI corrects the writable callback reference. All 1,347 affected units pass; six nonexact frontiers retain complete candidates and runtime contributions.
 - [StoneBlueReimu2Inf phase update](STONE_BLUE_REIMU2_PHASE_EXACT.md) — complete 493-byte derived Weapon update, independently established 0x40-byte layout/vtable slot, animation follow and ordered rectangle cancellation; all 147 instructions and 27 relocations match.
