@@ -53,8 +53,8 @@ DamageRegion, lookup and constructor controls preserve complete runtime bytes
 under the reviewed tags. The [frame batch](PLAYER_SHOT_FRAME_RECONSTRUCTION.md)
 now publishes the coherent value types and validates their captured closure.
 
-The hit-table base now has independent evidence, described below. The other
-three callback-table identities still need independent evidence. In particular,
+The hit-table base now has independent evidence, described below. The initialize and update bases also have independent prefix evidence below.
+Only the zero-only callback-table identity still needs independent evidence:
 the +0x48 selector references a zero-only table near the other arrays;
 zero bytes alone cannot identify its address. Complete canonical replay must
 include the owned switch table and all 126 relocations. The zero Vector3 at
@@ -95,8 +95,7 @@ adds only these two nonvirtual declarations; public native inputs are unchanged.
 
 This establishes a base-address binding for the initializer's hit-table
 reference. The complete array extent remains open: the following zero word is
-not included in the proven prefix. The other three table identities, origin
-identity and setter migration remain open. Neither private callback receives
+not included in the proven prefix. The zero-only table identity, origin identity and setter migration remain open. Neither private callback receives
 canonical or authored exact credit yet.
 
 Evidence is `.analysis/gpt61-hit-table/`: `inputs/PlayerStorage.hpp`,
@@ -107,3 +106,32 @@ Native callback listings and attestation are reused from
 requires maintained member declarations, captured consumer-closure validation
 and canonical callback units. This investigation has zero canonical replay
 units, two complete private function comparisons and the data-prefix proof.
+
+## Independent initialize and update bases
+
+A second private member-pointer probe uniquely locates the initialize prefix at
+`0x00573178` and the update prefix at `0x00573200`, without inspecting either
+initializer table-load operand. The initialize prefix is null followed by the
+31-byte no-target initializer at `0x00500270`. That member clears the actual
+EnemyHandle at Shot +0xA0, returns zero and retains RET 4.
+
+The 68-byte update prefix contains null and sixteen nonzero entries, including
+the repeated acceleration-step and accelerating members. Twelve distinct
+canonical update bodies and two complete private members independently bind
+all sixteen data relocations. The private 59-byte member at `0x00501BA0` adds
+0.3 to Motion speed only in state 1, then returns zero. The 29-byte member at
+`0x00501F30` tests state 2 and retains two separate zero-return paths. Removing
+that branch would discard observed native instructions. All three complete
+private functions match 119 bytes and three independently bound relocations.
+
+The compiled prefixes cover eight and 68 bytes, with one and sixteen HIGHLOW
+sites respectively. Each pattern occurs once in read-only data. These locate
+bases rather than establish complete array bounds; neither adjacent zero word
+is adopted as an array terminator or as the zero-only callback table.
+
+Evidence is `.analysis/gpt61-shot-callback-tables/`: attested `native.txt`,
+`inputs/`, `build.log`, `prove.py` and `proof.log`. Retain the private pair
+`build/gpt61-shot-callback-tables/Callbacks-private.obj` and its receipt until
+publication. Public native inputs and acceptance remain unchanged, with zero
+canonical replay units. Remaining initializer bindings are the zero-only table
+and its own zero-vector reference; setter migration also remains open.
