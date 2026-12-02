@@ -19,11 +19,18 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The next callback is the 590-byte horizontal-target initializer at `0x00500380`,
-entry 4 in the independently located initialize table. Its full native body
-is already exported in `.analysis/gpt61-shot-data-identities/native.txt`.
-Review its four EnemyState flag getters, reconstruct its intrusive iteration
-and retain the complete EH graph. Keep the length/spread private source,
+Publish the [horizontal/sweep batch](PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md)
+next. Complete private matches cover the 590/46-byte callbacks, four boolean
+flag queries, 24-byte scalar forwarding and the whole 13/39/44-byte EH graph.
+Only six game-owned bodies / 737 bytes are eligible for authored credit.
+Two header declarations select 444 old units in 130 providers; the full scope
+with nine new units is 453 / 131 plus four contexts. The twelve-entry typed
+prefix now proves 48 initialize-table bytes. Keep its private source, failed
+comparison forms and both object/receipt pairs under the matching
+`gpt61-shot-horizontal-initialize` directories. Public native inputs and
+acceptance remain unchanged in this investigation; canonical replay is zero.
+
+Keep the length/spread private source,
 failed expression attempts and Spread-private.obj pair under the matching
 `gpt61-shot-spread-initialize` analysis/build directories: its two typed
 sequences provide independent table evidence. The record +0x68 union retains
