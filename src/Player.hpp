@@ -111,6 +111,7 @@ public:
     void enter_death_state();
     void revive_after_bomb();
     float direction_from(const Vector3& target);
+    Vector3& vector_20c4_ref();
     void set_position_xy(float x, float y);
     std::uint32_t entity_flag5() const;
     float motion_scale_value() const;

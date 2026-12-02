@@ -1,22 +1,21 @@
 # TH20 reconstruction handoff
 
-The [random-angle initialization batch](PLAYER_SHOT_ANGLE_INITIALIZATION.md)
-is canonical. Three authored callbacks add 354 exact bytes; the separate
-141-byte RNG utility matches completely with its origin pending. Fresh locked
-builds and complete canonical replay pass 606/606 affected units in 157
-providers. All 156 old providers and six live private contexts conserve their
-complete runtime and relocation identities. All 1,818 protected files retain
-their hashes. Evidence is `.analysis/gpt61-shot-angle-publication/`:
-`build.log`, `replay.log`, `canonical-proof.log`, `products-proof.log` and
-`accept.log`. Derive current progress from the canonical ledgers.
+The [position and retained-target batch](PLAYER_SHOT_POSITION_INITIALIZATION.md)
+is canonical. Seven authored roots add 1,343 exact bytes; the complete 32-byte
+Motion helper remains origin-pending. Fresh locked builds and complete
+canonical replay pass 599/599 affected units in 166 providers. All 165 old
+providers and seven private contexts conserve their complete runtime and
+relocation identities. All 1,802 protected files retain their hashes. Evidence
+is `.analysis/gpt61-shot-position-publication/`: `build.log`, `replay.log`,
+`canonical-proof.log`, `products-proof.log` and `accept.log`. Derive current
+progress from the canonical ledgers.
 
-The changed inputs are three nonvirtual declarations in PlayerStorage.hpp,
-one in GameRandom.hpp and the new PlayerShotAngleInitialization.cpp owner.
-Captured header closures select 602 old units in 156 providers; four new units
-make the completed scope 606 units / 157 providers. No compiler or replay job
-is running. Closed publication preimages and one-off drivers are removed;
-retained products keep their hashes. Final documentation and cleanup have
-zero further replay scope.
+Changed inputs are six nonvirtual declarations in PlayerStorage.hpp, one each
+in Motion.hpp/Player.hpp and the new PlayerShotPositionInitialization.cpp owner.
+Captured includes select 591 old units / 165 providers; eight new units make
+the completed scope 599 / 166. No compiler or replay job is running. Closed
+publication preimages and one-off drivers are removed; retained products keep
+their hashes. Final documentation and cleanup have zero additional replay scope.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
@@ -25,21 +24,20 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The [position and retained-target batch](PLAYER_SHOT_POSITION_INITIALIZATION.md)
-has a complete private proof: eight natural contributions / 1,375 bytes, 382
-instruction heads and 76 independent relocations. The typed initialize prefix
-now covers entries 0..28 / 116 bytes at `0x00573178`; complete bounds remain
-open. Publish this batch next. Changed declarations belong to PlayerStorage.hpp,
-Motion.hpp and Player.hpp. Captured includes select 591 old units / 165
-providers; with eight new units the validation scope is 599 / 166, plus seven
-valid private contexts. Keep `.analysis/gpt61-shot-position-initialize/` and
-its Position-private.obj pair. Private proof adds no exact credit.
+Review initialize-table entries 29/31 next: `0x00501770` / `0x005017C0`.
+Entry 30 repeats the accepted byte-114 setter. The independently compiled
+prefix now covers entries 0..28 / 116 bytes at `0x00573178`; complete bounds
+remain open. Use bounded attested disassembly before accepting the next
+provisional extents or extending the prefix.
 
-The target callbacks retain common-return goto joins, including eight native
-jumps absent from Ghidra's listings. The biased callback retains its nested
-ternary and the second Player vector getter; Player +0x20C4's wider role is
-unknown. Keep the preceding angle batch's frozen inputs, proof and private
-object pair: its eighteen-entry prefix remains useful independent evidence.
+Keep `.analysis/gpt61-shot-position-initialize/`, its frozen inputs, complete
+proof and Position-private.obj pair. The two target callbacks retain common
+return goto joins, including eight compiler-emitted jumps absent from Ghidra's
+listings. Complete local CFGs confirm those jumps are unreachable while all
+362/451 bytes still compare. The biased callback retains its nested ternary
+and second Player vector getter; Player +0x20C4's wider role remains unknown.
+The preceding [angle batch](PLAYER_SHOT_ANGLE_INITIALIZATION.md) private source,
+proof and object pair retain the earlier independent eighteen-entry prefix.
 
 The [main initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) remains private.
 Its latest contribution has exactly two unresolved four-byte data fields:
@@ -78,7 +76,8 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including the new
-`build/gpt61-shot-angle-publication/Angles.obj` and previous Record, Horizontal,
+`build/gpt61-shot-position-publication/Position.obj`, Angles.obj and previous
+Record, Horizontal,
 Spread, target-wave and Angle canonical providers. Preserve all six
 `build/gpt61-yellow-reimu/` context pairs, StateFrame.obj and Movement.obj.
 Keep the original isolated `build/gpt61-player-shot-fire/Initialize-private.obj`

@@ -43,6 +43,7 @@ struct Motion {
     float position_x() const;
     float position_y() const;
     void set_position_x(float value);
+    void add_position_x(float value);
     void set_position_y(float value);
     Angle& angle_ref();
     void advance_angle(float amount) noexcept;
