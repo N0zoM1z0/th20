@@ -2519,3 +2519,9 @@ th20::PlayerShotController::pattern_frame
 th20::Angle::operator*=
 th20::PlayerShot::initialize_nearest_target
 th20::PlayerShot::initialize_wave_angle
+th20::PlayerShot::initialize_zero_length_mode1
+th20::PlayerShot::initialize_zero_length_mode4
+th20::PlayerShot::initialize_random_five_degrees
+th20::PlayerShot::initialize_nearest_random_five_degrees
+th20::PlayerShot::initialize_random_four_degrees
+th20::PlayerShot::initialize_record_angle_spread

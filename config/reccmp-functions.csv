@@ -2522,3 +2522,9 @@ th20::PlayerShotController::pattern_frame,0x00506100,function
 th20::Angle::operator*=,0x00466A20,function
 th20::PlayerShot::initialize_nearest_target,0x00500290,function
 th20::PlayerShot::initialize_wave_angle,0x00500C50,function
+th20::PlayerShot::initialize_zero_length_mode1,0x005005D0,function
+th20::PlayerShot::initialize_zero_length_mode4,0x00500660,function
+th20::PlayerShot::initialize_random_five_degrees,0x005006F0,function
+th20::PlayerShot::initialize_nearest_random_five_degrees,0x00500790,function
+th20::PlayerShot::initialize_random_four_degrees,0x005008C0,function
+th20::PlayerShot::initialize_record_angle_spread,0x00500950,function

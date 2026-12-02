@@ -1,17 +1,16 @@
 # TH20 reconstruction handoff
 
-The [target/wave initialization batch](PLAYER_SHOT_TARGET_INITIALIZATION.md)
-is canonical: three game-owned roots add 627 exact bytes, and the 47-byte
-Angle multiplication is exact with origin pending. Fresh locked builds and
-complete canonical replay pass for the affected 1,458 units in 409 providers.
-All previous runtime contributions and nine affected contexts are conserved.
-Evidence is `.analysis/gpt61-target-wave-publication/`: `build.log`,
+The [six length/spread initializers](PLAYER_SHOT_SPREAD_INITIALIZATION.md)
+are canonical, adding 1,017 authored exact bytes. Fresh locked builds and
+complete canonical replay pass 304/304 affected units in 95 providers. All
+94 previous providers retain their complete runtime, as do both affected contexts.
+Evidence is `.analysis/gpt61-shot-spread-publication/`: `build.log`,
 `replay.log`, `products-proof.log` and `accept.log`. Derive current progress
 from the canonical ledgers. No compiler or replay job is running.
 
-Closed publication preimages, one-off drivers and the superseded Angle control
-have been removed after verification. Retained products keep their hashes.
-This cleanup and documentation finish have zero additional replay scope.
+Closed publication preimages and one-off drivers have been removed after
+verification. All retained products keep their hashes. Cleanup and the final
+documentation edits have zero additional replay scope.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries, and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
@@ -20,14 +19,17 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-Publish the [six length/spread initializers](PLAYER_SHOT_SPREAD_INITIALIZATION.md)
-next. Their private proof covers 1,017 complete bytes, 292 native heads and
-60 independent relocation fields. The two header changes select 298 old units
-in 94 providers; with six new units the scope is 304 units / 95 providers,
-plus StateFrame.obj and Movement.obj. Public native inputs and acceptance
-remain unchanged in this investigation, with zero canonical replay. Keep the
-private source, failed expression attempts and Spread-private.obj pair under
-the matching `gpt61-shot-spread-initialize` analysis/build directories.
+The next callback is the 590-byte horizontal-target initializer at `0x00500380`,
+entry 4 in the independently located initialize table. Its full native body
+is already exported in `.analysis/gpt61-shot-data-identities/native.txt`.
+Review its four EnemyState flag getters, reconstruct its intrusive iteration
+and retain the complete EH graph. Keep the length/spread private source,
+failed expression attempts and Spread-private.obj pair under the matching
+`gpt61-shot-spread-initialize` analysis/build directories: its two typed
+sequences provide independent table evidence. The record +0x68 union retains
+both hit-radius-growth and launch-spread interpretations. The nearest-random
+member must keep position getters nested in direction_xy's arguments to
+preserve the native interleaved RNG evaluation order.
 
 The [main initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) remains private.
 Its latest private contribution still has exactly two unresolved four-byte
@@ -79,7 +81,8 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including the new
-`build/gpt61-target-wave-publication/Initialize.obj` and updated canonical
+`build/gpt61-shot-spread-publication/Spread.obj`,
+`build/gpt61-target-wave-publication/Initialize.obj` and canonical
 `build/gpt61-player-state-canonical/Angle.obj`. Preserve all six
 `build/gpt61-yellow-reimu/` context pairs,
 `build/gpt61-player-shot-fire/StateFrame.obj` and

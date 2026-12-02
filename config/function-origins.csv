@@ -4751,12 +4751,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00500270,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00500290,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
 0x00500380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005005D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00500660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005006F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00500790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005008C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00500950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005005D0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
+0x00500660,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
+0x005006F0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
+0x00500790,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
+0x005008C0,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
+0x00500950,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-SPREAD-INITIALIZE-01; docs/PLAYER_SHOT_SPREAD_INITIALIZATION.md
 0x005009F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500C50,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
 0x00500DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

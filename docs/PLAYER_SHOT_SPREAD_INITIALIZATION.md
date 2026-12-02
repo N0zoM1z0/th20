@@ -1,12 +1,13 @@
 # PlayerShot length and random launch initialization
 
-Six natural C++ private members reproduce 1,017 complete native bytes,
+Six canonical natural C++ members reproduce 1,017 complete native bytes,
 292 attested instruction heads and 60 independently bound relocation fields.
 Internal branches, RET 4 and every PE HIGHLOW site agree under locked MSVC
 19.44.35211 x86 C++20 with
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-There are no owned tables, shared tails or EH contributions. Canonical
-publication is pending.
+There are no owned tables, shared tails or EH contributions. Fresh locked
+builds and complete canonical replay pass all 304 affected units in 95
+providers, adding six authored exact roots / 1,017 bytes.
 
 | Head | Bytes | Recovered operation |
 | --- | ---: | --- |
@@ -26,7 +27,7 @@ pi/2 without consuming a random draw.
 
 The five-degree member retains a named Angle result and its native security
 cookie. The four-degree and record-scaled members convert temporary Angle
-results directly. The latter reads record +0x68 as angular spread. A private
+results directly. The latter reads record +0x68 as angular spread. A maintained
 union aliases that float as `launch_spread` and `hit_radius_growth`, preserving
 the existing hit callback's interpretation and the 0x78-byte record layout.
 
@@ -61,9 +62,19 @@ Keep `.analysis/gpt61-shot-spread-initialize/inputs/`, `prove.py`, `proof.log`,
 Attested native listings are `native.txt` and `neighbor-callbacks.txt` under
 `.analysis/gpt61-shot-data-identities/`, with their query logs.
 
-Publishing the member declarations and record alias changes PlayerStorage.hpp
-and PlayerShotRecord.hpp. Captured includes select 298 existing units in 94
-providers; `publication-scope.json` retains the selection. The six new units
-would bring validation to 304 units in 95 providers, plus StateFrame.obj and
-Movement.obj. Public native inputs and acceptance ledgers remain unchanged;
-canonical replay scope is zero in this private investigation.
+The canonical source is `src/PlayerShotSpreadInitialization.cpp`, built as
+`build/gpt61-shot-spread-publication/Spread.obj` with the profile above.
+PlayerStorage.hpp gains the member declarations; PlayerShotRecord.hpp gains
+the scalar alias. Captured includes select 298 existing units in 94 providers.
+With six new units, fresh builds and complete canonical replay pass 304/304
+units in 95 providers. All 94 old providers retain their complete runtime
+sections and relocation identities. StateFrame.obj and Movement.obj are
+refreshed and retain complete runtime and valid receipts.
+
+The new provider conserves all private callback runtime and constants; only
+the independently proved 24-byte analysis sequences are omitted. The target
+and 1,322 unaffected/protected files retain their hashes, as do all captured
+headers in four original isolated ABI baselines. Publication evidence is
+`.analysis/gpt61-shot-spread-publication/`: `old.json`, `items.json`,
+`contexts.json`, `build.log`, `replay.log`, `products-proof.log` and `accept.log`
+for GPT61/SHOT-SPREAD-INITIALIZE-01.

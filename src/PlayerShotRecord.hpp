@@ -19,7 +19,7 @@ struct PlayerShotRecord {
     std::uint32_t word_44;
     std::uint32_t initialize_callback, update_callback, callback_50, hit_callback;
     std::uint32_t words_58[4];
-    float hit_radius_growth;
+    union { float hit_radius_growth; float launch_spread; };
     std::uint32_t words_6c[3];
 };
 static_assert(sizeof(PlayerShotRecord)==0x78);
