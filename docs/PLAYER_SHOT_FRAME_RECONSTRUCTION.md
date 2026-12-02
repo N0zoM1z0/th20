@@ -63,7 +63,10 @@ The Shot and controller Angle fields and typed pointers are documented in
 the [initialization evidence](PLAYER_SHOT_INITIALIZATION_FRONTIER.md).
 The +0x48 word remains unresolved. The speculative 64-bit group setter and
 the larger initializer have not been published. Public callbacks +0x40,
-+0x44 and +0x4C retain their independently observed member-call signatures.
++0x44 and +0x4C retain their observed member-call stack widths. The second
++0x4C argument's semantic type is under review after the
+[larger hit-callback query](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md) found
+nullable two-float access.
 
 Motion angle access, nonthrowing angle advance, speed advance and Angle
 subtraction are also fully compared. The 78-byte nonthrowing wrapper includes

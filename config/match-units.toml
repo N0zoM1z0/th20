@@ -46258,3 +46258,132 @@ relocations = [
   { offset = 0x4BC, type = "DIR32", symbol = "$LN18", target = 0x0050486B },
   { offset = 0x4C0, type = "DIR32", symbol = "$LN19", target = 0x005048BC },
 ]
+
+[units.shot_pool_end]
+source = "src/PlayerShotControllerInitialization.cpp"
+object = "build/gpt61-shot-controller/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotPool::end"]
+symbol = "?end@PlayerShotPool@th20@@QAEPAUPlayerShot@2@XZ"
+target_address = 0x00505F80
+size = 19
+relocations = [
+]
+
+[units.player_shot_select_player]
+source = "src/PlayerShotControllerInitialization.cpp"
+object = "build/gpt61-shot-controller/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::select_player"]
+symbol = "?select_player@PlayerShot@th20@@QAEXH@Z"
+target_address = 0x00506D80
+size = 84
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x3A, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x41, type = "REL32", symbol = "?shot_controller@Player@th20@@QAEPAUPlayerShotController@2@XZ", target = 0x004FF6B0 },
+]
+
+[units.player_shot_initialize_storage]
+source = "src/PlayerShotControllerInitialization.cpp"
+object = "build/gpt61-shot-controller/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShot::initialize_storage"]
+symbol = "?initialize_storage@PlayerShot@th20@@QAEXH@Z"
+target_address = 0x00504D20
+size = 26
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?select_player@PlayerShot@th20@@QAEXH@Z", target = 0x00506D80 },
+]
+
+[units.shot_controller_select_context]
+source = "src/PlayerShotControllerInitialization.cpp"
+object = "build/gpt61-shot-controller/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::select_context"]
+symbol = "?select_context@PlayerShotController@th20@@QAEXH@Z"
+target_address = 0x00506D40
+size = 54
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.player_shot_data_value]
+source = "src/PlayerShotControllerInitialization.cpp"
+object = "build/gpt61-shot-controller/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::shot_data_value"]
+symbol = "?shot_data_value@Player@th20@@QAEPAUPlayerShotData@2@XZ"
+target_address = 0x00506340
+size = 20
+relocations = [
+]
+
+[units.shot_controller_initialize]
+source = "src/PlayerShotControllerInitialization.cpp"
+object = "build/gpt61-shot-controller/Initialize.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::initialize"]
+symbol = "?initialize@PlayerShotController@th20@@QAEXH@Z"
+target_address = 0x00504BD0
+size = 333
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?select_context@PlayerShotController@th20@@QAEXH@Z", target = 0x00506D40 },
+  { offset = 0x1F, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x26, type = "REL32", symbol = "?shot_data_value@Player@th20@@QAEPAUPlayerShotData@2@XZ", target = 0x00506340 },
+  { offset = 0x44, type = "REL32", symbol = "?reset@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x0044A640 },
+  { offset = 0x5A, type = "REL32", symbol = "?reset@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x0044A640 },
+  { offset = 0x69, type = "REL32", symbol = "?begin@PlayerShotPool@th20@@QAEPAUPlayerShot@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x74, type = "REL32", symbol = "?end@PlayerShotPool@th20@@QAEPAUPlayerShot@2@XZ", target = 0x00505F80 },
+  { offset = 0x9E, type = "REL32", symbol = "?initialize_storage@PlayerShot@th20@@QAEXH@Z", target = 0x00504D20 },
+  { offset = 0xB0, type = "REL32", symbol = "?initialize@?$IntrusiveLink@UPlayerShot@th20@@@th20@@QAEXPAUPlayerShot@2@@Z", target = 0x0044A670 },
+  { offset = 0xC7, type = "REL32", symbol = "?append@?$IntrusiveList@UPlayerShot@th20@@@th20@@QAEXPAV?$IntrusiveLink@UPlayerShot@th20@@@2@@Z", target = 0x00411EA0 },
+  { offset = 0xD4, type = "REL32", symbol = "?reset_timer_12400@PlayerShotController@th20@@QAEXH@Z", target = 0x00506CD0 },
+  { offset = 0xE4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0xF4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0xFC, type = "DIR32", symbol = "?native_negative_pi@th20@@3MB", target = 0x0056E0F8 },
+  { offset = 0x104, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x118, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+  { offset = 0x136, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.shot_controller_shot_frame]
+source = "src/PlayerShotDispatch.cpp"
+object = "build/gpt61-shot-controller/Dispatch.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::shot_frame"]
+symbol = "?shot_frame@PlayerShotController@th20@@QBEHXZ"
+target_address = 0x00506460
+size = 25
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+]
+
+[units.shot_controller_reduced_scale]
+source = "src/PlayerShotDispatch.cpp"
+object = "build/gpt61-shot-controller/Dispatch.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerShotController::set_reduced_shot_scale"]
+symbol = "?set_reduced_shot_scale@PlayerShotController@th20@@QAEXI@Z"
+target_address = 0x00534700
+size = 45
+relocations = [
+]
+
+[units.weapon_stone_shoot]
+source = "src/PlayerShotDispatch.cpp"
+object = "build/gpt61-shot-controller/Dispatch.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::shoot"]
+symbol = "?shoot@WeaponStoneInfo@th20@@QAEXHHH@Z"
+target_address = 0x005331E0
+size = 198
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x40, type = "REL32", symbol = "?focused_mode@Player@th20@@QAE_NXZ", target = 0x004FF5E0 },
+  { offset = 0xA4, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0xAE, type = "REL32", symbol = "?shot_controller@Player@th20@@QAEPAUPlayerShotController@2@XZ", target = 0x004FF6B0 },
+  { offset = 0xBB, type = "REL32", symbol = "?set_reduced_shot_scale@PlayerShotController@th20@@QAEXI@Z", target = 0x00534700 },
+]

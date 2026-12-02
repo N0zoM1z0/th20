@@ -21,6 +21,7 @@ struct PlayerWordFlags {
         std::uint32_t bits;
         struct { std::uint32_t lower:10, bit_10:1, upper:21; } fields;
         struct { std::uint32_t bit0:1, remaining:31; } bit0_view;
+        struct { std::uint32_t low3:3, reduced_scale:1, high28:28; } shot_scale_view;
         struct { std::uint32_t low1:1, focused:1, high30:30; } focus_view;
         // Native bits 6..7 store the current two-bit Player movement mode.
         struct { std::uint32_t low6:6, mode:2, high24:24; } mode_6_view;
@@ -118,6 +119,8 @@ struct PlayerShot {
     PlayerShotController* owner;
     Context* context;
     PlayerShot();
+    void initialize_storage(std::int32_t index);
+    void select_player(std::int32_t index);
     std::int32_t update();
     // Native original 0x00506AF0 retirement, resolved separately from the
     // calling PlayerShotController reset; full 166-byte original now
@@ -132,6 +135,8 @@ struct PlayerShot {
 struct PlayerShotPool {
     PlayerShot slots[256];
     PlayerShotPool() noexcept;
+    PlayerShot* begin();
+    PlayerShot* end();
 };
 struct PlayerShotController {
     PlayerShotPool pool;
@@ -152,6 +157,10 @@ struct PlayerShotController {
     std::int32_t player_index;
     Context* context;
     PlayerShotController();
+    void initialize(std::int32_t index);
+    void select_context(std::int32_t index);
+    std::int32_t shot_frame() const;
+    void set_reduced_shot_scale(std::uint32_t value);
     std::int32_t update();
     std::int32_t fire_at_position(std::int32_t script, std::int32_t frame,
                                   std::int32_t secondary_frame, const Vector3& position);

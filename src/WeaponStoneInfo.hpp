@@ -59,6 +59,7 @@ public:
     void initialize_phase_effect();
     void update_progress_mesh();
     std::int32_t update_main();
+    void shoot(std::int32_t frame,std::int32_t secondary_frame,std::int32_t option_count);
     void configure_from_record(std::int32_t kind);
     void configure_main_weapon(std::int32_t character, std::int32_t choice);
     void configure_unfocused_weapon(std::int32_t character, std::int32_t choice);

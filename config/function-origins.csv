@@ -4803,14 +4803,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00504950,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00504A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00504AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00504BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00504D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00504BD0,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
+0x00504D20,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00504D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00504E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00505F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00505F80,unknown,PlayerShot,review,medium,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00505FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00505FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4827,9 +4827,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005062F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506340,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00506360,authored,PlayerShotController,authored,high,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay. CORE/ORIGIN-726: immutable original full 246B/76 x86 game-owned method, 11 physical original E8 and 2 true original PE HIGHLOW, 1 real original typed parent E8 paths, actual eight affected source providers cold rebuilt with 121/121 original strict units; original 9-method 1686B code intervals disjoint; compiler startup thunk not credited; docs/GAME_FOG_GEOMETRY_PLAYER_PBG_SESSION_1686_ORIGIN.md."
-0x00506460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506460,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00506480,authored,Player,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x005064B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005064D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4862,8 +4862,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506CD0,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
 0x00506CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506D40,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
+0x00506D80,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00506DE0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00506E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00506E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5591,7 +5591,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532FB0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x005330A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00533180,authored,WeaponStoneOptions,authored,high,CORE/EXACT-326; docs/WEAPON_STONE_OPTION_DISPATCH_EXACT_RECONSTRUCTION.md; full original WeaponStone option virtual flow
-0x005331E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005331E0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x005332B0,authored,WeaponStone,authored,high,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005333B0,authored,WeaponStone,authored,high,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md; GPT61/WEAPON-STONE-RESET-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x00533700,unknown,Player,review,pending,"CORE/EXACT-102: Twelve complete actual Player construction/arrays, SHT resource relocation, damage-cap/focus selection and Overlay construction/phase/disable/typed Context roots add1810 disjoint compared bytes/70 independent relocations. Actual Player0x1485C/Overlay0x84 storage, untouched14850, actual121-by-three SHT schema and global Context0 lookup are preserved. Four independently exact store-only scalar default constructors are nonthrowing; actual TaskInfo destructor and enclosing potentially-throwing Overlay constructor/EHsc profile are preserved. Full EH, array helper, getter aliases and deleting destructors replay as support; no duplicate byte credit. Frozen250-file source passes718 strict units/141 fresh objects/137378 disjoint bytes; synthetic/original768 cap selections pass O2/ASan/UBSan with explicit unresolved lifetime/startup fixtures. Native whole Overlay initializer/setter corroborate typed publication; initializer remains undefined. Original noexcept/template/finalness/RTTI spelling and strong vector deleting slot/full-link resolution remain unknown. Original Player/Overlay/ANM lifetime, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit unchanged. See docs/PLAYER_SHT_RECONSTRUCTION.md."
@@ -5618,7 +5618,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005345D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x00534600,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x005346E0,unknown,PlayerRecord,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
-0x00534700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534700,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00534730,authored,PlayerRecord,authored,high,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005347B0,unknown,Context,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x005347D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md

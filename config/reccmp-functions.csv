@@ -2433,3 +2433,12 @@ th20::DamageRegion::set_dimensions,0x00506A50,function
 th20::DamageRegion::set_damage,0x00506A90,function
 th20::shot_corners_outside_view,0x00506570,function
 th20::PlayerShot::update,0x00504480,function
+th20::PlayerShotPool::end,0x00505F80,function
+th20::PlayerShot::select_player,0x00506D80,function
+th20::PlayerShot::initialize_storage,0x00504D20,function
+th20::PlayerShotController::select_context,0x00506D40,function
+th20::Player::shot_data_value,0x00506340,function
+th20::PlayerShotController::initialize,0x00504BD0,function
+th20::PlayerShotController::shot_frame,0x00506460,function
+th20::PlayerShotController::set_reduced_shot_scale,0x00534700,function
+th20::WeaponStoneInfo::shoot,0x005331E0,function

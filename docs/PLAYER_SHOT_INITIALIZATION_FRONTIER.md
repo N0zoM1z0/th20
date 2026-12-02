@@ -30,9 +30,13 @@ No new exact credit is assigned.
   stack arguments and retires the shot on a nonzero result. The nearby
   853-byte `0x00505A30` is the controller update.
 - The independent damage bridge at `0x004BFCD0` resolves the Shot, then calls
-  +0x4C with a position reference, an integer and two floats, consuming its
-  integer return. Callback `0x005032D0` uses `RET 16`, despite Ghidra's initial
-  no-argument void hypothesis. The +0x48 signature remains unresolved.
+  +0x4C with four stack words and consumes its integer return. Callback
+  `0x005032D0` uses `RET 16`, despite Ghidra's initial no-argument void
+  hypothesis. The position reference and two floats are corroborated;
+  the second argument's integer label remains provisional. The later
+  [1,652-byte hit-callback query](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md)
+  tests that word for null and dereferences two float words, motivating a
+  nullable Vector2-pointer review. The +0x48 signature remains unresolved.
 - Setter `0x00506BF0` stores one low word but uses `RET 12`; the initializer
   pushes index, 1 and 0. A 64-bit value parameter is a private hypothesis.
   Check its other callers before publishing that declaration.

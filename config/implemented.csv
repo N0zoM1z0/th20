@@ -2430,3 +2430,12 @@ th20::DamageRegion::set_dimensions
 th20::DamageRegion::set_damage
 th20::shot_corners_outside_view
 th20::PlayerShot::update
+th20::PlayerShotPool::end
+th20::PlayerShot::select_player
+th20::PlayerShot::initialize_storage
+th20::PlayerShotController::select_context
+th20::Player::shot_data_value
+th20::PlayerShotController::initialize
+th20::PlayerShotController::shot_frame
+th20::PlayerShotController::set_reduced_shot_scale
+th20::WeaponStoneInfo::shoot

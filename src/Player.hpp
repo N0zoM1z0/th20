@@ -67,6 +67,7 @@ public:
     PlayerShot* find_shot(std::int32_t identifier);
     ~Player() override;
     void enable() override;
+    PlayerShotData* shot_data_value();
     std::int32_t load_shot_data(PlayerShotData** output,const char* path);
     bool focused_mode();
     std::int32_t state_value() const;
