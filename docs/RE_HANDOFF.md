@@ -37,16 +37,23 @@ copies have been removed after verification. Canonical products, native evidence
 failed-expression controls and unresolved private baselines remain. Cleanup and
 this handoff update have replay scope zero.
 
+The [322-byte circle-intersection dependency](GEOMETRY_LINE_CIRCLE_INTERSECTIONS.md)
+also passes canonical replay with all 90 native heads and ten independent
+relocations. Its replay scope is one new unit in one fresh provider, plus the
+unchanged 51-byte wrapper and 1,652-byte beam using existing objects. No shared
+header or old binding changed. Evidence is `.analysis/gpt61-beam-circle/`;
+Circle.obj and its receipt under `build/gpt61-beam-circle/` are canonical.
+
 The beam origin is independently bound by the initializer's anchor-six setter
 at `0x005050AC`; this edge cannot accept the initializer's own relocation. The
 [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) still needs
 independent callback-table/origin identities and migration from its old uint64
-setter hypothesis. Later bounded callbacks are `0x00504180` and `0x00504160`,
-provisionally 46 and 21 bytes, in the
-[hit-member neighborhood](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md). The beam
-also exposes an unimplemented 322-byte circle-intersection callee at
-`0x00454480`; its rotate, absolute, XY squared norm and square-root dependencies
-already have canonical owners. Other open owners are in the
+setter hypothesis. The remaining bounded callbacks are `0x00504180` and
+`0x00504160`: attested complete 46-byte sound-40-and-finish and 21-byte
+finish-only members, both RET 16. Their maintained declarations and canonical
+builds remain open; see the
+[hit-member neighborhood](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md).
+Other open owners are in the
 [backlog](RE_OPEN_BOSS_BACKLOG.md).
 
 ## Protected products

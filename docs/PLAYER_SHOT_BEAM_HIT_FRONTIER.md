@@ -90,7 +90,7 @@ Four complete private controls anchor the remaining new calls:
 | `0x004AAA80` | Circle-intersection forwarding | 51 |
 
 The pool method resolves the handle, returns on failure and sets z rotation.
-The circle wrapper calls the independently reviewed 322-byte geometry routine
+The circle wrapper calls the now [canonical 322-byte geometry routine](GEOMETRY_LINE_CIRCLE_INTERSECTIONS.md)
 at `0x00454480`. Generic geometry authorship remains under review. Existing Shot
 handle, Timer, length and damage controls reuse their canonical owners.
 

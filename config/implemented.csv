@@ -2500,3 +2500,4 @@ th20::AnimationPoolOwner::set_handle_rotation
 th20::AnimationHandle::set_rotation
 th20::geometry::beam_circle_intersections
 th20::PlayerShot::hit_beam
+th20::geometry::line_circle_intersections

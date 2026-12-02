@@ -47731,3 +47731,24 @@ relocations = [
   { offset = 0x64D, type = "REL32", symbol = "?damage_value@DamageRegion@th20@@QBEHXZ", target = 0x00506120 },
   { offset = 0x66A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.geometry_line_circle_intersections]
+source = "src/GeometryLineCircleIntersections.cpp"
+object = "build/gpt61-beam-circle/Circle.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::geometry::line_circle_intersections"]
+symbol = "?line_circle_intersections@geometry@th20@@YAHAAM0ABUVector3@2@M1M@Z"
+target_address = 0x00454480
+size = 322
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2C, type = "REL32", symbol = "??ZVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x00429740 },
+  { offset = 0x38, type = "DIR32", symbol = "__xmm@80000000800000008000000080000000", target = 0x0056D7D0 },
+  { offset = 0x4B, type = "REL32", symbol = "??$rotate_xy@UVector3@th20@@@th20@@YAXAAUVector3@0@ABU10@M@Z", target = 0x00458FA0 },
+  { offset = 0x5D, type = "REL32", symbol = "?absolute@geometry@th20@@YAMM@Z", target = 0x00445680 },
+  { offset = 0x7A, type = "DIR32", symbol = "__xmm@80000000800000008000000080000000", target = 0x0056D7D0 },
+  { offset = 0x92, type = "REL32", symbol = "?squared_norm_xy@th20@@YAMABUVector3@1@@Z", target = 0x00456130 },
+  { offset = 0xE5, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xF4, type = "REL32", symbol = "?square_root@scalar_math@th20@@YAMM@Z", target = 0x00446B30 },
+  { offset = 0x13A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

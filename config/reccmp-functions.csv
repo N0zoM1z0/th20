@@ -2503,3 +2503,4 @@ th20::AnimationPoolOwner::set_handle_rotation,0x00450520,function
 th20::AnimationHandle::set_rotation,0x00450560,function
 th20::geometry::beam_circle_intersections,0x004AAA80,function
 th20::PlayerShot::hit_beam,0x00503450,function
+th20::geometry::line_circle_intersections,0x00454480,function

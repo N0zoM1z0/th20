@@ -68,8 +68,13 @@ the complete matching sources all use C++20.
 The independently matched hit addresses locate their original PE data entries
 at `0x0057324C..0x00573270`. The 458-byte explosion appears twice, at
 `0x00573258` and `0x00573270`. The intervening words at `0x0057325C` and
-`0x0057326C` point to `0x00504180` and `0x00504160`; those are the next
-bounded hit members to review. The data neighborhood is retained in
+`0x0057326C` point to `0x00504180` and `0x00504160`. A later attested listing
+confirms complete 46-byte and 21-byte bodies: the former requests sound 40 at
+the supplied position.x before returning finish_hit(), while the latter only
+returns finish_hit(). Both retain the ECX Shot receiver, return EAX and use
+RET 16. Their natural member declarations and canonical builds remain open;
+the listing and attestation are `.analysis/gpt61-beam-circle/native.txt` and
+`native-query.log`. The data neighborhood is retained in
 `hit-table-neighbors.txt`. Complete array extents and the null-only callback
 array's independent identity remain open for the live-shot initializer.
 
