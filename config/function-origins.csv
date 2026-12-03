@@ -800,12 +800,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004250C0,unknown,ScreenInf,review,pending,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x004250F0,authored,Screen,authored,high,"CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md; Whole 81B native ScreenInf allocation/initialize factory, authentic screen.cpp:580 ScreenInf label 0x0056D768, process_allocator pointer 0x005B8894, true 0x44B allocation callee 0x00422D40, exact 637B initialize callee 0x00423BF0."
 0x00425150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425190,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 74-byte body; original call at 0x00425B7A in 0x00425B70; element width 0x10.
 0x004251E0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x10; original call at 0x004251EC in 0x004251E0.
 0x00425200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425220,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x00425842 in 0x00425800; element width 0x10.
 0x00425270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004252C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004252C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 92-byte body; original call at 0x004252FF in 0x004252C0; element width 0x10.
 0x00425320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425350,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 42-byte body; checked element count times stride passed to PMR at stride 0x10; original call at 0x00428DF5 in 0x00428DE0.
 0x00425380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -815,18 +815,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004257B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425800,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x00425920 in 0x004258E0; element width 0x10.
 0x00425850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004258C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004258E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004258C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x004252FF in 0x004252C0; element width 0x10.
+0x004258E0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x004258D7 in 0x004258C0; element width 0x10.
 0x00425930,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0042629C, recursive lock slot 1."
 0x004259A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; sound.cpp:255 CSoundManager at caller 0x00426444.
 0x004259F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425B70,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x00425255 in 0x00425220; element width 0x10.
 0x00425B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425BB0,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 12 elements at stride 0x208, iterator 0x0040BC20."
 0x00425C10,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 32 elements at stride 0x10C, iterator 0x0040BC20."
@@ -2198,14 +2198,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047A610,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/bomb_reimua.cpp:295 BombReimuAInf at 0x0047A613 to 0x00479140.
 0x0047A630,unknown,ScalarMath,review,pending,"EXACT-061: Whole Enemy movement update1675 and fourteen actual owner/interface functions; native Graphics0xDE8/Viewport0x16C/Configuration0xB0/AnimationFile0x70/Context0x30 and typed parent/controller/file protocol. Independent definitions, SDK/atomic/array/global consumers, complete flags5 EH and strict float-to-double CRT fabs are audited. Full frozen-source cold replay442units/84objects/84017disjointbytes; owned C++20/O2/UBSan movement/order/bounds/initialization checks pass. Fourteen supporting aliases/library/EH contributions have no duplicate credit. New origins pending; whole Enemy dispatcher, unresolved production lifetimes/resolution/spawn/global definitions and whole-game linkage remain open. See docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md."
 0x0047A660,library,EnemyShotAllocation,exclude,high,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md. Original std RTTI, installed headers and actual control/factory ABI independently establish library association; no authored credit."
-0x0047A710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047A710,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; tuple reference construction delegates with the tuple tag; complete 78-byte body; original call at 0x0047B683 in 0x0047B670; zero-state handler 0x005679A0.
 0x0047A770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047A7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047A7D0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 65-byte body; original call at 0x0047B6AA in 0x0047B6A0; element width 0x2C.
 0x0047A820,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047A840,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x2C; original call at 0x0047A84C in 0x0047A840.
 0x0047A860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047A880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047A880,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x0047B402 in 0x0047B3C0; element width 0x2C.
 0x0047A8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047AAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047AB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2213,8 +2213,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047ABB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047AC10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047AC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047ACB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047AD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047ACB0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 92-byte body; original call at 0x0047ACEF in 0x0047ACB0; element width 0x2C.
+0x0047AD10,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 92-byte body; original call at 0x0047AD4F in 0x0047AD10; element width 0x2C.
 0x0047AD70,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x2C; original call at 0x00484955 in 0x00484940.
 0x0047ADA0,library,ShotSharedPtrMoveLegacy,exclude,high,"ghidra-12.1.3-initial-inventory CORE/EXACT-749: real original whole 54B std::shared_ptr<EtamaArgInf> move-construction library helper, actual original PE complete method and E8 call graph through 12140B Bullet Boss and independently exact 63B move assignment; one existing native STL source owner 3/3 strict, no game-authored byte credit; old Ghidra _EXCEPTION_RECORD_const_ name is disproved by actual native C++ EtamaArgInf type and exact original E8; docs/BULLET_SHARED_PTR_LEGACY_CTOR_100_LIBRARY_EXACT.md."
 0x0047ADE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2225,23 +2225,23 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047B1F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B290,library,EnemyShotAllocation,exclude,high,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md. Original std RTTI, installed headers and actual control/factory ABI independently establish library association; no authored credit."
 0x0047B370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047B3C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x0047B500 in 0x0047B4C0; element width 0x2C.
 0x0047B410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047B4A0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x0047ACEF in 0x0047ACB0; element width 0x2C.
+0x0047B4C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x0047B4B7 in 0x0047B4A0; element width 0x2C.
+0x0047B510,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x0047AD4F in 0x0047AD10; element width 0x2C.
+0x0047B530,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x0047B527 in 0x0047B510; element width 0x2C.
 0x0047B580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B5F0,authored,Bullet,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; bullet.cpp:666 BulletInf at caller 0x0048663F.
 0x0047B640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047B670,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; forward_as_tuple constructs the reference tuple; complete 29-byte body; original call at 0x0047B6D4 in 0x0047B6C0.
 0x0047B690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B6C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047B6A0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x0047A8B5 in 0x0047A880; element width 0x2C.
+0x0047B6C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uses_allocator_construction_args forwards the original reference; complete 33-byte body; original call at 0x0047B4DE in 0x0047B4C0.
 0x0047B6F0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047B710,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x0047B740,compiler,Bullet,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 14 elements at stride 0x40, iterator 0x0040BC20."
@@ -2486,27 +2486,27 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00489190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004891B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004892B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004892F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004892B0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 56-byte body; original call at 0x0048B1EA in 0x0048B1E0; element width 0x4.
+0x004892F0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 80-byte body; original call at 0x0048B21A in 0x0048B210; element width 0x14.
+0x00489340,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 68-byte body; original call at 0x0048B25A in 0x0048B250; element width 0x184.
 0x00489390,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x4; original call at 0x0048939C in 0x00489390.
 0x004893B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x14; original call at 0x004893BC in 0x004893B0.
 0x004893D0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x184; original call at 0x004893DC in 0x004893D0.
 0x004893F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489530,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x0048AA42 in 0x0048AA00; element width 0x4.
 0x00489580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004895A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004895A0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x0048AAE2 in 0x0048AAA0; element width 0x14.
 0x004895F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489630,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x0048ABD2 in 0x0048AB90; element width 0x184.
 0x00489680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004898B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004899B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489950,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 92-byte body; original call at 0x0048998F in 0x00489950; element width 0x4.
+0x004899B0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 92-byte body; original call at 0x004899EF in 0x004899B0; element width 0x14.
+0x00489A10,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 94-byte body; original call at 0x00489A4F in 0x00489A10; element width 0x184.
 0x00489A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489B30,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 42-byte body; checked element count times stride passed to PMR at stride 0x4; original call at 0x00497D85 in 0x00497D70.
@@ -2534,25 +2534,25 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048A820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048A8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048A990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048AA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048AA00,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x0048AC40 in 0x0048AC00; element width 0x4.
 0x0048AA50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048AAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048AAA0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x0048AD20 in 0x0048ACE0; element width 0x14.
 0x0048AAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048AB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048ABE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048AC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048AB90,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x0048AE90 in 0x0048AE50; element width 0x184.
+0x0048ABE0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x0048998F in 0x00489950; element width 0x4.
+0x0048AC00,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x0048ABF7 in 0x0048ABE0; element width 0x4.
 0x0048AC50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048ACC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048ACE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048ACC0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x004899EF in 0x004899B0; element width 0x14.
+0x0048ACE0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x0048ACD7 in 0x0048ACC0; element width 0x14.
 0x0048AD30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AD50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048ADC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048ADE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048AE30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048AE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048AE30,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x00489A4F in 0x00489A10; element width 0x184.
+0x0048AE50,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x0048AE47 in 0x0048AE30; element width 0x184.
 0x0048AEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AF30,authored,EnemyMeshLifetime,authored,high,CORE/EXACT-136: Actual Enemy command/destructor consumers and shared game allocator null/destroy-before-lock-one/unsized-delete policy establish custom scalar owner retirement. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md.
@@ -2567,12 +2567,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048B180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048B1E0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x00489565 in 0x00489530; element width 0x4.
 0x0048B200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048B210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048B210,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x004895D5 in 0x004895A0; element width 0x14.
 0x0048B230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048B250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048B250,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x00489665 in 0x00489630; element width 0x184.
 0x0048B270,unknown,EnemyMovement,review,pending,REF-038: complete natural typed native value constructor; independently decoded full sole-RET flow and original call operands/type consumers establish anchors before probing. All166 units/48 cold objects/11559 disjoint bytes and guarded dirty C++20/UBSan construction/reset pass. Actual Spawn84/Enemy interpolation100/Movement388/Vector2 interpolation64 types; original spelling/origin pending. Identifier32 tail tag/role unknown; shared425CC0 does not prove AnimationHandle and receives no duplicate standalone unit. Full Enemy/allocator/vptr/EH/Services/getter/dispatcher owners remain open. See docs/REFERENCE_ENEMY_MOVEMENT_REVIEW.md.
 0x0048B2F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B370,authored,EnemyMeshLifetime,authored,high,"CORE/EXACT-136: Independent28-byte native allocation, game publication and radius/color/two-phase consumers establish custom owner initialization, separately from exact matching. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md."
@@ -2911,19 +2911,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A1550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A15A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A15E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A15E0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 68-byte body; original call at 0x004A2AEA in 0x004A2AE0; element width 0x88.
 0x004A1630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A16B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1710,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x88; original call at 0x004A171C in 0x004A1710.
 0x004A1730,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x1C; original call at 0x004A173C in 0x004A1730.
 0x004A1750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A17D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A17F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A17F0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x004A2502 in 0x004A24C0; element width 0x88.
 0x004A1840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A18A0,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004A1910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A19B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1A00,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 94-byte body; original call at 0x004A1A3F in 0x004A1A00; element width 0x88.
 0x004A1A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2942,14 +2942,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A2380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A24C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A24C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x004A26A0 in 0x004A2660; element width 0x88.
 0x004A2510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A25D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A25F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2640,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x004A1A3F in 0x004A1A00; element width 0x88.
+0x004A2660,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x004A2657 in 0x004A2640; element width 0x88.
 0x004A26B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A26D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2720,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x004A5212, recursive lock slot 1."
@@ -2970,7 +2970,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A2AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2AE0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x004A1825 in 0x004A17F0; element width 0x88.
 0x004A2B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5266,8 +5266,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051D6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051D890,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits construct the appended element; complete 31-byte body; original call at 0x0051D332 in 0x0051D2E0; element width 0x4.
+0x0051D8B0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct uses the checked apply/placement chain; complete 78-byte body; original call at 0x0051D8A7 in 0x0051D890; element width 0x4.
 0x0051D900,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; title.cpp:219 TitleInf at caller 0x0052CFFB.
 0x0051D990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D9B0,unknown,TitleFlags,review,pending,"REF-026: complete natural canonical contribution with independently reviewed typed owner, callers and consumers. TitleFlags preserves upper28 bits at Title+58D4; PracticeScore predicate reads signed byte9 then8 on the real sixteen-byte record. Cold113-unit replay and dirty-storage/all65536 signed byte-pair semantic tests pass. Original names and authored/compiler/shared origins pending; no authored credit or whole Title/Profile acceptance. See docs/REFERENCE_TITLE_REVIEW.md."
@@ -5784,14 +5784,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053A6F0,authored,ArchiveOwner,authored,high,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
 0x0053A830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053A8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053A8B0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 65-byte body; original call at 0x0053B48A in 0x0053B480; element width 0x38.
 0x0053A900,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x38; original call at 0x0053A90C in 0x0053A900.
 0x0053A920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053A960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053A960,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x0053B272 in 0x0053B230; element width 0x38.
 0x0053A9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053AA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053AA50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053AA50,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 92-byte body; original call at 0x0053AA8F in 0x0053AA50; element width 0x38.
 0x0053AAB0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x38; original call at 0x0053E5D5 in 0x0053E5C0.
 0x0053AAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053ABE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5802,18 +5802,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053B0F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053B230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053B230,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x0053B3C0 in 0x0053B380; element width 0x38.
 0x0053B280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B2A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B2F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053B360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053B380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053B360,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x0053AA8F in 0x0053AA50; element width 0x38.
+0x0053B380,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x0053B377 in 0x0053B360; element width 0x38.
 0x0053B3D0,authored,EclAsync,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 57-byte allocate_object body; sptcmd.cpp:1013 SptBaseInf at caller 0x0053E3A4.
 0x0053B410,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; sptcmd.cpp:1014 LinkInf<SptBaseInf*> at caller 0x0053E3B7.
 0x0053B460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053B480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053B480,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x0053A995 in 0x0053A960; element width 0x38.
 0x0053B4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B4D0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x38; original call at 0x0053B517 in 0x0053B4D0."
 0x0053B530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5855,8 +5855,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053F7B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053F810,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 140-byte body; ECL record vector append with unused capacity at stride 0x8; original call at 0x0053FB6A in 0x0053FB00.
 0x0053F8A0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 488-byte body; ECL record vector reallocation at stride 0x8; original call at 0x0053FC67 in 0x0053FB00; handler 0x00567CED.
-0x0053FA90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053FAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053FA90,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits construct the appended element; complete 31-byte body; original call at 0x0053F862 in 0x0053F810; element width 0x8.
+0x0053FAB0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct uses the checked apply/placement chain; complete 78-byte body; original call at 0x0053FAA7 in 0x0053FA90; element width 0x8.
 0x0053FB00,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 407-byte emplace contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x0053FCA0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 151-byte find_if contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x0053FD40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

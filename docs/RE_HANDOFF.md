@@ -3,7 +3,8 @@
 The active goal is at least 80% origin/boundary review across the candidate
 ledger. The latest reviews bind [intrusive lists, workers and cursor/control](ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md)
 to original game callers and [PMR growth and rollback](ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md)
-to original allocator and vector operations. The [evidence index](EVIDENCE_INDEX.md)
+and [element construction](ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md) to original
+allocator and vector operations. The [evidence index](EVIDENCE_INDEX.md)
 links earlier batches.
 No native build input changed; exact replay scope is zero.
 
@@ -30,9 +31,9 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
 unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
 and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. Continue the
-PMR construction paths from their actual placement construction and element
-copy or move operations. Check retained type-bearing callers for origin-pending
-mapped groups. Keep mixed physical aliases pending.
+PMR construction review into the value-initialization and rollback paths,
+checking placement sizes against the actual original constructors. Check retained
+type-bearing callers for origin-pending mapped groups. Keep mixed physical aliases pending.
 Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
 jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
