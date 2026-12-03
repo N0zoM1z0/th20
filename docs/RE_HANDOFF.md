@@ -3,6 +3,8 @@
 The active goal is at least 80% origin/boundary review across the candidate
 ledger. The latest callable reviews trace [public constructors and resets](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md)
 and the [game bodies behind the invoke adapters](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md).
+The [Motion review](ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md) binds the native
+value and arithmetic methods to original game callers.
 Prior families and retained proof paths are indexed in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
 No native build input changed; exact replay scope is zero.
 
