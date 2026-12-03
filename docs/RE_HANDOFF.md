@@ -85,3 +85,7 @@ promoted units plus the 141 review units, each compared with
 `compare-coff-function.py --unit`. The EffectMenuWindowInf checkpoint changed
 `EffectParameters.hpp`. Its 40 stale sources (180 units) were cold-built and
 replayed in full; all passed. Keep `build/claude-menuwindow-canonical/`.
+The shared accessor batch (CLAUDE/TITLE-02) changed Cursor, Session, TextLine,
+InputInf, ProgressSaveManager and ItemResourceOwners headers. Its 134 stale
+sources (638 units) were cold-built and replayed; all passed. `TitleInf.cpp`
+was replayed again after typing its four Cursors.

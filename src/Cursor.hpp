@@ -32,6 +32,20 @@ struct Cursor {
     void set_wrapping(std::int32_t value);
     void save();
     void restore();
+    // Steps by DELTA, wrapping or clamping to [minimum, count) and skipping
+    // excluded values; returns the new current value.
+    std::int32_t move(std::int32_t delta);
+    // Callers always pass zero; the native wrappers ignore the argument.
+    void next(std::int32_t unused = 0);
+    void prev(std::int32_t unused = 0);
+    std::int32_t forward(std::int32_t steps);
+    std::int32_t back(std::int32_t steps);
+    // Adds VALUE to the exclusions unless already present, then advances
+    // current past excluded values, wrapping to zero.
+    void exclude(std::int32_t value);
+    // Same protocol; the unsigned argument reaches push_back as a converted
+    // temporary, which selects the rvalue overload.
+    void exclude(std::uint32_t value);
 };
 
 #if defined(_MSC_VER) && defined(_M_IX86)

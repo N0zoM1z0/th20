@@ -31,6 +31,9 @@ void format_grouped_score(char* buffer,std::int32_t capacity,std::int64_t value)
 void AsciiInf::set_scale(float x,float y) { scale_x=x;scale_y=y; }
 void AsciiInf::set_shadow_color(std::uint32_t value) { shadow_color=value; }
 void AsciiInf::set_shadow_alpha(std::uint8_t value) { shadow_channels.alpha=value; }
+void AsciiInf::set_shadow(std::uint32_t value) { shadow=value; }
+void AsciiInf::set_field_1a1e4(std::int32_t value) { field_1a1e4=value; }
+void AsciiInf::set_field_1a1c8(std::uint32_t value) { field_1a1c8=value; }
 
 char* AsciiInf::next_text_buffer() {
     return line_count>=320 ? text_buffer : lines[line_count].text;

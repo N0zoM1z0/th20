@@ -9,7 +9,7 @@ namespace th20 {
 // The meaning and element widths of the zeroed 64-byte interval remain open.
 struct ProgressSaveManager {
     ProgressSnapshot current, backup;
-    std::uint32_t field_124280=0;
+    std::int32_t field_124280=0;  // signed: the metadata check uses jle
     std::uint8_t field_124284[64]{};
     Worker worker;
 
@@ -23,6 +23,8 @@ struct ProgressSaveManager {
     ProgressProfile* fallback_profile();
     ProgressMetadata& metadata();
     std::int32_t verify_metadata();
+    // Verifies the metadata, then reports whether any saved record exists.
+    std::int32_t has_saved_metadata();
     void update_metadata();
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 

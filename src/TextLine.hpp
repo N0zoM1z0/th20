@@ -115,6 +115,9 @@ public:
     void set_scale(float x, float y);
     void set_shadow_color(std::uint32_t value);
     void set_shadow_alpha(std::uint8_t value);
+    void set_shadow(std::uint32_t value);
+    void set_field_1a1e4(std::int32_t value);
+    void set_field_1a1c8(std::uint32_t value);
     char* next_text_buffer();
     void enqueue_text(const Vector3& position);
     void enqueue_shadow(const Vector3& position, std::int32_t shadow_font);

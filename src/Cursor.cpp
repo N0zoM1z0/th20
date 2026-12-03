@@ -43,4 +43,40 @@ void Cursor::restore() {
     excluded.clear();
 }
 
+
+std::int32_t Cursor::move(std::int32_t delta) {
+    if (count <= 0) return current;
+    do {
+        current += delta;
+        while (current >= count) {
+            if (wrapping) current -= count - minimum;
+            else current = count - 1;
+        }
+        while (current < minimum) {
+            if (wrapping) current += count - minimum;
+            else current = minimum;
+        }
+    } while (is_excluded(current));
+    return current;
+}
+void Cursor::next(std::int32_t) { move(1); }
+void Cursor::prev(std::int32_t) { move(-1); }
+std::int32_t Cursor::forward(std::int32_t steps) { return move(steps); }
+std::int32_t Cursor::back(std::int32_t steps) { return move(-steps); }
+void Cursor::exclude(std::int32_t value) {
+    if (is_excluded(value)) return;
+    excluded.push_back(value);
+    while (is_excluded(current)) {
+        current++;
+        if (current >= count) current = 0;
+    }
+}
+void Cursor::exclude(std::uint32_t value) {
+    if (is_excluded(value)) return;
+    excluded.push_back(value);
+    while (is_excluded(current)) {
+        current++;
+        if (current >= count) current = 0;
+    }
+}
 } // namespace th20

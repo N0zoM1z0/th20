@@ -78,6 +78,8 @@ public:
     void enable() override;
     void transition(std::int32_t mode);
     AnimationFile* animation_file();
+    bool visible_nonzero();
+    bool visible_is_3();
 };
 extern StoneMenuInfo* process_stone_menu;
 StoneMenuInfo* stone_menu_info();

@@ -51,4 +51,7 @@ void Animation::stop() {
     base.field_28=-1;
     base.flags.bits_02.bit_10=0;
 }
+
+bool StoneMenuInfo::visible_nonzero() { return visible != 0; }
+bool StoneMenuInfo::visible_is_3() { return visible == 3; }
 }

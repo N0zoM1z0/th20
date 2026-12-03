@@ -19,6 +19,7 @@ public:
     // Complete original 465B device initialization is separately strict
     // exact. Its device discovery callees also have independent exact units.
     std::int32_t initialize_devices();
+    IDirectInputDevice8W* keyboard_device();
     // Both original whole device discovery functions are independently
     // exact: DirectInput 726B and XInput 170B. Do not imply exactness
     // for the distinct 3,490B InputDevice polling frame.

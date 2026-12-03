@@ -57,4 +57,9 @@ std::int32_t ProgressSaveManager::merge_current() {
     return result;
 }
 
+
+std::int32_t ProgressSaveManager::has_saved_metadata() {
+    verify_metadata();
+    return field_124280 > 0;
+}
 } // namespace th20

@@ -61,4 +61,15 @@ std::int32_t PlayerTable::clamped_field_1f8() {
     field_1f8 = std::clamp(field_1f8, 0, 999); return field_1f8;
 }
 
+
+std::int32_t Session::field_7c_value() { return field_7c; }
+void Session::increment_field_7c() { field_7c++; }
+void Session::set_field_7c(std::int32_t value) { field_7c = value; }
+std::int32_t Session::field_80_value() { return field_80; }
+void Session::set_field_80(std::int32_t value) { field_80 = value; }
+std::int32_t Session::field_2bc_value() { return field_2bc; }
+void Session::set_field_2bc(std::int32_t value) { field_2bc = value; }
+void Session::set_field_74(std::int32_t value) { field_74 = value; }
+void Session::set_flag5(std::uint32_t value) { flags.flag56_fields.bit5 = value; }
+void Session::set_flag6(std::uint32_t value) { flags.flag56_fields.bit6 = value; }
 } // namespace th20

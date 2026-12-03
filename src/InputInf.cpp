@@ -52,4 +52,6 @@ void InputInf::set_direct_input_handle(IDirectInput8W* value) {
     direct_input_1c = value;
 }
 
+
+IDirectInputDevice8W* InputInf::keyboard_device() { return direct_device_2e10; }
 } // namespace th20

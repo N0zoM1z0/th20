@@ -3,6 +3,7 @@
 // vtable 0x574FBC). Only the members its reconstructed methods use are typed;
 // the remaining storage is kept as unreviewed bytes.
 #include "AnimationHandle.hpp"
+#include "Cursor.hpp"
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
 #include <array>
@@ -20,8 +21,8 @@ public:
     std::int32_t mode;
     std::int32_t previous_mode;
     std::int32_t substate;
-    // Four 0x4C records constructed by 0x004AEF00; their members are unreviewed.
-    std::uint8_t unresolved_24[0x130];
+    // Four menu cursors, constructed in order by Cursor::Cursor (0x004AEF00).
+    Cursor cursor_24, cursor_70, cursor_bc, cursor_108;
     Timer mode_timer;
     std::array<AnimationHandle, 139> handles;
     std::uint8_t unresolved_390[0x55E8];
@@ -50,6 +51,8 @@ static_assert(offsetof(TitleInf, animation_file) == 0x10);
 static_assert(offsetof(TitleInf, mode) == 0x18);
 static_assert(offsetof(TitleInf, previous_mode) == 0x1C);
 static_assert(offsetof(TitleInf, substate) == 0x20);
+static_assert(offsetof(TitleInf, cursor_24) == 0x24);
+static_assert(offsetof(TitleInf, cursor_108) == 0x108);
 static_assert(offsetof(TitleInf, mode_timer) == 0x154);
 static_assert(offsetof(TitleInf, handles) == 0x164);
 static_assert(sizeof(TitleInf) == 0x5978);

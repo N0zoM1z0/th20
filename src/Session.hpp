@@ -10,6 +10,9 @@ struct SessionFlags {
         struct {
             std::uint32_t retained_low:4, bit4:1, retained_high:27;
         } flag4_fields;
+        struct {
+            std::uint32_t retained_low:5, bit5:1, bit6:1, retained_high:25;
+        } flag56_fields;
     };
 };
 // Two real PlayerRecord values; alignment supplies the trailing four-byte gap.
@@ -96,6 +99,17 @@ struct Session {
     std::int32_t clamped_field_1fc();
     std::int32_t clamped_field_1f4();
     std::int32_t clamped_field_204();
+    // Title-state accessors used by the title update.
+    std::int32_t field_7c_value();
+    void increment_field_7c();
+    void set_field_7c(std::int32_t value);
+    std::int32_t field_80_value();
+    void set_field_80(std::int32_t value);
+    std::int32_t field_2bc_value();
+    void set_field_2bc(std::int32_t value);
+    void set_field_74(std::int32_t value);
+    void set_flag5(std::uint32_t value);
+    void set_flag6(std::uint32_t value);
 };
 extern Session session;
 PlayerTable& player_table();

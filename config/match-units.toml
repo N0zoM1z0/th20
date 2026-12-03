@@ -49470,3 +49470,265 @@ relocations = [
   { offset = 0x7, type = "REL32", symbol = "?draw_frame@TitleInf@th20@@QAEHXZ", target = 0x0051F220 },
 ]
 
+
+# CLAUDE/TITLE-02: shared Cursor/Session/AsciiInf/InputInf/ProgressSave/StoneMenu accessors, docs/TITLE_INF_RECONSTRUCTION.md.
+[units.cursor_move]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::move"]
+symbol = "?move@Cursor@th20@@QAEHH@Z"
+target_address = 0x004BFA00
+size = 198
+relocations = [
+  { offset = 0xAC, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x0046A4D0 },
+]
+
+[units.cursor_next]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::next"]
+symbol = "?next@Cursor@th20@@QAEXH@Z"
+target_address = 0x004BF020
+size = 24
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?move@Cursor@th20@@QAEHH@Z", target = 0x004BFA00 },
+]
+
+[units.cursor_prev]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::prev"]
+symbol = "?prev@Cursor@th20@@QAEXH@Z"
+target_address = 0x004BF040
+size = 24
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?move@Cursor@th20@@QAEHH@Z", target = 0x004BFA00 },
+]
+
+[units.cursor_forward]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::forward"]
+symbol = "?forward@Cursor@th20@@QAEHH@Z"
+target_address = 0x004E2000
+size = 25
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?move@Cursor@th20@@QAEHH@Z", target = 0x004BFA00 },
+]
+
+[units.cursor_back]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::back"]
+symbol = "?back@Cursor@th20@@QAEHH@Z"
+target_address = 0x004E2020
+size = 27
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?move@Cursor@th20@@QAEHH@Z", target = 0x004BFA00 },
+]
+
+[units.cursor_exclude_signed]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::exclude(int32_t)"]
+symbol = "?exclude@Cursor@th20@@QAEXH@Z"
+target_address = 0x0051D790
+size = 116
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x0046A4D0 },
+  { offset = 0x2F, type = "REL32", symbol = "?push_back@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAEXABH@Z", target = 0x0052CBD0 },
+  { offset = 0x3E, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x0046A4D0 },
+]
+
+[units.cursor_exclude_unsigned]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::exclude(uint32_t)"]
+symbol = "?exclude@Cursor@th20@@QAEXI@Z"
+target_address = 0x0051D810
+size = 122
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x0046A4D0 },
+  { offset = 0x35, type = "REL32", symbol = "?push_back@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAEX$$QAH@Z", target = 0x004E67B0 },
+  { offset = 0x44, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x0046A4D0 },
+]
+
+[units.session_field_7c_value]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::field_7c_value"]
+symbol = "?field_7c_value@Session@th20@@QAEHXZ"
+target_address = 0x0052C2C0
+size = 17
+relocations = []
+
+[units.session_increment_field_7c]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::increment_field_7c"]
+symbol = "?increment_field_7c@Session@th20@@QAEXXZ"
+target_address = 0x0052C420
+size = 26
+relocations = []
+
+[units.session_set_field_7c]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_field_7c"]
+symbol = "?set_field_7c@Session@th20@@QAEXH@Z"
+target_address = 0x0052CD80
+size = 22
+relocations = []
+
+[units.session_field_80_value]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::field_80_value"]
+symbol = "?field_80_value@Session@th20@@QAEHXZ"
+target_address = 0x0052C2E0
+size = 20
+relocations = []
+
+[units.session_set_field_80]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_field_80"]
+symbol = "?set_field_80@Session@th20@@QAEXH@Z"
+target_address = 0x0052CDD0
+size = 25
+relocations = []
+
+[units.session_field_2bc_value]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::field_2bc_value"]
+symbol = "?field_2bc_value@Session@th20@@QAEHXZ"
+target_address = 0x0052C3E0
+size = 20
+relocations = []
+
+[units.session_set_field_2bc]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_field_2bc"]
+symbol = "?set_field_2bc@Session@th20@@QAEXH@Z"
+target_address = 0x0052CE30
+size = 25
+relocations = []
+
+[units.session_set_field_74]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_field_74"]
+symbol = "?set_field_74@Session@th20@@QAEXH@Z"
+target_address = 0x0052CEB0
+size = 22
+relocations = []
+
+[units.session_set_flag5]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_flag5"]
+symbol = "?set_flag5@Session@th20@@QAEXI@Z"
+target_address = 0x0052CDA0
+size = 39
+relocations = []
+
+[units.session_set_flag6]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_flag6"]
+symbol = "?set_flag6@Session@th20@@QAEXI@Z"
+target_address = 0x0052CF10
+size = 39
+relocations = []
+
+[units.input_keyboard_device]
+source = "src/InputInf.cpp"
+object = "build/gpt61-player-state-canonical/InputInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/Gd"]
+functions = ["th20::InputInf::keyboard_device"]
+symbol = "?keyboard_device@InputInf@th20@@QAEPAUIDirectInputDevice8W@@XZ"
+target_address = 0x0052C2A0
+size = 20
+relocations = []
+
+[units.progress_has_saved_metadata]
+source = "src/ProgressSaveManager.cpp"
+object = "build/core164-canonical/ProgressSaveManager.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd"]
+functions = ["th20::ProgressSaveManager::has_saved_metadata"]
+symbol = "?has_saved_metadata@ProgressSaveManager@th20@@QAEHXZ"
+target_address = 0x0052C9F0
+size = 52
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?verify_metadata@ProgressSaveManager@th20@@QAEHXZ", target = 0x00463FB0 },
+]
+
+[units.stone_menu_visible_nonzero]
+source = "src/ItemLifecycleAccess.cpp"
+object = "build/gpt61-player-state-canonical/ItemLifecycleAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::StoneMenuInfo::visible_nonzero"]
+symbol = "?visible_nonzero@StoneMenuInfo@th20@@QAE_NXZ"
+target_address = 0x0052C700
+size = 42
+relocations = []
+
+[units.stone_menu_visible_is_3]
+source = "src/ItemLifecycleAccess.cpp"
+object = "build/gpt61-player-state-canonical/ItemLifecycleAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::StoneMenuInfo::visible_is_3"]
+symbol = "?visible_is_3@StoneMenuInfo@th20@@QAE_NXZ"
+target_address = 0x0052C9C0
+size = 42
+relocations = []
+
+[units.ascii_set_shadow]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::set_shadow"]
+symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z"
+target_address = 0x004E6A20
+size = 25
+relocations = []
+
+[units.ascii_set_field_1a1e4]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::set_field_1a1e4"]
+symbol = "?set_field_1a1e4@AsciiInf@th20@@QAEXH@Z"
+target_address = 0x004C6180
+size = 25
+relocations = []
+
+[units.ascii_set_field_1a1c8]
+source = "src/FrontDrawSupport.cpp"
+object = "build/gpt61-front-draw/Support.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::set_field_1a1c8"]
+symbol = "?set_field_1a1c8@AsciiInf@th20@@QAEXI@Z"
+target_address = 0x004C6160
+size = 25
+relocations = []
+

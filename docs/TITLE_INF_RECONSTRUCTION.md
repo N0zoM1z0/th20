@@ -50,24 +50,52 @@ two Timers at +0x5904/+0x5914, an Angle, and three IntRectangles at
 - `spawn_handle` relies on C++17 assignment ordering: the returned handle is
   evaluated before the indexed slot, as in the native code.
 
-## What is still blocking the title substates
+## Shared accessor batch
 
-After these members, most substates are missing only a few callees. These
-need shared-header additions and are planned as one batch:
+A second checkpoint added 24 shared callees that the title substates and other
+menus use. They are declared in six headers, so one cold replay covers all of them:
 
-- `Cursor` (`Cursor.hpp`): `move(delta)` at `0x004BFA00` (198 bytes), plus the
-  24-byte ±1 wrappers `0x004BF020`/`0x004BF040`. These wrappers are called by 13
-  title substates and 8 other menu bodies.
-- `Session` (`Session.hpp`): eleven 17–47-byte accessors used by the title update
-  `0x0051E3C0`. They read and write +0x6C bits 5/6, +0x74, +0x7C, +0x80 and
-  +0x2BC, and forward through the first 0x30-byte context record.
-- `InputInf` keyboard device getter `0x0052C2A0`, StoneMenu state predicates
-  `0x0052C700`/`0x0052C9C0`, ProgressSaveManager metadata check `0x0052C9F0`.
+- `Cursor`: `move` (`0x004BFA00`, 198 bytes) and its wrappers `next`/`prev`
+  (`0x004BF020`/`0x004BF040`, 24 bytes each). `next`/`prev` are called by 21 menu
+  bodies, always with an ignored zero argument. Also `forward`/`back`
+  (`0x004E2000`/`0x004E2020`) and two `exclude` overloads (`0x0051D790`/`0x0051D810`).
+- `Session`: ten accessors for +0x74, +0x7C, +0x80, +0x2BC and flag bits 5/6.
+  A `flag56_fields` bit-field view reproduces the native masked writes.
+- `AsciiInf` (`TextLine.hpp`): setters for +0x1A1DC, +0x1A1E4 and +0x1A1C8.
+- `InputInf::keyboard_device`, `ProgressSaveManager::has_saved_metadata` and the
+  two StoneMenuInfo state predicates.
+
+The four 0x4C records at TitleInf +0x24..+0x108 are `Cursor`s
+(`sizeof(Cursor) == 0x4C`), and `0x004AEF00` is the Cursor constructor.
+
+Two findings came out of this batch:
+
+- **Signed metadata count.** `has_saved_metadata` compares the metadata count at
+  +0x124280 with `jle`, so the field is now `int32_t`. The constructor's zero
+  store is unchanged.
+- **Unsigned `exclude` overload.** The two `exclude` bodies are identical except
+  for the vector `push_back` overload they call. An `int32_t` argument binds
+  `push_back(const int&)` (`0x0052CBD0`). A `uint32_t` argument is converted to a
+  temporary int and selects `push_back(int&&)` (`0x004E67B0`). The second overload
+  therefore takes an unsigned parameter.
+
+## Still open
+
+- With the batch, every callee of `0x005277F0` (1,793 bytes), `0x00528A50`
+  (1,380 bytes) and `0x00529B40` (825 bytes) is known. `0x00529B40` draws practice
+  scores from the selected profile's table at +0x76F8 (0x90 bytes per mode, 0x10
+  per entry). That profile layout is the next requirement.
+- `0x0052CF40` calls `FunctionChainNode::set_before_insert` on the result of the
+  folded `Context` +0x24 getter. `Context` types that member as
+  `PlayerRecord*`, so the receiver type is unresolved.
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
   TitleInf's vtable it is `0x0052CF70`, which returns 0x5978, the object size.
-  Adding it touches `TaskInfo.hpp` (388 canonical objects).
+  Adding it touches `TaskInfo.hpp` (388 canonical objects). Only two authored
+  bodies of this kind are pending, so it waits.
+- `0x0052CE80` forwards to the `Cursor` at +0xBC, offset +0x28 inside it (the
+  selection-history stack). It should be written once the stack member's methods
+  are bound.
 - Not needed by the title: the ShortLine3 Timer method and the MenuWindow
   Animation `+0x4A4` setter (see [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)).
-
-`0x0052CE80` forwards to an AnimationHandle at +0xE4, inside the third 0x4C
-record. It waits until that record type is reviewed.
+  `Timer.hpp` and `Animation.hpp` are included by about 490 and 290 canonical
+  objects, so they wait for more consumers.
