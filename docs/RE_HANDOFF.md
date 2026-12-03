@@ -1,23 +1,10 @@
 # TH20 reconstruction handoff
 
-The current task is to review at least 80% of the tracked origin/boundary
-candidates. The [static-lifetime review](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md)
-closes `.CRT$XCU` and its exit invokers. The [erased-callable review](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md)
-closes the RTTI-backed STL slots except the mixed-origin `0x00414B50` return;
-the [support review](ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md) follows those slots
-into concrete constructors, invoke adapters and guarded allocations.
-The [deleting-wrapper review](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) closes
-86 compiler-generated wrappers. The [PlayerRecord review](ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md)
-closes the record-specific load and progression functions. The [stone vtable review](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md)
-resolves game methods and two owned jump tables. The [UCRT input review](ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md)
-binds conversion contributions, the [output review](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md)
-binds secure formatting, and the [locale review](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md)
-binds modern and downlevel qualification helpers. The [interpolation review](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md)
-closes typed game construction and configuration methods. The [glyph storage review](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md)
-binds PMR and `std::function` operations. The [TaskInf review](ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md)
-and [sprite effect review](ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md) resolve derived
-lifetimes and virtual methods. Folded controls stay pending. No native input
-changed; exact replay scope is zero.
+The active goal is at least 80% origin/boundary review across the candidate
+ledger. The [latest callable review](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md)
+traces public constructors through their reset paths and concrete vptr stores.
+Prior families and retained proof paths are indexed in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
+No native build input changed; exact replay scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored

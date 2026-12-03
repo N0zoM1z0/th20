@@ -391,7 +391,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00412E40,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056C8A4."
 0x00412E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412ED0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056C8A4."
-0x00412F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412F20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056C8A4."
 0x00412F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413000,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0041323B; complete 158-byte glyph_queue_node_ctor_158 body.
 0x004130A0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00413D1A; complete 62-byte glyph_allocator_lambda_62 body.
@@ -410,8 +410,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413700,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00415045; complete 42-byte glyph_vec_count_size_42 body.
 0x00413730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413760,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x00414A1E."
-0x00413810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004138C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00413810,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x0056C8A4."
+0x004138C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x0056C8A4."
 0x00413910,unknown,CxxRuntime,review,pending,"CORE/RECON-1034; docs/CARD_TEXT_CALLABLE_TEST7_STRICT_EXACT.md; original 65B std::function _Reset E8 and natural C++20 std::_Test_callable, 7/7 source exact, generic compiler origin uncredited"
 0x00413920,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00413526; complete 200-byte glyph_uninitialized_move_200 body.
 0x004139F0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00413AF0; complete 78-byte glyph_allocator_apply_78 body.
@@ -1111,8 +1111,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00446C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00446C40,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056E600."
 0x00446C80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056E61C."
-0x00446CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00446D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00446CC0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056E600."
+0x00446D30,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056E61C."
 0x00446DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00446DC0,unknown,CxxRuntime,review,pending,CORE/RECON-1094; docs/ANIMATION_FILE_PATH_PMR_NINE_STRICT_EXACT.md; complete original 25B generic native helper with real parent original 1022B loader E8+0x146 and +0x1EE; zero authored-game exact credit
 0x00446DE0,unknown,CxxUtility,review,pending,"CORE/RECON-963; docs/ANIMATION_SPAWN_STEM_77_17_STRICT_EXACT.md; whole original 17B typed PMR string comparison and physical E8 original, strict full 17/17; C++ STL/PMR original source provenance uncertain"
@@ -1124,8 +1124,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00446F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00447030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00447050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00447140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004471A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00447140,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056E600."
+0x004471A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056E61C."
 0x00447200,unknown,CxxUtility,review,pending,"CORE/RECON-964; docs/ANIMATION_SPAWN_STEM_BYTE_EQUAL_73_34_STRICT_EXACT.md; complete original 73B, physical E8 chain to PMR comparison, C++20 whole 73/73 strict; compiler/standard-library original source provenance unknown"
 0x00447250,unknown,CxxRuntime,review,pending,"CORE/RECON-1096; docs/ANIMATION_LOADER_NESTED_FIVE_STL_415_STRICT_EXACT.md; full native original 104B standard library source, genuine original E8 from 0x446dc0+0xe; generic uncredited"
 0x004472C0,authored,AnimationFileLifetime,authored,high,CORE/EXACT-132: Actual File clearing invokes custom array release under game lock 1; real reverse Animation destruction and cookie-based sized array deletion establish the application protocol. Complete native control flow and full configured compiler contributions strictly replay with independent relocations. All 128 previous affected units remain exact after 31 actual including objects build once; 132 objects are reused. Loaded File clearing/Renderer and native startup/runtime remain open. See docs/ANIMATION_FILE_LIFETIME_RECONSTRUCTION.md.
@@ -1836,9 +1836,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467D00,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F764."
 0x00467D30,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F780."
 0x00467D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00467E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467E20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056F764."
 0x00467E90,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F780."
-0x00467EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467EE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056F780."
 0x00467F50,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x00467FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1861,8 +1861,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00469070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004690E0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 13-byte unwrap contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x004690F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00469390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004693F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00469390,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056F764."
+0x004693F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056F780."
 0x00469450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004694F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2818,20 +2818,20 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049E160,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570354."
 0x0049E1A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570338."
 0x0049E1F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570370."
-0x0049E240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049E2B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E240,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057031C."
+0x0049E2B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570354."
 0x0049E320,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570338."
-0x0049E370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E370,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570338."
 0x0049E3E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570370."
-0x0049E430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E430,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570370."
 0x0049E4A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004A0BBE."
-0x0049E550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E550,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x00570338."
 0x0049E600,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004A0BDE."
-0x0049E6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049E760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049E7C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049E820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049E870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E6B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x00570370."
+0x0049E760,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057031C."
+0x0049E7C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570354."
+0x0049E820,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570338."
+0x0049E870,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570370."
 0x0049E8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049E930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049E980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3216,78 +3216,78 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AC8E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 59-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570908."
 0x004AC920,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 59-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570940."
 0x004AC960,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 59-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570978."
-0x004AC9A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACC40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACCB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACD20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACD90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACE00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ACFC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD1F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AC9A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005709B0."
+0x004ACA10,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005709E8."
+0x004ACA80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570A20."
+0x004ACAF0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570A58."
+0x004ACB60,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570A90."
+0x004ACBD0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057079C."
+0x004ACC40,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570994."
+0x004ACCB0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005709CC."
+0x004ACD20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570A04."
+0x004ACD90,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570A3C."
+0x004ACE00,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570A74."
+0x004ACE70,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005707D4."
+0x004ACEE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057080C."
+0x004ACF50,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570844."
+0x004ACFC0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057087C."
+0x004AD030,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005708B4."
+0x004AD0A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005708EC."
+0x004AD110,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570924."
+0x004AD180,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057095C."
+0x004AD1F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005707B8."
+0x004AD260,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005707F0."
 0x004AD2D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570828."
-0x004AD320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AD320,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570828."
 0x004AD390,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570860."
-0x004AD3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AD3E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570860."
 0x004AD450,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570898."
-0x004AD4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AD4A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570898."
 0x004AD510,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005708D0."
-0x004AD560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD5D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AD560,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005708D0."
+0x004AD5D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570908."
+0x004AD640,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570940."
+0x004AD6B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570978."
 0x004AD720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AD770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AD7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AD810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AD830,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004B69CE."
-0x004AD8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AD8E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x00570828."
 0x004AD990,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004B69EE."
-0x004ADA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ADA40,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x00570860."
 0x004ADAF0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004B6A0E."
-0x004ADBA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ADBA0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x00570898."
 0x004ADC50,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004B6A2E."
-0x004ADD00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADE10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADF90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ADFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE0B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE1D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE2F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE3B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE5E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE6D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ADD00,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x005708D0."
+0x004ADDB0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005709B0."
+0x004ADE10,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005709E8."
+0x004ADE70,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570A20."
+0x004ADED0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570A58."
+0x004ADF30,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570A90."
+0x004ADF90,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057079C."
+0x004ADFF0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570994."
+0x004AE050,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005709CC."
+0x004AE0B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570A04."
+0x004AE110,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570A3C."
+0x004AE170,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570A74."
+0x004AE1D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005707D4."
+0x004AE230,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057080C."
+0x004AE290,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570844."
+0x004AE2F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057087C."
+0x004AE350,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005708B4."
+0x004AE3B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005708EC."
+0x004AE410,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570924."
+0x004AE470,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057095C."
+0x004AE4D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005707B8."
+0x004AE530,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005707F0."
+0x004AE590,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570828."
+0x004AE5E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570860."
+0x004AE630,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570898."
+0x004AE680,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x005708D0."
+0x004AE6D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570908."
+0x004AE730,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570940."
+0x004AE790,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570978."
 0x004AE7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AE830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AE8A0,unknown,FrontInf,review,pending,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
@@ -4100,16 +4100,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DE570,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00572034."
 0x004DE5A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00572050."
 0x004DE5D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0057206C."
-0x004DE600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE7C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DE9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DE600,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00571FFC."
+0x004DE670,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00572018."
+0x004DE6E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00572034."
+0x004DE750,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00572050."
+0x004DE7C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057206C."
+0x004DE830,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00571FFC."
+0x004DE890,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572018."
+0x004DE8F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572034."
+0x004DE950,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572050."
+0x004DE9B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057206C."
 0x004DEA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DEA60,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; NoticeInf constructor writes vptr 0x00571EA8 at 0x004DEA91; complete 281-byte body.
 0x004DEB80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; NoticeInf destructor writes vptr 0x00571EA8 at 0x004DEBA9; complete 167-byte body.
@@ -5022,8 +5022,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005115C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511660,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005742B4."
-0x005116A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00511710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005116A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005742B4."
+0x00511710,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005742B4."
 0x00511770,unknown,StoneLifetimeSupport,review,pending,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
 0x005117E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511870,unknown,CxxAllocator,review,pending,"Native DiagnosticAllocator::allocate_object<StoneEnemyRecord> template instantiation. The complete 129-byte body uses MSVC /sdl class auto-initialization, operator new and the record constructor; strict exact emission does not make the generic allocator template authored. Original template instantiation provenance remains pending. See docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md."
@@ -5377,8 +5377,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052D040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D070,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757D8."
 0x0052D0A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757F4."
-0x0052D0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D0D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005757D8."
+0x0052D140,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005757F4."
 0x0052D1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5387,8 +5387,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052D3F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D4E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D4E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757D8."
+0x0052D540,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757F4."
 0x0052D5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D5C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5649,14 +5649,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005357C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005357F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535810,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576520."
-0x00535850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535850,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00576520."
 0x005358C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576504."
 0x00535900,library,CxxFunctional,exclude,high,GPT61/YELLOW-REIMU2-FORWARDING-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535970,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0057653C."
-0x005359B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005359B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0057653C."
+0x00535A20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576520."
+0x00535A80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576504."
+0x00535AE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057653C."
 0x00535B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00535BD0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 17-byte std::invoke, original _Do_call call at 0x005368FB."
 0x00535BF0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 17-byte std::invoke, original _Do_call call at 0x0053692B."
@@ -5691,14 +5691,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00536AC0,authored,PlayerOption,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
 0x00536D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536D70,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576644."
-0x00536DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536DB0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00576644."
 0x00536E20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576628."
-0x00536E60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536E60,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00576628."
 0x00536ED0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576660."
-0x00536F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536F10,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00576660."
+0x00536F80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576644."
+0x00536FE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576628."
+0x00537040,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576660."
 0x005370A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00537130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00537170,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
