@@ -4353,7 +4353,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ECC70,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 623-byte body; byte integer to_chars: guarded radix selection and bounded digit output; original caller at 0x00500097 in 0x00500080.
 0x004ECF30,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 931-byte body; uint64 integer to_chars: guarded radix selection, 64-bit divide and bounded digit output; original caller at 0x0050020A in 0x005001F0."
 0x004ED320,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 626-byte body; Ryu binary32 exact integer decimal branch: base-10^9 pieces and ordered output; original caller at 0x004F1FA7 in 0x004F1E70.
-0x004ED5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ED5A0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; narrow traits widens the original byte to int_type; complete 9-byte body; original call at 0x0051CB53 in 0x0051CB20.
 0x004ED5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4629,7 +4629,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FCC60,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 45-byte body; original 'Format specifier requires numeric argument.' operand at 0x004FCC7E passed to 0x004FCD20.
 0x004FCC90,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 54-byte body; original 'Format specifier requires numeric or pointer argument.' operand at 0x004FCCB7 passed to 0x004FCD20.
 0x004FCCD0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 30-byte seek_to contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
-0x004FCCF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FCCF0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; locale facet lookup failure constructs and throws the original bad_cast type; complete 28-byte body; original call at 0x0051575A in 0x005156D0.
 0x004FCD20,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 37-byte body; native std::format_error ThrowInfo 0x005AB474 and complete unentered epilogue.
 0x004FCD50,library,CrtLocale,exclude,high,"docs/CRT_LOCALE_IMPLEMENTATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 42B body reviewed as ?_Tidy@?$_Yarn@D@std@@AAEXXZ; full CRT contribution or pinned header emission, original field/call roles, native control flow and owned EH/alignment are reconciled."
 0x004FCD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5078,7 +5078,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005141E0,authored,Interpolation,authored,medium,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00512650 and complete 87-byte body.
 0x00514240,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 26-byte body; game/stoneenemy.cpp:67 StoneEnemyCtrlInf at 0x00514243 to 0x005117E0.
 0x00514260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005142B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005142B0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; istringstream construction ties the virtual ios base to the supplied string buffer; complete 224-byte body; original call at 0x00519BF8 in 0x00519960; handler 0x0056AAEC.
 0x00514390,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 53-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x005143B8.
 0x005143D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 158-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x0051440C; EH 0x0056AB1D.
 0x00514470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5090,12 +5090,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515250,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; stonemenu.cpp:302 StoneMenuInf at caller 0x0051CC2F.
 0x005152E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515300,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; getline extracts into the original string and reports EOF, fail and bad states; complete 508-byte body; original call at 0x0051553D in 0x00515500; handler 0x0056AB8D."
+0x00515500,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; getline widens the newline delimiter and delegates to original string extraction; complete 73-byte body; original call at 0x00519C22 in 0x00519960.
 0x00515550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005156D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005157F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005156D0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; use_facet for ctype finds or creates the original locale facet and protects its temporary state; complete 287-byte body; original call at 0x0051CEA8 in 0x0051CE60; handler 0x0056A3D5.
+0x005157F0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios default construction initializes its ios_base then sets its original vptr; complete 58-byte body; original call at 0x005142F4 in 0x005142B0.
 0x00515830,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 205-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_istream@DU?$char_traits@D@std@@@std@@ vptr 0x00574D90 at 0x00515897; EH 0x0056ABE1.
 0x00515900,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 212-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ vptr 0x00574DA0 at 0x0051590E.
 0x005159E0,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; PMR string conversion constructs the range with the selected allocator; complete 180-byte body; original call at 0x00515A73 in 0x005159E0; handler 0x00568CFD.
@@ -5103,40 +5103,40 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00515B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515B90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StoneMenuInf constructor writes vptr 0x00574D78 at 0x00515BA2; complete 336-byte body.
-0x00515CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515CE0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stream sentry base binds the actual stream buffer and calls its lock slot; complete 73-byte body; original call at 0x00515E6F in 0x00515E40.
+0x00515D30,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype_base lifetime constructs its facet base and installs the original vptr; complete 37-byte body; original call at 0x00515ACD in 0x00515AA0.
 0x00515D60,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVfailure@ios_base@std@@ body; vptr 0x00574D1C at 0x00515D78.
 0x00515D90,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 47-byte .?AVfailure@ios_base@std@@ body; vptr 0x00574D1C at 0x00515DB2.
-0x00515DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515DC0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base default construction initializes stream state and its original RTTI vptr; complete 119-byte body; original call at 0x005157FA in 0x005157F0.
+0x00515E40,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; input sentry construction holds the original buffer guard before preparing extraction; complete 113-byte body; original call at 0x00515343 in 0x00515300; handler 0x0056AC3D.
+0x00515EC0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; output sentry binds the buffer lock and flushes the tied stream when appropriate; complete 201-byte body; original call at 0x0051B788 in 0x0051B730; handler 0x0056AC3D.
 0x00515F90,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 124-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x00515FF4; EH 0x0056AC6D / FuncInfo 0x005AB860.
-0x00516010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516010,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios destruction restores its original vptr and invokes ios_base destruction; complete 29-byte body; original call at 0x00516548 in 0x00516530.
 0x00516030,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 59-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_istream@DU?$char_traits@D@std@@@std@@ vptr 0x00574D90 at 0x00516047.
-0x00516070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516070,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; istringstream destruction adjusts its original virtual base and retires the embedded stringbuf and input stream; complete 82-byte body; original call at 0x0051653D in 0x00516530.
 0x005160D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 59-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ vptr 0x00574DA0 at 0x005160DE.
 0x00516110,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 38-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x0051611C.
 0x00516140,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 38-byte original typed vptr store in stream/facet lifetime; .?AV?$ctype@D@std@@ vptr 0x00574CEC at 0x0051614C.
 0x00516170,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StoneMenuInf destructor writes vptr 0x00574D78 at 0x00516199; complete 212-byte body.
-0x00516250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005162C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005162E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516250,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; sentry guard destruction calls the unlock slot on the actual stream buffer; complete 102-byte body; original call at 0x0051635A in 0x00516350; handler 0x00567750.
+0x005162C0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype_base lifetime restores its original vptr and destroys the facet base; complete 29-byte body; original call at 0x0051615C in 0x00516140.
+0x005162E0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base failure teardown retires the inherited system_error; complete 20-byte body; original call at 0x0051672A in 0x00516720.
+0x00516300,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base destruction restores the original vptr and calls the runtime destructor; complete 74-byte body; original call at 0x00516023 in 0x00516010; handler 0x00567600.
+0x00516350,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; input sentry destruction retires its stream-buffer lock; complete 20-byte body; original call at 0x005154D8 in 0x00515300.
+0x00516370,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; output sentry destruction performs optional unit-buffer sync and then unlocks the original buffer; complete 66-byte body; original call at 0x0051B822 in 0x0051B730.
 0x005163C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005163F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516420,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stream Boolean conversion reports whether the original fail mask is clear; complete 48-byte body; original call at 0x00519C41 in 0x00519960.
+0x00516450,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stream sentry Boolean conversion reads the original construction result; complete 18-byte body; original call at 0x00515352 in 0x00515300.
 0x00516470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005164C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516490,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; string iterator addition copies the original cursor before advancing it; complete 48-byte body; original call at 0x0051B665 in 0x0051B5E0.
+0x005164C0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; string iterator compound addition forwards the original offset to its base; complete 28-byte body; original call at 0x005164B2 in 0x00516490.
 0x005164E0,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; PMR string operator appends a single character and returns its receiver; complete 29-byte body; original call at 0x005164EF in 0x005164E0.
-0x00516500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516500,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; input-stream complete-object destructor destroys the stream and its virtual ios base; complete 34-byte body; original call at 0x005165AD in 0x005165A0.
+0x00516530,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; istringstream complete-object destruction retires stream and virtual ios base; complete 34-byte body; original call at 0x0051A058 in 0x00519960.
 0x00516570,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574D88; 46-byte wrapper calls 0x00516010 and optionally sized delete(72).
-0x005165A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005165E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005165A0,compiler,StreamGeneratedLifetime,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; generated input-stream deleting body adjusts the virtual base and optionally frees 96 bytes; complete 55-byte body; original RTTI slot 0x00574D90 reaches the body through its virtual-base adjustor.
+0x005165E0,compiler,StreamGeneratedLifetime,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; generated istringstream deleting body adjusts the virtual base and optionally frees 168 bytes; complete 58-byte body; original RTTI slot 0x00574E20 reaches the body through its virtual-base adjustor.
 0x00516620,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574DA0; 46-byte wrapper calls 0x005160D0 and optionally sized delete(56).
 0x00516650,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574DE0; 46-byte wrapper calls 0x00516110 and optionally sized delete(68).
 0x00516680,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574CEC; 46-byte wrapper calls 0x00516140 and optionally sized delete(24).
@@ -5152,31 +5152,31 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00519960,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1836-byte body; 'initialize StoneMenuInf' at original operand 0x00519993, call 0x00519998 to 0x0040C6B0; EH 0x0056ACBB."
 0x0051A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051A0B0,authored,StoneMenuInfo,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x0051A690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A6C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051A990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AF40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051AF90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051A690,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; string substring helper clamps requested length to the original remaining length; complete 45-byte body; original call at 0x0051A6DD in 0x0051A6C0.
+0x0051A6C0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; PMR string erase bounds the count and moves the suffix over the removed span; complete 125-byte body; original call at 0x0051B645 in 0x0051B5E0.
+0x0051A740,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype facet creation allocates the original object and constructs its locale-owned state; complete 232-byte body; original call at 0x0051574D in 0x005156D0; handler 0x0056A56D.
+0x0051A830,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype classification obtains and returns the current locale's original character vector; complete 55-byte body; original call at 0x0051AB50 in 0x0051AB40.
+0x0051A870,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stringbuf initialization translates the original open-mode flags into internal state; complete 86-byte body; original call at 0x00514414 in 0x005143D0.
+0x0051A8D0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf reports available input in the original get area; complete 48-byte body; original call at 0x0051CB2C in 0x0051CB20.
+0x0051A900,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf consumes the original input cursor and returns the prior pointer; complete 65-byte body; original call at 0x0051C208 in 0x0051C1E0.
+0x0051A950,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf advances the original input cursor and returns its next pointer; complete 60-byte body; original call at 0x0051CBB8 in 0x0051CB90.
+0x0051A990,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf initializes its original indirect get and put fields; complete 110-byte body; original call at 0x005159C7 in 0x00515900.
+0x0051AA00,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stringbuf performs initial allocation and sets the original get and put views; complete 307-byte body; original call at 0x0051444D in 0x005143D0.
+0x0051AB40,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype setup copies the original character classification vector; complete 55-byte body; original call at 0x00515AE9 in 0x00515AA0.
+0x0051AB80,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base initialization resets its state and creates the original locale object; complete 170-byte body; original call at 0x0051BADA in 0x0051BAD0.
+0x0051AC30,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; input sentry flushes the tied stream and skips classified whitespace when requested; complete 524-byte body; original call at 0x00515E8B in 0x00515E40; handler 0x0056ACFD.
+0x0051AE40,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; output suffix synchronizes a good unit-buffered stream and marks badbit on failure; complete 203-byte body; original call at 0x0051639F in 0x00516370; handler 0x0056AD20.
+0x0051AF10,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf reports available output in the original put area; complete 48-byte body; original call at 0x0051D06E in 0x0051D040.
+0x0051AF40,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf consumes the original put slot and advances its cursor; complete 65-byte body; original call at 0x0051BE48 in 0x0051BDC0.
+0x0051AF90,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stringbuf teardown releases its owned buffer and resets the cursor fields; complete 173-byte body; original call at 0x00516123 in 0x00516110.
+0x0051B040,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype teardown frees the table or retires a named locale according to its ownership flag; complete 84-byte body; original call at 0x00516153 in 0x00516140.
 0x0051B0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B0C0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained stone_menu_register agrees over the complete 145-byte body; original call at 0x0051A32C in 0x0051A0B0; handler 0x005679CD.
 0x0051B160,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained stone_menu_register_leaf agrees over the complete 112-byte body; original call at 0x0051B119 in 0x0051B0C0.
 0x0051B1D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x00519A17, callback 0x0051B1D0, member 0x005167B0."
-0x0051B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B1E0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios clear adds badbit for null rdbuf and forwards the result; complete 73-byte body; original call at 0x0051CB0B in 0x0051CAF0.
+0x0051B230,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base clear forwards the actual state with reraising disabled; complete 28-byte body; original call at 0x0051ABE6 in 0x0051AB80.
+0x0051B250,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base clear applies the exception mask and selects its original failure diagnostic; complete 148-byte body; original call at 0x0051B240 in 0x0051B230.
 0x0051B2F0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 17-byte do_narrow character; .?AV?$ctype@D@std@@ slot 10 at 0x00574D14.
 0x0051B310,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 55-byte do_narrow span; .?AV?$ctype@D@std@@ slot 9 at 0x00574D10.
 0x0051B350,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 33-byte do_tolower character; .?AV?$ctype@D@std@@ slot 4 at 0x00574CFC.
@@ -5186,17 +5186,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B450,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 17-byte do_widen character; .?AV?$ctype@D@std@@ slot 8 at 0x00574D0C.
 0x0051B470,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 55-byte do_widen span; .?AV?$ctype@D@std@@ slot 7 at 0x00574D08.
 0x0051B4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B4E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B5E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B4C0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf eback reads the original input base indirectly; complete 19-byte body; original call at 0x0051BE70 in 0x0051BDC0.
+0x0051B4E0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf egptr adds the original available count to its current get pointer; complete 29-byte body; original call at 0x0051CDA1 in 0x0051CD70.
+0x0051B500,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; PMR string end constructs a native iterator from data plus original size; complete 81-byte body; original call at 0x00519A88 in 0x00519960.
+0x0051B560,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf epptr adds the original available count to its current put pointer; complete 29-byte body; original call at 0x0051BE20 in 0x0051BDC0.
+0x0051B580,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; narrow traits equality compares the original two characters; complete 40-byte body; original call at 0x0051C05A in 0x0051BFF0.
+0x0051B5B0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; narrow traits eq_int_type compares the original widened values; complete 36-byte body; original call at 0x0051BDF2 in 0x0051BDC0.
+0x0051B5E0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; PMR string erase moves the actual tail and returns its original result iterator; complete 160-byte body; original call at 0x00519B26 in 0x00519960; handler 0x00568060.
 0x0051B690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B6D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B700,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios fail tests the original failbit and badbit mask; complete 40-byte body; original call at 0x0051642C in 0x00516420.
+0x0051B730,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ostream flush runs its sentry and reports a failed buffer sync; complete 279-byte body; original call at 0x0051ACB5 in 0x0051AC30; handler 0x0056AD4D.
 0x0051B850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B8A0,authored,PlayerRecord,authored,high,"CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md Clamps PlayerRecord +0x4C to the native inclusive [0,500] range. All 60 non-relocation bytes match; native std::clamp call is preserved."
@@ -5206,26 +5206,26 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BA40,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained stone_menu_choice agrees over the complete 29-byte body; original call at 0x0051A184 in 0x0051A0B0.
-0x0051BA60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BA60,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base getloc copies the original locale; complete 31-byte body; original call at 0x0051CE8F in 0x0051CE60.
+0x0051BA80,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base good tests for zero original state; complete 45-byte body; original call at 0x0051AC6C in 0x0051AC30.
+0x0051BAB0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf gptr reads the original current get cursor indirectly; complete 19-byte body; original call at 0x0051BF53 in 0x0051BDC0.
+0x0051BAD0,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios initializes its locale, buffer, widened fill and error state; complete 98-byte body; original call at 0x005158DC in 0x00515830."
+0x0051BB40,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; iostream category forwards to the original static category provider; complete 10-byte body; original call at 0x0051BCC3 in 0x0051BCC0.
+0x0051BB50,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype mask predicate tests the original character classification word; complete 57-byte body; original call at 0x0051ADAE in 0x0051AC30.
 0x0051BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BC10,authored,ProgressSaveManager,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x0051BCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BCC0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; iostream error_code construction uses the original stream category; complete 26-byte body; original call at 0x0051B2BA in 0x0051B250.
 0x0051BCE0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 99-byte .?AV_Iostream_error_category2@std@@ body; vtable 0x00574C9C slot 2.
 0x0051BD50,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_Iostream_error_category2@std@@ body; vtable 0x00574C9C slot 1.
-0x0051BD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BD60,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; narrow traits not_eof preserves the original value or substitutes a non-EOF value; complete 62-byte body; original call at 0x0051BE05 in 0x0051BDC0.
+0x0051BDA0,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf overflow and pbackfail return the original EOF sentinel; complete 18-byte body; original RTTI slot 0x00574DAC, associated lifetime at 0x00515900."
 0x0051BDC0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 546-byte stringbuf overflow; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 3 at 0x00574DEC.
 0x0051BFF0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 221-byte stringbuf pbackfail; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 4 at 0x00574DF0.
-0x0051C0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C0D0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf output advance updates the original pointer and available count; complete 51-byte body; original call at 0x0051D0E0 in 0x0051D040.
+0x0051C110,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf pptr reads the original current put cursor indirectly; complete 19-byte body; original call at 0x0051C2F6 in 0x0051C260.
+0x0051C130,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf public sync dispatches its original virtual sync slot; complete 24-byte body; original call at 0x0051B7B1 in 0x0051B730.
 0x0051C150,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR string single-character append chooses in-place or growth path; complete 130-byte body; original call at 0x0051C1C6 in 0x0051C150.
-0x0051C1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C1E0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf sbumpc consumes a buffered character or calls the original uflow slot; complete 87-byte body; original call at 0x00515418 in 0x00515300.
 0x0051C240,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 28-byte base seekoff; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 10 at 0x00574DC8.
 0x0051C260,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 621-byte stringbuf seekoff; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 10 at 0x00574E08.
 0x0051C4D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 28-byte base seekpos; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 11 at 0x00574DCC.
@@ -5238,24 +5238,24 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051C880,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained stone_menu_used_leaf agrees over the complete 43-byte body; original call at 0x0051C83D in 0x0051C7E0.
 0x0051C8B0,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 95-byte body; original PlayerRecord caller at 0x0051A272.
 0x0051C920,authored,ProgressSaveManager,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x0051CA20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CA30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051CA20,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf setbuf returns the stream buffer without changing its storage; complete 16-byte body; original RTTI slot 0x00574DD0, associated lifetime at 0x00515900."
+0x0051CA30,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf setg installs the original base, cursor and available count; complete 49-byte body; original call at 0x0051BF3F in 0x0051BDC0."
+0x0051CA70,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf put-area setup installs its original base, explicit cursor and available count; complete 49-byte body; original call at 0x0051BF1F in 0x0051BDC0."
+0x0051CAB0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf setp initializes both original put pointers and their available count; complete 49-byte body; original call at 0x0051B01B in 0x0051AF90.
+0x0051CAF0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios setstate accumulates the original state bits before clear; complete 39-byte body; original call at 0x0051BB12 in 0x0051BAD0.
+0x0051CB20,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf sgetc returns a buffered character or calls the original underflow slot; complete 87-byte body; original call at 0x00515395 in 0x00515300.
+0x0051CB80,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf showmanyc returns zero available characters; complete 15-byte body; original RTTI slot 0x00574DB4, associated lifetime at 0x00515900."
+0x0051CB90,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf snextc advances and peeks via the original buffered and virtual paths; complete 140-byte body; original call at 0x005153B7 in 0x00515300.
 0x0051CC20,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 91-byte body; game/stonemenu.cpp:302 StoneMenuInf at 0x0051CC24 to 0x00515250.
-0x0051CC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CCF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051CC80,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; PMR substring constructs the returned string with the original default resource; complete 68-byte body; original call at 0x00519CD2 in 0x00519960.
+0x0051CCD0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios tie returns the original tied stream pointer; complete 17-byte body; original call at 0x0051ACA4 in 0x0051AC30.
+0x0051CCF0,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf uflow underflows then consumes the original input character; complete 98-byte body; original RTTI slot 0x00574DBC, associated lifetime at 0x00515900."
 0x0051CD60,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 16-byte base underflow; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 6 at 0x00574DB8.
 0x0051CD70,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 240-byte stringbuf underflow; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 6 at 0x00574DF8.
-0x0051CE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CEF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CF20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051CE60,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; basic_ios widen obtains the native ctype facet and widens one character; complete 135-byte body; original call at 0x0051BAF7 in 0x0051BAD0; handler 0x0056AD8D.
+0x0051CEF0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; public ctype widen dispatches through the original typed virtual slot; complete 37-byte body; original call at 0x0051CEBB in 0x0051CE60.
+0x0051CF20,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf xsgetn copies available input then falls back to original single-character reads; complete 278-byte body; original RTTI slot 0x00574DC0, associated lifetime at 0x00515900."
+0x0051D040,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf xsputn copies available output then falls back to original overflow; complete 295-byte body; original RTTI slot 0x00574DC4, associated lifetime at 0x00515900."
 0x0051D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

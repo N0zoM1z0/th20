@@ -204,6 +204,7 @@ not current facts when newer canonical units supersede them.
 - [ECL cache, name vectors and AsciiInf callback lists](ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md) — typed list/node layouts, piecewise pair construction, PMR string movement and rollback.
 - [Filesystem path conversion, composition and status](ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md) — Windows root parsing, string conversion lifetimes and typed path errors.
 - [Windows startup input, frame resources and PNG capture](ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md) — registered dialog, device and frame ownership, GDI+ SDK wrappers and unwind.
+- [MSVC narrow stream extraction and buffer lifetimes](ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md) — input/output sentries, getline catch scopes, streambuf and locale lifetimes.
 - [Glyph queue and mask STL storage origins](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md) — complete PMR list, vector and callable storage routines with five linked EH scopes.
 - [Game callback bodies behind `std::function`](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md) — original closure RTTI, actual game call targets, lock-guard cleanup and the StoneEnemy switch.
 - [MSVC `std::function` construction and reset](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md) — public constructors, placement/heap reset and distinct guard unwind chains.

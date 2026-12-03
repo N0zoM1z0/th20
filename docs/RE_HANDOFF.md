@@ -1,12 +1,11 @@
 # TH20 reconstruction handoff
 
-The active goal is at least 80% origin/boundary review across the candidate
-ledger. Recent reviews bind the [cursor snapshot and exclusion storage](ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md),
-[Trophy award deque](ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md), and
-[Front result task](ORIGIN_FRONT_RESULT_STATE_REVIEW.md) to original callers.
-The [Shot resource formatters](ORIGIN_STL_FORMAT_OUTPUT_REVIEW.md) bind both
-buffer classes and argument packing to the original loader. The
-[evidence index](EVIDENCE_INDEX.md) links earlier batches.
+The origin/boundary review meets the 80% target across the full physical
+candidate ledger. The last batches cover [narrow stream extraction](ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md),
+[Windows input and PNG capture](ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md),
+[filesystem paths and typed errors](ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md),
+and [ECL cache and callback-list storage](ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md).
+The [evidence index](EVIDENCE_INDEX.md) links earlier batches.
 No native build input changed; exact replay scope is zero.
 
 The latest canonical work is the
@@ -29,14 +28,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
-unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
-and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. Follow the
-verified constructors and cleanup edges into remaining object and container
-owners. Follow the original Shot formatting and Title/Front checked-container
-paths, or the remaining runtime archive candidates with independent bindings.
-Use retained typed caller controls for mapped groups and keep mixed physical
-aliases pending.
+Read [AGENTS.md](../AGENTS.md). For future origin work, follow original
+receiver flow into unreviewed helpers from [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
+and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md), or use the verified
+stream and filesystem owners to bind remaining library paths. Keep mixed
+physical aliases pending rather than forcing a classification.
 Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
 jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
