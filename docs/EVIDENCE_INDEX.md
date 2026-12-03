@@ -84,6 +84,7 @@ not current facts when newer canonical units supersede them.
 - [DiagnosticAllocator template origins](ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md) — typed factory labels, lock-slot release paths and complete allocation unwind maps.
 - [Process Session and timer origins](ORIGIN_SESSION_STATE_REVIEW.md) — original Context construction callback, table lookups, game progress/flag methods and timer operations.
 - [Motion, angle and vector operation origins](ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md) — original typed receivers and complete motion value, mode, bounds and arithmetic methods.
+- [Geometry, animation values and x86 float adapter origins](ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md) — original typed shape and resource calls, sprite construction operands, and CRT float-to-double roles.
 - [Interpolation lifecycle and factor origins](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md) — whole typed game constructors, begin/stop/factor operations and Fog/Wonder Stone caller bindings.
 - [PlayerRecord load/progression origin review](ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md) — live record call sites and complete setters, clamp getters and four-way selector; folded field aliases stay pending.
 - [Game loading state and live-record reset](GAME_LOADING_STATE_EXACT.md) — complete PlayerRecord/PlayerTable reset protocol and Session load-state accessors, with the original 32-to-64-bit score ABI and scaled-bound ordering.

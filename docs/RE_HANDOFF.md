@@ -4,7 +4,8 @@ The active goal is at least 80% origin/boundary review across the candidate
 ledger. The latest reviews bind [intrusive lists, workers and cursor/control](ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md)
 to original game callers and [PMR growth and rollback](ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md)
 and [element construction](ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md) to original
-allocator and vector operations. The [evidence index](EVIDENCE_INDEX.md)
+allocator and vector operations. The [geometry and animation value review](ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md)
+separates game shape and sprite helpers from CRT float adapters. The [evidence index](EVIDENCE_INDEX.md)
 links earlier batches.
 No native build input changed; exact replay scope is zero.
 
