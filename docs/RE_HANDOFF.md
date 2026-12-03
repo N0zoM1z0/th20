@@ -88,4 +88,6 @@ replayed in full; all passed. Keep `build/claude-menuwindow-canonical/`.
 The shared accessor batch (CLAUDE/TITLE-02) changed Cursor, Session, TextLine,
 InputInf, ProgressSaveManager and ItemResourceOwners headers. Its 134 stale
 sources (638 units) were cold-built and replayed; all passed. `TitleInf.cpp`
-was replayed again after typing its four Cursors.
+was replayed again after typing its four Cursors. CLAUDE/TITLE-03 changed
+`ProgressProfile.hpp` and `ProgressSaveManager.hpp`. Its 20 stale sources (87 units)
+were cold-built and replayed; all passed.

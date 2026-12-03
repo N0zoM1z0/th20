@@ -2105,3 +2105,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0052CE30,th20::Session::set_field_2bc,25,matching,100.00,session_set_field_2bc,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052CEB0,th20::Session::set_field_74,22,matching,100.00,session_set_field_74,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052CF10,th20::Session::set_flag6,39,matching,100.00,session_set_flag6,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051F310,th20::title_sample_keyboard,168,matching,100.00,title_sample_keyboard,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051F3C0,th20::TitleInf::load,202,matching,100.00,title_load,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051FD80,th20::TitleInf::select_entry,291,matching,100.00,title_select_entry,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C320,th20::ProgressSaveManager::pop_metadata,184,matching,100.00,progress_pop_metadata,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C440,th20::ProgressSaveManager::profile_statistic,166,matching,100.00,progress_profile_statistic,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C870,th20::ProgressSaveManager::any_configuration_available,324,matching,100.00,progress_any_configuration_available,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CB30,th20::TitleInf::spell_group_attempted,158,matching,100.00,title_spell_group_attempted,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay

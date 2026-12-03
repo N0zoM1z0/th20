@@ -14,7 +14,10 @@ struct ProgressSpell {
 };
 struct ProgressStatistics {
     std::int64_t field_00=0;
-    std::uint32_t first[7]{}, second[7]{}, field_40=0, field_44=0;
+    std::uint32_t first[7]{};
+    // Indexed through std::array::operator[] by the title (0x0052C440).
+    std::array<std::uint32_t, 7> second{};
+    std::uint32_t field_40=0, field_44=0;
 };
 struct ProgressProfile {
     ProgressRecordHeader header;

@@ -6,11 +6,11 @@
 namespace th20 {
 
 // Actual owner of current/backup records, their buffers and the file Worker.
-// The meaning and element widths of the zeroed 64-byte interval remain open.
+// +0x124284 is a 16-entry value stack; +0x124280 counts its entries.
 struct ProgressSaveManager {
     ProgressSnapshot current, backup;
     std::int32_t field_124280=0;  // signed: the metadata check uses jle
-    std::uint8_t field_124284[64]{};
+    std::array<std::uint32_t, 16> field_124284{};
     Worker worker;
 
     ProgressSaveManager();
@@ -25,6 +25,11 @@ struct ProgressSaveManager {
     std::int32_t verify_metadata();
     // Verifies the metadata, then reports whether any saved record exists.
     std::int32_t has_saved_metadata();
+    // True when any of the eight configuration choices is available.
+    bool any_configuration_available(std::int32_t player);
+    // Pops the most recent value from the +0x124284 stack.
+    std::uint32_t pop_metadata();
+    std::uint32_t profile_statistic(std::int32_t index, std::int32_t kind, std::int32_t profile_index);
     void update_metadata();
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 

@@ -5295,7 +5295,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051F890,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1165-byte body; 'musiccmt.txt' at original operand 0x0051F8C5, call 0x0051F8CA to 0x00410AA0; EH 0x0056AF60."
 0x0051FD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00574FC0; complete 54-byte body.
 0x0051FD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051FD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051FD80,authored,TitleTrophyState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; TitleInf member: calls TitleInf::send_event_2/send_event_3 on its receiver and reads TitleInf +0x394/+0x58E4; original calls at 0x00527F85 and 0x005280A6 in 0x00527F00; complete 291-byte body.
 0x0051FEB0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1543-byte body; receiver 0x005C0698 loaded at 0x00520203, call 0x00520209 to th20::AsciiInf::set_color at 0x00470AD0."
 0x005204C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005205D0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1691-byte body; receiver 0x005BA830 loaded at 0x005207E2, call 0x005207E7 to th20::SoundInf::request_effect at 0x00426D70; table 0x00520C6C (4 slots)."

@@ -49732,3 +49732,159 @@ target_address = 0x004C6160
 size = 25
 relocations = []
 
+
+# CLAUDE/TITLE-03: TitleInf load/entry/keyboard members and title progress queries, docs/TITLE_INF_RECONSTRUCTION.md.
+[units.title_load]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::load"]
+symbol = "?load@TitleInf@th20@@QAEHXZ"
+target_address = 0x0051F3C0
+size = 202
+relocations = [
+  { offset = 0xE, type = "DIR32", symbol = "?title_update_callback@th20@@YAHPAX@Z", target = 0x0052C1E0 },
+  { offset = 0x15, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0x27, type = "DIR32", symbol = "?title_draw_callback@th20@@YAHPAX@Z", target = 0x0052C210 },
+  { offset = 0x2E, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0x3C, type = "DIR32", symbol = "$SG181662", target = 0x00574FEC },
+  { offset = 0x44, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x49, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EE50 },
+  { offset = 0x60, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x65, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x6A, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x77, type = "DIR32", symbol = "$SG181664", target = 0x00574FF8 },
+  { offset = 0x7F, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x84, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EE50 },
+  { offset = 0x9B, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0xA0, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0xA5, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0xC0, type = "REL32", symbol = "?set_wrapping@Cursor@th20@@QAEXH@Z", target = 0x004BFBE0 },
+]
+
+[units.title_select_entry]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::select_entry"]
+symbol = "?select_entry@TitleInf@th20@@QAEHH@Z"
+target_address = 0x0051FD80
+size = 291
+relocations = [
+  { offset = 0x41, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x48, type = "REL32", symbol = "?bullet_animation_handle_valid@th20@@YIHAAUAnimationHandle@1@@Z", target = 0x00485A10 },
+  { offset = 0x64, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x6B, type = "REL32", symbol = "?cancel_animation_handle_mode2@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486310 },
+  { offset = 0x90, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAIA", target = 0x005AF058 },
+  { offset = 0x9C, type = "REL32", symbol = "?send_event_2@TitleInf@th20@@QAEXH@Z", target = 0x0052CBF0 },
+  { offset = 0xB6, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xBD, type = "REL32", symbol = "?bullet_animation_handle_valid@th20@@YIHAAUAnimationHandle@1@@Z", target = 0x00485A10 },
+  { offset = 0xD9, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xE0, type = "REL32", symbol = "?cancel_animation_handle_mode3@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486350 },
+  { offset = 0x105, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAIA", target = 0x005AF058 },
+  { offset = 0x111, type = "REL32", symbol = "?send_event_3@TitleInf@th20@@QAEXH@Z", target = 0x0052CC90 },
+]
+
+[units.title_spell_group_attempted]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::spell_group_attempted"]
+symbol = "?spell_group_attempted@TitleInf@th20@@QAEHHH@Z"
+target_address = 0x0052CB30
+size = 158
+relocations = [
+  { offset = 0x2F, type = "DIR32", symbol = "?title_spell_groups@th20@@3QAY1N@4$$CBHA", target = 0x005AF220 },
+  { offset = 0x40, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x45, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
+  { offset = 0x5F, type = "DIR32", symbol = "?title_spell_groups@th20@@3QAY1N@4$$CBHA", target = 0x005AF220 },
+  { offset = 0x74, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+]
+
+[units.title_sample_keyboard]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::title_sample_keyboard"]
+symbol = "?title_sample_keyboard@th20@@YAHPAE@Z"
+target_address = 0x0051F310
+size = 168
+relocations = [
+  { offset = 0x12, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x1C, type = "DIR32", symbol = "?keyboard_input_enabled@th20@@3EA", target = 0x005B67C0 },
+  { offset = 0x26, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x2B, type = "REL32", symbol = "?keyboard_device@InputInf@th20@@QAEPAUIDirectInputDevice8W@@XZ", target = 0x0052C2A0 },
+  { offset = 0x5B, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x60, type = "REL32", symbol = "?keyboard_device@InputInf@th20@@QAEPAUIDirectInputDevice8W@@XZ", target = 0x0052C2A0 },
+  { offset = 0x80, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x85, type = "REL32", symbol = "?keyboard_device@InputInf@th20@@QAEPAUIDirectInputDevice8W@@XZ", target = 0x0052C2A0 },
+]
+
+[units.progress_any_configuration_available]
+source = "src/ProgressTitleQueries.cpp"
+object = "build/claude-title-canonical/ProgressTitleQueries.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressSaveManager::any_configuration_available"]
+symbol = "?any_configuration_available@ProgressSaveManager@th20@@QAE_NH@Z"
+target_address = 0x0052C870
+size = 324
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?any_configuration_available@ProgressSaveManager@th20@@QAE_NH@Z", target = 0x0056808D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x4B, type = "REL32", symbol = "?verify_metadata@ProgressSaveManager@th20@@QAEHXZ", target = 0x00463FB0 },
+  { offset = 0x5A, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0x73, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0x8C, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0xA1, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0xB6, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0xCB, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0xE0, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0xF5, type = "REL32", symbol = "?configuration_available@ProgressSaveManager@th20@@QAE_NHH@Z", target = 0x0051BC10 },
+  { offset = 0x121, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x13A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.progress_pop_metadata]
+source = "src/ProgressTitleQueries.cpp"
+object = "build/claude-title-canonical/ProgressTitleQueries.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressSaveManager::pop_metadata"]
+symbol = "?pop_metadata@ProgressSaveManager@th20@@QAEIXZ"
+target_address = 0x0052C320
+size = 184
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?pop_metadata@ProgressSaveManager@th20@@QAEIXZ", target = 0x005676ED },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x75, type = "REL32", symbol = "?at@?$array@I$0BA@@std@@QAEAAII@Z", target = 0x00484980 },
+  { offset = 0x82, type = "REL32", symbol = "?update_metadata@ProgressSaveManager@th20@@QAEXXZ", target = 0x004BEB40 },
+  { offset = 0x98, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xB0, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.progress_profile_statistic]
+source = "src/ProgressTitleQueries.cpp"
+object = "build/claude-title-canonical/ProgressTitleQueries.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressSaveManager::profile_statistic"]
+symbol = "?profile_statistic@ProgressSaveManager@th20@@QAEIHHH@Z"
+target_address = 0x0052C440
+size = 166
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?profile_statistic@ProgressSaveManager@th20@@QAEIHHH@Z", target = 0x0056808D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x4B, type = "REL32", symbol = "?verify_metadata@ProgressSaveManager@th20@@QAEHXZ", target = 0x00463FB0 },
+  { offset = 0x5C, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x70, type = "REL32", symbol = "??A?$array@I$06@std@@QAEAAII@Z", target = 0x00414580 },
+  { offset = 0x84, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x9C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+

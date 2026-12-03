@@ -2645,3 +2645,10 @@ th20::Session::set_field_80,0x0052CDD0,function
 th20::Session::set_field_2bc,0x0052CE30,function
 th20::Session::set_field_74,0x0052CEB0,function
 th20::Session::set_flag6,0x0052CF10,function
+th20::title_sample_keyboard,0x0051F310,function
+th20::TitleInf::load,0x0051F3C0,function
+th20::TitleInf::select_entry,0x0051FD80,function
+th20::ProgressSaveManager::pop_metadata,0x0052C320,function
+th20::ProgressSaveManager::profile_statistic,0x0052C440,function
+th20::ProgressSaveManager::any_configuration_available,0x0052C870,function
+th20::TitleInf::spell_group_attempted,0x0052CB30,function

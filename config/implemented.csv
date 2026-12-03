@@ -2642,3 +2642,10 @@ th20::Session::set_field_80
 th20::Session::set_field_2bc
 th20::Session::set_field_74
 th20::Session::set_flag6
+th20::title_sample_keyboard
+th20::TitleInf::load
+th20::TitleInf::select_entry
+th20::ProgressSaveManager::pop_metadata
+th20::ProgressSaveManager::profile_statistic
+th20::ProgressSaveManager::any_configuration_available
+th20::TitleInf::spell_group_attempted

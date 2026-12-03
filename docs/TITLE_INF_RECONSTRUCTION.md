@@ -79,6 +79,38 @@ Two findings came out of this batch:
   temporary int and selects `push_back(int&&)` (`0x004E67B0`). The second overload
   therefore takes an unsigned parameter.
 
+## Loader, entries and title progress queries
+
+A third checkpoint added seven more members (1,493 bytes):
+
+| Address | Member |
+| --- | --- |
+| `0x0051F3C0` | `TitleInf::load`: registers the callbacks and loads `title.anm` (+0x10) and `title_v.anm` (+0x14) |
+| `0x0051FD80` | `TitleInf::select_entry`: highlights one of the five `entry_handles` (+0x394) and sends title events for `entry_spells` (+0x58E4) |
+| `0x0052CB30` | `TitleInf::spell_group_attempted` over the `-1`-terminated groups at `0x5AF220` |
+| `0x0051F310` | `title_sample_keyboard` |
+| `0x0052C870` / `0x0052C320` / `0x0052C440` | ProgressSaveManager `any_configuration_available`, `pop_metadata`, `profile_statistic` |
+
+Findings:
+
+- **The 64-byte interval is a value stack.** `pop_metadata` decrements the count
+  at +0x124280 and reads the interval at +0x124284 with `std::array::at` on 4-byte
+  elements. The interval is therefore a `std::array<std::uint32_t, 16>`.
+- **`second` is a `std::array`.** `profile_statistic` indexes
+  `ProgressStatistics::second` (+0x76D4) through `std::array::operator[]`, so it is a
+  `std::array<std::uint32_t, 7>`. Both type changes left the existing constructors
+  exact.
+- **The progress queries need /sdl and /EHsc.** All three hold lock 20 and have
+  EH frames and a strict-GS cookie for the lock guard. They live in
+  `src/ProgressTitleQueries.cpp` with that profile. `ProgressSaveManager.cpp`
+  lacks /sdl and comes out 13 bytes short.
+- **Two `this`-unused members.** `0x0052CB30` (called from `0x005284F0` with the
+  title receiver) and `0x0051E100` take a receiver they never read. `0x0051E100` is
+  called on a one-byte stack object, so it is a lambda `operator()` that belongs
+  with its parent `0x0051ED90`.
+- The keyboard sampler's native layout is `if (enabled) { ...; return 1; } return 0;`.
+  Starting with an early `return 0` reorders the blocks.
+
 ## Still open
 
 - With the batch, every callee of `0x005277F0` (1,793 bytes), `0x00528A50`
