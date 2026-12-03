@@ -1,0 +1,7 @@
+# CRT math dispatch, sign tests and string utilities
+
+Twenty-five original entries have library origins. The full 663-byte `87cdisp.obj` code section identifies seven partitions, including the shared result path entered at `0x0055AF8A` and `0x0055AF91`. All fourteen archive relocations are bound, and seven assembler-resolved calls stay within the section at the same offsets. Its complete 48-byte constant section supplies the underflow and overflow adjustments. Ghidra writes `FSTCW` where the independent decoder splits `WAIT` and `FNSTCW`; both cover the same bytes.
+
+The 13-byte `_dsign` and `_fdsign` entries match their entire archive contributions and read the high sign bit of the corresponding stack argument. Their original callers at `0x004FFFA0` and `0x004FFF60` match the SDK `signbit(double)` and `signbit(float)` bodies, including the conversion of the integer result to `bool`. The verifier-enabled predicate reads the PEB flags through the TEB self-pointer, not the frame-handler chain.
+
+The other whole archive matches include floating rounding and classification, string comparison and scans, and retrieval of the Windows process environment. The batch covers 1,881 primary bytes and 39 archive relocations. The remaining `wcsstr`, `qsort` and wide collation leads still need independent data or guard bindings. Per-entry comparisons and the shared-section audit are in `.analysis/origin-boundary/crt-leaf-utilities/`. Native inputs and exact acceptance are unchanged.
