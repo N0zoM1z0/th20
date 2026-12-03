@@ -149,6 +149,7 @@ not current facts when newer canonical units supersede them.
 
 - [Curve Laser command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,817-byte body, 3,934-byte contribution, 114 relocations and independent EH code/metadata anchors; literal argument lowering and native integer/mask semantics.
 
+- [TaskInf-derived lifetimes and callbacks](ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md) — relocated vptr writes, original base calls and complete constructor unwind maps.
 - [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
 - [UCRT locale selection and qualification](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md) — modern locale names, downlevel LCIDs, wide locale caching and BCP 47 parsing.

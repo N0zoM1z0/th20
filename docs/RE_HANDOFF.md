@@ -14,8 +14,9 @@ binds conversion contributions, the [output review](ORIGIN_UCRT_FORMATTED_OUTPUT
 binds secure formatting, and the [locale review](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md)
 binds modern and downlevel qualification helpers. The [interpolation review](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md)
 closes typed game construction and configuration methods. The [glyph storage review](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md)
-binds the PMR and `std::function` operations behind the glyph queue and mask.
-Folded controls stay pending. No native input changed; rebuild scope is zero.
+binds PMR and `std::function` operations. The [TaskInf review](ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md)
+uses original vptr writes and unwind maps to resolve derived lifetimes and
+callbacks. Folded controls stay pending. No native input changed.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
@@ -38,8 +39,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 ## Next useful work
 
 Read [AGENTS.md](../AGENTS.md). Continue with positively identified native
-families; the onexit/vector-lifetime call targets, compiler EH metadata, and the remaining
-RTTI-backed class families are leads. Use `gpt-6.2-sol:` for this session's
+families. The remaining RTTI-backed lifetimes, documented Motion/geometry
+callers, and onexit/vector-lifetime dependencies are leads. Use `gpt-6.2-sol:` for this session's
 checkpoints. Native writes, compiler and attested Ghidra jobs stay serialized
 at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
