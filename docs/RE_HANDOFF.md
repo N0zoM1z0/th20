@@ -1,11 +1,11 @@
 # TH20 reconstruction handoff
 
 The active goal is at least 80% origin/boundary review across the candidate
-ledger. The latest reviews bind the [Trophy award deque and cursor vector](ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md),
-[Front result task](ORIGIN_FRONT_RESULT_STATE_REVIEW.md), and
-[Title and Trophy state](ORIGIN_TITLE_TROPHY_STATE_REVIEW.md) to original callers. Recent library reviews cover [string storage](ORIGIN_STL_STRING_CAPACITY_REVIEW.md),
-[character traits and allocation](ORIGIN_STL_STRING_LIFETIME_REVIEW.md), and
-[CRT math dispatch](ORIGIN_CRT_COSINE_BINARY_DISPATCH_REVIEW.md). The
+ledger. Recent reviews bind the [cursor snapshot and exclusion storage](ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md),
+[Trophy award deque](ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md), and
+[Front result task](ORIGIN_FRONT_RESULT_STATE_REVIEW.md) to original callers.
+The [Shot resource formatters](ORIGIN_STL_FORMAT_OUTPUT_REVIEW.md) bind both
+buffer classes and argument packing to the original loader. The
 [evidence index](EVIDENCE_INDEX.md) links earlier batches.
 No native build input changed; exact replay scope is zero.
 
@@ -33,9 +33,10 @@ Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
 unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
 and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. Follow the
 verified constructors and cleanup edges into remaining object and container
-owners. Follow the original resource and checked-container paths from the
-recently reviewed Title and Front renderers. Use retained typed caller controls
-for mapped groups and keep mixed physical aliases pending.
+owners. Follow the original Shot formatting and Title/Front checked-container
+paths, or the remaining runtime archive candidates with independent bindings.
+Use retained typed caller controls for mapped groups and keep mixed physical
+aliases pending.
 Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
 jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
