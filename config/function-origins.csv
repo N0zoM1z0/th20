@@ -6408,9 +6408,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00551919,library,CrtStdioLifetime,exclude,high,"docs/CRT_STDIO_LIFETIME_ORIGIN_REVIEW.md; Five complete SDK stdio owners, 380B/137 instructions, ten REL32/twenty DIR32 roles and full 184B owned data reviewed. Two recovered initializer/terminator heads, real CodeView int/void ABI and 56B layout, allocation fallback, cleanup/buffer order and PE-bound lock identities retained. No existing extent changed; classification only, exact replay scope zero."
 0x00551965,library,CrtStdioLifetime,exclude,high,"docs/CRT_STDIO_LIFETIME_ORIGIN_REVIEW.md; Five complete SDK stdio owners, 380B/137 instructions, ten REL32/twenty DIR32 roles and full 184B owned data reviewed. Two recovered initializer/terminator heads, real CodeView int/void ABI and 56B layout, allocation fallback, cleanup/buffer order and PE-bound lock identities retained. No existing extent changed; classification only, exact replay scope zero."
 0x00551979,library,CrtStdioLifetime,exclude,high,"docs/CRT_STDIO_LIFETIME_ORIGIN_REVIEW.md; Five complete SDK stdio owners, 380B/137 instructions, ten REL32/twenty DIR32 roles and full 184B owned data reviewed. Two recovered initializer/terminator heads, real CodeView int/void ABI and 56B layout, allocation fallback, cleanup/buffer order and PE-bound lock identities retained. No existing extent changed; classification only, exact replay scope zero."
-0x0055198D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005519B2,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005519D9,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0055198D,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(initctype.obj), ____lc_codepage_func; complete 37-byte body, 2 bound relocations."
+0x005519B2,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(initctype.obj), ____lc_locale_name_func; complete 39-byte body, 2 bound relocations."
+0x005519D9,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(initctype.obj), ____mb_cur_max_func; complete 37-byte body, 2 bound relocations."
 0x005519FE,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00551E62,library,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 65B original contribution agrees with CRT locks.obj symbol ___acrt_initialize_locks, including independently checked relocation roles and full attested instruction coverage."
 0x00551EA3,library,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 23B original contribution agrees with CRT locks.obj symbol ___acrt_lock, including independently checked relocation roles and full attested instruction coverage."
@@ -6421,8 +6421,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00551F19,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00551F68,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00551F74,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005520D3,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0055216E,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005520D3,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(setlocale.obj), _call_wsetlocale; complete 154-byte body and 1 terminal INT3, 7 bound relocations."
+0x0055216E,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(setlocale.obj), _setlocale; complete 56-byte body, 2 bound relocations."
 0x005521A6,library,CrtWideClassification,exclude,high,"docs/CRT_WIDE_CLASSIFICATION_ORIGIN_REVIEW.md; Complete 36B ___pctype_func body reviewed in five whole SDK case/classification contributions, all 412B code and 520B complete table/pointer data. Full branches/HIGHLOW/callee/import roles and all 258 wide table words retained."
 0x005521D0,library,CrtNarrowClassification,exclude,high,"docs/CRT_NARROW_CLASSIFICATION_ORIGIN_REVIEW.md; Three whole SDK islower/isupper/isctype_l contributions, 467B/192 instructions, nine REL32/five DIR32 roles and 33 adjacent INT3 reviewed. Real int32 masks, locale refresh/guard restoration, packed-byte DBCS conversion and full buffer zeroing retained. Existing extents unchanged; classification only, exact replay scope zero."
 0x00552260,library,CrtNarrowClassification,exclude,high,"docs/CRT_NARROW_CLASSIFICATION_ORIGIN_REVIEW.md; Three whole SDK islower/isupper/isctype_l contributions, 467B/192 instructions, nine REL32/five DIR32 roles and 33 adjacent INT3 reviewed. Real int32 masks, locale refresh/guard restoration, packed-byte DBCS conversion and full buffer zeroing retained. Existing extents unchanged; classification only, exact replay scope zero."
@@ -6548,32 +6548,32 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00555B17,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00555B26,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00555B88,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555B94,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555BDE,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555C0E,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00555B94,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ??0_expandlocale_locale_name_cache@@QAE@QA_WIQAU__crt_qualified_locale_data@@@Z; complete 73-byte body and 1 terminal INT3, 2 bound relocations."
+0x00555BDE,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ??1_expandlocale_locale_name_cache@@QAE@XZ; complete 47-byte body and 1 terminal INT3, 2 bound relocations."
+0x00555C0E,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ??R<lambda_2a444430fde8c29194d880d93eed5e8f>@@QBE@XZ; complete 106-byte body, 3 bound relocations."
 0x00555C78,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555D76,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555DBA,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00555D76,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ?commit_locale_name@_expandlocale_locale_name_cache@@QAEXQB_WI@Z; complete 67-byte body and 1 terminal INT3, 3 bound relocations."
+0x00555DBA,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ?commit_locale_name_cache_already_updated@_expandlocale_locale_name_cache@@QAEXQB_WI@Z; complete 52-byte body and 1 terminal INT3, 2 bound relocations."
 0x00555DEF,library,CrtLocaleInfo,exclude,high,"docs/CRT_LOCALE_INFO_COPY_ORIGIN_REVIEW.md; Complete 95B ___acrt_copy_locale_name body reviewed in six whole SDK contributions, all owned/linker INT3 and internal NOP alignment, original branch/HIGHLOW/callee roles, actual output widths and independently proved shared freea. Rejected 32B variant retained."
 0x00555E4F,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555E5A,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555E81,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00555EF1,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00555E5A,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ___acrt_uninitialize_locale; complete 39-byte body, 1 bound relocations."
+0x00555E81,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ___lc_lctowcs; complete 111-byte body and 1 terminal INT3, 6 bound relocations."
+0x00555EF1,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), ___lc_wcstolc; complete 316-byte body and 1 terminal INT3, 7 bound relocations."
 0x0055602E,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00556090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005560BF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00556495,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005564D6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00556090,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __copytlocinfo_nolock; complete 47-byte body, 1 bound relocations."
+0x005560BF,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __expandlocale; complete 981-byte body and 1 terminal INT3, 25 bound relocations."
+0x00556495,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __wcscats; complete 64-byte body and 1 terminal INT3, 2 bound relocations."
+0x005564D6,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __wsetlocale; complete 131-byte body, 6 bound relocations."
 0x00556559,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005566F6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005569E6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00556D97,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00556DC6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00556FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00556FDF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00557051,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0055710F,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0055717F,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00556D97,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _get_default_code_page; complete 47-byte body, 1 bound relocations."
+0x00556DC6,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47; complete 474-byte body, 18 bound relocations."
+0x00556FA0,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47_code_page; complete 62-byte body and 1 terminal INT3, 2 bound relocations."
+0x00556FDF,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47_language; complete 113-byte body and 1 terminal INT3, 4 bound relocations."
+0x00557051,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47_region; complete 189-byte body and 1 terminal INT3, 8 bound relocations."
+0x0055710F,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47_script; complete 111-byte body and 1 terminal INT3, 5 bound relocations."
+0x0055717F,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _string_is_alpha; complete 63-byte body, 2 bound relocations."
 0x005571C0,library,CrtHeap,exclude,high,"docs/CRT_HEAP_ALIGNED_ALLOCATION_ORIGIN_REVIEW.md; Complete 7B __query_new_mode body reviewed in seven whole SDK code contributions, including all owned INT3 alignment, original branches, state and import/callee roles."
 0x005571D0,library,CrtHeap,exclude,high,"docs/CRT_HEAP_ALIGNED_ALLOCATION_ORIGIN_REVIEW.md; Complete 47B __set_new_mode body reviewed in seven whole SDK code contributions, including all owned INT3 alignment, original branches, state and import/callee roles."
 0x005571FF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -6898,28 +6898,28 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00560BF1,compiler,CrtLocaleRefcount,exclude,high,"docs/CRT_LOCALE_REFCOUNT_BOUNDARY_REVIEW.md; Complete 18B LocaleUpdate_return_continuation partition reviewed in eight whole SDK locale_refcounting.obj contributions, full 129B update owner/28B SEH table and all original byte/branch/HIGHLOW/callee roles."
 0x00560C03,compiler,CrtLocaleRefcount,exclude,high,"docs/CRT_LOCALE_REFCOUNT_BOUNDARY_REVIEW.md; Complete 5B LocaleUpdate_abort_tail partition reviewed in eight whole SDK locale_refcounting.obj contributions, full 129B update owner/28B SEH table and all original byte/branch/HIGHLOW/callee roles."
 0x00560C09,library,CrtLocaleRefcount,exclude,high,"docs/CRT_LOCALE_REFCOUNT_BOUNDARY_REVIEW.md; Complete 80B __updatetlocinfoEx_nolock partition reviewed in eight whole SDK locale_refcounting.obj contributions, full 129B update owner/28B SEH table and all original byte/branch/HIGHLOW/callee roles."
-0x00560C59,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00560CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00560D79,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00560DD2,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00560E06,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005610E6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005611A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005612DD,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00560C59,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _GetLocaleNameFromDefault; complete 134-byte body and 1 terminal INT3, 5 bound relocations."
+0x00560CE0,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _GetLocaleNameFromLangCountry; complete 153-byte body, 3 bound relocations."
+0x00560D79,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _GetLocaleNameFromLanguage; complete 89-byte body, 3 bound relocations."
+0x00560DD2,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _GetPrimaryLen; complete 52-byte body, 0 bound relocations."
+0x00560E06,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _LangCountryEnumProcEx@12; complete 735-byte body and 1 terminal INT3, 16 bound relocations."
+0x005610E6,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _LanguageEnumProcEx@12; complete 185-byte body and 1 terminal INT3, 7 bound relocations."
+0x005611A0,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _ProcessCodePage; complete 240-byte body, 8 bound relocations."
+0x00561290,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _TestDefaultCountry; complete 77-byte body, 4 bound relocations."
+0x005612DD,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _TranslateName; complete 109-byte body, 1 bound relocations."
 0x0056134A,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561559,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005615FC,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561647,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005616E2,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561741,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056176D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005619C1,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561A92,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561AE6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561BC7,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561BEC,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00561C61,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00561559,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _CountryEnumProc@4; complete 163-byte body, 8 bound relocations."
+0x005615FC,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _GetLcidFromCountry; complete 75-byte body, 3 bound relocations."
+0x00561647,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _GetLcidFromLangCountry; complete 155-byte body, 4 bound relocations."
+0x005616E2,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _GetLcidFromLanguage; complete 95-byte body, 4 bound relocations."
+0x00561741,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _GetPrimaryLen; complete 44-byte body, 0 bound relocations."
+0x0056176D,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _LangCountryEnumProc@4; complete 596-byte body, 16 bound relocations."
+0x005619C1,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _LanguageEnumProc@4; complete 209-byte body, 9 bound relocations."
+0x00561A92,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _LcidFromHexString; complete 84-byte body, 0 bound relocations."
+0x00561AE6,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _ProcessCodePage; complete 225-byte body, 6 bound relocations."
+0x00561BC7,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _TestDefaultCountry; complete 37-byte body, 1 bound relocations."
+0x00561BEC,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _TestDefaultLanguage; complete 117-byte body, 3 bound relocations."
+0x00561C61,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _TranslateName; complete 103-byte body, 1 bound relocations."
 0x00561CC8,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00561EC0,library,CrtFloatControl,exclude,high,"docs/CRT_FLOAT_CONTROL_PUBLIC_ORIGIN_REVIEW.md; Complete 199B ___hw_cw_sse2 SDK archive contribution and original control flow reviewed, including all ordinary bytes, HIGHLOW fields, independent caller/callee roles and x87/MXCSR contracts. No authored or canonical exact credit."
 0x00561F90,library,CrtFloatControl,exclude,high,"docs/CRT_FLOAT_CONTROL_PUBLIC_ORIGIN_REVIEW.md; Complete 281B __clearfp SDK archive contribution and original control flow reviewed, including all ordinary bytes, HIGHLOW fields, independent caller/callee roles and x87/MXCSR contracts. No authored or canonical exact credit."

@@ -10,8 +10,9 @@ The [deleting-wrapper review](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) closes
 86 compiler-generated wrappers. The [PlayerRecord review](ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md)
 closes the record-specific load and progression functions. The [stone vtable review](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md)
 resolves game methods and two owned jump tables. The [UCRT input review](ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md)
-binds the full `input.obj` contributions. Folded controls stay pending. No native
-input changed; exact replay scope is zero.
+binds formatted-input and conversion contributions, and the [locale review](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md)
+binds modern and downlevel qualification helpers. Folded controls stay pending.
+No native input changed; exact replay scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
