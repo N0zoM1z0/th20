@@ -8,6 +8,9 @@
 #include "GraphicsApi.hpp"
 #include "NativeRendererAnmFindOrLoadView.hpp"
 #include "ProgressSaveManager.hpp"
+#include "Session.hpp"
+#include "TextLine.hpp"
+#include "Vector3.hpp"
 #include <cstring>
 #include "FunctionChain.hpp"
 #include "InputInf.hpp"
@@ -25,6 +28,16 @@ void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 extern const char native_front_resource_error_56f610[];
 // Five-entry spell groups, each terminated by a negative index.
 extern const std::int32_t title_spell_groups[][13][5];
+// "test", "Stage 1".."Stage 6", "Extra", "Clear".
+extern const char* stage_names[];
+extern const char progress_metadata_default_name[];
+extern ReplayRecord* current_replay_record;
+extern const char* player_names[];
+extern const char* shot_names[];
+extern const char* difficulty_names[];
+extern const char* stage_short_names[];
+// Characters offered by the replay-name entry; the last three are commands.
+extern const char* name_entry_characters;
 
 std::int32_t TitleInf::load() {
     update_node = register_update_disabled(11, title_update_callback, this);
@@ -72,6 +85,217 @@ std::int32_t TitleInf::spell_group_attempted(std::int32_t group, std::int32_t ro
             return 1;
     }
     return 0;
+}
+
+std::int32_t TitleInf::draw_practice_select() {
+    switch (substate) {
+    case 2:
+    case 3: {
+        Vector3 position(80.0f, 80.0f, 0.0f);
+        current_ascii->set_font(7);
+        if (mode_timer.at_least(10) || substate == 3) {
+            position.x = 330.0f;
+            position.y = 170.0f;
+            for (std::int32_t stage = 1; stage < 7; stage++) {
+                if (cursor_24.selected(stage - 1)) {
+                    if (progress_save_manager_5c6108->primary_profile()
+                            ->practice[session.mode()][stage - 1].available()) {
+                        if (substate != 3 || mode_timer % 4 < 2)
+                            current_ascii->set_color(0xFFFFFF00);
+                        else
+                            current_ascii->set_color(0xFF000000);
+                    } else {
+                        current_ascii->set_color(0xFFDFDFDF);
+                    }
+                } else {
+                    current_ascii->set_color(0xFF808080);
+                }
+                if (!progress_save_manager_5c6108->primary_profile()
+                         ->practice[session.mode()][stage - 1].available()) {
+                    current_ascii->render_format(position, "%s", stage_names[stage]);
+                    position.x += 144.0f;
+                    current_ascii->render_format(position, "---------");
+                    position.x -= 144.0f;
+                } else {
+                    current_ascii->render_format(position, "%s", stage_names[stage]);
+                    position.x += 144.0f;
+                    current_ascii->render_format(
+                        position, "%.7d0", progress_save_manager_5c6108->primary_profile()
+                                                ->practice[session.mode()][stage - 1].score);
+                    position.x -= 144.0f;
+                }
+                position.y += 34.0f;
+            }
+        }
+        current_ascii->set_color(0xFFFFFFFF);
+        current_ascii->set_shadow(0);
+        current_ascii->set_font(0);
+        break;
+    }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::draw_spell_practice() {
+    switch (substate) {
+    case 3:
+        if (mode == 20) break;
+    case 1:
+    case 2: {
+        Vector3 position(330.0f, 191.0f, 0.0f);
+        current_ascii->set_font(2);
+        current_ascii->set_shadow(1);
+        for (std::int32_t entry = 0; entry < 5; entry++) {
+            const std::int32_t spell = entry_spells[entry];
+            if (spell > -1) {
+                if (mode == 20 && entry == cursor_24.current_value()) {
+                    if (progress_save_manager_5c6108->profile(
+                            session.primary_profile_kind(), session.primary_character_index())
+                            ->spells[spell].captures[1] != 0)
+                        current_ascii->set_color(0xFF90D0FF);
+                    else
+                        current_ascii->set_color(0xFFB0B0B0);
+                } else {
+                    if (progress_save_manager_5c6108->profile(
+                            session.primary_profile_kind(), session.primary_character_index())
+                            ->spells[spell].captures[1] != 0)
+                        current_ascii->set_color(0xFF60A0C0);
+                    else
+                        current_ascii->set_color(0xFF404040);
+                }
+                if (progress_save_manager_5c6108->fallback_profile()->spells[spell].attempts[0] != 0 ||
+                    progress_save_manager_5c6108->fallback_profile()->spells[spell].attempts[1] != 0) {
+                    current_ascii->render_format(
+                        position, "SCORE %8llu0  %4d/%4d",
+                        progress_save_manager_5c6108->profile(
+                            session.primary_profile_kind(), session.primary_character_index())
+                            ->spells[spell].field_d8,
+                        progress_save_manager_5c6108->profile(
+                            session.primary_profile_kind(), session.primary_character_index())
+                            ->spells[spell].captures[1],
+                        progress_save_manager_5c6108->profile(
+                            session.primary_profile_kind(), session.primary_character_index())
+                            ->spells[spell].attempts[1]);
+                    if (progress_save_manager_5c6108->profile(
+                            session.primary_profile_kind(), session.primary_character_index())
+                            ->spells[spell].captures[0] != 0)
+                        current_ascii->set_color(0xFF206060);
+                    else
+                        current_ascii->set_color(0xFF404040);
+                    position.y += 10.0f;
+                    if (progress_spell_defaults[spell] <= 4) {
+                        current_ascii->render_format(
+                            position, "GAME MODE        %4d/%4d",
+                            progress_save_manager_5c6108->profile(
+                                session.primary_profile_kind(), session.primary_character_index())
+                                ->spells[spell].captures[0],
+                            progress_save_manager_5c6108->profile(
+                                session.primary_profile_kind(), session.primary_character_index())
+                                ->spells[spell].attempts[0]);
+                    }
+                    position.y -= 10.0f;
+                } else {
+                    current_ascii->render_format(position, "SCORE        00  ----/----");
+                }
+            }
+            position.y += 44.0f;
+        }
+        current_ascii->set_font(0);
+        current_ascii->set_shadow(0);
+        current_ascii->set_color(0xFFFFFFFF);
+        break;
+    }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::draw_replay_save() {
+    switch (substate) {
+    case 2: {
+        Vector3 position(58.0f, 80.0f, 0.0f);
+        current_ascii->set_shadow(1);
+        for (std::int32_t slot = 0; slot < 25; slot++) {
+            if (cursor_24.selected(slot))
+                current_ascii->set_color(0xFFFFFF00);
+            else
+                current_ascii->set_color(0xFF808080);
+            if (replay_records[slot] != nullptr) {
+                ReplayInfo* const info = replay_records[slot]->info();
+                std::tm parts{};
+                localtime_s(&parts, &info->timestamp);
+                current_ascii->render_format(
+                    position, "No.%.2d %s %.2d/%.2d/%.2d %.2d:%.2d %s %s %s %2.1f%%", slot + 1,
+                    info->name, parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday,
+                    parts.tm_hour, parts.tm_min, player_names[info->character],
+                    shot_names[info->shot[0]], difficulty_names[info->difficulty],
+                    stage_short_names[info->stage], info->slowdown);
+            } else {
+                current_ascii->render_format(
+                    position,
+                    "No.%.2d -------- --/--/-- --:-- ------ ------- ------- --- ---%%", slot + 1);
+            }
+            position.y += 15.0f;
+        }
+        current_ascii->set_color(0xFFFFFFFF);
+        current_ascii->set_shadow(0);
+        break;
+    }
+    case 3: {
+        const std::int32_t slot = replay_slot;
+        Vector3 position(58.0f, 240.0f, 0.0f);
+        if (mode_timer.less_than(10)) {
+            position.y = (static_cast<float>(replay_slot * 15 + 80) - 240.0f) *
+                             (10.0f - mode_timer.fraction()) / 10.0f + 240.0f;
+        }
+        ReplayInfo* const info = current_replay_record->info();
+        std::tm parts;
+        localtime_s(&parts, &info->timestamp);
+        current_ascii->render_format(
+            position, "No.%.2d %s %.2d/%.2d/%.2d %.2d:%.2d %s %s %s %2.1f%%", slot + 1,
+            progress_metadata_default_name, parts.tm_year % 100, parts.tm_mon + 1,
+            parts.tm_mday, parts.tm_hour, parts.tm_min,
+            player_names[info->character * 9 + info->shot[0]],
+            difficulty_names[info->difficulty], stage_short_names[8], info->slowdown);
+        if (mode_timer.at_least(10)) {
+            const std::int32_t character_count = std::strlen(name_entry_characters);
+            Vector3 name_position(112.0f, 240.0f, 0.0f);
+            current_ascii->set_color(0xFFFFFFFF);
+            current_ascii->render_format(name_position, "%s", replay_name);
+            name_position.x += replay_name_length * 9;
+            if (replay_name_length == 8) name_position.x -= 9.0f;
+            current_ascii->set_color(0xFFFFFF00);
+            current_ascii->render_format(name_position, "_");
+            current_ascii->set_color(0xFFFFFFFF);
+            name_position.x = 48.0f;
+            Vector3 key_position(212.0f, 360.0f, 0.0f);
+            for (std::int32_t key = 0; key < character_count; key++) {
+                if (name_cursor.selected(key))
+                    current_ascii->set_color(0xFFFFFF00);
+                else
+                    current_ascii->set_color(0xFF808080);
+                if (key < character_count - 3) {
+                    current_ascii->render_format(key_position, "%c", name_entry_characters[key]);
+                } else {
+                    current_ascii->render_format(
+                        key_position, "%c",
+                        key == character_count - 3 ? 0x81
+                                                   : (key == character_count - 2 ? 0x7F : 0x80));
+                }
+                if (key % 13 == 12) {
+                    key_position.x = 320.0f - 108.0f;
+                    key_position.y += 16.0f;
+                } else {
+                    key_position.x += 18.0f;
+                }
+            }
+            current_ascii->set_color(0xFFFFFFFF);
+        }
+        current_ascii->set_color(0xFFFFFFFF);
+        current_ascii->set_shadow(0);
+        break;
+    }
+    }
+    return 1;
 }
 
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state) {

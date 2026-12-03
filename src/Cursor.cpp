@@ -79,4 +79,5 @@ void Cursor::exclude(std::uint32_t value) {
         if (current >= count) current = 0;
     }
 }
+std::int32_t Cursor::current_value() const { return current; }
 } // namespace th20

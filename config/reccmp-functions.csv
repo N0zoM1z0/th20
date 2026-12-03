@@ -2652,3 +2652,6 @@ th20::ProgressSaveManager::pop_metadata,0x0052C320,function
 th20::ProgressSaveManager::profile_statistic,0x0052C440,function
 th20::ProgressSaveManager::any_configuration_available,0x0052C870,function
 th20::TitleInf::spell_group_attempted,0x0052CB30,function
+th20::TitleInf::draw_replay_save,0x005277F0,function
+th20::TitleInf::draw_spell_practice,0x00528A50,function
+th20::TitleInf::draw_practice_select,0x00529B40,function

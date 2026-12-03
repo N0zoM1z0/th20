@@ -4,6 +4,7 @@
 // the remaining storage is kept as unreviewed bytes.
 #include "AnimationHandle.hpp"
 #include "Cursor.hpp"
+#include "ReplayRecords.hpp"
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
 #include <array>
@@ -27,7 +28,17 @@ public:
     std::array<AnimationHandle, 139> handles;
     AnimationHandle handle_390;
     std::array<AnimationHandle, 16> entry_handles;
-    std::uint8_t unresolved_3d4[0x5510];
+    std::uint8_t unresolved_3d4[0x5300];
+    // Replay-name entry: the typed name, its length and the character cursor.
+    char replay_name[10];
+    std::int32_t replay_name_length;
+    std::int32_t field_56e4;
+    Cursor name_cursor;
+    std::int32_t field_5734;
+    std::int32_t replay_slot;
+    std::int32_t field_573c;
+    std::array<ReplayRecord*, 100> replay_records;
+    std::uint8_t unresolved_58d0[0x14];
     // Spell-default indices for the five entries; negative means unused.
     std::int32_t entry_spells[5];
     std::uint8_t unresolved_58f8[0x80];
@@ -42,6 +53,12 @@ public:
     std::int32_t select_entry(std::int32_t selected);
     // True when any spell of a title group has been attempted.
     std::int32_t spell_group_attempted(std::int32_t group, std::int32_t row);
+    // Draws the six practice-stage rows and their best scores.
+    std::int32_t draw_practice_select();
+    // Draws the five spell-practice entries with their capture records.
+    std::int32_t draw_spell_practice();
+    // Draws the replay slots (substate 2) or the replay-name entry (substate 3).
+    std::int32_t draw_replay_save();
 
     void set_mode(std::int32_t next);
     void set_substate(std::int32_t next);
@@ -67,6 +84,9 @@ static_assert(offsetof(TitleInf, cursor_108) == 0x108);
 static_assert(offsetof(TitleInf, mode_timer) == 0x154);
 static_assert(offsetof(TitleInf, handles) == 0x164);
 static_assert(offsetof(TitleInf, entry_handles) == 0x394);
+static_assert(offsetof(TitleInf, replay_name) == 0x56D4);
+static_assert(offsetof(TitleInf, name_cursor) == 0x56E8);
+static_assert(offsetof(TitleInf, replay_records) == 0x5740);
 static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
 static_assert(sizeof(TitleInf) == 0x5978);
 #endif

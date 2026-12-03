@@ -38,6 +38,7 @@ struct Cursor {
     // Callers always pass zero; the native wrappers ignore the argument.
     void next(std::int32_t unused = 0);
     void prev(std::int32_t unused = 0);
+    std::int32_t current_value() const;
     std::int32_t forward(std::int32_t steps);
     std::int32_t back(std::int32_t steps);
     // Adds VALUE to the exclusions unless already present, then advances

@@ -10099,7 +10099,7 @@ relocations = [
   { offset = 0xa3, type = "DIR32", symbol = "?progress_score_default_name@th20@@3QBDB", target = 0x00573710 },
   { offset = 0xc1, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
   { offset = 0x14e, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
-  { offset = 0x161, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAIA", target = 0x005AF058 },
+  { offset = 0x161, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAHA", target = 0x005AF058 },
   { offset = 0x17c, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
 ]
 
@@ -49269,7 +49269,7 @@ relocations = [
 [units.title_enable]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::enable"]
 symbol = "?enable@TitleInf@th20@@UAEXXZ"
 target_address = 0x0051FD20
@@ -49285,7 +49285,7 @@ relocations = [
 [units.title_set_mode]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::set_mode"]
 symbol = "?set_mode@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CED0
@@ -49297,7 +49297,7 @@ relocations = [
 [units.title_set_substate]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::set_substate"]
 symbol = "?set_substate@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CE50
@@ -49309,7 +49309,7 @@ relocations = [
 [units.title_spawn_handle]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::spawn_handle"]
 symbol = "?spawn_handle@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CF80
@@ -49323,7 +49323,7 @@ relocations = [
 [units.title_interrupt_and_clear_handle]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::interrupt_and_clear_handle"]
 symbol = "?interrupt_and_clear_handle@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CC30
@@ -49339,7 +49339,7 @@ relocations = [
 [units.title_interrupt_handle]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::interrupt_handle"]
 symbol = "?interrupt_handle@TitleInf@th20@@QAEXHH@Z"
 target_address = 0x0052CCD0
@@ -49353,7 +49353,7 @@ relocations = [
 [units.title_retire_handle]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::retire_handle"]
 symbol = "?retire_handle@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CDF0
@@ -49367,7 +49367,7 @@ relocations = [
 [units.title_send_event_2]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::send_event_2"]
 symbol = "?send_event_2@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CBF0
@@ -49381,7 +49381,7 @@ relocations = [
 [units.title_send_event_3]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::send_event_3"]
 symbol = "?send_event_3@TitleInf@th20@@QAEXH@Z"
 target_address = 0x0052CC90
@@ -49395,7 +49395,7 @@ relocations = [
 [units.title_send_event]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::send_event"]
 symbol = "?send_event@TitleInf@th20@@QAEXHH@Z"
 target_address = 0x0052CD10
@@ -49409,7 +49409,7 @@ relocations = [
 [units.title_handle_alive]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::handle_alive"]
 symbol = "?handle_alive@TitleInf@th20@@QAEHH@Z"
 target_address = 0x0052C750
@@ -49423,7 +49423,7 @@ relocations = [
 [units.title_find_child]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::find_child"]
 symbol = "?find_child@TitleInf@th20@@QAE?AUAnimationHandle@2@HH@Z"
 target_address = 0x0052C240
@@ -49436,7 +49436,7 @@ relocations = [
 [units.title_release_file]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::release_title_file"]
 symbol = "?release_title_file@TitleInf@th20@@QAEXXZ"
 target_address = 0x0052C1F0
@@ -49449,7 +49449,7 @@ relocations = [
 [units.title_update_callback]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::title_update_callback"]
 symbol = "?title_update_callback@th20@@YAHPAX@Z"
 target_address = 0x0052C1E0
@@ -49461,7 +49461,7 @@ relocations = [
 [units.title_draw_callback]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::title_draw_callback"]
 symbol = "?title_draw_callback@th20@@YAHPAX@Z"
 target_address = 0x0052C210
@@ -49737,7 +49737,7 @@ relocations = []
 [units.title_load]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::load"]
 symbol = "?load@TitleInf@th20@@QAEHXZ"
 target_address = 0x0051F3C0
@@ -49765,7 +49765,7 @@ relocations = [
 [units.title_select_entry]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::select_entry"]
 symbol = "?select_entry@TitleInf@th20@@QAEHH@Z"
 target_address = 0x0051FD80
@@ -49775,20 +49775,20 @@ relocations = [
   { offset = 0x48, type = "REL32", symbol = "?bullet_animation_handle_valid@th20@@YIHAAUAnimationHandle@1@@Z", target = 0x00485A10 },
   { offset = 0x64, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x6B, type = "REL32", symbol = "?cancel_animation_handle_mode2@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486310 },
-  { offset = 0x90, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAIA", target = 0x005AF058 },
+  { offset = 0x90, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAHA", target = 0x005AF058 },
   { offset = 0x9C, type = "REL32", symbol = "?send_event_2@TitleInf@th20@@QAEXH@Z", target = 0x0052CBF0 },
   { offset = 0xB6, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0xBD, type = "REL32", symbol = "?bullet_animation_handle_valid@th20@@YIHAAUAnimationHandle@1@@Z", target = 0x00485A10 },
   { offset = 0xD9, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0BA@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0xE0, type = "REL32", symbol = "?cancel_animation_handle_mode3@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486350 },
-  { offset = 0x105, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAIA", target = 0x005AF058 },
+  { offset = 0x105, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAHA", target = 0x005AF058 },
   { offset = 0x111, type = "REL32", symbol = "?send_event_3@TitleInf@th20@@QAEXH@Z", target = 0x0052CC90 },
 ]
 
 [units.title_spell_group_attempted]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::TitleInf::spell_group_attempted"]
 symbol = "?spell_group_attempted@TitleInf@th20@@QAEHHH@Z"
 target_address = 0x0052CB30
@@ -49804,7 +49804,7 @@ relocations = [
 [units.title_sample_keyboard]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::title_sample_keyboard"]
 symbol = "?title_sample_keyboard@th20@@YAHPAE@Z"
 target_address = 0x0051F310
@@ -49886,5 +49886,297 @@ relocations = [
   { offset = 0x70, type = "REL32", symbol = "??A?$array@I$06@std@@QAEAAII@Z", target = 0x00414580 },
   { offset = 0x84, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0x9C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+
+# CLAUDE/TITLE-04: TitleInf practice, spell-practice and replay-save draws, docs/TITLE_INF_RECONSTRUCTION.md.
+[units.title_draw_practice_select]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::draw_practice_select"]
+symbol = "?draw_practice_select@TitleInf@th20@@QAEHXZ"
+target_address = 0x00529B40
+size = 825
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x3B, type = "DIR32", symbol = "__real@42a00000", target = 0x0056FA30 },
+  { offset = 0x49, type = "DIR32", symbol = "__real@42a00000", target = 0x0056FA30 },
+  { offset = 0x56, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x5E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x63, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x7A, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x96, type = "DIR32", symbol = "__real@43a50000", target = 0x00575684 },
+  { offset = 0xA3, type = "DIR32", symbol = "__real@432a0000", target = 0x00575668 },
+  { offset = 0xDC, type = "REL32", symbol = "?selected@Cursor@th20@@QBEHH@Z", target = 0x0046B1B0 },
+  { offset = 0xEA, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0xEF, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
+  { offset = 0xFC, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x101, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x120, type = "REL32", symbol = "?available@PracticeScore@th20@@QBE_NXZ", target = 0x0052CA30 },
+  { offset = 0x145, type = "REL32", symbol = "??LTimer@th20@@QBEHH@Z", target = 0x00472040 },
+  { offset = 0x155, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x15A, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x168, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x16D, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x17B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x180, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x18E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x193, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x19A, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x19F, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
+  { offset = 0x1AC, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x1B1, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x1D0, type = "REL32", symbol = "?available@PracticeScore@th20@@QBE_NXZ", target = 0x0052CA30 },
+  { offset = 0x1E1, type = "DIR32", symbol = "?stage_names@th20@@3PAPBDA", target = 0x005AFFA8 },
+  { offset = 0x1E7, type = "DIR32", symbol = "$SG189222", target = 0x0056E0E4 },
+  { offset = 0x1F1, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1F7, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x207, type = "DIR32", symbol = "__real@43100000", target = 0x00570AD4 },
+  { offset = 0x211, type = "DIR32", symbol = "$SG189223", target = 0x00575124 },
+  { offset = 0x21A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x220, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x230, type = "DIR32", symbol = "__real@43100000", target = 0x00570AD4 },
+  { offset = 0x244, type = "DIR32", symbol = "?stage_names@th20@@3PAPBDA", target = 0x005AFFA8 },
+  { offset = 0x24A, type = "DIR32", symbol = "$SG189224", target = 0x0056E0E4 },
+  { offset = 0x254, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x25A, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x26A, type = "DIR32", symbol = "__real@43100000", target = 0x00570AD4 },
+  { offset = 0x275, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x27A, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
+  { offset = 0x287, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x28C, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x2BE, type = "DIR32", symbol = "$SG189225", target = 0x00575130 },
+  { offset = 0x2C8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x2CE, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x2DE, type = "DIR32", symbol = "__real@43100000", target = 0x00570AD4 },
+  { offset = 0x2F0, type = "DIR32", symbol = "__real@42080000", target = 0x00575654 },
+  { offset = 0x302, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x307, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x30F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x314, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x31C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x321, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x331, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.title_draw_spell_practice]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::draw_spell_practice"]
+symbol = "?draw_spell_practice@TitleInf@th20@@QAEHXZ"
+target_address = 0x00528A50
+size = 1380
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x53, type = "DIR32", symbol = "__real@433f0000", target = 0x00570AE0 },
+  { offset = 0x61, type = "DIR32", symbol = "__real@43a50000", target = 0x00575684 },
+  { offset = 0x6E, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x76, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x7B, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x83, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x88, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0xD7, type = "REL32", symbol = "?current_value@Cursor@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0xE1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xE6, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0xEE, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xF3, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x104, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x109, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x11D, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x13A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x13F, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x14D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x152, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x15A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x15F, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x167, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x16C, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x17D, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x182, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x196, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x1B3, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1B8, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x1C6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x1CB, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x1D2, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x1D7, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
+  { offset = 0x1EB, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x203, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x208, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
+  { offset = 0x21C, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x237, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23C, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x244, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x249, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x25A, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x25F, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x273, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x28A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x28F, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x297, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x29C, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x2AD, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x2B2, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x2CE, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x2DD, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x2E2, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x2ED, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x2F2, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x306, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x30B, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x31F, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x352, type = "DIR32", symbol = "$SG189252", target = 0x0057557C },
+  { offset = 0x35B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x361, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x369, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x36E, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x376, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x37B, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x38C, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x391, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x3A5, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x3C2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x3C7, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x3D5, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x3DA, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x3E8, type = "DIR32", symbol = "__real@41200000", target = 0x0056E734 },
+  { offset = 0x3F7, type = "DIR32", symbol = "?progress_spell_defaults@th20@@3PAHA", target = 0x005AF058 },
+  { offset = 0x403, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x408, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x410, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x415, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x426, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x42B, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x43F, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x459, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x45E, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
+  { offset = 0x469, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x46E, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
+  { offset = 0x488, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAUProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x48D, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
+  { offset = 0x4AF, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x4CF, type = "DIR32", symbol = "$SG189256", target = 0x00575594 },
+  { offset = 0x4D8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x4DE, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x4EE, type = "DIR32", symbol = "__real@41200000", target = 0x0056E734 },
+  { offset = 0x4FA, type = "DIR32", symbol = "$SG189257", target = 0x005755B0 },
+  { offset = 0x504, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x50A, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x51A, type = "DIR32", symbol = "__real@42300000", target = 0x00570ACC },
+  { offset = 0x52C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x531, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x539, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x53E, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x546, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x54B, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x55C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.title_draw_replay_save]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::draw_replay_save"]
+symbol = "?draw_replay_save@TitleInf@th20@@QAEHXZ"
+target_address = 0x005277F0
+size = 1793
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x4B, type = "DIR32", symbol = "__real@42a00000", target = 0x0056FA30 },
+  { offset = 0x59, type = "DIR32", symbol = "__real@42680000", target = 0x0056ED10 },
+  { offset = 0x66, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x6E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x73, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0xBA, type = "REL32", symbol = "?selected@Cursor@th20@@QBEHH@Z", target = 0x0046B1B0 },
+  { offset = 0xC9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xCE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xDC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xE1, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x103, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x12D, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x134, type = "REL32", symbol = "?info@ReplayRecord@th20@@QBEPAUReplayInfo@2@XZ", target = 0x00421810 },
+  { offset = 0x16A, type = "REL32", symbol = "_localtime_s", target = 0x004AC270 },
+  { offset = 0x196, type = "DIR32", symbol = "?stage_short_names@th20@@3PAPBDA", target = 0x005AFFD0 },
+  { offset = 0x1AA, type = "DIR32", symbol = "?difficulty_names@th20@@3PAPBDA", target = 0x005AFF90 },
+  { offset = 0x1C7, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x1DB, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x211, type = "DIR32", symbol = "$SG189289", target = 0x005753A8 },
+  { offset = 0x21B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x221, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x235, type = "DIR32", symbol = "$SG189290", target = 0x00575180 },
+  { offset = 0x23F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x245, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x255, type = "DIR32", symbol = "__real@41700000", target = 0x0056F2FC },
+  { offset = 0x267, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x26C, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x274, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x279, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x2A0, type = "DIR32", symbol = "__real@43700000", target = 0x0056F108 },
+  { offset = 0x2AE, type = "DIR32", symbol = "__real@42680000", target = 0x0056ED10 },
+  { offset = 0x2BB, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x2D8, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
+  { offset = 0x2F8, type = "DIR32", symbol = "__real@43700000", target = 0x0056F108 },
+  { offset = 0x30E, type = "REL32", symbol = "?fraction@Timer@th20@@QBEMXZ", target = 0x00423BD0 },
+  { offset = 0x31C, type = "DIR32", symbol = "__real@41200000", target = 0x0056E734 },
+  { offset = 0x338, type = "DIR32", symbol = "__real@41200000", target = 0x0056E734 },
+  { offset = 0x340, type = "DIR32", symbol = "__real@43700000", target = 0x0056F108 },
+  { offset = 0x34B, type = "DIR32", symbol = "?current_replay_record@th20@@3PAUReplayRecord@1@A", target = 0x005C60FC },
+  { offset = 0x350, type = "REL32", symbol = "?info@ReplayRecord@th20@@QBEPAUReplayInfo@2@XZ", target = 0x00421810 },
+  { offset = 0x369, type = "REL32", symbol = "_localtime_s", target = 0x004AC270 },
+  { offset = 0x390, type = "DIR32", symbol = "?stage_short_names@th20@@3PAPBDA", target = 0x005AFFD0 },
+  { offset = 0x3A4, type = "DIR32", symbol = "?difficulty_names@th20@@3PAPBDA", target = 0x005AFF90 },
+  { offset = 0x3CE, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x3F3, type = "DIR32", symbol = "?progress_metadata_default_name@th20@@3QBDB", target = 0x005724AC },
+  { offset = 0x402, type = "DIR32", symbol = "$SG189293", target = 0x005753A8 },
+  { offset = 0x40C, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x412, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x431, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x442, type = "DIR32", symbol = "?name_entry_characters@th20@@3PBDB", target = 0x005AFF7C },
+  { offset = 0x448, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },
+  { offset = 0x463, type = "DIR32", symbol = "__real@43700000", target = 0x0056F108 },
+  { offset = 0x471, type = "DIR32", symbol = "__real@42e00000", target = 0x0056F090 },
+  { offset = 0x47E, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x486, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x48B, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x49A, type = "DIR32", symbol = "$SG189295", target = 0x0056E0E4 },
+  { offset = 0x4A4, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x4AA, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x4DE, type = "DIR32", symbol = "__real@41100000", target = 0x0056F7A4 },
+  { offset = 0x4EE, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x4F3, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x4F8, type = "DIR32", symbol = "$SG189297", target = 0x00572524 },
+  { offset = 0x501, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x507, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x512, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x517, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x51F, type = "DIR32", symbol = "__real@42400000", target = 0x0056FB7C },
+  { offset = 0x536, type = "DIR32", symbol = "__real@43b40000", target = 0x0056FE88 },
+  { offset = 0x544, type = "DIR32", symbol = "__real@43540000", target = 0x00575674 },
+  { offset = 0x551, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x59F, type = "REL32", symbol = "?selected@Cursor@th20@@QBEHH@Z", target = 0x0046B1B0 },
+  { offset = 0x5AE, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x5B3, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x5C1, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x5C6, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x5DD, type = "DIR32", symbol = "?name_entry_characters@th20@@3PBDB", target = 0x005AFF7C },
+  { offset = 0x5EC, type = "DIR32", symbol = "$SG189302", target = 0x005753A4 },
+  { offset = 0x5F5, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x5FB, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x65C, type = "DIR32", symbol = "$SG189303", target = 0x005753A4 },
+  { offset = 0x665, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x66B, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x689, type = "DIR32", symbol = "__real@43a00000", target = 0x0056F10C },
+  { offset = 0x691, type = "DIR32", symbol = "__real@42d80000", target = 0x00572658 },
+  { offset = 0x6A3, type = "DIR32", symbol = "__real@41800000", target = 0x0056CD90 },
+  { offset = 0x6B7, type = "DIR32", symbol = "__real@41900000", target = 0x00572644 },
+  { offset = 0x6C9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x6CE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x6D7, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x6DC, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x6E4, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x6E9, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x6F9, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 

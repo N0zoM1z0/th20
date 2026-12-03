@@ -111,6 +111,42 @@ Findings:
 - The keyboard sampler's native layout is `if (enabled) { ...; return 1; } return 0;`.
   Starting with an early `return 0` reorders the blocks.
 
+## Title substate draws
+
+The first three large title substates now replay exactly (3,998 bytes):
+
+| Address | Member | Size |
+| --- | --- | ---: |
+| `0x005277F0` | `draw_replay_save`: the 25 replay slots, or the name-entry keyboard | 1,793 |
+| `0x00528A50` | `draw_spell_practice`: five spell entries with score, capture and attempt counts | 1,380 |
+| `0x00529B40` | `draw_practice_select`: six practice stages with their best scores | 825 |
+
+Findings:
+
+- **`TitleInf.cpp` uses `/fp:strict`.** `draw_replay_save` computes
+  `320.0f - 108.0f` at run time. `/fp:precise` folds it and the body comes out 8
+  bytes short. All 22 members also match under `/fp:strict`, so the whole source
+  now uses it.
+- **Replay types.** TitleInf +0x5740 is a zero-initialized
+  `std::array<ReplayRecord*, 100>`: the constructor stores the first element, then
+  memsets the rest. Its first 25 entries are the save slots. `ReplayRecord` keeps
+  its summary pointer at +0x1C, read through the folded getter `0x00421810`.
+  `ReplayInfo` (in `ReplayRecords.hpp`) types the name, timestamp, slowdown,
+  character, shot, difficulty and stage fields that the list prints.
+- `0x004AC270` is the UCRT inline `localtime_s`. The source calls the real
+  function on a `std::tm`, value-initialized in the slot list and uninitialized
+  in the name entry, as in the native code.
+- **The original passes an extra argument.** In the slot list the format has
+  three `%s` after the time, but the call passes four name strings (character,
+  shot, difficulty, stage) before the slowdown. The source passes all four.
+- **Signed spell defaults.** The spell-practice draw compares
+  `progress_spell_defaults[spell] <= 4` with `jg`, so the table is now `int32_t`.
+  Its manifest symbol changed from `3PAIA` to `3PAHA`.
+- **Ambiguous constants and literals.** Some `__real@` constants and short
+  literals occur more than once in `.rdata`. The bindings use the standalone,
+  4-aligned narrow copy and reject copies inside float arrays or UTF-16
+  strings. `"%s"` is a single pooled literal at `0x56E0E4`.
+
 ## Still open
 
 - With the batch, every callee of `0x005277F0` (1,793 bytes), `0x00528A50`

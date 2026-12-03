@@ -2649,3 +2649,6 @@ th20::ProgressSaveManager::pop_metadata
 th20::ProgressSaveManager::profile_statistic
 th20::ProgressSaveManager::any_configuration_available
 th20::TitleInf::spell_group_attempted
+th20::TitleInf::draw_replay_save
+th20::TitleInf::draw_spell_practice
+th20::TitleInf::draw_practice_select
