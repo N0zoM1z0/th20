@@ -179,28 +179,28 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040DE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040DE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040DEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040DEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040DF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040DEC0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 140-byte .?AV_System_error@std@@ body; vptr 0x0056C4E8 at 0x0040DF25; EH 0x005677AD / FuncInfo 0x005A9328.
+0x0040DF50,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 165-byte .?AV_System_error@std@@ body; vptr 0x0056C4E8 at 0x0040DFCE; EH 0x005677DD / FuncInfo 0x005A9354.
+0x0040E000,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 55-byte .?AV_System_error@std@@ body; vptr 0x0056C4E8 at 0x0040E018.
 0x0040E040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040E070,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 39-byte .?AVbad_alloc@std@@ body; vptr 0x0056C49C at 0x0040E08A.
+0x0040E0A0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVbad_alloc@std@@ body; vptr 0x0056C49C at 0x0040E0B8.
+0x0040E0D0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVbad_array_new_length@std@@ body; vptr 0x0056C4A8 at 0x0040E0E8.
 0x0040E100,library,CrtAllocation,exclude,high,"docs/CRT_ALLOCATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 36B ??0bad_array_new_length@std@@QAE@XZ reviewed against full CRT contribution or natural pinned-header emission; original flow, shared failure entries, relocation roles and complete exception-type records reconciled."
 0x0040E130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040E160,library,CrtExceptionMessageLifetime,exclude,high,"docs/CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md; Complete 60B ??0exception@std@@QAE@ABV01@@Z reviewed in eleven whole class/message/header/string contributions: 579B instructions, full 342B class/throw/string metadata and 6B zero data alignment. Natural pinned-header variants, canonical class-specific deleting bindings and all branches/relocation roles retained; constructor/alias negatives preserved."
-0x0040E1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040E1A0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 89-byte .?AVexception@std@@ body; vptr 0x0056C47C at 0x0040E1B8.
+0x0040E200,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 47-byte .?AVexception@std@@ body; vptr 0x0056C47C at 0x0040E20C.
 0x0040E230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040E260,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 176-byte .?AVfilesystem_error@filesystem@std@@ body; vptr 0x0056C55C at 0x0040E2A0; EH 0x00567823 / FuncInfo 0x005A9468.
+0x0040E310,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 262-byte .?AVfilesystem_error@filesystem@std@@ body; vptr 0x0056C55C at 0x0040E359; EH 0x0056786B / FuncInfo 0x005A93F0.
 0x0040E420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040E450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040E470,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVruntime_error@std@@ body; vptr 0x0056C4DC at 0x0040E488.
+0x0040E4A0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 42-byte .?AVruntime_error@std@@ body; vptr 0x0056C4DC at 0x0040E4BD.
+0x0040E4D0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x0040E4E8.
+0x0040E500,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 41-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x0040E51C.
+0x0040E530,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 45-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x0040E550.
 0x0040E560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040E580,compiler,AnimationPmr,exclude,high,CORE/EXACT-135: Actual compressed-pair caller and nested union destruction establish an implicit SDK string-value destructor. Destructor tombstones are disabled in the pinned configuration. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md.
 0x0040E5A0,library,ProgressFileSdk,exclude,high,"CORE/EXACT-128: Complete 29-byte native std::string::~basic_string body, actual receiver/argument/result flow and pinned SDK implementation independently establish library origin. Whole fresh compiled callee agrees outside relocation fields; no standalone canonical unit or authored exact credit is claimed. This is independent support for the complete load root, whose own relocations are strictly replayed. See docs/PROGRESS_LOAD_LIFETIME_EXACT_RECONSTRUCTION.md."
@@ -297,7 +297,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004100A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004100C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004100E0,authored,ArchiveCrypt,authored,high,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md."
-0x004102A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004102A0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 151-byte .?AV_System_error_category@std@@ body; vtable 0x0056C528 slot 3; EH 0x005679A0 / FuncInfo 0x005A91B8.
 0x00410340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00410360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00410390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -322,12 +322,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004111F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00411300,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 55-byte .?AV_Generic_error_category@std@@ body; vtable 0x0056C504 slot 2.
+0x00411340,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 222-byte .?AV_System_error_category@std@@ body; vtable 0x0056C528 slot 2; EH 0x00567B4D / FuncInfo 0x005A9380.
 0x00411420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00411550,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_Generic_error_category@std@@ body; vtable 0x0056C504 slot 1.
+0x00411560,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_System_error_category@std@@ body; vtable 0x0056C528 slot 1.
 0x00411570,unknown,EnemyDrop,review,unknown,CORE/EXACT-149; docs/ENEMY_DROP_PROTOCOL_RECONSTRUCTION.md; Complete22-byte base-kind setter at actual pattern+4. Ghidra Gdiplus setter label does not establish owner or origin; the independent ECL510 receiver at state+1A8 establishes this typed use. Authorship and original spelling remain pending.
 0x00411590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -338,7 +338,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00411790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004117A0,unknown,Identifier32,review,pending,"EXACT-050: Damage Region routing/configuration and shared value protocols. Complete receiver flow/AL-bool/full-EAX/RET ABI, actual196-byte Region with72-byte Motion, five shape routes, configuration preservation/alias order and independent callee anchors audited. Cold strict replay343units/65objects/55692disjointbytes and public C++20/UBSan routing/state/alias checks pass. Constructor EH/controller lifetime/names/origins pending. See docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md."
 0x004117C0,library,CrtExceptionMessageLifetime,exclude,high,"docs/CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md; Complete 43B ?what@exception@std@@UBEPBDXZ reviewed in eleven whole class/message/header/string contributions: 579B instructions, full 342B class/throw/string metadata and 6B zero data alignment. Natural pinned-header variants, canonical class-specific deleting bindings and all branches/relocation roles retained; constructor/alias negatives preserved."
-0x004117F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004117F0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 22-byte .?AVfilesystem_error@filesystem@std@@ body; vtable 0x0056C55C slot 1.
 0x00411810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004118A0,authored,FunctionChainLifecycle,authored,high,"CORE/EXACT-130: The shared custom allocator body destroys the actual44-byte Node before acquiring game lock slot1, then releases scalar storage and unlocks. Native process allocator publication, core/func.cpp callers, complete destruction chain and game-lock ownership establish application origin independently of matching. Complete97-byte root strictly replays, retaining all configured alignment/tables and independent relocation anchors. The class declaration preserves public access, storage and constructor/destructor contracts; all225 affected old units pass across43 fresh objects, with119 unaffected objects reused. Original source spelling/global initialization and native game runtime remain open. See docs/FUNCTION_CHAIN_ALLOCATION_EXACT_RECONSTRUCTION.md."
@@ -4496,14 +4496,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F4EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F4EF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F4FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F5020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F5050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F5020,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVbad_cast@std@@ body; vptr 0x00572674 at 0x004F5038.
+0x004F5050,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 38-byte .?AVbad_cast@std@@ body; vptr 0x00572674 at 0x004F506B.
 0x004F5080,library,CrtFacet,exclude,high,"docs/CRT_FACET_VIRTUAL_LIFETIME_ORIGIN_REVIEW.md; Complete 42B ??0facet@locale@std@@IAE@I@Z is emitted naturally by pinned SDK headers; full body/relocations, original vtable/RTTI and constructor/destructor chains reviewed."
-0x004F50B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F50E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F50B0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVformat_error@std@@ body; vptr 0x005726CC at 0x004F50C8.
+0x004F50E0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVformat_error@std@@ body; vptr 0x005726CC at 0x004F50F8.
 0x004F5110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F5190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F5190,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVruntime_error@std@@ body; vptr 0x0056C4DC at 0x004F51A8.
 0x004F51C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5105,12 +5105,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00515B90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StoneMenuInf constructor writes vptr 0x00574D78 at 0x00515BA2; complete 336-byte body.
 0x00515CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515D60,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 37-byte .?AVfailure@ios_base@std@@ body; vptr 0x00574D1C at 0x00515D78.
+0x00515D90,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 47-byte .?AVfailure@ios_base@std@@ body; vptr 0x00574D1C at 0x00515DB2.
 0x00515DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515F90,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 124-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x00515FF4; EH 0x0056AC6D / FuncInfo 0x005AB860.
 0x00516010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00516030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00516070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5215,8 +5215,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BC10,authored,ProgressSaveManager,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051BCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BD50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BCE0,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 99-byte .?AV_Iostream_error_category2@std@@ body; vtable 0x00574C9C slot 2.
+0x0051BD50,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_Iostream_error_category2@std@@ body; vtable 0x00574C9C slot 1.
 0x0051BD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BDC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5911,18 +5911,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00540A8D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00540AAF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00540BDB,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540C9F,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540C9F,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 80-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x00540CE1; EH 0x0056B221 / FuncInfo 0x005ABEC4.
 0x00540CEF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00540D24,library,CrtAllocation,exclude,high,"docs/CRT_ALLOCATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 30B ??0bad_alloc@std@@QAE@XZ reviewed against full CRT contribution or natural pinned-header emission; original flow, shared failure entries, relocation roles and complete exception-type records reconciled."
-0x00540D42,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540D5D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540D74,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540D8F,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540DAE,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540DC9,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540DE8,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540E03,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540E1E,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540D42,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 27-byte .?AVbad_function_call@std@@ body; vptr 0x00576DA8 at 0x00540D52.
+0x00540D5D,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 23-byte .?AVbad_function_call@std@@ body; vptr 0x00576DA8 at 0x00540D6F.
+0x00540D74,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 27-byte .?AVinvalid_argument@std@@ body; vptr 0x00576DD4 at 0x00540D84.
+0x00540D8F,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 31-byte .?AVinvalid_argument@std@@ body; vptr 0x00576DD4 at 0x00540DA3.
+0x00540DAE,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 27-byte .?AVlength_error@std@@ body; vptr 0x00576DE0 at 0x00540DBE.
+0x00540DC9,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 31-byte .?AVlength_error@std@@ body; vptr 0x00576DE0 at 0x00540DDD.
+0x00540DE8,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 27-byte .?AVlogic_error@std@@ body; vptr 0x00576DC8 at 0x00540DF8.
+0x00540E03,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 27-byte .?AVout_of_range@std@@ body; vptr 0x00576DEC at 0x00540E13.
+0x00540E1E,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 31-byte .?AVout_of_range@std@@ body; vptr 0x00576DEC at 0x00540E32.
 0x00540E3D,library,CrtExceptionMessageLifetime,exclude,high,"docs/CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md; Complete 17B ??1bad_exception@std@@UAE@XZ reviewed in eleven whole class/message/header/string contributions: 579B instructions, full 342B class/throw/string metadata and 6B zero data alignment. Natural pinned-header variants, canonical class-specific deleting bindings and all branches/relocation roles retained; constructor/alias negatives preserved."
 0x00540E4E,compiler,CrtExceptionMessageLifetime,exclude,high,"docs/CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md; Complete 45B ??_Gbad_exception@std@@UAEPAXI@Z reviewed in eleven whole class/message/header/string contributions: 579B instructions, full 342B class/throw/string metadata and 6B zero data alignment. Natural pinned-header variants, canonical class-specific deleting bindings and all branches/relocation roles retained; constructor/alias negatives preserved."
 0x00540E7B,library,CrtAllocation,exclude,high,"docs/CRT_ALLOCATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 28B ?__scrt_throw_std_bad_alloc@@YAXXZ reviewed against full CRT contribution or natural pinned-header emission; original flow, shared failure entries, relocation roles and complete exception-type records reconciled."
@@ -6020,7 +6020,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005429FC,library,CxxRuntime,exclude,high,docs/CRT_FORWARDING_ORIGIN_BOUNDARY_REVIEW.md; Complete 5B native body and CRT delete_scalar.obj symbol ??3@YAXPAX@Z reviewed; full ordinary-byte agreement and original relocation roles; no authored or canonical exact credit.
 0x00542A01,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00542A0A,library,CxxRuntime,exclude,high,docs/CRT_FORWARDING_ORIGIN_BOUNDARY_REVIEW.md; Complete 5B native body and CRT delete_array.obj symbol ??_V@YAXPAX@Z reviewed; full ordinary-byte agreement and original relocation roles; no authored or canonical exact credit.
-0x00542A0F,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00542A0F,library,CxxErrorTypes,exclude,high,"docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 35-byte .?AVtype_info@@ body; vptr 0x00597124 at 0x00542A1B, vtable 0x00597124 slot 0."
 0x00542A32,library,CrtSecurityCookieFailure,exclude,high,"docs/CRT_SECURITY_COOKIE_FAILURE_ORIGIN_REVIEW.md; Five complete VC cookie/report contributions, 526B/124 instructions, four REL32/fifty-eight DIR32 roles and full 872B cookie/state/pointer data reviewed. Real ECX fastcall/zero-argument cdecl protocol, tail attribution, fastfail/legacy partial capture and distinct generic/range paths retained, including original epilogues. Source/native ABI distinguished from unavailable external PDB types. Existing extents unchanged; classification only, exact replay scope zero."
 0x00542A5A,library,CrtSecurityCookieFailure,exclude,high,"docs/CRT_SECURITY_COOKIE_FAILURE_ORIGIN_REVIEW.md; Five complete VC cookie/report contributions, 526B/124 instructions, four REL32/fifty-eight DIR32 roles and full 872B cookie/state/pointer data reviewed. Real ECX fastcall/zero-argument cdecl protocol, tail attribution, fastfail/legacy partial capture and distinct generic/range paths retained, including original epilogues. Source/native ABI distinguished from unavailable external PDB types. Existing extents unchanged; classification only, exact replay scope zero."
 0x00542B55,library,CrtSecurityCookieFailure,exclude,high,"docs/CRT_SECURITY_COOKIE_FAILURE_ORIGIN_REVIEW.md; Five complete VC cookie/report contributions, 526B/124 instructions, four REL32/fifty-eight DIR32 roles and full 872B cookie/state/pointer data reviewed. Real ECX fastcall/zero-argument cdecl protocol, tail attribution, fastfail/legacy partial capture and distinct generic/range paths retained, including original epilogues. Source/native ABI distinguished from unavailable external PDB types. Existing extents unchanged; classification only, exact replay scope zero."

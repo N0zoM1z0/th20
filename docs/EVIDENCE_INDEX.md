@@ -157,6 +157,7 @@ not current facts when newer canonical units supersede them.
 - [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
 - [Compiler-emitted array lifetimes](ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md) — fixed stride/count wrappers and two independent compiler emissions of the nonthrowing iterator.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
+- [MSVC exception and error-category origins](ORIGIN_CXX_ERROR_TYPES_REVIEW.md) — original RTTI, concrete vptr writes and separate EH scopes.
 - [CRT process arguments and environment](ORIGIN_CRT_PROCESS_ARGUMENTS_REVIEW.md) — whole parser/expander and VC startup leaves, excluding unresolved environment-state owners.
 - [UCRT locale selection and qualification](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md) — modern locale names, downlevel LCIDs, wide locale caching and BCP 47 parsing.
 - [UCRT integer formatting and secure string output](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md) — full `output.obj` leaves and the secure formatter, with folded output-policy aliases.
