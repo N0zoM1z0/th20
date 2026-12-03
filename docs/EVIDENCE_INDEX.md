@@ -200,6 +200,7 @@ not current facts when newer canonical units supersede them.
 - [Trophy award deque and result cursor storage](ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md) — PMR deque map/iterator boundaries, Trophy resource callers and four-byte vector append.
 - [Cursor stack, Title exclusions and menu state](ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md) — standard-allocator deque, pointer-copy cleanup and the Title vector peer.
 - [MSVC formatting output in the Shot loader](ORIGIN_STL_FORMAT_OUTPUT_REVIEW.md) — argument packing, RTTI-bound count and output buffers, pointer copy and unwind.
+- [MSVC thread, conversion and string archive leaves](ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md) — Win32 thread and error imports, x86 conversions, and UCRT string/locale routines.
 - [Glyph queue and mask STL storage origins](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md) — complete PMR list, vector and callable storage routines with five linked EH scopes.
 - [Game callback bodies behind `std::function`](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md) — original closure RTTI, actual game call targets, lock-guard cleanup and the StoneEnemy switch.
 - [MSVC `std::function` construction and reset](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md) — public constructors, placement/heap reset and distinct guard unwind chains.
