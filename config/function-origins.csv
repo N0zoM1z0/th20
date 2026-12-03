@@ -161,7 +161,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D840,authored,DiagnosticAllocator,authored,high,"CORE/EXACT-133: Independent File clear uses this same physical 120-byte custom game allocator head for texture, sprite and script arrays. Null handling, game-lock-slot 1 and unsized array deletion establish application origin independently of SDK helpers; three typed aliases receive no duplicate credit. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
-0x0040D8C0,unknown,DiagnosticAllocator,review,pending,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md. Original utility/template/defaulted lifetime authorship is unresolved; excluded from authored credit."
+0x0040D8C0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 143-byte allocate_array body; filectrl.cpp:50 u_char at caller 0x00410149.
 0x0040D950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -555,10 +555,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00418600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004186C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00418730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004187A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00418830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004186C0,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0041EF4F, recursive lock slot 1."
+0x00418730,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0041EF75, recursive lock slot 1."
+0x004187A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 129-byte allocate_object body; main.cpp:172 FuncCtrlInf at caller 0x0041E980.
+0x00418830,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; main.cpp:173 SprtCtrlInf at caller 0x0041E995.
 0x00418880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004188A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -695,8 +695,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041F670,authored,DiagnosticAllocator,authored,high,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md."
 0x0041F6D0,authored,DebugMemoryResource,authored,high,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md."
 0x0041F760,authored,DebugMemoryResource,authored,high,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md."
-0x0041F7C0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
-0x0041F830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041F7C0,authored,Bomb,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00426274, recursive lock slot 1."
+0x0041F830,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; pad.cpp:771 InputInf at caller 0x00422B0F.
 0x0041F880,unknown,AnimationCallback,review,unknown,"CORE/EXACT-123: Complete native callback8 owner/five integer-return virtual slots, true cdecl unary-entry/script pointers and Bullet528 signed type/color accessors. Nine whole physical roots414B plus five folded aliases151B independently verified; no duplicate byte credit or native RTTI identity claim.149903 actual-owner O2/ASan/UBSan/float-cast-overflow cases and18 whole private migration roots3360B pass. Frozen276-source graph passes827 strict units/160 fresh objects/160921 disjoint bytes; maintained149903-case production semantics pass; original base SprtFuncBaseInf/direct derived EffectMenuWindowInf48 RTTI corroborates owner. Whole40752B VM, derived draw and Renderer+6000DFC remain open. See docs/ANIMATION_CALLBACK_RECONSTRUCTION.md."
 0x0041F8A0,authored,InputInf,authored,high,"CORE/EXACT-467; docs/INPUT_INF_CONSTRUCTOR_261_EXACT_RECONSTRUCTION.md; original InputInf RTTI + native 261B full construction of real 12 input devices and four InputBindings, independent 11 PE refs"
 0x0041F9B0,authored,InputState,authored,high,CORE/EXACT-463; docs/INPUT_DEVICE_BUTTON_CTORS_442_EXACT_RECONSTRUCTION.md; original 261B InputInf ctor calls this true InputDevice/ButtonState gameplay storage constructor with independent PE fields
@@ -820,8 +820,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004258C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004258E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004259A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425930,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0042629C, recursive lock slot 1."
+0x004259A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; sound.cpp:255 CSoundManager at caller 0x00426444.
 0x004259F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1129,9 +1129,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00447200,unknown,CxxUtility,review,pending,"CORE/RECON-964; docs/ANIMATION_SPAWN_STEM_BYTE_EQUAL_73_34_STRICT_EXACT.md; complete original 73B, physical E8 chain to PMR comparison, C++20 whole 73/73 strict; compiler/standard-library original source provenance unknown"
 0x00447250,unknown,CxxRuntime,review,pending,"CORE/RECON-1096; docs/ANIMATION_LOADER_NESTED_FIVE_STL_415_STRICT_EXACT.md; full native original 104B standard library source, genuine original E8 from 0x446dc0+0xe; generic uncredited"
 0x004472C0,authored,AnimationFileLifetime,authored,high,CORE/EXACT-132: Actual File clearing invokes custom array release under game lock 1; real reverse Animation destruction and cookie-based sized array deletion establish the application protocol. Complete native control flow and full configured compiler contributions strictly replay with independent relocations. All 128 previous affected units remain exact after 31 actual including objects build once; 132 objects are reused. Loaded File clearing/Renderer and native startup/runtime remain open. See docs/ANIMATION_FILE_LIFETIME_RECONSTRUCTION.md.
-0x00447330,unknown,DiagnosticAllocator,review,pending,"CORE/RECON-973; docs/ANIMATION_FILE_ENTRY_RELEASE103_STRICT_EXACT.md; 103B/36 native original pointer-allocator file retirement exact 103/103, calls existing 16B std::destroy_at original 0x447850; template/generic author identity uncertain and no game-authored byte credit"
+0x00447330,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x0044C4BB, recursive lock slot 1."
 0x004473A0,authored,AnimationFileLifetime,authored,high,CORE/EXACT-132: Actual game preload failure uses custom allocator scalar release; real File destruction precedes game-lock-slot 1 acquisition and unsized scalar storage deletion. Complete native control flow and full configured compiler contributions strictly replay with independent relocations. All 128 previous affected units remain exact after 31 actual including objects build once; 132 objects are reused. Loaded File clearing/Renderer and native startup/runtime remain open. See docs/ANIMATION_FILE_LIFETIME_RECONSTRUCTION.md.
-0x00447410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00447410,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0044C410, recursive lock slot 1."
 0x00447480,authored,AnimationFileDescriptors,authored,high,"CORE/EXACT-133: Actual File preparation supplies accumulated script count and stores the four-byte pointer table; native caller publishes packet pointers later, with no source value initialization or invented lifetime. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
 0x00447520,authored,AnimationFileDescriptors,authored,high,"CORE/EXACT-133: Actual File preparation supplies the accumulated sprite count and stores the resulting 88-byte array; real constructor iteration, UV consumers and custom game lock 1 establish authored allocator origin. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
 0x004475F0,authored,AnimationFileDescriptors,authored,high,"CORE/EXACT-133: Actual File preparation supplies the texture-entry count and stores the resulting 24-byte record array; custom game lock 1 and real nonthrowing constructor iteration establish authored allocator origin. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
@@ -1496,10 +1496,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00459240,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x00459280,unknown,ScalarMath,review,pending,"REF-035: natural complete cdecl float/double CRT wrapper, independent full native decode/caller/CALL/error-name/fallback evidence before anchors;156-unit/44-object cold replay and C++20/UBSan finite identities/quadrants/signed-zero checks pass. Original spelling and authored/compiler/library origin pending; CRT implementation/startup/error/NaN domains not accepted. Gameplay/ECL remaining1147 bodies pending. See docs/REFERENCE_GAMEPLAY_ECL_REVIEW.md."
 0x004592B0,unknown,MotionMath,review,pending,"EXACT-045: complete shared Motion protocol dependency batch; independently attested native whole flow, returns, receiver/member offsets, constants, callees and table bindings. Cold strict replay259units/59objects/20892disjointbytes and finite C++20/UBSan protocol tests pass. Original spelling/origin pending. See docs/EXACT_MOTION_RECONSTRUCTION.md."
-0x004592E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004592E0,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00459ADF, recursive lock slot 1."
 0x00459350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004593F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004594D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004594D0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; zwave.cpp:209 CWaveFile at caller 0x00459DC4.
 0x00459520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00459530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00459630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1544,7 +1544,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045BCF0,unknown,EnemyCreation,review,pending,"EXACT-066: Nineteen complete actual Enemy creation/initialization, script reset/selection, generation, hidden-result identifier and non-consuming value forwarding bodies;1279bytes. Frozen-source500units/93coldobjects/90121disjointbytes strictly replay. Owned O2/UBSan tests exercise actual creation/init/reset/selection and list/generation lifetimes. Scalar allocation/context/spawn application, supplied-value virtual materialization, whole653-byte spawn opcode and41KB main dispatcher remain pending. See docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md."
 0x0045BD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045BEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045C090,unknown,CxxAllocator,review,pending,"CORE/RECON-948; docs/ANIMATION_PARTICLE_GRID_FACTORY156_STRICT_EXACT.md; whole original 156B C++17 new/autoclassinit/forward/172B ctor, four native E8/two PE HIGHLOW, true 0x1940 class, full 156/156 exact; original template/helper provenance unresolved"
+0x0045C090,authored,CxxAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effchargepoint.cpp:40 EffectChargePointInf at caller 0x0045D013.
 0x0045C130,unknown,CxxContainer,review,pending,"CORE/RECON-946; docs/ANIMATION_PARTICLE_GRID_ARRAYS200_78_STRICT_EXACT.md; real PE 200 Vector3[12] array 78B +5 INT3, full 83/83 strict original, C++ generated template origin review"
 0x0045C190,unknown,CxxContainer,review,pending,"CORE/RECON-946; docs/ANIMATION_PARTICLE_GRID_ARRAYS200_78_STRICT_EXACT.md; real PE 200 AnimationHandle[4] array 78B +5 INT3, full 83/83 strict original, C++ generated template origin review"
 0x0045C1F0,authored,Animation,authored,high,"CORE/RECON-947; docs/ANIMATION_PARTICLE_GRID_GROUP_CTOR172_STRICT_EXACT.md; complete original 172B multi-200-array polymorphic group, true 0x1940 size and six-entry 0x56EC14 vtable, 9 original E8/one HIGHLOW, C++20 172/172 strict game authored"
@@ -1569,7 +1569,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045D190,authored,Animation,authored,high,"CORE/RECON-955; docs/ANIMATION_PARTICLE_INTERPOLATION_124_STRICT_EXACT.md; actual 124B/45-i386 6-param Vector3 interpolation config with 7 real E8/0 HIGHLOW, physical 57B parent call and all current/Timer roles, full native 124/124 strict"
 0x0045D210,authored,Animation,authored,high,"CORE/RECON-957; docs/ANIMATION_PARTICLE_SPAWN_WRAPPER_83_STRICT_EXACT.md; whole original 83B game-specific wrapper around 922B Animation file spawn with mode-dependent flag16, one original E8 to 0x450CB0 and four actual 2884B boss parent calls, 83/83 exact"
 0x0045D270,unknown,CxxRuntime,review,pending,"CORE/RECON-996; docs/ANIMATION_FLOAT_ZERO_BITS_80_STRICT_EXACT.md; physical 80B native standard bitwise zero predicate, 202B std::fill_n<float> original E8; C++20 all 80 exact, likely library/shared but authorship provisional"
-0x0045D2C0,unknown,CxxAllocator,review,pending,"CORE/RECON-932; docs/ANIMATION_RIBBON_SOLO_FACTORY_156_STRICT_EXACT.md; genuine C++17 template allocation for 0x3E0 pointer-bearing class, original 4 E8/2 HIGHLOW and 156/156 pinned canonical strict exact; compiler/allocator source ownership unknown"
+0x0045D2C0,authored,CxxAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; efffanspark.cpp:131 EffectFanSparkInf at caller 0x0045DC83.
 0x0045D360,unknown,CxxRuntime,review,pending,"CORE/RECON-925; docs/ANIMATION_RIBBON_FILL_N_123_202_STRICT_EXACT.md; whole original float std::fill_n native 202/202 via MSVC C++20 unsigned count and real fast memset path. Likely library compiler instantiation, no game authored credit"
 0x0045D430,unknown,CxxRuntime,review,pending,"CORE/RECON-925; docs/ANIMATION_RIBBON_FILL_N_123_202_STRICT_EXACT.md; complete original color std::fill_n native 123/123 via actual MSVC C++20 unsigned count. STL-template authorship strongly supported but historical linker/folding origin review pending, no authored code credit"
 0x0045D4B0,unknown,CxxContainer,review,pending,"CORE/RECON-924; docs/ANIMATION_RIBBON_COLOR_ARRAY_75_STRICT_EXACT.md; original C++20 60 AnimationHandle array template, complete 75B native +5 INT3, original EH/cookie/zero color ctor PE fields, 80/80 pinned COFF exact; source authorship unproven"
@@ -1595,7 +1595,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045DD20,unknown,CxxRuntime,review,pending,"CORE/RECON-923; docs/ANIMATION_RIBBON_PALETTE_88_31_STRICT_EXACT.md; Original complete 31B color tag60 forwarding wrapper, authentic 0x45D430 E8 and pinned 31/31 canonical equality, original authorship unknown"
 0x0045DD40,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x0045DD60,unknown,ItemLifecycleProtocol,review,pending,"CORE/EXACT-115: Complete Item retirement70/effect344/activation381+19 table/alignment; actual Effect/Stone owner storage, Element wrapper23 and Stone enable20 independently corroborated by native constructors, consumers, vtables and sized deleting wrappers. Whole Record selector75+17 table/alignment preserves signed selection and default/case0 sharing. Original resource constructors/destructors, ANM VM, renderer handle retirement, sound request and full link/runtime remain undefined interfaces; actual owner/storage and integer return spellings are inferred. Maintained-body O2/ASan/UBSan passes651 RNG/callback/container/order cases with explicit API/lifetime fixtures. Three shared physical getter aliases add no duplicate credit. See docs/ITEM_UPDATE_RECONSTRUCTION.md. Frozen264-source graph passes772 strict units/149 fresh objects/145631 disjoint bytes. Eleven physical roots admitted; three main Item origins independently audited. Eight support origins remain pending."
-0x0045DD90,unknown,CxxAllocator,review,pending,"CORE/RECON-939; docs/ANIMATION_RIBBON_TRAIL_FACTORY156_STRICT_EXACT.md; original native 156B C++17 diagnostic allocation template, 4 physical E8 and two real HIGHLOW, 0x320 class new/autoclassinit and original 103B ctor, whole pinned canonical strict exact; generated provenance pending"
+0x0045DD90,authored,CxxAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effline.cpp:154 EffectLineEffectInf at caller 0x0045E533.
 0x0045DE30,unknown,CxxContainer,review,pending,"CORE/RECON-943; docs/ANIMATION_RIBBON_TRAIL_COLOR_ARRAY75_STRICT_EXACT.md; original 64 color-cell std::array constructor, 75 native+5 INT3, actual E8/HIGHLOW and 103B group parent, C++20 canonical 80/80 full native strict, compiler template origin review"
 0x0045DE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045DED0,authored,Animation,authored,high,"CORE/RECON-936; docs/ANIMATION_RIBBON_TRAIL_GROUP_CTOR103_STRICT_EXACT.md; genuine native 0x56ED1C polymorphic vtable, original 64 two-float/64 color arrays and 0x320 class, complete 103B native 4 E8 and 1 PE HIGHLOW, strict canonical 103/103"
@@ -1608,7 +1608,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045E550,authored,Animation,authored,high,"CORE/RECON-942; docs/ANIMATION_RIBBON_TRAIL_WRAPPERS_47_49_STRICT_EXACT.md; original authored pink trail creation entry, factory and 382B config, explicit zero return, native 2 E8/2 HIGHLOW and 49/49 full strict"
 0x0045E590,authored,Animation,authored,high,"CORE/RECON-752; docs/BULLET_COMMAND_ANIMATION_HELPERS_EXACT_RECONSTRUCTION.md; complete original 21B native helper, Bullet 12,140B parent nonexact"
 0x0045E5B0,authored,Animation,authored,high,"CORE/RECON-752; docs/BULLET_COMMAND_ANIMATION_HELPERS_EXACT_RECONSTRUCTION.md; complete original 21B native helper, Bullet 12,140B parent nonexact"
-0x0045E5D0,unknown,CxxRuntime,review,pending,"CORE/RECON-919; docs/ANIMATION_RIBBON_GROUP_FACTORY_156_STRICT_EXACT.md; native whole 156B/46 C++17 diagnostic allocation template, original four E8/two PE HIGHLOW and complete pinned COFF exact; original allocator template authorship unknown; no authored code credit"
+0x0045E5D0,authored,CxxRuntime,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; efflinespark.cpp:125 EffectLineSparkInf at caller 0x0045EC83.
 0x0045E670,unknown,CxxContainer,review,pending,"CORE/RECON-917; docs/ANIMATION_RIBBON_SEGMENT_ARRAY_CTOR_78_STRICT_EXACT.md; original 78B/27-i386 native 3-segment array helper 4 true PE relocations, original five INT3 padding and whole C++20 canonical 83/83; likely STL/generated, no authored game credit"
 0x0045E6D0,authored,Animation,authored,high,"CORE/RECON-918; docs/ANIMATION_RIBBON_GROUP_CTOR_89_STRICT_EXACT.md; original true native six-slot polymorphic AnimationCallback virtual group, 3x0x3C0 segment array, Timer and float/zeroed member initialization; complete 89B canonical original exact including three E8 and one PE HIGHLOW"
 0x0045E730,compiler,CxxRuntime,exclude,high,"docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EDDC; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(2912). Previous evidence: CORE/RECON-918; docs/ANIMATION_RIBBON_GROUP_CTOR_89_STRICT_EXACT.md; native 49B scalar deleting wrapper whole exact, generated by derived ribbon C++ group with 0xB60 native object size, two true E8 and no HIGHLOW, compiler code not authored game credit"
@@ -1642,7 +1642,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045EFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045F010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045F050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045F0A0,unknown,Animation,review,pending,"CORE/RECON-903; docs/ANIMATION_POLYGON_GROUP_FACTORY_156_NATIVE_EXACT.md; original C++17 class auto-init & std::forward factory template, whole 156B strict exact; compiler-template vs handwritten origin unproven CORE/RECON-907: factory handle parameter is Animation* according to original base ctor and vtable."
+0x0045F0A0,authored,Animation,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; efflinespark2.cpp:135 EffectLineSpark2Inf at caller 0x0045FD23.
 0x0045F140,unknown,Animation,review,pending,"CORE/RECON-902; docs/ANIMATION_POLYGON_DROP_CLOSURE_27_STRICT_EXACT.md; full 0x0045F140 PE/COFF accepted C++20 range helper, compiler/template provenance unproven; no authored-game credit"
 0x0045F170,unknown,Animation,review,pending,"CORE/RECON-902; docs/ANIMATION_POLYGON_DROP_CLOSURE_27_STRICT_EXACT.md; full 0x0045F170 PE/COFF accepted C++20 range helper, compiler/template provenance unproven; no authored-game credit"
 0x0045F190,unknown,Animation,review,pending,"CORE/RECON-902; docs/ANIMATION_POLYGON_DROP_CLOSURE_27_STRICT_EXACT.md; full 0x0045F190 PE/COFF accepted C++20 range helper, compiler/template provenance unproven; no authored-game credit"
@@ -1694,7 +1694,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045FFF0,unknown,Animation,review,pending,"CORE/RECON-900; docs/ANIMATION_POLYGON_DROP_VIEW_62_61_NATIVE_EXACT.md; exact native STL-like helper at std::array<Vector2,61>::size; original authorship uncertain; do not count as authored game code"
 0x00460000,unknown,Animation,review,pending,"CORE/RECON-902; docs/ANIMATION_POLYGON_DROP_CLOSURE_27_STRICT_EXACT.md; full 0x00460000 PE/COFF accepted C++20 range helper, compiler/template provenance unproven; no authored-game credit"
 0x00460020,unknown,Animation,review,pending,"CORE/RECON-902; docs/ANIMATION_POLYGON_DROP_CLOSURE_27_STRICT_EXACT.md; full 0x00460020 PE/COFF accepted C++20 range helper, compiler/template provenance unproven; no authored-game credit"
-0x00460040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460040,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; efflinestone.cpp:139 EffectLineStoneInf at caller 0x00460813.
 0x004600E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00460130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00460180,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStoneInf vptr 0x0056EEC0 written at 0x00460196; complete 117-byte body.
@@ -1705,7 +1705,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00460800,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original efflinestone.cpp:139 EffectLineStoneInf allocation label at 0x0056EED8; complete 47-byte body.
 0x00460830,unknown,EnemyDefeat,review,unknown,"CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete26-byte process Session-to-Context-to-Player routing, with existing independent Session/Context anchors. Full signed index and actual owner types are retained. Broader origin pending."
 0x00460850,authored,Player,authored,high,CORE/EXACT-209; docs/PLAYER_DIRECTION_EXACT_RECONSTRUCTION.md; real +0x614 Player spatial field and original game caller
-0x00460870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460870,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; efflinestone2.cpp:145 EffectLineStone2Inf at caller 0x00460F43.
 0x00460910,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf vptr 0x0056EF30 written at 0x00460926; complete 141-byte body.
 0x004609A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EF30; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(1012).
 0x004609E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf slot at 0x0056EF34; complete 369-byte body.
@@ -1723,7 +1723,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004614A0,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x004614E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461510,unknown,ProgressRanges,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x00461530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00461530,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effpyramid.cpp:379 EffectPyramidInf at caller 0x00463293.
 0x004615D0,unknown,ProgressRanges,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x004615F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1771,7 +1771,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00464580,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x004645E0,authored,AnimationHandle,authored,high,CORE/EXACT-439; docs/ANIMATION_HANDLE_MAIN_FRAME_FORWARDERS_EXACT_RECONSTRUCTION.md; game main frame actual source and separate native resolver/position callee reference
 0x00464600,unknown,AnimationFile,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x00464640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464640,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effscreenswitch.cpp:37 EffectScreenSwitchInf at caller 0x00465973.
 0x004646E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectScreenSwitchInf vptr 0x0056F098 written at 0x0046471C; complete 175-byte body.
 0x00464790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464800,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F098; 49-byte wrapper calls 0x00464790 and optionally sized delete(7560).
@@ -1780,7 +1780,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004657D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00465960,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effscreenswitch.cpp:37 EffectScreenSwitchInf allocation label at 0x0056F0B0; complete 57-byte body.
 0x004659A0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectScreenSwitchInf slot at 0x0056F0A8; complete 743-byte body / 784-byte contribution.
-0x00465CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00465CB0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effshortline.cpp:60 EffectShortLineEffectInf at caller 0x00466283.
 0x00465D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00465DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00465DF0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf vptr 0x0056F11C written at 0x00465E06; complete 91-byte body.
@@ -1789,7 +1789,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004660A0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F124; complete 157-byte body.
 0x00466140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466270,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline.cpp:60 EffectShortLineEffectInf allocation label at 0x0056F138; complete 47-byte body.
-0x004662A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004662A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effshortline2.cpp:60 EffectShortLineEffect2Inf at caller 0x00466873.
 0x00466340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004663E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf vptr 0x0056F194 written at 0x004663F6; complete 91-byte body.
@@ -1798,7 +1798,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00466690,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F19C; complete 157-byte body.
 0x00466730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466860,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline2.cpp:60 EffectShortLineEffect2Inf allocation label at 0x0056F1B0; complete 47-byte body.
-0x00466890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466890,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effshortline3.cpp:83 EffectShortLineEffect3Inf at caller 0x00466F93.
 0x00466930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466990,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf vptr 0x0056F20C written at 0x004669A6; complete 63-byte body.
 0x004669D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1818,7 +1818,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004670E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00467100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467100,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effstonegaugeline.cpp:130 EffectStoneGaugeLineInf at caller 0x00467C33.
 0x004671A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004672E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf vptr 0x0056F288 written at 0x004672F6; complete 146-byte body.
@@ -1870,10 +1870,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00469FC0,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0046A030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046A100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046A170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046A1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046A090,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x0046B046, recursive lock slot 1."
+0x0046A100,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0046B3FA, recursive lock slot 1."
+0x0046A170,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; ascii.cpp:111 AsciiInf at caller 0x0047106F.
+0x0046A1C0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; ascii.cpp:1118 JapaneseStrInf at caller 0x0046C448.
 0x0046A210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2031,8 +2031,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00471160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004711A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00471210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00471280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00471210,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x00471B58, recursive lock slot 1."
+0x00471280,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; background.cpp:136 BackGroundInf at caller 0x0047788F.
 0x004712D0,authored,MeshAllocation,authored,high,"CORE/EXACT-137: Actual Enemy command passes the process allocator, diagnostic label, columns, rows, surface and State view before publishing the 36-byte mesh. Complete 213-byte scalar factory strictly replays with natural by-value SDK forwarding and compiler initialization. Complete 93-byte EH support and 39-byte folded SDK/compiler aliases independently replay without duplicate credit. All 228 prior affected units remain exact after 36 fresh builds; 127 objects are reused. See docs/MESH_ALLOCATION_EXACT_RECONSTRUCTION.md."
 0x004713B0,library,EnemyMeshLifetime,exclude,high,"CORE/EXACT-136: Actual typed nested-release caller, complete flags-zero call to the mesh deleting destructor and pinned SDK destroy_at expression establish explicit library origin. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md."
 0x004713C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2103,7 +2103,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00477880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004778E0,authored,StageResource,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x00477910,authored,StageResource,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
-0x00477960,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
+0x00477960,authored,Bomb,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; bomb.cpp:87 BombInf at caller 0x00478311.
 0x004779B0,authored,Bomb,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; BombInf constructor writes vptr 0x0056FA94 at 0x004779E1; complete 167-byte body.
 0x00477A60,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x00477AE0,authored,Bomb,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; BombInf destructor writes vptr 0x0056FA94 at 0x00477B09; complete 149-byte body.
@@ -2136,7 +2136,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004782D0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x00478300,authored,Bomb,authored,high,CORE/EXACT-394; docs/BOMB_HIT_FACTORY_COMPLETE_EXACT_RECONSTRUCTION.md; original Bomb diagnostic bomb.cpp owned real Session/Context publisher and independent target
 0x00478380,authored,BombAnimation,authored,high,"CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md; Original genuine 20B callback creates natural empty C++ delegate, one E8 to 0x00478610; isolated /GS- source profile, no padding."
-0x004783A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004783A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; bomb_marisaa.cpp:172 BombMarisaAInf at caller 0x0047912E.
 0x00478430,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x004784E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00478530,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x00478466; complete 142-byte motion_construct body.
@@ -2163,7 +2163,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004790C0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004790E0,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Item effect calls preserve Item+BE4 position, script94, layer-1 and flags-zero forwarding into the custom File/VM producer with separate optional output and hidden result. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
 0x00479120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00479140,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; bomb_reimua.cpp:295 BombReimuAInf at caller 0x0047A61E.
 0x004791D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00479280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004792F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2235,7 +2235,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047B530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047B5F0,unknown,Bullet,review,pending,GPT61/BULLET-CREATION-01; docs/BULLET_CREATION_EXACT.md
+0x0047B5F0,authored,Bullet,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; bullet.cpp:666 BulletInf at caller 0x0048663F.
 0x0047B640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047B670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2410,7 +2410,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00486920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004869D0,library,CxxRuntime,exclude,high,CORE/RECON-1190; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_class::_Reset is MSVC standard-library support; excluded from game-authored byte credit
 0x00486A30,library,CxxRuntime,exclude,high,CORE/RECON-1188; docs/CARD_TEXT_PAYLOAD_MOVE64_STRICT_EXACT.md; std::_Func_class::_Reset is MSVC standard-library support; excluded from game-authored byte credit
-0x00486A80,unknown,Card,review,pending,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md
+0x00486A80,authored,Card,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; card.cpp:641 CardInf at caller 0x00488B2F.
 0x00486AD0,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::invoke specialization is MSVC standard-library support; excluded from game-authored byte credit
 0x00486AE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 14-byte std::invoke, original _Do_call call at 0x0048846E."
 0x00486AF0,unknown,CardText,review,pending,"CORE/RECON-1029; docs/CARD_TEXT_PAYLOAD_MOVE64_STRICT_EXACT.md; 64B source exact typed lambda payload move, real 66B wrapper and 108B PMR move callee remain independently scoped; generated compiler or authored ownership uncertain"
@@ -2556,7 +2556,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048AEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048AF30,authored,EnemyMeshLifetime,authored,high,CORE/EXACT-136: Actual Enemy command/destructor consumers and shared game allocator null/destroy-before-lock-one/unsized-delete policy establish custom scalar owner retirement. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md.
-0x0048AFA0,unknown,EclRuntimeLifetime,review,pending,"EXACT-071: Ten complete actual ECL Runtime/Manager lifetime, async clearing, typed scalar release and floating default bodies add 701 body bytes /706 comparison bytes including natural complete destructor padding. Complete 534-unit /98-object cold replay covers 94647 disjoint bytes. Independent SptInf RTTI, zero initialization, real PMR lifetimes and destroy-before-lock release establish protocol; canonical whole bodies and complete EH/alias support strictly replay. Owned O2/UBSan checks exercise resource capture, scalar/virtual disposal and native clear/reset validity. Source origin, whole Enemy root, resource append/getter/include, process startup and whole-game link/runtime remain open. See docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md."
+0x0048AFA0,authored,EclRuntimeLifetime,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x004973FD, recursive lock slot 1."
 0x0048B010,authored,EnemyMeshLifetime,authored,high,"CORE/EXACT-136: Complete82-byte native factory has actual allocator/diagnostic argument,28-byte game owner, seven preclear stores and real constructor before publication at EnemyState+2D4. Natural57/119/129-byte probes do not establish an exact source recipe. It remains source-absent with no mapping or canonical unit. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md."
 0x0048B070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048B090,library,EnemyMeshLifetime,exclude,high,"CORE/EXACT-136: Actual typed scalar-release caller, complete flags-zero call to the owner deleting destructor and pinned SDK destroy_at expression establish explicit library origin; the automatic ExceptionPtrDestroy label is not source evidence. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md."
@@ -2779,7 +2779,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049CBF0,authored,PlayerOptions,authored,high,CORE/EXACT-330; docs/PLAYER_OPTION_RESOURCE_ABI_EXACT_RECONSTRUCTION.md; complete native resource Player object ABI
 0x0049CC30,unknown,EnemyRankControl,review,unknown,"CORE/EXACT-158; docs/ENEMY_RANK_CONTROL_RECONSTRUCTION.md; Complete38-byte current Runtime time subtraction, not Timer or health mutation. Full native receiver loads the current_runtime pointer twice and subtracts binary32 before storing time. Maintained ownership is the genuine EclManager base; original derived/base source qualification and authored origin are unproven. Whole root callers542/574 corroborate live receiver selection and flag08bit6 gating."
 0x0049CC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049CC90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049CC90,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; effect.cpp:213 EffectInf at caller 0x0049E0CF.
 0x0049CCE0,library,EffectLifetimeSupport,exclude,high,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
 0x0049CD70,compiler,EffectLifetimeSupport,exclude,high,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
 0x0049CDD0,compiler,EffectLifetimeSupport,exclude,high,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
@@ -2832,8 +2832,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049E7C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570354."
 0x0049E820,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570338."
 0x0049E870,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x00570370."
-0x0049E8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049E930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E8C0,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0049EFFD, recursive lock slot 1."
+0x0049E930,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; ending.cpp:170 EndingInf at caller 0x004A101F.
 0x0049E980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049EA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049EA50,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 14-byte std::invoke, original _Do_call call at 0x004A0C2E."
@@ -2952,12 +2952,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A2660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A26B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A26D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2720,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x004A5212, recursive lock slot 1."
+0x004A2790,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x004A3A33, recursive lock slot 1."
 0x004A2800,authored,EnemyMeshLifetime,authored,high,"CORE/EXACT-136: Actual EnemyMeshOwner destructor consumer, real RenderMesh destruction and shared game allocator null/destroy-before-lock-one/unsized-delete policy establish custom nested retirement. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md."
-0x004A2870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A28C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2870,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; enemy.cpp:205 EclResourceInf at caller 0x004A70BD.
+0x004A28C0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; enemy.cpp:420 EnemyCtrlInf at caller 0x004ABA7F.
+0x004A2910,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; enemy.cpp:69 EnemyInf at caller 0x004A8934.
 0x004A2960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2980,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004A29A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3167,7 +3167,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ABA00,library,EnemyPhase,exclude,high,CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete relocation-free pinned STL vector size body; pointer difference divided by136. One complete raw target occurrence. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed.
 0x004ABA30,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Enemy movement calls preserve position/rotation, select flags8 and publish the returned handle in the movement record. Independent game policy and the complete File/VM callee establish authored forwarding. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
 0x004ABA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ABAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ABAD0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; fps.cpp:61 FPSInf at caller 0x004AC1AF.
 0x004ABB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ABB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ABB80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; FPSInf constructor writes vptr 0x005705A4 at 0x004ABBB1; complete 260-byte body.
@@ -3289,9 +3289,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AE730,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570940."
 0x004AE790,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570978."
 0x004AE7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AE8A0,unknown,FrontInf,review,pending,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
-0x004AE930,unknown,Dialogue,review,pending,"CORE/RECON-1208; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; current class-specific Dialogue allocation source preserves zero-before-construction and sized-delete unwind; 168-byte candidate against 156-byte target remains nonexact; original allocator owner remains pending"
+0x004AE830,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x004B628E, recursive lock slot 1."
+0x004AE8A0,authored,FrontInf,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; front.cpp:402 FrontInf at caller 0x004B909F.
+0x004AE930,authored,Dialogue,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; front.cpp:1199 MsgInf at caller 0x004B9980.
 0x004AE9D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AE9F0,library,CxxUtility,exclude,high,CORE/RECON-1205; std::destroy_at<Dialogue> is a standard-library destruction primitive instantiated for the Dialogue owner; excluded from game-authored byte credit
 0x004AEA00,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 14-byte std::invoke, original _Do_call call at 0x004B6B0E."
@@ -3561,7 +3561,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B99C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B99F0,authored,Graphics,authored,high,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
 0x004B9AA0,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
-0x004B9B10,unknown,GameController,review,pending,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
+0x004B9B10,authored,GameController,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; game.cpp:594 GameInf at caller 0x004BEC81.
 0x004B9B60,library,CxxRuntime,exclude,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004B9B80,unknown,Configuration,review,pending,REF-007; default member/bitfield initializer emission cannot distinguish explicit authored constructor from compiler synthesis
 0x004B9C10,authored,GameConfig,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
@@ -3705,7 +3705,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BEC70,authored,GameController,authored,high,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
 0x004BED20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BED50,unknown,Cursor,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x004BEDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BEDF0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; help.cpp:86 HelpInf at caller 0x004BFC7F.
 0x004BEE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BEE70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; HelpInf constructor writes vptr 0x00570BE4 at 0x004BEEA1; complete 252-byte body.
 0x004BEF80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; HelpInf destructor writes vptr 0x00570BE4 at 0x004BEFA9; complete 154-byte body.
@@ -3773,7 +3773,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C2060,authored,DamageRegion,authored,high,GPT61/SHOT-SECONDARY-HIT-01; docs/PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md
 0x004C2090,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Actual Session Context publication/getter and owner view index establish the application selection method. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
 0x004C20D0,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Original hit.cpp:73 HitCtrlInf diagnostic and actual owner allocation/initialization/failure cleanup establish authored origin independently of exactness. Complete native 92-byte boundary is reviewed. Source remains whole 82/native92 with an unexplained dead pointer reset and branch partition; no inert reset, canonical unit or partial credit. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
-0x004C2130,unknown,ItemInf,review,pending,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
+0x004C2130,authored,ItemInf,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; item.cpp:113 ItemInf at caller 0x004C501F.
 0x004C2180,unknown,ItemProtocol,review,pending,"CORE/EXACT-104: Complete actual0xC4C Item and0x49C89C ItemInf owner,1536 real two-Animation slots, full596B resource-free pool byte initialization and512/1024 list partitions, actual destruction, typedContext0C publication, disabled39/35/19 registration, enable3/inheriteddisable2,147B bulk-spawn,90B Counter reward and44B scaled RNG. Sixteen complete roots2195B/93 independent relocations; three5B compiler tails fully compared. Seventeen full compiler/template/EH/vtable support contributions replay; existing22B setter alias receives no duplicate credit. Shared natural31/native40 list constructor and42B reset register difference remain explicitly nonexact support boundaries; no inert stores added. Actual O2/ASan/UBSan lifecycle and3072 geometry releases pass. Primary spawn/frame callbacks are undefined genuine interfaces; original RTTI/full-link/startup/runtime, creator and whole-query heap lifetime remain open. Origin/reference credit stays separate. See docs/ITEM_OWNER_RECONSTRUCTION.md. Frozen253-file graph passes747 strict units/143 fresh objects/140553 disjoint bytes;16 new complete roots2195B/93 independent relocations. Seventeen full support contributions replay; two existing shared list support bodies remain whole nonexact."
 0x004C21B0,authored,Item,authored,medium,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
 0x004C22E0,authored,Item,authored,medium,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
@@ -3820,7 +3820,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C5390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C53B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C53F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5410,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; keyconfig.cpp:74 KeyConfigTaskInf at caller 0x004C7CBF.
 0x004C5460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5530,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; KeyConfigTaskInf constructor writes vptr 0x00570DD0 at 0x004C5561; complete 339-byte body.
@@ -3869,7 +3869,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C7DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7F20,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
-0x004C7F90,unknown,LaserCurve,review,pending,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md; Complete 57-byte allocator instantiation; operator new receives 60 bytes and invokes the independently matched path-node constructor. Template origin remains under review.
+0x004C7F90,authored,LaserCurve,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 57-byte allocate_object body; laser.cpp:2638 CurveEquationInf at caller 0x004D387B.
 0x004C7FD0,authored,LaserRuntimeState,authored,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; native caller/factory boundary and object offsets independently grounded
 0x004C8020,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C8080,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CURVE-CREATION-01; docs/LASER_CURVE_CREATION_EXACT.md
@@ -3999,7 +3999,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D7DD0,authored,Laser,authored,high,CORE/EXACT-1237; docs/LASER_BASE_VIRTUAL_HELPERS_EXACT.md; original native caller/vtable/member layout independently anchors the owner
 0x004D7E10,authored,LaserParameters,authored,high,"CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Complete45-byte member stores signed index+50 then resolves and stores the actual Session Context at+54 through the stored index. Genuine Laser controller, full member layout and strict replay; valid Session index domain. Origin pending. CORE/ORIGIN-715: complete original Laser game parameter/controller 45B/17 x86 strict; 1 independent original E8, 1 actual PE HIGHLOW; native original 12140B Bullet & 41967B Enemy ECL Boss Laser creation/destruction callers or original Dialogue/context controller caller, native source LaserParameters.cpp 12/12 strict cold replay, ten disjoint original intervals; docs/LASER_PARAMETERS_936_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x004D7E40,authored,LaserController,authored,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
-0x004D7EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D7EA0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; loading.cpp:239 LoadingInf at caller 0x004D85CF.
 0x004D7EF0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; LoadingInf constructor writes vptr 0x00571798 at 0x004D7F21; complete 207-byte body.
 0x004D7FD0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; LoadingInf destructor writes vptr 0x00571798 at 0x004D7FF9; complete 215-byte body.
 0x004D80B0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00571798; 49-byte wrapper calls 0x004D7FD0 and optionally sized delete(1564).
@@ -4110,7 +4110,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DE8F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572034."
 0x004DE950,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572050."
 0x004DE9B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057206C."
-0x004DEA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DEA10,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; notice.cpp:154 NoticeInf at caller 0x004DFB9F.
 0x004DEA60,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; NoticeInf constructor writes vptr 0x00571EA8 at 0x004DEA91; complete 281-byte body.
 0x004DEB80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; NoticeInf destructor writes vptr 0x00571EA8 at 0x004DEBA9; complete 167-byte body.
 0x004DEC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4140,7 +4140,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DFC00,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; option.cpp:60 OptionTaskInf at caller 0x004E108F.
 0x004DFC50,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf constructor writes vptr 0x00572090 at 0x004DFC81; complete 189-byte body.
 0x004DFD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf destructor writes vptr 0x00572090 at 0x004DFD49; complete 152-byte body.
 0x004DFDC0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00572090; 49-byte wrapper calls 0x004DFD20 and optionally sized delete(164).
@@ -4170,7 +4170,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E18C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1B30,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md; Complete independently replayed 104-byte SDK peer; its separate native caller is 0x004E1C30. No source or exact ledger credit.
-0x004E1BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1BA0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; pause.cpp:238 PauseInf at caller 0x004E6B8F.
 0x004E1C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1CB0,unknown,PauseFlags,review,pending,REF-024: complete40-byte four-byte native Pause flag constructor; mode low2/practice bit2 cleared separately and upper29 retained. Independent Pause construction/consumers establish real value owner. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
 0x004E1CE0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PauseInf constructor writes vptr 0x005724A0 at 0x004E1D18; complete 428-byte body.
@@ -4413,7 +4413,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F30F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F31A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F31E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F32B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F32B0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; player.cpp:313 PlayerInf at caller 0x004FFFFF.
 0x004F3300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F3310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F3320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4797,7 +4797,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00503FC0,authored,PlayerShot,authored,high,GPT61/SHOT-SECONDARY-HIT-01; docs/PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md
 0x00504160,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00504180,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
-0x005041B0,unknown,DiagnosticAllocator,review,pending,GPT61/SHOT-ACQUIRE-01; docs/PLAYER_SHOT_ACQUISITION.md
+0x005041B0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 92-byte allocate_object body; plyshot.cpp:184 ShotInf at caller 0x00506286.
 0x00504210,authored,PlayerShotController,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
 0x00504480,authored,PlayerShot,authored,high,GPT61/SHOT-FRAME-01; docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md
 0x00504950,authored,PlayerShotController,authored,high,CORE/EXACT-398; docs/PLAYER_SHOT_CONTROLLER_RESET_269_EXACT_RECONSTRUCTION.md; real original Player reset caller and native intrusive PlayerShot lifetime
@@ -4868,13 +4868,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00506E10,authored,DamageRegion,authored,high,GPT61/SHOT-SECONDARY-HIT-01; docs/PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md
 0x00506E40,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00506E70,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x00502FF6; complete 39-byte motion_set_frozen body.
-0x00506EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00506F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00506EA0,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x00507971, recursive lock slot 1."
+0x00506F10,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00509FE2, recursive lock slot 1."
 0x00506F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00507100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00507190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00507100,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; replay.cpp:169 ReplayInf at caller 0x0050A93F.
+0x00507190,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; replay.h:140 ReplayRecDataInf at caller 0x0050A2F4.
 0x00507220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4950,8 +4950,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050AB10,unknown,Worker,review,pending,"CORE/EXACT-086: Actual1242D8 SaveManager composes two real Snapshots, a neutral zero word/64-byte interval and actual Worker. Five whole member-task/copy/merge units strictly replay463bytes and19 independently anchored relocations; full EH39/13/44 agrees without extra coverage. The three whole lifecycle roots remain nonexact: constructor198/native199, commit68/70, destructor262/299. No fake returns, duplicate shaping conditions, raw owner facade, assembly or shortened extents. Void one-word callback spelling is inferred from complete native producers/consumers; original identity and authored origins remain pending. Actual thread and complete Manager O2/UBSan tests check copied captures, replacement/lifetime, join-before-save, destructor wait, real four-buffer release and null-buffer teardown, nineteen-Profile/Metadata merge extents, unchanged buffer ownership and full signed parser results. Load/save/parse and allocator startup are explicit test fixtures and genuine production dependencies; disk/checksum/serialization/game runtime remain open. Frozen613units/119objects/119777disjointbytes;618source mappings include5whole nonexact methods. See docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md."
 0x0050ABD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050AC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050AD50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050ADC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050AD50,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0050FC28, recursive lock slot 1."
+0x0050ADC0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; score.cpp:118 ScoreInf at caller 0x0050FCEE.
 0x0050AE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050AE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050AE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4984,7 +4984,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050FC50,authored,ProgressSaveManager,authored,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md
 0x0050FC90,unknown,ProgressSaveManager,review,pending,"CORE/EXACT-087: Complete actual SaveManager parser uses the44-byte header, real C-heap allocator/free, archive cipher/decoder, member checksum and2x9 Profile matrix plus independent fallback/Metadata. Parser remains whole nonexact813/native824; no prefix unit or absorption. Complete signed-extent checksum80 is strict exact. Actual O2/UBSan encrypted synthetic files execute all18 selectors, fallback, complete CR/ST records, default/header rejection, checksum/version/size rejection, unknown-magic interruption, copy-before-negative-remaining and real backup/parse/copy-back. Host Metadata tests check all members; full native REP MOVSD/padding remains x86 evidence. Startup and load/save I/O are explicit fixtures; serialization, native malformed UB domains and game runtime remain open. The086 array-delete fixture/heap-family claim was incorrect and is superseded: native41F670 is release_bytes/free, with buffers from41F610 malloc. Production/test now use that real family with a shared null-safe reset protocol; current complete lifecycle candidates198/199,68/70,304/299 remain nonexact. Source-local diagnostics establish parser authored origin independently; original class spelling and checksum origin remain unknown. See docs/PROGRESS_FILE_PARSE_RECONSTRUCTION.md."
 0x0050FCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050FD00,unknown,ItemRewardPopupQueue,review,pending,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
+0x0050FD00,authored,ItemRewardPopupQueue,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; smallscore.cpp:57 SmallScoreInf at caller 0x005108DF.
 0x0050FD50,unknown,ScoreEntry,review,pending,"REF-032: complete natural constructor on actual68/8/8-byte display/overlay values, independently confirmed by native enclosing-owner construction and float/record consumers.149-unit/41-object cold canonical replay and dirty-storage C++20/UBSan checks pass. Original spelling and authored/compiler origin pending.672-body batch ongoing; see docs/REFERENCE_OVERLAY_HUD_SCORE_COMPLETION_REVIEW.md."
 0x0050FDD0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x0050FEA0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
@@ -5000,7 +5000,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00510870,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00510890,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
 0x005108D0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-POPUP-RUNTIME-01; docs/ITEM_REWARD_POPUP_RUNTIME_EXACT.md
-0x00510930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00510930,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; stageclear.cpp:89 StageClearInf at caller 0x005115E6.
 0x00510980,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StageClearInf constructor writes vptr 0x00573EC4 at 0x005109B1; complete 244-byte body.
 0x00510A80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StageClearInf destructor writes vptr 0x00573EC4 at 0x00510AA9; complete 141-byte body.
 0x00510B20,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00573EC4; 49-byte wrapper calls 0x00510A80 and optionally sized delete(152).
@@ -5024,9 +5024,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00511660,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005742B4."
 0x005116A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005742B4."
 0x00511710,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005742B4."
-0x00511770,unknown,StoneLifetimeSupport,review,pending,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
-0x005117E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00511870,unknown,CxxAllocator,review,pending,"Native DiagnosticAllocator::allocate_object<StoneEnemyRecord> template instantiation. The complete 129-byte body uses MSVC /sdl class auto-initialization, operator new and the record constructor; strict exact emission does not make the generic allocator template authored. Original template instantiation provenance remains pending. See docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md."
+0x00511770,authored,StoneLifetimeSupport,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00513CCF, recursive lock slot 1."
+0x005117E0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; stoneenemy.cpp:67 StoneEnemyCtrlInf at caller 0x0051424E.
+0x00511870,authored,CxxAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 129-byte allocate_object body; stoneenemy.cpp:76 StoneEnemyInf at caller 0x00512F74.
 0x00511900,library,StoneLifetimeSupport,exclude,high,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
 0x00511910,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 19-byte std::invoke, original _Do_call call at 0x005139FB."
 0x00511930,authored,Interpolation,authored,medium,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x005119B6 and complete 79-byte body.
@@ -5088,7 +5088,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515250,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; stonemenu.cpp:302 StoneMenuInf at caller 0x0051CC2F.
 0x005152E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5268,7 +5268,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051D810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051D900,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; title.cpp:219 TitleInf at caller 0x0052CFFB.
 0x0051D990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D9B0,unknown,TitleFlags,review,pending,"REF-026: complete natural canonical contribution with independently reviewed typed owner, callers and consumers. TitleFlags preserves upper28 bits at Title+58D4; PracticeScore predicate reads signed byte9 then8 on the real sixteen-byte record. Cold113-unit replay and dirty-storage/all65536 signed byte-pair semantic tests pass. Original names and authored/compiler/shared origins pending; no authored credit or whole Title/Profile acceptance. See docs/REFERENCE_TITLE_REVIEW.md."
 0x0051DA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5391,7 +5391,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052D540,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757F4."
 0x0052D5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D5C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D690,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; trophy.cpp:181 TrophyInf at caller 0x0052F958.
 0x0052D6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5575,8 +5575,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005326E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532720,authored,WeaponStoneProgressCallback,authored,high,CORE/EXACT-1203
-0x00532740,unknown,Allocator,review,unknown,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
-0x005327B0,unknown,Allocator,review,pending,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md
+0x00532740,authored,Allocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00534436, recursive lock slot 1."
+0x005327B0,authored,Allocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; weaponstone.cpp:256 WeaponStoneInf at caller 0x00534DDF.
 0x00532840,library,Allocator,exclude,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x00532850,unknown,OverlayCounter,review,pending,"REF-032: complete natural constructor on actual68/8/8-byte display/overlay values, independently confirmed by native enclosing-owner construction and float/record consumers.149-unit/41-object cold canonical replay and dirty-storage C++20/UBSan checks pass. Original spelling and authored/compiler origin pending.672-body batch ongoing; see docs/REFERENCE_OVERLAY_HUD_SCORE_COMPLETION_REVIEW.md."
 0x00532880,authored,Player,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; WeaponStoneInf constructor writes vptr 0x00576228 at 0x00532892; complete 208-byte body.
@@ -5764,10 +5764,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005399A0,unknown,ArchiveLzss,review,pending,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md. Original utility/template/defaulted lifetime authorship is unresolved; excluded from authored credit."
 0x005399D0,unknown,ArchiveLzss,review,pending,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md. Original utility/template/defaulted lifetime authorship is unresolved; excluded from authored credit."
 0x00539A10,unknown,ArchiveLzss,review,pending,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md. Original utility/template/defaulted lifetime authorship is unresolved; excluded from authored credit."
-0x00539AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00539B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00539AB0,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 108-byte release_array body; original call at 0x0053A1CF, recursive lock slot 1."
+0x00539B20,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0053A1EA, recursive lock slot 1."
 0x00539B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00539C80,unknown,DiagnosticAllocator,review,pending,CORE/EXACT-141; docs/PBG_FILE_ALLOCATION_PROFILE.md; source and boundary accepted; authored/library origin unresolved
+0x00539C80,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; _ArcMngr.cpp:78 File at caller 0x0053A756.
 0x00539CD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00539CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00539D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5809,8 +5809,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053B310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053B3D0,unknown,EclAsync,review,pending,"EXACT-082: Seven complete async creation/find/invalidation/Runtime allocation/Loader activation/owned getter contributions add 524 bytes. Frozen 604-unit /115 fresh-object graph strictly replays 104816 disjoint bytes. VM opcode21 now calls mark-only invalidate_async at53E560, distinct from destructive terminate_async at4973C0; real VM/Manager/PMR checks prove deferred destruction. Real call_into preserves signed IDs, skips, descriptor conversions, five-word frames and missing-subroutine retained context. Genuine nonthrowing scalar/member constructors allow ordinary Runtime new T under unchanged EHsc; original annotation spelling is inferred. Existing whole Position/Runtime/Manager lifetimes stay exact. Manager base current_instruction migrates without new physical coverage. Full folded support endpoints have no duplicate credit. Node factory53B410/73, buffer resolution, allocator startup, unused interpolation/frame routes and Enemy movement/opcode/outer retirement remain explicit dependencies. Bit0 wider role and whole root/readers/State tick/Player/runtime remain open. Reference raw interfaces are not imported; all new authored origins remain pending. See docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md."
-0x0053B410,unknown,DiagnosticAllocator,review,pending,CORE/EXACT-142; docs/ECL_NODE_ALLOCATION_EXACT_RECONSTRUCTION.md; boundary and source accepted; authored/library provenance unresolved
+0x0053B3D0,authored,EclAsync,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 57-byte allocate_object body; sptcmd.cpp:1013 SptBaseInf at caller 0x0053E3A4.
+0x0053B410,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; sptcmd.cpp:1014 LinkInf<SptBaseInf*> at caller 0x0053E3B7.
 0x0053B460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

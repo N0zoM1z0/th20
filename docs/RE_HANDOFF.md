@@ -4,7 +4,9 @@ The active goal is at least 80% origin/boundary review across the candidate
 ledger. The latest callable reviews trace [public constructors and resets](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md)
 and the [game bodies behind the invoke adapters](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md).
 The [Motion](ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md) and [Session](ORIGIN_SESSION_STATE_REVIEW.md)
-reviews bind native value and state operations to original game receivers.
+reviews bind native value and state operations to original game receivers. The
+[allocator review](ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md) binds typed factories
+and lock-slot release paths, including their unwind actions.
 Prior families and retained proof paths are indexed in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
 No native build input changed; exact replay scope is zero.
 
