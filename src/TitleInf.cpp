@@ -93,6 +93,8 @@ struct NativeTitleHelpTaskView {
 };
 extern void* native_scene_task_5c60b8;
 extern void* native_scene_task_5c4d24;
+// Spell entry restored when the spell-practice list is re-entered.
+extern std::int32_t title_spell_selection;
 // Key state sampled by title_sample_keyboard for the practice stage shortcut.
 extern std::uint8_t title_keyboard_keys[256];
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* keys);
@@ -1628,6 +1630,209 @@ std::int32_t TitleInf::update_practice_select() {
     return 1;
 }
 
+std::int32_t TitleInf::update_spell_practice() {
+    switch (substate) {
+    case 0:
+        cursor_24.set_count(5);
+        cursor_24 = 0;
+        if (title_spell_selection >= 0) {
+            cursor_24 = title_spell_selection;
+            title_spell_selection = -1;
+        }
+        native_stage_entry_mode_5c6128 = 1;
+        select_entry(cursor_24.current_value());
+        set_substate(1);
+    case 1:
+        if (mode_timer.greater_than(10))
+            set_substate(2);
+        break;
+    case 2:
+        cursor_24.snapshot();
+        if (TITLE_INPUT(repeated_or_pressed, 0x10))
+            cursor_24.prev();
+        if (TITLE_INPUT(repeated_or_pressed, 0x20))
+            cursor_24.next();
+        if (cursor_24.changed()) {
+            process_sound.request_effect(10, 0);
+            select_entry(cursor_24.current_value());
+        }
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            set_substate(4);
+            process_sound.request_effect(9, 0);
+            break;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            if (progress_save_manager_5c6108->primary_profile()
+                        ->spells[entry_spells[cursor_24.current_value()]].attempts[0] == 0 &&
+                progress_save_manager_5c6108->primary_profile()
+                        ->spells[entry_spells[cursor_24.current_value()]].attempts[1] == 0) {
+                process_sound.request_effect(16, 0);
+                break;
+            }
+            entry_handles[cursor_24.current_value()].interrupt(6);
+            set_substate(3);
+            process_sound.request_effect(7, 0);
+            process_graphics.fade_music(0.05f);
+            process_sound.request_effect(50, 0);
+            break;
+        }
+        break;
+    case 3:
+        if (!particle_effect_info_for_session_437520(0)->ready_value()) {
+            mode_timer--;
+            return 1;
+        }
+        if (mode_timer.equals(10)) {
+            current_ascii->create_transition_animation(480.0f, 392.0f);
+            title_practice_effect =
+                particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+            title_practice_effect.interrupt_plus_7(0);
+        }
+        if (mode_timer.at_least(40)) {
+            cursor_24.save();
+            set_mode(2);
+            session.set_stage(confirmed_selection + 1);
+            session.set_practice_spell(entry_spells[cursor_24.current_value()]);
+            session.set_mode(progress_spell_defaults[entry_spells[cursor_24.current_value()]]);
+            process_graphics.set_next_scene_4be250(7);
+            native_stage_entry_mode_5c6128 = 5;
+            title_resume_selection = confirmed_selection;
+            title_spell_row = selected_row;
+            title_spell_selection = cursor_24.current_value();
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(6)) {
+            interrupt_and_clear_handle(0x56);
+            set_mode(19);
+            cursor_24.clear_exclusions();
+            cursor_24.restore();
+            return 1;
+        }
+    }
+    draw_spell_list(confirmed_selection, selected_row, entry_spells, cursor_24.current_value());
+    for (std::int32_t entry = 0; entry < 5; entry++) {
+        if (entry_spells[entry] < 0)
+            cursor_24.exclude(entry);
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::update_stone_select() {
+    std::int32_t slot = session.mode() == 4 ? 0xE : 0xC;
+    std::int32_t stone_slot = 13;
+    switch (substate) {
+    case 0:
+        cursor_24.set_count(3);
+        spawn_handle(stone_slot);
+        for (auto stone : ProgressProfiles::all) {
+            if (!progress_save_manager_5c6108->profile_statistic(session.mode(),
+                    session.primary_profile_kind(), stone))
+                find_child(stone_slot, stone + 0x16).clear_flag0_recursively();
+        }
+        last_stone = -1;
+        last_stone_page = -1;
+        if (native_stage_entry_mode_5c6128 == 4 || native_stage_entry_mode_5c6128 == 5) {
+            goto confirm;
+        }
+        stone_menu_info()->transition(0);
+        substate = 1;
+    case 1:
+        if (mode_timer.greater_than(30)) {
+            spawn_handle(0x24);
+            set_substate(2);
+        }
+        break;
+    case 2:
+        if (stone_menu_info()->page() != last_stone_page) {
+            last_stone_page = stone_menu_info()->page();
+            switch (stone_menu_info()->page()) {
+            case 2:
+                send_event(stone_slot, static_cast<std::int16_t>(last_stone + 0x25));
+                break;
+            case 1:
+                send_event(stone_slot, static_cast<std::int16_t>(last_stone + 7));
+                break;
+            case 0:
+                send_event_3(stone_slot);
+            }
+        }
+        if (player_record(0)->field_0c_value() != last_stone) {
+            send_event_3(stone_slot);
+            if (stone_menu_info()->page() != 0 && last_stone > 0)
+                send_event(stone_slot, static_cast<std::int16_t>(last_stone + 0x11));
+            last_stone = player_record(0)->field_0c_value();
+            switch (stone_menu_info()->page()) {
+            case 2:
+                send_event(stone_slot, static_cast<std::int16_t>(last_stone + 0x25));
+                break;
+            case 1:
+                send_event(stone_slot, static_cast<std::int16_t>(last_stone + 7));
+            }
+            find_child(slot, player_record(0)->field_08_value() + 6).interrupt_plus_7(last_stone / 2 + 30);
+        }
+        if (stone_menu_info()->visible_is_3()) {
+            set_substate(3);
+            break;
+        }
+        if (!stone_menu_info()->visible_nonzero())
+            set_substate(4);
+        break;
+    case 3:
+        if (!particle_effect_info_for_session_437520(0)->ready_value()) {
+            mode_timer--;
+            return 1;
+        }
+        if (mode_timer.equals(10)) {
+            if (!session.field_70_nonzero()) {
+                current_ascii->create_transition_animation(480.0f, 392.0f);
+                title_practice_effect =
+                    particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+                title_practice_effect.interrupt_plus_7(0);
+                process_graphics.fade_music(0.05f);
+            } else {
+            confirm:
+                find_child(slot, player_record(0)->field_08_value() + 6)
+                    .interrupt_plus_7(session.primary_character_index() / 2 + 30);
+                cursor_24.save();
+                interrupt_and_clear_handle(0x24);
+                if (!session.field_70_is_two())
+                    set_mode(8);
+                else
+                    set_mode(18);
+            }
+        }
+        if (mode_timer.at_least(40)) {
+            session.set_player_field_0c(cursor_24.current_value());
+            title_profile_selection = session.primary_character_index();
+            cursor_24.save();
+            session.set_practice_spell(-1);
+            set_mode(2);
+            if (session.mode() < 4)
+                session.set_stage(1);
+            else
+                session.set_stage(7);
+            native_starting_mode_5afcfc = -1;
+            process_graphics.set_next_scene_4be250(7);
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(6)) {
+            for (auto stone : ProgressProfiles::all)
+                find_child(stone_slot, stone + 0x16).clear_flag0_recursively();
+            title_profile_selection = session.primary_character_index();
+            interrupt_and_clear_handle(stone_slot);
+            find_child(slot, player_record(0)->field_08_value() + 6)
+                .interrupt_plus_7(session.primary_character_index() / 2 + 30);
+            interrupt_and_clear_handle(0x24);
+            set_mode(6);
+            cursor_24.restore();
+            progress_save_manager_5c6108->commit();
+        }
+    }
+    return 1;
+}
+
 std::int32_t TitleInf::update_options() {
     Vector3 position(140.0f, 80.0f, 0.0f);
     switch (substate) {
@@ -2022,7 +2227,7 @@ std::int32_t TitleInf::update_frame() {
         update_character_menu();
         break;
     case 7:
-        update_mode_7();
+        update_stone_select();
         break;
     case 8:
         update_practice_select();

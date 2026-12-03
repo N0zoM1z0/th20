@@ -2705,3 +2705,5 @@ th20::TitleInf::update_options
 th20::AnimationHandle::interrupt_plus_7
 th20::TitleInf::update_music_room
 th20::TitleInf::update_practice_select
+th20::TitleInf::update_spell_practice
+th20::TitleInf::update_stone_select

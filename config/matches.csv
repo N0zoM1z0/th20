@@ -2168,3 +2168,5 @@ address,name,size,status,match_percent,unit,evidence
 0x0051C6B0,th20::AnimationHandle::interrupt_plus_7,29,matching,100.00,animation_handle_interrupt_plus_7,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
 0x005205D0,th20::TitleInf::update_music_room,1691,matching,100.00,title_update_music_room,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
 0x00529430,th20::TitleInf::update_practice_select,1774,matching,100.00,title_update_practice_select,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
+0x00527F00,th20::TitleInf::update_spell_practice,1497,matching,100.00,title_update_spell_practice,CLAUDE/TITLE-14; fresh locked build and complete canonical relocation replay
+0x0052B8E0,th20::TitleInf::update_stone_select,1842,matching,100.00,title_update_stone_select,CLAUDE/TITLE-14; fresh locked build and complete canonical relocation replay

@@ -2708,3 +2708,5 @@ th20::TitleInf::update_options,0x00520FB0,function
 th20::AnimationHandle::interrupt_plus_7,0x0051C6B0,function
 th20::TitleInf::update_music_room,0x005205D0,function
 th20::TitleInf::update_practice_select,0x00529430,function
+th20::TitleInf::update_spell_practice,0x00527F00,function
+th20::TitleInf::update_stone_select,0x0052B8E0,function

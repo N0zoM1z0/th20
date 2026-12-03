@@ -1,43 +1,62 @@
 # TitleInf member reconstruction
 
 `TitleInf` (`game/title.cpp`, vtable `0x574FBC`, 0x5978 bytes) is the title-screen
-task. Fifteen of its small members now replay exactly (873 bytes), in
-`src/TitleInf.cpp` and `src/TitleInf.hpp`. They were chosen because they are the
-most shared unknown callees of the title menu: the 20 title substate bodies
-between `0x0051E3C0` and `0x0052B8E0` (1–3.5 KB each, about 45 KB) call them
-repeatedly.
+task, in `src/TitleInf.cpp` and `src/TitleInf.hpp`. The sections below follow the
+checkpoints in order (CLAUDE/TITLE-01 to TITLE-14 and BIG-01); each records what
+was matched and the compiler findings needed to match it.
 
-| Address | Member |
-| --- | --- |
-| `0x0051FD20` | `enable()` (vtable +0x04) |
-| `0x0052CED0` | `set_mode` |
-| `0x0052CE50` | `set_substate` |
-| `0x0052CF80` | `spawn_handle` |
-| `0x0052CC30` | `interrupt_and_clear_handle` |
-| `0x0052CCD0` | `interrupt_handle` |
-| `0x0052CDF0` | `retire_handle` |
-| `0x0052CBF0` / `0x0052CC90` / `0x0052CD10` | `send_event_2` / `send_event_3` / `send_event` |
-| `0x0052C750` | `handle_alive` |
-| `0x0052C240` | `find_child` |
-| `0x0052C1F0` | `release_title_file` |
-| `0x0052C1E0` / `0x0052C210` | cdecl update/draw callback bridges |
+## Status
+
+Matched: the small members (`set_mode`, `set_substate`, `spawn_handle`,
+`interrupt_and_clear_handle`, `interrupt_handle`, `retire_handle`, `send_event*`,
+`handle_alive`, `find_child`, `release_title_file`, `enable`, the callback bridges,
+`load`, `select_entry`), both dispatchers (`update_frame` `0x0051E3C0`, `draw_frame`
+`0x0051F220`), every draw used by `draw_frame`, the background wave, and these update
+substates: main menu, options, help, difficulty, character, stone select, practice
+select, spell select, spell practice, music room, three-option and resume menus.
+
+Pending update substates. Each is declared in `TitleInf.hpp` and bound by address
+in the dispatcher. Blockers are the callees with no declaration yet:
+
+| Address | Substate | Unresolved callees |
+| --- | --- | --- |
+| `0x005223E0` | `update_score_entry` (2,604 bytes) | `0x0052CE80`, `0x004E1FD0`, `0x0050F170` |
+| `0x00523440` | `update_replay_list` (3,189 bytes) | `0x0052C220` (calls the string helper `0x00425A00`), `0x0052C300` |
+| `0x00524C10` | `update_player_data` (3,019 bytes) | `0x0052CE80`, `0x004886B0` |
+| `0x00526A90` | `update_replay_save` (3,394 bytes) | `0x004E1FD0`, `0x00508310`, `0x00509280`, `0x0052C220` |
+| `0x0052A8A0` | `update_achievements` (3,017 bytes) | `0x004A1010`, `0x004DEC30`, `0x004DEC50` |
+
+Also pending: `load_music_room` (`0x0051F890`, the music-room loader task),
+`create_background_mesh` (`0x0052C030`) and `0x0051F490`. Find leaf owners with
+`scripts/ghidra.py decompile` and the manifest's existing `target =` bindings. Many
+"unknown" leaves are folded bodies already bound under another name.
 
 ## Layout
 
-The task base is `TaskInfo` (16 bytes). The typed members are:
+The task base is `TaskInfo` (16 bytes). Typed members, with the constructor
+`0x0051DB00` as the main evidence:
 
-| Offset | Member | Evidence |
-| --- | --- | --- |
-| +0x10 | `AnimationFile*` | `spawn_handle` spawns `"title"` scripts through it |
-| +0x18 / +0x1C / +0x20 | mode, previous mode, substate | `set_mode`; the 23-entry draw dispatcher at `0x0051F220` switches on +0x18 |
-| +0x154 | mode `Timer` | reset by `set_mode` and `set_substate` |
-| +0x164 | `std::array<AnimationHandle, 139>` | constructed by `0x0051DAA0` (count 0x8B), indexed through the folded `operator[]` at `0x00414580` |
+| Offset | Member |
+| --- | --- |
+| +0x10 / +0x14 | `title.anm` / `title_v.anm` files |
+| +0x18 / +0x1C / +0x20 | mode, previous mode, substate |
+| +0x24 / +0x70 / +0xBC / +0x108 | four `Cursor`s (constructor `0x004AEF00`) |
+| +0x154 | mode `Timer` |
+| +0x164 / +0x390 / +0x394 | 139 slot handles, `handle_390`, 16 entry handles |
+| +0x3D4 / +0x454 / +0x474 | music-room track (32) and comment (8) handles, demo animation handle |
+| +0x478 | `std::atomic<bool> music_loaded` |
+| +0x47C..+0x48C | music-room counts, selected/previous track, spoiler flag |
+| +0x490 / +0xC90 / +0x14D0 / +0x56D0 | track files, titles, comments, scroll offset |
+| +0x56D4..+0x5740 | replay-name entry (name, length, `name_entered`, name cursor, slot) |
+| +0x5740 | `std::array<ReplayRecord*, 100>` |
+| +0x58D0 / +0x58D4 | music-restart frames, title flag bitfields |
+| +0x58D8 / +0x58DC / +0x58E4 | confirmed selection, selected row, five entry spells |
+| +0x58F8 / +0x5900 | player-data spell flag, selected trophy |
+| +0x5904 / +0x5914 | shake and confirm-flash Timers |
+| +0x5924..+0x593C | background mesh and wave colors |
+| +0x5960 / +0x5964 / +0x5968 | last stone, last stone-menu page, music `Worker` |
 
-The four 0x4C-byte records at +0x24/+0x70/+0xBC/+0x108 (constructor
-`0x004AEF00`) and everything after +0x390 remain untyped bytes. The constructor at
-`0x0051DB00` (922 bytes) shows what comes next: a fifth 0x4C record at +0x56E8,
-two Timers at +0x5904/+0x5914, an Angle, and three IntRectangles at
-+0x5930..+0x5950.
+The remaining `unresolved_*` byte runs are unread by any matched body.
 
 ## Findings
 
@@ -156,8 +175,8 @@ CLAUDE/TITLE-05 adds seven more bodies (2,011 bytes):
   mode 23 when the cursor is on entry 2, otherwise to mode 11. Cancel returns to
   mode 1.
 - Cursor `operator+` (`0x0051E080`), `operator/` (`0x0051E0A0`) and `operator%`
-  (`0x0051E0C0`), used on TitleInf's first Cursor. Callers sign-extend the sum
-  from 16 bits, so `operator+` returns `int16_t`; the other two return `int32_t`.
+  (`0x0051E0C0`), used on TitleInf's first Cursor. All three return `int32_t`;
+  callers narrow the sum with `static_cast<std::int16_t>` (corrected in BIG-01).
 - ProgressSaveManager `statistic_in_all_profiles` (`0x0052C4F0`),
   `statistic_complete` (`0x0052C640`) and `any_player_configuration_available`
   (`0x0052C7B0`), each under lock 20.
@@ -381,6 +400,20 @@ Findings:
 - The practice stage shortcut reads VK codes `'1'`–`'9'` (0x31–0x39) when
   `title_sample_keyboard` returns 0, otherwise DirectInput codes 2–10, from the key
   buffer at `0x005C6148`.
+
+## Spell-practice and stone-select updates
+
+CLAUDE/TITLE-14 adds `update_spell_practice` (`0x00527F00`, `compare_size` 1,520) and
+`update_stone_select` (`0x0052B8E0`, mode 7, previously declared as `update_mode_7`,
+`compare_size` 1,864). `Session::set_practice_spell` (`0x0050A7F0`, +0x88 member) and
+`StoneMenuInfo::page` (`0x0051BB90`) are declared and bound. TitleInf +0x5960/+0x5964
+hold the last shown stone and stone-menu page; the constructor sets both to -1.
+
+- Stone select's stage-entry shortcut (entry modes 4 and 5) is a `goto confirm` into
+  the `else` branch of case 3's `if (!session.field_70_nonzero())`. Small
+  `switch` statements on the stone-menu page lay out their bodies in source order
+  (2, 1, 0) after value-ordered compares.
+- Both functions share the practice fade-out of `update_practice_select`.
 
 ## Still open
 

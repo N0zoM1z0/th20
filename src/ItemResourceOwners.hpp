@@ -84,6 +84,8 @@ public:
     bool visible_is_3();
     // Name of a stone; each stone owns four consecutive name rows.
     char* stone_name(std::int32_t stone);
+    // Menu page derived from the +0x210F4 state (0x0051BB90).
+    std::int32_t page();
     // Releases the menu handles and resets the visible and state words.
     void close();
 };

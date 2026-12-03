@@ -87,7 +87,10 @@ public:
     std::int32_t field_5928;
     float wave_position;
     std::int32_t wave_blue, wave_green, wave_red, wave_alpha;
-    std::uint8_t unresolved_5940[0x28];
+    std::uint8_t unresolved_5940[0x20];
+    // Stone-select state: the last shown stone and stone-menu page.
+    std::int32_t last_stone;
+    std::int32_t last_stone_page;
     // Runs the music-room loader (0x0051F890).
     Worker music_loader;
 
@@ -129,27 +132,30 @@ public:
     std::int32_t draw_score_entry();
     // Draws the player-data view: a character's scores or spell records and totals.
     std::int32_t draw_player_data();
-    // Mode 1, 12 and 23 draws; draw_frame dispatches to them, bodies pending.
+    // Mode 1, 12 and 23 draws dispatched by draw_frame.
     std::int32_t draw_main_menu();
     std::int32_t draw_replay_list();
     std::int32_t draw_achievements();
-    // Update substates dispatched by update_frame; bodies pending, bound by address.
+    // Update substates dispatched by update_frame.
     std::int32_t update_main_menu();
     std::int32_t update_options();
-    std::int32_t update_mode_7();
+    std::int32_t update_stone_select();
     std::int32_t update_practice_select();
     std::int32_t update_music_room();
-    // Loads the music-room titles and comments on the loader thread.
-    void load_music_room(void* argument);
     std::int32_t update_spell_practice();
+    std::int32_t update_help();
+    // Pending bodies, bound by address in update_frame (see
+    // docs/TITLE_INF_RECONSTRUCTION.md for their blockers).
     std::int32_t update_replay_list();
     std::int32_t update_player_data();
-    std::int32_t update_help();
     std::int32_t update_score_entry();
     std::int32_t update_replay_save();
     std::int32_t update_achievements();
+    // Mode 24 has no work; the native call target is a folded `return 0` body.
     std::int32_t update_unused();
-    // Creates the background RenderMesh (game/title.cpp:5302).
+    // Loads the music-room titles and comments on the loader thread (pending).
+    void load_music_room(void* argument);
+    // Creates the background RenderMesh (game/title.cpp:5302, pending).
     void create_background_mesh();
 
     void set_mode(std::int32_t next);

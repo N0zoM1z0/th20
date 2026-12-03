@@ -68,6 +68,8 @@ struct Session {
     bool field_70_is_two();
     // Sets +0x70, first resetting the +0x88 member unless the old value is 2.
     void set_field_70(std::int32_t value);
+    // Stores the spell-practice spell in the +0x88 member (0x0050A7F0).
+    void set_practice_spell(std::int32_t spell);
     std::int32_t primary_profile_kind();
     std::int32_t primary_profile_kind_forward();
     std::int32_t primary_character_index();
