@@ -801,13 +801,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004250F0,authored,Screen,authored,high,"CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md; Whole 81B native ScreenInf allocation/initialize factory, authentic screen.cpp:580 ScreenInf label 0x0056D768, process_allocator pointer 0x005B8894, true 0x44B allocation callee 0x00422D40, exact 637B initialize callee 0x00423BF0."
 0x00425150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004251E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004251E0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x10; original call at 0x004251EC in 0x004251E0.
 0x00425200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004252C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425350,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 42-byte body; checked element count times stride passed to PMR at stride 0x10; original call at 0x00428DF5 in 0x00428DE0.
 0x00425380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004253D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004254D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -838,7 +838,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425FC0,unknown,SoundEffects,review,pending,"REF-013; docs/REFERENCE_FUNCTION_REVIEW.md; Natural0x10C command constructor, three stores and256-byte memset; complete replay and independent memset anchor. Authored/compiler origin pending."
 0x00426010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00426030,unknown,SoundLoadingProtocol,review,pending,"CORE/EXACT-111: Complete SoundInf preload1146/load835/free119/destructor26 and actual Graphics preload getter26; five roots2152B. Real SDK GUID by-value factory ABI, 52B TrackFormat, four-field PreloadedTrack, original global-versus-receiver publication, lock2, requested-size short-read behavior, malloc/free family and event/thread/factory ordering. Complete preload EH42/FuncInfo36/map8/cleanup16 privately replay. Same-source O2/ASan/UBSan validates140 independent arithmetic/event/thread/factory failure cases, actual PMR throw/unwind and allocation/replacement failure. Startup, stream/COM/WaveReader/factory/find/reopen/thread execution and invalid CRT/CP932 domains remain undefined interfaces. Whole poll2920/native2948 remains private nonexact; no stream prefix or inert shaping is admitted. See docs/SOUND_PROTOCOL_RECONSTRUCTION.md. Frozen261-file graph passes761 strict units/147 fresh objects/144535 disjoint bytes. Five complete roots admitted; two main loading origins independently audited. Three supporting origins remain pending."
-0x00426050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00426050,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x10; original call at 0x00426097 in 0x00426050."
 0x004260B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004260D0,library,StandardLibrary,exclude,high,CORE/RECON-1204; docs/SOUND_INF_ENQUEUE_323_NATIVE_FRONTIER.md; native SoundCommand array indexer is standard-library/compiler support; excluded from game-authored byte credit
 0x004260F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -869,24 +869,24 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428810,authored,SoundEffects,authored,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x00428890,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00428990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00428A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00428A90,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x10; original call at 0x00428A9C in 0x00428A90."
 0x00428AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428C80,library,STL,exclude,high,"CORE/RECON-810; docs/ANIMATION_TEXTURE_LOOKUP_60_STL_ARRAY_34_16_EXACT.md; independently corrected old auto function 13B to full original 16B by real ret 0x00428C8F, genuine MSVC std::array<AnimationFile*,42>::_Xran, true original 30B library string and two physical PE HIGHLOW/E8 fields, whole code strict but game credit excluded"
 0x00428C90,unknown,SoundInf,review,pending,"CORE/RECON-1209; docs/SOUND_INF_ENQUEUE_323_NATIVE_FRONTIER.md; complete 328-byte queue writer and all 15 native relocation anchors strictly replay; original source file/class spelling and authored provenance remain unproven"
-0x00428DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00428DE0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x10; original call at 0x00428DF5 in 0x00428DE0.
 0x00428E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00428E50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00428E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00428E50,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 36-byte body; vector end-of-storage minus first with element stride at stride 0x10; original call at 0x00428A9C in 0x00428A90.
+0x00428E80,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 87-byte body; PMR pointer/count/alignment deallocation at stride 0x10; original call at 0x00426097 in 0x00426050; handler 0x005679A0.
 0x00428EE0,unknown,SoundLoadingProtocol,review,pending,"CORE/EXACT-111: Complete SoundInf preload1146/load835/free119/destructor26 and actual Graphics preload getter26; five roots2152B. Real SDK GUID by-value factory ABI, 52B TrackFormat, four-field PreloadedTrack, original global-versus-receiver publication, lock2, requested-size short-read behavior, malloc/free family and event/thread/factory ordering. Complete preload EH42/FuncInfo36/map8/cleanup16 privately replay. Same-source O2/ASan/UBSan validates140 independent arithmetic/event/thread/factory failure cases, actual PMR throw/unwind and allocation/replacement failure. Startup, stream/COM/WaveReader/factory/find/reopen/thread execution and invalid CRT/CP932 domains remain undefined interfaces. Whole poll2920/native2948 remains private nonexact; no stream prefix or inert shaping is admitted. See docs/SOUND_PROTOCOL_RECONSTRUCTION.md. Frozen261-file graph passes761 strict units/147 fresh objects/144535 disjoint bytes. Five complete roots admitted; two main loading origins independently audited. Three supporting origins remain pending."
 0x00428F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428FA0,unknown,SoundLoadingProtocol,review,pending,"CORE/EXACT-111: Complete SoundInf preload1146/load835/free119/destructor26 and actual Graphics preload getter26; five roots2152B. Real SDK GUID by-value factory ABI, 52B TrackFormat, four-field PreloadedTrack, original global-versus-receiver publication, lock2, requested-size short-read behavior, malloc/free family and event/thread/factory ordering. Complete preload EH42/FuncInfo36/map8/cleanup16 privately replay. Same-source O2/ASan/UBSan validates140 independent arithmetic/event/thread/factory failure cases, actual PMR throw/unwind and allocation/replacement failure. Startup, stream/COM/WaveReader/factory/find/reopen/thread execution and invalid CRT/CP932 domains remain undefined interfaces. Whole poll2920/native2948 remains private nonexact; no stream prefix or inert shaping is admitted. See docs/SOUND_PROTOCOL_RECONSTRUCTION.md. Frozen261-file graph passes761 strict units/147 fresh objects/144535 disjoint bytes. Five complete roots admitted; two main loading origins independently audited. Three supporting origins remain pending."
 0x00428FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00428FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00429000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00429000,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x10; original call at 0x00428AA7 in 0x00428A90.
 0x00429040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429060,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00429090,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
@@ -2203,7 +2203,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047A790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A820,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
-0x0047A840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047A840,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x2C; original call at 0x0047A84C in 0x0047A840.
 0x0047A860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2215,7 +2215,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047AC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047ACB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047AD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047AD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047AD70,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x2C; original call at 0x00484955 in 0x00484940.
 0x0047ADA0,library,ShotSharedPtrMoveLegacy,exclude,high,"ghidra-12.1.3-initial-inventory CORE/EXACT-749: real original whole 54B std::shared_ptr<EtamaArgInf> move-construction library helper, actual original PE complete method and E8 call graph through 12140B Bullet Boss and independently exact 63B move assignment; one existing native STL source owner 3/3 strict, no game-authored byte credit; old Ghidra _EXCEPTION_RECORD_const_ name is disproved by actual native C++ EtamaArgInf type and exact original E8; docs/BULLET_SHARED_PTR_LEGACY_CTOR_100_LIBRARY_EXACT.md."
 0x0047ADE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047AEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2272,7 +2272,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047C470,unknown,Bullet,review,pending,"EXACT-078: Eleven whole Bullet/Controller/array/resource/context contributions add1471body/1491comparisonbytes. Frozen591unit/108fresh-object graph strictly replays102474disjointbytes. Native286DA8allocation, BulletInf RTTI/vtable/original literal, Context slot0 publication, 528stride/2001Bullet pool, 14realExtendedCommands and2001typedhandles, full array construction/destruction/EH, genuine shared_ptr<ShotMetadata> ownership and two six-pointer draw arrays establish actual owner. Controller4992F0 reads its count at44, reached by478E80 and direct40C300; it is not Game or Enemy storage. Owned O2/UBSan checks cover all2001dirty records/natural gaps, real sentinel lists, two Context routes, complete count/binding mutation boundaries, actual callback disabling and whole shared metadata release including the final pool slot and actual pool destruction. Controller destruction/enable are explicit fixtures; startup/factory/initialize/update/draw, renderer/whole readers/opcode root remain open. No reference pointer-reference/value ABI substitution, flattened layouts or Services suffix is imported. Authored origins remain pending. See docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md."
 0x0047C490,authored,LaserParameters,authored,high,"EXACT-063: Actual Enemy dispatcher ShotMetadata and four laser temporary lifetimes; real PMR BulletCommand vectors, implicit padding, native flags5 nonthrowing construction and allocator-sensitive move assignment. All eleven complete bodies /1384 instruction+5 alignment bytes and seven complete PMR/EH support contributions independently replay; no duplicate support credit. Frozen-source full cold453units/86objects/85406disjointbytes. Owned C++20/O2/UBSan defaults/copy/allocator-sensitive move/reset/failure-boundary/vector lifetime tests; queue accessors, factories, full Enemy dispatch/tables/EH and whole-game link/runtime remain pending. See docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md. CORE/ORIGIN-715: complete original Laser game parameter/controller 23B/11 x86 strict; 1 independent original E8, 0 actual PE HIGHLOW; native original 12140B Bullet & 41967B Enemy ECL Boss Laser creation/destruction callers or original Dialogue/context controller caller, native source LaserParameters.cpp 12/12 strict cold replay, ten disjoint original intervals; docs/LASER_PARAMETERS_936_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x0047C4B0,authored,LaserParameters,authored,high,"EXACT-063: Actual Enemy dispatcher ShotMetadata and four laser temporary lifetimes; real PMR BulletCommand vectors, implicit padding, native flags5 nonthrowing construction and allocator-sensitive move assignment. All eleven complete bodies /1384 instruction+5 alignment bytes and seven complete PMR/EH support contributions independently replay; no duplicate support credit. Frozen-source full cold453units/86objects/85406disjointbytes. Owned C++20/O2/UBSan defaults/copy/allocator-sensitive move/reset/failure-boundary/vector lifetime tests; queue accessors, factories, full Enemy dispatch/tables/EH and whole-game link/runtime remain pending. See docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md. CORE/ORIGIN-715: complete original Laser game parameter/controller 23B/11 x86 strict; 1 independent original E8, 0 actual PE HIGHLOW; native original 12140B Bullet & 41967B Enemy ECL Boss Laser creation/destruction callers or original Dialogue/context controller caller, native source LaserParameters.cpp 12/12 strict cold replay, ten disjoint original intervals; docs/LASER_PARAMETERS_936_ORIGINAL_GAME_EXACT_ORIGIN.md."
-0x0047C4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047C4D0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x2C; original call at 0x0047C517 in 0x0047C4D0."
 0x0047C530,library,STL,exclude,high,"CORE/STL-577; docs/SHOT_SHARED_PTR_LEGACY_MOVE_63_EXACT_COMPILER_SUPPORT.md; original std::shared_ptr<EtamaArgInf> move assignment 63B full native PE four original E8 to STL helper ctor/swap/destructor, source explicit library compatibility specializations and 63/63 locked compiler native strict full exact. Excluded from authored game count."
 0x0047C570,library,BulletCommandVector,exclude,high,"ghidra-12.1.3-initial-inventory CORE/EXACT-734: complete original 121B MSVC STL pmr vector<BulletCommand> native library template function, exact whole original PE with physically anchored E8 fields; the original 12140B game Bullet command sequencer calls its true vector copy/dtor. One affected native STL source-only cold build 4/4 exact. Library-origin, excluded from game-authored byte credit; docs/BULLET_COMMAND_PMR_VECTOR_121_20_LIBRARY_EXACT.md."
 0x0047C5F0,authored,Timer,authored,high,"CORE/EXACT-238; docs/TIMER_FLOAT_SET_EXACT_RECONSTRUCTION.md; original 16B Timer class ownership, exact reset/mode and Bullet/Timer native caller ABI, complete 33B original body and relocation identity"
@@ -2326,7 +2326,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00484260,authored,Bullet,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x8 at 0x0056FC64; complete 131-byte body.
 0x004842F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00484320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00484390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00484390,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x2C; original call at 0x0048439C in 0x00484390."
 0x004843F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004844A0,library,BulletCommandVector,exclude,high,"ghidra-12.1.3-initial-inventory CORE/EXACT-738: complete original 200B C++17 MSVC STL BulletCommand PMR vector helper, physical real PE direct E8 and genuine PE HIGHLOW/SEH data targets independently checked; source-scoped 7/7 exact native original units in one pre-existing template owner; C++20 helper instantiations differ, original 470B range parent still NONEXACT. Library-origin excluded from game-authored code total; docs/BULLET_COMMAND_PMR_CXX17_469_LIBRARY_EXACT.md."
 0x00484570,library,CxxSharedOwnership,exclude,high,GPT61/BULLET-LIFETIME-01; docs/BULLET_CONTROLLER_LIFETIME_EXACT.md
@@ -2342,15 +2342,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00484830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00484850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004848B0,unknown,DebugAllocator,review,pending,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md."
-0x00484940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00484940,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x2C; original call at 0x00484955 in 0x00484940.
 0x00484980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004849B0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x004849D0,authored,Bullet,authored,high,GPT61/BULLET-INITIALIZE-01; docs/BULLET_INITIALIZATION_EXACT.md
 0x00484A20,authored,Bullet,authored,high,"CORE/EXACT-283; docs/BULLET_COLLISION_2018_EXACT_RECONSTRUCTION.md; Complete original 2018-byte, 532-instruction Bullet collision/graze boss: original rectangle and circular Player hit classification 0/1/2, real BulletFlags bit1/4/6 checks, hit-state animation and handle, native 10.0f motion, true PlayerRecord graze rewards and 10/17 RNG choices, original 208-alpha fade and 96..255 clamp, natural global visual jitter, full Timer restart/advance and actual shared epilogue. Independent original PE semantic opcode decoding attests all 81 relocations (68 REL32 and 13 DIR32); whole native 2018/2018 strict exact, 1694/1694 non-relocation bytes exact. Original one-word BulletColor getter 0x0040C300 shares a prior physically exact generic 16B getter; no duplicate credited physical bytes. Real Player/PlayerRecord/Bullet methods are external ABI not invented object layouts. Three changed shared headers actual receipt union covers 52 old sources/298 exact old units, all strictly cold replayed. With one new original body 299/299 strictly matched native units across 53 cold objects; no unfiltered all-repo cold replay. The 332B graze reward child, 336B player-hit handler, 1404B command11, 3735B emitter and 12140B command sequencer remain separate nonexact."
-0x00485210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00485210,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x2C; original call at 0x0048439C in 0x00484390.
 0x00485240,unknown,DebugAllocator,review,pending,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md."
 0x00485290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004852B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004852B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 85-byte body; PMR pointer/count/alignment deallocation at stride 0x2C; original call at 0x0047C517 in 0x0047C4D0; handler 0x005679A0.
 0x00485310,authored,Bullet,authored,high,GPT61/BULLET-INITIALIZE-01; docs/BULLET_INITIALIZATION_EXACT.md
 0x00485340,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00485360,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
@@ -2378,7 +2378,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00485A60,authored,Bullet,authored,high,CORE/EXACT-228; docs/BULLET_DISTANCE_EXACT_RECONSTRUCTION.md; real original BulletController cancel_near call 0x0047D1D7 and native original Vector3 subtraction / squared norm / radius protocol; all 122 bytes strict exact
 0x00485AE0,unknown,GameController,review,pending,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
 0x00485B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00485B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00485B20,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x2C; original call at 0x004843A7 in 0x00484390.
 0x00485B60,authored,Bullet,authored,high,"CORE/EXACT-262; docs/BULLET_PHYSICS_1846_EXACT_RECONSTRUCTION.md; Complete original native 1846-byte, 517-instruction Bullet physics update and original entire 1864-byte compiler contribution with 2-byte 66 90 alignment and original four-entry 16-byte jump table. All 84 original relocation sites independently decoded from immutable PE caller/data or table destinations, not inferred from COFF solver. 1528/1528 original non-relocation code/table bytes, every original native dispatch entry exact. True native switch(state) with cases 1..4, original Timer and slowdown expression evaluation, actual Bullet state2 reset fallthrough, source short-circuit physical command loop and real Vector3 ABI. 27 old header-affected objects/65 prior exact units all strict recompiled exact; 66/66 new+old exact units in 28 cold objects. Eight subsequent CC bytes are linker alignment outside COFF contribution. Large 1404B command11, 2018B collision, 3735B emitter, 12140B sequencer and 41967B Enemy opcode remain separate nonexact roots. Further independently cross-checked original direct calls to exact 0x00483270 Bullet screen-wrap, 0x00485580 floor predicate, 0x00437CD0 Animation SpriteData getter, 0x00482A60 Bullet boundary and 0x0047DA40 Bullet deactivation. The exact 662B Bullet cancellation body is a different downstream protocol, not a direct call of this physics root."
 0x004862B0,library,CxxSharedOwnership,exclude,high,GPT61/BULLET-LIFETIME-01; docs/BULLET_CONTROLLER_LIFETIME_EXACT.md
 0x004862F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2489,9 +2489,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004892B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004892F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004893B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004893D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489390,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x4; original call at 0x0048939C in 0x00489390.
+0x004893B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x14; original call at 0x004893BC in 0x004893B0.
+0x004893D0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x184; original call at 0x004893DC in 0x004893D0.
 0x004893F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2509,10 +2509,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00489A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00489BC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00489B30,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 42-byte body; checked element count times stride passed to PMR at stride 0x4; original call at 0x00497D85 in 0x00497D70.
+0x00489B60,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x14; original call at 0x00497E05 in 0x00497DF0.
+0x00489B90,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 43-byte body; checked element count times stride passed to PMR at stride 0x184; original call at 0x00497E45 in 0x00497E30.
+0x00489BC0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x50; original call at 0x00497DC5 in 0x00497DB0.
 0x00489BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00489C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2593,8 +2593,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048B8B0,authored,LaserParameters,authored,high,"EXACT-063: Actual Enemy dispatcher ShotMetadata and four laser temporary lifetimes; real PMR BulletCommand vectors, implicit padding, native flags5 nonthrowing construction and allocator-sensitive move assignment. All eleven complete bodies /1384 instruction+5 alignment bytes and seven complete PMR/EH support contributions independently replay; no duplicate support credit. Frozen-source full cold453units/86objects/85406disjointbytes. Owned C++20/O2/UBSan defaults/copy/allocator-sensitive move/reset/failure-boundary/vector lifetime tests; queue accessors, factories, full Enemy dispatch/tables/EH and whole-game link/runtime remain pending. See docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md. CORE/ORIGIN-715: complete original Laser game parameter/controller 23B/11 x86 strict; 1 independent original E8, 0 actual PE HIGHLOW; native original 12140B Bullet & 41967B Enemy ECL Boss Laser creation/destruction callers or original Dialogue/context controller caller, native source LaserParameters.cpp 12/12 strict cold replay, ten disjoint original intervals; docs/LASER_PARAMETERS_936_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x0048B8D0,unknown,EclRuntimeLifetime,review,pending,"EXACT-071: Ten complete actual ECL Runtime/Manager lifetime, async clearing, typed scalar release and floating default bodies add 701 body bytes /706 comparison bytes including natural complete destructor padding. Complete 534-unit /98-object cold replay covers 94647 disjoint bytes. Independent SptInf RTTI, zero initialization, real PMR lifetimes and destroy-before-lock release establish protocol; canonical whole bodies and complete EH/alias support strictly replay. Owned O2/UBSan checks exercise resource capture, scalar/virtual disposal and native clear/reset validity. Source origin, whole Enemy root, resource append/getter/include, process startup and whole-game link/runtime remain open. See docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md."
 0x0048B900,unknown,EclResourceLifetime,review,pending,"EXACT-068: Five complete ECL base resource initialization/destruction contributions; 252bytes. Frozen-source505units/94coldobjects/90373disjointbytes strictly replay. Actual PMR record/word containers capture their default allocator and release only owned storage; file buffers remain borrowed. Native original global RTTI name is SptResourceInf; maintained EclLoader denotes its role. Complete append876, derived resource loading and first virtual callback remain pending. See docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md."
-0x0048B920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0048B980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0048B920,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x14; original call at 0x0048B967 in 0x0048B920."
+0x0048B980,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x184; original call at 0x0048B9C7 in 0x0048B980."
 0x0048B9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048BA20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0048BA60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2636,8 +2636,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00497590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004975E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00497600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00497630,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x14; original call at 0x0049763C in 0x00497630."
+0x00497690,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x184; original call at 0x0049769C in 0x00497690."
 0x004976F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004977A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00497850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2650,20 +2650,20 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00497C60,unknown,EnemyDispatchState,review,unknown,"CORE/EXACT-148; docs/ENEMY_DISPATCH_STATE_RECONSTRUCTION.md; Complete87-byte PlayerRecord fieldE0 update adds full32-bit modulo bits, then clamps the signed result to0..999999. Native receiver/argument/store and void-return contract are preserved. Source/exactness do not establish origin."
 0x00497CC0,unknown,EnemyDispatchState,review,unknown,"CORE/EXACT-148; docs/ENEMY_DISPATCH_STATE_RECONSTRUCTION.md; Complete87-byte PlayerRecord fieldDC update adds full32-bit modulo bits, then clamps the signed result to0..999999. Natural unsigned arithmetic avoids portable signed overflow. Source/exactness do not establish origin."
 0x00497D20,authored,EnemyDefeatResources,authored,high,"CORE/EXACT-153; docs/ENEMY_DEFEAT_RESOURCE_RECONSTRUCTION.md; Complete79-byte game-specific EffectInfo handle publication uses actual slot selection, returns0 for-1 or>=1024, writes the full input word to the returned previous slot and returns index|0x80000000. Zero/full-width inputs and stale/live/exception side effects retain native ordering; no implicit retirement or rollback. Full fresh canonical replay and independent custom owner/flag publication establish authored origin."
-0x00497D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497E30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00497D70,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x4; original call at 0x00497D85 in 0x00497D70.
+0x00497DB0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x50; original call at 0x00497DC5 in 0x00497DB0.
+0x00497DF0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x14; original call at 0x00497E05 in 0x00497DF0.
+0x00497E30,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x184; original call at 0x00497E45 in 0x00497E30.
 0x00497E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497EB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00497EB0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 36-byte body; vector end-of-storage minus first with element stride at stride 0x4; original call at 0x004E64CC in 0x004E64C0.
+0x00497EE0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x14; original call at 0x0049763C in 0x00497630.
+0x00497F10,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x184; original call at 0x0049769C in 0x00497690.
 0x00497F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00497FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00497FC0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 87-byte body; PMR pointer/count/alignment deallocation at stride 0x4; original call at 0x004E1FB7 in 0x004E1F70; handler 0x005679A0.
 0x00498020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00498080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004980E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00498140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00498080,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 85-byte body; PMR pointer/count/alignment deallocation at stride 0x14; original call at 0x0048B967 in 0x0048B920; handler 0x005679A0.
+0x004980E0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 88-byte body; PMR pointer/count/alignment deallocation at stride 0x184; original call at 0x0048B9C7 in 0x0048B980; handler 0x005679A0.
+0x00498140,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 85-byte body; PMR pointer/count/alignment deallocation at stride 0x38; original call at 0x0053B517 in 0x0053B4D0; handler 0x005679A0.
 0x004981A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004981C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004981F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2723,9 +2723,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049C110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049C120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049C140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049C160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049C1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049C1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049C160,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x4; original call at 0x004E64D7 in 0x004E64C0.
+0x0049C1A0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x14; original call at 0x00497647 in 0x00497630.
+0x0049C1E0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x184; original call at 0x004976A7 in 0x00497690.
 0x0049C220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049C260,unknown,Interpolation,review,pending,"EXACT-046: shared easing/eight-type interpolation protocol dependency batch. Complete native flow, direct branches/returns, aggregate and scalar ABI, shared heads, constants and dispatch bindings independently audited. Cold strict replay291units/60objects/34844disjointbytes and finite C++20/UBSan curve/state/guard/wrapping/truncation checks pass. Names/origins pending. See docs/EXACT_INTERPOLATION_RECONSTRUCTION.md."
 0x0049C280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2914,8 +2914,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A15E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A16B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1710,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x88; original call at 0x004A171C in 0x004A1710.
+0x004A1730,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x1C; original call at 0x004A173C in 0x004A1730.
 0x004A1750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A17D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A17F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2931,9 +2931,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A1DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1EF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1EF0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x1C; original call at 0x004AA105 in 0x004AA0F0.
+0x004A1F20,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x28; original call at 0x004AA085 in 0x004AA070.
+0x004A1F50,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 43-byte body; checked element count times stride passed to PMR at stride 0x88; original call at 0x004AA0C5 in 0x004AA0B0.
 0x004A1F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A21D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2995,7 +2995,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A36D0,unknown,ScriptStack,review,pending,REF-037: natural complete typed value member; native construction/owner/access/call operands and generic output-pointer pop ABI independently establish anchors before probing. Full162-unit/46-object cold replay11154 bytes and portable C++20/UBSan tests pass. Actual PMR Stack24 and Counter48 four-integer/eight-float types; original spelling/origin pending. Generic pop/allocator/vector bodies and full VM/Enemy/vptr/EH owners not reconstructed. See docs/REFERENCE_GAMEPLAY_ECL_REVIEW.md.
 0x004A3700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A37B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A37B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 39-byte body; PMR string backout guard destroys the constructed range at stride 0x1C; original call at 0x004A37CB in 0x004A37B0.
 0x004A37E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3009,8 +3009,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A3B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3CE0,authored,EclRuntimeLifetime,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 83-byte ecl_manager_dtor body; typed native call and complete retained caller at 0x004A412A (ecl_manager_scalar_dtor); EH handler 0x00567600.
 0x004A3D40,unknown,EclResourceLifetime,review,pending,"EXACT-068: Five complete ECL base resource initialization/destruction contributions; 252bytes. Frozen-source505units/94coldobjects/90373disjointbytes strictly replay. Actual PMR record/word containers capture their default allocator and release only owned storage; file buffers remain borrowed. Native original global RTTI name is SptResourceInf; maintained EclLoader denotes its role. Complete append876, derived resource loading and first virtual callback remain pending. See docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md."
-0x004A3D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A3DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A3D80,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x88; original call at 0x004A3DC7 in 0x004A3D80."
+0x004A3DE0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x1C; original call at 0x004A3E27 in 0x004A3DE0."
 0x004A3E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3E60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3059,8 +3059,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A9700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A9730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A97C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A97F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A9850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A97F0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x88; original call at 0x004A97FC in 0x004A97F0."
+0x004A9850,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x1C; original call at 0x004A985C in 0x004A9850."
 0x004A98B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A9960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A9A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3081,23 +3081,23 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A9FB0,unknown,EnemyDefeat,review,unknown,CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete75-byte field44 update wraps32-bit addition before signed clamp0..1000000 through canonical std::clamp. No undefined signed overflow or widened arithmetic substitute. Broader origin pending.
 0x004AA000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA050,unknown,EnemyHealth,review,pending,"REF-039: complete natural member on actual EnemyHealth28/EnemyPattern168 values. Native State constructor/receiver offsets, full PE flow including omitted4A3FDD jump, original full-EAX callers and independently decoded memset/fill/Timer/literal anchors precede probes. All175 units/50 cold objects/12236 disjoint bytes pass; independent dirty guarded C++20/UBSan construction, widened modular arithmetic and count/Timer/reset preservation tests pass. Original names/origins and full Enemy/Player/HUD/ANM/PMR/ECL/Services owners remain unaccepted. No whole-owner facade, prefix comparison, copied reference source or extra helper credit. See docs/REFERENCE_ENEMY_DAMAGE_REVIEW.md."
-0x004AA070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA0B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA0F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AA070,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x28; original call at 0x004AA085 in 0x004AA070.
+0x004AA0B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x88; original call at 0x004AA0C5 in 0x004AA0B0.
+0x004AA0F0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x1C; original call at 0x004AA105 in 0x004AA0F0.
 0x004AA130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA160,library,EnemyPhase,exclude,high,CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete pinned STL unsigned checked vector element access; size and range-failure identities independently reviewed. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed.
 0x004AA1B0,authored,GameControllerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 146-byte body; receiver 0x005BA828 loaded at 0x004AA222, call 0x004AA228 to th20::GameController::flag_19_set at 0x004AB2E0."
 0x004AA250,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 427-byte body; receiver 0x005BA568 loaded at 0x004AA34D, call 0x004AA352 to th20::Session::clamped_field_1fc at 0x00499330."
 0x004AA400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AA640,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x88; original call at 0x004A97FC in 0x004A97F0.
+0x004AA670,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x1C; original call at 0x004A985C in 0x004A9850.
 0x004AA6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA770,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004AA7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AA870,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 88-byte body; PMR pointer/count/alignment deallocation at stride 0x88; original call at 0x004A3DC7 in 0x004A3D80; handler 0x005679A0.
+0x004AA8D0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 85-byte body; PMR pointer/count/alignment deallocation at stride 0x1C; original call at 0x004A3E27 in 0x004A3DE0; handler 0x005679A0.
 0x004AA930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA940,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004AA960,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
@@ -3145,8 +3145,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AB3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AB3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AB400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AB440,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AB480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AB440,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x88; original call at 0x004A9807 in 0x004A97F0.
+0x004AB480,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x1C; original call at 0x004A9867 in 0x004A9850.
 0x004AB4C0,authored,EnemyScript,authored,high,"EXACT-080: Three complete State script/Manager traversal/Timer step contributions add 419 bytes. Frozen 597-unit /113 fresh-object graph strictly replays 104292 disjoint bytes. Actual 752-byte State uses a four-byte single-inheritance int member callback at +2E0, with real ECX receiver, null default and full signed failure. State bit26 gates movement, then reads the real Timer clock step and runs actual EclManager before optional callback; failures retain the gate. Full 217-byte Manager saves next before real VM dispatch, retains current on primary failure, destroys failed async runtime before real detach/link release and restores main on success. Native one-slot clock source only establishes mode0; nonzero modes are outside the supported lookup domain. Owned O2/UBSan checks execute actual production VM tick, Manager/State orchestration and full lifetimes/typed PMR release across completion subsets, distinct primary retention/restoration, deferred spawn, movement/VM/callback failures, recursion, null callback and IEEE step values. Loader resolution, spawn body, Enemy opcode/outer retirement and movement are explicit bounded fixtures; no whole original runtime claim follows. Complete typed folded endpoints/releases have no duplicate credit. Whole State tick keeps its 1280-byte nonexact NOP finding; prefix/in-class natural advancement experiments did not close it. No ABI substitution or partial root/reader credit. Reference Services/raw interfaces are not imported; original names/authored identity remain pending. See docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md. CORE/ORIGIN-706: original whole 168B/53 x86 Enemy/ECL game lifecycle strict; 3 real original E8, 0 true original PE HIGHLOW; independent original Enemy create, Enemy defeat and 11110B ECL runtime gameplay chain; docs/ENEMY_ECL_LIFECYCLE_762_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x004AB570,library,EnemyPhase,exclude,high,"CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete pinned STL size-only resize wrapper; independently reviewed136-byte record growth, shrink/no-op and value-construction body anchors its delegate. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed."
 0x004AB590,authored,Player,authored,high,CORE/EXACT-307; docs/PLAYER_OPTION_RESET_EXACT_RECONSTRUCTION.md; native typed Player option and scalar consumer
@@ -4175,7 +4175,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E1CB0,unknown,PauseFlags,review,pending,REF-024: complete40-byte four-byte native Pause flag constructor; mode low2/practice bit2 cleared separately and upper29 retained. Independent Pause construction/consumers establish real value owner. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
 0x004E1CE0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PauseInf constructor writes vptr 0x005724A0 at 0x004E1D18; complete 428-byte body.
 0x004E1E90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PauseInf destructor writes vptr 0x005724A0 at 0x004E1EBB; complete 215-byte body.
-0x004E1F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1F70,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x4; original call at 0x004E1FB7 in 0x004E1F70."
 0x004E1FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E2000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E2020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4202,7 +4202,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6250,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 512-byte body; receiver 0x005BA568 loaded at 0x004E6259, call 0x004E625E to th20::Session::field_70_is_two at 0x00488850."
 0x004E6450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E64A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E64C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E64C0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x4; original call at 0x004E64CC in 0x004E64C0."
 0x004E6520,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004E5992, callback 0x004E6520, member 0x004E20D0."
 0x004E6530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5785,14 +5785,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053A830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053A900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053A900,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x38; original call at 0x0053A90C in 0x0053A900.
 0x0053A920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053A9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053AA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053AA50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053AAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053AAB0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x38; original call at 0x0053E5D5 in 0x0053E5C0.
 0x0053AAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053ABE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053ACE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5815,18 +5815,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053B470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053B4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053B4D0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x38; original call at 0x0053B517 in 0x0053B4D0."
 0x0053B530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053B5C0,authored,EclRuntime,authored,high,"EXACT-057: Complete whole ECL tick11110instructionbytes plus2nativealignmentbytes and392-byte98-entry jump table, and shared GameRandom angle45bytes. Shared maintained native owners, meaningful scalar parameter lifetimes, full401independent COFF relocation replay, all76distinct heads, constant/global startup producers and dependency definitions corroborated. Full cold graph397units/74objects/74056disjointbytes, bounded owned C++20/UBSan whole-dispatch tests and real math/interpolation pass. Native dependency/lifetime/startup/flags implementation and full-game link/runtime remain open; EnemyState whole41967-byte root is next. See docs/EXACT_ECL_TICK_RECONSTRUCTION.md."
 0x0053E2B0,authored,EnemyScript,authored,high,"EXACT-080: Three complete State script/Manager traversal/Timer step contributions add 419 bytes. Frozen 597-unit /113 fresh-object graph strictly replays 104292 disjoint bytes. Actual 752-byte State uses a four-byte single-inheritance int member callback at +2E0, with real ECX receiver, null default and full signed failure. State bit26 gates movement, then reads the real Timer clock step and runs actual EclManager before optional callback; failures retain the gate. Full 217-byte Manager saves next before real VM dispatch, retains current on primary failure, destroys failed async runtime before real detach/link release and restores main on success. Native one-slot clock source only establishes mode0; nonzero modes are outside the supported lookup domain. Owned O2/UBSan checks execute actual production VM tick, Manager/State orchestration and full lifetimes/typed PMR release across completion subsets, distinct primary retention/restoration, deferred spawn, movement/VM/callback failures, recursion, null callback and IEEE step values. Loader resolution, spawn body, Enemy opcode/outer retirement and movement are explicit bounded fixtures; no whole original runtime claim follows. Complete typed folded endpoints/releases have no duplicate credit. Whole State tick keeps its 1280-byte nonexact NOP finding; prefix/in-class natural advancement experiments did not close it. No ABI substitution or partial root/reader credit. Reference Services/raw interfaces are not imported; original names/authored identity remain pending. See docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md. CORE/ORIGIN-706: original whole 217B/66 x86 Enemy/ECL game lifecycle strict; 7 real original E8, 2 true original PE HIGHLOW; independent original Enemy create, Enemy defeat and 11110B ECL runtime gameplay chain; docs/ENEMY_ECL_LIFECYCLE_762_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x0053E390,authored,ECL,authored,high,"EXACT-082: Seven complete async creation/find/invalidation/Runtime allocation/Loader activation/owned getter contributions add 524 bytes. Frozen 604-unit /115 fresh-object graph strictly replays 104816 disjoint bytes. VM opcode21 now calls mark-only invalidate_async at53E560, distinct from destructive terminate_async at4973C0; real VM/Manager/PMR checks prove deferred destruction. Real call_into preserves signed IDs, skips, descriptor conversions, five-word frames and missing-subroutine retained context. Genuine nonthrowing scalar/member constructors allow ordinary Runtime new T under unchanged EHsc; original annotation spelling is inferred. Existing whole Position/Runtime/Manager lifetimes stay exact. Manager base current_instruction migrates without new physical coverage. Full folded support endpoints have no duplicate credit. Node factory53B410/73, buffer resolution, allocator startup, unused interpolation/frame routes and Enemy movement/opcode/outer retirement remain explicit dependencies. Bit0 wider role and whole root/readers/State tick/Player/runtime remain open. Reference raw interfaces are not imported; all new authored origins remain pending. See docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md. CORE/ORIGIN-719: whole original 182B/56 i386 game method; 5 literal original E8 and 4 native PE HIGHLOW fields, 2 independent whole strict game parent original E8 call sites; seven affected-only cold source objects preserved 66/66 original canonical units; seven original game-owned physical ranges 1283 disjoint bytes; docs/GAME_PLAYER_ANIMATION_ECL_SEVEN_ORIGINAL_1283_EXACT_ORIGIN.md."
-0x0053E450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053E450,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x38; original call at 0x0053E45C in 0x0053E450."
 0x0053E4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053E560,authored,EclAsync,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 82-byte ecl_manager_invalidate_async body; typed native call and complete retained caller at 0x0053B7E3 (ecl_runtime_tick).
-0x0053E5C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053E600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053E5C0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x38; original call at 0x0053E5D5 in 0x0053E5C0.
+0x0053E600,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x38; original call at 0x0053E45C in 0x0053E450.
 0x0053E630,unknown,ScriptStack,review,pending,REF-037: natural complete typed value member; native construction/owner/access/call operands and generic output-pointer pop ABI independently establish anchors before probing. Full162-unit/46-object cold replay11154 bytes and portable C++20/UBSan tests pass. Actual PMR Stack24 and Counter48 four-integer/eight-float types; original spelling/origin pending. Generic pop/allocator/vector bodies and full VM/Enemy/vptr/EH owners not reconstructed. See docs/REFERENCE_GAMEPLAY_ECL_REVIEW.md.
 0x0053E6A0,authored,ECL,authored,high,"REF-037: natural complete typed value member; native construction/owner/access/call operands and generic output-pointer pop ABI independently establish anchors before probing. Full162-unit/46-object cold replay11154 bytes and portable C++20/UBSan tests pass. Actual PMR Stack24 and Counter48 four-integer/eight-float types; original spelling/origin pending. Generic pop/allocator/vector bodies and full VM/Enemy/vptr/EH owners not reconstructed. See docs/REFERENCE_GAMEPLAY_ECL_REVIEW.md. CORE/ORIGIN-719: whole original 120B/46 i386 game method; 3 literal original E8 and 0 native PE HIGHLOW fields, 10 independent whole strict game parent original E8 call sites; seven affected-only cold source objects preserved 66/66 original canonical units; seven original game-owned physical ranges 1283 disjoint bytes; docs/GAME_PLAYER_ANIMATION_ECL_SEVEN_ORIGINAL_1283_EXACT_ORIGIN.md."
 0x0053E720,authored,EclArguments,authored,high,"EXACT-070: Fifteen complete actual ECL current/argument/destination and generic tagged stack-copy members add2886bytes. Complete524unit/97coldobject graph replays93941disjointbytes. Natural branch/virtual expression and real constant identity establish emission; no masked structural-only credit. Owned O2/UBSan checks and actual push/pop in whole tick/call tests pass. Source origin, resource instruction/append/include, production variable owners, whole Enemy root and whole-game linkage/runtime remain open. See docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md. CORE/ORIGIN-708: original complete 148B/49 i386 ECL or game ScriptStack method, 2 physical native E8 and 1 true original PE HIGHLOW, strict whole-byte canonical receipt, genuine 11110B ECL Runtime tick/923B call_into or native Enemy E8 callers, nonoverlap and no duplicate earlier game bytes; docs/ECL_ARGUMENT_TAGGED_STACK_2073_ORIGINAL_GAME_EXACT_ORIGIN.md."
@@ -5843,7 +5843,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053EEE0,authored,EclArguments,authored,high,"EXACT-070: Fifteen complete actual ECL current/argument/destination and generic tagged stack-copy members add2886bytes. Complete524unit/97coldobject graph replays93941disjointbytes. Natural branch/virtual expression and real constant identity establish emission; no masked structural-only credit. Owned O2/UBSan checks and actual push/pop in whole tick/call tests pass. Source origin, resource instruction/append/include, production variable owners, whole Enemy root and whole-game linkage/runtime remain open. See docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md. CORE/ORIGIN-708: original complete 197B/68 i386 ECL or game ScriptStack method, 3 physical native E8 and 0 true original PE HIGHLOW, strict whole-byte canonical receipt, genuine 11110B ECL Runtime tick/923B call_into or native Enemy E8 callers, nonoverlap and no duplicate earlier game bytes; docs/ECL_ARGUMENT_TAGGED_STACK_2073_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x0053EFB0,authored,EclArguments,authored,high,"EXACT-070: Fifteen complete actual ECL current/argument/destination and generic tagged stack-copy members add2886bytes. Complete524unit/97coldobject graph replays93941disjointbytes. Natural branch/virtual expression and real constant identity establish emission; no masked structural-only credit. Owned O2/UBSan checks and actual push/pop in whole tick/call tests pass. Source origin, resource instruction/append/include, production variable owners, whole Enemy root and whole-game linkage/runtime remain open. See docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md. CORE/ORIGIN-708: original complete 158B/58 i386 ECL or game ScriptStack method, 3 physical native E8 and 0 true original PE HIGHLOW, strict whole-byte canonical receipt, genuine 11110B ECL Runtime tick/923B call_into or native Enemy E8 callers, nonoverlap and no duplicate earlier game bytes; docs/ECL_ARGUMENT_TAGGED_STACK_2073_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x0053F050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053F070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053F070,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x38; original call at 0x0053E467 in 0x0053E450.
 0x0053F0B0,authored,ScriptStack,authored,high,"EXACT-070: Fifteen complete actual ECL current/argument/destination and generic tagged stack-copy members add2886bytes. Complete524unit/97coldobject graph replays93941disjointbytes. Natural branch/virtual expression and real constant identity establish emission; no masked structural-only credit. Owned O2/UBSan checks and actual push/pop in whole tick/call tests pass. Source origin, resource instruction/append/include, production variable owners, whole Enemy root and whole-game linkage/runtime remain open. See docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md. CORE/ORIGIN-708: original complete 242B/89 i386 ECL or game ScriptStack method, 4 physical native E8 and 0 true original PE HIGHLOW, strict whole-byte canonical receipt, genuine 11110B ECL Runtime tick/923B call_into or native Enemy E8 callers, nonoverlap and no duplicate earlier game bytes; docs/ECL_ARGUMENT_TAGGED_STACK_2073_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x0053F1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053F260,authored,ECL,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
@@ -5853,8 +5853,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0053F750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053F780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053F7B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053F810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0053F8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0053F810,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 140-byte body; ECL record vector append with unused capacity at stride 0x8; original call at 0x0053FB6A in 0x0053FB00.
+0x0053F8A0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 488-byte body; ECL record vector reallocation at stride 0x8; original call at 0x0053FC67 in 0x0053FB00; handler 0x00567CED.
 0x0053FA90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053FAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0053FB00,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 407-byte emplace contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.

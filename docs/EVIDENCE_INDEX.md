@@ -181,6 +181,7 @@ not current facts when newer canonical units supersede them.
 - [UCRT locale selection and qualification](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md) — modern locale names, downlevel LCIDs, wide locale caching and BCP 47 parsing.
 - [UCRT integer formatting and secure string output](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md) — full `output.obj` leaves and the secure formatter, with folded output-policy aliases.
 - [UCRT formatted input and conversion](ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md) — whole `input.obj` contributions, three terminal INT3s, bound formatting and conversion callees, and folded adapter aliases.
+- [PMR vector capacity and rollback origins](ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md) — checked element strides, capacity arithmetic and original allocator/rollback call roles.
 - [Glyph queue and mask STL storage origins](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md) — complete PMR list, vector and callable storage routines with five linked EH scopes.
 - [Game callback bodies behind `std::function`](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md) — original closure RTTI, actual game call targets, lock-guard cleanup and the StoneEnemy switch.
 - [MSVC `std::function` construction and reset](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md) — public constructors, placement/heap reset and distinct guard unwind chains.

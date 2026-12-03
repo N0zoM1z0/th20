@@ -1,0 +1,7 @@
+# MSVC PMR vector capacity and rollback origins
+
+Seventy-one original bodies implement MSVC vector capacity and polymorphic allocation support. The original allocation paths pass an element count through a stride-specific overflow check, then pass the resulting byte count and alignment to the independently identified `memory_resource::allocate`. The original rollback paths test ownership, destroy the constructed range and call `memory_resource::deallocate` with the same pointer, count-derived byte size and alignment.
+
+The eight vector growth paths use an actual three-pointer vector receiver. Their capacity leaves subtract the first pointer from the end-of-storage pointer and divide by the concrete element stride. Each original `max_size` path combines its allocator limit with the signed difference limit before the growth policy runs. The ECL record vector additionally has linked original append and reallocation bodies with its record constructor, move and guard calls. Generic lower-limit leaves without a separate origin witness stay pending.
+
+The audit compares ten retained compiler controls, checks the original typed call roles and covers 4,609 primary bytes and 655 trailing alignment bytes. The eight deallocation scopes share the complete zero-state FuncInfo; the ECL reallocation scope has one unwind action that destroys its allocation guard. Private `.analysis/origin-boundary/pmr-vector-capacity/` retains the original listings, checked strides, caller bindings and boundaries. Native build inputs and exact acceptance are unchanged.
