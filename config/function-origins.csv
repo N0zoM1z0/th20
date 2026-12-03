@@ -5475,9 +5475,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052F8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F900,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 165-byte body; game/trophy.cpp:181 TrophyInf at 0x0052F94D to 0x0052D690.
 0x0052F9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FAD0,unknown,ItemSpawnProtocol,review,pending,"CORE/EXACT-107: Maintained complete1576B primary Item spawn and eight real direct/lifetime roots; nine roots1830B/48 independently anchored relocations. Actual Item/ItemInf/Record/Session/Bullet/Animation/Weapon owners, 128B script table, 120B base Weapon table and real two-argument ANM wrapper. Whole root branches/final returns and complete support independently audited. O2/ASan/UBSan checks real pools, observers, modulo counters, point conversion, NaN clamp, global bonus recursion/Y-before-X RNG, effect/bind/file reread ordering and actual bulk spawn. Shared prepend66 remains nonexact at five register/operand bytes; no inert source shaping. Original effect/ANM VM/resource-owning retirement/virtual gameplay/RTTI/full link/runtime remain open. See docs/ITEM_MAIN_RECONSTRUCTION.md. Frozen256-file graph passes756 strict units/145 fresh objects/142383 disjoint bytes; whole protocol admitted. Eight support/lifetime origins remain pending; primary origin is independently audited from native gameplay consumers."
-0x0052FB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052FA40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneBlueReimuInf>, game typed factory; complete 135-byte body; call at 0x005305FE in 0x005305F0; vtable 0x0057588C; original label weaponblue.cpp:39 at 0x005305F3; handler 0x00567F24."
+0x0052FAD0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBaseInf::constructor, game base constructor initializes both embedded timers; complete 99-byte body; call at 0x0052FB4A in 0x0052FB40; vtable 0x00575810."
+0x0052FB40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBlueReimuInf::constructor, concrete game constructor; complete 31-byte body; call at 0x0052FA95 in 0x0052FA40; vtable 0x0057588C; original label weaponblue.cpp:39 at 0x005305F3."
 0x0052FB60,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x48 at 0x00575858; complete 18-byte body.
 0x0052FB80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x0 at 0x00575810; complete 51-byte body.
 0x0052FBC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5501,8 +5501,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005305A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005305C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005305F0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue.cpp:39 StoneBlueReimuInf at 0x005305F3 to 0x0052FA40.
-0x00530610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005306A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530610,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneBlueReimu2Inf>, game typed factory; complete 135-byte body; call at 0x00530AEE in 0x00530AE0; vtable 0x00575958; original label weaponblue2.cpp:51 at 0x00530AE3; handler 0x0056B034."
+0x005306A0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBlueReimu2Inf::constructor, concrete game constructor; complete 53-byte body; call at 0x00530665 in 0x00530610; vtable 0x00575958; original label weaponblue2.cpp:51 at 0x00530AE3."
 0x005306E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x58 at 0x005759B0; complete 32-byte body.
 0x00530700,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x0 at 0x00575958; complete 78-byte body.
 0x00530750,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x8 at 0x00575960; complete 140-byte body.
@@ -5511,19 +5511,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00530A00,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x50 at 0x005759A8; complete 189-byte body.
 0x00530AC0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x5C at 0x005759B4; complete 24-byte body.
 0x00530AE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue2.cpp:51 StoneBlueReimu2Inf at 0x00530AE3 to 0x00530610.
-0x00530B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530B00,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneBlueMarisa2Inf>, game typed factory; complete 135-byte body; call at 0x00530C9E in 0x00530C90; vtable 0x00575A24; original label weaponblue2_m.cpp:52 at 0x00530C93; handler 0x0056B034."
+0x00530B90,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBlueMarisa2Inf::constructor, concrete game constructor; complete 53-byte body; call at 0x00530B55 in 0x00530B00; vtable 0x00575A24; original label weaponblue2_m.cpp:52 at 0x00530C93."
 0x00530BD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisa2Inf slot +0x50 at 0x00575A74; complete 189-byte body.
 0x00530C90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue2_m.cpp:52 StoneBlueMarisa2Inf at 0x00530C93 to 0x00530B00.
-0x00530CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530CB0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneBlueMarisaInf>, game typed factory; complete 135-byte body; call at 0x0053103E in 0x00531030; vtable 0x00575AF4; original label weaponblue_m.cpp:39 at 0x00531033; handler 0x00567F24."
+0x00530D40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBlueMarisaInf::constructor, concrete game constructor; complete 31-byte body; call at 0x00530D05 in 0x00530CB0; vtable 0x00575AF4; original label weaponblue_m.cpp:39 at 0x00531033."
 0x00530D60,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisaInf slot +0x28 at 0x00575B1C; complete 134-byte body.
 0x00530DF0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisaInf slot +0x2C at 0x00575B20; complete 134-byte body.
 0x00530E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue_m.cpp:39 StoneBlueMarisaInf at 0x00531033 to 0x00530CB0.
 0x00531050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531070,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneGreenReimuInf>, game typed factory; complete 135-byte body; call at 0x0053158E in 0x00531580; vtable 0x00575BC4; original label weapongreen.cpp:59 at 0x00531583; handler 0x0056B074."
+0x00531100,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneGreenReimuInf::constructor, concrete game constructor; complete 65-byte body; call at 0x005310C5 in 0x00531070; vtable 0x00575BC4; original label weapongreen.cpp:59 at 0x00531583."
 0x00531150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005311E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x58 at 0x00575C1C; complete 30-byte body.
 0x00531200,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x0 at 0x00575BC4; complete 94-byte body.
@@ -5535,8 +5535,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00531550,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x5C at 0x00575C20; complete 35-byte body.
 0x00531580,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen.cpp:59 StoneGreenReimuInf at 0x00531583 to 0x00531070.
 0x005315A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005315C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005315C0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneGreenReimu2Inf>, game typed factory; complete 141-byte body; call at 0x00531BFE in 0x00531BF0; vtable 0x00575C90; original label weapongreen2.cpp:73 at 0x00531BF3; handler 0x0056B0B7."
+0x00531650,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneGreenReimu2Inf::constructor, concrete game constructor; complete 98-byte body; call at 0x0053161B in 0x005315C0; vtable 0x00575C90; original label weapongreen2.cpp:73 at 0x00531BF3."
 0x005316C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531760,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x0 at 0x00575C90; complete 149-byte body.
 0x00531800,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x8 at 0x00575C98; complete 80-byte body.
@@ -5547,32 +5547,32 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00531BD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x74 at 0x00575D04; complete 28-byte body.
 0x00531BF0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen2.cpp:73 StoneGreenReimu2Inf at 0x00531BF3 to 0x005315C0.
 0x00531C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531C30,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneGreenMarisa2Inf>, game typed factory; complete 141-byte body; call at 0x005321CE in 0x005321C0; vtable 0x00575D60; original label weapongreen2_m.cpp:72 at 0x005321C3; handler 0x0056B0B7."
+0x00531CC0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneGreenMarisa2Inf::constructor, concrete game constructor; complete 101-byte body; call at 0x00531C8B in 0x00531C30; vtable 0x00575D60; original label weapongreen2_m.cpp:72 at 0x005321C3."
 0x00531D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531DE0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x0 at 0x00575D60; complete 152-byte body.
 0x00531E80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x54 at 0x00575DB4; complete 419-byte body.
 0x00532030,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x50 at 0x00575DB0; complete 354-byte body.
 0x005321A0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x60 at 0x00575DC0; complete 19-byte body.
 0x005321C0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen2_m.cpp:72 StoneGreenMarisa2Inf at 0x005321C3 to 0x00531C30.
-0x005321E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005321E0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneGreenMarisaInf>, game typed factory; complete 135-byte body; call at 0x0053231E in 0x00532310; vtable 0x00575E30; original label weapongreen_m.cpp:59 at 0x00532313; handler 0x0056B074."
+0x00532270,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneGreenMarisaInf::constructor, concrete game constructor; complete 65-byte body; call at 0x00532235 in 0x005321E0; vtable 0x00575E30; original label weapongreen_m.cpp:59 at 0x00532313."
 0x005322C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532310,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen_m.cpp:59 StoneGreenMarisaInf at 0x00532313 to 0x005321E0.
-0x00532330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005323C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532330,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneRedReimuInf>, game typed factory; complete 135-byte body; call at 0x0053246E in 0x00532460; vtable 0x00575EFC; original label weaponred.cpp:42 at 0x00532463; handler 0x00567F24."
+0x005323C0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneRedReimuInf::constructor, concrete game constructor; complete 31-byte body; call at 0x00532385 in 0x00532330; vtable 0x00575EFC; original label weaponred.cpp:42 at 0x00532463."
 0x005323E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimuInf slot +0x38 at 0x00575F34; complete 87-byte body.
 0x00532440,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimuInf slot +0x74 at 0x00575F70; complete 24-byte body.
 0x00532460,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred.cpp:42 StoneRedReimuInf at 0x00532463 to 0x00532330.
-0x00532480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532480,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneRedReimu2Inf>, game typed factory; complete 135-byte body; call at 0x0053256E in 0x00532560; vtable 0x00575FC4; original label weaponred2.cpp:35 at 0x00532563; handler 0x00567F24."
+0x00532510,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneRedReimu2Inf::constructor, concrete game constructor; complete 31-byte body; call at 0x005324D5 in 0x00532480; vtable 0x00575FC4; original label weaponred2.cpp:35 at 0x00532563."
 0x00532530,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimu2Inf slot +0x38 at 0x00575FFC; complete 37-byte body.
 0x00532560,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred2.cpp:35 StoneRedReimu2Inf at 0x00532563 to 0x00532480.
-0x00532580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532580,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneRedMarisa2Inf>, game typed factory; complete 135-byte body; call at 0x0053263E in 0x00532630; vtable 0x00576090; original label weaponred2_m.cpp:36 at 0x00532633; handler 0x00567F24."
+0x00532610,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneRedMarisa2Inf::constructor, concrete game constructor; complete 31-byte body; call at 0x005325D5 in 0x00532580; vtable 0x00576090; original label weaponred2_m.cpp:36 at 0x00532633."
 0x00532630,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred2_m.cpp:36 StoneRedMarisa2Inf at 0x00532633 to 0x00532580.
-0x00532650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005326E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532650,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneRedMarisaInf>, game typed factory; complete 135-byte body; call at 0x0053270E in 0x00532700; vtable 0x0057615C; original label weaponred_m.cpp:37 at 0x00532703; handler 0x00567F24."
+0x005326E0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneRedMarisaInf::constructor, concrete game constructor; complete 31-byte body; call at 0x005326A5 in 0x00532650; vtable 0x0057615C; original label weaponred_m.cpp:37 at 0x00532703."
 0x00532700,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred_m.cpp:37 StoneRedMarisaInf at 0x00532703 to 0x00532650.
 0x00532720,authored,WeaponStoneProgressCallback,authored,high,CORE/EXACT-1203
 0x00532740,authored,Allocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00534436, recursive lock slot 1."
@@ -5628,8 +5628,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00534D00,authored,WeaponStoneInfo,authored,high,docs/WEAPON_STONE_ITEM_PROGRESS_EXACT.md
 0x00534DD0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md
 0x00534E30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00534E50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00534EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534E50,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneYellowReimuInf>, game typed factory; complete 135-byte body; call at 0x005357FE in 0x005357F0; vtable 0x00576368; original label weaponyellow.cpp:71 at 0x005357F3; handler 0x0056B134."
+0x00534EE0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneYellowReimuInf::constructor, concrete game constructor; complete 43-byte body; call at 0x00534EA5 in 0x00534E50; vtable 0x00576368; original label weaponyellow.cpp:71 at 0x005357F3."
 0x00534F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534FD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x58 at 0x005763C0; complete 220-byte body.
@@ -5657,10 +5657,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535A20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576520."
 0x00535A80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576504."
 0x00535AE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057653C."
-0x00535B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535B40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneYellowReimu2Inf>, game typed factory; complete 135-byte body; call at 0x00536D5E in 0x00536D50; vtable 0x00576438; original label weaponyellow2.cpp:81 at 0x00536D53; handler 0x0056B074."
 0x00535BD0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 17-byte std::invoke, original _Do_call call at 0x005368FB."
 0x00535BF0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 17-byte std::invoke, original _Do_call call at 0x0053692B."
-0x00535C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535C10,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneYellowReimu2Inf::constructor, concrete game constructor; complete 63-byte body; call at 0x00535B95 in 0x00535B40; vtable 0x00576438; original label weaponyellow2.cpp:81 at 0x00536D53."
 0x00535C50,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535CA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00535D00,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
@@ -5699,8 +5699,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00536F80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576644."
 0x00536FE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576628."
 0x00537040,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00576660."
-0x005370A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005370A0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneYellowMarisa2Inf>, game typed factory; complete 135-byte body; call at 0x005381BE in 0x005381B0; vtable 0x00576558; original label weaponyellow2_m.cpp:81 at 0x005381B3; handler 0x0056B074."
+0x00537130,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneYellowMarisa2Inf::constructor, concrete game constructor; complete 63-byte body; call at 0x005370F5 in 0x005370A0; vtable 0x00576558; original label weaponyellow2_m.cpp:81 at 0x005381B3."
 0x00537170,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x005371A0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x005372C0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
@@ -5726,8 +5726,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00537EC0,authored,PlayerOption,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x00538160,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x005381B0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponyellow2_m.cpp:81 StoneYellowMarisa2Inf at 0x005381B3 to 0x005370A0.
-0x005381D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00538260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005381D0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneYellowMarisaInf>, game typed factory; complete 135-byte body; call at 0x005389BE in 0x005389B0; vtable 0x00576680; original label weaponyellow_m.cpp:72 at 0x005389B3; handler 0x0056B134."
+0x00538260,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneYellowMarisaInf::constructor, concrete game constructor; complete 43-byte body; call at 0x00538225 in 0x005381D0; vtable 0x00576680; original label weaponyellow_m.cpp:72 at 0x005389B3."
 0x00538290,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x58 at 0x005766D8; complete 220-byte body.
 0x00538370,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x0 at 0x00576680; complete 127-byte body.
 0x005383F0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x1C at 0x0057669C; complete 153-byte body.

@@ -157,6 +157,7 @@ not current facts when newer canonical units supersede them.
 - [Sprite effect factories and virtual origins](ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md) — original RTTI and allocation labels, two owned switches and the ScreenSwitch constructor unwind path.
 - [TaskInf-derived lifetimes and callbacks](ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md) — relocated vptr writes, original base calls and complete constructor unwind maps.
 - [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
+- [Weapon-stone factories and constructors](ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md) — original diagnostic/RTTI pairs and sized allocation cleanup.
 - [Compiler-emitted array lifetimes](ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md) — fixed stride/count wrappers and two independent compiler emissions of the nonthrowing iterator.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
 - [Pbg file and LZSS owner boundaries](ORIGIN_PBG_LZSS_OWNER_REVIEW.md) — original file slots and persistent compression-tree callers.
