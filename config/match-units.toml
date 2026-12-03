@@ -52068,18 +52068,6 @@ relocations = [
   { offset = 0xB35, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
-[units.replay_record_stage]
-source = "src/ReplayRecordAccess.cpp"
-object = "build/claude-replay-canonical/ReplayRecordAccess.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::ReplayRecord::stage"]
-symbol = "?stage@ReplayRecord@th20@@QAEPAUReplayStageState@2@H@Z"
-target_address = 0x00488770
-size = 41
-relocations = [
-  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UReplayStageSlot@th20@@$07@std@@QAEAAUReplayStageSlot@th20@@I@Z", target = 0x00486E30 },
-]
-
 [units.replay_record_version_text]
 source = "src/ReplayRecordAccess.cpp"
 object = "build/claude-replay-canonical/ReplayRecordAccess.obj"

@@ -73,7 +73,8 @@ struct ReplayRecord {
     std::uint8_t unresolved_248[0x18];
     char field_260[11];
     ReplayInfo* info() const;
-    // State recorded at the start of stage INDEX, or nullptr.
+    // State recorded at the start of stage INDEX, or nullptr. Bound by address:
+    // NativeCardTimeSaveArchiveView::alternate_record_488770 owns 0x00488770.
     ReplayStageState* stage(std::int32_t index);
     // The four characters at +0x267, as a NUL-terminated shared buffer.
     char* version_text();

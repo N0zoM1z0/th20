@@ -2695,7 +2695,6 @@ th20::TitleInf::draw_achievements
 th20::ProgressSaveManager::trophy_unlocked
 th20::trophy_text::line
 th20::trophy_text::title
-th20::ReplayRecord::stage
 th20::ReplayRecord::version_text
 th20::TitleInf::draw_replay_list
 th20::PlayerTable::score

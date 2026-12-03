@@ -286,8 +286,10 @@ CLAUDE/TITLE-08 adds `draw_main_menu` (`0x0052A700`), `draw_achievements`
 ## Replay list
 
 CLAUDE/TITLE-09 adds `draw_replay_list` (`0x005240D0`, 2,877 bytes),
-`ReplayRecord::stage` (`0x00488770`), `ReplayRecord::version_text` (`0x0050A220`, in the
-new /sdl source `src/ReplayRecordAccess.cpp`) and `PlayerTable::score` (`0x0052C400`).
+`ReplayRecord::version_text` (`0x0050A220`, in the new /sdl source
+`src/ReplayRecordAccess.cpp`) and `PlayerTable::score` (`0x0052C400`).
+`ReplayRecord::stage` is declared and bound to `0x00488770`, whose canonical owner
+is the existing card archive view accessor (`card_time_alternate_archive_41`).
 With it, every mode handled by `draw_frame` has a matched draw.
 
 - `ReplayInfo` gains a flag byte at +0xA (bit 1 marks a spell-practice replay, printed
