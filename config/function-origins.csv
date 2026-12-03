@@ -4483,7 +4483,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F4460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F4490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F44D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F4510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F4510,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 111-byte original typed vptr store in stream/facet lifetime; .?AV?$numpunct@D@std@@ vptr 0x00572F9C at 0x004F454E; EH 0x0056A40D.
 0x004F4580,authored,Player,authored,high,"EXACT-076: Seven whole Player storage construction contributions add1484body/1494comparisonbytes. Frozen575unit/105fresh-object graph replays100616disjointbytes. Actual300-byte Option,92-byte Feedback,32-byte collision bounds,20-byte motion parameters,292-byte Shot and75160-byte ShotController include real typed handles/Timer/Motion/points/vectors, two intrusive lists and256-shot fixed pool. Full nonthrowing Option/pool EH, member call order and native counts/strides are independently checked. Shared DamageHandle/array-loop physical heads add no duplicate credit. O2/UBSan dirty guarded whole storage, all256defaults and full pool/list transfers pass. The actual1485C Player allocation is proven, but untouched+14850 original declaration, ANM/root allocation/destruction/gameplay, both whole readers and41KB opcode root remain open. Raw reference memset/service suffixes are not imported. Authored origins stay pending. See docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md. CORE/ORIGIN-719: whole original 133B/36 i386 game method; 5 literal original E8 and 0 native PE HIGHLOW fields, 1 independent whole strict game parent original E8 call sites; seven affected-only cold source objects preserved 66/66 original canonical units; seven original game-owned physical ranges 1283 disjoint bytes; docs/GAME_PLAYER_ANIMATION_ECL_SEVEN_ORIGINAL_1283_EXACT_ORIGIN.md."
 0x004F4610,authored,PlayerStorage,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 58-byte player_collision_bounds_ctor body; typed native call and complete retained caller at 0x004F4846 (player_construct).
 0x004F4650,authored,PlayerStorage,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 68-byte player_motion_parameters_ctor body; typed native call and complete retained caller at 0x004F4838 (player_construct).
@@ -4507,7 +4507,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F51C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F5260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F5260,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 38-byte original typed vptr store in stream/facet lifetime; .?AV?$numpunct@D@std@@ vptr 0x00572F9C at 0x004F526C.
 0x004F5290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F52D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5320,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PlayerInf destructor writes vptr 0x00572BAC at 0x004F5349; complete 449-byte body.
@@ -4685,11 +4685,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FEE00,authored,IntPoint,authored,high,CORE/EXACT-417; docs/PLAYER_OPTION_FRAME_1081_EXACT_RECONSTRUCTION.md; complete original gameplay Player frame callers and typed native geometry ABI
 0x004FEE50,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FEE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FEEB0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 18-byte do_decimal_point; .?AV?$numpunct@D@std@@ slot 3 at 0x00572FA8.
+0x004FEED0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 49-byte do_falsename; .?AV?$numpunct@D@std@@ slot 6 at 0x00572FB4.
+0x004FEF10,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 49-byte do_grouping; .?AV?$numpunct@D@std@@ slot 5 at 0x00572FB0.
+0x004FEF50,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 18-byte do_thousands_sep; .?AV?$numpunct@D@std@@ slot 4 at 0x00572FAC.
+0x004FEF70,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 49-byte do_truename; .?AV?$numpunct@D@std@@ slot 7 at 0x00572FB8.
 0x004FEFB0,authored,Player,authored,high,CORE/EXACT-303; docs/PLAYER_DRAW_EXACT_RECONSTRUCTION.md; original draw method callback adapter
 0x004FEFC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FEFF0,authored,Context,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
@@ -5079,8 +5079,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514240,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 26-byte body; game/stoneenemy.cpp:67 StoneEnemyCtrlInf at 0x00514243 to 0x005117E0.
 0x00514260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005142B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00514390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005143D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00514390,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 53-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x005143B8.
+0x005143D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 158-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x0051440C; EH 0x0056AB1D.
 0x00514470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5096,10 +5096,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00515690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005156D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005157F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515830,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 205-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_istream@DU?$char_traits@D@std@@@std@@ vptr 0x00574D90 at 0x00515897; EH 0x0056ABE1.
+0x00515900,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 212-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ vptr 0x00574DA0 at 0x0051590E.
 0x005159E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515AA0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 106-byte original typed vptr store in stream/facet lifetime; .?AV?$ctype@D@std@@ vptr 0x00574CEC at 0x00515ADE; EH 0x0056AC0D.
 0x00515B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515B90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StoneMenuInf constructor writes vptr 0x00574D78 at 0x00515BA2; complete 336-byte body.
@@ -5112,11 +5112,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00515EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515F90,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 124-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x00515FF4; EH 0x0056AC6D / FuncInfo 0x005AB860.
 0x00516010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00516030,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 59-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_istream@DU?$char_traits@D@std@@@std@@ vptr 0x00574D90 at 0x00516047.
 0x00516070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005160D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00516140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005160D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 59-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ vptr 0x00574DA0 at 0x005160DE.
+0x00516110,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 38-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x0051611C.
+0x00516140,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 38-byte original typed vptr store in stream/facet lifetime; .?AV?$ctype@D@std@@ vptr 0x00574CEC at 0x0051614C.
 0x00516170,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StoneMenuInf destructor writes vptr 0x00574D78 at 0x00516199; complete 212-byte body.
 0x00516250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005162C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5177,14 +5177,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B2F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B3D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051B470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B2F0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 17-byte do_narrow character; .?AV?$ctype@D@std@@ slot 10 at 0x00574D14.
+0x0051B310,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 55-byte do_narrow span; .?AV?$ctype@D@std@@ slot 9 at 0x00574D10.
+0x0051B350,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 33-byte do_tolower character; .?AV?$ctype@D@std@@ slot 4 at 0x00574CFC.
+0x0051B380,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 80-byte do_tolower range; .?AV?$ctype@D@std@@ slot 3 at 0x00574CF8.
+0x0051B3D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 33-byte do_toupper character; .?AV?$ctype@D@std@@ slot 6 at 0x00574D04.
+0x0051B400,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 80-byte do_toupper range; .?AV?$ctype@D@std@@ slot 5 at 0x00574D00.
+0x0051B450,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 17-byte do_widen character; .?AV?$ctype@D@std@@ slot 8 at 0x00574D0C.
+0x0051B470,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 55-byte do_widen span; .?AV?$ctype@D@std@@ slot 7 at 0x00574D08.
 0x0051B4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B4E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5219,17 +5219,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051BD50,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_Iostream_error_category2@std@@ body; vtable 0x00574C9C slot 1.
 0x0051BD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051BDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BDC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051BDC0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 546-byte stringbuf overflow; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 3 at 0x00574DEC.
+0x0051BFF0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 221-byte stringbuf pbackfail; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 4 at 0x00574DF0.
 0x0051C0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C4F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C240,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 28-byte base seekoff; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 10 at 0x00574DC8.
+0x0051C260,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 621-byte stringbuf seekoff; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 10 at 0x00574E08.
+0x0051C4D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 28-byte base seekpos; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 11 at 0x00574DCC.
+0x0051C4F0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 439-byte stringbuf seekpos; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 11 at 0x00574E0C.
 0x0051C6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C6D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C6F0,unknown,Animation,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
@@ -5250,8 +5250,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051CC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CCF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051CD60,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 16-byte base underflow; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 6 at 0x00574DB8.
+0x0051CD70,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 240-byte stringbuf underflow; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 6 at 0x00574DF8.
 0x0051CE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CEF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CF20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5944,10 +5944,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005411B9,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00541217,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005414A1,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005414D5,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005414F2,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541516,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541543,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005414D5,compiler,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 29-byte scalar deleting destructor; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 0 at 0x00577A04.
+0x005414F2,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 36-byte aligned allocate; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 1 at 0x00577A08.
+0x00541516,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 45-byte aligned deallocate; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 2 at 0x00577A0C.
+0x00541543,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 13-byte resource identity equality; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 3 at 0x00577A10.
 0x00541550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00541562,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00541580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

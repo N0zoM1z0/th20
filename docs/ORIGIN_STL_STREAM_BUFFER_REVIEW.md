@@ -1,0 +1,7 @@
+# MSVC stream buffers, locale facets and aligned memory resource
+
+Thirty-six original bodies have MSVC library or compiler origin established by relocation-backed RTTI slots or concrete vptr stores. The narrow stream-buffer slots separate base EOF/failed-seek defaults from string-buffer overflow, putback, underflow and seeking. The `numpunct<char>` slots select decimal point, thousands separator and the original grouping and boolean-name strings. The `ctype<char>` narrow and widen paths are distinct from the case-conversion overrides, whose original calls reach the reviewed `__Tolower` and `__Toupper` providers.
+
+The PMR table at `0x00577A04` binds its scalar deleting wrapper, aligned allocation/deallocation, and identity equality. The allocation path reaches the independently reviewed aligned `operator new`; the equality body compares the original receiver to its argument. Four other bodies register complete C++ scopes. In the input-stream constructor the cleanup first tests the virtual-base construction flag, then releases the base at `this+0x18` only when that flag was set.
+
+The attested listings and independent PE decode cover 3,892 primary bytes and 263 trailing alignment bytes. The complete original reference and unwind audit is retained under `.analysis/origin-boundary/stl-stream-buffer/`. Shared default slots with unresolved folding, including `0x0040E5E0` and `0x00412540`, remain pending. No exact input changed.
