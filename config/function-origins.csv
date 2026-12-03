@@ -3249,7 +3249,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AD640,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570940."
 0x004AD6B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00570978."
 0x004AD720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AD770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AD770,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; allocator-traits lifetime constructs the eight-byte deque proxy in the supplied storage; complete 126-byte body; original call at 0x0052D1DD in 0x0052D1B0.
 0x004AD7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AD810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AD830,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x004B69CE."
@@ -3318,7 +3318,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AEBF0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_flags_ctor agrees over the complete 146-byte body; original call at 0x004AF24F in 0x004AEF90.
 0x004AEC90,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained dialogue_flags_construct agrees over the complete 66-byte body; original call at 0x004AF441 in 0x004AF310.
 0x004AECE0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; original game element constructor for 4 records of stride 0x8; retained hud_gauge_construct agrees over the complete 34-byte body; original relocated constructor operand at 0x004AEB8F in 0x004AEB40.
-0x004AED10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AED10,library,PmrTrophyDeque,exclude,high,"docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque value construction clears its original map, map size, offset and length; complete 62-byte body; original call at 0x0052D05C in 0x0052D040."
 0x004AED50,compiler,FrontInf,exclude,high,"CORE/EXACT-159; docs/FRONT_OWNER_RECONSTRUCTION.md; The pinned SDK std::array is an aggregate with no written default-constructor body. MSVC generates complete75-byte typed AnimationHandle array construction plus all5 trailing INT3 bytes. Native parent calls, element counts/strides, canonical vector constructor, full80-byte replay and complete shared noexcept EH support establish compiler origin; this is excluded from authored coverage."
 0x004AEDA0,compiler,FrontInf,exclude,high,"CORE/EXACT-159; docs/FRONT_OWNER_RECONSTRUCTION.md; The pinned SDK std::array is an aggregate with no written default-constructor body. MSVC generates complete75-byte typed AnimationHandle array construction plus all5 trailing INT3 bytes. Native parent calls, element counts/strides, canonical vector constructor, full80-byte replay and complete shared noexcept EH support establish compiler origin; this is excluded from authored coverage."
 0x004AEDF0,compiler,FrontInf,exclude,high,"CORE/EXACT-159; docs/FRONT_OWNER_RECONSTRUCTION.md; The pinned SDK std::array is an aggregate with no written default-constructor body. MSVC generates complete75-byte typed AnimationHandle array construction plus all5 trailing INT3 bytes. Native parent calls, element counts/strides, canonical vector constructor, full80-byte replay and complete shared noexcept EH support establish compiler origin; this is excluded from authored coverage."
@@ -3375,7 +3375,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B6460,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained dialogue_text_is_lead agrees over the complete 62-byte body; original call at 0x004B7D11 in 0x004B7C90.
 0x004B64A0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md
 0x004B6560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B6580,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque supplies the actual element address within its indexed block; complete 72-byte body; original call at 0x0052D381 in 0x0052D270.
 0x004B65D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709B0; complete native 47-byte body.
 0x004B6600,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709E8; complete native 47-byte body.
 0x004B6630,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A20; complete native 47-byte body.
@@ -3425,7 +3425,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B6D20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570910; complete native 26-byte body.
 0x004B6D40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570948; complete native 26-byte body.
 0x004B6D60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570980; complete native 26-byte body.
-0x004B6D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B6D80,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque block indexing divides the offset by four and masks with map size minus one; complete 30-byte body; original call at 0x0052E81B in 0x0052E800.
 0x004B6DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3832,9 +3832,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C58D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 192-byte task registration; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
 0x004C5990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C59C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5C80,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque indexes the original map block and selects one of its four elements; complete 63-byte body; original call at 0x0052EE3B in 0x0052EE10.
 0x004C5CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5D00,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque _Xlen passes the original deque-specific length diagnostic to MSVC; complete 16-byte body; original call at 0x0052E8E3 in 0x0052E860.
 0x004C5D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5D70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
@@ -4165,9 +4165,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E15E0,authored,PlayerRecord,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004E1680,authored,PlayerRecord,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004E1710,authored,FrontInfCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 161-byte body; receiver 0x005C06A4 loaded at 0x004E17A1, call site 0x004E17A7, th20::FrontInf::update_progress_handles_6c."
-0x004E17C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E1850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E18C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E17C0,library,PmrCursorVector,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR vector placement constructs the original four-byte value and advances the finish pointer; complete 140-byte body; original call at 0x004E1888 in 0x004E1850.
+0x004E1850,library,PmrCursorVector,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR vector append compares finish and capacity and selects the original placement or growth path; complete 108-byte body; original call at 0x004E67C7 in 0x004E67B0.
+0x004E18C0,library,PmrCursorVector,exclude,high,"docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR vector growth allocates, constructs the selected slot, moves the original spans and retains rollback; complete 488-byte body; original call at 0x004E18B1 in 0x004E1850; handler 0x0056A05D."
 0x004E1AB0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor appends a new excluded index and advances to an eligible selection; complete 122-byte body; original call at 0x004E231C in 0x004E2260.
 0x004E1B30,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md; Complete independently replayed 104-byte SDK peer; its separate native caller is 0x004E1C30. No source or exact ledger credit.
 0x004E1BA0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; pause.cpp:238 PauseInf at caller 0x004E6B8F.
@@ -4214,7 +4214,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6740,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; original Animation resolves its active sprite value through AnimationFile; complete 48-byte body; original call at 0x004E61DE in 0x004E60C0.
 0x004E6770,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; scene state reads its live +0xA8 word; complete 20-byte body; original call at 0x004E45BD in 0x004E2260.
 0x004E6790,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; CardPlay tests bit 1 of the live +0x25C flags; complete 25-byte body; original call at 0x004E5F3F in 0x004E5F30.
-0x004E67B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E67B0,library,PmrCursorVector,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR vector push_back forwards the actual result exclusion index to append; complete 35-byte body; original call at 0x004E1AE4 in 0x004E1AB0.
 0x004E67E0,authored,FrontResultState,authored,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf restores its original style, scale and formatting defaults; complete 190-byte body; original call at 0x004E4FB1 in 0x004E4D50."
 0x004E68A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E68C0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; SoundInf forwards the requested seek time to its stream owner; complete 49-byte body; original call at 0x004E4A63 in 0x004E2260.
@@ -5374,105 +5374,105 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052CF70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0xC at 0x00574FC8; complete 16-byte body.
 0x0052CF80,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title spawns through its animation file and stores the returned handle at +0x164; complete 83-byte body; original call at 0x0051EAA5 in 0x0051E3C0.
 0x0052CFE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 90-byte body; game/title.cpp:219 TitleInf at 0x0052CFF0 to 0x0051D900.
-0x0052D040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D040,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque compressed-pair construction initializes the PMR allocator and value; complete 43-byte body; original call at 0x0052DA37 in 0x0052DA20.
 0x0052D070,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757D8."
 0x0052D0A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757F4."
 0x0052D0D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005757D8."
 0x0052D140,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005757F4."
-0x0052D1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D3D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D3F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D1B0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque proxy allocation constructs one rebound record and links both directions; complete 75-byte body; original call at 0x0052DA63 in 0x0052DA20.
+0x0052D200,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR proxy deallocation releases exactly one original record; complete 67-byte body; original call at 0x0052D25B in 0x0052D250; handler 0x005676C0.
+0x0052D250,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; proxy allocator traits forward the original pointer to the one-record release; complete 21-byte body; original call at 0x0052DBE8 in 0x0052DB90.
+0x0052D270,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque append grows the map as needed and constructs into the actual four-element block; complete 343-byte body; original call at 0x0052F7E6 in 0x0052F7D0.
+0x0052D3D0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator distance forwards subtraction of the original offsets; complete 17-byte body; original call at 0x0052D754 in 0x0052D6E0.
+0x0052D3F0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque backward move retreats before copying each source and destination element; complete 95-byte body; original call at 0x0052D882 in 0x0052D7D0.
+0x0052D450,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque forward move advances and copies the source and destination elements; complete 100-byte body; original call at 0x0052D790 in 0x0052D6E0.
+0x0052D4C0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque next-iterator helper advances a copy and returns it for the single erase; complete 25-byte body; original call at 0x0052F463 in 0x0052F420.
 0x0052D4E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757D8."
 0x0052D540,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757F4."
-0x0052D5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D5A0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; move wrapper restores the two-word original output iterator; complete 30-byte body; original call at 0x0052D79D in 0x0052D6E0.
 0x0052D5C0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; diagnostic allocator allocates and initializes the requested TrophyMsgInf array; complete 208-byte body; original call at 0x0052E27B in 0x0052E210; handler 0x0056828D.
 0x0052D690,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; trophy.cpp:181 TrophyInf at caller 0x0052F958.
-0x0052D6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D9C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DA20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D6E0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque erase forward move unwraps the original range and rewraps the output cursor; complete 228-byte body; original call at 0x0052F3A7 in 0x0052F190.
+0x0052D7D0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque erase backward move unwraps the original range and rewraps the output cursor; complete 230-byte body; original call at 0x0052F309 in 0x0052F190.
+0x0052D8C0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; default construction for the TrophyInf embedded PMR deque; complete 65-byte body; original call at 0x0052DAB7 in 0x0052DA70; handler 0x00567600.
+0x0052D910,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator copy preserves both the base and original offset; complete 40-byte body; original call at 0x0052F45D in 0x0052F420.
+0x0052D940,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator construction stores its offset and adopts the actual proxy; complete 46-byte body; original call at 0x0052D9A2 in 0x0052D990.
+0x0052D970,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque cursor copy returns the same input iterator state; complete 29-byte body; original call at 0x0052F24B in 0x0052F190.
+0x0052D990,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator constructor forwards the offset and container; complete 33-byte body; original call at 0x0052F015 in 0x0052EFE0.
+0x0052D9C0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked deque iterator stores the original owner pointer and offset; complete 33-byte body; original call at 0x0052DA02 in 0x0052D9F0.
+0x0052D9F0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque unchecked mutable iterator delegates initialization to its const base; complete 33-byte body; original call at 0x0052EEF5 in 0x0052EEC0.
+0x0052DA20,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque lifetime initializes its compressed pair and binds its allocator-rebound proxy; complete 80-byte body; original call at 0x0052D8E9 in 0x0052D8C0.
 0x0052DA70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TrophyInf constructor writes vptr 0x005756DC at 0x0052DAA1; complete 190-byte body.
-0x0052DB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DB70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052DB40,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator copy initializes the two-word iterator base; complete 48-byte body; original call at 0x0052D91E in 0x0052D910.
+0x0052DB70,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; embedded PMR deque destructor delegates to its actual lifetime body; complete 20-byte body; original call at 0x0052DC70 in 0x0052DC00.
+0x0052DB90,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque destruction tidies elements and releases its rebound proxy; complete 110-byte body; original call at 0x0052DB7A in 0x0052DB70.
 0x0052DC00,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TrophyInf destructor writes vptr 0x005756DC at 0x0052DC29; complete 141-byte body.
-0x0052DCA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DD00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DD30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DD50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DD90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DDD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DE20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052DCA0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked deque iterator equality compares the original offsets; complete 49-byte body; original call at 0x0052D46E in 0x0052D450.
+0x0052DCE0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque subscript forwards the supplied logical position; complete 25-byte body; original call at 0x0052F768 in 0x0052F740.
+0x0052DD00,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked deque iterator resolves the original block and element address; complete 36-byte body; original call at 0x0052DD3A in 0x0052DD30.
+0x0052DD30,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked mutable deque iterator dereference delegates to its const base; complete 19-byte body; original call at 0x0052D47D in 0x0052D450.
+0x0052DD50,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator advances its original offset at +8; complete 29-byte body; original call at 0x0052D4C6 in 0x0052D4C0.
+0x0052DD70,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked deque iterator increments its original +4 offset; complete 29-byte body; original call at 0x0052DD9A in 0x0052DD90.
+0x0052DD90,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked mutable deque iterator increment delegates to the base increment; complete 22-byte body; original call at 0x0052D459 in 0x0052D450.
+0x0052DDB0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked deque iterator decrements its original +4 offset; complete 29-byte body; original call at 0x0052DDDA in 0x0052DDD0.
+0x0052DDD0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked mutable deque iterator decrement delegates to its base operation; complete 22-byte body; original call at 0x0052D40A in 0x0052D3F0.
+0x0052DDF0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque checked iterator distance invokes the base hook and subtracts the original offsets; complete 37-byte body; original call at 0x0052F227 in 0x0052F190.
+0x0052DE20,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; unchecked deque iterator subtraction uses the original +4 offsets; complete 25-byte body; original call at 0x0052DE4E in 0x0052DE40.
+0x0052DE40,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque unchecked mutable-iterator distance uses the common offset difference; complete 25-byte body; original call at 0x0052D3DA in 0x0052D3D0.
+0x0052DE60,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator addition copies the iterator and advances by the supplied distance; complete 40-byte body; original call at 0x0052F79D in 0x0052F740.
+0x0052DE90,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator updates its original +8 offset by the requested distance; complete 31-byte body; original call at 0x0052DEBE in 0x0052DEB0.
+0x0052DEB0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator compound addition delegates to its offset update; complete 28-byte body; original call at 0x0052DE7A in 0x0052DE60.
 0x0052DED0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005756DC; 46-byte wrapper calls 0x0052DC00 and optionally sized delete(84).
 0x0052DF00,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; TrophyInf forwards the award identifier into its embedded owner at +0x14; complete 37-byte body; original call at 0x0052F941 in 0x0052F900.
 0x0052DF30,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 564-byte body; receiver 0x005BA830 loaded at 0x0052E0C3, call 0x0052E0C8 to th20::SoundInf::request_effect at 0x00426D70."
 0x0052E170,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 157-byte body; 'trophy.anm' at original operand 0x0052E179, call 0x0052E186 to 0x0044EB30."
 0x0052E210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1308-byte body; game/trophy.cpp:92 TrophyMsgInf at 0x0052E270 to 0x0052D5C0; EH 0x0056AFC6.
 0x0052E730,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Trophy teardown releases its animation file and clears its message-owner global; complete 62-byte body; original call at 0x004D8590 in 0x004D8560.
-0x0052E770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052E770,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; iterator base adopts the supplied proxy or clears its proxy on null; complete 40-byte body; original call at 0x0052EDFE in 0x0052EDF0.
 0x0052E7A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757D8; complete native 47-byte body.
 0x0052E7D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757F4; complete native 47-byte body.
-0x0052E800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052E830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052E860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EBA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052E800,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque converts the logical offset into the original block index; complete 38-byte body; original call at 0x0052D31A in 0x0052D270.
+0x0052E830,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator follows a nonnull proxy back to its container value; complete 43-byte body; original call at 0x0052EF85 in 0x0052EF70.
+0x0052E860,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque map growth doubles its capacity from at least eight and copies the actual split ranges; complete 713-byte body; original call at 0x0052D2C2 in 0x0052D270.
+0x0052EB30,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque converts the original checked iterator into a mutable iterator; complete 46-byte body; original call at 0x0052F1ED in 0x0052F190.
+0x0052EB60,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque returns its original map pointer field by reference; complete 22-byte body; original call at 0x0052D325 in 0x0052D270.
+0x0052EB80,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque reads the map length from its data value at +8; complete 22-byte body; original call at 0x0052E965 in 0x0052E860.
+0x0052EBA0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque returns its original map length field by reference; complete 22-byte body; original call at 0x0052D2A2 in 0x0052D270.
 0x0052EBC0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005757DC; complete native 104-byte body.
 0x0052EC30,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005757F8; complete native 104-byte body.
-0x0052ECA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052ECC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052ECE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052ED00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EE10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052ECA0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque returns its original start offset field by reference; complete 22-byte body; original call at 0x0052D27D in 0x0052D270.
+0x0052ECC0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque returns its original size field by reference; complete 22-byte body; original call at 0x0052D287 in 0x0052D270.
+0x0052ECE0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque invalidation calls the shared container-base hook on its actual value storage; complete 27-byte body; original call at 0x0052EE7A in 0x0052EE70.
+0x0052ED00,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque map reset releases all allocated four-element blocks and then the map itself; complete 231-byte body; original call at 0x0052EEAA in 0x0052EE70.
+0x0052EDF0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque iterator binds the proxy of the supplied container value; complete 26-byte body; original call at 0x0052D95F in 0x0052D940.
+0x0052EE10,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque subscript offsets the index by its current start and resolves the element; complete 54-byte body; original call at 0x0052DCEE in 0x0052DCE0.
 0x0052EE50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005757E4; complete native 16-byte body.
 0x0052EE60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00575800; complete native 16-byte body.
-0x0052EE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EFB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EFE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052EE70,library,PmrTrophyDeque,exclude,high,"docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque tidy detaches iterators, pops every element and resets nonempty map storage; complete 68-byte body; original call at 0x0052DBA6 in 0x0052DB90."
+0x0052EEC0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque unchecked begin builds the original owner and starting offset; complete 67-byte body; original call at 0x0052F2CE in 0x0052F190.
+0x0052EF10,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque unchecked end builds the original owner and offset plus size; complete 81-byte body; original call at 0x0052F28F in 0x0052F190.
+0x0052EF70,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque unwraps the original iterator's proxy and offset for relocation; complete 54-byte body; original call at 0x0052F269 in 0x0052F190.
+0x0052EFB0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque push_back passes the original Trophy identifier by const reference; complete 34-byte body; original call at 0x0052DF19 in 0x0052DF00.
+0x0052EFE0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque begin builds the iterator at the original start offset; complete 67-byte body; original call at 0x0052F21E in 0x0052F190.
 0x0052F030,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x0052E1BF, callback 0x0052F030, member 0x0052DF30."
 0x0052F040,library,StlStorageRetirement,exclude,high,docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; allocator traits forward the original pointer and count to PMR deallocation; complete 22-byte body; original call at 0x0052F04E in 0x0052F040; stride 0x8.
 0x0052F060,authored,TrophyText,authored,high,"REF-020; Native Trophy-specific resource allocator/parser and notification consumer independently establish actual704-byte message records, title4/description104 with seven256-byte encoded rows, and shared256-byte decoder result at5C6860. Complete native member/cdecl extents and global anchor read before probing. Decoder includes encoded NUL and byte key77/step7 with step+=16; valid total length<=256, shared result overwritten and nonreentrant. Message reset writes signed id=-1 only, preserving all1792 string bytes. No full Trophy owner, PMR encoder, parser, allocation or resource lifetime acceptance."
-0x0052F0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F0D0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque empty predicate reads its original size word; complete 46-byte body; original call at 0x0052EE83 in 0x0052EE70.
+0x0052F100,authored,TrophyInfo,authored,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; Trophy message loader decodes the original encoded resource record; complete 130-byte body; original call at 0x0052E5DA in 0x0052E210.
+0x0052F190,library,PmrTrophyDeque,exclude,high,"docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque range erase chooses the closer end, moves the appropriate live elements and pops the vacated range; complete 639-byte body; original call at 0x0052F480 in 0x0052F420; handler 0x0056AFF0."
+0x0052F420,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; single-iterator deque erase forwards the half-open one-element range; complete 123-byte body; original call at 0x0052F7B1 in 0x0052F740; handler 0x00568060.
 0x0052F4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F4C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F4E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F4E0,authored,TrophyInfo,authored,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; Trophy text lookup validates the record ID and decodes the selected line; complete 88-byte body; original call at 0x0052B774 in 0x0052B480.
+0x0052F540,authored,TrophyInfo,authored,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; Trophy title lookup validates the record ID and decodes its title field; complete 70-byte body; original call at 0x0052B6B0 in 0x0052B480.
 0x0052F590,authored,TrophyText,authored,high,"REF-020; Native Trophy-specific resource allocator/parser and notification consumer independently establish actual704-byte message records, title4/description104 with seven256-byte encoded rows, and shared256-byte decoder result at5C6860. Complete native member/cdecl extents and global anchor read before probing. Decoder includes encoded NUL and byte key77/step7 with step+=16; valid total length<=256, shared result overwritten and nonreentrant. Message reset writes signed id=-1 only, preserving all1792 string bytes. No full Trophy owner, PMR encoder, parser, allocation or resource lifetime acceptance."
-0x0052F5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F5B0,library,PmrTrophyDeque,exclude,high,"docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque pop_back destroys the actual last element, decrements size and clears the offset when empty; complete 185-byte body; original call at 0x0052EE92 in 0x0052EE70; handler 0x005699B0."
+0x0052F670,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque pop_front destroys the actual first element and advances or resets its start offset; complete 193-byte body; original call at 0x0052F325 in 0x0052F190; handler 0x005699B0.
+0x0052F740,authored,TrophyInfo,authored,high,"docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; Trophy award dequeue bounds the requested index, reads its value and removes that entry; complete 129-byte body; original call at 0x0052DF82 in 0x0052DF30."
+0x0052F7D0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque append invalidates iterators before constructing the new element; complete 34-byte body; original call at 0x0052EFC6 in 0x0052EFB0.
+0x0052F800,authored,TrophyInfo,authored,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; Trophy mode update keeps the prior state and resets its original timer; complete 58-byte body; original call at 0x0052E200 in 0x0052E170.
 0x0052F840,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager sets the specified trophy byte and updates metadata; complete 151-byte body; original call at 0x0052F928 in 0x0052F900; handler 0x005679CD.
-0x0052F8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F8E0,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque size reads the original container size field; complete 21-byte body; original call at 0x0052F74D in 0x0052F740.
 0x0052F900,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 165-byte body; game/trophy.cpp:181 TrophyInf at 0x0052F94D to 0x0052D690.
 0x0052F9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052FA40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneBlueReimuInf>, game typed factory; complete 135-byte body; call at 0x005305FE in 0x005305F0; vtable 0x0057588C; original label weaponblue.cpp:39 at 0x005305F3; handler 0x00567F24."
