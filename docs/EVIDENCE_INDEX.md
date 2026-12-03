@@ -193,6 +193,7 @@ not current facts when newer canonical units supersede them.
 - [Allocator-aware element construction origins](ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md) — native placement copies, tuple forwarding and matching backout strides.
 - [Allocator-aware value initialization and guarded storage origins](ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md) — empty-tuple placement, vector resize and one-link node rollback.
 - [Uninitialized move and storage retirement origins](ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md) — matched element strides, vector replacement and forward-list retirement.
+- [Narrow, wide and PMR string storage origins](ORIGIN_STL_STRING_CAPACITY_REVIEW.md) — original inline capacities, character widths, growth and copy scopes.
 - [Glyph queue and mask STL storage origins](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md) — complete PMR list, vector and callable storage routines with five linked EH scopes.
 - [Game callback bodies behind `std::function`](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md) — original closure RTTI, actual game call targets, lock-guard cleanup and the StoneEnemy switch.
 - [MSVC `std::function` construction and reset](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md) — public constructors, placement/heap reset and distinct guard unwind chains.

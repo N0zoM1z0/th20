@@ -129,17 +129,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C720,library,AnimationFileStl,exclude,high,docs/ORIGIN_ANIMATION_FILE_STL_REVIEW.md; complete 44-byte ??$?0PBD$0A@@path@filesystem@std@@QAE@ABQBDW4format@012@@Z; original typed caller 0x0044A700 at 0x0044A7B6.
 0x0040C750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040C770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040C7C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040C7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040C800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040C890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040C7C0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator traits forward the checked character count into the original allocator; complete 19-byte body; original call at 0x0040C822 in 0x0040C800.
+0x0040C7E0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator traits forward the checked character count into the original allocator; complete 19-byte body; original call at 0x0040C8B2 in 0x0040C890.
+0x0040C800,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string allocator reserves a terminator and starts the character lifetime; complete 137-byte body; original call at 0x0040CAA7 in 0x0040C9E0.
+0x0040C890,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string allocator reserves a terminator and starts the character lifetime; complete 140-byte body; original call at 0x0040CCFB in 0x0040CC50.
 0x0040C920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040C990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040C9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040C9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040CB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040CC50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040CD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040C9E0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 330-byte body; original call at 0x0040DBCF in 0x0040DB70.
+0x0040CB30,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 273-byte body; original call at 0x0040DAD3 in 0x0040DA50.
+0x0040CC50,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 273-byte body; original call at 0x0040DD43 in 0x0040DCC0.
+0x0040CD70,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; SDK in-place construction copies the pointer into the supplied slot; complete 115-byte body; original call at 0x0040CABA in 0x0040C9E0.
 0x0040CDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040CE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040CE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -150,28 +150,28 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D5E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040D100,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 306-byte body; original call at 0x0040FC33 in 0x0040FBB0."
+0x0040D240,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 304-byte body; original call at 0x0040FCF1 in 0x0040FC70."
+0x0040D370,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 306-byte body; original call at 0x0040FD8B in 0x0040FD00."
+0x0040D4B0,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 298-byte body; original call at 0x00411603 in 0x00411590."
+0x0040D5E0,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 288-byte body; original call at 0x0041163E in 0x00411610."
 0x0040D700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040D800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040D790,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; constant-evaluation character construction begins lifetime at the supplied slot; complete 57-byte body; original call at 0x0040C86B in 0x0040C800.
+0x0040D7D0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; constant-evaluation construct_at initializes one pointer-sized object; complete 47-byte body; original call at 0x0040CDA8 in 0x0040CD70.
+0x0040D800,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; constant-evaluation character construction begins lifetime at the supplied slot; complete 57-byte body; original call at 0x0040C8FE in 0x0040C890.
 0x0040D840,authored,DiagnosticAllocator,authored,high,"CORE/EXACT-133: Independent File clear uses this same physical 120-byte custom game allocator head for texture, sprite and script arrays. Null handling, game-lock-slot 1 and unsized array deletion establish application origin independently of SDK helpers; three typed aliases receive no duplicate credit. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
 0x0040D8C0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 143-byte allocate_array body; filectrl.cpp:50 u_char at caller 0x00410149.
-0x0040D950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040D950,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; unsigned SDK maximum returns one of the two compared references; complete 45-byte body; original call at 0x0040ED4D in 0x0040ED00.
 0x0040D980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040D9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040DA50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040DA50,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; narrow string copy constructor forwards the source pointer and length; complete 164-byte body; original call at 0x0040DAD3 in 0x0040DA50; handler 0x0056772D.
 0x0040DB00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040DB70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040DBF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040DB70,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator string constructor measures the source C string; complete 128-byte body; original call at 0x0040DBCF in 0x0040DB70; handler 0x0056777D.
+0x0040DBF0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator string constructor takes the explicit pointer and count; complete 110-byte body; original call at 0x0040DC3D in 0x0040DBF0; handler 0x0056777D.
 0x0040DC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040DCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040DCC0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string copy constructor forwards the source pointer and length; complete 164-byte body; original call at 0x0040DD43 in 0x0040DCC0; handler 0x0056772D.
 0x0040DD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040DDD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040DE00,unknown,Rectangle,review,pending,"REF-022; Actual8-byte integer coordinate value established by hidden output atlas470680, calling40DE00 for success coordinates or(-1,-1), EAX=this/RET8. Complete33-byte coordinate ctor, no resources, opaque storage or fake owner; original spelling and origin pending."
@@ -234,51 +234,51 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040EB20,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056C55C; 46-byte wrapper calls 0x0040E680 and optionally sized delete(92).
 0x0040EB50,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056C4F8; 46-byte wrapper calls 0x0040E6E0 and optionally sized delete(20).
 0x0040EB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040EBA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040EBE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040EBA0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; activates the original inline string union storage for constant evaluation; complete 60-byte body; original call at 0x0046EE04 in 0x0046ED90.
+0x0040EBE0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; activates the original inline string union storage for constant evaluation; complete 63-byte body; original call at 0x0041BCC8 in 0x0041BC60.
 0x0040EC20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040EC90,unknown,EclBuffer,review,pending,"CORE/EXACT-127: Complete 13-byte adopt contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. This physical primitive has a verified ECL role; folded contributors/original source identity remain unresolved, so authored/library origin stays unknown. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md."
 0x0040ECA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040ECC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040ED00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040ED70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040EDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040ECC0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string growth member forwards current capacity and computed limit; complete 55-byte body; original call at 0x0040D151 in 0x0040D100.
+0x0040ED00,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string growth combines the round-up mask, half-capacity growth, and max-size cap; complete 101-byte body; original call at 0x0040CA94 in 0x0040C9E0."
+0x0040ED70,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string growth member forwards current capacity and computed limit; complete 55-byte body; original call at 0x0040D3C1 in 0x0040D370.
+0x0040EDB0,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string growth combines the round-up mask, half-capacity growth, and max-size cap; complete 101-byte body; original call at 0x0040CCE8 in 0x0040CC50."
 0x0040EE20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040EE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040EEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040EF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040F040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040F060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040F080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F040,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string deallocation forwards capacity plus one to the appropriate allocator; complete 25-byte body; original call at 0x0040D1E0 in 0x0040D100.
+0x0040F060,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string deallocation forwards capacity plus one to the appropriate allocator; complete 25-byte body; original call at 0x0040D450 in 0x0040D370.
+0x0040F080,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; writes the terminator through the original string value storage; complete 52-byte body; original call at 0x0040F09D in 0x0040F080.
 0x0040F0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F160,unknown,IntrusiveLink,review,pending,"EXACT-051: Shared typed intrusive link/list/observation protocol, nonthrowing Region construction/update and position/vector dependencies. Native storage/lifecycle/RET/AL/reference/hidden-result ABI, complete handler/FuncInfo flags5 corroboration, whole contributions and independent anchors audited. Full cold strict replay363units/66objects/57534disjointbytes and all22 public C++20/UBSan checks pass. Origin remains unknown; list constructor/reset and controller/retirement/locking remain pending. See docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md."
 0x0040F180,library,AnimationPmr,exclude,high,"CORE/EXACT-135: Actual string-value capacity at +14 and threshold15, surrounding tidy consumer and pinned xstring predicate independently establish explicit library origin. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md."
-0x0040F1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F1B0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string capacity above seven engages the heap member; complete 42-byte body; original call at 0x0040F312 in 0x0040F300.
 0x0040F1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040F2C0,unknown,CxxRuntime,review,pending,"CORE/RECON-1038; docs/CARD_TEXT_STRING_MYPTR54_STRICT_EXACT.md; real PMR String_val native two branches, original c_str E8, whole generated C++20 54/54 strict, source library folding uncredited"
-0x0040F300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F2C0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string value selects the inline buffer or the heap pointer; complete 54-byte body; original call at 0x0040F2D2 in 0x0040F2C0.
+0x0040F300,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string value selects the inline buffer or the heap pointer; complete 54-byte body; original call at 0x0040F312 in 0x0040F300.
 0x0040F340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040F670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F670,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string move passes container base addresses to the SDK proxy-transfer hook; complete 34-byte body; original call at 0x0040F7E5 in 0x0040F740.
 0x0040F6A0,library,AnimationPmr,exclude,high,"CORE/EXACT-135: Actual string-union lifetime, pointer member destruction and complete constant-evaluation-only sixteen-byte loop corroborate the explicit SDK implementation. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md."
-0x0040F6F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040F740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F6F0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; activates the original inline string union storage for constant evaluation; complete 75-byte body; original call at 0x0041BD1F in 0x0041BC60.
+0x0040F740,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string move transfers the value and resets the original source to inline empty storage; complete 317-byte body; original call at 0x00418F0B in 0x00418EB0.
 0x0040F880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F9A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040F9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FB00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040FB00,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string length error forwards the original message to the C++ length_error throw; complete 16-byte body; original call at 0x0040FB08 in 0x0040FB00.
 0x0040FB10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FB70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FBB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040FB70,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; assigning from another string forwards its actual pointer and length; complete 51-byte body; original call at 0x0040FB98 in 0x0040FB70.
+0x0040FBB0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; narrow string append grows when the inline or existing capacity is exhausted; complete 142-byte body; original call at 0x0040FC33 in 0x0040FBB0.
 0x0040FC40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FD00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040FC70,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; narrow string assignment grows when the original count exceeds capacity; complete 140-byte body; original call at 0x0040FCF1 in 0x0040FC70.
+0x0040FD00,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string append grows when the original count exceeds capacity; complete 150-byte body; original call at 0x0040FD8B in 0x0040FD00.
 0x0040FDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FDE0,unknown,AnimationPmr,review,pending,CORE/EXACT-135: Actual SDK character-assignment caller and full direct fifteen-byte copy verify this role. Generic copy emission leaves the folded physical source origin unresolved. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md.
 0x0040FDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -286,14 +286,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040FE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FE90,library,AnimationPmr,exclude,high,"CORE/EXACT-135: Actual string terminator consumer, runtime character copy and retained constant-evaluation branch/callee establish the explicit narrow-character SDK implementation. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md."
 0x0040FEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040FF00,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide character traits store the original word terminator; complete 47-byte body; original call at 0x00417F54 in 0x00417EC0.
 0x0040FF30,library,ProgressFileSdk,exclude,high,"CORE/EXACT-128: Complete 19-byte native std::string::c_str body, actual receiver/argument/result flow and pinned SDK implementation independently establish library origin. Whole fresh compiled callee agrees outside relocation fields; no standalone canonical unit or authored exact credit is claimed. This is independent support for the complete load root, whose own relocations are strictly replayed. See docs/PROGRESS_LOAD_LIFETIME_EXACT_RECONSTRUCTION.md."
 0x0040FF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FF90,unknown,Timer,review,pending,"REF-019; Original sixteen-byte Timer construction and Ending timer member consumers independently establish storage, zero initialization, signed current value/remainder, integer subtraction and postfix dummy-argument wrappers. Complete canonical contributions and actual call anchors checked before probing. Original operator spelling is inferred; authored versus shared generic/compiler origin remains pending. Integer += remains nonexact: natural conversion emits an additional XORPS, 33 versus 31 bytes; no prefix or instruction shaping accepted. Wrapper exactness does not accept that callee or original numerical exception environment."
 0x0040FFB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040FFD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00410030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040FFD0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; character traits copy selects a constant-evaluation loop or CRT memmove; complete 92-byte body; original call at 0x0040CA58 in 0x0040C9E0.
+0x00410030,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; character traits copy selects a constant-evaluation loop or CRT memmove; complete 100-byte body; original call at 0x0040CCC6 in 0x0040CC50.
 0x004100A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004100C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004100E0,authored,ArchiveCrypt,authored,high,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md."
@@ -316,12 +316,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00411060,authored,GameFileIo,authored,high,"CORE/EXACT-089: Whole native file protocol uses actual slot2 handle/IATs, slot3 PMR narrow log/error entry, slot20 SaveManager and real Profile/Metadata/default/RNG owners. Eight whole roots strictly replay1924 bytes and95 independently established relocations;23 entire SDK/EH support contributions receive no extra credit. Complete load574/native562, writer1274/native1198 and integrity125/native134 remain nonexact without partial units. Actual shared O2/UBSan protocol executes real threads, initializers, load/write/save, checksum, codec, allocator/log/I/O bodies over complete18-Profile/fallback/Metadata packets, backup ordering, reload, preservation, failure, short writes and real ordered malloc/free. Native write results are ignored and the closed process handle is not reset. Startup, pending resource read, Win32 and valid-input secure CRT remain explicit boundary fixtures. Full-body native custom record transformations, score.cpp diagnostics and independent game lock/handle/log state consumers corroborate authored origins; SDK helpers do not. Original range helper/source emission, Metadata sum expression, unchecked-access rejected hypothesis, CRT/global/resource startup and real disk/game runtime remain open. See docs/PROGRESS_FILE_IO_RECONSTRUCTION.md."
 0x00411160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411170,unknown,AnimationPmr,review,pending,"CORE/EXACT-135: Actual SDK constant-evaluation call sites and full false-in-AL body verify the role. Generic boolean emission does not establish a unique folded physical source origin, which remains unknown. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md."
-0x00411180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00411180,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; character traits measure the original C string before construction; complete 56-byte body; original call at 0x0046A876 in 0x0046A830.
 0x004111C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004111E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004111F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00411200,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string max_size combines allocator and ptrdiff limits and reserves the terminator; complete 116-byte body; original call at 0x0040C9FC in 0x0040C9E0.
+0x00411280,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string max_size combines allocator and ptrdiff limits and reserves the terminator; complete 116-byte body; original call at 0x0040CC6C in 0x0040CC50.
 0x00411300,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 55-byte .?AV_Generic_error_category@std@@ body; vtable 0x0056C504 slot 2.
 0x00411340,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 222-byte .?AV_System_error_category@std@@ body; vtable 0x0056C528 slot 2; EH 0x00567B4D / FuncInfo 0x005A9380.
 0x00411420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -329,8 +329,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00411550,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_Generic_error_category@std@@ body; vtable 0x0056C504 slot 1.
 0x00411560,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 16-byte .?AV_System_error_category@std@@ body; vtable 0x0056C528 slot 1.
 0x00411570,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed retained caller relocation agrees with the original complete body; complete 22-byte body; original call at 0x004A8A61 in 0x004A89C0; retained enemy_pattern_set_base_kind.
-0x00411590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00411610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00411590,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; narrow string append character publishes a terminator; complete 127-byte body; original call at 0x00411603 in 0x00411590.
+0x00411610,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; narrow string reserve restores the old length after growth; complete 67-byte body; original call at 0x0041163E in 0x00411610.
 0x00411660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004116B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00411700,unknown,FunctionChain,review,pending,"EXACT-052: Shared FunctionChainNode construction/access, real recursive-mutex registry and locked GameRandom seed/next protocol. Complete native boundaries, callers, mutex/engine dependencies and independent relocation anchors audited. Full cold strict replay 372 units/67 objects/58232 disjoint bytes; owned C++20/UBSan recursion, cross-thread locking and seeded stream checks pass. Origin remains unknown; controller dispatch, iterator initialization policy and production global/thread lifetime stay pending. See docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md."
@@ -537,20 +537,20 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00417A90,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00414565; complete 26-byte glyph_queue_func_swap_26 body.
 0x00417AB0,authored,GlyphText,authored,high,"CORE/RECON-1065; docs/GLYPH_CANVAS_ALPHA542_STRICT_EXACT.md; immutable native entire 542B/164-i386 three game glyph pixel modes, full source exact 526/526 ordinary bytes 4 true native E8, original 2227B Boss caller"
 0x00417CD0,library,ProgressFileSdk,exclude,high,"CORE/EXACT-128: Complete 44-byte native std::filesystem::path::path<char[4096]> body, actual receiver/argument/result flow and pinned SDK implementation independently establish library origin. Whole fresh compiled callee agrees outside relocation fields; no standalone canonical unit or authored exact credit is claimed. This is independent support for the complete load root, whose own relocations are strictly replayed. See docs/PROGRESS_LOAD_LIFETIME_EXACT_RECONSTRUCTION.md."
-0x00417D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00417D00,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string substring constructor follows the source-position check; complete 182-byte body; original call at 0x00417D8B in 0x00417D00; handler 0x00567EAD.
 0x00417DC0,library,AnimationFileStl,exclude,high,docs/ORIGIN_ANIMATION_FILE_STL_REVIEW.md; complete 44-byte ??$?0V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@$0A@@path@filesystem@std@@QAE@ABV?$basic_string_view@_WU?$char_traits@_W@std@@@2@W4format@012@@Z; original typed caller 0x0044C590 at 0x0044C5CB.
 0x00417DF0,library,ProgressFileSdk,exclude,high,"CORE/EXACT-128: Complete 68-byte native std::filesystem::path::operator=<char[4096]> body, actual receiver/argument/result flow and pinned SDK implementation independently establish library origin. Whole fresh compiled callee agrees outside relocation fields; no standalone canonical unit or authored exact credit is claimed. This is independent support for the complete load root, whose own relocations are strictly replayed. See docs/PROGRESS_LOAD_LIFETIME_EXACT_RECONSTRUCTION.md."
 0x00417E40,library,ProgressFileSdk,exclude,high,"CORE/EXACT-128: Complete 120-byte native std::filesystem::path::operator/=<char[]> body, actual receiver/argument/result flow and pinned SDK implementation independently establish library origin. Whole fresh compiled callee agrees outside relocation fields; no standalone canonical unit or authored exact credit is claimed. This is independent support for the complete load root, whose own relocations are strictly replayed. See docs/PROGRESS_LOAD_LIFETIME_EXACT_RECONSTRUCTION.md."
-0x00417EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00417EC0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 340-byte body; original call at 0x00417D8B in 0x00417D00.
 0x00418020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004180C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004182A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00418380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004184B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004182A0,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 221-byte body; original call at 0x0041BFAD in 0x0041BF40."
+0x00418380,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 304-byte body; original call at 0x0041BF29 in 0x0041BEA0."
+0x004184B0,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 298-byte body; original call at 0x0041D9D8 in 0x0041D960."
 0x004185E0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x00418600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00418620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -616,12 +616,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041BB10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041BB70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041BC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0041BC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041BC60,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string move transfers the value and resets the original source to inline empty storage; complete 321-byte body; original call at 0x00418F7B in 0x00418F20.
 0x0041BDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041BE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041BE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0041BEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0041BF40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041BEA0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string assignment grows before the wide copy; complete 148-byte body; original call at 0x0041BF29 in 0x0041BEA0.
+0x0041BF40,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string assignment grows for an explicit source count; complete 120-byte body; original call at 0x0041BFAD in 0x0041BF40.
 0x0041BFC0,authored,AnimationTextureResources,authored,high,"CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md; unique 88B game Renderer four pending surface command retire loop, all original bytes/physical E8 relocation exact; genuine 439B blit callee previously whole exact and not re-credited"
 0x0041C020,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 188-byte body; 'th20 App' at original operand 0x0041C033, call 0x0041C03C to CreateMutexW."
 0x0041C0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -653,7 +653,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041D210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041D2F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041D350,authored,WindowState,authored,high,"CLAUDE/EXACT-002; docs/WINDOW_CREATION_PROCEDURE_RECONSTRUCTION.md; Game window class registration, creation and window procedure owned by WindowState startup; called from the WinMain body 0x0041E7D0; strict exact unit."
-0x0041D960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041D960,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string single-character append grows and terminates; complete 132-byte body; original call at 0x0041D9D8 in 0x0041D960.
 0x0041D9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041DB40,authored,Animation,authored,high,"CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md; original game-specific Renderer device reset state setter +0x6000E0C=0xB, entire 21B/9-i386 code natural MSVC exact without relocations, unique original physical head"
 0x0041DB60,authored,Animation,authored,high,"CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md; original game-specific Renderer device reset state setter +0x6000E0D=0xFF, entire 21B/9-i386 code natural MSVC exact without relocations, unique original physical head"
@@ -1108,7 +1108,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00446BA0,unknown,AnimationCallback,review,unknown,"docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 20B/9-instruction callback-owner base destructor; strict canonical replay 20/20. Restores vtable 0x56E1AC. Original RTTI name is SprtFuncBaseInf; AnimationCallback is a maintained semantic alias, not an original class-name claim."
 0x00446BC0,compiler,AnimationCallback,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056E1AC; 46-byte wrapper calls 0x00446BA0 and optionally sized delete(8). Previous evidence: docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 46B/18-instruction scalar deleting wrapper; strict canonical replay 46/46. Calls the base destructor and conditionally invokes external operator delete for exactly eight bytes when flag bit zero is set. Compiler deleting wrapper and callback RTTI identity remain separately classified; no game-authored origin is claimed.
 0x00446BF0,authored,Animation,authored,high,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 28B/11-instruction thiscall Animation method; strict canonical replay 28/28. Stores the incoming callback at Animation+0x568 and returns that pointer in EAX; called by the original callback-owner constructor. Original source identifier spelling remains a descriptive reconstruction.
-0x00446C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00446C10,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; compressed pair constructs the PMR allocator and following string value; complete 43-byte body; original call at 0x0046A866 in 0x0046A830.
 0x00446C40,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056E600."
 0x00446C80,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056E61C."
 0x00446CC0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056E600."
@@ -1118,12 +1118,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00446DE0,unknown,CxxUtility,review,pending,"CORE/RECON-963; docs/ANIMATION_SPAWN_STEM_77_17_STRICT_EXACT.md; whole original 17B typed PMR string comparison and physical E8 original, strict full 17/17; C++ STL/PMR original source provenance uncertain"
 0x00446E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00446E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00446EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00446EC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00446EA0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator traits forward the checked character count into the original allocator; complete 19-byte body; original call at 0x00446EE2 in 0x00446EC0.
+0x00446EC0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string allocator reserves a terminator and starts the character lifetime; complete 137-byte body; original call at 0x004680FA in 0x00468030.
 0x00446F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00446F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00447030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00447050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00447050,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 229-byte body; original call at 0x0044B9DB in 0x0044B970."
 0x00447140,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056E600."
 0x004471A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056E61C."
 0x00447200,unknown,CxxUtility,review,pending,"CORE/RECON-964; docs/ANIMATION_SPAWN_STEM_BYTE_EQUAL_73_34_STRICT_EXACT.md; complete original 73B, physical E8 chain to PMR comparison, C++20 whole 73/73 strict; compiler/standard-library original source provenance unknown"
@@ -1189,7 +1189,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00449530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00449570,game-user,GameGeometryAnimationValues,authored,high,docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; retained animation_renderer_generation_postincrement_39 agrees over the complete 39-byte body; original call at 0x0044C909 in 0x0044C8F0.
 0x004495A0,authored,InputState,authored,high,"REF-019; Physical input frame producer REF-006 establishes current word and thirty-two held counters; independent Ending VM and frame consumers gate the actual counter member on current bits. Original member thiscall, full uint32 result, RET4 and array-index anchor independently established. Valid receiver and indices 0..31; original OS polling and enclosing input controller remain unresolved. Bespoke input methods are distinct from their shared STL array-index callee."
-0x004495C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004495C0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; assignment growth closure copies characters and adds the terminator; complete 58-byte body; original call at 0x004470E1 in 0x00447050.
 0x00449600,authored,Animation,authored,high,CORE/RECON-777; docs/ANIMATION_POOL_SPRT_LAMBDA_VALUE_CAPTURE_43_EXACT_RECONSTRUCTION.md; genuine original game SprtCtrlInf::getSprt(SprtID) lambda compares linked Animation+0x4C0 with actual by-value captured four-byte ID; original vtables share one body
 0x00449630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00449690,unknown,CxxUtility,review,pending,"CORE/RECON-962; docs/ANIMATION_RENDERER_GENERATION_COUNTER_39_26_23_STRICT_EXACT.md; original native whole 26B generation counter mask, real 187B parent E8 plus standalone MSVC full 26/26, actual original source ownership remains unresolved"
@@ -1217,7 +1217,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044AC20,authored,AnimationText,authored,high,CORE/RECON-1104; docs/ANIMATION_RENDERER_FORMATTED_TEXT_417_STRICT_EXACT.md; complete native game-text formatting/callback orchestration and strict compiler replay
 0x0044ADD0,authored,AnimationText,authored,high,"CORE/RECON-1105; docs/ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md; game Renderer lock, sprite, centered font width, text submit, and callback sequence independently observed"
 0x0044B020,authored,AnimationText,authored,high,"CORE/RECON-1035; docs/ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md; native game render lock9/Animation sprite+texture+font+submit original 578B, 11 calls and 8 PE data, complete C++20 semantics 5 SSE operand bytes NONEXACT"
-0x0044B270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044B270,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string growth member forwards current capacity and computed limit; complete 55-byte body; original call at 0x00447086 in 0x00447050.
 0x0044B2B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044B320,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056E600; complete native 47-byte body.
 0x0044B350,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056E61C; complete native 47-byte body.
@@ -1243,7 +1243,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044B930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044B970,library,AnimationFileStl,exclude,high,docs/ORIGIN_ANIMATION_FILE_STL_REVIEW.md; complete 118-byte ?assign@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEAAV12@QBDI@Z; original typed caller 0x00447250 at 0x004472A3.
 0x0044B9F0,authored,Animation,authored,high,"CORE/EXACT-118: Whole Animation child propagation protocol, genuine two-node indexed storage and separate publication node. Six roots1351B and complete independent EH code/data replay;1025 actual-owner O2/ASan/UBSan tree cases. Original names/group spelling/cardinality beyond consumed indices remain inferred; origin unknown. Frozen269-source graph passes787 strict units/154 fresh objects/149070 disjoint bytes. Maintained production O2/ASan/UBSan passes1025 cases. See docs/ANIMATION_CHILDREN_RECONSTRUCTION.md. CORE/ORIGIN-719: whole original 243B/78 i386 game method; 6 literal original E8 and 2 native PE HIGHLOW fields, 5 independent whole strict game parent original E8 call sites; seven affected-only cold source objects preserved 66/66 original canonical units; seven original game-owned physical ranges 1283 disjoint bytes; docs/GAME_PLAYER_ANIMATION_ECL_SEVEN_ORIGINAL_1283_EXACT_ORIGIN.md."
-0x0044BAF0,unknown,CxxRuntime,review,pending,"CORE/RECON-1037; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; earlier payload getter receiver hypothesis corrected: genuine std::pmr::string::c_str accepts embedded string capture+4, physical 22B and one _String_val::_Myptr E8; generic library origin uncredited"
+0x0044BAF0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR c_str reads the string value after the allocator member; complete 22-byte body; original call at 0x0044BAFD in 0x0044BAF0.
 0x0044BB10,authored,AnimationTextureResources,authored,high,CORE/RECON-1091; docs/ANIMATION_SURFACE_BLIT439_STRICT_EXACT.md; real C++ nested surface owner scope recovers entire original 439B/158 plus genuine original NOP after flush; all E8/HIGHLOW physical roles exact; supersedes CORE/RECON-1087 nonexact
 0x0044BCD0,authored,Animation,authored,high,CORE/RECON-1089; docs/ANIMATION_HANDLE_REFRESH_118_29_STRICT_EXACT.md; whole original game-owned 118B animation rebind/file-slot accessor with independent original SHA/E8/HIGHLOW; complete native canonical strict exact
 0x0044BD50,authored,AnimationFile,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 29-byte front_frame_apply_sprite_forward body; typed native call and complete retained caller at 0x0044BDEB (front_frame_set_sprite_from_previous_file).
@@ -1292,8 +1292,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044D970,authored,AnimationPool,authored,high,"CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md; entire original 90B native th20::NativeAnimationPoolRecordView::belongs_to_pool_44d970, actual PE call/data roles and original-bound 100 percent C++20 strict; game-specific owner/memory/handle management, authored original credit"
 0x0044D9D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044DC20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044DD50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044DD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044DD50,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR allocator traits return the character count limit for string max_size; complete 10-byte body; original call at 0x0044DD7C in 0x0044DD60.
+0x0044DD60,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string max_size combines allocator and ptrdiff limits and reserves the terminator; complete 116-byte body; original call at 0x0046804F in 0x00468030.
 0x0044DDE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044DFB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044E150,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 504-byte body; '::postloadAnim : %d' at original operand 0x0044E15F, call 0x0044E164 to 0x0040C6B0."
@@ -1420,7 +1420,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00452490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004524F0,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x004527D0,library,Charconv,exclude,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
-0x00452C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00452C20,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 307-byte body; original call at 0x004543C4 in 0x00454340."
 0x00452D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00452D80,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 22 elements at stride 0x30, iterator 0x0040BC20."
 0x00452DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1448,7 +1448,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00454150,authored,DiagnosticLog,authored,high,"CORE/EXACT-496; docs/DIAGNOSTIC_LOG_MESSAGE_215_EXACT_RECONSTRUCTION.md; separate physical 215B append-only original game diagnostic, actual 726B DirectInput and 218B pad caller PE references"
 0x00454230,authored,DiagnosticLog,authored,high,"CORE/EXACT-089: Whole native file protocol uses actual slot2 handle/IATs, slot3 PMR narrow log/error entry, slot20 SaveManager and real Profile/Metadata/default/RNG owners. Eight whole roots strictly replay1924 bytes and95 independently established relocations;23 entire SDK/EH support contributions receive no extra credit. Complete load574/native562, writer1274/native1198 and integrity125/native134 remain nonexact without partial units. Actual shared O2/UBSan protocol executes real threads, initializers, load/write/save, checksum, codec, allocator/log/I/O bodies over complete18-Profile/fallback/Metadata packets, backup ordering, reload, preservation, failure, short writes and real ordered malloc/free. Native write results are ignored and the closed process handle is not reset. Startup, pending resource read, Win32 and valid-input secure CRT remain explicit boundary fixtures. Full-body native custom record transformations, score.cpp diagnostics and independent game lock/handle/log state consumers corroborate authored origins; SDK helpers do not. Original range helper/source emission, Metadata sum expression, unchecked-access rejected hypothesis, CRT/global/resource startup and real disk/game runtime remain open. See docs/PROGRESS_FILE_IO_RECONSTRUCTION.md."
 0x00454310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00454340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00454340,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR string assignment copies in place or grows; complete 143-byte body; original call at 0x004543C4 in 0x00454340.
 0x004543D0,game-user,GameGeometryAnimationValues,authored,high,docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; retained motion_snap agrees over the complete 119-byte body; original call at 0x00453DD5 in 0x00453AC0.
 0x00454450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00454480,game-user,GameGeometryAnimationValues,authored,high,docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; retained geometry_line_circle_intersections agrees over the complete 322-byte body; original call at 0x004AAAA9 in 0x004AAA80.
@@ -1840,12 +1840,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467E90,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F780."
 0x00467EE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056F780."
 0x00467F50,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
-0x00467FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467FA0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; compressed pair constructs the string value after copying the allocator; complete 47-byte body; original call at 0x0046A7D8 in 0x0046A780.
 0x00467FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00468010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00468030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00468180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00468030,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 333-byte body; original call at 0x0046A88F in 0x0046A830.
+0x00468180,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 276-byte body; original call at 0x0046A806 in 0x0046A780.
 0x004682A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004682E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00468380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1892,8 +1892,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046A680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A6B0,compiler,AsciiInf,exclude,high,"CORE/EXACT-160; docs/ASCII_OWNER_RECONSTRUCTION.md; Pinned SDK std::array is an aggregate without a written default-constructor body. Native count320/stride320 and TextLine callback, complete81-byte compiler-generated constructor plus all5 emitted INT3 bytes and full shared noexcept EH support establish compiler origin. TextLine219 is freshly replayed after its recovered noexcept declaration; unchanged old code. Excluded from authored coverage."
 0x0046A710,library,CxxUtility,exclude,high,CORE/RECON-1187; docs/CARD_TEXT_PAYLOAD_MOVE64_STRICT_EXACT.md; std::pmr::string move constructor is MSVC standard-library support; excluded from game-authored byte credit
-0x0046A780,unknown,CardText,review,pending,"CORE/RECON-1007; docs/CARD_TEXT_PAYLOAD_56_23_167_STRICT_EXACT.md; Genuine standard-library PMR string copy constructor generated by capture copy; real original physical native body and source C++20 exact, compiler-generated/template ownership uncredited"
-0x0046A830,unknown,CxxRuntime,review,pending,"CORE/RECON-1009; docs/CARD_START_PMR_STRING_CHAR128_STRICT_EXACT.md; source generated exact standard PMR string constructor, 2 original HIGHLOW EH/cookie and 4 E8; original 1896B Card start direct caller; game credit zero"
+0x0046A780,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR string copy constructs from the original source pointer and size; complete 167-byte body; original call at 0x0046A806 in 0x0046A780; handler 0x00568CFD.
+0x0046A830,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR string constructor obtains character count and builds from the C string; complete 128-byte body; original call at 0x0046A88F in 0x0046A830; handler 0x00568D2D.
 0x0046A8B0,library,AsciiInf,exclude,high,"CORE/EXACT-160; docs/ASCII_OWNER_RECONSTRUCTION.md; Complete45-byte pinned SDK std::list<std::function<void()>> default constructor with actual eight-byte head/count storage, compressed-pair initialization and full sentinel allocation interface. Native independent33-byte compressed storage and136-byte sentinel producer corroborate the library partition. Full relocation replay; excluded from authored coverage. No standard-container facade or aggregate padding."
 0x0046A8E0,authored,AsciiInf,authored,high,"CORE/EXACT-160; docs/ASCII_OWNER_RECONSTRUCTION.md; Complete687-byte noexcept AsciiInf constructor over the actual0x1A360 TaskInfo-derived owner: three separate Animations,320 TextLines, native IntPoint/Angle, observed job sentinel, Worker and std::list<std::function<void()>>, four distinct draw nodes and256-byte text buffer. Preserves native repeated style stores and diagnostic-before-publication. Independent AV RTTI hierarchy, deleting size, typed consumers and producer/resource evidence establish storage. Complete692-byte COFF extent includes all5 emitted INT3 bytes; complete94-byte EH support strictly replays flags5. Original resource lifecycle/RTTI data exactness and the generic job-list31/native40 emission remain open. Custom diagnostic/publication establishes authored origin."
 0x0046ABA0,unknown,TextLine,review,pending,"REF-022; Actual320-byte ASCII queue record independently established by array ctor46A6B0 count320/stride320, complete line producers/compaction consumers. Native219-byte ctor clears only char[256], invokes Vector3 zero ctor422E10, individually initializes remaining fields and sets alignments1. Natural full typed record, two actual separate words120/124, no synthetic renderer facade; original spelling and authored/compiler/shared origin pending. CRT memset544760 and Vector3 anchor observed independently before probing."
@@ -1958,8 +1958,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046EC50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EC80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0056F768; complete native 104-byte body.
 0x0046ECF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0056F784; complete native 104-byte body.
-0x0046ED60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046ED90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046ED60,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string move passes container base addresses to the SDK proxy-transfer hook; complete 40-byte body; original call at 0x0046EE41 in 0x0046ED90.
+0x0046ED90,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string move transfers the value and resets the original source to inline empty storage; complete 329-byte body; original call at 0x0046A76D in 0x0046A710.
 0x0046EEE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056F770; complete native 16-byte body.
 0x0046EEF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056F78C; complete native 16-byte body.
 0x0046EF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2010,7 +2010,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004709D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004709E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470A20,unknown,CxxRuntime,review,pending,"CORE/RECON-1028; docs/CARD_ASCII_LIST_PUSH32_STRICT_EXACT.md; native physical original list/std::function push_back and 153B parent physical E8, STL-generated original source owner uncredited"
-0x00470A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470A40,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator traits select the default PMR allocator on container copy; complete 20-byte body; original call at 0x0046A7BB in 0x0046A780.
 0x00470A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470AB0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_set_shadow_color agrees over the complete 25-byte body; original call at 0x004B4A86 in 0x004B4730.
@@ -4376,7 +4376,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EE310,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 235-byte body; original 'Invalid format string.' operand at 0x004EE3C9 passed to 0x004FCD20.
 0x004EE400,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 300-byte body; original 'Invalid format string.' operand at 0x004EE421 passed to 0x004FCD20.
 0x004EE530,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 199-byte body; original 'Invalid format string.' operand at 0x004EE5D2 passed to 0x004FCD20.
-0x004EE600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EE600,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 309-byte body; original call at 0x004FEC86 in 0x004FEC00."
 0x004EE740,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 29-byte seek_wrapped contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x004EE760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EE780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4674,7 +4674,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FEB00,authored,PlayerTable,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
 0x004FEB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FEB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FEC00,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR string append copies in place or grows; complete 145-byte body; original call at 0x004FEC86 in 0x004FEC00.
 0x004FECA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FECD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FED00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5085,7 +5085,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005145F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00514600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00514600,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 301-byte body; original call at 0x0051C1C6 in 0x0051C150."
 0x00514730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00515250,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; stonemenu.cpp:302 StoneMenuInf at caller 0x0051CC2F.
@@ -5224,7 +5224,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051C0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051C150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C150,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; PMR string single-character append chooses in-place or growth path; complete 130-byte body; original call at 0x0051C1C6 in 0x0051C150.
 0x0051C1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C240,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 28-byte base seekoff; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 10 at 0x00574DC8.
 0x0051C260,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 621-byte stringbuf seekoff; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 10 at 0x00574E08.
