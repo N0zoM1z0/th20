@@ -66,6 +66,8 @@ struct Session {
     std::int32_t field_2b8, field_2bc;
     Session() noexcept;
     bool field_70_is_two();
+    // Sets +0x70, first resetting the +0x88 member unless the old value is 2.
+    void set_field_70(std::int32_t value);
     std::int32_t primary_profile_kind();
     std::int32_t primary_profile_kind_forward();
     std::int32_t primary_character_index();

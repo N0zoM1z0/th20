@@ -31,6 +31,9 @@
 #include "NativeAnimationChildHandleLookup.hpp"
 #include "NativeEventDescendantPoolView.hpp"
 #include "NativeFileClearPoolView.hpp"
+#include "NativeScreenEffect.hpp"
+#include "ReplayRecords.hpp"
+#include <random>
 
 namespace th20 {
 
@@ -57,6 +60,18 @@ void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor, std
 // Replay-list row formats: game, empty, user file, empty user file, spell practice.
 extern const char* title_replay_formats[5];
 extern const char* title_menu_labels[];
+// Scene task that owns the screen; 0x0052C730 tests its finished bit (+0x20 bit 3).
+struct NativeTitleSceneTaskView { std::uint32_t finished_52c730(); };
+void release_scene_task_4217c0(void* task);
+extern std::int32_t native_screen_stopped_5ba518;
+extern std::int32_t native_starting_mode_5afcfc;
+extern char native_replay_filename_5c4b20[];
+extern GameRandom process_bullet_random;
+// Demo replays played from the idle title, in turn.
+extern const char* title_demo_replays[4];
+// Character and shot restored when returning to the title from a game.
+extern std::int32_t title_saved_character;
+extern std::int32_t title_saved_shot;
 // Nonzero while a scene task owns the screen; the title skips its draw.
 extern void* native_scene_task_5c49e8;
 extern const char* shot_names[];
@@ -1395,6 +1410,226 @@ std::int32_t TitleInf::draw_replay_list() {
         break;
     }
     }
+    return 1;
+}
+
+std::int32_t TitleInf::update_frame() {
+    if (native_scene_task_5c49e8 != nullptr) {
+        if (static_cast<NativeTitleSceneTaskView*>(native_scene_task_5c49e8)->finished_52c730()) {
+            release_scene_task_4217c0(native_scene_task_5c49e8);
+            process_graphics.preload_stage_music(0, "th20_01");
+            process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+        }
+        return 1;
+    }
+    if (mode == 1) {
+        session.increment_field_7c();
+        if (TITLE_INPUT(current_bits, 0xFFFF))
+            session.set_field_7c(0);
+        if (session.field_7c_value() >= 1800) {
+            session.set_flag5(1);
+            session.set_flag6(0);
+            strcpy_s(native_replay_filename_5c4b20, 256, title_demo_replays[session.field_80_value()]);
+            ReplayRecord* const demo = load_replay(native_replay_filename_5c4b20);
+            session.set_field_80((session.field_80_value() + 1) % 4);
+            std::int32_t stage = 0;
+            for (stage = 0; stage < 8; stage++) {
+                if (demo->stage(stage) != nullptr) break;
+            }
+            session.set_stage(stage);
+            process_graphics.set_next_scene_4be250(13);
+            ReplayInfo* const info = demo->info();
+            session.set_player_field_08(info->character);
+            player_record(0)->set_field_0c(info->shot[0]);
+            player_record(0)->set_field_14(info->shot[1]);
+            player_record(0)->set_field_10(info->shot[2]);
+            player_record(0)->set_field_18(info->shot[3]);
+            session.set_field_2bc(session.mode());
+            session.set_mode(info->difficulty);
+            release_scene_task_4217c0(demo);
+            native_stage_entry_mode_5c6128 = 1;
+            session.set_field_7c(0);
+        }
+    }
+    if (title_flags & 1) {
+        music_restart_frames++;
+        if ((native_stage_entry_mode_5c6128 == 1 && music_restart_frames >= 30) ||
+            native_stage_entry_mode_5c6128 != 1) {
+            process_graphics.stop_background_music();
+            process_sound.clear_queued_track();
+            process_graphics.preload_stage_music(0, "th20_01");
+            process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+            title_flags &= ~1u;
+            music_restart_frames = 0;
+        }
+    }
+    switch (mode) {
+    case 0: {
+        native_screen_stopped_5ba518 = 0;
+        native_starting_mode_5afcfc = -1;
+        {
+            std::random_device device;
+            process_bullet_random.seed(device());
+            progress_random.seed(device());
+            stone_menu_info()->enable();
+        }
+        process_allocator->release_object(background_mesh);
+        background_mesh = nullptr;
+        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(5, 0);
+        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(7, 0);
+        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(2, 0);
+        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(0, 0);
+        current_ascii->clear_loading_animation();
+        create_background_mesh();
+        if (native_stage_entry_mode_5c6128 == 3) {
+            cursor_24.set_count(10);
+            cursor_24 = 0;
+            cursor_24.save();
+            set_mode(15);
+            native_stage_entry_mode_5c6128 = 1;
+            draw_node->enable();
+            goto score_entry;
+        }
+        if (!session.flag5_value()) {
+            title_flags |= 1u;
+            music_restart_frames = 0;
+        } else {
+            title_flags &= ~1u;
+            session.set_mode(session.field_2bc_value());
+        }
+        session.set_flag5(0);
+        if (native_stage_entry_mode_5c6128 == 0)
+            title_flags |= 2u;
+        else
+            title_flags &= ~2u;
+        if (native_stage_entry_mode_5c6128 == 0) {
+            set_mode(1);
+            native_stage_entry_mode_5c6128 = 1;
+        } else if (native_stage_entry_mode_5c6128 == 1) {
+            if (session.mode() == 4)
+                cursor_24 = 1;
+            set_mode(1);
+            goto main_menu;
+        } else if (native_stage_entry_mode_5c6128 == 2) {
+            session.set_field_70(0);
+            cursor_24.set_count(10);
+            cursor_24 = 4;
+            cursor_24.save();
+            set_mode(12);
+            native_stage_entry_mode_5c6128 = 1;
+            draw_node->enable();
+            goto replay_list;
+        } else if (native_stage_entry_mode_5c6128 == 6) {
+            session.set_field_70(0);
+            cursor_24.set_count(10);
+            cursor_24 = 5;
+            cursor_24.save();
+            cursor_24.set_count(10);
+            cursor_24 = 2;
+            cursor_24.save();
+            session.set_player_field_08(title_saved_character);
+            session.set_player_field_0c(title_saved_shot);
+            progress_save_manager_5c6108->set_configuration_choice(
+                0, player_record(0)->field_08_value(), session.primary_character_index());
+            screen_effect_default_425090(9, 30, 0, 0, 0);
+            spawn_handle(0);
+            send_event_3(0);
+            set_mode(23);
+            native_stage_entry_mode_5c6128 = 1;
+            draw_node->enable();
+            goto achievements;
+        } else if (native_stage_entry_mode_5c6128 == 5) {
+            screen_effect_default_425090(9, 30, 0, 0, 0);
+            spawn_handle(0);
+            send_event_3(0);
+            set_mode(6);
+            draw_node->enable();
+            goto character_menu;
+        } else if (native_stage_entry_mode_5c6128 == 4) {
+            screen_effect_default_425090(9, 30, 0, 0, 0);
+            spawn_handle(0);
+            send_event_3(0);
+            set_mode(5);
+            draw_node->enable();
+            goto difficulty_menu;
+        }
+    }
+    case 1:
+    main_menu:
+        draw_node->enable();
+        update_main_menu();
+        break;
+    case 3:
+        update_options();
+        break;
+    case 2:
+        process_graphics.request_scene(3);
+        process_graphics.stop_background_music();
+        break;
+    case 9:
+        process_graphics.stop_background_music();
+        break;
+    case 5:
+    difficulty_menu:
+        update_difficulty_menu();
+        break;
+    case 6:
+    character_menu:
+        update_character_menu();
+        break;
+    case 7:
+        update_mode_7();
+        break;
+    case 8:
+        update_practice_select();
+        break;
+    case 14:
+        update_music_room();
+        break;
+    case 18:
+        update_resume_menu();
+        break;
+    case 19:
+        update_spell_select();
+        break;
+    case 20:
+        update_spell_practice();
+        break;
+    case 12:
+    replay_list:
+        update_replay_list();
+        break;
+    case 13:
+        process_graphics.stop_background_music();
+        break;
+    case 10:
+        update_three_option_menu();
+        break;
+    case 11:
+        update_player_data();
+        break;
+    case 17:
+        update_mode_17();
+        break;
+    case 15:
+    score_entry:
+        update_score_entry();
+        break;
+    case 16:
+        update_replay_save();
+        break;
+    case 23:
+    achievements:
+        update_achievements();
+        break;
+    case 24:
+        update_unused();
+    }
+    mode_timer++;
+    if (shake_timer.greater_than(0))
+        shake_timer--;
+    if (flash_timer.greater_than(0))
+        flash_timer--;
     return 1;
 }
 

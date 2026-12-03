@@ -80,6 +80,8 @@ struct ReplayRecord {
     char* version_text();
 };
 static_assert(offsetof(ReplayRecord, summary) == 0x1C);
+// Allocates and loads a replay file; nullptr on failure (game/replay.cpp, 0x0050A8E0).
+ReplayRecord* load_replay(const char* path);
 static_assert(offsetof(ReplayRecord, stages) == 0xE8);
 static_assert(offsetof(ReplayRecord, field_260) == 0x260);
 } // namespace th20

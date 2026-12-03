@@ -51,7 +51,10 @@ public:
     std::int32_t replay_slot;
     std::int32_t field_573c;
     std::array<ReplayRecord*, 100> replay_records;
-    std::uint8_t unresolved_58d0[0x8];
+    // Frames since the title music restart was armed, and the title state flags
+    // (bit 0: restart the title music, bit 1: first entry).
+    std::int32_t music_restart_frames;
+    std::uint32_t title_flags;
     std::int32_t confirmed_selection;
     // Spell-select row saved when a row is confirmed.
     std::int32_t selected_row;
@@ -115,6 +118,22 @@ public:
     std::int32_t draw_main_menu();
     std::int32_t draw_replay_list();
     std::int32_t draw_achievements();
+    // Update substates dispatched by update_frame; bodies pending, bound by address.
+    std::int32_t update_main_menu();
+    std::int32_t update_options();
+    std::int32_t update_mode_7();
+    std::int32_t update_practice_select();
+    std::int32_t update_music_room();
+    std::int32_t update_spell_practice();
+    std::int32_t update_replay_list();
+    std::int32_t update_player_data();
+    std::int32_t update_mode_17();
+    std::int32_t update_score_entry();
+    std::int32_t update_replay_save();
+    std::int32_t update_achievements();
+    std::int32_t update_unused();
+    // Creates the background RenderMesh (game/title.cpp:5302).
+    void create_background_mesh();
 
     void set_mode(std::int32_t next);
     void set_substate(std::int32_t next);

@@ -2701,3 +2701,4 @@ th20::trophy_text::title,0x0052F540,function
 th20::ReplayRecord::version_text,0x0050A220,function
 th20::TitleInf::draw_replay_list,0x005240D0,function
 th20::PlayerTable::score,0x0052C400,function
+th20::TitleInf::update_frame,0x0051E3C0,function

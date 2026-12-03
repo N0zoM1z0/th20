@@ -2161,3 +2161,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A220,th20::ReplayRecord::version_text,87,matching,100.00,replay_record_version_text,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
 0x005240D0,th20::TitleInf::draw_replay_list,2877,matching,100.00,title_draw_replay_list,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
 0x0052C400,th20::PlayerTable::score,27,matching,100.00,player_table_score,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
+0x0051E3C0,th20::TitleInf::update_frame,2412,matching,100.00,title_update_frame,CLAUDE/TITLE-10; fresh locked build and complete canonical relocation replay

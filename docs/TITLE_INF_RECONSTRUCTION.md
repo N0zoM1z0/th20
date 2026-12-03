@@ -305,6 +305,29 @@ With it, every mode handled by `draw_frame` has a matched draw.
 - `version_text` copies with `std::memcpy`. The CRT memcpy/memmove body at
   `0x00543E20` is already bound as `_memcpy`.
 
+## Update dispatcher
+
+CLAUDE/TITLE-10 adds `TitleInf::update_frame` (`0x0051E3C0`, 2,412 bytes plus a 25-entry
+table, `compare_size` 2,512). It waits for a scene task at `0x005C49E8` (finished bit at
++0x20 bit 3, `0x0052C730`), plays a demo replay after 1,800 idle frames, restarts the
+title music 30 frames after mode 0 armed it, and dispatches each mode. The pending
+update substates are declared on TitleInf and bound by address; their names follow
+the matching draws (see the header). TitleInf +0x58D0 counts the restart frames and
++0x58D4 holds the title flags.
+
+- **Mode 0 routes with real `goto`s.** By stage-entry mode it ends in the score
+  entry (3), main menu (0/1), replay list (2), achievements (6), character menu (5)
+  or difficulty menu (4). Each target is a label after its case label. The
+  mode-1 route also jumps explicitly; only mode 0 falls through into case 1. The
+  jump pattern (`goto` `jmp` plus one exit `jmp` per nesting level) gives the order.
+- `0x0051E170` is `std::random_device::operator()`. The seeding block is
+  `{ std::random_device device; ...seed(device()); stone_menu_info()->enable(); }`;
+  the `nop` after the virtual call is that block's end.
+- Mode 24 calls `0x00412540`, a folded `return 0` body, as the empty substate
+  `update_unused`.
+- The demo loader `0x0050A8E0` (`game/replay.cpp:188`) is declared as `load_replay`,
+  and `Session::set_field_70` (`0x0050A4A0`) is declared and bound.
+
 ## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In

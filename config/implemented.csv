@@ -2698,3 +2698,4 @@ th20::trophy_text::title
 th20::ReplayRecord::version_text
 th20::TitleInf::draw_replay_list
 th20::PlayerTable::score
+th20::TitleInf::update_frame
