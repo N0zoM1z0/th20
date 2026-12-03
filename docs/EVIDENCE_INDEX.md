@@ -157,6 +157,7 @@ not current facts when newer canonical units supersede them.
 - [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
 - [Compiler-emitted array lifetimes](ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md) — fixed stride/count wrappers and two independent compiler emissions of the nonthrowing iterator.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
+- [Original Session and AsciiInf receiver callers](ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md) — complete game callers with verified register flow from process globals to typed calls.
 - [Game source-location call sites](ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md) — TH20 file/line operands verified in full original callers, including their unwind scopes.
 - [MSVC exception and error-category origins](ORIGIN_CXX_ERROR_TYPES_REVIEW.md) — original RTTI, concrete vptr writes and separate EH scopes.
 - [CRT process arguments and environment](ORIGIN_CRT_PROCESS_ARGUMENTS_REVIEW.md) — whole parser/expander and VC startup leaves, excluding unresolved environment-state owners.
