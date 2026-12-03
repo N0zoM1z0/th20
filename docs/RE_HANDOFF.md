@@ -1,99 +1,68 @@
 # TH20 reconstruction handoff
 
-The origin/boundary review meets the 80% target across the full physical
-candidate ledger. The last batches cover [narrow stream extraction](ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md),
+Origin/boundary review passed 80% of the full physical candidate ledger at
+`cd1d054f`. That milestone did not change the native build graph or exact
+acceptance. The [evidence index](EVIDENCE_INDEX.md) links the reviewed batches,
+including [stream extraction](ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md),
 [Windows input and PNG capture](ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md),
-[filesystem paths and typed errors](ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md),
-and [ECL cache and callback-list storage](ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md).
-The [evidence index](EVIDENCE_INDEX.md) links earlier batches.
-No native build input changed; exact replay scope is zero.
+[filesystem paths and errors](ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md), and
+[ECL cache and callback-list storage](ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md).
+Mixed physical aliases still belong in `review`.
 
-The latest canonical work is the
-[Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
-roots / 1,591 bytes, including the 663-byte transition and 200-byte Enemy
-notification. Fresh locked builds and complete replay pass 775/775 affected
-units in 156 providers. All 155 old providers and seven live contexts preserve
-complete runtime; the folded 13/39/44-byte notification EH graph keeps its
-existing LaserController::draw owner. Evidence is
-`.analysis/gpt61-player-death-publication/`: `replay.log`, `contexts.log`,
-`canonical-proof.log`, `state-caller-proof.log`, `products-proof.log` and
-`accept.log`. The canonical source is src/PlayerDeathProtocol.cpp.
-
-Derive current totals from the ledgers:
+Read [AGENTS.md](../AGENTS.md) before changing source or acceptance. Derive current
+counts from the ledgers rather than historical notes:
 
 ```sh
 git status --short --branch
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
 
-## Next useful work
+`config/function-origins.csv` tracks physical origin and boundary decisions;
+`config/match-units.toml` and `config/matches.csv` track exact comparisons and
+credit. Source presence, origin and exactness are separate. There is no playable
+whole-game build. Use the commit prefix requested for the new session.
 
-Read [AGENTS.md](../AGENTS.md). For future origin work, follow original
-receiver flow into unreviewed helpers from [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
-and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md), or use the verified
-stream and filesystem owners to bind remaining library paths. Keep mixed
-physical aliases pending rather than forcing a classification.
-Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
-jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
-remains separate from origin review.
+## Where to resume
 
-The [Player state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md) remains nonexact.
-Its complete 4,072-byte contribution retains all ordinary bytes and relocation
-sites. The Shot call at 0x004F83D5 and death call at 0x004F794D now have independent
-callee proofs; other data/call identities remain open. Continue with those
-bindings or another complete Player owner, without claiming parent exactness
-from its children.
+- **Player state frame:** The [4,072-byte contribution](PLAYER_STATE4043_NATIVE_FRONTIER.md)
+  is source-present but not exact. The Shot call at `0x004F83D5` and death call at
+  `0x004F794D` have independent callee proofs. Bind the remaining data and call
+  identities or pick another complete owner from the [exact backlog](RE_OPEN_BOSS_BACKLOG.md).
+- **Shot initializer:** The [private comparison](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
+  binds 124 of 126 fields and matches 2,964 of 2,972 bytes. The zero-only callback
+  table at `+0x1B7` and origin at `+0x21D` are unresolved. The two readonly producers
+  agree in extent but disagree on the offset of the zero-only symbol. Seek an
+  independent native table bound; neither the existing producers nor the dependent
+  beam-origin proof can settle it. Do not change `Vector3` for this hypothesis.
+- **Origin follow-up:** Start from typed native receivers in
+  [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md) or [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md),
+  or from the reviewed stream and filesystem owners. Check the complete original
+  body and linked scopes before accepting another entry.
 
-The [main Shot initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) remains
-private: 124/126 bound fields and 2,964/2,972 bytes agree. The unresolved fields
-are the zero-only callback table at +0x1B7 and origin at +0x21D. Independent
-initialize/update/hit bases are 0x00573178, 0x00573200 and 0x00573248. Two equally
-matching 268-byte producers put the zero-only symbol at different offsets
-(+128/+132); repeating that experiment unchanged cannot choose its identity.
-The loader, dispatchers and embedded PE debug groups supply no full table bound.
-The beam origin proof depends on the initializer and cannot prove it in return.
-A public Vector3 change is not justified by that ambiguity.
+The latest canonical source checkpoint is the
+[Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md), in
+`src/PlayerDeathProtocol.cpp`. The scoped replay and preserved-product evidence
+are in `.analysis/gpt61-player-death-publication/`. The folded notification EH
+graph keeps its existing `LaserController::draw` owner.
 
-## Retained local evidence
+## Preserve the private workspace
 
-Preserve the frozen `.analysis/gpt61-player-death/` inputs, Protocol-private.obj
-pair and DirectPhases.cpp/diff.log controls. The
-[initializer helper](PLAYER_SHOT_INITIALIZATION_HELPERS.md),
-[record](PLAYER_SHOT_RECORD_INITIALIZATION.md),
-[position](PLAYER_SHOT_POSITION_INITIALIZATION.md) and
-[readonly-owner](PLAYER_SHOT_INITIALIZATION_FRONTIER.md#whole-readonly-contribution-ambiguity)
-notes lead to the retained private source, typed prefixes, failed expressions
-and object pairs. Keep both readonly producers and the three acquisition
-class/struct contexts with class-model.diff. Their input differences still
-explain the unresolved native model and compiler behavior.
+Keep the locked `resources/th20.exe` (Japanese v1.00a Steamless, with an embedded
+1.00c label), supplied `../game_exe/`, the attested Ghidra project, and this game's
+Wine prefix and isolated Java settings. See [target provenance](TARGET_PROVENANCE.md)
+and [shared tools](SHARED_TOOLS.md). Reuse the existing workspace; a handoff is not
+a reason to reimport the target or rebuild the unchanged exact graph.
 
-Keep the original isolated build/gpt61-player-shot-fire/Initialize-private.obj
-and build/gpt61-shot-hit/Hit-private.obj, Interfaces-private.obj and
-Position-cpp20.obj with their frozen source/header contexts. Preserve the live
-Movement, StateFrame and Yellow-Reimu context pairs, plus the open Draw,
-particle, Bullet argument-staging and SDK evidence. All retained target/object/
-receipt hashes were checked during cleanup.
+Preserve current manifest objects and receipts, including
+`build/gpt61-player-death-publication/Protocol.obj`. Private evidence does not ship
+with the Git checkout. Keep the paired source/object contexts for the open Shot,
+Movement, StateFrame, Yellow-Reimu, Draw, particle, Bullet and SDK questions. The
+[Shot frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) links the readonly producers
+and acquisition contexts; retain `build/gpt61-player-shot-fire/Initialize-private.obj`
+and the `Hit-private.obj`, `Interfaces-private.obj` and `Position-cpp20.obj` controls
+under `build/gpt61-shot-hit/`. Keep the frozen `.analysis/gpt61-player-death/` inputs
+and its private protocol controls. Distinguish reusable byte/relocation proof scripts
+from one-off publication drivers before pruning either.
 
-Closed replay-scope/hash snapshots and one-off publication drivers were
-removed. Completed proof logs and reusable native evidence remain.
-Independent `accept_*.py` proof scripts are retained; their names alone do not
-identify disposable ledger writers. Baseline scope inputs used by independent
-Stage/Progress/Card proofs and the original
-Shot ABI investigation are retained. Future validation scopes come from current
-manifest dependencies and captured includes, rather than deleted historical
-inventories. Detailed older checkpoint observations live in focused notes and
-[EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
-
-## Protected inputs and products
-
-Keep all current manifest objects and receipts, including
-build/gpt61-player-death-publication/Protocol.obj and the Shot frame, dispatch,
-acquisition and callback providers. Claims stays header-only. Private evidence
-and products are ignored and are not pushed.
-
-Preserve resources/th20.exe (Japanese v1.00a Steamless, 1,858,560 bytes), SHA-256
-`a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`,
-and its embedded 1.00c observation. Keep ../game_exe/, the game-specific Wine
-prefix, isolated Java settings/cache, shared pinned tools and Ghidra project.
-No playable whole game has been linked or runtime-validated. Cleanup adds no
-reason to repeat native builds or full CI.
+Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
+This documentation and cleanup checkpoint has zero affected exact units.

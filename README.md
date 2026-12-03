@@ -51,9 +51,10 @@ are excluded from Git.
 
 ## Repository status
 
-The README SVG is generated from the canonical ledgers. Its percentage measures
-exact coverage of the currently confirmed authored-byte set; origin review is
-still incomplete. Read live counts with:
+The progress graphic shows two independent measures: exact coverage of the
+currently confirmed authored-byte set, and origin/boundary review across all
+physical candidates. The latter has passed 80%; it is not a source or exact-match
+percentage. Read live counts with:
 
 ```bash
 scripts/repo-python scripts/report-reconstruction-status.py --summary
@@ -74,7 +75,7 @@ Use the [current handoff](docs/RE_HANDOFF.md) for the next action, the
 | Window and Graphics owner | WindowState [layout](docs/WINDOW_LAYOUT_RECONSTRUCTION.md), [window creation and procedure](docs/WINDOW_CREATION_PROCEDURE_RECONSTRUCTION.md), the Graphics (`game/mother.cpp`) [viewports](docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md), [frame chain and passes](docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md) and [scene transitions/shutdown](docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md) are exact. The 2,537B WinMain body and the 836B configuration loader remain open. |
 | Laser | The four family vtables, typed creation/lifetimes and many command/collision paths have exact proofs. The [Line/Infinite rectangle counters](docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md) and shared list-helper code shape remain open; use the backlog for the remaining methods. |
 | Game, Front and score popups | [Game loading](docs/GAME_LOADING_EXACT.md), [frame entry points](docs/GAME_FRAME_EXACT.md), [stage startup](docs/GAME_STAGE_START_EXACT.md), Front [frame](docs/FRONT_FRAME_EXACT.md), [drawing](docs/FRONT_DRAW_EXACT.md), [enable](docs/FRONT_ENABLE_EXACT.md), and [popup initialization/drawing](docs/ITEM_REWARD_POPUP_DRAW_EXACT.md) have complete exact proofs. The [Ascii queue and grouped-score roots](docs/ASCII_SCORE_QUEUE_EXACT.md) are accepted; the [deeper SDK copy chain](docs/ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) remains open. |
-| WeaponStone | [Creation and destruction](docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md), [initialization](docs/WEAPON_STONE_INITIALIZATION_EXACT.md), [frame](docs/WEAPON_STONE_FRAME_EXACT.md), [mesh update](docs/WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md), configuration and both effect initializers have complete exact units. Concrete Weapon factory bodies and other unclassified methods remain open. |
+| WeaponStone | [Creation and destruction](docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md), [initialization](docs/WEAPON_STONE_INITIALIZATION_EXACT.md), [frame](docs/WEAPON_STONE_FRAME_EXACT.md), [mesh update](docs/WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md), configuration and both effect initializers have complete exact units. The [concrete factories and constructors](docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md) have reviewed origins and boundaries; that review did not add exact-match credit. |
 | Large dispatchers | Bullet extended commands and Animation VM update have maintained source; the Enemy ECL root remains partial. All three parents are NONEXACT. See [the backlog](docs/RE_OPEN_BOSS_BACKLOG.md). |
 
 Mapping, source presence, compilation, linkage, runtime behavior and exactness
@@ -84,10 +85,9 @@ do not add authored credit.
 
 ## Build and verify
 
-Documentation and artifact-cleanup handoffs use diff/link checks and protected
-product hashes. An unchanged native compiler-input graph needs no replay,
-compiler, Ghidra or full CI run. Source and ABI changes require comparison of
-the actual affected include closure, including complete extents and relocations. Use the commit prefix requested for the current session.
+Documentation and artifact cleanup need diff/link checks and protected product
+hashes, not native builds. For source or ABI changes, compare the actual affected
+include closure, including complete extents and relocations.
 
 When code or infrastructure changes warrant broader checks, public CI needs
 Python 3.11+, with no original game or C++ compiler:
