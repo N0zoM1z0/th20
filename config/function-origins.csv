@@ -2343,7 +2343,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00484850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004848B0,unknown,DebugAllocator,review,pending,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md."
 0x00484940,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 58-byte body; PMR allocation using checked element byte count at stride 0x2C; original call at 0x00484955 in 0x00484940.
-0x00484980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00484980,library,StlArray,exclude,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; std::array bounds checks and indexes the saved metadata word array; complete 34-byte body; original call at 0x0052C394 in 0x0052C320.
 0x004849B0,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x004849D0,authored,Bullet,authored,high,GPT61/BULLET-INITIALIZE-01; docs/BULLET_INITIALIZATION_EXACT.md
 0x00484A20,authored,Bullet,authored,high,"CORE/EXACT-283; docs/BULLET_COLLISION_2018_EXACT_RECONSTRUCTION.md; Complete original 2018-byte, 532-instruction Bullet collision/graze boss: original rectangle and circular Player hit classification 0/1/2, real BulletFlags bit1/4/6 checks, hit-state animation and handle, native 10.0f motion, true PlayerRecord graze rewards and 10/17 RNG choices, original 208-alpha fade and 96..255 clamp, natural global visual jitter, full Timer restart/advance and actual shared epilogue. Independent original PE semantic opcode decoding attests all 81 relocations (68 REL32 and 13 DIR32); whole native 2018/2018 strict exact, 1694/1694 non-relocation bytes exact. Original one-word BulletColor getter 0x0040C300 shares a prior physically exact generic 16B getter; no duplicate credited physical bytes. Real Player/PlayerRecord/Bullet methods are external ABI not invented object layouts. Three changed shared headers actual receipt union covers 52 old sources/298 exact old units, all strictly cold replayed. With one new original body 299/299 strictly matched native units across 53 cold objects; no unfiltered all-repo cold replay. The 332B graze reward child, 336B player-hit handler, 1404B command11, 3735B emitter and 12140B command sequencer remain separate nonexact."
@@ -5287,8 +5287,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051E1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051E3C0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 2412-byte body; receiver 0x005C4D40 loaded at 0x0051E6C6, call site 0x0051E6CB, th20::Graphics::stop_background_music; table 0x0051ED2C (25 slots)."
 0x0051ED90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051F220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051F310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051F220,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title render dispatch selects the original screen from state +0x18; complete 175-byte body; original call at 0x0052C216 in 0x0052C210.
+0x0051F310,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title input samples the original DirectInput keyboard and reacquires on failure; complete 168-byte body; original call at 0x0052521A in 0x00524C10.
 0x0051F3C0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 202-byte body; 'title.anm' at original operand 0x0051F3FB, call 0x0051F408 to 0x0044EE50."
 0x0051F490,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 841-byte body; 'th20_%.2d.rpy' at original operand 0x0051F4F0, call 0x0051F4FB to 0x0041F220; EH 0x0056AF0B."
 0x0051F7E0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 163-byte body; receiver 0x005C4D40 loaded at 0x0051F873, call site 0x0051F878, th20::Graphics::request_scene."
@@ -5324,55 +5324,55 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052B480,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1116-byte body; receiver 0x005C0698 loaded at 0x0052B4E1, call 0x0052B4E7 to th20::AsciiInf::set_font at 0x00488B00."
 0x0052B8E0,authored,ProgressSaveCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 1842-byte body; receiver 0x005C6108 loaded at 0x0052BFF3, call site 0x0052BFF9, th20::ProgressSaveManager::commit; table 0x0052C014 (5 slots)."
 0x0052C030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 344-byte body; game/title.cpp:5302 RenderMeshInf at 0x0052C0AE to 0x004712D0; EH 0x0056808D.
-0x0052C190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C190,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title lifetime accesses the embedded member at +0x190; complete 19-byte body; original call at 0x0051DF45 in 0x0051DEA0.
+0x0052C1B0,library,StlArray,exclude,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; std::array bounds checks and indexes the trophy byte array; complete 34-byte body; original call at 0x0052CAD5 in 0x0052CA70.
 0x0052C1E0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0051F3D4, callback 0x0052C1E0, member 0x0051E3C0."
-0x0052C1F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C1F0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title transition releases animation file slot 1; complete 25-byte body; original call at 0x0051F84F in 0x0051F7E0.
+0x0052C210,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title render callback adapter forwards its registered TaskInf receiver; complete 13-byte body; original callback at 0x0051F3E6 in 0x0051F3C0.
 0x0052C220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C2A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C2C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C2E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C440,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C4F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C240,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title uses the original handle slot at +0x164 to find an animation child; complete 62-byte body; original call at 0x005212E5 in 0x00521060.
+0x0052C280,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title transition reads the live scene-task +0x618 word; complete 20-byte body; original call at 0x0051F822 in 0x0051F7E0.
+0x0052C2A0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; InputInf returns the original keyboard-device pointer at +0x2E10; complete 20-byte body; original call at 0x0051F33A in 0x0051F310.
+0x0052C2C0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the +0x7C counter used by the title state; complete 17-byte body; original call at 0x0051E492 in 0x0051E3C0.
+0x0052C2E0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the title timer at +0x80; complete 20-byte body; original call at 0x0051E4BF in 0x0051E3C0.
+0x0052C300,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; title selection exposes the selected record subobject at +0x260; complete 19-byte body; original call at 0x00523E01 in 0x00523440.
+0x0052C320,authored,TitleTrophyState,authored,high,"docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager copies the saved metadata, accesses the indexed value and marks the metadata updated; complete 184-byte body; original call at 0x0052A0C1 in 0x00529E80; handler 0x005676ED."
+0x0052C3E0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the saved title-state selector at +0x2BC; complete 20-byte body; original call at 0x0051E8A4 in 0x0051E3C0.
+0x0052C400,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; title rendering obtains a 64-bit value from the first embedded record; complete 27-byte body; original call at 0x00524AFB in 0x005240D0.
+0x0052C420,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session increments the title counter at +0x7C; complete 26-byte body; original call at 0x0051E435 in 0x0051E3C0.
+0x0052C440,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks the selected profile value under the original lock; complete 166-byte body; original call at 0x0052B9E5 in 0x0052B8E0; handler 0x0056808D.
+0x0052C4F0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks each of the eight original profile indices; complete 331-byte body; original call at 0x005212CC in 0x00521060; handler 0x0056808D.
+0x0052C640,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks both profile groups; complete 184-byte body; original call at 0x00521DB8 in 0x00521BC0; handler 0x0056808D.
+0x0052C700,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; StoneMenu state predicate tests its +0x14 word for nonzero; complete 42-byte body; original call at 0x0052BC87 in 0x0052B8E0.
 0x0052C730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C750,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 81-byte body; receiver 0x005C0028 loaded at 0x0052C779, call 0x0052C77F to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
-0x0052C7B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C9C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C7B0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks both groups of original unlock flags; complete 180-byte body; original call at 0x00529EF1 in 0x00529E80; handler 0x0056808D.
+0x0052C870,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager probes all eight unlock flags in the selected group; complete 324-byte body; original call at 0x0052C805 in 0x0052C7B0; handler 0x0056808D.
+0x0052C9C0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; StoneMenu state predicate checks for state 3 at +0x14; complete 42-byte body; original call at 0x0052BC64 in 0x0052B8E0.
+0x0052C9F0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks whether saved metadata count +0x124280 is positive; complete 52-byte body; original call at 0x0052A0B2 in 0x00529E80.
 0x0052CA30,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; original practice display queries the selected 16-byte score record; retained practice_score_available agrees over the complete 55-byte body; original call at 0x00529C5F in 0x00529B40.
-0x0052CA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CA70,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager tests whether the specified trophy byte is set; complete 180-byte body; original call at 0x0052AC19 in 0x0052A8A0; handler 0x005676ED.
 0x0052CB30,authored,ProgressSaveCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 158-byte body; receiver 0x005C6108 loaded at 0x0052CB6E, call site 0x0052CB74, th20::ProgressSaveManager::fallback_profile."
 0x0052CBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CBF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CBF0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title sends an event to descendants of the actual indexed handle; complete 61-byte body; original call at 0x00524E66 in 0x00524C10.
 0x0052CC30,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 95-byte body; receiver 0x005C0028 loaded at 0x0052CC5B, call 0x0052CC61 to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
-0x0052CC90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CC90,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title sends a descendant event through its second handle array; complete 61-byte body; original call at 0x0051EAAF in 0x0051E3C0.
 0x0052CCD0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 63-byte body; receiver 0x005C0028 loaded at 0x0052CCFD, call 0x0052CD03 to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
-0x0052CD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CD10,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title sends the alternate descendant event through its original handle array; complete 63-byte body; original call at 0x005213B2 in 0x00521060.
 0x0052CD50,authored,RenderMesh,authored,high,CORE/EXACT-1204
-0x0052CD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CDD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CD80,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session replaces its original +0x7C counter; complete 22-byte body; original call at 0x0051E487 in 0x0051E3C0.
+0x0052CDA0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session updates title flag bit 5 without disturbing neighboring bits; complete 39-byte body; original call at 0x0051E4A9 in 0x0051E3C0.
+0x0052CDD0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session updates its original +0x80 timer; complete 25-byte body; original call at 0x0051E50D in 0x0051E3C0.
 0x0052CDF0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 59-byte body; receiver 0x005C0028 loaded at 0x0052CE19, call 0x0052CE1F to th20::AnimationPoolOwner::retire_handle at 0x0044FCA0."
-0x0052CE30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CF40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CE30,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session stores the original +0x2BC selector; complete 25-byte body; original call at 0x0051E645 in 0x0051E3C0.
+0x0052CE50,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title updates its substate and resets the embedded timer; complete 39-byte body; original call at 0x00523543 in 0x00523440.
+0x0052CE80,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title forwards its argument into the member at +0xE4; complete 39-byte body; original call at 0x005224D3 in 0x005223E0.
+0x0052CEB0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session stores the actual menu argument at +0x74; complete 22-byte body; original call at 0x0052970E in 0x00529430.
+0x0052CED0,authored,TitleTrophyState,authored,high,"docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title rotates the old mode, installs the new mode and resets its timer; complete 61-byte body; original call at 0x0051E833 in 0x0051E3C0."
+0x0052CF10,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session updates title flag bit 6 without disturbing neighboring bits; complete 39-byte body; original call at 0x0051E4B5 in 0x0051E3C0.
+0x0052CF40,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session forwards the original title argument through its first embedded context record; complete 47-byte body; original call at 0x0051EA53 in 0x0051E3C0.
 0x0052CF70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0xC at 0x00574FC8; complete 16-byte body.
-0x0052CF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CF80,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title spawns through its animation file and stores the returned handle at +0x164; complete 83-byte body; original call at 0x0051EAA5 in 0x0051E3C0.
 0x0052CFE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 90-byte body; game/title.cpp:219 TitleInf at 0x0052CFF0 to 0x0051D900.
 0x0052D040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D070,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757D8."
@@ -5390,7 +5390,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052D4E0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757D8."
 0x0052D540,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x005757F4."
 0x0052D5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052D5C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052D5C0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; diagnostic allocator allocates and initializes the requested TrophyMsgInf array; complete 208-byte body; original call at 0x0052E27B in 0x0052E210; handler 0x0056828D.
 0x0052D690,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; trophy.cpp:181 TrophyInf at caller 0x0052F958.
 0x0052D6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5423,11 +5423,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052DE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052DEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052DED0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005756DC; 46-byte wrapper calls 0x0052DC00 and optionally sized delete(84).
-0x0052DF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052DF00,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; TrophyInf forwards the award identifier into its embedded owner at +0x14; complete 37-byte body; original call at 0x0052F941 in 0x0052F900.
 0x0052DF30,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 564-byte body; receiver 0x005BA830 loaded at 0x0052E0C3, call 0x0052E0C8 to th20::SoundInf::request_effect at 0x00426D70."
 0x0052E170,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 157-byte body; 'trophy.anm' at original operand 0x0052E179, call 0x0052E186 to 0x0044EB30."
 0x0052E210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1308-byte body; game/trophy.cpp:92 TrophyMsgInf at 0x0052E270 to 0x0052D5C0; EH 0x0056AFC6.
-0x0052E730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052E730,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Trophy teardown releases its animation file and clears its message-owner global; complete 62-byte body; original call at 0x004D8590 in 0x004D8560.
 0x0052E770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E7A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757D8; complete native 47-byte body.
 0x0052E7D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757F4; complete native 47-byte body.
@@ -5471,7 +5471,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052F740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F840,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager sets the specified trophy byte and updates metadata; complete 151-byte body; original call at 0x0052F928 in 0x0052F900; handler 0x005679CD.
 0x0052F8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F900,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 165-byte body; game/trophy.cpp:181 TrophyInf at 0x0052F94D to 0x0052D690.
 0x0052F9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

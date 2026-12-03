@@ -195,6 +195,7 @@ not current facts when newer canonical units supersede them.
 - [Uninitialized move and storage retirement origins](ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md) — matched element strides, vector replacement and forward-list retirement.
 - [Narrow, wide and PMR string storage origins](ORIGIN_STL_STRING_CAPACITY_REVIEW.md) — original inline capacities, character widths, growth and copy scopes.
 - [String lifetime, character traits and allocation support](ORIGIN_STL_STRING_LIFETIME_REVIEW.md) — native union lifetimes, aligned allocation and typed exception paths.
+- [Title, Session and Trophy state boundaries](ORIGIN_TITLE_TROPHY_STATE_REVIEW.md) — render dispatch, input and animation state, locked profile queries and trophy storage.
 - [Glyph queue and mask STL storage origins](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md) — complete PMR list, vector and callable storage routines with five linked EH scopes.
 - [Game callback bodies behind `std::function`](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md) — original closure RTTI, actual game call targets, lock-guard cleanup and the StoneEnemy switch.
 - [MSVC `std::function` construction and reset](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md) — public constructors, placement/heap reset and distinct guard unwind chains.
