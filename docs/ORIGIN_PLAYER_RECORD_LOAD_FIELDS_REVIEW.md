@@ -1,0 +1,14 @@
+# PlayerRecord load and progression field origins
+
+Forty-nine complete native functions, covering 3,199 code bytes, are game-authored members of the original 240-byte PlayerRecord. The proof is the combination of their field effects and original callers on the live record—not their proposed names or the fact that reconstructed C++ can reproduce the bodies. The [record constructor and two-entry table](EXACT_SESSION_RECONSTRUCTION.md) supply the original layout; [reset-for-load](GAME_LOADING_STATE_EXACT.md), [stone activation](WEAPON_STONE_ACTIVATION_FRONTIER.md), [menu transition](STONE_MENU_TRANSITION_EXACT.md) and [front drawing](FRONT_DRAW_EXACT.md) supply independent uses. All 49 entries have an original `E8` caller with a separately established PlayerRecord member binding in an existing match unit.
+
+- **37 clamping setters** save the input to a specific record word, call the shared reference-returning clamp at `0x00471170` with their own signed lower/upper limits, and write the result to the same word. The clamp itself is a separate callee; its use does not make these game-field policies library code.
+- **Eight plain setters** write one destination byte or word and return with `RET 4`. Four of these are the distinct component bytes at `+0x2C..+0x2F`; they are reached through the original component-state dispatch and stone-stage paths.
+- **Three clamp getters** mutate `+0x5C`, `+0x60` or `+0xC4` before returning their progress values. They are not read-only trivial accessors.
+- **Starting configuration at `0x0051C8B0`** is a 95-byte selector. It owns one NOP alignment byte and the four HIGHLOW-backed entries at `0x0051C910..0x0051C91F`. Default and index zero share the first field-setter branch; the other three indexes select different fields. All paths join at `RET 8`. The complete contribution remains 112 bytes.
+
+The locked-PE decode and attested Ghidra listing agree at every admitted instruction. Entry traversal includes all local control flow and the four table edges; no scope was shortened. Private `.analysis/origin-boundary/player-record/` contains the listings, `review.py` and `reviewed.json` with per-address fields, extents, calls and caller witnesses.
+
+Four pending aliases were not promoted. `0x0041DE70` also handles WindowState, InputInf and Context fields, `0x0041DF30` handles a WindowState field, and `0x0044C090` also serves a frame timestamp reader. `0x004989D0` only forwards the receiver to `0x00412730`; its body does not by itself distinguish a PlayerRecord owner. Keep these separate from the record-specific policies rather than choosing an original owner from one caller.
+
+This checkpoint adds origin/boundary evidence only. It preserves the source owner labels and authored exact-credit ledger; no native build input changed, so exact replay scope is zero.
