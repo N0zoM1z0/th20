@@ -1,0 +1,7 @@
+# MSVC value initialization and guarded storage origins
+
+Eighty-four original bodies implement allocator-aware value initialization and storage rollback. Seven PMR vector paths pair the original element construction width with the backout cursor increment, capacity calculation, and allocator byte count. The resize paths choose between trimming the old range, constructing the suffix in place, and reallocating with a guard for the new storage. The element closures receive an empty argument tuple and pass the captured destination to placement allocation; zero-fill and constructor calls act on that same destination.
+
+A separate `forward_list` path allocates 80-byte nodes and constructs the 76-byte value at `+4`, after the single next pointer. Its append and resize operations agree with the SDK's guarded insert-after protocol, and the rollback path frees a single node using the same stride. The retained glyph move construction and shared-pointer allocation guard provide two further typed bindings.
+
+The attested listings and independent PE decode cover 8,551 primary bytes and 585 trailing alignment bytes. The linked one-state and zero-state unwind records were checked separately; their handlers and cleanup targets add no candidates. `.analysis/origin-boundary/stl-value-initialization/` retains the per-entry operands, widths, control flow and unwind checks. Exact replay scope is zero because no native build inputs changed.
