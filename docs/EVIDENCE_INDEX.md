@@ -150,6 +150,7 @@ not current facts when newer canonical units supersede them.
 
 - [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
+- [UCRT formatted input and conversion](ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md) — whole `input.obj` contributions, three terminal INT3s, bound formatting and conversion callees, and folded adapter aliases.
 - [MSVC erased-callable construction and invocation](ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md) — concrete vptr constructors, invoke adapters and `_Global_new` with complete unwind actions.
 - [MSVC erased-callable virtual methods](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md) — 53 RTTI-backed tables, 185 newly reviewed virtual bodies, and the common noexcept handler.
 - [Process static initialization and exit callbacks](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md) — the full PE `.CRT$XCU` band, twelve `atexit` invokers and the 49-action PMR-array unwind map.
