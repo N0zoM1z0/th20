@@ -154,6 +154,7 @@ not current facts when newer canonical units supersede them.
 - [UCRT locale selection and qualification](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md) — modern locale names, downlevel LCIDs, wide locale caching and BCP 47 parsing.
 - [UCRT integer formatting and secure string output](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md) — full `output.obj` leaves and the secure formatter, with folded output-policy aliases.
 - [UCRT formatted input and conversion](ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md) — whole `input.obj` contributions, three terminal INT3s, bound formatting and conversion callees, and folded adapter aliases.
+- [Glyph queue and mask STL storage origins](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md) — complete PMR list, vector and callable storage routines with five linked EH scopes.
 - [MSVC erased-callable construction and invocation](ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md) — concrete vptr constructors, invoke adapters and `_Global_new` with complete unwind actions.
 - [MSVC erased-callable virtual methods](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md) — 53 RTTI-backed tables, 185 newly reviewed virtual bodies, and the common noexcept handler.
 - [Process static initialization and exit callbacks](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md) — the full PE `.CRT$XCU` band, twelve `atexit` invokers and the 49-action PMR-array unwind map.

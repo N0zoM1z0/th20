@@ -13,9 +13,9 @@ resolves game methods and two owned jump tables. The [UCRT input review](ORIGIN_
 binds conversion contributions, the [output review](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md)
 binds secure formatting, and the [locale review](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md)
 binds modern and downlevel qualification helpers. The [interpolation review](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md)
-closes the typed game construction and configuration methods. Folded controls
-stay pending.
-No native input changed; exact replay scope is zero.
+closes typed game construction and configuration methods. The [glyph storage review](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md)
+binds the PMR and `std::function` operations behind the glyph queue and mask.
+Folded controls stay pending. No native input changed; rebuild scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
