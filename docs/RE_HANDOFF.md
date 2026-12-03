@@ -84,7 +84,4 @@ The latest checkpoint (CLAUDE/TITLE-04) switched `TitleInf.cpp` to `/fp:strict` 
 changed `Cursor.hpp`, `ProgressProfile.hpp` and `ReplayRecords.hpp`. Its 58 stale
 sources (264 units) were cold-built and replayed; all passed. Earlier checkpoint
 scopes are recorded in their own documents. Keep `build/claude-menuwindow-canonical/`
-and `build/claude-title-canonical/`. `TitleInf.cpp`
-was replayed again after typing its four Cursors. CLAUDE/TITLE-03 changed
-`ProgressProfile.hpp` and `ProgressSaveManager.hpp`. Its 20 stale sources (87 units)
-were cold-built and replayed; all passed.
+and `build/claude-title-canonical/`.
