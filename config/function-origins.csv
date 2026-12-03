@@ -1851,22 +1851,22 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00468380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004683B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00468450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00468470,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00468700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004687B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00468CA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00468F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00468470,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 624-byte body; binary32 to_chars with format and precision: specials plus four format arms; original caller at 0x00471111 in 0x004710F0.
+0x00468700,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 157-byte body; binary32 fixed-precision wrapper promotes to the common fixed decimal engine; original caller at 0x00468A3D in 0x004687B0.
+0x004687B0,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 1250-byte body; binary32 general precision: exact special/ordinary exponent threshold tables; original caller at 0x00468686 in 0x00468470; original tables 0x00595F58, 0x00595E58."
+0x00468CA0,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 667-byte body; binary32 hexadecimal precision and rounding; original caller at 0x004686B3 in 0x00468470.
+0x00468F40,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 144-byte body; binary32 scientific-precision wrapper promotes to the common scientific engine; original caller at 0x00468AD1 in 0x004687B0.
 0x00468FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004690E0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 13-byte unwrap contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
-0x004690F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004690F0,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 598-byte body; uint32 integer to_chars: guarded radix selection and bounded digit output; original caller at 0x004710D6 in 0x004710C0.
 0x00469390,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056F764."
 0x004693F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056F780."
 0x00469450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004694F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00469720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00469720,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2202-byte body; Ryu fixed precision: original powers-of-ten integer and fraction tables; original caller at 0x00468771 in 0x00468700; original tables 0x0057C5E0, 0x005838A0."
 0x00469FC0,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0046A030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1966,7 +1966,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046EF50,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 25-byte unwrapped contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x0046EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046F100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046F100,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2615-byte body; Ryu scientific precision: original powers-of-ten tables and exponent emission; original caller at 0x00468FAD in 0x00468F40; original tables 0x0057C5E0, 0x005838A0."
 0x0046FB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4282,19 +4282,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E7B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E7C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E7E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E80A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E8390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E8550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E8770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E8820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E8D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E9080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E92A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E9500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E9580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E9600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E7C40,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 495-byte body; binary32 to_chars with format: hex or decimal shortest after specials; original caller at 0x0050010F in 0x005000F0.
+0x004E7E40,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 588-byte body; binary64 to_chars with format: hex or decimal shortest after specials; original caller at 0x00500191 in 0x00500170.
+0x004E80A0,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 721-byte body; binary64 to_chars with format and precision: specials plus four format arms; original caller at 0x005001D3 in 0x005001B0.
+0x004E8390,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 443-byte body; plain binary32 to_chars: sign, specials and default decimal route; original caller at 0x005000CD in 0x005000B0."
+0x004E8550,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 534-byte body; plain binary64 to_chars: sign, specials and default decimal route; original caller at 0x0050014F in 0x00500130."
+0x004E8770,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 157-byte body; binary64 fixed-precision wrapper to the common fixed decimal engine; original caller at 0x004E8ABE in 0x004E8820.
+0x004E8820,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 1269-byte body; binary64 general precision: exact special/ordinary exponent threshold tables; original caller at 0x004E8315 in 0x004E80A0; original tables 0x00596020, 0x00596638."
+0x004E8D20,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 851-byte body; binary64 hexadecimal precision and rounding; original caller at 0x004E8344 in 0x004E80A0.
+0x004E9080,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 534-byte body; binary32 shortest hexadecimal significand and exponent; original caller at 0x004E7DD5 in 0x004E7C40.
+0x004E92A0,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 597-byte body; binary64 shortest hexadecimal significand and exponent; original caller at 0x004E8030 in 0x004E7E40.
+0x004E9500,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 108-byte body; binary32 shortest decimal result adapter; original caller at 0x004E851E in 0x004E8390.
+0x004E9580,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 110-byte body; binary64 shortest decimal result adapter; original caller at 0x004E8739 in 0x004E8550.
+0x004E9600,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 144-byte body; binary64 scientific-precision wrapper to the common scientific engine; original caller at 0x004E8B54 in 0x004E8820.
 0x004E96A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E96D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E9710,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 253-byte body; character formatter: no type or c selects the character writer; other types recurse as unsigned byte; original call at 0x004F064C in 0x004F0540.
@@ -4350,9 +4350,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ECB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ECBE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ECC20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ED320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ECC70,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 623-byte body; byte integer to_chars: guarded radix selection and bounded digit output; original caller at 0x00500097 in 0x00500080.
+0x004ECF30,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 931-byte body; uint64 integer to_chars: guarded radix selection, 64-bit divide and bounded digit output; original caller at 0x0050020A in 0x005001F0."
+0x004ED320,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 626-byte body; Ryu binary32 exact integer decimal branch: base-10^9 pieces and ordered output; original caller at 0x004F1FA7 in 0x004F1E70.
 0x004ED5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4403,10 +4403,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F1480,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1261-byte body; 'integral cannot be stored in char' at 0x004F14E3; 4 native jump-table slots; EH 0x0056A34B.
 0x004F19C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F1B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F1C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F1E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F2000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F2630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F1C10,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 603-byte body; binary64 shortest Ryu path: zero scientific spelling and floating decimal conversion; original caller at 0x004E95C2 in 0x004E9580.
+0x004F1E70,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 393-byte body; binary32 shortest Ryu path: zero scientific spelling and floating decimal conversion; original caller at 0x004E9540 in 0x004E9500.
+0x004F2000,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 1575-byte body; Ryu binary32 shortest decimal digit-pair emission and exponent formatting; original caller at 0x004F1FEA in 0x004F1E70.
+0x004F2630,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2632-byte body; Ryu binary64 shortest decimal digit-pair emission and exponent formatting; original caller at 0x004F1E52 in 0x004F1C10.
 0x004F3080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F30A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F30C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4643,13 +4643,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FCEC0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 125-byte body; format character decoding dispatch: 1-byte, double-byte, and UTF-8 paths; original call at 0x004EDBED in 0x004EDBD0; handler 0x005679A0."
 0x004FCF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FD000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FD000,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2211-byte body; Ryu binary64 decimal interval: complete inverse and direct powers-of-five tables; original caller at 0x004F1DE2 in 0x004F1C10; original tables 0x00579F40, 0x0057B180."
 0x004FD8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FD950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FDAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FDB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FDB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FDB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FDB80,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 1499-byte body; Ryu binary32 shortest decimal interval from raw mantissa and exponent; original caller at 0x004F1FBC in 0x004F1E70.
 0x004FE160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
