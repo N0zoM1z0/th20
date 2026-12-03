@@ -38,7 +38,9 @@ public:
     std::int32_t replay_slot;
     std::int32_t field_573c;
     std::array<ReplayRecord*, 100> replay_records;
-    std::uint8_t unresolved_58d0[0x14];
+    std::uint8_t unresolved_58d0[0x8];
+    std::int32_t confirmed_selection;
+    std::uint8_t unresolved_58dc[0x8];
     // Spell-default indices for the five entries; negative means unused.
     std::int32_t entry_spells[5];
     std::uint8_t unresolved_58f8[0x80];
@@ -61,6 +63,8 @@ public:
     std::int32_t draw_replay_save();
     // Three-option menu: enters on substate 0, confirms to mode 11 or 23.
     std::int32_t update_three_option_menu();
+    // Seven-entry menu that can resume a saved selection; confirms to mode 19.
+    std::int32_t update_resume_menu();
 
     void set_mode(std::int32_t next);
     void set_substate(std::int32_t next);
@@ -89,6 +93,7 @@ static_assert(offsetof(TitleInf, entry_handles) == 0x394);
 static_assert(offsetof(TitleInf, replay_name) == 0x56D4);
 static_assert(offsetof(TitleInf, name_cursor) == 0x56E8);
 static_assert(offsetof(TitleInf, replay_records) == 0x5740);
+static_assert(offsetof(TitleInf, confirmed_selection) == 0x58D8);
 static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
 static_assert(sizeof(TitleInf) == 0x5978);
 #endif

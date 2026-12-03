@@ -42,6 +42,11 @@ extern const char* stage_short_names[];
 extern const char* name_entry_characters;
 extern InputButtonState* process_input_views[4];
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+extern std::int32_t native_stage_entry_mode_5c6128;
+// Menu selection to restore on the next entry, or -1.
+extern std::int32_t title_resume_selection;
+// Selection most recently confirmed or cancelled in the resume menu.
+extern std::int32_t title_last_selection;
 
 // Channel-0 input read. The odd-channel guard is a compile-time false that the
 // native /Od build still evaluates before testing the view pointer.
@@ -373,6 +378,79 @@ std::int32_t TitleInf::update_three_option_menu() {
             cancel_animation_handle(handle_390);
             handle_390 = 0;
             set_mode(1);
+            cursor_24.restore();
+        }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::update_resume_menu() {
+    switch (substate) {
+    case 0:
+        if (handle_390 == 0)
+            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        cursor_24.set_count(7);
+        cursor_24.clear_exclusions();
+        send_event(12, 47);
+        if (!handle_alive(85)) spawn_handle(85);
+        set_substate(1);
+        if (native_stage_entry_mode_5c6128 == 5) {
+            cursor_24 = title_resume_selection;
+            title_resume_selection = -1;
+            send_event_3(85);
+            send_event(85, cursor_24 + 7);
+            send_event(85, 6);
+            send_event_3(0x88);
+            goto finish;
+        }
+        spawn_handle(44);
+    case 1:
+        if (mode_timer.greater_than(10)) {
+            set_substate(2);
+            send_event_3(85);
+            interrupt_handle(85, cursor_24 + 7);
+            send_event_3(0x88);
+        }
+        break;
+    case 2:
+        cursor_24.snapshot();
+        if (TITLE_INPUT(repeated_or_pressed, 0x10)) cursor_24.prev();
+        if (TITLE_INPUT(repeated_or_pressed, 0x20)) cursor_24.next();
+        if (cursor_24.changed()) {
+            process_sound.request_effect(10, 0);
+            send_event_3(85);
+            interrupt_handle(85, cursor_24 + 7);
+        }
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            set_substate(4);
+            process_sound.request_effect(9, 0);
+            title_last_selection = cursor_24.current_value();
+            break;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            interrupt_handle(85, 6);
+            set_substate(3);
+            process_sound.request_effect(7, 0);
+            title_last_selection = cursor_24.current_value();
+            break;
+        }
+        break;
+    case 3:
+        if (mode_timer.at_least(20)) {
+        finish:
+            interrupt_and_clear_handle(44);
+            set_mode(19);
+            confirmed_selection = cursor_24.current_value();
+            cursor_24.save();
+            cursor_24 = 0;
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(6)) {
+            interrupt_and_clear_handle(44);
+            interrupt_and_clear_handle(85);
+            send_event(12, 48);
+            set_mode(7);
             cursor_24.restore();
         }
     }

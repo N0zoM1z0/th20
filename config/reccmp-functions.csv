@@ -2662,3 +2662,5 @@ th20::TitleInf::update_three_option_menu,0x005265A0,function
 th20::ProgressSaveManager::statistic_in_all_profiles,0x0052C4F0,function
 th20::ProgressSaveManager::statistic_complete,0x0052C640,function
 th20::ProgressSaveManager::any_player_configuration_available,0x0052C7B0,function
+th20::Cursor::clear_exclusions,0x004E68A0,function
+th20::TitleInf::update_resume_menu,0x00528FC0,function

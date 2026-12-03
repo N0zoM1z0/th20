@@ -176,6 +176,17 @@ Findings:
   fold into immediates.
 - Jump-table entries bind as `$LN` label offsets within the same contribution.
 
+## Resumable seven-entry menu
+
+CLAUDE/TITLE-06 adds `TitleInf::update_resume_menu` (`0x00528FC0`, 1,104 bytes
+plus a five-entry table, `compare_size` 1,124) and `Cursor::clear_exclusions`
+(`0x004E68A0`, the folded `pmr::vector<int>::clear` at `0x00497F40`). When the
+stage-entry mode is 5, the menu restores the saved selection at `0x5B0A54` and
+jumps straight into the confirm tail inside case 3. That jump is a real `goto`
+to a label in the case-3 `if` block. Two consecutive `jmp`s to the label are
+MSVC's own output for that `goto`. Confirm and cancel store the cursor at
+`0x5B0A50`; confirm then records it at TitleInf +0x58D8 and sets mode 19.
+
 ## Still open
 
 - With the batch, every callee of `0x005277F0` (1,793 bytes), `0x00528A50`

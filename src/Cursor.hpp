@@ -39,6 +39,7 @@ struct Cursor {
     void next(std::int32_t unused = 0);
     void prev(std::int32_t unused = 0);
     std::int32_t current_value() const;
+    void clear_exclusions();
     // Arithmetic on the current value. Callers sign-extend the sum from 16 bits.
     std::int16_t operator+(std::int32_t offset) const;
     std::int32_t operator/(std::int32_t divisor) const;

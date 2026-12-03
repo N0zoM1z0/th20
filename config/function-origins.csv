@@ -4216,7 +4216,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6790,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; CardPlay tests bit 1 of the live +0x25C flags; complete 25-byte body; original call at 0x004E5F3F in 0x004E5F30.
 0x004E67B0,library,PmrCursorVector,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR vector push_back forwards the actual result exclusion index to append; complete 35-byte body; original call at 0x004E1AE4 in 0x004E1AB0.
 0x004E67E0,authored,FrontResultState,authored,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf restores its original style, scale and formatting defaults; complete 190-byte body; original call at 0x004E4FB1 in 0x004E4D50."
-0x004E68A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E68A0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor member clears the +0x10 exclusion vector; the title substates 0x00528FC0 and 0x005284F0 call it on the TitleInf +0x24 Cursor.
 0x004E68C0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; SoundInf forwards the requested seek time to its stream owner; complete 49-byte body; original call at 0x004E4A63 in 0x004E2260.
 0x004E6900,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation event forwards the original receiver with event 5; complete 22-byte body; original call at 0x004E23C8 in 0x004E2260.
 0x004E6920,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1FC style field; complete 25-byte body; original call at 0x004E6894 in 0x004E67E0.

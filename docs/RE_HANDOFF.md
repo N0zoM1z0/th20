@@ -80,8 +80,7 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-The latest checkpoint (CLAUDE/TITLE-05) changed `Cursor.hpp` and
-`ProgressSaveManager.hpp`. Its 53 stale sources (262 units) were cold-built and
-replayed; all passed. Earlier checkpoint
+The latest checkpoint (CLAUDE/TITLE-06) changed `Cursor.hpp`. Its 42 stale sources
+(216 units) were cold-built and replayed; all passed. Earlier checkpoint
 scopes are recorded in their own documents. Keep `build/claude-menuwindow-canonical/`
 and `build/claude-title-canonical/`.

@@ -2659,3 +2659,5 @@ th20::TitleInf::update_three_option_menu
 th20::ProgressSaveManager::statistic_in_all_profiles
 th20::ProgressSaveManager::statistic_complete
 th20::ProgressSaveManager::any_player_configuration_available
+th20::Cursor::clear_exclusions
+th20::TitleInf::update_resume_menu
