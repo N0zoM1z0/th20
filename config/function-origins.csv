@@ -5230,7 +5230,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051C260,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 621-byte stringbuf seekoff; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 10 at 0x00574E08.
 0x0051C4D0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 28-byte base seekpos; .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ slot 11 at 0x00574DCC.
 0x0051C4F0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 439-byte stringbuf seekpos; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ slot 11 at 0x00574E0C.
-0x0051C6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051C6B0,authored,AnimationHandle,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; AnimationHandle helper that interrupts with event + 7 through 0x0044EF90; the title practice select 0x00529430 calls it on the practice effect handle 0x005C4F04; complete 29-byte body."
 0x0051C6D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051C6F0,authored,Animation,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 175-byte stone_menu_color body; typed native call and complete retained caller at 0x0051A56D (stone_menu_transition).
 0x0051C7A0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x0051C7BD, call 0x0051C7C2 to th20::Session::context at 0x0040BBC0."

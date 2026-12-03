@@ -38,6 +38,7 @@ void AnimationHandle::interrupt(std::int32_t event) {
     current_animation_pool->interrupt_handle(value, event);
 }
 
+void AnimationHandle::interrupt_plus_7(std::int32_t event) { interrupt(event + 7); }
 void AnimationHandle::interrupt_offset_7(std::int32_t event) {
     // Native 0x00464510 E8 targets 0x0044F0D0 child-event traversal,
     // not 0x0044EF90 AnimationHandle::interrupt/246B pool interrupt.

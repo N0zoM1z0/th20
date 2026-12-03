@@ -18,6 +18,7 @@
 #include "ProgressSaveManager.hpp"
 #include "InputState.hpp"
 #include "ItemResourceOwners.hpp"
+#include "ParticleEffectInfoLookup26.hpp"
 #include <ctime>
 #include "Session.hpp"
 #include "SoundInf.hpp"
@@ -92,6 +93,11 @@ struct NativeTitleHelpTaskView {
 };
 extern void* native_scene_task_5c60b8;
 extern void* native_scene_task_5c4d24;
+// Key state sampled by title_sample_keyboard for the practice stage shortcut.
+extern std::uint8_t title_keyboard_keys[256];
+std::int32_t __cdecl title_sample_keyboard(std::uint8_t* keys);
+// Effect that fades the title out when a practice stage starts.
+extern AnimationHandle title_practice_effect;
 // Nonzero while a scene task owns the screen; the title skips its draw.
 extern void* native_scene_task_5c49e8;
 extern const char* shot_names[];
@@ -1429,6 +1435,195 @@ std::int32_t TitleInf::draw_replay_list() {
         current_ascii->set_shadow(0);
         break;
     }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::update_music_room() {
+    switch (substate) {
+    case 0:
+        if (handle_390 == 0)
+            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        spawn_handle(0x28);
+        music_loaded = false;
+        {
+            auto& loader = music_loader;
+            loader.start(this, &TitleInf::load_music_room, static_cast<void*>(nullptr));
+        }
+        comment_line_count = 0;
+        selected_track = 0;
+        spoiler_warning = 0;
+        set_substate(1);
+    case 1:
+        mode_timer = -1;
+        if (music_loaded)
+            substate = 2;
+        else
+            return 1;
+        break;
+    case 2:
+        cursor_24.snapshot();
+        if (spoiler_warning == 0) {
+            if (TITLE_INPUT(repeated_or_pressed, 0x10))
+                cursor_24.prev();
+            if (TITLE_INPUT(repeated_or_pressed, 0x20))
+                cursor_24.next();
+            if (cursor_24.changed()) {
+                std::int32_t scrolled = 0;
+                process_sound.request_effect(10, 0);
+                if (cursor_24.current_value() < scroll_offset) {
+                    scroll_offset = cursor_24.current_value();
+                    scrolled = 1;
+                } else if (cursor_24.current_value() >= scroll_offset + 10) {
+                    scroll_offset = cursor_24.current_value() - 9;
+                    scrolled = 1;
+                }
+            }
+        } else {
+            if (TITLE_INPUT(repeated_or_pressed, 0x10) || TITLE_INPUT(repeated_or_pressed, 0x20) ||
+                TITLE_INPUT(repeated_or_pressed, 0x106)) {
+                selected_track = previous_track;
+                comment_line_count = 0;
+                process_graphics.preload_stage_music(0, track_files[selected_track]);
+                process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+                spoiler_warning = 0;
+            }
+        }
+        if (comment_line_count < 8) comment_line_count++;
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            for (std::int32_t line = 0; line < 8; line++)
+                comment_handles[line].interrupt(3);
+            previous_track = selected_track;
+            selected_track = cursor_24.current_value();
+            comment_line_count = 0;
+            if (progress_save_manager_5c6108->metadata().music_heard[selected_track] ||
+                spoiler_warning != 0) {
+                process_graphics.preload_stage_music(0, track_files[cursor_24.current_value()]);
+                process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+                spoiler_warning = 0;
+            } else {
+                process_graphics.stop_background_music();
+                spoiler_warning = 1;
+            }
+            break;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            for (std::int32_t track = 0; track < track_count; track++)
+                cancel_animation_handle(track_handles[track]);
+            for (std::int32_t line = 0; line < 8; line++)
+                cancel_animation_handle(comment_handles[line]);
+            process_sound.request_effect(9, 0);
+            set_substate(3);
+            break;
+        }
+        break;
+    case 3:
+        if (mode_timer.at_least(10)) {
+            interrupt_and_clear_handle(0x28);
+            cancel_animation_handle(handle_390);
+            handle_390 = 0;
+            set_mode(1);
+            process_graphics.preload_stage_music(0, "th20_01");
+            process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+            cursor_24.restore();
+        }
+    }
+    return 0;
+}
+
+std::int32_t TitleInf::update_practice_select() {
+    switch (substate) {
+    case 0:
+        cursor_24.set_count(6);
+        cursor_24 = title_last_selection;
+        spawn_handle(0x2B);
+        set_substate(1);
+        if (native_stage_entry_mode_5c6128 == 4)
+            native_stage_entry_mode_5c6128 = 1;
+    case 1:
+        if (mode_timer.greater_than(10))
+            set_substate(2);
+        break;
+    case 2:
+        cursor_24.snapshot();
+        if (TITLE_INPUT(repeated_or_pressed, 0x10))
+            cursor_24.prev();
+        if (TITLE_INPUT(repeated_or_pressed, 0x20))
+            cursor_24.next();
+        if (cursor_24.changed())
+            process_sound.request_effect(10, 0);
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            set_substate(4);
+            process_sound.request_effect(9, 0);
+            title_last_selection = cursor_24.current_value();
+            break;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            if (!progress_save_manager_5c6108->primary_profile()
+                     ->practice[session.mode()][cursor_24.current_value()].available()) {
+                process_sound.request_effect(16, 0);
+                break;
+            } else {
+                set_substate(3);
+                process_sound.request_effect(7, 0);
+                process_sound.request_effect(50, 0);
+            }
+            title_last_selection = cursor_24.current_value();
+            std::int32_t stage = 0;
+            session.set_field_74(0);
+            if (title_sample_keyboard(title_keyboard_keys) == 0) {
+                if (title_keyboard_keys[0x31] & 0x80) stage = 1;
+                else if (title_keyboard_keys[0x32] & 0x80) stage = 2;
+                else if (title_keyboard_keys[0x33] & 0x80) stage = 3;
+                else if (title_keyboard_keys[0x34] & 0x80) stage = 4;
+                else if (title_keyboard_keys[0x35] & 0x80) stage = 5;
+                else if (title_keyboard_keys[0x36] & 0x80) stage = 6;
+                else if (title_keyboard_keys[0x37] & 0x80) stage = 7;
+                else if (title_keyboard_keys[0x38] & 0x80) stage = 8;
+                else if (title_keyboard_keys[0x39] & 0x80) stage = 9;
+            } else {
+                if (title_keyboard_keys[2] & 0x80) stage = 1;
+                else if (title_keyboard_keys[3] & 0x80) stage = 2;
+                else if (title_keyboard_keys[4] & 0x80) stage = 3;
+                else if (title_keyboard_keys[5] & 0x80) stage = 4;
+                else if (title_keyboard_keys[6] & 0x80) stage = 5;
+                else if (title_keyboard_keys[7] & 0x80) stage = 6;
+                else if (title_keyboard_keys[8] & 0x80) stage = 7;
+                else if (title_keyboard_keys[9] & 0x80) stage = 8;
+                else if (title_keyboard_keys[10] & 0x80) stage = 9;
+            }
+            session.set_field_74(stage);
+            process_graphics.fade_music(0.05f);
+            break;
+        }
+        break;
+    case 3:
+        if (!particle_effect_info_for_session_437520(0)->ready_value()) {
+            mode_timer--;
+            return 1;
+        }
+        if (mode_timer.equals(10)) {
+            current_ascii->create_transition_animation(480.0f, 392.0f);
+            title_practice_effect =
+                particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+            title_practice_effect.interrupt_plus_7(0);
+        }
+        if (mode_timer.at_least(40)) {
+            cursor_24.save();
+            set_mode(2);
+            session.set_stage(cursor_24.current_value() + 1);
+            native_starting_mode_5afcfc = -1;
+            process_graphics.set_next_scene_4be250(7);
+            native_stage_entry_mode_5c6128 = 4;
+            title_last_selection = cursor_24.current_value();
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(6)) {
+            interrupt_and_clear_handle(0x2B);
+            set_mode(7);
+            cursor_24.restore();
+        }
     }
     return 1;
 }

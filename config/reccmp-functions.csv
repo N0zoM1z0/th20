@@ -2705,3 +2705,6 @@ th20::TitleInf::update_frame,0x0051E3C0,function
 th20::TitleInf::update_main_menu,0x00529E80,function
 th20::TitleInf::update_help,0x005204C0,function
 th20::TitleInf::update_options,0x00520FB0,function
+th20::AnimationHandle::interrupt_plus_7,0x0051C6B0,function
+th20::TitleInf::update_music_room,0x005205D0,function
+th20::TitleInf::update_practice_select,0x00529430,function

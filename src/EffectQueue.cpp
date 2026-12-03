@@ -47,7 +47,7 @@ std::int32_t EffectInfo::process_queued_effects() {
 // Original +0x005AFAB8 table: native 0x20-byte records with observed
 // signed file/script indices and an optional cdecl effect setup callback.
 // The remaining 24 bytes of each actual record are not yet classified.
-using EffectInitCallback = void (*)(Animation*,const EffectParameters&,std::int32_t);
+using EffectInitCallback = void (*)(Animation*,const EffectParameters*,std::int32_t);
 struct EffectScriptSpec {
     std::int16_t file_index;
     std::int16_t script_index;
@@ -76,7 +76,7 @@ AnimationHandle EffectInfo::spawn_effect(std::int32_t kind, const EffectParamete
             result = 0;
         }
         if (spec->callback) {
-            spec->callback(existing_animation,parameters,view_index);
+            spec->callback(existing_animation,&parameters,view_index);
         }
     }
     return result;
@@ -85,7 +85,7 @@ AnimationHandle EffectInfo::spawn_effect(std::int32_t kind, const EffectParamete
 // The separate original alternate 202-byte spawner uses the same observed
 // 32-byte specification records and callback, but flag-4 ANM creation
 // skips recursive Animation flag updates present in the 227-byte variant.
-AnimationHandle EffectInfo::spawn_effect_variant(std::int32_t kind,const EffectParameters& parameters,
+AnimationHandle EffectInfo::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
                                                  Animation* existing_animation) {
     const EffectScriptSpec* spec = &native_effect_scripts[kind];
     AnimationHandle result;

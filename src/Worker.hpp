@@ -49,6 +49,15 @@ public:
         thread_ = std::jthread(MemberTask<Owner, Function, Argument>(owner, function, argument));
     }
 
+    // Temporary arguments: the title music-room loader starts with a null argument.
+    template<class Owner, class Function, class Argument>
+    void start(Owner* owner, Function function, Argument&& argument) {
+        std::lock_guard<std::recursive_mutex> guard(process_locks.slot(6));
+        detach();
+        close_requested_ = false;
+        thread_ = std::jthread(MemberTask<Owner, Function, Argument>(owner, function, argument));
+    }
+
     Worker(const Worker&) = delete;
     Worker& operator=(const Worker&) = delete;
 

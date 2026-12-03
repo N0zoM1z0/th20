@@ -353,21 +353,36 @@ directly instead of calling `set_substate`. The option and help task creators
 (`0x004E1080`, `0x004BFC70`) and the help task's `+0xA8`/`+0xAC` accessors are declared
 and bound by address.
 
-## Still open
+## Music room, practice select and their shared headers
 
-- **Music-room update `0x005205D0` waits on `Worker.hpp`.** The draft in
-  `.analysis/claude-gs/music_room_draft.cpp` is structurally exact (1,708 bytes with its
-  table). It needs one shared-header change. The native starts the loader
-  (`load_music_room`, `0x0051F890`) with a temporary argument and has no /sdl
-  strict-GS cookie. Any named `void* argument` local whose address is taken gets the
-  cookie in the /sdl title TU. A forwarding-reference overload
-  `start(Owner*, Function, Argument&&)` called with `static_cast<void*>(nullptr)`
-  removes it. Lvalue callers such as ProgressSaveManager keep the `Argument&`
-  overload, so the change is safe. `Worker.hpp` reaches about 1,100 canonical
-  objects through `Graphics.hpp`, so batch it with other Graphics-closure work.
-  The layout it needs is already in TitleInf: track/comment handle arrays at
-  +0x3D4/+0x454, `std::atomic<bool> music_loaded` at +0x478, track files at +0x490
-  and the `Worker` at +0x5968.
+CLAUDE/TITLE-13 adds `update_music_room` (`0x005205D0`, `compare_size` 1,708),
+`update_practice_select` (`0x00529430`, `compare_size` 1,796) and
+`AnimationHandle::interrupt_plus_7` (`0x0051C6B0`). The shared-header changes ride
+in one replay:
+
+- `Worker::start(Owner*, Function, Argument&&)`. The music room starts its loader
+  (`load_music_room`, `0x0051F890`) with `static_cast<void*>(nullptr)`. A named
+  `void* argument` would be address-taken, and /sdl strict GS then adds a cookie the
+  native lacks. Lvalue callers such as ProgressSaveManager still pick the `Argument&`
+  overload. The TitleInf instantiation folds into `0x0050AB10`.
+- `EffectInfo::spawn_effect_variant` takes `const EffectParameters*`: the practice
+  select passes a null pointer. The effect-table callback type is pointer-typed too,
+  matching the effect factories. The spawners compile unchanged.
+- `EffectInfo::ready_value` (+0x38, folded `0x00438520`) and `Graphics::fade_music`
+  (`0x004D99D0`) are declared and bound.
+
+Findings:
+
+- **The cancel check is a separate `if`.** Both the confirm and cancel branches of
+  the music room end in `break`. With `else if`, MSVC adds a jump over the else that
+  the native lacks. Without the `break`, the confirm branch's exit lands on the
+  trailing `break` instead of the switch end. Both mistakes are 2–4 byte differences
+  in jump displacements, which the structural score does count.
+- The practice stage shortcut reads VK codes `'1'`–`'9'` (0x31–0x39) when
+  `title_sample_keyboard` returns 0, otherwise DirectInput codes 2–10, from the key
+  buffer at `0x005C6148`.
+
+## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
   TitleInf's vtable it is `0x0052CF70`, which returns 0x5978, the object size.

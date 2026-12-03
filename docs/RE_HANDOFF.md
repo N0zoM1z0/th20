@@ -31,8 +31,8 @@ whole-game build. Use the commit prefix requested for the new session.
 
 - **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) records the
   matched substates and the open receivers. All title draws and both dispatchers
-  are matched, as is the main-menu update. Next: the declared update substates (score
-  entry `0x005223E0`, replay list `0x00523440`, player data `0x00524C10`, replay save
+  are matched, as are the main-menu, option, help, music-room and practice-select
+  updates. Next: the declared update substates (score entry `0x005223E0`, replay list `0x00523440`, player data `0x00524C10`, replay save
   `0x00526A90`, achievements `0x0052A8A0` and the others listed in `TitleInf.hpp`).
 - **Sprite effect classes:** [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)
   and ShortLine3 are matched, except ShortLine3's allocation, whose
@@ -80,9 +80,8 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-CLAUDE/TITLE-11 and TITLE-12 replayed only `src/TitleInf.cpp` (41 units). The checkpoint before it
-(CLAUDE/TITLE-10) changed `Session.hpp`, `ReplayRecords.hpp` and
-`TitleInf.hpp`. All 93 stale sources (524 units) were cold-built and replayed; all
-passed. Keep `build/claude-replay-canonical/` with the other canonical directories. Earlier checkpoint scopes are recorded in their own documents. Keep
+The latest checkpoint (CLAUDE/TITLE-13) changed `Worker.hpp`, `AnimationHandle.hpp`,
+`Graphics.hpp`, `ItemResourceOwners.hpp` and `TitleInf.hpp`. All 515 stale sources (1,627
+units) were cold-built and replayed; all passed. Earlier checkpoint scopes are recorded in their own documents. Keep
 `build/claude-menuwindow-canonical/`, `build/claude-title-canonical/` and
 `build/claude-big-canonical/`.

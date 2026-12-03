@@ -54,8 +54,10 @@ public:
     // Alternate original effect spawn: flag-4 AnimationFile creation and
     // the same callback table, but no recursive Animation flag setting.
     AnimationHandle spawn_effect_variant(std::int32_t kind,
-                                         const EffectParameters& parameters,
+                                         const EffectParameters* parameters,
                                          Animation* existing_animation);
+    // Nonzero once the effect files are loaded (+0x38; folded getter 0x00438520).
+    std::uint32_t ready_value();
 };
 class StoneMenuInfo : public TaskInfo {
 public:
