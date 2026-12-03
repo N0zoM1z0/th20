@@ -5898,7 +5898,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005406C0,library,ImportThunk,exclude,high,docs/IMPORT_THUNK_ORIGIN_BOUNDARY_REVIEW.md; Complete 6B FF25 import-library jump through 0x0056C330 to d3dx9_43.dll::D3DXMatrixPerspectiveFovLH; independent PE ILT/IAT and HIGHLOW at +2; attested Ghidra body has exactly six addresses.
 0x005406C6,library,ImportThunk,exclude,high,docs/IMPORT_THUNK_ORIGIN_BOUNDARY_REVIEW.md; Complete 6B FF25 import-library jump through 0x0056C2F0 to XINPUT1_4.dll::Ordinal_2; independent PE ILT/IAT and HIGHLOW at +2; attested Ghidra body has exactly six addresses.
 0x005406CC,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005406DF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005406DF,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(atomic_wait.obj), ?_Atomic_wait_are_equal_direct_fallback@?A0x92702888@@YG_NPBXPAXI1@Z; complete 115-byte body and 1 terminal INT3, 1 bound relocations."
 0x00540753,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005407E6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00540842,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5908,8 +5908,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00540A27,library,ImportThunk,exclude,high,docs/IMPORT_THUNK_ORIGIN_BOUNDARY_REVIEW.md; Complete 6B FF25 import-library jump through 0x0056C1E0 to KERNEL32.dll::GetCurrentThreadId; independent PE ILT/IAT and HIGHLOW at +2; attested Ghidra body has exactly six addresses.
 0x00540A2D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00540A7C,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540A8D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540AAF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540A8D,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(mutex.obj), __Mtx_unlock; complete 34-byte body, 1 bound relocations."
+0x00540AAF,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(mutex.obj), _mtx_do_lock; complete 300-byte body, 8 bound relocations."
 0x00540BDB,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00540C9F,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 80-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x00540CE1; EH 0x0056B221 / FuncInfo 0x005ABEC4.
 0x00540CEF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5936,29 +5936,29 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00540FD9,library,ImportThunk,exclude,high,docs/IMPORT_THUNK_ORIGIN_BOUNDARY_REVIEW.md; Complete 6B FF25 import-library jump through 0x0056C12C to KERNEL32.dll::LocalFree; independent PE ILT/IAT and HIGHLOW at +2; attested Ghidra body has exactly six addresses.
 0x00540FDF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00541004,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541026,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541046,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541063,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541097,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0054114A,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005411B9,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541217,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005414A1,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00541026,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_close_handle@4; complete 31-byte body and 1 terminal INT3, 2 bound relocations."
+0x00541046,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_code_page@0; complete 29-byte body, 2 bound relocations."
+0x00541063,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_convert_narrow_to_wide@20; complete 52-byte body, 2 bound relocations."
+0x00541097,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_convert_wide_to_narrow@20; complete 179-byte body, 5 bound relocations."
+0x0054114A,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_convert_wide_to_narrow_replace_chars@20; complete 111-byte body, 4 bound relocations."
+0x005411B9,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_create_directory@4; complete 94-byte body, 3 bound relocations."
+0x00541217,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_get_stats@16; complete 650-byte body, 13 bound relocations."
+0x005414A1,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(filesystem.obj), ___std_fs_open_handle@16; complete 52-byte body, 2 bound relocations."
 0x005414D5,compiler,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 29-byte scalar deleting destructor; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 0 at 0x00577A04.
 0x005414F2,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 36-byte aligned allocate; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 1 at 0x00577A08.
 0x00541516,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 45-byte aligned deallocate; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 2 at 0x00577A0C.
 0x00541543,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 13-byte resource identity equality; .?AV_Aligned_new_delete_resource_impl@pmr@std@@ slot 3 at 0x00577A10.
 0x00541550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00541562,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00541580,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(vector_algorithms.obj), ??$__std_find_trivial_impl@U_Find_traits_1@?A0x8417fefe@@E@?A0x8417fefe@@YGPBXPBX0E@Z; complete 264-byte body, 2 bound relocations."
+0x00541690,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(vector_algorithms.obj), ??$__std_find_trivial_impl@U_Find_traits_2@?A0x8417fefe@@G@?A0x8417fefe@@YGPBXPBX0G@Z; complete 277-byte body, 2 bound relocations."
 0x005417B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005417C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005417D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541866,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005417D0,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(vector_algorithms.obj), ___std_remove_1@12; complete 150-byte body, 3 bound relocations."
+0x00541866,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(xtime.obj), __Query_perf_counter; complete 23-byte body, 1 bound relocations."
 0x0054187D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005418C2,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00541900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005418C2,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(xtime.obj), __Timespec64_get_sys; complete 62-byte body, 3 bound relocations."
+0x00541900,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(xtime.obj), __Xtime_get_ticks; complete 39-byte body, 1 bound relocations."
 0x00541927,library,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 45B original contribution agrees with CRT xlock.obj symbol ??0_Init_locks@std@@QAE@XZ, including independently checked relocation roles and full attested instruction coverage."
 0x00541954,library,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 49B original contribution agrees with CRT xlock.obj symbol ??0_Lockit@std@@QAE@H@Z, including independently checked relocation roles and full attested instruction coverage."
 0x00541985,library,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 39B original contribution agrees with CRT xlock.obj symbol ??1_Init_locks@std@@QAE@XZ, including independently checked relocation roles and full attested instruction coverage."

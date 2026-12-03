@@ -170,6 +170,7 @@ not current facts when newer canonical units supersede them.
 - [Original Japanese game diagnostics and UI operands](ORIGIN_GAME_JAPANESE_DIAGNOSTICS_REVIEW.md) — CP932 and UTF-16LE operand paths and owned native scopes.
 - [Game resource and product operands](ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md) — original asset, configuration and application-specific call arguments.
 - [Game source-location call sites](ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md) — TH20 file/line operands verified in full original callers, including their unwind scopes.
+- [MSVC STL archive helpers](ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md) — complete filesystem, synchronization and vector contributions.
 - [MSVC stream buffers, locale facets and aligned resource](ORIGIN_STL_STREAM_BUFFER_REVIEW.md) — original RTTI, vptr writes and complete lifetime scopes.
 - [MSVC character conversions](ORIGIN_STL_CHARCONV_REVIEW.md) — original integer and floating paths with complete archive-backed threshold and Ryu power tables.
 - [MSVC format parser and integer writer dependencies](ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md) — original typed parser, output, locale and numeric conversion calls.
