@@ -1,0 +1,7 @@
+# Filesystem path conversion, composition and status origins
+
+The filesystem wrappers bind the original `exists` and `create_directory` operands to the Windows-backed MSVC helpers. Ordinary status clears the system error for a known file type; failures construct the original typed `filesystem_error`. The generic and system error-code paths return distinct RTTI-bound category instances. The range-error path sends the original `invalid string position` diagnostic to the typed `out_of_range` thrower.
+
+Path conversion preserves the selected code page, measures the result, and writes to the resized narrow or wide destination. The two conversion directions have independent guards for their respective string lifetimes. Path append separates root discovery, bounded wide comparison, replacement and separator insertion. Its original drive, device and UNC checks agree with the pinned filesystem header. The parent-path helper trims the trailing component without crossing the root.
+
+The 59 exclusions cover 5,819 original body bytes and 372 further alignment bytes. The review checks the linked exception handlers as well as the primary bodies. The aligned allocation routine includes a one-byte NOP after the nonreturning invalid-parameter call; Ghidra omitted it, and neither an original direct edge nor a relocation enters it. See `.analysis/origin-boundary/filesystem-path-consumers/` for the per-entry bindings.
