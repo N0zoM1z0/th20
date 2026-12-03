@@ -19,9 +19,11 @@ struct PackedColor {
         std::uint32_t value;
         PackedColorChannels channels;
     };
-    PackedColor();
+    PackedColor() noexcept;
     explicit PackedColor(std::uint32_t value) noexcept;
     std::uint32_t operator=(std::uint32_t input);
+    // Native 16B word read; folds with the other four-byte value getters.
+    std::uint32_t get() const;
 };
 
 struct SelectionPulse {

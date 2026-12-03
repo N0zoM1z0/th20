@@ -49142,3 +49142,125 @@ relocations = [
   { offset = 0x281, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
   { offset = 0x28E, type = "REL32", symbol = "?add_field_208_clamped@PlayerTable@th20@@QAEXH@Z", target = 0x004FEB00 },
 ]
+
+# CLAUDE/EFFECT-MENU-01: EffectMenuWindowInf (effmenuwindow.cpp), docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md.
+[units.effect_menu_window_ctor]
+source = "src/EffectMenuWindow.cpp"
+object = "build/claude-menuwindow-canonical/EffectMenuWindow.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectMenuWindowInf::EffectMenuWindowInf"]
+symbol = "??0EffectMenuWindowInf@th20@@QAE@PAVAnimation@1@@Z"
+target_address = 0x00461000
+size = 103
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??0AnimationCallback@th20@@QAE@PAVAnimation@1@@Z", target = 0x00446B60 },
+  { offset = 0x18, type = "DIR32", symbol = "??_7EffectMenuWindowInf@th20@@6B@", target = 0x0056EFA0 },
+  { offset = 0x23, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x2E, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x39, type = "REL32", symbol = "??0PackedColor@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x4E, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x59, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+]
+
+[units.effect_menu_window_update]
+source = "src/EffectMenuWindow.cpp"
+object = "build/claude-menuwindow-canonical/EffectMenuWindow.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectMenuWindowInf::update"]
+symbol = "?update@EffectMenuWindowInf@th20@@UAEHXZ"
+target_address = 0x004610D0
+size = 111
+relocations = [
+  { offset = 0x18, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+  { offset = 0x32, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+  { offset = 0x46, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x65, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+]
+
+[units.effect_menu_window_draw]
+source = "src/EffectMenuWindow.cpp"
+object = "build/claude-menuwindow-canonical/EffectMenuWindow.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectMenuWindowInf::draw"]
+symbol = "?draw@EffectMenuWindowInf@th20@@UAEHXZ"
+target_address = 0x00461140
+size = 462
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1A, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
+  { offset = 0x2F, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x39, type = "REL32", symbol = "?scale_value@WindowState@th20@@QAEMXZ", target = 0x00438290 },
+  { offset = 0x49, type = "DIR32", symbol = "__real@3f000000", target = 0x0056E0EC },
+  { offset = 0x62, type = "REL32", symbol = "?scale_y_value@Animation@th20@@QAEMXZ", target = 0x004379A0 },
+  { offset = 0x77, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x81, type = "REL32", symbol = "?scale_value@WindowState@th20@@QAEMXZ", target = 0x00438290 },
+  { offset = 0x91, type = "DIR32", symbol = "__real@3f000000", target = 0x0056E0EC },
+  { offset = 0xA7, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0xB4, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB9, type = "REL32", symbol = "?bind_native_texture_state@AnimationQuadSubmitOwner@th20@@QAEXPAVAnimation@2@@Z", target = 0x00445BC0 },
+  { offset = 0xCE, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
+  { offset = 0xD9, type = "REL32", symbol = "?get@PackedColor@th20@@QBEIXZ", target = 0x0040C300 },
+  { offset = 0xE7, type = "REL32", symbol = "?get@PackedColor@th20@@QBEIXZ", target = 0x0040C300 },
+  { offset = 0x106, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x13D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x142, type = "REL32", symbol = "?draw_shape_43a2b0@AnimationDrawDetailedOwner@th20@@QAEHMMMMMMHII@Z", target = 0x0043A2B0 },
+  { offset = 0x160, type = "DIR32", symbol = "__real@40c00000", target = 0x0056F00C },
+  { offset = 0x16E, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x180, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x193, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x1B5, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1BA, type = "REL32", symbol = "?draw_shape_43ab20@AnimationDrawDetailedOwner@th20@@QAEHMMMMMMMHII@Z", target = 0x0043AB20 },
+  { offset = 0x1C6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.effect_menu_window_interrupt]
+source = "src/EffectMenuWindow.cpp"
+object = "build/claude-menuwindow-canonical/EffectMenuWindow.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectMenuWindowInf::interrupt"]
+symbol = "?interrupt@EffectMenuWindowInf@th20@@UAEHH@Z"
+target_address = 0x004613D0
+size = 208
+relocations = [
+  { offset = 0x39, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x44, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
+  { offset = 0x52, type = "REL32", symbol = "?scale_y_value@Animation@th20@@QAEMXZ", target = 0x004379A0 },
+  { offset = 0x73, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x87, type = "REL32", symbol = "?interpolate_scale_range@Animation@th20@@QAEXHHABUVector2@2@0@Z", target = 0x00438DF0 },
+  { offset = 0x9C, type = "REL32", symbol = "?position_ref@Animation@th20@@QAEAAUVector3@2@XZ", target = 0x0044CB60 },
+  { offset = 0xB6, type = "REL32", symbol = "?interpolate_position@Animation@th20@@QAEXHHABUVector3@2@0@Z", target = 0x004614A0 },
+  { offset = 0xC3, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.effect_menu_window_spawn]
+source = "src/EffectMenuWindow.cpp"
+object = "build/claude-menuwindow-canonical/EffectMenuWindow.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::spawn_menu_window_effect"]
+symbol = "?spawn_menu_window_effect@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
+target_address = 0x004613A0
+size = 47
+relocations = [
+  { offset = 0x9, type = "DIR32", symbol = "$SG80544", target = 0x0056EFB8 },
+  { offset = 0xF, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x14, type = "REL32", symbol = "??$allocate_object@VEffectMenuWindowInf@th20@@PAVAnimation@2@@DiagnosticAllocator@th20@@QAEPAVEffectMenuWindowInf@1@PBDPAVAnimation@1@@Z", target = 0x00460F60 },
+  { offset = 0x27, type = "REL32", symbol = "?configure@EffectMenuWindowInf@th20@@QAEHABUEffectParameters@2@H@Z", target = 0x00461310 },
+]
+
+[units.effect_menu_window_allocate]
+source = "src/EffectMenuWindowFactory150.cpp"
+object = "build/claude-menuwindow-canonical/EffectMenuWindowFactory150.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectMenuWindowInf,Animation*>"]
+symbol = "??$allocate_object@VEffectMenuWindowInf@th20@@PAVAnimation@2@@DiagnosticAllocator@th20@@QAEPAVEffectMenuWindowInf@1@PBDPAVAnimation@1@@Z"
+target_address = 0x00460F60
+size = 150
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectMenuWindowInf@th20@@PAVAnimation@2@@DiagnosticAllocator@th20@@QAEPAVEffectMenuWindowInf@1@PBDPAVAnimation@1@@Z", target = 0x00568A54 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x48, type = "REL32", symbol = "?__autoclassinit2@EffectMenuWindowInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x51, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x0040B280 },
+  { offset = 0x65, type = "REL32", symbol = "??0EffectMenuWindowInf@th20@@QAE@PAVAnimation@1@@Z", target = 0x00461000 },
+]
+

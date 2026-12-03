@@ -2597,3 +2597,9 @@ th20::StageResourceOwner::animation_file
 th20::NativeFrontDialogueReleaseView::release_dialogue
 th20::NativeSoundInfQueuedTrackView::queued_track_name_4b8090
 th20::NativeFrontInfMessageFileView::message_file_4b8270
+"th20::DiagnosticAllocator::allocate_object<EffectMenuWindowInf,Animation*>"
+th20::EffectMenuWindowInf::EffectMenuWindowInf
+th20::EffectMenuWindowInf::update
+th20::EffectMenuWindowInf::draw
+th20::spawn_menu_window_effect
+th20::EffectMenuWindowInf::interrupt

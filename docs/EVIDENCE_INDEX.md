@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md): six exact functions (1,081 bytes), the first complete sprite effect class. It also records the braced-list temporary, `__autoclassinit2` and `noexcept` constructor findings, plus the ShortLine3 layout for the next batch.
+
 - [Exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md): 584 units that already replayed exactly now carry authored credit (38,981 bytes), after origin review settled their bodies. Another 141 review-origin units (8,014 bytes) also replay exactly and are waiting on origin review.
 
 - [PlayerShot beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) — canonical 1,652-byte callback and four controls totaling 1,820 bytes; four authored roots add 1,769 bytes and geometry origin remains pending. Motion value conversion, effect publication scope and ordered z stores close all 416 parent instructions and 72 relocations. Independent initializer evidence binds the beam origin. All 1,540 affected units pass in 511 providers, with complete old runtime and eight nonexact contexts preserved.

@@ -29,6 +29,12 @@ whole-game build. Use the commit prefix requested for the new session.
 
 ## Where to resume
 
+- **Sprite effect classes:** [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)
+  is the first complete class. Its `configure` waits on an Animation `+0x4A4`
+  setter in `Animation.hpp`. ShortLine3's layout and draw loop are mapped there;
+  its draw waits on one `Timer.hpp` method. Batch both header additions. The other
+  classes (LineStone, Pyramid, ScreenSwitch, ShortLine 1/2, StoneGaugeLine) follow
+  the same factory/allocation/vtable pattern.
 - **Player state frame:** The [4,072-byte contribution](PLAYER_STATE4043_NATIVE_FRONTIER.md)
   is source-present but not exact. The Shot call at `0x004F83D5` and death call at
   `0x004F794D` have independent callee proofs. Bind the remaining data and call
@@ -72,4 +78,6 @@ from one-off publication drivers before pruning either.
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
 The ledger promotion changed no source or object. Its replay scope was the 584
 promoted units plus the 141 review units, each compared with
-`compare-coff-function.py --unit`.
+`compare-coff-function.py --unit`. The EffectMenuWindowInf checkpoint changed
+`EffectParameters.hpp`. Its 40 stale sources (180 units) were cold-built and
+replayed in full; all passed. Keep `build/claude-menuwindow-canonical/`.

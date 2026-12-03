@@ -2600,3 +2600,9 @@ th20::StageResourceOwner::animation_file,0x004AADF0,function
 th20::NativeFrontDialogueReleaseView::release_dialogue,0x004AE830,function
 th20::NativeSoundInfQueuedTrackView::queued_track_name_4b8090,0x004B8090,function
 th20::NativeFrontInfMessageFileView::message_file_4b8270,0x004B8270,function
+"th20::DiagnosticAllocator::allocate_object<EffectMenuWindowInf,Animation*>",0x00460F60,function
+th20::EffectMenuWindowInf::EffectMenuWindowInf,0x00461000,function
+th20::EffectMenuWindowInf::update,0x004610D0,function
+th20::EffectMenuWindowInf::draw,0x00461140,function
+th20::spawn_menu_window_effect,0x004613A0,function
+th20::EffectMenuWindowInf::interrupt,0x004613D0,function

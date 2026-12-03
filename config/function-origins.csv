@@ -1711,7 +1711,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004609E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf slot at 0x0056EF34; complete 369-byte body.
 0x00460B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00460F30,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original efflinestone2.cpp:145 EffectLineStone2Inf allocation label at 0x0056EF48; complete 47-byte body.
-0x00460F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460F60,authored,DiagnosticAllocator,authored,high,docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md; complete 150-byte allocate_object body; effmenuwindow.cpp:93 EffectMenuWindowInf at caller 0x004613A8.
 0x00461000,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectMenuWindowInf vptr 0x0056EFA0 written at 0x00461016; complete 103-byte body.
 0x00461070,authored,Timer,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004F8FB9; complete 46-byte timer_greater_than body.
 0x004610A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EFA0; 46-byte wrapper calls 0x0045C2A0 and optionally sized delete(72).
