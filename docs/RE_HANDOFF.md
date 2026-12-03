@@ -35,11 +35,13 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-Read [AGENTS.md](../AGENTS.md). Continue with positively identified native
-families. The remaining RTTI-backed lifetimes, documented Motion/geometry
-callers, and onexit/vector-lifetime dependencies are leads. Use `gpt-6.2-sol:` for this session's
-checkpoints. Native writes, compiler and attested Ghidra jobs stay serialized
-at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
+Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
+unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
+and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. The pending
+format dispatch and integral-format bodies have original string witnesses but
+still need switch-table and EH boundaries. Keep mixed physical aliases pending.
+Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
+jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
 
 The [Player state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md) remains nonexact.

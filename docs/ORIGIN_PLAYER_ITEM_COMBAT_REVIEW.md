@@ -1,0 +1,5 @@
+# Player, item and combat state origins
+
+Twenty-seven native bodies are game-authored. Original callers bind the Player's shot-data loader and damage limit, item spawn accessors, combat-state updates and animation operations. In the [native damage-query path](DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md), the calls distinguish Player frame checks, forced defeat, the Enemy reward multiplier and the damage marker. The callbacks use the original receiver state rather than general-purpose flag helpers. The [shot-data path](PLAYER_SHT_RECONSTRUCTION.md) separately anchors the Player loader and the phase predicate called by its damage limit.
+
+Whole retained comparisons and independent native decode cover 1,430 bytes. The audit verifies original call instructions and concrete target roles; private `.analysis/origin-boundary/player-item-combat/` retains 94 witnesses and the original listings. Five alternate typed aliases, including the shared Context item accessor, remain pending. Destructor callbacks with unchecked data references remain pending as well. No exact input or reconstruction credit changed.

@@ -159,6 +159,7 @@ not current facts when newer canonical units supersede them.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
 - [Animation file loader library origins](ORIGIN_ANIMATION_FILE_STL_REVIEW.md) — original filesystem/PMR call graph and bounded CRT wrapper.
 - [Polygon STL range and iterator origins](ORIGIN_ANIMATION_POLYGON_RANGES_REVIEW.md) — typed original radius/vertex ranges and a separately identified folded entry.
+- [Player, item and combat state origins](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) — original shot-data and damage-query call paths with retained compiler controls.
 - [Enemy and ECL owner bindings](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md) — opcode leaves, argument bridges and typed original lifetime/loader callers.
 - [HUD, graphics and save-state callers](ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md) — independently bound receiver roles, complete caller extents and switch tables.
 - [Animation, sound and game-control callers](ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md) — original receiver flow and guarded native switch tables.
