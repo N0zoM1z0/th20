@@ -476,11 +476,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004148D0,unknown,CxxRuntime,review,pending,"CORE/RECON-1072; docs/GLYPH_QUEUE_PMR_DESCENDANTS_47_58_59_17_16_STRICT_EXACT.md; complete original 47B generic PMR glyph task-list helper; native original 158B node constructor E8 +0x3E; independently pinned original SHA, physical E8 and canonical whole exact; no authored-game credit"
 0x00414900,unknown,CxxRuntime,review,pending,"CORE/RECON-1081; docs/GLYPH_VECTOR_GROWTH_DEEP_NINE_STRICT_EXACT.md; complete original 84B generic PMR-vector glyph offset array helper; original parent original 488B growth Boss E8+0x8F; whole canonical source exact, zero authored-game credit"
 0x00414960,unknown,CxxRuntime,review,pending,"CORE/RECON-1056; docs/GLYPH_VECTOR_GROWTH_16_165_81_EXACT.md; complete 165B original PMR vector STL growth dependency; native 488B growth Boss E8+0x1A9; independently native-parent verified; generic compiler ownership uncredited; CORE/RECON-1080; docs/GLYPH_MASK_OFFSET_ARRAY2_NATIVE_TYPE.md; revised std::array<int32_t,2> vector ABI remains identical original exact physical code"
-0x00414A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00414A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00414A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414A10,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056C8A4; complete native 28-byte body.
+0x00414A30,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Delete_this slot 0x0056C8B4; complete native 46-byte body.
+0x00414A60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0056C8AC; complete native 26-byte body.
 0x00414A80,library,EnemyDefeatSdk,exclude,high,CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete45-byte actual std::_Func_class empty predicate uses the real implementation slot getter. Whole SDK/native bodies and strict replay independently establish library origin. No authored credit.
-0x00414AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414AB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Get slot 0x0056C8B8; complete native 26-byte body.
 0x00414AD0,library,EnemyDefeatSdk,exclude,high,CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete25-byte actual std::_Func_class implementation getter reads pointer slot9 at+0x24 in the40-byte x86 function storage. Whole SDK/native bodies and strict replay independently establish library origin. No authored credit.
 0x00414AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00414B20,unknown,CxxRuntime,review,pending,CORE/RECON-1076; docs/GLYPH_QUEUE_PUMP_NINE_STL_HELPERS_STRICT_EXACT.md; physical complete original 44B STL/PMR callback/list helper under native 93B list erase E8+0x4F; independent native SHA and E8 roles; no authored game credit
@@ -491,7 +491,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414BE0,unknown,CxxRuntime,review,unknown,docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md; Complete 125B body and 125B owned comparison strictly replay as glyph_queue_func_reset_move_125. Native std::move specialization restores all three swap calls. Full 68B pump EH code and 60B three-state metadata also match; no new authored-game credit.
 0x00414C60,unknown,CxxRuntime,review,pending,CORE/RECON-1041; docs/ASCII_STD_FUNCTION_BASE_25_71_20_30_EXACT.md; exact original physical 30B standard callable helper; native 25B ctor E8 +0x0C and 71B reset-copy E8 +0x3B; original library/folded ownership not independently authored
 0x00414C80,unknown,CxxRuntime,review,pending,docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md; Complete 188B body and 188B owned comparison strictly replay as glyph_queue_func_class_swap_188. Native std::move specialization restores all three swap calls. Full 68B pump EH code and 60B three-state metadata also match; no new authored-game credit.
-0x00414D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414D40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056C8B0; complete native 16-byte body.
 0x00414D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00414DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00414E10,unknown,CxxRuntime,review,pending,"CORE/RECON-1054; docs/GLYPH_MASK_PMR_LIFECYCLE_10_24_43_153_STRICT_EXACT.md; original 153B generic C++ PMR vector lifecycle code; Native 20B PMR vector destructor E8+0x0A; physical native E8 and whole source exact, library/template provenance uncredited; CORE/RECON-1080; docs/GLYPH_MASK_OFFSET_ARRAY2_NATIVE_TYPE.md; revised std::array<int32_t,2> vector ABI remains identical original exact physical code"
@@ -1219,21 +1219,21 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044B020,authored,AnimationText,authored,high,"CORE/RECON-1035; docs/ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md; native game render lock9/Animation sprite+texture+font+submit original 578B, 11 calls and 8 PE data, complete C++20 semantics 5 SSE operand bytes NONEXACT"
 0x0044B270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044B2B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044B320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044B350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044B320,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056E600; complete native 47-byte body.
+0x0044B350,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056E61C; complete native 47-byte body.
 0x0044B380,library,AnimationPmr,exclude,high,"CORE/EXACT-135: Actual string pointer/capacity producer, capacity-plus-one count and allocator callee corroborate the explicit SDK deallocation helper. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md."
 0x0044B3A0,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_impl_no_alloc _Delete_this thunk is MSVC standard-library support; excluded from game-authored byte credit
-0x0044B3D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044B3D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0056E608/0x0056E624; complete native 41-byte body.
 0x0044B400,unknown,CxxUtility,review,pending,"CORE/RECON-963; docs/ANIMATION_SPAWN_STEM_77_17_STRICT_EXACT.md; whole original 77B typed PMR string comparison and physical E8 original, strict full 77/77; C++ STL/PMR original source provenance uncertain"
 0x0044B450,unknown,CxxRuntime,review,pending,CORE/RECON-1094; docs/ANIMATION_FILE_PATH_PMR_NINE_STRICT_EXACT.md; complete original 141B generic native helper with real parent original native 132B _Find_stem 0x0044B690 E8+0x5D; zero authored-game exact credit
 0x0044B4E0,unknown,CxxRuntime,review,pending,CORE/RECON-1094; docs/ANIMATION_FILE_PATH_PMR_NINE_STRICT_EXACT.md; complete original 80B generic native helper with real parent original native 81B/132B path subparsers 0x0044B630/+0x2A and 0x0044B690/+0x2A; zero authored-game exact credit
 0x0044B530,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_impl_no_alloc _Get thunk is MSVC standard-library support; excluded from game-authored byte credit
-0x0044B550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044B5C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044B550,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0056E604; complete native 104-byte body.
+0x0044B5C0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0056E620; complete native 104-byte body.
 0x0044B630,unknown,CxxRuntime,review,pending,"CORE/RECON-1096; docs/ANIMATION_LOADER_NESTED_FIVE_STL_415_STRICT_EXACT.md; full native original 81B standard library source, genuine original E8 from 0x44c590+0x2f; generic uncredited"
 0x0044B690,unknown,CxxRuntime,review,pending,"CORE/RECON-1096; docs/ANIMATION_LOADER_NESTED_FIVE_STL_415_STRICT_EXACT.md; full native original 132B standard library source, genuine original E8 from 0x451580+0x2f; generic uncredited"
-0x0044B720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044B730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044B720,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056E60C; complete native 16-byte body.
+0x0044B730,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056E628; complete native 16-byte body.
 0x0044B740,library,AnimationPmr,exclude,high,"CORE/EXACT-135: Actual PMR string destructor and complete allocator/value flow establish the explicit SDK tidy implementation, including external/inline storage branches and final size/capacity/terminator writes. Complete native control flow and whole fresh production contribution strictly replay with independent anchors. One actual Animation object rebuild preserves all22 prior affected units;162 objects are reused. SDK/compiler source presence is separate from authored exact coverage. See docs/ANIMATION_PMR_RETIREMENT_RECONSTRUCTION.md."
 0x0044B7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044B7F0,authored,Animation,authored,high,"CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md; game-owned original Renderer spawn normal list at +0, whole 72B exact, two native E8/one HIGHLOW and original 922B AnimationFile::spawn parent, true hidden AnimationHandle ABI"
@@ -1949,19 +1949,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046EAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EBB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046EB20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056F764; complete native 47-byte body.
+0x0046EB50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056F780; complete native 47-byte body.
+0x0046EB80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Delete_this slot 0x0056F790; complete native 46-byte body.
+0x0046EBB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0056F76C/0x005708F4/0x0057092C/0x00570964/0x0057099C/0x005709D4/0x00570A0C/0x00570A44/0x00570A7C/0x00572004/0x00572020/0x0057203C/0x00572058/0x00572074/0x005757E0/0x005757FC; complete native 26-byte body.
+0x0046EBD0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0056F788; complete native 26-byte body.
 0x0046EBF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EC50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046ECF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046EC80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0056F768; complete native 104-byte body.
+0x0046ECF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0056F784; complete native 104-byte body.
 0x0046ED60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046ED90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EEF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046EEE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056F770; complete native 16-byte body.
+0x0046EEF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056F78C; complete native 16-byte body.
 0x0046EF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EF50,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 25-byte unwrapped contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x0046EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2436,13 +2436,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00487C30,authored,CardSpell,authored,high,"docs/CARD_START1896_STRICT_EXACT.md; Complete 1896B/512-instruction native body strictly replays all 62 REL32 and 26 DIR32 fields. Source restores temporary payload and list-assigned zero position, direct getter/child expressions, original bonus bound and indexed three-word script descriptors. Full owned 66B EH code and 52B two-state metadata also match; four prior provider units remain exact."
 0x004883A0,authored,CardSpell,authored,high,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md; Card UI owner flag +0x3344 bit0 publication on Card finish; full native verified and origin classification separate from code exactness
 0x004883C0,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_impl_no_alloc copy thunk is MSVC standard-library support; excluded from game-authored byte credit
-0x004883F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00488410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004883F0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0056FE44; complete native 28-byte body.
+0x00488410,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Delete_this slot 0x0056FE54/0x00570380/0x00570870/0x005708E0; complete native 46-byte body.
 0x00488440,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_impl_no_alloc call thunk is MSVC standard-library support; excluded from game-authored byte credit
-0x00488460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00488460,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0056FE4C; complete native 26-byte body.
 0x00488480,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_impl_no_alloc move thunk is MSVC standard-library support; excluded from game-authored byte credit
 0x004884F0,library,CxxRuntime,exclude,high,CORE/RECON-1192; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md; std::_Func_impl_no_alloc target-type thunk is MSVC standard-library support; excluded from game-authored byte credit
-0x00488500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00488500,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056FE50; complete native 16-byte body.
 0x00488510,authored,CardSpell,authored,high,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md; Game-specific capped 99999 spell capture-count state at record+0xC0/+0xC4; full native verified and origin classification separate from code exactness
 0x00488550,unknown,DamageQueryProtocol,review,pending,"CORE/EXACT-103: Thirteen new complete actual query consumers980B plus the existing45B Timer/Cursor shared head with real Player/Shot/Enemy/Session/Overlay owners. Full246B Shot and251B Enemy search, native unsigned64 score division/addition/cap and Session uint32 zero extension, actual frame/period gating, forced defeat and preserved-bit marker protocols. Complete typed templates/EH and existing-head aliases replay as support; no duplicate physical credit. O2/ASan/UBSan actual protocol scope passes. Whole private query1685/native1707 remains nonexact and unaccepted; native post-retirement heap lifetime, callbacks, original Item spawn, enclosing lifetime/RTTI/full-link/startup remain open. Authored/reference attribution stays independent. See docs/DAMAGE_QUERY_PROTOCOL_RECONSTRUCTION.md. Frozen251-file graph passes731 strict units/142 fresh objects/138358 disjoint bytes;14 complete maintained candidates include45B Timer/Cursor alias;13 new physical roots980B and36 independent relocations. Full45 support contributions replay."
 0x00488590,authored,CardSpell,authored,high,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md; Cap one of two attempt counters at 99999 in real persistent record+0xC8; entire independent original native code and true Card start source role
@@ -2867,20 +2867,20 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0A20,authored,InputState,authored,high,"REF-019; Physical input frame producer REF-006 establishes current word and thirty-two held counters; independent Ending VM and frame consumers gate the actual counter member on current bits. Original member thiscall, full uint32 result, RET4 and array-index anchor independently established. Valid receiver and indices 0..31; original OS polling and enclosing input controller remain unresolved. Bespoke input methods are distinct from their shared STL array-index callee."
 0x004A0A70,unknown,ItemRewardPopupQueue,review,pending,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
 0x004A0AA0,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-TRANSITION-01; docs/ASCII_TRANSITION_ANIMATION_EXACT.md
-0x004A0B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0B50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057031C; complete native 47-byte body.
+0x004A0B80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570354; complete native 47-byte body.
+0x004A0BB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570338; complete native 28-byte body.
+0x004A0BD0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570370; complete native 28-byte body.
+0x004A0BF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Delete_this slot 0x00570348/0x00570838/0x005708A8; complete native 46-byte body.
+0x004A0C20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570324/0x0057035C; complete native 26-byte body.
+0x004A0C40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570340; complete native 26-byte body.
+0x004A0C60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570378; complete native 26-byte body.
+0x004A0C80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570320; complete native 104-byte body.
+0x004A0CF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570358; complete native 104-byte body.
+0x004A0D60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570328; complete native 16-byte body.
+0x004A0D70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570360; complete native 16-byte body.
+0x004A0D80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570344; complete native 16-byte body.
+0x004A0D90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057037C; complete native 16-byte body.
 0x004A0DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3376,115 +3376,115 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B64A0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md
 0x004B6560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B65D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6660,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B66C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B66F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B67B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B67E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B68A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B68D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B69C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B69E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6BC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6C00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6C60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6CA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6D20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B65D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709B0; complete native 47-byte body.
+0x004B6600,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709E8; complete native 47-byte body.
+0x004B6630,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A20; complete native 47-byte body.
+0x004B6660,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A58; complete native 47-byte body.
+0x004B6690,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A90; complete native 47-byte body.
+0x004B66C0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057079C; complete native 47-byte body.
+0x004B66F0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570994; complete native 47-byte body.
+0x004B6720,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709CC; complete native 47-byte body.
+0x004B6750,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A04; complete native 47-byte body.
+0x004B6780,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A3C; complete native 47-byte body.
+0x004B67B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570A74; complete native 47-byte body.
+0x004B67E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005707D4; complete native 47-byte body.
+0x004B6810,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057080C; complete native 47-byte body.
+0x004B6840,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570844; complete native 47-byte body.
+0x004B6870,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057087C; complete native 47-byte body.
+0x004B68A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005708B4; complete native 47-byte body.
+0x004B68D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005708EC; complete native 47-byte body.
+0x004B6900,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570924; complete native 47-byte body.
+0x004B6930,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057095C; complete native 47-byte body.
+0x004B6960,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005707B8; complete native 47-byte body.
+0x004B6990,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005707F0; complete native 47-byte body.
+0x004B69C0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570828; complete native 28-byte body.
+0x004B69E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570860; complete native 28-byte body.
+0x004B6A00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570898; complete native 28-byte body.
+0x004B6A20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005708D0; complete native 28-byte body.
+0x004B6A40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570908; complete native 47-byte body.
+0x004B6A70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570940; complete native 47-byte body.
+0x004B6AA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00570978; complete native 47-byte body.
+0x004B6AD0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Delete_this slot 0x005707C8/0x00570800/0x00570918/0x00570950/0x00570988/0x005709C0/0x005709F8/0x00570A30/0x00570A68/0x00570AA0; complete native 35-byte body.
+0x004B6B00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005709B8; complete native 26-byte body.
+0x004B6B20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005709F0; complete native 26-byte body.
+0x004B6B40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570A28; complete native 26-byte body.
+0x004B6B60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570A60; complete native 26-byte body.
+0x004B6B80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570A98; complete native 26-byte body.
+0x004B6BA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005707A4; complete native 26-byte body.
+0x004B6BC0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005707DC; complete native 26-byte body.
+0x004B6BE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570814; complete native 26-byte body.
+0x004B6C00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0057084C; complete native 26-byte body.
+0x004B6C20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570884; complete native 26-byte body.
+0x004B6C40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005708BC; complete native 26-byte body.
+0x004B6C60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005707C0; complete native 26-byte body.
+0x004B6C80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005707F8; complete native 26-byte body.
+0x004B6CA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570830; complete native 26-byte body.
+0x004B6CC0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570868; complete native 26-byte body.
+0x004B6CE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005708A0; complete native 26-byte body.
+0x004B6D00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005708D8; complete native 26-byte body.
+0x004B6D20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570910; complete native 26-byte body.
+0x004B6D40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570948; complete native 26-byte body.
+0x004B6D60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570980; complete native 26-byte body.
 0x004B6D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B6DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B70A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B71F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B72D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B73B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B75E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B76C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B77A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B6E00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005709B4; complete native 104-byte body.
+0x004B6E70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005709EC; complete native 104-byte body.
+0x004B6EE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A24; complete native 104-byte body.
+0x004B6F50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A5C; complete native 104-byte body.
+0x004B6FC0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A94; complete native 104-byte body.
+0x004B7030,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005707A0; complete native 104-byte body.
+0x004B70A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570998; complete native 104-byte body.
+0x004B7110,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005709D0; complete native 104-byte body.
+0x004B7180,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A08; complete native 104-byte body.
+0x004B71F0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A40; complete native 104-byte body.
+0x004B7260,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A78; complete native 104-byte body.
+0x004B72D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005707D8; complete native 104-byte body.
+0x004B7340,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570810; complete native 104-byte body.
+0x004B73B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570848; complete native 104-byte body.
+0x004B7420,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570880; complete native 104-byte body.
+0x004B7490,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005708B8; complete native 104-byte body.
+0x004B7500,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005708F0; complete native 104-byte body.
+0x004B7570,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570928; complete native 104-byte body.
+0x004B75E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570960; complete native 104-byte body.
+0x004B7650,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005707BC; complete native 104-byte body.
+0x004B76C0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005707F4; complete native 104-byte body.
+0x004B7730,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0057090C; complete native 104-byte body.
+0x004B77A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570944; complete native 104-byte body.
+0x004B7810,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0057097C; complete native 104-byte body.
 0x004B7880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B78A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B78C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B78E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B79C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B79D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B79E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B79F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B79C0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005709BC; complete native 16-byte body.
+0x004B79D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005709F4; complete native 16-byte body.
+0x004B79E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570A2C; complete native 16-byte body.
+0x004B79F0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570A64; complete native 16-byte body.
+0x004B7A00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570A9C; complete native 16-byte body.
+0x004B7A10,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005707A8; complete native 16-byte body.
+0x004B7A20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005709A0; complete native 16-byte body.
+0x004B7A30,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005709D8; complete native 16-byte body.
+0x004B7A40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570A10; complete native 16-byte body.
+0x004B7A50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570A48; complete native 16-byte body.
+0x004B7A60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570A80; complete native 16-byte body.
+0x004B7A70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005707E0; complete native 16-byte body.
+0x004B7A80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570818; complete native 16-byte body.
+0x004B7A90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570850; complete native 16-byte body.
+0x004B7AA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570888; complete native 16-byte body.
+0x004B7AB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005708C0; complete native 16-byte body.
+0x004B7AC0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005708F8; complete native 16-byte body.
+0x004B7AD0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570930; complete native 16-byte body.
+0x004B7AE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570968; complete native 16-byte body.
+0x004B7AF0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005707C4; complete native 16-byte body.
+0x004B7B00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005707FC; complete native 16-byte body.
+0x004B7B10,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570834; complete native 16-byte body.
+0x004B7B20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057086C; complete native 16-byte body.
+0x004B7B30,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005708A4; complete native 16-byte body.
+0x004B7B40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005708DC; complete native 16-byte body.
+0x004B7B50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570914; complete native 16-byte body.
+0x004B7B60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057094C; complete native 16-byte body.
+0x004B7B70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00570984; complete native 16-byte body.
 0x004B7B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7C00,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
@@ -4120,21 +4120,21 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DECF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DF670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DF6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF7B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DF990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFA90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DF750,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00571FFC; complete native 47-byte body.
+0x004DF780,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00572018; complete native 47-byte body.
+0x004DF7B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00572034; complete native 47-byte body.
+0x004DF7E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00572050; complete native 47-byte body.
+0x004DF810,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057206C; complete native 47-byte body.
+0x004DF840,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00572000; complete native 104-byte body.
+0x004DF8B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0057201C; complete native 104-byte body.
+0x004DF920,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00572038; complete native 104-byte body.
+0x004DF990,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00572054; complete native 104-byte body.
+0x004DFA00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00572070; complete native 104-byte body.
+0x004DFA70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572008; complete native 16-byte body.
+0x004DFA80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572024; complete native 16-byte body.
+0x004DFA90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572040; complete native 16-byte body.
+0x004DFAA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057205C; complete native 16-byte body.
+0x004DFAB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572078; complete native 16-byte body.
 0x004DFAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5045,10 +5045,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00512F60,authored,StoneEnemyController,authored,medium,"Game-specific StoneEnemyController record-creation wrapper from the original game/stoneenemy.cpp:76 StoneEnemyInf diagnostic. It allocates the 0x34 record through the shared process DiagnosticAllocator, appends the intrusive link and invokes the large record/UI initializer. Strict 69/69 emission is separate from origin; maintained method spelling remains descriptive. See docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md."
 0x00512FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00513710,authored,Interpolation,authored,medium,"CORE/ORIGIN-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; independently decoded original source PE E8 call users, complete custom game interpolation instantiations and precise original field anchors; all native body bytes strictly exact"
-0x005139B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005139E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513A10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005139B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005742B4; complete native 47-byte body.
+0x005139E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005742BC; complete native 41-byte body.
+0x00513A10,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005742B8; complete native 104-byte body.
+0x00513A80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005742C0; complete native 16-byte body.
 0x00513A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00513AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00513B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5429,8 +5429,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052E210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052E7A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052E7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052E7A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757D8; complete native 47-byte body.
+0x0052E7D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757F4; complete native 47-byte body.
 0x0052E800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5438,16 +5438,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052EB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EBA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EBC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052EBC0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005757DC; complete native 104-byte body.
+0x0052EC30,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005757F8; complete native 104-byte body.
 0x0052ECA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052ECC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052ECE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052ED00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EE10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052EE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052EE50,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005757E4; complete native 16-byte body.
+0x0052EE60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00575800; complete native 16-byte body.
 0x0052EE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5677,17 +5677,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005365A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536610,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00536820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005368B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005368E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005369B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536850,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576520; complete native 47-byte body.
+0x00536880,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576504; complete native 47-byte body.
+0x005368B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057653C; complete native 47-byte body.
+0x005368E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x0057650C/0x00576528/0x00576630/0x0057664C; complete native 41-byte body.
+0x00536910,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00576544/0x00576668; complete native 41-byte body.
+0x00536940,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00576524; complete native 104-byte body.
+0x005369B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00576508; complete native 104-byte body.
+0x00536A20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00576540; complete native 104-byte body.
+0x00536A90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057652C; complete native 16-byte body.
+0x00536AA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00576510; complete native 16-byte body.
+0x00536AB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00576548; complete native 16-byte body.
 0x00536AC0,authored,PlayerOption,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
 0x00536D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00536D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5714,15 +5714,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00537A10,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
 0x00537A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00537AA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
-0x00537CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537CE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537EB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00537CB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576644; complete native 47-byte body.
+0x00537CE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576628; complete native 47-byte body.
+0x00537D10,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576660; complete native 47-byte body.
+0x00537D40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00576648; complete native 104-byte body.
+0x00537DB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0057662C; complete native 104-byte body.
+0x00537E20,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00576664; complete native 104-byte body.
+0x00537E90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00576650; complete native 16-byte body.
+0x00537EA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00576634; complete native 16-byte body.
+0x00537EB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057666C; complete native 16-byte body.
 0x00537EC0,authored,PlayerOption,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x00538160,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x005381B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

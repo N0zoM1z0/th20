@@ -2,8 +2,9 @@
 
 The current task is to review at least 80% of the tracked origin/boundary
 candidates. The [static-lifetime review](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md)
-closes the 29 `.CRT$XCU` initializers and their 12 `atexit` invokers. No native
-input changed; exact replay scope is zero.
+closes `.CRT$XCU` and its exit invokers. The [erased-callable review](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md)
+closes the RTTI-backed STL slots except the mixed-origin `0x00414B50` return.
+No native input changed; exact replay scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
@@ -26,8 +27,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 ## Next useful work
 
 Read [AGENTS.md](../AGENTS.md). Continue with positively identified native
-families; the onexit/vector-lifetime call targets, compiler EH metadata, and
-RTTI-backed vtable slots are leads. Use `gpt-6.2-sol:` for this session's
+families; the onexit/vector-lifetime call targets, compiler EH metadata, and the remaining
+RTTI-backed class families are leads. Use `gpt-6.2-sol:` for this session's
 checkpoints. Native writes, compiler and attested Ghidra jobs stay serialized
 at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
