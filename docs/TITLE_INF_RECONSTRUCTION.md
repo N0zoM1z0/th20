@@ -328,6 +328,23 @@ the matching draws (see the header). TitleInf +0x58D0 counts the restart frames 
 - The demo loader `0x0050A8E0` (`game/replay.cpp:188`) is declared as `load_replay`,
   and `Session::set_field_70` (`0x0050A4A0`) is declared and bound.
 
+## Main-menu update
+
+CLAUDE/TITLE-11 adds `TitleInf::update_main_menu` (`0x00529E80`, 2,061 bytes plus three
+jump tables, `compare_size` 2,164).
+
+- The title flags at +0x58D4 are bitfields: bit 1 is read with `shr; and`, not a
+  mask. Bit 0 reads identically in both forms, so `update_frame` was unaffected.
+- The cancel branch jumps into the confirm switch's case 9 with
+  `if (cursor == 9) { goto quit; } else { ... }`. With the `quit:` label on case 9,
+  MSVC reproduces the native layout, including the case-9 exit straight to the
+  function end.
+- Saved metadata events create a notice task (`0x004DFB90`, `game/notice.cpp`,
+  declared as `create_notice`). The popped event is a named local. The notice task at
+  `0x005C5B38` is polled through `0x00426370` (+0x90).
+- TitleInf +0x474 is an AnimationHandle (the constructor builds it). The menu spawns
+  it from the `title_v` file after 120 frames.
+
 ## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In

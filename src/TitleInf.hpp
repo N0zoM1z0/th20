@@ -29,7 +29,10 @@ public:
     std::array<AnimationHandle, 139> handles;
     AnimationHandle handle_390;
     std::array<AnimationHandle, 16> entry_handles;
-    std::uint8_t unresolved_3d4[0xA8];
+    std::uint8_t unresolved_3d4[0xA0];
+    // Main-menu demo animation spawned after 120 idle frames.
+    AnimationHandle handle_474;
+    std::uint8_t unresolved_478[0x4];
     // Music room: track and comment-line counts, the selected track, the
     // spoiler-warning flag, then the loaded titles and comments.
     std::int32_t track_count;
@@ -51,10 +54,14 @@ public:
     std::int32_t replay_slot;
     std::int32_t field_573c;
     std::array<ReplayRecord*, 100> replay_records;
-    // Frames since the title music restart was armed, and the title state flags
-    // (bit 0: restart the title music, bit 1: first entry).
+    // Frames since the title music restart was armed, and the title state flags.
     std::int32_t music_restart_frames;
-    std::uint32_t title_flags;
+    struct {
+        std::uint32_t restart_music : 1;
+        // Set when the title is entered for the first time.
+        std::uint32_t first_entry : 1;
+        std::uint32_t unresolved : 30;
+    } title_flags;
     std::int32_t confirmed_selection;
     // Spell-select row saved when a row is confirmed.
     std::int32_t selected_row;
@@ -164,6 +171,7 @@ static_assert(offsetof(TitleInf, name_cursor) == 0x56E8);
 static_assert(offsetof(TitleInf, replay_records) == 0x5740);
 static_assert(offsetof(TitleInf, confirmed_selection) == 0x58D8);
 static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
+static_assert(offsetof(TitleInf, handle_474) == 0x474);
 static_assert(offsetof(TitleInf, track_count) == 0x47C);
 static_assert(offsetof(TitleInf, track_titles) == 0xC90);
 static_assert(offsetof(TitleInf, scroll_offset) == 0x56D0);

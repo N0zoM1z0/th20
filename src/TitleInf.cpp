@@ -72,6 +72,12 @@ extern const char* title_demo_replays[4];
 // Character and shot restored when returning to the title from a game.
 extern std::int32_t title_saved_character;
 extern std::int32_t title_saved_shot;
+// Notice task shown on the main menu; 0x00426370 reads its finished word (+0x90).
+struct NativeTitleNoticeTaskView { std::int32_t finished_426370(); };
+extern void* native_scene_task_5c5b38;
+struct NoticeInf;
+// Creates the notice task for a saved metadata event (game/notice.cpp, 0x004DFB90).
+NoticeInf* create_notice(std::uint32_t event);
 // Nonzero while a scene task owns the screen; the title skips its draw.
 extern void* native_scene_task_5c49e8;
 extern const char* shot_names[];
@@ -1413,6 +1419,195 @@ std::int32_t TitleInf::draw_replay_list() {
     return 1;
 }
 
+std::int32_t TitleInf::update_main_menu() {
+    switch (substate) {
+    case 0:
+        cancel_animation_handle(handle_390);
+        handle_390 = 0;
+        cursor_24.set_count(10);
+        cursor_24.set_wrapping(1);
+        if (!progress_save_manager_5c6108->any_player_configuration_available())
+            cursor_24.exclude(1u);
+        if (session.field_70_is_two()) {
+            cursor_24 = 3;
+            session.set_field_70(0);
+        } else if (session.field_70_nonzero()) {
+            cursor_24 = 2;
+            session.set_field_70(0);
+        }
+        set_substate(1);
+        if (title_flags.first_entry) {
+            spawn_handle(0);
+            spawn_handle(0x1F);
+            title_flags.first_entry = 0;
+        } else {
+            if (!handle_alive(0)) {
+                spawn_handle(0);
+                send_event_2(0);
+            }
+            if (!handle_alive(0x1F)) {
+                spawn_handle(0x1F);
+                send_event_2(0x1F);
+            }
+            if (previous_mode != 3)
+                send_event_2(0);
+            mode_timer = 120;
+        }
+    case 1:
+        if (mode_timer.equals(120) && !handle_474.is_valid())
+            handle_474 = animation_file_v->spawn(nullptr, 0, -1, nullptr);
+        if (mode_timer.greater_than(130))
+            set_substate(2);
+        break;
+    case 2:
+        if (native_scene_task_5c5b38 == nullptr) {
+            if (progress_save_manager_5c6108->has_saved_metadata()) {
+                const std::uint32_t event = progress_save_manager_5c6108->pop_metadata();
+                create_notice(event);
+                break;
+            }
+        } else {
+            if (static_cast<NativeTitleNoticeTaskView*>(native_scene_task_5c5b38)->finished_426370())
+                release_scene_task_4217c0(native_scene_task_5c5b38);
+            else
+                break;
+        }
+        cursor_24.snapshot();
+        if (TITLE_INPUT(repeated_or_pressed, 0x10))
+            cursor_24.prev();
+        if (TITLE_INPUT(repeated_or_pressed, 0x20))
+            cursor_24.next();
+        if (cursor_24.changed()) {
+            process_sound.request_effect(10, 0);
+            shake_timer = 8;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            if (cursor_24.current_value() == 9) {
+                goto quit;
+            } else {
+                process_sound.request_effect(9, 0);
+                cursor_24 = 9;
+            }
+        }
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            flash_timer = 30;
+            switch (cursor_24.current_value()) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                process_sound.request_effect(7, 0);
+                interrupt_and_clear_handle(0x1F);
+                cancel_animation_handle(handle_474);
+                set_substate(4);
+                break;
+            case 4:
+                process_sound.request_effect(7, 0);
+                interrupt_and_clear_handle(0x1F);
+                cancel_animation_handle(handle_474);
+                set_substate(4);
+                break;
+            case 5:
+                process_sound.request_effect(7, 0);
+                interrupt_and_clear_handle(0x1F);
+                cancel_animation_handle(handle_474);
+                set_substate(4);
+                break;
+            case 6:
+                process_sound.request_effect(7, 0);
+                interrupt_and_clear_handle(0x1F);
+                cancel_animation_handle(handle_474);
+                set_substate(4);
+                break;
+            case 8:
+                process_sound.request_effect(7, 0);
+                interrupt_and_clear_handle(0x1F);
+                cancel_animation_handle(handle_474);
+                set_substate(4);
+                break;
+            case 7:
+                process_sound.request_effect(7, 0);
+                interrupt_and_clear_handle(0x1F);
+                cancel_animation_handle(handle_474);
+                set_substate(4);
+                break;
+            case 9:
+            quit:
+                process_sound.request_effect(9, 0);
+                set_substate(4);
+                break;
+            }
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(20)) {
+            switch (cursor_24.current_value()) {
+            case 0:
+                session.set_field_70(0);
+                send_event_3(0);
+                set_mode(5);
+                cursor_24.save();
+                cursor_24 = title_saved_difficulty;
+                session.set_mode(title_saved_difficulty);
+                break;
+            case 1:
+                session.set_field_70(0);
+                send_event_3(0);
+                set_mode(5);
+                cursor_24.save();
+                session.set_mode(4);
+                cursor_24 = 0;
+                break;
+            case 2:
+                session.set_field_70(1);
+                send_event_3(0);
+                cursor_24.save();
+                cursor_24 = title_saved_difficulty;
+                session.set_mode(title_saved_difficulty);
+                set_mode(5);
+                break;
+            case 3:
+                session.set_field_70(2);
+                send_event_3(0);
+                set_mode(6);
+                cursor_24.save();
+                cursor_24 = title_next_selection;
+                session.set_player_field_08(title_next_selection);
+                break;
+            case 4:
+                send_event_3(0);
+                set_mode(12);
+                cursor_24.save();
+                break;
+            case 5:
+                send_event_3(0);
+                set_mode(10);
+                cursor_24.save();
+                cursor_24 = 0;
+                break;
+            case 6:
+                send_event_3(0);
+                set_mode(14);
+                cursor_24.save();
+                break;
+            case 7:
+                send_event_3(0);
+                set_mode(3);
+                cursor_24.save();
+                break;
+            case 8:
+                send_event_3(0);
+                set_mode(17);
+                cursor_24.save();
+                break;
+            case 9:
+                set_mode(2);
+            }
+        }
+    }
+    return 1;
+}
+
 std::int32_t TitleInf::update_frame() {
     if (native_scene_task_5c49e8 != nullptr) {
         if (static_cast<NativeTitleSceneTaskView*>(native_scene_task_5c49e8)->finished_52c730()) {
@@ -1451,7 +1646,7 @@ std::int32_t TitleInf::update_frame() {
             session.set_field_7c(0);
         }
     }
-    if (title_flags & 1) {
+    if (title_flags.restart_music) {
         music_restart_frames++;
         if ((native_stage_entry_mode_5c6128 == 1 && music_restart_frames >= 30) ||
             native_stage_entry_mode_5c6128 != 1) {
@@ -1459,7 +1654,7 @@ std::int32_t TitleInf::update_frame() {
             process_sound.clear_queued_track();
             process_graphics.preload_stage_music(0, "th20_01");
             process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
-            title_flags &= ~1u;
+            title_flags.restart_music = 0;
             music_restart_frames = 0;
         }
     }
@@ -1491,17 +1686,17 @@ std::int32_t TitleInf::update_frame() {
             goto score_entry;
         }
         if (!session.flag5_value()) {
-            title_flags |= 1u;
+            title_flags.restart_music = 1;
             music_restart_frames = 0;
         } else {
-            title_flags &= ~1u;
+            title_flags.restart_music = 0;
             session.set_mode(session.field_2bc_value());
         }
         session.set_flag5(0);
         if (native_stage_entry_mode_5c6128 == 0)
-            title_flags |= 2u;
+            title_flags.first_entry = 1;
         else
-            title_flags &= ~2u;
+            title_flags.first_entry = 0;
         if (native_stage_entry_mode_5c6128 == 0) {
             set_mode(1);
             native_stage_entry_mode_5c6128 = 1;
