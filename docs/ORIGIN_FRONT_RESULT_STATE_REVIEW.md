@@ -1,0 +1,7 @@
+# Front result, display state and progress boundaries
+
+The result task registers `0x004E66A0` with its original receiver; the adapter forwards to the draw member at `0x004E4D50`. The nearby update paths operate on the embedded cursor, preserve the original wrap and exclusion rules, and use distinct draw and animation-handle helpers. The replay detail lines at `0x004E5390` use the original `No.` format strings and AsciiInf receiver. The render queue at `0x004E6530` fills the first free one of four `0x28`-byte entries. Its complete body includes the unreachable five-byte jump at `0x004E65F3`; no original branch or relocation enters that instruction.
+
+The live receiver operands distinguish Session counters, Graphics requests, CardPlay flags and AsciiInf style fields. SoundInf visits 90 original channel entries and uses the stream owner at `+0x57C4` for timing and seek. ProgressSaveManager acquires its original lock around the indexed counter and flag updates. The checked 64-byte flag-array index is an STL exclusion, as is the separate UCRT `sprintf_s` forwarding body.
+
+The reviewed 58 entries total 5,245 body bytes, with 419 further alignment bytes checked. The four lock-bearing routines preserve the original guard cleanup. The per-entry call and operand checks are in `.analysis/origin-boundary/front-result-state/`. Generic vector append and erase dependencies remain separate from the result task's authored cursor and drawing logic.

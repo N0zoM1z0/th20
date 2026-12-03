@@ -687,7 +687,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041E7D0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 2537-byte body; core/main.cpp:172 FuncCtrlInf at 0x0041E975 to 0x004187A0; core/main.cpp:173 SprtCtrlInf at 0x0041E98A to 0x00418830.
 0x0041F1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041F1D0,library,CrtFormatting,exclude,high,"docs/RENDERER_TEXT_NARROW_CRT_ABI.md; pinned SDK stdio implementation and native character-specific formatting path, full strict header-body replay"
-0x0041F220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041F220,library,CrtFormatting,exclude,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; UCRT sprintf_s forwards its three fixed arguments, null locale and varargs list; complete 55-byte body; original call at 0x00419880 in 0x00419760."
 0x0041F260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041F5B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041F5F0,unknown,DiagnosticAllocator,review,pending,"EXACT-054: Complete signed archive decrypt/persistent dictionary/tree and real DiagnosticAllocator8/custom PMR allocation protocol. Independently decoded complete flow, global startup, original diagnostic strings, typed node/resource layout, CRT roles, guard EH metadata and relocation anchors. Full strict cold replay393units/70objects/61579disjointbytes; owned C++20/UBSan codec/tree/allocation tests pass. Startup constructor, first zero-word type/meaning, compression writer/checksum and full manager/stream ownership remain pending. See docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md. Original utility/template/defaulted lifetime authorship is unresolved; excluded from authored credit."
@@ -1542,8 +1542,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045BBE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045BCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045BCF0,authored,EnemyCreation,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 20-byte enemy_capacity body; typed native call and complete retained caller at 0x00496FEC (enemy_state_spawn_from_opcode).
-0x0045BD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045BEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045BD10,authored,FrontResultState,authored,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; wave stream computes playback time from the clock, offsets and format fields; complete 409-byte body; original call at 0x004E6722 in 0x004E6710."
+0x0045BEB0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; wave stream updates its original playback cursor and resumes under the stream lock; complete 475-byte body; original call at 0x004E68E5 in 0x004E68C0; handler 0x0056828D.
 0x0045C090,authored,CxxAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effchargepoint.cpp:40 EffectChargePointInf at caller 0x0045D013.
 0x0045C130,compiler,CxxContainer,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 200 elements at stride 0xC, iterator 0x0040BC20."
 0x0045C190,compiler,CxxContainer,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 200 elements at stride 0x4, iterator 0x0040BC20."
@@ -1764,7 +1764,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00464420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004644D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004644F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004644F0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation event forwards the original receiver with event 6; complete 22-byte body; original call at 0x004E2E91 in 0x004E2260.
 0x00464510,authored,AnimationHandle,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 29-byte animation_handle_interrupt_offset_7 body; typed native call and complete retained caller at 0x004AF56D (dialogue_ctor).
 0x00464530,authored,ProgressSelection,authored,high,"GPT61/EXACT-GAME-LOAD-PROFILE-01; docs/GAME_LOADING_PROGRESS_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x00464550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2891,7 +2891,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0EF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0F90,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation wrapper forwards event 3 on the original receiver; complete 22-byte body; original call at 0x0049F4C2 in 0x0049F3D0.
 0x004A0FB0,authored,Graphics,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x004A0FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1010,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ending.cpp:170 EndingInf at 0x004A1014 to 0x0049E930.
@@ -3538,15 +3538,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8600,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_set_shadow_alpha agrees over the complete 25-byte body; original call at 0x004F8974 in 0x004F8840.
 0x004B8620,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x004B8650,authored,FrontInf,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x6C pointer array. Shares the exact 348-byte body shape with the +0x50 variant but uses its distinct original script table at 0x0057078C. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets.
-0x004B87F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B8810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B87F0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Front result owner recursively sets flag 0 on the handle at +0x118; complete 26-byte body; original call at 0x004E595F in 0x004E58F0.
+0x004B8810,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Front result owner recursively clears flag 0 on the handle at +0x118; complete 26-byte body; original call at 0x004E5BAE in 0x004E59E0.
 0x004B8830,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
-0x004B8880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8880,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Front result owner recursively sets animation flags on its indexed and fixed handles; complete 185-byte body; original call at 0x004E5953 in 0x004E58F0.
 0x004B8940,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004B8960,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004B8980,authored,Session,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004B4701; complete 26-byte front_score_set_flag3 body.
 0x004B89A0,authored,Dialogue,authored,high,"CORE/EXACT-163; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Full 387-byte follow-box from real child lookup, nullable result, Vector3 position, independent 2/WindowState.scale ratio on X/Y, three placement modes and animation position write. 24 native relocations including WindowState +20C0 match. Exact /fp:strict profile; guard for unresolved child and preserve Z. Real-child fixture exercises live tree and invalid lookups; actual file/handle backend remains external."
-0x004B8B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8B30,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Front result owner recursively clears animation flags on its indexed and fixed handles; complete 185-byte body; original call at 0x004E5BA2 in 0x004E59E0.
 0x004B8BF0,authored,FrontInf,authored,high,"CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x50 pointer array. Initializes the shared 28px offset, positions all seven markers, interrupts the active prefix with mode 2, applies the indexed 0/1/2 script frame through the +7 wrapper, assigns mode 3 to remaining filled slots and mode 5 to empty slots. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets."
 0x004B8D90,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_set_scale agrees over the complete 45-byte body; original call at 0x004F89B5 in 0x004F8840.
 0x004B8DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3590,9 +3590,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BCE10,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 223-byte body; receiver 0x005C4D40 loaded at 0x004BCE2C, call site 0x004BCE31, th20::Graphics::field_b0c_value."
 0x004BCEF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BCF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BCF60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BD000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BD060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BCF60,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; ProgressSaveManager increments the selected counter under the native lock and updates metadata; complete 145-byte body; original call at 0x004E4C08 in 0x004E2260; handler 0x005679CD.
+0x004BD000,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; progress record increments its indexed counter only while below 9; complete 83-byte body; original call at 0x004BCFB9 in 0x004BCF60.
+0x004BD060,library,StlArray,exclude,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; STL array checks the original 64-byte flag-array index; complete 31-byte body; original call at 0x004BDE55 in 0x004BDDC0.
 0x004BD080,library,ProgressArray,exclude,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x004BD0B0,authored,GameController,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x004BD0C0,authored,PlayerOption,authored,high,CORE/EXACT-436; docs/PLAYER_OPTION_MODE3_SUSPEND_237_EXACT_RECONSTRUCTION.md; independent original main Player frame parent and mode3 cancellation native callee ownership
@@ -3618,8 +3618,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD590,unknown,Pause,review,pending,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x004BD5A0,authored,Item,authored,high,CORE/RECON-1143; docs/ITEM_REWARD_POPUP_QUEUE_EXACT.md Whole native 26B indexed Context reward-queue lookup. Uses Session::context and the shared +0x1c accessor head at 0x00421810 (Player::animation_file_ref alias); all three original relocation fields match.
 0x004BD5C0,authored,PlayerTable,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004BA0C7; complete 73-byte player_table_clamped_field_1f8 body.
-0x004BD610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BD6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD610,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; ProgressSaveManager selects and reads the current progress counter under its original lock; complete 151-byte body; original call at 0x004E4F70 in 0x004E4D50; handler 0x0056808D.
+0x004BD6B0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; progress record reads its original indexed counter at +0x168; complete 40-byte body; original call at 0x004BD672 in 0x004BD610.
 0x004BD6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD710,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained game_frame_stage_flag3 agrees over the complete 26-byte body; original call at 0x004BA61F in 0x004BA4A0.
 0x004BD730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3651,7 +3651,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BDD10,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BBE7A.
 0x004BDD60,authored,Session,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004DD74A; complete 38-byte session_set_flag1 body.
 0x004BDD90,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
-0x004BDDC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BDDC0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; ProgressSaveManager updates the metadata count and the selected checked flag; complete 208-byte body; original call at 0x004E4BDF in 0x004E2260; handler 0x0056808D.
 0x004BDE90,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BB50D.
 0x004BDEE0,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BB4D3.
 0x004BDF30,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BBE3E.
@@ -3666,7 +3666,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BE1E0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BE220,authored,Session,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004DD73E; complete 36-byte session_set_flag0 body.
-0x004BE250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BE250,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Graphics writes the requested scene value at +0xB0C; complete 25-byte body; original call at 0x0051E55A in 0x0051E3C0.
 0x004BE270,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE2B0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE2D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3709,14 +3709,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BEE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BEE70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; HelpInf constructor writes vptr 0x00570BE4 at 0x004BEEA1; complete 252-byte body.
 0x004BEF80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; HelpInf destructor writes vptr 0x00570BE4 at 0x004BEFA9; complete 154-byte body.
-0x004BF020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BF040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BF020,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor advances by one; complete 24-byte body; original call at 0x004E29A8 in 0x004E2260.
+0x004BF040,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor retreats by one; complete 24-byte body; original call at 0x004E63F0 in 0x004E6250.
 0x004BF060,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570BE4; 49-byte wrapper calls 0x004BEF80 and optionally sized delete(320).
 0x004BF0A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2072-byte body; receiver 0x005BA830 loaded at 0x004BF2D6, call 0x004BF2DB to th20::SoundInf::request_effect at 0x00426D70; table 0x004BF8B8 (6 slots)."
 0x004BF8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BF930,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 89-byte body; 'help.anm' at original operand 0x004BF934, call 0x004BF941 to 0x0044EB30."
 0x004BF990,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 103-byte body; receiver 0x005C4D40 loaded at 0x004BF9D0, call site 0x004BF9D5, th20::Graphics::start_background_task."
-0x004BFA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BFA00,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; cursor step clamps or wraps the index against the original bounds and skips excluded selections; complete 198-byte body; original call at 0x004E200E in 0x004E2000.
 0x004BFAD0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004BF9A2, callback 0x004BFAD0, member 0x004BF0A0."
 0x004BFAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFB00,authored,Animation,authored,high,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md; Animation/AnimationFile game member used by Graphics surface-target setup; strict exact unit.
@@ -3855,8 +3855,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C60B0,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_save agrees over the complete 70-byte body; original call at 0x0052391C in 0x00523440.
 0x004C6100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C6130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C6160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C6180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C6160,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1C8 style field; complete 25-byte body; original call at 0x004E67F6 in 0x004E67E0.
+0x004C6180,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1E4 style field; complete 25-byte body; original call at 0x004E6859 in 0x004E67E0.
 0x004C61A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C61D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C6210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4168,28 +4168,28 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E17C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E1850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E18C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E1AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1AB0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor appends a new excluded index and advances to an eligible selection; complete 122-byte body; original call at 0x004E231C in 0x004E2260.
 0x004E1B30,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md; Complete independently replayed 104-byte SDK peer; its separate native caller is 0x004E1C30. No source or exact ledger credit.
 0x004E1BA0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; pause.cpp:238 PauseInf at caller 0x004E6B8F.
-0x004E1C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1C30,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor tests its original exclusion vector through the typed containment algorithm; complete 122-byte body; original call at 0x004E1AC0 in 0x004E1AB0.
 0x004E1CB0,unknown,PauseFlags,review,pending,REF-024: complete40-byte four-byte native Pause flag constructor; mode low2/practice bit2 cleared separately and upper29 retained. Independent Pause construction/consumers establish real value owner. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
 0x004E1CE0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PauseInf constructor writes vptr 0x005724A0 at 0x004E1D18; complete 428-byte body.
 0x004E1E90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PauseInf destructor writes vptr 0x005724A0 at 0x004E1EBB; complete 215-byte body.
 0x004E1F70,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 81-byte body; rollback guard checks ownership, destroys range and releases scaled allocation at stride 0x4; original call at 0x004E1FB7 in 0x004E1F70."
 0x004E1FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E2000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E2020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E2000,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor advances by the supplied count; complete 25-byte body; original call at 0x004E38C9 in 0x004E2260.
+0x004E2020,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor retreats by the negated count; complete 27-byte body; original call at 0x004E3867 in 0x004E2260.
 0x004E2040,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005724A0; 49-byte wrapper calls 0x004E1E90 and optionally sized delete(728).
-0x004E2080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E2080,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; SoundInf visits all 90 original channels at +0x1994; complete 71-byte body; original call at 0x004E4796 in 0x004E2260.
 0x004E20D0,authored,GameControllerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 379-byte body; receiver 0x005BA828 loaded at 0x004E217E, call 0x004E2184 to th20::GameController::update_node_enabled at 0x00464350; table 0x004E224C (4 slots)."
 0x004E2260,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 10889-byte body; receiver 0x005BA830 loaded at 0x004E29F6, call 0x004E29FB to th20::SoundInf::request_effect at 0x00426D70; table 0x004E4CEC (19 slots), table 0x004E4D38 (6 slots)."
 0x004E4D50,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 718-byte body; receiver 0x005BA568 loaded at 0x004E4E8D, call 0x004E4E92 to th20::Session::field_70_is_two at 0x00488850."
 0x004E5020,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 535-byte body; receiver 0x005C0698 loaded at 0x004E50A0, call 0x004E50A6 to th20::AsciiInf::set_color at 0x00470AD0."
 0x004E5240,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 328-byte body; receiver 0x005C0698 loaded at 0x004E52BB, call 0x004E52C1 to th20::AsciiInf::set_color at 0x00470AD0."
-0x004E5390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E54C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E5390,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result detail draws its two native replay-format lines through AsciiInf; complete 300-byte body; original call at 0x004E560A in 0x004E54C0.
+0x004E54C0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result drawing formats selection data and emits the detail line; complete 350-byte body; original call at 0x004E4E1A in 0x004E4D50.
 0x004E5620,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 631-byte body; receiver 0x005C0698 loaded at 0x004E5753, call 0x004E5759 to th20::AsciiInf::set_color at 0x00470AD0."
-0x004E58A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E58A0,authored,FrontResultState,authored,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result transition updates Session, resets the two original handles and restores the scalar; complete 77-byte body; original call at 0x004E4723 in 0x004E2260."
 0x004E58F0,authored,FrontInfCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 135-byte body; receiver 0x005C06A4 loaded at 0x004E5937, call site 0x004E593D, th20::FrontInf::has_dialogue."
 0x004E5980,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 89-byte task registration; disabled update registration 0x004E5992, callback 0x004E6520, member 0x004E20D0."
 0x004E59E0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 492-byte body; receiver 0x005BA568 loaded at 0x004E5A43, call 0x004E5A48 to th20::Session::field_70_is_two at 0x00488850."
@@ -4197,42 +4197,42 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E5D60,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 440-byte body; receiver 0x005BA568 loaded at 0x004E5E50, call 0x004E5E55 to th20::Session::field_70_is_two at 0x00488850."
 0x004E5F30,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 359-byte body; receiver 0x005BA830 loaded at 0x004E5FE3, call 0x004E5FE8 to th20::SoundInf::clear_effect_requests at 0x004BA440."
 0x004E60A0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; SoundInf queues pause command six; complete 29-byte body; original call at 0x004E60B3 in 0x004E60A0.
-0x004E60C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E60C0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result panel lays out the native text animation and submits its sprite information; complete 363-byte body; original call at 0x004E5C78 in 0x004E5BD0.
 0x004E6230,authored,ItemLifecycleProtocol,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x005724A4; complete 20-byte body.
 0x004E6250,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 512-byte body; receiver 0x005BA568 loaded at 0x004E6259, call 0x004E625E to th20::Session::field_70_is_two at 0x00488850."
-0x004E6450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E6450,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; channel dispatches its original buffer virtual operation when active; complete 73-byte body; original call at 0x004E20BB in 0x004E2080.
 0x004E64A0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; SoundInf queues resume command seven; complete 29-byte body; original call at 0x004E64B3 in 0x004E64A0.
 0x004E64C0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x4; original call at 0x004E64CC in 0x004E64C0."
 0x004E6520,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004E5992, callback 0x004E6520, member 0x004E20D0."
-0x004E6530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E66A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E66B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E66D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E66F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E6530,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; embedded render queue fills the first free one of four 0x28-byte slots; complete 208-byte body; original call at 0x004E668A in 0x004E6600.
+0x004E6600,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation pool copies sprite data into the original render request; complete 149-byte body; original call at 0x004E5B1B in 0x004E59E0.
+0x004E66A0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; registered result draw callback forwards the original receiver; complete 13-byte body; original callback at 0x004E59A4 in 0x004E5980.
+0x004E66B0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; GameController reads its timer at +0x10 for the transition; complete 22-byte body; original call at 0x004E2193 in 0x004E20D0.
+0x004E66D0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Session reads the result counter at +0x78; complete 17-byte body; original call at 0x004E4ED0 in 0x004E4D50.
+0x004E66F0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Graphics reads its original transition word at +0xB40; complete 20-byte body; original call at 0x004E4AD1 in 0x004E2260.
+0x004E6710,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; SoundInf reads timing through the stream owner at +0x57C4; complete 33-byte body; original call at 0x004E5CC9 in 0x004E5BD0.
+0x004E6740,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; original Animation resolves its active sprite value through AnimationFile; complete 48-byte body; original call at 0x004E61DE in 0x004E60C0.
+0x004E6770,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; scene state reads its live +0xA8 word; complete 20-byte body; original call at 0x004E45BD in 0x004E2260.
+0x004E6790,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; CardPlay tests bit 1 of the live +0x25C flags; complete 25-byte body; original call at 0x004E5F3F in 0x004E5F30.
 0x004E67B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E67E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E67E0,authored,FrontResultState,authored,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf restores its original style, scale and formatting defaults; complete 190-byte body; original call at 0x004E4FB1 in 0x004E4D50."
 0x004E68A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E68C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E69A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E69D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E69F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E68C0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; SoundInf forwards the requested seek time to its stream owner; complete 49-byte body; original call at 0x004E4A63 in 0x004E2260.
+0x004E6900,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation event forwards the original receiver with event 5; complete 22-byte body; original call at 0x004E23C8 in 0x004E2260.
+0x004E6920,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1FC style field; complete 25-byte body; original call at 0x004E6894 in 0x004E67E0.
+0x004E6940,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Session writes the result counter at +0x78; complete 22-byte body; original call at 0x004E49E7 in 0x004E2260.
+0x004E6960,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A23C style field; complete 25-byte body; original call at 0x004E6817 in 0x004E67E0.
+0x004E6980,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1D8 style field; complete 25-byte body; original call at 0x004E680D in 0x004E67E0.
+0x004E69A0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result state stores its substate and resets the original timer; complete 39-byte body; original call at 0x004E5A3D in 0x004E59E0.
+0x004E69D0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; CardPlay sets bit 1 of the live +0x25C flags; complete 32-byte body; original call at 0x004E608D in 0x004E5F30.
+0x004E69F0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf assigns the original angle at +0x1A208; complete 39-byte body; original call at 0x004E688A in 0x004E67E0.
+0x004E6A20,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1DC style field; complete 25-byte body; original call at 0x004E4FCB in 0x004E4D50.
+0x004E6A40,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Session forwards the value to its original +0x88 subobject; complete 39-byte body; original call at 0x004E62D5 in 0x004E6250.
+0x004E6A70,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Session subobject stores the original requested value at +0x1F4; complete 25-byte body; original call at 0x004E6A5B in 0x004E6A40.
+0x004E6A90,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result mode update retains the previous mode and resets timers and pending entries; complete 94-byte body; original call at 0x004E5A33 in 0x004E59E0.
+0x004E6AF0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1F0 style field; complete 25-byte body; original call at 0x004E686D in 0x004E67E0.
+0x004E6B10,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; scene state writes the original floating-point value at +0xAC; complete 29-byte body; original call at 0x004E45A8 in 0x004E2260.
+0x004E6B30,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result owner clears animation flag 0 on both indexed handles; complete 71-byte body; original call at 0x004E606D in 0x004E5F30.
 0x004E6B80,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 78-byte body; game/pause.cpp:238 PauseInf at 0x004E6B84 to 0x004E1BA0.
 0x004E6BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6C00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
