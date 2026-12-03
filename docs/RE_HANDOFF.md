@@ -1,18 +1,10 @@
 # TH20 reconstruction handoff
 
 The active goal is at least 80% origin/boundary review across the candidate
-ledger. The latest callable reviews trace [public constructors and resets](ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md)
-and the [game bodies behind the invoke adapters](ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md).
-The [Motion](ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md) and [Session](ORIGIN_SESSION_STATE_REVIEW.md)
-reviews bind native value and state operations to original game receivers. The
-[allocator review](ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md) binds typed factories
-and lock-slot release paths. The [array lifetime review](ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md)
-resolves the shared nonthrowing construction iterator and its fixed-array wrappers.
-The [source-location review](ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md) verifies
-original diagnostic strings and their full owning functions. Original [Session and text](ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md)
-and [animation, sound and game-control](ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md)
-receivers establish callers; guarded switch tables are audited with their code.
-Prior families and proof paths are indexed in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
+ledger. The latest reviews bind [intrusive lists, workers and cursor/control](ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md)
+to original game callers and [PMR growth and rollback](ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md)
+to original allocator and vector operations. The [evidence index](EVIDENCE_INDEX.md)
+links earlier batches.
 No native build input changed; exact replay scope is zero.
 
 The latest canonical work is the
@@ -37,11 +29,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
 unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
-and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. The
-[format review](ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md) now includes the compressed
-switch tables and integral-format unwind paths. Trace their remaining buffer
-and numeric-conversion callees from those confirmed native roles. Keep mixed
-physical aliases pending.
+and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. Continue the
+PMR construction paths from their actual placement construction and element
+copy or move operations. Check retained type-bearing callers for origin-pending
+mapped groups. Keep mixed physical aliases pending.
 Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
 jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.

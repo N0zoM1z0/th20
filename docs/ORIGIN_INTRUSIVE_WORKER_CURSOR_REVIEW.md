@@ -1,0 +1,9 @@
+# Intrusive links, workers, and cursor/control origins
+
+Forty-two original bodies belong to game-authored protocols. FunctionChain insertion, dispatch and removal bind the intrusive-list and iterator operations to live links, including the lock registry's tracked enter/leave calls. The original static initializer constructs that same registry at `0x005C0240`. Graphics and ProgressSaveManager calls bind the worker start, detach, join and destruction paths. The worker's one-state unwind records release the worker lock guard; the worker destructor and the two iterator bodies use zero-state records.
+
+StoneMenu's original transition binds the cursor count and assignment operations. Related callers take the same embedded cursor address for assignment, selection testing, wrapping and snapshot. The original menu path at `0x00523440` passes its cursor at `+0x24` to both save and restore. The saved values travel through the cursor's stack and its exclusion vector. The game-controller predicates are bound to their animation, item, bullet, front and frame callers rather than inferred from flag offsets alone.
+
+The review decoded all 3,195 primary bytes and checked 256 trailing alignment bytes. Original call operands are corroborated by 42 retained body comparisons, with 21 retained caller controls identifying typed edges where available. The linked handlers, FuncInfo and unwind actions were checked separately. See `.analysis/origin-boundary/intrusive-worker-cursor/` for the per-entry records and attested listings.
+
+Three demonstrably mixed leaves remain pending: `0x0040F160` serves both game link operations and STL allocator access, `0x00412730` serves game field access and `std::list::size`, and `0x0046A570` is called by both `Worker::start` and the general-precision float conversion path. `0x00412540` remains pending for its other default-return aliases. The origin review changes no native source or exact acceptance.
