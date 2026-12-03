@@ -15,8 +15,9 @@ binds secure formatting, and the [locale review](ORIGIN_UCRT_LOCALE_SELECTION_RE
 binds modern and downlevel qualification helpers. The [interpolation review](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md)
 closes typed game construction and configuration methods. The [glyph storage review](ORIGIN_GLYPH_STL_STORAGE_REVIEW.md)
 binds PMR and `std::function` operations. The [TaskInf review](ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md)
-uses original vptr writes and unwind maps to resolve derived lifetimes and
-callbacks. Folded controls stay pending. No native input changed.
+and [sprite effect review](ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md) resolve derived
+lifetimes and virtual methods. Folded controls stay pending. No native input
+changed; exact replay scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored

@@ -1104,7 +1104,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00445BC0,authored,Animation,authored,high,"CORE/RECON-819; docs/ANIMATION_QUAD_TEXTURE_STATES_2725_STRICT_EXACT.md; entire original custom game-owned 2725B/699 x86 D3D9 ten-mode texture and three sampler-state caches, full actual 2768B including original 10-entry table, 50 original physical E8, 57 real PE HIGHLOW, only whole native exact acceptance, distinct from still-NONEXACT 3159B parent"
 0x00446690,authored,Animation,authored,high,"CORE/RECON-813; docs/ANIMATION_QUAD_BLEND_STAGE_1163_STRICT_EXACT.md; whole native 1163B true game-authored D3D9 texture stage state custom 4-case state machine, original full 25 E8, 29 PE HIGHLOW including 4 genuine original switch entries, natural MSVC code+table all exact"
 0x00446B30,unknown,ScalarMath,review,pending,"REF-035: natural complete cdecl float/double CRT wrapper, independent full native decode/caller/CALL/error-name/fallback evidence before anchors;156-unit/44-object cold replay and C++20/UBSan finite identities/quadrants/signed-zero checks pass. Original spelling and authored/compiler/library origin pending; CRT implementation/startup/error/NaN domains not accepted. Gameplay/ECL remaining1147 bodies pending. See docs/REFERENCE_GAMEPLAY_ECL_REVIEW.md."
-0x00446B60,unknown,AnimationCallback,review,unknown,"docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 57B/20-instruction callback-owner constructor; strict canonical replay 57/57. Publishes vtable 0x56E1AC, stores Animation* at callback+4 and registers this through Animation::set_callback. Original RTTI name is SprtFuncBaseInf; AnimationCallback is a maintained semantic alias, not an original class-name claim."
+0x00446B60,authored,AnimationCallback,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; SprtFuncBaseInf vptr 0x0056E1AC written at 0x00446B6A; complete 57-byte body.
 0x00446BA0,unknown,AnimationCallback,review,unknown,"docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 20B/9-instruction callback-owner base destructor; strict canonical replay 20/20. Restores vtable 0x56E1AC. Original RTTI name is SprtFuncBaseInf; AnimationCallback is a maintained semantic alias, not an original class-name claim."
 0x00446BC0,compiler,AnimationCallback,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056E1AC; 46-byte wrapper calls 0x00446BA0 and optionally sized delete(8). Previous evidence: docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 46B/18-instruction scalar deleting wrapper; strict canonical replay 46/46. Calls the base destructor and conditionally invokes external operator delete for exactly eight bytes when flag bit zero is set. Compiler deleting wrapper and callback RTTI identity remain separately classified; no game-authored origin is claimed.
 0x00446BF0,authored,Animation,authored,high,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; scripts/verify-animation-callback-leaves-native.py; Original native 28B/11-instruction thiscall Animation method; strict canonical replay 28/28. Stores the incoming callback at Animation+0x568 and returns that pointer in EAX; called by the original callback-owner constructor. Original source identifier spelling remains a descriptive reconstruction.
@@ -1697,29 +1697,29 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00460040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004600E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00460130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00460180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460180,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStoneInf vptr 0x0056EEC0 written at 0x00460196; complete 117-byte body.
 0x00460200,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EEC0; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(996).
-0x00460240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00460570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460240,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStoneInf slot at 0x0056EEC4; complete 810-byte body.
+0x00460570,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStoneInf slot at 0x0056EEC8; complete 165-byte body.
 0x00460620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00460800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460800,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original efflinestone.cpp:139 EffectLineStoneInf allocation label at 0x0056EED8; complete 47-byte body.
 0x00460830,unknown,EnemyDefeat,review,unknown,"CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete26-byte process Session-to-Context-to-Player routing, with existing independent Session/Context anchors. Full signed index and actual owner types are retained. Broader origin pending."
 0x00460850,authored,Player,authored,high,CORE/EXACT-209; docs/PLAYER_DIRECTION_EXACT_RECONSTRUCTION.md; real +0x614 Player spatial field and original game caller
 0x00460870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00460910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460910,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf vptr 0x0056EF30 written at 0x00460926; complete 141-byte body.
 0x004609A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EF30; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(1012).
-0x004609E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004609E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf slot at 0x0056EF34; complete 369-byte body.
 0x00460B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00460F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00460F30,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original efflinestone2.cpp:145 EffectLineStone2Inf allocation label at 0x0056EF48; complete 47-byte body.
 0x00460F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00461000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00461000,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectMenuWindowInf vptr 0x0056EFA0 written at 0x00461016; complete 103-byte body.
 0x00461070,unknown,Timer,review,pending,"REF-023: complete46-byte signed current>value predicate on existing actual16-byte Timer, thiscall bool/AL withRET4. Independent Options4DFE00 and Key4C5790/4C7160/4C6230 consumers use age and decrement thresholds; complete assembly reads current+4 only and preserves receiver. Natural shared semantic body, no relocations or owner facade. Original method spelling and authored/compiler/shared provenance remain pending; no authored credit. Cold canonical replay and public signed-edge checks pass."
 0x004610A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EFA0; 46-byte wrapper calls 0x0045C2A0 and optionally sized delete(72).
-0x004610D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00461140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004610D0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectMenuWindowInf slot at 0x0056EFA4; complete 111-byte body.
+0x00461140,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectMenuWindowInf slot at 0x0056EFA8; complete 462-byte body.
 0x00461310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004613A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004613D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004613A0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effmenuwindow.cpp:93 EffectMenuWindowInf allocation label at 0x0056EFB8; complete 47-byte body.
+0x004613D0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectMenuWindowInf slot at 0x0056EFB0; complete 208-byte body.
 0x004614A0,unknown,AnimationParameters,review,pending,"EXACT-065: Complete Enemy animation dispatcher (967 instruction and 77 alignment/table bytes), plus 19 actual argument/value/animation parameter bodies: 2218 instruction / 2295 comparison bytes. Actual PMR vector, handle, reference and mixed color/flag protocols independently bind every relocation. Frozen-source 481 units / 90 objects / 88842 disjoint bytes cold-replay. Owned O2/UBSan tests cover all 13 operations, 19 table entries/defaults, ordered reads, handle failure, growth, narrowing, interpolation, layer boundaries and flag retention. Whole 0048C010, laser/callback ownership, queues and whole-game linkage/runtime remain pending. See docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md."
 0x004614E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461510,unknown,ProgressRanges,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
@@ -1729,17 +1729,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00461690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004616E0,compiler,Dialogue,exclude,high,CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Pinned std::array aggregate has no written default constructor. Native count4/stride4/AnimationHandle callback and complete75-byte compiler constructor plus all5 emitted INT3 bytes strictly replay with complete shared flags5 noexcept support. Compiler-generated origin is excluded from authored credit.
-0x00461730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00461730,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf vptr 0x0056F014 written at 0x00461746; complete 270-byte body.
 0x00461840,unknown,EffectParameters,review,pending,"REF-027: complete natural typed value/member contribution, independently decoded whole native routine and owner consumers; canonical129-unit cold replay and dirty-padding/alias/raw-float tests pass. Original names and authored/compiler/shared origins pending; no whole Effect/Special State acceptance. See docs/REFERENCE_EFFECT_SPECIAL_REVIEW.md."
 0x00461860,unknown,ProgressRanges,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x00461880,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F014; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(436).
-0x004618C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00461B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00462C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004618C0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F018; complete 691-byte body.
+0x00461B80,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F01C; complete 4238-byte body.
+0x00462C10,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F020; complete 112-byte body.
 0x00462C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00463280,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effpyramid.cpp:379 EffectPyramidInf allocation label at 0x0056F038; complete 47-byte body.
 0x004632B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00463310,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F024; complete 2932-byte body / 3023-byte contribution.
 0x00463EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00463F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00463F20,authored,ProgressIntegrity,authored,high,"CORE/EXACT-165; docs/PROGRESS_INTEGRITY_BYTE_EXACT.md; Complete 134-byte game ProgressMetadata checksum using slot20 lock and byte return; native full body and six genuine bound destinations replay exact. Earlier CORE089 investigation and source presence are historical, not present exact status. CORE/EXACT-089: Whole native file protocol uses actual slot2 handle/IATs, slot3 PMR narrow log/error entry, slot20 SaveManager and real Profile/Metadata/default/RNG owners. Eight whole roots strictly replay1924 bytes and95 independently established relocations;23 entire SDK/EH support contributions receive no extra credit. Complete load574/native562, writer1274/native1198 and integrity125/native134 remain nonexact without partial units. Actual shared O2/UBSan protocol executes real threads, initializers, load/write/save, checksum, codec, allocator/log/I/O bodies over complete18-Profile/fallback/Metadata packets, backup ordering, reload, preservation, failure, short writes and real ordered malloc/free. Native write results are ignored and the closed process handle is not reset. Startup, pending resource read, Win32 and valid-input secure CRT remain explicit boundary fixtures. Full-body native custom record transformations, score.cpp diagnostics and independent game lock/handle/log state consumers corroborate authored origins; SDK helpers do not. Original range helper/source emission, Metadata sum expression, unchecked-access rejected hypothesis, CRT/global/resource startup and real disk/game runtime remain open. See docs/PROGRESS_FILE_IO_RECONSTRUCTION.md."
@@ -1772,45 +1772,45 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004645E0,authored,AnimationHandle,authored,high,CORE/EXACT-439; docs/ANIMATION_HANDLE_MAIN_FRAME_FORWARDERS_EXACT_RECONSTRUCTION.md; game main frame actual source and separate native resolver/position callee reference
 0x00464600,unknown,AnimationFile,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x00464640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004646E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004646E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectScreenSwitchInf vptr 0x0056F098 written at 0x0046471C; complete 175-byte body.
 0x00464790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00464800,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F098; 49-byte wrapper calls 0x00464790 and optionally sized delete(7560).
-0x00464840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004648E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464840,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectScreenSwitchInf slot at 0x0056F09C; complete 159-byte body.
+0x004648E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectScreenSwitchInf slot at 0x0056F0A0; complete 3816-byte body.
 0x004657D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00465960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004659A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00465960,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effscreenswitch.cpp:37 EffectScreenSwitchInf allocation label at 0x0056F0B0; complete 57-byte body.
+0x004659A0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectScreenSwitchInf slot at 0x0056F0A8; complete 743-byte body / 784-byte contribution.
 0x00465CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00465D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00465DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00465DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00465DF0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf vptr 0x0056F11C written at 0x00465E06; complete 91-byte body.
 0x00465E50,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F11C; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(268).
-0x00465E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004660A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00465E90,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F120; complete 520-byte body.
+0x004660A0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F124; complete 157-byte body.
 0x00466140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466270,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline.cpp:60 EffectShortLineEffectInf allocation label at 0x0056F138; complete 47-byte body.
 0x004662A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004663E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004663E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf vptr 0x0056F194 written at 0x004663F6; complete 91-byte body.
 0x00466440,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F194; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(388).
-0x00466480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466480,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F198; complete 520-byte body.
+0x00466690,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F19C; complete 157-byte body.
 0x00466730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466860,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline2.cpp:60 EffectShortLineEffect2Inf allocation label at 0x0056F1B0; complete 47-byte body.
 0x00466890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466990,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf vptr 0x0056F20C written at 0x004669A6; complete 63-byte body.
 0x004669D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466A20,unknown,Angle,review,pending,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
 0x00466A50,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F20C; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(11544).
-0x00466A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466A90,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf slot at 0x0056F210; complete 72-byte body.
+0x00466AE0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf slot at 0x0056F214; complete 304-byte body.
 0x00466C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466F80,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline3.cpp:83 EffectShortLineEffect3Inf allocation label at 0x0056F228; complete 47-byte body.
 0x00466FB0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00466FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00466FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1821,14 +1821,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004671A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004672E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004672E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf vptr 0x0056F288 written at 0x004672F6; complete 146-byte body.
 0x00467380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004673B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004673F0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F288; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(412).
-0x00467820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467820,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf slot at 0x0056F290; complete 146-byte body.
 0x004678C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00467C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467C20,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effstonegaugeline.cpp:130 EffectStoneGaugeLineInf allocation label at 0x0056F2A0; complete 47-byte body.
 0x00467C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467C90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
