@@ -26,7 +26,9 @@ struct ProgressMetadata {
     std::array<std::uint8_t, 32> music_heard{};
     std::uint8_t field_56[2]{}, field_58[8]{};
     std::int64_t field_60=0;
-    std::uint8_t field_68[128]{}, field_e8[64]{};
+    // Unlocked trophies; the title reads them through std::array::at.
+    std::array<std::uint8_t, 128> trophies{};
+    std::uint8_t field_e8[64]{};
     std::int32_t choices[2][4]={{0,8,8,8},{1,8,8,8}};
     std::int32_t extra_choices[2][4]={{0,8,8,8},{1,8,8,8}};
     std::array<std::uint32_t,9> stones={0,0,0,0,0,0,0,0,9};
@@ -60,7 +62,7 @@ static_assert(sizeof(ProgressMetadata)==0x1f8);
 static_assert(offsetof(ProgressMetadata, name)==0xc);
 static_assert(offsetof(ProgressMetadata, field_16)==0x16);
 static_assert(offsetof(ProgressMetadata, field_60)==0x60);
-static_assert(offsetof(ProgressMetadata, field_68)==0x68);
+static_assert(offsetof(ProgressMetadata, trophies)==0x68);
 static_assert(offsetof(ProgressMetadata, choices)==0x128);
 static_assert(offsetof(ProgressMetadata, extra_choices)==0x148);
 static_assert(offsetof(ProgressMetadata, stones)==0x168);

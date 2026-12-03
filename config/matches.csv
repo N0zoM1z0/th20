@@ -2153,3 +2153,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00522E20,th20::TitleInf::draw_score_entry,1559,matching,100.00,title_draw_score_entry,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
 0x005257F0,th20::TitleInf::draw_player_data,3502,matching,100.00,title_draw_player_data,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
 0x005284F0,th20::TitleInf::update_spell_select,1355,matching,100.00,title_update_spell_select,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x0052A700,th20::TitleInf::draw_main_menu,402,matching,100.00,title_draw_main_menu,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
+0x0052B480,th20::TitleInf::draw_achievements,1116,matching,100.00,title_draw_achievements,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
+0x0052CA70,th20::ProgressSaveManager::trophy_unlocked,180,matching,100.00,progress_trophy_unlocked,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
+0x0052F4E0,th20::trophy_text::line,88,matching,100.00,trophy_text_line,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
+0x0052F540,th20::trophy_text::title,70,matching,100.00,trophy_text_title,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay

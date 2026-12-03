@@ -22,6 +22,7 @@
 #include "Session.hpp"
 #include "SoundInf.hpp"
 #include "TextLine.hpp"
+#include "TrophyText.hpp"
 #include "Vector3.hpp"
 #include "WeaponStoneInfo.hpp"
 #include <cstring>
@@ -48,6 +49,12 @@ extern ReplayRecord* current_replay_record;
 extern const char* player_names[];
 // Full Japanese character names.
 extern const char* player_full_names[];
+// Sets the color of a main-menu entry from the cursor state and offsets
+// POSITION by the shake table (0x0046B590).
+void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor, std::int32_t flash,
+                      std::int32_t shake);
+// Main-menu entry labels, starting with "Game Start".
+extern const char* title_menu_labels[];
 // Nonzero while a scene task owns the screen; the title skips its draw.
 extern void* native_scene_task_5c49e8;
 extern const char* shot_names[];
@@ -1191,6 +1198,86 @@ std::int32_t TitleInf::draw_player_data() {
         position.y += 18.0f;
         current_ascii->set_color(0xFFFFFFFF);
         current_ascii->set_shadow(0);
+        break;
+    }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::draw_main_menu() {
+    switch (substate) {
+    case 2:
+    case 3:
+    case 4: {
+        Vector3 position(186.0f, 230.0f, 0.0f);
+        Vector3 saved;
+        current_ascii->set_font(7);
+        current_ascii->set_alignment(0, 1);
+        current_ascii->set_shadow(0);
+        for (std::int32_t entry = 0; entry < 10; entry++) {
+            saved = position;
+            style_menu_entry(&position, entry, &cursor_24, flash_timer, shake_timer);
+            current_ascii->render_format(position, title_menu_labels[entry]);
+            position = saved;
+            position.y += 23.0f;
+        }
+        current_ascii->set_alignment(1, 1);
+        current_ascii->set_font(0);
+        current_ascii->set_color(0xFFFFFFFF);
+        current_ascii->set_shadow_color(0xFF000000);
+        break;
+    }
+    }
+    return 0;
+}
+
+std::int32_t TitleInf::draw_achievements() {
+    switch (substate) {
+    case 1: {
+        Vector3 position(130.0f, 120.0f, 0.0f);
+        Vector3 row_start;
+        current_ascii->set_font(4);
+        current_ascii->set_shadow(1);
+        row_start = position;
+        for (std::int32_t trophy = 0; trophy < 41; trophy++) {
+            if (cursor_24.selected(trophy))
+                current_ascii->set_color(0xFFFFFFFF);
+            else
+                current_ascii->set_color(0xFF707070);
+            if (progress_save_manager_5c6108->trophy_unlocked(trophy))
+                current_ascii->render_number(position, trophy + 1, 2, ' ');
+            else
+                current_ascii->render_text(position, "--");
+            if (trophy % 10 == 9) {
+                position.x = row_start.x;
+                position.y += 34.0f;
+            } else {
+                position.x += 38.0f;
+            }
+        }
+        current_ascii->set_font(0);
+        current_ascii->set_shadow(0);
+        const std::int32_t unlocked = progress_save_manager_5c6108->trophy_unlocked(selected_trophy) ? 1 : 0;
+        current_ascii->set_field_1a1c8(0xFFFFFFFF);
+        if (unlocked)
+            current_ascii->set_color(0xFFFFFFFF);
+        else
+            current_ascii->set_color(0xFF808080);
+        current_ascii->set_shadow_color(0xFF000000);
+        current_ascii->set_field_1a1e4(5);
+        current_ascii->set_alignment(0, 1);
+        if (unlocked)
+            current_ascii->render_japanese_format(Vector3(320.0f, 340.0f, 0.0f), "%s",
+                                                  trophy_text::title(selected_trophy));
+        else
+            current_ascii->render_japanese_format(Vector3(320.0f, 340.0f, 0.0f), "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48");
+        current_ascii->render_japanese_format(Vector3(320.0f, 370.0f, 0.0f), "%s",
+                                              trophy_text::line(selected_trophy, unlocked, 0));
+        current_ascii->render_japanese_format(Vector3(320.0f, 400.0f, 0.0f), "%s",
+                                              trophy_text::line(selected_trophy, unlocked, 1));
+        current_ascii->render_japanese_format(Vector3(320.0f, 430.0f, 0.0f), "%s",
+                                              trophy_text::line(selected_trophy, unlocked, 2));
+        current_ascii->reset_style();
         break;
     }
     }

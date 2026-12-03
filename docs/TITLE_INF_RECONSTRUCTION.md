@@ -267,6 +267,22 @@ Findings:
   `0x0056F280`, `"_"` reuses the replay-save binding at `0x00572524`, and the single
   `__real@43300000` COMDAT (176.0f) is `0x0057566C`.
 
+## Main menu and achievements
+
+CLAUDE/TITLE-08 adds `draw_main_menu` (`0x0052A700`), `draw_achievements`
+(`0x0052B480`), `trophy_text::line`/`title` (`0x0052F4E0`/`0x0052F540`) and
+`ProgressSaveManager::trophy_unlocked` (`0x0052CA70`, lock 20), 1,776 bytes in all.
+
+- The main menu passes two Timers at TitleInf +0x5904 (shake step) and +0x5914
+  (confirm flash) to the cdecl entry styler `0x0046B590`, declared as
+  `style_menu_entry` and bound by address. The TitleInf constructor builds both
+  Timers.
+- `ProgressMetadata` +0x68 is `std::array<uint8_t, 128> trophies`, read through the
+  bounds-checked `at` (`0x0052C1B0`). `trophy_unlocked` returns `int`
+  (`test eax, eax` at both callers).
+- The trophy messages are a `Message*` table at `0x005C685C`; an entry whose `id`
+  differs from its index is unused.
+
 ## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
@@ -278,6 +294,6 @@ Findings:
   confirms all four Cursors, so the receiver type is unresolved. `0x00524C10`
   waits on it; its other callees (`unlock_all`, `StoneMenuInfo::close` and the
   spell-kind counter `0x004886B0`) are now known or trivial.
-- Remaining title draws: `0x0052A700` (main menu, needs `0x0046B590`), `0x005240D0`
-  (replay list, needs `0x0050A220`) and `0x0052B480` (achievements, needs
-  `0x0052F4E0`, `0x0052F540`, `0x0052CA70`).
+- Remaining title draw: `0x005240D0` (replay list). It needs `0x0050A220`
+  (ReplayRecord version text), `0x00488770` (stage state) and `0x0052C400`
+  (`PlayerTable` first-record score, which touches `Session.hpp`).

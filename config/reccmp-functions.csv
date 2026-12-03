@@ -2693,3 +2693,8 @@ th20::TitleInf::update_character_menu,0x00521060,function
 th20::TitleInf::draw_score_entry,0x00522E20,function
 th20::TitleInf::draw_player_data,0x005257F0,function
 th20::TitleInf::update_spell_select,0x005284F0,function
+th20::TitleInf::draw_main_menu,0x0052A700,function
+th20::TitleInf::draw_achievements,0x0052B480,function
+th20::ProgressSaveManager::trophy_unlocked,0x0052CA70,function
+th20::trophy_text::line,0x0052F4E0,function
+th20::trophy_text::title,0x0052F540,function

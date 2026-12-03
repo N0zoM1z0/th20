@@ -68,4 +68,10 @@ void ProgressSaveManager::unlock_all() {
     update_metadata();
 }
 
+std::int32_t ProgressSaveManager::trophy_unlocked(std::int32_t id) {
+    std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
+    verify_metadata();
+    return metadata().trophies.at(id) ? 1 : 0;
+}
+
 } // namespace th20

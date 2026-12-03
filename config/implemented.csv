@@ -2690,3 +2690,8 @@ th20::TitleInf::update_character_menu
 th20::TitleInf::draw_score_entry
 th20::TitleInf::draw_player_data
 th20::TitleInf::update_spell_select
+th20::TitleInf::draw_main_menu
+th20::TitleInf::draw_achievements
+th20::ProgressSaveManager::trophy_unlocked
+th20::trophy_text::line
+th20::trophy_text::title

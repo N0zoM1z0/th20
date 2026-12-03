@@ -60,7 +60,12 @@ public:
     std::int32_t entry_spells[5];
     // Player-data view: nonzero shows spell records instead of scores.
     std::int32_t show_spells;
-    std::uint8_t unresolved_58fc[0x28];
+    std::uint8_t unresolved_58fc[0x4];
+    // Trophy shown in the achievement view.
+    std::int32_t selected_trophy;
+    // Main-menu confirm effects: the shake step and the flash count.
+    Timer shake_timer;
+    Timer flash_timer;
     // Background mesh and the diagonal wave that moves across it.
     RenderMesh* background_mesh;
     std::int32_t field_5928;
@@ -143,6 +148,7 @@ static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
 static_assert(offsetof(TitleInf, track_count) == 0x47C);
 static_assert(offsetof(TitleInf, track_titles) == 0xC90);
 static_assert(offsetof(TitleInf, scroll_offset) == 0x56D0);
+static_assert(offsetof(TitleInf, shake_timer) == 0x5904);
 static_assert(offsetof(TitleInf, background_mesh) == 0x5924);
 static_assert(offsetof(TitleInf, wave_alpha) == 0x593C);
 static_assert(sizeof(TitleInf) == 0x5978);

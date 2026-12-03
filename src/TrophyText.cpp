@@ -24,4 +24,12 @@ const char* decode(const std::uint8_t* input) {
     return decoded_text;
 }
 
+const char* line(std::int32_t id, std::int32_t unlocked, std::int32_t row) {
+    return messages[id].id == id ? decode(messages[id].description[unlocked][row]) : nullptr;
+}
+
+const char* title(std::int32_t id) {
+    return messages[id].id == id ? decode(messages[id].title) : nullptr;
+}
+
 } // namespace th20::trophy_text
