@@ -78,6 +78,20 @@ extern void* native_scene_task_5c5b38;
 struct NoticeInf;
 // Creates the notice task for a saved metadata event (game/notice.cpp, 0x004DFB90).
 NoticeInf* create_notice(std::uint32_t event);
+// Option and help screens, opened from the main menu.
+struct OptionTaskInf;
+struct HelpInf;
+// Creates the option task at POSITION (game/option.cpp, 0x004E1080).
+OptionTaskInf* create_option_task(const Vector3* position);
+// Creates the help task (game/help.cpp, 0x004BFC70).
+HelpInf* create_help_task();
+// Help task: 0x004E6770 reads its finished word (+0xA8); 0x004E6B10 sets +0xAC.
+struct NativeTitleHelpTaskView {
+    std::int32_t finished_4e6770();
+    void set_field_ac_4e6b10(float value);
+};
+extern void* native_scene_task_5c60b8;
+extern void* native_scene_task_5c4d24;
 // Nonzero while a scene task owns the screen; the title skips its draw.
 extern void* native_scene_task_5c49e8;
 extern const char* shot_names[];
@@ -1419,6 +1433,46 @@ std::int32_t TitleInf::draw_replay_list() {
     return 1;
 }
 
+std::int32_t TitleInf::update_options() {
+    Vector3 position(140.0f, 80.0f, 0.0f);
+    switch (substate) {
+    case 0:
+        create_option_task(&position);
+        substate = 1;
+        mode_timer = 0;
+        break;
+    case 1:
+        if (native_scene_task_5c60b8 == nullptr) {
+            set_mode(1);
+            send_event_2(0);
+        }
+    }
+    return 0;
+}
+
+std::int32_t TitleInf::update_help() {
+    switch (substate) {
+    case 0:
+        if (handle_390 == 0)
+            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        spawn_handle(0x2D);
+        create_help_task();
+        substate = 1;
+        mode_timer = 0;
+        static_cast<NativeTitleHelpTaskView*>(native_scene_task_5c4d24)->set_field_ac_4e6b10(192.0f);
+        break;
+    case 1:
+        if (static_cast<NativeTitleHelpTaskView*>(native_scene_task_5c4d24)->finished_4e6770()) {
+            cancel_animation_handle(handle_390);
+            handle_390 = 0;
+            interrupt_and_clear_handle(0x2D);
+            set_mode(1);
+            release_scene_task_4217c0(native_scene_task_5c4d24);
+        }
+    }
+    return 0;
+}
+
 std::int32_t TitleInf::update_main_menu() {
     switch (substate) {
     case 0:
@@ -1804,7 +1858,7 @@ std::int32_t TitleInf::update_frame() {
         update_player_data();
         break;
     case 17:
-        update_mode_17();
+        update_help();
         break;
     case 15:
     score_entry:

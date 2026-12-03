@@ -2700,3 +2700,5 @@ th20::TitleInf::draw_replay_list
 th20::PlayerTable::score
 th20::TitleInf::update_frame
 th20::TitleInf::update_main_menu
+th20::TitleInf::update_help
+th20::TitleInf::update_options

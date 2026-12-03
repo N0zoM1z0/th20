@@ -134,7 +134,7 @@ public:
     std::int32_t update_spell_practice();
     std::int32_t update_replay_list();
     std::int32_t update_player_data();
-    std::int32_t update_mode_17();
+    std::int32_t update_help();
     std::int32_t update_score_entry();
     std::int32_t update_replay_save();
     std::int32_t update_achievements();

@@ -345,6 +345,14 @@ jump tables, `compare_size` 2,164).
 - TitleInf +0x474 is an AnimationHandle (the constructor builds it). The menu spawns
   it from the `title_v` file after 120 frames.
 
+## Option and help updates
+
+CLAUDE/TITLE-12 adds `update_options` (`0x00520FB0`, mode 3) and `update_help`
+(`0x005204C0`, mode 17, previously declared as `update_mode_17`). Both write `substate`
+directly instead of calling `set_substate`. The option and help task creators
+(`0x004E1080`, `0x004BFC70`) and the help task's `+0xA8`/`+0xAC` accessors are declared
+and bound by address.
+
 ## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In

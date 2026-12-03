@@ -80,7 +80,7 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-CLAUDE/TITLE-11 replayed only `src/TitleInf.cpp` (39 units). The checkpoint before it
+CLAUDE/TITLE-11 and TITLE-12 replayed only `src/TitleInf.cpp` (41 units). The checkpoint before it
 (CLAUDE/TITLE-10) changed `Session.hpp`, `ReplayRecords.hpp` and
 `TitleInf.hpp`. All 93 stale sources (524 units) were cold-built and replayed; all
 passed. Keep `build/claude-replay-canonical/` with the other canonical directories. Earlier checkpoint scopes are recorded in their own documents. Keep
