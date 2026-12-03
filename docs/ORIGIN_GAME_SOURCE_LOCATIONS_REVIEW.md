@@ -1,0 +1,7 @@
+# Game routines with original source-location operands
+
+Sixty-two original bodies pass a TH20 source-location string to a native diagnostic call. The 72 live operands name the original file, line and allocation context. Each string was read from the locked PE: the native `PUSH` operand and its `HIGHLOW` relocation point to that exact string, and the original instruction stream forwards it to the recorded callee. This verifies the origin of the caller, not of a callee that might be shared across files.
+
+The compact bomb and weapon-stone factories each select their own source location and typed allocator target. Other bodies include startup and input initialization, DirectSound stream setup, dialogue and message creation, replay loading and frame storage, and the pack reader's byte-buffer allocation. The replay bodies distinguish the three typed header allocations from the byte-buffer path at `0x0041F610`; repeated allocation sites in one function count only once.
+
+The 62 primary extents cover 21,350 code bytes and 431 separate trailing INT3 bytes. Attested listings and independent PE decoding agree after reconciling dead jumps omitted by Ghidra and the split `FWAIT`/`FNINIT` decode of the dialogue command's `FINIT`. Five C++ EH scopes retain their complete handler, FuncInfo, unwind map and cleanup targets. The per-entry listings, string cross-references, relocation inventory and audit are in `.analysis/origin-boundary/source-locations/`. No exact or mapping credit changed.

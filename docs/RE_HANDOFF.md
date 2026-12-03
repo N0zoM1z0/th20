@@ -8,7 +8,10 @@ reviews bind native value and state operations to original game receivers. The
 [allocator review](ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md) binds typed factories
 and lock-slot release paths. The [array lifetime review](ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md)
 resolves the shared nonthrowing construction iterator and its fixed-array wrappers.
-Prior families and retained proof paths are indexed in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
+The [source-location review](ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md) verifies
+original diagnostic strings and their full owning functions. Continue from
+original game resource and receiver evidence; use the reference inventory only
+for leads. Prior families and proof paths are indexed in [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md).
 No native build input changed; exact replay scope is zero.
 
 The latest canonical work is the

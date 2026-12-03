@@ -684,7 +684,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041E050,authored,WindowState,authored,high,"CLAUDE/EXACT-001; docs/WINDOW_LAYOUT_RECONSTRUCTION.md; WindowState screen-layout member; sole or principal native caller is the game layout routine 0x0041E050, called with window_state; strict exact unit."
 0x0041E770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041E790,library,ProgressFileSdk,exclude,high,"CORE/EXACT-128: Complete 55-byte native std::filesystem::path::string body, actual receiver/argument/result flow and pinned SDK implementation independently establish library origin. Whole fresh compiled callee agrees outside relocation fields; no standalone canonical unit or authored exact credit is claimed. This is independent support for the complete load root, whose own relocations are strictly replayed. See docs/PROGRESS_LOAD_LIFETIME_EXACT_RECONSTRUCTION.md."
-0x0041E7D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041E7D0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 2537-byte body; core/main.cpp:172 FuncCtrlInf at 0x0041E975 to 0x004187A0; core/main.cpp:173 SprtCtrlInf at 0x0041E98A to 0x00418830.
 0x0041F1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041F1D0,library,CrtFormatting,exclude,high,"docs/RENDERER_TEXT_NARROW_CRT_ABI.md; pinned SDK stdio implementation and native character-specific formatting path, full strict header-body replay"
 0x0041F220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -744,7 +744,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00421AD0,authored,InputState,authored,high,REF-006; independent input storage and producer/consumer protocol; complete canonical replay
 0x00421B00,authored,InputState,authored,high,"CORE/EXACT-501; docs/INPUT_DEVICE_POLL_3490_EXACT_RECONSTRUCTION.md; real 0x3D4 InputDevice receiver and original Windows input dispatch, graphics config, InputInf routing and InputButtonState history"
 0x004228B0,authored,InputState,authored,high,REF-006; independent input storage and producer/consumer protocol; complete canonical replay
-0x00422B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00422B00,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 96-byte body; core/pad.cpp:771 InputInf at 0x00422B04 to 0x0041F830.
 0x00422B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00422B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00422B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -849,7 +849,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00426330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00426370,unknown,Card,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x00426390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004263E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004263E0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 890-byte body; core/sound.cpp:255 CSoundManager at 0x00426439 to 0x004259A0.
 0x00426760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00426840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00426890,authored,SoundLoadingProtocol,authored,high,"CORE/EXACT-111: Complete SoundInf preload1146/load835/free119/destructor26 and actual Graphics preload getter26; five roots2152B. Real SDK GUID by-value factory ABI, 52B TrackFormat, four-field PreloadedTrack, original global-versus-receiver publication, lock2, requested-size short-read behavior, malloc/free family and event/thread/factory ordering. Complete preload EH42/FuncInfo36/map8/cleanup16 privately replay. Same-source O2/ASan/UBSan validates140 independent arithmetic/event/thread/factory failure cases, actual PMR throw/unwind and allocation/replacement failure. Startup, stream/COM/WaveReader/factory/find/reopen/thread execution and invalid CRT/CP932 domains remain undefined interfaces. Whole poll2920/native2948 remains private nonexact; no stream prefix or inert shaping is admitted. See docs/SOUND_PROTOCOL_RECONSTRUCTION.md. Frozen261-file graph passes761 strict units/147 fresh objects/144535 disjoint bytes. Five complete roots admitted; two main loading origins independently audited. Three supporting origins remain pending. Native custom game sound-loading protocol: sixteen per-game name slots, separate track-format records, locked per-track preload publication, original TH20 core/sound.cpp diagnostic provenance, and bespoke notification/thread/global Graphics orchestration. Independently attested whole command-dispatch caller invokes both roots. This is application source logic, distinct from PMR/CRT/SDK support; original type/method spelling is inferred."
@@ -1501,7 +1501,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004593F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004594D0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; zwave.cpp:209 CWaveFile at caller 0x00459DC4.
 0x00459520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00459530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00459530,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 255-byte body; core/zwave.cpp:278 LPDIRECTSOUNDBUFFER at 0x00459547 to 0x00447480.
 0x00459630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004596D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004597B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1512,8 +1512,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004599B0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056E748; 49-byte wrapper calls 0x00459900 and optionally sized delete(168).
 0x004599F0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x00459528; 49-byte wrapper calls 0x00459920 and optionally sized delete(160).
 0x00459A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00459A70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00459D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00459A70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 757-byte body; core/zwave.cpp:119 CWaveFile at 0x00459AAC to 0x004594D0; core/zwave.cpp:154 DSBPOSITIONNOTIFY at 0x00459BF1 to 0x00459350; core/zwave.cpp:173 CStreamingSound at 0x00459CFF to 0x004593F0.
+0x00459D70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 735-byte body; core/zwave.cpp:209 CWaveFile at 0x00459DB9 to 0x004594D0; core/zwave.cpp:237 DSBPOSITIONNOTIFY at 0x00459ECE to 0x00459350; core/zwave.cpp:256 CStreamingSound at 0x00459FDC to 0x004593F0.
 0x0045A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1530,7 +1530,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045AF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045AF40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045AFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045B150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045B150,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 701-byte body; core/zwave.cpp:322 LPDIRECTSOUNDBUFFER at 0x0045B20A to 0x00447480; core/zwave.cpp:336 DSBPOSITIONNOTIFY at 0x0045B2F0 to 0x00459350.
 0x0045B410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045B490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045B5F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1928,7 +1928,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046BA20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046C210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046C210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1823-byte body; game/ascii.cpp:1118 JapaneseStrInf at 0x0046C43D to 0x0046A1C0; game/ascii.cpp:1139 JapaneseStrInf at 0x0046C5A2 to 0x0046A1C0; EH 0x00568E31.
 0x0046C930,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x0056F5C4; complete 90-byte body.
 0x0046C990,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CA40,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
@@ -2024,7 +2024,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470ED0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00471050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00471060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00471060,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ascii.cpp:111 AsciiInf at 0x00471064 to 0x0046A170.
 0x004710C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004710F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2078,7 +2078,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00474E00,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x00474E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00474E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00474E70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00474E70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 555-byte body; game/background.cpp:601 StageFileHeaderInf at 0x00474EC3 to 0x0041F610.
 0x004750A0,authored,Animation,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x00475120,authored,Animation,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x00475150,authored,Animation,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
@@ -2100,7 +2100,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00477820,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00477711 and complete 30-byte body.
 0x00477840,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x004776F3 and complete 28-byte body.
 0x00477860,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00477736 and complete 28-byte body.
-0x00477880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00477880,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 96-byte body; game/background.cpp:136 BackGroundInf at 0x00477884 to 0x00471280.
 0x004778E0,authored,StageResource,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x00477910,authored,StageResource,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x00477960,authored,Bomb,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 67-byte allocate_object body; bomb.cpp:87 BombInf at caller 0x00478311.
@@ -2162,7 +2162,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004790A0,authored,Player,authored,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; Marks Player entity flag bit2 after Bomb pulse initialization.
 0x004790C0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004790E0,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Item effect calls preserve Item+BE4 position, script94, layer-1 and flags-zero forwarding into the custom File/VM producer with separate optional output and hidden result. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
-0x00479120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00479120,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/bomb_marisaa.cpp:172 BombMarisaAInf at 0x00479123 to 0x004783A0.
 0x00479140,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; bomb_reimua.cpp:295 BombReimuAInf at caller 0x0047A61E.
 0x004791D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00479280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2195,7 +2195,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047A560,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A7828; complete 78-byte motion_set_angle body.
 0x0047A5C0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A785B; complete 26-byte motion_set_speed body.
 0x0047A5E0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A7911; complete 38-byte motion_set_vector body.
-0x0047A610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0047A610,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/bomb_reimua.cpp:295 BombReimuAInf at 0x0047A613 to 0x00479140.
 0x0047A630,unknown,ScalarMath,review,pending,"EXACT-061: Whole Enemy movement update1675 and fourteen actual owner/interface functions; native Graphics0xDE8/Viewport0x16C/Configuration0xB0/AnimationFile0x70/Context0x30 and typed parent/controller/file protocol. Independent definitions, SDK/atomic/array/global consumers, complete flags5 EH and strict float-to-double CRT fabs are audited. Full frozen-source cold replay442units/84objects/84017disjointbytes; owned C++20/O2/UBSan movement/order/bounds/initialization checks pass. Fourteen supporting aliases/library/EH contributions have no duplicate credit. New origins pending; whole Enemy dispatcher, unresolved production lifetimes/resolution/spawn/global definitions and whole-game linkage remain open. See docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md."
 0x0047A660,library,EnemyShotAllocation,exclude,high,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md. Original std RTTI, installed headers and actual control/factory ABI independently establish library association; no authored credit."
 0x0047A710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2813,7 +2813,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049E010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049E050,authored,RenderMesh,authored,high,"CORE/EXACT-129: Native constructor/Enemy deformation and screen-surface callers establish the actual nine-word mesh, Session Context, per-view Window offsets, scaled UV conversion and28-byte adjacent-column Animation strip publication. These coupled TH20 owner/global/resource operations establish application-authored logic independently of byte matching; they are not generic SDK iteration or memory-copy helpers. Complete45-byte root strictly replays from fresh locked production objects with unchanged native boundaries and independently established relocations. Original source spelling, renderer state meaning, startup/native rendering and playable whole-game integration remain open. See docs/MESH_FLAGS_EXACT_RECONSTRUCTION.md."
 0x0049E080,authored,Effect,authored,high,CORE/EXACT-362; docs/EFFECT_SPAWN_FLAG4_VARIANT_EXACT_RECONSTRUCTION.md; original typed EffectInfo and AnimationFile flag4 virtual/lifecycle spawn route
-0x0049E0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049E0C0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/effect.cpp:213 EffectInf at 0x0049E0C4 to 0x0049CC90.
 0x0049E120,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0057031C."
 0x0049E160,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570354."
 0x0049E1A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00570338."
@@ -2860,7 +2860,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0440,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A05D0,authored,AsciiInf,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
-0x004A0600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0600,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 876-byte body; game/ending.cpp:128 EndingMsgInf at 0x004A093B to 0x0049E980.
 0x004A0970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2894,7 +2894,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0FB0,authored,Graphics,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x004A0FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1010,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ending.cpp:170 EndingInf at 0x004A1014 to 0x0049E930.
 0x004A1070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A10D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3040,7 +3040,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A5BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A5DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A7040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A7080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A7080,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 238-byte body; game/enemy.cpp:205 EclResourceInf at 0x004A70B2 to 0x004A2870.
 0x004A7170,authored,Enemy,authored,high,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent original native Enemy ECL/Enemy state/Motion gameplay caller, complete original E8/HIGHLOW/table and source whole exact"
 0x004A7310,unknown,EnemyHealth,review,pending,"REF-039: complete natural member on actual EnemyHealth28/EnemyPattern168 values. Native State constructor/receiver offsets, full PE flow including omitted4A3FDD jump, original full-EAX callers and independently decoded memset/fill/Timer/literal anchors precede probes. All175 units/50 cold objects/12236 disjoint bytes pass; independent dirty guarded C++20/UBSan construction, widened modular arithmetic and count/Timer/reset preservation tests pass. Original names/origins and full Enemy/Player/HUD/ANM/PMR/ECL/Services owners remain unaccepted. No whole-owner facade, prefix comparison, copied reference source or extra helper credit. See docs/REFERENCE_ENEMY_DAMAGE_REVIEW.md."
 0x004A7360,unknown,EnemyPattern,review,pending,"REF-039: complete natural member on actual EnemyHealth28/EnemyPattern168 values. Native State constructor/receiver offsets, full PE flow including omitted4A3FDD jump, original full-EAX callers and independently decoded memset/fill/Timer/literal anchors precede probes. All175 units/50 cold objects/12236 disjoint bytes pass; independent dirty guarded C++20/UBSan construction, widened modular arithmetic and count/Timer/reset preservation tests pass. Original names/origins and full Enemy/Player/HUD/ANM/PMR/ECL/Services owners remain unaccepted. No whole-owner facade, prefix comparison, copied reference source or extra helper credit. See docs/REFERENCE_ENEMY_DAMAGE_REVIEW.md."
@@ -3166,7 +3166,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AB9F0,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004ABA00,library,EnemyPhase,exclude,high,CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete relocation-free pinned STL vector size body; pointer difference divided by136. One complete raw target occurrence. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed.
 0x004ABA30,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Enemy movement calls preserve position/rotation, select flags8 and publish the returned handle in the movement record. Independent game policy and the complete File/VM callee establish authored forwarding. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
-0x004ABA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ABA70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 96-byte body; game/enemy.cpp:420 EnemyCtrlInf at 0x004ABA74 to 0x004A28C0.
 0x004ABAD0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; fps.cpp:61 FPSInf at caller 0x004AC1AF.
 0x004ABB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ABB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3181,7 +3181,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AC0E0,authored,WindowState,authored,high,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md; real 113B game-authored timestamp pipeline and three native child conversions anchored under exact 437B Device Frame
 0x004AC160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AC170,unknown,WindowState,review,medium,"CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md; Entire native original 46B time-wrapper source whole MSVC exact under /GS- without /sdl; all 3 original E8 sites and destination roles reproduced; author origin under review for generated chrono/CRT-like wrappers, no game-byte credit. Original 113B frame pipeline calls this source exact helper."
-0x004AC1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AC1A0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/fps.cpp:61 FPSInf at 0x004AC1A4 to 0x004ABAD0.
 0x004AC200,unknown,WindowState,review,medium,"CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md; Entire native original 42B time-wrapper source whole MSVC exact under /GS- without /sdl; all 3 original E8 sites and destination roles reproduced; author origin under review for generated chrono/CRT-like wrappers, no game-byte credit. Original 113B frame pipeline calls this source exact helper."
 0x004AC230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AC260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3557,7 +3557,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B9090,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B90E0,authored,CardSpell,authored,high,"CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md; full six-case bonus number UI, real 10-digit handles/2-result slots, signed score thresholds and repeated live ANM spawn, original Card602 true parents; whole source 1552B strictly relocated exact including original 7-case pointer table; GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md"
 0x004B96F0,authored,FrontInf,authored,high,"CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; Genuine native opcode548 and independent Graphics/Session/FrontInf owner/storage, complete pinned MSVC whole-body replay and short-circuit exercise: Complete 75-byte real FrontInf title animation method. If process_graphics.field_b0c_value()!=8 and !session.flag5_value(), calls real FrontInf::message_file at native +0x170 via AnimationFile::spawn(nullptr,0,-1,nullptr) with native hidden four-byte return temporary. Five independently mapped Graphics/Session globals, two getters and accepted ANM spawn. Tested 112 genuine owner short circuit/spawn/error scenarios; 199 affected strict units exact, Enemy whole root remains unaccepted."
-0x004B9740,unknown,FrontInf,review,pending,CORE/RECON-1207; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native branch and field semantics recovered; original source owner not proven and four bytes remain unmatched
+0x004B9740,authored,FrontInf,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 626-byte body; game/front.cpp:1199 MsgInf at 0x004B9975 to 0x004AE930.
 0x004B99C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B99F0,authored,Graphics,authored,high,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
 0x004B9AA0,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
@@ -3727,7 +3727,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BFBE0,unknown,Cursor,review,pending,REF-024: complete natural canonical contribution with independent native owner/consumer and library anchor evidence. Real PMR vector and two std::stack<int> owners; original constructor EH unresolved. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
 0x004BFC00,unknown,Cursor,review,pending,REF-024: complete natural canonical contribution with independent native owner/consumer and library anchor evidence. Real PMR vector and two std::stack<int> owners; original constructor EH unresolved. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
 0x004BFC20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BFC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BFC70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/help.cpp:86 HelpInf at 0x004BFC74 to 0x004BEDF0.
 0x004BFCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFDE0,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Original hit.cpp:73 HitCtrlInf diagnostic and actual custom allocator receiver/owner constructor establish application allocation. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
@@ -3864,7 +3864,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C6B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C7CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C7CB0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/keyconfig.cpp:74 KeyConfigTaskInf at 0x004C7CB4 to 0x004C5410.
 0x004C7D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4011,7 +4011,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D8560,authored,SceneResources,authored,high,"REF-012; native LoadingInf callers and game-specific resource order, independently confirmed dependencies and canonical replay"
 0x004D85A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D85B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D85C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D85C0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/loading.cpp:239 LoadingInf at 0x004D85C4 to 0x004D7EA0.
 0x004D8620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D86A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D8740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4032,14 +4032,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D8F80,authored,Graphics,authored,high,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md; Graphics (game/mother.cpp) draw-chain pass registered by 0x004DE1F0; strict exact unit.
 0x004D9040,authored,Graphics,authored,high,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md; Graphics (game/mother.cpp) draw-chain pass registered by 0x004DE1F0; strict exact unit.
 0x004D9120,authored,Graphics,authored,high,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md; Graphics (game/mother.cpp) draw-chain pass registered by 0x004DE1F0; strict exact unit.
-0x004D9210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D9210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 521-byte body; game/mother.cpp:501 BITMAPINFO at 0x004D9220 to 0x004D8740.
 0x004D9420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D94E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D95B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D97F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D97F0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 270-byte body; game/mother.cpp:483 Gdiplus::ImageCodecInfo at 0x004D982F to 0x004D86A0.
 0x004D9900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9940,unknown,GameRandomStream,review,pending,"EXACT-052: Shared FunctionChainNode construction/access, real recursive-mutex registry and locked GameRandom seed/next protocol. Complete native boundaries, callers, mutex/engine dependencies and independent relocation anchors audited. Full cold strict replay 372 units/67 objects/58232 disjoint bytes; owned C++20/UBSan recursion, cross-thread locking and seeded stream checks pass. Origin remains unknown; controller dispatch, iterator initialization policy and production global/thread lifetime stay pending. See docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md."
@@ -4091,7 +4091,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DDB20,authored,Graphics,authored,high,"CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md; Graphics game member on the process_graphics receiver with game startup, configuration or menu callers; strict exact unit."
 0x004DDF80,authored,Graphics,authored,high,"CORE/RECON-785; docs/GRAPHICS_DRAW_RENDERSTATES_276_STRICT_EXACT_RECONSTRUCTION.md; original game Graphics render cache own state E, actual 5993B custom Animation draw boss caller 1x, 92 whole original bytes and physical E8/HIGHLOW independently proven"
 0x004DDFE0,authored,Graphics,authored,high,"CORE/RECON-849; docs/GRAPHICS_DEPTH_WRITE_ENABLE_92_STRICT_EXACT.md; Whole original 92B/30 native x86 game Graphics ZWRITEENABLE cache transition, original real __fastcall ECX Graphics receiver and field +0xDBC, cache compare/store value1, original device SetRenderState(D3DRS_ZWRITEENABLE=14,1) via D3D9 vtbl +0xE4. Real game animation_pool pointer 0x005C0028 PE HIGHLOW at +0x17 and true original E8 at +0x1B to already exact 192B AnimationPoolOwner::flush_draws. Native 2136B game mesh renderer directly calls at +0x98, not a CRT/compiler thunk; original 92B/30 instruction whole method, pinned C++ 92/92B strict native COFF with two original relocation roles. Separate and distinct from existing original 92B disable-depth method at 0x004DDF80; count one 92B game-owned function once."
-0x004DE040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DE040,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 425-byte body; game/mother.cpp:424 BYTE at 0x004DE131 to 0x0041F610.
 0x004DE1F0,authored,Graphics,authored,high,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md; Graphics (game/mother.cpp) frame-chain function; registered or called by the Graphics chain registration 0x004DE1F0; strict exact unit.
 0x004DE360,authored,GraphicsMesh,authored,high,"CORE/EXACT-117: Whole mesh lifecycle/Graphics/Animation resource protocol with genuine owners and optional Animation** output. Entire contribution retained; independent anchors and3433 maintained O2/ASan/UBSan cases. Original spelling, loading, renderer VM lifetime/full link/runtime remain open; Frozen268-source graph passes781 strict units/153 fresh objects/147719 disjoint bytes. Eight physical roots admitted; whole grid creation remains nonexact. Maintained-body O2/ASan/UBSan passes3433 cases. Five support access/wrapper origins remain unknown. See docs/RENDER_MESH_RECONSTRUCTION.md. Custom TH20 mesh surface strip creation: the screen-surface consumer52C030 owns the nine-word mesh at+5924, releases it through the allocator/destroy_at/scalar-deleting chain, then allocates64x48 surface mesh through4712D0 which calls49CF80. The constructor binds application Context, chooses scripts13/14/15 from Window width and creates root/column animations on Graphics layers41/42; paired retirement releases root, vertices, positions, strip handles and strip storage in observed order. These target-specific creation/render/retirement consumers and complete native allocator/deleting bodies establish application origin separately from exactness. Original spelling/translation-unit partition remains inferred; support access/wrapper origins remain unknown."
 0x004DE430,authored,GraphicsMesh,authored,high,"CORE/EXACT-129: Independent native renderer consumer445550 shifts the Animation+4A0 byte by4, masks3 and compares3. The actual two-bit field4..5 assignment to3 explains the complete223-byte grid creator with7 independent relocations; prior uint8 promoted OR was224 bytes. Existing mode bits/owner extents are preserved; all140 prior affected units pass across24 fresh including objects. Complete256-byte-flag fixture domain and shared actual-owner semantic suites remain validation boundaries. Complete223-byte root strictly replays from fresh locked production objects with unchanged native boundaries and independently established relocations. Original source spelling, renderer state meaning, startup/native rendering and playable whole-game integration remain open. See docs/MESH_FLAGS_EXACT_RECONSTRUCTION.md."
@@ -4139,7 +4139,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DFB90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 100-byte body; game/notice.cpp:154 NoticeInf at 0x004DFB94 to 0x004DEA10.
 0x004DFC00,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; option.cpp:60 OptionTaskInf at caller 0x004E108F.
 0x004DFC50,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf constructor writes vptr 0x00572090 at 0x004DFC81; complete 189-byte body.
 0x004DFD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf destructor writes vptr 0x00572090 at 0x004DFD49; complete 152-byte body.
@@ -4152,7 +4152,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E0F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E0F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E0FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E1080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E1080,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/option.cpp:60 OptionTaskInf at 0x004E1084 to 0x004DFC00.
 0x004E10E0,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 187B PlayerRecord progress accumulator updater. Adds the requested amount, clears the sub-frame counter at the cap, clamps overflow to clamped_field_d8, emits sound 0x2E only while below the cap, and refreshes the FrontInf +0x6C seven-marker handles. All 143 non-relocation bytes match and all 11 native relocation targets resolve."
 0x004E11A0,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 172B PlayerRecord frame-tick for the +0xD0 sub-frame counter. Stops and clears at the d8 cap; otherwise accumulates the supplied tick, advances the +0xCC counter after three frames, and refreshes the FrontInf +0x6C marker group. All 140 non-relocation bytes match and all 8 native relocation targets resolve."
 0x004E1250,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 188B PlayerRecord +0xB8 progress increment. Clears the +0xC0 accumulator when already at the cap, adds the requested amount, clamps overflow and resets the accumulator, then refreshes the FrontInf +0x50 marker group. All 152 non-relocation bytes match and all 9 native relocation targets resolve."
@@ -4233,7 +4233,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6B30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E6B80,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 78-byte body; game/pause.cpp:238 PauseInf at 0x004E6B84 to 0x004E1BA0.
 0x004E6BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6C00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4738,7 +4738,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FFF60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFFE0,authored,Player,authored,high,CORE/EXACT-429; docs/PLAYER_HISTORY_AND_MOVEMENT_555_FRONTIER.md; independently original full Player frame caller and custom game state; 555B root remains nonexact
-0x004FFFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FFFF0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 104-byte body; game/player.cpp:313 PlayerInf at 0x004FFFF4 to 0x004F32B0.
 0x00500060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005000B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4901,13 +4901,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005081E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00508310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00508360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00508480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00508480,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1661-byte body; game/replay.cpp:48 ReplayFileHeaderInf at 0x005084DA to 0x00507000; game/replay.cpp:54 ReplayDataHeaderInf at 0x00508517 to 0x00506F80; game/replay.cpp:55 ReplayStageDataHeaderInf at 0x0050852D to 0x00507080.
 0x00508B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00508B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00508B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00508B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00508B90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 981-byte body; game/replay.cpp:708 ReplayFrameDataInf at 0x00508D1C to 0x0041F610; EH 0x0056A7A5.
 0x005091D0,unknown,InputState,review,pending,"REF-025: complete natural canonical contribution, independently observed owner/consumer and library call anchors. Actual typed records with implicit padding, or real InputButtonState array histories/individual Replay scalars; full cold relocation replay and portable state/padding checks pass. Original spelling and authored/compiler/shared origin pending, no authored credit; full SaveManager/Replay/lifetime remains open. See docs/REFERENCE_FUNCTION_REVIEW.md."
-0x00509280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00509280,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 2844-byte body; game/replay.cpp:530 void at 0x005095BB to 0x0041F610; game/replay.cpp:585 char at 0x0050994E to 0x0041F610; EH 0x0056A7E5.
 0x00509DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00509DD0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x8 at 0x005732EC; complete 59-byte body.
 0x00509E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4928,7 +4928,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050A1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A280,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
-0x0050A2E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050A2E0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 94-byte body; game/replay.h:140 ReplayRecDataInf at 0x0050A2E9 to 0x00507190.
 0x0050A340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4936,12 +4936,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050A430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A4D0,authored,Input,authored,medium,"CORE/ORIGIN-535; docs/GAME_OWNER_CONSTRUCTION_6057_EXACT_ORIGIN_AUDIT.md; immutable native whole code/PE E8/HIGHLOW, dedicated original game-specific owner class and native replay; confidence high with original game caller provenance, medium where only unknown constructor wrappers, virtual dispatch or no direct E8 callers"
-0x0050A6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050A6B0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 315-byte body; game/replay.cpp:818 ReplayStageDataHeaderInf at 0x0050A6C6 to 0x00507080.
 0x0050A7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050A8E0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 74-byte body; game/replay.cpp:188 ReplayInf at 0x0050A8E4 to 0x00507100.
+0x0050A930,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 95-byte body; game/replay.cpp:169 ReplayInf at 0x0050A934 to 0x00507100.
 0x0050A990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4983,7 +4983,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050FC10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050FC50,authored,ProgressSaveManager,authored,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md
 0x0050FC90,unknown,ProgressSaveManager,review,pending,"CORE/EXACT-087: Complete actual SaveManager parser uses the44-byte header, real C-heap allocator/free, archive cipher/decoder, member checksum and2x9 Profile matrix plus independent fallback/Metadata. Parser remains whole nonexact813/native824; no prefix unit or absorption. Complete signed-extent checksum80 is strict exact. Actual O2/UBSan encrypted synthetic files execute all18 selectors, fallback, complete CR/ST records, default/header rejection, checksum/version/size rejection, unknown-magic interruption, copy-before-negative-remaining and real backup/parse/copy-back. Host Metadata tests check all members; full native REP MOVSD/padding remains x86 evidence. Startup and load/save I/O are explicit fixtures; serialization, native malformed UB domains and game runtime remain open. The086 array-delete fixture/heap-family claim was incorrect and is superseded: native41F670 is release_bytes/free, with buffers from41F610 malloc. Production/test now use that real family with a shared null-safe reset protocol; current complete lifecycle candidates198/199,68/70,304/299 remain nonexact. Source-local diagnostics establish parser authored origin independently; original class spelling and checksum origin remain unknown. See docs/PROGRESS_FILE_PARSE_RECONSTRUCTION.md."
-0x0050FCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050FCE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 26-byte body; game/score.cpp:118 ScoreInf at 0x0050FCE3 to 0x0050ADC0.
 0x0050FD00,authored,ItemRewardPopupQueue,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; smallscore.cpp:57 SmallScoreInf at caller 0x005108DF.
 0x0050FD50,unknown,ScoreEntry,review,pending,"REF-032: complete natural constructor on actual68/8/8-byte display/overlay values, independently confirmed by native enclosing-owner construction and float/record consumers.149-unit/41-object cold canonical replay and dirty-storage C++20/UBSan checks pass. Original spelling and authored/compiler origin pending.672-body batch ongoing; see docs/REFERENCE_OVERLAY_HUD_SCORE_COMPLETION_REVIEW.md."
 0x0050FDD0,authored,ItemRewardPopupQueue,authored,high,GPT61/EXACT-CONTEXT-PLAYER-POPUP-01; docs/CONTEXT_PLAYER_POPUP_LIFETIME_EXACT.md
@@ -5019,7 +5019,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00511530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511570,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005115C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005115C0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 115-byte body; game/stageclear.cpp:89 StageClearInf at 0x005115DB to 0x00510930.
 0x00511640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511660,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005742B4."
 0x005116A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x005742B4."
@@ -5076,7 +5076,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005141C0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x005141FA and complete 25-byte body.
 0x005141E0,authored,Interpolation,authored,medium,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00512650 and complete 87-byte body.
-0x00514240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00514240,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 26-byte body; game/stoneenemy.cpp:67 StoneEnemyCtrlInf at 0x00514243 to 0x005117E0.
 0x00514260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005142B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5246,7 +5246,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051CB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051CC20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051CC20,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 91-byte body; game/stonemenu.cpp:302 StoneMenuInf at 0x0051CC24 to 0x00515250.
 0x0051CC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051CCF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5323,7 +5323,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052A8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052B480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052B8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 344-byte body; game/title.cpp:5302 RenderMeshInf at 0x0052C0AE to 0x004712D0; EH 0x0056808D.
 0x0052C190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5373,7 +5373,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052CF40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CF70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0xC at 0x00574FC8; complete 16-byte body.
 0x0052CF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CFE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CFE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 90-byte body; game/title.cpp:219 TitleInf at 0x0052CFF0 to 0x0051D900.
 0x0052D040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052D070,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757D8."
 0x0052D0A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757F4."
@@ -5426,7 +5426,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052DF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052DF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052E210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052E210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1308-byte body; game/trophy.cpp:92 TrophyMsgInf at 0x0052E270 to 0x0052D5C0; EH 0x0056AFC6.
 0x0052E730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E7A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005757D8; complete native 47-byte body.
@@ -5473,7 +5473,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052F800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F900,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 165-byte body; game/trophy.cpp:181 TrophyInf at 0x0052F94D to 0x0052D690.
 0x0052F9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052FA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052FAD0,unknown,ItemSpawnProtocol,review,pending,"CORE/EXACT-107: Maintained complete1576B primary Item spawn and eight real direct/lifetime roots; nine roots1830B/48 independently anchored relocations. Actual Item/ItemInf/Record/Session/Bullet/Animation/Weapon owners, 128B script table, 120B base Weapon table and real two-argument ANM wrapper. Whole root branches/final returns and complete support independently audited. O2/ASan/UBSan checks real pools, observers, modulo counters, point conversion, NaN clamp, global bonus recursion/Y-before-X RNG, effect/bind/file reread ordering and actual bulk spawn. Shared prepend66 remains nonexact at five register/operand bytes; no inert source shaping. Original effect/ANM VM/resource-owning retirement/virtual gameplay/RTTI/full link/runtime remain open. See docs/ITEM_MAIN_RECONSTRUCTION.md. Frozen256-file graph passes756 strict units/145 fresh objects/142383 disjoint bytes; whole protocol admitted. Eight support/lifetime origins remain pending; primary origin is independently audited from native gameplay consumers."
@@ -5500,7 +5500,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00530580,unknown,WeaponStone,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005305A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005305C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005305F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005305F0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue.cpp:39 StoneBlueReimuInf at 0x005305F3 to 0x0052FA40.
 0x00530610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005306A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005306E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x58 at 0x005759B0; complete 32-byte body.
@@ -5510,17 +5510,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005309D0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x38 at 0x00575990; complete 37-byte body.
 0x00530A00,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x50 at 0x005759A8; complete 189-byte body.
 0x00530AC0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x5C at 0x005759B4; complete 24-byte body.
-0x00530AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530AE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue2.cpp:51 StoneBlueReimu2Inf at 0x00530AE3 to 0x00530610.
 0x00530B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530BD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisa2Inf slot +0x50 at 0x00575A74; complete 189-byte body.
-0x00530C90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530C90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue2_m.cpp:52 StoneBlueMarisa2Inf at 0x00530C93 to 0x00530B00.
 0x00530CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530D60,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisaInf slot +0x28 at 0x00575B1C; complete 134-byte body.
 0x00530DF0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisaInf slot +0x2C at 0x00575B20; complete 134-byte body.
 0x00530E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponblue_m.cpp:39 StoneBlueMarisaInf at 0x00531033 to 0x00530CB0.
 0x00531050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5533,7 +5533,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00531400,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x38 at 0x00575BFC; complete 87-byte body.
 0x00531460,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x50 at 0x00575C14; complete 236-byte body.
 0x00531550,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x5C at 0x00575C20; complete 35-byte body.
-0x00531580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531580,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen.cpp:59 StoneGreenReimuInf at 0x00531583 to 0x00531070.
 0x005315A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005315C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5545,7 +5545,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00531A50,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x50 at 0x00575CE0; complete 351-byte body.
 0x00531BB0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x60 at 0x00575CF0; complete 17-byte body.
 0x00531BD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x74 at 0x00575D04; complete 28-byte body.
-0x00531BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531BF0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen2.cpp:73 StoneGreenReimu2Inf at 0x00531BF3 to 0x005315C0.
 0x00531C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5554,26 +5554,26 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00531E80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x54 at 0x00575DB4; complete 419-byte body.
 0x00532030,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x50 at 0x00575DB0; complete 354-byte body.
 0x005321A0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x60 at 0x00575DC0; complete 19-byte body.
-0x005321C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005321C0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen2_m.cpp:72 StoneGreenMarisa2Inf at 0x005321C3 to 0x00531C30.
 0x005321E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005322C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532310,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weapongreen_m.cpp:59 StoneGreenMarisaInf at 0x00532313 to 0x005321E0.
 0x00532330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005323C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005323E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimuInf slot +0x38 at 0x00575F34; complete 87-byte body.
 0x00532440,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimuInf slot +0x74 at 0x00575F70; complete 24-byte body.
-0x00532460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532460,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred.cpp:42 StoneRedReimuInf at 0x00532463 to 0x00532330.
 0x00532480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532530,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimu2Inf slot +0x38 at 0x00575FFC; complete 37-byte body.
-0x00532560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532560,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred2.cpp:35 StoneRedReimu2Inf at 0x00532563 to 0x00532480.
 0x00532580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532630,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred2_m.cpp:36 StoneRedMarisa2Inf at 0x00532633 to 0x00532580.
 0x00532650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005326E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532700,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponred_m.cpp:37 StoneRedMarisaInf at 0x00532703 to 0x00532650.
 0x00532720,authored,WeaponStoneProgressCallback,authored,high,CORE/EXACT-1203
 0x00532740,authored,Allocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x00534436, recursive lock slot 1."
 0x005327B0,authored,Allocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; weaponstone.cpp:256 WeaponStoneInf at caller 0x00534DDF.
@@ -5647,7 +5647,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005357A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005357C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005357F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005357F0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponyellow.cpp:71 StoneYellowReimuInf at 0x005357F3 to 0x00534E50.
 0x00535810,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576520."
 0x00535850,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00576520."
 0x005358C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576504."
@@ -5689,7 +5689,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00536AA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00576510; complete native 16-byte body.
 0x00536AB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00576548; complete native 16-byte body.
 0x00536AC0,authored,PlayerOption,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x00536D50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536D50,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponyellow2.cpp:81 StoneYellowReimu2Inf at 0x00536D53 to 0x00535B40.
 0x00536D70,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576644."
 0x00536DB0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x00576644."
 0x00536E20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 53-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x00576628."
@@ -5725,7 +5725,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00537EB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057666C; complete native 16-byte body.
 0x00537EC0,authored,PlayerOption,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x00538160,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
-0x005381B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005381B0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponyellow2_m.cpp:81 StoneYellowMarisa2Inf at 0x005381B3 to 0x005370A0.
 0x005381D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00538260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00538290,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x58 at 0x005766D8; complete 220-byte body.
@@ -5737,13 +5737,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00538620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005388C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x50 at 0x005766D0; complete 180-byte body.
 0x00538980,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x5C at 0x005766DC; complete 33-byte body.
-0x005389B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005389B0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/weaponyellow_m.cpp:72 StoneYellowMarisaInf at 0x005389B3 to 0x005381D0.
 0x005389D0,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
 0x00538A30,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
 0x00538A50,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00576790; 46-byte wrapper calls 0x005389D0 and optionally sized delete(12).
 0x00538A80,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0057676C; 46-byte wrapper calls 0x00538A30 and optionally sized delete(4).
 0x00538AB0,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
-0x00538AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00538AF0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 248-byte body; pack/File.cpp:162 void at 0x00538B2B to 0x0041F610.
 0x00538BF0,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
 0x00538C20,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
 0x00538C50,authored,Archive,authored,medium,"CORE/ORIGIN-535; docs/GAME_OWNER_CONSTRUCTION_6057_EXACT_ORIGIN_AUDIT.md; immutable native whole code/PE E8/HIGHLOW, dedicated original game-specific owner class and native replay; confidence high with original game caller provenance, medium where only unknown constructor wrappers, virtual dispatch or no direct E8 callers"
