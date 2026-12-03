@@ -72,4 +72,10 @@ void Session::set_field_2bc(std::int32_t value) { field_2bc = value; }
 void Session::set_field_74(std::int32_t value) { field_74 = value; }
 void Session::set_flag5(std::uint32_t value) { flags.flag56_fields.bit5 = value; }
 void Session::set_flag6(std::uint32_t value) { flags.flag56_fields.bit6 = value; }
+void Session::set_player_field_08(std::int32_t value) {
+    contexts[0].player_record()->set_field_08(value);
+}
+void Session::set_player_field_0c(std::int32_t value) {
+    contexts[0].player_record()->set_field_0c(value);
+}
 } // namespace th20

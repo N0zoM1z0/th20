@@ -47,6 +47,10 @@ extern std::int32_t native_stage_entry_mode_5c6128;
 extern std::int32_t title_resume_selection;
 // Selection most recently confirmed or cancelled in the resume menu.
 extern std::int32_t title_last_selection;
+// Difficulty restored when the difficulty menu is left.
+extern std::int32_t title_saved_difficulty;
+// Selection that the following menu starts from.
+extern std::int32_t title_next_selection;
 
 // Channel-0 input read. The odd-channel guard is a compile-time false that the
 // native /Od build still evaluates before testing the view pointer.
@@ -323,7 +327,7 @@ std::int32_t TitleInf::update_three_option_menu() {
         interrupt_and_clear_handle(slot);
         spawn_handle(slot);
         send_event_3(slot);
-        interrupt_handle(slot, cursor_24 + 7);
+        interrupt_handle(slot, static_cast<std::int16_t>(cursor_24 + 7));
         spawn_handle(46);
         set_substate(1);
     case 1:
@@ -338,7 +342,7 @@ std::int32_t TitleInf::update_three_option_menu() {
         if (cursor_24.changed()) {
             process_sound.request_effect(10, 0);
             send_event_3(slot);
-            interrupt_handle(slot, cursor_24 + 7);
+            interrupt_handle(slot, static_cast<std::int16_t>(cursor_24 + 7));
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
             set_substate(4);
@@ -398,7 +402,7 @@ std::int32_t TitleInf::update_resume_menu() {
             cursor_24 = title_resume_selection;
             title_resume_selection = -1;
             send_event_3(85);
-            send_event(85, cursor_24 + 7);
+            send_event(85, static_cast<std::int16_t>(cursor_24 + 7));
             send_event(85, 6);
             send_event_3(0x88);
             goto finish;
@@ -408,7 +412,7 @@ std::int32_t TitleInf::update_resume_menu() {
         if (mode_timer.greater_than(10)) {
             set_substate(2);
             send_event_3(85);
-            interrupt_handle(85, cursor_24 + 7);
+            interrupt_handle(85, static_cast<std::int16_t>(cursor_24 + 7));
             send_event_3(0x88);
         }
         break;
@@ -419,7 +423,7 @@ std::int32_t TitleInf::update_resume_menu() {
         if (cursor_24.changed()) {
             process_sound.request_effect(10, 0);
             send_event_3(85);
-            interrupt_handle(85, cursor_24 + 7);
+            interrupt_handle(85, static_cast<std::int16_t>(cursor_24 + 7));
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
             set_substate(4);
@@ -451,6 +455,117 @@ std::int32_t TitleInf::update_resume_menu() {
             interrupt_and_clear_handle(85);
             send_event(12, 48);
             set_mode(7);
+            cursor_24.restore();
+        }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::update_difficulty_menu() {
+    std::int32_t slot = session.mode() < 4 ? 0x3A : 0x3B;
+    switch (substate) {
+    case 0:
+        if (handle_390 == 0)
+            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        cursor_24.set_count(session.mode() < 4 ? 4 : 1);
+        cursor_24.set_wrapping(0);
+        interrupt_and_clear_handle(slot);
+        spawn_handle(slot);
+        send_event_3(slot);
+        interrupt_handle(slot, static_cast<std::int16_t>(cursor_24 + 7 + 6));
+        if (native_stage_entry_mode_5c6128 == 4) {
+            cursor_24 = session.mode();
+            send_event_3(slot);
+            send_event(slot, static_cast<std::int16_t>(cursor_24 + 7));
+            send_event(slot, 6);
+            find_child(slot, cursor_24.current_value() + 0x30).interrupt(2);
+            goto finish;
+        }
+        spawn_handle(0x22);
+        set_substate(1);
+        if (session.mode() < 4) {
+            if (!progress_save_manager_5c6108->statistic_complete(0))
+                find_child(slot, 0x11).clear_flag0_recursively();
+            if (!progress_save_manager_5c6108->statistic_complete(1))
+                find_child(slot, 0x12).clear_flag0_recursively();
+            if (!progress_save_manager_5c6108->statistic_complete(2))
+                find_child(slot, 0x13).clear_flag0_recursively();
+            if (!progress_save_manager_5c6108->statistic_complete(3))
+                find_child(slot, 0x14).clear_flag0_recursively();
+        } else {
+            if (!progress_save_manager_5c6108->statistic_complete(4))
+                find_child(slot, 0x15).clear_flag0_recursively();
+        }
+    case 1:
+        if (mode_timer.greater_than(6)) set_substate(2);
+        break;
+    case 2:
+        if (session.mode() < 4) {
+            cursor_24.snapshot();
+            if (TITLE_INPUT(repeated_or_pressed, 0x10) || TITLE_INPUT(repeated_or_pressed, 0x40))
+                cursor_24.prev();
+            if (TITLE_INPUT(repeated_or_pressed, 0x20) || TITLE_INPUT(repeated_or_pressed, 0x80))
+                cursor_24.next();
+            if (cursor_24.changed()) {
+                process_sound.request_effect(10, 0);
+                send_event_3(slot);
+                interrupt_handle(slot, static_cast<std::int16_t>(cursor_24 + 7));
+            }
+        }
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            set_substate(4);
+            process_sound.request_effect(9, 0);
+            interrupt_and_clear_handle(slot);
+            break;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            interrupt_handle(slot, 6);
+            if (session.mode() < 4)
+                find_child(slot, cursor_24.current_value() + 0x30).interrupt(2);
+            else
+                find_child(slot, 0x34).interrupt(2);
+            set_substate(3);
+            process_sound.request_effect(7, 0);
+            break;
+        }
+        break;
+    case 3:
+        if (mode_timer.at_least(14)) {
+            interrupt_and_clear_handle(0x22);
+        finish:
+            set_mode(6);
+            if (session.mode() < 4) {
+                session.set_mode(cursor_24.current_value());
+                title_saved_difficulty = session.mode();
+            }
+            cursor_24.save();
+            cursor_24.set_wrapping(1);
+            cursor_24.set_count(2);
+            cursor_24 = title_next_selection;
+            session.set_player_field_08(title_next_selection);
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(6)) {
+            interrupt_and_clear_handle(0x22);
+            if (session.field_70_nonzero()) {
+                title_saved_difficulty = cursor_24.current_value();
+                session.set_mode(title_saved_difficulty);
+                set_mode(1);
+                cancel_animation_handle(handle_390);
+                handle_390 = 0;
+                set_mode(1);
+            } else if (session.mode() < 4) {
+                set_mode(1);
+                session.set_mode(cursor_24.current_value());
+                title_saved_difficulty = cursor_24.current_value();
+            } else {
+                session.set_mode(title_saved_difficulty);
+                set_mode(1);
+                cancel_animation_handle(handle_390);
+                handle_390 = 0;
+                set_mode(1);
+            }
             cursor_24.restore();
         }
     }

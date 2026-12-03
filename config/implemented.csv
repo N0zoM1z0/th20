@@ -2661,3 +2661,14 @@ th20::ProgressSaveManager::statistic_complete
 th20::ProgressSaveManager::any_player_configuration_available
 th20::Cursor::clear_exclusions
 th20::TitleInf::update_resume_menu
+th20::EffectMenuWindowInf::configure
+th20::Animation::set_scale_mode
+th20::EffectShortLineEffect3Inf::EffectShortLineEffect3Inf
+th20::Timer::minus
+th20::EffectShortLineEffect3Inf::update
+th20::EffectShortLineEffect3Inf::draw
+th20::ShortLine3Segment::draw
+th20::spawn_short_line3_effect
+th20::Session::set_player_field_08
+th20::TitleInf::update_difficulty_menu
+th20::Session::set_player_field_0c

@@ -2124,3 +2124,14 @@ address,name,size,status,match_percent,unit,evidence
 0x0052C7B0,th20::ProgressSaveManager::any_player_configuration_available,180,matching,100.00,progress_any_player_configuration_available,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004E68A0,th20::Cursor::clear_exclusions,23,matching,100.00,cursor_clear_exclusions,CLAUDE/TITLE-06; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00528FC0,th20::TitleInf::update_resume_menu,1104,matching,100.00,title_update_resume_menu,CLAUDE/TITLE-06; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00461310,th20::EffectMenuWindowInf::configure,133,matching,100.00,effect_menu_window_configure,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x004614E0,th20::Animation::set_scale_mode,40,matching,100.00,animation_set_scale_mode,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00466990,th20::EffectShortLineEffect3Inf::EffectShortLineEffect3Inf,63,matching,100.00,effect_short_line3_ctor,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00466A00,th20::Timer::minus,22,matching,100.00,timer_minus,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00466A90,th20::EffectShortLineEffect3Inf::update,72,matching,100.00,effect_short_line3_update,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00466AE0,th20::EffectShortLineEffect3Inf::draw,304,matching,100.00,effect_short_line3_draw,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00466C10,th20::ShortLine3Segment::draw,83,matching,100.00,short_line3_segment_draw,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00466F80,th20::spawn_short_line3_effect,47,matching,100.00,effect_short_line3_spawn,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x0050A3E0,th20::Session::set_player_field_08,47,matching,100.00,session_set_player_field_08,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00521BC0,th20::TitleInf::update_difficulty_menu,2047,matching,100.00,title_update_difficulty_menu,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x0052CF40,th20::Session::set_player_field_0c,47,matching,100.00,session_set_player_field_0c,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay

@@ -13,6 +13,7 @@ std::int32_t AnimationCallback::update() { return 0; }
 std::int32_t AnimationCallback::draw() { return 0; }
 std::int32_t AnimationCallback::slot_0c() { return 0; }
 std::int32_t AnimationCallback::interrupt(std::int32_t) { return 0; }
+std::int32_t AnimationCallback::slot_14(std::int32_t) { return 0; }
 AnimationCallback* Animation::set_callback(AnimationCallback* value) {
     callback = value;
     return value;

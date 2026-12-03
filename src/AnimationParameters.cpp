@@ -78,6 +78,7 @@ void Animation::set_flag_byte_01(std::uint8_t value) {
 }
 namespace th20 {
 void Animation::update_layer() {}
+void Animation::set_scale_mode(std::uint8_t mode) { base.flags.scale_mode = mode; }
 void Animation::set_layer(std::int32_t layer) {
     base.field_14 = layer;
     update_layer();

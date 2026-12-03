@@ -110,6 +110,9 @@ struct Session {
     void set_field_74(std::int32_t value);
     void set_flag5(std::uint32_t value);
     void set_flag6(std::uint32_t value);
+    // Forward to the primary context's PlayerRecord.
+    void set_player_field_08(std::int32_t value);
+    void set_player_field_0c(std::int32_t value);
 };
 extern Session session;
 PlayerTable& player_table();

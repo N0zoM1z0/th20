@@ -65,6 +65,8 @@ public:
     std::int32_t update_three_option_menu();
     // Seven-entry menu that can resume a saved selection; confirms to mode 19.
     std::int32_t update_resume_menu();
+    // Difficulty menu (four entries, or the single extra entry in modes 4+).
+    std::int32_t update_difficulty_menu();
 
     void set_mode(std::int32_t next);
     void set_substate(std::int32_t next);

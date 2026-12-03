@@ -61,6 +61,7 @@ bool Timer::less_than(std::int32_t value) const {
     return current < value;
 }
 
+std::int32_t Timer::minus(std::int32_t value) const { return current - value; }
 bool Timer::greater_than(std::int32_t value) const {
     return current > value;
 }

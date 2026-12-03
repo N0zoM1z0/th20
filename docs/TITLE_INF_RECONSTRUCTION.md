@@ -187,23 +187,40 @@ to a label in the case-3 `if` block. Two consecutive `jmp`s to the label are
 MSVC's own output for that `goto`. Confirm and cancel store the cursor at
 `0x5B0A50`; confirm then records it at TitleInf +0x58D8 and sets mode 19.
 
+## Difficulty menu and the shared-header batch
+
+CLAUDE/BIG-01 batches the shared-header additions that several pending bodies
+needed, so the large include closures replay once:
+
+- `Timer::minus` (`0x00466A00`), `Animation::set_scale_mode` (`0x004614E0`),
+  `AnimationHandle::set_flag0_recursively`/`clear_flag0_recursively`
+  (declarations bound to `0x0044FA30`/`0x00450120`), the sixth
+  `AnimationCallback` virtual slot, `Session::set_player_field_08`/`_0c`
+  (`0x0050A3E0`/`0x0052CF40`) and `PlayerRecord::set_field_08` (folded at
+  `0x0049C4E0`).
+- First consumers: `TitleInf::update_difficulty_menu` (`0x00521BC0`, 2,047 bytes
+  plus a five-entry table, `compare_size` 2,068), `EffectMenuWindowInf::configure`
+  (`0x00461310`) and the ShortLine3 effect (constructor, update, draw, segment
+  draw and factory).
+
+Findings:
+
+- **`Cursor::operator+` returns `int32_t`.** Callers narrow the sum with
+  `static_cast<std::int16_t>`. With an `int16_t` return the difficulty menu was
+  four bytes long, because `(cursor + 7) + 6` then sign-extends before the
+  second addition. Existing callers are unchanged.
+- `0x0052CF40` is `contexts[0].player_record()->set_field_0c(value)`. Its callee
+  `0x00412DC0` is the folded body shared with `FunctionChainNode::set_before_insert`.
+- The difficulty menu's stage-entry shortcut is another real `goto` into the
+  case-3 confirm block.
+
 ## Still open
 
-- With the batch, every callee of `0x005277F0` (1,793 bytes), `0x00528A50`
-  (1,380 bytes) and `0x00529B40` (825 bytes) is known. `0x00529B40` draws practice
-  scores from the selected profile's table at +0x76F8 (0x90 bytes per mode, 0x10
-  per entry). That profile layout is the next requirement.
-- `0x0052CF40` calls `FunctionChainNode::set_before_insert` on the result of the
-  folded `Context` +0x24 getter. `Context` types that member as
-  `PlayerRecord*`, so the receiver type is unresolved.
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
   TitleInf's vtable it is `0x0052CF70`, which returns 0x5978, the object size.
   Adding it touches `TaskInfo.hpp` (388 canonical objects). Only two authored
   bodies of this kind are pending, so it waits.
-- `0x0052CE80` forwards to the `Cursor` at +0xBC, offset +0x28 inside it (the
-  selection-history stack). It should be written once the stack member's methods
-  are bound.
-- Not needed by the title: the ShortLine3 Timer method and the MenuWindow
-  Animation `+0x4A4` setter (see [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)).
-  `Timer.hpp` and `Animation.hpp` are included by about 490 and 290 canonical
-  objects, so they wait for more consumers.
+- `0x0052CE80` calls `0x00464510` with `this` at TitleInf +0xE4, which is +0x28
+  inside the Cursor at +0xBC (inside its selection-history deque). The constructor
+  confirms all four Cursors, so the receiver type is unresolved. `0x00524C10`
+  waits on it.

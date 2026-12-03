@@ -57,6 +57,16 @@ std::int32_t EffectMenuWindowInf::interrupt(std::int32_t event) {
     return 0;
 }
 
+std::int32_t EffectMenuWindowInf::configure(const EffectParameters& parameters, std::int32_t) {
+    position = parameters.vector_00;
+    size = parameters.vector_0c;
+    color = parameters.color;
+    frame_timer = 0;
+    animation->set_layer(0x23);
+    animation->set_scale_mode(2);
+    return 0;
+}
+
 std::int32_t __cdecl spawn_menu_window_effect(
     Animation* animation, const EffectParameters* parameters, std::int32_t token) {
     EffectMenuWindowInf* const effect =

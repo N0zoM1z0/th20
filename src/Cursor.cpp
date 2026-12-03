@@ -80,7 +80,7 @@ void Cursor::exclude(std::uint32_t value) {
     }
 }
 std::int32_t Cursor::current_value() const { return current; }
-std::int16_t Cursor::operator+(std::int32_t offset) const { return current + offset; }
+std::int32_t Cursor::operator+(std::int32_t offset) const { return current + offset; }
 std::int32_t Cursor::operator/(std::int32_t divisor) const { return current / divisor; }
 std::int32_t Cursor::operator%(std::int32_t divisor) const { return current % divisor; }
 void Cursor::clear_exclusions() { excluded.clear(); }

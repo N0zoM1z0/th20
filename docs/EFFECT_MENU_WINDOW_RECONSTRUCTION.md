@@ -13,11 +13,11 @@ and `src/EffectMenuWindow.hpp`. It is the first complete class in the
 | `0x004613D0` | 208 | `interrupt(event)` (vtable +0x10) |
 | `0x004613A0` | 47 | `spawn_menu_window_effect`, the effect-table factory |
 | `0x00460F60` | 150 | `DiagnosticAllocator::allocate_object<EffectMenuWindowInf, Animation*>` |
+| `0x00461310` | 133 | `configure(parameters, int)` (CLAUDE/BIG-01) |
 
-The 133-byte `configure` at `0x00461310` still has no source. It writes Animation
-`+0x4A4` through `0x004614E0`, and `Animation.hpp` does not declare that method.
-Adding it would touch a header used by 289 canonical objects. The factory calls
-`configure` through its reviewed address.
+`configure` copies the parameter position, size and color, restarts the frame
+timer, and sets the owner Animation's layer to 0x23 and scale mode to 2. The
+scale-mode setter `0x004614E0` writes `flags.scale_mode` at Animation +0x4A4.
 
 ## Layout and behaviour
 
@@ -86,21 +86,23 @@ sources stale: the 38 existing includers plus the two new sources. All 180 units
 in those sources were cold-built and replayed with
 `replay-exact-units.py --source ...`.
 
-## ShortLine3 notes for the next batch
+## ShortLine3
 
-`EffectShortLineEffect3Inf` (0x2D18 bytes) holds a
-`std::array<Segment, 32>` at +0x08 and a Timer at +0x2D08. Each 0x168-byte
-segment is a `std::array<Vector2, 30>` followed by a `std::array<PackedColor, 30>`.
-Its allocation (`0x00466890`) has the same 156-byte shape as the ribbon
-allocation. The draw loop at `0x00466AE0` is a natural range-for: MSVC 19.44
-calls `std::array::_Unchecked_begin/_Unchecked_end`, which are `0x0040BDA0`
-(folded `return this`) and `0x00466FD0`. That draw also calls `0x00466A00`, a
-Timer method returning `current - n`. `Timer.hpp` does not declare it, and that
-header is included by 489 canonical objects. Batch that declaration with other
-Timer API additions.
+`EffectShortLineEffect3Inf` (0x2D18 bytes, `src/EffectShortLine3.cpp`) holds a
+`std::array<ShortLine3Segment, 32>` at +0x08 and a Timer at +0x2D08. Each
+0x168-byte segment is a `std::array<Vector2, 30>` followed by a
+`std::array<PackedColor, 30>`. CLAUDE/BIG-01 replays its constructor
+(`0x00466990`), update (`0x00466A90`), draw (`0x00466AE0`), segment draw
+(`0x00466C10`) and factory (`0x00466F80`) exactly. The draw is a natural range-for;
+MSVC 19.44 calls `std::array::_Unchecked_begin/_Unchecked_end`, which are
+`0x0040BDA0` (folded `return this`) and `0x00466FD0`. Each segment draws
+`timer < 30 ? 0 : timer.minus(30)` as its start and
+`timer < 30 ? timer : 60 - timer` as its count.
 
-The base vtable at `0x56E1AC` holds six function pointers, not five. Every
-derived effect vtable also has a sixth slot, `0x00414B50` (a one-argument
-default). `AnimationCallback` declares only five virtual functions. Function bytes
-are unaffected, but whoever next changes `AnimationCallback.hpp` should add the
-missing slot.
+The allocation `0x00466890` is still open. The native calls `__autoclassinit2(0x2D18)`,
+so /sdl found a pointer data member, but the layout leaves no room for one. Probe
+classes with the same members in `std::array` or C arrays, and with only the Timer,
+produce no call. The candidate compiles to 143 of 156 bytes.
+
+The base vtable at `0x56E1AC` has a sixth slot, `0x00414B50`, a one-argument
+default returning 0. BIG-01 adds it to `AnimationCallback` as `slot_14`.

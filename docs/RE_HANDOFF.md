@@ -29,16 +29,15 @@ whole-game build. Use the commit prefix requested for the new session.
 
 ## Where to resume
 
-- **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) lists the
-  shared callees the 20 title substates still need. Cursor, Session and the
-  small InputInf/StoneMenu/ProgressSave accessors form the next shared-header batch.
-  Then pick substates with the fewest remaining unknown callees.
+- **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) records the
+  matched substates and the open receivers. The next batch covers the character,
+  spell-select, music-room, score-entry and player-data substates, plus the
+  AsciiInf style reset and the Japanese text routine they share.
 - **Sprite effect classes:** [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)
-  is the first complete class. Its `configure` waits on an Animation `+0x4A4`
-  setter in `Animation.hpp`. ShortLine3's layout and draw loop are mapped there;
-  its draw waits on one `Timer.hpp` method. Batch both header additions. The other
-  classes (LineStone, Pyramid, ScreenSwitch, ShortLine 1/2, StoneGaugeLine) follow
-  the same factory/allocation/vtable pattern.
+  and ShortLine3 are matched, except ShortLine3's allocation, whose
+  `__autoclassinit2` has no explained pointer member. The other classes (LineStone,
+  Pyramid, ScreenSwitch, ShortLine 1/2, StoneGaugeLine) follow the same
+  factory/allocation/vtable pattern.
 - **Player state frame:** The [4,072-byte contribution](PLAYER_STATE4043_NATIVE_FRONTIER.md)
   is source-present but not exact. The Shot call at `0x004F83D5` and death call at
   `0x004F794D` have independent callee proofs. Bind the remaining data and call
@@ -80,7 +79,9 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-The latest checkpoint (CLAUDE/TITLE-06) changed `Cursor.hpp`. Its 42 stale sources
-(216 units) were cold-built and replayed; all passed. Earlier checkpoint
-scopes are recorded in their own documents. Keep `build/claude-menuwindow-canonical/`
-and `build/claude-title-canonical/`.
+The latest checkpoint (CLAUDE/BIG-01) changed `AnimationHandle.hpp`, `Timer.hpp`,
+`Animation.hpp`, `AnimationCallback.hpp`, `Session.hpp`, `PlayerRecord.hpp` and
+`Cursor.hpp`. All 585 stale sources (2,055 units) were cold-built and replayed;
+all passed. Earlier checkpoint scopes are recorded in their own documents. Keep
+`build/claude-menuwindow-canonical/`, `build/claude-title-canonical/` and
+`build/claude-big-canonical/`.

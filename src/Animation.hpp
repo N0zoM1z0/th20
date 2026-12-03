@@ -299,6 +299,8 @@ public:
     void interpolate_position(std::int32_t duration, std::int32_t mode,
                               const Vector3& from, const Vector3& to);
     void set_layer(std::int32_t layer);
+    // Writes flags.scale_mode (Animation +0x4A4).
+    void set_scale_mode(std::uint8_t mode);
     void update_layer();
     void set_flag_byte_01(std::uint8_t value);
 };

@@ -243,6 +243,7 @@ void PlayerRecord::set_field_1c(std::int32_t value) {
     field_1c = value;
 }
 void PlayerRecord::set_field_0c(std::int32_t value) { field_0c = value; }
+void PlayerRecord::set_field_08(std::int32_t value) { field_08 = value; }
 void PlayerRecord::set_field_10(std::int32_t value) { field_10 = value; }
 void PlayerRecord::set_field_14(std::int32_t value) { field_14 = value; }
 void PlayerRecord::set_field_18(std::int32_t value) { field_18 = value; }

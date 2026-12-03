@@ -186,6 +186,7 @@ struct PlayerRecord {
     void set_field_1c(std::int32_t value);
     void set_field_10(std::int32_t value);
     void set_field_0c(std::int32_t value);
+    void set_field_08(std::int32_t value);
     void set_field_14(std::int32_t value);
     void set_field_18(std::int32_t value);
     void set_field_24(std::int32_t value);
