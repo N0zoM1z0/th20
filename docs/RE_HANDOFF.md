@@ -1,5 +1,10 @@
 # TH20 reconstruction handoff
 
+The [exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md) credited
+584 configured units that already replayed exactly but still had `unknown`
+owners. Another 141 exact units are waiting on origin review; when a later origin
+batch classifies a body as `authored`, promote it by the same rule.
+
 Origin/boundary review passed 80% of the full physical candidate ledger at
 `cd1d054f`. That milestone did not change the native build graph or exact
 acceptance. The [evidence index](EVIDENCE_INDEX.md) links the reviewed batches,
@@ -65,4 +70,6 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-This documentation and cleanup checkpoint has zero affected exact units.
+The ledger promotion changed no source or object. Its replay scope was the 584
+promoted units plus the 141 review units, each compared with
+`compare-coff-function.py --unit`.
