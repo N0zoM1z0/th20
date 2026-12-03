@@ -16,7 +16,8 @@ struct ProgressRecordHeader {
 // eight-byte alignment. Their constructors leave compiler padding alone.
 struct ProgressScore {
     std::int64_t score=0;
-    std::uint8_t stage=0, continues=0;
+    // Signed: the title score list sign-extends both bytes.
+    std::int8_t stage=0, continues=0;
     char name[10]{};
     std::int64_t timestamp=0;
     float slowdown=0;

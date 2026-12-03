@@ -8,6 +8,21 @@
 
 namespace th20 {
 std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
+void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+
+char* StoneMenuInfo::stone_name(std::int32_t stone) { return names[stone * 4]; }
+
+void StoneMenuInfo::close() {
+    cancel_animation_handle(handle_c4);
+    cancel_animation_handle(handle_cc);
+    cancel_animation_handle(handle_d0);
+    handle_c8.retire();
+    handle_d8.retire();
+    handle_e0.retire();
+    handle_e4.retire();
+    visible = 0;
+    state = 0;
+}
 extern const float native_stone_effect_x_57370c, native_stone_effect_y_56f108;
 extern const float popup_half_width_56e050, native_stone_exit_x_56cdb0, native_stone_exit_y_56fa3c;
 extern const std::uint32_t stone_configuration_colors[9] = {

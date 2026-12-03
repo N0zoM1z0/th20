@@ -214,6 +214,59 @@ Findings:
 - The difficulty menu's stage-entry shortcut is another real `goto` into the
   case-3 confirm block.
 
+## Title substates, style reset and progress unlock
+
+CLAUDE/TITLE-07 adds eighteen bodies (14,097 bytes):
+
+| Address | Body |
+| --- | --- |
+| `0x00521060` | `update_character_menu` (2,886 bytes, table `compare_size` 2,908) |
+| `0x0051ED90` / `0x0051E100` | `update_background_wave` and its `fade` lambda |
+| `0x0051FEB0` | `draw_spell_list(group, row, entries, selected)` |
+| `0x005284F0` | `update_spell_select` (1,355 bytes, `compare_size` 1,376) |
+| `0x00520C80` | `draw_music_room` |
+| `0x00522E20` | `draw_score_entry` |
+| `0x005257F0` | `draw_player_data` (3,502 bytes) |
+| `0x0051F220` | `draw_frame` (175 bytes plus jump and index tables, `compare_size` 239) |
+| `0x004E67E0` | `AsciiInf::reset_style` and its five setters at `0x004E6920`-`0x004E6AF0` |
+| `0x00519840` / `0x004DFAD0` | `StoneMenuInfo::close` / `stone_name` |
+| `0x0051E1C0` | `ProgressSaveManager::unlock_all` (lock 20) |
+
+`0x0046C210` (`game/ascii.cpp`, 1,823 bytes) is declared as the variadic
+`AsciiInf::render_japanese_format(const Vector3&, std::string_view, ...)` and bound
+by address. Its callers pass the format as a by-value `string_view` constructed in
+the argument area. `draw_frame` also dispatches to the pending mode 1, 12 and 23
+draws (`0x0052A700`, `0x005240D0`, `0x0052B480`), declared and bound the same way.
+
+Layout found on the way: the music room occupies TitleInf +0x47C..+0x56D4 (track
+and comment-line counts, selected track, spoiler flag, 32 titles of 0x42 bytes and
+32×8 comment lines). The background mesh and wave state are at +0x5924..+0x593C,
+and the player-data mode flag is at +0x58F8. In the shared headers,
+`ProgressScore::stage`/`continues` are signed bytes (`movsx`),
+`ProgressStatistics` starts with an unsigned 64-bit play time (`__aulldiv`) and a
+`std::array<uint32_t, 7>`, and `ProgressMetadata` +0x36 is a `std::array<uint8_t, 32>`
+of heard tracks.
+
+Findings:
+
+- **A braced header block.** Both score views open with
+  `{ render name; StoneMenuInfo* stones = ...; render stone; reset_style(); }`. The
+  `nop` after `reset_style` is the scope end. Without the braces each body is one
+  byte short. The two locals are evaluated before the second `Vector3` temporary,
+  which is why they are named.
+- **The character exclusion loop is unsigned.** The second
+  `ProgressCharacters` loop calls `Cursor::exclude(uint32_t)` (`0x0051D810`), so its
+  variable is `std::uint32_t`. The two overloads differ only in the call target,
+  so the structural score cannot see this; the canonical replay caught it.
+- Arguments still evaluate right to left. A `string_view` argument is constructed
+  in place after the arguments to its right, and a `Vector3` temporary is built
+  when its position is reached.
+- The wave's alpha and color words feed a captureless lambda; MSVC calls its
+  `operator()` as `__thiscall` on a one-byte stack object.
+- Constants: the 30.0f operand uses the shared `native_thirty` copy at
+  `0x0056F280`, `"_"` reuses the replay-save binding at `0x00572524`, and the single
+  `__real@43300000` COMDAT (176.0f) is `0x0057566C`.
+
 ## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
@@ -223,4 +276,8 @@ Findings:
 - `0x0052CE80` calls `0x00464510` with `this` at TitleInf +0xE4, which is +0x28
   inside the Cursor at +0xBC (inside its selection-history deque). The constructor
   confirms all four Cursors, so the receiver type is unresolved. `0x00524C10`
-  waits on it.
+  waits on it; its other callees (`unlock_all`, `StoneMenuInfo::close` and the
+  spell-kind counter `0x004886B0`) are now known or trivial.
+- Remaining title draws: `0x0052A700` (main menu, needs `0x0046B590`), `0x005240D0`
+  (replay list, needs `0x0050A220`) and `0x0052B480` (achievements, needs
+  `0x0052F4E0`, `0x0052F540`, `0x0052CA70`).

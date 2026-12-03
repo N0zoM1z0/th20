@@ -2,6 +2,7 @@
 // lock 20 for its whole body (strict /sdl GS and EH frames, as in the native).
 #include "ProgressSaveManager.hpp"
 #include "LockRegistry.hpp"
+#include "ProgressRanges.hpp"
 #include <mutex>
 
 namespace th20 {
@@ -50,6 +51,21 @@ bool ProgressSaveManager::any_player_configuration_available() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     verify_metadata();
     return any_configuration_available(0) || any_configuration_available(1);
+}
+
+void ProgressSaveManager::unlock_all() {
+    std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
+    for (std::int32_t spell = 0; spell < 113; spell++)
+        fallback_profile()->spells[spell].increment_attempt(0);
+    for (auto character : ProgressCharacters::all) {
+        for (auto index : ProgressProfiles::all) {
+            profile(character, index)->statistics.field_40 = 1;
+            for (std::int32_t mode = 0; mode < 6; mode++)
+                for (std::int32_t entry = 0; entry < 8; entry++)
+                    profile(character, index)->practice[mode][entry].field_09 = 1;
+        }
+    }
+    update_metadata();
 }
 
 } // namespace th20

@@ -37,6 +37,8 @@ struct ProgressSaveManager {
     // True when either player has an available configuration choice.
     bool any_player_configuration_available();
     void update_metadata();
+    // Title cheat: marks every spell attempted and every practice entry available.
+    void unlock_all();
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 
     std::int32_t configuration_choice_forward(std::int32_t component, std::int32_t player);

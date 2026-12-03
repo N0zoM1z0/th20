@@ -12,6 +12,7 @@
 #include <cstdint>
 
 namespace th20 {
+class RenderMesh;
 
 class AnimationFile;
 
@@ -28,11 +29,23 @@ public:
     std::array<AnimationHandle, 139> handles;
     AnimationHandle handle_390;
     std::array<AnimationHandle, 16> entry_handles;
-    std::uint8_t unresolved_3d4[0x5300];
+    std::uint8_t unresolved_3d4[0xA8];
+    // Music room: track and comment-line counts, the selected track, the
+    // spoiler-warning flag, then the loaded titles and comments.
+    std::int32_t track_count;
+    std::int32_t comment_line_count;
+    std::int32_t selected_track;
+    std::int32_t field_488;
+    std::int32_t spoiler_warning;
+    std::uint8_t unresolved_490[0x800];
+    char track_titles[32][0x42];
+    char track_comments[32][8][0x42];
+    std::int32_t scroll_offset;
     // Replay-name entry: the typed name, its length and the character cursor.
     char replay_name[10];
     std::int32_t replay_name_length;
-    std::int32_t field_56e4;
+    // Set once the score-entry name is confirmed.
+    std::int32_t name_entered;
     Cursor name_cursor;
     std::int32_t field_5734;
     std::int32_t replay_slot;
@@ -40,10 +53,20 @@ public:
     std::array<ReplayRecord*, 100> replay_records;
     std::uint8_t unresolved_58d0[0x8];
     std::int32_t confirmed_selection;
-    std::uint8_t unresolved_58dc[0x8];
+    // Spell-select row saved when a row is confirmed.
+    std::int32_t selected_row;
+    std::int32_t field_58e0;
     // Spell-default indices for the five entries; negative means unused.
     std::int32_t entry_spells[5];
-    std::uint8_t unresolved_58f8[0x80];
+    // Player-data view: nonzero shows spell records instead of scores.
+    std::int32_t show_spells;
+    std::uint8_t unresolved_58fc[0x28];
+    // Background mesh and the diagonal wave that moves across it.
+    RenderMesh* background_mesh;
+    std::int32_t field_5928;
+    float wave_position;
+    std::int32_t wave_blue, wave_green, wave_red, wave_alpha;
+    std::uint8_t unresolved_5940[0x38];
 
     ~TitleInf() override;
     void enable() override;
@@ -67,6 +90,26 @@ public:
     std::int32_t update_resume_menu();
     // Difficulty menu (four entries, or the single extra entry in modes 4+).
     std::int32_t update_difficulty_menu();
+    // Character menu (two characters; the extra mode keeps only configured ones).
+    std::int32_t update_character_menu();
+    // Moves the diagonal wave across the background mesh and recolors it.
+    void update_background_wave();
+    // Draws the spells of a title group row and records each entry's spell
+    // (-1 when not yet attempted, -2 when unused) by its kind.
+    std::int32_t draw_spell_list(std::int32_t group, std::int32_t row, std::int32_t* entries,
+                                 std::int32_t selected);
+    // Spell-practice row menu: confirms to mode 20, cancels to mode 18.
+    std::int32_t update_spell_select();
+    // Draws the visible music-room tracks and the selected track's comment.
+    std::int32_t draw_music_room();
+    // Draws the score ranking and, until a name is entered, the name grid.
+    std::int32_t draw_score_entry();
+    // Draws the player-data view: a character's scores or spell records and totals.
+    std::int32_t draw_player_data();
+    // Mode 1, 12 and 23 draws; draw_frame dispatches to them, bodies pending.
+    std::int32_t draw_main_menu();
+    std::int32_t draw_replay_list();
+    std::int32_t draw_achievements();
 
     void set_mode(std::int32_t next);
     void set_substate(std::int32_t next);
@@ -97,6 +140,11 @@ static_assert(offsetof(TitleInf, name_cursor) == 0x56E8);
 static_assert(offsetof(TitleInf, replay_records) == 0x5740);
 static_assert(offsetof(TitleInf, confirmed_selection) == 0x58D8);
 static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
+static_assert(offsetof(TitleInf, track_count) == 0x47C);
+static_assert(offsetof(TitleInf, track_titles) == 0xC90);
+static_assert(offsetof(TitleInf, scroll_offset) == 0x56D0);
+static_assert(offsetof(TitleInf, background_mesh) == 0x5924);
+static_assert(offsetof(TitleInf, wave_alpha) == 0x593C);
 static_assert(sizeof(TitleInf) == 0x5978);
 #endif
 

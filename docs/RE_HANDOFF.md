@@ -30,9 +30,9 @@ whole-game build. Use the commit prefix requested for the new session.
 ## Where to resume
 
 - **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) records the
-  matched substates and the open receivers. The next batch covers the character,
-  spell-select, music-room, score-entry and player-data substates, plus the
-  AsciiInf style reset and the Japanese text routine they share.
+  matched substates and the open receivers. Next: the main-menu, replay-list and
+  achievement draws (each needs one to three small leaves), the update dispatcher
+  and the substate behind `0x0052CE80`.
 - **Sprite effect classes:** [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)
   and ShortLine3 are matched, except ShortLine3's allocation, whose
   `__autoclassinit2` has no explained pointer member. The other classes (LineStone,
@@ -79,9 +79,9 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-The latest checkpoint (CLAUDE/BIG-01) changed `AnimationHandle.hpp`, `Timer.hpp`,
-`Animation.hpp`, `AnimationCallback.hpp`, `Session.hpp`, `PlayerRecord.hpp` and
-`Cursor.hpp`. All 585 stale sources (2,055 units) were cold-built and replayed;
-all passed. Earlier checkpoint scopes are recorded in their own documents. Keep
+The latest checkpoint (CLAUDE/TITLE-07) changed `TextLine.hpp`, `ProgressProfile.hpp`,
+`ProgressRecords.hpp`, `ProgressStorage.hpp`, `ProgressSaveManager.hpp`,
+`ItemResourceOwners.hpp` and `TitleInf.hpp`. All 58 stale sources (286 units) were
+cold-built and replayed; all passed. Earlier checkpoint scopes are recorded in their own documents. Keep
 `build/claude-menuwindow-canonical/`, `build/claude-title-canonical/` and
 `build/claude-big-canonical/`.

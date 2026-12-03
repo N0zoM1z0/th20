@@ -99,10 +99,15 @@ MSVC 19.44 calls `std::array::_Unchecked_begin/_Unchecked_end`, which are
 `timer < 30 ? 0 : timer.minus(30)` as its start and
 `timer < 30 ? timer : 60 - timer` as its count.
 
-The allocation `0x00466890` is still open. The native calls `__autoclassinit2(0x2D18)`,
-so /sdl found a pointer data member, but the layout leaves no room for one. Probe
-classes with the same members in `std::array` or C arrays, and with only the Timer,
-produce no call. The candidate compiles to 143 of 156 bytes.
+The allocation `0x00466890` is still open: the native calls `__autoclassinit2(0x2D18)`
+and the candidate compiles to 143 of 156 bytes. Probes under
+`.analysis/claude-aci/` (MSVC 19.44, the factory profile) narrow the trigger. The
+call appears only for a `class`-key type with a direct pointer data member,
+initialized or not. A `struct` with the same member, pointers nested in member
+aggregates or classes, float/array members and default member initializers do not
+trigger it. ShortLine3's bytes are fully accounted for by the segments and the
+Timer, and the base constructor stores the owner pointer. The trigger for this
+class is therefore still unknown.
 
 The base vtable at `0x56E1AC` has a sixth slot, `0x00414B50`, a one-argument
 default returning 0. BIG-01 adds it to `AnimationCallback` as `slot_14`.

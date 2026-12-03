@@ -4136,7 +4136,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFAA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057205C; complete native 16-byte body.
 0x004DFAB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572078; complete native 16-byte body.
 0x004DFAC0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004DF682, callback 0x004DFAC0, member 0x004DECF0."
-0x004DFAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DFAD0,authored,StoneMenuInfo,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; StoneMenuInfo stone name row: returns names[stone * 4] at +0xF4 for the result of stone_menu_info(); complete 32-byte body."
 0x004DFAF0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 59-byte body; receiver 0x005C0028 loaded at 0x004DFB19, call 0x004DFB1F to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x004DFB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFB90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 100-byte body; game/notice.cpp:154 NoticeInf at 0x004DFB94 to 0x004DEA10.
@@ -5147,7 +5147,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00516780,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x005160F6; 46-byte wrapper calls 0x004F5600 and optionally sized delete(8).
 0x005167B0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 8686-byte body; receiver 0x005BA830 loaded at 0x00516D0D, call 0x00516D12 to th20::SoundInf::request_effect at 0x00426D70; table 0x005189A0 (7 slots)."
 0x005189C0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3704-byte body; receiver 0x005C0698 loaded at 0x00518A19, call 0x00518A1F to th20::AsciiInf::set_alignment at 0x004B8620."
-0x00519840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00519840,authored,StoneMenuInfo,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; StoneMenuInfo close: cancels and retires the menu handles at +0xC4..+0xE4 and clears +0x14 and +0x210F4; complete 132-byte body."
 0x005198D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00519960,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1836-byte body; 'initialize StoneMenuInf' at original operand 0x00519993, call 0x00519998 to 0x0040C6B0; EH 0x0056ACBB."
 0x0051A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5281,12 +5281,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051E0A0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor divide operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
 0x0051E0C0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor modulo operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
 0x0051E0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051E100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051E100,authored,TitleTrophyState,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; captureless lambda operator() called only by the background wave 0x0051ED90 with a stack lambda object; complete 105-byte body."
 0x0051E170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051E180,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574FBC; 49-byte wrapper calls 0x0051DEA0 and optionally sized delete(22904).
-0x0051E1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051E1C0,authored,ProgressSaveManager,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; ProgressSaveManager unlock-all under lock 20: increments spell attempts and marks practice entries in every profile; complete 505-byte body."
 0x0051E3C0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 2412-byte body; receiver 0x005C4D40 loaded at 0x0051E6C6, call site 0x0051E6CB, th20::Graphics::stop_background_music; table 0x0051ED2C (25 slots)."
-0x0051ED90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051ED90,authored,TitleTrophyState,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; TitleInf background wave: reads the RenderMesh at TitleInf +0x5924 under lock 9 and recolors its vertices; complete 1168-byte body."
 0x0051F220,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title render dispatch selects the original screen from state +0x18; complete 175-byte body; original call at 0x0052C216 in 0x0052C210.
 0x0051F310,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title input samples the original DirectInput keyboard and reacquires on failure; complete 168-byte body; original call at 0x0052521A in 0x00524C10.
 0x0051F3C0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 202-byte body; 'title.anm' at original operand 0x0051F3FB, call 0x0051F408 to 0x0044EE50."

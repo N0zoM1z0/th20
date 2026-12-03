@@ -11,10 +11,14 @@ struct ProgressSpell {
     std::int32_t captures[2]{}, attempts[2]{};
     std::uint32_t identifier=0, default_value=0;
     std::int64_t field_d8=0;
+    // Increments attempts[kind], saturating at 99999.
+    void increment_attempt(std::int32_t kind);
 };
 struct ProgressStatistics {
-    std::int64_t field_00=0;
-    std::uint32_t first[7]{};
+    // Unsigned: the title player-data view divides it with __aulldiv.
+    std::uint64_t play_time=0;
+    // Indexed through std::array::operator[] by the player-data view (0x005257F0).
+    std::array<std::uint32_t, 7> first{};
     // Indexed through std::array::operator[] by the title (0x0052C440).
     std::array<std::uint32_t, 7> second{};
     std::uint32_t field_40=0, field_44=0;

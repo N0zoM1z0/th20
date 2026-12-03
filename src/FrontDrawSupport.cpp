@@ -34,6 +34,27 @@ void AsciiInf::set_shadow_alpha(std::uint8_t value) { shadow_channels.alpha=valu
 void AsciiInf::set_shadow(std::uint32_t value) { shadow=value; }
 void AsciiInf::set_field_1a1e4(std::int32_t value) { field_1a1e4=value; }
 void AsciiInf::set_field_1a1c8(std::uint32_t value) { field_1a1c8=value; }
+void AsciiInf::set_field_1a1d8(std::uint32_t value) { field_1a1d8=value; }
+void AsciiInf::set_font_width(std::int32_t value) { font_width=value; }
+void AsciiInf::set_frames(std::int32_t value) { frames=value; }
+void AsciiInf::set_blend(std::uint32_t value) { blend=value; }
+void AsciiInf::set_rotation(float value) { rotation=value; }
+void AsciiInf::reset_style() {
+    set_color(0xFFFFFFFF);
+    set_field_1a1c8(0xFFFFFFFF);
+    set_shadow_color(0xFF000000);
+    set_field_1a1d8(0);
+    set_font_width(9);
+    set_scale(1.0f, 1.0f);
+    set_shadow(0);
+    set_font(0);
+    set_field_1a1e4(2);
+    set_layer(0);
+    set_frames(0);
+    set_alignment(1, 1);
+    set_rotation(0.0f);
+    set_blend(0);
+}
 
 char* AsciiInf::next_text_buffer() {
     return line_count>=320 ? text_buffer : lines[line_count].text;

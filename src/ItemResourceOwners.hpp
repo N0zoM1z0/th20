@@ -80,6 +80,10 @@ public:
     AnimationFile* animation_file();
     bool visible_nonzero();
     bool visible_is_3();
+    // Name of a stone; each stone owns four consecutive name rows.
+    char* stone_name(std::int32_t stone);
+    // Releases the menu handles and resets the visible and state words.
+    void close();
 };
 extern StoneMenuInfo* process_stone_menu;
 StoneMenuInfo* stone_menu_info();

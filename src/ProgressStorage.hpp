@@ -21,7 +21,10 @@ static_assert(offsetof(ProgressFileHeader, decoded_size)==0x28);
 struct ProgressMetadata {
     ProgressRecordHeader header;
     char name[10];
-    std::uint8_t field_16[32]{}, field_36[32]{}, field_56[2]{}, field_58[8]{};
+    std::uint8_t field_16[32]{};
+    // Tracks heard in game; the music room indexes it through std::array.
+    std::array<std::uint8_t, 32> music_heard{};
+    std::uint8_t field_56[2]{}, field_58[8]{};
     std::int64_t field_60=0;
     std::uint8_t field_68[128]{}, field_e8[64]{};
     std::int32_t choices[2][4]={{0,8,8,8},{1,8,8,8}};

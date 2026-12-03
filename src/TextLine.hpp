@@ -118,6 +118,13 @@ public:
     void set_shadow(std::uint32_t value);
     void set_field_1a1e4(std::int32_t value);
     void set_field_1a1c8(std::uint32_t value);
+    void set_field_1a1d8(std::uint32_t value);
+    void set_font_width(std::int32_t value);
+    void set_frames(std::int32_t value);
+    void set_blend(std::uint32_t value);
+    void set_rotation(float value);
+    // Restores the default color, scale, font, alignment and blend.
+    void reset_style();
     char* next_text_buffer();
     void enqueue_text(const Vector3& position);
     void enqueue_shadow(const Vector3& position, std::int32_t shadow_font);
@@ -132,6 +139,8 @@ public:
                        std::int32_t width, char pad);
     void render_text(const Vector3& position, std::string_view text);
     void __cdecl render_format(const Vector3& position, const char* format, ...);
+    // Formats Shift-JIS text and draws it through a cached JapaneseStrInf (0x0046C210).
+    void __cdecl render_japanese_format(const Vector3& position, std::string_view format, ...);
 };
 
 extern AsciiInf* current_ascii;
@@ -148,6 +157,8 @@ static_assert(offsetof(AsciiInf, line_count) == 0x1A1BC);
 static_assert(offsetof(AsciiInf, scale_x) == 0x1A1CC);
 static_assert(offsetof(AsciiInf, texture_size) == 0x1A200);
 static_assert(offsetof(AsciiInf, rotation) == 0x1A208);
+static_assert(offsetof(AsciiInf, blend) == 0x1A1FC);
+static_assert(offsetof(AsciiInf, font_width) == 0x1A23C);
 static_assert(offsetof(AsciiInf, jobs) == 0x1A20C);
 static_assert(offsetof(AsciiInf, worker) == 0x1A224);
 static_assert(offsetof(AsciiInf, pending_tasks) == 0x1A234);
