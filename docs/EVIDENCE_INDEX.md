@@ -157,6 +157,7 @@ not current facts when newer canonical units supersede them.
 - [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
 - [Compiler-emitted array lifetimes](ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md) — fixed stride/count wrappers and two independent compiler emissions of the nonthrowing iterator.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
+- [Polygon STL range and iterator origins](ORIGIN_ANIMATION_POLYGON_RANGES_REVIEW.md) — typed original radius/vertex ranges and a separately identified folded entry.
 - [Enemy and ECL owner bindings](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md) — opcode leaves, argument bridges and typed original lifetime/loader callers.
 - [HUD, graphics and save-state callers](ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md) — independently bound receiver roles, complete caller extents and switch tables.
 - [Animation, sound and game-control callers](ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md) — original receiver flow and guarded native switch tables.
