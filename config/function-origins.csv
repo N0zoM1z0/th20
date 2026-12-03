@@ -1917,7 +1917,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B2E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B330,unknown,Cursor,review,pending,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0046B360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046B390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046B390,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; AsciiInf closure vtable 0x0056F780, invoke bridge 0x0046A4C0; complete 334-byte body."
 0x0046B4E0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046EB8C; 46-byte wrapper calls 0x0046AE30 and optionally sized delete(36).
 0x0046B510,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F5C0; 49-byte wrapper calls 0x0046AEF0 and optionally sized delete(107360).
 0x0046B550,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046A218; 49-byte wrapper calls 0x0046B0D0 and optionally sized delete(1668).
@@ -2850,9 +2850,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049F0B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049F190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049F1C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049F1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049F200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049F2A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049F1E0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; EndingMsgInf closure vtable 0x0057031C, invoke bridge 0x0049EA50; complete 22-byte body."
+0x0049F200,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; EndingMsgInf closure vtable 0x00570338, invoke bridge 0x0049EA60; complete 149-byte body."
+0x0049F2A0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; EndingMsgInf closure vtable 0x00570370, invoke bridge 0x0049EA70; complete 140-byte body."
 0x0049F330,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x004A0BFC; 46-byte wrapper calls 0x0046AE30 and optionally sized delete(48).
 0x0049F360,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570244; 46-byte wrapper calls 0x0049EF90 and optionally sized delete(40).
 0x0049F390,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0049EA48; 49-byte wrapper calls 0x0049F0B0 and optionally sized delete(240).
@@ -3333,27 +3333,27 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AFA70,unknown,Cursor,review,pending,REF-024: complete natural canonical contribution with independent native owner/consumer and library anchor evidence. Real PMR vector and two std::stack<int> owners; original constructor EH unresolved. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
 0x004AFAA0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; FrontInf destructor writes vptr 0x0057062C at 0x004AFACB; complete 336-byte body.
 0x004AFC00,authored,Dialogue,authored,high,"CORE/EXACT-162; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Native explicitly releases 15 game-owned handles in two array rows and seven single slots, omitting +70, before the compiler-generated Cursor retirement. Full body/tail and protected canonical relocation replay are exact; dynamic backend and other Dialogue resource lifetime remain external."
-0x004AFCF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFDC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFE20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AFCF0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005709B0, invoke bridge 0x004AEA00; complete 110-byte body."
+0x004AFD60,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005709E8, invoke bridge 0x004AEA10; complete 82-byte body."
+0x004AFDC0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570A20, invoke bridge 0x004AEA20; complete 82-byte body."
+0x004AFE20,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570A58, invoke bridge 0x004AEA30; complete 82-byte body."
+0x004AFE80,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570A90, invoke bridge 0x004AEA40; complete 82-byte body."
 0x004AFEE0,unknown,Dialogue,review,pending,"CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Complete43-byte empty-callable operator reads the live current FrontInf, calls its actual Dialogue pointer getter, invokes the real-owner follow-box boundary and returns full int0. Natural callback ABI and complete strict replay; original source spelling and authored/compiler classification remain pending. The full387-byte follow-box body remains undefined."
-0x004AFF10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFF90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFFB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AFFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B00B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B0170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B0290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B0360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B0480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B0550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B05C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B0630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AFF10,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x0057079C, invoke bridge 0x004AEA50; complete 25-byte body."
+0x004AFF30,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005707D4, invoke bridge 0x004AEA60; complete 25-byte body."
+0x004AFF50,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x0057080C, invoke bridge 0x004AEA70; complete 25-byte body."
+0x004AFF70,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570844, invoke bridge 0x004AEA80; complete 25-byte body."
+0x004AFF90,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x0057087C, invoke bridge 0x004AEA90; complete 25-byte body."
+0x004AFFB0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005708B4, invoke bridge 0x004AEAA0; complete 54-byte body."
+0x004AFFF0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005707B8, invoke bridge 0x004AEAB0; complete 182-byte body."
+0x004B00B0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005707F0, invoke bridge 0x004AEAC0; complete 182-byte body."
+0x004B0170,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570828, invoke bridge 0x004AEAD0; complete 284-byte body."
+0x004B0290,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570860, invoke bridge 0x004AEAE0; complete 195-byte body."
+0x004B0360,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570898, invoke bridge 0x004AEAF0; complete 284-byte body."
+0x004B0480,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x005708D0, invoke bridge 0x004AEB00; complete 195-byte body."
+0x004B0550,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570908, invoke bridge 0x004AEB10; complete 110-byte body."
+0x004B05C0,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570940, invoke bridge 0x004AEB20; complete 110-byte body."
+0x004B0630,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570978, invoke bridge 0x004AEB30; complete 110-byte body."
 0x004B06A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0057062C; 49-byte wrapper calls 0x004AFAA0 and optionally sized delete(728).
 0x004B06E0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x004AE9F8; 49-byte wrapper calls 0x004AFC00 and optionally sized delete(320).
 0x004B0720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5036,7 +5036,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00511AF0,authored,Interpolation,authored,medium,"CORE/ORIGIN-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; independently decoded original source PE E8 call users, complete custom game interpolation instantiations and precise original field anchors; all native body bytes strictly exact"
 0x00511CF0,authored,Interpolation,authored,medium,"CORE/ORIGIN-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; independently decoded original source PE E8 call users, complete custom game interpolation instantiations and precise original field anchors; all native body bytes strictly exact"
 0x00511ED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00511F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00511F00,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; StoneEnemyInf closure vtable 0x005742B4, invoke bridge 0x00511910; complete 384-byte body and 16-byte switch table."
 0x00512090,compiler,StoneLifetimeSupport,exclude,high,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
 0x005120D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00512980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
