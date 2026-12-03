@@ -80,14 +80,11 @@ and its private protocol controls. Distinguish reusable byte/relocation proof sc
 from one-off publication drivers before pruning either.
 
 Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-The ledger promotion changed no source or object. Its replay scope was the 584
-promoted units plus the 141 review units, each compared with
-`compare-coff-function.py --unit`. The EffectMenuWindowInf checkpoint changed
-`EffectParameters.hpp`. Its 40 stale sources (180 units) were cold-built and
-replayed in full; all passed. Keep `build/claude-menuwindow-canonical/`.
-The shared accessor batch (CLAUDE/TITLE-02) changed Cursor, Session, TextLine,
-InputInf, ProgressSaveManager and ItemResourceOwners headers. Its 134 stale
-sources (638 units) were cold-built and replayed; all passed. `TitleInf.cpp`
+The latest checkpoint (CLAUDE/TITLE-04) switched `TitleInf.cpp` to `/fp:strict` and
+changed `Cursor.hpp`, `ProgressProfile.hpp` and `ReplayRecords.hpp`. Its 58 stale
+sources (264 units) were cold-built and replayed; all passed. Earlier checkpoint
+scopes are recorded in their own documents. Keep `build/claude-menuwindow-canonical/`
+and `build/claude-title-canonical/`. `TitleInf.cpp`
 was replayed again after typing its four Cursors. CLAUDE/TITLE-03 changed
 `ProgressProfile.hpp` and `ProgressSaveManager.hpp`. Its 20 stale sources (87 units)
 were cold-built and replayed; all passed.
