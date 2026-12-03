@@ -1,0 +1,7 @@
+# SoundInf and streaming wave origins
+
+Forty-two original bodies belong to TH20's audio protocol. The original startup callback constructs the SoundInf object at `0x005BA830` and registers its destructor. Relocated element constructor operands identify the request, channel and command arrays. The command dispatcher uses an unsigned bound after subtracting one from the command ID, so its nine relocated case pointers belong to the same audited extent as the 2,909-byte body.
+
+Game-specific stream setup and teardown link the original CStreamingSound RTTI and vptr stores to DiagnosticAllocator-owned resources. The wave reader uses the game's loop metadata and Win32 file handles for its CP932 open, read, seek and close paths. The original Graphics and pause/resume wrappers submit commands to the same SoundInf queue. Generic DirectSound sample-like methods are left pending where these observations identify the receiver but do not distinguish the origin of its implementation.
+
+Five standard-library bodies are separate: the preloaded-track vector destructor and indexer, the request and channel array indexers, and the request array end. The audit covers 11,961 primary bytes and 370 bytes of alignment and dispatch table storage. Linked unwind scopes include the dispatcher's two lock guards and the stream factory's sized-delete action. `.analysis/origin-boundary/sound-stream-owners/` retains the attested listings, original operands and per-entry boundary checks. No native build inputs changed.
