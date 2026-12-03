@@ -26,6 +26,16 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
+The [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md) has a complete
+private proof: twelve roots / 1,591 bytes, 498 heads and 65 independent fields,
+plus complete 13/39/44-byte notification EH ownership. Publish next using the
+six reviewed header changes and one source owner. Captured includes select
+763 old units / 155 providers; fourteen new units make the planned scope
+777 / 156 plus seven valid private contexts. Preflight and protected preimages
+are retained in `.analysis/gpt61-player-death-publication/`. Preserve the frozen
+`.analysis/gpt61-player-death/` inputs, useful failed expressions, full proof
+and Protocol-private.obj pair. Player +0x680 remains a neutral word name.
+
 Preserve the three frozen class/struct acquisition contexts and
 `class-model.diff` under `.analysis/gpt61-shot-acquire*`. They explain the
 native class preclear and value initialization without adding noexcept. The
