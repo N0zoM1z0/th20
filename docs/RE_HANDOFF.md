@@ -1,8 +1,9 @@
 # TH20 reconstruction handoff
 
-The user requested cleanup and handoff. No compiler, Ghidra or replay job is
-running. No new reconstruction task has been started after the completed death
-protocol. Documentation and artifact cleanup have zero replay scope.
+The current task is to review at least 80% of the tracked origin/boundary
+candidates. The [static-lifetime review](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md)
+closes the 29 `.CRT$XCU` initializers and their 12 `atexit` invokers. No native
+input changed; exact replay scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
@@ -24,12 +25,12 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 ## Next useful work
 
-Read [AGENTS.md](../AGENTS.md), then select a bounded owner from the
-[backlog](RE_OPEN_BOSS_BACKLOG.md). README and source navigation now mark the
-Beam hit, firing/outer controller frames, dispatch and acquisition as canonical;
-do not restart them as pending publication. Keep the session's `gpt-6.1-sol:`
-commit prefix unless the user changes it. Native writes, compiler and attested
-Ghidra jobs stay serialized at reduced scheduling priority.
+Read [AGENTS.md](../AGENTS.md). Continue with positively identified native
+families; the onexit/vector-lifetime call targets, compiler EH metadata, and
+RTTI-backed vtable slots are leads. Use `gpt-6.2-sol:` for this session's
+checkpoints. Native writes, compiler and attested Ghidra jobs stay serialized
+at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
+remains separate from origin review.
 
 The [Player state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md) remains nonexact.
 Its complete 4,072-byte contribution retains all ordinary bytes and relocation

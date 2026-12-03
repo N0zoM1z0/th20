@@ -147,6 +147,7 @@ not current facts when newer canonical units supersede them.
 
 - [Curve Laser command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,817-byte body, 3,934-byte contribution, 114 relocations and independent EH code/metadata anchors; literal argument lowering and native integer/mask semantics.
 
+- [Process static initialization and exit callbacks](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md) — the full PE `.CRT$XCU` band, twelve `atexit` invokers and the 49-action PMR-array unwind map.
 - [VCRuntime FindHandler owner](CRT_FIND_HANDLER_OWNER_REVIEW.md) — one complete 930B/300-instruction parent plus INT3; every relocation independently bound, rethrow/specification replacement, next-try catch continuation and complete recursive/noexcept/foreign terminal paths.
 - [bad_exception identity and standard exception message lifetime](CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md) — ten pending origins plus one recovered destructor; 579B code, full 342B class/throw/string data and six alignment bytes, natural header variants and rejected base/derived deleting alias.
 - [VCRuntime throw records and unexpected rethrow](CRT_THROW_UNEXPECTED_EH_REVIEW.md) — two pending origins plus three recovered entries; whole 198B instructions/six INT3 and 88B C++ EH, WinRT/pure throw parameters and one metadata-proven handler among thirty candidates.

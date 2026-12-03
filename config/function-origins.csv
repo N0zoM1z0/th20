@@ -1,33 +1,33 @@
 address,origin,subsystem,disposition,confidence,evidence_id
-0x00401000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004010B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004010D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004010F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401180,unknown,Session,review,pending,"EXACT-073: Twenty whole Session/PlayerTable construction, real process initializer, indexed/current-record/Controller lookups, mode/clamp queries, continue and flag updates add1167body/1177comparisonbytes. Complete560unit/101fresh-object graph replays98007disjointbytes. Actual704-byte BSS, original CRT registration, two real Contexts/two PlayerRecords, independent double-clock consumer, natural alignment gaps and complete EH/array helper establish the owned protocol. O2/UBSan checks run actual production lifetimes/lookups, whole-object preservation, signed/wrapped counters and retained flags. Whole Enemy readers, Player/card/game/Controller owners,41KB opcode root and whole-game link/runtime remain open; authored origins are not inferred. See docs/EXACT_SESSION_RECONSTRUCTION.md."
-0x00401190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004011C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004011F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00401280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040A990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040A9C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040A9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AE40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AE60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AE70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040AE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00401000,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3A0; complete native 40-byte body.
+0x00401030,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3A4; complete native 40-byte body.
+0x00401060,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3A8; complete native 40-byte body.
+0x00401090,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3AC; complete native 31-byte body.
+0x004010B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3B0; complete native 28-byte body.
+0x004010D0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3B4; complete native 28-byte body.
+0x004010F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3B8; complete native 16-byte body.
+0x00401100,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3C0; complete native 18-byte body.
+0x00401120,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3BC; complete native 18-byte body.
+0x00401140,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3C8; complete native 18-byte body.
+0x00401160,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3C4; complete native 18-byte body.
+0x00401180,compiler,Session,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3CC; complete native 16-byte body.
+0x00401190,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3D0; complete native 40-byte body.
+0x004011C0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3D4; complete native 43-byte body.
+0x004011F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E0; complete native 18-byte body.
+0x00401210,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3DC; complete native 40-byte body.
+0x00401240,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3D8; complete native 16-byte body.
+0x00401280,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E4; complete native 38669-byte body.
+0x0040A990,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E8; complete native 40-byte body.
+0x0040A9C0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3EC; complete native 40-byte body.
+0x0040A9F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F0; complete native 29-byte body.
+0x0040AA10,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F4; complete native 43-byte body.
+0x0040AA40,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F8; complete native 1018-byte body.
+0x0040AE40,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3FC; complete native 16-byte body.
+0x0040AE50,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C400; complete native 16-byte body.
+0x0040AE60,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C404; complete native 16-byte body.
+0x0040AE70,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C408; complete native 16-byte body.
+0x0040AE80,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C40C; complete native 16-byte body.
+0x0040AE90,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C410; complete native 42-byte body.
 0x0040AEBA,compiler,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 22B original contribution agrees with CRT xlock.obj symbol ??__Einitlocks@std@@YAXXZ, including independently checked relocation roles and full attested instruction coverage."
 0x0040AED0,compiler,CrtGlobalLifetime,exclude,high,docs/CRT_GLOBAL_RETIREMENT_ORIGIN_REVIEW.md; Complete 12B native contribution and full control flow reviewed as ??__E_Fac_tidy_reg@std@@YAXXZ; original startup references and independent CRT object or pinned SDK-header emission corroborate origin.
 0x0040AEDC,compiler,CrtGlobalLifetime,exclude,high,docs/CRT_GLOBAL_RETIREMENT_ORIGIN_REVIEW.md; Complete 12B native contribution and full control flow reviewed as ??__Eclassic_locale@std@@YAXXZ; original startup references and independent CRT object or pinned SDK-header emission corroborate origin.
@@ -7087,18 +7087,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0056B2F0,compiler,CrtOnexitRegistry,exclude,high,"docs/CRT_ONEXIT_REGISTRY_BOUNDARY_REVIEW.md; Complete 29B __ehhandler$__execute_onexit_table partition reviewed in eleven whole SDK onexit/initializer/EH contributions: 964B instructions, 5B INT3 and 124B full registries/SEH/EH. Real lock/action/table identities and reentrant allocation/callback protocol retained."
 0x0056B30D,compiler,CrtPtdFls,exclude,high,"docs/CRT_PTD_FLS_ERRNO_ORIGIN_REVIEW.md; Complete 29B __ehhandler$___acrt_getptd_head partition reviewed in whole SDK PTD/errno contributions, all owned alignment, four SEH tables, complete folded EH/unwind metadata and 581B owned data. Real FLS/callee/import roles retained."
 0x0056B32A,compiler,CrtLowioConsoleWrite,exclude,high,"docs/CRT_LOWIO_CONSOLE_WRITE_ORIGIN_REVIEW.md; Complete SDK console pair and recovered EH handler, 1109B/394 instructions, thirteen REL32/seventeen DIR32 roles, full 36B FuncInfo/256B UTF8 lookup and twenty INT3 reviewed. Buffered UTF8/DBCS state, aggregate input accounting, original LFCR output order, WORD returns and cookie/EH policy retained. Existing extents unchanged; classification only, exact replay scope zero."
-0x0056B360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B3A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B3B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B3D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B3F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0056B430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0056B360,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040101A; complete native 16-byte body.
+0x0056B370,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040104A; complete native 16-byte body.
+0x0056B380,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040107A; complete native 16-byte body.
+0x0056B390,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011AA; complete native 16-byte body.
+0x0056B3A0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011DD; complete native 16-byte body.
+0x0056B3B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011F4; complete native 16-byte body.
+0x0056B3C0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040122A; complete native 16-byte body.
+0x0056B3D0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040A9AA; complete native 16-byte body.
+0x0056B3E0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040A9DA; complete native 16-byte body.
+0x0056B3F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AA2D; complete native 16-byte body.
+0x0056B400,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AE1F; complete native 35-byte body.
+0x0056B430,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AEAC; complete native 25-byte body.
 0x0056B449,compiler,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 10B original contribution agrees with CRT xlock.obj symbol ??__Finitlocks@std@@YAXXZ, including independently checked relocation roles and full attested instruction coverage."
 0x0056B453,compiler,CrtGlobalLifetime,exclude,high,docs/CRT_GLOBAL_RETIREMENT_ORIGIN_REVIEW.md; Complete 10B native contribution and full control flow reviewed as ??__F_Fac_tidy_reg@std@@YAXXZ; original startup references and independent CRT object or pinned SDK-header emission corroborate origin.
 0x0056B45D,compiler,CrtGlobalLifetime,exclude,high,docs/CRT_GLOBAL_RETIREMENT_ORIGIN_REVIEW.md; Complete 10B native contribution and full control flow reviewed as ??__Fclassic_locale@std@@YAXXZ; original startup references and independent CRT object or pinned SDK-header emission corroborate origin.
