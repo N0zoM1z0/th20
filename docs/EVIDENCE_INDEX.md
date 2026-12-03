@@ -148,6 +148,7 @@ not current facts when newer canonical units supersede them.
 
 - [Curve Laser command interpreter](LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md) — complete 3,817-byte body, 3,934-byte contribution, 114 relocations and independent EH code/metadata anchors; literal argument lowering and native integer/mask semantics.
 
+- [Weapon stone virtual method origins](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md) — original 30-slot class tables, 83 distinct game functions, and the two complete shot-offset jump tables.
 - [MSVC scalar deleting destructor wrappers](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) — 86 complete wrappers, independently emitted controls, ordinary destructor edges and original vtable or direct-call bindings.
 - [MSVC erased-callable virtual methods](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md) — 53 RTTI-backed tables, 185 newly reviewed virtual bodies, and the common noexcept handler.
 - [Process static initialization and exit callbacks](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md) — the full PE `.CRT$XCU` band, twelve `atexit` invokers and the 49-action PMR-array unwind map.

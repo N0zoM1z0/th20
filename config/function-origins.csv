@@ -5478,82 +5478,82 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052FA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052FAD0,unknown,ItemSpawnProtocol,review,pending,"CORE/EXACT-107: Maintained complete1576B primary Item spawn and eight real direct/lifetime roots; nine roots1830B/48 independently anchored relocations. Actual Item/ItemInf/Record/Session/Bullet/Animation/Weapon owners, 128B script table, 120B base Weapon table and real two-argument ANM wrapper. Whole root branches/final returns and complete support independently audited. O2/ASan/UBSan checks real pools, observers, modulo counters, point conversion, NaN clamp, global bonus recursion/Y-before-X RNG, effect/bind/file reread ordering and actual bulk spawn. Shared prepend66 remains nonexact at five register/operand bytes; no inert source shaping. Original effect/ANM VM/resource-owning retirement/virtual gameplay/RTTI/full link/runtime remain open. See docs/ITEM_MAIN_RECONSTRUCTION.md. Frozen256-file graph passes756 strict units/145 fresh objects/142383 disjoint bytes; whole protocol admitted. Eight support/lifetime origins remain pending; primary origin is independently audited from native gameplay consumers."
 0x0052FB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052FB60,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x48 at 0x00575858; complete 18-byte body.
+0x0052FB80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x0 at 0x00575810; complete 51-byte body.
 0x0052FBC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052FFD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052FBD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x8 at 0x00575894; complete 174-byte body.
+0x0052FC80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x28 at 0x005758B4; complete 134-byte body.
+0x0052FD10,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0xC at 0x00575898; complete 85-byte body.
+0x0052FD70,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x54 at 0x005758E0; complete 262-byte body.
+0x0052FE80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x38 at 0x005758C4; complete 87-byte body.
+0x0052FEE0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x2C at 0x005758B8; complete 134-byte body.
+0x0052FF70,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x10 at 0x0057589C; complete 85-byte body.
+0x0052FFD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x50 at 0x005758DC; complete 49-byte body.
 0x00530010,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005301C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005301C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x14 at 0x005758A0; complete 384-byte body and four owned switch pointers.
 0x00530350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530370,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x18 at 0x005758A4; complete 384-byte body and four owned switch pointers.
+0x00530500,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x68 at 0x00575878; complete 18-byte body.
 0x00530520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530540,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x74 at 0x00575884; complete 18-byte body.
+0x00530560,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x74 at 0x00575900; complete 24-byte body.
 0x00530580,unknown,WeaponStone,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005305A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005305C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005305F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005306A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005306E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005306E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x58 at 0x005759B0; complete 32-byte body.
+0x00530700,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x0 at 0x00575958; complete 78-byte body.
+0x00530750,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x8 at 0x00575960; complete 140-byte body.
 0x005307E0,authored,Weapon,authored,high,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md
-0x005309D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005309D0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x38 at 0x00575990; complete 37-byte body.
+0x00530A00,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x50 at 0x005759A8; complete 189-byte body.
+0x00530AC0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimu2Inf slot +0x5C at 0x005759B4; complete 24-byte body.
 0x00530AE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530BD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisa2Inf slot +0x50 at 0x00575A74; complete 189-byte body.
 0x00530C90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530CB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00530D60,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisaInf slot +0x28 at 0x00575B1C; complete 134-byte body.
+0x00530DF0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueMarisaInf slot +0x2C at 0x00575B20; complete 134-byte body.
 0x00530E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005311E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005312B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005312D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005311E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x58 at 0x00575C1C; complete 30-byte body.
+0x00531200,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x0 at 0x00575BC4; complete 94-byte body.
+0x00531260,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x8 at 0x00575BCC; complete 69-byte body.
+0x005312B0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x28 at 0x00575BEC; complete 26-byte body.
+0x005312D0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x54 at 0x00575C18; complete 297-byte body.
+0x00531400,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x38 at 0x00575BFC; complete 87-byte body.
+0x00531460,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x50 at 0x00575C14; complete 236-byte body.
+0x00531550,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimuInf slot +0x5C at 0x00575C20; complete 35-byte body.
 0x00531580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005315A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005315C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005316C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005319F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531A50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531760,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x0 at 0x00575C90; complete 149-byte body.
+0x00531800,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x8 at 0x00575C98; complete 80-byte body.
+0x00531850,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x54 at 0x00575CE4; complete 411-byte body.
+0x005319F0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x38 at 0x00575CC8; complete 87-byte body.
+0x00531A50,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x50 at 0x00575CE0; complete 351-byte body.
+0x00531BB0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x60 at 0x00575CF0; complete 17-byte body.
+0x00531BD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenReimu2Inf slot +0x74 at 0x00575D04; complete 28-byte body.
 0x00531BF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00531D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00531E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005321A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00531DE0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x0 at 0x00575D60; complete 152-byte body.
+0x00531E80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x54 at 0x00575DB4; complete 419-byte body.
+0x00532030,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x50 at 0x00575DB0; complete 354-byte body.
+0x005321A0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneGreenMarisa2Inf slot +0x60 at 0x00575DC0; complete 19-byte body.
 0x005321C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005321E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5561,12 +5561,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005323C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005323E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532440,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005323E0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimuInf slot +0x38 at 0x00575F34; complete 87-byte body.
+0x00532440,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimuInf slot +0x74 at 0x00575F70; complete 24-byte body.
 0x00532460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00532530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532530,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneRedReimu2Inf slot +0x38 at 0x00575FFC; complete 37-byte body.
 0x00532560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00532610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5586,7 +5586,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532AB0,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x00532AE0,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md
 0x00532B20,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md
-0x00532F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00532F20,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x58 at 0x00575868; complete 20-byte body.
 0x00532F40,authored,WeaponStoneInfo,authored,high,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
 0x00532FB0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x005330A0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
@@ -5603,14 +5603,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00534080,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x00534110,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00534130,authored,WeaponStoneOptions,authored,high,CORE/EXACT-326; docs/WEAPON_STONE_OPTION_DISPATCH_EXACT_RECONSTRUCTION.md; full original WeaponStone option virtual flow
-0x00534180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534180,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x64 at 0x00575874; complete 134-byte body.
 0x00534210,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00534260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005342B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory; GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md
-0x00534320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534320,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x70 at 0x00575880; complete 111-byte body.
 0x00534390,authored,PlayerRecord,authored,high,CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md Returns the raw unsigned byte at PlayerRecord +0xA4. All 21 bytes match.
-0x005343B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005343B0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x6C at 0x0057587C; complete 111-byte body.
 0x00534420,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x005344B0,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 22-byte body; original PlayerRecord caller at 0x00534757.
 0x005344D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
@@ -5632,18 +5632,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00534EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00534FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00534FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005350B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005351D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005351F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534FD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x58 at 0x005763C0; complete 220-byte body.
+0x005350B0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x0 at 0x00576368; complete 127-byte body.
+0x00535130,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x1C at 0x00576384; complete 153-byte body.
+0x005351D0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x28 at 0x00576390; complete 26-byte body.
+0x005351F0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0xC at 0x00576374; complete 98-byte body.
+0x00535260,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x54 at 0x005763BC; complete 165-byte body.
+0x00535310,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x38 at 0x005763A0; complete 60-byte body.
+0x00535350,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x2C at 0x00576394; complete 26-byte body.
+0x00535370,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x10 at 0x00576378; complete 98-byte body.
 0x005353E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535680,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x50 at 0x005763B8; complete 180-byte body.
+0x00535740,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimuInf slot +0x5C at 0x005763C4; complete 33-byte body.
 0x00535770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005357A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005357C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5665,18 +5665,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535CA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00535D00,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535E20,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
-0x00535F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00535FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00536120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00535F70,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x58 at 0x00576490; complete 119-byte body.
+0x00535FF0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x0 at 0x00576438; complete 140-byte body.
+0x00536080,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x1C at 0x00576454; complete 153-byte body.
+0x00536120,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x20 at 0x00576458; complete 199-byte body.
 0x005361F0,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x00536210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536210,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0xC at 0x00576444; complete 98-byte body.
 0x00536280,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
-0x00536560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536560,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x38 at 0x00576470; complete 25-byte body.
 0x00536580,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x005365A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005365A0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x10 at 0x00576448; complete 98-byte body.
 0x00536610,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
-0x00536820,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00536820,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x50 at 0x00576488; complete 35-byte body.
 0x00536850,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576520; complete native 47-byte body.
 0x00536880,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576504; complete native 47-byte body.
 0x005368B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057653C; complete native 47-byte body.
@@ -5704,15 +5704,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00537170,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x005371A0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x005372C0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
-0x00537410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00537530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005375D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00537410,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x58 at 0x005765B0; complete 119-byte body.
+0x00537490,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x0 at 0x00576558; complete 149-byte body.
+0x00537530,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x1C at 0x00576574; complete 153-byte body.
+0x005375D0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x20 at 0x00576578; complete 199-byte body.
 0x005376A0,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
-0x005376C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005376C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0xC at 0x00576564; complete 98-byte body.
 0x00537730,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00537A10,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x00537A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00537A30,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x10 at 0x00576568; complete 98-byte body.
 0x00537AA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00537CB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576644; complete native 47-byte body.
 0x00537CE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576628; complete native 47-byte body.
@@ -5728,15 +5728,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005381B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005381D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00538260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00538290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00538370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005383F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00538490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00538500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005385B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00538290,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x58 at 0x005766D8; complete 220-byte body.
+0x00538370,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x0 at 0x00576680; complete 127-byte body.
+0x005383F0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x1C at 0x0057669C; complete 153-byte body.
+0x00538490,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0xC at 0x0057668C; complete 98-byte body.
+0x00538500,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x54 at 0x005766D4; complete 165-byte body.
+0x005385B0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x10 at 0x00576690; complete 98-byte body.
 0x00538620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005388C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00538980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005388C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x50 at 0x005766D0; complete 180-byte body.
+0x00538980,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisaInf slot +0x5C at 0x005766DC; complete 33-byte body.
 0x005389B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005389D0,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."
 0x00538A30,unknown,PbgFile,review,pending,"CORE/EXACT-094: Complete frozen canonical graph646units/128freshobjects/128271disjointcomparisonbytes strictly replays after shared production ownership. Twenty-one whole production roots add4022comparedbytes/153independentrelocations; nine independently application-authored archive/resource operations add2869authored exactbytes. Twelve RTTI-proven Pbg File bodies are canonical but authorship remains unknown. Complete destructor comparison includes all5alignmentbytes. Actual File O0/O2/UBSan and archive/resource O2/UBSan checks preserve full native failure/ownership protocols with only startup/data/OS/valid-input CRT fixtures. Actual SaveManager file/checksum/parse/backup test now uses real resource/File/owner implementations; replacement resource-reader fixture removed. Array helpers, File factory129/native67, parameter unused bytes/full initialization, original nonvirtual/access names, full CP932/CRT/startup/disk/game domains remain open. Reference associations describe reconstructed native operations, not byte-exact imports of replacement vector/optional APIs. See docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md."

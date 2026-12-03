@@ -6,8 +6,9 @@ closes `.CRT$XCU` and its exit invokers. The [erased-callable review](ORIGIN_STD
 closes the RTTI-backed STL slots except the mixed-origin `0x00414B50` return.
 The [deleting-wrapper review](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) closes
 86 compiler-generated wrappers. The [PlayerRecord review](ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md)
-closes the record-specific load and progression functions, leaving the folded
-accessors pending. No native input changed; exact replay scope is zero.
+closes the record-specific load and progression functions. The [stone vtable review](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md)
+resolves 83 game methods and two owned jump tables. Folded controls stay pending.
+No native input changed; exact replay scope is zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
