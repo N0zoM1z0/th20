@@ -4,7 +4,9 @@ The current task is to review at least 80% of the tracked origin/boundary
 candidates. The [static-lifetime review](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md)
 closes `.CRT$XCU` and its exit invokers. The [erased-callable review](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md)
 closes the RTTI-backed STL slots except the mixed-origin `0x00414B50` return.
-No native input changed; exact replay scope is zero.
+The [deleting-wrapper review](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) closes
+86 compiler-generated wrappers. No native input changed; exact replay scope is
+zero.
 
 The latest canonical work is the
 [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md): twelve authored
