@@ -163,6 +163,7 @@ not current facts when newer canonical units supersede them.
 - [Game source-location call sites](ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md) — TH20 file/line operands verified in full original callers, including their unwind scopes.
 - [MSVC format parser and diagnostic origins](ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md) — original diagnostic forwarding and full `format_error` throw metadata and epilogue.
 - [MSVC exception and error-category origins](ORIGIN_CXX_ERROR_TYPES_REVIEW.md) — original RTTI, concrete vptr writes and separate EH scopes.
+- [UCRT time, directory and integer conversions](ORIGIN_UCRT_TIME_DIRECTORY_INTEGER_REVIEW.md) — complete pinned UCRT contributions bound to the original PE.
 - [CRT process arguments and environment](ORIGIN_CRT_PROCESS_ARGUMENTS_REVIEW.md) — whole parser/expander and VC startup leaves, excluding unresolved environment-state owners.
 - [UCRT locale selection and qualification](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md) — modern locale names, downlevel LCIDs, wide locale caching and BCP 47 parsing.
 - [UCRT integer formatting and secure string output](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md) — full `output.obj` leaves and the secure formatter, with folded output-policy aliases.
