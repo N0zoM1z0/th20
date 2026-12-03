@@ -37,9 +37,11 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
 unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
-and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. The pending
-format dispatch and integral-format bodies have original string witnesses but
-still need switch-table and EH boundaries. Keep mixed physical aliases pending.
+and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. The
+[format review](ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md) now includes the compressed
+switch tables and integral-format unwind paths. Trace their remaining buffer
+and numeric-conversion callees from those confirmed native roles. Keep mixed
+physical aliases pending.
 Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
 jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.

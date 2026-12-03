@@ -4364,7 +4364,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ED810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ED910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ED910,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 499-byte body; 'Invalid type specification.' at 0x004ED932; 19 native jump-table slots.
 0x004EDBD0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 253-byte body; original 'Invalid format string.' operand at 0x004EDBFB passed to 0x004FCD20.
 0x004EDCD0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDD6C passed to 0x004FCD20.
 0x004EDDB0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDE4C passed to 0x004FCD20.
@@ -4396,11 +4396,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EFC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EFD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EFEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F0020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F0540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F0A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F0F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F1480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F0020,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1236-byte body; 'integral cannot be stored in char' at 0x004F0080; 4 native jump-table slots; EH 0x0056A2AB.
+0x004F0540,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1207-byte body; 'integral cannot be stored in char' at 0x004F059F; 4 native jump-table slots; EH 0x0056A2FB.
+0x004F0A40,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1207-byte body; 'integral cannot be stored in char' at 0x004F0A9F; 4 native jump-table slots; EH 0x0056A2FB.
+0x004F0F40,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1263-byte body; 'integral cannot be stored in char' at 0x004F0FA3; 4 native jump-table slots; EH 0x0056A34B.
+0x004F1480,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1261-byte body; 'integral cannot be stored in char' at 0x004F14E3; 4 native jump-table slots; EH 0x0056A34B.
 0x004F19C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F1B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F1C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
