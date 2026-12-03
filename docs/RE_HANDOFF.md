@@ -29,6 +29,10 @@ whole-game build. Use the commit prefix requested for the new session.
 
 ## Where to resume
 
+- **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) lists the
+  shared callees the 20 title substates still need. Cursor, Session and the
+  small InputInf/StoneMenu/ProgressSave accessors form the next shared-header batch.
+  Then pick substates with the fewest remaining unknown callees.
 - **Sprite effect classes:** [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)
   is the first complete class. Its `configure` waits on an Animation `+0x4A4`
   setter in `Animation.hpp`. ShortLine3's layout and draw loop are mapped there;

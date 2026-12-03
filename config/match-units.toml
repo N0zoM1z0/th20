@@ -49264,3 +49264,209 @@ relocations = [
   { offset = 0x65, type = "REL32", symbol = "??0EffectMenuWindowInf@th20@@QAE@PAVAnimation@1@@Z", target = 0x00461000 },
 ]
 
+
+# CLAUDE/TITLE-01: TitleInf mode, handle-slot and callback members, docs/TITLE_INF_RECONSTRUCTION.md.
+[units.title_enable]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::enable"]
+symbol = "?enable@TitleInf@th20@@UAEXXZ"
+target_address = 0x0051FD20
+size = 54
+relocations = [
+  { offset = 0x9, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0xE, type = "REL32", symbol = "?initialize_devices@InputInf@th20@@QAEHXZ", target = 0x00420D80 },
+  { offset = 0x19, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x24, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x2A, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+]
+
+[units.title_set_mode]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::set_mode"]
+symbol = "?set_mode@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CED0
+size = 61
+relocations = [
+  { offset = 0x32, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.title_set_substate]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::set_substate"]
+symbol = "?set_substate@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CE50
+size = 39
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.title_spawn_handle]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::spawn_handle"]
+symbol = "?spawn_handle@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CF80
+size = 83
+relocations = [
+  { offset = 0x1B, type = "DIR32", symbol = "$SG82171", target = 0x00574FE4 },
+  { offset = 0x27, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+  { offset = 0x44, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+]
+
+[units.title_interrupt_and_clear_handle]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::interrupt_and_clear_handle"]
+symbol = "?interrupt_and_clear_handle@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CC30
+size = 95
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x32, type = "REL32", symbol = "?interrupt_handle@AnimationPoolOwner@th20@@QAEXIH@Z", target = 0x0044EE90 },
+  { offset = 0x4D, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x54, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+]
+
+[units.title_interrupt_handle]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::interrupt_handle"]
+symbol = "?interrupt_handle@TitleInf@th20@@QAEXHH@Z"
+target_address = 0x0052CCD0
+size = 63
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2F, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x34, type = "REL32", symbol = "?interrupt_handle@AnimationPoolOwner@th20@@QAEXIH@Z", target = 0x0044EE90 },
+]
+
+[units.title_retire_handle]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::retire_handle"]
+symbol = "?retire_handle@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CDF0
+size = 59
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2B, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x30, type = "REL32", symbol = "?retire_handle@AnimationPoolOwner@th20@@QAEXI@Z", target = 0x0044FCA0 },
+]
+
+[units.title_send_event_2]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::send_event_2"]
+symbol = "?send_event_2@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CBF0
+size = 61
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x32, type = "REL32", symbol = "?update_descendants_44efc0@NativeEventDescendantPoolView@th20@@QAEXIH@Z", target = 0x0044EFC0 },
+]
+
+[units.title_send_event_3]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::send_event_3"]
+symbol = "?send_event_3@TitleInf@th20@@QAEXH@Z"
+target_address = 0x0052CC90
+size = 61
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x32, type = "REL32", symbol = "?update_descendants_44efc0@NativeEventDescendantPoolView@th20@@QAEXIH@Z", target = 0x0044EFC0 },
+]
+
+[units.title_send_event]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::send_event"]
+symbol = "?send_event@TitleInf@th20@@QAEXHH@Z"
+target_address = 0x0052CD10
+size = 63
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2F, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x34, type = "REL32", symbol = "?update_descendants_44efc0@NativeEventDescendantPoolView@th20@@QAEXIH@Z", target = 0x0044EFC0 },
+]
+
+[units.title_handle_alive]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::handle_alive"]
+symbol = "?handle_alive@TitleInf@th20@@QAEHH@Z"
+target_address = 0x0052C750
+size = 81
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x2B, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x30, type = "REL32", symbol = "?resolve_handle@AnimationPoolOwner@th20@@QAEPAVAnimation@2@I@Z", target = 0x0044CD00 },
+]
+
+[units.title_find_child]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::find_child"]
+symbol = "?find_child@TitleInf@th20@@QAE?AUAnimationHandle@2@HH@Z"
+target_address = 0x0052C240
+size = 62
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0IL@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x31, type = "REL32", symbol = "?find_child_handle_44c7b0@NativeAnimationHandleForwardView@th20@@QAE?AUAnimationHandle@2@HH@Z", target = 0x0044C7B0 },
+]
+
+[units.title_release_file]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::release_title_file"]
+symbol = "?release_title_file@TitleInf@th20@@QAEXXZ"
+target_address = 0x0052C1F0
+size = 25
+relocations = [
+  { offset = 0xB, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x10, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+]
+
+[units.title_update_callback]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::title_update_callback"]
+symbol = "?title_update_callback@th20@@YAHPAX@Z"
+target_address = 0x0052C1E0
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update_frame@TitleInf@th20@@QAEHXZ", target = 0x0051E3C0 },
+]
+
+[units.title_draw_callback]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::title_draw_callback"]
+symbol = "?title_draw_callback@th20@@YAHPAX@Z"
+target_address = 0x0052C210
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw_frame@TitleInf@th20@@QAEHXZ", target = 0x0051F220 },
+]
+
