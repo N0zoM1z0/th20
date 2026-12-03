@@ -1,7 +1,8 @@
 # TH20 reconstruction handoff
 
 The active goal is at least 80% origin/boundary review across the candidate
-ledger. The latest reviews bind [Enemy, Bomb and ECL lifetimes](ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md)
+ledger. The latest reviews bind [Enemy, Bomb and ECL lifetimes](ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md),
+[Front, Card, Progress and replay values](ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md),
 and the [SoundInf command and wave paths](ORIGIN_SOUND_STREAM_OWNER_REVIEW.md) to
 original game callers. The STL reviews cover [value initialization](ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md)
 and [storage retirement](ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md). The [evidence index](EVIDENCE_INDEX.md)
