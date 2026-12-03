@@ -2,8 +2,9 @@
 
 The [exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md) credited
 584 configured units that already replayed exactly but still had `unknown`
-owners. Another 141 exact units are waiting on origin review; when a later origin
-batch classifies a body as `authored`, promote it by the same rule.
+owners. About 130 exact units are still waiting on origin review (`review`
+disposition); when a later origin batch classifies a body as `authored`, promote it
+by the same rule. Units whose origin is `exclude` (library/CRT) are never credited.
 
 Origin/boundary review passed 80% of the full physical candidate ledger at
 `cd1d054f`. That milestone did not change the native build graph or exact
@@ -29,14 +30,18 @@ whole-game build. Use the commit prefix requested for the new session.
 
 ## Where to resume
 
-- **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) records the
-  matched substates and the open receivers. All title draws and both dispatchers
-  are matched, as are the main-menu, option, help, music-room and practice-select
-  updates. Next: the declared update substates (score entry `0x005223E0`, replay list `0x00523440`, player data `0x00524C10`, replay save
-  `0x00526A90`, achievements `0x0052A8A0` and the others listed in `TitleInf.hpp`).
+- **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) starts with a
+  status table. All title draws, both dispatchers and twelve update substates are
+  exact. Five update substates remain (score entry, replay list, player data,
+  replay save, achievements), each with its unresolved callees listed. Most open
+  callees are small leaves or folded bodies; declare them in their owner's header and
+  bind them by address. Batch header changes that reach large include closures
+  (`Session.hpp` ~90 objects, `AnimationHandle.hpp`/`Timer.hpp` ~500, `Graphics.hpp`
+  and `Worker.hpp` ~1,100) into one replay.
 - **Sprite effect classes:** [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md)
-  and ShortLine3 are matched, except ShortLine3's allocation, whose
-  `__autoclassinit2` has no explained pointer member. The other classes (LineStone,
+  and ShortLine3 are matched, except ShortLine3's allocation. MSVC emits its
+  `__autoclassinit2` only for a `class` type with a direct pointer member, which
+  ShortLine3's known layout lacks. The other classes (LineStone,
   Pyramid, ScreenSwitch, ShortLine 1/2, StoneGaugeLine) follow the same
   factory/allocation/vtable pattern.
 - **Player state frame:** The [4,072-byte contribution](PLAYER_STATE4043_NATIVE_FRONTIER.md)
@@ -54,11 +59,11 @@ whole-game build. Use the commit prefix requested for the new session.
   or from the reviewed stream and filesystem owners. Check the complete original
   body and linked scopes before accepting another entry.
 
-The latest canonical source checkpoint is the
-[Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md), in
-`src/PlayerDeathProtocol.cpp`. The scoped replay and preserved-product evidence
-are in `.analysis/gpt61-player-death-publication/`. The folded notification EH
-graph keeps its existing `LaserController::draw` owner.
+The latest checkpoints are the title series (CLAUDE/BIG-01 and TITLE-07 to
+TITLE-14). The earlier [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md)
+(`src/PlayerDeathProtocol.cpp`) keeps its scoped replay evidence in
+`.analysis/gpt61-player-death-publication/`. The folded notification EH graph keeps
+its existing `LaserController::draw` owner.
 
 ## Preserve the private workspace
 
@@ -79,9 +84,17 @@ under `build/gpt61-shot-hit/`. Keep the frozen `.analysis/gpt61-player-death/` i
 and its private protocol controls. Distinguish reusable byte/relocation proof scripts
 from one-off publication drivers before pruning either.
 
-Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority.
-The latest checkpoint (CLAUDE/TITLE-13) changed `Worker.hpp`, `AnimationHandle.hpp`,
-`Graphics.hpp`, `ItemResourceOwners.hpp` and `TitleInf.hpp`. All 515 stale sources (1,627
-units) were cold-built and replayed; all passed. Earlier checkpoint scopes are recorded in their own documents. Keep
-`build/claude-menuwindow-canonical/`, `build/claude-title-canonical/` and
-`build/claude-big-canonical/`.
+Leave `config/claims.csv` header-only. Serialize native jobs at reduced priority;
+a cold replay costs about 8 s per object, and a running replay holds the compiler
+gate, so probes wait behind it. Before a long replay, grep `target_address` for an
+existing owner at each new unit's address. Then replay the edited source alone
+(`replay-exact-units.py --source src/<File>.cpp`) before the full stale set.
+Structural-exact output hides wrong call targets between same-shaped overloads, and
+a replay stops at its first failure.
+
+The latest checkpoint (CLAUDE/TITLE-14) changed `Session.hpp`, `ItemResourceOwners.hpp`
+and `TitleInf.hpp`; all 108 stale sources (574 units) were cold-built and replayed
+and passed. Earlier checkpoint scopes are recorded in their own documents. Keep the
+canonical directories `build/claude-canonical/`,
+`build/claude-menuwindow-canonical/`, `build/claude-title-canonical/`,
+`build/claude-big-canonical/` and `build/claude-replay-canonical/`.

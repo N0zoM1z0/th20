@@ -9,11 +9,11 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [TitleInf members](TITLE_INF_RECONSTRUCTION.md): fifteen exact title-task members (873 bytes) that the 20 title substates share, the partial 0x5978-byte layout, a scope-boundary NOP finding, and the remaining shared-header blockers.
+- [TitleInf members](TITLE_INF_RECONSTRUCTION.md): the title task (`game/title.cpp`). It covers its exact members, both dispatchers, every draw and twelve update substates, the typed 0x5978-byte layout, the five pending substates with their blockers, and the MSVC /Od findings: scope NOPs, real `goto`s, strict-GS temporaries and jump layouts.
 
-- [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md): six exact functions (1,081 bytes), the first complete sprite effect class. It also records the braced-list temporary, `__autoclassinit2` and `noexcept` constructor findings, plus the ShortLine3 layout for the next batch.
+- [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md): six exact functions (1,081 bytes), the first complete sprite effect class. It also records the braced-list temporary, `__autoclassinit2` and `noexcept` constructor findings, plus the matched ShortLine3 effect and the probes that narrow its open `__autoclassinit2` allocation.
 
-- [Exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md): 584 units that already replayed exactly now carry authored credit (38,981 bytes), after origin review settled their bodies. Another 141 review-origin units (8,014 bytes) also replay exactly and are waiting on origin review.
+- [Exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md): 584 units that already replayed exactly now carry authored credit (38,981 bytes), after origin review settled their bodies. Review-origin units that also replay exactly (141 at the time; about 130 now) wait on origin review.
 
 - [PlayerShot beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) — canonical 1,652-byte callback and four controls totaling 1,820 bytes; four authored roots add 1,769 bytes and geometry origin remains pending. Motion value conversion, effect publication scope and ordered z stores close all 416 parent instructions and 72 relocations. Independent initializer evidence binds the beam origin. All 1,540 affected units pass in 511 providers, with complete old runtime and eight nonexact contexts preserved.
 
