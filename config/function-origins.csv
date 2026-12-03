@@ -1922,7 +1922,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B510,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F5C0; 49-byte wrapper calls 0x0046AEF0 and optionally sized delete(107360).
 0x0046B550,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046A218; 49-byte wrapper calls 0x0046B0D0 and optionally sized delete(1668).
 0x0046B590,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 332-byte body; receiver 0x005C0698 loaded at 0x0046B5AB, call 0x0046B5B1 to th20::AsciiInf::set_color at 0x00470AD0."
-0x0046B6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046B6E0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 259-byte callback member; disabled update registration 0x0046C10F, callback 0x00470300, member 0x0046B6E0."
 0x0046B7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B9A0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 117-byte body; receiver 0x005C0028 loaded at 0x0046B9B3, call 0x0046B9B9 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
 0x0046BA20,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 365-byte body; receiver 0x005C0028 loaded at 0x0046BB5E, call 0x0046BB64 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
@@ -1987,7 +1987,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004702B0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 66-byte begin contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
-0x00470300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470300,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0046C10F, callback 0x00470300, member 0x0046B6E0."
 0x00470310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004703A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2063,12 +2063,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00473400,unknown,FogValue,review,pending,"REF-043: independently maintained natural FogValue28 member or shared FogInterpolation164 constructor. Native camera member, five28-byte curve values, seven-word sampling copies and hidden-result member calls establish storage/ABI. All seven whole native ranges decode/flow-close and agree with attested Ghidra; call destinations read before probes independently anchor relocations. Seven new units1043bytes, all241units/57coldobjects/18320disjointbytes exact. Independent C++20/UBSan guarded construction, finite arithmetic, raw distance payload, signed-zero, repacking, input preservation and assignment alias checks pass. Channel truncation must be int32-representable; nonfinite/out-of-range channel conversion is outside portable C++ acceptance. Original names/origins/full Background/Camera/ANM/VM/EH/resource ownership open. See docs/REFERENCE_STAGE_BACKGROUND_REVIEW.md."
 0x00473490,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x0056F810; complete 250-byte body.
 0x00473590,authored,Interpolation,authored,medium,"CORE/ORIGIN-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; independently decoded original source PE E8 call users, complete custom game interpolation instantiations and precise original field anchors; all native body bytes strictly exact"
-0x004739D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004739D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x00473356, callback 0x004739D0, member 0x00472100."
 0x004739E0,authored,StageResource,authored,high,"CORE/RECON-1301; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; original file/object/primitive layout, animation-pool forwarding, active-count and rotation-lock behavior"
 0x00473B20,authored,StageResource,authored,high,"CORE/RECON-1303; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; original 3153-byte object-specific culling body is tied to StageResourceObjectRecord fields, per-instance translation, Background camera/Viewports, the original 16-point bounds sample and fixed stage-screen clipping. It is game-owned behavior, not a generic D3DX or compiler helper. Semantic C++ reconstruction is verified against the original call path; no native-byte exactness is claimed."
 0x00474780,authored,StageResource,authored,high,"CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; the original inline draw helper iterates the eight StageBackground inline Animation records, filters by the script-owned layer table and drives the game clip/fog/depth/draw ordering. It is coupled to the StageResource Background subobject and AnimationPool."
-0x00474860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00474870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00474860,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled draw registration 0x00473392, callback 0x00474860, member 0x00472A30."
+0x00474870,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled draw registration 0x00473374, callback 0x00474870, member 0x00472D10."
 0x00474880,authored,StageResource,authored,high,"CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; the original object-layer draw boss walks StageResource object/instance/primitive tables, invokes the object visibility boss, applies instance-relative animation transforms and sprite scaling, drives AnimationPool rendering state and updates native object/instance counters and flags. This is game-owned StageResource behavior, not a generic D3DX helper."
 0x00474CE0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00473941 and complete 92-byte body.
 0x00474D40,unknown,Animation,review,pending,"CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; returns the Animation Y-rotation float at +0x3C. The one-load accessor may be game-authored or compiler/library-generated; origin remains open."
@@ -2110,17 +2110,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00477B80,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A778E; complete 38-byte motion_assign_position body.
 0x00477BB0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056FA78; 49-byte wrapper calls 0x00477A60 and optionally sized delete(184).
 0x00477BF0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056FA94; 46-byte wrapper calls 0x00477AE0 and optionally sized delete(60).
-0x00477C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00477C20,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 130-byte callback member; update registration 0x00477DD2, callback 0x00477FB0, member 0x00477C20."
 0x00477CB0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x00477CE0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x00477CF0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x00477D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00477DC0,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
+0x00477DC0,authored,Bomb,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 100-byte task registration; update registration 0x00477DD2, callback 0x00477FB0, member 0x00477C20."
 0x00477E30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00477F00,unknown,Bomb,review,pending,"CORE/EXACT-100: Seventeen whole actual BombBaseInf/BombInf lifetime/dispatch/publication/allocation roots add1272 disjoint compared bytes/63 independently bound relocations. Native0xB8/0x3C storage, six/three virtual slots, actual IntegerInterpolation, enabled priorities33/44 registration, two pointer event arguments with discarded return, propagated finish result and Context0 destructor reset are preserved. Actual generic virtual destruction occurs outside allocator slot1, followed by locked deallocation and scheduler-node teardown. Typed22B Context setter aliases existing byte-duration physical head with zero duplicate credit. Full EH/deleting destructors/callbacks/typed release/autoclass initializer strictly replay as support only. Frozen243-file source passes706 strict units/137 fresh objects/135568 disjoint bytes. Actual O2/ASan/UBSan lifecycle/dispatch fixture passes with explicit unresolved ANM/start/update/startup bindings. Non-final candidate preserves native virtual release emission; original class finalness/template spelling and RTTI identity remain unknown. Whole creator113/native123 remains nonexact without inert local reset. Original gameplay, Player/ANM, whole1707B damage query and game startup/runtime remain open. Authored/reference/origin credit remains separate and unchanged. See docs/BOMB_OWNER_RECONSTRUCTION.md."
 0x00477F40,authored,Enemy,authored,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; Adds input delta to actual EnemyController+0x4C (EnemyData.field_3c).
 0x00477F60,unknown,EnemyDefeat,review,unknown,CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete75-byte field5C update wraps32-bit addition before signed clamp0..10000 through canonical std::clamp. Actual record ownership is retained. Broader origin pending.
-0x00477FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00477FB0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x00477DD2, callback 0x00477FB0, member 0x00477C20."
 0x00477FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00477FD0,authored,Bomb,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 27-byte body; receiver 0x005BA568 loaded at 0x00477FD7, call 0x00477FDC to th20::Session::context at 0x0040BBC0."
 0x00477FF0,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_cc clamp 0..10; std::clamp<int> call at +0x2A to 0x00471170.
@@ -2800,7 +2800,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049DC60,authored,Effect,authored,high,CORE/EXACT-352; docs/EFFECT_REQUEST_QUEUE_143_EXACT_RECONSTRUCTION.md; original player graze queue producer and separate native effect update consumer
 0x0049DCF0,authored,Effect,authored,high,CORE/EXACT-362; docs/EFFECT_SPAWN_FLAG4_VARIANT_EXACT_RECONSTRUCTION.md; original typed EffectInfo and AnimationFile flag4 virtual/lifecycle spawn route
 0x0049DDC0,authored,RenderMesh,authored,high,"CORE/EXACT-129: Native constructor/Enemy deformation and screen-surface callers establish the actual nine-word mesh, Session Context, per-view Window offsets, scaled UV conversion and28-byte adjacent-column Animation strip publication. These coupled TH20 owner/global/resource operations establish application-authored logic independently of byte matching; they are not generic SDK iteration or memory-copy helpers. Complete194-byte root strictly replays from fresh locked production objects with unchanged native boundaries and independently established relocations. Original source spelling, renderer state meaning, startup/native rendering and playable whole-game integration remain open. See docs/MESH_FLAGS_EXACT_RECONSTRUCTION.md."
-0x0049DE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049DE90,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0049D7D5, callback 0x0049DE90, member 0x0049D4A0."
 0x0049DEA0,unknown,WeaponStoneInfo,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x0049DEB0,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x0049DED0,library,EffectLifetimeSupport,exclude,high,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
@@ -2883,7 +2883,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0D90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057037C; complete native 16-byte body.
 0x004A0DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0DE0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004A061C, callback 0x004A0DE0, member 0x004A0440."
 0x004A0DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0EB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3175,8 +3175,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ABD10,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005705A4; 49-byte wrapper calls 0x004ABC90 and optionally sized delete(264).
 0x004ABD50,authored,WindowState,authored,high,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md; complete source original 437B frame/timing and original E8/HIGHLOW physically anchored; 32B caller whole exact
 0x004ABF30,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 333-byte body; receiver 0x005C0698 loaded at 0x004ABFD1, call 0x004ABFD7 to th20::AsciiInf::set_color at 0x00470AD0."
-0x004AC080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AC0B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AC080,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 38-byte task registration; draw registration 0x004AC092, callback 0x004AC0B0, member 0x004ABF30."
+0x004AC0B0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; draw registration 0x004AC092, callback 0x004AC0B0, member 0x004ABF30."
 0x004AC0C0,authored,Graphics,authored,high,"CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; Genuine native opcode548 and independent Graphics/Session/FrontInf owner/storage, complete pinned MSVC whole-body replay and short-circuit exercise: Whole native 20-byte direct Graphics.field_b0c getter at x86 owner offset+0xB0C; returns exact int32 mode, no relocations. Enemy opcode548 invokes before Session flag5 to short-circuit when equal8. Genuine process Graphics owner independently at 0x005C4D40. All 29 affected providers and 199 complete strict units replay exact; no whole Enemy root credit."
 0x004AC0E0,authored,WindowState,authored,high,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md; real 113B game-authored timestamp pipeline and three native child conversions anchored under exact 437B Device Frame
 0x004AC160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3717,7 +3717,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BF930,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 89-byte body; 'help.anm' at original operand 0x004BF934, call 0x004BF941 to 0x0044EB30."
 0x004BF990,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 103-byte body; receiver 0x005C4D40 loaded at 0x004BF9D0, call site 0x004BF9D5, th20::Graphics::start_background_task."
 0x004BFA00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BFAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BFAD0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004BF9A2, callback 0x004BFAD0, member 0x004BF0A0."
 0x004BFAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFB00,authored,Animation,authored,high,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md; Animation/AnimationFile game member used by Graphics surface-target setup; strict exact unit.
 0x004BFB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3827,9 +3827,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C5690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C56B0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; KeyConfigTaskInf destructor writes vptr 0x00570DD0 at 0x004C56D9; complete 152-byte body.
 0x004C5750,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570DD0; 49-byte wrapper calls 0x004C56B0 and optionally sized delete(276).
-0x004C5790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5790,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 201-byte callback member; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
 0x004C5870,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 92-byte body; receiver 0x005C0698 loaded at 0x004C58AB, call 0x004C58B1 to th20::AsciiInf::set_font at 0x00488B00."
-0x004C58D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C58D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 192-byte task registration; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
 0x004C5990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C59C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3837,7 +3837,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C5D00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5D70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5D70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
 0x004C5D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C5DB0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
@@ -4009,7 +4009,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D82C0,authored,SceneResources,authored,high,"REF-012; native LoadingInf callers and game-specific resource order, independently confirmed dependencies and canonical replay"
 0x004D8350,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 524-byte body; receiver 0x005C4D40 loaded at 0x004D84B2, call site 0x004D84B7, th20::Graphics::uses_preloaded_music."
 0x004D8560,authored,SceneResources,authored,high,"REF-012; native LoadingInf callers and game-specific resource order, independently confirmed dependencies and canonical replay"
-0x004D85A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D85A0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004D8234, callback 0x004D85A0, member 0x004D80F0."
 0x004D85B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D85C0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/loading.cpp:239 LoadingInf at 0x004D85C4 to 0x004D7EA0.
 0x004D8620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4135,7 +4135,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFA90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572040; complete native 16-byte body.
 0x004DFAA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057205C; complete native 16-byte body.
 0x004DFAB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572078; complete native 16-byte body.
-0x004DFAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DFAC0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004DF682, callback 0x004DFAC0, member 0x004DECF0."
 0x004DFAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFAF0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 59-byte body; receiver 0x005C0028 loaded at 0x004DFB19, call 0x004DFB1F to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x004DFB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4146,9 +4146,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFDC0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00572090; 49-byte wrapper calls 0x004DFD20 and optionally sized delete(164).
 0x004DFE00,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2291-byte body; receiver 0x005BA830 loaded at 0x004DFF5B, call 0x004DFF60 to th20::SoundInf::request_effect at 0x00426D70; table 0x004E06F4 (6 slots), table 0x004E070C (10 slots), table 0x004E0734 (6 slots), table 0x004E074C (10 slots), table 0x004E0774 (6 slots), table 0x004E078C (6 slots)."
 0x004E07B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E0E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E0E80,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 179-byte task registration; update registration 0x004E0E94, callback 0x004E0F60, member 0x004DFE00."
 0x004E0F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E0F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E0F60,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004E0E94, callback 0x004E0F60, member 0x004DFE00."
 0x004E0F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E0F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E0FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4191,7 +4191,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E5620,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 631-byte body; receiver 0x005C0698 loaded at 0x004E5753, call 0x004E5759 to th20::AsciiInf::set_color at 0x00470AD0."
 0x004E58A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E58F0,authored,FrontInfCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 135-byte body; receiver 0x005C06A4 loaded at 0x004E5937, call site 0x004E593D, th20::FrontInf::has_dialogue."
-0x004E5980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E5980,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 89-byte task registration; disabled update registration 0x004E5992, callback 0x004E6520, member 0x004E20D0."
 0x004E59E0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 492-byte body; receiver 0x005BA568 loaded at 0x004E5A43, call 0x004E5A48 to th20::Session::field_70_is_two at 0x00488850."
 0x004E5BD0,authored,FrontInf,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 400-byte body; receiver 0x005BA568 loaded at 0x004E5C49, call 0x004E5C4E to th20::Session::field_70_is_two at 0x00488850."
 0x004E5D60,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 440-byte body; receiver 0x005BA568 loaded at 0x004E5E50, call 0x004E5E55 to th20::Session::field_70_is_two at 0x00488850."
@@ -4203,7 +4203,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E64A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E64C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E6520,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004E5992, callback 0x004E6520, member 0x004E20D0."
 0x004E6530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E66A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4680,7 +4680,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FED00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FED50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FED70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FEDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FEDA0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004F97FB, callback 0x004FEDA0, member 0x004F7430."
 0x004FEDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FEE00,authored,IntPoint,authored,high,CORE/EXACT-417; docs/PLAYER_OPTION_FRAME_1081_EXACT_RECONSTRUCTION.md; complete original gameplay Player frame callers and typed native geometry ABI
 0x004FEE50,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
@@ -4896,7 +4896,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00507AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507AF0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005732E4; 49-byte wrapper calls 0x005078B0 and optionally sized delete(864).
 0x00507B30,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x00507228; 49-byte wrapper calls 0x00507A80 and optionally sized delete(252028).
-0x00507B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00507B70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 1019-byte callback member; disabled update registration 0x00508A76, callback 0x00509F50, member 0x00507B70."
 0x00507F80,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 606-byte body; receiver 0x005BA568 loaded at 0x005081A4, call 0x005081A9 to th20::Session::clamped_field_1f4 at 0x00474D60."
 0x005081E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00508310,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 80-byte body; receiver 0x005BA568 loaded at 0x0050833C, call 0x00508341 to th20::Session::clamped_field_1f4 at 0x00474D60."
@@ -4913,8 +4913,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00509E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00509E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00509EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00509F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00509F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00509F50,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x00508A76, callback 0x00509F50, member 0x00507B70."
+0x00509F60,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x00508806, callback 0x00509F60, member 0x00507F80."
 0x00509F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00509FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5004,10 +5004,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00510980,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StageClearInf constructor writes vptr 0x00573EC4 at 0x005109B1; complete 244-byte body.
 0x00510A80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StageClearInf destructor writes vptr 0x00573EC4 at 0x00510AA9; complete 141-byte body.
 0x00510B20,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00573EC4; 49-byte wrapper calls 0x00510A80 and optionally sized delete(152).
-0x00510B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00510B60,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 763-byte callback member; update registration 0x005112AD, callback 0x00511300, member 0x00510B60."
 0x00510E80,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1006-byte body; receiver 0x005C0698 loaded at 0x00510F29, call 0x00510F2F to th20::AsciiInf::set_alpha at 0x00488940."
 0x00511270,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 140-byte body; 'fronttr.anm' at original operand 0x00511279, call 0x00511286 to 0x0044EB30."
-0x00511300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00511300,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x005112AD, callback 0x00511300, member 0x00510B60."
 0x00511310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00511370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5173,7 +5173,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B0C0,unknown,ProgressSaveManager,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051B160,unknown,ProgressMetadata,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x0051B1D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B1D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x00519A17, callback 0x0051B1D0, member 0x005167B0."
 0x0051B1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051B250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5326,7 +5326,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052C030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 344-byte body; game/title.cpp:5302 RenderMeshInf at 0x0052C0AE to 0x004712D0; EH 0x0056808D.
 0x0052C190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C1E0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0051F3D4, callback 0x0052C1E0, member 0x0051E3C0."
 0x0052C1F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5454,7 +5454,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EFB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052EFE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052F030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052F030,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x0052E1BF, callback 0x0052F030, member 0x0052DF30."
 0x0052F040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052F060,authored,TrophyText,authored,high,"REF-020; Native Trophy-specific resource allocator/parser and notification consumer independently establish actual704-byte message records, title4/description104 with seven256-byte encoded rows, and shared256-byte decoder result at5C6860. Complete native member/cdecl extents and global anchor read before probing. Decoder includes encoded NUL and byte key77/step7 with step+=16; valid total length<=256, shared result overwritten and nonreentrant. Message reset writes signed id=-1 only, preserving all1792 string bytes. No full Trophy owner, PMR encoder, parser, allocation or resource lifetime acceptance."
 0x0052F0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

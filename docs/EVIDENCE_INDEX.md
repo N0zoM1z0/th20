@@ -164,6 +164,7 @@ not current facts when newer canonical units supersede them.
 - [HUD, graphics and save-state callers](ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md) — independently bound receiver roles, complete caller extents and switch tables.
 - [Animation, sound and game-control callers](ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md) — original receiver flow and guarded native switch tables.
 - [Original Session and AsciiInf receiver callers](ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md) — complete game callers with verified register flow from process globals to typed calls.
+- [Native FunctionChain callback origins](ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md) — relocated callback and userdata registrations, bridges and terminal game members.
 - [Game resource and product operands](ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md) — original asset, configuration and application-specific call arguments.
 - [Game source-location call sites](ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md) — TH20 file/line operands verified in full original callers, including their unwind scopes.
 - [MSVC character conversions](ORIGIN_STL_CHARCONV_REVIEW.md) — original integer and floating paths with complete archive-backed threshold and Ryu power tables.
