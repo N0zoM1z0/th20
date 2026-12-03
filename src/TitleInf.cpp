@@ -8,7 +8,9 @@
 #include "GraphicsApi.hpp"
 #include "NativeRendererAnmFindOrLoadView.hpp"
 #include "ProgressSaveManager.hpp"
+#include "InputState.hpp"
 #include "Session.hpp"
+#include "SoundInf.hpp"
 #include "TextLine.hpp"
 #include "Vector3.hpp"
 #include <cstring>
@@ -38,6 +40,13 @@ extern const char* difficulty_names[];
 extern const char* stage_short_names[];
 // Characters offered by the replay-name entry; the last three are commands.
 extern const char* name_entry_characters;
+extern InputButtonState* process_input_views[4];
+void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+
+// Channel-0 input read. The odd-channel guard is a compile-time false that the
+// native /Od build still evaluates before testing the view pointer.
+#define TITLE_INPUT(query, mask) \
+    (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
 std::int32_t TitleInf::load() {
     update_node = register_update_disabled(11, title_update_callback, this);
@@ -294,6 +303,78 @@ std::int32_t TitleInf::draw_replay_save() {
         current_ascii->set_shadow(0);
         break;
     }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::update_three_option_menu() {
+    std::int32_t slot = 78;
+    switch (substate) {
+    case 0:
+        if (handle_390 == 0)
+            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        cursor_24.set_count(3);
+        cursor_24.set_wrapping(1);
+        interrupt_and_clear_handle(slot);
+        spawn_handle(slot);
+        send_event_3(slot);
+        interrupt_handle(slot, cursor_24 + 7);
+        spawn_handle(46);
+        set_substate(1);
+    case 1:
+        if (mode_timer.greater_than(6)) set_substate(2);
+        break;
+    case 2:
+        cursor_24.snapshot();
+        if (TITLE_INPUT(repeated_or_pressed, 0x10) || TITLE_INPUT(repeated_or_pressed, 0x40))
+            cursor_24.prev();
+        if (TITLE_INPUT(repeated_or_pressed, 0x20) || TITLE_INPUT(repeated_or_pressed, 0x80))
+            cursor_24.next();
+        if (cursor_24.changed()) {
+            process_sound.request_effect(10, 0);
+            send_event_3(slot);
+            interrupt_handle(slot, cursor_24 + 7);
+        }
+        if (TITLE_INPUT(pressed_bits, 0x106)) {
+            set_substate(4);
+            process_sound.request_effect(9, 0);
+            interrupt_and_clear_handle(slot);
+            break;
+        }
+        if (TITLE_INPUT(pressed_bits, 0x80001)) {
+            interrupt_handle(slot, 6);
+            if (session.mode() < 4)
+                find_child(slot, cursor_24.current_value() + 0x30).interrupt(2);
+            else
+                find_child(slot, 0x34).interrupt(2);
+            set_substate(3);
+            process_sound.request_effect(7, 0);
+            break;
+        }
+        break;
+    case 3:
+        if (mode_timer.at_least(14)) {
+            interrupt_and_clear_handle(46);
+            switch (cursor_24.current_value()) {
+            case 2:
+                set_mode(0x17);
+                break;
+            default:
+                set_mode(0xB);
+                break;
+            }
+            cursor_24.save();
+        }
+        break;
+    case 4:
+        if (mode_timer.at_least(6)) {
+            interrupt_and_clear_handle(46);
+            set_mode(1);
+            cancel_animation_handle(handle_390);
+            handle_390 = 0;
+            set_mode(1);
+            cursor_24.restore();
+        }
     }
     return 1;
 }

@@ -2655,3 +2655,10 @@ th20::TitleInf::spell_group_attempted,0x0052CB30,function
 th20::TitleInf::draw_replay_save,0x005277F0,function
 th20::TitleInf::draw_spell_practice,0x00528A50,function
 th20::TitleInf::draw_practice_select,0x00529B40,function
+th20::Cursor::operator+,0x0051E080,function
+th20::Cursor::operator/,0x0051E0A0,function
+th20::Cursor::operator%,0x0051E0C0,function
+th20::TitleInf::update_three_option_menu,0x005265A0,function
+th20::ProgressSaveManager::statistic_in_all_profiles,0x0052C4F0,function
+th20::ProgressSaveManager::statistic_complete,0x0052C640,function
+th20::ProgressSaveManager::any_player_configuration_available,0x0052C7B0,function

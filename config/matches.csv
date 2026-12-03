@@ -2115,3 +2115,10 @@ address,name,size,status,match_percent,unit,evidence
 0x005277F0,th20::TitleInf::draw_replay_save,1793,matching,100.00,title_draw_replay_save,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00528A50,th20::TitleInf::draw_spell_practice,1380,matching,100.00,title_draw_spell_practice,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00529B40,th20::TitleInf::draw_practice_select,825,matching,100.00,title_draw_practice_select,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051E080,th20::Cursor::operator+,21,matching,100.00,cursor_add,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051E0A0,th20::Cursor::operator/,22,matching,100.00,cursor_divide,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051E0C0,th20::Cursor::operator%,24,matching,100.00,cursor_modulo,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x005265A0,th20::TitleInf::update_three_option_menu,1229,matching,100.00,title_update_three_option_menu,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C4F0,th20::ProgressSaveManager::statistic_in_all_profiles,331,matching,100.00,progress_statistic_in_all_profiles,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C640,th20::ProgressSaveManager::statistic_complete,184,matching,100.00,progress_statistic_complete,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C7B0,th20::ProgressSaveManager::any_player_configuration_available,180,matching,100.00,progress_any_player_configuration_available,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay

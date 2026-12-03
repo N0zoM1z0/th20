@@ -147,6 +147,35 @@ Findings:
   4-aligned narrow copy and reject copies inside float arrays or UTF-16
   strings. `"%s"` is a single pooled literal at `0x56E0E4`.
 
+## Three-option menu, Cursor arithmetic and completeness queries
+
+CLAUDE/TITLE-05 adds seven more bodies (2,011 bytes):
+
+- `0x005265A0` `TitleInf::update_three_option_menu` (1,229 bytes, plus a
+  five-entry jump table compared through `compare_size` 1,252). Confirm goes to
+  mode 23 when the cursor is on entry 2, otherwise to mode 11. Cancel returns to
+  mode 1.
+- Cursor `operator+` (`0x0051E080`), `operator/` (`0x0051E0A0`) and `operator%`
+  (`0x0051E0C0`), used on TitleInf's first Cursor. Callers sign-extend the sum
+  from 16 bits, so `operator+` returns `int16_t`; the other two return `int32_t`.
+- ProgressSaveManager `statistic_in_all_profiles` (`0x0052C4F0`),
+  `statistic_complete` (`0x0052C640`) and `any_player_configuration_available`
+  (`0x0052C7B0`), each under lock 20.
+
+Findings:
+
+- **Channel-0 input checks are a macro.** The menu reads input through
+  `!((0 & 1) == 1 || !process_input_views[0]) ? view->query(mask) : 0`. The /Od
+  build still evaluates the constant-false channel test (`xor; jne`), as in the
+  exact `GameControllerFrame` body. The source keeps this as a local
+  `TITLE_INPUT` macro.
+- **Each confirm/cancel branch has its own `break`.** Two consecutive `jmp`s to the
+  function end show that each branch contains a `break`, followed by the
+  case's own trailing `break`.
+- `std::int32_t slot = 78;` is a real non-const local; a `const` local would
+  fold into immediates.
+- Jump-table entries bind as `$LN` label offsets within the same contribution.
+
 ## Still open
 
 - With the batch, every callee of `0x005277F0` (1,793 bytes), `0x00528A50`

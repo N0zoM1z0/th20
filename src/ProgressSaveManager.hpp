@@ -30,6 +30,12 @@ struct ProgressSaveManager {
     // Pops the most recent value from the +0x124284 stack.
     std::uint32_t pop_metadata();
     std::uint32_t profile_statistic(std::int32_t index, std::int32_t kind, std::int32_t profile_index);
+    // Nonzero when statistic INDEX is set in all eight profiles of KIND.
+    std::int32_t statistic_in_all_profiles(std::int32_t index, std::int32_t kind);
+    // True when statistic INDEX is set in every profile of both kinds.
+    bool statistic_complete(std::int32_t index);
+    // True when either player has an available configuration choice.
+    bool any_player_configuration_available();
     void update_metadata();
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 

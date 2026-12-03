@@ -30,4 +30,26 @@ std::uint32_t ProgressSaveManager::profile_statistic(
     return profile(kind, profile_index)->statistics.second[index];
 }
 
+std::int32_t ProgressSaveManager::statistic_in_all_profiles(
+    std::int32_t index, std::int32_t kind) {
+    std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
+    verify_metadata();
+    return profile_statistic(index, kind, 0) && profile_statistic(index, kind, 1) &&
+           profile_statistic(index, kind, 2) && profile_statistic(index, kind, 3) &&
+           profile_statistic(index, kind, 4) && profile_statistic(index, kind, 5) &&
+           profile_statistic(index, kind, 6) && profile_statistic(index, kind, 7);
+}
+
+bool ProgressSaveManager::statistic_complete(std::int32_t index) {
+    std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
+    verify_metadata();
+    return statistic_in_all_profiles(index, 0) && statistic_in_all_profiles(index, 1);
+}
+
+bool ProgressSaveManager::any_player_configuration_available() {
+    std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
+    verify_metadata();
+    return any_configuration_available(0) || any_configuration_available(1);
+}
+
 } // namespace th20

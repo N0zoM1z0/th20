@@ -59,6 +59,8 @@ public:
     std::int32_t draw_spell_practice();
     // Draws the replay slots (substate 2) or the replay-name entry (substate 3).
     std::int32_t draw_replay_save();
+    // Three-option menu: enters on substate 0, confirms to mode 11 or 23.
+    std::int32_t update_three_option_menu();
 
     void set_mode(std::int32_t next);
     void set_substate(std::int32_t next);

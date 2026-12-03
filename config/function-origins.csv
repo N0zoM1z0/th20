@@ -5277,9 +5277,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051DB00,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf constructor writes vptr 0x00574FBC at 0x0051DB3A; complete 922-byte body.
 0x0051DEA0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf destructor writes vptr 0x00574FBC at 0x0051DECB; complete 385-byte body.
 0x0051E030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051E080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051E0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051E0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051E080,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor add operator on the current value; the title substates 0x00521BC0 and 0x005265A0 call it on the TitleInf +0x24 Cursor.
+0x0051E0A0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor divide operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
+0x0051E0C0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor modulo operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
 0x0051E0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051E100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051E170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

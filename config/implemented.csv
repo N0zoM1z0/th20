@@ -2652,3 +2652,10 @@ th20::TitleInf::spell_group_attempted
 th20::TitleInf::draw_replay_save
 th20::TitleInf::draw_spell_practice
 th20::TitleInf::draw_practice_select
+th20::Cursor::operator+
+th20::Cursor::operator/
+th20::Cursor::operator%
+th20::TitleInf::update_three_option_menu
+th20::ProgressSaveManager::statistic_in_all_profiles
+th20::ProgressSaveManager::statistic_complete
+th20::ProgressSaveManager::any_player_configuration_available
