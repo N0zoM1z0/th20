@@ -1,0 +1,7 @@
+# Windows startup input, frame resources and PNG capture origins
+
+The original startup path registers the same game dialog procedure from both branches. That procedure routes raw input and completion messages through the game's window and configuration state. The input poll and control-label routines bind the live device records, and the frame-loss and restoration paths use the original animation-file slots at `+0x6000730`. Retained comparisons corroborate the original scheduler calls, foreground wrapper, diagnostic memory-resource vptr stores and game engine seed.
+
+The capture path uses the original `game/mother.cpp` allocation operands for `BITMAPINFO` and `Gdiplus::ImageCodecInfo`. It starts GDI+, selects `image/png`, saves the result and shuts down. The GDI+ allocation, encoder and image wrappers agree with the pinned Windows SDK headers and the original imports. RTTI distinguishes the Image and Bitmap virtual tables; their generated deleting wrappers are compiler exclusions. The linked unwind paths retire the original lock, base image or partially allocated wrapper as appropriate.
+
+The 42 decisions cover 6,514 original body bytes and 302 further alignment bytes. The PE boundaries, call operands, virtual slots and handlers are checked in `.analysis/origin-boundary/windows-image-and-input/`. The WMI enumeration routine remains pending rather than inferring its origin from its API calls.
