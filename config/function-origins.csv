@@ -1247,7 +1247,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044BB10,authored,AnimationTextureResources,authored,high,CORE/RECON-1091; docs/ANIMATION_SURFACE_BLIT439_STRICT_EXACT.md; real C++ nested surface owner scope recovers entire original 439B/158 plus genuine original NOP after flush; all E8/HIGHLOW physical roles exact; supersedes CORE/RECON-1087 nonexact
 0x0044BCD0,authored,Animation,authored,high,CORE/RECON-1089; docs/ANIMATION_HANDLE_REFRESH_118_29_STRICT_EXACT.md; whole original game-owned 118B animation rebind/file-slot accessor with independent original SHA/E8/HIGHLOW; complete native canonical strict exact
 0x0044BD50,unknown,AnimationFile,review,pending,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
-0x0044BD70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044BD70,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 69-byte body; receiver 0x005C0028 loaded at 0x0044BD7F, call 0x0044BD85 to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x0044BDC0,unknown,Animation,review,pending,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x0044BE00,unknown,CxxUtility,review,pending,"CORE/RECON-964; docs/ANIMATION_SPAWN_STEM_BYTE_EQUAL_73_34_STRICT_EXACT.md; complete original 34B, physical E8 chain to PMR comparison, C++20 whole 34/34 strict; compiler/standard-library original source provenance unknown"
 0x0044BE40,authored,AnimationTextureResources,authored,high,CORE/RECON-1092; docs/ANIMATION_SURFACE_EFFECT581_STRICT_EXACT.md; genuine nested D3D9 surface/pixel lifetime makes full original 581B/201 natural C++20 exact incl 9 E8/4 native PE HIGHLOW; supersedes CORE/RECON-1088 NONEXACT
@@ -1309,9 +1309,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044EFC0,authored,AnimationChildren,authored,high,"CORE/RECON-989; docs/ANIMATION_POOL_EVENT_DESCENDANTS261_STRICT_EXACT.md; original complete game-specific 261B/81-i386 two-phase animation descendant interrupt/VM visit, actual 14 E8/2 PE HIGHLOW, 456B exact resolver child and 39470B VM still NONEXACT; whole 261/261 strict"
 0x0044F0D0,authored,AnimationHandle,authored,high,"CORE/RECON-990; docs/ANIMATION_HANDLE_EVENT_DESCENDANTS_BRIDGE35_STRICT_EXACT.md; distinct original 35B AnimationHandle->261B descendant event/VM forward not previous 35B->246B ordinary interrupt; physically true 29B Dialogue caller E8, native C++20 original 35/35 strict"
 0x0044F100,authored,AnimationHandle,authored,high,"CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md; original complete 39B game-owned AnimationHandle live-or-pool-resident callback source, actual physical original call/PE roles and scoped C++20 39/39 strict exact"
-0x0044F130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044F130,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 50-byte body; receiver 0x005C0028 loaded at 0x0044F13F, call 0x0044F145 to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x0044F170,authored,Animation,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
-0x0044F280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044F280,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 50-byte body; receiver 0x005C0028 loaded at 0x0044F28F, call 0x0044F295 to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x0044F2C0,authored,Animation,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
 0x0044F3D0,authored,AnimationPool,authored,high,"CORE/RECON-985; docs/ANIMATION_RENDERER_CLASSIFY_ACTION806_STRICT_EXACT.md; whole original 806B/211-i386 game-specific renderer category graphics policy and 0x6C0 state transition, physical 22 E8/28 HIGHLOW and two 347B parent calls, original-bound MSVC C++20 806/806 strict"
 0x0044F700,authored,Graphics,authored,high,"CORE/RECON-987; docs/ANIMATION_GRAPHICS_VIEWPORT_FORWARD30_STRICT_EXACT.md; whole native 30B/14-i386 game Graphics category viewport forward, two true 806B original parent E8 and distinct exact 280B callee, C++20 complete 30/30 strict"
@@ -1319,7 +1319,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F840,authored,AnimationPool,authored,high,"CORE/RECON-977; docs/ANIMATION_QUEUE_RETIREMENT411_STRICT_EXACT.md; whole native 411B recursive game-specific Animation child queueing and retirement state, original 18 E8/2 HIGHLOW, self recursion, native 57B append, full C++20 411/411 original strict"
 0x0044F9E0,unknown,AnimationHandle,review,pending,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0044FA10,authored,Animation,authored,high,"CORE/ORIGIN-507; docs/ANIMATION_FRAME_5527_EXACT_ORIGIN_AUDIT.md; native Animation VM 0x0042B5D0 original E8 callers, independent game owner state, old strict compiler unit, full 17-root PE verification"
-0x0044FA30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044FA30,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 50-byte body; receiver 0x005C0028 loaded at 0x0044FA3F, call 0x0044FA45 to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x0044FA70,authored,Animation,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
 0x0044FB80,authored,Animation,authored,high,"CORE/RECON-753; docs/ANIMATION_RETIRE_SUBTREE_362_EXACT_RECONSTRUCTION.md; 282B game original, real pool/handle/subtree semantics and complete native extent"
 0x0044FCA0,authored,Animation,authored,high,"CORE/RECON-753; docs/ANIMATION_RETIRE_SUBTREE_362_EXACT_RECONSTRUCTION.md; 43B game original, real pool/handle/subtree semantics and complete native extent"
@@ -1327,7 +1327,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044FD00,unknown,ItemLifecycleProtocol,review,pending,"CORE/EXACT-115: Complete Item retirement70/effect344/activation381+19 table/alignment; actual Effect/Stone owner storage, Element wrapper23 and Stone enable20 independently corroborated by native constructors, consumers, vtables and sized deleting wrappers. Whole Record selector75+17 table/alignment preserves signed selection and default/case0 sharing. Original resource constructors/destructors, ANM VM, renderer handle retirement, sound request and full link/runtime remain undefined interfaces; actual owner/storage and integer return spellings are inferred. Maintained-body O2/ASan/UBSan passes651 RNG/callback/container/order cases with explicit API/lifetime fixtures. Three shared physical getter aliases add no duplicate credit. See docs/ITEM_UPDATE_RECONSTRUCTION.md. Frozen264-source graph passes772 strict units/149 fresh objects/145631 disjoint bytes. Eleven physical roots admitted; three main Item origins independently audited. Eight support origins remain pending."
 0x0044FD30,authored,AnimationFileLifetime,authored,high,"CORE/RECON-972; docs/ANIMATION_RENDERER_FILE_DETACH691_STRICT_EXACT.md; entire original 691B/205-i386 custom RendererPool game resource detachment, true 29 E8/2 PE HIGHLOW native EH+cookie, 24B double IntrusiveList and original Animation retirement bit+0x570, natural strict 691/691"
 0x0044FFF0,authored,AnimationText,authored,high,docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md; The complete 294B parent remains NONEXACT at 292B/104 instructions. All three in-body destructors address the incoming callback; /ZI restores the two missing return-cleanup NOPs but changes the frame/register saves. Complete 42B owned EH code and 44B metadata strictly replay separately.
-0x00450120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00450120,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 50-byte body; receiver 0x005C0028 loaded at 0x0045012F, call 0x00450135 to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x00450160,authored,Animation,authored,high,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
 0x00450270,authored,Animation,authored,high,CORE/EXACT-251/252; docs/BULLET_STEP_AND_ANIMATION_HANDLE_EXACT_RECONSTRUCTION.md; Complete native 66-byte Animation owner resolve_handle call 0x0044CD00 and null-guarded whole Vector3 position assignment to Animation+0x5BC; one original native relocation; 66/66 bytes.
 0x004502C0,authored,Animation,authored,high,"CORE/EXACT-251/252; docs/BULLET_STEP_AND_ANIMATION_HANDLE_EXACT_RECONSTRUCTION.md; Complete native 35-byte AnimationHandle position member, real global Renderer 0x005C0028 and 0x00450270 owned forwarding, both native relocation anchors; 35/35 bytes."
@@ -1924,8 +1924,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B590,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 332-byte body; receiver 0x005C0698 loaded at 0x0046B5AB, call 0x0046B5B1 to th20::AsciiInf::set_color at 0x00470AD0."
 0x0046B6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046B9A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046BA20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046B9A0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 117-byte body; receiver 0x005C0028 loaded at 0x0046B9B3, call 0x0046B9B9 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
+0x0046BA20,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 365-byte body; receiver 0x005C0028 loaded at 0x0046BB5E, call 0x0046BB64 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
 0x0046BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046C210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1823-byte body; game/ascii.cpp:1118 JapaneseStrInf at 0x0046C43D to 0x0046A1C0; game/ascii.cpp:1139 JapaneseStrInf at 0x0046C5A2 to 0x0046A1C0; EH 0x00568E31.
@@ -2056,8 +2056,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004722E0,authored,StageResource,authored,high,"CORE/RECON-1301; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; original two-slot mesh-mode branches, 24px taper, angle progression, interior vertex writes and Timer dispatch"
 0x00472840,unknown,Math,review,unknown,"CORE/RECON-1302; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; scripts/verify-matrix4-identity-native.py; exact byte replay establishes behavior, not game-authored versus utility/compiler origin"
 0x00472A10,unknown,Animation,review,unknown,CORE/RECON-1302; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; scripts/verify-animation-clear-flag02-native.py; exact native byte role does not resolve authored-versus-compiler-accessor origin
-0x00472A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00472D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00472A30,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 732-byte body; receiver 0x005C0028 loaded at 0x00472A7E, call 0x00472A84 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
+0x00472D10,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1063-byte body; receiver 0x005C0028 loaded at 0x00472D68, call 0x00472D6E to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
 0x00473140,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x004735FD and complete 24-byte body.
 0x00473160,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 661-byte body; receiver 0x005BA568 loaded at 0x00473184, call 0x00473189 to th20::Session::clamped_field_1f4 at 0x00474D60."
 0x00473400,unknown,FogValue,review,pending,"REF-043: independently maintained natural FogValue28 member or shared FogInterpolation164 constructor. Native camera member, five28-byte curve values, seven-word sampling copies and hidden-result member calls establish storage/ABI. All seven whole native ranges decode/flow-close and agree with attested Ghidra; call destinations read before probes independently anchor relocations. Seven new units1043bytes, all241units/57coldobjects/18320disjointbytes exact. Independent C++20/UBSan guarded construction, finite arithmetic, raw distance payload, signed-zero, repacking, input preservation and assignment alias checks pass. Channel truncation must be int32-representable; nonfinite/out-of-range channel conversion is outside portable C++ acceptance. Original names/origins/full Background/Camera/ANM/VM/EH/resource ownership open. See docs/REFERENCE_STAGE_BACKGROUND_REVIEW.md."
@@ -2169,10 +2169,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004792F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00479320,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056FB98; 49-byte wrapper calls 0x004785C0 and optionally sized delete(5368).
 0x00479360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00479860,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1456-byte body; receiver 0x005BA830 loaded at 0x00479B1A, call 0x00479B1F to th20::SoundInf::request_effect_at at 0x00426EB0."
+0x00479E10,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 371-byte body; receiver 0x005BA830 loaded at 0x00479E50, call 0x00479E55 to th20::SoundInf::request_effect_at at 0x00426EB0."
 0x00479F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00479FD0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 192-byte body; receiver 0x005BA830 loaded at 0x00479FFA, call 0x00479FFF to th20::SoundInf::request_effect at 0x00426D70."
 0x0047A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A1F0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004C03DF; complete 28-byte motion_update body.
@@ -3038,7 +3038,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A5640,authored,EnemyDefeat,authored,high,"CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Whole recursive Enemy defeat preserves observed child reload/bit9, iterator cleanup, parent detach, sound, direction/effect publication, real drop, signed wrapping rewards, fresh process gates, RNG, indexed script/tick and callback order. Full1371-byte root and independent55-byte EH code/44-byte unwind/FuncInfo strictly replay. Actual PlayerFeedback counter is+38; the former+30 candidate is corrected separately. Custom cross-owner gameplay protocol establishes authored origin. Resource/VM interfaces and two nonexact callee emission bodies remain separate; no whole-program claim."
 0x004A5BA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A5BE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A5DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A5DF0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 4673-byte body; receiver 0x005BA830 loaded at 0x004A6709, call 0x004A670E to th20::SoundInf::request_effect_at at 0x00426EB0."
 0x004A7040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A7080,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 238-byte body; game/enemy.cpp:205 EclResourceInf at 0x004A70B2 to 0x004A2870.
 0x004A7170,authored,Enemy,authored,high,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent original native Enemy ECL/Enemy state/Motion gameplay caller, complete original E8/HIGHLOW/table and source whole exact"
@@ -3086,7 +3086,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AA0F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA160,library,EnemyPhase,exclude,high,CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete pinned STL unsigned checked vector element access; size and range-failure identities independently reviewed. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed.
-0x004AA1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AA1B0,authored,GameControllerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 146-byte body; receiver 0x005BA828 loaded at 0x004AA222, call 0x004AA228 to th20::GameController::flag_19_set at 0x004AB2E0."
 0x004AA250,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 427-byte body; receiver 0x005BA568 loaded at 0x004AA34D, call 0x004AA352 to th20::Session::clamped_field_1fc at 0x00499330."
 0x004AA400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AA640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3712,7 +3712,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BF020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BF040,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BF060,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570BE4; 49-byte wrapper calls 0x004BEF80 and optionally sized delete(320).
-0x004BF0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BF0A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2072-byte body; receiver 0x005BA830 loaded at 0x004BF2D6, call 0x004BF2DB to th20::SoundInf::request_effect at 0x00426D70; table 0x004BF8B8 (6 slots)."
 0x004BF8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BF930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BF990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3721,7 +3721,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BFAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFB00,authored,Animation,authored,high,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md; Animation/AnimationFile game member used by Graphics surface-target setup; strict exact unit.
 0x004BFB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BFB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BFB50,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 38-byte body; receiver 0x005C0028 loaded at 0x004BFB64, call 0x004BFB6A to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x004BFB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFBB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFBE0,unknown,Cursor,review,pending,REF-024: complete natural canonical contribution with independent native owner/consumer and library anchor evidence. Real PMR vector and two std::stack<int> owners; original constructor EH unresolved. Original type/method spelling and authored/compiler/shared origin pending; no authored credit. Full cold relocation replay and independent portable resource/state checks pass. See docs/REFERENCE_FUNCTION_REVIEW.md.
@@ -3860,13 +3860,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C61A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C61D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C6210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C6230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C6230,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2272-byte body; receiver 0x005BA830 loaded at 0x004C656F, call 0x004C6574 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C6B10 (5 slots)."
 0x004C6B30,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1584-byte body; receiver 0x005C0698 loaded at 0x004C6B46, call 0x004C6B4C to th20::AsciiInf::set_font at 0x00488B00."
-0x004C7160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C7160,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1526-byte body; receiver 0x005BA830 loaded at 0x004C7324, call 0x004C7329 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C7758 (5 slots)."
 0x004C7770,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1335-byte body; receiver 0x005C0698 loaded at 0x004C7785, call 0x004C778B to th20::AsciiInf::set_font at 0x00488B00."
 0x004C7CB0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/keyconfig.cpp:74 KeyConfigTaskInf at 0x004C7CB4 to 0x004C5410.
 0x004C7D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C7DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C7DD0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 301-byte body; receiver 0x005BA830 loaded at 0x004C7EDB, call 0x004C7EE0 to th20::SoundInf::request_effect at 0x00426D70."
 0x004C7F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7F20,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004C7F90,authored,LaserCurve,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 57-byte allocate_object body; laser.cpp:2638 CurveEquationInf at caller 0x004D387B.
@@ -4034,8 +4034,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D9120,authored,Graphics,authored,high,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md; Graphics (game/mother.cpp) draw-chain pass registered by 0x004DE1F0; strict exact unit.
 0x004D9210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 521-byte body; game/mother.cpp:501 BITMAPINFO at 0x004D9220 to 0x004D8740.
 0x004D9420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D94E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D95B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D94E0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 204-byte body; receiver 0x005C0028 loaded at 0x004D9508, call 0x004D950E to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
+0x004D95B0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 204-byte body; receiver 0x005C0028 loaded at 0x004D95D8, call 0x004D95DE to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x004D9680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4049,7 +4049,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D9BC0,authored,Graphics,authored,high,"CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md; Graphics game member on the process_graphics receiver with game startup, configuration or menu callers; strict exact unit."
 0x004D9C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004D9DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D9DB0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 67-byte body; receiver 0x005C0028 loaded at 0x004D9DB9, call 0x004D9DBF to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
 0x004D9E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004D9E30,authored,Graphics,authored,high,CORE/RECON-1140; docs/GRAPHICS_WORKER_CLOSE53_STRICT_EXACT.md; unique original 53B/17-i386 game Graphics Worker shutdown method with actual diagnostics and two real Worker calls; whole-native exact; GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x004D9E70,authored,WindowState,authored,high,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md; WindowState device-reset delay accessor called with window_state by Graphics device recovery 0x004DC510; strict exact unit.
@@ -4117,7 +4117,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DEC50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DEC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DECB0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00571EA8; 49-byte wrapper calls 0x004DEB80 and optionally sized delete(304).
-0x004DECF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DECF0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2379-byte body; receiver 0x005BA830 loaded at 0x004DEDED, call 0x004DEDF2 to th20::SoundInf::request_effect at 0x00426D70; table 0x004DF63C (4 slots), table 0x004DF64C (8 slots)."
 0x004DF670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DF6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DF750,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00571FFC; complete native 47-byte body.
@@ -4137,14 +4137,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFAB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572078; complete native 16-byte body.
 0x004DFAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFAD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DFAF0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 59-byte body; receiver 0x005C0028 loaded at 0x004DFB19, call 0x004DFB1F to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x004DFB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DFB90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 100-byte body; game/notice.cpp:154 NoticeInf at 0x004DFB94 to 0x004DEA10.
 0x004DFC00,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; option.cpp:60 OptionTaskInf at caller 0x004E108F.
 0x004DFC50,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf constructor writes vptr 0x00572090 at 0x004DFC81; complete 189-byte body.
 0x004DFD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf destructor writes vptr 0x00572090 at 0x004DFD49; complete 152-byte body.
 0x004DFDC0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00572090; 49-byte wrapper calls 0x004DFD20 and optionally sized delete(164).
-0x004DFE00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004DFE00,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2291-byte body; receiver 0x005BA830 loaded at 0x004DFF5B, call 0x004DFF60 to th20::SoundInf::request_effect at 0x00426D70; table 0x004E06F4 (6 slots), table 0x004E070C (10 slots), table 0x004E0734 (6 slots), table 0x004E074C (10 slots), table 0x004E0774 (6 slots), table 0x004E078C (6 slots)."
 0x004E07B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E0E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E0F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4181,8 +4181,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E2020,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E2040,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005724A0; 49-byte wrapper calls 0x004E1E90 and optionally sized delete(728).
 0x004E2080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E20D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E2260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E20D0,authored,GameControllerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 379-byte body; receiver 0x005BA828 loaded at 0x004E217E, call 0x004E2184 to th20::GameController::update_node_enabled at 0x00464350; table 0x004E224C (4 slots)."
+0x004E2260,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 10889-byte body; receiver 0x005BA830 loaded at 0x004E29F6, call 0x004E29FB to th20::SoundInf::request_effect at 0x00426D70; table 0x004E4CEC (19 slots), table 0x004E4D38 (6 slots)."
 0x004E4D50,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 718-byte body; receiver 0x005BA568 loaded at 0x004E4E8D, call 0x004E4E92 to th20::Session::field_70_is_two at 0x00488850."
 0x004E5020,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 535-byte body; receiver 0x005C0698 loaded at 0x004E50A0, call 0x004E50A6 to th20::AsciiInf::set_color at 0x00470AD0."
 0x004E5240,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 328-byte body; receiver 0x005C0698 loaded at 0x004E52BB, call 0x004E52C1 to th20::AsciiInf::set_color at 0x00470AD0."
@@ -4195,7 +4195,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E59E0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 492-byte body; receiver 0x005BA568 loaded at 0x004E5A43, call 0x004E5A48 to th20::Session::field_70_is_two at 0x00488850."
 0x004E5BD0,authored,FrontInf,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 400-byte body; receiver 0x005BA568 loaded at 0x004E5C49, call 0x004E5C4E to th20::Session::field_70_is_two at 0x00488850."
 0x004E5D60,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 440-byte body; receiver 0x005BA568 loaded at 0x004E5E50, call 0x004E5E55 to th20::Session::field_70_is_two at 0x00488850."
-0x004E5F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E5F30,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 359-byte body; receiver 0x005BA830 loaded at 0x004E5FE3, call 0x004E5FE8 to th20::SoundInf::clear_effect_requests at 0x004BA440."
 0x004E60A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E60C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6230,authored,ItemLifecycleProtocol,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x005724A4; complete 20-byte body.
@@ -4555,7 +4555,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F7430,authored,Player,authored,high,"docs/PLAYER_STATE4043_NATIVE_FRONTIER.md; Player-specific state/input/death/item protocol, ECX layout and independently exact Player callees"
 0x004F8420,authored,Player,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
 0x004F86C0,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
-0x004F86F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F86F0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 336-byte body; receiver 0x005BA830 loaded at 0x004F8751, call 0x004F8756 to th20::SoundInf::request_effect at 0x00426D70."
 0x004F8840,authored,PlayerFeedback,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004F8AF0,authored,Player,authored,high,CORE/EXACT-301; docs/PLAYER_DRAW_EXACT_RECONSTRUCTION.md; unique Player and Renderer draw protocol
 0x004F8B90,authored,Player,authored,high,CORE/EXACT-347; docs/PLAYER_BULLET_GRAZE_FEEDBACK_EXACT_RECONSTRUCTION.md; whole original Player native graze collision feedback called by exact Bullet collision root
@@ -4806,7 +4806,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00504BD0,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00504D20,authored,PlayerShot,authored,high,GPT61/SHOT-CONTROLLER-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00504D40,authored,PlayerShotController,authored,high,GPT61/SHOT-DISPATCH-01; docs/PLAYER_SHOT_RECORD_DISPATCH.md
-0x00504E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00504E90,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2949-byte body; receiver 0x005BA830 loaded at 0x005059D4, call 0x005059D9 to th20::SoundInf::request_effect_at at 0x00426EB0; table 0x00505A18 (5 slots)."
 0x00505A30,authored,PlayerShotController,authored,high,GPT61/SHOT-CONTROLLER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md
 0x00505D90,authored,PlayerShotController,authored,high,GPT61/SHOT-DISPATCH-01; docs/PLAYER_SHOT_RECORD_DISPATCH.md
 0x00505E40,authored,PlayerShotController,authored,high,GPT61/SHOT-DISPATCH-01; docs/PLAYER_SHOT_RECORD_DISPATCH.md
@@ -5145,7 +5145,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00516720,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574D1C; 46-byte wrapper calls 0x005162E0 and optionally sized delete(20).
 0x00516750,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574D28; 46-byte wrapper calls 0x00516300 and optionally sized delete(56).
 0x00516780,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x005160F6; 46-byte wrapper calls 0x004F5600 and optionally sized delete(8).
-0x005167B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005167B0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 8686-byte body; receiver 0x005BA830 loaded at 0x00516D0D, call 0x00516D12 to th20::SoundInf::request_effect at 0x00426D70; table 0x005189A0 (7 slots)."
 0x005189C0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3704-byte body; receiver 0x005C0698 loaded at 0x00518A19, call 0x00518A1F to th20::AsciiInf::set_alignment at 0x004B8620."
 0x00519840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005198D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5298,29 +5298,29 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051FD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051FEB0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1543-byte body; receiver 0x005C0698 loaded at 0x00520203, call 0x00520209 to th20::AsciiInf::set_color at 0x00470AD0."
 0x005204C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005205D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005205D0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1691-byte body; receiver 0x005BA830 loaded at 0x005207E2, call 0x005207E7 to th20::SoundInf::request_effect at 0x00426D70; table 0x00520C6C (4 slots)."
 0x00520C80,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 806-byte body; receiver 0x005C0698 loaded at 0x00520D99, call 0x00520D9F to th20::AsciiInf::set_color at 0x00470AD0."
 0x00520FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00521060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00521BC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005223E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00521060,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2886-byte body; receiver 0x005BA830 loaded at 0x00521575, call 0x0052157A to th20::SoundInf::request_effect at 0x00426D70; table 0x00521BA8 (5 slots)."
+0x00521BC0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2047-byte body; receiver 0x005BA830 loaded at 0x00522039, call 0x0052203E to th20::SoundInf::request_effect at 0x00426D70; table 0x005223C0 (5 slots)."
+0x005223E0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2604-byte body; receiver 0x005BA830 loaded at 0x005228EC, call 0x005228F1 to th20::SoundInf::request_effect at 0x00426D70; table 0x00522E0C (4 slots)."
 0x00522E20,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1559-byte body; receiver 0x005C0698 loaded at 0x00522E7A, call 0x00522E80 to th20::AsciiInf::set_alignment at 0x004B8620."
-0x00523440,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00523440,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3189-byte body; receiver 0x005BA830 loaded at 0x005237AA, call 0x005237AF to th20::SoundInf::request_effect at 0x00426D70; table 0x005240B8 (6 slots)."
 0x005240D0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 2877-byte body; receiver 0x005C0698 loaded at 0x005241A7, call 0x005241AD to th20::AsciiInf::set_color at 0x00470AD0."
-0x00524C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00524C10,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3019-byte body; receiver 0x005BA830 loaded at 0x00524EE8, call 0x00524EED to th20::SoundInf::request_effect at 0x00426D70; table 0x005257DC (4 slots)."
 0x005257F0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3502-byte body; receiver 0x005C0698 loaded at 0x00525855, call 0x0052585B to th20::AsciiInf::set_alignment at 0x004B8620."
-0x005265A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00526A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005265A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1229-byte body; receiver 0x005BA830 loaded at 0x0052681A, call 0x0052681F to th20::SoundInf::request_effect at 0x00426D70; table 0x00526A70 (5 slots)."
+0x00526A90,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3394-byte body; receiver 0x005BA830 loaded at 0x00526D2D, call 0x00526D32 to th20::SoundInf::request_effect at 0x00426D70; table 0x005277D4 (5 slots)."
 0x005277F0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1793-byte body; receiver 0x005C0698 loaded at 0x005278B7, call 0x005278BD to th20::AsciiInf::set_color at 0x00470AD0."
-0x00527F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005284F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00527F00,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1497-byte body; receiver 0x005BA830 loaded at 0x0052808D, call 0x00528092 to th20::SoundInf::request_effect at 0x00426D70; table 0x005284DC (5 slots)."
+0x005284F0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1355-byte body; receiver 0x005BA830 loaded at 0x0052878B, call 0x00528790 to th20::SoundInf::request_effect at 0x00426D70; table 0x00528A3C (5 slots)."
 0x00528A50,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1380-byte body; receiver 0x005C0698 loaded at 0x00528AC4, call 0x00528ACA to th20::AsciiInf::set_font at 0x00488B00."
-0x00528FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00529430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00528FC0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1104-byte body; receiver 0x005BA830 loaded at 0x00529229, call 0x0052922E to th20::SoundInf::request_effect at 0x00426D70; table 0x00529410 (5 slots)."
+0x00529430,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1774-byte body; receiver 0x005BA830 loaded at 0x0052959B, call 0x005295A0 to th20::SoundInf::request_effect at 0x00426D70; table 0x00529B20 (5 slots)."
 0x00529B40,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 825-byte body; receiver 0x005C0698 loaded at 0x00529B9C, call 0x00529BA2 to th20::AsciiInf::set_font at 0x00488B00."
-0x00529E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00529E80,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2061-byte body; receiver 0x005BA830 loaded at 0x0052A1CC, call 0x0052A1D1 to th20::SoundInf::request_effect at 0x00426D70; table 0x0052A690 (5 slots), table 0x0052A6A4 (10 slots), table 0x0052A6CC (10 slots)."
 0x0052A700,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 402-byte body; receiver 0x005C0698 loaded at 0x0052A76A, call 0x0052A770 to th20::AsciiInf::set_font at 0x00488B00."
-0x0052A8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052A8A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3017-byte body; receiver 0x005BA830 loaded at 0x0052AB5D, call 0x0052AB62 to th20::SoundInf::request_effect at 0x00426D70; table 0x0052B46C (4 slots)."
 0x0052B480,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1116-byte body; receiver 0x005C0698 loaded at 0x0052B4E1, call 0x0052B4E7 to th20::AsciiInf::set_font at 0x00488B00."
 0x0052B8E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 344-byte body; game/title.cpp:5302 RenderMeshInf at 0x0052C0AE to 0x004712D0; EH 0x0056808D.
@@ -5345,7 +5345,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052C640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052C750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C750,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 81-byte body; receiver 0x005C0028 loaded at 0x0052C779, call 0x0052C77F to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x0052C7B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052C9C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5355,15 +5355,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052CB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CBF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CC30,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 95-byte body; receiver 0x005C0028 loaded at 0x0052CC5B, call 0x0052CC61 to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x0052CC90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CCD0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 63-byte body; receiver 0x005C0028 loaded at 0x0052CCFD, call 0x0052CD03 to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x0052CD10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CD50,authored,RenderMesh,authored,high,CORE/EXACT-1204
 0x0052CD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CDA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CDD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052CDF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CDF0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 59-byte body; receiver 0x005C0028 loaded at 0x0052CE19, call 0x0052CE1F to th20::AnimationPoolOwner::retire_handle at 0x0044FCA0."
 0x0052CE30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052CE80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5424,7 +5424,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052DEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052DED0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005756DC; 46-byte wrapper calls 0x0052DC00 and optionally sized delete(84).
 0x0052DF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0052DF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052DF30,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 564-byte body; receiver 0x005BA830 loaded at 0x0052E0C3, call 0x0052E0C8 to th20::SoundInf::request_effect at 0x00426D70."
 0x0052E170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052E210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1308-byte body; game/trophy.cpp:92 TrophyMsgInf at 0x0052E270 to 0x0052D5C0; EH 0x0056AFC6.
 0x0052E730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

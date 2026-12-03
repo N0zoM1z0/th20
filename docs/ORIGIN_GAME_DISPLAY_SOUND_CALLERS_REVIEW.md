@@ -1,0 +1,7 @@
+# Animation pool, sound and game-control callers
+
+Fifty original callers have game-authored origin established by typed receiver use. They load the [current animation pool pointer](ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md) at `0x005C0028`, pass the [process sound object](SOUND_EFFECT_PAN_RECONSTRUCTION.md) at `0x005BA830`, or load the [GameController pointer](ANIMATION_RENDERER_UPDATE_GATE59_STRICT_EXACT.md) at `0x005BA828`. Original register flow binds the receiver to a separate, previously identified member. Examples include resolving an animation handle before updating it, selecting positional sound for a bomb strike, and gating a game-state action on the original controller's flags.
+
+Twenty-three bodies have trailing jump tables. For each switch, its original unsigned bounds check determines the slot count independently of relocation runs. The decoder checks the indexed branch, default path, all relocated table entries, and the entry instruction of every case. The tables are disjoint from code, with only original alignment between the final instruction, table and next contribution. The full scope includes 32 tables and 200 slots; none adds a candidate.
+
+Attested disassembly and independent PE decoding cover 76,124 primary bytes and 77,312 bytes including tables and alignment. Private `.analysis/origin-boundary/game-display-sound/` records 158 typed call witnesses and the full boundary audit. A global reference without a verified receiver and the candidates with unchecked EH remain pending. Exact replay scope is zero.
