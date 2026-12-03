@@ -283,6 +283,26 @@ CLAUDE/TITLE-08 adds `draw_main_menu` (`0x0052A700`), `draw_achievements`
 - The trophy messages are a `Message*` table at `0x005C685C`; an entry whose `id`
   differs from its index is unused.
 
+## Replay list
+
+CLAUDE/TITLE-09 adds `draw_replay_list` (`0x005240D0`, 2,877 bytes),
+`ReplayRecord::stage` (`0x00488770`), `ReplayRecord::version_text` (`0x0050A220`, in the
+new /sdl source `src/ReplayRecordAccess.cpp`) and `PlayerTable::score` (`0x0052C400`).
+With it, every mode handled by `draw_frame` has a matched draw.
+
+- `ReplayInfo` gains a flag byte at +0xA (bit 1 marks a spell-practice replay, printed
+  with its spell number at +0xFC), the final score at +0x18 and the continue count at
+  +0xF8. `ReplayRecord` holds `std::array<ReplayStageSlot, 8>` at +0xE8 (0x2C bytes
+  each, state pointer at +0x10). Each `ReplayStageState` carries the stage-start
+  `PlayerTable` at +0x70.
+- The row formats are a five-entry table at `0x005B0A74`: game, empty, user file,
+  empty user file and spell practice. The user-file format has one more `%s` than
+  the native passes arguments for; the source keeps the native argument list.
+- The selected-replay summary in substate 4 is a braced block; the `nop` after
+  `set_shadow(1)` opens it. Without the braces the body is one byte short.
+- `version_text` copies with `std::memcpy`. The CRT memcpy/memmove body at
+  `0x00543E20` is already bound as `_memcpy`.
+
 ## Still open
 
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
@@ -294,6 +314,3 @@ CLAUDE/TITLE-08 adds `draw_main_menu` (`0x0052A700`), `draw_achievements`
   confirms all four Cursors, so the receiver type is unresolved. `0x00524C10`
   waits on it; its other callees (`unlock_all`, `StoneMenuInfo::close` and the
   spell-kind counter `0x004886B0`) are now known or trivial.
-- Remaining title draw: `0x005240D0` (replay list). It needs `0x0050A220`
-  (ReplayRecord version text), `0x00488770` (stage state) and `0x0052C400`
-  (`PlayerTable` first-record score, which touches `Session.hpp`).

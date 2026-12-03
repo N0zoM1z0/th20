@@ -29,6 +29,8 @@ struct PlayerTable {
     void advance_stage();
     void restore_stage();
     void set_continue_count(std::int32_t value);
+    // Score of the first player record.
+    std::uint64_t score();
     void set_field_1ec(std::int32_t value);
     void set_field_1f0(std::int32_t value);
     void add_field_1f0(std::int32_t value);

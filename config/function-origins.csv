@@ -4926,7 +4926,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050A170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050A220,authored,ReplayRecord,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; ReplayRecord version text: copies the four characters at +0x267 into the static buffer 0x005C6100 and terminates it (range-checked /sdl write); called by the title replay list 0x005240D0 on replay_records entries; complete 87-byte body."
 0x0050A280,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x0050A2E0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 94-byte body; game/replay.h:140 ReplayRecDataInf at 0x0050A2E9 to 0x00507190.
 0x0050A340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

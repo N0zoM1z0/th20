@@ -51936,3 +51936,175 @@ relocations = [
   { offset = 0xAA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
+
+# CLAUDE/TITLE-09: title replay-list draw and its ReplayRecord/PlayerTable accessors, docs/TITLE_INF_RECONSTRUCTION.md.
+[units.title_draw_replay_list]
+source = "src/TitleInf.cpp"
+object = "build/claude-title-canonical/TitleInf.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::draw_replay_list"]
+symbol = "?draw_replay_list@TitleInf@th20@@QAEHXZ"
+target_address = 0x005240D0
+size = 2877
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x42, type = "DIR32", symbol = "__real@42a00000", target = 0x0056FA30 },
+  { offset = 0x50, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0x5D, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x65, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x6A, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x79, type = "REL32", symbol = "?current_value@Cursor@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0x98, type = "REL32", symbol = "?current_value@Cursor@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0xCA, type = "REL32", symbol = "?selected@Cursor@th20@@QBEHH@Z", target = 0x0046B1B0 },
+  { offset = 0xD9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xDE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xEC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xF1, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x110, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x137, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x13E, type = "REL32", symbol = "?info@ReplayRecord@th20@@QBEPAUReplayInfo@2@XZ", target = 0x00421810 },
+  { offset = 0x16E, type = "REL32", symbol = "_localtime_s", target = 0x004AC270 },
+  { offset = 0x17F, type = "REL32", symbol = "?current_value@Cursor@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0x1C0, type = "DIR32", symbol = "?stage_short_names@th20@@3PAPBDA", target = 0x005AFFD0 },
+  { offset = 0x1D1, type = "DIR32", symbol = "?difficulty_names@th20@@3PAPBDA", target = 0x005AFF90 },
+  { offset = 0x1EB, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x1FC, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x235, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x240, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x246, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x287, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x298, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x2D1, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x2DC, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x2E2, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x30D, type = "DIR32", symbol = "?stage_short_names@th20@@3PAPBDA", target = 0x005AFFD0 },
+  { offset = 0x323, type = "DIR32", symbol = "?difficulty_names@th20@@3PAPBDA", target = 0x005AFF90 },
+  { offset = 0x342, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x358, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x37C, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x383, type = "REL32", symbol = "?version_text@ReplayRecord@th20@@QAEPADXZ", target = 0x0050A220 },
+  { offset = 0x396, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x402, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x408, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x427, type = "REL32", symbol = "?current_value@Cursor@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0x445, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x463, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x469, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x479, type = "DIR32", symbol = "__real@41700000", target = 0x0056F2FC },
+  { offset = 0x48B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x490, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x498, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x49D, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x4B5, type = "DIR32", symbol = "__real@42a00000", target = 0x0056FA30 },
+  { offset = 0x4C3, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0x4D0, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x4F4, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x4FB, type = "REL32", symbol = "?info@ReplayRecord@th20@@QBEPAUReplayInfo@2@XZ", target = 0x00421810 },
+  { offset = 0x51A, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
+  { offset = 0x54F, type = "REL32", symbol = "?fraction@Timer@th20@@QBEMXZ", target = 0x00423BD0 },
+  { offset = 0x55D, type = "DIR32", symbol = "__real@41200000", target = 0x0056E734 },
+  { offset = 0x579, type = "DIR32", symbol = "__real@41200000", target = 0x0056E734 },
+  { offset = 0x581, type = "DIR32", symbol = "__real@42a00000", target = 0x0056FA30 },
+  { offset = 0x58E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x593, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0x5C1, type = "REL32", symbol = "_localtime_s", target = 0x004AC270 },
+  { offset = 0x5D2, type = "REL32", symbol = "?current_value@Cursor@th20@@QBEHXZ", target = 0x0040C300 },
+  { offset = 0x613, type = "DIR32", symbol = "?stage_short_names@th20@@3PAPBDA", target = 0x005AFFD0 },
+  { offset = 0x624, type = "DIR32", symbol = "?difficulty_names@th20@@3PAPBDA", target = 0x005AFF90 },
+  { offset = 0x63E, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x64F, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x68E, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x698, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x69E, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x6DF, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x6F0, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x72F, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x73A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x740, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x76B, type = "DIR32", symbol = "?stage_short_names@th20@@3PAPBDA", target = 0x005AFFD0 },
+  { offset = 0x781, type = "DIR32", symbol = "?difficulty_names@th20@@3PAPBDA", target = 0x005AFF90 },
+  { offset = 0x7A0, type = "DIR32", symbol = "?shot_names@th20@@3PAPBDA", target = 0x005AFFFC },
+  { offset = 0x7B6, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
+  { offset = 0x7DF, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x7E6, type = "REL32", symbol = "?version_text@ReplayRecord@th20@@QAEPADXZ", target = 0x0050A220 },
+  { offset = 0x7F9, type = "DIR32", symbol = "?title_replay_formats@th20@@3PAPBDA", target = 0x005B0A74 },
+  { offset = 0x865, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x86B, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x88A, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x89D, type = "DIR32", symbol = "__real@435c0000", target = 0x00575678 },
+  { offset = 0x8AA, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x8E9, type = "REL32", symbol = "?selected@Cursor@th20@@QBEHH@Z", target = 0x0046B1B0 },
+  { offset = 0x8F8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x8FD, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x90B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x910, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x934, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x94B, type = "REL32", symbol = "?stage@ReplayRecord@th20@@QAEPAUReplayStageState@2@H@Z", target = 0x00488770 },
+  { offset = 0x959, type = "DIR32", symbol = "?stage_names@th20@@3PAPBDA", target = 0x005AFFA8 },
+  { offset = 0x95F, type = "DIR32", symbol = "$SG210320", target = 0x0057527C },
+  { offset = 0x969, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x96F, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0x9A4, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x9BE, type = "REL32", symbol = "?stage@ReplayRecord@th20@@QAEPAUReplayStageState@2@H@Z", target = 0x00488770 },
+  { offset = 0x9EA, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xA04, type = "REL32", symbol = "?stage@ReplayRecord@th20@@QAEPAUReplayStageState@2@H@Z", target = 0x00488770 },
+  { offset = 0xA18, type = "REL32", symbol = "?clamped_continue_count@PlayerTable@th20@@QAEHXZ", target = 0x004B7FC0 },
+  { offset = 0xA2C, type = "REL32", symbol = "?score@PlayerTable@th20@@QAE_KXZ", target = 0x0052C400 },
+  { offset = 0xA42, type = "DIR32", symbol = "?stage_names@th20@@3PAPBDA", target = 0x005AFFA8 },
+  { offset = 0xA69, type = "DIR32", symbol = "$SG210323", target = 0x0057528C },
+  { offset = 0xA73, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xA79, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0xAA1, type = "REL32", symbol = "??A?$array@PAUReplayRecord@th20@@$0GE@@std@@QAEAAPAUReplayRecord@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xAB8, type = "REL32", symbol = "?stage@ReplayRecord@th20@@QAEPAUReplayStageState@2@H@Z", target = 0x00488770 },
+  { offset = 0xADB, type = "DIR32", symbol = "?stage_names@th20@@3PAPBDA", target = 0x005AFFA8 },
+  { offset = 0xAE1, type = "DIR32", symbol = "$SG210325", target = 0x0057528C },
+  { offset = 0xAEB, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xAF1, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0xB01, type = "DIR32", symbol = "__real@41900000", target = 0x00572644 },
+  { offset = 0xB13, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB18, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xB20, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xB25, type = "REL32", symbol = "?set_shadow@AsciiInf@th20@@QAEXI@Z", target = 0x004E6A20 },
+  { offset = 0xB35, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.replay_record_stage]
+source = "src/ReplayRecordAccess.cpp"
+object = "build/claude-replay-canonical/ReplayRecordAccess.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReplayRecord::stage"]
+symbol = "?stage@ReplayRecord@th20@@QAEPAUReplayStageState@2@H@Z"
+target_address = 0x00488770
+size = 41
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "??A?$array@UReplayStageSlot@th20@@$07@std@@QAEAAUReplayStageSlot@th20@@I@Z", target = 0x00486E30 },
+]
+
+[units.replay_record_version_text]
+source = "src/ReplayRecordAccess.cpp"
+object = "build/claude-replay-canonical/ReplayRecordAccess.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReplayRecord::version_text"]
+symbol = "?version_text@ReplayRecord@th20@@QAEPADXZ"
+target_address = 0x0050A220
+size = 87
+relocations = [
+  { offset = 0x1F, type = "DIR32", symbol = "?text@?1??version_text@ReplayRecord@th20@@QAEPADXZ@4PADA", target = 0x005C6100 },
+  { offset = 0x24, type = "REL32", symbol = "_memcpy", target = 0x00543E20 },
+  { offset = 0x3F, type = "REL32", symbol = "___report_rangecheckfailure", target = 0x00542B55 },
+  { offset = 0x49, type = "DIR32", symbol = "?text@?1??version_text@ReplayRecord@th20@@QAEPADXZ@4PADA", target = 0x005C6100 },
+  { offset = 0x4F, type = "DIR32", symbol = "?text@?1??version_text@ReplayRecord@th20@@QAEPADXZ@4PADA", target = 0x005C6100 },
+]
+
+[units.player_table_score]
+source = "src/FrontScoreAdvance.cpp"
+object = "build/gpt61-front-score/Advance.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::score"]
+symbol = "?score@PlayerTable@th20@@QAE_KXZ"
+target_address = 0x0052C400
+size = 27
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?current_score@PlayerRecord@th20@@QBE_KXZ", target = 0x0044C090 },
+]
+

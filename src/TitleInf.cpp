@@ -54,6 +54,8 @@ extern const char* player_full_names[];
 void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor, std::int32_t flash,
                       std::int32_t shake);
 // Main-menu entry labels, starting with "Game Start".
+// Replay-list row formats: game, empty, user file, empty user file, spell practice.
+extern const char* title_replay_formats[5];
 extern const char* title_menu_labels[];
 // Nonzero while a scene task owns the screen; the title skips its draw.
 extern void* native_scene_task_5c49e8;
@@ -1278,6 +1280,118 @@ std::int32_t TitleInf::draw_achievements() {
         current_ascii->render_japanese_format(Vector3(320.0f, 430.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 2));
         current_ascii->reset_style();
+        break;
+    }
+    }
+    return 1;
+}
+
+std::int32_t TitleInf::draw_replay_list() {
+    switch (substate) {
+    case 2: {
+        Vector3 position(32.0f, 80.0f, 0.0f);
+        current_ascii->set_shadow(1);
+        for (std::int32_t slot = cursor_108.current_value() * 25;
+             slot < cursor_108.current_value() * 25 + 25; slot++) {
+            if (cursor_24.selected(slot % 25))
+                current_ascii->set_color(0xFFFFFF00);
+            else
+                current_ascii->set_color(0xFF808080);
+            if (replay_records[slot] != nullptr) {
+                ReplayInfo* const info = replay_records[slot]->info();
+                std::tm parts{};
+                localtime_s(&parts, &info->timestamp);
+                if (cursor_108.current_value() == 0) {
+                    if (!info->spell_practice) {
+                        current_ascii->render_format(
+                            position, title_replay_formats[0], slot + 1, info->name,
+                            parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour,
+                            parts.tm_min, player_names[info->character], shot_names[info->shot[0]],
+                            difficulty_names[info->difficulty], stage_short_names[info->stage],
+                            info->slowdown);
+                    } else {
+                        current_ascii->render_format(
+                            position, title_replay_formats[4], slot + 1, info->name,
+                            parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour,
+                            parts.tm_min, player_names[info->character], shot_names[info->shot[0]],
+                            info->spell + 1, info->slowdown);
+                    }
+                } else {
+                    current_ascii->render_format(
+                        position, title_replay_formats[2], replay_records[slot]->version_text(),
+                        info->name, parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday,
+                        parts.tm_hour, parts.tm_min, player_names[info->character],
+                        shot_names[info->shot[0]], difficulty_names[info->difficulty],
+                        stage_short_names[info->stage], info->slowdown);
+                }
+            } else {
+                current_ascii->render_format(
+                    position, title_replay_formats[cursor_108.current_value() == 0 ? 1 : 3], slot + 1);
+            }
+            position.y += 15.0f;
+        }
+        current_ascii->set_color(0xFFFFFFFF);
+        current_ascii->set_shadow(0);
+        break;
+    }
+    case 4: {
+        Vector3 position(32.0f, 80.0f, 0.0f);
+        ReplayInfo* const info = replay_records[replay_slot]->info();
+        if (mode_timer.less_than(10)) {
+            position.y = static_cast<float>(replay_slot % 25 * 15) * (10.0f - mode_timer.fraction()) /
+                             10.0f + 80.0f;
+        }
+        current_ascii->set_shadow(1);
+        {   // The selected replay's summary row.
+            std::tm parts{};
+            localtime_s(&parts, &info->timestamp);
+            if (cursor_108.current_value() == 0) {
+                if (!info->spell_practice) {
+                    current_ascii->render_format(
+                        position, title_replay_formats[0], replay_slot + 1, info->name,
+                        parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour, parts.tm_min,
+                        player_names[info->character], shot_names[info->shot[0]],
+                        difficulty_names[info->difficulty], stage_short_names[info->stage],
+                        info->slowdown);
+                } else {
+                    current_ascii->render_format(
+                        position, title_replay_formats[4], replay_slot + 1, info->name,
+                        parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour, parts.tm_min,
+                        player_names[info->character], shot_names[info->shot[0]], info->spell + 1,
+                        info->slowdown);
+                }
+            } else {
+                current_ascii->render_format(
+                    position, title_replay_formats[2], replay_records[replay_slot]->version_text(),
+                    info->name, parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour,
+                    parts.tm_min, player_names[info->character], shot_names[info->shot[0]],
+                    difficulty_names[info->difficulty], stage_short_names[info->stage], info->slowdown);
+            }
+        }
+        if (mode_timer.at_least(10)) {
+            position.x = 220.0f;
+            position.y = 128.0f;
+            for (std::int32_t stage = 1; stage < 8; stage++) {
+                if (cursor_24.selected(stage - 1))
+                    current_ascii->set_color(0xFFFFFF00);
+                else
+                    current_ascii->set_color(0xFF808080);
+                if (!replay_records[replay_slot]->stage(stage)) {
+                    current_ascii->render_format(position, "%s  ---------", stage_names[stage]);
+                } else if (stage < 7 && replay_records[replay_slot]->stage(stage + 1)) {
+                    ReplayStageState* const next = replay_records[replay_slot]->stage(stage + 1);
+                    current_ascii->render_format(position, "%s  %8llu%d", stage_names[stage],
+                                                 next->table.score(),
+                                                 next->table.clamped_continue_count());
+                } else if (replay_records[replay_slot]->stage(stage)) {
+                    current_ascii->render_format(position, "%s  %8llu%d", stage_names[stage],
+                                                 info->score, info->continues);
+                }
+                position.y += 18.0f;
+            }
+        }
+        current_ascii->set_color(0xFFFFFFFF);
+        current_ascii->set_shadow(0);
         break;
     }
     }

@@ -34,6 +34,7 @@ std::int32_t PlayerTable::clamped_continue_count() {
     continue_count = std::clamp(continue_count,0,9);
     return continue_count;
 }
+std::uint64_t PlayerTable::score() { return players[0].current_score(); }
 std::int32_t Session::clamped_continue_count() {
     return table.clamped_continue_count();
 }

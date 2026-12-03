@@ -2698,3 +2698,6 @@ th20::TitleInf::draw_achievements,0x0052B480,function
 th20::ProgressSaveManager::trophy_unlocked,0x0052CA70,function
 th20::trophy_text::line,0x0052F4E0,function
 th20::trophy_text::title,0x0052F540,function
+th20::ReplayRecord::version_text,0x0050A220,function
+th20::TitleInf::draw_replay_list,0x005240D0,function
+th20::PlayerTable::score,0x0052C400,function
