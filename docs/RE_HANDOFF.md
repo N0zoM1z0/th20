@@ -1,11 +1,10 @@
 # TH20 reconstruction handoff
 
 The active goal is at least 80% origin/boundary review across the candidate
-ledger. The latest reviews bind [intrusive lists, workers and cursor/control](ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md)
-to original game callers and [PMR growth and rollback](ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md)
-and [element construction](ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md) to original
-allocator and vector operations. The [geometry and animation value review](ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md)
-separates game shape and sprite helpers from CRT float adapters. The [evidence index](EVIDENCE_INDEX.md)
+ledger. The latest reviews bind [Enemy, Bomb and ECL lifetimes](ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md)
+and the [SoundInf command and wave paths](ORIGIN_SOUND_STREAM_OWNER_REVIEW.md) to
+original game callers. The STL reviews cover [value initialization](ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md)
+and [storage retirement](ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md). The [evidence index](EVIDENCE_INDEX.md)
 links earlier batches.
 No native build input changed; exact replay scope is zero.
 
@@ -31,10 +30,10 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 
 Read [AGENTS.md](../AGENTS.md). Continue from original receiver flow into
 unreviewed game helpers, following the [Enemy/ECL](ORIGIN_ENEMY_ECL_OWNER_REVIEW.md)
-and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. Continue the
-PMR construction review into the value-initialization and rollback paths,
-checking placement sizes against the actual original constructors. Check retained
-type-bearing callers for origin-pending mapped groups. Keep mixed physical aliases pending.
+and [Player/item](ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md) reviews. Follow the
+verified constructors and cleanup edges into remaining object and container
+owners. Continue using retained typed caller controls for origin-pending mapped
+groups, and keep mixed physical aliases pending.
 Use `gpt-6.2-sol:` for checkpoints. Native writes, compiler and attested Ghidra
 jobs stay serialized at reduced scheduling priority. The [exact backlog](RE_OPEN_BOSS_BACKLOG.md)
 remains separate from origin review.
