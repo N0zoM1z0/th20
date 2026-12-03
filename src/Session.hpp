@@ -31,6 +31,7 @@ struct PlayerTable {
     void add_field_1f0(std::int32_t value);
     void add_field_1ec(std::int32_t value);
     void set_field_1f8(std::int32_t value);
+    void add_field_208_clamped(std::int32_t amount);
     void set_field_218(std::int32_t value);
     void set_field_21c(std::int32_t value);
     std::int32_t field_218_value();

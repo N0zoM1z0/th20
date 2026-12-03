@@ -105,12 +105,13 @@ units, while the 22B state setter shares an existing canonical head. The
 power-consumption method returns a full integer, correcting Ghidra's bool
 inference. Feedback update returns void, while shot-controller update returns
 an integer. See [the exact helper and ABI evidence](PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md).
-The [outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) now binds
-native call site `0x004F83D5` independently. The maintained caller uses
-shots.update_frame(); its 4,072-byte context conserves complete runtime under
-that single symbol correction, and all ordinary bytes and relocation sites
-still agree. This closes the Shot call identity; the parent remains nonexact.
-Other open owners and data bindings require their own independent evidence.
+Two calls now have independent callee proofs: the
+[outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) at native site
+`0x004F83D5` and the [death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md) at
+`0x004F794D`. The maintained caller uses shots.update_frame() and
+enter_death_state(). Its complete 4,072-byte context conserves runtime under
+the earlier single Shot symbol correction; all ordinary bytes and relocation
+sites still agree. Other parent bindings remain open, so it remains nonexact.
 
 Existing canonical bindings cover many constants through aliases. Bounded
 attested cross-reference queries provide other consumers for the 512, 64,

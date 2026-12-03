@@ -2572,3 +2572,15 @@ th20::WeaponStoneInfo::update_shot_activity,0x005330A0,function
 th20::PlayerShotController::update_frame::iterator_cleanup,0x00567C00,function
 th20::PlayerShotController::update_frame::eh_handler,0x00567C0D,function
 th20::PlayerShotController::update_frame,0x00504210,function
+th20::Enemy::set_flag08_bit5,0x00478260,function
+th20::EnemyController::add_field_48,0x004FE930,function
+th20::EnemyController::set_field_50,0x004AB630,function
+th20::PlayerRecord::add_field_c8_clamped,0x004FE950,function
+th20::PlayerRecord::add_field_74_clamped,0x004FEA60,function
+th20::PlayerRecord::add_field_78_clamped,0x004FE9B0,function
+th20::PlayerRecord::add_field_7c_clamped,0x004FEAB0,function
+th20::PlayerRecord::add_field_80_clamped,0x004FEA00,function
+th20::PlayerTable::add_field_208_clamped,0x004FEB00,function
+th20::EffectInfo::spawn_script,0x004FB820,function
+th20::EnemyController::notify_player_death,0x00478190,function
+th20::Player::enter_death_state,0x004F8420,function

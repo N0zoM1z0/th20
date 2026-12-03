@@ -63,7 +63,7 @@ struct EnemyStateFlags {
     };
     union {
         std::uint32_t word_08;
-        struct { std::uint32_t lower:4, damage_marked:1, upper:27; } fields_08;
+        struct { std::uint32_t lower:4, damage_marked:1, bit_5:1, upper:26; } fields_08;
     };
 };
 

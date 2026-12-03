@@ -89,6 +89,11 @@ struct PlayerRecord {
     std::int32_t clamped_field_d4();
     void set_field_cc_clamped(std::int32_t value);
     void add_field_44(std::int32_t amount);
+    void add_field_c8_clamped(std::int32_t amount);
+    void add_field_74_clamped(std::int32_t amount);
+    void add_field_78_clamped(std::int32_t amount);
+    void add_field_7c_clamped(std::int32_t amount);
+    void add_field_80_clamped(std::int32_t amount);
     void add_field_5c(std::int32_t amount);
     void add_reward(std::int32_t kind,std::int32_t amount);
     void add_field_64(std::int32_t amount);

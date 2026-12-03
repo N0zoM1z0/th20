@@ -36,6 +36,8 @@ public:
     void wait_until_ready();
     AnimationFile* animation_file(std::int32_t index);
     std::int32_t select_handle_slot();
+    std::uint32_t spawn_script(std::int32_t file_index, std::int32_t script,
+                               const Vector3& position, float rotation);
     std::uint32_t publish_handle(std::uint32_t handle);
     // Native 108-byte scheduled effect spawn from a position view.
     std::uint32_t spawn_effect_at_position(std::int32_t kind, const Vector3& position,

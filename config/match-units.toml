@@ -48945,3 +48945,200 @@ relocations = [
   { offset = 0x24A, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0x261, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.player_death_enemy_flag]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Enemy::set_flag08_bit5"]
+symbol = "?set_flag08_bit5@Enemy@th20@@QAEXI@Z"
+target_address = 0x00478260
+size = 45
+relocations = [
+]
+
+[units.player_death_enemy_add_field_48]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyController::add_field_48"]
+symbol = "?add_field_48@EnemyController@th20@@QAEXH@Z"
+target_address = 0x004FE930
+size = 28
+relocations = [
+]
+
+[units.player_death_enemy_set_field_50]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyController::set_field_50"]
+symbol = "?set_field_50@EnemyController@th20@@QAEXI@Z"
+target_address = 0x004AB630
+size = 22
+relocations = [
+]
+
+[units.player_death_record_c8]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::add_field_c8_clamped"]
+symbol = "?add_field_c8_clamped@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x004FE950
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_death_record_74]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::add_field_74_clamped"]
+symbol = "?add_field_74_clamped@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x004FEA60
+size = 75
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_death_record_78]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::add_field_78_clamped"]
+symbol = "?add_field_78_clamped@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x004FE9B0
+size = 75
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_death_record_7c]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::add_field_7c_clamped"]
+symbol = "?add_field_7c_clamped@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x004FEAB0
+size = 75
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_death_record_80]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::add_field_80_clamped"]
+symbol = "?add_field_80_clamped@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x004FEA00
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_death_table_208]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::add_field_208_clamped"]
+symbol = "?add_field_208_clamped@PlayerTable@th20@@QAEXH@Z"
+target_address = 0x004FEB00
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_death_spawn_script]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectInfo::spawn_script"]
+symbol = "?spawn_script@EffectInfo@th20@@QAEIHHABUVector3@2@M@Z"
+target_address = 0x004FB820
+size = 147
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?select_handle_slot@EffectInfo@th20@@QAEHXZ", target = 0x00498E70 },
+  { offset = 0x38, type = "REL32", symbol = "??A?$array@PAVAnimationFile@th20@@$02@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x62, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x7C, type = "REL32", symbol = "??A?$array@UEffectAnimationHandle@th20@@$0EAA@@std@@QAEAAUEffectAnimationHandle@th20@@I@Z", target = 0x00414580 },
+]
+
+[units.player_death_notify_enemies]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyController::notify_player_death"]
+symbol = "?notify_player_death@EnemyController@th20@@QAEXXZ"
+target_address = 0x00478190
+size = 200
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?notify_player_death@EnemyController@th20@@QAEXXZ", target = 0x0056838D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x3C, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@UEnemy@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x48, type = "REL32", symbol = "?begin@?$IntrusiveList@UEnemy@th20@@@th20@@QAE?AV?$IntrusiveIterator@UEnemy@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x57, type = "REL32", symbol = "?end@?$IntrusiveList@UEnemy@th20@@@th20@@QAEPAV?$IntrusiveIterator@UEnemy@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x64, type = "REL32", symbol = "?advance@?$IntrusiveIterator@UEnemy@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x71, type = "REL32", symbol = "?differs@?$IntrusiveIterator@UEnemy@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x80, type = "REL32", symbol = "?get@?$IntrusiveIterator@UEnemy@th20@@@th20@@QAEPAV?$IntrusiveLink@UEnemy@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x8B, type = "REL32", symbol = "?node_value@?$IntrusiveLink@UEnemy@th20@@@th20@@QAEPAUEnemy@2@XZ", target = 0x0040C300 },
+  { offset = 0x98, type = "REL32", symbol = "?set_flag08_bit5@Enemy@th20@@QAEXI@Z", target = 0x00478260 },
+  { offset = 0xAA, type = "REL32", symbol = "??1?$IntrusiveIterator@UEnemy@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0xC0, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.player_death_enter_state]
+source = "src/PlayerDeathProtocol.cpp"
+object = "build/gpt61-player-death-publication/Protocol.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::enter_death_state"]
+symbol = "?enter_death_state@Player@th20@@QAEXXZ"
+target_address = 0x004F8420
+size = 663
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xF, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
+  { offset = 0x1C, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x21, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0x28, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0x32, type = "REL32", symbol = "?notify_player_death@EnemyController@th20@@QAEXXZ", target = 0x00478190 },
+  { offset = 0x40, type = "REL32", symbol = "?effect_info@Context@th20@@QAEPAVEffectInfo@2@XZ", target = 0x0041CAD0 },
+  { offset = 0x4B, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x67, type = "REL32", symbol = "?spawn_script@EffectInfo@th20@@QAEIHHABUVector3@2@M@Z", target = 0x004FB820 },
+  { offset = 0x75, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x82, type = "REL32", symbol = "?advance_progress_b8@PlayerRecord@th20@@QAEHH@Z", target = 0x004E1250 },
+  { offset = 0x90, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x9D, type = "REL32", symbol = "?add_field_c8_clamped@PlayerRecord@th20@@QAEXH@Z", target = 0x004FE950 },
+  { offset = 0xA4, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xB4, type = "REL32", symbol = "?add_field_74_clamped@PlayerRecord@th20@@QAEXH@Z", target = 0x004FEA60 },
+  { offset = 0xBB, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xCB, type = "REL32", symbol = "?add_field_78_clamped@PlayerRecord@th20@@QAEXH@Z", target = 0x004FE9B0 },
+  { offset = 0xD2, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xE2, type = "REL32", symbol = "?add_field_7c_clamped@PlayerRecord@th20@@QAEXH@Z", target = 0x004FEAB0 },
+  { offset = 0xE9, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xF9, type = "REL32", symbol = "?add_field_80_clamped@PlayerRecord@th20@@QAEXH@Z", target = 0x004FEA00 },
+  { offset = 0x100, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x110, type = "REL32", symbol = "?add_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x00477F60 },
+  { offset = 0x11A, type = "REL32", symbol = "?set_state_value@Player@th20@@QAEXH@Z", target = 0x00412DA0 },
+  { offset = 0x12A, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x13D, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x159, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H0@Z", target = 0x004382B0 },
+  { offset = 0x16E, type = "REL32", symbol = "?begin@?$PlayerValues@UPlayerOption@th20@@$09@th20@@QAEPAUPlayerOption@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x179, type = "REL32", symbol = "?end@?$PlayerValues@UPlayerOption@th20@@$09@th20@@QAEPAUPlayerOption@2@XZ", target = 0x004FCE60 },
+  { offset = 0x1AE, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x1BC, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x1E0, type = "REL32", symbol = "?begin@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEPAUPlayerOption@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x1EB, type = "REL32", symbol = "?end@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEPAUPlayerOption@2@XZ", target = 0x004FCE80 },
+  { offset = 0x220, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x22E, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x23F, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCard@2@XZ", target = 0x00411700 },
+  { offset = 0x246, type = "REL32", symbol = "?refresh_487bb0@NativeCardCaptureRefreshView@th20@@QAEXXZ", target = 0x00487BB0 },
+  { offset = 0x254, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x261, type = "REL32", symbol = "?add_field_48@EnemyController@th20@@QAEXH@Z", target = 0x004FE930 },
+  { offset = 0x26F, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x27C, type = "REL32", symbol = "?set_field_50@EnemyController@th20@@QAEXI@Z", target = 0x004AB630 },
+  { offset = 0x281, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0x28E, type = "REL32", symbol = "?add_field_208_clamped@PlayerTable@th20@@QAEXH@Z", target = 0x004FEB00 },
+]

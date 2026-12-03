@@ -2569,3 +2569,15 @@ th20::WeaponStoneInfo::update_shot_activity
 th20::PlayerShotController::update_frame::iterator_cleanup
 th20::PlayerShotController::update_frame::eh_handler
 th20::PlayerShotController::update_frame
+th20::Enemy::set_flag08_bit5
+th20::EnemyController::add_field_48
+th20::EnemyController::set_field_50
+th20::PlayerRecord::add_field_c8_clamped
+th20::PlayerRecord::add_field_74_clamped
+th20::PlayerRecord::add_field_78_clamped
+th20::PlayerRecord::add_field_7c_clamped
+th20::PlayerRecord::add_field_80_clamped
+th20::PlayerTable::add_field_208_clamped
+th20::EffectInfo::spawn_script
+th20::EnemyController::notify_player_death
+th20::Player::enter_death_state

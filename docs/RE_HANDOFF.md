@@ -1,23 +1,25 @@
 # TH20 reconstruction handoff
 
-The [outer ShotController frame](PLAYER_SHOT_CONTROLLER_FRAME.md) is canonical.
-Four authored roots add 947 exact bytes, with complete 13/39/44-byte EH ownership.
-Fresh locked replay passes 463/463 affected units in 137 providers. All 135 old
-providers and four live contexts conserve complete runtime under the single
-independently proved Player state-frame call identity correction. All 1,908
-protected files and four original isolated ABI header contexts retain hashes.
-Evidence is `.analysis/gpt61-shot-frame-publication/`: `replay.log`,
+The [Player death protocol](PLAYER_DEATH_STATE_RECONSTRUCTION.md) is canonical.
+Twelve authored roots add 1,591 exact bytes, including the complete 663-byte
+state transition and 200-byte Enemy notification. Fresh locked replay passes
+775/775 affected units in 156 providers. All 155 old providers and seven live
+contexts conserve complete runtime. All 1,868 protected files and four original
+isolated ABI header contexts retain hashes. The complete folded 13/39/44-byte
+notification EH graph keeps its existing LaserController::draw physical owner.
+Evidence is `.analysis/gpt61-player-death-publication/`: `replay.log`,
 `contexts.log`, `canonical-proof.log`, `state-caller-proof.log`,
 `products-proof.log` and `accept.log`. Derive current progress from ledgers.
 
-Changed inputs are four nonvirtual declarations in PlayerStorage.hpp,
-Player.hpp, GameController.hpp and WeaponStoneInfo.hpp, two new source owners
-and the nonexact state-frame's corrected update_frame() call. Captured includes
-select 457 old units / 135 providers; the completed scope is 463 / 137 plus
-four private contexts. The main Shot initializer remains private and nonexact.
+Changed inputs are nonvirtual interfaces in Enemy.hpp, EnemyController.hpp,
+PlayerRecord.hpp, Session.hpp and ItemResourceOwners.hpp, the observed bit-5
+view in EnemyState.hpp and the new PlayerDeathProtocol.cpp source owner.
+Captured includes select 763 old units / 155 providers; the completed scope is
+775 / 156 plus seven private contexts. The state-frame death call is now bound;
+the full parent and the main Shot initializer remain nonexact.
 Closed preimages and drivers are removed; retained products keep their hashes.
-Final documentation and cleanup add zero replay
-units. No compiler or replay job is running.
+Final documentation and cleanup add zero replay units. No compiler or replay
+job is running.
 
 Read [AGENTS.md](../AGENTS.md), inspect all Git status entries and use
 `scripts/repo-python`. Keep the `gpt-6.1-sol:` commit prefix and push stable
@@ -26,15 +28,14 @@ priority. Replay only affected units.
 
 ## Current evidence and next work
 
-The [Player death transition](PLAYER_DEATH_STATE_RECONSTRUCTION.md) has a complete
-private proof: twelve roots / 1,591 bytes, 498 heads and 65 independent fields,
-plus complete 13/39/44-byte notification EH ownership. Publish next using the
-six reviewed header changes and one source owner. Captured includes select
-763 old units / 155 providers; fourteen new units make the planned scope
-777 / 156 plus seven valid private contexts. Preflight and protected preimages
-are retained in `.analysis/gpt61-player-death-publication/`. Preserve the frozen
-`.analysis/gpt61-player-death/` inputs, useful failed expressions, full proof
-and Protocol-private.obj pair. Player +0x680 remains a neutral word name.
+Preserve `.analysis/gpt61-player-death/`, its frozen inputs and Protocol-private
+object pair. The complete proof covers all twelve roots and the folded EH graph;
+DirectPhases.cpp and diff.log explain the failed mask and statement scopes.
+Player +0x680 remains a neutral word name. The void death invocation in the
+[state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md) is independently bound at
+0x004F794D; all 4,072 parent bytes and relocation sites retain their prior
+shape, while other bindings remain open. Continue with a complete Player owner
+or independent state-frame data evidence.
 
 Preserve the three frozen class/struct acquisition contexts and
 `class-model.diff` under `.analysis/gpt61-shot-acquire*`. They explain the
@@ -114,6 +115,7 @@ shared tools, this game's Wine prefix and Ghidra project. No playable whole
 build has been linked or runtime-validated.
 
 Keep every manifest object/receipt pair, including
+`build/gpt61-player-death-publication/Protocol.obj`,
 `build/gpt61-shot-frame-publication/Frame.obj` and Interfaces.obj,
 `build/gpt61-shot-group-publication/Groups.obj`,
 `build/gpt61-shot-acquire-publication/Caller.obj` and Allocation.obj, Last.obj,

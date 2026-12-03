@@ -3,8 +3,8 @@
 Twelve natural C++ roots reproduce 1,591 complete native bytes, 498 instruction
 heads and 65 independent relocations. The locked profile is MSVC 19.44.35211
 x86 C++20, `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
-The private proof also covers the complete 13/39/44-byte Enemy iterator EH graph.
-Canonical publication is next; these private results add no exact credit yet.
+Fresh canonical replay accepts all twelve authored roots and covers the
+complete folded 13/39/44-byte Enemy iterator EH graph.
 
 | Head | Bytes | Operation |
 | --- | ---: | --- |
@@ -66,7 +66,10 @@ location is unique, with both HIGHLOW fields replayed independently of the
 caller's handler operand. Ghidra leaves the cleanup undefined; its two decoded
 instructions still compare completely. All twelve roots and the handler agree
 with the attested instruction exports and complete internal branch targets.
-Existing folded helpers receive no extra physical credit.
+This graph is already owned by LaserController::draw. Keep its canonical
+units and ledger rows; the new provider replays its full folded contributions
+in the ownership proof, without a second physical unit or byte credit.
+Other existing folded helpers also receive no extra physical credit.
 
 Evidence is `.analysis/gpt61-player-death/`: frozen `inputs/`, `native.txt`,
 `counters.txt`, `interfaces.txt`, `eh.txt` and attestation logs;
@@ -75,7 +78,30 @@ and `prepare-publication.log`. DirectPhases.cpp retains the useful failed scope
 and mask expressions. Keep Protocol-private.obj and its receipt under the
 matching build directory.
 
-Publication changes Enemy.hpp, EnemyState.hpp, EnemyController.hpp,
-PlayerRecord.hpp, Session.hpp and ItemResourceOwners.hpp. Captured includes
-select 763 old units / 155 providers. Fourteen new units in one provider make
-the planned scope 777 / 156, plus seven affected valid private contexts.
+## Canonical publication and caller proof
+
+The canonical source owner is src/PlayerDeathProtocol.cpp, with
+build/gpt61-player-death-publication/Protocol.obj. The six shared changes are
+Enemy.hpp, EnemyState.hpp, EnemyController.hpp, PlayerRecord.hpp, Session.hpp
+and ItemResourceOwners.hpp: new nonvirtual interfaces and the observed bitfield
+view. Captured includes select 763 old units / 155 providers. Twelve new
+physical roots make 775 units in 156 providers; fresh locked builds and complete
+canonical relocation replay pass all 775/775. The folded EH code keeps the
+existing LaserController::draw manifest units and ledger rows.
+
+All 155 old providers and seven valid private contexts conserve complete
+runtime bytes and relocation identities. The complete public provider also
+preserves the private runtime. All 1,868 protected files and the four original
+isolated ABI header contexts retain their hashes.
+
+The enclosing Player state-frame call at `0x004F794D`, COFF field +0x51E,
+independently reaches the proven `0x004F8420` death owner. Its full 4,072-byte
+context retains all 3,256 ordinary bytes, 204 relocation sites and 1,028 code
+heads. Other parent bindings remain open. The retained caller proof is
+`.analysis/gpt61-player-death/prove-state-caller.py`.
+
+Publication evidence is `.analysis/gpt61-player-death-publication/`:
+`old.json`, `items.json`, `contexts.json`, `replay.log`, `contexts.log`,
+`canonical-proof.log`, `state-caller-proof.log`, `products-proof.log` and
+`accept.log`. Final documentation and closed-artifact cleanup add zero replay
+units.

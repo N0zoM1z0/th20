@@ -57,6 +57,9 @@ struct EnemyController : TaskInfo {
     std::int32_t count() const;
     std::int32_t capacity() const;
     Enemy* create(const char* name, const EnemySpawn& parameters, Enemy* parent);
+    void notify_player_death();
+    void add_field_48(std::int32_t amount);
+    void set_field_50(std::uint32_t value);
     void clear();
     void retire_for_transition();
     std::int32_t reset_for_stage(const char* filename);
