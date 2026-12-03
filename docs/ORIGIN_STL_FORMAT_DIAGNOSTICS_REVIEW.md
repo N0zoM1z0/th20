@@ -1,0 +1,7 @@
+# MSVC format parser and diagnostic contributions
+
+Twenty-five native validation and parsing bodies use the same format diagnostics as the pinned MSVC `<format>` header. Each matching string is an original relocated argument passed directly to `0x004FCD20`. The branches distinguish signed width and precision checks, out-of-range argument lookup, fill/alignment parsing, brace parsing, encoding validation and presentation rules. This traces the parser checks in the native code rather than classifying callers by neighborhood or diagnostic text alone.
+
+The separate throw helper constructs the RTTI-backed `std::format_error` at `0x004F50E0` and passes the original ThrowInfo at `0x005AB474` to `_CxxThrowException`. The three original catchable entries are `format_error`, `runtime_error` and `exception`, with their own copy targets. Ghidra's body stops at the nonreturning call. The native bytes include an unentered five-byte epilogue (`NOP; MOV ESP,EBP; POP EBP; RET`) before eleven INT3s and the next contribution. The ledger now retains that full 37-byte extent.
+
+The 26 primary partitions cover 3,499 bytes, or 3,712 with alignment. Private `.analysis/origin-boundary/stl-format/` retains the attested listings, all 32 diagnostic edges and header witnesses, the throw metadata and independent boundary audit. The format type dispatcher and five integral formatting bodies remain pending until their linked tables and unwind scopes are checked. No matched unit or native build input changed.

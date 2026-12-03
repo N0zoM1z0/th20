@@ -4244,13 +4244,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E6F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E6F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E6F30,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 16-byte body; original 'Precision is not an integer.' operand at 0x004E6F33 passed to 0x004FCD20.
+0x004E6F40,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 16-byte body; original 'Width is not an integer.' operand at 0x004E6F43 passed to 0x004FCD20.
 0x004E6F50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E70B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E70D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E70B0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 26-byte body; original 'Negative precision.' operand at 0x004E70B9 passed to 0x004FCD20.
+0x004E70D0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 26-byte body; original 'Negative width.' operand at 0x004E70D9 passed to 0x004FCD20.
 0x004E70F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E71A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4270,8 +4270,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E7770,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E77B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E7870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E78A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E7870,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 36-byte body; original 'Negative precision.' operand at 0x004E7881 passed to 0x004FCD20.
+0x004E78A0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 36-byte body; original 'Negative width.' operand at 0x004E78B1 passed to 0x004FCD20.
 0x004E78D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E7990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4298,7 +4298,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E96A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E96D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E9710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E9810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E9810,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 98-byte body; original 'String pointer is null.' operand at 0x004E981C passed to 0x004FCD20.
 0x004E9880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E98F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E99B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4322,9 +4322,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EC1F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EC3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EC420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EC490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EC3E0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 61-byte body; original 'Argument not found.' operand at 0x004EC40D passed to 0x004FCD20.
+0x004EC420,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 98-byte body; original 'Number is too big.' operand at 0x004EC470 passed to 0x004FCD20.
+0x004EC490,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 98-byte body; original 'Number is too big.' operand at 0x004EC4E0 passed to 0x004FCD20.
 0x004EC500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4365,17 +4365,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ED870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ED910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EDBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EDCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EDDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EDE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EDBD0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 253-byte body; original 'Invalid format string.' operand at 0x004EDBFB passed to 0x004FCD20.
+0x004EDCD0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDD6C passed to 0x004FCD20.
+0x004EDDB0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDE4C passed to 0x004FCD20.
+0x004EDE90,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDF2C passed to 0x004FCD20.
 0x004EDF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EE130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EE130,library,StlFormatDiagnostic,exclude,high,"docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 249-byte body; original ""Unmatched '}' in format string."" operand at 0x004EE1D9 passed to 0x004FCD20."
 0x004EE230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EE280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EE310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EE400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EE530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EE280,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 140-byte body; original 'Number is too big' operand at 0x004EE2FA passed to 0x004FCD20.
+0x004EE310,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 235-byte body; original 'Invalid format string.' operand at 0x004EE3C9 passed to 0x004FCD20.
+0x004EE400,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 300-byte body; original 'Invalid format string.' operand at 0x004EE421 passed to 0x004FCD20.
+0x004EE530,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 199-byte body; original 'Invalid format string.' operand at 0x004EE5D2 passed to 0x004FCD20.
 0x004EE600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EE740,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 29-byte seek_wrapped contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x004EE760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4576,14 +4576,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FB820,authored,EffectInfo,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
 0x004FB8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FB900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FB940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FB940,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 54-byte body; original 'Precision not allowed for this argument type.' operand at 0x004FB967 passed to 0x004FCD20.
 0x004FB980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FB9A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FB9C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBD80,library,CrtFacet,exclude,high,"docs/CRT_FACET_VIRTUAL_LIFETIME_ORIGIN_REVIEW.md; Complete 34B ?_Decref@facet@locale@std@@UAEPAV_Facet_base@3@XZ is emitted naturally by pinned SDK headers; full body/relocations, original vtable/RTTI and constructor/destructor chains reviewed."
 0x004FBDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FBE30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FBE30,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 127-byte body; original 'Invalid encoded character in format string.' operand at 0x004FBE90 passed to 0x004FCD20.
 0x004FBEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBF20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4606,8 +4606,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FC4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC4F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC5F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FC550,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 155-byte body; original 'Invalid fill (too long).' operand at 0x004FC566 passed to 0x004FCD20.
+0x004FC5F0,library,StlFormatDiagnostic,exclude,high,"docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 513-byte body; original ""Missing '}' in format string."" operand at 0x004FC732 passed to 0x004FCD20."
 0x004FC800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4626,11 +4626,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FCBE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCC10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCC60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCC90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FCC60,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 45-byte body; original 'Format specifier requires numeric argument.' operand at 0x004FCC7E passed to 0x004FCD20.
+0x004FCC90,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 54-byte body; original 'Format specifier requires numeric or pointer argument.' operand at 0x004FCCB7 passed to 0x004FCD20.
 0x004FCCD0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 30-byte seek_to contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x004FCCF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCD20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FCD20,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 37-byte body; native std::format_error ThrowInfo 0x005AB474 and complete unentered epilogue.
 0x004FCD50,library,CrtLocale,exclude,high,"docs/CRT_LOCALE_IMPLEMENTATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 42B body reviewed as ?_Tidy@?$_Yarn@D@std@@AAEXXZ; full CRT contribution or pinned header emission, original field/call roles, native control flow and owned EH/alignment are reconciled."
 0x004FCD80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCDC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
