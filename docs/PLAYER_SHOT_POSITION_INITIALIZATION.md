@@ -85,7 +85,7 @@ prefix probes. All 1,802 protected files retain their hashes. Four original
 isolated ABI baselines retain every captured header hash. The new provider
 preserves the complete private runtime except its 116-byte analysis prefix.
 
-Evidence is `.analysis/gpt61-shot-position-publication/`: `old.json`,
+Evidence is `.analysis/gpt61-shot-position-publication/`:
 `items.json`, `contexts.json`, `build.log`, `replay.log`, `driver.log`,
 `canonical-proof.log`, `products-proof.log` and `accept.log` for
 GPT61/SHOT-POSITION-INITIALIZE-01. The canonical proof additionally verifies

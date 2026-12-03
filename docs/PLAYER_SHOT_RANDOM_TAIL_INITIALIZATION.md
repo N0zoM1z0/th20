@@ -44,7 +44,7 @@ runtime and valid receipts.
 The new provider preserves all private runtime except the 128-byte analysis
 prefix. All 1,948 protected files keep their hashes, as do captured headers of
 four original isolated ABI baselines. Evidence is
-`.analysis/gpt61-shot-last-publication/`: `old.json`, `items.json`,
+`.analysis/gpt61-shot-last-publication/`: `items.json`,
 `contexts.json`, `replay.log` (including fresh builds), `contexts.log`,
 `driver.log`, `canonical-proof.log`, `products-proof.log` and `accept.log` for
 GPT61/SHOT-LAST-INITIALIZE-01.

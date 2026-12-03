@@ -69,7 +69,7 @@ All 102 old providers conserve complete runtime bytes and relocation identities.
 The two live contexts are refreshed with identical runtime and valid receipts;
 all 1,972 protected files and the four original isolated ABI header contexts
 retain their hashes. The complete public provider also agrees with the private
-proof. Evidence is `.analysis/gpt61-shot-group-publication/`: `old.json`,
+proof. Evidence is `.analysis/gpt61-shot-group-publication/`:
 `items.json`, `contexts.json`, `replay.log`, `contexts.log`,
 `canonical-proof.log`, `products-proof.log` and `accept.log`.
 Documentation and closed-artifact cleanup add zero replay units.

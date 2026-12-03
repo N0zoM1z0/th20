@@ -19,18 +19,19 @@ drawing and enable are also accepted. The
 the [deeper SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
 remains private and nonexact.
 
-PlayerShot's frame/bounds, following/phase/homing/sweep/cancellation callbacks,
-[seven motion callbacks](PLAYER_SHOT_MOTION_CALLBACK_FRONTIER.md) and the
-[growing beam](PLAYER_SHOT_GROWING_BEAM_RECONSTRUCTION.md) are
-accepted, along with [continuous, explosion and visual hits](PLAYER_SHOT_SECONDARY_HIT_RECONSTRUCTION.md),
-[effect hit and damage completion](PLAYER_SHOT_EFFECT_HIT_RECONSTRUCTION.md)
-and the [853-byte controller update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update).
-The [2,949-byte initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md) retains a
-private NONEXACT candidate and needs independent table identities. The
-[1,652-byte hit callback](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) now has a complete
-private byte/relocation proof. Canonical validation was interrupted for the
-requested handoff; the full candidate and partial build cache are preserved,
-and public source is restored. Publication and acceptance remain pending.
+The PlayerShot [1,652-byte beam hit](PLAYER_SHOT_BEAM_HIT_FRONTIER.md),
+[853-byte firing update](PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update),
+[617-byte outer frame](PLAYER_SHOT_CONTROLLER_FRAME.md),
+[record dispatch](PLAYER_SHOT_RECORD_DISPATCH.md) and
+[acquisition](PLAYER_SHOT_ACQUISITION.md) are canonical, along with the frame,
+motion and other hit callbacks. The remaining
+[2,949-byte initializer / 2,972-byte contribution](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
+has two unresolved data fields: the zero-only callback table and independent
+origin. Its typed prefixes establish bases, not full table bounds.
+
+The [663-byte Player death transition and eleven dependencies](PLAYER_DEATH_STATE_RECONSTRUCTION.md)
+are canonical. The enclosing [4,072-byte state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md)
+remains nonexact because other independent call/data bindings are still open.
 
 The [2,227B GDI text core](GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and
 [2,245B glyph compositor](GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md) are now
@@ -216,7 +217,7 @@ canonically accepted.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 
-- **Player state-frame bindings** at `0x004F7430`: the complete maintained 4,072B contribution matches ordinary bytes, but independent relocation bindings, especially the zero-vector anchor, remain open. The 4,043B code body is source-present/authored and NONEXACT. Thirteen physical dependencies now replay exact. [Native scope and next evidence](PLAYER_STATE4043_NATIVE_FRONTIER.md).
+- **Player state-frame bindings** at `0x004F7430`: the complete maintained 4,072B contribution matches ordinary bytes, but independent relocation bindings, especially the zero-vector anchor, remain open. The 4,043B code body is source-present/authored and NONEXACT. The outer ShotController and death calls now have independent callee proofs. [Native scope and next evidence](PLAYER_STATE4043_NATIVE_FRONTIER.md).
 
 These should be addressed *alongside* major Bosses, not instead of them.
 

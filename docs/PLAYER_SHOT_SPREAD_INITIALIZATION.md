@@ -75,6 +75,6 @@ The new provider conserves all private callback runtime and constants; only
 the independently proved 24-byte analysis sequences are omitted. The target
 and 1,322 unaffected/protected files retain their hashes, as do all captured
 headers in four original isolated ABI baselines. Publication evidence is
-`.analysis/gpt61-shot-spread-publication/`: `old.json`, `items.json`,
+`.analysis/gpt61-shot-spread-publication/`: `items.json`,
 `contexts.json`, `build.log`, `replay.log`, `products-proof.log` and `accept.log`
 for GPT61/SHOT-SPREAD-INITIALIZE-01.

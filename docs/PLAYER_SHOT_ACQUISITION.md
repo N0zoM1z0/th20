@@ -68,7 +68,7 @@ constructor retains its existing canonical owner in PlayerStorage.cpp: its
 body is now supplied once by the defaulted class definition. No layout or
 constructor exception-trait change is introduced.
 
-Evidence is `.analysis/gpt61-shot-acquire-publication/`: `old.json`,
+Evidence is `.analysis/gpt61-shot-acquire-publication/`:
 `items.json`, `contexts.json`, `replay.log` (including fresh builds),
 `contexts.log`, `canonical-proof.log`, `products-proof.log` and `accept.log`
 for GPT61/SHOT-ACQUIRE-01. The initializer's two data identities remain open.

@@ -62,7 +62,7 @@ Every old provider retains its complete runtime sections and relocation
 identities. Six live contexts are refreshed and conserved: Movement, StateFrame,
 Infinite, Line, Particle and VM. All 1,818 protected files retain their hashes,
 and four original isolated ABI baselines retain all captured header hashes.
-Evidence is `.analysis/gpt61-shot-angle-publication/`: `old.json`, `items.json`,
+Evidence is `.analysis/gpt61-shot-angle-publication/`: `items.json`,
 `contexts.json`, `build.log`, `replay.log`, `driver.log`, `canonical-proof.log`,
 `products-proof.log` and `accept.log` for GPT61/SHOT-ANGLE-INITIALIZE-01.
 

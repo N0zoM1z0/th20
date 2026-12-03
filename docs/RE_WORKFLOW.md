@@ -191,6 +191,8 @@ name disposable output paths: running the recipe recreates those products.
 Retain an old compiler context only when an unresolved question depends on
 inputs that are difficult to reproduce; identify that reason in the relevant
 working note. No new archive, per-file audit or cleanup report is required.
+Inspect a script's role before deleting it: some private `accept_*.py` files
+contain independent byte, relocation and EH proofs, rather than ledger updates.
 
 The build cleanup script protects current manifest objects and receipts, skips
 tracked files and symlinks, and checks retained product/target hashes. It lists

@@ -88,7 +88,7 @@ headers of four original isolated ABI baselines. Scalar forwarding remains
 origin-pending; compiler code receives no authored credit.
 
 Publication evidence is `.analysis/gpt61-shot-horizontal-publication/`:
-`old.json`, `items.json`, `contexts.json`, `build.log`, `replay.log`,
+`items.json`, `contexts.json`, `build.log`, `replay.log`,
 `canonical-graph-proof.log`, `products-proof.log` and `accept.log` for
 GPT61/SHOT-HORIZONTAL-INITIALIZE-01. The additional graph proof invokes
 `prove.py build/gpt61-shot-horizontal-publication/Horizontal.obj` after the

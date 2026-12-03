@@ -116,11 +116,10 @@ Evidence in `.analysis/gpt61-bullet-reset/`:
   complete retained runtime contents and protected-file hashes.
 - `reset-frontier-recheck.log`: all eight bounded nonexact contributions.
 
-The captured include scopes and prior product copies remain in
-`reset-affected-before.json`, `reset-before/` and
-`reset-protected-before.json`. All compiler, replay and Ghidra jobs from this
-batch have finished. Future source-only additions should reuse unchanged
-consumer evidence and select only their actual affected providers.
+The retained replay and product-check logs record the completed scope and
+runtime conservation. Closed scope/hash snapshots have been removed. Future
+source-only additions should reuse unchanged consumer evidence and select only
+their actual affected providers.
 
 ## Lifetime follow-up
 

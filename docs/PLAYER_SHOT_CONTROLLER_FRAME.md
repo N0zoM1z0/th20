@@ -83,7 +83,7 @@ full runtime under that single caller identity correction, with refreshed valid
 receipts. The two new public providers also preserve their complete private
 runtime contributions. All 1,908 protected files and the four original isolated
 ABI header contexts retain their hashes. Publication evidence is
-`.analysis/gpt61-shot-frame-publication/`: `old.json`, `items.json`,
+`.analysis/gpt61-shot-frame-publication/`: `items.json`,
 `contexts.json`, `replay.log`, `contexts.log`, `canonical-proof.log`,
 `state-caller-proof.log`, `products-proof.log` and `accept.log`.
 The caller-specific proof and exact diff are retained with the private frame

@@ -101,7 +101,7 @@ heads. Other parent bindings remain open. The retained caller proof is
 `.analysis/gpt61-player-death/prove-state-caller.py`.
 
 Publication evidence is `.analysis/gpt61-player-death-publication/`:
-`old.json`, `items.json`, `contexts.json`, `replay.log`, `contexts.log`,
+`items.json`, `contexts.json`, `replay.log`, `contexts.log`,
 `canonical-proof.log`, `state-caller-proof.log`, `products-proof.log` and
 `accept.log`. Final documentation and closed-artifact cleanup add zero replay
 units.

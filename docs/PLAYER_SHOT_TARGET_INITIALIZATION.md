@@ -69,7 +69,7 @@ Changes to Angle.hpp, PlayerStorage.hpp and PlayerShotRecord.hpp select 1,454
 existing units in 408 providers through captured includes. The four new units
 bring the complete validation scope to 1,458 units in 409 providers, plus nine
 affected nonexact/private contexts. `.analysis/gpt61-target-wave-publication/`
-retains `old.json`, `items.json`, `contexts.json`, `build.log`, `replay.log`,
+retains `items.json`, `contexts.json`, `build.log`, `replay.log`,
 `products-proof.log` and `accept.log` for GPT61/SHOT-TARGET-INITIALIZE-02.
 All 1,458 units pass complete canonical replay after fresh locked builds.
 All 408 previous providers retain their complete runtime sections and

@@ -90,7 +90,7 @@ The target and 1,328 unaffected/protected files retain their hashes, as do all
 captured headers of four original isolated ABI baselines. Compiler code and the
 folded no-op add no authored credit.
 
-Evidence is `.analysis/gpt61-shot-record-publication/`: `old.json`,
+Evidence is `.analysis/gpt61-shot-record-publication/`:
 `items.json`, `contexts.json`, `build.log`, `replay.log`,
 `canonical-graph-proof.log`, `products-proof.log` and `accept.log` for
 GPT61/SHOT-RECORD-INITIALIZE-01. The graph proof invokes
