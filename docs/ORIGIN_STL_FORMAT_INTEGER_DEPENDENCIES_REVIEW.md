@@ -1,0 +1,7 @@
+# MSVC format parser and integer writer dependencies
+
+Forty-five original callee bodies match operations in the pinned MSVC `<format>` and `<charconv>` headers. Original calls from the reviewed format parser and integral writers bind the argument-ID, width and precision callbacks to their specific receiver fields and validation paths. The character writer distinguishes a character presentation from forwarding the unsigned byte to an integral formatter. The unsigned `to_chars` adapters pass the original buffer bounds and radix and retain the two-word result.
+
+The numeric output path preserves alternate prefixes, ASCII uppercase conversion, alignment padding on both sides of the writer call, and locale grouping. The byte prefix helper has a guarded 55-byte selector map and six relocated branch targets; the five nondefault choices reach `0b`, `0B`, `0x`, `0X`, or the conditional octal zero. The other two prefix bodies share signed and unsigned callers of the same width and stay pending. The capture constructor at `0x004F3D00` also stays pending because the five writer instantiations share it.
+
+Attested listings and independent PE decode agree over 8,830 primary bytes and 9,213 bytes including tables and alignment. Seven registrations retain the complete FuncInfo and cleanup actions, including the five writers' common temporary-locale unwind. The private audit under `.analysis/origin-boundary/format-integer-deps/` records 78 original caller witnesses and the full extents. No matched unit or native build input changed.

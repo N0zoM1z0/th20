@@ -1185,7 +1185,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00449490,unknown,CxxContainer,review,pending,"CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md; index RendererPool native 20B, 922B original physical caller and actual +0x6C4/+0x6C8 offsets; 20/20 whole exact; generated/index provenance review, uncredited"
 0x004494B0,unknown,AnimationChildren,review,unknown,"CORE/EXACT-118: Whole Animation child propagation protocol, genuine two-node indexed storage and separate publication node. Six roots1351B and complete independent EH code/data replay;1025 actual-owner O2/ASan/UBSan tree cases. Original names/group spelling/cardinality beyond consumed indices remain inferred; origin unknown. Frozen269-source graph passes787 strict units/154 fresh objects/149070 disjoint bytes. Maintained production O2/ASan/UBSan passes1025 cases. See docs/ANIMATION_CHILDREN_RECONSTRUCTION.md."
 0x004494D0,library,STL,exclude,high,"CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md; entire original 23B native std::array<th20::PooledAnimation,65536>::operator[], actual PE call/data roles and original-bound 100 percent C++20 strict; STL template library, no authored game credit"
-0x004494F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004494F0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 54-byte body; narrow string view conversion: real _Myptr and stored length copied to a two-word view; original call at 0x004F0882 in 0x004F0540.
 0x00449530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00449570,unknown,CxxUtility,review,pending,"CORE/RECON-962; docs/ANIMATION_RENDERER_GENERATION_COUNTER_39_26_23_STRICT_EXACT.md; original native whole 39B generation counter postincrement, real 187B parent E8 plus standalone MSVC full 39/39, actual original source ownership remains unresolved"
 0x004495A0,authored,InputState,authored,high,"REF-019; Physical input frame producer REF-006 establishes current word and thirty-two held counters; independent Ending VM and frame consumers gate the actual counter member on current bits. Original member thiscall, full uint32 result, RET4 and array-index anchor independently established. Valid receiver and indices 0..31; original OS polling and enclosing input controller remain unresolved. Bespoke input methods are distinct from their shared STL array-index callee."
@@ -2025,7 +2025,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470ED0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00471050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471060,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ascii.cpp:111 AsciiInf at 0x00471064 to 0x0046A170.
-0x004710C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004710C0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 46-byte body; unsigned 32-bit to_chars: two buffer bounds, one value word, radix and two-word result; original call at 0x004F0BFC in 0x004F0A40."
 0x004710F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4297,7 +4297,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E9600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E96A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E96D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E9710,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004E9710,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 253-byte body; character formatter: no type or c selects the character writer; other types recurse as unsigned byte; original call at 0x004F064C in 0x004F0540.
 0x004E9810,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 98-byte body; original 'String pointer is null.' operand at 0x004E981C passed to 0x004FCD20.
 0x004E9880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004E98F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4327,7 +4327,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EC490,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 98-byte body; original 'Number is too big.' operand at 0x004EC4E0 passed to 0x004FCD20.
 0x004EC500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EC5A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EC5A0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 206-byte body; integral alternate prefix, byte value: casing of 0b/0B/0x/0X and conditional octal zero; original call at 0x004F0295 in 0x004F0020."
 0x004EC6C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EC900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4339,11 +4339,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EC9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ECA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ECA30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECA40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECA60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ECAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004ECA40,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 18-byte body; format character bounds predicate for byte input; original call at 0x004F0071 in 0x004F0020.
+0x004ECA60,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 17-byte body; format character bounds predicate for signed 32-bit input; original call at 0x004F0590 in 0x004F0540.
+0x004ECA80,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 17-byte body; format character bounds predicate for unsigned 32-bit input; original call at 0x004F0A90 in 0x004F0A40.
+0x004ECAA0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 21-byte body; format character bounds predicate for signed 64-bit input; original call at 0x004F0F94 in 0x004F0F40.
+0x004ECAC0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 21-byte body; format character bounds predicate for unsigned 64-bit input; original call at 0x004F14D4 in 0x004F1480.
 0x004ECAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ECB10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ECB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4369,9 +4369,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EDCD0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDD6C passed to 0x004FCD20.
 0x004EDDB0,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDE4C passed to 0x004FCD20.
 0x004EDE90,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 209-byte body; original 'Invalid format string.' operand at 0x004EDF2C passed to 0x004FCD20.
-0x004EDF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EDF70,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 448-byte body; parse format specs in native alignment/sign/hash/leading-zero/width/precision/locale/type order; original call at 0x004FC714 in 0x004FC5F0.
 0x004EE130,library,StlFormatDiagnostic,exclude,high,"docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 249-byte body; original ""Unmatched '}' in format string."" operand at 0x004EE1D9 passed to 0x004FCD20."
-0x004EE230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EE230,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 71-byte body; precision integer parser adapter: calls the digit parser and exposes the consumed pointer; original call at 0x004EE362 in 0x004EE310.
 0x004EE280,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 140-byte body; original 'Number is too big' operand at 0x004EE2FA passed to 0x004FCD20.
 0x004EE310,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 235-byte body; original 'Invalid format string.' operand at 0x004EE3C9 passed to 0x004FCD20.
 0x004EE400,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 300-byte body; original 'Invalid format string.' operand at 0x004EE421 passed to 0x004FCD20.
@@ -4390,11 +4390,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004EF4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EF520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004EF680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EF7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EF940,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EFAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EFC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004EFD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004EF7E0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 350-byte body; aligned integer writing: default alignment, leading fill, writer call and trailing fill; original call at 0x004F04BA in 0x004F0020."
+0x004EF940,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 350-byte body; aligned integer writing: default alignment, leading fill, writer call and trailing fill; original call at 0x004F09BD in 0x004F0540."
+0x004EFAA0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 350-byte body; aligned integer writing: default alignment, leading fill, writer call and trailing fill; original call at 0x004F0EBD in 0x004F0A40."
+0x004EFC00,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 350-byte body; aligned integer writing: default alignment, leading fill, writer call and trailing fill; original call at 0x004F13F5 in 0x004F0F40."
+0x004EFD60,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 350-byte body; aligned integer writing: default alignment, leading fill, writer call and trailing fill; original call at 0x004F1933 in 0x004F1480."
 0x004EFEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F0020,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1236-byte body; 'integral cannot be stored in char' at 0x004F0080; 4 native jump-table slots; EH 0x0056A2AB.
 0x004F0540,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 1207-byte body; 'integral cannot be stored in char' at 0x004F059F; 4 native jump-table slots; EH 0x0056A2FB.
@@ -4438,7 +4438,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F38B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F38D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F38F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F3910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F3910,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 287-byte body; numpunct facet use: lock, facet ID lookup, category fallback, ownership and unlock; original call at 0x004F0822 in 0x004F0540; handler 0x0056A3D5."
 0x004F3A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F3A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F3AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4536,11 +4536,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F5B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5B90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F5FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F6300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F6610,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F6920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F6C40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F5FE0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 785-byte body; integral writer closure: sign, prefix, zero fill, grouping, and final numeric span; original call at 0x004F0462 in 0x004F0020; handler 0x0056A4E0."
+0x004F6300,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 783-byte body; integral writer closure: sign, prefix, zero fill, grouping, and final numeric span; original call at 0x004F0965 in 0x004F0540; handler 0x0056A4E0."
+0x004F6610,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 783-byte body; integral writer closure: sign, prefix, zero fill, grouping, and final numeric span; original call at 0x004F0E65 in 0x004F0A40; handler 0x0056A4E0."
+0x004F6920,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 800-byte body; integral writer closure: sign, prefix, zero fill, grouping, and final numeric span; original call at 0x004F139D in 0x004F0F40; handler 0x0056A4E0."
+0x004F6C40,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 800-byte body; integral writer closure: sign, prefix, zero fill, grouping, and final numeric span; original call at 0x004F18DB in 0x004F1480; handler 0x0056A4E0."
 0x004F6F60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F6FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F6FE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4574,18 +4574,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FB420,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00572BB0; complete 44-byte body.
 0x004FB450,authored,Player,authored,high,CORE/EXACT-314; docs/PLAYER_INITIAL_RESET_966_EXACT_RECONSTRUCTION.md; entire original gameplay Player reset and native object owners
 0x004FB820,authored,EffectInfo,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
-0x004FB8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FB8C0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 62-byte body; format buffer ASCII uppercase loop: converts a..z before emitting an uppercase presentation; original call at 0x004F0765 in 0x004F0540.
 0x004FB900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FB940,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 54-byte body; original 'Precision not allowed for this argument type.' operand at 0x004FB967 passed to 0x004FCD20.
 0x004FB980,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FB9A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FB9C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FB9C0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 191-byte body; grouping separator count: reduce digits by locale group entries and repeat the final entry; original call at 0x004F08BF in 0x004F0540.
 0x004FBA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBD80,library,CrtFacet,exclude,high,"docs/CRT_FACET_VIRTUAL_LIFETIME_ORIGIN_REVIEW.md; Complete 34B ?_Decref@facet@locale@std@@UAEPAV_Facet_base@3@XZ is emitted naturally by pinned SDK headers; full body/relocations, original vtable/RTTI and constructor/destructor chains reviewed."
-0x004FBDB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FBDB0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 114-byte body; double-byte format character decoding through the original _Mbrtowc conversion; original call at 0x004FBE82 in 0x004FBE30.
 0x004FBE30,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 127-byte body; original 'Invalid encoded character in format string.' operand at 0x004FBE90 passed to 0x004FCD20.
 0x004FBEB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FBF20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FBF20,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 80-byte body; lazy format locale retrieval: copies referenced locale or constructs default locale; original call at 0x004F0800 in 0x004F0540.
 0x004FBF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBFB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FBFF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4599,30 +4599,30 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FC210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FC420,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 40-byte body; arithmetic format-argument type check: original enum interval 1 through 9; original call at 0x004FCC6F in 0x004FCC60.
+0x004FC450,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 40-byte body; integral format-argument type check: original enum interval 1 through 6; original call at 0x004FB94F in 0x004FB940.
 0x004FC480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC4D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC4F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FC4B0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 24-byte body; alignment parser callback: writes the parsed alignment into specs byte at +9; original call at 0x004EDCA7 in 0x004EDBD0.
+0x004FC4D0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 27-byte body; automatic argument-id callback: next argument from the parse context, saved at +4; original call at 0x004EDCFD in 0x004EDCD0."
+0x004FC4F0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 35-byte body; automatic precision-id forwarder: invokes original precision callback with the byte tag; original call at 0x004EDDDD in 0x004EDDB0.
+0x004FC520,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 35-byte body; automatic width-id forwarder: invokes original width callback with the byte tag; original call at 0x004EDEBD in 0x004EDE90.
 0x004FC550,library,StlFormatDiagnostic,exclude,high,docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 155-byte body; original 'Invalid fill (too long).' operand at 0x004FC566 passed to 0x004FCD20.
 0x004FC5F0,library,StlFormatDiagnostic,exclude,high,"docs/ORIGIN_STL_FORMAT_DIAGNOSTICS_REVIEW.md; complete 513-byte body; original ""Missing '}' in format string."" operand at 0x004FC732 passed to 0x004FCD20."
 0x004FC800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FC870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC8C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC920,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FC890,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 44-byte body; explicit argument-id callback: check argument id on parse context, then save it at +4; original call at 0x004EDD7E in 0x004EDCD0."
+0x004FC8C0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 36-byte body; explicit precision-id forwarder; destination checks the precision argument kind; original call at 0x004EDE5E in 0x004EDDB0.
+0x004FC8F0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 36-byte body; explicit width-id forwarder; destination checks the width argument kind; original call at 0x004EDF3E in 0x004EDE90.
+0x004FC920,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 34-byte body; explicit precision callback: checks allowed category before storing the value; original call at 0x004EE374 in 0x004EE310.
 0x004FC950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FC970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FC970,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 373-byte body; format-spec handler: custom type dispatch, dynamic specs, then typed built-in argument emission; original call at 0x004EE447 in 0x004EE400."
 0x004FCAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCBA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCBC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FCB40,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 83-byte body; literal text callback: copies the original text bounds to the output cursor; original call at 0x004EE1B5 in 0x004EE130.
+0x004FCBA0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 24-byte body; presentation parser callback: writes the parsed type into specs byte at +8; original call at 0x004EDAF6 in 0x004ED910.
+0x004FCBC0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 23-byte body; width parser callback: writes the parsed width into specs word at +0; original call at 0x004EE57B in 0x004EE530.
 0x004FCBE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCC10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4640,7 +4640,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FCE60,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FCE80,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FCEA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FCEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FCEC0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 125-byte body; format character decoding dispatch: 1-byte, double-byte, and UTF-8 paths; original call at 0x004EDBED in 0x004EDBD0; handler 0x005679A0."
 0x004FCF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FD000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4712,13 +4712,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FF6F0,authored,PlayerShotController,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x004FF710,authored,Motion,authored,medium,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004F7FDF; complete 68-byte player_state_angle_to_vector body.
 0x004FF760,authored,PlayerOptions,authored,high,CORE/EXACT-322; docs/PLAYER_OPTION_COUNT_AND_WEAPON_EXACT_RECONSTRUCTION.md; native Player option state/count/virtual interface
-0x004FF7A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FF7A0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 55-byte body; numpunct grouping virtual: returns the selected facet's grouping string; original call at 0x004F083D in 0x004F0540.
 0x004FF7E0,unknown,PlayerFeedback,review,pending,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004FF800,authored,Player,authored,high,"CORE/EXACT-273; docs/PLAYER_COLLISION_CIRCLE_EXACT_RECONSTRUCTION.md; Full original 23-byte Player entity_flags bit4 extraction using right shift and mask, true 23/23 native bytes, zero relocations, consumes real Player+0x14 flag and called by 466B Player circle boss."
 0x004FF820,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004FF840,authored,Player,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 42-byte weapon_stone_phase_one body; typed native call and complete retained caller at 0x004FF4F5 (player_damage_limit).
 0x004FF870,authored,Player,authored,high,CORE/EXACT-420; docs/PLAYER_MOVEMENT_MODE_188_EXACT_RECONSTRUCTION.md; original Player frame caller and real movement bitfield and option array game ownership
-0x004FF890,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FF890,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 92-byte body; parse-context next_arg_id: rejects switching from manual mode, checks index and increments; original call at 0x004EE43E in 0x004EE400."
 0x004FF8F0,authored,Player,authored,high,CORE/EXACT-307; docs/PLAYER_OPTION_RESET_EXACT_RECONSTRUCTION.md; native typed Player option and scalar consumer
 0x004FF9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFA10,authored,Player,authored,high,CORE/RECON-429; docs/PLAYER_HISTORY_AND_MOVEMENT_555_FRONTIER.md; independently original full Player frame caller and custom game state; 555B root remains nonexact
@@ -4740,13 +4740,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FFFE0,authored,Player,authored,high,CORE/EXACT-429; docs/PLAYER_HISTORY_AND_MOVEMENT_555_FRONTIER.md; independently original full Player frame caller and custom game state; 555B root remains nonexact
 0x004FFFF0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 104-byte body; game/player.cpp:313 PlayerInf at 0x004FFFF4 to 0x004F32B0.
 0x00500060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00500080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00500080,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 47-byte body; unsigned byte to_chars: explicit zero extension before integral conversion; original call at 0x004F01F6 in 0x004F0020.
 0x005000B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005000F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005001B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005001F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005001F0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 50-byte body; unsigned 64-bit to_chars: two buffer bounds, two value words, radix and two-word result; original call at 0x004F1668 in 0x004F1480."
 0x00500230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500270,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-INITIALIZE-PUBLICATION-01; docs/PLAYER_SHOT_INITIALIZATION_HELPERS.md
 0x00500290,authored,PlayerShotInitialization,authored,high,GPT61/SHOT-TARGET-INITIALIZE-02; docs/PLAYER_SHOT_TARGET_INITIALIZATION.md
