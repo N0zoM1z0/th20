@@ -3,7 +3,9 @@
 The current task is to review at least 80% of the tracked origin/boundary
 candidates. The [static-lifetime review](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md)
 closes `.CRT$XCU` and its exit invokers. The [erased-callable review](ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md)
-closes the RTTI-backed STL slots except the mixed-origin `0x00414B50` return.
+closes the RTTI-backed STL slots except the mixed-origin `0x00414B50` return;
+the [support review](ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md) follows those slots
+into concrete constructors, invoke adapters and guarded allocations.
 The [deleting-wrapper review](ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md) closes
 86 compiler-generated wrappers. The [PlayerRecord review](ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md)
 closes the record-specific load and progression functions. The [stone vtable review](ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md)
