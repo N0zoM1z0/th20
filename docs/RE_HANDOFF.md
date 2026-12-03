@@ -12,7 +12,9 @@ closes the record-specific load and progression functions. The [stone vtable rev
 resolves game methods and two owned jump tables. The [UCRT input review](ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md)
 binds conversion contributions, the [output review](ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md)
 binds secure formatting, and the [locale review](ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md)
-binds modern and downlevel qualification helpers. Folded controls stay pending.
+binds modern and downlevel qualification helpers. The [interpolation review](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md)
+closes the typed game construction and configuration methods. Folded controls
+stay pending.
 No native input changed; exact replay scope is zero.
 
 The latest canonical work is the

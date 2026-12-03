@@ -1,0 +1,11 @@
+# Interpolation construction, configuration and factor origins
+
+Thirty-six native interpolation methods are game-authored. The previous [sampler origin review](INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md) established the game-specific layout and update protocols. This review follows the original calls from Animation construction and reset, Fog and Wonder Stone setup, and the accepted samplers into their complete constructors, setup methods, stop/factor operations and value views.
+
+The constructors initialize the native value lanes, Timer, duration and mode of the scalar, byte, vector, angle or fog specialization. The `begin` paths set duration/mode/start/end through native calls, copy the live start operand into the current value, and reset time. The factor bodies normalize the clock against duration and dispatch through the game's easing implementation. The normal setup calls do not own the easing table or the sampler's storage.
+
+The actual fog construction call at `0x00471645` uses receiver +`0x134` in the nested background object. The [fog setup path](ENEMY_41967_551_FOG_SOURCE_FRONTIER.md) passes that same member to five dedicated configuration methods. The byte constructor is reached from the native StoneEnemyController constructor, and the Wonder Stone scene at `0x005120D0` calls the byte `begin` at `0x00512650` with duration 120, mode 4 and two byte lvalues. These three origins have medium confidence because the enclosing owners are not all fully reconstructed. None is inferred from the retained matching object alone.
+
+The private audit checks every byte of the 1,953 body bytes against the attested listing and independent PE decode, and all 59 E8 calls against their native destinations and the existing object/manifest roles. Each admitted function has a typed original caller; all local branches and returns stay within the complete extents. Physically folded scalar or vector template methods share one ledger entry where the call sites establish the same interpolation operation. The unrelated folded aliases at `0x0041CAF0`, `0x0041DE90`, `0x0041DF50`, `0x00438520` and `0x0049C260` remain pending.
+
+Evidence: `.analysis/origin-boundary/interpolation/`, including body/parent disassembly, caller queries, `review.py` and `reviewed.json`. No source or match owner labels changed. Exact replay scope is zero.
