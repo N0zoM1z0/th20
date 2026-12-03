@@ -1,0 +1,9 @@
+# Process Session and timer value origins
+
+Forty-two native functions are game-authored: process Session and PlayerTable access, progress and flag methods, the embedded Context constructor and publisher, and the Timer/ClockScalar operations. The [original initialization and storage proof](EXACT_SESSION_RECONSTRUCTION.md) establishes the actual Session, its two Contexts and the embedded PlayerTable. Typed original callers in game loading, front UI, motion and animation corroborate the individual members.
+
+The Context constructor is selected by a relocated callback push at `0x00422E66`, followed by count two and stride `0x30`; it is not a normal direct call to the constructor. The `+0x208` table clamp at `0x00499580` is reached from the dialogue transition: it loads the process PlayerTable, passes that receiver unchanged and uses the clamp result. The Timer unscaled advance is reached from the native animation opcode path and updates the previous/current/fraction fields without the clock multiplier. These are separate game state operations, not the shared clamp or array-lifetime helpers they call.
+
+The attested Ghidra lists, independent PE decoding and current retained objects agree on all 1,726 code/comparison bytes, including original call/relocation roles. The review leaves the four mixed or physically folded controls pending: `0x0040BBC0`, `0x0040FF90`, `0x004292A0` and `0x004989F0`. For example, the Session indexed Context function shares its body with the mutex-array indexer; a typed caller alone does not identify one original spelling or settle authorship for that physical entry.
+
+Private `.analysis/origin-boundary/session-state/` contains the original body and caller listings, `reviewed.json`, and the current retained-object comparisons. No native source, products or authored exact-credit records changed.

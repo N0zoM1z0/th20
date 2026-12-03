@@ -81,6 +81,7 @@ not current facts when newer canonical units supersede them.
 - [Native stage-row layout](STAGE_DEFINITION_NATIVE_LAYOUT.md) — complete row extent and filename/voice fields, independently corroborated script-group stride, unchecked selectors and shared message-path behavior; the later marker reconstruction models four complete script/marker groups.
 - [ItemInf and FrontInf creation](ITEM_FRONT_CREATION_EXACT.md) — complete typed allocation, distinct factory failure paths, Front initialization and three frame bridges; allocation EH and append-only diagnostics preserved.
 - [Game loading Progress selection](GAME_LOADING_PROGRESS_EXACT.md) — complete profile bounds, mode-selected configuration tables, recursive integrity checks and signed -2 window exit request.
+- [Process Session and timer origins](ORIGIN_SESSION_STATE_REVIEW.md) — original Context construction callback, table lookups, game progress/flag methods and timer operations.
 - [Motion, angle and vector operation origins](ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md) — original typed receivers and complete motion value, mode, bounds and arithmetic methods.
 - [Interpolation lifecycle and factor origins](ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md) — whole typed game constructors, begin/stop/factor operations and Fog/Wonder Stone caller bindings.
 - [PlayerRecord load/progression origin review](ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md) — live record call sites and complete setters, clamp getters and four-way selector; folded field aliases stay pending.
