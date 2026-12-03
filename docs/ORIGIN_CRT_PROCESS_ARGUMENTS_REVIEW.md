@@ -1,0 +1,9 @@
+# CRT process arguments, startup leaves and environment helpers
+
+Twenty-six previously pending entries match whole x86 contributions from the pinned `libucrt.lib` and `libcmt.lib`. The original bodies cover narrow argument parsing and wildcard expansion, the conversion buffers used by that path, narrow/wide environment helpers, and four VC startup/registration leaves. The archive checks and original callers distinguish the runtime functions from game command-line behavior.
+
+`0x00552F7C` is the complete `parse_command_line<char>` contribution. Its native multibyte lead-byte calls remain in the original parser. The wildcard path at `0x0055E20C` is a separate operation: it expands through the original find-file/conversion helpers, grows its own argument list and releases that list on completion. The narrow/wide environment creation routines at `0x00553223` and `0x00553308` retain separate character widths. The owning environment-state functions with unresolved external globals are not included here.
+
+The VC leaves are `find_pe_section`, `_atexit`, `__scrt_get_show_window_mode` and the unhandled-exception filter. `_atexit` is the 21-byte wrapper already used as independent registration evidence in the [static-lifetime review](ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md); its original `_onexit` destination is separate. A same-shaped eleven-byte forwarder was not admitted merely for resembling an argv or environment wrapper. The nonwritable-image predicate also stays pending until its omitted SEH continuation is partitioned.
+
+Attested disassembly and independent PE decode agree over 3,686 body bytes. The archive comparisons cover 3,693 bytes including seven terminal INT3s, and bind all 121 relocation roles to original imports, separate provider bodies, or reviewed data anchors. Private `.analysis/origin-boundary/crt-process/` retains the original listings, per-entry archive and scope checks, and unresolved alternatives. Exact replay scope is zero.
