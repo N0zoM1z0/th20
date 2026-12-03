@@ -386,7 +386,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00412D80,authored,FunctionChain,authored,high,REF-002
 0x00412DA0,authored,FunctionChain,authored,high,REF-002
 0x00412DC0,authored,FunctionChain,authored,high,REF-002
-0x00412DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412DE0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache-list compressed pair constructs the default allocator and list value; complete 43-byte body; original call at 0x004A2DC7 in 0x004A2DB0.
 0x00412E10,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x004141D7; complete 43-byte glyph_mask_compressed_pair_ctor_43 body.
 0x00412E40,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056C8A4."
 0x00412E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -408,7 +408,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00413700,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00415045; complete 42-byte glyph_vec_count_size_42 body.
-0x00413730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00413730,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; standard allocator guards overflow and scales callback-list node count by 48; complete 40-byte body; original call at 0x0047022B in 0x00470220.
 0x00413760,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 174-byte std::_Global_new, original _Copy call at 0x00414A1E."
 0x00413810,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 174-byte std::_Global_new body, constructs or publishes vptr 0x0056C8A4."
 0x004138C0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 65-byte std::_Func_class::_Reset_heap body, constructs or publishes vptr 0x0056C8A4."
@@ -1831,11 +1831,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467C20,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effstonegaugeline.cpp:130 EffectStoneGaugeLineInf allocation label at 0x0056F2A0; complete 47-byte body.
 0x00467C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00467C90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467C90,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; empty-allocator compressed pair initializes the AsciiInf callback-list value; complete 33-byte body; original call at 0x0046A8C7 in 0x0046A8B0.
 0x00467CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467D00,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F764."
 0x00467D30,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F780."
-0x00467D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467D80,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list emplace guard acquires one node and constructs its callable value; complete 158-byte body; original call at 0x0046833B in 0x004682E0; handler 0x00568C3D.
 0x00467E20,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056F764."
 0x00467E90,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 66-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x0056F780."
 0x00467EE0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 102-byte std::function::constructor body, constructs or publishes vptr 0x0056F780."
@@ -1847,7 +1847,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00468030,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 333-byte body; original call at 0x0046A88F in 0x0046A830.
 0x00468180,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 276-byte body; original call at 0x0046A806 in 0x0046A780.
 0x004682A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004682E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004682E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list emplacement checks node count and links the prepared node; complete 151-byte body; original call at 0x00470A34 in 0x00470A20.
 0x00468380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004683B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00468450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1868,8 +1868,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00469640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469720,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2202-byte body; Ryu fixed precision: original powers-of-ten integer and fraction tables; original caller at 0x00468771 in 0x00468700; original tables 0x0057C5E0, 0x005838A0."
 0x00469FC0,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
-0x0046A030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046A030,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list allocator traits forward destination and source to placement construction; complete 30-byte body; original call at 0x00467DFB in 0x00467D80.
+0x0046A050,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list placement constructs the original callable by copy; complete 54-byte body; original call at 0x0046A044 in 0x0046A030.
 0x0046A090,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x0046B046, recursive lock slot 1."
 0x0046A100,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0046B3FA, recursive lock slot 1."
 0x0046A170,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; ascii.cpp:111 AsciiInf at caller 0x0047106F.
@@ -1899,9 +1899,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046ABA0,unknown,TextLine,review,pending,"REF-022; Actual320-byte ASCII queue record independently established by array ctor46A6B0 count320/stride320, complete line producers/compaction consumers. Native219-byte ctor clears only char[256], invokes Vector3 zero ctor422E10, individually initializes remaining fields and sets alignments1. Natural full typed record, two actual separate words120/124, no synthetic renderer facade; original spelling and authored/compiler/shared origin pending. CRT memset544760 and Vector3 anchor observed independently before probing."
 0x0046AC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046ADE0,unknown,CardText,review,pending,"CORE/RECON-1007; docs/CARD_TEXT_PAYLOAD_56_23_167_STRICT_EXACT.md; Destroy PMR string member at +4 of actual 36B capture; real original physical native body and source C++20 exact, compiler-generated/template ownership uncredited"
-0x0046AE00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046AE00,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback node allocation guard releases one still-owned allocation; complete 48-byte body; original call at 0x0046AEB1 in 0x0046AE50.
 0x0046AE30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046AE50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046AE50,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; list emplace teardown destroys an unlinked value and releases its allocation guard; complete 118-byte body; original call at 0x0046835F in 0x004682E0; handler 0x00567750.
 0x0046AED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046AEF0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; AsciiInf destructor writes vptr 0x0056F5C0 at 0x0046AF1E; complete 466-byte body.
 0x0046B0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1944,8 +1944,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046D090,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x0046D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046D300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046E9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EA70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046E9E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback list allocates and self-links its sentinel before publishing it; complete 136-byte body; original call at 0x0046A8D0 in 0x0046A8B0.
+0x0046EA70,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list guard allocates one node into its original storage field; complete 47-byte body; original call at 0x00467DBE in 0x00467D80.
 0x0046EAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EAC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1983,14 +1983,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470180,authored,AsciiInf,authored,high,"CORE/RECON-1027; docs/CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md; original lock slot18, AsciiInf-specific list publication, real original Card start parent E8 and complete 153B/45 native strict, all 9 relocations anchored"
-0x00470220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470220,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list standard allocator forwards the checked node byte count; complete 34-byte body; original call at 0x0046EA1E in 0x0046E9E0.
 0x00470250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004702B0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 66-byte begin contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x00470300,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0046C10F, callback 0x00470300, member 0x0046B6E0."
 0x00470310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004703A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004703A0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list standard allocator scales deallocation by the original node width; complete 30-byte body; original call at 0x0046AE26 in 0x0046AE00.
 0x004703C0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_format_padded_integer agrees over the complete 214-byte body; original call at 0x0046CD65 in 0x0046CD40.
 0x004704A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004704B0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 50-byte body; receiver 0x005C4D40 loaded at 0x004704B8, call site 0x004704BD, th20::NativeGraphicsModeAction::set_mode_44f720."
@@ -2007,9 +2007,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004708E0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470920,unknown,Rectangle,review,pending,"REF-022; Complete72-byte cdecl bool/AL helper independently observed in atlas470680; inclusive touching edges, signed comparisons after modulo32 endpoint additions. Natural body uses unsigned additions rather than signed-overflow UB or helper partition. Original helper spelling and authored versus generic/library provenance remain pending; exact credit is kept separate from authored credit. Public lattice intersections and overflow fixtures pass UBSan."
 0x00470970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004709D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004709E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470A20,unknown,CxxRuntime,review,pending,"CORE/RECON-1028; docs/CARD_ASCII_LIST_PUSH32_STRICT_EXACT.md; native physical original list/std::function push_back and 153B parent physical E8, STL-generated original source owner uncredited"
+0x004709D0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; standard node allocator returns the count limit for 48-byte allocations; complete 10-byte body; original call at 0x004709F2 in 0x004709E0.
+0x004709E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list max_size chooses the allocator and signed limits; complete 59-byte body; original call at 0x004682FF in 0x004682E0.
+0x00470A20,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list push_back forwards the original callable to node emplacement; complete 32-byte body; original call at 0x004701DD in 0x00470180.
 0x00470A40,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator traits select the default PMR allocator on container copy; complete 20-byte body; original call at 0x0046A7BB in 0x0046A780.
 0x00470A60,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; allocator-copy policy constructs the output PMR allocator using its default resource; complete 31-byte body; original call at 0x00470A4A in 0x00470A40.
 0x00470A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2896,41 +2896,41 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1010,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ending.cpp:170 EndingInf at 0x004A1014 to 0x0049E930.
 0x004A1070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A10D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1150,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A11F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A13D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A14A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A14D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1090,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; pair piecewise construction forwards the original tuple elements; complete 55-byte body; original call at 0x004A16A3 in 0x004A1630.
+0x004A10D0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; forward-list compressed pair initializes the default PMR resource and head value; complete 43-byte body; original call at 0x004A2D66 in 0x004A2D30.
+0x004A1100,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; ECL cache pair constructor binds the data pointer and constructs the PMR name; complete 70-byte body; original call at 0x004A7694 in 0x004A74D0.
+0x004A1150,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple construction preserves original references through the three-item piecewise bundle; complete 150-byte body; original call at 0x004A2B62 in 0x004A2B20; handler 0x00568060.
+0x004A11F0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache list emplace guard acquires one node and forwards its pair value; complete 158-byte body; original call at 0x004A196B in 0x004A1910; handler 0x005695FD.
+0x004A1290,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; outer tuple builds its base and final pointer-reference member; complete 114-byte body; original call at 0x004A11CC in 0x004A1150.
+0x004A1310,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; two-reference tuple initializes its base and following reference slot; complete 88-byte body; original call at 0x004A1473 in 0x004A1410.
+0x004A1370,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; nested tuple copies the original base and allocator-aware argument member; complete 88-byte body; original call at 0x004A12D4 in 0x004A1290.
+0x004A13D0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; nested tuple builds the empty tag base and copies its referenced tuple; complete 60-byte body; original call at 0x004A139A in 0x004A1370.
+0x004A1410,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; allocator-aware tuple forwards the two original references into its constructor; complete 125-byte body; original call at 0x004A2A7F in 0x004A2A50; handler 0x005674F0.
+0x004A14A0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple-value holder forwards the original argument reference into its base; complete 46-byte body; original call at 0x004A13B9 in 0x004A1370.
+0x004A14D0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache pair copies its data pointer and allocator-constructs its name at +4; complete 120-byte body; original call at 0x004A10B8 in 0x004A1090.
+0x004A1550,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple-value holder copies the original two word argument bundle; complete 46-byte body; original call at 0x004A13FD in 0x004A13D0.
 0x004A1580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A15A0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; placement closure value-initializes one concrete element; complete 62-byte body; original call at 0x004A2AD6 in 0x004A2AD0; stride 0x88.
 0x004A15E0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator-generated placement closure copies the concrete record; complete 68-byte body; original call at 0x004A2AEA in 0x004A2AE0; element width 0x88.
-0x004A1630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A16B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1630,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; placement construction uses the 32-byte pair destination and both original argument bundles; complete 127-byte body; original call at 0x004A2AC2 in 0x004A2AB0.
+0x004A16B0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; placement constructs the original 28-byte PMR name in the supplied storage; complete 86-byte body; original call at 0x004A2B0E in 0x004A2B00.
 0x004A1710,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x88; original call at 0x004A171C in 0x004A1710.
 0x004A1730,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 19-byte body; allocator-traits forwarding with original element count at stride 0x1C; original call at 0x004A173C in 0x004A1730.
-0x004A1750,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1750,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; pair placement closure extracts the original argument elements and forwards them; complete 121-byte body; original call at 0x004A2462 in 0x004A2420.
 0x004A17D0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; applies the empty parameter pack to the allocator closure; complete 26-byte body; original call at 0x004A17E0 in 0x004A17D0; stride 0x88.
 0x004A17F0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply expands the tuple and invokes the placement closure; complete 65-byte body; original call at 0x004A2502 in 0x004A24C0; element width 0x88.
-0x004A1840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1840,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; name closure extracts the original source value and allocator; complete 93-byte body; original call at 0x004A2552 in 0x004A2510.
 0x004A18A0,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
-0x004A1910,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1910,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; ECL cache list checks capacity and links the actual allocator-constructed node; complete 151-byte body; original call at 0x004A2A0C in 0x004A29E0.
 0x004A19B0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; backout advances by one element only after successful construction; complete 74-byte body; original call at 0x004A19DC in 0x004A19B0; stride 0x88.
 0x004A1A00,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; uninitialized backout advances after element construction; complete 94-byte body; original call at 0x004A1A3F in 0x004A1A00; element width 0x88.
-0x004A1A60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1AC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1BC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A1E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1A60,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name move backout appends the next name and advances by 28 bytes; complete 92-byte body; original call at 0x004A233A in 0x004A22B0.
+0x004A1AC0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; vector spare-capacity placement advances finish by one 28-byte name; complete 140-byte body; original call at 0x004A1B88 in 0x004A1B50.
+0x004A1B50,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name vector selects spare-capacity or growth construction; complete 108-byte body; original call at 0x004A2A39 in 0x004A2A20.
+0x004A1BC0,library,StlNestedStorage,exclude,high,"docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name vector grows, moves the original ranges and retains rollback; complete 498-byte body; original call at 0x004A1BB1 in 0x004A1B50; handler 0x0056962D."
+0x004A1DC0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; list node retirement breaks the sentinel chain and follows the original next links; complete 70-byte body; original call at 0x004AA735 in 0x004AA700.
+0x004A1E10,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; list storage retirement destroys original link fields and forwards one node to deallocation; complete 94-byte body; original call at 0x004A1EC6 in 0x004A1E80; handler 0x005676C0.
+0x004A1E80,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache-node retirement destroys the embedded pair before releasing the node; complete 93-byte body; original call at 0x004A1DF8 in 0x004A1DC0; handler 0x005676C0.
 0x004A1EF0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x1C; original call at 0x004AA105 in 0x004AA0F0.
 0x004A1F20,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 40-byte body; checked element count times stride passed to PMR at stride 0x28; original call at 0x004AA085 in 0x004AA070.
 0x004A1F50,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 43-byte body; checked element count times stride passed to PMR at stride 0x88; original call at 0x004AA0C5 in 0x004AA0B0.
@@ -2938,49 +2938,49 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A2080,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; vector resize reallocation sizes storage and guards the new suffix; complete 334-byte body; original call at 0x004A215F in 0x004A2080; stride 0x88; handler 0x0056966D.
 0x004A21D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A21E0,library,StlStorageRetirement,exclude,high,docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; uninitialized move loop uses the original typed backout element constructor; complete 203-byte body; original call at 0x004A2180 in 0x004A2080; stride 0x88; handler 0x00567D6D.
-0x004A22B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A22B0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; uninitialized move owns the partially constructed PMR name range; complete 200-byte body; original call at 0x004A1D11 in 0x004A1BC0; handler 0x005696AD.
 0x004A2380,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; uninitialized value construction loop releases its completed range; complete 155-byte body; original call at 0x004A23DD in 0x004A2380; stride 0x88; handler 0x0056818D.
-0x004A2420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2420,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; std::apply forwards the original cache-pair argument tuple to its construction closure; complete 78-byte body; original call at 0x004A25C0 in 0x004A2580.
 0x004A2470,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; forwards the captured destination and empty tuple to apply; complete 78-byte body; original call at 0x004A24B2 in 0x004A2470; stride 0x88.
 0x004A24C0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; apply forwards the closure and argument tuple; complete 78-byte body; original call at 0x004A26A0 in 0x004A2660; element width 0x88.
-0x004A2510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2580,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2510,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; std::apply forwards the original name tuple to its placement closure; complete 78-byte body; original call at 0x004A2710 in 0x004A26D0.
+0x004A2560,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache pair allocator traits forward the original placement address and value; complete 31-byte body; original call at 0x004A126B in 0x004A11F0.
+0x004A2580,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; polymorphic allocator obtains the cache pair's construction arguments and applies them; complete 78-byte body; original call at 0x004A2577 in 0x004A2560.
 0x004A25D0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; allocator traits forward destination to no-argument PMR construction; complete 18-byte body; original call at 0x004A25DA in 0x004A25D0; stride 0x88.
 0x004A25F0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; PMR construct captures destination and obtains the empty argument tuple; complete 65-byte body; original call at 0x004A2623 in 0x004A25F0; stride 0x88.
 0x004A2640,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits forward the element to PMR construct; complete 31-byte body; original call at 0x004A1A3F in 0x004A1A00; element width 0x88.
 0x004A2660,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct forms arguments and captures the placement destination; complete 78-byte body; original call at 0x004A2657 in 0x004A2640; element width 0x88.
-0x004A26B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A26D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A26B0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name allocator traits pass the original destination and value; complete 31-byte body; original call at 0x004A1B12 in 0x004A1AC0.
+0x004A26D0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name allocator obtains resource-aware arguments and applies them; complete 78-byte body; original call at 0x004A26C7 in 0x004A26B0.
 0x004A2720,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x004A5212, recursive lock slot 1."
 0x004A2790,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x004A3A33, recursive lock slot 1."
 0x004A2800,authored,EnemyMeshLifetime,authored,high,"CORE/EXACT-136: Actual EnemyMeshOwner destructor consumer, real RenderMesh destruction and shared game allocator null/destroy-before-lock-one/unsized-delete policy establish custom nested retirement. Whole native control flow and canonical relocation replay are independently verified. Five affected objects build once and all16 old affected units remain exact;158 objects are reused. See docs/ENEMY_MESH_LIFETIME_RECONSTRUCTION.md."
 0x004A2870,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; enemy.cpp:205 EclResourceInf at caller 0x004A70BD.
 0x004A28C0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; enemy.cpp:420 EnemyCtrlInf at caller 0x004ABA7F.
 0x004A2910,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; enemy.cpp:69 EnemyInf at caller 0x004A8934.
-0x004A2960,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2960,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; allocator-traits destruction forwards the actual cache pair address; complete 17-byte body; original call at 0x004A1EB6 in 0x004A1E80.
 0x004A2980,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
-0x004A29A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A29A0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache pair destruction adapter calls the original pair lifetime wrapper; complete 16-byte body; original call at 0x004A2967 in 0x004A2960.
 0x004A29B0,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004A29C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A29E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2A20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2A50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A29E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; ECL cache list emplace returns the newly linked pair after the node links; complete 64-byte body; original call at 0x004A76B2 in 0x004A74D0.
+0x004A2A20,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; ECL name vector appends the original PMR string by moving it; complete 42-byte body; original call at 0x004A75B4 in 0x004A74D0.
+0x004A2A50,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; allocator-aware tuple construction receives the original resource and value; complete 59-byte body; original call at 0x004A2C38 in 0x004A2C20.
 0x004A2A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A2AA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2AB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2AB0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache pair closure forwards the original destination into piecewise construction; complete 25-byte body; original call at 0x004A17BD in 0x004A1750.
 0x004A2AD0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; invokes the allocator placement closure with no value arguments; complete 13-byte body; original call at 0x004A2AD6 in 0x004A2AD0; stride 0x88.
 0x004A2AE0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x004A1825 in 0x004A17F0; element width 0x88.
-0x004A2B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2B70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2C20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2D30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2B00,library,StlNestedStorage,exclude,high,"docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; name placement closure forwards destination, source and allocator; complete 21-byte body; original call at 0x004A1891 in 0x004A1840."
+0x004A2B20,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple forwarding preserves the piecewise tag and both original argument tuples; complete 78-byte body; original call at 0x004A2BF8 in 0x004A2B70.
+0x004A2B70,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; pair construction assembles piecewise arguments for the pointer and allocator-aware name; complete 162-byte body; original call at 0x004A259E in 0x004A2580; handler 0x00568060.
+0x004A2C20,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; allocator construction-arguments helper forwards original source and resource references; complete 37-byte body; original call at 0x004A2BB3 in 0x004A2B70.
+0x004A2C50,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name construction transfers storage only when resources compare equal; complete 224-byte body; original call at 0x004A1539 in 0x004A14D0; handler 0x005696ED.
+0x004A2D30,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; EnemyQueuedRecord forward-list constructor initializes its PMR pair and empty proxy hook; complete 87-byte body; original call at 0x004A31AE in 0x004A3060; handler 0x00567750.
 0x004A2D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A2E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A2DB0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache list initializes compressed-pair and sentinel storage; complete 45-byte body; original call at 0x0040A9A4 in 0x0040A990.
+0x004A2DE0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple tail construction copies the original word after building its empty base; complete 38-byte body; original call at 0x004A14BF in 0x004A14A0.
+0x004A2E10,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple construction copies its base and the second original word; complete 40-byte body; original call at 0x004A156F in 0x004A1550.
 0x004A2E40,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed game allocator constructs ECL file loader with its original vtable; complete 57-byte body; original call at 0x004A289F in 0x004A2870; retained ecl_file_loader_ctor.
 0x004A2E80,authored,Enemy,authored,medium,"CORE/ORIGIN-555; docs/ECL_BULLET_ANIMATION_6836_EXACT_ORIGIN_AUDIT.md; full immutable original PE x86 E8 and real PE HIGHLOW / 249 original call+absolute fields, original source-specific MSVC 14 real objects 122/122 strict. High confidence if real original gameplay caller; medium for absent E8 or anonymous constructor wrapper; whole original physical source present."
 0x004A2FC0,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed retained caller relocation agrees with the original complete body; complete 148-byte body; original call at 0x004A2EBD in 0x004A2E80; retained enemy_data_ctor.
@@ -2993,8 +2993,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A35F0,authored,EclRuntimeLifetime,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 86-byte ecl_manager_ctor body; typed native call and complete retained caller at 0x004A33EB (enemy_ctor).
 0x004A3650,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed retained caller relocation agrees with the original complete body; complete 119-byte body; original call at 0x004A2E4A in 0x004A2E40; retained ecl_loader_ctor.
 0x004A36D0,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed retained caller relocation agrees with the original complete body; complete 42-byte body; original call at 0x004A35A2 in 0x004A3580; retained script_stack_ctor.
-0x004A3700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A3730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A3700,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache allocation guard releases one still-owned node; complete 48-byte body; original call at 0x004A3791 in 0x004A3730.
+0x004A3730,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache emplace guard destroys an unlinked pair and retires its allocation; complete 118-byte body; original call at 0x004A198F in 0x004A1910; handler 0x00567750.
 0x004A37B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 39-byte body; PMR string backout guard destroys the constructed range at stride 0x1C; original call at 0x004A37CB in 0x004A37B0.
 0x004A37E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A3800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3056,9 +3056,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A8920,authored,EnemyCreation,authored,high,"EXACT-066: Nineteen complete actual Enemy creation/initialization, script reset/selection, generation, hidden-result identifier and non-consuming value forwarding bodies;1279bytes. Frozen-source500units/93coldobjects/90121disjointbytes strictly replay. Owned O2/UBSan tests exercise actual creation/init/reset/selection and list/generation lifetimes. Scalar allocation/context/spawn application, supplied-value virtual materialization, whole653-byte spawn opcode and41KB main dispatcher remain pending. See docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md. CORE/ORIGIN-706: original whole 155B/48 x86 Enemy/ECL game lifecycle strict; 5 real original E8, 2 true original PE HIGHLOW; independent original Enemy create, Enemy defeat and 11110B ECL runtime gameplay chain; docs/ENEMY_ECL_LIFECYCLE_762_ORIGINAL_GAME_EXACT_ORIGIN.md."
 0x004A89C0,authored,Enemy,authored,high,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent original native Enemy ECL/Enemy state/Motion gameplay caller, complete original E8/HIGHLOW/table and source whole exact"
 0x004A8D70,authored,EnemyMovement,authored,high,CORE/EXACT-381; docs/LARGE_GAMEPLAY_BOSSES_28350_EXACT_RECONSTRUCTION.md; independently rescanned entire original PE and callers with full original anchors and typed game-specific source
-0x004A9700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A9730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A97C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A9700,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; forward-list proxy setup forwards the no-debug container base hook; complete 40-byte body; original call at 0x004A2D6F in 0x004A2D30.
+0x004A9730,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache list allocates and self-links its original sentinel; complete 140-byte body; original call at 0x004A2DD0 in 0x004A2DB0.
+0x004A97C0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache node guard allocates one 40-byte node into the original ownership field; complete 47-byte body; original call at 0x004A122E in 0x004A11F0.
 0x004A97F0,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x88; original call at 0x004A97FC in 0x004A97F0."
 0x004A9850,library,PmrVectorCapacity,exclude,high,"docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 84-byte body; vector geometric growth with original capacity, max_size and overflow cap at stride 0x1C; original call at 0x004A985C in 0x004A9850."
 0x004A98B0,library,StlStorageRetirement,exclude,high,"docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; destroys old range and frees storage, then installs the new pointer triple; complete 172-byte body; original call at 0x004A219E in 0x004A2080; stride 0x88."
@@ -3092,10 +3092,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AA640,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x88; original call at 0x004A97FC in 0x004A97F0.
 0x004AA670,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 41-byte body; vector end-of-storage minus first with element stride at stride 0x1C; original call at 0x004A985C in 0x004A9850.
 0x004AA6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA700,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AA700,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache-list clear retires the nodes and resets both sentinel links and size; complete 100-byte body; original call at 0x004A3A1E in 0x004A3920.
 0x004AA770,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
-0x004AA7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AA810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AA7F0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache node deallocation preserves pointer and count; complete 22-byte body; original call at 0x004A1E57 in 0x004A1E10.
+0x004AA810,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache PMR node deallocation passes the checked byte count and alignment; complete 85-byte body; original call at 0x004A3726 in 0x004A3700; handler 0x005679A0.
 0x004AA870,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 88-byte body; PMR pointer/count/alignment deallocation at stride 0x88; original call at 0x004A3DC7 in 0x004A3D80; handler 0x005679A0.
 0x004AA8D0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 85-byte body; PMR pointer/count/alignment deallocation at stride 0x1C; original call at 0x004A3E27 in 0x004A3DE0; handler 0x005679A0.
 0x004AA930,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3141,10 +3141,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AB320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AB340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AB380,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed retained caller relocation agrees with the original complete body; complete 26-byte body; original call at 0x004A4F39 in 0x004A4E30; retained enemy_state_flag_04_bit_30.
-0x004AB3A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AB3A0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache-node allocator divides its byte limit by the original 40-byte stride; complete 19-byte body; original call at 0x004AB412 in 0x004AB400.
 0x004AB3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AB3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AB400,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AB400,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; ECL cache list max_size chooses the signed and 40-byte allocator limits; complete 59-byte body; original call at 0x004A192F in 0x004A1910.
 0x004AB440,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x88; original call at 0x004A9807 in 0x004A97F0.
 0x004AB480,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 59-byte body; vector max_size: minimum of allocator limit and signed difference limit at stride 0x1C; original call at 0x004A9867 in 0x004A9850.
 0x004AB4C0,authored,EnemyScript,authored,high,"EXACT-080: Three complete State script/Manager traversal/Timer step contributions add 419 bytes. Frozen 597-unit /113 fresh-object graph strictly replays 104292 disjoint bytes. Actual 752-byte State uses a four-byte single-inheritance int member callback at +2E0, with real ECX receiver, null default and full signed failure. State bit26 gates movement, then reads the real Timer clock step and runs actual EclManager before optional callback; failures retain the gate. Full 217-byte Manager saves next before real VM dispatch, retains current on primary failure, destroys failed async runtime before real detach/link release and restores main on success. Native one-slot clock source only establishes mode0; nonzero modes are outside the supported lookup domain. Owned O2/UBSan checks execute actual production VM tick, Manager/State orchestration and full lifetimes/typed PMR release across completion subsets, distinct primary retention/restoration, deferred spawn, movement/VM/callback failures, recursion, null callback and IEEE step values. Loader resolution, spawn body, Enemy opcode/outer retirement and movement are explicit bounded fixtures; no whole original runtime claim follows. Complete typed folded endpoints/releases have no duplicate credit. Whole State tick keeps its 1280-byte nonexact NOP finding; prefix/in-class natural advancement experiments did not close it. No ABI substitution or partial root/reader credit. Reference Services/raw interfaces are not imported; original names/authored identity remain pending. See docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md. CORE/ORIGIN-706: original whole 168B/53 x86 Enemy/ECL game lifecycle strict; 3 real original E8, 0 true original PE HIGHLOW; independent original Enemy create, Enemy defeat and 11110B ECL runtime gameplay chain; docs/ENEMY_ECL_LIFECYCLE_762_ORIGINAL_GAME_EXACT_ORIGIN.md."
