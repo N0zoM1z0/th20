@@ -4,6 +4,8 @@
 // the remaining storage is kept as unreviewed bytes.
 #include "AnimationHandle.hpp"
 #include "Cursor.hpp"
+#include "Worker.hpp"
+#include <atomic>
 #include "ReplayRecords.hpp"
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
@@ -29,18 +31,22 @@ public:
     std::array<AnimationHandle, 139> handles;
     AnimationHandle handle_390;
     std::array<AnimationHandle, 16> entry_handles;
-    std::uint8_t unresolved_3d4[0xA0];
+    // Music room: the track-title and comment-line animations.
+    std::array<AnimationHandle, 32> track_handles;
+    std::array<AnimationHandle, 8> comment_handles;
     // Main-menu demo animation spawned after 120 idle frames.
     AnimationHandle handle_474;
-    std::uint8_t unresolved_478[0x4];
+    // Set by the music-room loader task when the track list is ready.
+    std::atomic<bool> music_loaded;
+    std::uint8_t unresolved_479[0x3];
     // Music room: track and comment-line counts, the selected track, the
     // spoiler-warning flag, then the loaded titles and comments.
     std::int32_t track_count;
     std::int32_t comment_line_count;
     std::int32_t selected_track;
-    std::int32_t field_488;
+    std::int32_t previous_track;
     std::int32_t spoiler_warning;
-    std::uint8_t unresolved_490[0x800];
+    char track_files[32][0x40];
     char track_titles[32][0x42];
     char track_comments[32][8][0x42];
     std::int32_t scroll_offset;
@@ -81,7 +87,9 @@ public:
     std::int32_t field_5928;
     float wave_position;
     std::int32_t wave_blue, wave_green, wave_red, wave_alpha;
-    std::uint8_t unresolved_5940[0x38];
+    std::uint8_t unresolved_5940[0x28];
+    // Runs the music-room loader (0x0051F890).
+    Worker music_loader;
 
     ~TitleInf() override;
     void enable() override;
@@ -131,6 +139,8 @@ public:
     std::int32_t update_mode_7();
     std::int32_t update_practice_select();
     std::int32_t update_music_room();
+    // Loads the music-room titles and comments on the loader thread.
+    void load_music_room(void* argument);
     std::int32_t update_spell_practice();
     std::int32_t update_replay_list();
     std::int32_t update_player_data();
@@ -171,6 +181,9 @@ static_assert(offsetof(TitleInf, name_cursor) == 0x56E8);
 static_assert(offsetof(TitleInf, replay_records) == 0x5740);
 static_assert(offsetof(TitleInf, confirmed_selection) == 0x58D8);
 static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
+static_assert(offsetof(TitleInf, track_handles) == 0x3D4);
+static_assert(offsetof(TitleInf, music_loaded) == 0x478);
+static_assert(offsetof(TitleInf, music_loader) == 0x5968);
 static_assert(offsetof(TitleInf, handle_474) == 0x474);
 static_assert(offsetof(TitleInf, track_count) == 0x47C);
 static_assert(offsetof(TitleInf, track_titles) == 0xC90);

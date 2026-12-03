@@ -355,6 +355,20 @@ and bound by address.
 
 ## Still open
 
+- **Music-room update `0x005205D0` waits on `Worker.hpp`.** The draft in
+  `.analysis/claude-gs/music_room_draft.cpp` is structurally exact (1,708 bytes with its
+  table). It needs one shared-header change. The native starts the loader
+  (`load_music_room`, `0x0051F890`) with a temporary argument and has no /sdl
+  strict-GS cookie. Any named `void* argument` local whose address is taken gets the
+  cookie in the /sdl title TU. A forwarding-reference overload
+  `start(Owner*, Function, Argument&&)` called with `static_cast<void*>(nullptr)`
+  removes it. Lvalue callers such as ProgressSaveManager keep the `Argument&`
+  overload, so the change is safe. `Worker.hpp` reaches about 1,100 canonical
+  objects through `Graphics.hpp`, so batch it with other Graphics-closure work.
+  The layout it needs is already in TitleInf: track/comment handle arrays at
+  +0x3D4/+0x454, `std::atomic<bool> music_loaded` at +0x478, track files at +0x490
+  and the `Worker` at +0x5968.
+
 - `TaskInfo` has a fourth virtual slot that the source does not declare. In
   TitleInf's vtable it is `0x0052CF70`, which returns 0x5978, the object size.
   Adding it touches `TaskInfo.hpp` (388 canonical objects). Only two authored
