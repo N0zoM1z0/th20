@@ -992,3 +992,36 @@ first-result local's reuse across modes35/36 and its placement relative to the
 adjusted-scale/width locals remain the next compiler-lifetime problem. The
 current 5,989B candidate remains the maintained source; none of the temporary
 variants receives exactness credit.
+
+## 2026-12-03: the native half is a spilled expression temporary
+
+The four adjusted-scale windows share one native signature, for example mode45 at
+`+0x15C5`: `divss xmm0,[native_two]`, then `mov ecx,[ebp+8]`, then
+`movss [ebp-0x1D8],xmm0`, then the getter call. The store comes after the getter's
+ECX setup, so it is the register allocator spilling the half across the call. A
+named local would be stored directly after `divss`, and the later add would use
+the memory-source form; the maintained source does exactly that. The native
+therefore evaluates the right operand of `getter() ± height / 2` first, within one
+expression, and reloads both temporaries for `addss/subss xmm0,xmm1`.
+
+Isolated probes (`.analysis/claude-draw-spill/probe*.cpp`, locked profile) show
+that MSVC 19.44.35211 does not choose this order consistently:
+
+- A statement such as `const float s = getter(a) + h / two;` always calls the
+  getter first, with the half in XMM1 and no spill. In the real Draw TU this
+  gives 5,929B and 83/123 E8.
+- Inside an argument list, the order depends on the surrounding arguments.
+  `sink3(getter(a) + h / two, w + h / two, h)` computes and spills the half first,
+  matching native. `sink2(getter(a) + h / two, w + h / two)` and
+  `sink3(getter(a) + h / two, h, w + h / two)` call the getter first.
+- Whenever an argument contains a call, the compiler pre-evaluates every
+  non-trivial argument into a temporary, including arguments to the left of
+  the call. Native modes 35 and 45 instead compute the width argument while
+  pushing, so the native renderer call has no call-containing argument.
+- Passing the scale directly in the real Draw renderer calls (colors and count
+  still named) calls the getter first and gives 6,025B and 83/123 E8.
+
+No tested source form satisfies both native facts: the scale is evaluated with
+its right operand first, and the renderer call contains no call. The maintained
+source is unchanged. The next useful test is a C2 trace of the `sink3` probe,
+to find which tree property puts the half first.
