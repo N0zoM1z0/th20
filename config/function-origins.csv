@@ -3288,7 +3288,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AE6D0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570908."
 0x004AE730,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570940."
 0x004AE790,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00570978."
-0x004AE7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AE7F0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; allocator proxy helper constructs the original owner record at the supplied address; complete 56-byte body; original call at 0x004AD7A8 in 0x004AD770.
 0x004AE830,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x004B628E, recursive lock slot 1."
 0x004AE8A0,authored,FrontInf,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; front.cpp:402 FrontInf at caller 0x004B909F.
 0x004AE930,authored,Dialogue,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; front.cpp:1199 MsgInf at caller 0x004B9980.
@@ -3325,7 +3325,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AEE40,compiler,FrontInf,exclude,high,"CORE/EXACT-159; docs/FRONT_OWNER_RECONSTRUCTION.md; The pinned SDK std::array is an aggregate with no written default-constructor body. MSVC generates complete75-byte typed AnimationHandle array construction plus all5 trailing INT3 bytes. Native parent calls, element counts/strides, canonical vector constructor, full80-byte replay and complete shared noexcept EH support establish compiler origin; this is excluded from authored coverage."
 0x004AEE90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AEEE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004AEF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AEF00,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title cursor construction initializes the game bounds and wrap flag; complete 138-byte body; original call at 0x0051DB78 in 0x0051DB00; handler 0x00567600.
 0x004AEF90,authored,FrontInf,authored,high,"CORE/EXACT-159; docs/FRONT_OWNER_RECONSTRUCTION.md; Complete883-byte actual FrontInf constructor: real TaskInfo base, typed handle arrays, Timer values, four markers and three84-byte BossPanels,three64-bit values with natural alignment, explicit borrowed resource pointers, retained front_file and global publication after the native empty diagnostic. Native allocation728, deleting size728, COL/CHD FrontInf->TaskInf identity and independent field producers/consumers establish the whole owner. Full code and151 distinct EH code/data support bytes strictly replay, including base cleanup and original flags1. Explicit game-specific diagnostic/publication body independently establishes authored origin; resource loading, destruction, vtable/RTTI data exactness and whole game remain open."
 0x004AF310,authored,Dialogue,authored,high,"CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Complete1738-byte actual Dialogue constructor and0x140 nonvirtual storage: real Timers, typed handle arrays, Cursor lifetime, borrowed script, four Vector3 positions and native retained flag word. Four shared text-file lookups and real File wrappers, two offset7 interrupts, sixteen mutating handle resolutions, byte21 stores and word04 bit10 clears, actual empty callback and Bullet/Laser/Enemy cancellation order are preserved. Native allocation/deleting extent, complete producers/consumers, exact code and full Cursor cleanup/EH metadata establish the owner. Resource producer, handle backend, native Dialogue destructor and whole VM remain separate boundaries. Explicit game-specific initialization protocol establishes authored origin."
 0x004AF9E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3426,9 +3426,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B6D40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570948; complete native 26-byte body.
 0x004B6D60,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x00570980; complete native 26-byte body.
 0x004B6D80,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque block indexing divides the offset by four and masks with map size minus one; complete 30-byte body; original call at 0x0052E81B in 0x0052E800.
-0x004B6DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B6DE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B6DA0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque returns the original map field by reference; complete 22-byte body; original call at 0x004C5215 in 0x004C5160.
+0x004B6DC0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque reads its original map length; complete 22-byte body; original call at 0x004C5ABB in 0x004C59C0.
+0x004B6DE0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque returns the original map length by reference; complete 22-byte body; original call at 0x004C5192 in 0x004C5160.
 0x004B6E00,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005709B4; complete native 104-byte body.
 0x004B6E70,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005709EC; complete native 104-byte body.
 0x004B6EE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570A24; complete native 104-byte body.
@@ -3453,9 +3453,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B7730,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0057090C; complete native 104-byte body.
 0x004B77A0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x00570944; complete native 104-byte body.
 0x004B7810,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x0057097C; complete native 104-byte body.
-0x004B7880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B78A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B78C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7880,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque returns its current start offset by reference; complete 22-byte body; original call at 0x004C516D in 0x004C5160.
+0x004B78A0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque returns its current size by reference; complete 22-byte body; original call at 0x004C5177 in 0x004C5160.
+0x004B78C0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque iterator orphaning invokes the base hook on its embedded value; complete 27-byte body; original call at 0x004C610A in 0x004C6100.
 0x004B78E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B79C0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005709BC; complete native 16-byte body.
 0x004B79D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005709F4; complete native 16-byte body.
@@ -3489,12 +3489,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B7BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7C00,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B7C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B7C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7C50,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator scales the original count before deallocation; complete 32-byte body; original call at 0x004C5C43 in 0x004C59C0.
 0x004B7C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7C90,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; original MsgInf callback submits the dialogue code units for decoding; retained dialogue_text_decode agrees over the complete 197-byte body; original call at 0x004B0009 in 0x004AFFF0.
 0x004B7D60,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B7D70,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
-0x004B7D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7D80,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque empty tests the original size field; complete 46-byte body; original call at 0x004C5D9A in 0x004C5D90.
 0x004B7DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B7DD0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B7E20,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d8 clamp 0..7; std::clamp<int> call at +0x2A to 0x00471170.
@@ -3529,7 +3529,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8450,game-user,GameController,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained front_frame_flag16_value agrees over the complete 26-byte body; original call at 0x004B2F1A in 0x004B2C90.
 0x004B8470,authored,Enemy,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 46-byte front_frame_hud_flag0_clear body; typed native call and complete retained caller at 0x004B405C (front_frame_update).
-0x004B84A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B84A0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque pop_back destroys the original last element then decrements size; complete 185-byte body; original call at 0x004C5FFA in 0x004C5FF0; handler 0x005699B0.
 0x004B8560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004B8580,authored,Animation,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 22B __fastcall Animation interrupt-mode-5 forwarder. Calls the real Animation::interrupt member with event 5; all 18 non-relocation bytes identical and the sole original REL32 target is preserved.
 0x004B85A0,authored,Animation,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 29B Animation event-offset wrapper. Adds 7 to the supplied event and forwards through the real Animation::interrupt member at 0x004388F0; all 25 non-relocation bytes identical and the sole original REL32 target is preserved.
@@ -3810,56 +3810,56 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C4F90,authored,ItemProtocol,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004C4FAD, call 0x004C4FB2 to th20::Session::context at 0x0040BBC0."
 0x004C4FD0,authored,ItemProtocol,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004C4FED, call 0x004C4FF2 to th20::Session::context at 0x0040BBC0."
 0x004C5010,authored,ItemInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
-0x004C5070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C50C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C52C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C52E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C53B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C53F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5070,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator traits forward the original map pointer count; complete 19-byte body; original call at 0x004C5A6D in 0x004C59C0.
+0x004C5090,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; element-wise fallback copy placement-constructs the original pointer value; complete 46-byte body; original call at 0x004C5142 in 0x004C5130.
+0x004C50C0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; uninitialized pointer copy forwards both original ranges into the bulk copy path; complete 108-byte body; original call at 0x004C5314 in 0x004C52E0.
+0x004C5130,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; element-wise backout constructs one pointer and advances the output cursor; complete 47-byte body; original call at 0x004C534B in 0x004C52E0.
+0x004C5160,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque inserts into the actual four-element block; complete 343-byte body; original call at 0x004C6116 in 0x004C6100.
+0x004C52C0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque pointer copy converts original byte distance into four-byte slots; complete 18-byte body; original call at 0x004C54A6 in 0x004C5460.
+0x004C52E0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; uninitialized pointer copy has a bulk path and retains a compiled element-wise fallback with cleanup; complete 169-byte body; original call at 0x004C54CA in 0x004C5460; handler 0x00569ACD.
+0x004C5390,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque map value construction supplies the complete original pointer span; complete 27-byte body; original call at 0x0052E9E6 in 0x0052E860.
+0x004C53B0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque map pointer value initialization clears that validated byte span; complete 64-byte body; original call at 0x004C53A1 in 0x004C5390.
+0x004C53F0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator constructs the original four-byte element in its block slot; complete 30-byte body; original call at 0x004C5290 in 0x004C5160.
 0x004C5410,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; keyconfig.cpp:74 KeyConfigTaskInf at caller 0x004C7CBF.
-0x004C5460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5460,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque map transfer unwraps and rewraps the original pointer iterators; complete 150-byte body; original call at 0x0052E991 in 0x0052E860.
+0x004C5500,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; original element-wise backout guard stores matching start and current pointers; complete 33-byte body; original call at 0x004C5325 in 0x004C52E0.
 0x004C5530,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; KeyConfigTaskInf constructor writes vptr 0x00570DD0 at 0x004C5561; complete 339-byte body.
-0x004C5690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5690,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; pointer backout guard passes its original constructed range to the destruction helper; complete 32-byte body; original call at 0x004C5368 in 0x004C52E0.
 0x004C56B0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; KeyConfigTaskInf destructor writes vptr 0x00570DD0 at 0x004C56D9; complete 152-byte body.
 0x004C5750,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570DD0; 49-byte wrapper calls 0x004C56B0 and optionally sized delete(276).
 0x004C5790,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 201-byte callback member; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
 0x004C5870,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 92-byte body; receiver 0x005C0698 loaded at 0x004C58AB, call 0x004C58B1 to th20::AsciiInf::set_font at 0x00488B00."
 0x004C58D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 192-byte task registration; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
-0x004C5990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C59C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5990,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque resolves the original block index; complete 38-byte body; original call at 0x004C520A in 0x004C5160.
+0x004C59C0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque grows its pointer map and transfers the wrapped map ranges; complete 703-byte body; original call at 0x004C51B2 in 0x004C5160.
 0x004C5C80,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque indexes the original map block and selects one of its four elements; complete 63-byte body; original call at 0x0052EE3B in 0x0052EE10.
-0x004C5CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5CC0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque subscript adds the original offset before indexing the map block; complete 54-byte body; original call at 0x004C5D58 in 0x004C5D40.
 0x004C5D00,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque _Xlen passes the original deque-specific length diagnostic to MSVC; complete 16-byte body; original call at 0x0052E8E3 in 0x0052E860.
-0x004C5D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5D10,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator scales the original count and selects the allocation path; complete 34-byte body; original call at 0x004C507C in 0x004C5070.
+0x004C5D40,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque back uses the original size-minus-one subscript; complete 33-byte body; original call at 0x004C7F0A in 0x004C7F00.
 0x004C5D70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
-0x004C5D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5D90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5D80,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; registered menu draw adapter forwards the original task receiver; complete 13-byte body; original callback at 0x004C58F6 in 0x004C58D0.
+0x004C5D90,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack empty query calls the underlying deque; complete 19-byte body; original call at 0x004C601D in 0x004C6010.
 0x004C5DB0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004C5E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5E50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5E80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5EB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5E20,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu resolves its selected record through a 0x3D4-byte indexed layout; complete 37-byte body; original call at 0x004C6C0B in 0x004C6B30.
+0x004C5E50,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu record predicate tests state 1 before its UI transition; complete 40-byte body; original call at 0x004C6266 in 0x004C6230.
+0x004C5E80,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu record predicate tests state 0 before its UI transition; complete 40-byte body; original call at 0x004C634E in 0x004C6230.
+0x004C5EB0,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu record predicate tests state 2 before its UI transition; complete 40-byte body; original call at 0x004C62B0 in 0x004C6230.
 0x004C5EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5FA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5FB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5FA0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator supplies the maximum count for its four-byte element; complete 10-byte body; original call at 0x004C5FC2 in 0x004C5FB0.
+0x004C5FB0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque max_size combines the signed limit and original standard allocator limit; complete 59-byte body; original call at 0x004C5A29 in 0x004C59C0.
+0x004C5FF0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack pop removes the underlying deque back element; complete 20-byte body; original call at 0x004C6042 in 0x004C6010.
 0x004C6010,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_restore agrees over the complete 102-byte body; original call at 0x005240A5 in 0x00523440.
-0x004C6080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C6080,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack push forwards the original saved value to deque append; complete 34-byte body; original call at 0x004C60C9 in 0x004C60B0.
 0x004C60B0,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_save agrees over the complete 70-byte body; original call at 0x0052391C in 0x00523440.
-0x004C6100,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C6130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C6100,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor deque push invalidates iterators and appends the original value; complete 34-byte body; original call at 0x004C6096 in 0x004C6080.
+0x004C6130,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu copies the original 48-byte default binding record into the selected slot; complete 43-byte body; original call at 0x004C75F2 in 0x004C7160.
 0x004C6160,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1C8 style field; complete 25-byte body; original call at 0x004E67F6 in 0x004E67E0.
 0x004C6180,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1E4 style field; complete 25-byte body; original call at 0x004E6859 in 0x004E67E0.
-0x004C61A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C61D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C6210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C61A0,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu changes substate and resets its original timer; complete 42-byte body; original call at 0x004C7206 in 0x004C7160.
+0x004C61D0,authored,CursorMenuState,authored,high,"docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu changes mode, clears substate and resets the original timer; complete 55-byte body; original call at 0x004C7702 in 0x004C7160."
+0x004C6210,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu stores the selected index in the original record map; complete 29-byte body; original call at 0x004C7518 in 0x004C7160.
 0x004C6230,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2272-byte body; receiver 0x005BA830 loaded at 0x004C656F, call 0x004C6574 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C6B10 (5 slots)."
 0x004C6B30,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1584-byte body; receiver 0x005C0698 loaded at 0x004C6B46, call 0x004C6B4C to th20::AsciiInf::set_font at 0x00488B00."
 0x004C7160,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1526-byte body; receiver 0x005BA830 loaded at 0x004C7324, call 0x004C7329 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C7758 (5 slots)."
@@ -3867,7 +3867,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C7CB0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/keyconfig.cpp:74 KeyConfigTaskInf at 0x004C7CB4 to 0x004C5410.
 0x004C7D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7DD0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 301-byte body; receiver 0x005BA830 loaded at 0x004C7EDB, call 0x004C7EE0 to th20::SoundInf::request_effect at 0x00426D70."
-0x004C7F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C7F00,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack top returns the underlying deque back element; complete 19-byte body; original call at 0x004C6030 in 0x004C6010.
 0x004C7F20,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004C7F90,authored,LaserCurve,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 57-byte allocate_object body; laser.cpp:2638 CurveEquationInf at caller 0x004D387B.
 0x004C7FD0,authored,LaserRuntimeState,authored,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; native caller/factory boundary and object offsets independently grounded
@@ -5259,18 +5259,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D2E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D3E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051D2E0,library,StlTitleVector,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector spare-capacity append constructs the original value and advances its finish pointer; complete 140-byte body; original call at 0x0051D3A8 in 0x0051D370.
+0x0051D370,library,StlTitleVector,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector append selects spare-capacity or growth construction; complete 108-byte body; original call at 0x0052CBDE in 0x0052CBD0.
+0x0051D3E0,library,StlTitleVector,exclude,high,"docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector growth constructs the selected slot, moves the original spans and retains the rollback; complete 488-byte body; original call at 0x0051D3D1 in 0x0051D370; handler 0x0056A05D."
 0x0051D5D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D6A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051D790,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title cursor rejects duplicate exclusions before advancing to an eligible index; complete 116-byte body; original call at 0x005239C6 in 0x00523440.
+0x0051D810,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title cursor copies the excluded index and advances past blocked selections; complete 122-byte body; original call at 0x0052120B in 0x00521060.
 0x0051D890,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits construct the appended element; complete 31-byte body; original call at 0x0051D332 in 0x0051D2E0; element width 0x4.
 0x0051D8B0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct uses the checked apply/placement chain; complete 78-byte body; original call at 0x0051D8A7 in 0x0051D890; element width 0x4.
 0x0051D900,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; title.cpp:219 TitleInf at caller 0x0052CFFB.
 0x0051D990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D9B0,unknown,TitleFlags,review,pending,"REF-026: complete natural canonical contribution with independently reviewed typed owner, callers and consumers. TitleFlags preserves upper28 bits at Title+58D4; PracticeScore predicate reads signed byte9 then8 on the real sixteen-byte record. Cold113-unit replay and dirty-storage/all65536 signed byte-pair semantic tests pass. Original names and authored/compiler/shared origins pending; no authored credit or whole Title/Profile acceptance. See docs/REFERENCE_TITLE_REVIEW.md."
+0x0051D9B0,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title flag initialization clears the four original low bits; complete 66-byte body; original call at 0x0051DD65 in 0x0051DB00.
 0x0051DA00,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 8 elements at stride 0x4, iterator 0x0040BC20."
 0x0051DA50,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 32 elements at stride 0x4, iterator 0x0040BC20."
 0x0051DAA0,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 139 elements at stride 0x4, iterator 0x0040BC20."
@@ -5353,7 +5353,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052CA30,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; original practice display queries the selected 16-byte score record; retained practice_score_available agrees over the complete 55-byte body; original call at 0x00529C5F in 0x00529B40.
 0x0052CA70,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager tests whether the specified trophy byte is set; complete 180-byte body; original call at 0x0052AC19 in 0x0052A8A0; handler 0x005676ED.
 0x0052CB30,authored,ProgressSaveCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 158-byte body; receiver 0x005C6108 loaded at 0x0052CB6E, call site 0x0052CB74, th20::ProgressSaveManager::fallback_profile."
-0x0052CBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052CBD0,library,StlTitleVector,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector push forwards the original exclusion value by reference; complete 26-byte body; original call at 0x0051D7BE in 0x0051D790.
 0x0052CBF0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title sends an event to descendants of the actual indexed handle; complete 61-byte body; original call at 0x00524E66 in 0x00524C10.
 0x0052CC30,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 95-byte body; receiver 0x005C0028 loaded at 0x0052CC5B, call 0x0052CC61 to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x0052CC90,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title sends a descendant event through its second handle array; complete 61-byte body; original call at 0x0051EAAF in 0x0051E3C0.
