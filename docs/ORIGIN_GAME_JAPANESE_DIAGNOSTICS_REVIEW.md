@@ -1,0 +1,5 @@
+# Original Japanese game diagnostics and UI operands
+
+Ten more game bodies are tied to their original Japanese diagnostics or display operands. The review decodes the relocated narrow strings as CP932 and the glyph font face as UTF-16LE. It then follows the original operands into their consumers. The glyph initializer passes the selected font face to `CreateFontW`; separate routines report Direct3D initialization, streaming sound, ANM validation, and configuration migration. The options body constructs menu help text and passes it to the original AsciiInf display path.
+
+The options body includes two bounded switch tables with ten and six slots. The configuration body registers a scope with two original temporary-string cleanup actions. The attested and independent listings cover 9,700 primary bytes and 140 bytes of tables and alignment. Private `.analysis/origin-boundary/game-japanese-diagnostics/` retains 32 operand/call witnesses and the full boundary audit. Existing reconstruction and exact claims are unchanged.
