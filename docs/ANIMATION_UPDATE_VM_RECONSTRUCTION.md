@@ -52,6 +52,36 @@ same function and should explain the 28-byte frame difference through real
 local object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
 or assembly to force the frame size.
 
+## 2026-12-04 opcode 0x64 interpolation temporary types
+
+The next per-opcode frontier was case 0x64 (native 0x0042FDA4), whose
+interpolation path was 17 bytes and four instruction heads shorter than the
+original. Ghidra's local-use evidence shows that the two zero tangent values
+are address-taken floating-point temporaries passed to the interpolation
+setters. The source had represented their storage as uint32_t and
+reinterpreted it as float; this made MSVC use integer immediate stores.
+They are now real float objects initialized with 0.0f and passed by their
+natural reference type. The compiler consequently emits both native
+xorps xmm0,xmm0 / movss [ebp-...],xmm0 pairs.
+
+The integer and float operand branches now put the flagged conversion path
+first and let the raw operand path fall through, matching the native
+JE-to-raw shape. The duration receiver is materialized before its operand
+conversion. The case retains all nine native call targets and compiles to
+444B / 95 instruction heads, compared with 461B / 99 heads in the original.
+Four native one-byte NOPs and the remaining stack-displacement length
+differences are still open; this is a measured compiler-shape advance, not an
+exact case claim.
+
+The updated focused probe now pins these float-zero SSE forms and case-100
+extent alongside the opcode-2/3 owned instruction streams. Whole-function
+metrics are 40,044B contribution (39,404B code + 640B switch table), 8,527
+code instructions, frame 0x7E8, 505 E8 calls, and 214 DIR32 relocations. All
+505/505 call-target positions remain in native order; physical E8 offsets are
+14/505 with 19,062B aggregate offset distance. The raw code-length delta
+remains -66B and the frame remains 28 bytes below native 0x804. The parent is
+still NONEXACT.
+
 
 ## 2026-11-28 math-adapter identity correction
 
@@ -722,34 +752,38 @@ pins all 53 external symbol roles and their multiplicities. This is source
 ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
-exact match. It has no `match-units.toml` exact unit and contributes **zero**
-new exact functions. The candidate is now **2,318 bytes smaller overall** than the original body:
-36,508 bytes of code plus a 644-byte compiler switch table. The code portion
-has 639 fewer decoded instruction heads than the original body, so the byte
-gap is not an instruction-count proxy. The original stack allocation is
-`sub esp, 0x804`; the current candidate now uses `sub esp, 0x7E4` after
-removing obsolete Timer pointer temporaries, numeric call-view paths, unused
-decompiler locals and over-scoped opcode temporaries. Absolute-data relocation
-ownership and the remaining instruction/frame-layout differences are
-unresolved. No exactness credit is claimed from call-target
-parity alone.
+exact match. It has no exact match-unit and contributes zero new exact
+functions. The current candidate contribution is 40,044B (39,404B code +
+640B compiler switch table) with 8,527 decoded code instructions and a 0x7E8
+stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
+sub esp, 0x804; the candidate remains 66 code bytes, 32 instruction heads and
+28 stack bytes short. Its full 505-call target sequence is in native order,
+but only 14 physical E8 sites match. The 214 DIR32 relocations (161 switch
+labels and 53 external data/constructor/cookie references) remain a separate
+nonexact frontier. Call-target parity is not an exactness claim.
 
-The next pass should reconcile the 0x20 stack-frame delta, absolute-data
-references, and ordinary instruction bytes using natural C++ types and
-lifetimes. Do not add padding or assembly to close the size gap.
+The next pass stays inside this function. The largest remaining per-opcode
+owned-block deficit is dispatch case 0x33 (19 bytes / 6 instruction heads),
+followed by cases 0x54, 0x66, and 0x6B (13 bytes / 3 heads each). Continue
+with the case-0x33 source shape and its MSVC output before revisiting the
+function-wide 28-byte frame difference. Do not add dummy locals, padding, or
+assembly to close the size gap.
 
 ## Focused verification
 
-The current focused Boss probe compiles the full 161-opcode source, verifies
-all 505 original call destinations, checks the natural 56-byte Vector3 array
-helper against `0x0040BC20`, and pins the current 39,736-byte contribution and
-`0x7E4` frame. It also checks the opcode-2/3 switch extents and the native
-case-3 instruction form, plus the ordered child-spawn/resolve/writeback
-subsequences (two child writebacks and one child-update/vector-transform path). The changed Animation flag/owner closure was independently
-compiled across 23 affected translation units and strict-replayed as **112/112
-units in 20 cold objects**. The separate Timer/ScalarMath closure strict-replayed
-as **29/29 units in 3 cold objects**. These are targeted source closures, not a
-full-project cold replay; the Boss itself remains explicitly NONEXACT.
+The current focused Boss probe compiles the full 161-opcode source and verifies
+all 505 original E8 destinations and their complete order. It checks the
+natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
+function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
+and opcode 0x64's two native-form float-zero SSE sequences (444B/95 heads
+versus 461B/99 native). It also pins the ordered child-spawn / resolve /
+writeback subsequences (two child writebacks and one child-update /
+Vector3-transform path). The changed Animation flag/owner closure was
+independently compiled across 23 affected translation units and strict-replayed
+as 112/112 units in 20 cold objects. The separate Timer/ScalarMath closure
+strict-replayed as 29/29 units in 3 cold objects. These are targeted source
+closures, not a full-project cold replay; the Boss itself remains explicitly
+NONEXACT.
 
 ```bash
 scripts/repo-python scripts/probe-animation-update39470.py

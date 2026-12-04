@@ -34,13 +34,15 @@ Continue the single large `Animation::update` function at `0x0042B5D0`; do not
 switch to another function until this one is exact. The current evidence and
 focused compiler probe are in
 [Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
-and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned
-instruction streams now match, and all 505 call targets remain in native order.
-The parent is still NONEXACT: the candidate frame is `0x7E8` versus native
-`0x804`, and only 14/505 physical call offsets match. Next investigate real
-local object lifetimes and stack-slot reuse to account for the 28-byte frame
-difference. Use the focused probe; do not run an unrelated full cold replay.
-New commits use `gpt-web: ...`.
+and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned instruction streams now match. Case 0x64
+now has native-form SSE zero initialization for its two float tangent
+temporaries; its block is 444B/95 heads versus 461B/99 native. All 505 call
+targets remain in native order. The parent is still NONEXACT: the candidate
+frame is 0x7E8 versus native 0x804, and only 14/505 physical call offsets
+match. Continue within Animation::update; the largest remaining opcode-block
+deficit is case 0x33 (19B/6 heads), then cases 0x54, 0x66, and 0x6B
+(13B/3 heads each). Use the focused probe; do not run an unrelated full cold
+replay. New commits use the prefix gpt-web: ...
 
 ## Where to resume
 

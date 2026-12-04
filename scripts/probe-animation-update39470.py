@@ -30,7 +30,7 @@ SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
 CANDIDATE_SIZE=40044
 CANDIDATE_CODE_SIZE=39404
-CANDIDATE_INSTRUCTIONS=8526
+CANDIDATE_INSTRUCTIONS=8527
 CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=19267
+CANDIDATE_CALL_OFFSET_DELTA=19062
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -158,6 +158,14 @@ def compile_candidate(original_targets):
  assert 'goto LAB_0042b831;\n          }\n          scan_instruction = local_f0;' in case23
  assert 'LAB_0042df8e:' in case23
  assert 'code_r0x0042df46:' not in case23
+ case100=text[text.index('case 100: {'):text.index('case 0x36: {')]
+ assert 'auto* local_6ec = &base.interpolation_34c;' in case100
+ assert 'float local_6f8;' in case100 and 'float local_6f0;' in case100
+ assert 'local_6f0 = 0.0f;' in case100 and 'local_6f8 = 0.0f;' in case100
+ assert 'base.interpolation_34c.set_tangent_start(local_6f0);' in case100
+ assert 'base.interpolation_34c.set_tangent_end(local_6f8);' in case100
+ assert 'if ((instruction->operand_flags & 1U) != 0) {' in case100
+ assert 'if ((instruction->operand_flags & 4U) != 0) {' in case100
  case50=text[text.index('case 0x50: {'):text.index('case 0x51: {')]
  assert case50.index('Color3 current_color') < case50.index('local_230 =') < case50.index('Color3 target_color') < case50.index('local_23c =')
  assert 'interpolate_primary_rgb_438d50(\n            local_23c,local_670,current_color,target_color)' in case50
@@ -364,6 +372,26 @@ def compile_candidate(original_targets):
  candidate_case6_end=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>candidate_case6_start)
  candidate_case6_calls=[x.address-candidate_case6_start for x in calls if candidate_case6_start<=x.address<candidate_case6_end]
  assert native_case6_calls==candidate_case6_calls==[0x28,0x73],(native_case6_calls,candidate_case6_calls)
+ # Opcode 0x64's two zero tangent temporaries are real float objects. Their
+ # natural type selects MSVC's original XORPS/MOVSS zero-store sequence.
+ native_case100_start=native_switch_entries[0x64]
+ native_case100_end=min(x for x in native_switch_entries if x>native_case100_start)
+ candidate_case100_start=int(candidate_label_entries[0x64][1]['section_delta'])
+ candidate_case100_end=min(int(x['section_delta']) for _,x in candidate_label_entries
+                           if int(x['section_delta'])>candidate_case100_start)
+ native_case100_body=pe.raw_at(image,base,sections,native_case100_start,
+                              native_case100_end-native_case100_start)
+ candidate_case100_body=body[candidate_case100_start:candidate_case100_end]
+ native_case100_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_case100_body,native_case100_start))
+ candidate_case100_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(candidate_case100_body,candidate_case100_start))
+ native_case100_calls=[x for x in native_case100_ins if x.size==5 and x.bytes[0]==0xE8]
+ candidate_case100_calls=[x for x in candidate_case100_ins if x.size==5 and x.bytes[0]==0xE8]
+ assert (len(native_case100_body),len(native_case100_ins),len(native_case100_calls))==(461,99,9)
+ assert (len(candidate_case100_body),len(candidate_case100_ins),len(candidate_case100_calls))==(444,95,9)
+ assert sum(x.mnemonic=='xorps' for x in native_case100_ins)==2
+ assert sum(x.mnemonic=='xorps' for x in candidate_case100_ins)==2
+ assert sum(x.mnemonic=='movss' and '[ebp -' in x.op_str and x.op_str.endswith(', xmm0')
+            for x in candidate_case100_ins)>=2
  # The arithmetic/read-modify-write opcode families (dispatch cases 8..27)
  # pass an explicitly indexed operand address to integer_argument/float_argument.
  # At /Od MSVC must retain the original index*4 IMUL and LEA, even for index 0.
@@ -490,6 +518,7 @@ def compile_candidate(original_targets):
  print('PASS dispatch cases 7, 28..35 and 39: all 10 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS polar dispatch case36: exact 327B/75-head block; case37: 16B native temporary copy recovered, only one compiler NOP remains')
  print('PASS opcode 2/3 switch blocks: function-owned native/candidate case2 628B/127 heads and case3 27B/5 heads; normalized instruction streams match; two Ghidra-unowned gaps excluded')
+ print('PASS opcode 0x64: two float tangent zeros lower through native XORPS/MOVSS; case is 444B/95 heads vs native 461B/99 heads with all 9 calls retained')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

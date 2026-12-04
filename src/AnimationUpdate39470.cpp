@@ -1508,35 +1508,36 @@ LAB_0042df8e:
       }
       case 100: {
 
+        auto* local_6ec = &base.interpolation_34c;
         float local_708;
-        std::uint32_t local_6f8;
-        std::uint32_t local_6f0;
+        float local_6f8;
+        float local_6f0;
         float local_2a8;
         std::uint32_t local_2a4;
 
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2a4 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2a4 = this->integer_value((&instruction->first_operand)[0]);
         }
-        base.interpolation_34c.set_duration(local_2a4);
+        else {
+          local_2a4 = (&instruction->first_operand)[0];
+        }
+        local_6ec->set_duration(local_2a4);
 
-        local_6f0 = 0;
-        base.interpolation_34c.set_tangent_start(*reinterpret_cast<const float*>(&local_6f0));
+        local_6f0 = 0.0f;
+        base.interpolation_34c.set_tangent_start(local_6f0);
 
-        local_6f8 = 0;
-        base.interpolation_34c.set_tangent_end(*reinterpret_cast<const float*>(&local_6f8));
+        local_6f8 = 0.0f;
+        base.interpolation_34c.set_tangent_end(local_6f8);
 
         base.interpolation_34c.set_mode((&instruction->first_operand)[1]);
 
         base.interpolation_34c.set_start(*&base.field_3a4);
 
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_2a8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_2a8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         else {
-          local_2a8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
+          local_2a8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         local_708 = local_2a8;
         base.interpolation_34c.set_end(*reinterpret_cast<const float*>(&local_708));
