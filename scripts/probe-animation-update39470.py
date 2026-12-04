@@ -31,15 +31,15 @@ ORIGINAL_CALL_TARGET_SEQUENCE=[]
 CANDIDATE_SIZE=39740
 CANDIDATE_CODE_SIZE=39100
 CANDIDATE_INSTRUCTIONS=8461
-CANDIDATE_STACK_FRAME=0x7ec
+CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
-CANDIDATE_CALL_SEQUENCE_MATCHES=491
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=43103
+CANDIDATE_CALL_SEQUENCE_MATCHES=493
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
+CANDIDATE_CALL_OFFSET_DELTA=43375
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -157,6 +157,9 @@ def compile_candidate(original_targets):
  case6b=text[text.index('case 0x6b: {'):text.index('case 0x66: {')]
  assert case6b.index('Vector2 target_scale') < case6b.index('local_28c =')
  assert 'interpolate_secondary_scale_438db0(local_28c,local_6bc,base.vector_58,target_scale)' in case6b
+ case66=text[text.index('case 0x66: {'):text.index('case 99: {')]
+ assert case66.index('Vector2 target_scale') < case66.index('local_298 =')
+ assert 'interpolate_uv_scale_438e30(local_298,local_6c4,base.vector_68,target_scale)' in case66
  assert 'native_animation_opcode_dispatch_435284[0x27c]' in text
  assert 'switch(native_animation_opcode_dispatch_435284[local_e0])' in text
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -225,6 +228,7 @@ def compile_candidate(original_targets):
  assert candidate_sequence[199:206]==ORIGINAL_CALL_TARGET_SEQUENCE[199:206], "opcode 0x55 Color3/operand call order changed"
  assert candidate_sequence[236:239]==ORIGINAL_CALL_TARGET_SEQUENCE[236:239], "opcode 0x54 Vector2/operand call order changed"
  assert candidate_sequence[241:244]==ORIGINAL_CALL_TARGET_SEQUENCE[241:244], "opcode 0x6B Vector2/operand call order changed"
+ assert candidate_sequence[246:249]==ORIGINAL_CALL_TARGET_SEQUENCE[246:249], "opcode 0x66 Vector2/operand call order changed"
  assert matched_call_sites==CANDIDATE_PHYSICAL_CALL_SITE_MATCHES,matched_call_sites
  assert call_offset_delta==CANDIDATE_CALL_OFFSET_DELTA,call_offset_delta
  # These three real VM spawn paths have observable child-resolution/writeback
@@ -262,7 +266,7 @@ def compile_candidate(original_targets):
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}')
- print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 in native order')
+ print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 and opcode 0x66 is 3/3 in native order')
  print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')

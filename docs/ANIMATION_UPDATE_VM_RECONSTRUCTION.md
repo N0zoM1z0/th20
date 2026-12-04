@@ -164,6 +164,25 @@ both reproduce their native Vector2 lifetime order. Opcode `0x66` has the same
 remaining two-call swap and is the next isolated experiment. The parent remains
 NONEXACT.
 
+## 2026-12-04 opcode 0x66 Vector2 temporary lifetime
+
+Opcode `0x66` updates the UV scale through `interpolate_uv_scale_438e30`.
+Like opcodes `0x54` and `0x6B`, its native code constructs a `Vector2` after
+the two floating operands and before converting the integer duration operand.
+A named `Vector2 target_scale` now establishes that exact object lifetime and
+is passed directly to the interpolation owner.
+
+The opcode-`0x66` subsequence at indices 246–248 now matches **3/3**, bringing
+the full call-target sequence to **493/505**. The candidate remains **39,740B**
+(39,100B code + 640B switch table), 8,461 code instruction heads, 505 E8
+calls and 214 DIR32 relocations. Its frame is now `0x7E8`, 28 bytes below the
+native `0x804`; physical E8 matches are 15/505, with 43,375B aggregate offset
+distance (272B worse than the previous checkpoint). This is a call-order
+improvement, not a claim of better call-site convergence. Opcodes 0x54, 0x6B
+and 0x66 now all match their native Vector2 constructor/operand/helper order.
+The remaining twelve positional mismatches are confined to the final opcode
+families around the end of the VM. The parent remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -176,11 +195,11 @@ The 160 explicit case labels plus the default sentinel cover all 161 native disp
 
 The current focused candidate is **39,740B COFF contribution**: **39,100B
 code plus the 640B 160-entry compiler switch table**, 8,461 code instructions,
-frame `0x7EC`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
+frame `0x7E8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
 53 external data/constructor/cookie references). The code is 370 bytes shorter
 than the original 39,470B body. Opcode 0x47 now has all sixteen native calls
-in the original order; the full 505-call target sequence agrees at 491/505
-positions, while 14/505 physical E8 sites align with 43,103B aggregate offset
+in the original order; the full 505-call target sequence agrees at 493/505
+positions, while 15/505 physical E8 sites align with 43,375B aggregate offset
 distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
