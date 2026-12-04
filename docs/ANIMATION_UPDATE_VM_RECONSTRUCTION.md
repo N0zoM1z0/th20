@@ -137,7 +137,10 @@ materializes three natural pointer locals at the corresponding statement
 boundaries and invokes the tangent/end setters through them. The candidate
 case is **455B / 94 heads / 9 calls** versus **461B / 99 heads / 9 calls** in
 native. Both native-form `XORPS` / `MOVSS` zero stores and all nine calls are
-retained. Five instruction heads remain different; the parent is not exact.
+retained. Five instruction heads remain different, including three native
+one-byte NOPs after setter calls. A separate `/Z7` build produced byte-identical
+function code to the no-debug build, so CodeView debug info alone does not
+explain those NOPs; do not synthesize them. The parent is not exact.
 
 ## 2026-12-04 opcode 0x5C flagged-operand branch polarity
 
