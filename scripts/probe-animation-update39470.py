@@ -30,7 +30,7 @@ SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
 CANDIDATE_SIZE=40240
 CANDIDATE_CODE_SIZE=39600
-CANDIDATE_INSTRUCTIONS=8566
+CANDIDATE_INSTRUCTIONS=8568
 CANDIDATE_STACK_FRAME=0x814
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=54124
+CANDIDATE_CALL_OFFSET_DELTA=54699
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -138,6 +138,12 @@ def compile_candidate(original_targets):
  assert 'local_5c0->spawn_child_and_update(local_118,local_5bc,0);' in text
  assert 'EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);\n        Animation* const local_5c4 = this;' in text
  assert 'local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this' in text
+ case52=text[text.index('case 0x52: {'):text.index('case 0x53: {')]
+ assert 'VectorInterpolation* local_mode_owner;' in case52 and 'Motion* local_start_owner;' in case52
+ assert 'local_mode_owner = &base.interpolation_160;' in case52
+ assert '{ local_start_owner->set_position(base.vector_38); }' in case52
+ assert 'Vector3 local_end(local_26c,local_268,local_264);' in case52
+ assert 'local_690->set_end(local_end);' in case52
  case63=text[text.index('case 99: {'):text.index('case 100: {')]
  for owner in ('local_duration_owner','local_tangent_start_owner','local_tangent_end_owner','local_mode_owner','local_start_owner','local_end_owner'):
   assert f'auto* {owner} = &base.interpolation_320;' in case63
@@ -476,7 +482,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(864,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(862,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -528,7 +534,7 @@ def compile_candidate(original_targets):
  assert 'Vector3 local_end(local_26c,local_268,local_264);' in case52
  assert 'local_690->set_end(local_end);' in case52
  for dispatch_case, native_extent, native_heads, native_call_count, candidate_extent, candidate_heads in (
-     (0x4F,707,153,13,706,152), (0x52,668,141,12,666,139)):
+     (0x4F,707,153,13,706,152), (0x52,668,141,12,668,141)):
   native_start=native_switch_entries[dispatch_case]
   native_end=min((x for x in native_switch_entries if x>native_start),default=0x00434FFE)
   candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
@@ -562,7 +568,8 @@ def compile_candidate(original_targets):
      (0x77,421,89,6,427,89),
      (0x69,630,136,13,620,135), (0x78,444,97,8,444,97),
      (0x7A,150,36,3,150,36), (0x7C,421,89,6,421,89),
-     (99,461,99,9,454,99), (0x64,461,99,9,460,99)):
+     (0x52,668,141,12,668,141), (99,461,99,9,454,99),
+     (0x64,461,99,9,460,99)):
   native_start=native_switch_entries[dispatch_case]
   native_end=min((x for x in native_switch_entries if x>native_start),default=0x00434FFE)
   candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
@@ -604,6 +611,26 @@ def compile_candidate(original_targets):
  native_case5c_branches={name:sum(x.mnemonic==name for x in native_case5c_ins) for name in ('je','jne','jmp')}
  candidate_case5c_branches={name:sum(x.mnemonic==name for x in candidate_case5c_ins) for name in ('je','jne','jmp')}
  assert native_case5c_branches==candidate_case5c_branches=={'je':10,'jne':1,'jmp':12}
+ # Opcode 0x52 has two native call-boundary NOPs: after the start Motion
+ # setter and after the end setter. Both now arise from real C++ scopes.
+ native_case52_start=native_switch_entries[0x52]
+ native_case52_end=min(x for x in native_switch_entries if x>native_case52_start)
+ candidate_case52_start=int(candidate_label_entries[0x52][1]['section_delta'])
+ candidate_case52_end=min(int(x['section_delta']) for _,x in candidate_label_entries
+                           if int(x['section_delta'])>candidate_case52_start)
+ native_case52_body=pe.raw_at(image,base,sections,native_case52_start,native_case52_end-native_case52_start)
+ candidate_case52_body=body[candidate_case52_start:candidate_case52_end]
+ native_case52_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_case52_body,native_case52_start))
+ candidate_case52_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(candidate_case52_body,candidate_case52_start))
+ native_case52_calls=[x for x in native_case52_ins if x.size==5 and x.bytes[0]==0xE8]
+ candidate_case52_calls=[x for x in candidate_case52_ins if x.size==5 and x.bytes[0]==0xE8]
+ assert (len(native_case52_body),len(native_case52_ins),len(native_case52_calls))==(668,141,12)
+ assert (len(candidate_case52_body),len(candidate_case52_ins),len(candidate_case52_calls))==(668,141,12)
+ native_case52_call_nops=sum(1 for i,x in enumerate(native_case52_ins[:-1])
+                              if x.size==5 and x.bytes[0]==0xE8 and native_case52_ins[i+1].mnemonic=='nop')
+ candidate_case52_call_nops=sum(1 for i,x in enumerate(candidate_case52_ins[:-1])
+                                 if x.size==5 and x.bytes[0]==0xE8 and candidate_case52_ins[i+1].mnemonic=='nop')
+ assert native_case52_call_nops==candidate_case52_call_nops==2,(native_case52_call_nops,candidate_case52_call_nops)
  # Opcode 0x63 uses five genuine setter-call scopes. MSVC emits the five
  # original post-call NOPs naturally; reset_timer contributes the sixth.
  native_case63_start=native_switch_entries[99]
@@ -778,11 +805,12 @@ def compile_candidate(original_targets):
  print('PASS opcode 2/3 switch blocks: function-owned native/candidate case2 628B/127 heads and case3 27B/5 heads; normalized instruction streams match; two Ghidra-unowned gaps excluded')
  print('PASS opcode 0x64: six receiver-pointer lifetimes, two XORPS/MOVSS zero stores and five natural setter-scope NOPs; 460B/99 heads/9 calls vs native 461B/99/9')
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
- print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
+ print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes; 0x4F is 706B/152 vs 707B/153, 0x52 is 668B/141/12 calls exactly native with two scoped call-boundary NOPs')
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: six discarded child/effect parent-pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78/0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
  print('PASS opcode 0x53: duration receiver pointer is materialized before operand conversion; 512B/114 heads/13 calls vs native 513B/114/13')
  print('PASS opcode 0x69: seven interpolation owner-pointer lifetimes, Motion receiver reuse and late end-owner store; 620B/135 heads/13 calls vs native 630B/136/13, normalized 64/136 heads')
+ print('PASS opcode 0x52: start/end setter scopes naturally reproduce both native call-boundary NOPs; 668B/141 heads/12 calls exactly matches native')
  print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes, two float-zero SSE temporaries and five natural setter-scope NOPs; 454B/99 heads/9 calls vs native 461B/99/9')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')

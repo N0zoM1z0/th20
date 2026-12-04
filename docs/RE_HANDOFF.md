@@ -71,15 +71,16 @@ native.
 Current whole-function candidate: **40,240B contribution** (39,600B code +
 640B switch table), **8,566 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **54,124B** aggregate offset distance. Relative to the
+sites matching with **54,699B** aggregate offset distance. Relative to the
 4434f0a7 baseline, the combined case63/64 setter scopes and case69 receiver
 reuse reduce the contribution by 24 bytes, shrink the frame by 8 bytes, and
 improve aggregate call-site distance by 8,050 bytes. The Boss remains NONEXACT.
-Continue within `Animation::update` with seven missing native call-boundary NOPs
-(one in 0x4F, one in 0x5C, two in 0x52, and one each in 0x54/0x6B/0x66), plus
-nine candidate-only call-NOPs (0x69, 0x5C, 0x50 twice, 0x55 twice, 0x9E, 0x9F,
-0x25). Then continue with the 0x77 handle slot and stack-slot reuse. Do not run
-an unrelated full cold replay. New
+Opcode 0x52 now matches 668B/141/12 exactly, including both native
+call-boundary NOPs from natural C++ scopes. Continue within `Animation::update`
+with five missing native call-boundary NOPs (one each in 0x4F, 0x5C, 0x54,
+0x6B, and 0x66), plus nine candidate-only call-NOPs (0x69, 0x5C, 0x50 twice,
+0x55 twice, 0x9E, 0x9F, 0x25). Then continue with the 0x77 handle slot and
+stack-slot reuse. Do not run an unrelated full cold replay. New
 commits use the prefix `gpt-web: ...`.
 
 ## Where to resume

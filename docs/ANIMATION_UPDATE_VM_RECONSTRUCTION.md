@@ -38,7 +38,7 @@ Current whole-function candidate metrics are **40,240B contribution**
 (**39,600B code + 640B switch table**), **8,566 code instructions**, frame
 `0x814`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **54,124B** aggregate offset
+physical E8 offsets match **14/505** with **54,699B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is now 16 bytes
 larger. The raw code-length delta is +130B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -168,6 +168,22 @@ heads/13 calls** versus native **630B/136/13**. Its normalized instruction
 alignment is 64/136; the whole-function code and frame improve despite this
 local normalized-alignment tradeoff. No synthetic NOPs or padding are added.
 
+## 2026-12-04 opcode 0x52 interpolation setter scopes
+
+The native block has two call-followed-by-NOP boundaries: the `Motion::set_position`
+receiver at the interpolation start, and the `set_end` call after construction
+of the local end `Vector3`. The source now keeps the `VectorInterpolation*`
+mode owner and `Motion*` start receiver as case-scope locals, assigns them in
+native statement order, and encloses the start setter in its own C++ scope.
+The local end `Vector3` construction and `set_end` call share a second scope,
+so the constructor does not acquire an extra NOP while the setter naturally
+gets the native one.
+
+Both native call-boundary NOPs are now reproduced without assembly or padding.
+The block is **668B/141 heads/12 calls**, exactly matching native
+**668B/141/12**. Normalized instruction alignment is 70/141; local extent,
+head count, call count, and the two NOP positions are exact.
+
 ## 2026-12-04 opcode 0x63 interpolation receiver-pointer lifetimes
 
 Opcode `0x63` (decimal case 99) has the same receiver-lifetime pattern as
@@ -221,14 +237,14 @@ instruction count, and call count.
 ## 2026-12-04 opcode 0x4F/0x52 named Vector3 end objects
 
 The native case 0x4F and 0x52 tails construct a Vector3 temporary and then
-re-address that stack object for the interpolation setter. The candidate had
-forwarded the constructor's result as an rvalue. Each case now keeps a named
-`Vector3 local_end` and a receiver pointer materialized before the operand
-conversions (`local_630` / `local_690`). MSVC consequently emits the local
-object address after construction. Case 0x4F is **706B/152 heads/13 calls**
-versus **707B/153/13** native; case 0x52 is **666B/139/12** versus
-**668B/141/12**. The call count and semantic object lifetime are preserved;
-neither case is claimed exact.
+re-address that stack object for the interpolation setter. The candidate keeps
+named `Vector3 local_end` objects and materializes their receiver pointers
+before the operand conversions. Case 0x4F is **706B/152 heads/13 calls** versus
+**707B/153/13** native. Case 0x52 now also has two genuine setter scopes: the
+`Motion::set_position` receiver and the local end-Vector3 constructor/setter
+share the native statement order, so exactly two call-boundary NOPs appear.
+Case 0x52 is now **668B/141 heads/12 calls**, exactly matching native.
+
 
 ## 2026-12-04 opcode 0x72-0x78/0x7A/0x7C child/effect parent-pointer lifetimes
 
@@ -253,10 +269,11 @@ pointers and named `AnimationHandle` locals; `0x78` assigns `this` to
 `local_handle.resolve()`. The 0x78 and 0x7C blocks match native extent/head/call
 counts (444B/97/8 and 421B/89/6). The 0x77 block is **427B/89 heads/6 calls**
 versus native **421B/89/6**; its handle slot remains a six-byte local codegen
-frontier. The complete parent-pointer recovery increases the whole-function
-frame to `0x814`, 16 bytes above native `0x804`, and leaves physical call-site
-convergence at 14/505 with 54,124B aggregate offset distance. Local block
-parity is not whole-function exactness.
+frontier. At the checkpoint immediately after the child/effect parent-pointer recovery,
+the whole-function frame was `0x814`, 16 bytes above native `0x804`, and
+physical call-site convergence was 14/505 with 54,124B aggregate offset
+distance. The subsequent case-0x52 scope recovery moves the current aggregate
+offset distance to 54,699B. Local block parity is not whole-function exactness.
 
 ## 2026-11-28 math-adapter identity correction
 
@@ -933,7 +950,7 @@ functions. The current candidate contribution is 40,240B (39,600B code +
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
 sub esp, 0x804; the candidate is 130 code bytes longer, has 7 more instruction
 heads and is 16 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 54,124B aggregate offset
+native order, and 14 physical E8 sites now match with 54,699B aggregate offset
 distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
@@ -947,14 +964,13 @@ match (444B/97/8 and 421B/89/6), while 0x77 remains 427B/89/6 versus
 421B/89/6. The 0x63 and 0x64 blocks now reproduce all six native
 call-followed-by-NOP sites each through ordinary C++ block scopes.
 
-The call/NOP census leaves seven native call-boundary NOPs missing: one in
-0x4F, one in 0x5C, two in 0x52, and one each in 0x54, 0x6B, and 0x66. It also
+The call/NOP census leaves five native call-boundary NOPs missing: one each
+in 0x4F, 0x5C, 0x54, 0x6B, and 0x66. The two 0x52 NOPs are now exact. It also
 finds nine candidate-only call-NOPs: one in 0x69, one in 0x5C, two in 0x50,
 two in 0x55, and one each in 0x9E, 0x9F, and 0x25. Continue with these real
 scope/lifetime frontiers, the 0x77 handle slot, and the 16-byte oversized
 frame through natural C++ object lifetimes and stack-slot reuse. Do not add
-dummy locals, padding, or assembly to close the size gap. Do not add dummy locals, padding,
-or assembly to close the size gap.
+dummy locals, padding, or assembly to close the size gap.
 
 ## Focused verification
 
@@ -975,7 +991,8 @@ helper-fallthrough/JE-to-raw
 selectors and its 1348B/281-head/21-call branch profile, the 0x54/0x66/0x6B
 local owner-pointer spill/reloads (each 401B/88 heads versus 402B/89), the
 0x4F/0x52 named Vector3
-end objects (706B/152 and 666B/139 versus 707B/153 and 668B/141), and the
+end objects (0x4F 706B/152 versus 707B/153; 0x52 668B/141/12 exactly native
+with both setter-scope NOPs), and the
 0x72-0x76 discarded child-spawn parent-pointer lifetimes (each 146B/34/3),
 0x7A effect-spawn parent pointer (150B/36/3), plus 0x77/0x78/0x7C
 child-handle/parent-pointer paths (427B/89/6, 444B/97/8, and 421B/89/6;

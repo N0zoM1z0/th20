@@ -1334,6 +1334,8 @@ LAB_0042df8e:
         float local_268;
         float local_264;
         std::uint32_t local_260;
+        VectorInterpolation* local_mode_owner;
+        Motion* local_start_owner;
 
         if ((instruction->operand_flags & 1U) == 0) {
           local_260 = (&instruction->first_operand)[0];
@@ -1347,9 +1349,11 @@ LAB_0042df8e:
 
         base.interpolation_160.set_tangent_end(native_zero_position);
 
-        base.interpolation_160.set_mode((&instruction->first_operand)[1]);
+        local_mode_owner = &base.interpolation_160;
+        local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
-        reinterpret_cast<Motion*>(&base.interpolation_160.start)->set_position(base.vector_38);
+        local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_160.start);
+        { local_start_owner->set_position(base.vector_38); }
 
         auto* local_690 = &base.interpolation_160;
         if ((instruction->operand_flags & 4U) == 0) {
@@ -1370,8 +1374,10 @@ LAB_0042df8e:
         else {
           local_264 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
-        Vector3 local_end(local_26c,local_268,local_264);
-        local_690->set_end(local_end);
+        {
+          Vector3 local_end(local_26c,local_268,local_264);
+          local_690->set_end(local_end);
+        }
         base.interpolation_160.reset_timer();
         base.flags.word_04 = base.flags.word_04 | 2;
         break;
