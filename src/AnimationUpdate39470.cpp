@@ -1498,29 +1498,35 @@ LAB_0042df8e:
       case 99: {
 
         float local_768;
-        std::uint32_t local_6d4;
-        std::uint32_t local_6cc;
+        float local_tangent_start_zero;
+        float local_tangent_end_zero;
         float local_2a0;
         std::uint32_t local_29c;
 
+        auto* local_duration_owner = &base.interpolation_320;
         if ((instruction->operand_flags & 1U) == 0) {
           local_29c = (&instruction->first_operand)[0];
         }
         else {
           local_29c = this->integer_value((&instruction->first_operand)[0]);
         }
-        base.interpolation_320.set_duration(local_29c);
+        local_duration_owner->set_duration(local_29c);
 
-        local_6cc = 0;
-        base.interpolation_320.set_tangent_start(*reinterpret_cast<const float*>(&local_6cc));
+        auto* local_tangent_start_owner = &base.interpolation_320;
+        local_tangent_start_zero = 0.0f;
+        local_tangent_start_owner->set_tangent_start(local_tangent_start_zero);
 
-        local_6d4 = 0;
-        base.interpolation_320.set_tangent_end(*reinterpret_cast<const float*>(&local_6d4));
+        auto* local_tangent_end_owner = &base.interpolation_320;
+        local_tangent_end_zero = 0.0f;
+        local_tangent_end_owner->set_tangent_end(local_tangent_end_zero);
 
-        base.interpolation_320.set_mode((&instruction->first_operand)[1]);
+        auto* local_mode_owner = &base.interpolation_320;
+        local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
-        base.interpolation_320.set_start(*&base.field_3a0);
+        auto* local_start_owner = &base.interpolation_320;
+        local_start_owner->set_start(*&base.field_3a0);
 
+        auto* local_end_owner = &base.interpolation_320;
         if ((instruction->operand_flags & 4U) == 0) {
           local_2a0 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
@@ -1528,7 +1534,7 @@ LAB_0042df8e:
           local_2a0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         local_768 = local_2a0;
-        base.interpolation_320.set_end(*reinterpret_cast<const float*>(&local_768));
+        local_end_owner->set_end(local_768);
         base.interpolation_320.reset_timer();
         break;
       }

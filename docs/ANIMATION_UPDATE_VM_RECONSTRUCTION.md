@@ -35,10 +35,10 @@ it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
 Current whole-function candidate metrics are **40,232B contribution**
-(**39,592B code + 640B switch table**), **8,555 code instructions**, frame
+(**39,592B code + 640B switch table**), **8,556 code instructions**, frame
 `0x814`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **52,216B** aggregate offset
+physical E8 offsets match **14/505** with **52,253B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is now 16 bytes
 larger. The raw code-length delta is +122B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -126,11 +126,28 @@ heads / 5 calls** in native. Together with case `0x54`, the three owner
 pointer lifetimes are recovered without synthetic storage or padding.
 
 The focused whole-function result is now **40,232B contribution**
-(**39,592B code + 640B switch table**), **8,555 heads**, frame `0x814`,
-505/505 call-target order, and **14/505** physical call sites with **52,216B**
+(**39,592B code + 640B switch table**), **8,556 heads**, frame `0x814`,
+505/505 call-target order, and **14/505** physical call sites with **52,253B**
 aggregate offset distance. The candidate code is 122 bytes longer than the
-39,470-byte native body, has 4 fewer instruction heads and a 16-byte larger
+39,470-byte native body, has 3 fewer instruction heads and a 16-byte larger
 stack frame. The parent remains NONEXACT.
+
+## 2026-12-04 opcode 0x63 interpolation receiver-pointer lifetimes
+
+Opcode `0x63` (decimal case 99) has the same receiver-lifetime pattern as
+`0x64`: the native code materializes six separate pointers to
+`base.interpolation_320` around the duration, tangent-start, tangent-end,
+mode, start, and end setter calls. The source now models all six owners as
+natural `auto*` locals in the native statement order. The two zero tangent
+values are real `float` temporaries initialized with `0.0f`, so MSVC emits
+the native `xorps xmm0,xmm0` / `movss [ebp-...],xmm0` stores rather than
+integer immediate stores.
+
+The block now measures **449B/94 heads/9 calls** versus native
+**461B/99 heads/9 calls**. The six receiver-pointer stores and both SSE zero
+stores are recovered; five native one-byte NOPs at call boundaries remain
+unexplained, along with the remaining instruction/encoding differences. No
+NOPs or padding are added to imitate them.
 
 ## 2026-12-04 opcode 0x64 receiver-pointer lifetimes
 
@@ -201,7 +218,7 @@ counts (444B/97/8 and 421B/89/6). The 0x77 block is **427B/89 heads/6 calls**
 versus native **421B/89/6**; its handle slot remains a six-byte local codegen
 frontier. The complete parent-pointer recovery increases the whole-function
 frame to `0x814`, 16 bytes above native `0x804`, and worsens physical call-site
-convergence to 14/505 with 52,216B aggregate offset distance. Local block
+convergence to 14/505 with 52,253B aggregate offset distance. Local block
 parity is not whole-function exactness.
 
 ## 2026-11-28 math-adapter identity correction
@@ -875,11 +892,11 @@ ownership recovery, not an exact relocation-site claim.
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
 functions. The current candidate contribution is 40,232B (39,592B code +
-640B compiler switch table) with 8,555 decoded code instructions and a 0x814
+640B compiler switch table) with 8,556 decoded code instructions and a 0x814
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
 sub esp, 0x804; the candidate is 122 code bytes longer, has 4 fewer instruction
 heads and is 16 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 52,216B aggregate offset
+native order, and 14 physical E8 sites now match with 52,253B aggregate offset
 distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
@@ -903,7 +920,9 @@ The current focused Boss probe compiles the full 161-opcode source and verifies
 all 505 original E8 destinations and their complete order. It checks the
 natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
-and opcode 0x64's native receiver-pointer and float-zero SSE sequences
+and opcode 0x63's six interpolation receiver-pointer lifetimes and two
+float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
+opcode 0x64's native receiver-pointer and float-zero SSE sequences
 (455B/94 heads versus 461B/99 native), opcode 0x33's NaN-safe complemented
 comparison/skip block (864B/200 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw

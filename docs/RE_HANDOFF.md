@@ -54,13 +54,16 @@ EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
 parent-pointer store ordered after the flag branch as in native (71/89
 normalized heads). For 0x78, `local_114` first holds `this` as the parent
 pointer and is then reused for the resolved child pointer.
-Opcode 0x64 retains its six nonvolatile receiver-pointer lifetimes and two
-float-zero SSE stores; it is 455B/94 heads/9 calls versus 461B/99 native.
+Opcode 0x63 now retains six interpolation receiver-pointer lifetimes and two
+float-zero SSE temporaries; it is 449B/94 heads/9 calls versus 461B/99 native,
+with five native call-boundary NOPs still unexplained. Opcode 0x64 retains its
+six nonvolatile receiver-pointer lifetimes and two float-zero SSE stores; it
+is 455B/94 heads/9 calls versus 461B/99 native.
 
 Current whole-function candidate: **40,232B contribution** (39,592B code +
-640B switch table), **8,555 heads**, frame `0x814` versus native `0x804`,
+640B switch table), **8,556 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **52,216B** aggregate offset distance. Restoring six real
+sites matching with **52,253B** aggregate offset distance. Restoring six real
 parent-pointer lifetimes improves those six local blocks but increases the
 frame by 16 bytes and worsens the global call-site frontier; the Boss remains
 NONEXACT. Continue within `Animation::update` with the 0x77 handle-slot,

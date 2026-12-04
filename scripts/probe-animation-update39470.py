@@ -30,7 +30,7 @@ SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
 CANDIDATE_SIZE=40232
 CANDIDATE_CODE_SIZE=39592
-CANDIDATE_INSTRUCTIONS=8555
+CANDIDATE_INSTRUCTIONS=8556
 CANDIDATE_STACK_FRAME=0x814
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=52216
+CANDIDATE_CALL_OFFSET_DELTA=52253
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -134,6 +134,11 @@ def compile_candidate(original_targets):
  assert 'local_5c0->spawn_child_and_update(local_118,local_5bc,0);' in text
  assert 'EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);\n        Animation* const local_5c4 = this;' in text
  assert 'local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this' in text
+ case63=text[text.index('case 99: {'):text.index('case 100: {')]
+ for owner in ('local_duration_owner','local_tangent_start_owner','local_tangent_end_owner','local_mode_owner','local_start_owner','local_end_owner'):
+  assert f'auto* {owner} = &base.interpolation_320;' in case63
+ assert 'float local_tangent_start_zero;' in case63 and 'float local_tangent_end_zero;' in case63
+ assert 'local_tangent_start_zero = 0.0f;' in case63 and 'local_tangent_end_zero = 0.0f;' in case63
  assert 'local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        if ((base.flags.word_04 >> 0x12 & 1) != 0)' in text
  assert 'Animation* const local_580 = this;' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_560 = this->integer_value((&instruction->first_operand)[0]);' in text
@@ -532,7 +537,7 @@ def compile_candidate(original_targets):
      (0x74,146,34,3,146,34), (0x75,146,34,3,146,34),
      (0x76,146,34,3,146,34), (0x77,421,89,6,427,89),
      (0x78,444,97,8,444,97), (0x7A,150,36,3,150,36),
-     (0x7C,421,89,6,421,89)):
+     (0x7C,421,89,6,421,89), (99,461,99,9,449,94)):
   native_start=native_switch_entries[dispatch_case]
   native_end=min((x for x in native_switch_entries if x>native_start),default=0x00434FFE)
   candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
@@ -730,6 +735,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: six discarded child/effect parent-pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78/0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
+ print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes and two float-zero SSE temporaries; 449B/94 heads/9 calls vs native 461B/99/9; no synthetic NOPs')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 864B/200 heads vs native 859B/200 heads')
