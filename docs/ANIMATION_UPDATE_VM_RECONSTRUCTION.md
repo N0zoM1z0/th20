@@ -315,14 +315,14 @@ ABI receiver; it avoids MSVC's unnecessary saved-receiver local and matches
 the native argument-before-receiver setup. No inline assembly, padding, or
 synthetic instructions are involved.
 
-The focused candidate at this checkpoint measures **39,916B** (**39,276B code
-+ 640B switch table**), **8,502 code instruction heads**, frame `0x7E4`, 505 E8
+The focused candidate at this checkpoint measures **40,004B** (**39,364B code
++ 640B switch table**), **8,521 code instruction heads**, frame `0x7E4`, 505 E8
 calls and 214 DIR32 relocations. The full 505/505 call-target order remains
-exact. The physical E8-site count is **15/505**, with aggregate offset distance
-**26,584B** after recovering the indexed operand-address sequences in dispatch
-cases 8–27. The current frame is 32 bytes below native `0x804`, the code body
-is 194 bytes shorter than native, and 55 HIGHLOW fields / ordinary instruction
-bytes remain unresolved. The VM parent remains NONEXACT.
+exact. The physical E8-site count is **14/505**, with aggregate offset distance
+**19,327B** after recovering indexed operand-address sequences in dispatch
+cases 7, 8–27, 28–35 and 39. The current frame is 32 bytes below native `0x804`,
+the code body is 106 bytes shorter than native, and 55 HIGHLOW fields /
+ordinary instruction bytes remain unresolved. The VM parent remains NONEXACT.
 
 ## 2026-12-04 opcode cases 8–27: native indexed operand-address lowering
 
@@ -350,6 +350,27 @@ ordinary instruction bytes, the 55 native HIGHLOW fields and the 32B frame
 difference remain unresolved. This is a major structural convergence step,
 not an exactness claim.
 
+## 2026-12-04 opcode cases 7, 28–35 and 39: indexed operand-address lowering
+
+The same native indexed-address pattern extends beyond the first twenty
+arithmetic cases. Dispatch case 7 (float assignment), cases 28–35 (random,
+trigonometric and angle operations), and case 39 (integer decrement/loop) also
+pass an indexed operand address to `float_argument` or `integer_argument`.
+Their previous C++ passed the base pointer and lost the native `imul`/`lea`
+sequence; their flagged value conversions also needed the native conversion-
+first branch layout. The source now uses the indexed `[0]` address expression
+and the native JE-to-raw branch order in all ten blocks.
+
+The focused probe confirms that these ten blocks now match native byte extent,
+instruction-head count, relative E8 positions and IMUL count. They restore a
+further **90B** of original C++ code. The candidate grows from **39,916B to
+40,004B** (39,364B code + 640B switch table), from 8,502 to **8,521** code
+instruction heads. All 505 call targets remain in original order; physical E8
+matches are 14/505 and aggregate offset distance improves from 26,584B to
+**19,327B**. The body is now only **106B** shorter than native. The stack frame
+remains `0x7E4` (32B below `0x804`); instruction bytes and 55 HIGHLOW fields
+remain unresolved. The parent is still NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -360,12 +381,12 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,916B COFF contribution**: **39,276B
-code plus the 640B 160-entry compiler switch table**, 8,502 code instructions,
+The current focused candidate is **40,004B COFF contribution**: **39,364B
+code plus the 640B 160-entry compiler switch table**, 8,521 code instructions,
 frame `0x7E4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 194 bytes shorter
+53 external data/constructor/cookie references). The code is 106 bytes shorter
 than the original 39,470B body. All **505/505 call-target positions** match
-the original native sequence; 15/505 physical E8 sites align with 26,584B
+the original native sequence; 14/505 physical E8 sites align with 19,327B
 aggregate offset distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the

@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39916
-CANDIDATE_CODE_SIZE=39276
-CANDIDATE_INSTRUCTIONS=8502
+CANDIDATE_SIZE=40004
+CANDIDATE_CODE_SIZE=39364
+CANDIDATE_INSTRUCTIONS=8521
 CANDIDATE_STACK_FRAME=0x7e4
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -38,8 +38,8 @@ CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
-CANDIDATE_CALL_OFFSET_DELTA=26584
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
+CANDIDATE_CALL_OFFSET_DELTA=19327
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -190,6 +190,12 @@ def compile_candidate(original_targets):
           or 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in block),dispatch_case
   conversion_count=len(re.findall(r'if \(\(instruction->operand_flags & [^\n]+\) != 0\)',block))
   assert conversion_count==(1 if dispatch_case<17 else 2),(dispatch_case,conversion_count)
+ for dispatch_case in (7,*range(0x1c,0x24),0x27):
+  block=source_case_blocks[dispatch_case]
+  assert ('integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0]' in block
+          or 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in block),dispatch_case
+  conversion_count=len(re.findall(r'if \(\(instruction->operand_flags & [^\n]+\) != 0\)',block))
+  assert conversion_count==1,(dispatch_case,conversion_count)
  assert 'native_animation_opcode_dispatch_435284[0x27c]' in text
  assert 'switch(native_animation_opcode_dispatch_435284[local_e0])' in text
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -312,6 +318,28 @@ def compile_candidate(original_targets):
   assert native_imul==candidate_imul,(dispatch_case,native_imul,candidate_imul)
   operand_index_case_counts.append((len(candidate_block),len(candidate_block_ins),len(candidate_block_calls),candidate_imul))
  assert len(operand_index_case_counts)==20
+ extra_operand_index_cases=(7,*range(28,36),39)
+ extra_operand_index_case_counts=[]
+ for dispatch_case in extra_operand_index_cases:
+  native_start=native_switch_entries[dispatch_case]
+  native_end=min(x for x in native_switch_entries if x>native_start)
+  candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
+  candidate_end=min(int(x['section_delta']) for _,x in candidate_label_entries
+                    if int(x['section_delta'])>candidate_start)
+  native_block=pe.raw_at(image,base,sections,native_start,native_end-native_start)
+  candidate_block=body[candidate_start:candidate_end]
+  native_block_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_block,native_start))
+  candidate_block_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(candidate_block,candidate_start))
+  native_block_calls=[x.address-native_start for x in native_block_ins if x.size==5 and x.bytes[0]==0xE8]
+  candidate_block_calls=[x.address-candidate_start for x in candidate_block_ins if x.size==5 and x.bytes[0]==0xE8]
+  native_imul=sum(x.mnemonic=='imul' for x in native_block_ins)
+  candidate_imul=sum(x.mnemonic=='imul' for x in candidate_block_ins)
+  assert len(native_block)==len(candidate_block),(dispatch_case,len(native_block),len(candidate_block))
+  assert len(native_block_ins)==len(candidate_block_ins),(dispatch_case,len(native_block_ins),len(candidate_block_ins))
+  assert native_block_calls==candidate_block_calls,(dispatch_case,native_block_calls,candidate_block_calls)
+  assert native_imul==candidate_imul,(dispatch_case,native_imul,candidate_imul)
+  extra_operand_index_case_counts.append((len(candidate_block),len(candidate_block_ins),len(candidate_block_calls),candidate_imul))
+ assert len(extra_operand_index_case_counts)==10
  matched_call_sites=sum(a==b for a,b in zip(native_calls,candidate_calls))
  call_offset_delta=sum(abs(a-b) for a,b in zip(native_calls,candidate_calls))
  candidate_sequence=candidate_call_target_sequence(relocations)
@@ -363,6 +391,7 @@ def compile_candidate(original_targets):
  assert all(external_dir32[symbol]==count for symbol,count in expected_owner_relocations.items()),external_dir32
  print(f'PASS source compile and opcode coverage: {len(cases)} explicit cases + default sentinel (native 0xA0 maps to 0x0042B8D3)')
  print('PASS dispatch cases 8..27: all 20 native block extents, instruction counts, E8 offsets and IMUL counts match')
+ print('PASS dispatch cases 7, 28..35 and 39: all 10 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS opcode 2/3 switch blocks: native case2/case3 635/27B; candidate 642/27B; case3 instruction forms match')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
