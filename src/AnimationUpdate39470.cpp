@@ -1051,8 +1051,10 @@ LAB_0042df8e:
         else {
           local_1f0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
-        Vector3 local_end(local_1f8,local_1f4,local_1f0);
-        local_630->set_end(local_end);
+        {
+          Vector3 local_end(local_1f8,local_1f4,local_1f0);
+          local_630->set_end(local_end);
+        }
         base.interpolation_8c.reset_timer();
         break;
       }
@@ -1334,45 +1336,44 @@ LAB_0042df8e:
         float local_268;
         float local_264;
         std::uint32_t local_260;
-        VectorInterpolation* local_mode_owner;
-        Motion* local_start_owner;
+        {
+          if ((instruction->operand_flags & 1U) != 0) {
+            local_260 = this->integer_value((&instruction->first_operand)[0]);
+          }
+          else {
+            local_260 = (&instruction->first_operand)[0];
+          }
+          base.interpolation_160.set_duration(local_260);
 
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_260 = (&instruction->first_operand)[0];
+          auto* local_tangent_start_owner = &base.interpolation_160;
+          local_tangent_start_owner->set_tangent_start(native_zero_position);
+
+          auto* local_tangent_end_owner = &base.interpolation_160;
+          local_tangent_end_owner->set_tangent_end(native_zero_position);
+
+          auto* local_mode_owner = &base.interpolation_160;
+          local_mode_owner->set_mode((&instruction->first_operand)[1]);
+          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_160.start);
+          local_start_owner->set_position(base.vector_38);
         }
-        else {
-          local_260 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        base.interpolation_160.set_duration(local_260);
-
-        base.interpolation_160.set_tangent_start(native_zero_position);
-
-        base.interpolation_160.set_tangent_end(native_zero_position);
-
-        local_mode_owner = &base.interpolation_160;
-        local_mode_owner->set_mode((&instruction->first_operand)[1]);
-
-        local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_160.start);
-        { local_start_owner->set_position(base.vector_38); }
-
         auto* local_690 = &base.interpolation_160;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_26c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
+        if ((instruction->operand_flags & 4U) != 0) {
           local_26c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_268 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_26c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        if ((instruction->operand_flags & 8U) != 0) {
           local_268 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_264 = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
+        else {
+          local_268 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
+        if ((instruction->operand_flags & 0x10U) != 0) {
+          local_264 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
         else {
-          local_264 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
+          local_264 = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
         }
         {
           Vector3 local_end(local_26c,local_268,local_264);

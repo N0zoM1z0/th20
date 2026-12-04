@@ -41,14 +41,17 @@ operand-1 then operand-0 order before calling `polar_components`; its 327B/75
 head/5-call block aligns 73/75 normalized heads. The opcode-2/3 function-owned
 instruction streams match. Opcode 0x33 uses the
 NaN-safe complemented comparison predicate to preserve the true/false skip
-destinations; it is 862B/200 heads/17 calls versus 859B/200/17 native (3B
-remain; instruction-head count now matches). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
+destinations; it is 861B/199 heads/17 calls versus 859B/200/17 native (2B
+remain; one instruction head remains missing). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
 JE-to-raw polarity and match the native 10-JE/1-JNE/12-JMP branch profile
 (1348B/281 heads/21 calls; normalized instruction alignment 118/281).
 
 The 0x54, 0x66, and 0x6B branches materialize native vector_50/vector_68/
 vector_58 owner pointers as local stack spills/reloads; each is 401B/88 heads
-versus 402B/89 native. Opcodes 0x4F/0x52 keep named Vector3 end objects.
+versus 402B/89 native. Opcode 0x4F encloses its end Vector3 constructor/setter in a natural scope and
+now matches 707B/153/13 native with all five call-boundary NOPs. Opcode 0x52
+uses native helper-fallthrough/JE-to-raw operand selectors, distinct mode/start
+receivers and two scoped setter NOPs; it matches 668B/141/12 native.
 The five discarded child-spawn branches 0x72-0x76 now materialize their
 separate parent Animation pointers and each match native block extent/head/call
 counts (146B/34/3). Opcode 0x7A preserves its separate parent pointer in the
@@ -69,15 +72,15 @@ likewise restores five setter-scope NOPs and has 460B/99/9 versus 461B/99/9
 native.
 
 Current whole-function candidate: **40,240B contribution** (39,600B code +
-640B switch table), **8,566 heads**, frame `0x814` versus native `0x804`,
+640B switch table), **8,568 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **54,699B** aggregate offset distance. Relative to the
+sites matching with **54,935B** aggregate offset distance. Relative to the
 4434f0a7 baseline, the combined case63/64 setter scopes and case69 receiver
 reuse reduce the contribution by 24 bytes, shrink the frame by 8 bytes, and
-improve aggregate call-site distance by 8,050 bytes. The Boss remains NONEXACT.
+improve aggregate call-site distance by 7,239 bytes. The Boss remains NONEXACT.
 Opcode 0x52 now matches 668B/141/12 exactly, including both native
 call-boundary NOPs from natural C++ scopes. Continue within `Animation::update`
-with five missing native call-boundary NOPs (one each in 0x4F, 0x5C, 0x54,
+with four missing native call-boundary NOPs (one each in 0x5C, 0x54,
 0x6B, and 0x66), plus nine candidate-only call-NOPs (0x69, 0x5C, 0x50 twice,
 0x55 twice, 0x9E, 0x9F, 0x25). Then continue with the 0x77 handle slot and
 stack-slot reuse. Do not run an unrelated full cold replay. New
