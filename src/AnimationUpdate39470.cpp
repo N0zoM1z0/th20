@@ -2966,10 +2966,13 @@ LAB_0042df8e:
         else {
           local_4e4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        polar_components(
-            this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0),
-            this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1),
-            local_4e4,local_4e0);
+        local_748 = this->float_argument(
+            &reinterpret_cast<float*>(&instruction->first_operand)[1],
+            static_cast<std::uint16_t>(instruction->operand_flags),1);
+        local_74c = this->float_argument(
+            &reinterpret_cast<float*>(&instruction->first_operand)[0],
+            static_cast<std::uint16_t>(instruction->operand_flags),0);
+        polar_components(local_74c,local_748,local_4e4,local_4e0);
         break;
       }
       case 0x25: {

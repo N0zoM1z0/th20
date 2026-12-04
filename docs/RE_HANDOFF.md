@@ -36,7 +36,10 @@ focused compiler probe are in
 [Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
 and `scripts/probe-animation-update39470.py`.
 
-The opcode-2/3 function-owned instruction streams match. Opcode 0x33 uses the
+Opcode 0x24 now stores its two writable `float_argument` pointers in native
+operand-1 then operand-0 order before calling `polar_components`; its 327B/75
+head/5-call block aligns 73/75 normalized heads. The opcode-2/3 function-owned
+instruction streams match. Opcode 0x33 uses the
 NaN-safe complemented comparison predicate to preserve the true/false skip
 destinations; it is 862B/200 heads/17 calls versus 859B/200/17 native (3B
 remain). Opcode 0x5C's ten operand selectors use native helper-fallthrough /

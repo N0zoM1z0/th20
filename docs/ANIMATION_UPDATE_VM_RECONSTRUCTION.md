@@ -132,6 +132,17 @@ aggregate offset distance. The candidate code is 122 bytes longer than the
 39,470-byte native body, has 3 fewer instruction heads and a 16-byte larger
 stack frame. The parent remains NONEXACT.
 
+## 2026-12-04 opcode 0x24 float-argument pointer lifetimes
+
+Opcode `0x24` obtains two writable operand pointers from
+`Animation::float_argument`. The native code stores the operand-1 result in
+`local_748`, then the operand-0 result in `local_74c`, and passes those named
+pointers to `polar_components`. The source now preserves that order instead
+of embedding both helper calls in the argument list. The block remains
+**327B/75 heads/5 calls**, matching native extent and call count, and its
+normalized instruction alignment improves to **73/75 heads**. Whole-function
+metrics are unchanged; this is a source-lifetime and evaluation-order recovery.
+
 ## 2026-12-04 opcode 0x63 interpolation receiver-pointer lifetimes
 
 Opcode `0x63` (decimal case 99) has the same receiver-lifetime pattern as
@@ -920,8 +931,9 @@ The current focused Boss probe compiles the full 161-opcode source and verifies
 all 505 original E8 destinations and their complete order. It checks the
 natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
-and opcode 0x63's six interpolation receiver-pointer lifetimes and two
-float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
+and opcode 0x24's ordered float_argument pointer lifetimes (327B/75 heads/5
+calls, 73/75 normalized heads), opcode 0x63's six interpolation receiver-pointer
+lifetimes and two float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
 opcode 0x64's native receiver-pointer and float-zero SSE sequences
 (455B/94 heads versus 461B/99 native), opcode 0x33's NaN-safe complemented
 comparison/skip block (864B/200 heads versus 859B/200), opcode 0x5C's ten

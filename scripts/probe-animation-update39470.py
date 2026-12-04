@@ -126,6 +126,10 @@ def compile_candidate(original_targets):
  assert 'local_57c->spawn_child(local_558,local_780,0);' in text
  assert 'local_5a4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_5a0 = this;' in text
  assert 'local_5a4->spawn_child(local_100,local_5a0,4);' in text
+ case24=text[text.index('case 0x24: {'):text.index('case 0x25: {')]
+ assert 'local_748 = this->float_argument(' in case24 and 'local_74c = this->float_argument(' in case24
+ assert case24.index('local_748 = this->float_argument(') < case24.index('local_74c = this->float_argument(')
+ assert 'polar_components(local_74c,local_748,local_4e4,local_4e0);' in case24
  assert 'local_59c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_598 = this;' in text
  assert 'local_59c->spawn_child(local_fc,local_598,2);' in text
  assert 'local_5ac = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_5a8 = this;' in text
@@ -249,8 +253,8 @@ def compile_candidate(original_targets):
   conversion_count=len(re.findall(r'if \(\(instruction->operand_flags & [^\n]+\) != 0\)',block))
   assert conversion_count==1,(dispatch_case,conversion_count)
  case24=text[text.index('case 0x24: {'):text.index('case 0x25: {')]
- assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case24
- assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case24
+ assert 'local_748 = this->float_argument(' in case24
+ assert 'local_74c = this->float_argument(' in case24
  case25=text[text.index('case 0x25: {'):text.index('case 0x6e: {')]
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case25
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case25
@@ -535,7 +539,8 @@ def compile_candidate(original_targets):
  for dispatch_case, native_extent, native_heads, native_call_count, candidate_extent, candidate_heads in (
      (0x72,146,34,3,146,34), (0x73,146,34,3,146,34),
      (0x74,146,34,3,146,34), (0x75,146,34,3,146,34),
-     (0x76,146,34,3,146,34), (0x77,421,89,6,427,89),
+     (0x24,327,75,5,327,75), (0x76,146,34,3,146,34),
+     (0x77,421,89,6,427,89),
      (0x78,444,97,8,444,97), (0x7A,150,36,3,150,36),
      (0x7C,421,89,6,421,89), (99,461,99,9,449,94)):
   native_start=native_switch_entries[dispatch_case]
@@ -735,6 +740,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: six discarded child/effect parent-pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78/0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
+ print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
  print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes and two float-zero SSE temporaries; 449B/94 heads/9 calls vs native 461B/99/9; no synthetic NOPs')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
