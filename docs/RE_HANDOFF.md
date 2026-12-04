@@ -42,8 +42,8 @@ owner pointers as local stack spills/reloads; each is 401B/88 heads versus
 0x77/0x7C now keep named AnimationHandles and separate parent pointers; 0x7C
 is 421B/89 heads/6 calls, matching the native extent/head/call counts, while
 0x77 is 427B/89/6 versus 421B/89/6 due to two longer handle-address LEAs.
-Opcode 0x64 now materializes the three native receiver-pointer lifetimes
-before the tangent-zero stores and end-value conversion; it is 455B/94 heads/
+Opcode 0x64 now materializes six nonvolatile native receiver-pointer lifetimes
+for duration, both tangent zeros, mode, start, and end; it is 455B/94 heads/
 9 calls versus 461B/99 native. The focused probe passes, and all 505 call
 targets remain in native order. The parent remains
 NONEXACT: candidate frame 0x7FC versus native 0x804; 26/505 physical call

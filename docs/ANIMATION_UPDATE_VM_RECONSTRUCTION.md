@@ -66,9 +66,9 @@ xorps xmm0,xmm0 / movss [ebp-...],xmm0 pairs.
 
 The integer and float operand branches now put the flagged conversion path
 first and let the raw operand path fall through, matching the native
-JE-to-raw shape. The duration, tangent-start, tangent-end, and end-value receivers are
-materialized at their native statement boundaries. The case retains all nine
-native call targets and compiles to
+JE-to-raw shape. Six nonvolatile receiver locals now model the native duration, tangent-start,
+tangent-end, mode, start, and end setter calls at their original statement
+boundaries. The case retains all nine native call targets and compiles to
 455B / 94 instruction heads, compared with 461B / 99 heads in the original.
 The native-form SSE zero stores are retained; branch layout and stack-slot
 length differences remain open, so this is not an exact case claim.
@@ -129,12 +129,13 @@ stack frame. The parent remains NONEXACT.
 
 ## 2026-12-04 opcode 0x64 receiver-pointer lifetimes
 
-The native case 0x64 saves a separate receiver pointer before each tangent
-zero is written and before the flagged end-value conversion begins. The
-candidate had computed the receiver at the setter call sites, moving those
-address calculations after the float stores/conversion. The source now
-materializes three natural pointer locals at the corresponding statement
-boundaries and invokes the tangent/end setters through them. The candidate
+The native case 0x64 saves a separate receiver pointer for duration,
+tangent-start, tangent-end, mode, start, and end. The candidate had used only
+the duration pointer and computed the other receivers at their setter call
+sites, moving those address calculations after the float stores/conversion.
+The source now materializes six ordinary, nonvolatile pointer locals at the
+corresponding statement boundaries and invokes each setter through its own
+receiver. The candidate
 case is **455B / 94 heads / 9 calls** versus **461B / 99 heads / 9 calls** in
 native. Both native-form `XORPS` / `MOVSS` zero stores and all nine calls are
 retained. Five instruction heads remain different, including three native

@@ -171,6 +171,10 @@ def compile_candidate(original_targets):
  assert 'local_tangent_start_owner->set_tangent_start(local_6f0);' in case100
  assert 'auto* local_tangent_end_owner = &base.interpolation_34c;' in case100
  assert 'local_tangent_end_owner->set_tangent_end(local_6f8);' in case100
+ assert 'auto* local_mode_owner = &base.interpolation_34c;' in case100
+ assert 'local_mode_owner->set_mode((&instruction->first_operand)[1]);' in case100
+ assert 'auto* local_start_owner = &base.interpolation_34c;' in case100
+ assert 'local_start_owner->set_start(*&base.field_3a4);' in case100
  assert 'auto* local_end_owner = &base.interpolation_34c;' in case100
  assert 'local_end_owner->set_end(*reinterpret_cast<const float*>(&local_708));' in case100
  assert 'if ((instruction->operand_flags & 1U) != 0) {' in case100
@@ -550,13 +554,15 @@ def compile_candidate(original_targets):
  native_case5c_branches={name:sum(x.mnemonic==name for x in native_case5c_ins) for name in ('je','jne','jmp')}
  candidate_case5c_branches={name:sum(x.mnemonic==name for x in candidate_case5c_ins) for name in ('je','jne','jmp')}
  assert native_case5c_branches==candidate_case5c_branches=={'je':10,'jne':1,'jmp':12}
- # Opcode 0x64 has three distinct native receiver-pointer lifetimes: one
- # before each zero tangent store and one before the flagged end-value read.
+ # Opcode 0x64 has six distinct native receiver-pointer lifetimes: duration,
+ # both tangent zero stores, mode, start, and flagged end-value conversion.
  case64=text[text.index('case 100: {'):text.index('case 0x36: {')]
  assert case64.index('auto* local_tangent_start_owner = &base.interpolation_34c;') < case64.index('local_6f0 = 0.0f;')
  assert 'local_tangent_start_owner->set_tangent_start(local_6f0);' in case64
  assert case64.index('auto* local_tangent_end_owner = &base.interpolation_34c;') < case64.index('local_6f8 = 0.0f;')
  assert 'local_tangent_end_owner->set_tangent_end(local_6f8);' in case64
+ assert 'local_mode_owner->set_mode((&instruction->first_operand)[1]);' in case64
+ assert 'local_start_owner->set_start(*&base.field_3a4);' in case64
  assert case64.index('auto* local_end_owner = &base.interpolation_34c;') < case64.index('if ((instruction->operand_flags & 4U) != 0)')
  assert 'local_end_owner->set_end(*reinterpret_cast<const float*>(&local_708));' in case64
  native_case64_start=native_switch_entries[0x64]
@@ -700,7 +706,7 @@ def compile_candidate(original_targets):
  print('PASS dispatch cases 7, 28..35 and 39: all 10 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS polar dispatch case36: exact 327B/75-head block; case37: 16B native temporary copy recovered, only one compiler NOP remains')
  print('PASS opcode 2/3 switch blocks: function-owned native/candidate case2 628B/127 heads and case3 27B/5 heads; normalized instruction streams match; two Ghidra-unowned gaps excluded')
- print('PASS opcode 0x64: native-order tangent/end receiver lifetimes retain two XORPS/MOVSS zero stores; case is 455B/94 heads vs native 461B/99 heads with all 9 calls retained')
+ print('PASS opcode 0x64: six nonvolatile receiver-pointer lifetimes retain native call ordering and two XORPS/MOVSS zero stores; case is 455B/94 heads vs native 461B/99 heads with all 9 calls retained')
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
  print('PASS opcodes 0x77/0x7C: separate parent-pointer and named AnimationHandle lifetimes; case 0x77 is 427B/89 heads vs 421B/89, case 0x7C is 421B/89 vs 421B/89; all six calls retained')

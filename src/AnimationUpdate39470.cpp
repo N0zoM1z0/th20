@@ -1546,9 +1546,11 @@ LAB_0042df8e:
         local_6f8 = 0.0f;
         local_tangent_end_owner->set_tangent_end(local_6f8);
 
-        base.interpolation_34c.set_mode((&instruction->first_operand)[1]);
+        auto* local_mode_owner = &base.interpolation_34c;
+        local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
-        base.interpolation_34c.set_start(*&base.field_3a4);
+        auto* local_start_owner = &base.interpolation_34c;
+        local_start_owner->set_start(*&base.field_3a4);
 
         auto* local_end_owner = &base.interpolation_34c;
         if ((instruction->operand_flags & 4U) != 0) {
