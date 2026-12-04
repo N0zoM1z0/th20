@@ -187,13 +187,16 @@ helpers. Each of the five blocks now matches native extent, instruction-head
 count, and call count: **146B/34 heads/3 calls** apiece. This recovered ten
 instruction heads and 60 bytes of real local code, not padding.
 
-The `0x77` and `0x7C` writeback paths retain named parent pointers and named
-`AnimationHandle` locals; `0x78` assigns `this` to `local_114` immediately
-after the previous-file lookup, passes it to `spawn_child_and_update`, then
-reuses the same local for `local_handle.resolve()`. The 0x78 and 0x7C blocks
-match native extent/head/call counts (444B/97/8 and 421B/89/6). The 0x77
-block is currently **427B/89 heads/6 calls** versus native **421B/89/6**;
-its handle slot remains a six-byte local codegen frontier. The complete
+The `0x77` parent pointer is now a const pointer initialized after the flag
+branch, matching the native store order; its normalized instruction alignment
+improves to 71/89 heads. The `0x77` and `0x7C` writeback paths retain named
+parent pointers and named `AnimationHandle` locals; `0x78` assigns `this` to
+`local_114` immediately after the previous-file lookup, passes it to
+`spawn_child_and_update`, then reuses the same local for
+`local_handle.resolve()`. The 0x78 and 0x7C blocks match native extent/head/call
+counts (444B/97/8 and 421B/89/6). The 0x77 block is **427B/89 heads/6 calls**
+versus native **421B/89/6**; its handle slot remains a six-byte local codegen
+frontier. The complete
 parent-pointer recovery increases the whole-function frame to `0x810`,
 12 bytes above native `0x804`, and worsens physical call-site convergence to
 14/505 with 45,966B aggregate offset distance. Local block parity is not

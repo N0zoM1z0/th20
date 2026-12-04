@@ -132,7 +132,8 @@ def compile_candidate(original_targets):
  assert 'local_5ac->spawn_child(local_104,local_5a8,6);' in text
  assert 'local_5c0 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_5bc = this;' in text
  assert 'local_5c0->spawn_child_and_update(local_118,local_5bc,0);' in text
- assert 'local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_580 = this;\n        if ((base.flags.word_04 >> 0x12 & 1) != 0)' in text
+ assert 'local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        if ((base.flags.word_04 >> 0x12 & 1) != 0)' in text
+ assert 'Animation* const local_580 = this;' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_560 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'local_590 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        Animation* local_58c = this;\n        if ((base.flags.word_04 >> 0x12 & 1) != 0)' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_574 = this->integer_value((&instruction->first_operand)[0]);' in text
@@ -516,7 +517,8 @@ def compile_candidate(original_targets):
  # separately from the previous-file pointer, then constructs a four-byte
  # child handle in a local slot and resolves that same slot before writeback.
  case77=text[text.index('case 0x77: {'):text.index('case 0x7c: {')]
- assert 'Animation* local_580;' in case77 and 'local_580 = this;' in case77
+ assert 'Animation* const local_580 = this;' in case77
+ assert case77.index('local_55c = 0;') < case77.index('Animation* const local_580 = this;')
  assert 'AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);' in case77
  assert 'Animation* local_568 = local_handle.resolve();' in case77
  case7c=text[text.index('case 0x7c: {'):text.index('case 0x74: {')]

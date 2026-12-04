@@ -146,17 +146,16 @@ switchD_0042b8cc_caseD_a0:
       }
       case 0x77: {
         AnimationFile* local_584;
-        Animation* local_580;
         std::uint32_t local_55c;
         std::uint32_t local_560;
         local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-        local_580 = this;
         if ((base.flags.word_04 >> 0x12 & 1) != 0) {
           local_55c = 4;
         }
         else {
           local_55c = 0;
         }
+        Animation* const local_580 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_560 = this->integer_value((&instruction->first_operand)[0]);
         }

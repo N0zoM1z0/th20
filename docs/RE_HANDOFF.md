@@ -49,8 +49,10 @@ versus 402B/89 native. Opcodes 0x4F/0x52 keep named Vector3 end objects.
 The five discarded child-spawn branches 0x72-0x76 now materialize their
 separate parent Animation pointers and each match native block extent/head/call
 counts (146B/34/3). Opcodes 0x78 and 0x7C also match (444B/97/8 and 421B/89/6);
-0x77 remains 427B/89/6 versus 421B/89/6. For 0x78, `local_114` first holds
-`this` as the parent pointer and is then reused for the resolved child pointer.
+0x77 remains 427B/89/6 versus 421B/89/6, with its parent-pointer store now
+ordered after the flag branch as in native (71/89 normalized heads). For 0x78,
+`local_114` first holds `this` as the parent pointer and is then reused for the
+resolved child pointer.
 Opcode 0x64 retains its six nonvolatile receiver-pointer lifetimes and two
 float-zero SSE stores; it is 455B/94 heads/9 calls versus 461B/99 native.
 
