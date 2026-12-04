@@ -380,3 +380,41 @@ computes and spills the half before the getter, while the controls do not.
 Trace that tree/argument-lowering distinction before changing the nine-argument
 Draw renderer call. The parent remains NONEXACT; this trace earns no exactness
 credit and does not authorize padding, inline assembly, or a source shim.
+
+## 2026-12-04: Stack Allocation pass-dispatch call graph
+
+Static disassembly of the live C2 19.44.35207 image clarified that the
+`Stack Allocation` function at RVA `0x0F7604` is a pass driver, not a single
+allocator primitive. Its normal call sequence after the `RegSimpleAssign`
+wrapper is:
+
+| Caller RVA | Direct callee RVA | Dispatch path |
+| ---: | ---: | --- |
+| `0x0F769F` | `0x3153A0` | `RegSimpleAssign` wrapper |
+| `0x0F7717` | `0x1C92F8` | `0x4E9120` → `0x4E9150` → `0x1F5E90` |
+| `0x0F771F` | `0x1F6334` | `0x1F5E90` |
+| `0x0F7768` | `0x32C2E4` | `0x1F5E90` |
+| `0x0F77BD` | `0x2DC650` | `0x1F5E90` |
+| `0x0F7806` | `0x1F62C0` | `0x1F5E90` |
+| `0x0F784F` | `0x1F5E04` | `0x1F5E90` |
+| `0x0F78AC` | `0x284E94` | `0x1F5E90` |
+| `0x0F793B` | `0x287E00` | `0x1F5E90` |
+
+The thin wrappers mostly select an inner object at `+0x28` and forward to the
+same generic dispatcher. The `0x1C92F8` path adds two small forwarding stubs
+(`0x4E9120` and `0x4E9150`) before reaching it. In `0x1F5E90`, the dispatcher
+loads the inner object from `[R14+0x10]`, loads its first vtable entry, and
+executes `call RAX` at RVA `0x1F5F58`. At that call site, `R14` is the outer
+pass object, `RCX` is the inner method object, and `RAX` is the concrete
+virtual-method target. This is the next useful observation point for mapping
+pass objects to their actual algorithms.
+
+Caution: the strings `NColor`, `Liveness`, `SpillAvoid`, `Post Spill`, and
+`Insert Physreg Spills` are referenced from chained `.pdata` exception-cleanup
+ranges, not direct normal-path call sites. They are useful diagnostic labels,
+but are not by themselves proof of the function implementing a pass. The
+normal-path wrapper/call graph above is the stronger evidence. The next trace
+should capture `RAX`, `R14`, and `RCX` at `0x1F5F58`, restricted to the worker
+thread that entered `0x0F7604`, then disassemble the concrete targets. This is
+how we will identify the allocator stage that determines the four missing
+XMM1 reloads without guessing from pass names.
