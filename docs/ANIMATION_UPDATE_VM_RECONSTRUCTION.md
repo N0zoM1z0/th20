@@ -34,13 +34,13 @@ normalized instruction streams, branch destinations, and instruction sizes;
 it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
-Current whole-function candidate metrics are **40,144B contribution**
-(**39,504B code + 640B switch table**), **8,541 code instructions**, frame
+Current whole-function candidate metrics are **40,160B contribution**
+(**39,520B code + 640B switch table**), **8,543 code instructions**, frame
 `0x7FC`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets now match **26/505** with **16,400B** aggregate offset
+physical E8 offsets match **15/505** with **20,697B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is still 8 bytes
-short. The raw code-length delta is +34B; the original function has non-owned
+short. The raw code-length delta is +50B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
 parent remains **NONEXACT**.
 
@@ -74,13 +74,14 @@ The native-form SSE zero stores are retained; branch layout and stack-slot
 length differences remain open, so this is not an exact case claim.
 
 The focused probe pins these receiver lifetimes, float-zero SSE forms, and case-100 extent
-alongside the opcode-2/3 owned instruction streams. After the case-0x33
-comparison repair and case-0x54 pointer-lifetime recovery, whole-function
-metrics are 40,144B contribution (39,504B code + 640B switch table), 8,541
-code instructions, frame 0x7FC, 505 E8 calls, and 214 DIR32 relocations. All
-505/505 call-target positions remain in native order; physical E8 offsets are
-26/505 with 16,400B aggregate offset distance. The raw code-length delta is
-+34B and the frame remains 8 bytes below native 0x804. The parent is still
+alongside the opcode-2/3 owned instruction streams. At this checkpoint, after
+the case-0x33 comparison repair and case-0x54 pointer-lifetime recovery but
+before the later child-handle parent-pointer reuse, whole-function metrics
+were 40,144B contribution (39,504B code + 640B switch table), 8,541 code
+instructions, frame 0x7FC, 505 E8 calls, and 214 DIR32 relocations. All
+505/505 call-target positions remained in native order; physical E8 offsets
+were 26/505 with 16,400B aggregate offset distance. The raw code-length delta
+was +34B and the frame was 8 bytes below native 0x804. The parent remained
 NONEXACT.
 
 ## 2026-12-04 opcode 0x33 comparison/skip control flow
@@ -93,9 +94,10 @@ complemented predicate `if (!(local_550 <= local_54c)) goto LAB_00434dad;`;
 the true edge falls through to `LAB_00434d6a`. This preserves the unordered
 (NaN) case as false while letting MSVC emit the opposite-direction `JAE`
 conditional edge and eliminate the redundant unconditional jump. The owned
-block is now **862B / 200 heads / 17 calls**, versus **859B / 200 / 17** in
-native. The head count matches exactly; three bytes and the conditional-branch
-direction remain different.
+block is now **864B / 200 heads / 17 calls**, versus **859B / 200 / 17** in
+native. The head count matches exactly; five bytes and the conditional-branch
+direction remain different. The child-update pointer-lifetime change shifted
+this block's stack-local encodings by two additional bytes.
 
 ## 2026-12-04 opcode 0x54 owner-pointer lifetime
 
@@ -122,11 +124,11 @@ Each case now compiles to **401B / 88 heads / 5 calls**, versus **402B / 89
 heads / 5 calls** in native. Together with case `0x54`, the three owner
 pointer lifetimes are recovered without synthetic storage or padding.
 
-The focused whole-function result is now **40,144B contribution**
-(**39,504B code + 640B switch table**), **8,541 heads**, frame `0x7FC`,
-505/505 call-target order, and **26/505** physical call sites with **16,400B**
-aggregate offset distance. The candidate code is 34 bytes longer than the
-39,470-byte native body, has 18 fewer instruction heads and an 8-byte smaller
+The focused whole-function result is now **40,160B contribution**
+(**39,520B code + 640B switch table**), **8,543 heads**, frame `0x7FC`,
+505/505 call-target order, and **15/505** physical call sites with **20,697B**
+aggregate offset distance. The candidate code is 50 bytes longer than the
+39,470-byte native body, has 16 fewer instruction heads and an 8-byte smaller
 stack frame. The parent remains NONEXACT.
 
 ## 2026-12-04 opcode 0x64 receiver-pointer lifetimes
@@ -173,23 +175,20 @@ versus **707B/153/13** native; case 0x52 is **666B/139/12** versus
 **668B/141/12**. The call count and semantic object lifetime are preserved;
 neither case is claimed exact.
 
-## 2026-12-04 opcode 0x77/0x7C child handle parent pointers
+## 2026-12-04 opcode 0x77/0x78/0x7C child handle parent pointers
 
-The native decompilation stores the previous-file pointer and the parent
-Animation pointer separately before the child identifier conversion. Both
-cases now materialize that parent pointer (`local_580` / `local_58c`) and keep
-the returned `AnimationHandle` in a named local before resolving it. Case
-0x7C now measures **421B/89 heads/6 calls**, matching the native block's
-extent, head count, and calls. Case 0x77 measures **427B/89 heads/6 calls**
-versus native **421B/89/6**. Its handle local is at EBP-0x98 rather than the
-native EBP-0x78, so its two `lea` instructions use longer encodings; declaration
-reordering and shortening the handle scope did not move that slot. This is a
-specific compiler stack-allocation frontier, not an exactness claim.
-
-The 0x5C tangent-vector case also now has the same **1348B/281 heads/21 calls**
-extent as native, but its normalized instruction stream only aligns 118/281
-heads; equal extent is not equivalence. Keep it on the open frontier.
-
+The native decompilation stores the previous-file pointer and parent
+Animation pointer separately before the child identifier conversion. The
+0x77 and 0x7C paths retain named parent pointers and named `AnimationHandle`
+locals. The 0x78 path now assigns `this` to `local_114` immediately after the
+previous-file lookup, passes that pointer to `spawn_child_and_update`, then
+reuses the same local for `local_handle.resolve()`. These non-overlapping
+pointer lifetimes let MSVC place the 0x77 result handle at EBP-0x78 rather than
+the previous EBP-0x98 slot, removing its two longer LEA encodings. All three
+owned blocks now match native extent, instruction-head count, and call count:
+0x77 **421B/89/6**, 0x78 **444B/97/8**, and 0x7C **421B/89/6**. This is local
+block parity, not whole-function exactness; the global call-site frontier is
+currently 15/505 with 20,697B aggregate offset distance.
 
 ## 2026-11-28 math-adapter identity correction
 
@@ -861,25 +860,23 @@ ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
-functions. The current candidate contribution is 40,144B (39,504B code +
-640B compiler switch table) with 8,541 decoded code instructions and a 0x7FC
+functions. The current candidate contribution is 40,160B (39,520B code +
+640B compiler switch table) with 8,543 decoded code instructions and a 0x7FC
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate is 34 code bytes longer, has 18 fewer instruction
+sub esp, 0x804; the candidate is 50 code bytes longer, has 16 fewer instruction
 heads and is 8 stack bytes short. Its full 505-call target sequence is in native
-order, and 26 physical E8 sites now match. The 214 DIR32 relocations (161
+order, and 15 physical E8 sites now match. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
 
 The next pass stays inside this function. The three vector-owner pointer
-lifetimes and the two child-spawn parent-pointer lifetimes are now explicit.
-Opcode 0x7C has native block extent/head/call parity (421B/89/6); opcode
-0x77 retains all 6 calls and 89 heads but is 6 bytes longer because its handle
-slot is at EBP-0x98 instead of the native EBP-0x78 (two longer LEA encodings).
-The named Vector3 temporaries in 0x4F/0x52 preserve the native post-constructor
-object-addressing shape, though each block still differs by 1-2 bytes. Continue
-with the 0x77 handle-slot allocation, the 0x5C operand/conversion stream, and
-the remaining 0x33/0x64 instruction differences; explain the final 8-byte
-frame gap through real object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
+lifetimes and the three child-spawn parent-pointer lifetimes are now explicit.
+Opcodes 0x77/0x78/0x7C all have native block extent/head/call parity (421B/89/6,
+444B/97/8, and 421B/89/6 respectively). The named Vector3 temporaries in
+0x4F/0x52 preserve the native post-constructor object-addressing shape, though
+each block still differs by 1-2 bytes. Continue with the remaining 0x33/0x64
+instruction differences, the 0x5C operand/conversion stream, and the final
+8-byte frame gap through real object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
 or assembly to close the size gap.
 
 ## Focused verification
@@ -890,14 +887,14 @@ natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
 and opcode 0x64's native receiver-pointer and float-zero SSE sequences
 (455B/94 heads versus 461B/99 native), opcode 0x33's NaN-safe complemented
-comparison/skip block (862B/200 heads versus 859B/200), opcode 0x5C's ten
+comparison/skip block (864B/200 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw
 selectors and its 1348B/281-head/21-call branch profile, the 0x54/0x66/0x6B
 local owner-pointer spill/reloads (each 401B/88 heads versus 402B/89), the
 0x4F/0x52 named Vector3
 end objects (706B/152 and 666B/139 versus 707B/153 and 668B/141), and the
-0x77/0x7C child-handle/parent-pointer lifetimes (427B/89 and 421B/89 versus
-421B/89 for both, with all six calls retained). It also pins the ordered
+0x77/0x78/0x7C child-handle/parent-pointer lifetimes (421B/89/6, 444B/97/8,
+and 421B/89/6, all matching native extent/head/call counts). It also pins the ordered
 child-spawn / resolve / writeback subsequences (two child writebacks and one
 child-update / Vector3-transform path). The changed Animation flag/owner
 closure was independently compiled across 23 affected translation units and

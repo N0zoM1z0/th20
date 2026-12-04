@@ -254,13 +254,14 @@ switchD_0042b8cc_caseD_a0:
         Animation* local_114;
         std::uint32_t local_108;
         local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_114 = this;
         if ((instruction->operand_flags & 1U) == 0) {
           local_108 = (&instruction->first_operand)[0];
         }
         else {
           local_108 = this->integer_value((&instruction->first_operand)[0]);
         }
-        AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,this,0);
+        AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);
         local_114 = local_handle.resolve();
         Vector3 local_a8{
             (instruction->operand_flags & 2U) == 0 ? (reinterpret_cast<float*>(&instruction->first_operand)[1]) : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1])),

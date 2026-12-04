@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40144
-CANDIDATE_CODE_SIZE=39504
-CANDIDATE_INSTRUCTIONS=8541
+CANDIDATE_SIZE=40160
+CANDIDATE_CODE_SIZE=39520
+CANDIDATE_INSTRUCTIONS=8543
 CANDIDATE_STACK_FRAME=0x7fc
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -38,8 +38,8 @@ CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=26
-CANDIDATE_CALL_OFFSET_DELTA=16400
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
+CANDIDATE_CALL_OFFSET_DELTA=20697
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -129,7 +129,8 @@ def compile_candidate(original_targets):
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_fc = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_100 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_104 = this->integer_value((&instruction->first_operand)[0]);' in text
- assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,this,0);\n        local_114 = local_handle.resolve();' in text
+ assert 'local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_114 = this;' in text
+ assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);\n        local_114 = local_handle.resolve();' in text
  case47=text[text.index('case 0x47: {'):text.index('case 0x34: {')]
  assert 'if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {\n      local_e0 = (int)instruction->opcode + 1;' in text
  assert '      else {\n        goto LAB_00434dce;\n      }' in text
@@ -186,7 +187,8 @@ def compile_candidate(original_targets):
  assert case55.index('Color3 current_color') < case55.index('local_248 =') < case55.index('Color3 target_color') < case55.index('local_254 =')
  assert 'interpolate_rgb_438cc0(\n            local_254,local_678,current_color,target_color)' in case55
  case78=text[text.index('case 0x78: {'):text.index('case 0x76: {')]
- assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,this,0);' in case78
+ assert 'local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_114 = this;' in case78
+ assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);' in case78
  assert 'local_114 = local_handle.resolve();' in case78
  case54=text[text.index('case 0x54: {'):text.index('case 0x6b: {')]
  assert case54.index('Vector2 target_scale') < case54.index('local_280 =')
@@ -354,7 +356,7 @@ def compile_candidate(original_targets):
  candidate_calls=[x.address for x in calls]  # candidate disassembly is based at code offset zero
  assert len(native_calls)==len(candidate_calls)==505
  assert native_calls[41]==0xA1F and native_calls[42]==0xA27
- assert candidate_calls[41]==0x9FB and candidate_calls[42]==0xA03
+ assert candidate_calls[41]==0xA01 and candidate_calls[42]==0xA09
  assert original_body[0xA24:0xA27]==bytes.fromhex('8d4d80')  # original resolves through the returned handle's stack address
  candidate_label_entries=sorted((int(x['offset']),x) for x in relocations if x['type']=='DIR32' and x['symbol'].startswith('$LN'))[-CANDIDATE_JUMP_TABLE_ENTRIES:]
  # Check the raw-vs-integer operand branch at its owning opcode, not at a
@@ -368,9 +370,9 @@ def compile_candidate(original_targets):
  assert native_calls[16]==0x415 and candidate_calls[16]==0x41B
  assert native_calls[18]==0x468 and candidate_calls[18]==0x46E
  assert native_calls[19]==0x4d1 and candidate_calls[19]==0x4D7
- assert native_calls[24]==0x60d and candidate_calls[24]==0x619
- assert native_calls[25]==0x676 and candidate_calls[25]==0x682
- assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7f1
+ assert native_calls[24]==0x60d and candidate_calls[24]==0x613
+ assert native_calls[25]==0x676 and candidate_calls[25]==0x67C
+ assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7EB
  native_switch_entries=struct.unpack('<161I',pe.raw_at(image,base,sections,0x00435000,161*4))
  native_case71_start=native_switch_entries[0x71]
  native_case71_end=min(x for x in native_switch_entries if x>native_case71_start)
@@ -434,7 +436,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(862,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(864,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -500,7 +502,7 @@ def compile_candidate(original_targets):
   candidate_block_calls=[x for x in candidate_block_ins if x.size==5 and x.bytes[0]==0xE8]
   assert (len(native_block),len(native_block_ins),len(native_block_calls))==(native_extent,native_heads,native_call_count)
   assert (len(candidate_block),len(candidate_block_ins),len(candidate_block_calls))==(candidate_extent,candidate_heads,native_call_count)
- # The native 0x77/0x7C decompilation saves the parent Animation pointer
+ # The native 0x77/0x78/0x7C decompilation saves the parent Animation pointer
  # separately from the previous-file pointer, then constructs a four-byte
  # child handle in a local slot and resolves that same slot before writeback.
  case77=text[text.index('case 0x77: {'):text.index('case 0x7c: {')]
@@ -512,7 +514,7 @@ def compile_candidate(original_targets):
  assert 'AnimationHandle local_handle = local_590->spawn_child(local_574,local_58c,local_570);' in case7c
  assert 'local_f4 = local_handle.resolve();' in case7c
  for dispatch_case, native_extent, native_heads, native_call_count, candidate_extent, candidate_heads in (
-     (0x77,421,89,6,427,89), (0x7C,421,89,6,421,89)):
+     (0x77,421,89,6,421,89), (0x78,444,97,8,444,97), (0x7C,421,89,6,421,89)):
   native_start=native_switch_entries[dispatch_case]
   native_end=min((x for x in native_switch_entries if x>native_start),default=0x00434FFE)
   candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
@@ -709,15 +711,15 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x64: six nonvolatile receiver-pointer lifetimes retain native call ordering and two XORPS/MOVSS zero stores; case is 455B/94 heads vs native 461B/99 heads with all 9 calls retained')
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
- print('PASS opcodes 0x77/0x7C: separate parent-pointer and named AnimationHandle lifetimes; case 0x77 is 427B/89 heads vs 421B/89, case 0x7C is 421B/89 vs 421B/89; all six calls retained')
+ print('PASS opcodes 0x77/0x78/0x7C: parent-pointer and named AnimationHandle lifetimes; 0x77 and 0x78 match native extents/heads/calls (421B/89/6 and 444B/97/8), as does 0x7C (421B/89/6)')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 862B/200 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 864B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')
  print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 and opcode 0x66 is 3/3; all 505 call targets are in native order')
- print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
+ print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 parent-pointer child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')
  print(f'Code-length delta vs original executable body: {len(code)-ORIGINAL_SIZE:+}B; original has {ORIGINAL_HIGHLOW} HIGHLOW fields; no exactness claim')
