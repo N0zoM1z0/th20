@@ -34,13 +34,13 @@ normalized instruction streams, branch destinations, and instruction sizes;
 it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
-Current whole-function candidate metrics are **40,108B contribution**
-(**39,468B code + 640B switch table**), **8,541 code instructions**, frame
-`0x7F4`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
+Current whole-function candidate metrics are **40,148B contribution**
+(**39,508B code + 640B switch table**), **8,543 code instructions**, frame
+`0x7FC`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets now match **69/505** with **10,506B** aggregate offset
-distance. The native frame is `0x804`, so the candidate is still 16 bytes
-short. The raw code-length delta is -2B; the original function has non-owned
+physical E8 offsets now match **26/505** with **16,978B** aggregate offset
+distance. The native frame is `0x804`, so the candidate is still 8 bytes
+short. The raw code-length delta is +38B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
 parent remains **NONEXACT**.
 
@@ -48,14 +48,14 @@ The compiler-debugging method follows the stronger cross-game examples in
 th075, th09, and th10: pin the compiler profile, change one semantic source
 shape at a time, inspect the full owned instruction stream, and retain failed
 experiments as evidence under `.analysis/`. The next pass remains inside this
-same function and should explain the 16-byte frame difference through real
-local object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
+same function and should explain the remaining 8-byte frame difference
+through real local object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
 or assembly to force the frame size.
 
 ## 2026-12-04 opcode 0x64 interpolation temporary types
 
 The next per-opcode frontier was case 0x64 (native 0x0042FDA4), whose
-interpolation path was 17 bytes and four instruction heads shorter than the
+interpolation path was 5 bytes and four instruction heads shorter than the
 original. Ghidra's local-use evidence shows that the two zero tangent values
 are address-taken floating-point temporaries passed to the interpolation
 setters. The source had represented their storage as uint32_t and
@@ -68,18 +68,18 @@ The integer and float operand branches now put the flagged conversion path
 first and let the raw operand path fall through, matching the native
 JE-to-raw shape. The duration receiver is materialized before its operand
 conversion. The case retains all nine native call targets and compiles to
-438B / 95 instruction heads, compared with 461B / 99 heads in the original.
+456B / 95 instruction heads, compared with 461B / 99 heads in the original.
 The native-form SSE zero stores are retained; branch layout and stack-slot
 length differences remain open, so this is not an exact case claim.
 
 The focused probe pins these float-zero SSE forms and case-100 extent
 alongside the opcode-2/3 owned instruction streams. After the case-0x33
 comparison repair and case-0x54 pointer-lifetime recovery, whole-function
-metrics are 40,108B contribution (39,468B code + 640B switch table), 8,541
-code instructions, frame 0x7F4, 505 E8 calls, and 214 DIR32 relocations. All
+metrics are 40,148B contribution (39,508B code + 640B switch table), 8,543
+code instructions, frame 0x7FC, 505 E8 calls, and 214 DIR32 relocations. All
 505/505 call-target positions remain in native order; physical E8 offsets are
-69/505 with 10,506B aggregate offset distance. The raw code-length delta is
--2B and the frame remains 16 bytes below native 0x804. The parent is still
+26/505 with 16,978B aggregate offset distance. The raw code-length delta is
++38B and the frame remains 8 bytes below native 0x804. The parent is still
 NONEXACT.
 
 ## 2026-12-04 opcode 0x33 comparison/skip control flow
@@ -89,9 +89,9 @@ The condition branch in opcode 0x33 was previously optimized out because its
 float-conversion path first for both operands and sends the false comparison
 path explicitly to `LAB_00434dad`, leaving the true path at
 `LAB_00434d6a`. The compiler now retains the native `COMISS` / `JB` comparison
-and the 17 original calls. The resulting owned tail block is **868B / 202
+and the 17 original calls. The resulting owned tail block is **865B / 201
 heads**, versus **859B / 200 heads** in the native function. The comparison
-and skip semantics are recovered, but the block still has two extra heads and
+and skip semantics are recovered, but the block still has one extra head and
 is not exact.
 
 ## 2026-12-04 opcode 0x54 owner-pointer lifetime
@@ -119,12 +119,41 @@ Each case now compiles to **401B / 88 heads / 5 calls**, versus **402B / 89
 heads / 5 calls** in native. Together with case `0x54`, the three owner
 pointer lifetimes are recovered without synthetic storage or padding.
 
-The focused whole-function result is now **40,108B contribution**
-(**39,468B code + 640B switch table**), **8,541 heads**, frame `0x7F4`,
-505/505 call-target order, and **69/505** physical call sites with **10,506B**
-aggregate offset distance. The candidate code is two bytes shorter than the
-39,470-byte native body, but still has 18 fewer instruction heads and a
-16-byte smaller stack frame. The parent remains NONEXACT.
+The focused whole-function result is now **40,148B contribution**
+(**39,508B code + 640B switch table**), **8,543 heads**, frame `0x7FC`,
+505/505 call-target order, and **26/505** physical call sites with **16,978B**
+aggregate offset distance. The candidate code is 38 bytes longer than the
+39,470-byte native body, has 16 fewer instruction heads and an 8-byte smaller
+stack frame. The parent remains NONEXACT.
+
+## 2026-12-04 opcode 0x4F/0x52 named Vector3 end objects
+
+The native case 0x4F and 0x52 tails construct a Vector3 temporary and then
+re-address that stack object for the interpolation setter. The candidate had
+forwarded the constructor's result as an rvalue. Each case now keeps a named
+`Vector3 local_end` and a receiver pointer materialized before the operand
+conversions (`local_630` / `local_690`). MSVC consequently emits the local
+object address after construction. Case 0x4F is **706B/152 heads/13 calls**
+versus **707B/153/13** native; case 0x52 is **666B/139/12** versus
+**668B/141/12**. The call count and semantic object lifetime are preserved;
+neither case is claimed exact.
+
+## 2026-12-04 opcode 0x77/0x7C child handle parent pointers
+
+The native decompilation stores the previous-file pointer and the parent
+Animation pointer separately before the child identifier conversion. Both
+cases now materialize that parent pointer (`local_580` / `local_58c`) and keep
+the returned `AnimationHandle` in a named local before resolving it. Case
+0x7C now measures **421B/89 heads/6 calls**, matching the native block's
+extent, head count, and calls. Case 0x77 measures **427B/89 heads/6 calls**
+versus native **421B/89/6**. Its handle local is at EBP-0x98 rather than the
+native EBP-0x78, so its two `lea` instructions use longer encodings; declaration
+reordering and shortening the handle scope did not move that slot. This is a
+specific compiler stack-allocation frontier, not an exactness claim.
+
+The 0x5C tangent-vector case also now has the same **1348B/281 heads/21 calls**
+extent as native, but its normalized instruction stream only aligns 112/281
+heads; equal extent is not equivalence. Keep it on the open frontier.
 
 
 ## 2026-11-28 math-adapter identity correction
@@ -797,20 +826,25 @@ ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
-functions. The current candidate contribution is 40,108B (39,468B code +
-640B compiler switch table) with 8,541 decoded code instructions and a 0x7F4
+functions. The current candidate contribution is 40,148B (39,508B code +
+640B compiler switch table) with 8,543 decoded code instructions and a 0x7FC
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate remains 2 code bytes, 18 instruction heads and
-16 stack bytes short. Its full 505-call target sequence is in native order,
-and 69 physical E8 sites now match. The 214 DIR32 relocations (161 switch
-labels and 53 external data/constructor/cookie references) remain a separate
-nonexact frontier. Call-target parity is not an exactness claim.
+sub esp, 0x804; the candidate is 38 code bytes longer, has 16 fewer instruction
+heads and is 8 stack bytes short. Its full 505-call target sequence is in native
+order, and 26 physical E8 sites now match. The 214 DIR32 relocations (161
+switch labels and 53 external data/constructor/cookie references) remain a
+separate nonexact frontier. Call-target parity is not an exactness claim.
 
-The next pass stays inside this function. The three native owner-pointer
-lifetimes for `vector_50`, `vector_68`, and `vector_58` now all lower to local
-stack spills/reloads. Continue with the remaining case-0x64 and case-0x33
-instruction differences, then explain the final 16-byte frame gap through
-real object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
+The next pass stays inside this function. The three vector-owner pointer
+lifetimes and the two child-spawn parent-pointer lifetimes are now explicit.
+Opcode 0x7C has native block extent/head/call parity (421B/89/6); opcode
+0x77 retains all 6 calls and 89 heads but is 6 bytes longer because its handle
+slot is at EBP-0x98 instead of the native EBP-0x78 (two longer LEA encodings).
+The named Vector3 temporaries in 0x4F/0x52 preserve the native post-constructor
+object-addressing shape, though each block still differs by 1-2 bytes. Continue
+with the 0x77 handle-slot allocation, the 0x5C operand/conversion stream, and
+the remaining 0x33/0x64 instruction differences; explain the final 8-byte
+frame gap through real object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
 or assembly to close the size gap.
 
 ## Focused verification
@@ -819,14 +853,17 @@ The current focused Boss probe compiles the full 161-opcode source and verifies
 all 505 original E8 destinations and their complete order. It checks the
 natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
-and opcode 0x64's two native-form float-zero SSE sequences (438B/95 heads
+and opcode 0x64's two native-form float-zero SSE sequences (456B/95 heads
 versus 461B/99 native), opcode 0x33's retained comparison/skip block
-(868B/202 heads versus 859B/200), and the 0x54/0x66/0x6B local owner-pointer
-spill/reloads (each 401B/88 heads versus 402B/89). It also pins the ordered child-spawn / resolve /
-writeback subsequences (two child writebacks and one child-update /
-Vector3-transform path). The changed Animation flag/owner closure was
-independently compiled across 23 affected translation units and strict-replayed
-as 112/112 units in 20 cold objects. The separate Timer/ScalarMath closure
+(865B/201 heads versus 859B/200), the 0x54/0x66/0x6B local owner-pointer
+spill/reloads (each 401B/88 heads versus 402B/89), the 0x4F/0x52 named Vector3
+end objects (706B/152 and 666B/139 versus 707B/153 and 668B/141), and the
+0x77/0x7C child-handle/parent-pointer lifetimes (427B/89 and 421B/89 versus
+421B/89 for both, with all six calls retained). It also pins the ordered
+child-spawn / resolve / writeback subsequences (two child writebacks and one
+child-update / Vector3-transform path). The changed Animation flag/owner
+closure was independently compiled across 23 affected translation units and
+strict-replayed as 112/112 units in 20 cold objects. The separate Timer/ScalarMath closure
 strict-replayed as 29/29 units in 3 cold objects. These are targeted source
 closures, not a full-project cold replay; the Boss itself remains explicitly
 NONEXACT.

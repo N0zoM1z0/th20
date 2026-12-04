@@ -36,13 +36,18 @@ focused compiler probe are in
 [Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
 and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned instruction streams now match. Opcode 0x33
 retains its native COMISS/JB comparison and explicit skip target. The 0x54,
-0x66, and 0x6B branches now materialize the native vector_50/vector_68/vector_58
+0x66, and 0x6B branches materialize the native vector_50/vector_68/vector_58
 owner pointers as local stack spills/reloads; each is 401B/88 heads versus
-402B/89 native. Opcode 0x64 retains the native-form SSE tangent-zero stores.
-All 505 call targets remain in native order. The parent is still NONEXACT:
-the candidate frame is 0x7F4 versus native 0x804, and 69/505 physical call
-offsets match. Continue within Animation::update; next reconcile the remaining
-case-0x64/case-0x33 instruction differences and the final 16-byte frame gap.
+402B/89 native. Opcodes 0x4F/0x52 keep named Vector3 end objects. Opcodes
+0x77/0x7C now keep named AnimationHandles and separate parent pointers; 0x7C
+is 421B/89 heads/6 calls, matching the native extent/head/call counts, while
+0x77 is 427B/89/6 versus 421B/89/6 due to two longer handle-address LEAs.
+Opcode 0x64 retains the native-form SSE tangent-zero stores. The focused probe
+passes, and all 505 call targets remain in native order. The parent remains
+NONEXACT: candidate frame 0x7FC versus native 0x804; 26/505 physical call
+sites match. Continue within Animation::update; investigate the 0x77 handle
+slot (EBP-0x98 vs native EBP-0x78), then the 0x5C operand conversion stream and
+remaining 0x33/0x64 instruction differences. The frame gap is now 8 bytes.
 Use the focused probe; do not run an unrelated full cold replay. New commits
 use the prefix gpt-web: ...
 

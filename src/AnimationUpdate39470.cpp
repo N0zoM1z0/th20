@@ -144,10 +144,11 @@ switchD_0042b8cc_caseD_a0:
       }
       case 0x77: {
         AnimationFile* local_584;
-        Animation* local_568;
-        std::uint32_t local_560;
+        Animation* local_580;
         std::uint32_t local_55c;
+        std::uint32_t local_560;
         local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_580 = this;
         if ((base.flags.word_04 >> 0x12 & 1) != 0) {
           local_55c = 4;
         }
@@ -160,13 +161,16 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_560 = (&instruction->first_operand)[0];
         }
-        local_568 = local_584->spawn_child(local_560,this,local_55c).resolve();
-        local_568->base.vector_484.x = (instruction->operand_flags & 2U) == 0
+        {
+          AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);
+          Animation* local_568 = local_handle.resolve();
+          local_568->base.vector_484.x = (instruction->operand_flags & 2U) == 0
             ? (reinterpret_cast<float*>(&instruction->first_operand)[1])
             : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
-        local_568->base.vector_484.y = (instruction->operand_flags & 4U) == 0
-            ? (reinterpret_cast<float*>(&instruction->first_operand)[2])
-            : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
+          local_568->base.vector_484.y = (instruction->operand_flags & 4U) == 0
+              ? (reinterpret_cast<float*>(&instruction->first_operand)[2])
+              : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
+        }
         break;
       }
       case 0x7c: {
@@ -175,6 +179,7 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_570;
         Animation* local_f4;
         local_590 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        Animation* local_58c = this;
         if ((base.flags.word_04 >> 0x12 & 1) != 0) {
           local_570 = 6;
         }
@@ -187,7 +192,8 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_574 = (&instruction->first_operand)[0];
         }
-        local_f4 = local_590->spawn_child(local_574,this,local_570).resolve();
+        AnimationHandle local_handle = local_590->spawn_child(local_574,local_58c,local_570);
+        local_f4 = local_handle.resolve();
         local_f4->base.vector_484.x = (instruction->operand_flags & 2U) == 0
             ? (reinterpret_cast<float*>(&instruction->first_operand)[1])
             : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
@@ -1015,6 +1021,7 @@ LAB_0042df8e:
           reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_484);
         }
 
+        auto* local_630 = &base.interpolation_8c;
         if ((instruction->operand_flags & 4U) == 0) {
           local_1f8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
@@ -1033,7 +1040,8 @@ LAB_0042df8e:
         else {
           local_1f0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
-        base.interpolation_8c.set_end(Vector3(local_1f8,local_1f4,local_1f0));
+        Vector3 local_end(local_1f8,local_1f4,local_1f0);
+        local_630->set_end(local_end);
         base.interpolation_8c.reset_timer();
         break;
       }
@@ -1162,6 +1170,7 @@ LAB_0042df8e:
           reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_484);
         }
 
+        auto* local_674 = &base.interpolation_8c;
         if ((instruction->operand_flags & 0x10U) == 0) {
           local_22c = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
         }
@@ -1180,7 +1189,8 @@ LAB_0042df8e:
         else {
           local_224 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[6]));
         }
-        base.interpolation_8c.set_end(Vector3(local_22c,local_228,local_224));
+        Vector3 local_end(local_22c,local_228,local_224);
+        local_674->set_end(local_end);
         base.interpolation_8c.reset_timer();
         break;
       }
@@ -1325,6 +1335,7 @@ LAB_0042df8e:
 
         reinterpret_cast<Motion*>(&base.interpolation_160.start)->set_position(base.vector_38);
 
+        auto* local_690 = &base.interpolation_160;
         if ((instruction->operand_flags & 4U) == 0) {
           local_26c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
@@ -1343,7 +1354,8 @@ LAB_0042df8e:
         else {
           local_264 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
-        base.interpolation_160.set_end(Vector3(local_26c,local_268,local_264));
+        Vector3 local_end(local_26c,local_268,local_264);
+        local_690->set_end(local_end);
         base.interpolation_160.reset_timer();
         base.flags.word_04 = base.flags.word_04 | 2;
         break;
