@@ -62,8 +62,10 @@ counts (146B/34/3). Opcode 0x7A preserves its separate parent pointer in the
 EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
 (444B/97/8 and 421B/89/6); 0x77 passes `this` directly as the spawn parent,
 retains its named handle/resolve lifetime, and is 415B/87/6 versus 421B/89/6.
-The two float helper branches use volatile operand lvalues to preserve the
-native MSVC `/Od` stack-argument reservation order. For 0x78, `local_114` first holds `this` as the parent
+Its four conditional branches use native JE polarity; six call targets retain
+native order, but block-relative offsets still differ. The two float helper
+branches use volatile operand lvalues to preserve the native MSVC `/Od`
+stack-argument reservation order. For 0x78, `local_114` first holds `this` as the parent
 pointer and is then reused for the resolved child pointer.
 Opcode 0x53 materializes its interpolation_1b4 duration owner before
 operand conversion; its block is 512B/114 heads/13 calls versus 513B/114/13

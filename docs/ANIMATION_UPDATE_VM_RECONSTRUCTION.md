@@ -344,25 +344,6 @@ call-NOPs**. The full 505-call target order remains exact. The Boss remains
 NONEXACT because code length, relocation ownership and physical call-site
 positions still differ.
 
-## 2026-12-04 opcode 0x77 parent receiver and float-argument lifetimes
-
-The `0x77` spawn path now passes `this` directly as the parent receiver instead
-of saving a second `Animation*` local that MSVC placed in a distant stack slot.
-The returned `AnimationHandle` remains a named object with an explicit
-`resolve()` before either child-position writeback. Both float selectors use
-helper-first `if/else` branches; a volatile-qualified view of the operand
-forces MSVC `/Od` to reserve the stack argument before loading the float, as
-seen in the native helper path. The x writeback remains before y.
-
-The block falls from **427B / 89 heads / 6 calls** to **415B / 87 heads / 6
-calls**, versus native **421B / 89 / 6**. Its four conditional branches now
-have the native `JE` polarity. The six call sites remain in the same target
-order, but their block-relative positions are `[6, 99, 170, 181, 239, 348]`
-versus native `[6, 111, 179, 187, 245, 354]`; the block is improved, not exact.
-At whole-function level this removes 12B of code, two instruction heads and
-four bytes of stack frame, while improving aggregate call-offset distance by
-6,693B. The candidate frame is now `0x810`, 12B above native `0x804`.
-
 ## 2026-12-04 opcode 0x69 ordered polar-operand expressions
 
 The extra candidate call-boundary NOP after the `Vector3 local_b4` default
@@ -425,7 +406,10 @@ the ordered x/y writebacks. The two helper branches read their float operands
 through volatile lvalues: under the pinned MSVC `/Od` build this reserves the
 float argument slot before the operand load, matching the native helper-first
 call setup. The block is now **415B/87 heads/6 calls** versus native
-**421B/89/6**; all six call targets remain in native order. The 0x78 and 0x7C
+**421B/89/6**; its four conditional branches use native `JE` polarity and all
+six call targets remain in native order. Block-relative call offsets are
+`[6, 99, 170, 181, 239, 348]` versus native
+`[6, 111, 179, 187, 245, 354]`, so this is not yet exact. The 0x78 and 0x7C
 blocks still match native extent/head/call counts (444B/97/8 and 421B/89/6).
 This change also alters switch-wide stack-slot allocation: the whole-function
 contribution falls by 12B to **40,224B**, the frame shrinks by 4B to `0x810`,
