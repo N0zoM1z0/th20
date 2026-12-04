@@ -493,7 +493,7 @@ def verify() -> None:
           f"{len(native_calls)} E8 / {len(called)} callees, {len(original_body_relocs)} body HIGHLOW")
     print("PASS combined original dispatch tables: 80/80 .reloc pointers, "
           "main 49 and nested 31; return/padding and mode guards verified")
-    print("PARENT SOURCE-PRESENT but NONEXACT; native PE evidence and exact children never imply parent byte equality.")
+    print("PASS original-only native audit; source exactness is separately pinned by match-unit animation_draw_boss_5993.")
 
 
 if __name__ == "__main__":

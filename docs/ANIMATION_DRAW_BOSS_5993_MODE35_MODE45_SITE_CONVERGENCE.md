@@ -315,3 +315,32 @@ the final security-cookie call: native `+0x166E/+0x167C/+0x168A/+0x16BC/
 +0x1749/+0x1756`. The remaining two SSE register reloads are also in
 mode45/46. The parent remains NONEXACT; mode35/36 are no longer the source of
 any call-position or data-relocation mismatch.
+
+## 2026-12-04: complete Draw-Boss parent now replays exact
+
+The same argument-phase adapter was applied to modes45/46. Their scale
+expression is evaluated as the helper's scale argument before the helper
+computes the later width half. MSVC consequently emits the two missing
+`movss xmm1, [ebp-...]` reloads and the native register-register `addss` /
+`subss` instructions, while preserving the independent width operation and
+all renderer arguments. The four modes now share one consistent C++ pattern;
+there is no inline assembly, byte patch, or padding substitution.
+
+The maintained `src/AnimationDrawBoss.cpp` now compiles under the pinned MSVC
+19.44 x86 profile (`/Od /Ob1 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`)
+to the complete **5,993B / 1,501-instruction** native code body. The full COFF
+contribution is **6,316B**: 5,993 code bytes, the 3-byte native return marker,
+and 80 real switch-table pointers. The candidate has **123/123** E8 positions,
+**32/32** in-body HIGHLOW site/target roles, **5,376/5,376** ordinary bytes,
+zero aggregate E8 displacement delta, and all 235 COFF relocations in native
+order.
+
+A pinned build receipt and `animation_draw_boss_5993` match-unit now replay all
+235 relocations, compare the entire 6,316B contribution, and pass with **exact**
+status: **5,993/5,993 coverage bytes and 6,316/6,316 compared bytes**, with no
+differences. The dedicated four-mode checker independently confirms all 203
+instruction heads across modes35/36/45/46, their E8 destinations, relocation
+sites, instruction bytes, dead-result stores, scalar reloads and shared-epilogue
+branches. The full original Draw-Boss parent is now exact under the recorded
+compiler profile; its 49-entry and 31-entry dispatch tables are included in
+the same replay unit.

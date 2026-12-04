@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a Draw-Boss COFF candidate's mode35/36 blocks with the native PE."""
+"""Compare all four scalar-adjusted Draw-Boss mode blocks with the native PE."""
 from __future__ import annotations
 
 import argparse
@@ -33,7 +33,6 @@ def main() -> int:
     body, relocations = report.candidate_body(args.object)
     native_ins = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(native, report.HEAD))
     candidate_ins = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(bytes(body), report.HEAD))
-    native_by_offset = {ins.address - report.HEAD: ins for ins in native_ins}
     candidate_by_offset = {ins.address - report.HEAD: ins for ins in candidate_ins}
 
     base, sections = report.ORIGINAL.parse_sections(image)
@@ -47,7 +46,9 @@ def main() -> int:
                        if row["type"] == "REL32"}
 
     ranges = ((0x0FC5, 0x10B2, "mode35", 52),
-              (0x10B2, 0x11A3, "mode36", 53))
+              (0x10B2, 0x11A3, "mode36", 53),
+              (0x159A, 0x1679, "mode45", 49),
+              (0x1679, 0x1757, "mode46", 49))
     branch_deltas = []
     for start, end, label, expected_count in ranges:
         native_block = [ins for ins in native_ins if start <= ins.address - report.HEAD < end]
@@ -77,6 +78,7 @@ def main() -> int:
                     0x004456C0: "animation_draw_color_494",
                     0x004456E0: "animation_draw_color_490",
                     0x0043C780: "draw_shape_43c780",
+                    0x0043DF30: "draw_shape_43df30",
                 }.get(destination)
                 if expected_symbol is None or expected_symbol not in symbol:
                     raise SystemExit(f"{label} +{offset:#x}: wrong call target "
@@ -108,9 +110,8 @@ def main() -> int:
         print(f"PASS {label}: {expected_count} instruction heads, E8 targets, "
               "relocation sites and instruction bytes match")
 
-    if branch_deltas != [-8, -8]:
-        if branch_deltas != [0, 0]:
-            raise SystemExit(f"shared-epilogue branch deltas unexpected: {branch_deltas}")
+    if branch_deltas != [0, 0, 0]:
+        raise SystemExit(f"shared-epilogue branch deltas unexpected: {branch_deltas}")
     for offset in (0x0FCD, 0x10BA):
         ins = candidate_by_offset.get(offset)
         if not ins or ins.mnemonic != "fstp" or ins.op_str != "dword ptr [ebp - 0x160]":
@@ -120,13 +121,20 @@ def main() -> int:
         0x1075: ("addss", "xmm0, dword ptr [ebp - 0x1c]"),
         0x111E: ("subss", "xmm0, xmm1"),
         0x1167: ("subss", "xmm1, xmm0"),
+        0x15F0: ("movss", "xmm1, dword ptr [ebp - 0x1d8]"),
+        0x15F8: ("addss", "xmm0, xmm1"),
+        0x164A: ("addss", "xmm0, dword ptr [ebp - 0x1c]"),
+        0x16CF: ("movss", "xmm1, dword ptr [ebp - 0x1f0]"),
+        0x16D7: ("subss", "xmm0, xmm1"),
+        0x1729: ("movss", "xmm1, dword ptr [ebp - 0x1c]"),
+        0x172E: ("subss", "xmm1, xmm0"),
     }
     for offset, expected in expected_ops.items():
         ins = candidate_by_offset.get(offset)
         if not ins or (ins.mnemonic, ins.op_str) != expected:
             raise SystemExit(f"expected native SSE operation missing at +{offset:#x}")
-    print("PASS mode35/36: both dead-result fstp m32 stores and four native SSE operations")
-    print(f"shared-epilogue branch deltas: {branch_deltas} (expected -8 until mode45/46 close)")
+    print("PASS all four modes: two dead-result fstp m32 stores and eleven native SSE operations")
+    print(f"shared-epilogue branch deltas: {branch_deltas}")
     return 0
 
 
