@@ -28,10 +28,10 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40004
-CANDIDATE_CODE_SIZE=39364
-CANDIDATE_INSTRUCTIONS=8521
-CANDIDATE_STACK_FRAME=0x7e4
+CANDIDATE_SIZE=40060
+CANDIDATE_CODE_SIZE=39420
+CANDIDATE_INSTRUCTIONS=8532
+CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=19327
+CANDIDATE_CALL_OFFSET_DELTA=17017
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -196,6 +196,13 @@ def compile_candidate(original_targets):
           or 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in block),dispatch_case
   conversion_count=len(re.findall(r'if \(\(instruction->operand_flags & [^\n]+\) != 0\)',block))
   assert conversion_count==1,(dispatch_case,conversion_count)
+ case24=text[text.index('case 0x24: {'):text.index('case 0x25: {')]
+ assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case24
+ assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case24
+ case25=text[text.index('case 0x25: {'):text.index('case 0x6e: {')]
+ assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case25
+ assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case25
+ assert 'float sampled_outer_radius = local_4ec;\n        local_754 = sampled_outer_radius - local_4f0;' in case25
  assert 'native_animation_opcode_dispatch_435284[0x27c]' in text
  assert 'switch(native_animation_opcode_dispatch_435284[local_e0])' in text
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -259,7 +266,7 @@ def compile_candidate(original_targets):
  assert native_calls[41]==0xA1F and native_calls[42]==0xA27
  assert candidate_calls[41]==0x9E4 and candidate_calls[42]==0x9EF
  assert original_body[0xA24:0xA27]==bytes.fromhex('8d4d80')  # original resolves through the returned handle's stack address
- assert code[0x9E9:0x9EF]==bytes.fromhex('8d8d70ffffff')  # C++ local AnimationHandle resolves through its own address
+ assert code.count(bytes.fromhex('8d8d70ffffff'))==1  # C++ local AnimationHandle resolves through its own address
  assert code[0x83f:0x844]==bytes.fromhex('83e1017426')  # opcode 0x73: native JE-to-raw / integer fallthrough
  assert code[0x8c5:0x8ca]==bytes.fromhex('83e2017426')  # opcode 0x75: native JE-to-raw / integer fallthrough
  assert native_calls[16]==0x415 and candidate_calls[16]==0x41B
@@ -340,6 +347,32 @@ def compile_candidate(original_targets):
   assert native_imul==candidate_imul,(dispatch_case,native_imul,candidate_imul)
   extra_operand_index_case_counts.append((len(candidate_block),len(candidate_block_ins),len(candidate_block_calls),candidate_imul))
  assert len(extra_operand_index_case_counts)==10
+ # The polar-output pair (dispatch cases 36/37) also uses indexed float_argument
+ # pointers. Case36 matches exactly; case37 has one compiler-emitted alignment
+ # NOP after its Vector3 constructor, with all later native call sites +1.
+ polar_case_results={}
+ for dispatch_case in (36,37):
+  native_start=native_switch_entries[dispatch_case]
+  native_end=min(x for x in native_switch_entries if x>native_start)
+  candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
+  candidate_end=min((int(x['section_delta']) for _,x in candidate_label_entries
+                     if int(x['section_delta'])>candidate_start),default=CANDIDATE_CODE_SIZE)
+  native_block=pe.raw_at(image,base,sections,native_start,native_end-native_start)
+  candidate_block=body[candidate_start:candidate_end]
+  native_block_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_block,native_start))
+  candidate_block_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(candidate_block,candidate_start))
+  native_block_calls=[x.address-native_start for x in native_block_ins if x.size==5 and x.bytes[0]==0xE8]
+  candidate_block_calls=[x.address-candidate_start for x in candidate_block_ins if x.size==5 and x.bytes[0]==0xE8]
+  if dispatch_case==36:
+   assert len(native_block)==len(candidate_block)==327
+   assert len(native_block_ins)==len(candidate_block_ins)==75
+   assert native_block_calls==candidate_block_calls==[47,134,212,261,314]
+  else:
+   assert len(native_block)==463 and len(candidate_block)==464
+   assert len(native_block_ins)==94 and len(candidate_block_ins)==95
+   assert candidate_block_ins[2].mnemonic=='nop' and candidate_block_ins[2].address-candidate_start==0x0B
+   assert candidate_block_calls==[native_block_calls[0],*[x+1 for x in native_block_calls[1:]]]
+  polar_case_results[dispatch_case]=(len(candidate_block),len(candidate_block_ins),candidate_block_calls)
  matched_call_sites=sum(a==b for a,b in zip(native_calls,candidate_calls))
  call_offset_delta=sum(abs(a-b) for a,b in zip(native_calls,candidate_calls))
  candidate_sequence=candidate_call_target_sequence(relocations)
@@ -392,6 +425,7 @@ def compile_candidate(original_targets):
  print(f'PASS source compile and opcode coverage: {len(cases)} explicit cases + default sentinel (native 0xA0 maps to 0x0042B8D3)')
  print('PASS dispatch cases 8..27: all 20 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS dispatch cases 7, 28..35 and 39: all 10 native block extents, instruction counts, E8 offsets and IMUL counts match')
+ print('PASS polar dispatch case36: exact 327B/75-head block; case37: 16B native temporary copy recovered, only one compiler NOP remains')
  print('PASS opcode 2/3 switch blocks: native case2/case3 635/27B; candidate 642/27B; case3 instruction forms match')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')

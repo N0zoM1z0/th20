@@ -2916,21 +2916,21 @@ LAB_0042df8e:
         float *local_748;
         float local_4e4;
         float local_4e0;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_4e0 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
-        else {
+        if ((instruction->operand_flags & 8U) != 0) {
           local_4e0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_4e4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_4e0 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
+        if ((instruction->operand_flags & 4U) != 0) {
           local_4e4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
+        else {
+          local_4e4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
         polar_components(
-            this->float_argument(reinterpret_cast<float*>(&instruction->first_operand),static_cast<std::uint16_t>(instruction->operand_flags),0),
-            this->float_argument(reinterpret_cast<float*>(&instruction->first_operand) + 1,static_cast<std::uint16_t>(instruction->operand_flags),1),
+            this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0),
+            this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1),
             local_4e4,local_4e0);
         break;
       }
@@ -2942,27 +2942,28 @@ LAB_0042df8e:
         float local_4f0;
         float local_4ec;
         float local_4e8;
-        Vector3 local_c0;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_4e8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
+Vector3 local_c0;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_4e8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        local_4f0 = local_4e8;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_4ec = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_4e8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        local_4f0 = local_4e8;
+        if ((instruction->operand_flags & 8U) != 0) {
           local_4ec = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
-        local_754 = local_4ec - local_4f0;
+        else {
+          local_4ec = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
+        float sampled_outer_radius = local_4ec;
+        local_754 = sampled_outer_radius - local_4f0;
         local_758 = native_polygon_random_5ba4c4.signed_unit();
         local_75c = local_754 * local_758 + local_4f0;
         local_760 = native_polygon_random_5ba4c4.radians();
         polar(*reinterpret_cast<Vector3*>(&local_c0),local_760,local_75c);
-        *this->float_argument(reinterpret_cast<float*>(&instruction->first_operand),static_cast<std::uint16_t>(instruction->operand_flags),0) = local_c0.x;
-        *this->float_argument(reinterpret_cast<float*>(&instruction->first_operand) + 1,static_cast<std::uint16_t>(instruction->operand_flags),1) = local_c0.y;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_c0.x;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = local_c0.y;
         break;
       }
       case 0x6e: {

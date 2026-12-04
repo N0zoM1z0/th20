@@ -315,13 +315,13 @@ ABI receiver; it avoids MSVC's unnecessary saved-receiver local and matches
 the native argument-before-receiver setup. No inline assembly, padding, or
 synthetic instructions are involved.
 
-The focused candidate at this checkpoint measures **40,004B** (**39,364B code
-+ 640B switch table**), **8,521 code instruction heads**, frame `0x7E4`, 505 E8
+The focused candidate at this checkpoint measures **40,060B** (**39,420B code
++ 640B switch table**), **8,532 code instruction heads**, frame `0x7E8`, 505 E8
 calls and 214 DIR32 relocations. The full 505/505 call-target order remains
 exact. The physical E8-site count is **14/505**, with aggregate offset distance
-**19,327B** after recovering indexed operand-address sequences in dispatch
-cases 7, 8–27, 28–35 and 39. The current frame is 32 bytes below native `0x804`,
-the code body is 106 bytes shorter than native, and 55 HIGHLOW fields /
+**17,017B** after recovering indexed operand-address sequences in dispatch
+cases 7, 8–27, 28–35, 36/37 and 39. The current frame is 28 bytes below native
+`0x804`, the code body is 50 bytes shorter than native, and 55 HIGHLOW fields /
 ordinary instruction bytes remain unresolved. The VM parent remains NONEXACT.
 
 ## 2026-12-04 opcode cases 8–27: native indexed operand-address lowering
@@ -343,7 +343,7 @@ and **IMUL count**. The per-case extent deficits were 9B each (180B total); all
 180 bytes are restored by naturally generated C++ instructions, with no
 assembly or padding. The full VM candidate grows from **39,736B to 39,916B**
 (39,276B code + 640B switch table), from 8,462 to **8,502 instruction heads**.
-The frame remains `0x7E4`; all 505 call targets remain in native order. Physical
+The frame is now `0x7E8`; all 505 call targets remain in native order. Physical
 E8 matches remain 15/505, while aggregate offset distance improves from
 44,012B to **26,584B**. The parent code is now 194B shorter than native, but
 ordinary instruction bytes, the 55 native HIGHLOW fields and the 32B frame
@@ -371,6 +371,33 @@ matches are 14/505 and aggregate offset distance improves from 26,584B to
 remains `0x7E4` (32B below `0x804`); instruction bytes and 55 HIGHLOW fields
 remain unresolved. The parent is still NONEXACT.
 
+## 2026-12-04 opcode cases 0x24/0x25: indexed vector output and radius temporary
+
+Dispatch case 36 (`polar_components`) and case 37 (random polar position) both
+write through `float_argument` for operand indices 0 and 1. The source now
+expresses both addresses as `&reinterpret_cast<float*>(&first_operand)[index]`,
+restoring the native `imul`/`lea` addressing. Case 36 now matches its native
+block exactly: **327B, 75 instruction heads, and all five relative E8 sites**.
+
+Case 37 additionally had a 16-byte temporary-lifetime gap. The native code
+copies the sampled outer radius into a separate float temporary before the
+subtraction. A named `sampled_outer_radius` now models that lifetime, producing
+the two native `movss` instructions. The case grows from 448B to 464B against
+463B native; the remaining one-byte excess is a compiler-emitted `nop` directly
+after the `Vector3` constructor. Experiments changing `Vector3` initialization
+syntax (`{}`, `= {}`, and `= Vector3()`) and removing the constructor's
+`noexcept` declaration all preserve that NOP under the pinned compiler. It is
+not hand-authored or used as padding. All eight call targets remain in native
+order; after the constructor call, their relative sites are exactly one byte
+later than native because of that single compiler NOP.
+
+The full candidate is now **40,060B** (**39,420B code + 640B switch table**),
+**8,532 code heads**, frame `0x7E8`, 505 E8 calls, 214 DIR32 relocations, and
+505/505 native call-target order. Physical E8 matches are 14/505 and aggregate
+offset distance is **17,017B**. The code is now **50B shorter** than native.
+The native `0x804` stack frame and 55 HIGHLOW relocations remain unresolved;
+this is not an exactness claim.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -381,12 +408,12 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **40,004B COFF contribution**: **39,364B
-code plus the 640B 160-entry compiler switch table**, 8,521 code instructions,
-frame `0x7E4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 106 bytes shorter
+The current focused candidate is **40,060B COFF contribution**: **39,420B
+code plus the 640B 160-entry compiler switch table**, 8,532 code instructions,
+frame `0x7E8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
+53 external data/constructor/cookie references). The code is 50 bytes shorter
 than the original 39,470B body. All **505/505 call-target positions** match
-the original native sequence; 14/505 physical E8 sites align with 19,327B
+the original native sequence; 14/505 physical E8 sites align with 17,017B
 aggregate offset distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
