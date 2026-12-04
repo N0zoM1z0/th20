@@ -277,3 +277,41 @@ half and post-getter width half. It remains rejected. Inline getter spelling
 and redundant parentheses in modes35/36 were also recompiled; both are
 codegen-identical to the maintained 109/123-E8 candidate. Production source
 remains unchanged and the parent remains NONEXACT.
+
+## 2026-12-04: mode35/36 first-result spills and SSE operands recovered
+
+A compiler-isolated experiment found that the native mode35/36 argument order
+is reproduced by two file-local `static __forceinline` C++ renderer adapters.
+The adapters receive the original `Vector3` by reference, evaluate the scale
+expression as the third renderer argument, and keep the width-half expression
+inside the adapter's renderer call. This preserves the native separation
+between scale calculation and the later width calculation without inline
+assembly, padding, or synthetic bytes.
+
+The source now also names the first inherited-scale return in the nested
+switch scope. MSVC emits the two native write-only `fstp m32` stores at
+`[ebp-0x160]` (`+0x0FCD` and `+0x10BA`); the following getter calls, packed-color
+getters, and count loads remain in their original order. The second getter
+results are converted from x87 with `fstp m32`, reloaded into `XMM0`, the saved
+half is reloaded into `XMM1`, and the native register-register `addss` / `subss`
+operations follow. Width is then independently divided and combined in the
+original operand order.
+
+The maintained-source candidate compiled with the locked MSVC 19.44 x86
+probe profile (`/Od /Ob1 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`) now
+measures **5,985B code / 1,499 instruction heads**, **117/123** physically
+aligned E8 calls, **29/32** HIGHLOW site/target pairs, **32B** aggregate E8
+displacement, and **4,979/5,368** ordinary bytes. All 123 call targets remain
+in native order. Every E8 site in mode35/36 now matches its native address and
+target. A candidate-specific instruction comparison confirms all 52 mode35
+and 53 mode36 instruction heads, operand relocation sites, and non-relocation
+bytes match; the only remaining differences in those blocks are their final
+shared-epilogue `jmp` displacements, each eight bytes short because mode45/46
+still contribute a combined eight-byte extent deficit.
+
+The remaining six E8 position differences are now isolated to mode45/46 and
+the final security-cookie call: native `+0x166E/+0x167C/+0x168A/+0x16BC/
++0x1751/+0x175E` versus candidate `+0x166A/+0x1678/+0x1686/+0x16B8/
++0x1749/+0x1756`. The remaining two SSE register reloads are also in
+mode45/46. The parent remains NONEXACT; mode35/36 are no longer the source of
+any call-position or data-relocation mismatch.

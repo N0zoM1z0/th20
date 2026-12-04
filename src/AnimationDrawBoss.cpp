@@ -1,12 +1,13 @@
 // Full 49-mode / two-stage Animation draw dispatcher reconstructed from the
 // immutable 5,993-byte original at 0x00443880. SOURCE-PRESENT NONEXACT:
 // original 123 E8 calls, 49+31 genuine pointer tables and 32 in-body PE
-// relocation target roles are independently known. Current native-order C++
-// compiles to a 5,985B/1,499-head body. All 123 call targets remain in
-// original order; 109/123 physical E8 positions and 26/32 body HIGHLOW
-// site/target pairs align, with 72B aggregate E8 displacement and 4,695/5,368
-// ordinary bytes. The two write-only first-result m32 stores and four scalar
-// register reloads remain open. This parent remains NONEXACT.
+// relocation target roles are independently known. Current C++ compiles to
+// a 5,985B/1,499-head body. All 123 call targets remain in original order;
+// 117/123 physical E8 positions and 29/32 body HIGHLOW site/target pairs
+// align, with 32B aggregate E8 displacement and 4,979/5,368 ordinary bytes.
+// Modes35/36 now reproduce both dead-result m32 stores and register-register
+// scale adjustments; mode45/46's two scalar reloads and 8B extent gap remain.
+// This parent remains NONEXACT.
 #include "Animation.hpp"
 #include "AnimationCallback.hpp"
 #include "AnimationDrawDetailedOwner.hpp"
@@ -25,6 +26,23 @@ std::int32_t __fastcall graphics_enable_fog(Graphics*);
 std::int32_t __fastcall graphics_disable_fog(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const float native_two;
+
+// Keep the width-half expression in the renderer argument phase. MSVC's
+// inline expansion preserves the native scale-first, width-second order.
+static __forceinline std::int32_t draw_shape_43c780_with_expanded_width(
+        AnimationDrawDetailedOwner* renderer, const Vector3& position,
+        float scale, float width, float height, float angle, int count,
+        std::uint32_t color0, std::uint32_t color1) {
+    return renderer->draw_shape_43c780(position.x, position.y, scale,
+        width + (height / native_two), height, angle, count, color0, color1);
+}
+static __forceinline std::int32_t draw_shape_43c780_with_reduced_width(
+        AnimationDrawDetailedOwner* renderer, const Vector3& position,
+        float scale, float width, float height, float angle, int count,
+        std::uint32_t color0, std::uint32_t color1) {
+    return renderer->draw_shape_43c780(position.x, position.y, scale,
+        width - (height / native_two), height, angle, count, color0, color1);
+}
 
 #if defined(_M_IX86)
 static_assert(offsetof(AnimationBase, color_490) == 0x490);
@@ -164,6 +182,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
 
 
     switch (animation->base.flags.bytes_00.animation_mode) {
+    float first_inherited_scale;
     case 26: {
         reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43cd40((position.x),(position.y),width,angle,animation_draw_color_490(animation),(animation->base.flags.bits_09.color_mode ? animation_draw_color_494(animation) : animation_draw_color_490(animation)),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
@@ -223,34 +242,25 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43c780((position.x),(position.y),animation_inherited_aux_scale_x(animation),width,height,angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation),animation_draw_color_494(animation));
         break;
     case 35: {
-        // Preserve the first getter, color494/color490, count and second
-        // getter order. Recompute width's half while passing the arguments.
-        animation_inherited_aux_scale_x(animation);
+        first_inherited_scale=animation_inherited_aux_scale_x(animation);
         const auto second_color=animation_draw_color_494(animation);
         const auto first_color=animation_draw_color_490(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
-        const float aux_half=height/native_two;
-        const float inherited_scale=animation_inherited_aux_scale_x(animation);
-        const float adjusted_scale=inherited_scale+aux_half;
-        const float shape_width=width+(height/native_two);
-        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43c780(
-            position.x,position.y,adjusted_scale,shape_width,height,
-            angle,quad_count,first_color,second_color);
+        draw_shape_43c780_with_expanded_width(
+            reinterpret_cast<AnimationDrawDetailedOwner*>(this),position,
+            animation_inherited_aux_scale_x(animation)+(height/native_two),
+            width,height,angle,quad_count,first_color,second_color);
         break;
     }
     case 36: {
-        // Same native double inherited-scale call order as mode35, but with
-        // subtraction for both real width and auxiliary-scale arguments.
-        animation_inherited_aux_scale_x(animation);
+        first_inherited_scale=animation_inherited_aux_scale_x(animation);
         const auto second_color=animation_draw_color_494(animation);
         const auto first_color=animation_draw_color_490(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
-        const float aux_half=height/native_two;
-        const float inherited_scale=animation_inherited_aux_scale_x(animation);
-        const float adjusted_scale=inherited_scale-aux_half;
-        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43c780(
-            position.x,position.y,adjusted_scale,width-(height/native_two),height,
-            angle,quad_count,first_color,second_color);
+        draw_shape_43c780_with_reduced_width(
+            reinterpret_cast<AnimationDrawDetailedOwner*>(this),position,
+            animation_inherited_aux_scale_x(animation)-(height/native_two),
+            width,height,angle,quad_count,first_color,second_color);
         break;
     }
     case 18:
