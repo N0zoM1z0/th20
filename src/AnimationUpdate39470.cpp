@@ -95,9 +95,7 @@ LAB_0042b831:
       local_778 = base.field_24;
       instruction = reinterpret_cast<AnmInstruction*>(
           reinterpret_cast<std::uintptr_t>(local_77c->script(local_778)) + base.field_28);
-      if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) goto LAB_vm_frame_ready;
-      goto LAB_00434dce;
-LAB_vm_frame_ready:
+      if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {
       local_e0 = (int)instruction->opcode + 1;
       if (0x27b < local_e0) {
 switchD_0042b8cc_caseD_a0:
@@ -3217,6 +3215,10 @@ LAB_00434d6a:
 LAB_00434dad:
       base.field_28 = (std::uint32_t)(std::uint16_t)instruction->byte_advance + base.field_28;
       goto LAB_0042b831;
+      }
+      else {
+        goto LAB_00434dce;
+      }
     }
   }
   goto LAB_00434fb5;

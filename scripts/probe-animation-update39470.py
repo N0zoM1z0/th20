@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39780
-CANDIDATE_CODE_SIZE=39140
-CANDIDATE_INSTRUCTIONS=8469
+CANDIDATE_SIZE=39776
+CANDIDATE_CODE_SIZE=39136
+CANDIDATE_INSTRUCTIONS=8468
 CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
-CANDIDATE_CALL_OFFSET_DELTA=41393
+CANDIDATE_CALL_OFFSET_DELTA=41183
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -119,8 +119,6 @@ def compile_candidate(original_targets):
  assert 'if (base.field_28 < 0) goto LAB_00434fb5;' in text
  assert 'base.flags.bits_08.mode == 1' in text
  assert 'current_game_controller->animation_frozen() != 0) goto LAB_00434fb5;' in text
- assert 'if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) goto LAB_vm_frame_ready;' in text
- assert 'goto LAB_00434dce;\nLAB_vm_frame_ready:' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_554 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'base.flags.bits_02.bit_10 = 0;' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_558 = this->integer_value((&instruction->first_operand)[0]);' in text
@@ -133,6 +131,8 @@ def compile_candidate(original_targets):
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_104 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,this,0);\n        local_114 = local_handle.resolve();' in text
  case47=text[text.index('case 0x47: {'):text.index('case 0x34: {')]
+ assert 'if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {\n      local_e0 = (int)instruction->opcode + 1;' in text
+ assert '      else {\n        goto LAB_00434dce;\n      }' in text
  assert 'if (!(local_5cc <= -(native_pi / native_four)))' in case47
  assert 'if (!(native_pi / native_four <= local_5d0))' in case47
  assert 'base.flags.byte_02 = static_cast<std::uint8_t>(base.flags.byte_02 | 1U);' in case47
@@ -203,17 +203,17 @@ def compile_candidate(original_targets):
  candidate_calls=[x.address for x in calls]  # candidate disassembly is based at code offset zero
  assert len(native_calls)==len(candidate_calls)==505
  assert native_calls[41]==0xA1F and native_calls[42]==0xA27
- assert candidate_calls[41]==0x9EE and candidate_calls[42]==0x9F9
+ assert candidate_calls[41]==0x9E4 and candidate_calls[42]==0x9EF
  assert original_body[0xA24:0xA27]==bytes.fromhex('8d4d80')  # original resolves through the returned handle's stack address
- assert code[0x9F3:0x9F9]==bytes.fromhex('8d8d70ffffff')  # C++ local AnimationHandle resolves through its own address
- assert code[0x849:0x84e]==bytes.fromhex('83e1017426')  # opcode 0x73: native JE-to-raw / integer fallthrough
- assert code[0x8cf:0x8d4]==bytes.fromhex('83e2017426')  # opcode 0x75: native JE-to-raw / integer fallthrough
- assert native_calls[16]==0x415 and candidate_calls[16]==0x425
- assert native_calls[18]==0x468 and candidate_calls[18]==0x478
- assert native_calls[19]==0x4d1 and candidate_calls[19]==0x4d5
- assert native_calls[24]==0x60d and candidate_calls[24]==0x613
- assert native_calls[25]==0x676 and candidate_calls[25]==0x670
- assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7e1
+ assert code[0x9E9:0x9EF]==bytes.fromhex('8d8d70ffffff')  # C++ local AnimationHandle resolves through its own address
+ assert code[0x83f:0x844]==bytes.fromhex('83e1017426')  # opcode 0x73: native JE-to-raw / integer fallthrough
+ assert code[0x8c5:0x8ca]==bytes.fromhex('83e2017426')  # opcode 0x75: native JE-to-raw / integer fallthrough
+ assert native_calls[16]==0x415 and candidate_calls[16]==0x41B
+ assert native_calls[18]==0x468 and candidate_calls[18]==0x46E
+ assert native_calls[19]==0x4d1 and candidate_calls[19]==0x4CB
+ assert native_calls[24]==0x60d and candidate_calls[24]==0x609
+ assert native_calls[25]==0x676 and candidate_calls[25]==0x666
+ assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7d7
  matched_call_sites=sum(a==b for a,b in zip(native_calls,candidate_calls))
  call_offset_delta=sum(abs(a-b) for a,b in zip(native_calls,candidate_calls))
  candidate_sequence=candidate_call_target_sequence(relocations)
