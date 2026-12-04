@@ -1251,35 +1251,23 @@ LAB_0042df8e:
       case 0x55: {
         std::uint32_t local_678;
         std::uint32_t local_254;
-        std::uint32_t local_250;
-        std::uint32_t local_24c;
-        std::uint32_t local_248;
-        local_678 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
         Color3 current_color(base.channels_494.red,base.channels_494.green,base.channels_494.blue);
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_248 = (&instruction->first_operand)[4];
-        }
-        else {
-          local_248 = this->integer_value((&instruction->first_operand)[4]);
-        }
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_24c = (&instruction->first_operand)[3];
-        }
-        else {
-          local_24c = this->integer_value((&instruction->first_operand)[3]);
-        }
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_250 = (&instruction->first_operand)[2];
-        }
-        else {
-          local_250 = this->integer_value((&instruction->first_operand)[2]);
-        }
-        Color3 target_color(static_cast<std::uint8_t>(local_250),static_cast<std::uint8_t>(local_24c),static_cast<std::uint8_t>(local_248));
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_254 = (&instruction->first_operand)[0];
-        }
-        else {
+        Color3 target_color(
+            static_cast<std::uint8_t>((instruction->operand_flags & 4U) != 0
+                ? this->integer_value((&instruction->first_operand)[2])
+                : (&instruction->first_operand)[2]),
+            static_cast<std::uint8_t>((instruction->operand_flags & 8U) != 0
+                ? this->integer_value((&instruction->first_operand)[3])
+                : (&instruction->first_operand)[3]),
+            static_cast<std::uint8_t>((instruction->operand_flags & 0x10U) != 0
+                ? this->integer_value((&instruction->first_operand)[4])
+                : (&instruction->first_operand)[4]));
+        local_678 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        if ((instruction->operand_flags & 1U) != 0) {
           local_254 = this->integer_value((&instruction->first_operand)[0]);
+        }
+        else {
+          local_254 = (&instruction->first_operand)[0];
         }
         reinterpret_cast<NativeAnimationColorConfigView*>(this)->interpolate_rgb_438cc0(
             local_254,local_678,current_color,target_color);

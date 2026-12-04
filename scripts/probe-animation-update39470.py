@@ -30,7 +30,7 @@ SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
 CANDIDATE_SIZE=40240
 CANDIDATE_CODE_SIZE=39600
-CANDIDATE_INSTRUCTIONS=8568
+CANDIDATE_INSTRUCTIONS=8567
 CANDIDATE_STACK_FRAME=0x814
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=54190
+CANDIDATE_CALL_OFFSET_DELTA=53356
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -219,7 +219,12 @@ def compile_candidate(original_targets):
  assert 'if ((instruction->operand_flags & 1U) != 0) {' in case50
  assert 'interpolate_primary_rgb_438d50(\n            local_23c,local_670,current_color,target_color)' in case50
  case55=text[text.index('case 0x55: {'):text.index('case 0x56: {')]
- assert case55.index('Color3 current_color') < case55.index('local_248 =') < case55.index('Color3 target_color') < case55.index('local_254 =')
+ assert case55.index('Color3 current_color') < case55.index('Color3 target_color') < case55.index('local_678 =') < case55.index('local_254 =')
+ assert 'local_248' not in case55 and 'local_24c' not in case55 and 'local_250' not in case55
+ for mask,index in (('4U','2'),('8U','3'),('0x10U','4')):
+  assert f'(instruction->operand_flags & {mask}) != 0' in case55
+  assert f'this->integer_value((&instruction->first_operand)[{index}])' in case55
+ assert 'if ((instruction->operand_flags & 1U) != 0) {' in case55
  assert 'interpolate_rgb_438cc0(\n            local_254,local_678,current_color,target_color)' in case55
  case78=text[text.index('case 0x78: {'):text.index('case 0x76: {')]
  assert 'local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_114 = this;' in case78
@@ -514,7 +519,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(861,199,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(863,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -595,7 +600,7 @@ def compile_candidate(original_targets):
      (0x72,146,34,3,146,34), (0x73,146,34,3,146,34),
      (0x74,146,34,3,146,34), (0x75,146,34,3,146,34),
      (0x24,327,75,5,327,75), (0x50,452,108,7,452,108),
-     (0x53,513,114,13,512,114),
+     (0x53,513,114,13,512,114), (0x55,452,108,7,452,108),
      (0x76,146,34,3,146,34),
      (0x77,421,89,6,427,89),
      (0x69,630,136,13,619,134), (0x78,444,97,8,444,97),
@@ -850,7 +855,7 @@ def compile_candidate(original_targets):
  assert native_call_nop_ordinals <= candidate_call_nop_ordinals,(
      'native call-boundary NOP missing',native_call_nop_ordinals-candidate_call_nop_ordinals)
  candidate_only_call_nops=candidate_call_nop_ordinals-native_call_nop_ordinals
- assert candidate_only_call_nops=={204,208,275,277,462},candidate_only_call_nops
+ assert candidate_only_call_nops=={275,277,462},candidate_only_call_nops
  candidate_sequence=candidate_call_target_sequence(relocations)
  candidate_targets=collections.Counter(candidate_sequence)
  assert candidate_targets==original_targets,('call target multiset mismatch',original_targets-candidate_targets,candidate_targets-original_targets)
@@ -911,11 +916,12 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x53: duration receiver pointer is materialized before operand conversion; 512B/114 heads/13 calls vs native 513B/114/13')
  print('PASS opcode 0x69: seven interpolation owner-pointer lifetimes, Motion receiver reuse, both ordered conditional polar operands, and late end-owner store; 619B/134 heads/13 calls vs native 630B/136/13, constructor call has no extra NOP')
  print('PASS opcode 0x50: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
+ print('PASS opcode 0x55: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
  print('PASS opcode 0x52: native helper-fallthrough/JE-to-raw operand branches, distinct mode/start/end receivers, and both scoped setter NOPs; 668B/141 heads/12 calls exact')
  print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes, two float-zero SSE temporaries and five natural setter-scope NOPs; 454B/99 heads/9 calls vs native 461B/99/9')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 861B/199 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 863B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')
