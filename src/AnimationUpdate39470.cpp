@@ -1605,16 +1605,11 @@ LAB_0042df8e:
         break;
       }
       case 0x9f: {
-        float local_2b8;
         base.flags.bytes_00.animation_mode = 0x30;
         this->allocate_geometry(0x54);
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2b8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
-          local_2b8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
-        }
-        base.variables.field_10 = local_2b8;
+        base.variables.field_10 = (instruction->operand_flags & 1U) != 0
+            ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]))
+            : (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         break;
       }
       case 0x7e: {
