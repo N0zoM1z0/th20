@@ -34,11 +34,11 @@ normalized instruction streams, branch destinations, and instruction sizes;
 it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
-Current whole-function candidate metrics are **40,244B contribution**
-(**39,604B code + 640B switch table**), **8,571 code instructions**, frame
+Current whole-function candidate metrics are **40,240B contribution**
+(**39,600B code + 640B switch table**), **8,568 code instructions**, frame
 `0x814`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **55,044B** aggregate offset
+physical E8 offsets match **14/505** with **54,190B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is now 16 bytes
 larger. The raw code-length delta is +134B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -255,6 +255,27 @@ call scope plus one byte in the shared comparison layout); the frame remains
 0x69 polar-operand recovery removes one instruction head and one candidate-only
 call-NOP without changing the contribution size or frame.
 
+## 2026-12-04 opcode 0x50 Color3 argument evaluation order
+
+The two extra call-boundary NOPs in opcode `0x50` followed the current-color
+and target-color `Color3` constructors. The source now passes the three
+conditional integer conversions directly as the `Color3 target_color`
+constructor arguments. Under the pinned MSVC x86 compiler, the right-to-left
+argument evaluation invokes operand 4, operand 3, then operand 2, matching the
+native helper-call order and native helper-fallthrough / JE-to-raw branches.
+The byte-valued operand selector `local_670` is materialized after the target
+`Color3` constructor and before duration conversion, matching the native store
+lifetime.
+
+The entire `0x50` block now matches native at **452B / 108 heads / 7 calls**;
+all seven call sites are at native block-relative offsets, and the only
+call-followed-by-NOP is the native final interpolation call. Both constructor
+call-NOPs are gone. Normalized instruction alignment remains 35/108, so this
+is local extent/call-layout parity, not instruction-stream exactness. The
+whole-function contribution drops by four bytes, instruction heads by three,
+and aggregate call-offset distance improves by 854B, with the frame unchanged
+at `0x814`.
+
 ## 2026-12-04 opcode 0x69 ordered polar-operand expressions
 
 The extra candidate call-boundary NOP after the `Vector3 local_b4` default
@@ -274,8 +295,9 @@ calls** versus native **630B / 136 / 13**; its four native call-boundary NOP
 ordinals are all present and the constructor call has no following NOP. The
 whole-function contribution and frame remain **40,244B / 0x814**, while code
 heads fall from 8,572 to **8,571** and aggregate call-offset distance improves
-from 55,445B to **55,044B**. The global call/NOP census still contains all
-**72/72** native sites, with seven candidate-only call-NOPs remaining.
+from 55,445B to 55,044B after 0x69, then to **54,190B** after 0x50. The
+global call/NOP census still contains all **72/72** native sites, with five
+candidate-only call-NOPs remaining.
 Normalized case alignment is 68/136; the block is improved but not exact.
 
 ## 2026-12-04 opcode 0x4F/0x52 named Vector3 end objects
@@ -995,12 +1017,12 @@ ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
-functions. The current candidate contribution is 40,244B (39,604B code +
-640B compiler switch table) with 8,571 decoded code instructions and a 0x814
+functions. The current candidate contribution is 40,240B (39,600B code +
+640B compiler switch table) with 8,568 decoded code instructions and a 0x814
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate is 134 code bytes longer, has 12 more instruction
+sub esp, 0x804; the candidate is 130 code bytes longer, has 9 more instruction
 heads and is 16 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 55,044B aggregate offset
+native order, and 14 physical E8 sites now match with 54,190B aggregate offset
 distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
@@ -1015,9 +1037,9 @@ match (444B/97/8 and 421B/89/6), while 0x77 remains 427B/89/6 versus
 call-followed-by-NOP sites each through ordinary C++ block scopes.
 
 The whole-function call/NOP census now has **zero missing native call-boundary
-NOPs**: all **72/72** native call-followed-by-NOP ordinals are present. Seven
-candidate-only call-NOPs remain: two in 0x50, two in 0x55, and one each in
-0x9E, 0x9F, and 0x25. Continue with these real scope/lifetime
+NOPs**: all **72/72** native call-followed-by-NOP ordinals are present. Five
+candidate-only call-NOPs remain: two in 0x55 and one each in 0x9E, 0x9F,
+and 0x25. Continue with these real scope/lifetime
 frontiers, the 0x77 handle slot, and the 16-byte oversized frame through
 natural C++ object lifetimes and stack-slot reuse. Do not add
 dummy locals, padding, or assembly to close the size gap.
@@ -1033,11 +1055,13 @@ calls, 73/75 normalized heads), opcode 0x53's duration receiver pointer
 (512B/114 heads/13 calls versus 513B/114/13), opcode 0x69's seven
 interpolation_8c owner pointers, Motion receivers and ordered conditional polar
 arguments (619B/134/13 versus 630B/136/13, 68/136 normalized heads; no extra
-constructor-call NOP), opcode 0x63's six interpolation receiver-pointer lifetimes,
+constructor-call NOP), opcode 0x50's direct conditional Color3 constructor
+arguments and post-construction byte selector store (452B/108/7 exact with
+native call sites), opcode 0x63's six interpolation receiver-pointer lifetimes,
 two float-zero SSE temporaries and six call-boundary NOPs (454B/99/9 versus
 461B/99/9 native), opcode 0x64's six receiver-pointer lifetimes, float-zero
 SSE stores and six call-boundary NOPs (460B/99/9 versus 461B/99/9 native), opcode 0x33's NaN-safe complemented
-comparison/skip block (863B/200 heads versus 859B/200), opcode 0x5C's ten
+comparison/skip block (861B/199 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw
 selectors, direct first-component conditional assignment, scoped end-Vector3
 setter, exact five call-boundary NOP ordinals and its 1348B/281-head/21-call
