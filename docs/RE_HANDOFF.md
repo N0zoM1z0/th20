@@ -41,7 +41,7 @@ operand-1 then operand-0 order before calling `polar_components`; its 327B/75
 head/5-call block aligns 73/75 normalized heads. The opcode-2/3 function-owned
 instruction streams match. Opcode 0x33 uses the
 NaN-safe complemented comparison predicate to preserve the true/false skip
-destinations; it is 862B/200 heads/17 calls versus 859B/200/17 native (3B
+destinations; it is 863B/200 heads/17 calls versus 859B/200/17 native (4B
 remain; instruction-head count matches). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
 JE-to-raw polarity; its first tangent component is assigned through a direct
 conditional expression, and the end Vector3 constructor/setter share a real
@@ -67,8 +67,9 @@ pointer and is then reused for the resolved child pointer.
 Opcode 0x53 materializes its interpolation_1b4 duration owner before
 operand conversion; its block is 512B/114 heads/13 calls versus 513B/114/13
 native. Opcode 0x69 materializes seven interpolation_8c owners, uses direct
-Motion* receivers for both conditional start setters, and stores the end owner
-after polar(); its 620B/135-head/13-call block is 630B/136/13 native. Opcode
+Motion* receivers for both conditional start setters, and passes both ordered
+conditional polar operands directly; its 619B/134-head/13-call block is
+630B/136/13 native with no extra constructor-call NOP (68/136 normalized heads). Opcode
 0x63 retains six interpolation receiver-pointer lifetimes and two float-zero
 SSE temporaries; five genuine setter scopes reproduce all six call-boundary
 NOPs, giving 454B/99 heads/9 calls versus 461B/99/9 native. Opcode 0x64
@@ -76,19 +77,19 @@ likewise restores five setter-scope NOPs and has 460B/99/9 versus 461B/99/9
 native.
 
 Current whole-function candidate: **40,244B contribution** (39,604B code +
-640B switch table), **8,572 heads**, frame `0x814` versus native `0x804`,
+640B switch table), **8,571 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **55,445B** aggregate offset distance. Relative to the
+sites matching with **55,044B** aggregate offset distance. Relative to the
 4434f0a7 baseline, the combined case63/64 setter scopes and case69 receiver
 reuse reduce the contribution by 24 bytes, shrink the frame by 8 bytes, and
-improve aggregate call-site distance by 6,729 bytes. The Boss remains NONEXACT.
+improve aggregate call-site distance by 7,130 bytes. The Boss remains NONEXACT.
 Opcode 0x52 now matches 668B/141/12 exactly, including both native
 call-boundary NOPs from natural C++ scopes. Opcode 0x5C matches 1348B/281/21
 with all five native call-boundary NOP ordinals. Opcodes 0x54/0x6B/0x66 now
 match 402B/89/5 each, including their final-call NOPs. The whole-function
-census contains all 72 native call-boundary NOP ordinals and eight
-candidate-only call-NOPs (0x69, 0x50 twice, 0x55 twice, 0x9E, 0x9F, 0x25).
-Continue within `Animation::update` with those eight extras, the 0x77 handle
+census contains all 72 native call-boundary NOP ordinals and seven
+candidate-only call-NOPs (0x50 twice, 0x55 twice, 0x9E, 0x9F, 0x25).
+Continue within `Animation::update` with those seven extras, the 0x77 handle
 slot, and stack-slot reuse. Do not run an unrelated full cold replay. New
 commits use the prefix `gpt-web: ...`.
 

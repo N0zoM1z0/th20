@@ -1060,8 +1060,6 @@ LAB_0042df8e:
       }
       case 0x69: {
 
-        float local_204;
-        float local_200;
         std::uint32_t local_1fc;
         auto* local_duration_owner = &base.interpolation_8c;
 
@@ -1090,19 +1088,13 @@ LAB_0042df8e:
           local_start_owner_alt->set_position(base.vector_484);
         }
         Vector3 local_b4;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_200 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
-        else {
-          local_200 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
-        }
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_204 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
-          local_204 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-        }
-        polar(local_b4,local_204,local_200);
+        polar(local_b4,
+              (instruction->operand_flags & 4U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[2]),
+              (instruction->operand_flags & 8U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[3]));
 
         auto* local_end_owner = &base.interpolation_8c;
         local_end_owner->set_end(*reinterpret_cast<const Vector3*>(&local_b4));
