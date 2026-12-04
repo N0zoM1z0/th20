@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40148
-CANDIDATE_CODE_SIZE=39508
-CANDIDATE_INSTRUCTIONS=8543
+CANDIDATE_SIZE=40144
+CANDIDATE_CODE_SIZE=39504
+CANDIDATE_INSTRUCTIONS=8541
 CANDIDATE_STACK_FRAME=0x7fc
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=26
-CANDIDATE_CALL_OFFSET_DELTA=16460
+CANDIDATE_CALL_OFFSET_DELTA=16400
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -162,7 +162,7 @@ def compile_candidate(original_targets):
  case33=text[case33_start:text.index('LAB_00434d6a:',case33_start)]
  assert 'if ((instruction->operand_flags & 1U) != 0) {' in case33
  assert 'if ((instruction->operand_flags & 2U) != 0) {' in case33
- assert 'if (local_550 <= local_54c) goto LAB_00434d6a;\n        goto LAB_00434dad;' in case33
+ assert 'if (!(local_550 <= local_54c)) goto LAB_00434dad;' in case33
  case100=text[text.index('case 100: {'):text.index('case 0x36: {')]
  assert 'auto* local_6ec = &base.interpolation_34c;' in case100
  assert 'float local_6f8;' in case100 and 'float local_6f0;' in case100
@@ -434,11 +434,11 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(866,202,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(862,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
- assert sum(x.mnemonic=='jb' for x in candidate_case33_ins)>=1
+ assert sum(x.mnemonic=='jae' for x in candidate_case33_ins)>=1
  # Opcode 0x54 materializes the owner pointer to vector_50 as a real local,
  # matching the native stack-spill/reload lifetime rather than recomputing the
  # member address at the final helper call.
@@ -712,7 +712,7 @@ def compile_candidate(original_targets):
  print('PASS opcodes 0x77/0x7C: separate parent-pointer and named AnimationHandle lifetimes; case 0x77 is 427B/89 heads vs 421B/89, case 0x7C is 421B/89 vs 421B/89; all six calls retained')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
- print('PASS opcode 0x33: comparison/skip block retains native COMISS/JB and all 17 calls; case is 866B/202 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 862B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

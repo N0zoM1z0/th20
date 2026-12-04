@@ -34,26 +34,34 @@ Continue the single large `Animation::update` function at `0x0042B5D0`; do not
 switch to another function until this one is exact. The current evidence and
 focused compiler probe are in
 [Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
-and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned instruction streams now match. Opcode 0x33
-retains its native COMISS/JB comparison and explicit skip target. The 0x54,
-0x66, and 0x6B branches materialize the native vector_50/vector_68/vector_58
-owner pointers as local stack spills/reloads; each is 401B/88 heads versus
-402B/89 native. Opcodes 0x4F/0x52 keep named Vector3 end objects. Opcodes
-0x77/0x7C now keep named AnimationHandles and separate parent pointers; 0x7C
-is 421B/89 heads/6 calls, matching the native extent/head/call counts, while
+and `scripts/probe-animation-update39470.py`.
+
+The opcode-2/3 function-owned instruction streams match. Opcode 0x33 now uses
+the NaN-safe complemented comparison predicate to keep the true/false skip
+destinations; it is 862B/200 heads/17 calls versus 859B/200/17 native (3B
+remain). Opcode 0x5C's ten operand selectors now use native helper-fallthrough /
+JE-to-raw polarity and match the native 10-JE/1-JNE/12-JMP branch profile
+(1348B/281 heads/21 calls; normalized instruction alignment 118/281).
+
+The 0x54, 0x66, and 0x6B branches materialize the native vector_50/vector_68/
+vector_58 owner pointers as local stack spills/reloads; each is 401B/88 heads
+versus 402B/89 native. Opcodes 0x4F/0x52 keep named Vector3 end objects.
+Opcodes 0x77/0x7C keep named AnimationHandles and separate parent pointers;
+0x7C is 421B/89 heads/6 calls, matching native extent/head/call counts, while
 0x77 is 427B/89/6 versus 421B/89/6 due to two longer handle-address LEAs.
-Opcode 0x64 now materializes six nonvolatile native receiver-pointer lifetimes
-for duration, both tangent zeros, mode, start, and end; it is 455B/94 heads/
-9 calls versus 461B/99 native. The focused probe passes, and all 505 call
-targets remain in native order. The parent remains
-NONEXACT: candidate frame 0x7FC versus native 0x804; 26/505 physical call
-sites match (16,460B aggregate offset distance). Continue within
-Animation::update; investigate the 0x77 handle slot (EBP-0x98 vs native EBP-0x78), then the remaining 0x33/0x64 instruction
-differences (0x64 is still five heads short). The 0x5C ten-selector branch polarity now matches native (helper
-fallthrough / JE-to-raw), with 1348B/281 heads/21 calls and the native
-10-JE/1-JNE/12-JMP profile; normalized instruction alignment is 118/281. The frame gap is now 8 bytes.
-Use the focused probe; do not run an unrelated full cold replay. New commits
-use the prefix gpt-web: ...
+Opcode 0x64 materializes six nonvolatile receiver-pointer lifetimes for
+duration, both tangent zeros, mode, start, and end; it is 455B/94 heads/9 calls
+versus 461B/99 native. Three native one-byte NOPs remain unexplained; a `/Z7`
+build was byte-identical to the no-debug build, so do not synthesize padding.
+
+Current whole-function candidate: **40,144B contribution** (39,504B code +
+640B switch table), **8,541 heads**, frame `0x7FC` versus native `0x804`,
+505/505 call-target order, 214 DIR32 relocations, and **26/505** physical call
+sites matching with **16,400B** aggregate offset distance. The Boss remains
+NONEXACT. Continue within `Animation::update`; investigate the 0x77 handle
+slot (EBP-0x98 vs native EBP-0x78), then the remaining 0x64 instruction and
+stack-frame differences (five heads short; frame gap 8 bytes). Do not run an
+unrelated full cold replay. New commits use the prefix `gpt-web: ...`.
 
 ## Where to resume
 

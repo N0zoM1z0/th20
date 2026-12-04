@@ -3226,8 +3226,7 @@ Vector3 local_c0;
         else {
           local_550 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_550 <= local_54c) goto LAB_00434d6a;
-        goto LAB_00434dad;
+        if (!(local_550 <= local_54c)) goto LAB_00434dad;
       }
       }
 LAB_00434d6a:
