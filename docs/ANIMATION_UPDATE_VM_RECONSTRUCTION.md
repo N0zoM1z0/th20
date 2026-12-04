@@ -34,23 +34,24 @@ normalized instruction streams, branch destinations, and instruction sizes;
 it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
-Current whole-function candidate metrics are **40,224B contribution**
-(**39,584B code + 640B switch table**), **8,562 code instructions**, frame
-`0x810`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
+Current whole-function candidate metrics are **40,184B contribution**
+(**39,544B code + 640B switch table**), **8,558 code instructions**, frame
+`0x808`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **46,068B** aggregate offset
-distance. The native frame is `0x804`, so the candidate is now 12 bytes
-larger. The raw code-length delta is +114B; the original function has non-owned
-holes and 55 HIGHLOW fields that still need separate ownership analysis. The
-parent remains **NONEXACT**.
+physical E8 offsets match **14/505** with **38,248B** aggregate offset
+distance. The native frame is `0x804`, so the candidate is now four bytes
+larger. The raw code-length delta is +74B and the candidate has one fewer
+instruction head than native; the original function has non-owned holes and 55
+HIGHLOW fields that still need separate ownership analysis. The parent remains
+**NONEXACT**.
 
 The compiler-debugging method follows the stronger cross-game examples in
 th075, th09, and th10: pin the compiler profile, change one semantic source
 shape at a time, inspect the full owned instruction stream, and retain failed
 experiments as evidence under `.analysis/`. The next pass remains inside this
-same function and should explain the current 12-byte oversized frame
-through real local object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
-or assembly to force the frame size.
+same function and should explain the remaining four-byte frame and 74-byte
+code deltas through real local object lifetimes and stack-slot reuse. Do not
+add dummy locals, padding, or assembly to force the frame size.
 
 ## 2026-12-04 opcode 0x64 interpolation temporary types
 
@@ -60,9 +61,10 @@ original. Ghidra's local-use evidence shows that the two zero tangent values
 are address-taken floating-point temporaries passed to the interpolation
 setters. The source had represented their storage as uint32_t and
 reinterpreted it as float; this made MSVC use integer immediate stores.
-They are now real float objects initialized with 0.0f and passed by their
-natural reference type. The compiler consequently emits both native
-xorps xmm0,xmm0 / movss [ebp-...],xmm0 pairs.
+They are now direct `0.0f` arguments to the reference-taking setters, which
+materializes the two real float temporaries without named scalar copies. The
+compiler consequently emits both native `xorps xmm0,xmm0` / `movss
+[ebp-...],xmm0` pairs.
 
 The integer and float operand branches put the flagged conversion path first
 and let the raw operand path fall through, matching the native JE-to-raw
@@ -70,9 +72,9 @@ shape. Six nonvolatile receiver locals model the native duration,
 tangent-start, tangent-end, mode, start, and end setter calls. Five void setter
 calls now each have their own real C++ block scope. MSVC consequently emits
 the five native post-call NOPs naturally; `reset_timer` contributes the sixth.
-The block is now **460B/99 heads/9 calls** versus native **461B/99/9**. Both
-native-form SSE zero stores remain; one byte and the remaining instruction
-encoding differences are still open.
+The current block is **435B/97 heads/9 calls** versus native **461B/99/9**.
+Both native-form SSE zero stores and all six call-boundary NOPs remain; the
+shorter direct-reference lifetimes remove two heads and 26 bytes.
 
 The focused probe pins these receiver lifetimes, float-zero SSE forms, and case-100 extent
 alongside the opcode-2/3 owned instruction streams. At this checkpoint, after
@@ -191,18 +193,18 @@ Opcode `0x63` (decimal case 99) has the same receiver-lifetime pattern as
 `0x64`: the native code materializes six separate pointers to
 `base.interpolation_320` around the duration, tangent-start, tangent-end,
 mode, start, and end setter calls. The source now models all six owners as
-natural `auto*` locals in the native statement order. The two zero tangent
-values are real `float` temporaries initialized with `0.0f`, so MSVC emits
-the native `xorps xmm0,xmm0` / `movss [ebp-...],xmm0` stores rather than
-integer immediate stores.
+natural `auto*` locals in the native statement order. The tangent setters receive direct `0.0f` arguments, so MSVC emits the
+native `xorps xmm0,xmm0` / `movss [ebp-...],xmm0` temporaries rather than
+integer immediate stores. The converted end operand is passed directly to
+`set_end`, avoiding a redundant second float local.
 
 Five void setter calls now each have their own real C++ block scope. This
 reproduces the five native post-call NOPs through MSVC's ordinary scope-boundary
 code generation; `reset_timer` supplies the sixth. The candidate has the same
-six call-followed-by-NOP sites as native and measures **454B/99 heads/9 calls**
+six call-followed-by-NOP sites as native and measures **435B/97 heads/9 calls**
 versus native **461B/99/9**. The six receiver-pointer stores and both SSE zero
-stores are retained. Seven bytes and the remaining instruction/encoding
-differences remain open; no NOPs or padding are inserted manually.
+stores are retained. Direct scalar lifetimes remove 26 bytes and two heads;
+no NOPs or padding are inserted manually.
 
 ## 2026-12-04 opcode 0x64 receiver-pointer lifetimes
 
@@ -214,10 +216,11 @@ The source now materializes six ordinary, nonvolatile pointer locals at the
 corresponding statement boundaries and invokes each setter through its own
 receiver. Five void setter calls are enclosed in genuine C++ block scopes, so
 MSVC emits the five native call-boundary NOPs without assembly or padding. The
-candidate case is **460B/99 heads/9 calls** versus **461B/99/9** in native;
+candidate case is **435B/97 heads/9 calls** versus **461B/99/9** in native;
 all six native call-followed-by-NOP sites, both native-form `XORPS` / `MOVSS`
-zero stores and all nine calls are retained. One byte and remaining instruction
-encodings are open; the parent is not exact.
+zero stores and all nine calls are retained. The converted end scalar is
+passed directly to `set_end`, eliminating its redundant copy; 26 bytes and two
+heads are saved, but the parent is not exact.
 
 ## 2026-12-04 opcode 0x5C flagged-operand branch polarity
 
@@ -388,33 +391,47 @@ scopes reproduce both native call-boundary NOPs, and the block is
 
 The native decompilation stores a parent `Animation*` separately from the
 previous-file pointer in all five discarded child-spawn cases `0x72` through
-`0x76`. The source now materializes the corresponding `local_780`,
-`local_5a0`, `local_598`, `local_5a8`, and `local_5bc` pointers immediately
-after the previous-file lookup and passes those values to the typed spawn
-helpers. Each of the five blocks now matches native extent, instruction-head
-count, and call count: **146B/34 heads/3 calls** apiece. Opcode `0x7A` also
-saves the parent pointer separately from the `EffectInfo*` before operand
-conversion; its `spawn_effect` block now matches native at **150B/36 heads/3
-calls**. These six restored lifetimes account for twelve native instruction
-heads and 72 bytes of real local code, not padding.
+`0x76`. The source materializes the corresponding `local_780`, `local_5a0`,
+`local_598`, `local_5a8`, and `local_5bc` pointers immediately after the
+previous-file lookup and passes those values to the typed spawn helpers. Each
+of the five blocks matches native extent, instruction-head count, and call
+count: **146B/34 heads/3 calls** apiece. Opcode `0x7A` also saves the parent
+pointer separately from the `EffectInfo*` before operand conversion; its
+`spawn_effect` block matches native at **150B/36 heads/3 calls**.
 
-The `0x77` writeback path now passes `this` directly as the `spawn_child`
-parent argument instead of materializing a separate `Animation* local_580`.
-This removes the native-only two-instruction parent-pointer spill while
-retaining a named `AnimationHandle` local and resolving that same object before
-the ordered x/y writebacks. The two helper branches read their float operands
-through volatile lvalues: under the pinned MSVC `/Od` build this reserves the
-float argument slot before the operand load, matching the native helper-first
-call setup. The block is now **415B/87 heads/6 calls** versus native
-**421B/89/6**; its four conditional branches use native `JE` polarity and all
-six call targets remain in native order. Block-relative call offsets are
-`[6, 99, 170, 181, 239, 348]` versus native
-`[6, 111, 179, 187, 245, 354]`, so this is not yet exact. The 0x78 and 0x7C
-blocks still match native extent/head/call counts (444B/97/8 and 421B/89/6).
-This change also alters switch-wide stack-slot allocation: the whole-function
-contribution falls by 12B to **40,224B**, the frame shrinks by 4B to `0x810`,
-and aggregate call-offset distance improves by 6,693B to **46,068B**. The
-function remains NONEXACT; the local simplification is not an exactness claim.
+The `0x77` writeback path keeps one `Animation* local_568` alive as the parent
+receiver for `spawn_child`, then reuses that same local for the resolved child
+pointer before the ordered x/y writebacks. The float helper branches use
+volatile operand lvalues: under the pinned MSVC `/Od` build this reserves the
+float argument slot before the operand load, matching native helper-first call
+setup. Its block is **427B/89 heads/6 calls** versus native **421B/89/6**;
+the four conditional branches use native `JE` polarity, while the six call
+offsets are `[6, 111, 182, 193, 251, 360]` versus native
+`[6, 111, 179, 187, 245, 354]`.
+
+The neighboring `0x7C` path now passes `this` directly as the spawn parent
+instead of storing a separate `local_58c`. It uses the same helper-first float
+selectors and measures **415B/87 heads/6 calls** versus native **421B/89/6**.
+Together the two writeback blocks occupy **842B** like native, with two fewer
+instruction heads. Opcode `0x78` remains exact at **444B/97/8**.
+
+## 2026-12-04 opcode 0x63/0x64 direct setter scalar lifetimes
+
+Both interpolation paths now pass their converted end scalar directly to the
+reference-taking `set_end` method rather than copying it through a second
+float local. Their tangent setters receive direct `0.0f` arguments, which
+retains the native two `XORPS` / `MOVSS` zero temporaries. Six receiver-pointer
+lifetimes and all six call-followed-by-NOP sites per block remain intact.
+Cases `0x63` and `0x64` now each measure **435B/97 heads/9 calls** versus
+native **461B/99/9**. These are natural C++ lifetime changes, not padding or
+hand-authored instructions; each saves 26 bytes and two heads while preserving
+the complete call/NOP boundary profile.
+
+This paired-spawn and interpolation-lifetime pass reduces the whole-function
+contribution by **40B** to **40,184B**, code to **39,544B**, and instruction
+heads by four to **8,558**. The frame shrinks by eight bytes to `0x808`, leaving
+four bytes above native `0x804`; aggregate call-offset distance improves by
+**7,820B** to **38,248B**. The function remains NONEXACT.
 
 ## 2026-11-28 math-adapter identity correction
 
@@ -1086,13 +1103,13 @@ ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
-functions. The current candidate contribution is 40,224B (39,584B code +
-640B compiler switch table) with 8,562 decoded code instructions and a 0x810
+functions. The current candidate contribution is 40,184B (39,544B code +
+640B compiler switch table) with 8,558 decoded code instructions and a 0x808
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate is 114 code bytes longer, has 3 more instruction
-heads and is 12 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 46,068B aggregate offset
-distance. The 214 DIR32 relocations (161
+sub esp, 0x804; the candidate is 74 code bytes longer, has one fewer
+instruction head and is four stack bytes larger. Its full 505-call target
+sequence is in native order, and 14 physical E8 sites now match with 38,248B
+aggregate offset distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
 
@@ -1100,15 +1117,15 @@ The next pass stays inside this function. The three Vector2 owner-pointer
 lifetimes and their scoped final calls, five discarded child-spawn parent-
 pointer lifetimes, one discarded effect-spawn parent-pointer lifetime, and
 the 0x63/0x64 interpolation setter scopes are now explicit. Opcodes 0x72-0x76 each match native block extent/head/
-call counts (146B/34/3); 0x7A matches at 150B/36/3. Opcodes 0x78/0x7C also
-match (444B/97/8 and 421B/89/6); 0x77 now passes `this` directly and is
-415B/87/6 versus 421B/89/6, with the named handle/resolve lifetime preserved. The 0x63 and 0x64 blocks now reproduce all six native
-call-followed-by-NOP sites each through ordinary C++ block scopes.
+call counts (146B/34/3); 0x7A matches at 150B/36/3. Opcode 0x78 matches 444B/97/8; 0x77 retains its parent/child pointer reuse
+(427B/89/6 versus 421B/89/6), while 0x7C passes `this` directly (415B/87/6
+versus 421B/89/6). The 0x63 and 0x64 blocks preserve all six native call-followed-by-NOP sites
+with direct setter scalar lifetimes (435B/97/9 each versus 461B/99/9 native).
 
 The whole-function call/NOP census now has **zero missing native call-boundary
 NOPs** and **zero candidate-only call-NOPs**: all **72/72** native
 call-followed-by-NOP ordinals are present. Continue with the remaining non-NOP
-scope/lifetime frontiers, the 0x77 handle slot, and the 12-byte oversized frame
+scope/lifetime frontiers, the 0x77/0x7C handle slots, and the four-byte oversized frame
 through natural C++ object lifetimes and stack-slot reuse. Do not add dummy
 locals, padding, or assembly to close the size gap.
 
@@ -1129,13 +1146,12 @@ native call sites), opcode 0x55's equivalent secondary Color3 argument order
 and byte-store lifetime (452B/108/7 exact), opcode 0x9E's direct field store
 after the second integer conversion (209B/46/3 versus 211B/47/3), opcode
 0x9F's direct float-to-field store (141B/28/2 exact), opcode 0x25's direct
-conditional radius locals (463B/94/8 exact), opcode 0x77's direct parent
-receiver, named handle/resolve lifetime and helper-first volatile float loads
-(415B/87/6 versus 421B/89/6), opcode 0x63's six interpolation
-receiver-pointer lifetimes,
-two float-zero SSE temporaries and six call-boundary NOPs (454B/99/9 versus
-461B/99/9 native), opcode 0x64's six receiver-pointer lifetimes, float-zero
-SSE stores and six call-boundary NOPs (460B/99/9 versus 461B/99/9 native), opcode 0x33's NaN-safe complemented
+conditional radius locals (463B/94/8 exact), opcode 0x77's reused parent/child pointer lifetime and helper-first volatile
+float loads (427B/89/6 versus 421B/89/6), opcode 0x7C's direct `this` parent
+argument (415B/87/6 versus 421B/89/6), opcode 0x63's six interpolation
+receiver-pointer lifetimes, direct end scalar and two float-zero SSE temporaries
+(435B/97/9 versus 461B/99/9 native), opcode 0x64's corresponding direct end
+scalar and float-zero SSE temporaries (435B/97/9 versus 461B/99/9 native), opcode 0x33's NaN-safe complemented
 comparison/skip block (862B/200 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw
 selectors, direct first-component conditional assignment, scoped end-Vector3
@@ -1149,9 +1165,9 @@ end objects (0x4F 707B/153/13 exact with five call-boundary NOPs; 0x52
 668B/141/12 exact with two call-boundary NOPs and helper-fallthrough branches), and the
 0x72-0x76 discarded child-spawn parent-pointer lifetimes (each 146B/34/3),
 0x7A effect-spawn parent pointer (150B/36/3), plus 0x77/0x78/0x7C
-child-handle/parent-pointer paths (0x77 415B/87/6, 0x78 444B/97/8, and
-0x7C 421B/89/6; 0x77 passes `this` directly and omits the native-only parent
-pointer spill). It also pins the ordered
+child-handle/parent-pointer paths (0x77 427B/89/6 with parent/child pointer
+reuse, 0x78 444B/97/8, and 0x7C 415B/87/6 with direct `this`). It also pins
+the ordered
 child-spawn / resolve / writeback subsequences (two child writebacks and one
 child-update / Vector3-transform path). The changed Animation flag/owner
 closure was independently compiled across 23 affected translation units and

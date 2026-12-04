@@ -60,8 +60,9 @@ The five discarded child-spawn branches 0x72-0x76 now materialize their
 separate parent Animation pointers and each match native block extent/head/call
 counts (146B/34/3). Opcode 0x7A preserves its separate parent pointer in the
 EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
-(444B/97/8 and 421B/89/6); 0x77 passes `this` directly as the spawn parent,
-retains its named handle/resolve lifetime, and is 415B/87/6 versus 421B/89/6.
+(444B/97/8 for 0x78); 0x77 reuses one parent/child pointer (427B/89/6
+versus 421B/89/6), while 0x7C passes `this` directly (415B/87/6 versus
+421B/89/6).
 Its four conditional branches use native JE polarity; six call targets retain
 native order, but block-relative offsets still differ. The two float helper
 branches use volatile operand lvalues to preserve the native MSVC `/Od`
@@ -85,18 +86,20 @@ call NOP. Opcode 0x25 uses direct conditional radius locals and matches
 Opcode
 0x63 retains six interpolation receiver-pointer lifetimes and two float-zero
 SSE temporaries; five genuine setter scopes reproduce all six call-boundary
-NOPs, giving 454B/99 heads/9 calls versus 461B/99/9 native. Opcode 0x64
-likewise restores five setter-scope NOPs and has 460B/99/9 versus 461B/99/9
-native.
+NOPs, giving 435B/97 heads/9 calls versus 461B/99/9 native. Opcode 0x64
+likewise preserves all six call-boundary NOPs and has 435B/97/9 versus
+461B/99/9 native; both pass their converted end scalar directly and use direct
+float-zero setter temporaries.
 
-Current whole-function candidate: **40,224B contribution** (39,584B code +
-640B switch table), **8,562 heads**, frame `0x810` versus native `0x804`,
+Current whole-function candidate: **40,184B contribution** (39,544B code +
+640B switch table), **8,558 heads**, frame `0x808` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **46,068B** aggregate offset distance. Relative to the
-4434f0a7 baseline, the combined case63/64 setter scopes, case69 direct-parent
-argument, 0x50/0x55 Color3 argument recoveries, and 0x9E/0x9F/0x25 direct
-operand stores reduce the contribution by 44 bytes, shrink the frame by 12
-bytes, and improve aggregate call-site distance by 16,106 bytes. The Boss remains NONEXACT.
+sites matching with **38,248B** aggregate offset distance. Relative to the
+4434f0a7 baseline, the combined case63/64 direct scalar lifetimes, case69
+receiver reuse, case77/7C spawn lifetimes, 0x50/0x55 Color3 argument
+recoveries, and 0x9E/0x9F/0x25 direct operand stores reduce the contribution
+by 84 bytes, shrink the frame by 20 bytes, and improve aggregate call-site
+distance by 23,926 bytes. The Boss remains NONEXACT.
 Opcode 0x52 now matches 668B/141/12 exactly, including both native
 call-boundary NOPs from natural C++ scopes. Opcode 0x5C matches 1348B/281/21
 with all five native call-boundary NOP ordinals. Opcodes 0x54/0x6B/0x66 now

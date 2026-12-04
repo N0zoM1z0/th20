@@ -148,8 +148,6 @@ switchD_0042b8cc_caseD_a0:
         AnimationFile* local_584;
         std::uint32_t local_55c;
         std::uint32_t local_560;
-        float local_x;
-        float local_y;
         local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         if ((base.flags.word_04 >> 0x12 & 1) != 0) {
           local_55c = 4;
@@ -157,6 +155,9 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_55c = 0;
         }
+        // The parent is live through spawn_child; the resolved child then
+        // replaces the same pointer for the two ordered coordinate writebacks.
+        Animation* local_568 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_560 = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -164,8 +165,10 @@ switchD_0042b8cc_caseD_a0:
           local_560 = (&instruction->first_operand)[0];
         }
         {
-          AnimationHandle local_handle = local_584->spawn_child(local_560,this,local_55c);
-          Animation* local_568 = local_handle.resolve();
+          AnimationHandle local_handle = local_584->spawn_child(local_560,local_568,local_55c);
+          local_568 = local_handle.resolve();
+          float local_x;
+          float local_y;
           // The volatile operand lvalue preserves native MSVC /Od stack-argument
           // reservation before the float load in the helper-first branch.
           if ((instruction->operand_flags & 2U) != 0) {
@@ -191,7 +194,6 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_570;
         Animation* local_f4;
         local_590 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-        Animation* local_58c = this;
         if ((base.flags.word_04 >> 0x12 & 1) != 0) {
           local_570 = 6;
         }
@@ -204,14 +206,14 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_574 = (&instruction->first_operand)[0];
         }
-        AnimationHandle local_handle = local_590->spawn_child(local_574,local_58c,local_570);
+        AnimationHandle local_handle = local_590->spawn_child(local_574,this,local_570);
         local_f4 = local_handle.resolve();
-        local_f4->base.vector_484.x = (instruction->operand_flags & 2U) == 0
-            ? (reinterpret_cast<float*>(&instruction->first_operand)[1])
-            : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
-        local_f4->base.vector_484.y = (instruction->operand_flags & 4U) == 0
-            ? (reinterpret_cast<float*>(&instruction->first_operand)[2])
-            : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
+        local_f4->base.vector_484.x = (instruction->operand_flags & 2U) != 0
+            ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))
+            : (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        local_f4->base.vector_484.y = (instruction->operand_flags & 4U) != 0
+            ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+            : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         break;
       }
       case 0x74: {
@@ -1492,9 +1494,6 @@ LAB_0042df8e:
       }
       case 99: {
 
-        float local_768;
-        float local_tangent_start_zero;
-        float local_tangent_end_zero;
         float local_2a0;
         std::uint32_t local_29c;
 
@@ -1508,12 +1507,10 @@ LAB_0042df8e:
         { local_duration_owner->set_duration(local_29c); }
 
         auto* local_tangent_start_owner = &base.interpolation_320;
-        local_tangent_start_zero = 0.0f;
-        { local_tangent_start_owner->set_tangent_start(local_tangent_start_zero); }
+        { local_tangent_start_owner->set_tangent_start(0.0f); }
 
         auto* local_tangent_end_owner = &base.interpolation_320;
-        local_tangent_end_zero = 0.0f;
-        { local_tangent_end_owner->set_tangent_end(local_tangent_end_zero); }
+        { local_tangent_end_owner->set_tangent_end(0.0f); }
 
         auto* local_mode_owner = &base.interpolation_320;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
@@ -1528,17 +1525,13 @@ LAB_0042df8e:
         else {
           local_2a0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        local_768 = local_2a0;
-        { local_end_owner->set_end(local_768); }
+        { local_end_owner->set_end(local_2a0); }
         base.interpolation_320.reset_timer();
         break;
       }
       case 100: {
 
         auto* local_6ec = &base.interpolation_34c;
-        float local_708;
-        float local_6f8;
-        float local_6f0;
         float local_2a8;
         std::uint32_t local_2a4;
 
@@ -1551,12 +1544,10 @@ LAB_0042df8e:
         { local_6ec->set_duration(local_2a4); }
 
         auto* local_tangent_start_owner = &base.interpolation_34c;
-        local_6f0 = 0.0f;
-        { local_tangent_start_owner->set_tangent_start(local_6f0); }
+        { local_tangent_start_owner->set_tangent_start(0.0f); }
 
         auto* local_tangent_end_owner = &base.interpolation_34c;
-        local_6f8 = 0.0f;
-        { local_tangent_end_owner->set_tangent_end(local_6f8); }
+        { local_tangent_end_owner->set_tangent_end(0.0f); }
 
         auto* local_mode_owner = &base.interpolation_34c;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
@@ -1571,8 +1562,7 @@ LAB_0042df8e:
         else {
           local_2a8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_708 = local_2a8;
-        { local_end_owner->set_end(*reinterpret_cast<const float*>(&local_708)); }
+        { local_end_owner->set_end(local_2a8); }
         base.interpolation_34c.reset_timer();
         break;
       }
