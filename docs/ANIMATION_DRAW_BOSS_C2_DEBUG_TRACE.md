@@ -418,3 +418,38 @@ should capture `RAX`, `R14`, and `RCX` at `0x1F5F58`, restricted to the worker
 thread that entered `0x0F7604`, then disassemble the concrete targets. This is
 how we will identify the allocator stage that determines the four missing
 XMM1 reloads without guessing from pass names.
+
+## 2026-12-04: expression scheduling probe matrix
+
+The following one-function-per-translation-unit probes were compiled with
+the locked MSVC profile. They separate the three-argument scheduling shape
+from the nine-argument renderer call and test a natural functor wrapper,
+preloaded position locals, and reversed addition operands.
+
+| Probe | Object | `movss xmm1` | `addss xmm0,xmm1` | memory-source `addss` |
+|---|---|---:|---:|---:|
+| sink3_t1 | ok | 0 | 0 | 0 |
+| sink2_t2 | ok | 0 | 0 | 0 |
+| sink3_functor | ok | 0 | 0 | 0 |
+| sink9_locals | ok | 0 | 0 | 0 |
+| sink9_reversed | ok | 0 | 0 | 0 |
+
+### sink3_t1 / t1
+
+C2 virtual-method targets: []; hits=0
+### sink2_t2 / t2
+
+C2 virtual-method targets: []; hits=0
+### sink3_functor / t_functor
+
+C2 virtual-method targets: []; hits=0
+### sink9_locals / t_locals
+
+C2 virtual-method targets: []; hits=0
+### sink9_reversed / t_reversed
+
+C2 virtual-method targets: []; hits=0
+
+The matrix is diagnostic only. No production source was changed by these
+probes; the target function remains NONEXACT until its four scalar reloads
+match the native code and a focused replay is accepted.
