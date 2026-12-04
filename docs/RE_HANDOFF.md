@@ -34,17 +34,17 @@ Continue the single large `Animation::update` function at `0x0042B5D0`; do not
 switch to another function until this one is exact. The current evidence and
 focused compiler probe are in
 [Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
-and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned instruction streams now match. Opcode 0x33 now
-retains its native COMISS/JB comparison and explicit skip target; case 0x54
-restores the real vector_50 owner-pointer spill/reload and is 401B/88 heads
-versus 402B/89 native. Opcode 0x64 retains the native-form SSE tangent-zero
-stores. All 505 call targets remain in native order. The parent is still
-NONEXACT: the candidate frame is 0x7EC versus native 0x804, and 24/505
-physical call offsets match. Continue within Animation::update; cases 0x66
-and 0x6B have the same 13B/3-head owner-pointer deficit that case 0x54 had.
-Recover vector_68 and vector_58 pointer lifetimes one at a time, then revisit
-the remaining case-0x64/case-0x33 differences. Use the focused probe; do not
-run an unrelated full cold replay. New commits use the prefix gpt-web: ...
+and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned instruction streams now match. Opcode 0x33
+retains its native COMISS/JB comparison and explicit skip target. The 0x54,
+0x66, and 0x6B branches now materialize the native vector_50/vector_68/vector_58
+owner pointers as local stack spills/reloads; each is 401B/88 heads versus
+402B/89 native. Opcode 0x64 retains the native-form SSE tangent-zero stores.
+All 505 call targets remain in native order. The parent is still NONEXACT:
+the candidate frame is 0x7F4 versus native 0x804, and 69/505 physical call
+offsets match. Continue within Animation::update; next reconcile the remaining
+case-0x64/case-0x33 instruction differences and the final 16-byte frame gap.
+Use the focused probe; do not run an unrelated full cold replay. New commits
+use the prefix gpt-web: ...
 
 ## Where to resume
 

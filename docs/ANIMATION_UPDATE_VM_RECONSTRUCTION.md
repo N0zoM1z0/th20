@@ -34,13 +34,13 @@ normalized instruction streams, branch destinations, and instruction sizes;
 it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
-Current whole-function candidate metrics are **40,088B contribution**
-(**39,448B code + 640B switch table**), **8,537 code instructions**, frame
-`0x7EC`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
+Current whole-function candidate metrics are **40,108B contribution**
+(**39,468B code + 640B switch table**), **8,541 code instructions**, frame
+`0x7F4`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets now match **24/505** with **15,004B** aggregate offset
-distance. The native frame is `0x804`, so the candidate is still 24 bytes
-short. The raw code-length delta is -22B; the original function has non-owned
+physical E8 offsets now match **69/505** with **10,506B** aggregate offset
+distance. The native frame is `0x804`, so the candidate is still 16 bytes
+short. The raw code-length delta is -2B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
 parent remains **NONEXACT**.
 
@@ -48,7 +48,7 @@ The compiler-debugging method follows the stronger cross-game examples in
 th075, th09, and th10: pin the compiler profile, change one semantic source
 shape at a time, inspect the full owned instruction stream, and retain failed
 experiments as evidence under `.analysis/`. The next pass remains inside this
-same function and should explain the 24-byte frame difference through real
+same function and should explain the 16-byte frame difference through real
 local object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
 or assembly to force the frame size.
 
@@ -68,18 +68,18 @@ The integer and float operand branches now put the flagged conversion path
 first and let the raw operand path fall through, matching the native
 JE-to-raw shape. The duration receiver is materialized before its operand
 conversion. The case retains all nine native call targets and compiles to
-445B / 95 instruction heads, compared with 461B / 99 heads in the original.
+438B / 95 instruction heads, compared with 461B / 99 heads in the original.
 The native-form SSE zero stores are retained; branch layout and stack-slot
 length differences remain open, so this is not an exact case claim.
 
 The focused probe pins these float-zero SSE forms and case-100 extent
 alongside the opcode-2/3 owned instruction streams. After the case-0x33
 comparison repair and case-0x54 pointer-lifetime recovery, whole-function
-metrics are 40,088B contribution (39,448B code + 640B switch table), 8,537
-code instructions, frame 0x7EC, 505 E8 calls, and 214 DIR32 relocations. All
+metrics are 40,108B contribution (39,468B code + 640B switch table), 8,541
+code instructions, frame 0x7F4, 505 E8 calls, and 214 DIR32 relocations. All
 505/505 call-target positions remain in native order; physical E8 offsets are
-24/505 with 15,004B aggregate offset distance. The raw code-length delta is
--22B and the frame remains 24 bytes below native 0x804. The parent is still
+69/505 with 10,506B aggregate offset distance. The raw code-length delta is
+-2B and the frame remains 16 bytes below native 0x804. The parent is still
 NONEXACT.
 
 ## 2026-12-04 opcode 0x33 comparison/skip control flow
@@ -89,7 +89,7 @@ The condition branch in opcode 0x33 was previously optimized out because its
 float-conversion path first for both operands and sends the false comparison
 path explicitly to `LAB_00434dad`, leaving the true path at
 `LAB_00434d6a`. The compiler now retains the native `COMISS` / `JB` comparison
-and the 17 original calls. The resulting owned tail block is **867B / 202
+and the 17 original calls. The resulting owned tail block is **868B / 202
 heads**, versus **859B / 200 heads** in the native function. The comparison
 and skip semantics are recovered, but the block still has two extra heads and
 is not exact.
@@ -104,9 +104,27 @@ spill/reload. A real `Vector2* local_6b0 = &base.vector_50` local now restores
 the native storage lifetime; the helper receives `*local_6b0`. The focused
 block moves from **389B / 86 heads** to **401B / 88 heads**, with all five
 calls retained, against **402B / 89 heads** in the native block. One byte and
-one instruction head remain different. The same decompiler pattern identifies
-matching pointer locals in opcodes `0x66` and `0x6B`, which are the next cases
-to investigate.
+one instruction head remain different. The same native pointer-lifetime pattern
+has now also been recovered in opcodes `0x66` and `0x6B`; all three vector-owner
+cases are within one byte and one instruction head of their native extents.
+
+## 2026-12-04 opcode 0x66/0x6B owner-pointer lifetimes
+
+The native decompilation independently identifies `local_6c0 = this + 0x68`
+and `local_6b8 = this + 0x58` before the byte and integer operand reads. The
+candidate had passed `base.vector_68` and `base.vector_58` directly, omitting
+the two pointer locals. Both branches now materialize natural `Vector2*`
+locals and pass their dereferenced owners to the existing typed helpers.
+Each case now compiles to **401B / 88 heads / 5 calls**, versus **402B / 89
+heads / 5 calls** in native. Together with case `0x54`, the three owner
+pointer lifetimes are recovered without synthetic storage or padding.
+
+The focused whole-function result is now **40,108B contribution**
+(**39,468B code + 640B switch table**), **8,541 heads**, frame `0x7F4`,
+505/505 call-target order, and **69/505** physical call sites with **10,506B**
+aggregate offset distance. The candidate code is two bytes shorter than the
+39,470-byte native body, but still has 18 fewer instruction heads and a
+16-byte smaller stack frame. The parent remains NONEXACT.
 
 
 ## 2026-11-28 math-adapter identity correction
@@ -779,21 +797,21 @@ ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
-functions. The current candidate contribution is 40,088B (39,448B code +
-640B compiler switch table) with 8,537 decoded code instructions and a 0x7EC
+functions. The current candidate contribution is 40,108B (39,468B code +
+640B compiler switch table) with 8,541 decoded code instructions and a 0x7F4
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate remains 22 code bytes, 22 instruction heads and
-24 stack bytes short. Its full 505-call target sequence is in native order,
-and 24 physical E8 sites now match. The 214 DIR32 relocations (161 switch
+sub esp, 0x804; the candidate remains 2 code bytes, 18 instruction heads and
+16 stack bytes short. Its full 505-call target sequence is in native order,
+and 69 physical E8 sites now match. The 214 DIR32 relocations (161 switch
 labels and 53 external data/constructor/cookie references) remain a separate
 nonexact frontier. Call-target parity is not an exactness claim.
 
-The next pass stays inside this function. Cases 0x66 and 0x6B have the same
-native local-owner-pointer pattern that case 0x54 had; each is still 13 bytes
-and three instruction heads short. Recover the real `vector_68` and `vector_58`
-pointer lifetimes one at a time, then revisit the remaining case-0x64 and
-case-0x33 instruction differences and the function-wide 24-byte frame gap.
-Do not add dummy locals, padding, or assembly to close the size gap.
+The next pass stays inside this function. The three native owner-pointer
+lifetimes for `vector_50`, `vector_68`, and `vector_58` now all lower to local
+stack spills/reloads. Continue with the remaining case-0x64 and case-0x33
+instruction differences, then explain the final 16-byte frame gap through
+real object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
+or assembly to close the size gap.
 
 ## Focused verification
 
@@ -801,10 +819,10 @@ The current focused Boss probe compiles the full 161-opcode source and verifies
 all 505 original E8 destinations and their complete order. It checks the
 natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
-and opcode 0x64's two native-form float-zero SSE sequences (445B/95 heads
+and opcode 0x64's two native-form float-zero SSE sequences (438B/95 heads
 versus 461B/99 native), opcode 0x33's retained comparison/skip block
-(867B/202 heads versus 859B/200), and opcode 0x54's local owner-pointer
-spill/reload (401B/88 heads versus 402B/89). It also pins the ordered child-spawn / resolve /
+(868B/202 heads versus 859B/200), and the 0x54/0x66/0x6B local owner-pointer
+spill/reloads (each 401B/88 heads versus 402B/89). It also pins the ordered child-spawn / resolve /
 writeback subsequences (two child writebacks and one child-update /
 Vector3-transform path). The changed Animation flag/owner closure was
 independently compiled across 23 affected translation units and strict-replayed
