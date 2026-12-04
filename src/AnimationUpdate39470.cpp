@@ -3008,12 +3008,7 @@ LAB_0042df8e:
         else {
           local_4f8 = this->integer_value((&instruction->first_operand)[1]);
         }
-        if (local_4f4 == local_4f8) {
-LAB_00434d6a:
-          (timer_4c8=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[3])));
-          base.field_28 = (&instruction->first_operand)[2];
-          goto LAB_0042b831;
-        }
+        if (local_4f4 == local_4f8) goto LAB_00434d6a;
         break;
       }
       case 0x29: {
@@ -3215,6 +3210,10 @@ LAB_00434d6a:
         break;
       }
       }
+LAB_00434d6a:
+      timer_4c8 = static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[3]));
+      base.field_28 = (&instruction->first_operand)[2];
+      goto LAB_0042b831;
 LAB_00434dad:
       base.field_28 = (std::uint32_t)(std::uint16_t)instruction->byte_advance + base.field_28;
       goto LAB_0042b831;

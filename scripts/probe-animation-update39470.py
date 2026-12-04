@@ -28,18 +28,18 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39740
-CANDIDATE_CODE_SIZE=39100
-CANDIDATE_INSTRUCTIONS=8461
+CANDIDATE_SIZE=39780
+CANDIDATE_CODE_SIZE=39140
+CANDIDATE_INSTRUCTIONS=8469
 CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
-CANDIDATE_CALL_SEQUENCE_MATCHES=493
+CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
-CANDIDATE_CALL_OFFSET_DELTA=43375
+CANDIDATE_CALL_OFFSET_DELTA=41393
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -229,6 +229,7 @@ def compile_candidate(original_targets):
  assert candidate_sequence[236:239]==ORIGINAL_CALL_TARGET_SEQUENCE[236:239], "opcode 0x54 Vector2/operand call order changed"
  assert candidate_sequence[241:244]==ORIGINAL_CALL_TARGET_SEQUENCE[241:244], "opcode 0x6B Vector2/operand call order changed"
  assert candidate_sequence[246:249]==ORIGINAL_CALL_TARGET_SEQUENCE[246:249], "opcode 0x66 Vector2/operand call order changed"
+ assert candidate_sequence==ORIGINAL_CALL_TARGET_SEQUENCE, 'the complete 505-call target sequence must remain in native order'
  assert matched_call_sites==CANDIDATE_PHYSICAL_CALL_SITE_MATCHES,matched_call_sites
  assert call_offset_delta==CANDIDATE_CALL_OFFSET_DELTA,call_offset_delta
  # These three real VM spawn paths have observable child-resolution/writeback
@@ -266,7 +267,7 @@ def compile_candidate(original_targets):
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}')
- print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 and opcode 0x66 is 3/3 in native order')
+ print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 and opcode 0x66 is 3/3; all 505 call targets are in native order')
  print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')

@@ -183,6 +183,29 @@ and 0x66 now all match their native Vector2 constructor/operand/helper order.
 The remaining twelve positional mismatches are confined to the final opcode
 families around the end of the VM. The parent remains NONEXACT.
 
+## 2026-12-04 opcode 0x28–0x33 shared comparison target placement
+
+The final twelve call-order mismatches were not twelve leaf-call problems.
+All six integer/float comparison pairs branch to one shared target at native
+`0x00434D6A`. That block performs the integer Timer assignment and restores
+`field_28` from operand 2. The C++ label had been nested in opcode `0x28`, so
+MSVC physically emitted the shared `Timer::operator=` call before opcodes
+`0x29`–`0x33`. The native compiler layout puts the shared target after the
+entire comparison switch. The label now sits after the closing switch brace;
+opcode `0x28` and all other comparison branches jump to it. This is a genuine
+basic-block layout correction, with the same condition and state updates.
+
+This single label move restores the **entire 505/505 call-target sequence**
+to native order. The focused candidate is **39,780B contribution** (**39,140B
+code + 640B switch table**), **8,469 code instruction heads**, frame `0x7E8`,
+505 E8 calls and 214 DIR32 relocations. Physical E8 offsets are 15/505 and
+the aggregate offset distance is **41,393B**. The code remains 330 bytes
+shorter than the original 39,470B native body; this is not byte-exactness.
+The previous opcode-0x47, opcode-2/3, opcode-0x69, Color3 and Vector2 lifetime
+corrections remain pinned. The original 55 HIGHLOW fields, ordinary code bytes,
+absolute-data roles and the native `0x804` frame are still open; the VM parent
+remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -193,14 +216,13 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,740B COFF contribution**: **39,100B
-code plus the 640B 160-entry compiler switch table**, 8,461 code instructions,
+The current focused candidate is **39,780B COFF contribution**: **39,140B
+code plus the 640B 160-entry compiler switch table**, 8,469 code instructions,
 frame `0x7E8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 370 bytes shorter
-than the original 39,470B body. Opcode 0x47 now has all sixteen native calls
-in the original order; the full 505-call target sequence agrees at 493/505
-positions, while 15/505 physical E8 sites align with 43,375B aggregate offset
-distance. Modeling the native controller gate through
+53 external data/constructor/cookie references). The code is 330 bytes shorter
+than the original 39,470B body. All **505/505 call-target positions** now match
+the original native sequence; 15/505 physical E8 sites align with 41,393B
+aggregate offset distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
 frame comparison into a ready-to-dispatch branch, with the out-of-time path
