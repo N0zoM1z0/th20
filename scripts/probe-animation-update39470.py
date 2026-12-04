@@ -28,10 +28,10 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39784
-CANDIDATE_CODE_SIZE=39144
-CANDIDATE_INSTRUCTIONS=8470
-CANDIDATE_STACK_FRAME=0x7e8
+CANDIDATE_SIZE=39736
+CANDIDATE_CODE_SIZE=39096
+CANDIDATE_INSTRUCTIONS=8462
+CANDIDATE_STACK_FRAME=0x7e4
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
-CANDIDATE_CALL_OFFSET_DELTA=40133
+CANDIDATE_CALL_OFFSET_DELTA=44012
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -142,8 +142,16 @@ def compile_candidate(original_targets):
   assert re.search(operand_pattern,case47), (mask,index,local)
  assert 'local_d8 = this->field_5e0(this,local_d8);' in case47
  assert 'local_5e4' not in case47
- assert 'if (scan_instruction->opcode == 5) goto LAB_0042df8e;' in text
- assert 'if (instruction->opcode == 3) goto code_r0x0042df46;\n        goto LAB_0042b831;\ncode_r0x0042df46:\n        timer_4c8--;\n        goto LAB_00434dce;\nLAB_0042df8e:' in text
+ case23=text[text.index('case 3:'):text.index('case 5: {')]
+ assert 'case 3:\n        base.flags.bits_02.bit_10 = 0;\n        [[fallthrough]];\n      case 2: {' in case23
+ assert 'base.flags.bits_09.bit_0 = 1;' in case23
+ assert 'base.flags.bits_09.bit_0 = 0;' in case23
+ assert 'scan_instruction = local_614->script(local_610);\n        while ((scan_instruction->opcode != 5 || (base.field_438 != scan_instruction->first_operand)) &&' in case23
+ assert 'scan_instruction->first_operand == 0xffffffffU' in case23
+ assert 'reinterpret_cast<Timer*>(this)->set_from_current(timer_4c8);' in case23
+ assert 'switchD_0042b8cc_caseD_2' not in case23
+ assert 'if (scan_instruction->opcode == 5) goto LAB_0042df8e;' in case23
+ assert 'if (instruction->opcode == 3) goto code_r0x0042df46;\n        goto LAB_0042b831;\ncode_r0x0042df46:\n        timer_4c8--;\n        goto LAB_00434dce;\nLAB_0042df8e:' in case23
  assert text.count('code_r0x0042df46:')==1
  case50=text[text.index('case 0x50: {'):text.index('case 0x51: {')]
  assert case50.index('Color3 current_color') < case50.index('local_230 =') < case50.index('Color3 target_color') < case50.index('local_23c =')
@@ -163,7 +171,7 @@ def compile_candidate(original_targets):
  case71=text[text.index('case 0x71: {'):text.index('case 0x6c: {')]
  for mask,local,index in ((4,'local_1c4',2),(2,'local_1c8',1),(1,'local_1cc',0)):
   assert f'if ((instruction->operand_flags & {mask}U) != 0) {{\n          {local} = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[{index}]));\n        }}\n        else {{\n          {local} = (reinterpret_cast<float*>(&instruction->first_operand)[{index}]);' in case71
- case4=text[text.index('case 4: {'):text.index('case 3: {')]
+ case4=text[text.index('case 4: {'):text.index('case 3:')]
  assert 'Timer& target_timer = timer_4c8;' in case4
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_1dc = this->integer_value((&instruction->first_operand)[0]);\n        }\n        else {\n          local_1dc = (&instruction->first_operand)[0];' in case4
  assert 'target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)))' in case4
@@ -195,6 +203,24 @@ def compile_candidate(original_targets):
  jump_table=label_relocs[-CANDIDATE_JUMP_TABLE_ENTRIES:]
  assert jump_table==list(range(jump_table[0],jump_table[0]+4*CANDIDATE_JUMP_TABLE_ENTRIES,4))
  assert jump_table[-1]+4==len(body)
+ switch_label_rows=sorted((x for x in relocations if x['type']=='DIR32' and x['symbol'].startswith('$LN')),key=lambda x:int(x['offset']))[-CANDIDATE_JUMP_TABLE_ENTRIES:]
+ candidate_case_labels=[int(x['section_delta']) for x in switch_label_rows]
+ candidate_case2_size=min(v for v in candidate_case_labels if v>candidate_case_labels[2])-candidate_case_labels[2]
+ candidate_case3_size=min(v for v in candidate_case_labels if v>candidate_case_labels[3])-candidate_case_labels[3]
+ native_switch=struct.unpack('<161I',pe.raw_at(image,base,sections,0x00435000,161*4))
+ native_case2_size=min(v for v in native_switch if v>native_switch[2])-native_switch[2]
+ native_case3_size=min(v for v in native_switch if v>native_switch[3])-native_switch[3]
+ assert (native_case2_size,native_case3_size)==(635,27),(native_case2_size,native_case3_size)
+ assert (candidate_case2_size,candidate_case3_size)==(642,27),(candidate_case2_size,candidate_case3_size)
+ native_case3_start=native_switch[3]
+ native_case3_end=min(v for v in native_switch if v>native_case3_start)
+ candidate_case3_start=candidate_case_labels[3]
+ candidate_case3_end=min(v for v in candidate_case_labels if v>candidate_case3_start)
+ native_case3_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(pe.raw_at(image,base,sections,native_case3_start,native_case3_end-native_case3_start),native_case3_start))
+ candidate_case3_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(body[candidate_case3_start:candidate_case3_end],candidate_case3_start))
+ def normalize_case3(ins):
+  return [(x.mnemonic,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp - SLOT]',x.op_str)) for x in ins]
+ assert normalize_case3(native_case3_ins)==normalize_case3(candidate_case3_ins)
  jump_table_size=4*CANDIDATE_JUMP_TABLE_ENTRIES
  code=body[:jump_table[0]]
  ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(code,0))
@@ -300,6 +326,7 @@ def compile_candidate(original_targets):
  }
  assert all(external_dir32[symbol]==count for symbol,count in expected_owner_relocations.items()),external_dir32
  print(f'PASS source compile and opcode coverage: {len(cases)} explicit cases + default sentinel (native 0xA0 maps to 0x0042B8D3)')
+ print('PASS opcode 2/3 switch blocks: native case2/case3 635/27B; candidate 642/27B; case3 instruction forms match')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

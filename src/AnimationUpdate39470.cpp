@@ -874,17 +874,18 @@ LAB_0042c528:
         target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)));
         break;
       }
-      case 3: {
+      case 3:
+        base.flags.bits_02.bit_10 = 0;
+        [[fallthrough]];
+      case 2: {
         AnmInstruction *local_f0;
         AnmInstruction *scan_instruction;
         AnimationFile* local_614;
         int local_610;
         int local_1e0;
         int local_dc;
-        base.flags.byte_02 = base.flags.byte_02 & 0xfe;
-switchD_0042b8cc_caseD_2:
         if (base.field_438 == 0) {
-          base.flags.byte_09 = base.flags.byte_09 | 1;
+          base.flags.bits_09.bit_0 = 1;
           timer_4c8--;
           goto LAB_00434dce;
         }
@@ -894,18 +895,19 @@ LAB_0042de0b:
         local_f0 = nullptr;
         local_614 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_610 = base.field_24;
-        for (scan_instruction = local_614->script(local_610);
-            ((scan_instruction->opcode != 5 || (base.field_438 != (reinterpret_cast<std::int32_t*>(&scan_instruction->first_operand)[0]))) &&
-            (scan_instruction->opcode != -1)); scan_instruction = reinterpret_cast<AnmInstruction*>(
-                reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance)) {
-          if ((scan_instruction->opcode == 5) && ((reinterpret_cast<std::int32_t*>(&scan_instruction->first_operand)[0]) == -1)) {
+        scan_instruction = local_614->script(local_610);
+        while ((scan_instruction->opcode != 5 || (base.field_438 != scan_instruction->first_operand)) &&
+               (scan_instruction->opcode != -1)) {
+          if ((scan_instruction->opcode == 5) && scan_instruction->first_operand == 0xffffffffU) {
             local_f0 = scan_instruction;
             local_1e0 = local_dc;
           }
           local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
+          scan_instruction = reinterpret_cast<AnmInstruction*>(
+              reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance);
         }
         base.field_438 = 0;
-        base.flags.byte_09 = base.flags.byte_09 & 0xfe;
+        base.flags.bits_09.bit_0 = 0;
         if (scan_instruction->opcode == 5) goto LAB_0042df8e;
         if (local_f0 != nullptr) {
           scan_instruction = local_f0;
@@ -918,7 +920,7 @@ code_r0x0042df46:
         timer_4c8--;
         goto LAB_00434dce;
 LAB_0042df8e:
-        base.timer.set_from_current(timer_4c8);
+        reinterpret_cast<Timer*>(this)->set_from_current(timer_4c8);
         base.field_10 = base.field_28;
         local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
         (timer_4c8=static_cast<std::int32_t>((int)scan_instruction->frame));
@@ -927,9 +929,6 @@ LAB_0042df8e:
         base.field_28 = local_dc;
         base.flags.byte_02 = base.flags.byte_02 | 1;
         goto LAB_0042b831;
-      }
-      case 2: {
-        goto switchD_0042b8cc_caseD_2;
       }
       case 5: {
         timer_4c8.set_from_current(base.timer);

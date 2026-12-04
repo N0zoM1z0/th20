@@ -287,6 +287,46 @@ its 2/2 receiver/conversion call-site match, and opcode `0x71` retains 4/4.
 The native frame `0x804` and the remaining ordinary-code and relocation
 mismatches are still open; the parent remains NONEXACT.
 
+## 2026-12-04 opcode 2/3 switch-entry and scan-loop reconstruction
+
+The native compiler switch table maps dispatch value `3` to a 27-byte flag
+clear block at `0x0042DD98`, followed by dispatch value `2`'s 635-byte scan
+block at `0x0042DDB3`. The previous source had the entire scan body inside
+`case 3` and made `case 2` a five-byte trampoline to that body. The switch
+entries therefore targeted the wrong physical blocks even though the complete
+505-call sequence was in order. The source now expresses the native shape:
+`case 3` clears `AnimationFlagByte02::bit_10` and explicitly falls through to
+`case 2`, which owns the scan. The focused probe measures the actual
+switch-label relocation extents and independently compares the five case-3
+instruction forms after normalizing only EBP-local displacements. The native
+and candidate case-3 blocks are both **27B** and match instruction for
+instruction; case 2 is **642B**, seven bytes above native.
+
+The scan is now a top-tested `while` loop with the byte-advance update at the
+bottom, matching the native condition/body/increment order. Direct access to
+the typed `AnmInstruction::first_operand` removes two zero-index array
+expressions that made `/Od` emit redundant `imul reg, 4, 0` instructions. The
+new `AnimationFlagByte09::bit_0` union view gives the two flag operations the
+native byte-register `mov`/`or` and `mov`/`and` forms instead of 32-bit
+zero-extension. Finally, the opcode-2/3 `Timer::set_from_current` receiver is
+expressed through `reinterpret_cast<Timer*>(this)`. `AnimationBase::timer` is
+statically pinned at offset zero, so this is the same real C++ subobject and
+ABI receiver; it avoids MSVC's unnecessary saved-receiver local and matches
+the native argument-before-receiver setup. No inline assembly, padding, or
+synthetic instructions are involved.
+
+The focused candidate now measures **39,736B** (**39,096B code + 640B switch
+table**), **8,462 code instruction heads**, frame `0x7E4`, 505 E8 calls and
+214 DIR32 relocations. The full 505/505 call-target order remains exact. The
+physical E8-site count stays at **15/505**, while aggregate offset distance
+moves from 40,133B to **44,012B**; this code-size and case-layout improvement
+therefore does not claim better whole-function call-site convergence. Relative
+to the previous 39,784B candidate, code shrinks by **48B / 8 instruction
+heads**, and the frame shrinks by four bytes. The current frame is 32 bytes
+below native `0x804`, the code body is 374 bytes shorter than native, and
+55 HIGHLOW fields / ordinary instruction bytes remain unresolved. The VM
+parent remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -297,12 +337,12 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,784B COFF contribution**: **39,144B
-code plus the 640B 160-entry compiler switch table**, 8,470 code instructions,
-frame `0x7E8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 334 bytes shorter
-than the original 39,470B body. All **505/505 call-target positions** now match
-the original native sequence; 15/505 physical E8 sites align with 41,272B
+The current focused candidate is **39,736B COFF contribution**: **39,096B
+code plus the 640B 160-entry compiler switch table**, 8,462 code instructions,
+frame `0x7E4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
+53 external data/constructor/cookie references). The code is 374 bytes shorter
+than the original 39,470B body. All **505/505 call-target positions** match
+the original native sequence; 15/505 physical E8 sites align with 44,012B
 aggregate offset distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
@@ -563,14 +603,14 @@ new exact functions. The candidate is now **2,318 bytes smaller overall** than t
 36,508 bytes of code plus a 644-byte compiler switch table. The code portion
 has 639 fewer decoded instruction heads than the original body, so the byte
 gap is not an instruction-count proxy. The original stack allocation is
-`sub esp, 0x804`; the current candidate now uses `sub esp, 0x7F8` after
+`sub esp, 0x804`; the current candidate now uses `sub esp, 0x7E4` after
 removing obsolete Timer pointer temporaries, numeric call-view paths, unused
 decompiler locals and over-scoped opcode temporaries. Absolute-data relocation
 ownership and the remaining instruction/frame-layout differences are
 unresolved. No exactness credit is claimed from call-target
 parity alone.
 
-The next pass should reconcile the 0x0C stack-frame delta, absolute-data
+The next pass should reconcile the 0x20 stack-frame delta, absolute-data
 references, and ordinary instruction bytes using natural C++ types and
 lifetimes. Do not add padding or assembly to close the size gap.
 
@@ -578,8 +618,9 @@ lifetimes. Do not add padding or assembly to close the size gap.
 
 The current focused Boss probe compiles the full 161-opcode source, verifies
 all 505 original call destinations, checks the natural 56-byte Vector3 array
-helper against `0x0040BC20`, and pins the current 39,748-byte contribution and
-`0x7F4` frame. It also checks the original ordered child-spawn/resolve/writeback
+helper against `0x0040BC20`, and pins the current 39,736-byte contribution and
+`0x7E4` frame. It also checks the opcode-2/3 switch extents and the native
+case-3 instruction form, plus the ordered child-spawn/resolve/writeback
 subsequences (two child writebacks and one child-update/vector-transform path). The changed Animation flag/owner closure was independently
 compiled across 23 affected translation units and strict-replayed as **112/112
 units in 20 cold objects**. The separate Timer/ScalarMath closure strict-replayed

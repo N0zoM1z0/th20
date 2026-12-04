@@ -66,6 +66,12 @@ struct AnimationFlagByte09 {
             std::uint8_t color_mode : 3;
             std::uint8_t other_09_high : 3;
         };
+        struct {
+            std::uint8_t bit_0 : 1;
+            std::uint8_t other_09_bit_1 : 1;
+            std::uint8_t color_mode_bits : 3;
+            std::uint8_t other_09_high_bits : 3;
+        };
     };
 };
 struct AnimationFlagByte0B {
@@ -161,6 +167,7 @@ struct AnimationBase {
     float field_4b8, field_4bc;
     AnimationBase() noexcept;
 };
+static_assert(offsetof(AnimationBase, timer) == 0);
 static_assert(offsetof(AnimationBase, flags) + offsetof(AnimationFlags, byte_02) == 0x49a);
 class Animation {
 public:
