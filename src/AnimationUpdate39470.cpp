@@ -2955,23 +2955,13 @@ LAB_0042df8e:
         float local_758;
         float local_754;
         float local_4f0;
-        float local_4ec;
-        float local_4e8;
-Vector3 local_c0;
-        if ((instruction->operand_flags & 4U) != 0) {
-          local_4e8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-        }
-        else {
-          local_4e8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        local_4f0 = local_4e8;
-        if ((instruction->operand_flags & 8U) != 0) {
-          local_4ec = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
-        }
-        else {
-          local_4ec = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
-        float sampled_outer_radius = local_4ec;
+        Vector3 local_c0;
+        local_4f0 = (instruction->operand_flags & 4U) != 0
+            ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+            : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        float sampled_outer_radius = (instruction->operand_flags & 8U) != 0
+            ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]))
+            : (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         local_754 = sampled_outer_radius - local_4f0;
         local_758 = native_polygon_random_5ba4c4.signed_unit();
         local_75c = local_754 * local_758 + local_4f0;
