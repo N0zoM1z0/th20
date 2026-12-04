@@ -315,17 +315,40 @@ ABI receiver; it avoids MSVC's unnecessary saved-receiver local and matches
 the native argument-before-receiver setup. No inline assembly, padding, or
 synthetic instructions are involved.
 
-The focused candidate now measures **39,736B** (**39,096B code + 640B switch
-table**), **8,462 code instruction heads**, frame `0x7E4`, 505 E8 calls and
-214 DIR32 relocations. The full 505/505 call-target order remains exact. The
-physical E8-site count stays at **15/505**, while aggregate offset distance
-moves from 40,133B to **44,012B**; this code-size and case-layout improvement
-therefore does not claim better whole-function call-site convergence. Relative
-to the previous 39,784B candidate, code shrinks by **48B / 8 instruction
-heads**, and the frame shrinks by four bytes. The current frame is 32 bytes
-below native `0x804`, the code body is 374 bytes shorter than native, and
-55 HIGHLOW fields / ordinary instruction bytes remain unresolved. The VM
-parent remains NONEXACT.
+The focused candidate at this checkpoint measures **39,916B** (**39,276B code
++ 640B switch table**), **8,502 code instruction heads**, frame `0x7E4`, 505 E8
+calls and 214 DIR32 relocations. The full 505/505 call-target order remains
+exact. The physical E8-site count is **15/505**, with aggregate offset distance
+**26,584B** after recovering the indexed operand-address sequences in dispatch
+cases 8–27. The current frame is 32 bytes below native `0x804`, the code body
+is 194 bytes shorter than native, and 55 HIGHLOW fields / ordinary instruction
+bytes remain unresolved. The VM parent remains NONEXACT.
+
+## 2026-12-04 opcode cases 8–27: native indexed operand-address lowering
+
+The next large repeated code-size gap came from twenty arithmetic and
+read-modify-write dispatch cases. Each original block used the address of an
+indexed first operand when calling `integer_argument` or `float_argument`,
+even when that index was zero. Passing the base pointer directly made MSVC
+fold the expression to `add reg, 8`, deleting the native `mov 4; imul reg, 4,
+index; lea` sequence. The source now expresses the real C++ address operation
+as `&reinterpret_cast<T*>(&instruction->first_operand)[0]`. In the same
+operand selectors, the flagged conversion path is written first and the raw
+value path falls through, matching the native JE-to-raw layout.
+
+The focused compiler probe independently compares dispatch cases 8 through
+27 against their native switch-table entries. All twenty blocks now match the
+native **byte extent**, **instruction-head count**, **relative E8 call sites**,
+and **IMUL count**. The per-case extent deficits were 9B each (180B total); all
+180 bytes are restored by naturally generated C++ instructions, with no
+assembly or padding. The full VM candidate grows from **39,736B to 39,916B**
+(39,276B code + 640B switch table), from 8,462 to **8,502 instruction heads**.
+The frame remains `0x7E4`; all 505 call targets remain in native order. Physical
+E8 matches remain 15/505, while aggregate offset distance improves from
+44,012B to **26,584B**. The parent code is now 194B shorter than native, but
+ordinary instruction bytes, the 55 native HIGHLOW fields and the 32B frame
+difference remain unresolved. This is a major structural convergence step,
+not an exactness claim.
 
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
@@ -337,12 +360,12 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,736B COFF contribution**: **39,096B
-code plus the 640B 160-entry compiler switch table**, 8,462 code instructions,
+The current focused candidate is **39,916B COFF contribution**: **39,276B
+code plus the 640B 160-entry compiler switch table**, 8,502 code instructions,
 frame `0x7E4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 374 bytes shorter
+53 external data/constructor/cookie references). The code is 194 bytes shorter
 than the original 39,470B body. All **505/505 call-target positions** match
-the original native sequence; 15/505 physical E8 sites align with 44,012B
+the original native sequence; 15/505 physical E8 sites align with 26,584B
 aggregate offset distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
