@@ -2461,13 +2461,13 @@ LAB_0042df8e:
       }
       case 6: {
         std::uint32_t local_418;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_418 = (&instruction->first_operand)[1];
-        }
-        else {
+        if ((instruction->operand_flags & 2U) != 0) {
           local_418 = this->integer_value((&instruction->first_operand)[1]);
         }
-        *this->integer_argument(reinterpret_cast<std::int32_t*>(&instruction->first_operand),static_cast<std::uint16_t>(instruction->operand_flags),0) = local_418;
+        else {
+          local_418 = (&instruction->first_operand)[1];
+        }
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_418;
         break;
       }
       case 7: {

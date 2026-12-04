@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39776
-CANDIDATE_CODE_SIZE=39136
-CANDIDATE_INSTRUCTIONS=8468
+CANDIDATE_SIZE=39784
+CANDIDATE_CODE_SIZE=39144
+CANDIDATE_INSTRUCTIONS=8470
 CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
-CANDIDATE_CALL_OFFSET_DELTA=41280
+CANDIDATE_CALL_OFFSET_DELTA=40133
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -167,6 +167,9 @@ def compile_candidate(original_targets):
  assert 'Timer& target_timer = timer_4c8;' in case4
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_1dc = this->integer_value((&instruction->first_operand)[0]);\n        }\n        else {\n          local_1dc = (&instruction->first_operand)[0];' in case4
  assert 'target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)))' in case4
+ case6=text[text.index('case 6: {'):text.index('case 7: {')]
+ assert 'if ((instruction->operand_flags & 2U) != 0) {\n          local_418 = this->integer_value((&instruction->first_operand)[1]);\n        }\n        else {\n          local_418 = (&instruction->first_operand)[1];' in case6
+ assert 'integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0)' in case6
  assert 'native_animation_opcode_dispatch_435284[0x27c]' in text
  assert 'switch(native_animation_opcode_dispatch_435284[local_e0])' in text
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -239,6 +242,14 @@ def compile_candidate(original_targets):
  candidate_case4_end=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>candidate_case4_start)
  candidate_case4_calls=[x.address-candidate_case4_start for x in calls if candidate_case4_start<=x.address<candidate_case4_end]
  assert native_case4_calls==candidate_case4_calls==[0x3a,0x77],(native_case4_calls,candidate_case4_calls)
+ native_case6_start=native_switch_entries[6]
+ native_case6_end=min(x for x in native_switch_entries if x>native_case6_start)
+ native_case6_body=pe.raw_at(image,base,sections,native_case6_start,native_case6_end-native_case6_start)
+ native_case6_calls=[x.address-native_case6_start for x in Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_case6_body,native_case6_start) if x.size==5 and x.bytes[0]==0xE8]
+ candidate_case6_start=int(candidate_label_entries[6][1]['section_delta'])
+ candidate_case6_end=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>candidate_case6_start)
+ candidate_case6_calls=[x.address-candidate_case6_start for x in calls if candidate_case6_start<=x.address<candidate_case6_end]
+ assert native_case6_calls==candidate_case6_calls==[0x28,0x73],(native_case6_calls,candidate_case6_calls)
  matched_call_sites=sum(a==b for a,b in zip(native_calls,candidate_calls))
  call_offset_delta=sum(abs(a-b) for a,b in zip(native_calls,candidate_calls))
  candidate_sequence=candidate_call_target_sequence(relocations)
@@ -291,7 +302,7 @@ def compile_candidate(original_targets):
  print(f'PASS source compile and opcode coverage: {len(cases)} explicit cases + default sentinel (native 0xA0 maps to 0x0042B8D3)')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
- print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 exact')
+ print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')
  print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 and opcode 0x66 is 3/3; all 505 call targets are in native order')
  print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')

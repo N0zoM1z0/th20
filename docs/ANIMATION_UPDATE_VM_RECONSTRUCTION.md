@@ -266,6 +266,27 @@ because the case itself starts 43B earlier than native. This is an intentional
 local control-flow/evaluation-order recovery, not a claim of whole-function
 byte convergence. The parent remains NONEXACT.
 
+## 2026-12-04 opcode 6 indexed integer-argument address formation
+
+Opcode `6` converts operand 1 and writes it back through the VM's
+`integer_argument` helper. The native call site uses the indexed address
+expression `&first_operand[0]`, retaining the compiler's scaled-index lowering
+(`imul` by four followed by `lea`) even though the index is zero. The candidate
+had passed the base pointer directly, so MSVC folded the address into a shorter
+`add reg,8` sequence. The source now spells out the address of element zero,
+and the flagged conversion branch is ordered first. This restores both native
+case-relative E8 positions: `integer_value` at `+0x28` and
+`integer_argument` at `+0x73`.
+
+The focused candidate is now **39,784B** (**39,144B code + 640B switch
+table**), **8,470 code instruction heads**, frame `0x7E8`, 505 E8 calls, and
+214 DIR32 relocations. All **505/505** call-target positions remain native-
+ordered. Physical E8 matches remain 15/505, but aggregate offset distance
+improves from 41,280B to **40,133B** (a 1,147B reduction). Opcode `4` retains
+its 2/2 receiver/conversion call-site match, and opcode `0x71` retains 4/4.
+The native frame `0x804` and the remaining ordinary-code and relocation
+mismatches are still open; the parent remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -276,8 +297,8 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,776B COFF contribution**: **39,136B
-code plus the 640B 160-entry compiler switch table**, 8,468 code instructions,
+The current focused candidate is **39,784B COFF contribution**: **39,144B
+code plus the 640B 160-entry compiler switch table**, 8,470 code instructions,
 frame `0x7E8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
 53 external data/constructor/cookie references). The code is 334 bytes shorter
 than the original 39,470B body. All **505/505 call-target positions** now match
