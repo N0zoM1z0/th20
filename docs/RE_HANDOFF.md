@@ -60,7 +60,10 @@ pointer and is then reused for the resolved child pointer.
 Opcode 0x53 now materializes its interpolation_1b4 duration owner before
 operand conversion; its block is 512B/114 heads/13 calls versus 513B/114/13
 native. The global call-site offset distance improves by 266 bytes from the
-previous parent-pointer checkpoint. Opcode 0x63 now retains six interpolation receiver-pointer lifetimes and two
+previous parent-pointer checkpoint. Opcode 0x69 now materializes seven interpolation_8c owner pointers around
+the duration, tangent, mode, conditional start, and end setters; its 621B/135
+head/13-call block aligns 95/136 normalized heads versus 630B/136/13 native.
+Opcode 0x63 now retains six interpolation receiver-pointer lifetimes and two
 float-zero SSE temporaries; it is 449B/94 heads/9 calls versus 461B/99 native,
 with five native call-boundary NOPs still unexplained. Opcode 0x64 retains its
 six nonvolatile receiver-pointer lifetimes and two float-zero SSE stores; it

@@ -1061,6 +1061,7 @@ LAB_0042df8e:
         float local_204;
         float local_200;
         std::uint32_t local_1fc;
+        auto* local_duration_owner = &base.interpolation_8c;
 
         if ((instruction->operand_flags & 1U) == 0) {
           local_1fc = (&instruction->first_operand)[0];
@@ -1068,21 +1069,25 @@ LAB_0042df8e:
         else {
           local_1fc = this->integer_value((&instruction->first_operand)[0]);
         }
-        base.interpolation_8c.set_duration(local_1fc);
+        local_duration_owner->set_duration(local_1fc);
 
-        base.interpolation_8c.set_tangent_start(native_zero_position);
+        auto* local_tangent_start_owner = &base.interpolation_8c;
+        local_tangent_start_owner->set_tangent_start(native_zero_position);
 
-        base.interpolation_8c.set_tangent_end(native_zero_position);
+        auto* local_tangent_end_owner = &base.interpolation_8c;
+        local_tangent_end_owner->set_tangent_end(native_zero_position);
 
-        base.interpolation_8c.set_mode((&instruction->first_operand)[1]);
+        auto* local_mode_owner = &base.interpolation_8c;
+        local_mode_owner->set_mode((&instruction->first_operand)[1]);
         if ((base.flags.word_04 >> 6 & 1) == 0) {
-
-          reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_2c);
+          auto* local_start_owner = &base.interpolation_8c;
+          reinterpret_cast<Motion*>(&local_start_owner->start)->set_position(base.vector_2c);
         }
         else {
-
-          reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_484);
+          auto* local_start_owner_alt = &base.interpolation_8c;
+          reinterpret_cast<Motion*>(&local_start_owner_alt->start)->set_position(base.vector_484);
         }
+        auto* local_end_owner = &base.interpolation_8c;
         Vector3 local_b4;
         if ((instruction->operand_flags & 8U) == 0) {
           local_200 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
@@ -1098,7 +1103,7 @@ LAB_0042df8e:
         }
         polar(local_b4,local_204,local_200);
 
-        base.interpolation_8c.set_end(*reinterpret_cast<const Vector3*>(&local_b4));
+        local_end_owner->set_end(*reinterpret_cast<const Vector3*>(&local_b4));
         base.interpolation_8c.reset_timer();
         break;
       }

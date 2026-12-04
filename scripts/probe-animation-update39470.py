@@ -259,6 +259,9 @@ def compile_candidate(original_targets):
  assert 'auto* local_duration_owner = &base.interpolation_1b4;' in case53
  assert case53.index('auto* local_duration_owner') < case53.index('if ((instruction->operand_flags & 1U) == 0)')
  assert 'local_duration_owner->set_duration(local_270);' in case53
+ case69=text[text.index('case 0x69: {'):text.index('case 0x66: {')]
+ for owner in ('local_duration_owner','local_tangent_start_owner','local_tangent_end_owner','local_mode_owner','local_start_owner','local_start_owner_alt','local_end_owner'):
+  assert f'auto* {owner} = &base.interpolation_8c;' in case69
  case25=text[text.index('case 0x25: {'):text.index('case 0x6e: {')]
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case25
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case25
@@ -546,8 +549,9 @@ def compile_candidate(original_targets):
      (0x24,327,75,5,327,75), (0x53,513,114,13,512,114),
      (0x76,146,34,3,146,34),
      (0x77,421,89,6,427,89),
-     (0x78,444,97,8,444,97), (0x7A,150,36,3,150,36),
-     (0x7C,421,89,6,421,89), (99,461,99,9,449,94)):
+     (0x69,630,136,13,621,135), (0x78,444,97,8,444,97),
+     (0x7A,150,36,3,150,36), (0x7C,421,89,6,421,89),
+     (99,461,99,9,449,94)):
   native_start=native_switch_entries[dispatch_case]
   native_end=min((x for x in native_switch_entries if x>native_start),default=0x00434FFE)
   candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
@@ -747,6 +751,7 @@ def compile_candidate(original_targets):
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: six discarded child/effect parent-pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78/0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
  print('PASS opcode 0x53: duration receiver pointer is materialized before operand conversion; 512B/114 heads/13 calls vs native 513B/114/13')
+ print('PASS opcode 0x69: seven interpolation owner-pointer lifetimes preserve native call ordering; 621B/135 heads/13 calls vs native 630B/136/13')
  print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes and two float-zero SSE temporaries; 449B/94 heads/9 calls vs native 461B/99/9; no synthetic NOPs')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')

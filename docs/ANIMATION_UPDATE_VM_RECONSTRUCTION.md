@@ -155,6 +155,16 @@ allocation: the whole function shrinks by four bytes and the call-site offset
 distance improves by 266 bytes, although opcode `0x33` loses one instruction
 head in the same compile.
 
+## 2026-12-04 opcode 0x69 interpolation_8c receiver-pointer lifetimes
+
+Opcode `0x69` now materializes the seven native receiver-pointer lifetimes for
+the `interpolation_8c` duration, tangent-start, tangent-end, mode, both
+conditional start setters, and end setter. Each owner is captured at the same
+statement boundary as its native stack store; the end owner is captured before
+its two flagged float conversions. The block remains **621B/135 heads/13
+calls** versus native **630B/136/13**, while normalized instruction alignment
+improves from 92/136 to **95/136**. No synthetic NOPs or padding are introduced.
+
 ## 2026-12-04 opcode 0x63 interpolation receiver-pointer lifetimes
 
 Opcode `0x63` (decimal case 99) has the same receiver-lifetime pattern as
@@ -945,8 +955,9 @@ natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
 and opcode 0x24's ordered float_argument pointer lifetimes (327B/75 heads/5
 calls, 73/75 normalized heads), opcode 0x53's duration receiver pointer
-(512B/114 heads/13 calls versus 513B/114/13), opcode 0x63's six interpolation
-receiver-pointer lifetimes and two float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
+(512B/114 heads/13 calls versus 513B/114/13), opcode 0x69's seven
+interpolation_8c owner pointers (621B/135/13 versus 630B/136/13, 95/136
+normalized heads), opcode 0x63's six interpolation receiver-pointer lifetimes and two float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
 opcode 0x64's native receiver-pointer and float-zero SSE sequences
 (455B/94 heads versus 461B/99 native), opcode 0x33's NaN-safe complemented
 comparison/skip block (861B/199 heads versus 859B/200), opcode 0x5C's ten
