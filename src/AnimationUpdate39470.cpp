@@ -297,6 +297,7 @@ switchD_0042b8cc_caseD_a0:
       case 0x7a: {
         std::uint32_t local_11c;
         EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);
+        Animation* const local_5c4 = this;
         if ((instruction->operand_flags & 1U) == 0) {
           local_11c = (&instruction->first_operand)[0];
         }
@@ -306,7 +307,7 @@ switchD_0042b8cc_caseD_a0:
         // The original VM forwards its Animation receiver as both the
         // opaque effect-parameter payload and the existing-animation owner.
         effect_info->spawn_effect(
-            local_11c,*reinterpret_cast<const EffectParameters*>(this),this);
+            local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this);
         break;
       }
       case 0x47: {

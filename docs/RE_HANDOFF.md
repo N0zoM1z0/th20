@@ -48,20 +48,21 @@ vector_58 owner pointers as local stack spills/reloads; each is 401B/88 heads
 versus 402B/89 native. Opcodes 0x4F/0x52 keep named Vector3 end objects.
 The five discarded child-spawn branches 0x72-0x76 now materialize their
 separate parent Animation pointers and each match native block extent/head/call
-counts (146B/34/3). Opcodes 0x78 and 0x7C also match (444B/97/8 and 421B/89/6);
-0x77 remains 427B/89/6 versus 421B/89/6, with its parent-pointer store now
-ordered after the flag branch as in native (71/89 normalized heads). For 0x78,
-`local_114` first holds `this` as the parent pointer and is then reused for the
-resolved child pointer.
+counts (146B/34/3). Opcode 0x7A preserves its separate parent pointer in the
+EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
+(444B/97/8 and 421B/89/6); 0x77 remains 427B/89/6 versus 421B/89/6, with its
+parent-pointer store ordered after the flag branch as in native (71/89
+normalized heads). For 0x78, `local_114` first holds `this` as the parent
+pointer and is then reused for the resolved child pointer.
 Opcode 0x64 retains its six nonvolatile receiver-pointer lifetimes and two
 float-zero SSE stores; it is 455B/94 heads/9 calls versus 461B/99 native.
 
-Current whole-function candidate: **40,216B contribution** (39,576B code +
-640B switch table), **8,553 heads**, frame `0x810` versus native `0x804`,
+Current whole-function candidate: **40,232B contribution** (39,592B code +
+640B switch table), **8,555 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **45,966B** aggregate offset distance. Restoring five real
-parent-pointer lifetimes improves those five local blocks but increases the
-frame by 12 bytes and worsens the global call-site frontier; the Boss remains
+sites matching with **52,216B** aggregate offset distance. Restoring six real
+parent-pointer lifetimes improves those six local blocks but increases the
+frame by 16 bytes and worsens the global call-site frontier; the Boss remains
 NONEXACT. Continue within `Animation::update` with the 0x77 handle-slot,
 remaining 0x33/0x64 instruction differences, the 0x5C operand/conversion
 stream, and stack-slot reuse. Do not run an unrelated full cold replay. New

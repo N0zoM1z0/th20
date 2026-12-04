@@ -28,10 +28,10 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40216
-CANDIDATE_CODE_SIZE=39576
-CANDIDATE_INSTRUCTIONS=8553
-CANDIDATE_STACK_FRAME=0x810
+CANDIDATE_SIZE=40232
+CANDIDATE_CODE_SIZE=39592
+CANDIDATE_INSTRUCTIONS=8555
+CANDIDATE_STACK_FRAME=0x814
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=45966
+CANDIDATE_CALL_OFFSET_DELTA=52216
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -132,6 +132,8 @@ def compile_candidate(original_targets):
  assert 'local_5ac->spawn_child(local_104,local_5a8,6);' in text
  assert 'local_5c0 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        local_5bc = this;' in text
  assert 'local_5c0->spawn_child_and_update(local_118,local_5bc,0);' in text
+ assert 'EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);\n        Animation* const local_5c4 = this;' in text
+ assert 'local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this' in text
  assert 'local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        if ((base.flags.word_04 >> 0x12 & 1) != 0)' in text
  assert 'Animation* const local_580 = this;' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_560 = this->integer_value((&instruction->first_operand)[0]);' in text
@@ -447,7 +449,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(862,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(864,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -529,7 +531,8 @@ def compile_candidate(original_targets):
      (0x72,146,34,3,146,34), (0x73,146,34,3,146,34),
      (0x74,146,34,3,146,34), (0x75,146,34,3,146,34),
      (0x76,146,34,3,146,34), (0x77,421,89,6,427,89),
-     (0x78,444,97,8,444,97), (0x7C,421,89,6,421,89)):
+     (0x78,444,97,8,444,97), (0x7A,150,36,3,150,36),
+     (0x7C,421,89,6,421,89)):
   native_start=native_switch_entries[dispatch_case]
   native_end=min((x for x in native_switch_entries if x>native_start),default=0x00434FFE)
   candidate_start=int(candidate_label_entries[dispatch_case][1]['section_delta'])
@@ -726,15 +729,15 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x64: six nonvolatile receiver-pointer lifetimes retain native call ordering and two XORPS/MOVSS zero stores; case is 455B/94 heads vs native 461B/99 heads with all 9 calls retained')
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
- print('PASS opcodes 0x72-0x78/0x7C: all five discarded child-spawn parent-pointer lifetimes restored; 0x72-0x76 each 146B/34 heads/3 calls, 0x78 and 0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
+ print('PASS opcodes 0x72-0x78/0x7A/0x7C: six discarded child/effect parent-pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78/0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 862B/200 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 864B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')
  print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16, opcode 0x50 is 7/7 and opcode 0x55 is 7/7 and opcode 0x54 is 3/3 and opcode 0x6B is 3/3 and opcode 0x66 is 3/3; all 505 call targets are in native order')
- print('PASS original child-spawn ordering: five discarded-spawn parent-pointer lifetimes, 2 resolve+two-float writebacks, and 1 parent-pointer child-update+Vector3 transform sequence')
+ print('PASS original child-spawn ordering: six discarded child/effect parent-pointer lifetimes, 2 resolve+two-float writebacks, and 1 parent-pointer child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')
  print(f'Code-length delta vs original executable body: {len(code)-ORIGINAL_SIZE:+}B; original has {ORIGINAL_HIGHLOW} HIGHLOW fields; no exactness claim')
