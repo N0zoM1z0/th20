@@ -34,13 +34,13 @@ normalized instruction streams, branch destinations, and instruction sizes;
 it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
-Current whole-function candidate metrics are **40,232B contribution**
-(**39,592B code + 640B switch table**), **8,556 code instructions**, frame
+Current whole-function candidate metrics are **40,228B contribution**
+(**39,588B code + 640B switch table**), **8,555 code instructions**, frame
 `0x814`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **52,253B** aggregate offset
+physical E8 offsets match **14/505** with **51,987B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is now 16 bytes
-larger. The raw code-length delta is +122B; the original function has non-owned
+larger. The raw code-length delta is +118B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
 parent remains **NONEXACT**.
 
@@ -125,9 +125,9 @@ Each case now compiles to **401B / 88 heads / 5 calls**, versus **402B / 89
 heads / 5 calls** in native. Together with case `0x54`, the three owner
 pointer lifetimes are recovered without synthetic storage or padding.
 
-The focused whole-function result is now **40,232B contribution**
-(**39,592B code + 640B switch table**), **8,556 heads**, frame `0x814`,
-505/505 call-target order, and **14/505** physical call sites with **52,253B**
+The focused whole-function result is now **40,228B contribution**
+(**39,588B code + 640B switch table**), **8,555 heads**, frame `0x814`,
+505/505 call-target order, and **14/505** physical call sites with **51,987B**
 aggregate offset distance. The candidate code is 122 bytes longer than the
 39,470-byte native body, has 3 fewer instruction heads and a 16-byte larger
 stack frame. The parent remains NONEXACT.
@@ -142,6 +142,18 @@ of embedding both helper calls in the argument list. The block remains
 **327B/75 heads/5 calls**, matching native extent and call count, and its
 normalized instruction alignment improves to **73/75 heads**. Whole-function
 metrics are unchanged; this is a source-lifetime and evaluation-order recovery.
+
+## 2026-12-04 opcode 0x53 duration receiver-pointer lifetime
+
+Opcode `0x53` (decimal case 83) now materializes its `interpolation_1b4`
+duration owner pointer before the flagged integer-operand selector, matching
+the native `this + 0x1B4` store at the start of the block. The typed setter
+uses that saved pointer rather than recomputing the member address after
+operand conversion. The block is now **512B/114 heads/13 calls** versus native
+**513B/114/13**. This one-byte local difference also changes global stack-slot
+allocation: the whole function shrinks by four bytes and the call-site offset
+distance improves by 266 bytes, although opcode `0x33` loses one instruction
+head in the same compile.
 
 ## 2026-12-04 opcode 0x63 interpolation receiver-pointer lifetimes
 
@@ -229,7 +241,7 @@ counts (444B/97/8 and 421B/89/6). The 0x77 block is **427B/89 heads/6 calls**
 versus native **421B/89/6**; its handle slot remains a six-byte local codegen
 frontier. The complete parent-pointer recovery increases the whole-function
 frame to `0x814`, 16 bytes above native `0x804`, and worsens physical call-site
-convergence to 14/505 with 52,253B aggregate offset distance. Local block
+convergence to 14/505 with 51,987B aggregate offset distance. Local block
 parity is not whole-function exactness.
 
 ## 2026-11-28 math-adapter identity correction
@@ -902,12 +914,12 @@ ownership recovery, not an exact relocation-site claim.
 
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
-functions. The current candidate contribution is 40,232B (39,592B code +
-640B compiler switch table) with 8,556 decoded code instructions and a 0x814
+functions. The current candidate contribution is 40,228B (39,588B code +
+640B compiler switch table) with 8,555 decoded code instructions and a 0x814
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate is 122 code bytes longer, has 4 fewer instruction
+sub esp, 0x804; the candidate is 118 code bytes longer, has 4 fewer instruction
 heads and is 16 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 52,253B aggregate offset
+native order, and 14 physical E8 sites now match with 51,987B aggregate offset
 distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
@@ -932,11 +944,12 @@ all 505 original E8 destinations and their complete order. It checks the
 natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
 and opcode 0x24's ordered float_argument pointer lifetimes (327B/75 heads/5
-calls, 73/75 normalized heads), opcode 0x63's six interpolation receiver-pointer
-lifetimes and two float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
+calls, 73/75 normalized heads), opcode 0x53's duration receiver pointer
+(512B/114 heads/13 calls versus 513B/114/13), opcode 0x63's six interpolation
+receiver-pointer lifetimes and two float-zero SSE temporaries (449B/94 heads/9 calls versus 461B/99/9 native),
 opcode 0x64's native receiver-pointer and float-zero SSE sequences
 (455B/94 heads versus 461B/99 native), opcode 0x33's NaN-safe complemented
-comparison/skip block (864B/200 heads versus 859B/200), opcode 0x5C's ten
+comparison/skip block (861B/199 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw
 selectors and its 1348B/281-head/21-call branch profile, the 0x54/0x66/0x6B
 local owner-pointer spill/reloads (each 401B/88 heads versus 402B/89), the

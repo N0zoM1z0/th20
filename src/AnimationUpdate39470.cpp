@@ -1375,6 +1375,7 @@ LAB_0042df8e:
 
         float local_274;
         std::uint32_t local_270;
+        auto* local_duration_owner = &base.interpolation_1b4;
 
         if ((instruction->operand_flags & 1U) == 0) {
           local_270 = (&instruction->first_operand)[0];
@@ -1382,7 +1383,7 @@ LAB_0042df8e:
         else {
           local_270 = this->integer_value((&instruction->first_operand)[0]);
         }
-        base.interpolation_1b4.set_duration(local_270);
+        local_duration_owner->set_duration(local_270);
 
         base.interpolation_1b4.set_tangent_start(Angle(0.0f));
         base.interpolation_1b4.set_tangent_end(Angle(0.0f));

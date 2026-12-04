@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40232
-CANDIDATE_CODE_SIZE=39592
-CANDIDATE_INSTRUCTIONS=8556
+CANDIDATE_SIZE=40228
+CANDIDATE_CODE_SIZE=39588
+CANDIDATE_INSTRUCTIONS=8555
 CANDIDATE_STACK_FRAME=0x814
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=52253
+CANDIDATE_CALL_OFFSET_DELTA=51987
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -255,6 +255,10 @@ def compile_candidate(original_targets):
  case24=text[text.index('case 0x24: {'):text.index('case 0x25: {')]
  assert 'local_748 = this->float_argument(' in case24
  assert 'local_74c = this->float_argument(' in case24
+ case53=text[text.index('case 0x53: {'):text.index('case 0x54: {')]
+ assert 'auto* local_duration_owner = &base.interpolation_1b4;' in case53
+ assert case53.index('auto* local_duration_owner') < case53.index('if ((instruction->operand_flags & 1U) == 0)')
+ assert 'local_duration_owner->set_duration(local_270);' in case53
  case25=text[text.index('case 0x25: {'):text.index('case 0x6e: {')]
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case25
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case25
@@ -458,7 +462,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(864,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(861,199,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -539,7 +543,8 @@ def compile_candidate(original_targets):
  for dispatch_case, native_extent, native_heads, native_call_count, candidate_extent, candidate_heads in (
      (0x72,146,34,3,146,34), (0x73,146,34,3,146,34),
      (0x74,146,34,3,146,34), (0x75,146,34,3,146,34),
-     (0x24,327,75,5,327,75), (0x76,146,34,3,146,34),
+     (0x24,327,75,5,327,75), (0x53,513,114,13,512,114),
+     (0x76,146,34,3,146,34),
      (0x77,421,89,6,427,89),
      (0x78,444,97,8,444,97), (0x7A,150,36,3,150,36),
      (0x7C,421,89,6,421,89), (99,461,99,9,449,94)):
@@ -741,10 +746,11 @@ def compile_candidate(original_targets):
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: six discarded child/effect parent-pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78/0x7C exact; 0x77 remains 427B/89/6 vs 421B/89/6')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
+ print('PASS opcode 0x53: duration receiver pointer is materialized before operand conversion; 512B/114 heads/13 calls vs native 513B/114/13')
  print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes and two float-zero SSE temporaries; 449B/94 heads/9 calls vs native 461B/99/9; no synthetic NOPs')
  print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 864B/200 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 861B/199 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')
