@@ -863,14 +863,15 @@ LAB_0042c528:
         break;
       }
       case 4: {
+        Timer& target_timer = timer_4c8;
         std::uint32_t local_1dc;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1dc = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_1dc = this->integer_value((&instruction->first_operand)[0]);
         }
-        timer_4c8.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)));
+        else {
+          local_1dc = (&instruction->first_operand)[0];
+        }
+        target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)));
         break;
       }
       case 3: {

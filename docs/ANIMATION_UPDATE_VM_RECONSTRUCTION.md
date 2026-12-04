@@ -246,6 +246,26 @@ matches remain 15/505 and aggregate offset distance moves from 41,183B to
 preceding switch blocks remain shorter. The parent is still NONEXACT and the
 `0x804` native frame remains unresolved.
 
+## 2026-12-04 opcode 4 Timer receiver evaluation order
+
+Native opcode `4` materializes the receiver address for `Timer::add_unscaled`
+before converting its integer operand. The previous C++ performed the member
+call only after `integer_value`, so MSVC delayed the `this + 0x4C8` calculation
+until after that conversion. A case-local `Timer& target_timer` now captures
+the actual receiver before the operand branch, and the flagged conversion path
+is expressed first. The resulting code emits the receiver calculation at case
+entry, then `integer_value`, then `Timer::add_unscaled`, matching the native
+relative call sites **`+0x3A` and `+0x77`**.
+
+The focused contribution remains **39,776B** (**39,136B code + 640B switch
+table**), 8,468 code instruction heads, frame `0x7E8`, and 505/505 native
+call-target order. Opcode `4` now matches both native case-relative call sites
+2/2; opcode `0x71` remains 4/4. Global physical E8 matches remain 15/505 and
+the aggregate offset distance is **41,280B**, 8B above the previous checkpoint
+because the case itself starts 43B earlier than native. This is an intentional
+local control-flow/evaluation-order recovery, not a claim of whole-function
+byte convergence. The parent remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
