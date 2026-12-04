@@ -128,6 +128,25 @@ frame is 28 bytes below native `0x804`; it remains an open natural-lifetime
 and stack-layout issue. Opcodes 0x47, 2/3, 0x69 and 0x50 remain 16/16, 25/25,
 16/16 and 7/7 in native call order. The parent remains NONEXACT.
 
+## 2026-12-04 opcode 0x54 Vector2 temporary lifetime
+
+Opcode `0x54` converts two scale operands and passes them as a temporary
+`Vector2` to `interpolate_scale_range`. Native code constructs the `Vector2`
+after the two `float_value` calls but before converting operand 0 through
+`integer_value`. The original inline temporary was evaluated after the other
+call argument by MSVC's argument lowering. A named `Vector2 target_scale` now
+starts at the exact native lifetime point, and the interpolation call consumes
+that object directly.
+
+The three-call subsequence at indices 236–238 now matches **3/3**, raising the
+whole call-target order from 487/505 to **489/505**. The candidate is **39,736B**
+(39,096B code + 640B switch table), 8,461 code instructions, frame `0x7EC`,
+505 E8 calls and 214 DIR32 relocations. Physical call-site matches improve to
+15/505 and aggregate E8 offset distance to **43,189B**. The opcode-0x47,
+2/3, 0x69, 0x50 and 0x55 native call subsequences remain exact in order. The
+remaining paired swaps at opcodes `0x6B` and `0x66` have the same shape and are
+being investigated independently. The parent remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -138,13 +157,13 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,724B COFF contribution**: **39,084B
-code plus the 640B 160-entry compiler switch table**, 8,460 code instructions,
+The current focused candidate is **39,736B COFF contribution**: **39,096B
+code plus the 640B 160-entry compiler switch table**, 8,461 code instructions,
 frame `0x7EC`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 386 bytes shorter
+53 external data/constructor/cookie references). The code is 374 bytes shorter
 than the original 39,470B body. Opcode 0x47 now has all sixteen native calls
-in the original order; the full 505-call target sequence agrees at 487/505
-positions, while 14/505 physical E8 sites align with 43,995B aggregate offset
+in the original order; the full 505-call target sequence agrees at 489/505
+positions, while 15/505 physical E8 sites align with 43,189B aggregate offset
 distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the

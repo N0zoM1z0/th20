@@ -1399,6 +1399,7 @@ LAB_0042df8e:
         else {
           local_278 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
+        Vector2 target_scale(local_27c,local_278);
         local_6b4 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
         if ((instruction->operand_flags & 1U) == 0) {
           local_280 = (&instruction->first_operand)[0];
@@ -1406,7 +1407,7 @@ LAB_0042df8e:
         else {
           local_280 = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->interpolate_scale_range(local_280,local_6b4,base.vector_50,Vector2(local_27c,local_278));
+        this->interpolate_scale_range(local_280,local_6b4,base.vector_50,target_scale);
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
