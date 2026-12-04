@@ -41,8 +41,8 @@ operand-1 then operand-0 order before calling `polar_components`; its 327B/75
 head/5-call block aligns 73/75 normalized heads. The opcode-2/3 function-owned
 instruction streams match. Opcode 0x33 uses the
 NaN-safe complemented comparison predicate to preserve the true/false skip
-destinations; it is 861B/199 heads/17 calls versus 859B/200/17 native (2B
-remain; one instruction head short). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
+destinations; it is 862B/200 heads/17 calls versus 859B/200/17 native (3B
+remain; instruction-head count now matches). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
 JE-to-raw polarity and match the native 10-JE/1-JNE/12-JMP branch profile
 (1348B/281 heads/21 calls; normalized instruction alignment 118/281).
 
@@ -57,27 +57,29 @@ EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
 parent-pointer store ordered after the flag branch as in native (71/89
 normalized heads). For 0x78, `local_114` first holds `this` as the parent
 pointer and is then reused for the resolved child pointer.
-Opcode 0x53 now materializes its interpolation_1b4 duration owner before
+Opcode 0x53 materializes its interpolation_1b4 duration owner before
 operand conversion; its block is 512B/114 heads/13 calls versus 513B/114/13
-native. The global call-site offset distance improves by 266 bytes from the
-previous parent-pointer checkpoint. Opcode 0x69 now materializes seven interpolation_8c owner pointers around
-the duration, tangent, mode, conditional start, and end setters; its 621B/135
-head/13-call block aligns 95/136 normalized heads versus 630B/136/13 native.
-Opcode 0x63 now retains six interpolation receiver-pointer lifetimes and two
-float-zero SSE temporaries; it is 449B/94 heads/9 calls versus 461B/99 native,
-with five native call-boundary NOPs still unexplained. Opcode 0x64 retains its
-six nonvolatile receiver-pointer lifetimes and two float-zero SSE stores; it
-is 455B/94 heads/9 calls versus 461B/99 native.
+native. Opcode 0x69 materializes seven interpolation_8c owners, uses direct
+Motion* receivers for both conditional start setters, and stores the end owner
+after polar(); its 620B/135-head/13-call block is 630B/136/13 native. Opcode
+0x63 retains six interpolation receiver-pointer lifetimes and two float-zero
+SSE temporaries; five genuine setter scopes reproduce all six call-boundary
+NOPs, giving 454B/99 heads/9 calls versus 461B/99/9 native. Opcode 0x64
+likewise restores five setter-scope NOPs and has 460B/99/9 versus 461B/99/9
+native.
 
-Current whole-function candidate: **40,228B contribution** (39,588B code +
-640B switch table), **8,555 heads**, frame `0x814` versus native `0x804`,
+Current whole-function candidate: **40,240B contribution** (39,600B code +
+640B switch table), **8,566 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **51,987B** aggregate offset distance. Restoring six real
-parent-pointer lifetimes improves those six local blocks but increases the
-frame by 16 bytes and leaves the global call-site frontier at 14/505; the Boss remains
-NONEXACT. Continue within `Animation::update` with the 0x77 handle-slot,
-remaining 0x33/0x64 instruction differences, the 0x5C operand/conversion
-stream, and stack-slot reuse. Do not run an unrelated full cold replay. New
+sites matching with **54,124B** aggregate offset distance. Relative to the
+4434f0a7 baseline, the combined case63/64 setter scopes and case69 receiver
+reuse reduce the contribution by 24 bytes, shrink the frame by 8 bytes, and
+improve aggregate call-site distance by 8,050 bytes. The Boss remains NONEXACT.
+Continue within `Animation::update` with seven missing native call-boundary NOPs
+(one in 0x4F, one in 0x5C, two in 0x52, and one each in 0x54/0x6B/0x66), plus
+nine candidate-only call-NOPs (0x69, 0x5C, 0x50 twice, 0x55 twice, 0x9E, 0x9F,
+0x25). Then continue with the 0x77 handle slot and stack-slot reuse. Do not run
+an unrelated full cold replay. New
 commits use the prefix `gpt-web: ...`.
 
 ## Where to resume

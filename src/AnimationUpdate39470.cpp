@@ -1080,14 +1080,13 @@ LAB_0042df8e:
         auto* local_mode_owner = &base.interpolation_8c;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
         if ((base.flags.word_04 >> 6 & 1) == 0) {
-          auto* local_start_owner = &base.interpolation_8c;
-          reinterpret_cast<Motion*>(&local_start_owner->start)->set_position(base.vector_2c);
+          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_8c);
+          local_start_owner->set_position(base.vector_2c);
         }
         else {
-          auto* local_start_owner_alt = &base.interpolation_8c;
-          reinterpret_cast<Motion*>(&local_start_owner_alt->start)->set_position(base.vector_484);
+          Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.interpolation_8c);
+          local_start_owner_alt->set_position(base.vector_484);
         }
-        auto* local_end_owner = &base.interpolation_8c;
         Vector3 local_b4;
         if ((instruction->operand_flags & 8U) == 0) {
           local_200 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
@@ -1103,6 +1102,7 @@ LAB_0042df8e:
         }
         polar(local_b4,local_204,local_200);
 
+        auto* local_end_owner = &base.interpolation_8c;
         local_end_owner->set_end(*reinterpret_cast<const Vector3*>(&local_b4));
         base.interpolation_8c.reset_timer();
         break;
@@ -1516,21 +1516,21 @@ LAB_0042df8e:
         else {
           local_29c = this->integer_value((&instruction->first_operand)[0]);
         }
-        local_duration_owner->set_duration(local_29c);
+        { local_duration_owner->set_duration(local_29c); }
 
         auto* local_tangent_start_owner = &base.interpolation_320;
         local_tangent_start_zero = 0.0f;
-        local_tangent_start_owner->set_tangent_start(local_tangent_start_zero);
+        { local_tangent_start_owner->set_tangent_start(local_tangent_start_zero); }
 
         auto* local_tangent_end_owner = &base.interpolation_320;
         local_tangent_end_zero = 0.0f;
-        local_tangent_end_owner->set_tangent_end(local_tangent_end_zero);
+        { local_tangent_end_owner->set_tangent_end(local_tangent_end_zero); }
 
         auto* local_mode_owner = &base.interpolation_320;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
         auto* local_start_owner = &base.interpolation_320;
-        local_start_owner->set_start(*&base.field_3a0);
+        { local_start_owner->set_start(*&base.field_3a0); }
 
         auto* local_end_owner = &base.interpolation_320;
         if ((instruction->operand_flags & 4U) == 0) {
@@ -1540,7 +1540,7 @@ LAB_0042df8e:
           local_2a0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         local_768 = local_2a0;
-        local_end_owner->set_end(local_768);
+        { local_end_owner->set_end(local_768); }
         base.interpolation_320.reset_timer();
         break;
       }
@@ -1559,21 +1559,21 @@ LAB_0042df8e:
         else {
           local_2a4 = (&instruction->first_operand)[0];
         }
-        local_6ec->set_duration(local_2a4);
+        { local_6ec->set_duration(local_2a4); }
 
         auto* local_tangent_start_owner = &base.interpolation_34c;
         local_6f0 = 0.0f;
-        local_tangent_start_owner->set_tangent_start(local_6f0);
+        { local_tangent_start_owner->set_tangent_start(local_6f0); }
 
         auto* local_tangent_end_owner = &base.interpolation_34c;
         local_6f8 = 0.0f;
-        local_tangent_end_owner->set_tangent_end(local_6f8);
+        { local_tangent_end_owner->set_tangent_end(local_6f8); }
 
         auto* local_mode_owner = &base.interpolation_34c;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
         auto* local_start_owner = &base.interpolation_34c;
-        local_start_owner->set_start(*&base.field_3a4);
+        { local_start_owner->set_start(*&base.field_3a4); }
 
         auto* local_end_owner = &base.interpolation_34c;
         if ((instruction->operand_flags & 4U) != 0) {
@@ -1583,7 +1583,7 @@ LAB_0042df8e:
           local_2a8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         local_708 = local_2a8;
-        local_end_owner->set_end(*reinterpret_cast<const float*>(&local_708));
+        { local_end_owner->set_end(*reinterpret_cast<const float*>(&local_708)); }
         base.interpolation_34c.reset_timer();
         break;
       }
