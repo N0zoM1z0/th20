@@ -1251,6 +1251,8 @@ LAB_0042df8e:
         std::uint32_t local_250;
         std::uint32_t local_24c;
         std::uint32_t local_248;
+        local_678 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        Color3 current_color(base.channels_494.red,base.channels_494.green,base.channels_494.blue);
         if ((instruction->operand_flags & 0x10U) == 0) {
           local_248 = (&instruction->first_operand)[4];
         }
@@ -1269,7 +1271,7 @@ LAB_0042df8e:
         else {
           local_250 = this->integer_value((&instruction->first_operand)[2]);
         }
-        local_678 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        Color3 target_color(static_cast<std::uint8_t>(local_250),static_cast<std::uint8_t>(local_24c),static_cast<std::uint8_t>(local_248));
         if ((instruction->operand_flags & 1U) == 0) {
           local_254 = (&instruction->first_operand)[0];
         }
@@ -1277,9 +1279,7 @@ LAB_0042df8e:
           local_254 = this->integer_value((&instruction->first_operand)[0]);
         }
         reinterpret_cast<NativeAnimationColorConfigView*>(this)->interpolate_rgb_438cc0(
-            local_254,local_678,
-            Color3(base.channels_494.red,base.channels_494.green,base.channels_494.blue),
-            Color3(static_cast<std::uint8_t>(local_250),static_cast<std::uint8_t>(local_24c),static_cast<std::uint8_t>(local_248)));
+            local_254,local_678,current_color,target_color);
         break;
       }
       case 0x56: {
