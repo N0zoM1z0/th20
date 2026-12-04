@@ -811,23 +811,23 @@ LAB_0042c528:
         float local_1cc;
         float local_1c8;
         float local_1c4;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_1c4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
+        if ((instruction->operand_flags & 4U) != 0) {
           local_1c4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_1c8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_1c4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
           local_1c8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        else {
+          local_1c8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_1cc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
         else {
-          local_1cc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
+          local_1cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         base.vector_484 = Vector3(local_1cc,local_1c8,local_1c4);
         break;

@@ -225,6 +225,27 @@ all 505 call targets remain in exact native order. Physical E8 matches remain
 15/505, while aggregate offset distance improves from 41,393B to **41,183B**.
 This is a control-flow/layout correction, not an exactness claim.
 
+## 2026-12-04 opcode 0x71 float-operand branch polarity
+
+Native opcode `0x71` lays out each flagged floating-operand conversion as the
+fall-through path and branches to the raw-value load when the flag is clear.
+The candidate previously tested `flag == 0` first, so MSVC emitted the inverse
+branch topology: three `float_value` calls sat at the far side of conditional
+branches. Reversing the three equivalent tests to `flag != 0` first restores
+the native call positions **within the case** at `+0x2E`, `+0x85`, `+0xDD`,
+and `+0x136`. The `Vector3` construction remains after all three conversions;
+no call, value, or opcode semantics were changed.
+
+The focused compile remains **39,776B** (**39,136B code + 640B switch table**),
+8,468 code instruction heads, frame `0x7E8`, and 505/505 call-target order.
+The four opcode-`0x71` E8 sites now match the native case-relative offsets
+4/4. The case itself starts 49 bytes earlier than native (`+0x245E` versus
+`+0x248F`), so these are not yet globally aligned call sites; overall physical
+matches remain 15/505 and aggregate offset distance moves from 41,183B to
+**41,272B**. This is an intentional local code-shape correction while the
+preceding switch blocks remain shorter. The parent is still NONEXACT and the
+`0x804` native frame remains unresolved.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -240,7 +261,7 @@ code plus the 640B 160-entry compiler switch table**, 8,468 code instructions,
 frame `0x7E8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
 53 external data/constructor/cookie references). The code is 334 bytes shorter
 than the original 39,470B body. All **505/505 call-target positions** now match
-the original native sequence; 15/505 physical E8 sites align with 41,183B
+the original native sequence; 15/505 physical E8 sites align with 41,272B
 aggregate offset distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
