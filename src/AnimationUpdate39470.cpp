@@ -131,15 +131,17 @@ switchD_0042b8cc_caseD_a0:
       }
       case 0x72: {
         AnimationFile* local_57c;
+        Animation* local_780;
         std::uint32_t local_558;
         local_57c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_780 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_558 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
           local_558 = (&instruction->first_operand)[0];
         }
-        local_57c->spawn_child(local_558,this,0);
+        local_57c->spawn_child(local_558,local_780,0);
         break;
       }
       case 0x77: {
@@ -204,41 +206,47 @@ switchD_0042b8cc_caseD_a0:
       }
       case 0x74: {
         AnimationFile* local_59c;
+        Animation* local_598;
         std::uint32_t local_fc;
         local_59c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_598 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_fc = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
           local_fc = (&instruction->first_operand)[0];
         }
-        local_59c->spawn_child(local_fc,this,2);
+        local_59c->spawn_child(local_fc,local_598,2);
         break;
       }
       case 0x73: {
         AnimationFile* local_5a4;
+        Animation* local_5a0;
         std::uint32_t local_100;
         local_5a4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_5a0 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_100 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
           local_100 = (&instruction->first_operand)[0];
         }
-        local_5a4->spawn_child(local_100,this,4);
+        local_5a4->spawn_child(local_100,local_5a0,4);
         break;
       }
       case 0x75: {
         AnimationFile* local_5ac;
+        Animation* local_5a8;
         std::uint32_t local_104;
         local_5ac = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_5a8 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_104 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
           local_104 = (&instruction->first_operand)[0];
         }
-        local_5ac->spawn_child(local_104,this,6);
+        local_5ac->spawn_child(local_104,local_5a8,6);
         break;
       }
       case 0x7b: {
@@ -274,15 +282,17 @@ switchD_0042b8cc_caseD_a0:
       }
       case 0x76: {
         AnimationFile* local_5c0;
+        Animation* local_5bc;
         std::uint32_t local_118;
         local_5c0 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+        local_5bc = this;
         if ((instruction->operand_flags & 1U) == 0) {
           local_118 = (&instruction->first_operand)[0];
         }
         else {
           local_118 = this->integer_value((&instruction->first_operand)[0]);
         }
-        local_5c0->spawn_child_and_update(local_118,this,0);
+        local_5c0->spawn_child_and_update(local_118,local_5bc,0);
         break;
       }
       case 0x7a: {
