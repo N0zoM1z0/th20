@@ -12,7 +12,39 @@ three external-name substitutions. The 505-call original target multiset is
 retained. The VM remains NONEXACT. The focused candidate below is unchanged;
 later narrative sections preserve earlier source checkpoints.
 
-## 2026-11-24 current source checkpoint: typed variable-length instruction header
+## 2026-12-04 opcode 0x47 branch/call-order recovery
+
+Opcode `0x47` was isolated and compared instruction-by-instruction against
+its native block at `0x0042C24F..0x0042C5E7`. The four operand selectors now
+put the flagged `integer_value` path first and let the raw operand path fall
+through, reproducing the native `JE`-to-raw layout. The first two angle tests
+are expressed as logical complements (`!(rotation <= -pi/4)` and
+`!(pi/4 <= rotation)`) so MSVC emits the original branch destinations and
+keeps the sixteen calls in their original sequence. The script callback is
+invoked directly through the typed `AnimationScriptCallback` field rather
+than through an extra copied local pointer. This removes eight code bytes and
+two instruction heads, but also shrinks the frame by four bytes (from `0x7F8`
+to `0x7F4`); the resulting frame is 16 bytes below native `0x804` and remains
+an explicit open difference. The flag-byte update is explicitly narrowed to
+its one-byte owner type.
+
+Under the existing pinned `/Od /Ob0 /fp:precise` MSVC profile, this one-case
+source change reduces the complete COFF contribution from **39,764B to
+39,748B**, code from **39,124B to 39,108B**, and instruction heads from **8,458
+to 8,456**. It uses a `0x7F4` frame (16B below native `0x804`), 505 E8 calls, 214 DIR32 relocations,
+and all 505 original call destinations as a multiset. The ordered call-target
+sequence now matches at **269/505** positions (up from 263/505), and opcode
+`0x47`'s sixteen calls match the native sequence **16/16**. Physical E8 sites
+are **14/505**, with **52,445B** aggregate offset distance; this is an ordering
+and code-size improvement, not an exactness claim. The current source remains
+NONEXACT: the 39,470B native code body, 55 HIGHLOW sites, absolute-data roles,
+and the remaining ordinary instruction bytes have not been reconciled.
+
+The focused probe now pins the new contribution extent, code extent,
+instruction count, 269-position call-order frontier, physical E8-site count,
+aggregate offset distance, and the complete opcode-0x47 call subsequence.
+
+## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
 `src/AnimationUpdate39470.cpp`. `src/AnmInstruction.hpp` models the native
@@ -22,11 +54,14 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,764B COFF contribution**: **39,124B
-code plus the 640B 160-entry compiler switch table**, 8,458 code instructions,
-frame `0x7F8`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 346 bytes shorter
-than the original 39,470B body. Modeling the native controller gate through
+The current focused candidate is **39,748B COFF contribution**: **39,108B
+code plus the 640B 160-entry compiler switch table**, 8,456 code instructions,
+frame `0x7F4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
+53 external data/constructor/cookie references). The code is 362 bytes shorter
+than the original 39,470B body. Opcode 0x47 now has all sixteen native calls
+in the original order; the full 505-call target sequence agrees at 269/505
+positions, while 14/505 physical E8 sites align with 52,445B aggregate offset
+distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
 frame comparison into a ready-to-dispatch branch, with the out-of-time path
@@ -301,8 +336,8 @@ lifetimes. Do not add padding or assembly to close the size gap.
 
 The current focused Boss probe compiles the full 161-opcode source, verifies
 all 505 original call destinations, checks the natural 56-byte Vector3 array
-helper against `0x0040BC20`, and pins the current 37,152-byte contribution and
-`0x7F8` frame. It also checks the original ordered child-spawn/resolve/writeback
+helper against `0x0040BC20`, and pins the current 39,748-byte contribution and
+`0x7F4` frame. It also checks the original ordered child-spawn/resolve/writeback
 subsequences (two child writebacks and one child-update/vector-transform path). The changed Animation flag/owner closure was independently
 compiled across 23 affected translation units and strict-replayed as **112/112
 units in 20 cold objects**. The separate Timer/ScalarMath closure strict-replayed

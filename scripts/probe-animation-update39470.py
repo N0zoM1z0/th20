@@ -28,15 +28,18 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39764
-CANDIDATE_CODE_SIZE=39124
-CANDIDATE_INSTRUCTIONS=8458
-CANDIDATE_STACK_FRAME=0x7f8
+CANDIDATE_SIZE=39748
+CANDIDATE_CODE_SIZE=39108
+CANDIDATE_INSTRUCTIONS=8456
+CANDIDATE_STACK_FRAME=0x7f4
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
+CANDIDATE_CALL_SEQUENCE_MATCHES=269
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
+CANDIDATE_CALL_OFFSET_DELTA=52445
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -129,6 +132,16 @@ def compile_candidate(original_targets):
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_100 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_104 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,this,0);\n        local_114 = local_handle.resolve();' in text
+ case47=text[text.index('case 0x47: {'):text.index('case 0x34: {')]
+ assert 'if (!(local_5cc <= -(native_pi / native_four)))' in case47
+ assert 'if (!(native_pi / native_four <= local_5d0))' in case47
+ assert 'base.flags.byte_02 = static_cast<std::uint8_t>(base.flags.byte_02 | 1U);' in case47
+ for mask,index,local in ((1,0,'local_120'),(8,3,'local_124'),(4,2,'local_128'),(2,1,'local_12c')):
+  operand_pattern=(r'if \(\(instruction->operand_flags & '+str(mask)+r'U\) != 0\) \{\s*'
+                   +re.escape(local)+r' = this->integer_value\(\(&instruction->first_operand\)\['+str(index)+r'\]\);')
+  assert re.search(operand_pattern,case47), (mask,index,local)
+ assert 'local_d8 = this->field_5e0(this,local_d8);' in case47
+ assert 'local_5e4' not in case47
  assert 'native_animation_opcode_dispatch_435284[0x27c]' in text
  assert 'switch(native_animation_opcode_dispatch_435284[local_e0])' in text
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -188,6 +201,11 @@ def compile_candidate(original_targets):
  candidate_sequence=candidate_call_target_sequence(relocations)
  candidate_targets=collections.Counter(candidate_sequence)
  assert candidate_targets==original_targets,('call target multiset mismatch',original_targets-candidate_targets,candidate_targets-original_targets)
+ matched_call_targets=sum(a==b for a,b in zip(ORIGINAL_CALL_TARGET_SEQUENCE,candidate_sequence))
+ assert matched_call_targets==CANDIDATE_CALL_SEQUENCE_MATCHES,matched_call_targets
+ assert candidate_sequence[53:69]==ORIGINAL_CALL_TARGET_SEQUENCE[53:69], "opcode 0x47 sixteen native calls changed order"
+ assert matched_call_sites==CANDIDATE_PHYSICAL_CALL_SITE_MATCHES,matched_call_sites
+ assert call_offset_delta==CANDIDATE_CALL_OFFSET_DELTA,call_offset_delta
  # These three real VM spawn paths have observable child-resolution/writeback
  # ordering. Pin their original target subsequences independently of the
  # broader parent call-target multiset.
@@ -223,6 +241,7 @@ def compile_candidate(original_targets):
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}')
+ print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16 in native order')
  print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')

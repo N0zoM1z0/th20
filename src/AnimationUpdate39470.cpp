@@ -297,7 +297,6 @@ switchD_0042b8cc_caseD_a0:
       }
       case 0x47: {
         AnimationFile* local_5ec;
-        NativeVmScriptCallback local_5e4;
         float local_5e0;
         float local_5dc;
         float local_5d8;
@@ -309,61 +308,60 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_124;
         std::uint32_t local_120;
         std::uint32_t local_d8;
-        base.flags.byte_02 = base.flags.byte_02 | 1;
+        base.flags.byte_02 = static_cast<std::uint8_t>(base.flags.byte_02 | 1U);
         local_5cc = this->rotation_z_value();
-        if (local_5cc <= -(native_pi / native_four)) {
+        if (!(local_5cc <= -(native_pi / native_four))) {
+          local_5d0 = this->rotation_z_value();
+          if (!(native_pi / native_four <= local_5d0)) {
+            if ((instruction->operand_flags & 1U) != 0) {
+              local_120 = this->integer_value((&instruction->first_operand)[0]);
+            }
+            else {
+              local_120 = (&instruction->first_operand)[0];
+            }
+            local_d8 = local_120;
+            goto LAB_0042c528;
+          }
+        }
 LAB_0042c32a:
-          local_5d4 = this->rotation_z_value();
-          if (native_pi / native_four <= local_5d4) {
-            local_5d8 = this->rotation_z_value();
-            if (local_5d8 < native_pi / native_two + native_pi / native_four) {
-              if ((instruction->operand_flags & 8U) == 0) {
-                local_124 = (&instruction->first_operand)[3];
-              }
-              else {
-                local_124 = this->integer_value((&instruction->first_operand)[3]);
-              }
-              local_d8 = local_124;
-              goto LAB_0042c528;
+        local_5d4 = this->rotation_z_value();
+        if (native_pi / native_four <= local_5d4) {
+          local_5d8 = this->rotation_z_value();
+          if (local_5d8 < native_pi / native_two + native_pi / native_four) {
+            if ((instruction->operand_flags & 8U) != 0) {
+              local_124 = this->integer_value((&instruction->first_operand)[3]);
             }
-          }
-          local_5dc = this->rotation_z_value();
-          if (local_5dc <= -(native_pi / native_four)) {
-            local_5e0 = this->rotation_z_value();
-            if (native_pi / native_two + native_pi / native_four < local_5e0) {
-              if ((instruction->operand_flags & 4U) == 0) {
-                local_128 = (&instruction->first_operand)[2];
-              }
-              else {
-                local_128 = this->integer_value((&instruction->first_operand)[2]);
-              }
-              local_d8 = local_128;
-              goto LAB_0042c528;
+            else {
+              local_124 = (&instruction->first_operand)[3];
             }
+            local_d8 = local_124;
+            goto LAB_0042c528;
           }
-          if ((instruction->operand_flags & 2U) == 0) {
-            local_12c = (&instruction->first_operand)[1];
+        }
+        local_5dc = this->rotation_z_value();
+        if (local_5dc <= -(native_pi / native_four)) {
+          local_5e0 = this->rotation_z_value();
+          if (native_pi / native_two + native_pi / native_four < local_5e0) {
+            if ((instruction->operand_flags & 4U) != 0) {
+              local_128 = this->integer_value((&instruction->first_operand)[2]);
+            }
+            else {
+              local_128 = (&instruction->first_operand)[2];
+            }
+            local_d8 = local_128;
+            goto LAB_0042c528;
           }
-          else {
-            local_12c = this->integer_value((&instruction->first_operand)[1]);
-          }
-          local_d8 = local_12c;
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_12c = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_5d0 = this->rotation_z_value();
-          if (native_pi / native_four <= local_5d0) goto LAB_0042c32a;
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_120 = (&instruction->first_operand)[0];
-          }
-          else {
-            local_120 = this->integer_value((&instruction->first_operand)[0]);
-          }
-          local_d8 = local_120;
+          local_12c = (&instruction->first_operand)[1];
         }
+        local_d8 = local_12c;
 LAB_0042c528:
         if (field_5e0 != nullptr) {
-          local_5e4 = this->field_5e0;
-          local_d8 = (*local_5e4)(this,local_d8);
+          local_d8 = this->field_5e0(this,local_d8);
         }
         if ((int)local_d8 < 0) {
           reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
