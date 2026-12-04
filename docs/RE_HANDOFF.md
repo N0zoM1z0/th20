@@ -42,12 +42,14 @@ owner pointers as local stack spills/reloads; each is 401B/88 heads versus
 0x77/0x7C now keep named AnimationHandles and separate parent pointers; 0x7C
 is 421B/89 heads/6 calls, matching the native extent/head/call counts, while
 0x77 is 427B/89/6 versus 421B/89/6 due to two longer handle-address LEAs.
-Opcode 0x64 retains the native-form SSE tangent-zero stores. The focused probe
-passes, and all 505 call targets remain in native order. The parent remains
+Opcode 0x64 now materializes the three native receiver-pointer lifetimes
+before the tangent-zero stores and end-value conversion; it is 455B/94 heads/
+9 calls versus 461B/99 native. The focused probe passes, and all 505 call
+targets remain in native order. The parent remains
 NONEXACT: candidate frame 0x7FC versus native 0x804; 26/505 physical call
-sites match (16,683B aggregate offset distance). Continue within Animation::update; investigate the 0x77 handle
-slot (EBP-0x98 vs native EBP-0x78), then the remaining 0x33/0x64 instruction
-differences. The 0x5C ten-selector branch polarity now matches native (helper
+sites match (16,460B aggregate offset distance). Continue within
+Animation::update; investigate the 0x77 handle slot (EBP-0x98 vs native EBP-0x78), then the remaining 0x33/0x64 instruction
+differences (0x64 is still five heads short). The 0x5C ten-selector branch polarity now matches native (helper
 fallthrough / JE-to-raw), with 1348B/281 heads/21 calls and the native
 10-JE/1-JNE/12-JMP profile; normalized instruction alignment is 118/281. The frame gap is now 8 bytes.
 Use the focused probe; do not run an unrelated full cold replay. New commits

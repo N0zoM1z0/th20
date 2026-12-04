@@ -38,7 +38,7 @@ Current whole-function candidate metrics are **40,148B contribution**
 (**39,508B code + 640B switch table**), **8,543 code instructions**, frame
 `0x7FC`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets now match **26/505** with **16,683B** aggregate offset
+physical E8 offsets now match **26/505** with **16,460B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is still 8 bytes
 short. The raw code-length delta is +38B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -55,7 +55,7 @@ or assembly to force the frame size.
 ## 2026-12-04 opcode 0x64 interpolation temporary types
 
 The next per-opcode frontier was case 0x64 (native 0x0042FDA4), whose
-interpolation path was 5 bytes and four instruction heads shorter than the
+interpolation path was 6 bytes and five instruction heads shorter than the
 original. Ghidra's local-use evidence shows that the two zero tangent values
 are address-taken floating-point temporaries passed to the interpolation
 setters. The source had represented their storage as uint32_t and
@@ -66,19 +66,20 @@ xorps xmm0,xmm0 / movss [ebp-...],xmm0 pairs.
 
 The integer and float operand branches now put the flagged conversion path
 first and let the raw operand path fall through, matching the native
-JE-to-raw shape. The duration receiver is materialized before its operand
-conversion. The case retains all nine native call targets and compiles to
-456B / 95 instruction heads, compared with 461B / 99 heads in the original.
+JE-to-raw shape. The duration, tangent-start, tangent-end, and end-value receivers are
+materialized at their native statement boundaries. The case retains all nine
+native call targets and compiles to
+455B / 94 instruction heads, compared with 461B / 99 heads in the original.
 The native-form SSE zero stores are retained; branch layout and stack-slot
 length differences remain open, so this is not an exact case claim.
 
-The focused probe pins these float-zero SSE forms and case-100 extent
+The focused probe pins these receiver lifetimes, float-zero SSE forms, and case-100 extent
 alongside the opcode-2/3 owned instruction streams. After the case-0x33
 comparison repair and case-0x54 pointer-lifetime recovery, whole-function
 metrics are 40,148B contribution (39,508B code + 640B switch table), 8,543
 code instructions, frame 0x7FC, 505 E8 calls, and 214 DIR32 relocations. All
 505/505 call-target positions remain in native order; physical E8 offsets are
-26/505 with 16,978B aggregate offset distance. The raw code-length delta is
+26/505 with 16,460B aggregate offset distance. The raw code-length delta is
 +38B and the frame remains 8 bytes below native 0x804. The parent is still
 NONEXACT.
 
@@ -89,7 +90,7 @@ The condition branch in opcode 0x33 was previously optimized out because its
 float-conversion path first for both operands and sends the false comparison
 path explicitly to `LAB_00434dad`, leaving the true path at
 `LAB_00434d6a`. The compiler now retains the native `COMISS` / `JB` comparison
-and the 17 original calls. The resulting owned tail block is **865B / 201
+and the 17 original calls. The resulting owned tail block is **866B / 202
 heads**, versus **859B / 200 heads** in the native function. The comparison
 and skip semantics are recovered, but the block still has one extra head and
 is not exact.
@@ -121,10 +122,22 @@ pointer lifetimes are recovered without synthetic storage or padding.
 
 The focused whole-function result is now **40,148B contribution**
 (**39,508B code + 640B switch table**), **8,543 heads**, frame `0x7FC`,
-505/505 call-target order, and **26/505** physical call sites with **16,683B**
+505/505 call-target order, and **26/505** physical call sites with **16,460B**
 aggregate offset distance. The candidate code is 38 bytes longer than the
 39,470-byte native body, has 16 fewer instruction heads and an 8-byte smaller
 stack frame. The parent remains NONEXACT.
+
+## 2026-12-04 opcode 0x64 receiver-pointer lifetimes
+
+The native case 0x64 saves a separate receiver pointer before each tangent
+zero is written and before the flagged end-value conversion begins. The
+candidate had computed the receiver at the setter call sites, moving those
+address calculations after the float stores/conversion. The source now
+materializes three natural pointer locals at the corresponding statement
+boundaries and invokes the tangent/end setters through them. The candidate
+case is **455B / 94 heads / 9 calls** versus **461B / 99 heads / 9 calls** in
+native. Both native-form `XORPS` / `MOVSS` zero stores and all nine calls are
+retained. Five instruction heads remain different; the parent is not exact.
 
 ## 2026-12-04 opcode 0x5C flagged-operand branch polarity
 
@@ -869,9 +882,9 @@ The current focused Boss probe compiles the full 161-opcode source and verifies
 all 505 original E8 destinations and their complete order. It checks the
 natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
-and opcode 0x64's two native-form float-zero SSE sequences (456B/95 heads
+and opcode 0x64's native receiver-pointer and float-zero SSE sequences (455B/94 heads
 versus 461B/99 native), opcode 0x33's retained comparison/skip block
-(865B/201 heads versus 859B/200), opcode 0x5C's ten helper-fallthrough/JE-to-raw
+(866B/202 heads versus 859B/200), opcode 0x5C's ten helper-fallthrough/JE-to-raw
 selectors and its 1348B/281-head/21-call branch profile, the 0x54/0x66/0x6B
 local owner-pointer spill/reloads (each 401B/88 heads versus 402B/89), the
 0x4F/0x52 named Vector3

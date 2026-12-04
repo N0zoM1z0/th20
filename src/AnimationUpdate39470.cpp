@@ -1538,16 +1538,19 @@ LAB_0042df8e:
         }
         local_6ec->set_duration(local_2a4);
 
+        auto* local_tangent_start_owner = &base.interpolation_34c;
         local_6f0 = 0.0f;
-        base.interpolation_34c.set_tangent_start(local_6f0);
+        local_tangent_start_owner->set_tangent_start(local_6f0);
 
+        auto* local_tangent_end_owner = &base.interpolation_34c;
         local_6f8 = 0.0f;
-        base.interpolation_34c.set_tangent_end(local_6f8);
+        local_tangent_end_owner->set_tangent_end(local_6f8);
 
         base.interpolation_34c.set_mode((&instruction->first_operand)[1]);
 
         base.interpolation_34c.set_start(*&base.field_3a4);
 
+        auto* local_end_owner = &base.interpolation_34c;
         if ((instruction->operand_flags & 4U) != 0) {
           local_2a8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
@@ -1555,7 +1558,7 @@ LAB_0042df8e:
           local_2a8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         local_708 = local_2a8;
-        base.interpolation_34c.set_end(*reinterpret_cast<const float*>(&local_708));
+        local_end_owner->set_end(*reinterpret_cast<const float*>(&local_708));
         base.interpolation_34c.reset_timer();
         break;
       }
