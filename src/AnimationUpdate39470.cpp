@@ -907,24 +907,26 @@ LAB_0042de0b:
         }
         base.field_438 = 0;
         base.flags.byte_09 = base.flags.byte_09 & 0xfe;
-        if (scan_instruction->opcode == 5) {
-LAB_0042df8e:
-          base.timer.set_from_current(timer_4c8);
-          base.field_10 = base.field_28;
-          local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
-          (timer_4c8=static_cast<std::int32_t>((int)scan_instruction->frame));
-          scan_instruction = reinterpret_cast<AnmInstruction*>(
-                reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance);
-          base.field_28 = local_dc;
-          base.flags.byte_02 = base.flags.byte_02 | 1;
-          goto LAB_0042b831;
-        }
+        if (scan_instruction->opcode == 5) goto LAB_0042df8e;
         if (local_f0 != nullptr) {
           scan_instruction = local_f0;
           local_dc = local_1e0;
           goto LAB_0042df8e;
         }
         if (instruction->opcode == 3) goto code_r0x0042df46;
+        goto LAB_0042b831;
+code_r0x0042df46:
+        timer_4c8--;
+        goto LAB_00434dce;
+LAB_0042df8e:
+        base.timer.set_from_current(timer_4c8);
+        base.field_10 = base.field_28;
+        local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
+        (timer_4c8=static_cast<std::int32_t>((int)scan_instruction->frame));
+        scan_instruction = reinterpret_cast<AnmInstruction*>(
+              reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance);
+        base.field_28 = local_dc;
+        base.flags.byte_02 = base.flags.byte_02 | 1;
         goto LAB_0042b831;
       }
       case 2: {
@@ -3216,8 +3218,6 @@ LAB_00434dad:
     }
   }
   goto LAB_00434fb5;
-code_r0x0042df46:
-  timer_4c8--;
 LAB_00434dce:
   if ((base.flags.word_04 >> 0x13 & 1) != 0) {
     this->update_motion();

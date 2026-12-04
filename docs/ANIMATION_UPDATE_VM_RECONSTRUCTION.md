@@ -44,6 +44,30 @@ The focused probe now pins the new contribution extent, code extent,
 instruction count, 269-position call-order frontier, physical E8-site count,
 aggregate offset distance, and the complete opcode-0x47 call subsequence.
 
+## 2026-12-04 opcode 2/3 shared Timer-label placement
+
+The next call-order frontier was traced to the shared opcode-2/3 path. Native
+code places the `Timer::operator--` edge (`0x0042DF46`) after the scan's
+`instruction->opcode == 3` test and before the `Timer::set_from_current` block
+at `0x0042DF8E`. The previous C++ kept the decrement label at function end and
+placed the `set_from_current` block earlier in its case body, so MSVC emitted
+the same calls in a different physical order. Both labels now live inside the
+case-3 scan region in native order: the opcode-5 paths branch forward to the
+`set_from_current` block, while the opcode-3 path branches to the decrement
+edge and then the shared epilogue.
+
+The focused candidate now has **39,744B contribution** (**39,104B code +
+640B switch table**), **8,460 code instructions**, frame `0x7F4`, 505 E8 calls,
+and the same 214 DIR32 relocations. The complete call-target sequence matches
+at **476/505 positions**, up from 269/505; the full opcode-2/3 call subsequence
+(indices 130–154) now matches **25/25**, including the Timer decrement,
+Timer-current copy, integer Timer assignment, and interpolation setters. The
+opcode-0x47 sixteen-call subsequence remains 16/16. Physical E8 sites remain
+14/505 and aggregate offset distance improves to **45,234B**. This is genuine
+C++ label/control-flow layout recovery, not assembly or padding. The remaining
+call-order differences begin after this shared Timer/scan region; the parent
+remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -54,13 +78,13 @@ variable-width operand stream; the byte-advance field, not `sizeof`, advances
 the script PC. The main VM cursor and case-3 scan cursor use this typed record.
 The 160 explicit case labels plus the default sentinel cover all 161 native dispatch entries; the full 505-call target multiset remains present.
 
-The current focused candidate is **39,748B COFF contribution**: **39,108B
-code plus the 640B 160-entry compiler switch table**, 8,456 code instructions,
+The current focused candidate is **39,744B COFF contribution**: **39,104B
+code plus the 640B 160-entry compiler switch table**, 8,460 code instructions,
 frame `0x7F4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
-53 external data/constructor/cookie references). The code is 362 bytes shorter
+53 external data/constructor/cookie references). The code is 366 bytes shorter
 than the original 39,470B body. Opcode 0x47 now has all sixteen native calls
-in the original order; the full 505-call target sequence agrees at 269/505
-positions, while 14/505 physical E8 sites align with 52,445B aggregate offset
+in the original order; the full 505-call target sequence agrees at 476/505
+positions, while 14/505 physical E8 sites align with 45,234B aggregate offset
 distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
