@@ -28,6 +28,20 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
+## Active focus — Animation::update VM Boss
+
+Continue the single large `Animation::update` function at `0x0042B5D0`; do not
+switch to another function until this one is exact. The current evidence and
+focused compiler probe are in
+[Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
+and `scripts/probe-animation-update39470.py`. The opcode-2/3 function-owned
+instruction streams now match, and all 505 call targets remain in native order.
+The parent is still NONEXACT: the candidate frame is `0x7E8` versus native
+`0x804`, and only 14/505 physical call offsets match. Next investigate real
+local object lifetimes and stack-slot reuse to account for the 28-byte frame
+difference. Use the focused probe; do not run an unrelated full cold replay.
+New commits use `gpt-web: ...`.
+
 ## Where to resume
 
 - **Title menu:** [TitleInf members](TITLE_INF_RECONSTRUCTION.md) starts with a

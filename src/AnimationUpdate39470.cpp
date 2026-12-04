@@ -908,17 +908,17 @@ LAB_0042de0b:
         }
         base.field_438 = 0;
         base.flags.bits_09.bit_0 = 0;
-        if (scan_instruction->opcode == 5) goto LAB_0042df8e;
-        if (local_f0 != nullptr) {
+        if (scan_instruction->opcode != 5) {
+          if (local_f0 == nullptr) {
+            if (instruction->opcode == 3) {
+              timer_4c8--;
+              goto LAB_00434dce;
+            }
+            goto LAB_0042b831;
+          }
           scan_instruction = local_f0;
           local_dc = local_1e0;
-          goto LAB_0042df8e;
         }
-        if (instruction->opcode == 3) goto code_r0x0042df46;
-        goto LAB_0042b831;
-code_r0x0042df46:
-        timer_4c8--;
-        goto LAB_00434dce;
 LAB_0042df8e:
         reinterpret_cast<Timer*>(this)->set_from_current(timer_4c8);
         base.field_10 = base.field_28;
@@ -927,7 +927,7 @@ LAB_0042df8e:
         scan_instruction = reinterpret_cast<AnmInstruction*>(
               reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance);
         base.field_28 = local_dc;
-        base.flags.byte_02 = base.flags.byte_02 | 1;
+        base.flags.bits_02.bit_10 = 1;
         goto LAB_0042b831;
       }
       case 5: {

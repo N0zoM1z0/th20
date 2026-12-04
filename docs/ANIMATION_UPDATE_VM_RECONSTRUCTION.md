@@ -1,5 +1,58 @@
 # Animation::update — 39,470-byte VM Boss source reconstruction
 
+## 2026-12-04 opcode 2/3 function-owned control-flow recovery
+
+The active source remains the single large `Animation::update` body at
+`0x0042B5D0` (39,470 raw bytes). This pass focused only on the shared opcode
+2/3 scan path. It did not move to another function.
+
+The first comparison mistake was treating the byte interval between adjacent
+switch entries as wholly owned by the function. Ghidra's attested function
+membership reports no containing function for `0x0042DE06` or `0x0042DF6F`,
+although a raw linear sweep decodes each location as a short jump. The owned
+case-2 ranges are therefore `[0x0042DDB3,0x0042DE06)`,
+`[0x0042DE0B,0x0042DF6F)`, and `[0x0042DF71,0x0042E02E)`. The two excluded
+holes are 5 and 2 bytes; they were not copied into C++ as padding or assembly.
+The next owned blocks at `0x0042DE0B`, `0x0042DF71`, `0x0042DF76`, and
+`0x0042DF8E` remain part of the native function.
+
+The case-2 source now expresses the native branch polarity and fallthrough:
+when `scan_instruction->opcode != 5`, a null `local_f0` checks opcode 3,
+performs the Timer decrement and jumps to the shared epilogue, or returns to
+the dispatch loop; a non-null `local_f0` restores the saved instruction and
+continues into the `set_from_current` block. The `else` spelling was tested
+and rejected because it emits an extra two-byte jump in the owned stream.
+The final form, plus `base.flags.bits_02.bit_10 = 1`, makes MSVC emit the
+original byte-register `mov/or/store` rather than an integer-promoted
+`movzx/or/store` sequence.
+
+The pinned `/Od /Ob0 /fp:precise` build now matches the native-owned opcode-2
+stream at **628 bytes / 127 instruction heads** after normalizing only EBP
+local displacements and external call relocation targets. Opcode 3 matches
+at **27 bytes / 5 instruction heads**. The focused probe checks the complete
+normalized instruction streams, branch destinations, and instruction sizes;
+it also retains the existing checks for all 505 E8 targets and their order.
+The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
+
+Current whole-function candidate metrics are **40,044B contribution**
+(**39,404B code + 640B switch table**), **8,526 code instructions**, frame
+`0x7E8`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
+external). All **505/505** call-target positions remain in native order, but
+only **14/505** physical E8 offsets match; aggregate offset distance is
+**19,267B**. The native frame is `0x804`, so the candidate is still 28 bytes
+short. The raw code-length delta is -66B, but this is not an exactness proxy:
+the original function has non-owned holes and 55 HIGHLOW fields that still
+need separate ownership analysis. The parent remains **NONEXACT**.
+
+The compiler-debugging method follows the stronger cross-game examples in
+th075, th09, and th10: pin the compiler profile, change one semantic source
+shape at a time, inspect the full owned instruction stream, and retain failed
+experiments as evidence under `.analysis/`. The next pass remains inside this
+same function and should explain the 28-byte frame difference through real
+local object lifetimes and stack-slot reuse. Do not add dummy locals, padding,
+or assembly to force the frame size.
+
+
 ## 2026-11-28 math-adapter identity correction
 
 Independent complete CRT sections establish that opcodes `0x20`, `0x21` and
