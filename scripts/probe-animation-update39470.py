@@ -37,9 +37,9 @@ CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
-CANDIDATE_CALL_SEQUENCE_MATCHES=476
+CANDIDATE_CALL_SEQUENCE_MATCHES=483
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=45234
+CANDIDATE_CALL_OFFSET_DELTA=45482
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -208,6 +208,7 @@ def compile_candidate(original_targets):
  assert matched_call_targets==CANDIDATE_CALL_SEQUENCE_MATCHES,matched_call_targets
  assert candidate_sequence[53:69]==ORIGINAL_CALL_TARGET_SEQUENCE[53:69], "opcode 0x47 sixteen native calls changed order"
  assert candidate_sequence[130:155]==ORIGINAL_CALL_TARGET_SEQUENCE[130:155], "opcode 2/3 Timer and scan calls changed order"
+ assert candidate_sequence[155:171]==ORIGINAL_CALL_TARGET_SEQUENCE[155:171], "opcode 0x69 Vector3/interpolation call order changed"
  assert matched_call_sites==CANDIDATE_PHYSICAL_CALL_SITE_MATCHES,matched_call_sites
  assert call_offset_delta==CANDIDATE_CALL_OFFSET_DELTA,call_offset_delta
  # These three real VM spawn paths have observable child-resolution/writeback
@@ -245,7 +246,7 @@ def compile_candidate(original_targets):
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}')
- print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16 and opcode 2/3 is 25/25 in native order')
+ print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16 and opcode 2/3 is 25/25 and opcode 0x69 is 16/16 in native order')
  print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')

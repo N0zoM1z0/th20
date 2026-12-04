@@ -1044,7 +1044,6 @@ LAB_0042df8e:
         float local_204;
         float local_200;
         std::uint32_t local_1fc;
-        Vector3 local_b4;
 
         if ((instruction->operand_flags & 1U) == 0) {
           local_1fc = (&instruction->first_operand)[0];
@@ -1067,6 +1066,7 @@ LAB_0042df8e:
 
           reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_484);
         }
+        Vector3 local_b4;
         if ((instruction->operand_flags & 8U) == 0) {
           local_200 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }

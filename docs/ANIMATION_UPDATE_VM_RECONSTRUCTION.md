@@ -68,6 +68,27 @@ C++ label/control-flow layout recovery, not assembly or padding. The remaining
 call-order differences begin after this shared Timer/scan region; the parent
 remains NONEXACT.
 
+## 2026-12-04 opcode 0x69 Vector3 lifetime order
+
+Opcode `0x69` constructs a temporary `Vector3` as the output of its polar
+conversion. Its declaration previously sat with the case's scalar locals, so
+MSVC emitted the real 46-byte `Vector3::Vector3` call before integer operand
+conversion and all interpolation setup. Native code constructs this object
+only after setting duration, both tangents, interpolation mode and the start
+position. Moving the typed object declaration to that semantic point restores
+the native constructor call position without changing the data flow or adding
+any synthetic instruction.
+
+The complete opcode-`0x69` call subsequence (indices 155–170) now matches
+**16/16**. The global call-target sequence advances from 476/505 to
+**483/505**. The contribution remains **39,744B** (39,104B code + 640B switch
+table), with 8,460 code instructions, frame `0x7F4`, 505 E8 calls and 214
+DIR32 relocations. Physical E8 sites remain 14/505; aggregate offset distance
+is 45,482B, 248B higher than the preceding checkpoint, so this is explicitly a
+call-order/lifetime improvement rather than a physical-site convergence win.
+The opcode-0x47 and opcode-2/3 subsequences remain 16/16 and 25/25. The parent
+remains NONEXACT.
+
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
@@ -83,8 +104,8 @@ code plus the 640B 160-entry compiler switch table**, 8,460 code instructions,
 frame `0x7F4`, 505 E8 calls and 214 DIR32 relocations (161 switch-label plus
 53 external data/constructor/cookie references). The code is 366 bytes shorter
 than the original 39,470B body. Opcode 0x47 now has all sixteen native calls
-in the original order; the full 505-call target sequence agrees at 476/505
-positions, while 14/505 physical E8 sites align with 45,234B aggregate offset
+in the original order; the full 505-call target sequence agrees at 483/505
+positions, while 14/505 physical E8 sites align with 45,482B aggregate offset
 distance. Modeling the native controller gate through
 the two-bit `AnimationModeBits::mode` and expressing its frozen-controller
 exit directly restores the original byte-register sequence. Reversing the
