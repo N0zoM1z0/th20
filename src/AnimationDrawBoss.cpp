@@ -2,10 +2,11 @@
 // immutable 5,993-byte original at 0x00443880. SOURCE-PRESENT NONEXACT:
 // original 123 E8 calls, 49+31 genuine pointer tables and 32 in-body PE
 // relocation target roles are independently known. Current native-order C++
-// preserves both pointer partitions, all 123 ordered call roles, native width
-// evaluation during argument preparation and the shared zero-result path.
-// The first-result m32 stores and four scalar register reloads remain open.
-// This parent remains NONEXACT; matching call roles/tables is not exact.
+// compiles to a 5,985B/1,499-head body. All 123 call targets remain in
+// original order; 109/123 physical E8 positions and 26/32 body HIGHLOW
+// site/target pairs align, with 72B aggregate E8 displacement and 4,695/5,368
+// ordinary bytes. The two write-only first-result m32 stores and four scalar
+// register reloads remain open. This parent remains NONEXACT.
 #include "Animation.hpp"
 #include "AnimationCallback.hpp"
 #include "AnimationDrawDetailedOwner.hpp"
@@ -36,7 +37,6 @@ static_assert(offsetof(WindowState, scale) == 0x20C0);
 
 
 std::int32_t AnimationPoolOwner::draw(Animation* animation) {
-    [[maybe_unused]] float first_inherited_scale;
     // Original ECX this is the existing game AnimationPoolOwner. The
     // same-layout local view provides names for currently unsourced private
     // renderer methods; no duplicate vtable or object storage is produced.
@@ -225,22 +225,23 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
     case 35: {
         // Preserve the first getter, color494/color490, count and second
         // getter order. Recompute width's half while passing the arguments.
-        first_inherited_scale=animation_inherited_aux_scale_x(animation);
+        animation_inherited_aux_scale_x(animation);
         const auto second_color=animation_draw_color_494(animation);
         const auto first_color=animation_draw_color_490(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
         const float aux_half=height/native_two;
         const float inherited_scale=animation_inherited_aux_scale_x(animation);
         const float adjusted_scale=inherited_scale+aux_half;
+        const float shape_width=width+(height/native_two);
         reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43c780(
-            position.x,position.y,adjusted_scale,width+(height/native_two),height,
+            position.x,position.y,adjusted_scale,shape_width,height,
             angle,quad_count,first_color,second_color);
         break;
     }
     case 36: {
         // Same native double inherited-scale call order as mode35, but with
         // subtraction for both real width and auxiliary-scale arguments.
-        first_inherited_scale=animation_inherited_aux_scale_x(animation);
+        animation_inherited_aux_scale_x(animation);
         const auto second_color=animation_draw_color_494(animation);
         const auto first_color=animation_draw_color_490(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;

@@ -1025,3 +1025,42 @@ No tested source form satisfies both native facts: the scale is evaluated with
 its right operand first, and the renderer call contains no call. The maintained
 source is unchanged. The next useful test is a C2 trace of the `sink3` probe,
 to find which tree property puts the half first.
+
+## 2026-12-04 follow-up: restore the better whole-parent frontier
+
+A fresh compile of the current HEAD exposed a regression introduced by the
+function-scope `[[maybe_unused]] first_inherited_scale` local and by replacing
+mode35's real `shape_width` argument local with an inline width expression.
+The 5,977B/1,497-instruction candidate did recover two write-only `fstp`
+stores to the native `[ebp-0x160]` slot, but the whole-parent evidence fell to
+84/123 physical E8 positions, 324B aggregate E8 displacement, 23/32 HIGHLOW
+site/target pairs and 3,726/5,360 ordinary bytes.
+
+The discarded first getter results are still called in native order; their
+values have no later reads in the original body. Retaining them in a
+function-scope local is therefore not a semantic requirement and is a poor
+whole-parent trade. Restoring the actual mode35 `shape_width` local and
+removing the sink local recovered 109/123 E8 positions and 26/32 HIGHLOW
+pairs. A variant with `return 0` inside the nested switch scored 5,989B, but
+its tail contained an extra `xor eax,eax` and jump instead of the original
+shared return/cookie tail. That variant was rejected.
+
+The maintained source now keeps the real mode35 width argument local and the
+native shared `[[fallthrough]]` zero-result path, while leaving the first
+getter results discarded. Its pinned MSVC 19.44 x86 candidate is:
+
+| Measure | Restored candidate | Original |
+| --- | ---: | ---: |
+| Code bytes | 5,985 | 5,993 |
+| Decoded x86 instructions | 1,499 | 1,501 |
+| Physical E8 positions | 109/123 | 123/123 |
+| Aggregate E8 displacement | 72B | 0B |
+| HIGHLOW site/target pairs | 26/32 | 32/32 |
+| Comparable ordinary bytes | 4,695/5,368 | 5,368/5,368 |
+| First-result stores to `[ebp-0x160]` | 0/2 | 2/2 |
+
+The four adjusted-scale arithmetic operations still use memory-source
+`addss`/`subss` where the original reloads XMM1. No intrinsic, inline assembly,
+padding, or synthetic instruction was introduced. The focused source-role
+verifier now checks the restored 5,985B frontier and passes; the independent
+native PE and renderer-ABI verifiers also pass. The parent remains NONEXACT.

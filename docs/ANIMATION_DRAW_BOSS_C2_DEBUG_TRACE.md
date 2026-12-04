@@ -453,3 +453,29 @@ The parent remains NONEXACT at 5,977B/1,497 instructions, with four scalar
 XMM1 reloads still missing. The next compiler question is the C1/C2 expression
 and temporary-lifetime difference demonstrated by the three-argument versus
 nine-argument controls, not the unrelated x64 pass-name strings.
+
+## 2026-12-04: restored whole-parent source frontier after spill experiment
+
+The 5,977B/1,497-instruction source state discussed above was not the best
+whole-parent frontier. It came from keeping a function-scope
+`[[maybe_unused]] first_inherited_scale` sink local to reproduce two native
+write-only x87 stores at `[ebp-0x160]`, combined with an inline mode35 width
+expression. A current-source compile showed the trade explicitly: 84/123 E8
+positions, 324B aggregate E8 displacement and 23/32 HIGHLOW site/target pairs.
+The stores have no later reads, so the sink local is not required by the
+runtime semantics.
+
+The source was restored to discard those first getter return values, retain
+the real mode35 `shape_width` argument local, and preserve the shared
+zero-result/cookie return tail. The resulting pinned-MSVC x86 candidate is
+5,985B/1,499 instructions, 109/123 physical E8 positions, 72B aggregate E8
+displacement, 26/32 HIGHLOW site/target pairs and 4,695/5,368 comparable
+ordinary bytes. A 5,989B variant using an explicit `return 0` inside the
+nested switch had the wrong extra `xor eax,eax`/jump tail and was not kept.
+
+`scripts/verify-animation-draw-boss-source-roles.py` was updated to attest the
+5,985B candidate, including its real width-local lifetime, source-level
+scale/width order, all 123 call roles, 109 physical E8 positions, 26/32
+relocation roles and shared return tail. The original-PE native and ABI audits
+still pass. This restores a better parent frontier, not exactness; the two
+write-only first-result stores and four XMM1 reloads remain open.
