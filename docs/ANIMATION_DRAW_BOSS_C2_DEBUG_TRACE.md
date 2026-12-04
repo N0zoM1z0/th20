@@ -381,75 +381,75 @@ Trace that tree/argument-lowering distinction before changing the nine-argument
 Draw renderer call. The parent remains NONEXACT; this trace earns no exactness
 credit and does not authorize padding, inline assembly, or a source shim.
 
-## 2026-12-04: Stack Allocation pass-dispatch call graph
+## 2026-12-04: corrected x86 Stack Allocation pass path and frame record
 
-Static disassembly of the live C2 19.44.35207 image clarified that the
-`Stack Allocation` function at RVA `0x0F7604` is a pass driver, not a single
-allocator primitive. Its normal call sequence after the `RegSimpleAssign`
-wrapper is:
+The earlier static hypothesis that `0x1F5E90` was a generic virtual dispatcher
+and `0x1F5F58` its indirect vtable call was incorrect. The one-function x86
+control was rerun with software breakpoints on the actual Stack Allocation
+wrappers, their candidate dispatch entry, and the wrapper's internal helpers.
+The following observations are from that live run, not inferred from the
+similarly named x64 C2 pass strings.
 
-| Caller RVA | Direct callee RVA | Dispatch path |
+The x86 Stack Allocation function at RVA `0x0F7604` entered on the same worker
+that compiled `DrawSpillSink3.cpp`. It invoked these wrapper entries:
+
+| Stack Allocation call target | Live hit | Interpretation |
 | ---: | ---: | --- |
-| `0x0F769F` | `0x3153A0` | `RegSimpleAssign` wrapper |
-| `0x0F7717` | `0x1C92F8` | `0x4E9120` → `0x4E9150` → `0x1F5E90` |
-| `0x0F771F` | `0x1F6334` | `0x1F5E90` |
-| `0x0F7768` | `0x32C2E4` | `0x1F5E90` |
-| `0x0F77BD` | `0x2DC650` | `0x1F5E90` |
-| `0x0F7806` | `0x1F62C0` | `0x1F5E90` |
-| `0x0F784F` | `0x1F5E04` | `0x1F5E90` |
-| `0x0F78AC` | `0x284E94` | `0x1F5E90` |
-| `0x0F793B` | `0x287E00` | `0x1F5E90` |
+| `0x1C92F8` | yes | wrapper 1 |
+| `0x1F6334` | yes | wrapper 2 |
+| `0x32C2E4` | yes | wrapper 3 |
+| `0x2DC650` | yes | wrapper 4; receives a separate stack-context object in ECX and the function object in EDX |
+| `0x1F62C0` | yes | wrapper 5 |
+| `0x1F5E04` | yes | conditional pass wrapper |
+| `0x284E94` | yes | wrapper 7; the pool/frame state changes during this pass |
+| `0x287E00` | no | its call site was not taken for this control |
 
-The thin wrappers mostly select an inner object at `+0x28` and forward to the
-same generic dispatcher. The `0x1C92F8` path adds two small forwarding stubs
-(`0x4E9120` and `0x4E9150`) before reaching it. In `0x1F5E90`, the dispatcher
-loads the inner object from `[R14+0x10]`, loads its first vtable entry, and
-executes `call RAX` at RVA `0x1F5F58`. At that call site, `R14` is the outer
-pass object, `RCX` is the inner method object, and `RAX` is the concrete
-virtual-method target. This is the next useful observation point for mapping
-pass objects to their actual algorithms.
+The `0x1F5E04` wrapper did execute, but its candidate dispatch branch was
+skipped. Its state test checks the function object's `+0x150` flags against
+`0x03000000`; the observed value was `0x4000`. Static disassembly shows the
+instruction at `0x1F5F58` is a **direct** call to `0x5387E8`, not `call rax`.
+The breakpoint at `0x1F5F58` did not fire. There is therefore no evidence from
+this run for the previously claimed virtual-call path or for a vtable target
+loaded from `[R14+0x10]` at that address.
 
-Caution: the strings `NColor`, `Liveness`, `SpillAvoid`, `Post Spill`, and
-`Insert Physreg Spills` are referenced from chained `.pdata` exception-cleanup
-ranges, not direct normal-path call sites. They are useful diagnostic labels,
-but are not by themselves proof of the function implementing a pass. The
-normal-path wrapper/call graph above is the stronger evidence. The next trace
-should capture `RAX`, `R14`, and `RCX` at `0x1F5F58`, restricted to the worker
-thread that entered `0x0F7604`, then disassemble the concrete targets. This is
-how we will identify the allocator stage that determines the four missing
-XMM1 reloads without guessing from pass names.
+The `Liveness`, `SpillAvoid`, `Post Spill`, `Insert Physreg Spills`, `NColor`,
+and `Assign Combining` strings previously found in `c2.dll` belong to another
+compiler path. Their candidate functions were not reached by this x86
+translation unit. They must not be used as labels for TH20's x86 stack or
+register allocation stages without a live hit.
 
-## 2026-12-04: expression scheduling probe matrix
+### Wrapper `0x284E94` and the pool/frame transition
 
-The following one-function-per-translation-unit probes were compiled with
-the locked MSVC profile. They separate the three-argument scheduling shape
-from the nine-argument renderer call and test a natural functor wrapper,
-preloaded position locals, and reversed addition operands.
+Wrapper `0x284E94` was the only wrapper in this one-function control that
+visibly replaced the current pool record and changed the function object's
+stack-allocation flag. The object and pool snapshots immediately before and
+after this wrapper show:
 
-| Probe | Object | `movss xmm1` | `addss xmm0,xmm1` | memory-source `addss` |
-|---|---|---:|---:|---:|
-| sink3_t1 | ok | 0 | 0 | 0 |
-| sink2_t2 | ok | 0 | 0 | 0 |
-| sink3_functor | ok | 0 | 0 | 0 |
-| sink9_locals | ok | 0 | 0 | 0 |
-| sink9_reversed | ok | 0 | 0 | 0 |
+| Field | Before wrapper 7 | After wrapper 7 |
+| --- | --- | --- |
+| function object `+0x10` pool handle | unchanged | unchanged |
+| function object `+0x98` record pointer | `0x...42FA28` | `0x...5437A0` |
+| function object `+0x150` | `0x4000` | `0xC000` |
+| pool header `+0x08` cursor | `0x...42CBF0` | `0x...42C950` |
+| pool header `+0x48` block count | `5` | `4` |
 
-### sink3_t1 / t1
+The live breakpoint at C2 RVA `0x2860A4` returned `0x...5437A0`, the same
+pointer subsequently installed at function-object `+0x98`. This ties that
+helper's result to the new stack-allocation record. It does **not** decode the
+record schema or establish a physical-register map. The pool's 0x800-byte
+snapshot also changes in its linked-record area, including offsets `+0x300`,
+`+0x308`, `+0x330`, `+0x338`, `+0x5A8`, `+0x5B0`, `+0x5D0`, and `+0x5D8`.
 
-C2 virtual-method targets: []; hits=0
-### sink2_t2 / t2
+The wrapper's live helper sequence includes `0x285594`, `0x4D6BD8`,
+`0x285DB4`, `0x2860A4`, `0x285640`, `0x0E0740`, `0x2854C0`, `0x285284`,
+`0x285034`, `0x28471C`, `0x285770`, and `0x0DBBDC`. The repeated pool
+allocator/record helpers explain why the wrapper changes the pool graph, but
+not yet how the four missing XMM1 reloads are selected.
 
-C2 virtual-method targets: []; hits=0
-### sink3_functor / t_functor
-
-C2 virtual-method targets: []; hits=0
-### sink9_locals / t_locals
-
-C2 virtual-method targets: []; hits=0
-### sink9_reversed / t_reversed
-
-C2 virtual-method targets: []; hits=0
-
-The matrix is diagnostic only. No production source was changed by these
-probes; the target function remains NONEXACT until its four scalar reloads
-match the native code and a focused replay is accepted.
+This trace used a single-function compiler control, not the complete
+`AnimationPoolOwner::draw` parent. It narrows the x86 stack-allocation path and
+corrects the prior dispatcher attribution; it does not earn exactness credit.
+The parent remains NONEXACT at 5,977B/1,497 instructions, with four scalar
+XMM1 reloads still missing. The next compiler question is the C1/C2 expression
+and temporary-lifetime difference demonstrated by the three-argument versus
+nine-argument controls, not the unrelated x64 pass-name strings.
