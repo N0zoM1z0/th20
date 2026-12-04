@@ -28,18 +28,18 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=39744
-CANDIDATE_CODE_SIZE=39104
-CANDIDATE_INSTRUCTIONS=8460
-CANDIDATE_STACK_FRAME=0x7f4
+CANDIDATE_SIZE=39736
+CANDIDATE_CODE_SIZE=39096
+CANDIDATE_INSTRUCTIONS=8461
+CANDIDATE_STACK_FRAME=0x7f0
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
-CANDIDATE_CALL_SEQUENCE_MATCHES=483
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=45482
+CANDIDATE_CALL_SEQUENCE_MATCHES=485
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=15
+CANDIDATE_CALL_OFFSET_DELTA=44253
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -145,6 +145,9 @@ def compile_candidate(original_targets):
  assert 'if (scan_instruction->opcode == 5) goto LAB_0042df8e;' in text
  assert 'if (instruction->opcode == 3) goto code_r0x0042df46;\n        goto LAB_0042b831;\ncode_r0x0042df46:\n        timer_4c8--;\n        goto LAB_00434dce;\nLAB_0042df8e:' in text
  assert text.count('code_r0x0042df46:')==1
+ case50=text[text.index('case 0x50: {'):text.index('case 0x51: {')]
+ assert case50.index('Color3 current_color') < case50.index('local_230 =') < case50.index('Color3 target_color') < case50.index('local_23c =')
+ assert 'interpolate_primary_rgb_438d50(\n            local_23c,local_670,current_color,target_color)' in case50
  assert 'native_animation_opcode_dispatch_435284[0x27c]' in text
  assert 'switch(native_animation_opcode_dispatch_435284[local_e0])' in text
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -209,6 +212,7 @@ def compile_candidate(original_targets):
  assert candidate_sequence[53:69]==ORIGINAL_CALL_TARGET_SEQUENCE[53:69], "opcode 0x47 sixteen native calls changed order"
  assert candidate_sequence[130:155]==ORIGINAL_CALL_TARGET_SEQUENCE[130:155], "opcode 2/3 Timer and scan calls changed order"
  assert candidate_sequence[155:171]==ORIGINAL_CALL_TARGET_SEQUENCE[155:171], "opcode 0x69 Vector3/interpolation call order changed"
+ assert candidate_sequence[189:196]==ORIGINAL_CALL_TARGET_SEQUENCE[189:196], "opcode 0x50 Color3/operand call order changed"
  assert matched_call_sites==CANDIDATE_PHYSICAL_CALL_SITE_MATCHES,matched_call_sites
  assert call_offset_delta==CANDIDATE_CALL_OFFSET_DELTA,call_offset_delta
  # These three real VM spawn paths have observable child-resolution/writeback
@@ -246,7 +250,7 @@ def compile_candidate(original_targets):
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}')
- print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16 and opcode 2/3 is 25/25 and opcode 0x69 is 16/16 in native order')
+ print(f'CALL-TARGET ORDER: {matched_call_targets}/505 sequence positions match; opcode 0x47 is 16/16, opcode 2/3 is 25/25, opcode 0x69 is 16/16 and opcode 0x50 is 7/7 in native order')
  print('PASS original child-spawn ordering: 2 resolve+two-float writebacks and 1 child-update+Vector3 transform sequence')
  print(f'NONEXACT contribution: {len(body)}B = {len(code)}B code + {jump_table_size}B {CANDIDATE_JUMP_TABLE_ENTRIES}-entry switch table')
  print(f'Code decode: {len(ins)} instructions, {len(calls)} E8, {len(dir32_relocations)} DIR32 ({label_dir32} local-label + {sum(external_dir32.values())} external data/constructor/cookie relocations)')
