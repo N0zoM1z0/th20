@@ -38,7 +38,7 @@ Current whole-function candidate metrics are **40,148B contribution**
 (**39,508B code + 640B switch table**), **8,543 code instructions**, frame
 `0x7FC`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets now match **26/505** with **16,978B** aggregate offset
+physical E8 offsets now match **26/505** with **16,683B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is still 8 bytes
 short. The raw code-length delta is +38B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -121,10 +121,26 @@ pointer lifetimes are recovered without synthetic storage or padding.
 
 The focused whole-function result is now **40,148B contribution**
 (**39,508B code + 640B switch table**), **8,543 heads**, frame `0x7FC`,
-505/505 call-target order, and **26/505** physical call sites with **16,978B**
+505/505 call-target order, and **26/505** physical call sites with **16,683B**
 aggregate offset distance. The candidate code is 38 bytes longer than the
 39,470-byte native body, has 16 fewer instruction heads and an 8-byte smaller
 stack frame. The parent remains NONEXACT.
+
+## 2026-12-04 opcode 0x5C flagged-operand branch polarity
+
+The native block has ten operand selectors whose conversion helper is the
+fallthrough path and whose raw-operand path is reached by `JE`. The source
+previously expressed each selector as `if (flag == 0) raw; else helper`, which
+is semantically correct but made MSVC branch to the helper and fall through
+to the raw value. All ten selectors (three tangent-start components, three
+tangent-end components, duration, and three end-position components) now
+express the flagged helper case first. The candidate and native block both
+have **1348B / 281 heads / 21 calls**, and the complete branch profile now
+matches at **10 JE / 1 JNE / 12 JMP**. This is compiler-layout parity, not
+instruction-stream exactness: the normalized instruction comparison aligns
+118/281 heads, so operand-register and local-slot differences remain open.
+The focused probe now pins the source polarity, branch profile, block extent,
+instruction count, and call count.
 
 ## 2026-12-04 opcode 0x4F/0x52 named Vector3 end objects
 
@@ -152,7 +168,7 @@ reordering and shortening the handle scope did not move that slot. This is a
 specific compiler stack-allocation frontier, not an exactness claim.
 
 The 0x5C tangent-vector case also now has the same **1348B/281 heads/21 calls**
-extent as native, but its normalized instruction stream only aligns 112/281
+extent as native, but its normalized instruction stream only aligns 118/281
 heads; equal extent is not equivalence. Keep it on the open frontier.
 
 
@@ -855,8 +871,10 @@ natural 56-byte Vector3[4] array-construction helper against 0x0040BC20, the
 function-owned opcode-2/3 instruction streams (628B/127 heads and 27B/5 heads),
 and opcode 0x64's two native-form float-zero SSE sequences (456B/95 heads
 versus 461B/99 native), opcode 0x33's retained comparison/skip block
-(865B/201 heads versus 859B/200), the 0x54/0x66/0x6B local owner-pointer
-spill/reloads (each 401B/88 heads versus 402B/89), the 0x4F/0x52 named Vector3
+(865B/201 heads versus 859B/200), opcode 0x5C's ten helper-fallthrough/JE-to-raw
+selectors and its 1348B/281-head/21-call branch profile, the 0x54/0x66/0x6B
+local owner-pointer spill/reloads (each 401B/88 heads versus 402B/89), the
+0x4F/0x52 named Vector3
 end objects (706B/152 and 666B/139 versus 707B/153 and 668B/141), and the
 0x77/0x7C child-handle/parent-pointer lifetimes (427B/89 and 421B/89 versus
 421B/89 for both, with all six calls retained). It also pins the ordered

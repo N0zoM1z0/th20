@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=26
-CANDIDATE_CALL_OFFSET_DELTA=16978
+CANDIDATE_CALL_OFFSET_DELTA=16683
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -518,6 +518,34 @@ def compile_candidate(original_targets):
   candidate_block_calls=[x for x in candidate_block_ins if x.size==5 and x.bytes[0]==0xE8]
   assert (len(native_block),len(native_block_ins),len(native_block_calls))==(native_extent,native_heads,native_call_count)
   assert (len(candidate_block),len(candidate_block_ins),len(candidate_block_calls))==(candidate_extent,candidate_heads,native_call_count)
+ # Opcode 0x5C has ten independent flagged-operand selectors. Native MSVC
+ # keeps each conversion helper on the fallthrough path and JE-skips to the
+ # raw operand; pin that polarity and the whole owned block's branch profile.
+ case5c=text[text.index('case 0x5c: {'):text.index('case 0x50: {')]
+ for mask,local,helper in (
+     ('2U','local_208','float_value'),('4U','local_20c','float_value'),
+     ('8U','local_210','float_value'),('0x80U','local_214','float_value'),
+     ('0x100U','local_218','float_value'),('0x200U','local_21c','float_value'),
+     ('1U','local_220','integer_value'),('0x10U','local_22c','float_value'),
+     ('0x20U','local_228','float_value'),('0x40U','local_224','float_value')):
+  assert f'if ((instruction->operand_flags & {mask}) != 0) {{' in case5c
+  assert case5c.index(f'if ((instruction->operand_flags & {mask}) != 0) {{') < case5c.index(f'{local} = this->{helper}(')
+ native_case5c_start=native_switch_entries[0x5C]
+ native_case5c_end=min(x for x in native_switch_entries if x>native_case5c_start)
+ candidate_case5c_start=int(candidate_label_entries[0x5C][1]['section_delta'])
+ candidate_case5c_end=min((int(x['section_delta']) for _,x in candidate_label_entries
+                           if int(x['section_delta'])>candidate_case5c_start),default=CANDIDATE_CODE_SIZE)
+ native_case5c_body=pe.raw_at(image,base,sections,native_case5c_start,native_case5c_end-native_case5c_start)
+ candidate_case5c_body=body[candidate_case5c_start:candidate_case5c_end]
+ native_case5c_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_case5c_body,native_case5c_start))
+ candidate_case5c_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(candidate_case5c_body,candidate_case5c_start))
+ native_case5c_calls=[x for x in native_case5c_ins if x.size==5 and x.bytes[0]==0xE8]
+ candidate_case5c_calls=[x for x in candidate_case5c_ins if x.size==5 and x.bytes[0]==0xE8]
+ assert (len(native_case5c_body),len(native_case5c_ins),len(native_case5c_calls))==(1348,281,21)
+ assert (len(candidate_case5c_body),len(candidate_case5c_ins),len(candidate_case5c_calls))==(1348,281,21)
+ native_case5c_branches={name:sum(x.mnemonic==name for x in native_case5c_ins) for name in ('je','jne','jmp')}
+ candidate_case5c_branches={name:sum(x.mnemonic==name for x in candidate_case5c_ins) for name in ('je','jne','jmp')}
+ assert native_case5c_branches==candidate_case5c_branches=={'je':10,'jne':1,'jmp':12}
  # The arithmetic/read-modify-write opcode families (dispatch cases 8..27)
  # pass an explicitly indexed operand address to integer_argument/float_argument.
  # At /Od MSVC must retain the original index*4 IMUL and LEA, even for index 0.
@@ -648,6 +676,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x54: explicit vector_50 owner pointer is stack-spilled/reloaded; case is 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcodes 0x4F/0x52: named Vector3 end-object lifetimes force native-style re-address after construction; cases are 706B/152 and 666B/140 vs native 707B/153 and 668B/141')
  print('PASS opcodes 0x77/0x7C: separate parent-pointer and named AnimationHandle lifetimes; case 0x77 is 427B/89 heads vs 421B/89, case 0x7C is 421B/89 vs 421B/89; all six calls retained')
+ print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcode 0x33: comparison/skip block retains native COMISS/JB and all 17 calls; case is 865B/201 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')

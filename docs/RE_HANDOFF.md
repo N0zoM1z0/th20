@@ -45,9 +45,11 @@ is 421B/89 heads/6 calls, matching the native extent/head/call counts, while
 Opcode 0x64 retains the native-form SSE tangent-zero stores. The focused probe
 passes, and all 505 call targets remain in native order. The parent remains
 NONEXACT: candidate frame 0x7FC versus native 0x804; 26/505 physical call
-sites match. Continue within Animation::update; investigate the 0x77 handle
-slot (EBP-0x98 vs native EBP-0x78), then the 0x5C operand conversion stream and
-remaining 0x33/0x64 instruction differences. The frame gap is now 8 bytes.
+sites match (16,683B aggregate offset distance). Continue within Animation::update; investigate the 0x77 handle
+slot (EBP-0x98 vs native EBP-0x78), then the remaining 0x33/0x64 instruction
+differences. The 0x5C ten-selector branch polarity now matches native (helper
+fallthrough / JE-to-raw), with 1348B/281 heads/21 calls and the native
+10-JE/1-JNE/12-JMP profile; normalized instruction alignment is 118/281. The frame gap is now 8 bytes.
 Use the focused probe; do not run an unrelated full cold replay. New commits
 use the prefix gpt-web: ...
 

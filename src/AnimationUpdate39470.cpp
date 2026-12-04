@@ -1105,54 +1105,54 @@ LAB_0042df8e:
         float local_210;
         float local_20c;
         float local_208;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_208 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
-        else {
+        if ((instruction->operand_flags & 2U) != 0) {
           local_208 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        local_90.x = local_208;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_20c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_208 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        local_90.x = local_208;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_20c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        local_90.y = local_20c;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_210 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_20c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        local_90.y = local_20c;
+        if ((instruction->operand_flags & 8U) != 0) {
           local_210 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
-        local_90.z = local_210;
-        if ((instruction->operand_flags & 0x80U) == 0) {
-          local_214 = (reinterpret_cast<float*>(&instruction->first_operand)[7]);
-        }
         else {
+          local_210 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
+        local_90.z = local_210;
+        if ((instruction->operand_flags & 0x80U) != 0) {
           local_214 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[7]));
         }
-        local_9c.x = local_214;
-        if ((instruction->operand_flags & 0x100U) == 0) {
-          local_218 = (reinterpret_cast<float*>(&instruction->first_operand)[8]);
-        }
         else {
+          local_214 = (reinterpret_cast<float*>(&instruction->first_operand)[7]);
+        }
+        local_9c.x = local_214;
+        if ((instruction->operand_flags & 0x100U) != 0) {
           local_218 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[8]));
         }
+        else {
+          local_218 = (reinterpret_cast<float*>(&instruction->first_operand)[8]);
+        }
         local_9c.y = local_218;
-        if ((instruction->operand_flags & 0x200U) == 0) {
-          local_21c = (reinterpret_cast<float*>(&instruction->first_operand)[9]);
+        if ((instruction->operand_flags & 0x200U) != 0) {
+          local_21c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[9]));
         }
         else {
-          local_21c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[9]));
+          local_21c = (reinterpret_cast<float*>(&instruction->first_operand)[9]);
         }
         local_9c.z = local_21c;
 
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_220 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_220 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_220 = this->integer_value((&instruction->first_operand)[0]);
+          local_220 = (&instruction->first_operand)[0];
         }
         base.interpolation_8c.set_duration(local_220);
 
@@ -1171,23 +1171,23 @@ LAB_0042df8e:
         }
 
         auto* local_674 = &base.interpolation_8c;
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_22c = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
-        }
-        else {
+        if ((instruction->operand_flags & 0x10U) != 0) {
           local_22c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
-        if ((instruction->operand_flags & 0x20U) == 0) {
-          local_228 = (reinterpret_cast<float*>(&instruction->first_operand)[5]);
-        }
         else {
+          local_22c = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
+        }
+        if ((instruction->operand_flags & 0x20U) != 0) {
           local_228 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[5]));
         }
-        if ((instruction->operand_flags & 0x40U) == 0) {
-          local_224 = (reinterpret_cast<float*>(&instruction->first_operand)[6]);
+        else {
+          local_228 = (reinterpret_cast<float*>(&instruction->first_operand)[5]);
+        }
+        if ((instruction->operand_flags & 0x40U) != 0) {
+          local_224 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[6]));
         }
         else {
-          local_224 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[6]));
+          local_224 = (reinterpret_cast<float*>(&instruction->first_operand)[6]);
         }
         Vector3 local_end(local_22c,local_228,local_224);
         local_674->set_end(local_end);
