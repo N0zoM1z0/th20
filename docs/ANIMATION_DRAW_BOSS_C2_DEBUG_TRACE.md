@@ -336,3 +336,47 @@ forms with natural C++ while retaining native evaluation order; the first
 getter store and frame discrepancy are closed. The strict 38-byte indexed
 Animation::sprite_data(std::int32_t) leaf at 0x00437CA0 has also been restored
 and registered separately.
+
+## 2026-12-04: live C2 worker and allocation-stage trace
+
+The target translation unit was rebuilt under the locked MSVC 19.44.35207
+x86 compiler with the repository's `/Od /Ob0 /std:c++20 /arch:SSE2 /fp:precise`
+probe profile. A local Win32 named-pipe sink serviced the compiler's
+`VCTIP_14.44.35211.0_PIPE` channel; the observed connections carried 80, 261,
+and 444 bytes. The compiler process exited normally and produced a 14,585-byte
+COFF object. The independently reported target body remains 5,977 bytes /
+1,497 instructions (6,300-byte code/table contribution), with the same four
+scalar XMM1 reloads missing. No production source changed in this trace.
+
+A pass-only GDB run on that successful compile captured the same function
+object at the three relevant C2 boundaries:
+
+| C2 RVA | Observed stage | Function object | `+0x10` pool handle | `+0x148` state | `+0x150` |
+| ---: | --- | --- | --- | --- | --- |
+| `0x0F7964` | Build Interferences | `0x79afd61b2dd8` | `0x79afd61b0118` | `0x0020680A00000000` | `0x4000` |
+| `0x0F7604` | Stack Allocation pipeline | same | `0x79afd6122b18` | `0x0030680A00000004` | `0x4000` |
+| `0x3153A0` | RegSimpleAssign wrapper | same | `0x79afd6122b18` | `0x0030680A00000004` | `0x4000` |
+
+The `RegSimpleAssign` wrapper is called from the Stack Allocation function at
+RVA `0x0F76A4`; it calls helper `0x034044` and predicate `0x315488`. This is a
+real call-chain observation, not proof that the wrapper performs physical
+register assignment. Its name and the `+0x148` state bits remain opaque. The
+pool replacement and state transition reproduce the earlier cleanup trace;
+they do not identify the four scalar operands' individual register homes.
+
+A separate one-shot worker trace observed eight C2 worker threads, the worker
+entry candidate at RVA `0x36CB38`, its indirect callback call at `0x36CB79`,
+and callback target RVA `0x1C9A9C`. The worker context's `+0x20` field held that
+callback target at the indirect call. Continuing with breakpoints shared by
+multiple worker threads caused GDB remote packet errors, so this is provisional
+thread-dispatch evidence only. The successful pass trace deliberately used
+one-shot pass breakpoints and completed normally.
+
+The next focused experiment follows the 2026-12-03 isolated-call finding in
+`ANIMATION_DRAW_BOSS_5993_MODE35_MODE36_WIDTH_ORDER_EXPERIMENTS.md`: compare
+C2's lowering of `sink3(getter(a) + h / two, w + h / two, h)` with the
+`sink2(...)` and reordered `sink3(...)` controls. The three-argument form
+computes and spills the half before the getter, while the controls do not.
+Trace that tree/argument-lowering distinction before changing the nine-argument
+Draw renderer call. The parent remains NONEXACT; this trace earns no exactness
+credit and does not authorize padding, inline assembly, or a source shim.
