@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=54935
+CANDIDATE_CALL_OFFSET_DELTA=54917
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -588,14 +588,18 @@ def compile_candidate(original_targets):
  # keeps each conversion helper on the fallthrough path and JE-skips to the
  # raw operand; pin that polarity and the whole owned block's branch profile.
  case5c=text[text.index('case 0x5c: {'):text.index('case 0x50: {')]
+ assert 'local_90.x = (instruction->operand_flags & 2U) != 0' in case5c
+ assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))' in case5c
+ assert ': (reinterpret_cast<float*>(&instruction->first_operand)[1]);' in case5c
  for mask,local,helper in (
-     ('2U','local_208','float_value'),('4U','local_20c','float_value'),
-     ('8U','local_210','float_value'),('0x80U','local_214','float_value'),
-     ('0x100U','local_218','float_value'),('0x200U','local_21c','float_value'),
-     ('1U','local_220','integer_value'),('0x10U','local_22c','float_value'),
-     ('0x20U','local_228','float_value'),('0x40U','local_224','float_value')):
+     ('4U','local_20c','float_value'), ('8U','local_210','float_value'),
+     ('0x80U','local_214','float_value'), ('0x100U','local_218','float_value'),
+     ('0x200U','local_21c','float_value'), ('1U','local_220','integer_value'),
+     ('0x10U','local_22c','float_value'), ('0x20U','local_228','float_value'),
+     ('0x40U','local_224','float_value')):
   assert f'if ((instruction->operand_flags & {mask}) != 0) {{' in case5c
   assert case5c.index(f'if ((instruction->operand_flags & {mask}) != 0) {{') < case5c.index(f'{local} = this->{helper}(')
+ assert '{\n          Vector3 local_end(local_22c,local_228,local_224);\n          local_674->set_end(local_end);\n        }' in case5c
  native_case5c_start=native_switch_entries[0x5C]
  native_case5c_end=min(x for x in native_switch_entries if x>native_case5c_start)
  candidate_case5c_start=int(candidate_label_entries[0x5C][1]['section_delta'])
@@ -612,6 +616,16 @@ def compile_candidate(original_targets):
  native_case5c_branches={name:sum(x.mnemonic==name for x in native_case5c_ins) for name in ('je','jne','jmp')}
  candidate_case5c_branches={name:sum(x.mnemonic==name for x in candidate_case5c_ins) for name in ('je','jne','jmp')}
  assert native_case5c_branches==candidate_case5c_branches=={'je':10,'jne':1,'jmp':12}
+ native_case5c_call_ordinals=[i for i,x in enumerate(native_case5c_ins)
+                                  if x.size==5 and x.bytes[0]==0xE8]
+ candidate_case5c_call_ordinals=[i for i,x in enumerate(candidate_case5c_ins)
+                                     if x.size==5 and x.bytes[0]==0xE8]
+ native_case5c_nop_calls={ordinal for ordinal,index in enumerate(native_case5c_call_ordinals)
+                          if index+1<len(native_case5c_ins) and native_case5c_ins[index+1].mnemonic=='nop'}
+ candidate_case5c_nop_calls={ordinal for ordinal,index in enumerate(candidate_case5c_call_ordinals)
+                             if index+1<len(candidate_case5c_ins) and candidate_case5c_ins[index+1].mnemonic=='nop'}
+ assert native_case5c_nop_calls==candidate_case5c_nop_calls and len(native_case5c_nop_calls)==5,(
+     native_case5c_nop_calls,candidate_case5c_nop_calls)
  # Opcode 0x4F has three native call-boundary NOPs, including the end
  # Vector3 setter. The local object's constructor and setter share one scope.
  native_case4f_start=native_switch_entries[0x4F]
@@ -833,7 +847,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x69: seven interpolation owner-pointer lifetimes, Motion receiver reuse and late end-owner store; 620B/135 heads/13 calls vs native 630B/136/13, normalized 64/136 heads')
  print('PASS opcode 0x52: native helper-fallthrough/JE-to-raw operand branches, distinct mode/start/end receivers, and both scoped setter NOPs; 668B/141 heads/12 calls exact')
  print('PASS opcode 0x63: six interpolation receiver-pointer lifetimes, two float-zero SSE temporaries and five natural setter-scope NOPs; 454B/99 heads/9 calls vs native 461B/99/9')
- print('PASS opcode 0x5C: all ten flagged operand conversions use native helper-fallthrough/JE-to-raw polarity; block is 1348B/281 heads/21 calls with native JE/JNE/JMP counts 10/1/12')
+ print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers are stack-spilled/reloaded; both cases are 401B/88 heads vs native 402B/89 heads with all 5 calls retained')
  print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 861B/199 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')

@@ -43,8 +43,11 @@ instruction streams match. Opcode 0x33 uses the
 NaN-safe complemented comparison predicate to preserve the true/false skip
 destinations; it is 861B/199 heads/17 calls versus 859B/200/17 native (2B
 remain; one instruction head remains missing). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
-JE-to-raw polarity and match the native 10-JE/1-JNE/12-JMP branch profile
-(1348B/281 heads/21 calls; normalized instruction alignment 118/281).
+JE-to-raw polarity; its first tangent component is assigned through a direct
+conditional expression, and the end Vector3 constructor/setter share a real
+scope. The 1348B/281-head/21-call block matches native branch profile
+(10-JE/1-JNE/12-JMP), all five call-boundary NOP ordinals, and 122/281
+normalized instruction heads.
 
 The 0x54, 0x66, and 0x6B branches materialize native vector_50/vector_68/
 vector_58 owner pointers as local stack spills/reloads; each is 401B/88 heads
@@ -74,15 +77,15 @@ native.
 Current whole-function candidate: **40,240B contribution** (39,600B code +
 640B switch table), **8,568 heads**, frame `0x814` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **54,935B** aggregate offset distance. Relative to the
+sites matching with **54,917B** aggregate offset distance. Relative to the
 4434f0a7 baseline, the combined case63/64 setter scopes and case69 receiver
 reuse reduce the contribution by 24 bytes, shrink the frame by 8 bytes, and
-improve aggregate call-site distance by 7,239 bytes. The Boss remains NONEXACT.
+improve aggregate call-site distance by 7,257 bytes. The Boss remains NONEXACT.
 Opcode 0x52 now matches 668B/141/12 exactly, including both native
 call-boundary NOPs from natural C++ scopes. Continue within `Animation::update`
-with four missing native call-boundary NOPs (one each in 0x5C, 0x54,
-0x6B, and 0x66), plus nine candidate-only call-NOPs (0x69, 0x5C, 0x50 twice,
-0x55 twice, 0x9E, 0x9F, 0x25). Then continue with the 0x77 handle slot and
+with three missing native call-boundary NOPs (one each in 0x54, 0x6B,
+and 0x66), plus eight candidate-only call-NOPs (0x69, 0x50 twice, 0x55
+twice, 0x9E, 0x9F, 0x25). Then continue with the 0x77 handle slot and
 stack-slot reuse. Do not run an unrelated full cold replay. New
 commits use the prefix `gpt-web: ...`.
 

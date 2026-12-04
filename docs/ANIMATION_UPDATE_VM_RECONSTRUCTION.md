@@ -38,7 +38,7 @@ Current whole-function candidate metrics are **40,240B contribution**
 (**39,600B code + 640B switch table**), **8,568 code instructions**, frame
 `0x814`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **54,935B** aggregate offset
+physical E8 offsets match **14/505** with **54,917B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is now 16 bytes
 larger. The raw code-length delta is +130B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -222,18 +222,21 @@ encodings are open; the parent is not exact.
 ## 2026-12-04 opcode 0x5C flagged-operand branch polarity
 
 The native block has ten operand selectors whose conversion helper is the
-fallthrough path and whose raw-operand path is reached by `JE`. The source
-previously expressed each selector as `if (flag == 0) raw; else helper`, which
-is semantically correct but made MSVC branch to the helper and fall through
-to the raw value. All ten selectors (three tangent-start components, three
-tangent-end components, duration, and three end-position components) now
-express the flagged helper case first. The candidate and native block both
-have **1348B / 281 heads / 21 calls**, and the complete branch profile now
-matches at **10 JE / 1 JNE / 12 JMP**. This is compiler-layout parity, not
-instruction-stream exactness: the normalized instruction comparison aligns
-118/281 heads, so operand-register and local-slot differences remain open.
-The focused probe now pins the source polarity, branch profile, block extent,
-instruction count, and call count.
+fallthrough path and whose raw-operand path is reached by `JE`. Nine selectors
+express the flagged helper case first. The first tangent-start component uses
+a conditional expression assigned directly to `local_90.x`; a minimal MSVC
+reproducer showed that an `if/else` immediately after two `Vector3` default
+constructors emits a spurious NOP, while the conditional expression removes it
+and retains the native helper-fallthrough / JE-to-raw layout. The end `Vector3`
+construction and setter share a real C++ scope, which naturally emits the
+missing post-setter NOP. The candidate and native block both have
+**1348B / 281 heads / 21 calls**, with the complete branch profile matching
+at **10 JE / 1 JNE / 12 JMP**. All five native call-followed-by-NOP call
+ordinals now match, and there is no extra constructor-call NOP. Normalized
+instruction alignment improves to 122/281; operand-register and local-slot
+differences remain open. The focused probe pins the conditional expression,
+other nine selector polarities, branch profile, block extent, instruction
+count, call count, and exact call-boundary NOP ordinals.
 
 ## 2026-12-04 opcode 0x4F/0x52 named Vector3 end objects
 
@@ -276,8 +279,9 @@ versus native **421B/89/6**; its handle slot remains a six-byte local codegen
 frontier. At the checkpoint immediately after the child/effect parent-pointer recovery,
 the whole-function frame was `0x814`, 16 bytes above native `0x804`, and
 physical call-site convergence was 14/505 with 54,124B aggregate offset
-distance. The subsequent 0x4F end-object scope and 0x52 helper-fallthrough recovery move
-the current aggregate offset distance to 54,935B. Local block parity is not whole-function exactness.
+distance. The subsequent 0x4F end-object scope, 0x52 helper-fallthrough recovery, and
+0x5C first-selector/end-setter recovery move the current aggregate offset
+distance to 54,917B. Local block parity is not whole-function exactness.
 
 ## 2026-11-28 math-adapter identity correction
 
@@ -954,7 +958,7 @@ functions. The current candidate contribution is 40,240B (39,600B code +
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
 sub esp, 0x804; the candidate is 130 code bytes longer, has 9 more instruction
 heads and is 16 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 54,935B aggregate offset
+native order, and 14 physical E8 sites now match with 54,917B aggregate offset
 distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
@@ -968,11 +972,11 @@ match (444B/97/8 and 421B/89/6), while 0x77 remains 427B/89/6 versus
 421B/89/6. The 0x63 and 0x64 blocks now reproduce all six native
 call-followed-by-NOP sites each through ordinary C++ block scopes.
 
-The call/NOP census leaves four native call-boundary NOPs missing: one each
-in 0x5C, 0x54, 0x6B, and 0x66. The 0x4F five-NOP and 0x52 two-NOP
-call-boundary profiles now match native. It also finds nine candidate-only
-call-NOPs: one in 0x69, one in 0x5C, two in 0x50,
-two in 0x55, and one each in 0x9E, 0x9F, and 0x25. Continue with these real
+The call/NOP census now leaves three native call-boundary NOPs missing: one
+each in 0x54, 0x6B, and 0x66. The 0x4F five-NOP, 0x52 two-NOP, and 0x5C
+five-NOP call-boundary profiles now match native. It also finds eight
+candidate-only call-NOPs: one in 0x69, two in 0x50, two in 0x55, and one
+each in 0x9E, 0x9F, and 0x25. Continue with these real
 scope/lifetime frontiers, the 0x77 handle slot, and the 16-byte oversized
 frame through natural C++ object lifetimes and stack-slot reuse. Do not add
 dummy locals, padding, or assembly to close the size gap.
@@ -993,7 +997,9 @@ two float-zero SSE temporaries and six call-boundary NOPs (454B/99/9 versus
 SSE stores and six call-boundary NOPs (460B/99/9 versus 461B/99/9 native), opcode 0x33's NaN-safe complemented
 comparison/skip block (861B/199 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw
-selectors and its 1348B/281-head/21-call branch profile, the 0x54/0x66/0x6B
+selectors, direct first-component conditional assignment, scoped end-Vector3
+setter, exact five call-boundary NOP ordinals and its 1348B/281-head/21-call
+branch profile, the 0x54/0x66/0x6B
 local owner-pointer spill/reloads (each 401B/88 heads versus 402B/89), the
 0x4F/0x52 named Vector3
 end objects (0x4F 707B/153/13 exact with five call-boundary NOPs; 0x52

@@ -1122,14 +1122,9 @@ LAB_0042df8e:
         float local_214;
         float local_210;
         float local_20c;
-        float local_208;
-        if ((instruction->operand_flags & 2U) != 0) {
-          local_208 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
-        }
-        else {
-          local_208 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
-        local_90.x = local_208;
+        local_90.x = (instruction->operand_flags & 2U) != 0
+            ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))
+            : (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 4U) != 0) {
           local_20c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
@@ -1207,8 +1202,10 @@ LAB_0042df8e:
         else {
           local_224 = (reinterpret_cast<float*>(&instruction->first_operand)[6]);
         }
-        Vector3 local_end(local_22c,local_228,local_224);
-        local_674->set_end(local_end);
+        {
+          Vector3 local_end(local_22c,local_228,local_224);
+          local_674->set_end(local_end);
+        }
         base.interpolation_8c.reset_timer();
         break;
       }
