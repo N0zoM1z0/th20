@@ -35,10 +35,10 @@ it also retains the existing checks for all 505 E8 targets and their order.
 The probe is `scripts/repo-python scripts/probe-animation-update39470.py`.
 
 Current whole-function candidate metrics are **40,240B contribution**
-(**39,600B code + 640B switch table**), **8,567 code instructions**, frame
+(**39,600B code + 640B switch table**), **8,566 code instructions**, frame
 `0x814`, 505 E8 calls, and 214 DIR32 relocations (161 local-label and 53
 external). All **505/505** call-target positions remain in native order;
-physical E8 offsets match **14/505** with **53,356B** aggregate offset
+physical E8 offsets match **14/505** with **53,070B** aggregate offset
 distance. The native frame is `0x804`, so the candidate is now 16 bytes
 larger. The raw code-length delta is +134B; the original function has non-owned
 holes and 55 HIGHLOW fields that still need separate ownership analysis. The
@@ -293,6 +293,23 @@ unchanged at **39,600B / 0x814**, while instruction heads fall from 8,568 to
 **8,567** and aggregate call-offset distance improves from 54,190B to
 **53,356B**.
 
+## 2026-12-04 opcode 0x9E geometry-allocation result store
+
+Opcode `0x9E` reads the same integer operand twice: first to size the geometry
+allocation, then to populate `base.variables.field_00`. The first conversion
+remains a helper-first conditional and completes before `allocate_geometry`.
+After the allocation, the second conversion now assigns directly to
+`base.variables.field_00` through a conditional expression instead of
+materializing `local_2b4` and copying it afterward. MSVC emits the native
+helper-fallthrough / JE-to-raw branch without the extra NOP after the allocation
+call.
+
+The block is **209B / 46 heads / 3 calls** versus native **211B / 47 / 3**.
+The whole-function contribution and frame remain **40,240B / 0x814**; code
+heads fall from 8,567 to **8,566** and aggregate call-offset distance improves
+from 53,356B to **53,070B**. All **72/72** native call-boundary NOPs remain
+present, with only two candidate-only call-NOPs left, in `0x9F` and `0x25`.
+
 ## 2026-12-04 opcode 0x69 ordered polar-operand expressions
 
 The extra candidate call-boundary NOP after the `Vector3 local_b4` default
@@ -313,8 +330,9 @@ ordinals are all present and the constructor call has no following NOP. The
 whole-function contribution and frame remain **40,244B / 0x814**, while code
 heads fall from 8,572 to **8,571** and aggregate call-offset distance improves
 from 55,445B to 55,044B after 0x69, then 54,190B after 0x50 and
-**53,356B** after 0x55. The global call/NOP census still contains all
-**72/72** native sites, with three candidate-only call-NOPs remaining.
+53,356B after 0x55, then **53,070B** after 0x9E. The global call/NOP census
+still contains all **72/72** native sites, with two candidate-only call-NOPs
+remaining.
 Normalized case alignment is 68/136; the block is improved but not exact.
 
 ## 2026-12-04 opcode 0x4F/0x52 named Vector3 end objects
@@ -1035,11 +1053,11 @@ ownership recovery, not an exact relocation-site claim.
 This remains a complete compiling semantic source translation, not a strict
 exact match. It has no exact match-unit and contributes zero new exact
 functions. The current candidate contribution is 40,240B (39,600B code +
-640B compiler switch table) with 8,567 decoded code instructions and a 0x814
+640B compiler switch table) with 8,566 decoded code instructions and a 0x814
 stack frame. The original body is 39,470 bytes, 8,559 instructions and uses
-sub esp, 0x804; the candidate is 130 code bytes longer, has 8 more instruction
+sub esp, 0x804; the candidate is 130 code bytes longer, has 7 more instruction
 heads and is 16 stack bytes larger. Its full 505-call target sequence is in
-native order, and 14 physical E8 sites now match with 53,356B aggregate offset
+native order, and 14 physical E8 sites now match with 53,070B aggregate offset
 distance. The 214 DIR32 relocations (161
 switch labels and 53 external data/constructor/cookie references) remain a
 separate nonexact frontier. Call-target parity is not an exactness claim.
@@ -1054,8 +1072,8 @@ match (444B/97/8 and 421B/89/6), while 0x77 remains 427B/89/6 versus
 call-followed-by-NOP sites each through ordinary C++ block scopes.
 
 The whole-function call/NOP census now has **zero missing native call-boundary
-NOPs**: all **72/72** native call-followed-by-NOP ordinals are present. Three
-candidate-only call-NOPs remain: one each in 0x9E, 0x9F, and 0x25. Continue with these real scope/lifetime
+NOPs**: all **72/72** native call-followed-by-NOP ordinals are present. Two
+candidate-only call-NOPs remain: one each in 0x9F and 0x25. Continue with these real scope/lifetime
 frontiers, the 0x77 handle slot, and the 16-byte oversized frame through
 natural C++ object lifetimes and stack-slot reuse. Do not add
 dummy locals, padding, or assembly to close the size gap.
@@ -1074,12 +1092,13 @@ arguments (619B/134/13 versus 630B/136/13, 68/136 normalized heads; no extra
 constructor-call NOP), opcode 0x50's direct conditional Color3 constructor
 arguments and post-construction byte selector store (452B/108/7 exact with
 native call sites), opcode 0x55's equivalent secondary Color3 argument order
-and byte-store lifetime (452B/108/7 exact), opcode 0x63's six interpolation
-receiver-pointer lifetimes,
+and byte-store lifetime (452B/108/7 exact), opcode 0x9E's direct field store
+after the second integer conversion (209B/46/3 versus 211B/47/3), opcode
+0x63's six interpolation receiver-pointer lifetimes,
 two float-zero SSE temporaries and six call-boundary NOPs (454B/99/9 versus
 461B/99/9 native), opcode 0x64's six receiver-pointer lifetimes, float-zero
 SSE stores and six call-boundary NOPs (460B/99/9 versus 461B/99/9 native), opcode 0x33's NaN-safe complemented
-comparison/skip block (863B/200 heads versus 859B/200), opcode 0x5C's ten
+comparison/skip block (864B/200 heads versus 859B/200), opcode 0x5C's ten
 helper-fallthrough/JE-to-raw
 selectors, direct first-component conditional assignment, scoped end-Vector3
 setter, exact five call-boundary NOP ordinals and its 1348B/281-head/21-call

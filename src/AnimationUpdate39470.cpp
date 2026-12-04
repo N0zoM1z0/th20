@@ -1590,23 +1590,18 @@ LAB_0042df8e:
         break;
       }
       case 0x9e: {
-        std::uint32_t local_2b4;
         std::uint32_t local_2b0;
         base.flags.bytes_00.animation_mode = 0x2f;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2b0 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2b0 = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->allocate_geometry(local_2b0 * 0x38);
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2b4 = (&instruction->first_operand)[0];
-        }
         else {
-          local_2b4 = this->integer_value((&instruction->first_operand)[0]);
+          local_2b0 = (&instruction->first_operand)[0];
         }
-        base.variables.field_00 = local_2b4;
+        this->allocate_geometry(local_2b0 * 0x38);
+        base.variables.field_00 = (instruction->operand_flags & 1U) != 0
+            ? this->integer_value((&instruction->first_operand)[0])
+            : (&instruction->first_operand)[0];
         break;
       }
       case 0x9f: {
