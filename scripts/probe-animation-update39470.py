@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40044
-CANDIDATE_CODE_SIZE=39404
-CANDIDATE_INSTRUCTIONS=8527
+CANDIDATE_SIZE=40072
+CANDIDATE_CODE_SIZE=39432
+CANDIDATE_INSTRUCTIONS=8535
 CANDIDATE_STACK_FRAME=0x7e8
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=19062
+CANDIDATE_CALL_OFFSET_DELTA=18747
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -158,6 +158,11 @@ def compile_candidate(original_targets):
  assert 'goto LAB_0042b831;\n          }\n          scan_instruction = local_f0;' in case23
  assert 'LAB_0042df8e:' in case23
  assert 'code_r0x0042df46:' not in case23
+ case33_start=text.index('case 0x33: {')
+ case33=text[case33_start:text.index('LAB_00434d6a:',case33_start)]
+ assert 'if ((instruction->operand_flags & 1U) != 0) {' in case33
+ assert 'if ((instruction->operand_flags & 2U) != 0) {' in case33
+ assert 'if (local_550 <= local_54c) goto LAB_00434d6a;\n        goto LAB_00434dad;' in case33
  case100=text[text.index('case 100: {'):text.index('case 0x36: {')]
  assert 'auto* local_6ec = &base.interpolation_34c;' in case100
  assert 'float local_6f8;' in case100 and 'float local_6f0;' in case100
@@ -392,6 +397,29 @@ def compile_candidate(original_targets):
  assert sum(x.mnemonic=='xorps' for x in candidate_case100_ins)==2
  assert sum(x.mnemonic=='movss' and '[ebp -' in x.op_str and x.op_str.endswith(', xmm0')
             for x in candidate_case100_ins)>=2
+ # The condition opcode 0x33 has a real false/skip target after the shared
+ # comparison. Preserve the compare block instead of letting switch-break
+ # fall through into the true/shared path and optimizing the comparison away.
+ native_case33_start=native_switch_entries[0x33]
+ native_case33_end=min((x for x in native_switch_entries if x>native_case33_start),
+                       default=0x00434FFE)
+ candidate_case33_start=int(candidate_label_entries[0x33][1]['section_delta'])
+ candidate_case33_end=min((int(x['section_delta']) for _,x in candidate_label_entries
+                           if int(x['section_delta'])>candidate_case33_start),
+                          default=CANDIDATE_CODE_SIZE)
+ native_case33_body=pe.raw_at(image,base,sections,native_case33_start,
+                              native_case33_end-native_case33_start)
+ candidate_case33_body=body[candidate_case33_start:candidate_case33_end]
+ native_case33_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(native_case33_body,native_case33_start))
+ candidate_case33_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(candidate_case33_body,candidate_case33_start))
+ native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
+ candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
+ assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(868,202,17)
+ assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
+ assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
+ assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
+ assert sum(x.mnemonic=='jb' for x in candidate_case33_ins)>=1
  # The arithmetic/read-modify-write opcode families (dispatch cases 8..27)
  # pass an explicitly indexed operand address to integer_argument/float_argument.
  # At /Od MSVC must retain the original index*4 IMUL and LEA, even for index 0.
@@ -519,6 +547,7 @@ def compile_candidate(original_targets):
  print('PASS polar dispatch case36: exact 327B/75-head block; case37: 16B native temporary copy recovered, only one compiler NOP remains')
  print('PASS opcode 2/3 switch blocks: function-owned native/candidate case2 628B/127 heads and case3 27B/5 heads; normalized instruction streams match; two Ghidra-unowned gaps excluded')
  print('PASS opcode 0x64: two float tangent zeros lower through native XORPS/MOVSS; case is 444B/95 heads vs native 461B/99 heads with all 9 calls retained')
+ print('PASS opcode 0x33: comparison/skip block retained with native COMISS/JB; case is 868B/202 heads vs native 859B/200 heads with all 17 calls retained')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

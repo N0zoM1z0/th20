@@ -3194,20 +3194,20 @@ Vector3 local_c0;
       case 0x33: {
         float local_550;
         float local_54c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_54c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_54c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_550 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_54c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
           local_550 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_550 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         if (local_550 <= local_54c) goto LAB_00434d6a;
-        break;
+        goto LAB_00434dad;
       }
       }
 LAB_00434d6a:
