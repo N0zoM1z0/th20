@@ -148,6 +148,8 @@ switchD_0042b8cc_caseD_a0:
         AnimationFile* local_584;
         std::uint32_t local_55c;
         std::uint32_t local_560;
+        float local_x;
+        float local_y;
         local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         if ((base.flags.word_04 >> 0x12 & 1) != 0) {
           local_55c = 4;
@@ -155,7 +157,6 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_55c = 0;
         }
-        Animation* const local_580 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_560 = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -163,14 +164,24 @@ switchD_0042b8cc_caseD_a0:
           local_560 = (&instruction->first_operand)[0];
         }
         {
-          AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);
+          AnimationHandle local_handle = local_584->spawn_child(local_560,this,local_55c);
           Animation* local_568 = local_handle.resolve();
-          local_568->base.vector_484.x = (instruction->operand_flags & 2U) == 0
-            ? (reinterpret_cast<float*>(&instruction->first_operand)[1])
-            : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
-          local_568->base.vector_484.y = (instruction->operand_flags & 4U) == 0
-              ? (reinterpret_cast<float*>(&instruction->first_operand)[2])
-              : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
+          // The volatile operand lvalue preserves native MSVC /Od stack-argument
+          // reservation before the float load in the helper-first branch.
+          if ((instruction->operand_flags & 2U) != 0) {
+            local_x = this->float_value(reinterpret_cast<volatile float*>(&instruction->first_operand)[1]);
+          }
+          else {
+            local_x = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          }
+          local_568->base.vector_484.x = local_x;
+          if ((instruction->operand_flags & 4U) != 0) {
+            local_y = this->float_value(reinterpret_cast<volatile float*>(&instruction->first_operand)[2]);
+          }
+          else {
+            local_y = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          }
+          local_568->base.vector_484.y = local_y;
         }
         break;
       }

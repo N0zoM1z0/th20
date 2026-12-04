@@ -60,9 +60,10 @@ The five discarded child-spawn branches 0x72-0x76 now materialize their
 separate parent Animation pointers and each match native block extent/head/call
 counts (146B/34/3). Opcode 0x7A preserves its separate parent pointer in the
 EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
-(444B/97/8 and 421B/89/6); 0x77 remains 427B/89/6 versus 421B/89/6, with its
-parent-pointer store ordered after the flag branch as in native (71/89
-normalized heads). For 0x78, `local_114` first holds `this` as the parent
+(444B/97/8 and 421B/89/6); 0x77 passes `this` directly as the spawn parent,
+retains its named handle/resolve lifetime, and is 415B/87/6 versus 421B/89/6.
+The two float helper branches use volatile operand lvalues to preserve the
+native MSVC `/Od` stack-argument reservation order. For 0x78, `local_114` first holds `this` as the parent
 pointer and is then reused for the resolved child pointer.
 Opcode 0x53 materializes its interpolation_1b4 duration owner before
 operand conversion; its block is 512B/114 heads/13 calls versus 513B/114/13
@@ -86,14 +87,14 @@ NOPs, giving 454B/99 heads/9 calls versus 461B/99/9 native. Opcode 0x64
 likewise restores five setter-scope NOPs and has 460B/99/9 versus 461B/99/9
 native.
 
-Current whole-function candidate: **40,236B contribution** (39,596B code +
-640B switch table), **8,564 heads**, frame `0x814` versus native `0x804`,
+Current whole-function candidate: **40,224B contribution** (39,584B code +
+640B switch table), **8,562 heads**, frame `0x810` versus native `0x804`,
 505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **52,761B** aggregate offset distance. Relative to the
-4434f0a7 baseline, the combined case63/64 setter scopes and case69 receiver
-reuse, the 0x50/0x55 Color3 argument recoveries, and the 0x9E/0x9F direct
-field stores reduce the contribution by 32 bytes, shrink the frame by 8 bytes,
-and improve aggregate call-site distance by 9,413 bytes. The Boss remains NONEXACT.
+sites matching with **46,068B** aggregate offset distance. Relative to the
+4434f0a7 baseline, the combined case63/64 setter scopes, case69 direct-parent
+argument, 0x50/0x55 Color3 argument recoveries, and 0x9E/0x9F/0x25 direct
+operand stores reduce the contribution by 44 bytes, shrink the frame by 12
+bytes, and improve aggregate call-site distance by 16,106 bytes. The Boss remains NONEXACT.
 Opcode 0x52 now matches 668B/141/12 exactly, including both native
 call-boundary NOPs from natural C++ scopes. Opcode 0x5C matches 1348B/281/21
 with all five native call-boundary NOP ordinals. Opcodes 0x54/0x6B/0x66 now
