@@ -3,7 +3,13 @@
 #include "AnimationFile.hpp"
 #include <cstring>
 #include <type_traits>
-static_assert(std::is_trivially_copyable_v<th20::AnimationBase>);
+// The template clone copies the native object representation, including
+// all Timer fields. It must not invoke a current-frame assignment operator.
+// Require the real standard-layout base with trivial copy construction
+// and destruction; assignment is a separate native Timer protocol.
+static_assert(std::is_standard_layout_v<th20::AnimationBase>);
+static_assert(std::is_trivially_copy_constructible_v<th20::AnimationBase>);
+static_assert(std::is_trivially_destructible_v<th20::AnimationBase>);
 namespace th20 {
 Animation* Animation::find_child(std::int32_t identifier, std::int32_t ordinal) {
     IntrusiveLink<Animation>* link = &child_links[1];

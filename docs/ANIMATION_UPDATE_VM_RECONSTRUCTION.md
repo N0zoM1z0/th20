@@ -2049,3 +2049,17 @@ and restored, not silently invalidated. The maintained normal build
 remains NONEXACT and its old interface receipts stay valid. The private
 zero-difference result grants no canonical exact credit; no full graph
 cold replay was run.
+
+### 2026-12-05: prepare real Timer assignment migration without losing raw template copy
+
+AnimationBinding's existing native copy_base is a full 0x4C0 memcpy,
+not a memberwise assignment. A genuine nontrivial Timer copy-assignment
+operator makes AnimationBase no longer trivially copyable, but does not
+change its standard layout, trivial copy construction, or destruction.
+Require those three properties instead of incorrectly requiring trivial
+assignment. Keep the observed representation-copy protocol; do not
+substitute base = source->base. All seven maintained AnimationBinding
+canonical units replay exactly, and the same seven compiled against the
+private native-type migration have identical full COFF contributions
+and relocations. This is a preparatory migration checkpoint, not the
+whole-VM canonical promotion or a shared-header receipt change.
