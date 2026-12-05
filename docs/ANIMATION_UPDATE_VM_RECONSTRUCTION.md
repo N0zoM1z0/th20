@@ -145,7 +145,8 @@ four-byte local's frame pressure; the remaining frame is 16 bytes above the
 native `0x804`. All **505/505** call-target sequence positions still match,
 and all 72 native call-boundary NOP ordinals remain present. Physical E8
 positions remain **14/505**, with aggregate absolute offset distance reduced
-from **51,205B** to **46,966B**. The code-length delta is now **+118B**.
+from **51,205B** to **46,966B** at this checkpoint, before the later 0x53/0x69
+operand-branch ordering corrections. The code-length delta is **+118B**.
 
 Opcode `0x71` remains 348B / 77 heads / 4 calls, with its four native call
 offsets intact. The 0x77/0x7C/0x78 handle homes remain `-0x80/-0x7C/-0x78`
@@ -174,6 +175,34 @@ Moving the `0x77` parent assignment ahead of `previous_file_437470()` was also
 rejected: it moved the first call from native offset `+0x06` to `+0x3C`.
 These controls narrow the remaining slot mismatch to more than simple pointer
 constness, declaration order, or scope hoisting.
+
+
+## 2026-12-05 helper-first interpolation operand branches
+
+Two further source-order corrections preserve natural C++ while reproducing
+native MSVC branch polarity. In opcode `0x53`, the duration conditional now
+passes the helper-first integer expression directly to `set_duration`, and the
+Angle end conditional is passed directly to `set_end`. The focused probe
+confirms both native `JE` branches; the block is **512B / 114 heads / 13 calls**
+versus native **513B / 114 / 13**, with local E8 offset distance **19B**.
+
+In opcode `0x69`, the first integer operand selector is now helper-first:
+`operand_flags & 1` true calls `integer_value`, while the false branch reads the
+raw operand. This matches native branch polarity. Its first helper call moves
+from candidate `+0x53` to `+0x39`, one byte before native `+0x3A`. The first
+11 call sites are now within 0–2 bytes of native; the final two remain 11 bytes
+early. The case remains **619B / 134 heads / 13 calls** versus native
+**630B / 136 / 13**, with local E8 offset distance **34B**. All four native
+call-boundary NOP ordinals remain present; the constructor call has no extra
+NOP.
+
+The combined focused Boss probe still reports **40,228B contribution**
+(**39,588B code + 640B table**), **8,564 instructions**, frame **0x814**, 505
+E8 calls, and 214 DIR32 relocations. All **505/505** call-target positions and
+all **72/72** native call-boundary NOP ordinals match. Physical E8 offsets are
+**14/505** and aggregate absolute offset distance is now **46,725B** (down from
+46,966B at the dispatch-index checkpoint). Code-length delta remains **+118B**.
+The parent remains **NONEXACT**; no whole-project cold replay was run.
 
 A separate pre-prvalue LTCG control compiled the Boss plus the actual
 `AnimationHandle::resolve` and `AnimationFile::spawn_child` definitions with
