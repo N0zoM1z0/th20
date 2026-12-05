@@ -1519,3 +1519,29 @@ post-call NOP ordinals remain present. The restored instructions bring
 the code to 39508 bytes / 8565 heads; aggregate E8 distance rises to
 15658 because later code previously benefited from compensating deficits.
 This is verified block-level progress, not byte-exact function credit.
+
+### 2026-12-05: directional sprite angle interval recovery
+
+Opcode 47 uses three ordered short-circuit angle intervals followed by
+a fallback sprite index. Native COMISS/JBE rejects unordered comparisons
+in the first interval; the earlier complemented less-than-or-equal
+conditions could admit NaN. The third interval compares against
+negative three quarters of pi: native XORPS negates the half-pi term
+before SUBSS subtracts the quarter-pi term. The former positive bound
+was a semantic error. Keep six real getter-result float locals and
+the mutually exclusive if/else-if intervals, rather than explicit
+extra exits. The pinned compiler emits the native six COMISS branch
+polarities, three sign-mask loads and one ADDSS/one SUBSS. The block
+now measures 921B/183 heads (native 920B/183 heads); all fifteen
+direct calls are uniformly one byte later than native. The initial
+byte-bitfield OR is encoded with CL instead of AL, accounting for
+the extra byte. The indirect callback and native call order survive.
+
+Controlled alternatives: nested ordered intervals emitted 926B/185
+heads; explicit failure gotos emitted 956B/197 heads; removing named
+float homes grew the full frame to 0x810. The accepted form retains
+0x804 and the real short-circuit getter evaluations. Whole-function
+focused probe passes at 39504B/8563 heads, 505/505 ordered E8 targets,
+72/72 native call-boundary NOP ordinals, 14 physical E8 matches,
+12957B total E8 offset distance. This is a semantic and block-codegen
+recovery, not full-function exactness.

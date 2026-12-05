@@ -28,18 +28,18 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40148
-CANDIDATE_CODE_SIZE=39508
-CANDIDATE_INSTRUCTIONS=8565
+CANDIDATE_SIZE=40144
+CANDIDATE_CODE_SIZE=39504
+CANDIDATE_INSTRUCTIONS=8563
 CANDIDATE_STACK_FRAME=0x804
-CANDIDATE_DIR32=214
+CANDIDATE_DIR32=215
 CANDIDATE_LOCAL_LABEL_DIR32=161
-CANDIDATE_EXTERNAL_DIR32=53
+CANDIDATE_EXTERNAL_DIR32=54
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=15658
+CANDIDATE_CALL_OFFSET_DELTA=12957
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -175,9 +175,10 @@ def compile_candidate(original_targets):
  assert 'if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {' in text
  assert 'if (0x27bU < static_cast<std::uint32_t>(static_cast<int>(instruction->opcode) + 1)) {' in text
  assert '      else {\n        goto LAB_00434dce;\n      }' in text
- assert 'if (!(local_5cc <= -(native_pi / native_four)))' in case47
- assert 'if (!(native_pi / native_four <= local_5d0))' in case47
- assert 'base.flags.byte_02 = static_cast<std::uint8_t>(base.flags.byte_02 | 1U);' in case47
+ assert '(local_5cc = this->rotation_z_value()) > -(native_pi / native_four)' in case47
+ assert 'native_pi / native_four > (local_5d0 = this->rotation_z_value())' in case47
+ assert 'base.flags.bits_02.bit_10 = 1;' in case47
+ assert '-(native_pi / native_two) - native_pi / native_four < (local_5e0 = this->rotation_z_value())' in case47
  for mask,index,local in ((1,0,'local_120'),(8,3,'local_124'),(4,2,'local_128'),(2,1,'local_12c')):
   operand_pattern=(r'if \(\(instruction->operand_flags & '+str(mask)+r'U\) != 0\) \{\s*'
                    +re.escape(local)+r' = this->integer_value\(\(&instruction->first_operand\)\['+str(index)+r'\]\);')
@@ -502,6 +503,22 @@ def compile_candidate(original_targets):
   candidate_sig=selector_signature(list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(body[cs:ce],cs)),cs,ce)
   assert native_sig==candidate_sig,(hex(op),native_sig,candidate_sig)
  print('PASS 14 scale/color/vector operand blocks: native conditional destinations and local call offsets')
+ # Directional sprite selection: the third interval is NEGATIVE three
+ # quarters of pi. Pin the ordered COMISS branches and native sign-mask
+ # arithmetic, not merely the number of calls or the overall extent.
+ ns=native_switch_entries[0x47];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x47][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(920,183,921,183)
+ expected_jcc=['jbe','jbe','je','jb','jbe','je','jb','jbe','je','je','je','jge']
+ assert [x.mnemonic for x in nb if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==[x.mnemonic for x in cb if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==expected_jcc
+ for block in (nb,cb):
+  assert [block[i+1].mnemonic for i,x in enumerate(block[:-1]) if x.mnemonic=='comiss']==['jbe','jbe','jb','jbe','jb','jbe']
+  assert sum(x.mnemonic=='xorps' for x in block)==3
+  assert sum(x.mnemonic=='subss' for x in block)==sum(x.mnemonic=='addss' for x in block)==1
+ assert [x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xe8]==[x.address-ns+1 for x in nb if x.size==5 and x.bytes[0]==0xe8]
+ print('PASS opcode 0x47: ordered sprite sectors, negative three-quarter-pi bound, all six COMISS branch forms and 15 local E8 offsets within one byte')
  # Both position destinations must evaluate all three operands in native order.
  native_case48_start=native_switch_entries[0x48]
  native_case48_end=min(x for x in native_switch_entries if x>native_case48_start)
@@ -652,7 +669,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(863,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(865,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -1079,6 +1096,7 @@ def compile_candidate(original_targets):
   '?native_four@th20@@3MB':6,
   '?native_negative_one@th20@@3MB':4,
   '?native_two@th20@@3MB':2,
+  '__xmm@80000000800000008000000080000000':3,
   '?native_one@th20@@3MB':1,
   '?native_zero@th20@@3MB':1,
   '?native_animation_opcode_dispatch_435284@th20@@3QBEB':1,
@@ -1106,7 +1124,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 863B/200 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 865B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

@@ -339,11 +339,10 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_124;
         std::uint32_t local_120;
         std::uint32_t local_d8;
-        base.flags.byte_02 = static_cast<std::uint8_t>(base.flags.byte_02 | 1U);
-        local_5cc = this->rotation_z_value();
-        if (!(local_5cc <= -(native_pi / native_four))) {
-          local_5d0 = this->rotation_z_value();
-          if (!(native_pi / native_four <= local_5d0)) {
+        base.flags.bits_02.bit_10 = 1;
+        // Ordered angle intervals; each getter is evaluated only if needed.
+        if (((local_5cc = this->rotation_z_value()) > -(native_pi / native_four)) &&
+            (native_pi / native_four > (local_5d0 = this->rotation_z_value()))) {
             if ((instruction->operand_flags & 1U) != 0) {
               local_120 = this->integer_value((&instruction->first_operand)[0]);
             }
@@ -351,14 +350,9 @@ switchD_0042b8cc_caseD_a0:
               local_120 = (&instruction->first_operand)[0];
             }
             local_d8 = local_120;
-            goto LAB_0042c528;
-          }
         }
-LAB_0042c32a:
-        local_5d4 = this->rotation_z_value();
-        if (native_pi / native_four <= local_5d4) {
-          local_5d8 = this->rotation_z_value();
-          if (local_5d8 < native_pi / native_two + native_pi / native_four) {
+        else if ((native_pi / native_four <= (local_5d4 = this->rotation_z_value())) &&
+            ((local_5d8 = this->rotation_z_value()) < native_pi / native_two + native_pi / native_four)) {
             if ((instruction->operand_flags & 8U) != 0) {
               local_124 = this->integer_value((&instruction->first_operand)[3]);
             }
@@ -366,13 +360,9 @@ LAB_0042c32a:
               local_124 = (&instruction->first_operand)[3];
             }
             local_d8 = local_124;
-            goto LAB_0042c528;
-          }
         }
-        local_5dc = this->rotation_z_value();
-        if (local_5dc <= -(native_pi / native_four)) {
-          local_5e0 = this->rotation_z_value();
-          if (native_pi / native_two + native_pi / native_four < local_5e0) {
+        else if (((local_5dc = this->rotation_z_value()) <= -(native_pi / native_four)) &&
+            (-(native_pi / native_two) - native_pi / native_four < (local_5e0 = this->rotation_z_value()))) {
             if ((instruction->operand_flags & 4U) != 0) {
               local_128 = this->integer_value((&instruction->first_operand)[2]);
             }
@@ -380,17 +370,16 @@ LAB_0042c32a:
               local_128 = (&instruction->first_operand)[2];
             }
             local_d8 = local_128;
-            goto LAB_0042c528;
-          }
-        }
-        if ((instruction->operand_flags & 2U) != 0) {
-          local_12c = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_12c = (&instruction->first_operand)[1];
+          if ((instruction->operand_flags & 2U) != 0) {
+            local_12c = this->integer_value((&instruction->first_operand)[1]);
+          }
+          else {
+            local_12c = (&instruction->first_operand)[1];
+          }
+          local_d8 = local_12c;
         }
-        local_d8 = local_12c;
-LAB_0042c528:
         if (field_5e0 != nullptr) {
           local_d8 = this->field_5e0(this,local_d8);
         }
