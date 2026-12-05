@@ -40,8 +40,6 @@ extern const Vector3 native_zero_position;
 extern const float native_zero, native_one, native_two, native_four;
 extern const float native_half, native_pi, native_negative_one;
 extern const Vector3 native_vector_5c5540;
-// The 636-byte native map includes a sentinel for signed opcode -1 at index 0.
-extern const std::uint8_t native_animation_opcode_dispatch_435284[0x27c];
 
 // Every original VM helper call below is expressed through a maintained C++
 // owner. No numeric-address call adapters or generic call views remain.
@@ -96,27 +94,19 @@ LAB_0042b831:
       instruction = reinterpret_cast<AnmInstruction*>(
           reinterpret_cast<std::uintptr_t>(local_77c->script(local_778)) + base.field_28);
       if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {
-      if (0x27bU < static_cast<std::uint32_t>(static_cast<int>(instruction->opcode) + 1)) {
-switchD_0042b8cc_caseD_a0:
-        goto LAB_00434dad;
-      }
-                    /* WARNING (jumptable): Sanity check requires truncation of jumptable */
-                    /* WARNING: Could not find normalized switch variable to match jumptable */
-      // The unsigned range check rejects opcodes below -1; -1 selects index zero.
-      switch(native_animation_opcode_dispatch_435284[static_cast<int>(instruction->opcode) + 1]) {
-      default: {
-        goto switchD_0042b8cc_caseD_a0;
-      }
-      case 0: {
+      switch (instruction->opcode) {
+      default: break;
+      case -1:
+      case 0x1: {
         base.flags.bits_02.bit_10 = 0;
         base.field_28 = 0xffffffff;
         goto LAB_00434fd1;
       }
-      case 1: {
+      case 0x2: {
         base.field_28 = 0xffffffff;
         goto LAB_00434fb5;
       }
-      case 0x68: {
+      case 0x1b0: {
         std::uint32_t local_554;
         if ((instruction->operand_flags & 1U) != 0) {
           local_554 = this->integer_value((&instruction->first_operand)[0]);
@@ -128,7 +118,7 @@ switchD_0042b8cc_caseD_a0:
              base.flags.word_04 & 0xfffffeff | (local_554 & 1) << 8;
         break;
       }
-      case 0x72: {
+      case 0x1f4: {
         AnimationFile* local_57c;
         Animation* local_780;
         std::uint32_t local_558;
@@ -143,7 +133,7 @@ switchD_0042b8cc_caseD_a0:
         local_57c->spawn_child(local_558,local_780,0);
         break;
       }
-      case 0x77: {
+      case 0x1f9: {
         AnimationFile* local_584;
         std::uint32_t local_55c;
         std::uint32_t local_560;
@@ -189,7 +179,7 @@ switchD_0042b8cc_caseD_a0:
         }
         break;
       }
-      case 0x7c: {
+      case 0x1fe: {
         AnimationFile* local_590;
         std::uint32_t local_574;
         std::uint32_t local_570;
@@ -219,7 +209,7 @@ switchD_0042b8cc_caseD_a0:
             : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         break;
       }
-      case 0x74: {
+      case 0x1f6: {
         AnimationFile* local_59c;
         Animation* local_598;
         std::uint32_t local_fc;
@@ -234,7 +224,7 @@ switchD_0042b8cc_caseD_a0:
         local_59c->spawn_child(local_fc,local_598,2);
         break;
       }
-      case 0x73: {
+      case 0x1f5: {
         AnimationFile* local_5a4;
         Animation* local_5a0;
         std::uint32_t local_100;
@@ -249,7 +239,7 @@ switchD_0042b8cc_caseD_a0:
         local_5a4->spawn_child(local_100,local_5a0,4);
         break;
       }
-      case 0x75: {
+      case 0x1f7: {
         AnimationFile* local_5ac;
         Animation* local_5a8;
         std::uint32_t local_104;
@@ -264,7 +254,7 @@ switchD_0042b8cc_caseD_a0:
         local_5ac->spawn_child(local_104,local_5a8,6);
         break;
       }
-      case 0x7b: {
+      case 0x1fd: {
         std::uint32_t *puVar5;
         std::uint32_t *puVar10;
         if (parent_55c != nullptr) {
@@ -272,7 +262,7 @@ switchD_0042b8cc_caseD_a0:
         }
         break;
       }
-      case 0x78: {
+      case 0x1fa: {
         AnimationFile* local_5b4;
         Animation* local_114;
         std::uint32_t local_108;
@@ -295,7 +285,7 @@ switchD_0042b8cc_caseD_a0:
         local_114->base.vector_484.y = local_a8.y;
         break;
       }
-      case 0x76: {
+      case 0x1f8: {
         AnimationFile* local_5c0;
         Animation* local_5bc;
         std::uint32_t local_118;
@@ -310,7 +300,7 @@ switchD_0042b8cc_caseD_a0:
         local_5c0->spawn_child_and_update(local_118,local_5bc,0);
         break;
       }
-      case 0x7a: {
+      case 0x1fc: {
         std::uint32_t local_11c;
         EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);
         Animation* const local_5c4 = this;
@@ -326,7 +316,7 @@ switchD_0042b8cc_caseD_a0:
             local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this);
         break;
       }
-      case 0x47: {
+      case 0x13f: {
         AnimationFile* local_5ec;
         float local_5e0;
         float local_5dc;
@@ -393,7 +383,7 @@ switchD_0042b8cc_caseD_a0:
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
         break;
       }
-      case 0x34: {
+      case 0x12c: {
         int sprite_index;
         base.flags.bits_02.bit_10 = 1;
         if (field_5e0 != nullptr) {
@@ -417,7 +407,7 @@ switchD_0042b8cc_caseD_a0:
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
         break;
       }
-      case 0x35: {
+      case 0x12d: {
         int sprite_index;
         base.flags.bits_02.bit_10 = 1;
         if (field_5e0 != nullptr) {
@@ -447,7 +437,7 @@ switchD_0042b8cc_caseD_a0:
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
         break;
       }
-      case 0x4a: {
+      case 0x192: {
         float local_14c;
         float local_148;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -467,7 +457,7 @@ switchD_0042b8cc_caseD_a0:
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x6a: {
+      case 0x1b2: {
         float local_154;
         float local_150;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -487,7 +477,7 @@ switchD_0042b8cc_caseD_a0:
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x65: {
+      case 0x1ad: {
         float local_15c;
         float local_158;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -507,7 +497,7 @@ switchD_0042b8cc_caseD_a0:
         base.flags.word_04 = base.flags.word_04 | 8;
         break;
       }
-      case 0x4b: {
+      case 0x193: {
         std::uint32_t local_160;
         if ((instruction->operand_flags & 1U) != 0) {
           local_160 = this->integer_value((&instruction->first_operand)[0]);
@@ -518,7 +508,7 @@ switchD_0042b8cc_caseD_a0:
         base.channels_490.alpha = (std::uint8_t)local_160;
         break;
       }
-      case 0x4c: {
+      case 0x194: {
         std::uint32_t local_16c;
         std::uint32_t local_168;
         std::uint32_t local_164;
@@ -545,7 +535,7 @@ switchD_0042b8cc_caseD_a0:
         base.channels_490.blue = (std::uint8_t)local_16c;
         break;
       }
-      case 0x4d: {
+      case 0x195: {
         std::uint32_t local_170;
         if ((instruction->operand_flags & 1U) != 0) {
           local_170 = this->integer_value((&instruction->first_operand)[0]);
@@ -556,7 +546,7 @@ switchD_0042b8cc_caseD_a0:
         base.channels_494.alpha = (std::uint8_t)local_170;
         break;
       }
-      case 0x4e: {
+      case 0x196: {
         std::uint32_t local_17c;
         std::uint32_t local_178;
         std::uint32_t local_174;
@@ -583,12 +573,12 @@ switchD_0042b8cc_caseD_a0:
         base.channels_494.blue = (std::uint8_t)local_17c;
         break;
       }
-      case 0x26: {
+      case 0xc8: {
         (timer_4c8=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[1])));
         base.field_28 = (&instruction->first_operand)[0];
         goto LAB_0042b831;
       }
-      case 0x27: {
+      case 0xc9: {
         int *local_180;
         std::uint32_t local_184;
         local_180 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
@@ -606,19 +596,19 @@ switchD_0042b8cc_caseD_a0:
         }
         break;
       }
-      case 0x3c: {
+      case 0x134: {
         base.flags.bits_08.other_6_7 ^= 1;
         base.vector_50.x = base.vector_50.x * native_negative_one;
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x3d: {
+      case 0x135: {
         base.flags.bits_08.other_6_7 ^= 2;
         base.vector_50.y = base.vector_50.y * native_negative_one;
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x70: {
+      case 0x1b8: {
         if ((base.flags.bits_08.other_6_7 & 1) != 0) {
           base.vector_50.x = base.vector_50.x * native_negative_one;
         }
@@ -629,27 +619,27 @@ switchD_0042b8cc_caseD_a0:
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x43: {
+      case 0x13b: {
         base.flags.word_04 =
              base.flags.word_04 & 0xfeffffff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 0x18;
         break;
       }
-      case 0x44: {
+      case 0x13c: {
         base.flags.word_04 = base.flags.word_04 | 1;
         break;
       }
-      case 0x45: {
+      case 0x13d: {
         base.flags.word_04 = base.flags.word_04 & 0xfffffffe;
         break;
       }
-      case 0x6f: {
+      case 0x1b7: {
         base.flags.word_04 =
              base.flags.word_04 & 0xffefffff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 0x14;
         base.field_4b8 = (reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         base.field_4bc = (reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         break;
       }
-      case 0x49: {
+      case 0x191: {
         float local_190;
         float local_18c;
         float local_188;
@@ -677,7 +667,7 @@ switchD_0042b8cc_caseD_a0:
         base.flags.word_04 = base.flags.word_04 | 2;
         break;
       }
-      case 0x57: {
+      case 0x19f: {
         float local_19c;
         float local_198;
         float local_194;
@@ -702,7 +692,7 @@ switchD_0042b8cc_caseD_a0:
         this->set_rotation_speed(local_19c, local_198, local_194);
         break;
       }
-      case 0x58: {
+      case 0x1a0: {
         float local_1a4;
         float local_1a0;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -720,7 +710,7 @@ switchD_0042b8cc_caseD_a0:
         this->set_scale_speed(local_1a4, local_1a0);
         break;
       }
-      case 0x59: {
+      case 0x1a1: {
         std::uint32_t local_1a8;
         std::uint8_t local_cf;
         std::uint8_t local_ce;
@@ -735,11 +725,11 @@ switchD_0042b8cc_caseD_a0:
         reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel_438c60(local_1a8, 0, local_cf, local_ce);
         break;
       }
-      case 0x37: {
+      case 0x12f: {
         base.flags.bytes_00.flag_byte_01 = (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x48: {
+      case 0x190: {
         if ((base.flags.word_04 >> 6 & 1) == 0) {
           base.vector_2c = Vector3(
               (instruction->operand_flags & 1U) != 0
@@ -766,7 +756,7 @@ switchD_0042b8cc_caseD_a0:
         }
         break;
       }
-      case 0x71: {
+      case 0x1b9: {
         float local_1cc;
         float local_1c8;
         float local_1c4;
@@ -791,7 +781,7 @@ switchD_0042b8cc_caseD_a0:
         base.vector_484 = Vector3(local_1cc,local_1c8,local_1c4);
         break;
       }
-      case 0x6c: {
+      case 0x1b4: {
         float local_1d4;
         float local_1d0;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -810,7 +800,7 @@ switchD_0042b8cc_caseD_a0:
         base.vector_80.y = local_1d4;
         break;
       }
-      case 0x6d: {
+      case 0x1b5: {
         std::uint32_t local_1d8;
         if ((instruction->operand_flags & 1U) == 0) {
           local_1d8 = (&instruction->first_operand)[0];
@@ -821,7 +811,7 @@ switchD_0042b8cc_caseD_a0:
         base.flags.field_0a = base.flags.field_0a & 0xe3 | ((std::uint8_t)local_1d8 & 7) << 2;
         break;
       }
-      case 4: {
+      case 0x6: {
         Timer& target_timer = timer_4c8;
         std::uint32_t local_1dc;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -833,10 +823,10 @@ switchD_0042b8cc_caseD_a0:
         target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)));
         break;
       }
-      case 3:
+      case 0x4:
         base.flags.bits_02.bit_10 = 0;
         [[fallthrough]];
-      case 2: {
+      case 0x3: {
         AnmInstruction *local_f0;
         AnmInstruction *scan_instruction;
         AnimationFile* local_614;
@@ -889,24 +879,24 @@ LAB_0042df8e:
         base.flags.bits_02.bit_10 = 1;
         goto LAB_0042b831;
       }
-      case 5: {
+      case 0x7: {
         timer_4c8.set_from_current(base.timer);
         base.field_28 = base.field_10;
         goto LAB_0042b831;
       }
-      case 0x3e: {
+      case 0x136: {
         base.flags.bits_02.bit_10 =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand) != std::uint8_t{0};
         break;
       }
-      case 0x5d: {
+      case 0x1a5: {
         // The two packed 16-bit operands update the horizontal/vertical
         // corner-anchor indices consumed by the native draw/corner paths.
         base.flags.horizontal_anchor = (std::uint32_t)(std::uint16_t)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0];
         base.flags.vertical_anchor = (std::uint32_t)(std::uint16_t)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[1];
         break;
       }
-      case 0x61: {
+      case 0x1a9: {
         float local_1e4;
         if ((instruction->operand_flags & 1U) == 0) {
           local_1e4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
@@ -918,7 +908,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 0x80000;
         break;
       }
-      case 0x62: {
+      case 0x1aa: {
         float local_1e8;
         if ((instruction->operand_flags & 1U) == 0) {
           local_1e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
@@ -930,22 +920,22 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 0x80000;
         break;
       }
-      case 0x39: {
+      case 0x131: {
         base.flags.bits_04.depth_write_disabled =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
-      case 0x3a: {
+      case 0x132: {
         base.flags.bits_09.other_09_bit_1 =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
-      case 0x3f: {
+      case 0x137: {
         base.flags.bits_08.other_2_3 =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
-      case 0x4f: {
+      case 0x197: {
 
         float local_1f8;
         float local_1f4;
@@ -1006,7 +996,7 @@ LAB_0042df8e:
         base.interpolation_8c.reset_timer();
         break;
       }
-      case 0x69: {
+      case 0x1b1: {
 
         std::uint32_t local_1fc;
         auto* local_duration_owner = &base.interpolation_8c;
@@ -1050,7 +1040,7 @@ LAB_0042df8e:
         base.interpolation_8c.reset_timer();
         break;
       }
-      case 0x5c: {
+      case 0x1a4: {
         float local_21c;
         Vector3 local_90;
         Vector3 local_9c;
@@ -1150,7 +1140,7 @@ LAB_0042df8e:
         base.interpolation_8c.reset_timer();
         break;
       }
-      case 0x50: {
+      case 0x198: {
         std::uint32_t local_670;
         std::uint32_t local_23c;
         Color3 current_color(base.channels_490.red,base.channels_490.green,base.channels_490.blue);
@@ -1175,7 +1165,7 @@ LAB_0042df8e:
             local_23c,local_670,current_color,target_color);
         break;
       }
-      case 0x51: {
+      case 0x199: {
         std::uint32_t local_674;
         std::uint32_t local_244;
         std::uint32_t local_240;
@@ -1197,7 +1187,7 @@ LAB_0042df8e:
         reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel_438c60(local_244, local_674, local_d0, (std::uint8_t)local_240);
         break;
       }
-      case 0x55: {
+      case 0x19d: {
         std::uint32_t local_678;
         std::uint32_t local_254;
         Color3 current_color(base.channels_494.red,base.channels_494.green,base.channels_494.blue);
@@ -1222,7 +1212,7 @@ LAB_0042df8e:
             local_254,local_678,current_color,target_color);
         break;
       }
-      case 0x56: {
+      case 0x19e: {
         std::uint32_t local_67c;
         std::uint32_t local_25c;
         std::uint32_t local_258;
@@ -1244,7 +1234,7 @@ LAB_0042df8e:
         reinterpret_cast<NativeAnimationColorConfigView*>(this)->interpolate_secondary_alpha_438bd0(local_25c, local_67c, local_d1, (std::uint8_t)local_258);
         break;
       }
-      case 0x52: {
+      case 0x19a: {
 
         float local_26c;
         float local_268;
@@ -1297,7 +1287,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 2;
         break;
       }
-      case 0x53: {
+      case 0x19b: {
 
         auto* local_duration_owner = &base.interpolation_1b4;
 
@@ -1321,7 +1311,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 2;
         break;
       }
-      case 0x54: {
+      case 0x19c: {
 
         std::uint32_t local_6b4;
         std::uint32_t local_280;
@@ -1354,7 +1344,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x6b: {
+      case 0x1b3: {
 
         std::uint32_t local_6bc;
         std::uint32_t local_28c;
@@ -1387,7 +1377,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
-      case 0x66: {
+      case 0x1ae: {
 
         std::uint32_t local_6c4;
         std::uint32_t local_298;
@@ -1420,7 +1410,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 8;
         break;
       }
-      case 99: {
+      case 0x1ab: {
 
         std::uint32_t local_29c;
 
@@ -1454,7 +1444,7 @@ LAB_0042df8e:
         base.interpolation_320.reset_timer();
         break;
       }
-      case 100: {
+      case 0x1ac: {
 
         auto* local_6ec = &base.interpolation_34c;
         std::uint32_t local_2a4;
@@ -1487,19 +1477,19 @@ LAB_0042df8e:
         base.interpolation_34c.reset_timer();
         break;
       }
-      case 0x36: {
+      case 0x12e: {
         base.flags.bytes_00.animation_mode = (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0];
         base.flags.byte_08 = base.flags.byte_08 & 0xcf;
         break;
       }
-      case 0x5e: {
+      case 0x1a6: {
         base.vector_2c = vector_5bc;
         vector_5bc.x = 0.0f;
         vector_5bc.y = 0.0f;
         vector_5bc.z = 0.0f;
         break;
       }
-      case 0x7d: {
+      case 0x258: {
         std::uint32_t local_2ac;
         base.flags.bytes_00.animation_mode = 9;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1511,7 +1501,7 @@ LAB_0042df8e:
         this->allocate_geometry(local_2ac * sizeof(SpriteTexturedVertex) * 2);
         break;
       }
-      case 0x9e: {
+      case 0x279: {
         std::uint32_t local_2b0;
         base.flags.bytes_00.animation_mode = 0x2f;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1526,7 +1516,7 @@ LAB_0042df8e:
             : (&instruction->first_operand)[0];
         break;
       }
-      case 0x9f: {
+      case 0x27a: {
         base.flags.bytes_00.animation_mode = 0x30;
         this->allocate_geometry(0x54);
         base.variables.field_10 = (instruction->operand_flags & 1U) != 0
@@ -1534,7 +1524,7 @@ LAB_0042df8e:
             : (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         break;
       }
-      case 0x7e: {
+      case 0x259: {
         std::uint32_t local_2bc;
         base.flags.bytes_00.animation_mode = 0xd;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1546,7 +1536,7 @@ LAB_0042df8e:
         this->allocate_geometry(local_2bc * sizeof(SpriteTexturedVertex) * 2);
         break;
       }
-      case 0x7f: {
+      case 0x25a: {
         std::uint32_t local_2c0;
         base.flags.bytes_00.animation_mode = 0xe;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1558,7 +1548,7 @@ LAB_0042df8e:
         this->allocate_geometry(local_2c0 * sizeof(SpriteTexturedVertex) * 2);
         break;
       }
-      case 0x86: {
+      case 0x261: {
         std::uint32_t local_2c4;
         base.flags.bytes_00.animation_mode = 0x18;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1570,7 +1560,7 @@ LAB_0042df8e:
         this->allocate_geometry(local_2c4 * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
-      case 0x87: {
+      case 0x262: {
         std::uint32_t local_2c8;
         base.flags.bytes_00.animation_mode = 0x19;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1582,7 +1572,7 @@ LAB_0042df8e:
         this->allocate_geometry(local_2c8 * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
-      case 0x5a: {
+      case 0x1a2: {
         Vector3 corners[4];
         this->project_corners(corners);
         normalize_coordinates_438eb0(&base.vectors_378[0],reinterpret_cast<const Vector2*>(&corners[0]));
@@ -1593,7 +1583,7 @@ LAB_0042df8e:
         base.vector_398.y=base.vectors_378[1].y-base.vectors_378[0].y;
         break;
       }
-      case 0x5b: {
+      case 0x1a3: {
         std::uint32_t local_2cc;
         if ((instruction->operand_flags & 1U) == 0) {
           local_2cc = (&instruction->first_operand)[0];
@@ -1605,7 +1595,7 @@ LAB_0042df8e:
              base.flags.word_04 & 0xfffff7ff | (local_2cc & 1) << 0xb;
         break;
       }
-      case 0x80: {
+      case 0x25b: {
         float local_2d4;
         float local_2d0;
         base.flags.bytes_00.animation_mode = 0x10;
@@ -1625,7 +1615,7 @@ LAB_0042df8e:
         base.vector_70.y = local_2d4;
         break;
       }
-      case 0x83: {
+      case 0x25e: {
         float local_2dc;
         float local_2d8;
         base.flags.bytes_00.animation_mode = 0x14;
@@ -1645,7 +1635,7 @@ LAB_0042df8e:
         base.vector_70.y = local_2dc;
         break;
       }
-      case 0x84: {
+      case 0x25f: {
         float local_2e4;
         float local_2e0;
         base.flags.bytes_00.animation_mode = 0x15;
@@ -1665,7 +1655,7 @@ LAB_0042df8e:
         base.vector_70.y = local_2e4;
         break;
       }
-      case 0x85: {
+      case 0x260: {
         float local_2ec;
         float local_2e8;
         base.flags.bytes_00.animation_mode = 0x16;
@@ -1685,7 +1675,7 @@ LAB_0042df8e:
         base.vector_70.y = local_2ec;
         break;
       }
-      case 0x8a: {
+      case 0x265: {
         float local_2f4;
         float local_2f0;
         base.flags.bytes_00.animation_mode = 0x1a;
@@ -1705,7 +1695,7 @@ LAB_0042df8e:
         base.vector_70.y = local_2f4;
         break;
       }
-      case 0x89: {
+      case 0x264: {
         float local_2fc;
         float local_2f8;
         base.flags.bytes_00.animation_mode = 0x1b;
@@ -1725,7 +1715,7 @@ LAB_0042df8e:
         base.vector_70.y = local_2fc;
         break;
       }
-      case 0x81: {
+      case 0x25c: {
         std::uint32_t local_304;
         float local_300;
         base.flags.bytes_00.animation_mode = 0x11;
@@ -1745,7 +1735,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_304;
         break;
       }
-      case 0x94: {
+      case 0x26f: {
         std::uint32_t local_314;
         float local_310;
         float local_30c;
@@ -1781,7 +1771,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_314;
         break;
       }
-      case 0x95: {
+      case 0x270: {
         std::uint32_t local_324;
         float local_320;
         float local_31c;
@@ -1817,7 +1807,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_324;
         break;
       }
-      case 0x96: {
+      case 0x271: {
         std::uint32_t local_338;
         float local_334;
         float local_330;
@@ -1861,7 +1851,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_338;
         break;
       }
-      case 0x97: {
+      case 0x272: {
         std::uint32_t local_34c;
         float local_348;
         float local_344;
@@ -1905,7 +1895,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_34c;
         break;
       }
-      case 0x98: {
+      case 0x273: {
         std::uint32_t local_360;
         float local_35c;
         float local_358;
@@ -1949,7 +1939,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_360;
         break;
       }
-      case 0x82: {
+      case 0x25d: {
         std::uint32_t local_368;
         float local_364;
         base.flags.bytes_00.animation_mode = 0x12;
@@ -1969,7 +1959,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_368;
         break;
       }
-      case 0x88: {
+      case 0x263: {
         std::uint32_t local_374;
         float local_370;
         float local_36c;
@@ -1997,7 +1987,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_374;
         break;
       }
-      case 0x8c: {
+      case 0x267: {
         std::uint32_t local_380;
         float local_37c;
         float local_378;
@@ -2025,7 +2015,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_380;
         break;
       }
-      case 0x8d: {
+      case 0x268: {
         std::uint32_t local_38c;
         float local_388;
         float local_384;
@@ -2053,7 +2043,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_38c;
         break;
       }
-      case 0x8e: {
+      case 0x269: {
         std::uint32_t local_394;
         float local_390;
         base.flags.bytes_00.animation_mode = 0x1f;
@@ -2073,7 +2063,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_394;
         break;
       }
-      case 0x90: {
+      case 0x26b: {
         std::uint32_t local_39c;
         float local_398;
         base.flags.bytes_00.animation_mode = 0x21;
@@ -2093,7 +2083,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_39c;
         break;
       }
-      case 0x91: {
+      case 0x26c: {
         std::uint32_t local_3a8;
         float local_3a4;
         float local_3a0;
@@ -2121,7 +2111,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3a8;
         break;
       }
-      case 0x92: {
+      case 0x26d: {
         std::uint32_t local_3b4;
         float local_3b0;
         float local_3ac;
@@ -2149,7 +2139,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3b4;
         break;
       }
-      case 0x93: {
+      case 0x26e: {
         std::uint32_t local_3c0;
         float local_3bc;
         float local_3b8;
@@ -2177,7 +2167,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3c0;
         break;
       }
-      case 0x99: {
+      case 0x274: {
         std::uint32_t local_3c8;
         float local_3c4;
         base.flags.bytes_00.animation_mode = 0x2a;
@@ -2197,7 +2187,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3c8 << 1;
         break;
       }
-      case 0x9a: {
+      case 0x275: {
         std::uint32_t local_3d0;
         float local_3cc;
         base.flags.bytes_00.animation_mode = 0x2b;
@@ -2217,7 +2207,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3d0 << 1;
         break;
       }
-      case 0x9b: {
+      case 0x276: {
         std::uint32_t local_3dc;
         float local_3d8;
         float local_3d4;
@@ -2245,7 +2235,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3dc << 1;
         break;
       }
-      case 0x9c: {
+      case 0x277: {
         std::uint32_t local_3e8;
         float local_3e4;
         float local_3e0;
@@ -2273,7 +2263,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3e8 << 1;
         break;
       }
-      case 0x9d: {
+      case 0x278: {
         std::uint32_t local_3f4;
         float local_3f0;
         float local_3ec;
@@ -2301,7 +2291,7 @@ LAB_0042df8e:
         base.variables.field_00 = local_3f4 << 1;
         break;
       }
-      case 0x8b: {
+      case 0x266: {
         float local_3fc;
         float local_3f8;
         base.flags.bytes_00.animation_mode = 0x1c;
@@ -2321,11 +2311,11 @@ LAB_0042df8e:
         base.vector_70.y = local_3fc;
         break;
       }
-      case 0x8f: {
+      case 0x26a: {
         base.flags.bytes_00.animation_mode = 0x20;
         break;
       }
-      case 0x79: {
+      case 0x1fb: {
         std::uint32_t local_400;
         if ((instruction->operand_flags & 1U) != 0) {
           local_400 = this->integer_value((&instruction->first_operand)[0]);
@@ -2337,7 +2327,7 @@ LAB_0042df8e:
              base.flags.word_04 & 0xffffefff | (local_400 & 1) << 0xc;
         break;
       }
-      case 0x40: {
+      case 0x138: {
         std::uint32_t local_408;
         std::uint32_t local_404;
         if ((instruction->operand_flags & 1U) == 0) {
@@ -2356,7 +2346,7 @@ LAB_0042df8e:
         base.flags.byte_09 = base.flags.byte_09 & 0x9f | ((std::uint8_t)local_408 & 3) << 5;
         break;
       }
-      case 0x41: {
+      case 0x139: {
         std::uint32_t local_40c;
         if ((instruction->operand_flags & 1U) == 0) {
           local_40c = (&instruction->first_operand)[0];
@@ -2368,7 +2358,7 @@ LAB_0042df8e:
         base.flags.word_04 = base.flags.word_04 | 0x800000;
         break;
       }
-      case 0x42: {
+      case 0x13a: {
         std::uint32_t local_410;
         if ((instruction->operand_flags & 1U) == 0) {
           local_410 = (&instruction->first_operand)[0];
@@ -2380,7 +2370,7 @@ LAB_0042df8e:
              base.flags.word_04 & 0xffffffdf | (local_410 & 1) << 5;
         break;
       }
-      case 0x46: {
+      case 0x13e: {
         std::uint32_t local_414;
         if ((instruction->operand_flags & 1U) == 0) {
           local_414 = (&instruction->first_operand)[0];
@@ -2392,7 +2382,7 @@ LAB_0042df8e:
              base.flags.word_04 & 0xffbfffff | (local_414 & 1) << 0x16;
         break;
       }
-      case 6: {
+      case 0x64: {
         std::uint32_t local_418;
         if ((instruction->operand_flags & 2U) != 0) {
           local_418 = this->integer_value((&instruction->first_operand)[1]);
@@ -2403,7 +2393,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_418;
         break;
       }
-      case 7: {
+      case 0x65: {
         float local_41c;
         if ((instruction->operand_flags & 2U) != 0) {
           local_41c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
@@ -2414,7 +2404,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_41c;
         break;
       }
-      case 0x12: {
+      case 0x70: {
         std::uint32_t local_424;
         std::uint32_t local_420;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2432,7 +2422,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_420 + local_424;
         break;
       }
-      case 0x13: {
+      case 0x71: {
         float local_710;
         float local_42c;
         float local_428;
@@ -2452,7 +2442,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_710;
         break;
       }
-      case 0x14: {
+      case 0x72: {
         std::uint32_t local_434;
         std::uint32_t local_430;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2470,7 +2460,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_430 - local_434;
         break;
       }
-      case 0x15: {
+      case 0x73: {
         float local_714;
         float local_43c;
         float local_438;
@@ -2490,7 +2480,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_714;
         break;
       }
-      case 0x16: {
+      case 0x74: {
         std::uint32_t local_444;
         std::uint32_t local_440;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2508,7 +2498,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_440 * local_444;
         break;
       }
-      case 0x17: {
+      case 0x75: {
         float local_718;
         float local_44c;
         float local_448;
@@ -2528,7 +2518,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_718;
         break;
       }
-      case 0x18: {
+      case 0x76: {
         std::uint32_t local_454;
         std::uint32_t local_450;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2546,7 +2536,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)local_450 / (int)local_454;
         break;
       }
-      case 0x19: {
+      case 0x77: {
         float local_71c;
         float local_45c;
         float local_458;
@@ -2566,7 +2556,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_71c;
         break;
       }
-      case 0x1a: {
+      case 0x78: {
         std::uint32_t local_464;
         std::uint32_t local_460;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2584,7 +2574,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)local_460 % (int)local_464;
         break;
       }
-      case 0x1b: {
+      case 0x79: {
         float local_720;
         float local_46c;
         float local_468;
@@ -2604,7 +2594,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_720;
         break;
       }
-      case 8: {
+      case 0x66: {
         int *local_474;
         std::uint32_t local_470;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2617,7 +2607,7 @@ LAB_0042df8e:
         *local_474 = *local_474 + local_470;
         break;
       }
-      case 9: {
+      case 0x67: {
         float *local_47c;
         float local_478;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2630,7 +2620,7 @@ LAB_0042df8e:
         *local_47c = *local_47c + local_478;
         break;
       }
-      case 10: {
+      case 0x68: {
         int *local_484;
         std::uint32_t local_480;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2643,7 +2633,7 @@ LAB_0042df8e:
         *local_484 = *local_484 - local_480;
         break;
       }
-      case 0xb: {
+      case 0x69: {
         float *local_48c;
         float local_488;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2656,7 +2646,7 @@ LAB_0042df8e:
         *local_48c = *local_48c - local_488;
         break;
       }
-      case 0xc: {
+      case 0x6a: {
         int *local_494;
         std::uint32_t local_490;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2669,7 +2659,7 @@ LAB_0042df8e:
         *local_494 = *local_494 * local_490;
         break;
       }
-      case 0xd: {
+      case 0x6b: {
         float *local_49c;
         float local_498;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2682,7 +2672,7 @@ LAB_0042df8e:
         *local_49c = *local_49c * local_498;
         break;
       }
-      case 0xe: {
+      case 0x6c: {
         int *local_4a4;
         std::uint32_t local_4a0;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2695,7 +2685,7 @@ LAB_0042df8e:
         *local_4a4 = *local_4a4 / (int)local_4a0;
         break;
       }
-      case 0xf: {
+      case 0x6d: {
         float *local_4ac;
         float local_4a8;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2708,7 +2698,7 @@ LAB_0042df8e:
         *local_4ac = *local_4ac / local_4a8;
         break;
       }
-      case 0x10: {
+      case 0x6e: {
         int *local_4b4;
         std::uint32_t local_4b0;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2721,7 +2711,7 @@ LAB_0042df8e:
         *local_4b4 = *local_4b4 % (int)local_4b0;
         break;
       }
-      case 0x11: {
+      case 0x6f: {
         float local_724;
         float local_4bc;
         float local_4b8;
@@ -2741,7 +2731,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_724;
         break;
       }
-      case 0x1c: {
+      case 0x7a: {
         std::uint32_t local_728;
         std::uint32_t local_4c0;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2754,7 +2744,7 @@ LAB_0042df8e:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_728;
         break;
       }
-      case 0x1d: {
+      case 0x7b: {
         float local_72c;
         float local_4c4;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2767,7 +2757,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_72c;
         break;
       }
-      case 0x1e: {
+      case 0x7c: {
         float local_730;
         float local_4c8;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2780,7 +2770,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_730;
         break;
       }
-      case 0x1f: {
+      case 0x7d: {
         float local_734;
         float local_4cc;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2793,7 +2783,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_734;
         break;
       }
-      case 0x20: {
+      case 0x7e: {
         float local_738;
         float local_4d0;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2806,7 +2796,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_738;
         break;
       }
-      case 0x21: {
+      case 0x7f: {
         float local_73c;
         float local_4d4;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2819,7 +2809,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_73c;
         break;
       }
-      case 0x22: {
+      case 0x80: {
         float local_740;
         float local_4d8;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2832,7 +2822,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_740;
         break;
       }
-      case 0x23: {
+      case 0x81: {
         float local_744;
         float local_4dc;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2845,7 +2835,7 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_744;
         break;
       }
-      case 0x24: {
+      case 0x82: {
         float *local_74c;
         float *local_748;
         float local_4e4;
@@ -2871,7 +2861,7 @@ LAB_0042df8e:
         polar_components(local_74c,local_748,local_4e4,local_4e0);
         break;
       }
-      case 0x25: {
+      case 0x83: {
         float local_760;
         float local_75c;
         float local_758;
@@ -2893,35 +2883,35 @@ LAB_0042df8e:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = local_c0.y;
         break;
       }
-      case 0x6e: {
+      case 0x1b6: {
         base.flags.bits_0b.viewport_placement_mode =
             reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x67: {
+      case 0x1af: {
         base.flags.word_04 =
              base.flags.word_04 & 0xffffff7f | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 7;
         break;
       }
-      case 0x38: {
+      case 0x130: {
         this->set_layer((std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]));
         break;
       }
-      case 0x5f: {
+      case 0x1a7: {
         base.flags.bits_09.color_mode =
             reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x60: {
+      case 0x1a8: {
         base.flags.field_0a = base.flags.field_0a & 0x1f | (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0] << 5;
         break;
       }
-      case 0x3b: {
+      case 0x133: {
         base.flags.word_04 =
              base.flags.word_04 & 0xfffffdff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 9;
         break;
       }
-      case 0x28: {
+      case 0xca: {
         std::uint32_t local_4f8;
         std::uint32_t local_4f4;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2939,7 +2929,7 @@ LAB_0042df8e:
         if (local_4f4 == local_4f8) goto LAB_00434d6a;
         break;
       }
-      case 0x29: {
+      case 0xcb: {
         float local_500;
         float local_4fc;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2957,7 +2947,7 @@ LAB_0042df8e:
         if (local_4fc == local_500) goto LAB_00434d6a;
         break;
       }
-      case 0x2a: {
+      case 0xcc: {
         std::uint32_t local_508;
         std::uint32_t local_504;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2975,7 +2965,7 @@ LAB_0042df8e:
         if (local_504 != local_508) goto LAB_00434d6a;
         break;
       }
-      case 0x2b: {
+      case 0xcd: {
         float local_510;
         float local_50c;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2993,7 +2983,7 @@ LAB_0042df8e:
         if (local_50c != local_510) goto LAB_00434d6a;
         break;
       }
-      case 0x2c: {
+      case 0xce: {
         std::uint32_t local_518;
         std::uint32_t local_514;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3011,7 +3001,7 @@ LAB_0042df8e:
         if ((int)local_514 < (int)local_518) goto LAB_00434d6a;
         break;
       }
-      case 0x2d: {
+      case 0xcf: {
         float local_520;
         float local_51c;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3029,7 +3019,7 @@ LAB_0042df8e:
         if (local_520 < local_51c) goto LAB_00434d6a;
         break;
       }
-      case 0x2e: {
+      case 0xd0: {
         std::uint32_t local_528;
         std::uint32_t local_524;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3047,7 +3037,7 @@ LAB_0042df8e:
         if ((int)local_524 <= (int)local_528) goto LAB_00434d6a;
         break;
       }
-      case 0x2f: {
+      case 0xd1: {
         float local_530;
         float local_52c;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3065,7 +3055,7 @@ LAB_0042df8e:
         if (local_530 <= local_52c) goto LAB_00434d6a;
         break;
       }
-      case 0x30: {
+      case 0xd2: {
         std::uint32_t local_538;
         std::uint32_t local_534;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3083,7 +3073,7 @@ LAB_0042df8e:
         if ((int)local_534 > (int)local_538) goto LAB_00434d6a;
         break;
       }
-      case 0x31: {
+      case 0xd3: {
         float local_540;
         float local_53c;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3101,7 +3091,7 @@ LAB_0042df8e:
         if (local_540 < local_53c) goto LAB_00434d6a;
         break;
       }
-      case 0x32: {
+      case 0xd4: {
         std::uint32_t local_548;
         std::uint32_t local_544;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3119,7 +3109,7 @@ LAB_0042df8e:
         if ((int)local_544 >= (int)local_548) goto LAB_00434d6a;
         break;
       }
-      case 0x33: {
+      case 0xd5: {
         float local_550;
         float local_54c;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -3134,13 +3124,14 @@ LAB_0042df8e:
         else {
           local_550 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (!(local_550 <= local_54c)) goto LAB_00434dad;
-      }
-      }
+        if (local_550 <= local_54c) goto LAB_00434d6a;
+        break;
 LAB_00434d6a:
-      timer_4c8 = static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[3]));
-      base.field_28 = (&instruction->first_operand)[2];
-      goto LAB_0042b831;
+        timer_4c8 = static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[3]));
+        base.field_28 = (&instruction->first_operand)[2];
+        goto LAB_0042b831;
+      }
+      }
 LAB_00434dad:
       base.field_28 = (std::uint32_t)(std::uint16_t)instruction->byte_advance + base.field_28;
       goto LAB_0042b831;

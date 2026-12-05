@@ -1607,3 +1607,42 @@ frame 0x804, 505 ordered E8 targets and 72 post-call NOP ordinals
 are unchanged. Aggregate physical offset distance increases from
 9996 to 10261 due to the intervening one-byte layout shift.
 The focused probe passes. The parent remains NONEXACT.
+
+### 2026-12-05: natural sparse script-opcode switch
+
+The earlier source dispatched through a hand-maintained 636-byte remap
+array followed by a dense switch over indices 0..159. That reproduced
+the effect of the native table but not the compiler's input. Recover
+all 161 actual signed script opcode values directly from the verified
+native compressed map, including the shared -1 and 1 sentinel arm.
+Switch directly on instruction->opcode. Use an ordinary default break
+and a shared taken-comparison label within the last comparison arm.
+Unknown or out-of-range opcodes advance the instruction as before.
+
+With the locked MSVC /Od profile, this natural sparse switch produces
+the identical 636-byte remap (SHA-256 a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d),
+a 161-slot relocation-bearing jump table, and both native dispatch
+boundaries (+0x303 default, +0x308 first case). The compiler itself
+emits signed opcode extension, index normalization, unsigned bound
+check, byte lookup and indirect jump. Both table-base relocations are
+internal, and no external remap array is referenced. The earlier
+standalone data probe remains independent historical evidence; it is
+not the VM's dispatch implementation anymore.
+
+Controlled variants with an explicit default goto emitted duplicate
+jumps; omitting the default produced a long direct bounds-failure edge.
+The accepted ordinary default break and shared comparison label retain
+the native ordered COMISS/JB and all 505 call targets and 72 call NOPs.
+The three sprite-selection cases 47/34/35 now also match all their
+local lengths, instruction counts and E8 positions, without any
+special register-shaping operations. The focused probe checks actual
+script case coverage, generated table bytes, local table relocations,
+native dispatch forms and all earlier block invariants. Binary case
+numbers in historical diagnostics still denote compressed dispatch indices.
+
+Current COFF contribution: 40776B = 39496B executable code + 644B jump
+table + 636B generated map; native raw body 39470B, 8560 versus 8559
+heads, frame 0x804. Physical E8 matches 14 -> 41, total absolute E8
+offset distance 10261 -> 5024. This is compiler-generated data recovery,
+not a claim of byte-exact jump destinations or complete function replay.
+Only the Boss-local compile/probe was run.
