@@ -2104,14 +2104,23 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The original-path staged closure now includes 17/494 existing providers
-(379/1,745 units), plus the complete VM as a separate staged unit. This
-session added strict passing receipts for Interpolation.cpp (64 units),
+The original-path staged closure now includes 36/494 existing providers
+(628/1,745 units), plus the complete VM as a separate staged unit. The
+first continuation added strict receipts for Interpolation.cpp (64),
 AnimationPoolDrawCallbacks.cpp (52), TitleInf.cpp (45),
 FrontDrawSupport.cpp (29), AnimationOperands.cpp (8), and
-AnimationUpdates.cpp (4). The VM itself re-passed at its original source
-path: 39,470/39,470 coverage bytes and 40,752/40,752 complete contribution
-bytes. These complete object/receipt pairs are preserved under
+AnimationUpdates.cpp (4). The next 19 providers also passed at their
+original source paths: AnimationFileLoad1022 (15), AnimationCallback (9),
+AnimationDrawAccess (4), BulletStageReset (18), HitCtrlInf (16),
+IntrusiveLink (16), Item (16), CardTextCallback111 (15),
+ItemLifecycleAccess (14), HudGauge (14), FrontFrameSupport (14),
+Bomb (13), PlayerStateNativeAccessors (13), BulletController (12),
+DamageQueryProtocol (12), EclArguments (12), EclRuntimeLifetime (12),
+PlayerDeathProtocol (12), and PlayerShotBeamInterfaces (12).
+
+The VM itself re-passed at its original source path: 39,470/39,470
+coverage bytes and 40,752/40,752 complete contribution bytes. These
+complete object/receipt pairs are preserved under
 `.analysis/native-vm-migration-staging/validated/`; the temporary source
 and canonical-artifact changes were restored after each provider.
 
