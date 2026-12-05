@@ -717,6 +717,23 @@ def compile_candidate(original_targets):
  assert ncount==ccount,(ncount,ccount)
  assert len(re.findall(r'this->float_value\(reinterpret_cast<const float\*>\(&instruction->first_operand\)\[\d+\]\)',text))==156
  print(f'PASS native float operand reservation schedule: {ncount} push-before-indexed-load sites')
+ # Four arithmetic opcode results stay in XMM0 until the destination
+ # reference's arguments have been evaluated, then spill across the call.
+ for op,arith,home in ((0x13,'addss',0x70c),(0x15,'subss',0x710),(0x17,'mulss',0x714),(0x19,'divss',0x718)):
+  ns=native_switch_entries[op];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert (ne-ns,len(nb),ce-cs,len(cb))==(258,55,258,55)
+  for block,start in ((nb,ns),(cb,cs)):
+   seq=block[-16:]
+   assert seq[0].mnemonic==arith
+   assert seq[1].mnemonic=='push' and seq[1].op_str=='0'
+   spill=next(x for x in seq if x.mnemonic=='movss' and x.op_str==f'dword ptr [ebp - 0x{home:x}], xmm0')
+   assert spill.address-start==0xe4
+   assert block[-4].mnemonic=='call' and block[-4].address-start==0xec
+ print('PASS four float arithmetic opcodes: original result spill follows destination argument evaluation')
+
 
 
 

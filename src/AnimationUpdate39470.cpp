@@ -2319,7 +2319,6 @@ LAB_0042df8e:
         break;
       }
       case 0x71: {
-        float local_710;
         float local_42c;
         float local_428;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2334,8 +2333,7 @@ LAB_0042df8e:
         else {
           local_42c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_710 = local_428 + local_42c;
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_710;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_428 + local_42c;
         break;
       }
       case 0x72: {
@@ -2357,7 +2355,6 @@ LAB_0042df8e:
         break;
       }
       case 0x73: {
-        float local_714;
         float local_43c;
         float local_438;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2372,8 +2369,7 @@ LAB_0042df8e:
         else {
           local_43c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_714 = local_438 - local_43c;
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_714;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_438 - local_43c;
         break;
       }
       case 0x74: {
@@ -2395,7 +2391,6 @@ LAB_0042df8e:
         break;
       }
       case 0x75: {
-        float local_718;
         float local_44c;
         float local_448;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2410,8 +2405,7 @@ LAB_0042df8e:
         else {
           local_44c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_718 = local_448 * local_44c;
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_718;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_448 * local_44c;
         break;
       }
       case 0x76: {
@@ -2433,7 +2427,6 @@ LAB_0042df8e:
         break;
       }
       case 0x77: {
-        float local_71c;
         float local_45c;
         float local_458;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2448,8 +2441,7 @@ LAB_0042df8e:
         else {
           local_45c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_71c = local_458 / local_45c;
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_71c;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_458 / local_45c;
         break;
       }
       case 0x78: {

@@ -1961,3 +1961,17 @@ fields; it is not canonical replay. The remaining differences include
 three angle-comparison load orders and a random-radius spill. The
 private shared-type changes still require dependency closure replay.
 No shared header or canonical exact claim was changed here.
+
+### 2026-12-05: direct floating arithmetic result assignment
+
+Script opcodes 0x71/0x73/0x75/0x77 assign the add/subtract/multiply/divide
+result to the destination returned by float_argument. Express the result
+as the real assignment RHS instead of a named local. MSVC computes
+the RHS in XMM0, evaluates/pushes the destination arguments, and only
+then spills XMM0 at the native +0xE4 instruction before the +0xEC
+call. The previous named local spilled prematurely. The probe checks
+all four native scratch addresses, actual arithmetic opcodes, local
+lengths, heads and call sites. The integrated native-type and
+const-operand experiment matches the full four 258B/55-head blocks.
+The maintained probe passes with unchanged 39492B/8563 heads, frame
+0x804, 505 ordered E8 and 72 post-call NOPs. No shared header change.
