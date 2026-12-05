@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=8255
+CANDIDATE_CALL_OFFSET_DELTA=7531
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -484,6 +484,24 @@ def compile_candidate(original_targets):
  assert native_calls[25]==0x676 and candidate_calls[25]==0x681
  assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7FC
  native_switch_entries=struct.unpack('<161I',pe.raw_at(image,base,sections,0x00435000,161*4))
+ # Recover the original helper-first operand branches, including their
+ # conditional destinations and every owning block's relative E8 site.
+ selector_cases=(0x4A,0x6A,0x65,0x4B,0x4C,0x4D,0x4E,
+                 0x49,0x57,0x58,0x59,0x6C,0x51,0x56)
+ def selector_signature(block_ins,start,end):
+  return (end-start,len(block_ins),
+          [(x.address-start,x.mnemonic,int(x.op_str,0)-start)
+           for x in block_ins if x.mnemonic.startswith('j') and x.mnemonic!='jmp'],
+          [x.address-start for x in block_ins if x.size==5 and x.bytes[0]==0xe8])
+ for op in selector_cases:
+  ns=native_switch_entries[op]
+  ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta'])
+  ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  native_sig=selector_signature(list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns)),ns,ne)
+  candidate_sig=selector_signature(list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(body[cs:ce],cs)),cs,ce)
+  assert native_sig==candidate_sig,(hex(op),native_sig,candidate_sig)
+ print('PASS 14 scale/color/vector operand blocks: native conditional destinations and local call offsets')
  # Both position destinations must evaluate all three operands in native order.
  native_case48_start=native_switch_entries[0x48]
  native_case48_end=min(x for x in native_switch_entries if x>native_case48_start)

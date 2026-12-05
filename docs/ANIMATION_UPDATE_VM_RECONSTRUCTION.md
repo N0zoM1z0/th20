@@ -1485,3 +1485,23 @@ physical call sites: 14/505 match, cumulative distance 8,255B. The earlier
 109/505 physical matches relied in part on compensating local byte deficits,
 so retain the semantic fix rather than optimize an accidental aggregate.
 The function remains NONEXACT; no full-project cold replay was run.
+
+### 2026-12-05: scale/color/vector selector branch order
+
+Starting at 9dd661d9, compared the MSVC x86 opcode bodies against the
+verified native dispatch table. Fourteen cases (4A, 6A, 65, 4B, 4C, 4D,
+4E, 49, 57, 58, 59, 6C, 51, 56) all had raw-first source selectors
+emitting JNE, whereas the original tests the identical operand masks
+and uses JE to skip the helper. Recover helper-first C++ conditionals
+without changing operand evaluation order, selected values or stores.
+
+A standalone trial with the repository's /Od /Ob0 /fp:precise MSVC
+profile established that all fourteen block extents and instruction
+counts remain identical to native; all conditional branch offsets,
+destinations and 34 block-relative direct-call offsets now match.
+The focused probe independently pins those signatures and the full
+505-target call sequence and 72 native post-call NOP ordinals.
+The stack frame remains 0x804, code remains 39488 bytes / 8555 heads,
+and the sum of absolute physical E8 displacements falls from 8255
+to 7531 (14/505 physical sites still identical). These are local
+compiler-codegen recoveries, not a whole-function exact result.
