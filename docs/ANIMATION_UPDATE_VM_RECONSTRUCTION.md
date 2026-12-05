@@ -1374,3 +1374,34 @@ This preserves the valid sentinel at -1 and rejects values outside the
 checks the actual native and candidate unsigned conditional branches.
 The 39,588B code extent, frame 0x814, 505-call ordering and all 72 NOP
 ordinals remain unchanged. No whole-function exactness is asserted.
+
+## 2026-12-05 sprite callbacks and typed flag writes
+
+Restore the callback-present path before the no-callback path in 0x34 and
+0x35. Pass the conditional operands directly to the callback, and let the
+RNG result participate directly in the unsigned remainder/add expression.
+The pinned MSVC build evaluates both operands before the random draw and
+materializes one callback-pointer home (rather than saving a named local and
+then copying it again). Both callback paths retain caller cleanup and the
+normal/ASCII fallback sprite selection. The two blocks now measure
+385B/85 heads and 582B/129 heads, versus native 386B/85 and 583B/129. All
+18 direct call offsets differ by exactly -1 and the native branch polarities
+and indirect callbacks agree. Explicit named RNG/callback locals were tested
+as a control; they caused redundant traffic.
+
+Use the existing AnimationFlags bitfields for 0x34/0x35 and 0x3E, 0x39,
+0x3A, 0x3F, 0x6E, 0x5F. These express the real packed fields, not integer
+mask approximations. The indexed byte operand form is retained in 0x6E/0x5F
+because the native blocks compute their array-index addresses; 0x6E's
+normalized instruction forms match. No header layout changes are involved.
+
+The complete focused probe now passes with frame **0x804**, equal to native,
+39,464B code / 640B candidate switch table / 8,547 code heads, all 505 E8
+targets in native order, all 72 native post-call NOP ordinals, and 14/505
+physical E8 sites. Aggregate E8 distance fell from 46,725B to 6,184B.
+The raw native extent is 39,470B (including previously identified holes);
+this candidate remains NONEXACT. In particular, equal frame extent is not
+evidence that individual stack homes match. The three end-Vector3
+prvalue/shared-receiver trials from the interrupted working tree were
+retained under .analysis as experiments, not substituted for the verified
+named-object paths. No whole-project replay was run.

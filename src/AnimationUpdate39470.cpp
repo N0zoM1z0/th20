@@ -404,90 +404,55 @@ LAB_0042c528:
         break;
       }
       case 0x34: {
-        AnimationFile* local_5f8;
-        NativeVmScriptCallback local_5f0;
-        std::uint32_t local_134;
-        std::uint32_t local_130;
-        std::uint32_t local_e8;
-        base.flags.byte_02 = base.flags.byte_02 | 1;
-        if (field_5e0 == nullptr) {
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_134 = (&instruction->first_operand)[0];
-          }
-          else {
-            local_134 = this->integer_value((&instruction->first_operand)[0]);
-          }
-          local_e8 = local_134;
+        int sprite_index;
+        base.flags.bits_02.bit_10 = 1;
+        if (field_5e0 != nullptr) {
+          sprite_index = field_5e0(this,
+              (instruction->operand_flags & 1U) != 0
+              ? this->integer_value((&instruction->first_operand)[0])
+              : (&instruction->first_operand)[0]);
         }
         else {
-          local_5f0 = this->field_5e0;
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_130 = (&instruction->first_operand)[0];
-          }
-          else {
-            local_130 = this->integer_value((&instruction->first_operand)[0]);
-          }
-          local_e8 = (*local_5f0)(this,local_130);
+          sprite_index = (instruction->operand_flags & 1U) != 0
+              ? this->integer_value((&instruction->first_operand)[0])
+              : (&instruction->first_operand)[0];
         }
-        if ((int)local_e8 < 0) {
+        if (sprite_index < 0) {
           reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
-          local_5f8 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-          local_5f8->apply_sprite(this, local_e8);
+          auto* file = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+          file->apply_sprite(this, sprite_index);
         }
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
         break;
       }
       case 0x35: {
-        std::uint32_t random_value;
-        AnimationFile* local_604;
-        NativeVmScriptCallback local_6e4;
-        std::uint32_t local_144;
-        std::uint32_t local_140;
-        std::uint32_t local_13c;
-        std::uint32_t local_138;
-        int local_ec;
-        base.flags.byte_02 = base.flags.byte_02 | 1;
-        if (field_5e0 == nullptr) {
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_144 = (&instruction->first_operand)[0];
-          }
-          else {
-            local_144 = this->integer_value((&instruction->first_operand)[0]);
-          }
-          if ((instruction->operand_flags & 2U) == 0) {
-            local_140 = (&instruction->first_operand)[1];
-          }
-          else {
-            local_140 = this->integer_value((&instruction->first_operand)[1]);
-          }
-          random_value = native_polygon_random_5ba4c4.next();
-          local_ec = random_value % local_140 + local_144;
+        int sprite_index;
+        base.flags.bits_02.bit_10 = 1;
+        if (field_5e0 != nullptr) {
+          sprite_index = field_5e0(this,
+              ((instruction->operand_flags & 1U) != 0
+              ? this->integer_value((&instruction->first_operand)[0])
+              : (&instruction->first_operand)[0]) +
+              native_polygon_random_5ba4c4.next() % ((instruction->operand_flags & 2U) != 0
+              ? this->integer_value((&instruction->first_operand)[1])
+              : (&instruction->first_operand)[1]));
         }
         else {
-          local_6e4 = this->field_5e0;
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_13c = (&instruction->first_operand)[0];
-          }
-          else {
-            local_13c = this->integer_value((&instruction->first_operand)[0]);
-          }
-          if ((instruction->operand_flags & 2U) == 0) {
-            local_138 = (&instruction->first_operand)[1];
-          }
-          else {
-            local_138 = this->integer_value((&instruction->first_operand)[1]);
-          }
-          random_value = native_polygon_random_5ba4c4.next();
-          local_ec = (*local_6e4)(this,random_value % local_138 + local_13c);
+          sprite_index = ((instruction->operand_flags & 1U) != 0
+              ? this->integer_value((&instruction->first_operand)[0])
+              : (&instruction->first_operand)[0]) +
+              native_polygon_random_5ba4c4.next() % ((instruction->operand_flags & 2U) != 0
+              ? this->integer_value((&instruction->first_operand)[1])
+              : (&instruction->first_operand)[1]);
         }
-        if (local_ec < 0) {
+        if (sprite_index < 0) {
           reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
-          local_604 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-          local_604->apply_sprite(this, local_ec);
+          auto* file = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+          file->apply_sprite(this, sprite_index);
         }
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
         break;
@@ -944,9 +909,8 @@ LAB_0042df8e:
         goto LAB_0042b831;
       }
       case 0x3e: {
-        std::uint8_t local_cd;
-        local_cd = (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0] != '\0';
-        base.flags.byte_02 = base.flags.byte_02 & 0xfe | local_cd;
+        base.flags.bits_02.bit_10 =
+            *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand) != std::uint8_t{0};
         break;
       }
       case 0x5d: {
@@ -981,17 +945,18 @@ LAB_0042df8e:
         break;
       }
       case 0x39: {
-        base.flags.word_04 =
-             base.flags.word_04 & 0xffffffef | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 4;
+        base.flags.bits_04.depth_write_disabled =
+            *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
       case 0x3a: {
-        base.flags.byte_09 = base.flags.byte_09 & 0xfd | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 1;
+        base.flags.bits_09.other_09_bit_1 =
+            *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
       case 0x3f: {
-        base.flags.byte_08 =
-             base.flags.byte_08 & 0xf3 | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 3) << 2;
+        base.flags.bits_08.other_2_3 =
+            *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
       case 0x4f: {
@@ -2936,7 +2901,8 @@ LAB_0042df8e:
         break;
       }
       case 0x6e: {
-        base.flags.byte_0b = base.flags.byte_0b & 0xfc | (reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 3;
+        base.flags.bits_0b.viewport_placement_mode =
+            reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x67: {
@@ -2949,7 +2915,8 @@ LAB_0042df8e:
         break;
       }
       case 0x5f: {
-        base.flags.byte_09 = base.flags.byte_09 & 0xe3 | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 7) << 2;
+        base.flags.bits_09.color_mode =
+            reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x60: {

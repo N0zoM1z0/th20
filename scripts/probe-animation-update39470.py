@@ -28,10 +28,10 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40228
-CANDIDATE_CODE_SIZE=39588
-CANDIDATE_INSTRUCTIONS=8564
-CANDIDATE_STACK_FRAME=0x814
+CANDIDATE_SIZE=40104
+CANDIDATE_CODE_SIZE=39464
+CANDIDATE_INSTRUCTIONS=8547
+CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
 CANDIDATE_EXTERNAL_DIR32=53
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=46725
+CANDIDATE_CALL_OFFSET_DELTA=6184
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -499,6 +499,39 @@ def compile_candidate(original_targets):
  assert any(x.mnemonic=='cmp' and x.op_str.endswith(', 0x27b') and native_dispatch_ins[i+1].mnemonic=='ja' for i,x in enumerate(native_dispatch_ins[:-1]))
  candidate_dispatch_ins=[x for x in ins if x.address<candidate_case48_start]
  assert any(x.mnemonic=='cmp' and x.op_str.endswith(', 0x27b') and candidate_dispatch_ins[i+1].mnemonic in ('ja','jbe') for i,x in enumerate(candidate_dispatch_ins[:-1])), 'opcode dispatch must reject negative indexes via unsigned bounds'
+ # Sprite callback paths must precede the ordinary paths, and the RNG
+ # must run after the two operand conversions in both random-sprite arms.
+ # All direct and indirect calls remain present. The one-byte block drift
+ # is an instruction encoding difference, not a missing call or branch.
+ for opcode,extent,heads,call_offsets,branches in (
+     (0x34,386,85,[100,208,272,301,315,346,364],['je','je','je','jge']),
+     (0x35,583,129,[104,181,223,310,387,429,469,498,512,543,561],['je','je','je','je','je','jge'])):
+  ns=native_switch_entries[opcode]
+  ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[opcode][1]['section_delta'])
+  ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert (ne-ns,len(nb),ce-cs,len(cb))==(extent,heads,extent-1,heads)
+  assert [x.address-ns for x in nb if x.size==5 and x.bytes[0]==0xE8]==call_offsets
+  assert [x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xE8]==[x-1 for x in call_offsets]
+  assert [x.mnemonic for x in nb if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==[x.mnemonic for x in cb if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==branches
+  assert sum(x.mnemonic=='call' and x.bytes[0]!=0xe8 for x in nb)==sum(x.mnemonic=='call' and x.bytes[0]!=0xe8 for x in cb)==1
+  if opcode==0x35:
+   assert sum(x.mnemonic=='div' for x in nb)==sum(x.mnemonic=='div' for x in cb)==2
+ print('PASS opcodes 0x34/0x35: native callback-first branch order, all 18 direct calls and two indirect callbacks; each block is one byte short of native')
+ for opcode,nsz,csz,nh,ch in ((0x3e,71,72,15,16),(0x39,50,50,11,11),(0x3a,47,48,11,11),(0x3f,49,48,11,11),(0x6e,54,54,12,12),(0x5f,57,58,13,13)):
+  ns=native_switch_entries[opcode]
+  ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[opcode][1]['section_delta'])
+  ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert (ne-ns,ce-cs,len(nb),len(cb))==(nsz,csz,nh,ch)
+  assert not any(x.mnemonic.startswith('call') for x in nb+cb)
+  if opcode==0x6e:
+   assert [(x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str) if not x.mnemonic.startswith('j') else 'JUMP') for x in nb]==[(x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str) if not x.mnemonic.startswith('j') else 'JUMP') for x in cb]
+ print('PASS six native flag-write shapes: typed bitfields restore the byte-register operations and indexed operand loads')
  native_case71_start=native_switch_entries[0x71]
  native_case71_end=min(x for x in native_switch_entries if x>native_case71_start)
  native_case71_body=pe.raw_at(image,base,sections,native_case71_start,native_case71_end-native_case71_start)
