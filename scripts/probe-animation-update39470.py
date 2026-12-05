@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40116
-CANDIDATE_CODE_SIZE=39476
-CANDIDATE_INSTRUCTIONS=8553
+CANDIDATE_SIZE=40128
+CANDIDATE_CODE_SIZE=39488
+CANDIDATE_INSTRUCTIONS=8555
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -38,8 +38,8 @@ CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=109
-CANDIDATE_CALL_OFFSET_DELTA=6070
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
+CANDIDATE_CALL_OFFSET_DELTA=8255
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -315,6 +315,7 @@ def compile_candidate(original_targets):
  assert 'local_start_owner_alt->set_position(base.vector_484);' in case69
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_1fc = this->integer_value((&instruction->first_operand)[0]);' in case69
  assert 'polar(local_b4,' in case69
+ assert case69.index('polar(local_b4,') < case69.index('local_b4.z = 0.0f;') < case69.index('local_end_owner->set_end(')
  assert 'local_200' not in case69 and 'local_204' not in case69
  assert '(instruction->operand_flags & 4U) != 0' in case69
  assert '(instruction->operand_flags & 8U) != 0' in case69
@@ -614,7 +615,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(863,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(864,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -735,7 +736,7 @@ def compile_candidate(original_targets):
      (0x25,463,94,8,463,94),
      (0x76,146,34,3,146,34),
      (0x77,421,89,6,421,89),
-     (0x69,630,136,13,619,134), (0x78,444,97,8,444,97),
+     (0x69,630,136,13,630,136), (0x78,444,97,8,444,97),
      (0x7A,150,36,3,150,36), (0x7C,421,89,6,421,89),
      (0x52,668,141,12,668,141), (99,461,99,9,460,99),
      (0x64,461,99,9,460,99)):
@@ -763,8 +764,8 @@ def compile_candidate(original_targets):
    native_interpolation_calls=[x.address-native_start for x in native_block_calls]
    candidate_interpolation_calls=[x.address-candidate_start for x in candidate_block_calls]
    assert native_interpolation_calls==[58,108,142,176,223,282,326,338,390,477,552,602,619]
-   assert candidate_interpolation_calls==[57,107,140,174,222,282,327,339,391,478,553,591,608]
-   assert sum(abs(a-b) for a,b in zip(native_interpolation_calls,candidate_interpolation_calls))==34
+   assert candidate_interpolation_calls==[57,107,140,174,222,282,327,339,391,478,553,602,619]
+   assert sum(abs(a-b) for a,b in zip(native_interpolation_calls,candidate_interpolation_calls))==12
  # Opcodes 0x54/0x6B/0x66 each end with a native helper call followed by
  # one NOP. Real local scopes restore those exact final call ordinals.
  for dispatch_case in (0x54,0x6B,0x66):
@@ -1058,7 +1059,7 @@ def compile_candidate(original_targets):
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: parent/child pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78 exact; 0x77 distinct parent/child pointers and 0x7C saved parent both 421B/89/6 with native call offsets')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
  print('PASS opcode 0x53: helper-first duration and Angle end arguments; both native JE branches match; 512B/114 heads/13 calls vs native 513B/114/13, local E8 distance 19B')
- print('PASS opcode 0x69: helper-first integer operand branch, seven interpolation owner-pointer lifetimes, ordered polar operands and late end-owner store; 619B/134 heads/13 calls vs native 630B/136/13, local E8 distance 34B')
+ print('PASS opcode 0x69: helper-first integer operand branch, seven interpolation owner-pointer lifetimes, ordered polar operands and late end-owner store; 630B/136 heads/13 calls match native, local E8 distance 12B')
  print('PASS opcode 0x50: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
  print('PASS opcode 0x55: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
  print('PASS opcode 0x9E: first integer conversion remains before geometry allocation; second conversion stores directly to variables.field_00, removing the allocation-call NOP; 211B/47 heads/3 calls match native')
@@ -1068,7 +1069,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 863B/200 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 864B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

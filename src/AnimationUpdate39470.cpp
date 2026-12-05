@@ -1053,6 +1053,7 @@ LAB_0042df8e:
                   ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]))
                   : (reinterpret_cast<float*>(&instruction->first_operand)[3]));
 
+        local_b4.z = 0.0f;
         auto* local_end_owner = &base.interpolation_8c;
         local_end_owner->set_end(*reinterpret_cast<const Vector3*>(&local_b4));
         base.interpolation_8c.reset_timer();

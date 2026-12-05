@@ -1465,3 +1465,23 @@ Physical E8 offset matches improve from 14 to 109 of 505, total absolute
 call-offset error 6,184B -> 6,070B. Restoring native geometry instructions
 increases code extent by twelve bytes; the extent alone is not exactness.
 No full cold replay; function still NONEXACT.
+
+## 2026-12-05 planar polar interpolation Z component
+
+Opcode 0x69 calls the folded 2D/3D polar helper, whose maintained body
+writes only the X and Y lanes. Native then explicitly clears the temporary
+Vector3's Z lane before storing it as the interpolation end. Restore that
+real source assignment, rather than treating the missing native
+XORPS/MOVSS sequence as padding. The candidate now has the native
+630B/136 heads/13 E8 calls, and the last two local call offsets match
+exactly. Both the polar vector home at EBP-0xB0 and the cleared Z home
+at EBP-0xA8 match the native instructions. Local E8 offset distance
+improves 34B -> 12B.
+
+The complete focused probe passes: 39,488B code, 640B switch table,
+8,555 code heads, frame 0x804, 505/505 ordered call targets, all 72 native
+call-boundary NOP ordinals. The additional real instructions shift later
+physical call sites: 14/505 match, cumulative distance 8,255B. The earlier
+109/505 physical matches relied in part on compensating local byte deficits,
+so retain the semantic fix rather than optimize an accidental aggregate.
+The function remains NONEXACT; no full-project cold replay was run.
