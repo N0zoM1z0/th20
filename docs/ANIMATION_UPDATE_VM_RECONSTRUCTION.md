@@ -1867,3 +1867,37 @@ upper-three-bit and other raw-mask experiments were retained
 privately; changing them at the same time shifts later register
 allocation and comparison-tail encodings. No shared headers were
 changed and no full cold replay was run.
+
+### 2026-12-05: complete scan block and native compiler-emitted dead jumps
+
+The earlier owned-instruction comparison excluded two unreachable native
+jumps at 0x42DE06 and 0x42DF6F. Those instructions do belong to the
+compiler contribution even though Ghidra excludes them from its
+reachable function body. The native scan has a genuine outer if/else:
+when no label is pending, it holds the timer and goes to the update
+epilogue; otherwise it scans. When a requested label is absent and
+there is no fallback, the inner if/else distinguishes opcode 3's
+timer hold from continuing dispatch. Keeping these two else arms
+and ordinary fallthrough to a found fallback naturally generates
+both unreachable jumps. No explicit redundant break, dummy goto,
+ASM or padding is required.
+
+Controlled builds: inner fallback else alone gave 630 bytes;
+outer else with a trailing break gave 638; both plus the break gave
+640; a for-loop with both gave 642. The selected structured source
+gives exactly the complete native 635 bytes and 129 instruction
+heads, all six local call offsets and every conditional/unconditional
+branch destination (normalize only shared exit labels, call targets
+and EBP displacements). The native 27-byte case-3 fallthrough block
+remains unchanged. The probe now compares the complete raw scan
+interval instead of removing the original unreachable instructions.
+
+Full focused compile: 39492B code / 8562 heads, frame 0x804,
+all 505 ordered E8 targets, all 72 original call-boundary NOPs.
+Physical call count 42, cumulative offset error 6166 (previously
+3579). The increase reflects restoring the seven genuine native
+instructions' bytes before later blocks with existing positive
+layout drift, plus one byte of natural section alignment. It is not
+a reason to drop real native control-flow instructions. The full
+function is still NONEXACT; the remaining register/stack differences
+and Timer/bitfield interfaces must be solved.

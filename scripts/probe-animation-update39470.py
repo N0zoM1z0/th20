@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40764
-CANDIDATE_CODE_SIZE=39484
-CANDIDATE_INSTRUCTIONS=8560
+CANDIDATE_SIZE=40772
+CANDIDATE_CODE_SIZE=39492
+CANDIDATE_INSTRUCTIONS=8562
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=216
 CANDIDATE_LOCAL_LABEL_DIR32=163
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=161
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=42
-CANDIDATE_CALL_OFFSET_DELTA=3579
+CANDIDATE_CALL_OFFSET_DELTA=6166
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -192,15 +192,15 @@ def compile_candidate(original_targets):
  assert 'base.flags.bits_09.bit_0 = 1;' in case23
  assert 'base.flags.bits_09.bit_0 = 0;' in case23
  assert 'base.flags.bits_02.bit_10 = 1;' in case23
- assert 'scan_instruction = local_614->script(local_610);\n        while ((scan_instruction->opcode != 5 || (base.field_438 != scan_instruction->first_operand)) &&' in case23
+ assert 'scan_instruction = local_614->script(local_610);\n          while ((scan_instruction->opcode != 5 || (base.field_438 != scan_instruction->first_operand)) &&' in case23
  assert 'scan_instruction->first_operand == 0xffffffffU' in case23
  assert 'reinterpret_cast<Timer*>(this)->set_from_current(timer_4c8);' in case23
  assert 'switchD_0042b8cc_caseD_2' not in case23
  assert 'if (scan_instruction->opcode != 5) {' in case23
  assert 'if (local_f0 == nullptr) {' in case23
  assert 'if (instruction->opcode == 3) {' in case23
- assert 'timer_4c8--;\n              goto LAB_00434dce;' in case23
- assert 'goto LAB_0042b831;\n          }\n          scan_instruction = local_f0;' in case23
+ assert 'timer_4c8--;\n                goto LAB_00434dce;' in case23
+ assert 'else {\n                goto LAB_0042b831;\n              }\n            }\n            scan_instruction = local_f0;' in case23
  assert 'LAB_0042df8e:' in case23
  assert 'code_r0x0042df46:' not in case23
  case33_start=text.index('case 0xd5: {')
@@ -389,7 +389,7 @@ def compile_candidate(original_targets):
  native_case2_size=native_case2_raw_size-native_case2_unowned_size
  native_case3_size=min(v for v in native_switch if v>native_switch[3])-native_switch[3]
  assert (native_case2_raw_size,native_case2_unowned_size,native_case2_size,native_case3_size)==(635,7,628,27)
- assert (candidate_case2_size,candidate_case3_size)==(628,27),(candidate_case2_size,candidate_case3_size)
+ assert (candidate_case2_size,candidate_case3_size)==(635,27),(candidate_case2_size,candidate_case3_size)
  native_case3_start=native_switch[3]
  native_case3_end=min(v for v in native_switch if v>native_case3_start)
  candidate_case3_start=candidate_case_labels[3]
@@ -399,41 +399,35 @@ def compile_candidate(original_targets):
  def normalize_case3(ins):
   return [(x.mnemonic,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp - SLOT]',x.op_str)) for x in ins]
  assert normalize_case3(native_case3_ins)==normalize_case3(candidate_case3_ins)
- # Ghidra function-body membership excludes two adjacent native code holes:
- # 0x42DE06..0x42DE0A and 0x42DF6F..0x42DF70. They decode as JMPs in a raw
- # linear sweep but neither address belongs to FUN_0042B5D0. Compare only the
- # owned instruction ranges, preserving branch topology and instruction forms.
+ # The original Ghidra function-body membership excludes two unreachable
+ # jumps (at 0x42DE06 and 0x42DF6F), but the compiler contribution contains
+ # them. The restored natural if/else paths emit both without padding.
+ # Compare the entire raw interval, with real local branch destinations.
  native_case2_start=native_switch[2]
  native_case2_end=min(v for v in native_switch if v>native_case2_start)
- native_case2_segments=((native_case2_start,0x0042DE06),
-                        (0x0042DE0B,0x0042DF6F),
-                        (0x0042DF71,native_case2_end))
  detail_cs=Cs(CS_ARCH_X86,CS_MODE_32); detail_cs.detail=True
- native_case2_ins=[]
- for begin,end in native_case2_segments:
-  native_case2_ins.extend(detail_cs.disasm(pe.raw_at(image,base,sections,begin,end-begin),begin))
+ native_case2_ins=list(detail_cs.disasm(pe.raw_at(image,base,sections,native_case2_start,native_case2_raw_size),native_case2_start))
  candidate_case2_start=candidate_case_labels[2]
  candidate_case2_end=min(v for v in candidate_case_labels if v>candidate_case2_start)
  candidate_case2_ins=list(detail_cs.disasm(body[candidate_case2_start:candidate_case2_end],candidate_case2_start))
- assert len(native_case2_ins)==len(candidate_case2_ins)==127
+ assert len(native_case2_ins)==len(candidate_case2_ins)==129
  candidate_external_targets=collections.Counter(
   operand.imm for insn in candidate_case2_ins if insn.mnemonic.startswith('j')
   for operand in insn.operands if operand.type==2 and not candidate_case2_start<=operand.imm<candidate_case2_end)
- assert len(candidate_external_targets)==2,candidate_external_targets
+ assert len(candidate_external_targets)==3,candidate_external_targets
+ assert candidate_external_targets[candidate_case2_end]==1
  candidate_epilogue_target=candidate_external_targets.most_common(1)[0][0]
- candidate_dispatch_target=next(target for target in candidate_external_targets if target!=candidate_epilogue_target)
+ candidate_dispatch_target=next(target for target in candidate_external_targets if target not in (candidate_epilogue_target,candidate_case2_end))
  def native_case2_target(target):
   if target==0x00434DCE: return ('external','epilogue')
   if target==0x0042B831: return ('external','dispatch')
-  offset=0
-  for begin,end in native_case2_segments:
-   if begin<=target<end: return ('local',offset+target-begin)
-   offset+=end-begin
-  if any(begin<=target<end for begin,end in native_case2_unowned_ranges): return ('unowned',)
+  if target==native_case2_end: return ('external','next case')
+  if native_case2_start<=target<native_case2_end: return ('local',target-native_case2_start)
   return ('external',target)
  def candidate_case2_target(target):
   if target==candidate_epilogue_target: return ('external','epilogue')
   if target==candidate_dispatch_target: return ('external','dispatch')
+  if target==candidate_case2_end: return ('external','next case')
   if candidate_case2_start<=target<candidate_case2_end: return ('local',target-candidate_case2_start)
   return ('external',target)
  def normalize_case2_instruction(insn,target_mapper):
@@ -453,7 +447,13 @@ def compile_candidate(original_targets):
   return (insn.mnemonic,insn.size,tuple(operands))
  native_case2_normalized=[normalize_case2_instruction(x,native_case2_target) for x in native_case2_ins]
  candidate_case2_normalized=[normalize_case2_instruction(x,candidate_case2_target) for x in candidate_case2_ins]
- assert native_case2_normalized==candidate_case2_normalized,'opcode 2 native-owned instruction stream differs from candidate'
+ assert native_case2_normalized==candidate_case2_normalized,'complete opcode 2 instruction stream differs from candidate'
+ assert [x.address-native_case2_start for x in native_case2_ins if x.mnemonic=='call']==[x.address-candidate_case2_start for x in candidate_case2_ins if x.mnemonic=='call']==[67,124,163,428,493,561]
+ for off,size in ((0x53,5),(0x1bc,2)):
+  for block,start in ((native_case2_ins,native_case2_start),(candidate_case2_ins,candidate_case2_start)):
+   jump=next(x for x in block if x.address==start+off)
+   assert jump.mnemonic=='jmp' and jump.size==size
+ print('PASS complete 635-byte scan block: all 129 normalized forms, branch destinations and six native E8 sites, including both compiler-generated unreachable jumps')
  jump_table_size=4*CANDIDATE_JUMP_TABLE_ENTRIES
  code=body[:jump_table[0]]
  ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(code,0))
@@ -802,7 +802,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(860,201,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(861,201,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -1292,7 +1292,7 @@ def compile_candidate(original_targets):
  print('PASS dispatch cases 8..27: all 20 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS dispatch cases 7, 28..35 and 39: all 10 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS polar dispatch cases36/37: exact 327B/75-head and 463B/94-head blocks; case37 constructor NOP removed and all native float_argument call offsets match')
- print('PASS opcode 2/3 switch blocks: function-owned native/candidate case2 628B/127 heads and case3 27B/5 heads; normalized instruction streams match; two Ghidra-unowned gaps excluded')
+ print('PASS opcode 2/3 switch blocks: complete native/candidate case2 635B/129 heads and case3 27B/5 heads; normalized instruction forms and branch destinations match')
  print('PASS opcode 0x64: receiver-pointer lifetimes, direct prvalue const-reference binding and two float-zero SSE temporaries preserve all six native setter NOPs; 460B/99 heads/9 calls vs native 461B/99/9')
  print('PASS opcodes 0x54/0x6B/0x66: vector_50/vector_58/vector_68 reference arguments, helper-fallthrough selectors and real post-call scopes; all three 402B/89-head/5-call blocks exact with native call-boundary NOPs')
  print('PASS opcodes 0x4F/0x52: list-initialized Vector3 end temporaries; 0x4F is 708B/153/13 vs native 707B/153/13 and 0x52 is 667B/141/12 versus native 668B/141/12 with native helper-fallthrough branches')
@@ -1309,7 +1309,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, duration receiver evaluated before its selector, scoped end-Vector3 setter; 1349B/281 heads/21 calls vs native 1348B/281/21, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 reference arguments and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: ordered comparison and native epilogue fallthrough: all 17 local E8 offsets match, 860B/201 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: ordered comparison and native epilogue fallthrough: all 17 local E8 offsets match, 861B/201 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')
