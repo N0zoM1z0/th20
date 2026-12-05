@@ -1505,3 +1505,17 @@ The stack frame remains 0x804, code remains 39488 bytes / 8555 heads,
 and the sum of absolute physical E8 displacements falls from 8255
 to 7531 (14/505 physical sites still identical). These are local
 compiler-codegen recoveries, not a whole-function exact result.
+
+### 2026-12-05: native mirror flip bitfields
+
+Use the existing two-bit mirror field rather than reconstructing it with
+promoted integer masks. The three opcodes 3C, 3D and 70 now have the native
+120/121/170-byte extents and 25/25/35 instruction heads. Every normalized
+instruction form, including register selection, local branch destinations
+and the four negative-one loads, agrees. The probe masks only local EBP
+homes and the external constant/exit addresses for these comparisons.
+The whole-function frame stays 0x804 and all 505 E8 targets and 72 native
+post-call NOP ordinals remain present. The restored instructions bring
+the code to 39508 bytes / 8565 heads; aggregate E8 distance rises to
+15658 because later code previously benefited from compensating deficits.
+This is verified block-level progress, not byte-exact function credit.

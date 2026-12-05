@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40128
-CANDIDATE_CODE_SIZE=39488
-CANDIDATE_INSTRUCTIONS=8555
+CANDIDATE_SIZE=40148
+CANDIDATE_CODE_SIZE=39508
+CANDIDATE_INSTRUCTIONS=8565
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=7531
+CANDIDATE_CALL_OFFSET_DELTA=15658
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -566,6 +566,25 @@ def compile_candidate(original_targets):
   for block in (nb,cb):
    assert any(x.mnemonic=='imul' and x.op_str.endswith(f', 0x{stride:x}') and block[i+1].mnemonic=='shl' and block[i+1].op_str.endswith(', 1') for i,x in enumerate(block[:-1]))
  print('PASS six geometry allocation opcodes: typed paired-vertex stride, native branch polarity and all 13 local E8 offsets')
+ # The flip field is a true two-bit byte field; compare register forms,
+ # local branch topology and the relocation-bearing multiplier loads.
+ for opcode,extent,heads in ((0x3c,120,25),(0x3d,121,25),(0x70,170,35)):
+  ns=native_switch_entries[opcode];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[opcode][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert (ne-ns,len(nb),ce-cs,len(cb))==(extent,heads,extent,heads)
+  def flip_form(x,start):
+   if x.mnemonic=='jmp' and not start<=int(x.op_str,0)<start+extent:
+    return (x.mnemonic,x.size,'exit')
+   if x.mnemonic.startswith('j'):
+    return (x.mnemonic,x.size,int(x.op_str,0)-start)
+   op=re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str)
+   if x.mnemonic=='mulss':
+    op=re.sub(r'dword ptr \[(0x56e0f4|0)\]','dword ptr [NEGATIVE_ONE]',op)
+   return (x.mnemonic,x.size,op)
+  assert [flip_form(x,ns) for x in nb]==[flip_form(x,cs) for x in cb],hex(opcode)
+ print('PASS three mirror flip opcodes: native bitfield register forms, block lengths, conditional destinations and negative-one loads')
  native_case71_start=native_switch_entries[0x71]
  native_case71_end=min(x for x in native_switch_entries if x>native_case71_start)
  native_case71_body=pe.raw_at(image,base,sections,native_case71_start,native_case71_end-native_case71_start)
@@ -633,7 +652,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(864,200,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(863,200,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -1087,7 +1106,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 864B/200 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: NaN-safe complemented comparison keeps the native true/false destinations and all 17 calls; case is 863B/200 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

@@ -618,29 +618,25 @@ LAB_0042c528:
         break;
       }
       case 0x3c: {
-        base.flags.byte_08 =
-             base.flags.byte_08 & 0x3f |
-             (base.flags.byte_08 >> 6 ^ 1) << 6;
+        base.flags.bits_08.other_6_7 ^= 1;
         base.vector_50.x = base.vector_50.x * native_negative_one;
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
       case 0x3d: {
-        base.flags.byte_08 =
-             base.flags.byte_08 & 0x3f |
-             (base.flags.byte_08 >> 6 ^ 2) << 6;
+        base.flags.bits_08.other_6_7 ^= 2;
         base.vector_50.y = base.vector_50.y * native_negative_one;
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
       case 0x70: {
-        if ((base.flags.byte_08 >> 6 & 1) != 0) {
+        if ((base.flags.bits_08.other_6_7 & 1) != 0) {
           base.vector_50.x = base.vector_50.x * native_negative_one;
         }
-        if ((base.flags.byte_08 >> 6 & 2) != 0) {
+        if ((base.flags.bits_08.other_6_7 & 2) != 0) {
           base.vector_50.y = base.vector_50.y * native_negative_one;
         }
-        base.flags.byte_08 = base.flags.byte_08 & 0x3f;
+        base.flags.bits_08.other_6_7 = 0;
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
