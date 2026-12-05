@@ -96,6 +96,22 @@ MSVC local-slot assignment and the 0x50/0x55 `Color3` lifetimes; do not use
 volatile, register hints, unions, dummy locals, padding, or assembly to force
 an address.
 
+A separate LTCG control compiled the Boss plus the actual
+`AnimationHandle::resolve` and `AnimationFile::spawn_child` definitions with
+`/GL /Od /Ob0`, then linked that three-object closure through `/LTCG`. The
+link used `/FORCE:UNRESOLVED` for the remaining unrelated dependencies, so
+this is a focused compiler experiment, not a candidate game image. LTCG kept
+the direct `spawn_child` and `resolve` calls, but the update frame remained
+`0x808`; the 0x77 and 0x7C return homes remained `-0x88` and `-0x84`. Thus
+merely making those two helper bodies visible to LTCG does not recover the
+native homes. This does not rule out other whole-program inputs or a
+compiler-profile difference.
+
+An explicit `std::destroy_at(&local_handle)` control was also rejected. It
+emits additional destruction work and expands the focused 0x7C block rather
+than recovering the native temporary layout. No volatile or artificial
+lifetime-ending operation is part of the maintained source.
+
 ## 2026-12-04 opcode 0x64 interpolation temporary types
 
 The next per-opcode frontier was case 0x64 (native 0x0042FDA4), whose
