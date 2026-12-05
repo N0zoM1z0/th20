@@ -98,6 +98,26 @@ call-offset distance is **51,205B**. The code-length delta is now **+126B**.
 The parent remains **NONEXACT**; these block-level recoveries do not imply
 whole-function exactness.
 
+## 2026-12-05 opcode 0x77/0x78 handle return-slot ordering
+
+The remaining three child-spawn handle homes are not yet in native order.
+The candidate CodeView records for the three `local_handle` objects, in source
+order 0x77/0x7C/0x78, are `-0x80/-0x7C/-0x78`; the native call sites use
+`-0x78/-0x7C/-0x80`. The middle 0x7C slot is correct, while the outer two
+homes are exchanged. This is a stack-slot assignment issue, not a missing
+handle call: all three spawn/resolve call sequences are still present.
+
+Shortening the lexical lifetime of the 0x77 handle to just spawn/resolve,
+shortening the 0x78 handle in the same way, and moving the 0x77 coordinate
+scalars outside the handle scope did not change the 421B/89-head 0x77 block
+or the 444B/97-head 0x78 block. Calling `.resolve()` directly on the 0x78
+spawn prvalue instead materializes a separate hidden return temporary at
+`-0x7D0` and grows the block to **446B / 97 heads**; that variant is rejected.
+These results rule out the simplest lexical-scope and direct-prvalue fixes for
+the 0x77/0x78 slot permutation. Continue with CodeView scope/lifetime and C2
+stack-slot assignment evidence; do not introduce unions, volatile objects,
+dummy storage, or forced register/stack hints.
+
 A separate pre-prvalue LTCG control compiled the Boss plus the actual
 `AnimationHandle::resolve` and `AnimationFile::spawn_child` definitions with
 `/GL /Od /Ob0`, then linked that three-object closure through `/LTCG`. The
