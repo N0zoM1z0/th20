@@ -266,7 +266,7 @@ def compile_candidate(original_targets):
  assert '{\n          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_uv_scale_438e30(\n              (instruction->operand_flags & 1U) != 0' in case66
  case71=text[text.index('case 0x1b9: {'):text.index('case 0x1b4: {')]
  for mask,local,index in ((4,'local_1c4',2),(2,'local_1c8',1),(1,'local_1cc',0)):
-  assert f'if ((instruction->operand_flags & {mask}U) != 0) {{\n          {local} = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[{index}]));\n        }}\n        else {{\n          {local} = (reinterpret_cast<float*>(&instruction->first_operand)[{index}]);' in case71
+  assert f'if ((instruction->operand_flags & {mask}U) != 0) {{\n          {local} = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[{index}]);\n        }}\n        else {{\n          {local} = (reinterpret_cast<float*>(&instruction->first_operand)[{index}]);' in case71
  case4=text[text.index('case 0x6: {'):text.index('case 0x4:')]
  assert 'Timer& target_timer = timer_4c8;' in case4
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_1dc = this->integer_value((&instruction->first_operand)[0]);\n        }\n        else {\n          local_1dc = (&instruction->first_operand)[0];' in case4
@@ -322,8 +322,8 @@ def compile_candidate(original_targets):
  assert 'local_200' not in case69 and 'local_204' not in case69
  assert '(instruction->operand_flags & 4U) != 0' in case69
  assert '(instruction->operand_flags & 8U) != 0' in case69
- assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))' in case69
- assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]))' in case69
+ assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])' in case69
+ assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])' in case69
  assert case69.index('polar(local_b4,') < case69.index('auto* local_end_owner = &base.interpolation_8c;')
  assert 'local_end_owner->set_end(*reinterpret_cast<const Vector3*>(&local_b4));' in case69
  case9e=text[text.index('case 0x279: {'):text.index('case 0x27a: {')]
@@ -336,15 +336,15 @@ def compile_candidate(original_targets):
  case9f=text[text.index('case 0x27a: {'):text.index('case 0x259: {')]
  assert 'this->allocate_geometry(0x54);' in case9f
  assert 'base.variables.field_10 = (instruction->operand_flags & 1U) != 0' in case9f
- assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]))' in case9f
+ assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])' in case9f
  assert 'local_2b8' not in case9f
  case25=text[text.index('case 0x83: {'):text.index('case 0x1b6: {')]
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0]' in case25
  assert 'float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1]' in case25
  assert 'local_4f0 = (instruction->operand_flags & 4U) != 0' in case25
- assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))' in case25
+ assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])' in case25
  assert 'float sampled_outer_radius = (instruction->operand_flags & 8U) != 0' in case25
- assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]))' in case25
+ assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])' in case25
  assert 'local_4e8' not in case25 and 'local_4ec' not in case25
  assert 'local_754 = sampled_outer_radius - local_4f0;' in case25
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
@@ -703,6 +703,21 @@ def compile_candidate(original_targets):
    assert block[i+1].mnemonic=='shl' and block[i+1].op_str.endswith(', 0')
    assert any(x.mnemonic=='movzx' and 'byte ptr' in x.op_str for x in block[i+2:i+5])
  print('PASS eight native word-stride low-byte operands: flag, color, alpha and scale mode reads')
+ # A const script operand read is a real value load, not a writeable
+ # lvalue. It restores the native stack-argument reservation schedule.
+ def float_reservation_count(block):
+  return sum(x.mnemonic=='push' and x.op_str=='ecx'
+             and block[i+1].mnemonic=='movss'
+             and block[i+1].op_str.startswith('xmm0, dword ptr [')
+             and block[i+2].mnemonic=='movss'
+             and block[i+2].op_str=='dword ptr [esp], xmm0'
+             for i,x in enumerate(block[:-2]))
+ ncount=float_reservation_count(native_instruction_stream)
+ ccount=float_reservation_count(ins)
+ assert ncount==ccount,(ncount,ccount)
+ assert len(re.findall(r'this->float_value\(reinterpret_cast<const float\*>\(&instruction->first_operand\)\[\d+\]\)',text))==156
+ print(f'PASS native float operand reservation schedule: {ncount} push-before-indexed-load sites')
+
 
 
 
@@ -1057,7 +1072,7 @@ def compile_candidate(original_targets):
  # raw operand; pin that polarity and the whole owned block's branch profile.
  case5c=text[text.index('case 0x1a4: {'):text.index('case 0x198: {')]
  assert 'local_90.x = (instruction->operand_flags & 2U) != 0' in case5c
- assert '? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))' in case5c
+ assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1])' in case5c
  assert ': (reinterpret_cast<float*>(&instruction->first_operand)[1]);' in case5c
  for mask,local,helper in (
      ('4U','local_20c','float_value'), ('8U','local_210','float_value'),
@@ -1075,7 +1090,7 @@ def compile_candidate(original_targets):
   for mask,index in zip(operand_masks,indices):
    start=expr.index(f'(instruction->operand_flags & {mask}) != 0')
    assert start>last
-   assert f'this->float_value(reinterpret_cast<float*>(&instruction->first_operand)[{index}])' in expr[start:]
+   assert f'this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[{index}])' in expr[start:]
    last=start
  native_case5c_start=native_switch_entries[0x5C]
  native_case5c_end=min(x for x in native_switch_entries if x>native_case5c_start)

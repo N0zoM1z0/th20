@@ -1938,3 +1938,26 @@ the complete 0x37, 0x50, 0x51, 0x55 and 0x56 instruction forms
 match including real registers/stack slots; 0x54/0x6B/0x66
 retain just two float argument reservation-order differences.
 No shared header was changed in the maintained source.
+
+### 2026-12-05: const script float operands recover native argument reservation
+
+In the integrated native-type experiment all jump-table destinations
+and all 505 physical E8 offsets agreed, yet many float argument sites
+differed by PUSH ECX versus MOVSS scheduling. Isolate the read-only
+operand access type at all 156 float_value calls. Native const-float
+lvalue access, explicit float value conversion and const reference to
+the real operand word all produce the original reservation schedule;
+pointer arithmetic that folds the index loses real instructions and is
+rejected. Use the natural const float* read, not volatile qualifiers
+or dummy instructions. The maintained focused probe now independently
+pins 209 PUSH ECX / MOVSS / MOVSS [ESP] sequences in both streams,
+while preserving all call, stack, and table invariants.
+
+In the private combined Timer/bitfield/child experiment, const inputs
+plus the native word-width and arithmetic-expression controls reduce
+the non-relocation byte differences to 53 across the original
+39470-byte raw body. This measurement excludes candidate relocation
+fields; it is not canonical replay. The remaining differences include
+three angle-comparison load orders and a random-radius spill. The
+private shared-type changes still require dependency closure replay.
+No shared header or canonical exact claim was changed here.
