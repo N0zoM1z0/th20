@@ -1771,3 +1771,16 @@ matches, 1869B distance), but shared Animation.hpp and Timer.hpp
 are captured by 999 and 1745 exact units respectively. Retain the
 isolated experiments; no public header modifications or unverified
 shared ABI changes were made. Whole-function exactness remains open.
+
+### 2026-12-05: remaining packed-flag selector branches
+
+Six script opcodes (0x1B5, 0x1A3, 0x138, 0x139, 0x13A, 0x13E)
+now use helper-first operand selectors. The native seven JE branch
+polarities and six local E8 offsets agree; the second 0x138 E8 remains
+five bytes late because the byte flag write is still too wide.
+The locked focused probe retains the native receiver, instruction,
+vector and handle homes and all existing local invariants. Code remains
+39484B/8560 heads, frame 0x804, 505 ordered E8 and 72 native call NOPs;
+physical matches 41 -> 42 and offset distance 3721 -> 3539. The shared
+flag type partition is still under investigation; this checkpoint does
+not claim the stores or entire function are exact.

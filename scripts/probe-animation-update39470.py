@@ -38,8 +38,8 @@ CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=161
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=41
-CANDIDATE_CALL_OFFSET_DELTA=3721
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=42
+CANDIDATE_CALL_OFFSET_DELTA=3539
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -664,6 +664,23 @@ def compile_candidate(original_targets):
   assert [x.address-ns for x in nb if x.size==5 and x.bytes[0]==0xe8]==[x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xe8]==[47]
   assert [(x.address-ns,x.mnemonic,int(x.op_str,0)-ns) for x in nb if x.mnemonic=='je']==[(x.address-cs,x.mnemonic,int(x.op_str,0)-cs) for x in cb if x.mnemonic=='je']==[(13,'je',60)]
  print('PASS motion opcodes 0x1A9/0x1AA: original helper-first float selectors and both local E8 offsets')
+ # Remaining packed-flag setters preserve helper-first operand reads.
+ # The bitfield stores still differ from native, independently of the selectors.
+ for op,native_extent,candidate_extent,heads in (
+     (0x6d,122,128,28),(0x5b,127,126,28),(0x40,236,246,54),
+     (0x41,147,145,31),(0x42,124,123,28),(0x46,127,125,28)):
+  ns=native_switch_entries[op];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert (ne-ns,len(nb),ce-cs,len(cb))==(native_extent,heads,candidate_extent,heads)
+  nsites=[x.address-ns for x in nb if x.size==5 and x.bytes[0]==0xe8]
+  csites=[x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xe8]
+  assert nsites==([40,154] if op==0x40 else [40])
+  assert csites==([40,159] if op==0x40 else [40])
+  assert [x.mnemonic for x in nb if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==[x.mnemonic for x in cb if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==['je']*(2 if op==0x40 else 1)
+ print('PASS six remaining packed-flag selectors: seven native JE branches and six local E8 sites; second 0x138 call is five bytes late')
+
  # Mode setter consumes the low byte of a four-byte script operand and
  # clears the actual 4..5 bitfield in the adjacent mode byte.
  ns=native_switch_entries[0x36];ne=min(x for x in native_switch_entries if x>ns)

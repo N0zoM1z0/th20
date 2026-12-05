@@ -802,11 +802,11 @@ LAB_0042b831:
       }
       case 0x1b5: {
         std::uint32_t local_1d8;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1d8 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_1d8 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_1d8 = this->integer_value((&instruction->first_operand)[0]);
+          local_1d8 = (&instruction->first_operand)[0];
         }
         base.flags.field_0a = base.flags.field_0a & 0xe3 | ((std::uint8_t)local_1d8 & 7) << 2;
         break;
@@ -1569,11 +1569,11 @@ LAB_0042df8e:
       }
       case 0x1a3: {
         std::uint32_t local_2cc;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2cc = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_2cc = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2cc = this->integer_value((&instruction->first_operand)[0]);
+          local_2cc = (&instruction->first_operand)[0];
         }
         base.flags.word_04 =
              base.flags.word_04 & 0xfffff7ff | (local_2cc & 1) << 0xb;
@@ -2314,29 +2314,29 @@ LAB_0042df8e:
       case 0x138: {
         std::uint32_t local_408;
         std::uint32_t local_404;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_404 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_404 = this->integer_value((&instruction->first_operand)[0]);
         }
+        else {
+          local_404 = (&instruction->first_operand)[0];
+        }
         base.flags.field_0a = base.flags.field_0a & 0xfc | (std::uint8_t)local_404 & 3;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_408 = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_408 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_408 = this->integer_value((&instruction->first_operand)[1]);
+          local_408 = (&instruction->first_operand)[1];
         }
         base.flags.byte_09 = base.flags.byte_09 & 0x9f | ((std::uint8_t)local_408 & 3) << 5;
         break;
       }
       case 0x139: {
         std::uint32_t local_40c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_40c = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_40c = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_40c = this->integer_value((&instruction->first_operand)[0]);
+          local_40c = (&instruction->first_operand)[0];
         }
         base.flags.scale_mode = (std::uint8_t)local_40c;
         base.flags.word_04 = base.flags.word_04 | 0x800000;
@@ -2344,11 +2344,11 @@ LAB_0042df8e:
       }
       case 0x13a: {
         std::uint32_t local_410;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_410 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_410 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_410 = this->integer_value((&instruction->first_operand)[0]);
+          local_410 = (&instruction->first_operand)[0];
         }
         base.flags.word_04 =
              base.flags.word_04 & 0xffffffdf | (local_410 & 1) << 5;
@@ -2356,11 +2356,11 @@ LAB_0042df8e:
       }
       case 0x13e: {
         std::uint32_t local_414;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_414 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_414 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_414 = this->integer_value((&instruction->first_operand)[0]);
+          local_414 = (&instruction->first_operand)[0];
         }
         base.flags.word_04 =
              base.flags.word_04 & 0xffbfffff | (local_414 & 1) << 0x16;
