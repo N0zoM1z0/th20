@@ -53,6 +53,49 @@ same function and should explain the remaining four-byte frame and 74-byte
 code deltas through real local object lifetimes and stack-slot reuse. Do not
 add dummy locals, padding, or assembly to force the frame size.
 
+## 2026-12-05 opcode 0x7C handle stack-slot frontier
+
+The native opcode-0x7C block is `[0x0042BBD7,0x0042BD7C)`: **421 bytes,
+89 instruction heads, and six calls** at block offsets `[6,111,179,187,245,354]`.
+The maintained source currently passes `this` directly as the parent and
+materializes the returned `AnimationHandle` before resolving it. That block
+is **415 bytes / 87 heads / 6 calls**, with calls at `[6,99,170,181,239,348]`.
+The two missing heads are the native parent-pointer store and reload around
+the operand conversion.
+
+A natural `Animation* parent = this` assigned after the mode selection and
+passed to `spawn_child` restores those two heads. The named-handle version is
+**427 bytes / 89 heads**, with calls at `[6,111,182,193,251,360]`. Its two
+handle-address instructions use `[ebp-0x84]`, requiring 6-byte disp32 LEAs;
+native uses `[ebp-0x7C]`, which encodes as 3-byte disp8 LEAs. Those two
+address forms account for the six-byte excess. Moving the child pointer
+declaration after the handle, shortening the handle's lexical scope, using a
+child reference, and declaring the parent pointer before its assignment did
+not change the allocation. A direct prvalue `.resolve()` with the parent
+pointer restores 89 heads but is still 423 bytes: MSVC materializes its
+return temporary at `[ebp-0x7E0]` and uses `mov ecx,eax` for `resolve`, rather
+than the native `[ebp-0x7C]` address sequence.
+
+The compiler's CodeView local records give a more useful lead than the raw
+frame-size delta. The three candidate handle homes are `-0x88`, `-0x84`, and
+`-0x80` for cases 0x77, 0x7C, and 0x78 respectively. Native uses `-0x78`,
+`-0x7C`, and `-0x80`: case 0x78 already agrees, while the preceding two
+homes are lower in the candidate. The candidate's `Color3` homes in cases
+0x50/0x55 are also four bytes lower than their native homes. In particular,
+the candidate case-0x55 `current_color` occupies `-0x7C`, while the native
+case's corresponding local is at `-0x78`. This is a concrete stack-colouring
+and lifetime frontier to investigate; it is not yet proof that these locals
+interfere or that moving one will fix the handle slot.
+
+The original dispatch table confirms the physical block order is
+0x72, 0x77, 0x7C, 0x74, 0x73, 0x75, 0x7B, 0x78, 0x76, 0x7A, 0x79. The source
+already follows that order, so switch-case reordering is ruled out. No source
+change from these experiments is accepted, no frame or function metric is
+rebaselined, and the Boss remains NONEXACT. Continue by tracing the actual
+MSVC local-slot assignment and the 0x50/0x55 `Color3` lifetimes; do not use
+volatile, register hints, unions, dummy locals, padding, or assembly to force
+an address.
+
 ## 2026-12-04 opcode 0x64 interpolation temporary types
 
 The next per-opcode frontier was case 0x64 (native 0x0042FDA4), whose
