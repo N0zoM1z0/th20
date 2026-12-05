@@ -1054,11 +1054,11 @@ LAB_0042df8e:
         std::uint32_t local_1fc;
         auto* local_duration_owner = &base.interpolation_8c;
 
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1fc = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_1fc = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_1fc = this->integer_value((&instruction->first_operand)[0]);
+          local_1fc = (&instruction->first_operand)[0];
         }
         local_duration_owner->set_duration(local_1fc);
 
@@ -1341,17 +1341,12 @@ LAB_0042df8e:
       }
       case 0x53: {
 
-        float local_274;
-        std::uint32_t local_270;
         auto* local_duration_owner = &base.interpolation_1b4;
 
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_270 = (&instruction->first_operand)[0];
-        }
-        else {
-          local_270 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        local_duration_owner->set_duration(local_270);
+        local_duration_owner->set_duration(
+            (instruction->operand_flags & 1U) != 0
+                ? this->integer_value((&instruction->first_operand)[0])
+                : (&instruction->first_operand)[0]);
 
         base.interpolation_1b4.set_tangent_start(Angle(0.0f));
         base.interpolation_1b4.set_tangent_end(Angle(0.0f));
@@ -1360,13 +1355,10 @@ LAB_0042df8e:
 
         base.interpolation_1b4.set_start(Angle(base.vector_38.z));
 
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_274 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
-          local_274 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-        }
-        base.interpolation_1b4.set_end(Angle(local_274));
+        base.interpolation_1b4.set_end(Angle(
+            (instruction->operand_flags & 4U) != 0
+                ? this->float_value(reinterpret_cast<float*>(&instruction->first_operand)[2])
+                : reinterpret_cast<float*>(&instruction->first_operand)[2]));
         reinterpret_cast<FloatInterpolation*>(&base.interpolation_1b4)->reset_timer();
         base.flags.word_04 = base.flags.word_04 | 2;
         break;

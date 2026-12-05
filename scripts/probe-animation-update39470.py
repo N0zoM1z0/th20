@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=46788
+CANDIDATE_CALL_OFFSET_DELTA=46725
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -294,8 +294,9 @@ def compile_candidate(original_targets):
  assert 'local_74c = this->float_argument(' in case24
  case53=text[text.index('case 0x53: {'):text.index('case 0x54: {')]
  assert 'auto* local_duration_owner = &base.interpolation_1b4;' in case53
- assert case53.index('auto* local_duration_owner') < case53.index('if ((instruction->operand_flags & 1U) == 0)')
- assert 'local_duration_owner->set_duration(local_270);' in case53
+ assert case53.index('auto* local_duration_owner') < case53.index('local_duration_owner->set_duration(')
+ assert 'local_duration_owner->set_duration(\n            (instruction->operand_flags & 1U) != 0' in case53
+ assert 'base.interpolation_1b4.set_end(Angle(\n            (instruction->operand_flags & 4U) != 0' in case53
  case50=text[text.index('case 0x50: {'):text.index('case 0x51: {')]
  assert 'Color3 current_color(base.channels_490.red,base.channels_490.green,base.channels_490.blue);' in case50
  assert 'Color3 target_color(' in case50
@@ -312,6 +313,7 @@ def compile_candidate(original_targets):
  assert 'Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.interpolation_8c);' in case69
  assert 'local_start_owner->set_position(base.vector_2c);' in case69
  assert 'local_start_owner_alt->set_position(base.vector_484);' in case69
+ assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_1fc = this->integer_value((&instruction->first_operand)[0]);' in case69
  assert 'polar(local_b4,' in case69
  assert 'local_200' not in case69 and 'local_204' not in case69
  assert '(instruction->operand_flags & 4U) != 0' in case69
@@ -702,6 +704,19 @@ def compile_candidate(original_targets):
   candidate_block_calls=[x for x in candidate_block_ins if x.size==5 and x.bytes[0]==0xE8]
   assert (len(native_block),len(native_block_ins),len(native_block_calls))==(native_extent,native_heads,native_call_count)
   assert (len(candidate_block),len(candidate_block_ins),len(candidate_block_calls))==(candidate_extent,candidate_heads,native_call_count),(dispatch_case,len(candidate_block),len(candidate_block_ins),len(candidate_block_calls),candidate_extent,candidate_heads,native_call_count)
+  if dispatch_case==0x53:
+   assert [x.mnemonic for x in native_block_ins if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==[x.mnemonic for x in candidate_block_ins if x.mnemonic.startswith('j') and x.mnemonic!='jmp']==['je','je']
+   native_angle_calls=[x.address-native_start for x in native_block_calls]
+   candidate_angle_calls=[x.address-candidate_start for x in candidate_block_calls]
+   assert native_angle_calls==[58,108,147,159,198,210,258,305,317,386,446,458,476]
+   assert candidate_angle_calls==[57,107,145,157,196,208,257,303,315,385,445,457,475]
+   assert sum(abs(a-b) for a,b in zip(native_angle_calls,candidate_angle_calls))==19
+  if dispatch_case==0x69:
+   native_interpolation_calls=[x.address-native_start for x in native_block_calls]
+   candidate_interpolation_calls=[x.address-candidate_start for x in candidate_block_calls]
+   assert native_interpolation_calls==[58,108,142,176,223,282,326,338,390,477,552,602,619]
+   assert candidate_interpolation_calls==[57,107,140,174,222,282,327,339,391,478,553,591,608]
+   assert sum(abs(a-b) for a,b in zip(native_interpolation_calls,candidate_interpolation_calls))==34
  # Opcodes 0x54/0x6B/0x66 each end with a native helper call followed by
  # one NOP. Real local scopes restore those exact final call ordinals.
  for dispatch_case in (0x54,0x6B,0x66):
@@ -994,8 +1009,8 @@ def compile_candidate(original_targets):
  print('PASS opcodes 0x4F/0x52: named Vector3 end objects; 0x4F is 707B/153/13 exact and 0x52 is 668B/141/12 exact with native helper-fallthrough branches')
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: parent/child pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78 exact; 0x77 distinct parent/child pointers and 0x7C saved parent both 421B/89/6 with native call offsets')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
- print('PASS opcode 0x53: duration receiver pointer is materialized before operand conversion; 512B/114 heads/13 calls vs native 513B/114/13')
- print('PASS opcode 0x69: seven interpolation owner-pointer lifetimes, Motion receiver reuse, both ordered conditional polar operands, and late end-owner store; 619B/134 heads/13 calls vs native 630B/136/13, constructor call has no extra NOP')
+ print('PASS opcode 0x53: helper-first duration and Angle end arguments; both native JE branches match; 512B/114 heads/13 calls vs native 513B/114/13, local E8 distance 19B')
+ print('PASS opcode 0x69: helper-first integer operand branch, seven interpolation owner-pointer lifetimes, ordered polar operands and late end-owner store; 619B/134 heads/13 calls vs native 630B/136/13, local E8 distance 34B')
  print('PASS opcode 0x50: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
  print('PASS opcode 0x55: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
  print('PASS opcode 0x9E: first integer conversion remains before geometry allocation; second conversion stores directly to variables.field_00, removing the allocation-call NOP; 209B/46 heads/3 calls vs native 211B/47/3')
