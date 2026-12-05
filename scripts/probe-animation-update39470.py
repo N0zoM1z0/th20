@@ -28,8 +28,8 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40776
-CANDIDATE_CODE_SIZE=39496
+CANDIDATE_SIZE=40768
+CANDIDATE_CODE_SIZE=39488
 CANDIDATE_INSTRUCTIONS=8560
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=216
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=161
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=41
-CANDIDATE_CALL_OFFSET_DELTA=5024
+CANDIDATE_CALL_OFFSET_DELTA=4733
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -179,7 +179,11 @@ def compile_candidate(original_targets):
  assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);\n        local_114 = local_handle.resolve();' in text
  case47=text[text.index('case 0x13f: {'):text.index('case 0x12c: {')]
  assert 'if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {' in text
- assert '      else {\n        goto LAB_00434dce;\n      }' in text
+ # A frame not yet due naturally falls through to the update epilogue.
+ assert '      goto LAB_0042b831;\n      }\n    }\n  }\nLAB_00434dce:' in text
+ assert 'vector_5bc += process_graphics.viewports[3].final_vector;' in text
+ assert 'native_vector_5c5540' not in text
+ assert text.count('base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;')==2
  assert '(local_5cc = this->rotation_z_value()) > -(native_pi / native_four)' in case47
  assert 'native_pi / native_four > (local_5d0 = this->rotation_z_value())' in case47
  assert 'base.flags.bits_02.bit_10 = 1;' in case47
@@ -722,11 +726,40 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(867,201,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(860,201,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
  assert sum(x.mnemonic=='jb' for x in candidate_case33_ins)>=1
+ assert [x.address-native_case33_start for x in native_case33_calls]==[x.address-candidate_case33_start for x in candidate_case33_calls]==[47,135,230,325,380,423,438,478,521,562,605,738,749,780,805,833,850]
+ # The raw native code ends at RET. MSVC emits one natural alignment NOP
+ # before the compiler's switch data in this candidate section.
+ assert native_case33_ins[-1].mnemonic=='ret'
+ assert candidate_case33_ins[-2].mnemonic=='ret' and candidate_case33_ins[-1].mnemonic=='nop'
+ # Both corner projection paths use corner 1 for X and corner 2 for Y.
+ # Verify the 8-byte Vector2 index shift and actual Y member in the native
+ # and compiler-emitted streams, and preserve the real Graphics relocation.
+ def projected_height(block):
+  for i,x in enumerate(block):
+   if x.mnemonic=='movss' and re.search(r'\[e[a-z]{2} \+ 0x39c\]',x.op_str):
+    region=block[max(0,i-10):i+1]
+    return (any(y.mnemonic=='shl' and y.op_str.endswith(', 1') for y in region)
+            and any(y.mnemonic=='subss' and '+ 0x37c]' in y.op_str for y in region))
+  return False
+ ns=native_switch_entries[0x5a];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x5a][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(327,75,327,75)
+ assert all(projected_height(block) for block in (nb,cb,native_case33_ins,candidate_case33_ins))
+ graphics_rows=[x for x in relocations if x['type']=='DIR32' and x['symbol']=='?process_graphics@th20@@3UGraphics@1@A']
+ assert len(graphics_rows)==1 and int(graphics_rows[0]['addend'])==0x278+0x144
+ native_graphics=0x5c4d40
+ assert native_graphics+0x278+0x144+3*0x16c==0x5c5540
+ assert any(x.mnemonic=='add' and x.op_str.endswith(', 0x5c50fc') for x in native_case33_ins)
+ assert any(x.mnemonic=='imul' and x.op_str.endswith(', 3') for x in candidate_case33_ins)
+ print('PASS both projected rectangle heights and typed viewport final-vector owner; all 17 comparison/epilogue E8 offsets match native')
+
  # Opcode 0x54 materializes the owner pointer to vector_50 as a real local,
  # matching the native stack-spill/reload lifetime rather than recomputing the
  # member address at the final helper call.
@@ -1162,7 +1195,7 @@ def compile_candidate(original_targets):
   '__xmm@80000000800000008000000080000000':3,
   '?native_one@th20@@3MB':1,
   '?native_zero@th20@@3MB':1,
-  '?native_vector_5c5540@th20@@3UVector3@1@B':1,
+  '?process_graphics@th20@@3UGraphics@1@A':1,
  }
  assert all(external_dir32[symbol]==count for symbol,count in expected_owner_relocations.items()),external_dir32
  assert '?native_animation_opcode_dispatch_435284@th20@@3QBEB' not in external_dir32
@@ -1187,7 +1220,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: ordered comparison and shared taken path keep native JB and all 17 calls; combined comparison and tail are 867B/201 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: ordered comparison and native epilogue fallthrough: all 17 local E8 offsets match, 860B/201 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

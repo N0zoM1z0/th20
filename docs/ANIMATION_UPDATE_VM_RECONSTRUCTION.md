@@ -1646,3 +1646,34 @@ heads, frame 0x804. Physical E8 matches 14 -> 41, total absolute E8
 offset distance 10261 -> 5024. This is compiler-generated data recovery,
 not a claim of byte-exact jump destinations or complete function replay.
 Only the Boss-local compile/probe was run.
+
+### 2026-12-05: real update epilogue and projected rectangle height
+
+A future-frame instruction naturally falls through to the update
+epilogue rather than routing through redundant explicit else/goto
+blocks. Keep the shared comparison branch, instruction advance and
+earlier interruption paths. The original epilogue starts immediately
+after the backward instruction-advance jump; removing the artificial
+exit chain recovers that layout.
+
+At native 0x434E05 the viewport-relative position update forms the
+address as 0x5C50FC + 3*0x16C. The independently recovered Graphics
+owner at 0x5C4D40 contains viewports at +0x278; ViewportState has
+stride 0x16C and final_vector at +0x144. Thus the actual source is
+process_graphics.viewports[3].final_vector, not a standalone Vector3
+global at 0x5C5540. The compiler emits the native scaled-index form
+and the Graphics relocation with addend 0x3BC. Read the original
+byte-09 bit 1 using its maintained bitfield.
+
+Both the explicit corner projection script opcode 0x1A2 (dispatch
+index 0x5A) and epilogue derive rectangle width from corner 1 minus
+corner 0, and height from corner 2 minus corner 0. Native shifts the
+8-byte Vector2 stride by one for the Y index. The former index 1
+for height was incorrect. Restore index 2 in both real source paths.
+The explicit projection block now measures 327B/75 heads like native.
+All 17 local E8 offsets across the final comparison and epilogue
+match native, with one compiler-emitted trailing alignment NOP after
+RET. Focused probe passes: 39488B code including alignment, 8560 heads,
+0x804 frame, identical generated opcode map, 505 ordered E8 calls,
+72 original call-boundary NOPs, and physical offset distance 4733
+(previously 5024). Whole-function byte-exactness is still open.

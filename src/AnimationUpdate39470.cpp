@@ -13,6 +13,7 @@
 #include "ScalarMath.hpp"
 #include "GraphicsCameraTanAdapter35.hpp"
 #include "GameController.hpp"
+#include "Graphics.hpp"
 #include "GameRandom.hpp"
 #include "AnimationCornerProjectionOwner.hpp"
 #include "AnimationHandle.hpp"
@@ -39,7 +40,6 @@ extern GameRandom native_polygon_random_5ba4c4;
 extern const Vector3 native_zero_position;
 extern const float native_zero, native_one, native_two, native_four;
 extern const float native_half, native_pi, native_negative_one;
-extern const Vector3 native_vector_5c5540;
 
 // Every original VM helper call below is expressed through a maintained C++
 // owner. No numeric-address call adapters or generic call views remain.
@@ -1580,7 +1580,7 @@ LAB_0042df8e:
         normalize_coordinates_438eb0(&base.vectors_378[2],reinterpret_cast<const Vector2*>(&corners[2]));
         normalize_coordinates_438eb0(&base.vectors_378[3],reinterpret_cast<const Vector2*>(&corners[3]));
         base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
-        base.vector_398.y=base.vectors_378[1].y-base.vectors_378[0].y;
+        base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
         break;
       }
       case 0x1a3: {
@@ -3136,18 +3136,14 @@ LAB_00434dad:
       base.field_28 = (std::uint32_t)(std::uint16_t)instruction->byte_advance + base.field_28;
       goto LAB_0042b831;
       }
-      else {
-        goto LAB_00434dce;
-      }
     }
   }
-  goto LAB_00434fb5;
 LAB_00434dce:
   if ((base.flags.word_04 >> 0x13 & 1) != 0) {
     this->update_motion();
   }
-  if ((base.flags.byte_09 >> 1 & 1) != 0) {
-    vector_5bc += native_vector_5c5540;
+  if (base.flags.bits_09.other_09_bit_1 != 0) {
+    vector_5bc += process_graphics.viewports[3].final_vector;
   }
   if ((base.flags.word_04 >> 0xb & 1) != 0) {
     Vector3 corners[4];
@@ -3157,7 +3153,7 @@ LAB_00434dce:
     normalize_coordinates_438eb0(&base.vectors_378[2],reinterpret_cast<const Vector2*>(&corners[2]));
     normalize_coordinates_438eb0(&base.vectors_378[3],reinterpret_cast<const Vector2*>(&corners[3]));
     base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
-    base.vector_398.y=base.vectors_378[1].y-base.vectors_378[0].y;
+    base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
   }
   this->update_interpolations();
   this->update_geometry();
