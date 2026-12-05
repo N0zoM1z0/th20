@@ -118,6 +118,41 @@ the 0x77/0x78 slot permutation. Continue with CodeView scope/lifetime and C2
 stack-slot assignment evidence; do not introduce unions, volatile objects,
 dummy storage, or forced register/stack hints.
 
+## 2026-12-05 dispatch-index lifetime and instruction scope
+
+The `local_e0` dispatch index had a much longer C++ scope than its actual
+purpose. It was declared beside the VM script locals, then used only for the
+opcode-plus-one bounds check and dispatch-table lookup. Because the shared
+`LAB_0042de0b` jump target lives later in the same enclosing switch, CodeView
+showed the local spanning the whole switch. The source now evaluates the
+signed `instruction->opcode + 1` expression directly at both uses. This keeps
+opcode `-1` at sentinel index zero while removing the cross-switch stack slot.
+
+The `AnmInstruction* instruction` declaration also moved from function scope
+into the timer/VM dispatch block, before the `base.field_438` early branch.
+That block contains both the early `goto LAB_0042de0b` and the regular script
+fetch, so the jump remains within the pointer's lexical lifetime. CodeView
+moves `instruction` from `-0x104` to `-0xFC` and `initial_clock_value` from
+`-0x128` to `-0x11C`; the `slowdown` home moves from `-0x7B8` to `-0x5BC`.
+These are observed local-home changes, not claims that the locals now match
+the native addresses exactly.
+
+The focused Boss probe now reports **40,228B contribution** (**39,588B code
++ 640B switch table**), **8,564 code instructions**, frame **0x814**, 505 E8
+calls, and 214 DIR32 relocations. Compared with the preceding 40,236B / 0x818
+candidate, the direct dispatch expression removes **8 code bytes** and the
+four-byte local's frame pressure; the remaining frame is 16 bytes above the
+native `0x804`. All **505/505** call-target sequence positions still match,
+and all 72 native call-boundary NOP ordinals remain present. Physical E8
+positions remain **14/505**, with aggregate absolute offset distance reduced
+from **51,205B** to **46,966B**. The code-length delta is now **+118B**.
+
+Opcode `0x71` remains 348B / 77 heads / 4 calls, with its four native call
+offsets intact. The 0x77/0x7C/0x78 handle homes remain `-0x80/-0x7C/-0x78`
+versus native `-0x78/-0x7C/-0x80`; this change does not claim to solve that
+separate stack-slot permutation. The parent remains **NONEXACT**. Only the
+focused Boss probe was run; no whole-project cold replay was used.
+
 A separate pre-prvalue LTCG control compiled the Boss plus the actual
 `AnimationHandle::resolve` and `AnimationFile::spawn_child` definitions with
 `/GL /Od /Ob0`, then linked that three-object closure through `/LTCG`. The
