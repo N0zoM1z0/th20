@@ -576,8 +576,7 @@ LAB_0042b831:
         break;
       }
       case 0x13b: {
-        base.flags.word_04 =
-             base.flags.word_04 & 0xfeffffff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 0x18;
+        base.flags.bits_04.bit_24 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x13c: {

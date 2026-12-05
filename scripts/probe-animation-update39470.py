@@ -647,6 +647,17 @@ def compile_candidate(original_targets):
   if opcode==0x6e:
    assert [(x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str) if not x.mnemonic.startswith('j') else 'JUMP') for x in nb]==[(x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str) if not x.mnemonic.startswith('j') else 'JUMP') for x in cb]
  print('PASS six native flag-write shapes: typed bitfields restore the byte-register operations and indexed operand loads')
+ # Opcode 0x13B uses the existing bit_24 view. The complete block matches
+ # with real EBP homes and register names, not merely normalized stack slots.
+ ns=native_switch_entries[0x43];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x43][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(62,13,62,13)
+ assert [(x.mnemonic,x.size,x.op_str) for x in nb[:-1]]==[(x.mnemonic,x.size,x.op_str) for x in cb[:-1]]
+ assert nb[-1].mnemonic==cb[-1].mnemonic=='jmp' and nb[-1].size==cb[-1].size==5
+ print('PASS script opcode 0x13B: all 13 native instruction forms, actual stack homes and registers; only exit displacement differs')
+
  # Motion-component selectors use helper fallthrough, then the same
  # original float stores and interpolation activation bit.
  for op in (0x61,0x62):

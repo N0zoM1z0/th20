@@ -1845,3 +1845,25 @@ Timer ABI/copy-assignment auditing and affected exact-unit replay,
 not a fake receiver view or substitution of a different native
 symbol. Preserve the maintained Timer interface until that work
 can be validated.
+
+### 2026-12-05: native bit-24 assignment and actual scalar homes
+
+The 0x13B script opcode (compressed index 43) assigns the existing
+word-04 bit_24 from the first operand byte. The raw mask expression
+loaded the destination first; the true field assignment emits the
+native indexed byte load, mask, shift, word preservation and store.
+All 13 instruction forms in the 62-byte block match with actual
+registers and EBP displacements, ignoring only the shared exit
+displacement. The focused whole-Boss probe passes unchanged at
+39484 bytes / 8560 heads, 0x804 frame, 505 ordered E8 calls,
+72 original post-call NOPs and 3579B total E8 distance.
+
+A fresh /Zi diagnostic on 834fd37b finds 278 of 299 named local_*
+records at the corresponding Ghidra-derived stack displacement
+(name offset minus four). This is a named-home diagnostic, not a
+complete match metric. The remaining parent/child and scratch
+pointer differences require further compiler analysis. The
+upper-three-bit and other raw-mask experiments were retained
+privately; changing them at the same time shifts later register
+allocation and comparison-tail encodings. No shared headers were
+changed and no full cold replay was run.
