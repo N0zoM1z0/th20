@@ -48,7 +48,6 @@ extern const std::uint8_t native_animation_opcode_dispatch_435284[0x27c];
 std::int32_t Animation::update() {
 
   float initial_clock_value;
-  AnmInstruction *instruction;
 
   if ((base.flags.word_1c & 1) != 0) {
     return 0;
@@ -75,6 +74,7 @@ std::int32_t Animation::update() {
   if ((base.flags.word_04 >> 0x19 & 1) != 0) goto LAB_00434fb5;
   {
     timer_4d8++;
+    AnmInstruction *instruction;
     if (base.field_438 != 0) {
       AnimationFile* local_774;
       int local_770;
@@ -89,22 +89,20 @@ std::int32_t Animation::update() {
     {
       AnimationFile* local_77c;
       int local_778;
-      std::uint32_t local_e0;
 LAB_0042b831:
       local_77c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
       local_778 = base.field_24;
       instruction = reinterpret_cast<AnmInstruction*>(
           reinterpret_cast<std::uintptr_t>(local_77c->script(local_778)) + base.field_28);
       if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {
-      local_e0 = (int)instruction->opcode + 1;
-      if (0x27b < local_e0) {
+      if (0x27b < static_cast<int>(instruction->opcode) + 1) {
 switchD_0042b8cc_caseD_a0:
         goto LAB_00434dad;
       }
                     /* WARNING (jumptable): Sanity check requires truncation of jumptable */
                     /* WARNING: Could not find normalized switch variable to match jumptable */
-      // local_e0 is the checked opcode+1 index; this keeps -1 on the sentinel.
-      switch(native_animation_opcode_dispatch_435284[local_e0]) {
+      // The signed opcode+1 index keeps opcode -1 on the dispatch sentinel.
+      switch(native_animation_opcode_dispatch_435284[static_cast<int>(instruction->opcode) + 1]) {
       default: {
         goto switchD_0042b8cc_caseD_a0;
       }
