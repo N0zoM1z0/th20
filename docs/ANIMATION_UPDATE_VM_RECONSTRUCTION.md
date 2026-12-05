@@ -1728,3 +1728,46 @@ Block is 61B/12 heads versus native 62B/12, one register encoding byte
 remains. Whole probe passes; code 39484B, frame 0x804, 505 ordered calls
 and all 72 call NOPs. Offset distance 4673 -> 3721. No shared header
 changes and no whole cold replay.
+
+### 2026-12-05: list-initialized reference temporaries restore native stack homes
+
+The six named Vector2/Vector3 objects were the principal cause of the
+60-byte displacement error in the this and instruction homes. Native
+constructs three end Vector3 objects at -0x7C8/-0x7D4/-0x7E0 and three
+scale Vector2 objects at -0x790/-0x798/-0x7A0, and explicitly takes each
+object's address again for its const-reference consumer. Named locals
+instead occupied shallow homes. Direct parenthesized prvalues or
+static_cast<const Vector3&> controls removed a required address
+instruction per setter, whereas the natural braced argument to a
+const-reference parameter preserves it. Three braced Vector3 setters
+alone moved this from -0x100 to -0xDC. Direct braced Vector2 arguments
+with real from-reference, mode byte and conditional duration arguments
+then move this to -0xC4 and instruction to -0xC0, both native-exact.
+The pinned compiler materializes the Vector2 before evaluating the
+other call arguments in their observed native order. Keep the existing
+float operand evaluation order and final full-expression scopes.
+
+The /Zi records and ordinary non-debug binary both confirm these
+homes. This also restores the previously permuted handle slots
+(-0x78/-0x7C/-0x80), tangent vectors (-0x8C/-0x98), and the two
+corner arrays (-0x64 and -0x34); the existing 48 and 71 position
+temporaries now use -0x7EC/-0x7F8/-0x804. The maintained probe pins
+the actual receiver and instruction stores, all six constructor/argument
+temporary LEA displacements and the dependent position/handle slots.
+All previous local extents, calls, and NOP checks pass unchanged.
+The raw code remains 39484B/8560 heads with frame 0x804, 505 ordered
+calls, 72 call NOPs, 41 physical E8 matches, and 3721B E8 distance.
+The first six vector homes and main receiver homes are real recovery
+even though aggregate length/call-offset statistics do not change.
+
+Compiler controls: C++14/17 cannot compile the maintained Worker
+header (std::jthread); /permissive and /Zc:nrvo- did not alter the
+measured code. A read-only GDB C2 pipeline trace entered Stack
+Allocation twice and recorded wrapper stages 1..6, but the remote
+connection disconnected before a complete object was emitted.
+Do not treat that interrupted debug build as accepted evidence.
+The separate bitfield overlay is promising (39476B, 104 physical E8
+matches, 1869B distance), but shared Animation.hpp and Timer.hpp
+are captured by 999 and 1745 exact units respectively. Retain the
+isolated experiments; no public header modifications or unverified
+shared ABI changes were made. Whole-function exactness remains open.

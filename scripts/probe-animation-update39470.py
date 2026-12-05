@@ -150,8 +150,7 @@ def compile_candidate(original_targets):
  assert 'auto* local_tangent_start_owner = &base.interpolation_160;' in case52 and 'auto* local_tangent_end_owner = &base.interpolation_160;' in case52
  assert 'auto* local_mode_owner = &base.interpolation_160;' in case52
  assert 'Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_160.start);' in case52 and 'local_start_owner->set_position(base.vector_38);' in case52
- assert 'Vector3 local_end(local_26c,local_268,local_264);' in case52
- assert 'local_690->set_end(local_end);' in case52
+ assert 'local_690->set_end({local_26c,local_268,local_264});' in case52
  for mask in ('1U','4U','8U','0x10U'):
   assert f'if ((instruction->operand_flags & {mask}) != 0)' in case52
  case63=text[text.index('case 0x1ab: {'):text.index('case 0x1ac: {')]
@@ -251,26 +250,26 @@ def compile_candidate(original_targets):
  assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);' in case78
  assert 'local_114 = local_handle.resolve();' in case78
  case54=text[text.index('case 0x19c: {'):text.index('case 0x1b3: {')]
- assert case54.index('Vector2 target_scale') < case54.index('local_280 =')
- assert 'Vector2* local_6b0 = &base.vector_50;' in case54
+ assert 'Vector2 target_scale' not in case54
+ assert 'base.vector_50,\n              {local_27c,local_278}' in case54
  assert 'if ((instruction->operand_flags & 4U) != 0)' in case54
  assert 'if ((instruction->operand_flags & 8U) != 0)' in case54
- assert 'if ((instruction->operand_flags & 1U) != 0)' in case54
- assert '{\n          this->interpolate_scale_range(local_280,local_6b4,*local_6b0,target_scale);\n        }' in case54
+ assert '(instruction->operand_flags & 1U) != 0' in case54
+ assert '{\n          this->interpolate_scale_range(\n              (instruction->operand_flags & 1U) != 0' in case54
  case6b=text[text.index('case 0x1b3: {'):text.index('case 0x1ae: {')]
- assert case6b.index('Vector2 target_scale') < case6b.index('local_28c =')
- assert 'Vector2* local_6b8 = &base.vector_58;' in case6b
+ assert 'Vector2 target_scale' not in case6b
+ assert 'base.vector_58,\n              {local_288,local_284}' in case6b
  assert 'if ((instruction->operand_flags & 4U) != 0)' in case6b
  assert 'if ((instruction->operand_flags & 8U) != 0)' in case6b
- assert 'if ((instruction->operand_flags & 1U) != 0)' in case6b
- assert '{\n          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_secondary_scale_438db0(local_28c,local_6bc,*local_6b8,target_scale);\n        }' in case6b
+ assert '(instruction->operand_flags & 1U) != 0' in case6b
+ assert '{\n          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_secondary_scale_438db0(\n              (instruction->operand_flags & 1U) != 0' in case6b
  case66=text[text.index('case 0x1ae: {'):text.index('case 0x1ab: {')]
- assert case66.index('Vector2 target_scale') < case66.index('local_298 =')
- assert 'Vector2* local_6c0 = &base.vector_68;' in case66
+ assert 'Vector2 target_scale' not in case66
+ assert 'base.vector_68,\n              {local_294,local_290}' in case66
  assert 'if ((instruction->operand_flags & 4U) != 0)' in case66
  assert 'if ((instruction->operand_flags & 8U) != 0)' in case66
- assert 'if ((instruction->operand_flags & 1U) != 0)' in case66
- assert '{\n          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_uv_scale_438e30(local_298,local_6c4,*local_6c0,target_scale);\n        }' in case66
+ assert '(instruction->operand_flags & 1U) != 0' in case66
+ assert '{\n          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_uv_scale_438e30(\n              (instruction->operand_flags & 1U) != 0' in case66
  case71=text[text.index('case 0x1b9: {'):text.index('case 0x1b4: {')]
  for mask,local,index in ((4,'local_1c4',2),(2,'local_1c8',1),(1,'local_1cc',0)):
   assert f'if ((instruction->operand_flags & {mask}U) != 0) {{\n          {local} = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[{index}]));\n        }}\n        else {{\n          {local} = (reinterpret_cast<float*>(&instruction->first_operand)[{index}]);' in case71
@@ -500,6 +499,35 @@ def compile_candidate(original_targets):
  assert native_calls[25]==0x676 and candidate_calls[25]==0x675
  assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7F0
  native_switch_entries=struct.unpack('<161I',pe.raw_at(image,base,sections,0x00435000,161*4))
+ # This is a stack-home check on the normal locked build, independent of
+ # the diagnostic /Zi record extraction. All six reference-bound constructor
+ # temporaries must be re-addressed at their actual native EBP displacements.
+ assert ins[8].mnemonic=='mov' and ins[8].op_str=='dword ptr [ebp - 0xc4], ecx'
+ nentry=list(detail_cs.disasm(original_body[:0x308],ADDRESS))
+ centry=list(detail_cs.disasm(body[:0x308],0))
+ assert nentry[8].op_str==centry[8].op_str
+ def instruction_home_stores(block):
+  return [x.op_str for x in block if x.mnemonic=='mov' and x.op_str.startswith('dword ptr [ebp - 0xc0], ')]
+ assert instruction_home_stores(nentry)==instruction_home_stores(centry)
+ assert len(instruction_home_stores(centry))==2
+ def local_lea_homes(block):
+  return [-operand.mem.disp for x in block if x.mnemonic=='lea'
+          for operand in x.operands if operand.type==3 and operand.mem.base
+          and x.reg_name(operand.mem.base)=='ebp' and not operand.mem.index]
+ for op,homes in (
+     (0x4f,[0x7c8,0x7c8]),(0x5c,[0x8c,0x98,0x8c,0x98,0x7d4,0x7d4]),
+     (0x52,[0x7e0,0x7e0]),(0x54,[0x790,0x790]),(0x6b,[0x798,0x798]),
+     (0x66,[0x7a0,0x7a0]),(0x48,[0x7ec,0x7f8]),(0x71,[0x804]),
+     (0x77,[0x78,0x78]),(0x7c,[0x7c,0x7c]),(0x78,[0x80,0x80,0xa4,0xa4])):
+  ns=native_switch_entries[op];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert local_lea_homes(nb)==local_lea_homes(cb)==homes,(hex(op),local_lea_homes(nb),local_lea_homes(cb))
+  if op in (0x54,0x6b,0x66):
+   assert [x.address-ns for x in nb if x.size==5 and x.bytes[0]==0xe8]==[x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xe8]
+ print('PASS native this/instruction stack homes, six reference-bound aggregate temporary homes, tangent vectors and all three returned-handle slots')
+
  # Recover the original helper-first operand branches, including their
  # conditional destinations and every owning block's relative E8 site.
  selector_cases=(0x4A,0x6A,0x65,0x4B,0x4C,0x4D,0x4E,
@@ -821,9 +849,8 @@ def compile_candidate(original_targets):
   candidate_block_calls=[x for x in candidate_block_ins if x.size==5 and x.bytes[0]==0xE8]
   assert (len(native_block),len(native_block_ins),len(native_block_calls))==(402,89,5)
   assert (len(candidate_block),len(candidate_block_ins),len(candidate_block_calls))==(402,89,5)
- # Opcodes 0x4F and 0x52 keep their Vector3 end values as named local
- # objects, so MSVC re-addresses the object after the constructor call rather
- # than forwarding the constructor's EAX result as an rvalue argument.
+ # List-initialized const-reference arguments restore the native unnamed
+ # temporary homes while retaining the explicit re-address after construction.
  case4f=text[text.index('case 0x197: {'):text.index('case 0x1b1: {')]
  assert 'auto* local_630 = &base.interpolation_8c;' in case4f
  assert case4f.index('auto* local_duration_owner = &base.interpolation_8c;') < case4f.index('if ((instruction->operand_flags & 1U) != 0)')
@@ -831,11 +858,10 @@ def compile_candidate(original_targets):
  for name in ('local_tangent_start_owner','local_tangent_end_owner','local_mode_owner','local_start_owner','local_start_owner_alt'):
   assert name in case4f
 
- assert '{\n          Vector3 local_end(local_1f8,local_1f4,local_1f0);\n          local_630->set_end(local_end);\n        }' in case4f
+ assert '{\n          local_630->set_end({local_1f8,local_1f4,local_1f0});\n        }' in case4f
  case52=text[text.index('case 0x19a: {'):text.index('case 0x19b: {')]
  assert 'auto* local_690 = &base.interpolation_160;' in case52
- assert 'Vector3 local_end(local_26c,local_268,local_264);' in case52
- assert 'local_690->set_end(local_end);' in case52
+ assert 'local_690->set_end({local_26c,local_268,local_264});' in case52
  for dispatch_case, native_extent, native_heads, native_call_count, candidate_extent, candidate_heads in (
      (0x4F,707,153,13,708,153), (0x52,668,141,12,668,141)):
   native_start=native_switch_entries[dispatch_case]
@@ -974,7 +1000,7 @@ def compile_candidate(original_targets):
      ('0x40U','local_224','float_value')):
   assert f'if ((instruction->operand_flags & {mask}) != 0) {{' in case5c
   assert case5c.index(f'if ((instruction->operand_flags & {mask}) != 0) {{') < case5c.index(f'{local} = this->{helper}(')
- assert '{\n          Vector3 local_end(local_22c,local_228,local_224);\n          local_674->set_end(local_end);\n        }' in case5c
+ assert '{\n          local_674->set_end({local_22c,local_228,local_224});\n        }' in case5c
  native_case5c_start=native_switch_entries[0x5C]
  native_case5c_end=min(x for x in native_switch_entries if x>native_case5c_start)
  candidate_case5c_start=int(candidate_label_entries[0x5C][1]['section_delta'])
@@ -1231,8 +1257,8 @@ def compile_candidate(original_targets):
  print('PASS polar dispatch cases36/37: exact 327B/75-head and 463B/94-head blocks; case37 constructor NOP removed and all native float_argument call offsets match')
  print('PASS opcode 2/3 switch blocks: function-owned native/candidate case2 628B/127 heads and case3 27B/5 heads; normalized instruction streams match; two Ghidra-unowned gaps excluded')
  print('PASS opcode 0x64: receiver-pointer lifetimes, direct prvalue const-reference binding and two float-zero SSE temporaries preserve all six native setter NOPs; 460B/99 heads/9 calls vs native 461B/99/9')
- print('PASS opcodes 0x54/0x6B/0x66: vector_50/vector_58/vector_68 owner pointers, helper-fallthrough selectors and real post-call scopes; all three 402B/89-head/5-call blocks exact with native call-boundary NOPs')
- print('PASS opcodes 0x4F/0x52: named Vector3 end objects; 0x4F is 708B/153/13 vs native 707B/153/13 and 0x52 is 668B/141/12 exact with native helper-fallthrough branches')
+ print('PASS opcodes 0x54/0x6B/0x66: vector_50/vector_58/vector_68 reference arguments, helper-fallthrough selectors and real post-call scopes; all three 402B/89-head/5-call blocks exact with native call-boundary NOPs')
+ print('PASS opcodes 0x4F/0x52: list-initialized Vector3 end temporaries; 0x4F is 708B/153/13 vs native 707B/153/13 and 0x52 is 668B/141/12 exact with native helper-fallthrough branches')
  print('PASS opcodes 0x72-0x78/0x7A/0x7C: parent/child pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78 exact; 0x77 distinct parent/child pointers and 0x7C saved parent both 421B/89/6 with native call offsets')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
  print('PASS opcode 0x53: helper-first duration and Angle end arguments; both native JE branches match; 512B/114 heads/13 calls vs native 513B/114/13, local E8 distance 19B')
@@ -1245,7 +1271,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x52: native helper-fallthrough/JE-to-raw operand branches, distinct mode/start/end receivers, and both scoped setter NOPs; 668B/141 heads/12 calls exact')
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, scoped end-Vector3 setter; 1348B/281 heads/21 calls, 10/1/12 branches and all five call-boundary NOP ordinals exact')
- print('PASS opcodes 0x66/0x6B: vector_68/vector_58 owner pointers and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
+ print('PASS opcodes 0x66/0x6B: vector_68/vector_58 reference arguments and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
  print('PASS opcode 0x33: ordered comparison and native epilogue fallthrough: all 17 local E8 offsets match, 860B/201 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')

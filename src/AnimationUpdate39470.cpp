@@ -936,6 +936,7 @@ LAB_0042df8e:
         break;
       }
       case 0x197: {
+        // The end position is constructed as a temporary for the setter.
 
         float local_1f8;
         float local_1f4;
@@ -990,8 +991,7 @@ LAB_0042df8e:
           local_1f0 = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
         }
         {
-          Vector3 local_end(local_1f8,local_1f4,local_1f0);
-          local_630->set_end(local_end);
+          local_630->set_end({local_1f8,local_1f4,local_1f0});
         }
         base.interpolation_8c.reset_timer();
         break;
@@ -1134,8 +1134,7 @@ LAB_0042df8e:
           local_224 = (reinterpret_cast<float*>(&instruction->first_operand)[6]);
         }
         {
-          Vector3 local_end(local_22c,local_228,local_224);
-          local_674->set_end(local_end);
+          local_674->set_end({local_22c,local_228,local_224});
         }
         base.interpolation_8c.reset_timer();
         break;
@@ -1280,8 +1279,7 @@ LAB_0042df8e:
           local_264 = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
         }
         {
-          Vector3 local_end(local_26c,local_268,local_264);
-          local_690->set_end(local_end);
+          local_690->set_end({local_26c,local_268,local_264});
         }
         base.interpolation_160.reset_timer();
         base.flags.word_04 = base.flags.word_04 | 2;
@@ -1312,9 +1310,8 @@ LAB_0042df8e:
         break;
       }
       case 0x19c: {
+        // The target scale is a temporary bound to the final reference argument.
 
-        std::uint32_t local_6b4;
-        std::uint32_t local_280;
         float local_27c;
         float local_278;
         if ((instruction->operand_flags & 4U) != 0) {
@@ -1329,25 +1326,20 @@ LAB_0042df8e:
         else {
           local_278 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        Vector2 target_scale(local_27c,local_278);
-        Vector2* local_6b0 = &base.vector_50;
-        local_6b4 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
-        if ((instruction->operand_flags & 1U) != 0) {
-          local_280 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        else {
-          local_280 = (&instruction->first_operand)[0];
-        }
         {
-          this->interpolate_scale_range(local_280,local_6b4,*local_6b0,target_scale);
+          this->interpolate_scale_range(
+              (instruction->operand_flags & 1U) != 0
+                  ? this->integer_value((&instruction->first_operand)[0])
+                  : (&instruction->first_operand)[0],
+              static_cast<std::uint32_t>(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]),
+              base.vector_50,
+              {local_27c,local_278});
         }
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
       case 0x1b3: {
 
-        std::uint32_t local_6bc;
-        std::uint32_t local_28c;
         float local_288;
         float local_284;
         if ((instruction->operand_flags & 4U) != 0) {
@@ -1362,25 +1354,20 @@ LAB_0042df8e:
         else {
           local_284 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        Vector2 target_scale(local_288,local_284);
-        Vector2* local_6b8 = &base.vector_58;
-        local_6bc = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
-        if ((instruction->operand_flags & 1U) != 0) {
-          local_28c = this->integer_value((&instruction->first_operand)[0]);
-        }
-        else {
-          local_28c = (&instruction->first_operand)[0];
-        }
         {
-          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_secondary_scale_438db0(local_28c,local_6bc,*local_6b8,target_scale);
+          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_secondary_scale_438db0(
+              (instruction->operand_flags & 1U) != 0
+                  ? this->integer_value((&instruction->first_operand)[0])
+                  : (&instruction->first_operand)[0],
+              static_cast<std::uint32_t>(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]),
+              base.vector_58,
+              {local_288,local_284});
         }
         base.flags.word_04 = base.flags.word_04 | 4;
         break;
       }
       case 0x1ae: {
 
-        std::uint32_t local_6c4;
-        std::uint32_t local_298;
         float local_294;
         float local_290;
         if ((instruction->operand_flags & 4U) != 0) {
@@ -1395,17 +1382,14 @@ LAB_0042df8e:
         else {
           local_290 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        Vector2 target_scale(local_294,local_290);
-        Vector2* local_6c0 = &base.vector_68;
-        local_6c4 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
-        if ((instruction->operand_flags & 1U) != 0) {
-          local_298 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        else {
-          local_298 = (&instruction->first_operand)[0];
-        }
         {
-          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_uv_scale_438e30(local_298,local_6c4,*local_6c0,target_scale);
+          reinterpret_cast<NativeAnimationVector2ConfigView*>(this)->interpolate_uv_scale_438e30(
+              (instruction->operand_flags & 1U) != 0
+                  ? this->integer_value((&instruction->first_operand)[0])
+                  : (&instruction->first_operand)[0],
+              static_cast<std::uint32_t>(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]),
+              base.vector_68,
+              {local_294,local_290});
         }
         base.flags.word_04 = base.flags.word_04 | 8;
         break;
