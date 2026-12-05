@@ -1677,3 +1677,28 @@ RET. Focused probe passes: 39488B code including alignment, 8560 heads,
 0x804 frame, identical generated opcode map, 505 ordered E8 calls,
 72 original call-boundary NOPs, and physical offset distance 4733
 (previously 5024). Whole-function byte-exactness is still open.
+
+### 2026-12-05: Timer copy-assignment compiler control
+
+Dispatch index 5 is actual script opcode 7. Native 0x42E02E..0x42E05C
+(the 47-byte switch block) passes the source timer address first, then
+computes the destination receiver +0x4C8, and calls 0x429280 at local
++0x13. The maintained set_from_current member-call spelling instead
+computes and spills the destination first, emits 58B/12 heads with
+the call at +0x1E, and requires an extra four-byte receiver home.
+
+An isolated private header overlay (.analysis/timer-assignment-control)
+adds the genuine declaration void Timer::operator=(const Timer& source)
+and changes only this source expression to timer_4c8 = base.timer.
+It emits the native 47B/10 heads and +0x13 call, with the complete
+register/mnemonic/operand sequence matching after stack-address and
+relocation normalization; the whole frame changes from 0x804 to 0x800.
+This is evidence of MSVC assignment-expression evaluation order,
+not justification to invent a receiver, padding, or numeric call.
+The trial object references the genuine copy-assignment operator
+symbol rather than the already-exact set_from_current symbol.
+Do not substitute it into the maintained source without auditing
+Timer copy-assignment semantics, canonical symbol ownership and all
+affected exact header consumers. The production Timer header and
+exact unit remain unchanged. This is a compiler experiment, not
+accepted exact credit or an additional production source recovery.
