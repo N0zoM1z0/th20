@@ -1573,3 +1573,18 @@ normalized register/instruction form and internal branch destination,
 with 4/4 local E8 offsets. The full focused probe passes; aggregate
 physical offset distance falls from 10185 to 10081, with unchanged
 frame and code length. No whole-function exactness claim.
+
+### 2026-12-05: child-update operand evaluation
+
+Opcode 78 resolves its child before evaluating the two float operands,
+in left-to-right braced Vector3 initializer order. Recover helper-first
+conditional arms for the spawn index and both coordinates. The full
+444B/97-head block now matches all three native conditional destinations
+and eight E8 sites. Isolated trials splitting the parent and child
+pointer variables (with both broad and limited lexical lifetimes)
+preserved those sites but grew the whole frame from 0x804 to 0x808.
+Keep the selector-only recovery until the broader stack allocator
+frontier is solved. Named coordinate locals were also tested.
+The focused probe passes with 39504B code, 8563 heads, frame 0x804,
+505 ordered call targets, 72 native call-boundary NOPs, and aggregate
+physical E8 distance 9996 (previously 10081). Not whole-function exact.

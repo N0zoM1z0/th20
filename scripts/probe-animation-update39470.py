@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=10081
+CANDIDATE_CALL_OFFSET_DELTA=9996
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -528,6 +528,16 @@ def compile_candidate(original_targets):
    return (x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str))
   assert [signed_form(x,ns) for x in nb]==[signed_form(x,cs) for x in cb],hex(op)
  print('PASS signed compare opcodes 0x30/0x32: all 84 normalized instruction forms and signed branch polarity')
+ # Child-vector construction uses the first and second float operands in
+ # braced-initializer order, after the integer spawn selector.
+ ns=native_switch_entries[0x78];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x78][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert selector_signature(nb,ns,ne)==selector_signature(cb,cs,ce)
+ assert [x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xe8]==[6,69,132,140,198,285,368,390]
+ print('PASS opcode 0x78: native helper-first child and coordinate operand selectors, all eight local call offsets')
+
 
 
  # Directional sprite selection: the third interval is NEGATIVE three

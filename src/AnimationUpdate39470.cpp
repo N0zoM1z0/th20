@@ -278,17 +278,17 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_108;
         local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_114 = this;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_108 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_108 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_108 = this->integer_value((&instruction->first_operand)[0]);
+          local_108 = (&instruction->first_operand)[0];
         }
         AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);
         local_114 = local_handle.resolve();
         Vector3 local_a8{
-            (instruction->operand_flags & 2U) == 0 ? (reinterpret_cast<float*>(&instruction->first_operand)[1]) : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1])),
-            (instruction->operand_flags & 4U) == 0 ? (reinterpret_cast<float*>(&instruction->first_operand)[2]) : this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2])),
+            (instruction->operand_flags & 2U) != 0 ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1])) : (reinterpret_cast<float*>(&instruction->first_operand)[1]),
+            (instruction->operand_flags & 4U) != 0 ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2])) : (reinterpret_cast<float*>(&instruction->first_operand)[2]),
             0.0f};
         this->transform_direction(local_a8,1,1);
         local_114->base.vector_484.x = local_a8.x;
