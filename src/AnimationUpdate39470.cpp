@@ -789,53 +789,29 @@ LAB_0042c528:
         break;
       }
       case 0x48: {
-        float local_1c0;
-        float local_1bc;
-        float local_1b8;
-        float local_1b4;
-        float local_1b0;
-        float local_1ac;
         if ((base.flags.word_04 >> 6 & 1) == 0) {
-          if ((instruction->operand_flags & 4U) == 0) {
-            local_1ac = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-          }
-          else {
-            local_1ac = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-          }
-          if ((instruction->operand_flags & 2U) == 0) {
-            local_1b0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-          }
-          else {
-            local_1b0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
-          }
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_1b4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-          }
-          else {
-            local_1b4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
-          }
-          base.vector_2c = Vector3(local_1b4,local_1b0,local_1ac);
+          base.vector_2c = Vector3(
+              (instruction->operand_flags & 1U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[0]),
+              (instruction->operand_flags & 2U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[1]),
+              (instruction->operand_flags & 4U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         else {
-          if ((instruction->operand_flags & 4U) == 0) {
-            local_1b8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-          }
-          else {
-            local_1b8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-          }
-          if ((instruction->operand_flags & 2U) == 0) {
-            local_1bc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-          }
-          else {
-            local_1bc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
-          }
-          if ((instruction->operand_flags & 1U) == 0) {
-            local_1c0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-          }
-          else {
-            local_1c0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
-          }
-          base.vector_484 = Vector3(local_1c0,local_1bc,local_1b8);
+          base.vector_484 = Vector3(
+              (instruction->operand_flags & 1U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[0]),
+              (instruction->operand_flags & 2U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[1]),
+              (instruction->operand_flags & 4U) != 0
+                  ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+                  : (reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         break;
       }

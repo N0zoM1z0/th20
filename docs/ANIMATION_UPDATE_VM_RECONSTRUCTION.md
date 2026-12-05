@@ -1320,3 +1320,16 @@ scripts/repo-python scripts/probe-animation-update39470.py
 scripts/repo-python scripts/verify-animation-vm-leaves-native.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
+
+## 2026-12-05 opcode 0x48 conditional Vector3 arguments
+
+Use the conditional operand expressions directly as the three constructor
+arguments in both position assignment arms. The pinned MSVC x86 build
+evaluates them in the native right-to-left order. Previously the six helper
+calls were displaced within the block even though the two constructor call
+positions and the block extent matched. Now all eight block-local E8 offsets
+are `[70,157,245,334,415,502,590,679]` with 717B and 159 instruction heads.
+The native stack homes and register allocation still differ. The focused
+probe retains the 505-call target sequence and all 72 post-call NOP ordinals;
+code size remains 39,588B, frame 0x814, aggregate call offset distance 46,788B
+(previously 46,966B). This is not whole-function exactness.

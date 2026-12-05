@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=46966
+CANDIDATE_CALL_OFFSET_DELTA=46788
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -481,6 +481,16 @@ def compile_candidate(original_targets):
  assert native_calls[25]==0x676 and candidate_calls[25]==0x681
  assert native_calls[31]==0x7f1 and candidate_calls[31]==0x7FC
  native_switch_entries=struct.unpack('<161I',pe.raw_at(image,base,sections,0x00435000,161*4))
+ # Both position destinations must evaluate all three operands in native order.
+ native_case48_start=native_switch_entries[0x48]
+ native_case48_end=min(x for x in native_switch_entries if x>native_case48_start)
+ candidate_case48_start=int(candidate_label_entries[0x48][1]['section_delta'])
+ candidate_case48_end=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>candidate_case48_start)
+ n48=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(pe.raw_at(image,base,sections,native_case48_start,native_case48_end-native_case48_start),native_case48_start))
+ c48=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(body[candidate_case48_start:candidate_case48_end],candidate_case48_start))
+ assert (native_case48_end-native_case48_start,len(n48))==(candidate_case48_end-candidate_case48_start,len(c48))==(717,159)
+ assert [x.address-native_case48_start for x in n48 if x.size==5 and x.bytes[0]==0xE8]==[x.address-candidate_case48_start for x in c48 if x.size==5 and x.bytes[0]==0xE8]==[70,157,245,334,415,502,590,679]
+ print('PASS opcode 0x48: both Vector3 assignments match all eight native local call offsets, 717B/159 heads')
  native_case71_start=native_switch_entries[0x71]
  native_case71_end=min(x for x in native_switch_entries if x>native_case71_start)
  native_case71_body=pe.raw_at(image,base,sections,native_case71_start,native_case71_end-native_case71_start)
