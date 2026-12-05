@@ -2104,12 +2104,19 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The actual original-path staged closure now includes 11 existing providers
-(177 units), plus the complete VM. The prior private source-path probes
-also passed the large Interpolation/AnimationPoolDrawCallbacks/TitleInf
-providers, but those do not substitute for real canonical receipts.
-Many earlier baseline Animation.hpp receipts were already stale before
-this migration (292 objects in the captured closure); restoring those
-unchanged original artifacts does not make them fresh. Continue using
-real staged receipts, not rewritten receipt hashes. The maintained
-tracking ledger remains unchanged until the full affected scope is ready.
+The original-path staged closure now includes 17/494 existing providers
+(379/1,745 units), plus the complete VM as a separate staged unit. This
+session added strict passing receipts for Interpolation.cpp (64 units),
+AnimationPoolDrawCallbacks.cpp (52), TitleInf.cpp (45),
+FrontDrawSupport.cpp (29), AnimationOperands.cpp (8), and
+AnimationUpdates.cpp (4). The VM itself re-passed at its original source
+path: 39,470/39,470 coverage bytes and 40,752/40,752 complete contribution
+bytes. These complete object/receipt pairs are preserved under
+`.analysis/native-vm-migration-staging/validated/`; the temporary source
+and canonical-artifact changes were restored after each provider.
+
+Many earlier baseline Animation.hpp receipts were already stale before this
+migration (292 objects in the captured closure); restoring those unchanged
+original artifacts does not make them fresh. Continue using real staged
+receipts, not rewritten receipt hashes. The maintained tracking ledger
+remains unchanged until the full affected scope is ready.
