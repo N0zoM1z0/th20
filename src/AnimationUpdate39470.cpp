@@ -681,7 +681,7 @@ LAB_0042b831:
         break;
       }
       case 0x12f: {
-        base.flags.bytes_00.flag_byte_01 = (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0];
+        base.flags.bytes_00.flag_byte_01 = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
         break;
       }
       case 0x190: {
@@ -1082,7 +1082,7 @@ LAB_0042df8e:
             static_cast<std::uint8_t>((instruction->operand_flags & 0x10U) != 0
                 ? this->integer_value((&instruction->first_operand)[4])
                 : (&instruction->first_operand)[4]));
-        local_670 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        local_670 = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
           local_23c = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1105,7 +1105,7 @@ LAB_0042df8e:
           local_240 = (&instruction->first_operand)[2];
         }
         local_d0 = base.channels_490.alpha;
-        local_674 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        local_674 = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
           local_244 = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1129,7 +1129,7 @@ LAB_0042df8e:
             static_cast<std::uint8_t>((instruction->operand_flags & 0x10U) != 0
                 ? this->integer_value((&instruction->first_operand)[4])
                 : (&instruction->first_operand)[4]));
-        local_678 = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        local_678 = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
           local_254 = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1152,7 +1152,7 @@ LAB_0042df8e:
           local_258 = (&instruction->first_operand)[2];
         }
         local_d1 = base.channels_494.alpha;
-        local_67c = (std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]);
+        local_67c = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
           local_25c = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1243,7 +1243,7 @@ LAB_0042df8e:
               (instruction->operand_flags & 1U) != 0
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
-              static_cast<std::uint32_t>(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]),
+              static_cast<std::uint8_t>((&instruction->first_operand)[1]),
               base.vector_50,
               {local_27c,local_278});
         }
@@ -1271,7 +1271,7 @@ LAB_0042df8e:
               (instruction->operand_flags & 1U) != 0
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
-              static_cast<std::uint32_t>(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]),
+              static_cast<std::uint8_t>((&instruction->first_operand)[1]),
               base.vector_58,
               {local_288,local_284});
         }
@@ -1299,7 +1299,7 @@ LAB_0042df8e:
               (instruction->operand_flags & 1U) != 0
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
-              static_cast<std::uint32_t>(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[4]),
+              static_cast<std::uint8_t>((&instruction->first_operand)[1]),
               base.vector_68,
               {local_294,local_290});
         }

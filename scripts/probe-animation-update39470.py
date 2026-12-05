@@ -684,6 +684,26 @@ def compile_candidate(original_targets):
   assert block[4].op_str.endswith(', 1') and block[5].op_str.endswith(', 9')
   assert block[7].op_str.endswith(' + 0x49c]') and block[8].op_str.endswith(', 0xfffffdff')
  print('PASS script opcodes 0x1A8/0x133: native byte-field truncation and source-bit-first word update; remaining register differences explicit')
+ # Mode bytes are the low byte of a 32-bit script operand. MSVC's native
+ # scaled index uses word stride 4 and shift 0, not byte stride 1/shift 2.
+ ns=native_switch_entries[0x37];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x37][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(35,7,35,7)
+ assert nb[0].mnemonic==cb[0].mnemonic=='mov' and nb[0].op_str.endswith(', 4') and cb[0].op_str.endswith(', 4')
+ for op,off in ((0x50,0x137),(0x51,0x5d),(0x55,0x137),(0x56,0x5d),(0x54,0xe4),(0x6b,0xe4),(0x66,0xe4)):
+  ns=native_switch_entries[op];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  for block,start in ((nb,ns),(cb,cs)):
+   i=next(i for i,x in enumerate(block) if x.address-start==off)
+   assert block[i].mnemonic=='mov' and block[i].op_str.endswith(', 4'),(hex(op),block[i].op_str)
+   assert block[i+1].mnemonic=='shl' and block[i+1].op_str.endswith(', 0')
+   assert any(x.mnemonic=='movzx' and 'byte ptr' in x.op_str for x in block[i+2:i+5])
+ print('PASS eight native word-stride low-byte operands: flag, color, alpha and scale mode reads')
+
 
 
  # Motion-component selectors use helper fallthrough, then the same

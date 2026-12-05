@@ -1922,3 +1922,19 @@ call offsets, all previous stack-home checks, and the complete
 6127B E8 distance (was 6166). The raw body includes three bytes of
 natural compiler alignment after RET before the generated table;
 no padding was added to the source. Still NONEXACT.
+
+### 2026-12-05: recover native word-stride low-byte operands
+
+The script mode setters 0x12F, 0x198/0x199/0x19D/0x19E and
+0x19C/0x1B3/0x1AE consume the low byte of a uint32 script operand.
+The former halfword or byte-array index spellings happened to read
+the same byte but encoded the wrong source stride. Use the real
+operand word followed by an unsigned-byte conversion. Native
+MOV 4 / SHL 0 (for operand 1) and the byte load are now emitted
+in all seven interpolation sites, plus the native stride 4 in
+0x12F. The focused normal build preserves all previous metrics.
+In the independently compiled integrated native-type experiment
+the complete 0x37, 0x50, 0x51, 0x55 and 0x56 instruction forms
+match including real registers/stack slots; 0x54/0x6B/0x66
+retain just two float argument reservation-order differences.
+No shared header was changed in the maintained source.
