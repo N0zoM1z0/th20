@@ -1702,3 +1702,15 @@ Timer copy-assignment semantics, canonical symbol ownership and all
 affected exact header consumers. The production Timer header and
 exact unit remain unchanged. This is a compiler experiment, not
 accepted exact credit or an additional production source recovery.
+
+### 2026-12-05: remaining motion-component selectors
+
+Actual script opcodes 0x1A9/0x1AA (compressed indices 61/62) read a float
+operand, store it to the adjacent motion components and set the motion
+activation bit. Restore helper-first conditionals. Independent locked
+MSVC compile shows both native JE destinations (+60 from +13) and both
+helper calls (+47) now match; block extents 144B/28 heads versus native
+145B/28 heads. No change to any other block's measured local signature.
+Complete focused probe passes with 39488B code, 8560 heads, frame 0x804,
+505 ordered call targets and all 72 native post-call NOPs; E8 offset
+distance 4733 -> 4673. Still NONEXACT.

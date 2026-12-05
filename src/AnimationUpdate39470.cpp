@@ -898,11 +898,11 @@ LAB_0042df8e:
       }
       case 0x1a9: {
         float local_1e4;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1e4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_1e4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
         else {
-          local_1e4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
+          local_1e4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         base.field_3a0 = local_1e4;
         base.flags.word_04 = base.flags.word_04 | 0x80000;
@@ -910,11 +910,11 @@ LAB_0042df8e:
       }
       case 0x1aa: {
         float local_1e8;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_1e8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
         else {
-          local_1e8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
+          local_1e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         base.field_3a4 = local_1e8;
         base.flags.word_04 = base.flags.word_04 | 0x80000;
