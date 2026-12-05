@@ -1545,3 +1545,19 @@ focused probe passes at 39504B/8563 heads, 505/505 ordered E8 targets,
 72/72 native call-boundary NOP ordinals, 14 physical E8 matches,
 12957B total E8 offset distance. This is a semantic and block-codegen
 recovery, not full-function exactness.
+
+### 2026-12-05: remaining shape, child/effect and comparison selectors
+
+Starting from fc3075e4, independently identify flag-mask tests via
+MOVZX of the instruction's operand flags, AND with the original mask,
+and JE/JNE. The 50 matching source candidates were compiled together;
+39 then matched the native full local extent/head count, conditional
+branch offsets and destinations, and all 101 local E8 sites. Only this
+confirmed subset was integrated. The 11 partial candidates remain
+in .analysis for separate work (including the two signed comparisons
+whose final condition uses the opposite operand orientation).
+The focused probe independently checks the 39 local signatures and
+retains all older invariants. Code and frame remain 39504B/8563 heads
+and 0x804; cumulative physical call offset distance improves from
+12957 to 10185. All 505 call targets and 72 post-call NOP ordinals
+match. This is not a whole-function exact result.

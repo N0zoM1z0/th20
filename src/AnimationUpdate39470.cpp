@@ -301,11 +301,11 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_118;
         local_5c0 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_5bc = this;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_118 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_118 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_118 = this->integer_value((&instruction->first_operand)[0]);
+          local_118 = (&instruction->first_operand)[0];
         }
         local_5c0->spawn_child_and_update(local_118,local_5bc,0);
         break;
@@ -314,11 +314,11 @@ switchD_0042b8cc_caseD_a0:
         std::uint32_t local_11c;
         EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);
         Animation* const local_5c4 = this;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_11c = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_11c = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_11c = this->integer_value((&instruction->first_operand)[0]);
+          local_11c = (&instruction->first_operand)[0];
         }
         // The original VM forwards its Animation receiver as both the
         // opaque effect-parameter payload and the existing-animation owner.
@@ -1603,18 +1603,18 @@ LAB_0042df8e:
         float local_2d4;
         float local_2d0;
         base.flags.bytes_00.animation_mode = 0x10;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2d0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2d0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_2d0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_2d0;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_2d4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_2d4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_2d4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_2d4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_2d4;
         break;
@@ -1623,18 +1623,18 @@ LAB_0042df8e:
         float local_2dc;
         float local_2d8;
         base.flags.bytes_00.animation_mode = 0x14;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2d8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2d8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_2d8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_2d8;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_2dc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_2dc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_2dc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_2dc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_2dc;
         break;
@@ -1643,18 +1643,18 @@ LAB_0042df8e:
         float local_2e4;
         float local_2e0;
         base.flags.bytes_00.animation_mode = 0x15;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2e0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2e0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_2e0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_2e0;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_2e4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_2e4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_2e4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_2e4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_2e4;
         break;
@@ -1663,18 +1663,18 @@ LAB_0042df8e:
         float local_2ec;
         float local_2e8;
         base.flags.bytes_00.animation_mode = 0x16;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2e8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_2e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_2e8;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_2ec = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_2ec = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_2ec = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_2ec = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_2ec;
         break;
@@ -1683,18 +1683,18 @@ LAB_0042df8e:
         float local_2f4;
         float local_2f0;
         base.flags.bytes_00.animation_mode = 0x1a;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2f0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2f0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_2f0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_2f0;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_2f4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_2f4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_2f4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_2f4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_2f4;
         break;
@@ -1703,18 +1703,18 @@ LAB_0042df8e:
         float local_2fc;
         float local_2f8;
         base.flags.bytes_00.animation_mode = 0x1b;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2f8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2f8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_2f8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_2f8;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_2fc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_2fc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_2fc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_2fc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_2fc;
         break;
@@ -1723,18 +1723,18 @@ LAB_0042df8e:
         std::uint32_t local_304;
         float local_300;
         base.flags.bytes_00.animation_mode = 0x11;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_300 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_300 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_300 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_300;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_304 = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_304 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_304 = this->integer_value((&instruction->first_operand)[1]);
+          local_304 = (&instruction->first_operand)[1];
         }
         base.variables.field_00 = local_304;
         break;
@@ -1745,32 +1745,32 @@ LAB_0042df8e:
         float local_30c;
         float local_308;
         base.flags.bytes_00.animation_mode = 0x25;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_308 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_308 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_308;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_30c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_308 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_308;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_30c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        base.vector_70.y = local_30c;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_310 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_30c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        base.vector_70.y = local_30c;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_310 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
+        else {
+          local_310 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
         base.variables.field_10 = local_310;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_314 = (&instruction->first_operand)[3];
+        if ((instruction->operand_flags & 8U) != 0) {
+          local_314 = this->integer_value((&instruction->first_operand)[3]);
         }
         else {
-          local_314 = this->integer_value((&instruction->first_operand)[3]);
+          local_314 = (&instruction->first_operand)[3];
         }
         base.variables.field_00 = local_314;
         break;
@@ -1781,32 +1781,32 @@ LAB_0042df8e:
         float local_31c;
         float local_318;
         base.flags.bytes_00.animation_mode = 0x26;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_318 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_318 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_318;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_31c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_318 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_318;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_31c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        base.vector_70.y = local_31c;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_320 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_31c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        base.vector_70.y = local_31c;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_320 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
+        else {
+          local_320 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
         base.variables.field_10 = local_320;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_324 = (&instruction->first_operand)[3];
+        if ((instruction->operand_flags & 8U) != 0) {
+          local_324 = this->integer_value((&instruction->first_operand)[3]);
         }
         else {
-          local_324 = this->integer_value((&instruction->first_operand)[3]);
+          local_324 = (&instruction->first_operand)[3];
         }
         base.variables.field_00 = local_324;
         break;
@@ -1818,39 +1818,39 @@ LAB_0042df8e:
         float local_32c;
         float local_328;
         base.flags.bytes_00.animation_mode = 0x27;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_328 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_328 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_328;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_32c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_328 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_328;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_32c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        base.vector_70.y = local_32c;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_330 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_32c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        base.vector_70.y = local_32c;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_330 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        base.variables.field_10 = local_330;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_334 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_330 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        base.variables.field_10 = local_330;
+        if ((instruction->operand_flags & 8U) != 0) {
           local_334 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
+        else {
+          local_334 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
         base.variables.field_14 = local_334;
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_338 = (&instruction->first_operand)[4];
+        if ((instruction->operand_flags & 0x10U) != 0) {
+          local_338 = this->integer_value((&instruction->first_operand)[4]);
         }
         else {
-          local_338 = this->integer_value((&instruction->first_operand)[4]);
+          local_338 = (&instruction->first_operand)[4];
         }
         base.variables.field_00 = local_338;
         break;
@@ -1862,39 +1862,39 @@ LAB_0042df8e:
         float local_340;
         float local_33c;
         base.flags.bytes_00.animation_mode = 0x28;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_33c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_33c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_33c;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_340 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_33c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_33c;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_340 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        base.vector_70.y = local_340;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_344 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_340 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        base.vector_70.y = local_340;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_344 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        base.variables.field_10 = local_344;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_348 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_344 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        base.variables.field_10 = local_344;
+        if ((instruction->operand_flags & 8U) != 0) {
           local_348 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
+        else {
+          local_348 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
         base.variables.field_14 = local_348;
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_34c = (&instruction->first_operand)[4];
+        if ((instruction->operand_flags & 0x10U) != 0) {
+          local_34c = this->integer_value((&instruction->first_operand)[4]);
         }
         else {
-          local_34c = this->integer_value((&instruction->first_operand)[4]);
+          local_34c = (&instruction->first_operand)[4];
         }
         base.variables.field_00 = local_34c;
         break;
@@ -1906,39 +1906,39 @@ LAB_0042df8e:
         float local_354;
         float local_350;
         base.flags.bytes_00.animation_mode = 0x29;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_350 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_350 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_350;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_354 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_350 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_350;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_354 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
-        base.vector_70.y = local_354;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_358 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
         else {
+          local_354 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
+        base.vector_70.y = local_354;
+        if ((instruction->operand_flags & 4U) != 0) {
           local_358 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        base.variables.field_10 = local_358;
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_35c = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_358 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        base.variables.field_10 = local_358;
+        if ((instruction->operand_flags & 8U) != 0) {
           local_35c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
+        else {
+          local_35c = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
         base.variables.field_14 = local_35c;
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_360 = (&instruction->first_operand)[4];
+        if ((instruction->operand_flags & 0x10U) != 0) {
+          local_360 = this->integer_value((&instruction->first_operand)[4]);
         }
         else {
-          local_360 = this->integer_value((&instruction->first_operand)[4]);
+          local_360 = (&instruction->first_operand)[4];
         }
         base.variables.field_00 = local_360;
         break;
@@ -1947,18 +1947,18 @@ LAB_0042df8e:
         std::uint32_t local_368;
         float local_364;
         base.flags.bytes_00.animation_mode = 0x12;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_364 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_364 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_364 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_364;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_368 = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_368 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_368 = this->integer_value((&instruction->first_operand)[1]);
+          local_368 = (&instruction->first_operand)[1];
         }
         base.variables.field_00 = local_368;
         break;
@@ -1968,25 +1968,25 @@ LAB_0042df8e:
         float local_370;
         float local_36c;
         base.flags.bytes_00.animation_mode = 0x13;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_36c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_36c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_36c;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_370 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_36c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_36c;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_370 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_370 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_370;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_374 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_374 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_374 = this->integer_value((&instruction->first_operand)[2]);
+          local_374 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_374;
         break;
@@ -1996,25 +1996,25 @@ LAB_0042df8e:
         float local_37c;
         float local_378;
         base.flags.bytes_00.animation_mode = 0x1d;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_378 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_378 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_378;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_37c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_378 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_378;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_37c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_37c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_37c;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_380 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_380 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_380 = this->integer_value((&instruction->first_operand)[2]);
+          local_380 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_380;
         break;
@@ -2024,25 +2024,25 @@ LAB_0042df8e:
         float local_388;
         float local_384;
         base.flags.bytes_00.animation_mode = 0x1e;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_384 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_384 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_384;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_388 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_384 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_384;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_388 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_388 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_388;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_38c = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_38c = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_38c = this->integer_value((&instruction->first_operand)[2]);
+          local_38c = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_38c;
         break;
@@ -2051,18 +2051,18 @@ LAB_0042df8e:
         std::uint32_t local_394;
         float local_390;
         base.flags.bytes_00.animation_mode = 0x1f;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_390 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_390 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_390 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_390;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_394 = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_394 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_394 = this->integer_value((&instruction->first_operand)[1]);
+          local_394 = (&instruction->first_operand)[1];
         }
         base.variables.field_00 = local_394;
         break;
@@ -2071,18 +2071,18 @@ LAB_0042df8e:
         std::uint32_t local_39c;
         float local_398;
         base.flags.bytes_00.animation_mode = 0x21;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_398 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_398 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_398 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_398;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_39c = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_39c = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_39c = this->integer_value((&instruction->first_operand)[1]);
+          local_39c = (&instruction->first_operand)[1];
         }
         base.variables.field_00 = local_39c;
         break;
@@ -2092,25 +2092,25 @@ LAB_0042df8e:
         float local_3a4;
         float local_3a0;
         base.flags.bytes_00.animation_mode = 0x22;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3a0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3a0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_3a0;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3a4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_3a0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_3a0;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_3a4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_3a4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_3a4;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_3a8 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_3a8 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3a8 = this->integer_value((&instruction->first_operand)[2]);
+          local_3a8 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_3a8;
         break;
@@ -2120,25 +2120,25 @@ LAB_0042df8e:
         float local_3b0;
         float local_3ac;
         base.flags.bytes_00.animation_mode = 0x23;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3ac = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3ac = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_3ac;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3b0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_3ac = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_3ac;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_3b0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_3b0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_3b0;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_3b4 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_3b4 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3b4 = this->integer_value((&instruction->first_operand)[2]);
+          local_3b4 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_3b4;
         break;
@@ -2148,25 +2148,25 @@ LAB_0042df8e:
         float local_3bc;
         float local_3b8;
         base.flags.bytes_00.animation_mode = 0x24;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3b8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3b8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_3b8;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3bc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_3b8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_3b8;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_3bc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_3bc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_3bc;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_3c0 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_3c0 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3c0 = this->integer_value((&instruction->first_operand)[2]);
+          local_3c0 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_3c0;
         break;
@@ -2175,18 +2175,18 @@ LAB_0042df8e:
         std::uint32_t local_3c8;
         float local_3c4;
         base.flags.bytes_00.animation_mode = 0x2a;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3c4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3c4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_3c4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_3c4;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3c8 = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_3c8 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_3c8 = this->integer_value((&instruction->first_operand)[1]);
+          local_3c8 = (&instruction->first_operand)[1];
         }
         base.variables.field_00 = local_3c8 << 1;
         break;
@@ -2195,18 +2195,18 @@ LAB_0042df8e:
         std::uint32_t local_3d0;
         float local_3cc;
         base.flags.bytes_00.animation_mode = 0x2b;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3cc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_3cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_3cc;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3d0 = (&instruction->first_operand)[1];
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_3d0 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_3d0 = this->integer_value((&instruction->first_operand)[1]);
+          local_3d0 = (&instruction->first_operand)[1];
         }
         base.variables.field_00 = local_3d0 << 1;
         break;
@@ -2216,25 +2216,25 @@ LAB_0042df8e:
         float local_3d8;
         float local_3d4;
         base.flags.bytes_00.animation_mode = 0x2c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3d4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3d4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_3d4;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3d8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_3d4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_3d4;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_3d8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_3d8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_3d8;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_3dc = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_3dc = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3dc = this->integer_value((&instruction->first_operand)[2]);
+          local_3dc = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_3dc << 1;
         break;
@@ -2244,25 +2244,25 @@ LAB_0042df8e:
         float local_3e4;
         float local_3e0;
         base.flags.bytes_00.animation_mode = 0x2d;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3e0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3e0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_3e0;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3e4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_3e0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_3e0;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_3e4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_3e4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_3e4;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_3e8 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_3e8 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3e8 = this->integer_value((&instruction->first_operand)[2]);
+          local_3e8 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_3e8 << 1;
         break;
@@ -2272,25 +2272,25 @@ LAB_0042df8e:
         float local_3f0;
         float local_3ec;
         base.flags.bytes_00.animation_mode = 0x2e;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3ec = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3ec = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        base.vector_70.x = local_3ec;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3f0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        }
         else {
+          local_3ec = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        base.vector_70.x = local_3ec;
+        if ((instruction->operand_flags & 2U) != 0) {
           local_3f0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
+        else {
+          local_3f0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        }
         base.vector_70.y = local_3f0;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_3f4 = (&instruction->first_operand)[2];
+        if ((instruction->operand_flags & 4U) != 0) {
+          local_3f4 = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3f4 = this->integer_value((&instruction->first_operand)[2]);
+          local_3f4 = (&instruction->first_operand)[2];
         }
         base.variables.field_00 = local_3f4 << 1;
         break;
@@ -2299,18 +2299,18 @@ LAB_0042df8e:
         float local_3fc;
         float local_3f8;
         base.flags.bytes_00.animation_mode = 0x1c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_3f8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_3f8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
+        else {
+          local_3f8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
         base.vector_70.x = local_3f8;
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_3fc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_3fc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_3fc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_3fc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         base.vector_70.y = local_3fc;
         break;
@@ -2321,11 +2321,11 @@ LAB_0042df8e:
       }
       case 0x79: {
         std::uint32_t local_400;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_400 = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_400 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_400 = this->integer_value((&instruction->first_operand)[0]);
+          local_400 = (&instruction->first_operand)[0];
         }
         base.flags.word_04 =
              base.flags.word_04 & 0xffffefff | (local_400 & 1) << 0xc;
@@ -2918,17 +2918,17 @@ LAB_0042df8e:
       case 0x28: {
         std::uint32_t local_4f8;
         std::uint32_t local_4f4;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_4f4 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_4f4 = this->integer_value((&instruction->first_operand)[0]);
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_4f8 = (&instruction->first_operand)[1];
+        else {
+          local_4f4 = (&instruction->first_operand)[0];
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_4f8 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_4f8 = this->integer_value((&instruction->first_operand)[1]);
+          local_4f8 = (&instruction->first_operand)[1];
         }
         if (local_4f4 == local_4f8) goto LAB_00434d6a;
         break;
@@ -2936,17 +2936,17 @@ LAB_0042df8e:
       case 0x29: {
         float local_500;
         float local_4fc;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_4fc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_4fc = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_500 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        else {
+          local_4fc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_500 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_500 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_500 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if (local_4fc == local_500) goto LAB_00434d6a;
         break;
@@ -2954,17 +2954,17 @@ LAB_0042df8e:
       case 0x2a: {
         std::uint32_t local_508;
         std::uint32_t local_504;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_504 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_504 = this->integer_value((&instruction->first_operand)[0]);
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_508 = (&instruction->first_operand)[1];
+        else {
+          local_504 = (&instruction->first_operand)[0];
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_508 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_508 = this->integer_value((&instruction->first_operand)[1]);
+          local_508 = (&instruction->first_operand)[1];
         }
         if (local_504 != local_508) goto LAB_00434d6a;
         break;
@@ -2972,17 +2972,17 @@ LAB_0042df8e:
       case 0x2b: {
         float local_510;
         float local_50c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_50c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_50c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_510 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        else {
+          local_50c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_510 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_510 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_510 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if (local_50c != local_510) goto LAB_00434d6a;
         break;
@@ -2990,17 +2990,17 @@ LAB_0042df8e:
       case 0x2c: {
         std::uint32_t local_518;
         std::uint32_t local_514;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_514 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_514 = this->integer_value((&instruction->first_operand)[0]);
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_518 = (&instruction->first_operand)[1];
+        else {
+          local_514 = (&instruction->first_operand)[0];
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_518 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_518 = this->integer_value((&instruction->first_operand)[1]);
+          local_518 = (&instruction->first_operand)[1];
         }
         if ((int)local_514 < (int)local_518) goto LAB_00434d6a;
         break;
@@ -3008,17 +3008,17 @@ LAB_0042df8e:
       case 0x2d: {
         float local_520;
         float local_51c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_520 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_520 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_51c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        else {
+          local_520 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_51c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_51c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_51c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if (local_520 < local_51c) goto LAB_00434d6a;
         break;
@@ -3026,17 +3026,17 @@ LAB_0042df8e:
       case 0x2e: {
         std::uint32_t local_528;
         std::uint32_t local_524;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_524 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_524 = this->integer_value((&instruction->first_operand)[0]);
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_528 = (&instruction->first_operand)[1];
+        else {
+          local_524 = (&instruction->first_operand)[0];
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_528 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_528 = this->integer_value((&instruction->first_operand)[1]);
+          local_528 = (&instruction->first_operand)[1];
         }
         if ((int)local_524 <= (int)local_528) goto LAB_00434d6a;
         break;
@@ -3044,17 +3044,17 @@ LAB_0042df8e:
       case 0x2f: {
         float local_530;
         float local_52c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_530 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_530 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_52c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        else {
+          local_530 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_52c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_52c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_52c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if (local_530 <= local_52c) goto LAB_00434d6a;
         break;
@@ -3080,17 +3080,17 @@ LAB_0042df8e:
       case 0x31: {
         float local_540;
         float local_53c;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_53c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_53c = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[0]));
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_540 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+        else {
+          local_53c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
+          local_540 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
         }
         else {
-          local_540 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]));
+          local_540 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if (local_540 < local_53c) goto LAB_00434d6a;
         break;

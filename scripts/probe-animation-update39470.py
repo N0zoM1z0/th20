@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=12957
+CANDIDATE_CALL_OFFSET_DELTA=10185
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -503,6 +503,18 @@ def compile_candidate(original_targets):
   candidate_sig=selector_signature(list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(body[cs:ce],cs)),cs,ce)
   assert native_sig==candidate_sig,(hex(op),native_sig,candidate_sig)
  print('PASS 14 scale/color/vector operand blocks: native conditional destinations and local call offsets')
+ # Shape, child/effect and comparison selectors: compare the complete
+ # local conditional-control-flow signatures, not just the branch counts.
+ for op in (0x76,0x7a,0x80,0x83,0x84,0x85,0x8a,0x89,0x81,0x94,0x95,0x96,0x97,0x98,0x82,0x88,0x8c,0x8d,0x8e,0x90,0x91,0x92,0x93,0x99,0x9a,0x9b,0x9c,0x9d,0x8b,0x79,0x28,0x29,0x2a,0x2b,0x2c,0x2d,0x2e,0x2f,0x31):
+  ns=native_switch_entries[op]
+  ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta'])
+  ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert selector_signature(nb,ns,ne)==selector_signature(cb,cs,ce),hex(op)
+ print('PASS 39 additional shape, child/effect and comparison operand blocks: native conditional destinations and 101 local E8 sites')
+
  # Directional sprite selection: the third interval is NEGATIVE three
  # quarters of pi. Pin the ordered COMISS branches and native sign-mask
  # arithmetic, not merely the number of calls or the overall extent.
