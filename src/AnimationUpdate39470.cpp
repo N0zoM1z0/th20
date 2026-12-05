@@ -287,7 +287,7 @@ LAB_0042b831:
         std::uint32_t local_d8;
         base.flags.bits_02.bit_10 = 1;
         // Ordered angle intervals; each getter is evaluated only if needed.
-        if (((local_5cc = this->rotation_z_value()) > -(native_pi / native_four)) &&
+        if ((static_cast<float>((local_5cc = this->rotation_z_value())) > -(native_pi / native_four)) &&
             (native_pi / native_four > (local_5d0 = this->rotation_z_value()))) {
             if ((instruction->operand_flags & 1U) != 0) {
               local_120 = this->integer_value((&instruction->first_operand)[0]);
@@ -297,7 +297,7 @@ LAB_0042b831:
             }
             local_d8 = local_120;
         }
-        else if ((native_pi / native_four <= (local_5d4 = this->rotation_z_value())) &&
+        else if ((native_pi / native_four <= static_cast<float>((local_5d4 = this->rotation_z_value()))) &&
             ((local_5d8 = this->rotation_z_value()) < native_pi / native_two + native_pi / native_four)) {
             if ((instruction->operand_flags & 8U) != 0) {
               local_124 = this->integer_value((&instruction->first_operand)[3]);
@@ -308,7 +308,7 @@ LAB_0042b831:
             local_d8 = local_124;
         }
         else if (((local_5dc = this->rotation_z_value()) <= -(native_pi / native_four)) &&
-            (-(native_pi / native_two) - native_pi / native_four < (local_5e0 = this->rotation_z_value()))) {
+            (static_cast<float>((local_5e0 = this->rotation_z_value())) > -(native_pi / native_two) - native_pi / native_four)) {
             if ((instruction->operand_flags & 4U) != 0) {
               local_128 = this->integer_value((&instruction->first_operand)[2]);
             }
@@ -2752,8 +2752,6 @@ LAB_0042df8e:
       case 0x83: {
         float local_760;
         float local_75c;
-        float local_758;
-        float local_754;
         float local_4f0;
         Vector3 local_c0;
         local_4f0 = (instruction->operand_flags & 4U) != 0
@@ -2762,9 +2760,7 @@ LAB_0042df8e:
         float sampled_outer_radius = (instruction->operand_flags & 8U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])
             : (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        local_754 = sampled_outer_radius - local_4f0;
-        local_758 = native_polygon_random_5ba4c4.signed_unit();
-        local_75c = local_754 * local_758 + local_4f0;
+        local_75c = (sampled_outer_radius - local_4f0) * native_polygon_random_5ba4c4.signed_unit() + local_4f0;
         local_760 = native_polygon_random_5ba4c4.radians();
         polar(*reinterpret_cast<Vector3*>(&local_c0),local_760,local_75c);
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_c0.x;

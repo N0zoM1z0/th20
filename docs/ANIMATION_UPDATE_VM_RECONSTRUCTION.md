@@ -1975,3 +1975,26 @@ lengths, heads and call sites. The integrated native-type and
 const-operand experiment matches the full four 258B/55-head blocks.
 The maintained probe passes with unchanged 39492B/8563 heads, frame
 0x804, 505 ordered E8 and 72 post-call NOPs. No shared header change.
+
+### 2026-12-05: final directional SSE and signed-radius expressions
+
+The native ordered comparisons at 0x13F materialize three getter
+assignment results as float values. Explicit float value conversion
+recovers the SSE load order without changing the ordered NaN behavior
+or the six short-circuit getter evaluations. In the final negative
+sector compare, writing the actual angle > -pi/2 - pi/4 preserves
+the left half-quotient negation followed by the quarter quotient and
+SUBSS. This resolves the final eleven ordinary byte differences in
+the isolated integrated native-type experiment.
+
+The 0x83 radius expression directly multiplies the outer-minus-inner
+radius by signed_unit(), then adds the inner radius. MSVC preserves
+the difference across the real RNG call by loading the receiver
+before the spill, as native does. The previous named scalar spilled
+too early. Both RNG draws and the polar writeback remain in order.
+The maintained probe pins these SSE instruction sequences. All normal
+build metrics remain 39492B/8563 heads, 0x804 frame, 505 ordered calls,
+72 post-call NOPs. In the combined private type experiment all
+39470 native ordinary code bytes outside relocation fields agree,
+with matching 2-byte alignment and all 161 jump-table targets.
+The shared-type migration and canonical receipt remain open.

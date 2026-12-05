@@ -177,10 +177,10 @@ def compile_candidate(original_targets):
  assert 'vector_5bc += process_graphics.viewports[3].final_vector;' in text
  assert 'native_vector_5c5540' not in text
  assert text.count('base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;')==2
- assert '(local_5cc = this->rotation_z_value()) > -(native_pi / native_four)' in case47
+ assert 'static_cast<float>((local_5cc = this->rotation_z_value())) > -(native_pi / native_four)' in case47
  assert 'native_pi / native_four > (local_5d0 = this->rotation_z_value())' in case47
  assert 'base.flags.bits_02.bit_10 = 1;' in case47
- assert '-(native_pi / native_two) - native_pi / native_four < (local_5e0 = this->rotation_z_value())' in case47
+ assert 'static_cast<float>((local_5e0 = this->rotation_z_value())) > -(native_pi / native_two) - native_pi / native_four' in case47
  for mask,index,local in ((1,0,'local_120'),(8,3,'local_124'),(4,2,'local_128'),(2,1,'local_12c')):
   operand_pattern=(r'if \(\(instruction->operand_flags & '+str(mask)+r'U\) != 0\) \{\s*'
                    +re.escape(local)+r' = this->integer_value\(\(&instruction->first_operand\)\['+str(index)+r'\]\);')
@@ -346,7 +346,7 @@ def compile_candidate(original_targets):
  assert 'float sampled_outer_radius = (instruction->operand_flags & 8U) != 0' in case25
  assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])' in case25
  assert 'local_4e8' not in case25 and 'local_4ec' not in case25
- assert 'local_754 = sampled_outer_radius - local_4f0;' in case25
+ assert 'local_75c = (sampled_outer_radius - local_4f0) * native_polygon_random_5ba4c4.signed_unit() + local_4f0;' in case25
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
   assert forbidden not in text,forbidden
  obj=ROOT/'build/gptweb-animation-vm-boss/AnimationUpdate39470.obj';obj.parent.mkdir(parents=True,exist_ok=True)
@@ -733,6 +733,33 @@ def compile_candidate(original_targets):
    assert spill.address-start==0xe4
    assert block[-4].mnemonic=='call' and block[-4].address-start==0xec
  print('PASS four float arithmetic opcodes: original result spill follows destination argument evaluation')
+ # Three comparison inputs are materialized as float values rather than
+ # assignment lvalues, which restores the actual native SSE load order.
+ ns=native_switch_entries[0x47];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x47][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ for block,start in ((list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns)),ns),
+                     (list(detail_cs.disasm(body[cs:ce],cs)),cs)):
+  for off,home in ((0x2b,0x5c8),(0xec,0x5d0),(0x1ef,0x5dc)):
+   idx=next(i for i,x in enumerate(block) if x.address-start==off)
+   assert block[idx].mnemonic=='movss' and block[idx].op_str.startswith('xmm0, dword ptr [ebp - ')
+   # The maintained parent still has earlier shallow scalar homes displaced
+   # by four bytes; the integrated native-type control resolves those homes.
+   assert int(re.search(r'0x([0-9a-f]+)\]',block[idx].op_str)[1],16) in (home,home-4)
+  idx=next(i for i,x in enumerate(block) if x.address-start==0x1f7)
+  assert [x.mnemonic for x in block[idx:idx+6]]==['movss','divss','xorps','movss','divss','subss']
+  assert block[idx+5].op_str=='xmm1, xmm2'
+  assert block[idx+6].mnemonic=='comiss' and block[idx+6].op_str=='xmm0, xmm1'
+ # Random radius difference must spill across the real signed-unit call,
+ # after the singleton receiver is loaded, not as an earlier named result.
+ ns=native_switch_entries[0x25];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x25][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ for block,start in ((list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns)),ns),
+                     (list(detail_cs.disasm(body[cs:ce],cs)),cs)):
+  seq=[x for x in block if 0xe1<=x.address-start<=0xf6]
+  assert [x.mnemonic for x in seq]==['subss','mov','movss','call']
+  assert seq[1].op_str.startswith('ecx, ') and seq[2].op_str=='dword ptr [ebp - 0x750], xmm0'
+ print('PASS native directional comparison SSE load order and signed-radius call spill')
+
 
 
 
