@@ -1405,3 +1405,23 @@ evidence that individual stack homes match. The three end-Vector3
 prvalue/shared-receiver trials from the interrupted working tree were
 retained under .analysis as experiments, not substituted for the verified
 named-object paths. No whole-project replay was run.
+
+## 2026-12-05 typed paired-vertex geometry allocation
+
+The native allocator call sites for 0x7D/0x7E/0x7F/0x86/0x87/0x9E multiply
+the converted element count by the individual vertex stride (0x1C for
+SpriteTexturedVertex, 0x18 for SpriteWorldTexturedVertex), then shift the
+product left once. Use the already recovered vertex types and express two
+vertices per element in C++, not the folded 0x38/0x30 byte constants.
+Restore helper-first operand selection on the five simple allocation paths.
+All six native block lengths, instruction counts and thirteen direct call
+offsets now match locally (117B/27 heads for the five simple paths and
+211B/47 heads for 0x9E). The pinned compiler emits IMUL/SHL naturally.
+The existing 0x9E post-allocation write and the no-extra-NOP assertion remain.
+
+Focused VM probe: 39,476B code, 640B candidate switch table, 8,553 code heads,
+frame 0x804, 505/505 ordered call targets, 72/72 native call-boundary NOPs.
+Physical E8 offset matches improve from 14 to 109 of 505, total absolute
+call-offset error 6,184B -> 6,070B. Restoring native geometry instructions
+increases code extent by twelve bytes; the extent alone is not exactness.
+No full cold replay; function still NONEXACT.

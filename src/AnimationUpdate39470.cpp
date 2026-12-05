@@ -22,6 +22,7 @@
 #include "ClockScalar.hpp"
 #include "Timer.hpp"
 #include "AnimationFile.hpp"
+#include "SpriteVertices.hpp"
 #include <cstdint>
 
 namespace th20 {
@@ -1509,13 +1510,13 @@ LAB_0042df8e:
       case 0x7d: {
         std::uint32_t local_2ac;
         base.flags.bytes_00.animation_mode = 9;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2ac = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2ac = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->allocate_geometry(local_2ac * 0x38);
+        else {
+          local_2ac = (&instruction->first_operand)[0];
+        }
+        this->allocate_geometry(local_2ac * sizeof(SpriteTexturedVertex) * 2);
         break;
       }
       case 0x9e: {
@@ -1527,7 +1528,7 @@ LAB_0042df8e:
         else {
           local_2b0 = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2b0 * 0x38);
+        this->allocate_geometry(local_2b0 * sizeof(SpriteTexturedVertex) * 2);
         base.variables.field_00 = (instruction->operand_flags & 1U) != 0
             ? this->integer_value((&instruction->first_operand)[0])
             : (&instruction->first_operand)[0];
@@ -1544,49 +1545,49 @@ LAB_0042df8e:
       case 0x7e: {
         std::uint32_t local_2bc;
         base.flags.bytes_00.animation_mode = 0xd;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2bc = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2bc = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->allocate_geometry(local_2bc * 0x38);
+        else {
+          local_2bc = (&instruction->first_operand)[0];
+        }
+        this->allocate_geometry(local_2bc * sizeof(SpriteTexturedVertex) * 2);
         break;
       }
       case 0x7f: {
         std::uint32_t local_2c0;
         base.flags.bytes_00.animation_mode = 0xe;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2c0 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2c0 = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->allocate_geometry(local_2c0 * 0x38);
+        else {
+          local_2c0 = (&instruction->first_operand)[0];
+        }
+        this->allocate_geometry(local_2c0 * sizeof(SpriteTexturedVertex) * 2);
         break;
       }
       case 0x86: {
         std::uint32_t local_2c4;
         base.flags.bytes_00.animation_mode = 0x18;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2c4 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2c4 = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->allocate_geometry(local_2c4 * 0x30);
+        else {
+          local_2c4 = (&instruction->first_operand)[0];
+        }
+        this->allocate_geometry(local_2c4 * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
       case 0x87: {
         std::uint32_t local_2c8;
         base.flags.bytes_00.animation_mode = 0x19;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_2c8 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_2c8 = this->integer_value((&instruction->first_operand)[0]);
         }
-        this->allocate_geometry(local_2c8 * 0x30);
+        else {
+          local_2c8 = (&instruction->first_operand)[0];
+        }
+        this->allocate_geometry(local_2c8 * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
       case 0x5a: {

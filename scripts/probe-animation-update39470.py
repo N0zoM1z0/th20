@@ -28,9 +28,9 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40104
-CANDIDATE_CODE_SIZE=39464
-CANDIDATE_INSTRUCTIONS=8547
+CANDIDATE_SIZE=40116
+CANDIDATE_CODE_SIZE=39476
+CANDIDATE_INSTRUCTIONS=8553
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=214
 CANDIDATE_LOCAL_LABEL_DIR32=161
@@ -38,8 +38,8 @@ CANDIDATE_EXTERNAL_DIR32=53
 CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
-CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=6184
+CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=109
+CANDIDATE_CALL_OFFSET_DELTA=6070
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -325,7 +325,7 @@ def compile_candidate(original_targets):
  case9e=text[text.index('case 0x9e: {'):text.index('case 0x9f: {')]
  assert 'if ((instruction->operand_flags & 1U) != 0)' in case9e
  assert 'local_2b0 = this->integer_value((&instruction->first_operand)[0]);' in case9e
- assert 'this->allocate_geometry(local_2b0 * 0x38);' in case9e
+ assert 'this->allocate_geometry(local_2b0 * sizeof(SpriteTexturedVertex) * 2);' in case9e
  assert 'base.variables.field_00 = (instruction->operand_flags & 1U) != 0' in case9e
  assert '? this->integer_value((&instruction->first_operand)[0])' in case9e
  assert 'local_2b4' not in case9e
@@ -532,6 +532,21 @@ def compile_candidate(original_targets):
   if opcode==0x6e:
    assert [(x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str) if not x.mnemonic.startswith('j') else 'JUMP') for x in nb]==[(x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str) if not x.mnemonic.startswith('j') else 'JUMP') for x in cb]
  print('PASS six native flag-write shapes: typed bitfields restore the byte-register operations and indexed operand loads')
+ # Geometry allocation uses two real vertices per element. Match both
+ # the helper-first selector and the native multiply-stride/shift sequence.
+ for opcode,stride,extent,heads,call_sites in (
+     (0x7D,0x1c,117,27,[53,106]),(0x7E,0x1c,117,27,[53,106]),
+     (0x7F,0x1c,117,27,[53,106]),(0x86,0x18,117,27,[53,106]),
+     (0x87,0x18,117,27,[53,106]),(0x9E,0x1c,211,47,[53,106,151])):
+  ns=native_switch_entries[opcode];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[opcode][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert (ne-ns,len(nb),ce-cs,len(cb))==(extent,heads,extent,heads)
+  assert [x.address-ns for x in nb if x.size==5 and x.bytes[0]==0xE8]==[x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xE8]==call_sites
+  for block in (nb,cb):
+   assert any(x.mnemonic=='imul' and x.op_str.endswith(f', 0x{stride:x}') and block[i+1].mnemonic=='shl' and block[i+1].op_str.endswith(', 1') for i,x in enumerate(block[:-1]))
+ print('PASS six geometry allocation opcodes: typed paired-vertex stride, native branch polarity and all 13 local E8 offsets')
  native_case71_start=native_switch_entries[0x71]
  native_case71_end=min(x for x in native_switch_entries if x>native_case71_start)
  native_case71_body=pe.raw_at(image,base,sections,native_case71_start,native_case71_end-native_case71_start)
@@ -716,7 +731,7 @@ def compile_candidate(original_targets):
      (0x74,146,34,3,146,34), (0x75,146,34,3,146,34),
      (0x24,327,75,5,327,75), (0x50,452,108,7,452,108),
      (0x53,513,114,13,512,114), (0x55,452,108,7,452,108),
-     (0x9E,211,47,3,209,46), (0x9F,141,28,2,141,28),
+     (0x9E,211,47,3,211,47), (0x9F,141,28,2,141,28),
      (0x25,463,94,8,463,94),
      (0x76,146,34,3,146,34),
      (0x77,421,89,6,421,89),
@@ -1046,7 +1061,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x69: helper-first integer operand branch, seven interpolation owner-pointer lifetimes, ordered polar operands and late end-owner store; 619B/134 heads/13 calls vs native 630B/136/13, local E8 distance 34B')
  print('PASS opcode 0x50: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
  print('PASS opcode 0x55: conditional integer operands feed Color3 target construction in native MSVC argument order, byte selector store follows construction; 452B/108 heads/7 calls exact with no constructor-call NOP')
- print('PASS opcode 0x9E: first integer conversion remains before geometry allocation; second conversion stores directly to variables.field_00, removing the allocation-call NOP; 209B/46 heads/3 calls vs native 211B/47/3')
+ print('PASS opcode 0x9E: first integer conversion remains before geometry allocation; second conversion stores directly to variables.field_00, removing the allocation-call NOP; 211B/47 heads/3 calls match native')
  print('PASS opcode 0x9F: float conversion stores directly to variables.field_10 after fixed-size geometry allocation; 141B/28 heads/2 calls exact with no allocation-call NOP')
  print('PASS opcode 0x25: both radius operands use direct conditional expressions after Vector3 construction; 463B/94 heads/8 calls exact with no constructor-call NOP')
  print('PASS opcode 0x52: native helper-fallthrough/JE-to-raw operand branches, distinct mode/start/end receivers, and both scoped setter NOPs; 668B/141 heads/12 calls exact')
