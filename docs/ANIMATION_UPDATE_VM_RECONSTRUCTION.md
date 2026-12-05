@@ -1806,3 +1806,42 @@ polarity and six E8 offsets of each 421-byte block, and prohibits
 the obsolete volatile operand casts. No byte-exact progress is
 claimed for the entire function from this readability/lifetime
 recovery.
+
+### 2026-12-05: direct interpolation duration and end arguments
+
+Script opcodes 0x19A and 0x1A4 (compressed indices 52 and 5C) need the
+interpolation receiver materialized before the integer operand
+conversion. Express the conditional duration as the actual member-call
+argument rather than computing a named duration value before the call.
+For 0x197, 0x19A and 0x1A4 use direct list-initialized Vector3 end
+arguments, retaining left-to-right coordinate evaluation and the
+native full-expression scopes. No extra manually declared receiver
+or scalar spill is required for these three end calls.
+
+The isolated 52 and 5C duration controls confirm the original
+receiver-before-selector form. The first 52 call moves from +40 to
++57 (native +58), and the ninth 5C call moves from +693 to +711
+(native +709). The cumulative local E8 distances improve 21 -> 15
+and 25 -> 23 respectively. Current local extents are 667/1349 bytes
+versus native 668/1348, with the original instruction counts,
+conditional branches and call NOPs preserved. The direct braced
+end expressions also improve the normalized instruction-form
+counts while retaining all six aggregate temporary homes.
+The focused probe now pins both complete local E8 offset lists.
+Full code length and frame remain 39484B and 0x804; aggregate
+physical E8 distance is 3579B (up 40B because of the shifted
+intervening block). This is a real receiver-order recovery, not
+a total-offset optimization or whole-function exact claim.
+
+A separate combined private experiment resolved the 0x1FA parent/
+child temporary and Timer assignment interaction: direct child
+creation restores initial_clock_value at -0xE0, the resolved child
+at -0x110 and the native parent/file spill homes. Alone it expands
+the frame to 0x808. The actual Timer copy-assignment declaration
+and expression reduce the frame back to 0x804, produce the native
+47-byte opcode 7 block and reduce aggregate E8 distance to 1982B.
+That private experiment is not merged: it requires genuine shared
+Timer ABI/copy-assignment auditing and affected exact-unit replay,
+not a fake receiver view or substitution of a different native
+symbol. Preserve the maintained Timer interface until that work
+can be validated.
