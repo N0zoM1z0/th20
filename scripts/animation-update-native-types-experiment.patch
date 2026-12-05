@@ -104,3 +104,12 @@
 -        base.flags.word_04 =
 -             ((reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0] & 1U) << 9) | (base.flags.word_04 & 0xfffffdff);
 +        base.flags.bits_04.bit_9 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
+--- a/src/EnemyPattern.hpp
++++ b/src/EnemyPattern.hpp
+@@ -35 +35,5 @@
+-static_assert(std::is_trivially_copyable_v<EnemyPattern>);
++// The native value record has trivial construction from an existing
++// record and destruction, but Timer assignment is a separate protocol.
++static_assert(std::is_standard_layout_v<EnemyPattern>);
++static_assert(std::is_trivially_copy_constructible_v<EnemyPattern>);
++static_assert(std::is_trivially_destructible_v<EnemyPattern>);

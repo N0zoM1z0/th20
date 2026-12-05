@@ -2063,3 +2063,29 @@ canonical units replay exactly, and the same seven compiled against the
 private native-type migration have identical full COFF contributions
 and relocations. This is a preparatory migration checkpoint, not the
 whole-VM canonical promotion or a shared-header receipt change.
+
+### 2026-12-05: canonical manifest for the native-type migration
+
+The exact private replay is now a proposed canonical unit with its complete
+721-entry explicit relocation manifest. The pending manifest patch names the
+existing 29-byte Timer body as the actual copy-assignment overload and
+preserves its existing authored coverage. It adds the VM comparison extent
+(39,470 code bytes, 40,752 total bytes), without adding an authored exact row
+before the shared-type migration is accepted.
+
+A real in-place build of the proposed sources and manifest passed the
+unchanged canonical comparator for animation_update_vm_39470
+(39470/39470 coverage bytes; 40752/40752 compared bytes). All 23 Timer.cpp
+units passed in the same graph. Preserve their freshly compiled objects
+and receipts under .analysis/native-vm-migration-staging/validated, at
+their original relative paths, and restore the maintained inputs until
+the complete captured header closure has been verified.
+
+EnemyPattern's old trivially-copyable assertion likewise conflicts with
+the recovered Timer assignment protocol. Its layout, trivial copy
+construction and destruction remain unchanged. The pending header patch
+now asserts these actual properties. ContextRelease's 20 units then pass.
+EclLoaderBuffer's four lambda failures in a private-source-path experiment
+were compiler-generated source-path-dependent symbol hashes, not a
+regression: rebuilding at the original source path replays all 17 units.
+The seven AnimationBinding units also replay at the original path.

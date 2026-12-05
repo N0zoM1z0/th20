@@ -35,7 +35,7 @@ CONTRIBUTION_SIZE = 40752
 COMPLETE_SHA = "14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829"
 COPY_ASSIGN_SYMBOL = "??4Timer@th20@@QAEXABU01@@Z"
 # Zero-context patch is safe only on the attested source checkpoint.
-BASE_SOURCE_SHA = {'Animation.hpp': '75268f87bd2122724e48c791109fab56b910795b99959e8d44b9b7e9c7899cb0', 'Timer.hpp': '3d72160d925e00e555e27917af36f8780cb3b60e42e3857f411c9fc36d3fa5bc', 'Timer.cpp': '034954f472c49ce6a9c0591c3d3e13d8f1f8ffbbf99dbd283828a6a30f32812f', 'AnimationUpdate39470.cpp': '5fc5afb4a071db5de457cee7f55fa1e111e8e52592f3eeae5ae6fdbe8c6bdcae'}
+BASE_SOURCE_SHA = {'Animation.hpp': '75268f87bd2122724e48c791109fab56b910795b99959e8d44b9b7e9c7899cb0', 'Timer.hpp': '3d72160d925e00e555e27917af36f8780cb3b60e42e3857f411c9fc36d3fa5bc', 'Timer.cpp': '034954f472c49ce6a9c0591c3d3e13d8f1f8ffbbf99dbd283828a6a30f32812f', 'AnimationUpdate39470.cpp': '5fc5afb4a071db5de457cee7f55fa1e111e8e52592f3eeae5ae6fdbe8c6bdcae', 'EnemyPattern.hpp': 'a16086129a7e3f5c30bdc773b5210716276c1d4054e90d53cedbdf9a76ad10ff'}
 
 
 def compile_probe(source, target, profile):
