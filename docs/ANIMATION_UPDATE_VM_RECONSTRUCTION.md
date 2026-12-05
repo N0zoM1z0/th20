@@ -153,6 +153,28 @@ versus native `-0x78/-0x7C/-0x80`; this change does not claim to solve that
 separate stack-slot permutation. The parent remains **NONEXACT**. Only the
 focused Boss probe was run; no whole-project cold replay was used.
 
+
+### Rejected stack-slot controls
+
+Several natural declaration-only controls did not move the remaining frame or
+pointer homes under the same pinned `/Od /Ob0 /Zi` x86 profile:
+
+- Changing `slowdown` from `const float` to `float`, `auto`, `const auto`, or a
+declare-then-assign form kept the frame at `0x814` and the CodeView home at
+`-0x5BC`.
+- Reordering the `0x72`/`0x77` parent and file-pointer declarations without
+reordering their assignments kept their homes at `-0x7B4/-0x7B0` and
+`-0x7BC/-0x7B8`, respectively.
+- Hoisting those pointer declarations to the dispatch scope, or making the
+pointer variables `const`, preserved the same homes and the 146B/34-head/3-call
+`0x72` and 421B/89-head/6-call `0x77` blocks. The three handle homes also
+remained `-0x80/-0x7C/-0x78`.
+
+Moving the `0x77` parent assignment ahead of `previous_file_437470()` was also
+rejected: it moved the first call from native offset `+0x06` to `+0x3C`.
+These controls narrow the remaining slot mismatch to more than simple pointer
+constness, declaration order, or scope hoisting.
+
 A separate pre-prvalue LTCG control compiled the Boss plus the actual
 `AnimationHandle::resolve` and `AnimationFile::spawn_child` definitions with
 `/GL /Od /Ob0`, then linked that three-object closure through `/LTCG`. The
