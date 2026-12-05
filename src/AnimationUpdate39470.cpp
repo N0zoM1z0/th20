@@ -1478,8 +1478,8 @@ LAB_0042df8e:
         break;
       }
       case 0x12e: {
-        base.flags.bytes_00.animation_mode = (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0];
-        base.flags.byte_08 = base.flags.byte_08 & 0xcf;
+        base.flags.bytes_00.animation_mode = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
+        base.flags.bits_08.field_4_5 = 0;
         break;
       }
       case 0x1a6: {

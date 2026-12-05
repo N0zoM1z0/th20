@@ -28,8 +28,8 @@ DISPATCH_TABLE_SIZE=0x27c
 DISPATCH_TABLE_SHA256='a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d'
 SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
-CANDIDATE_SIZE=40768
-CANDIDATE_CODE_SIZE=39488
+CANDIDATE_SIZE=40764
+CANDIDATE_CODE_SIZE=39484
 CANDIDATE_INSTRUCTIONS=8560
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=216
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=161
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=41
-CANDIDATE_CALL_OFFSET_DELTA=4673
+CANDIDATE_CALL_OFFSET_DELTA=3721
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -636,6 +636,20 @@ def compile_candidate(original_targets):
   assert [x.address-ns for x in nb if x.size==5 and x.bytes[0]==0xe8]==[x.address-cs for x in cb if x.size==5 and x.bytes[0]==0xe8]==[47]
   assert [(x.address-ns,x.mnemonic,int(x.op_str,0)-ns) for x in nb if x.mnemonic=='je']==[(x.address-cs,x.mnemonic,int(x.op_str,0)-cs) for x in cb if x.mnemonic=='je']==[(13,'je',60)]
  print('PASS motion opcodes 0x1A9/0x1AA: original helper-first float selectors and both local E8 offsets')
+ # Mode setter consumes the low byte of a four-byte script operand and
+ # clears the actual 4..5 bitfield in the adjacent mode byte.
+ ns=native_switch_entries[0x36];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x36][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(62,12,61,12)
+ for block in (nb,cb):
+  assert block[0].mnemonic=='mov' and block[0].op_str.endswith(', 4')
+  assert block[1].mnemonic=='imul' and block[1].op_str.endswith(', 0')
+  assert any(x.mnemonic=='and' and x.op_str.endswith(', 0xcf') and x.op_str.split(',')[0] in ('al','cl','dl') for x in block)
+  assert not any(x.mnemonic=='movzx' for x in block)
+ print('PASS script opcode 0x12E: original word stride and byte bitfield clear; 61B/12 heads versus native 62B/12 heads')
+
 
  # Geometry allocation uses two real vertices per element. Match both
  # the helper-first selector and the native multiply-stride/shift sequence.

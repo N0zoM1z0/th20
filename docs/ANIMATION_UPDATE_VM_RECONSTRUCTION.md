@@ -1714,3 +1714,17 @@ helper calls (+47) now match; block extents 144B/28 heads versus native
 Complete focused probe passes with 39488B code, 8560 heads, frame 0x804,
 505 ordered call targets and all 72 native post-call NOPs; E8 offset
 distance 4733 -> 4673. Still NONEXACT.
+
+### 2026-12-05: typed script mode clear
+
+Script opcode 0x12E (compressed index 36) consumes the low byte of a
+four-byte instruction operand, not a two-byte array element. Use the
+real uint32 operand slot and cast its low byte; clear the existing
+AnimationModeBits field_4_5 directly. Native emits scaled index 4
+and byte-register AND 0xCF, not the previous promoted integer mask.
+The focused control using compound assignment to byte_08 still emitted
+MOVZX; the bitfield form emits the original byte-width operation.
+Block is 61B/12 heads versus native 62B/12, one register encoding byte
+remains. Whole probe passes; code 39484B, frame 0x804, 505 ordered calls
+and all 72 call NOPs. Offset distance 4673 -> 3721. No shared header
+changes and no whole cold replay.
