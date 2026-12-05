@@ -2799,12 +2799,12 @@ LAB_0042df8e:
         break;
       }
       case 0x1a8: {
-        base.flags.field_0a = base.flags.field_0a & 0x1f | (char)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0] << 5;
+        base.flags.bits_0a.upper_3 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x133: {
         base.flags.word_04 =
-             base.flags.word_04 & 0xfffffdff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 9;
+             ((reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0] & 1U) << 9) | (base.flags.word_04 & 0xfffffdff);
         break;
       }
       case 0xca: {

@@ -30,7 +30,7 @@ SYMBOL='?update@Animation@th20@@QAEHXZ'
 ORIGINAL_CALL_TARGET_SEQUENCE=[]
 CANDIDATE_SIZE=40772
 CANDIDATE_CODE_SIZE=39492
-CANDIDATE_INSTRUCTIONS=8562
+CANDIDATE_INSTRUCTIONS=8563
 CANDIDATE_STACK_FRAME=0x804
 CANDIDATE_DIR32=216
 CANDIDATE_LOCAL_LABEL_DIR32=163
@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=161
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=42
-CANDIDATE_CALL_OFFSET_DELTA=6166
+CANDIDATE_CALL_OFFSET_DELTA=6127
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -657,6 +657,34 @@ def compile_candidate(original_targets):
  assert [(x.mnemonic,x.size,x.op_str) for x in nb[:-1]]==[(x.mnemonic,x.size,x.op_str) for x in cb[:-1]]
  assert nb[-1].mnemonic==cb[-1].mnemonic=='jmp' and nb[-1].size==cb[-1].size==5
  print('PASS script opcode 0x13B: all 13 native instruction forms, actual stack homes and registers; only exit displacement differs')
+ # The high-three-bit byte field is consumed by the native draw path.
+ # Its true field assignment restores the missing low-three-bit mask
+ # and original byte operand stride. Only the cyclic allocation of
+ # EAX/ECX/EDX differs, not the stack homes or byte memory operands.
+ ns=native_switch_entries[0x60];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x60][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(57,13,57,13)
+ reg_cycle={'eax':'ecx','ecx':'edx','edx':'eax','al':'cl','cl':'dl','dl':'al'}
+ def cycle_operand(op):
+  return re.sub(r'\b(?:eax|ecx|edx|al|cl|dl)\b',lambda m:reg_cycle[m.group(0)],op)
+ assert [(x.mnemonic,x.op_str) for x in nb[:-1]]==[(x.mnemonic,cycle_operand(x.op_str)) for x in cb[:-1]]
+ assert nb[-1].mnemonic==cb[-1].mnemonic=='jmp'
+ # Adjacent script opcode 0x133 materializes its source bit before the
+ # destination word read. The OR destination register remains nonexact.
+ ns=native_switch_entries[0x3b];ne=min(x for x in native_switch_entries if x>ns)
+ cs=int(candidate_label_entries[0x3b][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+ nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+ cb=list(detail_cs.disasm(body[cs:ce],cs))
+ assert (ne-ns,len(nb),ce-cs,len(cb))==(62,13,61,13)
+ for block in (nb,cb):
+  assert [x.mnemonic for x in block]==['mov','imul','mov','movzx','and','shl','mov','mov','and','or','mov','mov','jmp']
+  assert block[0].op_str.endswith(', 1') and block[3].op_str.endswith(' + 8]')
+  assert block[4].op_str.endswith(', 1') and block[5].op_str.endswith(', 9')
+  assert block[7].op_str.endswith(' + 0x49c]') and block[8].op_str.endswith(', 0xfffffdff')
+ print('PASS script opcodes 0x1A8/0x133: native byte-field truncation and source-bit-first word update; remaining register differences explicit')
+
 
  # Motion-component selectors use helper fallthrough, then the same
  # original float stores and interpolation activation bit.
@@ -802,7 +830,7 @@ def compile_candidate(original_targets):
  native_case33_calls=[x for x in native_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  candidate_case33_calls=[x for x in candidate_case33_ins if x.size==5 and x.bytes[0]==0xE8]
  assert (len(native_case33_body),len(native_case33_ins),len(native_case33_calls))==(859,200,17)
- assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(861,201,17)
+ assert (len(candidate_case33_body),len(candidate_case33_ins),len(candidate_case33_calls))==(862,201,17)
  assert sum(x.mnemonic=='comiss' for x in native_case33_ins)==1
  assert sum(x.mnemonic=='comiss' for x in candidate_case33_ins)==1
  assert sum(x.mnemonic=='jb' for x in native_case33_ins)>=1
@@ -1309,7 +1337,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x63: helper-first integer conversion and direct prvalue binding to set_end(const T&); 460B/99 heads/9 calls vs native 461B/99/9 with all six call-boundary NOPs')
  print('PASS opcode 0x5C: ten helper-fallthrough/JE-to-raw selectors, first conditional result stored directly in tangent Vector3, duration receiver evaluated before its selector, scoped end-Vector3 setter; 1349B/281 heads/21 calls vs native 1348B/281/21, 10/1/12 branches and all five call-boundary NOP ordinals exact')
  print('PASS opcodes 0x66/0x6B: vector_68/vector_58 reference arguments and final-call scopes; both cases are 402B/89 heads/5 calls exact with helper-fallthrough selectors and native call-boundary NOPs')
- print('PASS opcode 0x33: ordered comparison and native epilogue fallthrough: all 17 local E8 offsets match, 861B/201 heads vs native 859B/200 heads')
+ print('PASS opcode 0x33: ordered comparison and native epilogue fallthrough: all 17 local E8 offsets match, 862B/201 heads vs native 859B/200 heads')
  print(f'PASS lexical lifetime stack frame: 0x{candidate_frame:x}')
  print(f'PASS all {len(calls)} candidate E8 targets exactly match the original 505-call target multiset')
  print(f'CALL-SITE FRONTIER: {matched_call_sites}/505 physical E8 offsets match; absolute offset delta {call_offset_delta}; opcode 0x71 local sites 4/4 and opcode 4 local sites 2/2 and opcode 6 local sites 2/2 exact')

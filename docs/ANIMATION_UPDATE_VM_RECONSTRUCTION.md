@@ -1901,3 +1901,24 @@ layout drift, plus one byte of natural section alignment. It is not
 a reason to drop real native control-flow instructions. The full
 function is still NONEXACT; the remaining register/stack differences
 and Timer/bitfield interfaces must be solved.
+
+### 2026-12-05: high-three-bit flag and adjacent source-byte extraction
+
+The 0x1A8 opcode sets the existing high-three-bit field in Animation
+byte +0x4A2. The prior raw shift lacked the original explicit mask of
+the three-bit input. The natural field assignment from byte operand 0
+restores native stride 1, AND 7, SHL 5, AND 0x1F and the preserving OR.
+Both complete blocks now contain 57 bytes / 13 heads. Every operand
+form and actual EBP displacement matches after one consistent
+EAX/ECX/EDX cyclic rename (byte-register encoding sizes differ).
+The next opcode 0x133 now reads and shifts its source byte before
+loading/masking the destination word as observed in the native code.
+It remains 61B/13 heads against 62B/13, with the OR destination
+register still unresolved. These changes need no shared header edit.
+The combined test retains all 17 native local comparison/epilogue
+call offsets, all previous stack-home checks, and the complete
+635-byte script scan. Full code 39492B/8563 heads, frame 0x804,
+505 ordered E8, 72 native post-call NOPs, 42 physical matches,
+6127B E8 distance (was 6166). The raw body includes three bytes of
+natural compiler alignment after RET before the generated table;
+no padding was added to the source. Still NONEXACT.
