@@ -37,7 +37,7 @@ extern "C" {
 
 extern GameController* current_game_controller;
 extern GameRandom native_polygon_random_5ba4c4;
-extern const Vector3 native_zero_position;
+extern const Vector3 native_animation_zero_tangent;
 extern const float native_zero, native_one, native_two, native_four;
 extern const float native_half, native_pi, native_negative_one;
 
@@ -909,10 +909,10 @@ LAB_0042df8e:
         local_duration_owner->set_duration(local_1ec);
 
         auto* local_tangent_start_owner = &base.interpolation_8c;
-        local_tangent_start_owner->set_tangent_start(native_zero_position);
+        local_tangent_start_owner->set_tangent_start(native_animation_zero_tangent);
 
         auto* local_tangent_end_owner = &base.interpolation_8c;
-        local_tangent_end_owner->set_tangent_end(native_zero_position);
+        local_tangent_end_owner->set_tangent_end(native_animation_zero_tangent);
 
         auto* local_mode_owner = &base.interpolation_8c;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
@@ -956,10 +956,10 @@ LAB_0042df8e:
         local_duration_owner->set_duration(local_1fc);
 
         auto* local_tangent_start_owner = &base.interpolation_8c;
-        local_tangent_start_owner->set_tangent_start(native_zero_position);
+        local_tangent_start_owner->set_tangent_start(native_animation_zero_tangent);
 
         auto* local_tangent_end_owner = &base.interpolation_8c;
-        local_tangent_end_owner->set_tangent_end(native_zero_position);
+        local_tangent_end_owner->set_tangent_end(native_animation_zero_tangent);
 
         auto* local_mode_owner = &base.interpolation_8c;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
@@ -1171,10 +1171,10 @@ LAB_0042df8e:
                   : (&instruction->first_operand)[0]);
 
           auto* local_tangent_start_owner = &base.interpolation_160;
-          local_tangent_start_owner->set_tangent_start(native_zero_position);
+          local_tangent_start_owner->set_tangent_start(native_animation_zero_tangent);
 
           auto* local_tangent_end_owner = &base.interpolation_160;
-          local_tangent_end_owner->set_tangent_end(native_zero_position);
+          local_tangent_end_owner->set_tangent_end(native_animation_zero_tangent);
 
           auto* local_mode_owner = &base.interpolation_160;
           local_mode_owner->set_mode((&instruction->first_operand)[1]);

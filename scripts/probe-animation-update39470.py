@@ -1383,7 +1383,7 @@ def compile_candidate(original_targets):
   '?default_timer_clock@th20@@3UClockScalar@1@A':7,
   '?native_polygon_random_5ba4c4@th20@@3UGameRandom@1@A':6,
   '?current_game_controller@th20@@3PAVGameController@1@A':2,
-  '?native_zero_position@th20@@3UVector3@1@B':6,
+  '?native_animation_zero_tangent@th20@@3UVector3@1@B':6,
   '?native_pi@th20@@3MB':8,
   '?native_four@th20@@3MB':6,
   '?native_negative_one@th20@@3MB':4,
@@ -1395,6 +1395,21 @@ def compile_candidate(original_targets):
  }
  assert all(external_dir32[symbol]==count for symbol,count in expected_owner_relocations.items()),external_dir32
  assert '?native_animation_opcode_dispatch_435284@th20@@3QBEB' not in external_dir32
+ # Distinct native file-backed zero vectors are not interchangeable symbols.
+ # Attest this object's contents and its six observed native tangent reads.
+ tangent_va=0x0056E058
+ assert pe.raw_at(image,base,sections,tangent_va,12)==bytes(12)
+ assert pe.raw_at(image,base,sections,0x0056FC08,12)==bytes(12)
+ native_tangent_sites=[x.address for x in native_instruction_stream if x.mnemonic=='push' and x.op_str==hex(tangent_va)]
+ assert native_tangent_sites==[0x42e31c,0x42e33e,0x42e5e1,0x42e603,0x42f307,0x42f329]
+ for site in native_tangent_sites:
+  assert site+1 in set(pe.physical_highlow(image,base,sections))
+  following=next(x for x in native_instruction_stream if x.address==site+11)
+  assert following.mnemonic=='call'
+  assert int(following.op_str,0) in (0x00439480,0x00438B20)
+ assert '?native_zero_position@th20@@3UVector3@1@B' not in external_dir32
+ print('PASS distinct native Animation zero tangent object: 12 bytes and six PE-relocated setter arguments')
+
  print(f'PASS source compile and opcode coverage: {len(cases)} explicit cases + default sentinel (native 0xA0 maps to 0x0042B8D3)')
  print('PASS dispatch cases 8..27: all 20 native block extents, instruction counts, E8 offsets and IMUL counts match')
  print('PASS dispatch cases 7, 28..35 and 39: all 10 native block extents, instruction counts, E8 offsets and IMUL counts match')

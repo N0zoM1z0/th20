@@ -1998,3 +1998,20 @@ build metrics remain 39492B/8563 heads, 0x804 frame, 505 ordered calls,
 39470 native ordinary code bytes outside relocation fields agree,
 with matching 2-byte alignment and all 161 jump-table targets.
 The shared-type migration and canonical receipt remain open.
+
+### 2026-12-05: separate zero tangent data object
+
+The six native Vector3 tangent setter arguments are actual PE HIGHLOW
+references to the read-only 12-byte zero Vector3 at 0x0056E058, not
+the separately allocated 0x0056FC08 zero position used by Bullet.
+The native PUSH sites 0x42E31C/0x42E33E/0x42E5E1/0x42E603/
+0x42F307/0x42F329 alternate independently verified Vector3
+interpolation tangent-start/end targets 0x439480/0x438B20.
+Both zero objects contain twelve zero bytes but have different
+addresses and identities. Declare the Animation zero tangent
+owner separately and attest the real PE data and xrefs in the
+maintained probe; leave the existing Bullet symbol alone. The
+VM random-range opcode remains GameRandom::range: its canonical
+function body is anchored at 0x429800 (the distinct signed_range
+body at 0x4298B0 must not be substituted). The focused normal
+build passes, with unchanged code length and call-site counts.

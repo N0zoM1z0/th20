@@ -37,3 +37,4 @@ address,name,module,confidence,evidence
 0x005AFD08,th20::initial_session_78,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
 0x005AFD20,th20::initial_table_218,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
 0x005AFD38,th20::initial_table_21c,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x0056E058,th20::native_animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
