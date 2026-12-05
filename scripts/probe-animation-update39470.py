@@ -173,7 +173,7 @@ def compile_candidate(original_targets):
  assert 'AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);\n        local_114 = local_handle.resolve();' in text
  case47=text[text.index('case 0x47: {'):text.index('case 0x34: {')]
  assert 'if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {' in text
- assert 'if (0x27b < static_cast<int>(instruction->opcode) + 1) {' in text
+ assert 'if (0x27bU < static_cast<std::uint32_t>(static_cast<int>(instruction->opcode) + 1)) {' in text
  assert '      else {\n        goto LAB_00434dce;\n      }' in text
  assert 'if (!(local_5cc <= -(native_pi / native_four)))' in case47
  assert 'if (!(native_pi / native_four <= local_5d0))' in case47
@@ -491,6 +491,12 @@ def compile_candidate(original_targets):
  assert (native_case48_end-native_case48_start,len(n48))==(candidate_case48_end-candidate_case48_start,len(c48))==(717,159)
  assert [x.address-native_case48_start for x in n48 if x.size==5 and x.bytes[0]==0xE8]==[x.address-candidate_case48_start for x in c48 if x.size==5 and x.bytes[0]==0xE8]==[70,157,245,334,415,502,590,679]
  print('PASS opcode 0x48: both Vector3 assignments match all eight native local call offsets, 717B/159 heads')
+ # Native dispatch compares the sign-extended opcode plus one as unsigned.
+ # A signed upper-bound test would permit malformed negative table indexes.
+ native_dispatch_ins=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(pe.raw_at(image,base,sections,0x0042B895,0x3e),0x0042B895))
+ assert any(x.mnemonic=='cmp' and x.op_str.endswith(', 0x27b') and native_dispatch_ins[i+1].mnemonic=='ja' for i,x in enumerate(native_dispatch_ins[:-1]))
+ candidate_dispatch_ins=[x for x in ins if x.address<candidate_case48_start]
+ assert any(x.mnemonic=='cmp' and x.op_str.endswith(', 0x27b') and candidate_dispatch_ins[i+1].mnemonic in ('ja','jbe') for i,x in enumerate(candidate_dispatch_ins[:-1])), 'opcode dispatch must reject negative indexes via unsigned bounds'
  native_case71_start=native_switch_entries[0x71]
  native_case71_end=min(x for x in native_switch_entries if x>native_case71_start)
  native_case71_body=pe.raw_at(image,base,sections,native_case71_start,native_case71_end-native_case71_start)

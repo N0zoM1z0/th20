@@ -1333,3 +1333,15 @@ The native stack homes and register allocation still differ. The focused
 probe retains the 505-call target sequence and all 72 post-call NOP ordinals;
 code size remains 39,588B, frame 0x814, aggregate call offset distance 46,788B
 (previously 46,966B). This is not whole-function exactness.
+
+### Dispatch bound signedness
+
+The native `0x0042B8B3` compare is followed by unsigned `JA`. The opcode is
+sign-extended before adding one. The previous inlined signed comparison
+allowed values below -1 to index before the dispatch table. Restore the
+unsigned comparison explicitly, without reintroducing the named index local.
+This preserves the valid sentinel at -1 and rejects values outside the
+636-entry table, including negative values below -1. The focused probe now
+checks the actual native and candidate unsigned conditional branches.
+The 39,588B code extent, frame 0x814, 505-call ordering and all 72 NOP
+ordinals remain unchanged. No whole-function exactness is asserted.

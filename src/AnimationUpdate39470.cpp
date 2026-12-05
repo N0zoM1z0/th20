@@ -95,13 +95,13 @@ LAB_0042b831:
       instruction = reinterpret_cast<AnmInstruction*>(
           reinterpret_cast<std::uintptr_t>(local_77c->script(local_778)) + base.field_28);
       if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {
-      if (0x27b < static_cast<int>(instruction->opcode) + 1) {
+      if (0x27bU < static_cast<std::uint32_t>(static_cast<int>(instruction->opcode) + 1)) {
 switchD_0042b8cc_caseD_a0:
         goto LAB_00434dad;
       }
                     /* WARNING (jumptable): Sanity check requires truncation of jumptable */
                     /* WARNING: Could not find normalized switch variable to match jumptable */
-      // The signed opcode+1 index keeps opcode -1 on the dispatch sentinel.
+      // The unsigned range check rejects opcodes below -1; -1 selects index zero.
       switch(native_animation_opcode_dispatch_435284[static_cast<int>(instruction->opcode) + 1]) {
       default: {
         goto switchD_0042b8cc_caseD_a0;
