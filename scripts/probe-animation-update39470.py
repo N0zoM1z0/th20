@@ -162,15 +162,9 @@ def compile_candidate(original_targets):
  assert 'float local_2a0;' not in case63
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_29c = this->integer_value((&instruction->first_operand)[0]);' in case63
  assert 'local_768' not in case63
- assert 'local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();\n        if ((base.flags.word_04 >> 0x12 & 1) != 0)' in text
- assert 'Animation* local_580 = this;' in text
- assert 'Animation* local_564;' in text
- assert 'AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);' in text
- assert 'local_564 = local_handle.resolve();' in text
- assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_560 = this->integer_value((&instruction->first_operand)[0]);' in text
- assert 'local_590 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();' in text
- assert 'Animation* local_58c = this;' in text
- assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_574 = this->integer_value((&instruction->first_operand)[0]);' in text
+ assert 'Animation* local_564 = local_handle.resolve();' in text
+ assert 'Animation* local_f4 = local_handle.resolve();' in text
+ assert 'reinterpret_cast<volatile float*>' not in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_fc = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_100 = this->integer_value((&instruction->first_operand)[0]);' in text
  assert 'if ((instruction->operand_flags & 1U) != 0) {\n          local_104 = this->integer_value((&instruction->first_operand)[0]);' in text
@@ -898,15 +892,13 @@ def compile_candidate(original_targets):
  # the parent crosses spawn_child, then the child owns both coordinate writes.
  # Pin the distinct lifetimes and all six call offsets independently.
  case77=text[text.index('case 0x1f9: {'):text.index('case 0x1fe: {')]
- assert 'Animation* local_580 = this;' in case77
- assert 'Animation* local_564;' in case77
- assert case77.index('local_580 = this;') < case77.index('if ((instruction->operand_flags & 1U) != 0)')
- assert 'AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);' in case77
- assert 'local_564 = local_handle.resolve();' in case77
- assert case77.count('Animation* local_580') == 1 and case77.count('Animation* local_564') == 1
- assert 'reinterpret_cast<volatile float*>(&instruction->first_operand)[1]' in case77
- assert 'reinterpret_cast<volatile float*>(&instruction->first_operand)[2]' in case77
- assert case77.index('local_564->base.vector_484.x = local_x;') < case77.index('local_564->base.vector_484.y = local_y;')
+ assert 'previous_file_437470()->spawn_child(' in case77
+ assert 'Animation* local_564 = local_handle.resolve();' in case77
+ assert 'this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 4 : 0' in case77
+ assert case77.index('local_handle.resolve()') < case77.index('local_564->base.vector_484.x =') < case77.index('local_564->base.vector_484.y =')
+ assert 'reinterpret_cast<volatile float*>' not in case77
+ for mask in ('1U','2U','4U'):
+  assert f'(instruction->operand_flags & {mask}) != 0' in case77
  native_case77_start=native_switch_entries[0x77]
  native_case77_end=min(x for x in native_switch_entries if x>native_case77_start)
  candidate_case77_start=int(candidate_label_entries[0x77][1]['section_delta'])
@@ -924,9 +916,10 @@ def compile_candidate(original_targets):
  candidate_case77_jcc=[x.mnemonic for x in candidate_case77_ins if x.mnemonic.startswith('j') and x.mnemonic!='jmp']
  assert native_case77_jcc==candidate_case77_jcc==['je','je','je','je']
  case7c=text[text.index('case 0x1fe: {'):text.index('case 0x1f6: {')]
- assert 'Animation* local_58c = this;' in case7c
- assert 'AnimationHandle local_handle = local_590->spawn_child(local_574,local_58c,local_570);' in case7c
- assert 'local_f4 = local_handle.resolve();' in case7c
+ assert 'previous_file_437470()->spawn_child(' in case7c
+ assert 'this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 6 : 2' in case7c
+ assert 'Animation* local_f4 = local_handle.resolve();' in case7c
+ assert case7c.index('local_handle.resolve()') < case7c.index('local_f4->base.vector_484.x =') < case7c.index('local_f4->base.vector_484.y =')
  assert '(instruction->operand_flags & 2U) != 0' in case7c
  assert '(instruction->operand_flags & 4U) != 0' in case7c
  native_case7c_start=native_switch_entries[0x7c]
@@ -1276,7 +1269,7 @@ def compile_candidate(original_targets):
  print('PASS opcode 0x64: receiver-pointer lifetimes, direct prvalue const-reference binding and two float-zero SSE temporaries preserve all six native setter NOPs; 460B/99 heads/9 calls vs native 461B/99/9')
  print('PASS opcodes 0x54/0x6B/0x66: vector_50/vector_58/vector_68 reference arguments, helper-fallthrough selectors and real post-call scopes; all three 402B/89-head/5-call blocks exact with native call-boundary NOPs')
  print('PASS opcodes 0x4F/0x52: list-initialized Vector3 end temporaries; 0x4F is 708B/153/13 vs native 707B/153/13 and 0x52 is 668B/141/12 exact with native helper-fallthrough branches')
- print('PASS opcodes 0x72-0x78/0x7A/0x7C: parent/child pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78 exact; 0x77 distinct parent/child pointers and 0x7C saved parent both 421B/89/6 with native call offsets')
+ print('PASS opcodes 0x72-0x78/0x7A/0x7C: parent/child pointer lifetimes restored; 0x72-0x76 each 146B/34/3, 0x7A 150B/36/3, 0x78 exact; 0x77/0x7C natural nested child calls with native receiver spills both 421B/89/6 with native call offsets')
  print('PASS opcode 0x24: explicit float_argument pointer lifetimes preserve native call order; 327B/75 heads/5 calls, 73/75 normalized heads')
  print('PASS opcode 0x53: helper-first duration and Angle end arguments; both native JE branches match; 512B/114 heads/13 calls vs native 513B/114/13, local E8 distance 19B')
  print('PASS opcode 0x69: helper-first integer operand branch, seven interpolation owner-pointer lifetimes, ordered polar operands and late end-owner store; 630B/136 heads/13 calls match native, local E8 distance 12B')

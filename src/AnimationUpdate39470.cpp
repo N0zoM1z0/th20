@@ -134,73 +134,29 @@ LAB_0042b831:
         break;
       }
       case 0x1f9: {
-        AnimationFile* local_584;
-        std::uint32_t local_55c;
-        std::uint32_t local_560;
-        local_584 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-        if ((base.flags.word_04 >> 0x12 & 1) != 0) {
-          local_55c = 4;
-        }
-        else {
-          local_55c = 0;
-        }
-        // Keep the spawn parent and resolved child as distinct locals, as in
-        // the native block: the parent crosses spawn_child, then the child
-        // owns the two ordered coordinate writebacks.
-        Animation* local_580 = this;
-        Animation* local_564;
-        if ((instruction->operand_flags & 1U) != 0) {
-          local_560 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        else {
-          local_560 = (&instruction->first_operand)[0];
-        }
-        {
-          AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);
-          local_564 = local_handle.resolve();
-          float local_x;
-          float local_y;
-          // The volatile operand lvalue preserves native MSVC /Od stack-argument
-          // reservation before the float load in the helper-first branch.
-          if ((instruction->operand_flags & 2U) != 0) {
-            local_x = this->float_value(reinterpret_cast<volatile float*>(&instruction->first_operand)[1]);
-          }
-          else {
-            local_x = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-          }
-          local_564->base.vector_484.x = local_x;
-          if ((instruction->operand_flags & 4U) != 0) {
-            local_y = this->float_value(reinterpret_cast<volatile float*>(&instruction->first_operand)[2]);
-          }
-          else {
-            local_y = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-          }
-          local_564->base.vector_484.y = local_y;
-        }
+        AnimationHandle local_handle =
+            reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child(
+                (instruction->operand_flags & 1U) != 0
+                    ? this->integer_value((&instruction->first_operand)[0])
+                    : (&instruction->first_operand)[0],
+                this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 4 : 0);
+        Animation* local_564 = local_handle.resolve();
+        local_564->base.vector_484.x = (instruction->operand_flags & 2U) != 0
+            ? this->float_value(reinterpret_cast<float*>(&instruction->first_operand)[1])
+            : reinterpret_cast<float*>(&instruction->first_operand)[1];
+        local_564->base.vector_484.y = (instruction->operand_flags & 4U) != 0
+            ? this->float_value(reinterpret_cast<float*>(&instruction->first_operand)[2])
+            : reinterpret_cast<float*>(&instruction->first_operand)[2];
         break;
       }
       case 0x1fe: {
-        AnimationFile* local_590;
-        std::uint32_t local_574;
-        std::uint32_t local_570;
-        Animation* local_f4;
-        local_590 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-        if ((base.flags.word_04 >> 0x12 & 1) != 0) {
-          local_570 = 6;
-        }
-        else {
-          local_570 = 2;
-        }
-        // The native 0x7C path saves its parent before operand conversion.
-        Animation* local_58c = this;
-        if ((instruction->operand_flags & 1U) != 0) {
-          local_574 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        else {
-          local_574 = (&instruction->first_operand)[0];
-        }
-        AnimationHandle local_handle = local_590->spawn_child(local_574,local_58c,local_570);
-        local_f4 = local_handle.resolve();
+        AnimationHandle local_handle =
+            reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child(
+                (instruction->operand_flags & 1U) != 0
+                    ? this->integer_value((&instruction->first_operand)[0])
+                    : (&instruction->first_operand)[0],
+                this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 6 : 2);
+        Animation* local_f4 = local_handle.resolve();
         local_f4->base.vector_484.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))
             : (reinterpret_cast<float*>(&instruction->first_operand)[1]);

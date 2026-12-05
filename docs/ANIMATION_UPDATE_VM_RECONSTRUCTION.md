@@ -1784,3 +1784,25 @@ vector and handle homes and all existing local invariants. Code remains
 physical matches 41 -> 42 and offset distance 3721 -> 3539. The shared
 flag type partition is still under investigation; this checkpoint does
 not claim the stores or entire function are exact.
+
+### 2026-12-05: natural nested child creation without volatile operands
+
+The two child-writeback paths 0x1F9 and 0x1FE can be expressed as
+ordinary nested previous_file_437470()->spawn_child calls with
+conditional index and mode arguments, followed by a named returned
+handle and the resolved child. The compiler materializes the
+receiver/parent temporaries itself; hand-declared pointer spills are
+not necessary. Direct coordinate assignments preserve the native
+evaluation order. In particular, removing the earlier volatile
+float lvalue casts does not change the emitted code after the
+reference-temporary recovery.
+
+Controls removing only volatile, replacing only 0x1F9, and replacing
+both paths all emitted the identical complete 40764-byte contribution,
+including the generated dispatch data. Relocation types, offsets,
+local-label addends and all ordered call targets remain unchanged.
+The maintained probe keeps the original handle homes, local branch
+polarity and six E8 offsets of each 421-byte block, and prohibits
+the obsolete volatile operand casts. No byte-exact progress is
+claimed for the entire function from this readability/lifetime
+recovery.
