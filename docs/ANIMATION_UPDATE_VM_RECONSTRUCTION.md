@@ -1588,3 +1588,22 @@ frontier is solved. Named coordinate locals were also tested.
 The focused probe passes with 39504B code, 8563 heads, frame 0x804,
 505 ordered call targets, 72 native call-boundary NOPs, and aggregate
 physical E8 distance 9996 (previously 10081). Not whole-function exact.
+
+### 2026-12-05: position interpolation receiver lifetimes
+
+In 4F the native duration receiver is materialized before integer
+operand conversion (17-byte receiver sequence at block entry). Recover
+that pointer and the distinct tangent-start, tangent-end, mode, two
+position-start and end receiver locals, with helper-first conversion.
+Retain the named Vector3 end object and the real setter scope. Direct
+conditional duration argument and reference receiver controls gave the
+same measured codegen as the selected explicit-pointer source.
+The native 707B/153-head block now has a 708B/153-head candidate,
+all five conditional branch polarities agree and thirteen direct call
+sites are each within two bytes (local cumulative error 100 -> 13).
+All five native post-call NOPs survive. Whole-function size remains
+39504B (one-byte growth in 4F, one-byte contraction at the tail);
+frame 0x804, 505 ordered E8 targets and 72 post-call NOP ordinals
+are unchanged. Aggregate physical offset distance increases from
+9996 to 10261 due to the intervening one-byte layout shift.
+The focused probe passes. The parent remains NONEXACT.

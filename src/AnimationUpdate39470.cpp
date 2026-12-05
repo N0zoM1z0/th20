@@ -952,46 +952,52 @@ LAB_0042df8e:
         float local_1f0;
         std::uint32_t local_1ec;
 
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_1ec = (&instruction->first_operand)[0];
-        }
-        else {
+        auto* local_duration_owner = &base.interpolation_8c;
+        if ((instruction->operand_flags & 1U) != 0) {
           local_1ec = this->integer_value((&instruction->first_operand)[0]);
         }
-        base.interpolation_8c.set_duration(local_1ec);
+        else {
+          local_1ec = (&instruction->first_operand)[0];
+        }
+        local_duration_owner->set_duration(local_1ec);
 
-        base.interpolation_8c.set_tangent_start(native_zero_position);
+        auto* local_tangent_start_owner = &base.interpolation_8c;
+        local_tangent_start_owner->set_tangent_start(native_zero_position);
 
-        base.interpolation_8c.set_tangent_end(native_zero_position);
+        auto* local_tangent_end_owner = &base.interpolation_8c;
+        local_tangent_end_owner->set_tangent_end(native_zero_position);
 
-        base.interpolation_8c.set_mode((&instruction->first_operand)[1]);
+        auto* local_mode_owner = &base.interpolation_8c;
+        local_mode_owner->set_mode((&instruction->first_operand)[1]);
         if ((base.flags.word_04 >> 6 & 1) == 0) {
 
-          reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_2c);
+          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_8c);
+          local_start_owner->set_position(base.vector_2c);
         }
         else {
 
-          reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_484);
+          Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.interpolation_8c);
+          local_start_owner_alt->set_position(base.vector_484);
         }
 
         auto* local_630 = &base.interpolation_8c;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_1f8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
+        if ((instruction->operand_flags & 4U) != 0) {
           local_1f8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
-        if ((instruction->operand_flags & 8U) == 0) {
-          local_1f4 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        }
         else {
+          local_1f8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+        }
+        if ((instruction->operand_flags & 8U) != 0) {
           local_1f4 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[3]));
         }
-        if ((instruction->operand_flags & 0x10U) == 0) {
-          local_1f0 = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
+        else {
+          local_1f4 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+        }
+        if ((instruction->operand_flags & 0x10U) != 0) {
+          local_1f0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
         }
         else {
-          local_1f0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[4]));
+          local_1f0 = (reinterpret_cast<float*>(&instruction->first_operand)[4]);
         }
         {
           Vector3 local_end(local_1f8,local_1f4,local_1f0);
