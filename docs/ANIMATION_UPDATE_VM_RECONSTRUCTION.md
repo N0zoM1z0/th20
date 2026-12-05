@@ -48,64 +48,67 @@ HIGHLOW fields that still need separate ownership analysis. The parent remains
 The compiler-debugging method follows the stronger cross-game examples in
 th075, th09, and th10: pin the compiler profile, change one semantic source
 shape at a time, inspect the full owned instruction stream, and retain failed
-experiments as evidence under `.analysis/`. The next pass remains inside this
-same function and should explain the remaining four-byte frame and 74-byte
-code deltas through real local object lifetimes and stack-slot reuse. Do not
-add dummy locals, padding, or assembly to force the frame size.
+experiments as evidence under `.analysis/`. At this earlier checkpoint the
+remaining four-byte frame and 74-byte code deltas were still open; subsequent
+same-function progress is recorded below. Do not add dummy locals, padding,
+or assembly to force the frame size.
 
-## 2026-12-05 opcode 0x7C handle stack-slot frontier
+## 2026-12-05 opcode 0x63/0x64 const-reference temporaries and child-spawn locals
 
-The native opcode-0x7C block is `[0x0042BBD7,0x0042BD7C)`: **421 bytes,
-89 instruction heads, and six calls** at block offsets `[6,111,179,187,245,354]`.
-The maintained source currently passes `this` directly as the parent and
-materializes the returned `AnimationHandle` before resolving it. That block
-is **415 bytes / 87 heads / 6 calls**, with calls at `[6,99,170,181,239,348]`.
-The two missing heads are the native parent-pointer store and reload around
-the operand conversion.
+The native `Interpolation<T>::set_end` takes `const T&`. The previous source
+materialized named `float` lvalues (`local_2a0` and `local_2a8`) before calling
+it, while the native code binds the setter reference to a temporary produced
+by the conditional operand expression. Passing that conditional expression
+directly now lets C++ materialize the reference-bound temporary naturally.
+The 0x63 integer selector was also reversed to helper-first with a JE-to-raw
+edge, matching the native branch layout.
 
-A natural `Animation* parent = this` assigned after the mode selection and
-passed to `spawn_child` restores those two heads. The named-handle version is
-**427 bytes / 89 heads**, with calls at `[6,111,182,193,251,360]`. Its two
-handle-address instructions use `[ebp-0x84]`, requiring 6-byte disp32 LEAs;
-native uses `[ebp-0x7C]`, which encodes as 3-byte disp8 LEAs. Those two
-address forms account for the six-byte excess. Moving the child pointer
-declaration after the handle, shortening the handle's lexical scope, using a
-child reference, and declaring the parent pointer before its assignment did
-not change the allocation. A direct prvalue `.resolve()` with the parent
-pointer restores 89 heads but is still 423 bytes: MSVC materializes its
-return temporary at `[ebp-0x7E0]` and uses `mov ecx,eax` for `resolve`, rather
-than the native `[ebp-0x7C]` address sequence.
+This one source-shape correction moves the two `Color3` pairs onto their
+native CodeView homes: case 0x50 uses current/target at `-0x6C/-0x68`, and
+case 0x55 uses `-0x74/-0x70`. Before the change, both pairs were eight bytes
+lower because the named interpolation-result locals occupied the shallow
+slots. The 0x63 and 0x64 blocks are now **460B / 99 heads / 9 calls** each,
+versus native **461B / 99 / 9**; all six call-boundary NOPs remain present.
+The remaining one-byte delta is in the compiler's register/encoding choices,
+not a missing instruction head or call.
 
-The compiler's CodeView local records give a more useful lead than the raw
-frame-size delta. The three candidate handle homes are `-0x88`, `-0x84`, and
-`-0x80` for cases 0x77, 0x7C, and 0x78 respectively. Native uses `-0x78`,
-`-0x7C`, and `-0x80`: case 0x78 already agrees, while the preceding two
-homes are lower in the candidate. The candidate's `Color3` homes in cases
-0x50/0x55 are also four bytes lower than their native homes. In particular,
-the candidate case-0x55 `current_color` occupies `-0x7C`, while the native
-case's corresponding local is at `-0x78`. This is a concrete stack-colouring
-and lifetime frontier to investigate; it is not yet proof that these locals
-interfere or that moving one will fix the handle slot.
+The child-spawn source now also preserves the observed pointer lifetimes.
+Case 0x77 has distinct parent and resolved-child pointers; the parent crosses
+`spawn_child`, and the resolved child performs the two ordered coordinate
+writes. Its block is **421B / 89 heads / 6 calls**, with call offsets
+`[6,111,179,187,245,354]`, matching the native block extent and call sites.
+Case 0x7C saves a separate parent pointer before operand conversion and uses
+the resolved child for its vector writes. It is likewise **421B / 89 heads /
+6 calls**, with the same six native call offsets. The prior direct-`this`
+version was 415B / 87 heads; restoring the parent store/reload adds the two
+missing native instruction heads.
 
-The original dispatch table confirms the physical block order is
-0x72, 0x77, 0x7C, 0x74, 0x73, 0x75, 0x7B, 0x78, 0x76, 0x7A, 0x79. The source
-already follows that order, so switch-case reordering is ruled out. No source
-change from these experiments is accepted, no frame or function metric is
-rebaselined, and the Boss remains NONEXACT. Continue by tracing the actual
-MSVC local-slot assignment and the 0x50/0x55 `Color3` lifetimes; do not use
-volatile, register hints, unions, dummy locals, padding, or assembly to force
-an address.
+CodeView now places the 0x7C handle at `-0x7C`, matching native. The 0x77 and
+0x78 handle homes remain swapped relative to native (`-0x80/-0x78` in the
+candidate versus `-0x78/-0x80` in native); the remaining local-slot coloring
+is still under investigation. The two 0x7C `movss` register/index forms also
+remain different even though block size, head count, and call offsets match.
 
-A separate LTCG control compiled the Boss plus the actual
+The focused Boss probe passes: **40,236B contribution** (**39,596B code +
+640B switch table**), **8,564 code instructions**, **505 E8 calls**, **214
+DIR32 relocations**, and frame **0x818** versus native **0x804**. All 505 call
+targets remain in native order and all 72 native call-boundary NOPs are
+present. Only **14/505** physical call offsets match; aggregate absolute
+call-offset distance is **51,205B**. The code-length delta is now **+126B**.
+The parent remains **NONEXACT**; these block-level recoveries do not imply
+whole-function exactness.
+
+A separate pre-prvalue LTCG control compiled the Boss plus the actual
 `AnimationHandle::resolve` and `AnimationFile::spawn_child` definitions with
 `/GL /Od /Ob0`, then linked that three-object closure through `/LTCG`. The
 link used `/FORCE:UNRESOLVED` for the remaining unrelated dependencies, so
 this is a focused compiler experiment, not a candidate game image. LTCG kept
-the direct `spawn_child` and `resolve` calls, but the update frame remained
-`0x808`; the 0x77 and 0x7C return homes remained `-0x88` and `-0x84`. Thus
-merely making those two helper bodies visible to LTCG does not recover the
-native homes. This does not rule out other whole-program inputs or a
-compiler-profile difference.
+the direct `spawn_child` and `resolve` calls, but that earlier source variant
+remained at frame `0x808` with 0x77/0x7C return homes `-0x88` and `-0x84`. Thus
+merely making those two helper bodies visible to LTCG did not recover the
+native homes; the later prvalue/pointer-lifetime changes above are independent
+source-shape improvements. This does not rule out other whole-program inputs
+or a compiler-profile difference.
 
 An explicit `std::destroy_at(&local_handle)` control was also rejected. It
 emits additional destruction work and expands the focused 0x7C block rather

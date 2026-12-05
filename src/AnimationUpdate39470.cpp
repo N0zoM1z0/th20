@@ -155,9 +155,11 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_55c = 0;
         }
-        // The parent is live through spawn_child; the resolved child then
-        // replaces the same pointer for the two ordered coordinate writebacks.
-        Animation* local_568 = this;
+        // Keep the spawn parent and resolved child as distinct locals, as in
+        // the native block: the parent crosses spawn_child, then the child
+        // owns the two ordered coordinate writebacks.
+        Animation* local_580 = this;
+        Animation* local_564;
         if ((instruction->operand_flags & 1U) != 0) {
           local_560 = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -165,8 +167,8 @@ switchD_0042b8cc_caseD_a0:
           local_560 = (&instruction->first_operand)[0];
         }
         {
-          AnimationHandle local_handle = local_584->spawn_child(local_560,local_568,local_55c);
-          local_568 = local_handle.resolve();
+          AnimationHandle local_handle = local_584->spawn_child(local_560,local_580,local_55c);
+          local_564 = local_handle.resolve();
           float local_x;
           float local_y;
           // The volatile operand lvalue preserves native MSVC /Od stack-argument
@@ -177,14 +179,14 @@ switchD_0042b8cc_caseD_a0:
           else {
             local_x = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
           }
-          local_568->base.vector_484.x = local_x;
+          local_564->base.vector_484.x = local_x;
           if ((instruction->operand_flags & 4U) != 0) {
             local_y = this->float_value(reinterpret_cast<volatile float*>(&instruction->first_operand)[2]);
           }
           else {
             local_y = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
           }
-          local_568->base.vector_484.y = local_y;
+          local_564->base.vector_484.y = local_y;
         }
         break;
       }
@@ -200,13 +202,15 @@ switchD_0042b8cc_caseD_a0:
         else {
           local_570 = 2;
         }
+        // The native 0x7C path saves its parent before operand conversion.
+        Animation* local_58c = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_574 = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
           local_574 = (&instruction->first_operand)[0];
         }
-        AnimationHandle local_handle = local_590->spawn_child(local_574,this,local_570);
+        AnimationHandle local_handle = local_590->spawn_child(local_574,local_58c,local_570);
         local_f4 = local_handle.resolve();
         local_f4->base.vector_484.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[1]))
@@ -1494,15 +1498,14 @@ LAB_0042df8e:
       }
       case 99: {
 
-        float local_2a0;
         std::uint32_t local_29c;
 
         auto* local_duration_owner = &base.interpolation_320;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_29c = (&instruction->first_operand)[0];
+        if ((instruction->operand_flags & 1U) != 0) {
+          local_29c = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_29c = this->integer_value((&instruction->first_operand)[0]);
+          local_29c = (&instruction->first_operand)[0];
         }
         { local_duration_owner->set_duration(local_29c); }
 
@@ -1519,20 +1522,17 @@ LAB_0042df8e:
         { local_start_owner->set_start(*&base.field_3a0); }
 
         auto* local_end_owner = &base.interpolation_320;
-        if ((instruction->operand_flags & 4U) == 0) {
-          local_2a0 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        else {
-          local_2a0 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-        }
-        { local_end_owner->set_end(local_2a0); }
+        // set_end binds const T&; pass the conditional prvalue so the native
+        // temporary is materialized for the reference argument.
+        { local_end_owner->set_end((instruction->operand_flags & 4U) != 0
+              ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+              : (reinterpret_cast<float*>(&instruction->first_operand)[2])); }
         base.interpolation_320.reset_timer();
         break;
       }
       case 100: {
 
         auto* local_6ec = &base.interpolation_34c;
-        float local_2a8;
         std::uint32_t local_2a4;
 
         if ((instruction->operand_flags & 1U) != 0) {
@@ -1556,13 +1556,10 @@ LAB_0042df8e:
         { local_start_owner->set_start(*&base.field_3a4); }
 
         auto* local_end_owner = &base.interpolation_34c;
-        if ((instruction->operand_flags & 4U) != 0) {
-          local_2a8 = this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]));
-        }
-        else {
-          local_2a8 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
-        }
-        { local_end_owner->set_end(local_2a8); }
+        // Preserve the same const-reference temporary as the native setter.
+        { local_end_owner->set_end((instruction->operand_flags & 4U) != 0
+              ? this->float_value((reinterpret_cast<float*>(&instruction->first_operand)[2]))
+              : (reinterpret_cast<float*>(&instruction->first_operand)[2])); }
         base.interpolation_34c.reset_timer();
         break;
       }
