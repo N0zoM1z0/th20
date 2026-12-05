@@ -30,85 +30,43 @@ whole-game build. Use the commit prefix requested for the new session.
 
 ## Active focus — Animation::update VM Boss
 
-Continue the single large `Animation::update` function at `0x0042B5D0`; do not
-switch to another function until this one is exact. The current evidence and
-focused compiler probe are in
-[Animation::update VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md)
-and `scripts/probe-animation-update39470.py`.
+Do not switch away from `Animation::update` at 0x0042B5D0 until the
+native-type migration is accepted. The maintained source remains NONEXACT,
+but the proposed natural C++ migration has passed the real canonical
+comparator at the original source path: 39,470/39,470 coverage bytes,
+40,752/40,752 complete contribution bytes (including the generated tables),
+all 721 relocations. The real Timer copy-assignment overload at 0x429280
+also passes its original 29-byte body. See
+[Animation VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md).
 
-Opcode 0x24 now stores its two writable `float_argument` pointers in native
-operand-1 then operand-0 order before calling `polar_components`; its 327B/75
-head/5-call block aligns 73/75 normalized heads. The opcode-2/3 function-owned
-instruction streams match. Opcode 0x33 uses the
-NaN-safe complemented comparison predicate to preserve the true/false skip
-destinations; it is 862B/200 heads/17 calls versus 859B/200/17 native (3B
-remain; instruction-head count matches). Opcode 0x5C's ten operand selectors use native helper-fallthrough /
-JE-to-raw polarity; its first tangent component is assigned through a direct
-conditional expression, and the end Vector3 constructor/setter share a real
-scope. The 1348B/281-head/21-call block matches native branch profile
-(10-JE/1-JNE/12-JMP), all five call-boundary NOP ordinals, and 122/281
-normalized instruction heads.
+Two pending patches under scripts/ contain the precise source/type migration
+and the complete canonical unit manifest (including the Timer symbol rename).
+The authored VM credit row is deliberately not yet added. AnimationBinding's
+raw template-copy contract has been prepared in the maintained source.
 
-The 0x54, 0x66, and 0x6B branches materialize native vector_50/vector_68/
-vector_58 owner pointers, use helper-fallthrough/JE-to-raw selectors, and scope
-the final interpolation call. All three blocks now match 402B/89 heads/5 calls
-with their native post-call NOPs. Opcode 0x4F encloses its end Vector3 constructor/setter in a natural scope and
-now matches 707B/153/13 native with all five call-boundary NOPs. Opcode 0x52
-uses native helper-fallthrough/JE-to-raw operand selectors, distinct mode/start
-receivers and two scoped setter NOPs; it matches 668B/141/12 native.
-The five discarded child-spawn branches 0x72-0x76 now materialize their
-separate parent Animation pointers and each match native block extent/head/call
-counts (146B/34/3). Opcode 0x7A preserves its separate parent pointer in the
-EffectInfo spawn call and matches 150B/36/3. Opcodes 0x78 and 0x7C also match
-(444B/97/8 for 0x78); 0x77 reuses one parent/child pointer (427B/89/6
-versus 421B/89/6), while 0x7C passes `this` directly (415B/87/6 versus
-421B/89/6).
-Its four conditional branches use native JE polarity; six call targets retain
-native order, but block-relative offsets still differ. The two float helper
-branches use volatile operand lvalues to preserve the native MSVC `/Od`
-stack-argument reservation order. For 0x78, `local_114` first holds `this` as the parent
-pointer and is then reused for the resolved child pointer.
-Opcode 0x53 materializes its interpolation_1b4 duration owner before
-operand conversion; its block is 512B/114 heads/13 calls versus 513B/114/13
-native. Opcode 0x69 materializes seven interpolation_8c owners, uses direct
-Motion* receivers for both conditional start setters, and passes both ordered
-conditional polar operands directly; its 619B/134-head/13-call block is
-630B/136/13 native with no extra constructor-call NOP (68/136 normalized heads). Opcode 0x50 passes three conditional integer operands directly into the
-Color3 constructor in native MSVC argument order; its 452B/108/7-call block
-matches native extent, heads and call sites, with both constructor-call NOPs
-removed. Opcode 0x55 uses the same ordered conditional Color3 arguments for the
-secondary RGB channel and also matches 452B/108/7 with both constructor-call
-NOPs removed. Opcode 0x9E stores its second converted integer directly into
-`base.variables.field_00`; the 209B/46/3 block has no allocation-call NOP. Opcode 0x9F similarly stores the converted float directly in
-`base.variables.field_10`; its 141B/28/2 block is exact and has no allocation-
-call NOP. Opcode 0x25 uses direct conditional radius locals and matches
-463B/94/8 with no constructor-call NOP, removing the final extra call-NOP.
-Opcode
-0x63 retains six interpolation receiver-pointer lifetimes and two float-zero
-SSE temporaries; five genuine setter scopes reproduce all six call-boundary
-NOPs, giving 435B/97 heads/9 calls versus 461B/99/9 native. Opcode 0x64
-likewise preserves all six call-boundary NOPs and has 435B/97/9 versus
-461B/99/9 native; both pass their converted end scalar directly and use direct
-float-zero setter temporaries.
+The captured changed-header closure has 494 existing objects / 1,745 units.
+Do not run unrelated whole-graph replay. Stage individual affected providers
+at their original source and object paths:
 
-Current whole-function candidate: **40,184B contribution** (39,544B code +
-640B switch table), **8,558 heads**, frame `0x808` versus native `0x804`,
-505/505 call-target order, 214 DIR32 relocations, and **14/505** physical call
-sites matching with **38,248B** aggregate offset distance. Relative to the
-4434f0a7 baseline, the combined case63/64 direct scalar lifetimes, case69
-receiver reuse, case77/7C spawn lifetimes, 0x50/0x55 Color3 argument
-recoveries, and 0x9E/0x9F/0x25 direct operand stores reduce the contribution
-by 84 bytes, shrink the frame by 20 bytes, and improve aggregate call-site
-distance by 23,926 bytes. The Boss remains NONEXACT.
-Opcode 0x52 now matches 668B/141/12 exactly, including both native
-call-boundary NOPs from natural C++ scopes. Opcode 0x5C matches 1348B/281/21
-with all five native call-boundary NOP ordinals. Opcodes 0x54/0x6B/0x66 now
-match 402B/89/5 each, including their final-call NOPs. The whole-function
-census contains all **72/72** native call-boundary NOP ordinals and zero
-candidate-only call-NOPs. Continue within `Animation::update` with the
-remaining non-NOP code, stack-frame and relocation frontiers, the 0x77 handle
-slot, and stack-slot reuse. Do not run an unrelated full cold replay. New
-commits use the prefix `gpt-web: ...`.
+```sh
+scripts/repo-python scripts/stage-animation-update-native-types.py --list
+scripts/repo-python scripts/stage-animation-update-native-types.py --source Interpolation.cpp
+```
+
+Use a timeout appropriate to the number of units in the selected provider.
+Completed actual compiler objects and receipts are preserved under
+`.analysis/native-vm-migration-staging/validated/` at their original
+relative paths; original maintained inputs and objects are restored
+after each stage. If interrupted, inspect the actual worktree and use
+`--recover` for a stage with saved active backups, without resetting
+unrelated changes. The earlier private-path lambda mismatch is resolved
+by using the real source path. A portion of the pre-migration receipts
+already reference older Animation.hpp hashes; the new staged receipts
+must be verified against the final migrated inputs rather than relying on
+those old receipts. Once all affected providers pass, install the proposed
+sources and actual staged artifacts, strictly recheck receipts and
+complete canonical units, and only then credit the Boss. Commit prefix:
+`gpt-web: ...`.
 
 ## Where to resume
 

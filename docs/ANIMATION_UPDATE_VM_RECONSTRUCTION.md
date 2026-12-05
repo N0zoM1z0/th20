@@ -2089,3 +2089,27 @@ EclLoaderBuffer's four lambda failures in a private-source-path experiment
 were compiler-generated source-path-dependent symbol hashes, not a
 regression: rebuilding at the original source path replays all 17 units.
 The seven AnimationBinding units also replay at the original path.
+
+### 2026-12-05: bounded original-path migration staging
+
+Use scripts/stage-animation-update-native-types.py --list to derive the
+affected providers from captured includes, and --source <file.cpp> to
+build and strictly replay one provider under the proposed migration.
+It saves untouched source and artifact backups before applying the patches,
+stages only complete passing pairs, restores the maintained inputs and
+objects, and supports recovery after an interrupted invocation. The
+positive GraphicsPasses stage replayed all 19 units; unknown-source and
+no-active-recovery controls fail without editing the graph. The earlier
+multi-provider stage timed out after Animation/AnimationParameters passed;
+their staged pairs remain intact and the exact inverse source patches and
+protected object backups were restored. No reset of unrelated work was used.
+
+The actual original-path staged closure now includes 11 existing providers
+(177 units), plus the complete VM. The prior private source-path probes
+also passed the large Interpolation/AnimationPoolDrawCallbacks/TitleInf
+providers, but those do not substitute for real canonical receipts.
+Many earlier baseline Animation.hpp receipts were already stale before
+this migration (292 objects in the captured closure); restoring those
+unchanged original artifacts does not make them fresh. Continue using
+real staged receipts, not rewritten receipt hashes. The maintained
+tracking ledger remains unchanged until the full affected scope is ready.
