@@ -53,6 +53,46 @@ remaining four-byte frame and 74-byte code deltas were still open; subsequent
 same-function progress is recorded below. Do not add dummy locals, padding,
 or assembly to force the frame size.
 
+## 2026-12-05 opcode 0x4F selector/lifetime interaction and exact frame recovery
+
+A controlled two-factor MSVC experiment isolated the remaining 16-byte frame
+delta. In opcode 0x4F, moving the `local_630` interpolation-owner address
+before operand conversion alone leaves the frame at `0x818`; changing the
+integer and three float selectors to helper-first alone leaves it at `0x814`.
+Combining those two source-shape changes produces the native **`0x804`** frame.
+This is a non-linear stack-colouring/lifetime interaction, not a shared-owner
+rewrite: the existing duration, tangent-start, tangent-end, and mode owner
+locals remain separate. `local_630` is only the early end/timer owner.
+
+With the frame aligned, three `set_end(const Vector3&)` sites now bind their
+reference arguments to natural constructor prvalues: 0x4F, 0x52, and 0x5C.
+The 0x4F selector paths are helper-first and preserve the native branch
+profile. These are ordinary C++ expressions; no dummy objects, padding, or
+assembly are involved.
+
+The focused candidate now measures **40,144B contribution** (**39,504B code
++ 640B dispatch table**), **8,548 instruction heads**, **505 E8 calls**, and
+frame **0x804**, exactly matching the native frame. All 505 call targets stay
+in native order and all 72 native call-boundary NOPs remain present. The
+candidate has **14/505** physical call offsets matching and aggregate absolute
+call-offset distance **15,832B**. Code is **+34B** versus native and the
+candidate has 11 fewer instruction heads, so the Boss is still NONEXACT.
+
+The focused blocks now read:
+
+| Opcode | Native | Candidate | Additional evidence |
+|---|---:|---:|---|
+| 0x4F | 707B / 153 heads / 13 calls | 625B / 139 / 13 | Branch profile 4 JE, 1 JNE, 6 JMP; all 5 call NOPs |
+| 0x52 | 668B / 141 heads / 12 calls | 662B / 140 / 12 | All 2 call NOPs |
+| 0x5C | 1,348B / 281 heads / 21 calls | 1,343B / 280 / 21 | Branch profile 10 JE, 1 JNE, 12 JMP; all 5 call NOPs |
+
+The shorter 0x4F body comes from the earlier owner-address lifetime and the
+selector/temporary source shape; it is not a replacement of the interpolation
+operations. The 0x52/0x5C reductions come from using the constructor result as
+the `const Vector3&` argument instead of retaining a named `Vector3` local.
+The 0x69 and 0x53 source blocks were held at the committed baseline during
+this isolation and are not part of the frame result.
+
 ## 2026-12-05 opcode 0x63/0x64 const-reference temporaries and child-spawn locals
 
 The native `Interpolation<T>::set_end` takes `const T&`. The previous source
