@@ -1,0 +1,106 @@
+--- a/src/Animation.hpp
++++ b/src/Animation.hpp
+@@ -48 +48,14 @@
+-    std::uint32_t other_05_23 : 19;
++    std::uint32_t bit_5 : 1;
++    std::uint32_t bit_6 : 1;
++    std::uint32_t bit_7 : 1;
++    std::uint32_t bit_8 : 1;
++    std::uint32_t bit_9 : 1;
++    std::uint32_t bit_10 : 1;
++    std::uint32_t bit_11 : 1;
++    std::uint32_t bit_12 : 1;
++    std::uint32_t other_13_18 : 6;
++    std::uint32_t bit_19 : 1;
++    std::uint32_t bit_20 : 1;
++    std::uint32_t bit_21 : 1;
++    std::uint32_t bit_22 : 1;
++    std::uint32_t bit_23 : 1;
+@@ -67 +80,2 @@
+-            std::uint8_t other_09_high : 3;
++            std::uint8_t other_09_5_6 : 2;
++            std::uint8_t other_09_bit_7 : 1;
+@@ -104 +118 @@
+-        struct { std::uint8_t low_5 : 5; std::uint8_t upper_3 : 3; } bits_0a;
++        struct { std::uint8_t low_2 : 2; std::uint8_t middle_3 : 3; std::uint8_t upper_3 : 3; } bits_0a;
+--- a/src/Timer.hpp
++++ b/src/Timer.hpp
+@@ -52 +52 @@
+-    void set_from_current(const Timer& source);
++    void operator=(const Timer& source);
+--- a/src/Timer.cpp
++++ b/src/Timer.cpp
+@@ -79 +79 @@
+-void Timer::set_from_current(const Timer& source) {
++void Timer::operator=(const Timer& source) {
+--- a/src/AnimationUpdate39470.cpp
++++ b/src/AnimationUpdate39470.cpp
+@@ -117,2 +117 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xfffffeff | (local_554 & 1) << 8;
++        base.flags.bits_04.bit_8 = static_cast<std::uint8_t>(local_554);
+@@ -222,13 +221,5 @@
+-        AnimationFile* local_5b4;
+-        Animation* local_114;
+-        std::uint32_t local_108;
+-        local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
+-        local_114 = this;
+-        if ((instruction->operand_flags & 1U) != 0) {
+-          local_108 = this->integer_value((&instruction->first_operand)[0]);
+-        }
+-        else {
+-          local_108 = (&instruction->first_operand)[0];
+-        }
+-        AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);
+-        local_114 = local_handle.resolve();
++        AnimationHandle local_handle = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child_and_update(
++            (instruction->operand_flags & 1U) != 0
++                ? this->integer_value((&instruction->first_operand)[0])
++                : (&instruction->first_operand)[0], this, 0);
++        Animation* local_114 = local_handle.resolve();
+@@ -591,2 +582 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xffefffff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 0x14;
++        base.flags.bits_04.bit_20 = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
+@@ -766 +756 @@
+-        base.flags.field_0a = base.flags.field_0a & 0xe3 | ((std::uint8_t)local_1d8 & 7) << 2;
++        base.flags.bits_0a.middle_3 = static_cast<std::uint8_t>(local_1d8);
+@@ -830 +820 @@
+-          reinterpret_cast<Timer*>(this)->set_from_current(timer_4c8);
++          base.timer = timer_4c8;
+@@ -842 +832 @@
+-        timer_4c8.set_from_current(base.timer);
++        timer_4c8 = base.timer;
+@@ -848 +838 @@
+-            *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand) != std::uint8_t{0};
++            static_cast<bool>(*reinterpret_cast<const std::uint8_t*>(&instruction->first_operand));
+@@ -1490,2 +1480 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xfffff7ff | (local_2cc & 1) << 0xb;
++        base.flags.bits_04.bit_11 = static_cast<std::uint8_t>(local_2cc);
+@@ -2222,2 +2211 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xffffefff | (local_400 & 1) << 0xc;
++        base.flags.bits_04.bit_12 = static_cast<std::uint8_t>(local_400);
+@@ -2235 +2223 @@
+-        base.flags.field_0a = base.flags.field_0a & 0xfc | (std::uint8_t)local_404 & 3;
++        base.flags.bits_0a.low_2 = static_cast<std::uint8_t>(local_404);
+@@ -2242 +2230 @@
+-        base.flags.byte_09 = base.flags.byte_09 & 0x9f | ((std::uint8_t)local_408 & 3) << 5;
++        base.flags.bits_09.other_09_5_6 = static_cast<std::uint8_t>(local_408);
+@@ -2265,2 +2253 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xffffffdf | (local_410 & 1) << 5;
++        base.flags.bits_04.bit_5 = static_cast<std::uint8_t>(local_410);
+@@ -2277,2 +2264 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xffbfffff | (local_414 & 1) << 0x16;
++        base.flags.bits_04.bit_22 = static_cast<std::uint8_t>(local_414);
+@@ -2776,2 +2762 @@
+-        base.flags.word_04 =
+-             base.flags.word_04 & 0xffffff7f | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 7;
++        base.flags.bits_04.bit_7 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
+@@ -2794,2 +2779 @@
+-        base.flags.word_04 =
+-             ((reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0] & 1U) << 9) | (base.flags.word_04 & 0xfffffdff);
++        base.flags.bits_04.bit_9 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];

@@ -2015,3 +2015,37 @@ VM random-range opcode remains GameRandom::range: its canonical
 function body is anchored at 0x429800 (the distinct signed_range
 body at 0x4298B0 must not be substituted). The focused normal
 build passes, with unchanged code length and call-site counts.
+
+### 2026-12-05: isolated complete native-type contribution, zero byte differences
+
+The proposed native type/interface migration now has a reproducible isolated
+replay, not merely a structural score. From maintained checkpoint c4e87961,
+run:
+
+    scripts/repo-python scripts/probe-animation-update-native-types.py
+
+The diagnostic applies the small source patch
+scripts/animation-update-native-types-experiment.patch only to a private
+scratch copy, and uses the locked compiler on the real natural C++ sources.
+It does not modify maintained headers or canonical receipts. The Timer
+copy-assignment body first replays 29/29 bytes with its original independently
+anchored Timer::set target. The VM then replays all 40,752 bytes:
+39,470-byte function body, the compiler's genuine 2-byte 66 90 alignment,
+644-byte jump table, and 636-byte opcode map. Every one of 216 COFF DIR32
+fields agrees with PE HIGHLOW; all 505 REL32 calls and 161 table targets
+match, with all 721 relocations resolved using canonical function-body
+owners, previously attested data anchors and COFF internal labels. The
+distinct zero tangent anchor is 0x56E058. No target-field inversion is
+used to choose a relocation. The complete SHA-256 is
+14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829.
+
+The crucial remaining migration is the genuine Timer copy assignment
+and the observed packed Animation flag partition, combined with the
+native bool conversion and distinct child pointer. Header closure replay
+is mandatory before accepting this result in the maintained graph.
+A Timer user-defined copy assignment may change implicit aggregate
+assignment semantics in existing exact functions; those must be audited
+and restored, not silently invalidated. The maintained normal build
+remains NONEXACT and its old interface receipts stay valid. The private
+zero-difference result grants no canonical exact credit; no full graph
+cold replay was run.
