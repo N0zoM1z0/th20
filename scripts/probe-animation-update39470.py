@@ -39,7 +39,7 @@ CANDIDATE_JUMP_TABLE_ENTRIES=160
 CANDIDATE_CALLS=505
 CANDIDATE_CALL_SEQUENCE_MATCHES=505
 CANDIDATE_PHYSICAL_CALL_SITE_MATCHES=14
-CANDIDATE_CALL_OFFSET_DELTA=10185
+CANDIDATE_CALL_OFFSET_DELTA=10081
 SECURITY_COOKIE=0x005429EE
 SPECIAL_CALL_TARGETS={
  '?project_corners@Animation@th20@@QAEXPAUVector3@2@@Z':0x00445770,
@@ -514,6 +514,21 @@ def compile_candidate(original_targets):
   cb=list(detail_cs.disasm(body[cs:ce],cs))
   assert selector_signature(nb,ns,ne)==selector_signature(cb,cs,ce),hex(op)
  print('PASS 39 additional shape, child/effect and comparison operand blocks: native conditional destinations and 101 local E8 sites')
+ for op in (0x30,0x32):
+  ns=native_switch_entries[op];ne=min(x for x in native_switch_entries if x>ns)
+  cs=int(candidate_label_entries[op][1]['section_delta']);ce=min(int(x['section_delta']) for _,x in candidate_label_entries if int(x['section_delta'])>cs)
+  nb=list(detail_cs.disasm(pe.raw_at(image,base,sections,ns,ne-ns),ns))
+  cb=list(detail_cs.disasm(body[cs:ce],cs))
+  assert selector_signature(nb,ns,ne)==selector_signature(cb,cs,ce),hex(op)
+  def signed_form(x,start):
+   if x.mnemonic=='call':return (x.mnemonic,x.size,'call')
+   if x.mnemonic.startswith('j'):
+    target=int(x.op_str,0)
+    return (x.mnemonic,x.size,target-start if start<=target<start+183 else 'exit')
+   return (x.mnemonic,x.size,re.sub(r'\[ebp\s*[-+]\s*0x[0-9a-fA-F]+\]','[ebp-SLOT]',x.op_str))
+  assert [signed_form(x,ns) for x in nb]==[signed_form(x,cs) for x in cb],hex(op)
+ print('PASS signed compare opcodes 0x30/0x32: all 84 normalized instruction forms and signed branch polarity')
+
 
  # Directional sprite selection: the third interval is NEGATIVE three
  # quarters of pi. Pin the ordered COMISS branches and native sign-mask

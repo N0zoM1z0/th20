@@ -3062,19 +3062,19 @@ LAB_0042df8e:
       case 0x30: {
         std::uint32_t local_538;
         std::uint32_t local_534;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_534 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_534 = this->integer_value((&instruction->first_operand)[0]);
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_538 = (&instruction->first_operand)[1];
-        }
         else {
+          local_534 = (&instruction->first_operand)[0];
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
           local_538 = this->integer_value((&instruction->first_operand)[1]);
         }
-        if ((int)local_538 < (int)local_534) goto LAB_00434d6a;
+        else {
+          local_538 = (&instruction->first_operand)[1];
+        }
+        if ((int)local_534 > (int)local_538) goto LAB_00434d6a;
         break;
       }
       case 0x31: {
@@ -3098,19 +3098,19 @@ LAB_0042df8e:
       case 0x32: {
         std::uint32_t local_548;
         std::uint32_t local_544;
-        if ((instruction->operand_flags & 1U) == 0) {
-          local_544 = (&instruction->first_operand)[0];
-        }
-        else {
+        if ((instruction->operand_flags & 1U) != 0) {
           local_544 = this->integer_value((&instruction->first_operand)[0]);
         }
-        if ((instruction->operand_flags & 2U) == 0) {
-          local_548 = (&instruction->first_operand)[1];
-        }
         else {
+          local_544 = (&instruction->first_operand)[0];
+        }
+        if ((instruction->operand_flags & 2U) != 0) {
           local_548 = this->integer_value((&instruction->first_operand)[1]);
         }
-        if ((int)local_548 <= (int)local_544) goto LAB_00434d6a;
+        else {
+          local_548 = (&instruction->first_operand)[1];
+        }
+        if ((int)local_544 >= (int)local_548) goto LAB_00434d6a;
         break;
       }
       case 0x33: {

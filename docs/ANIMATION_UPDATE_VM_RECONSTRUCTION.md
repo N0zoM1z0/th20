@@ -1561,3 +1561,15 @@ retains all older invariants. Code and frame remain 39504B/8563 heads
 and 0x804; cumulative physical call offset distance improves from
 12957 to 10185. All 505 call targets and 72 post-call NOP ordinals
 match. This is not a whole-function exact result.
+
+### 2026-12-05: signed comparison operand orientation
+
+The 30 and 32 comparison cases use left operand > right operand and
+left operand >= right operand respectively. The former equivalent
+reversed relational expressions produced JGE/JG instead of the native
+JLE/JL false edges. Preserve the signed tests, evaluation order and
+helper-first selectors. Both 183-byte/42-head blocks now match every
+normalized register/instruction form and internal branch destination,
+with 4/4 local E8 offsets. The full focused probe passes; aggregate
+physical offset distance falls from 10185 to 10081, with unchanged
+frame and code length. No whole-function exactness claim.
