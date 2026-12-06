@@ -257,6 +257,25 @@ DIR32 relocations are 38/38 against native PE HIGHLOW fields. The frame remains
 `0x52C`, eight bytes smaller than native `0x534`. The parent remains NONEXACT
 with an eight-byte body deficit and the frame-size difference.
 
+## Opcode-23 position lifetime and opcode-6 pointer spills (2026-12-06)
+
+The native opcode-23 block loads the three `Bullet+0x64/0x68/0x6C` position
+words into separate stack locals before calling `BulletExtendedCommands::at(12)`.
+It then adds `0x18` to the returned `ExtendedCommand*` and copies the three words
+through a saved `Vector3*`. The stable source currently obtains the slot first
+and reads `position.x/y/z` afterwards. A `Vector3` snapshot probe restores the
+load-before-call order, but the candidate frame grows to `0x53C` and the body
+moves farther from exact; direct aggregate assignment and `memcpy` variants
+have also been tested without adoption. Keep the stable source until a form
+matches both the native stack-slot lifetime and the 12-byte body extent.
+
+Opcode 6 now uses explicit lvalue captures so each `at(4)` call precedes its
+constant load. Pinned MSVC still spills the returned pointer to a local and
+reloads it, while native keeps the `at()` result in a register and writes at
+`+0x18/+0x1C`. A reused pointer and register-hinted pointer probe did not remove
+the spills. The current `0x52C` frame therefore remains eight bytes below the
+native `0x534` frame.
+
 ## Type-27 scoped switch and distinct loop exits (2026-12-06)
 
 The Type-0 and Type-1 `Laser*Parameters` objects now live in independent nested

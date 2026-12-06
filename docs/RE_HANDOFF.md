@@ -72,8 +72,10 @@ Opcode 25 now uses the shared post-switch increment; opcode 29 matches the
 native `xorps` / `COMISS` / `JBE` compare sequence and negative-branch radius
 local. In-body DIR32 relocations are 38/38 against native PE HIGHLOW fields,
 and the instruction-head count is 2,490/2,490. The body remains eight bytes
-short and the frame is `0x52C` versus native `0x534`. Keep this single function
-active until its complete canonical body and relocations are exact
+short and the frame is `0x52C` versus native `0x534`. The next local frontiers
+inside this same function are opcode 23's position-word snapshot before
+`at(12)` and opcode 6's two pointer spills after `at(4)`; do not move to another
+function until the complete body and relocations are exact.
 before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.
