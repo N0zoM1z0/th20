@@ -19,26 +19,28 @@ alias partitions exactly:
 fresh COFF object and original PE. It also checks the 34/34 natural-C++ primary
 opcode parser and reports, rather than hides, the remaining whole-body gap.
 
-The current fresh diagnostic object has a **12,120-byte / 2,482-instruction**
-body versus the original **12,140-byte / 2,490-instruction** body. Its complete
-code/table contribution is **12,332 bytes** versus 12,352 native bytes. The original
-stack frame is `0x534`; the current candidate frame is `0x534`. Candidate in-body
-DIR32 fields (44) and native PE HIGHLOW fields (38) still differ in count and
-position. The remaining body gap is 20 bytes and 8 instruction heads. Therefore
-the parent remains NONEXACT and receives zero byte credit; matching every E8
-target in original call-site order and all switch alias partitions is structural
-progress, not canonical byte acceptance.
-
+The current fresh diagnostic object has a **12,106-byte / 2,477-instruction**
+executable body versus the original **12,140-byte / 2,490-instruction** body. Its
+complete code/table contribution is **12,320 bytes** versus 12,352 native bytes.
+The original and candidate stack frames both measure `0x534`. Candidate in-body
+DIR32 fields (43) and native PE HIGHLOW fields (38) still differ in count and
+position. The remaining executable-body gap is 34 bytes and 13 instruction heads.
+Therefore the parent remains NONEXACT and receives zero byte credit; matching
+every E8 target in original call-site order and all switch alias partitions is
+structural progress, not canonical byte acceptance.
 The natural source changes behind this checkpoint are grounded in native
 compiler/ABI evidence: an aligned 64-bit flag result recovers `__allshl` and
 dynamic 8-byte stack alignment; the existing legacy `shared_ptr<EtamaArgInf>`
-move specialization restores the ESI-backed by-value temporary; command 13
-preserves the raw operand word and one native metadata pointer. Opcode 18 now
+move specialization restores the ESI-backed by-value temporary. Command 13 now
+uses a real `BulletCommand*` cursor, advances it by one 44-byte record before
+incrementing `field_38`, preserves the raw cancel operand word, and uses the
+native selector comparison order. The native and candidate frames both measure
+`0x534`; command 13 now has 153 candidate instructions versus 153 native
+instructions, with its cleanup-tail branch still under investigation. Opcode 18
 relies on the real `Angle::operator=` normalization instead of duplicating wrap
 logic. Commands 4, 9, 18 and 27 have their native branch/call ordering; the
-command-4 nested labels follow the original 8-entry table. No assembly, synthetic
-opcode, or padding is used.
-
+command-4 nested labels follow the original 8-entry table. No assembly,
+synthetic opcode, or padding is used.
 ## All original primary commands
 
 | Native command IDs | Current natural-C++ behavior |

@@ -33,16 +33,42 @@ which share the original 16-byte getter body at `0x0040C300`.
 ## Current verification
 
 - `verify-bullet-command-call-coverage.py`: 34/34 primary command IDs remain
-  represented in the natural C++ switch.
-- The current focused object has a 12,332-byte complete contribution: 12,120 body
-  bytes plus the three real 34+8+11 switch tables. The native contribution is
-  12,352 bytes; the body gap is 20 bytes and 8 instruction heads.
-- `verify-bullet-command-candidate-roles.py` now verifies 210/210 REL32 targets
-  in original call-site order, all 53 switch entries and alias partitions, 34/34
+  represented in the natural C++ switch; its source check accepts both reference
+  and pointer member syntax for the command record.
+- The current focused object has a 12,320-byte complete contribution: 12,106
+  executable body bytes, a compiler-emitted two-byte alignment NOP (`66 90`),
+  and the three real 34+8+11 switch tables. The native contribution is 12,352 bytes;
+  the executable-body gap is 34 bytes and 13 instruction heads.
+- `verify-bullet-command-candidate-roles.py` verifies 210/210 REL32 targets in
+  original call-site order, all 53 switch entries and alias partitions, 34/34
   primary opcodes, and reports the remaining stack/relocation/body differences.
-- The current frame is 0x53C versus native 0x534; body DIR32 count is 43 versus
-  38 native PE HIGHLOW fields. The parent remains NONEXACT and receives zero
-  byte credit.
+- The current frame is 0x534, matching native 0x534; body DIR32 count is 43
+  versus 38 native PE HIGHLOW fields. The parent remains NONEXACT and receives
+  zero byte credit.
+
+## Command-13 pointer and selector convergence (2026-12-06)
+
+The maintained source now keeps the current command as `const BulletCommand*`.
+This is the address of the live 44-byte PMR-vector element, not pointer punning.
+The command-13 sequence advances that cursor by one record before incrementing
+`field_38`, then reads the following record through the advanced cursor.
+Command 27's two-record payload uses the same typed pointer relationship.
+Under the pinned `/Od /Ob0` profile this restores the native 153-instruction
+command-13 block and the `0x534` parent stack frame.
+
+The speed selector is spelled in native comparison order:
+`native_selector_min >= command->operand_08 ? speed : command->operand_08`.
+The COFF relocation for its constant load names
+`?native_selector_min@th20@@3MB`; the native PE load is from `0x56FD80`.
+The cancel-after-fire operand remains a raw `std::uint32_t` word: converting
+it to `bool` increased the handler to 162 instructions and reduced native
+instruction correspondence. The candidate and native each have 153 opcode-13
+instruction heads; the cleanup-tail CFG still differs by one branch/NOP.
+An explicit two-branch `continue` probe restored the normal-path cleanup/jump
+shape but added a four-instruction cleanup path, so it was not adopted.
+C++17 and C++20 produced identical output for this block; `noexcept` experiments
+on the cancel/fire declarations did not change the cleanup frontier. The
+handler and parent remain NONEXACT; these experiments award no byte credit.
 
 ## Language-mode experiment
 
@@ -56,11 +82,17 @@ mismatch, not a reason to use assembly or synthetic padding.
 
 ## Remaining source/compiler frontier
 
-The remaining largest case-local differences are command 2 (57 bytes/8
-instructions short), command 4 (62 bytes/8 instructions short), command 6
-(31 bytes/4 instructions long), command 13 (29 bytes/7 instructions long),
-and command 27 (59 bytes/5 instructions short). Continue by comparing their
-native stack-slot lifetimes, exact call-site order and instruction sequences;
-do not alter already converged cases. The parent remains NONEXACT until all
-12,140 body bytes, complete contribution and relocation positions pass the
-canonical comparator.
+Command 13 now compiles to 153 instruction heads, matching the native 153;
+the native block is 675 bytes and the candidate block is 674 bytes because
+the switch target begins one byte later. The candidate selector load carries
+a COFF DIR32 relocation to `native_selector_min`, the same native constant
+at `0x56FD80`. The remaining command-13 instruction-sequence mismatch is the
+cleanup tail: the ordinary pointer-source form merges cleanup and emits a NOP
+where native emits a loop jump. An explicit two-branch `continue` probe
+restores the native normal-path cleanup/jump shape but adds a four-instruction
+cleanup path, so it is not adopted.
+
+Continue by comparing native stack-slot lifetimes and exception-state
+transitions; do not alter already converged cases. The parent remains NONEXACT
+until all 12,140 body bytes, complete contribution and relocation positions
+pass the canonical comparator.
