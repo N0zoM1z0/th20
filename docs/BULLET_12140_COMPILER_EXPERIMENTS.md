@@ -151,12 +151,43 @@ continuation. This makes MSVC emit the two distinct destructor paths per type
 and the shared normal-completion loop exit found in the original CFG. RAII
 still owns all destruction; no assembly, padding, or synthetic bytes are used.
 
-A fresh pinned 19.44 `/Od /Ob0` object now passes 210/210 E8 target/order checks,
-53/53 switch-table alias relationships, and 34/34 primary opcode coverage. The
-stack frame is `0x534`, and in-body DIR32 relocations are 38/38 against the
-native PE HIGHLOW count. The body is 12,127/12,140 bytes and 2,481/2,490
-instruction heads. The parent remains NONEXACT; the remaining 13-byte / 9-head
-gap and exact relocation positions are still under investigation.
+At this intermediate checkpoint, a fresh pinned 19.44 `/Od /Ob0` object
+passed 210/210 E8 target/order checks, 53/53 switch-table alias relationships,
+and 34/34 primary opcode coverage. The stack frame was `0x534`, and in-body
+DIR32 relocations were 38/38 against the native PE HIGHLOW count. The body was
+12,127/12,140 bytes and 2,481/2,490 instruction heads. Subsequent dispatch and
+operand-order experiments are recorded below.
+
+## Laser dispatch, enemy-animation order, and repeat-state CFG (2026-12-06)
+
+The opcode-27 subtype dispatch now compares the raw 32-bit discriminator
+against 0 and 1 before entering either parameter-construction block. A small
+natural C++ `switch` with handler labels keeps the two comparisons ahead of
+both blocks, matching the native dispatch order without adding a discriminator
+local or enlarging the `0x534` frame. Type-0 cancellation and Type-1 cancellation
+still leave their respective nested parameter scopes before continuing; the
+normal paths leave the scopes and converge at one shared loop continuation.
+
+The opcode-9 high-bit animation-file path now obtains the enemy controller
+before reading the type/script operands, then resolves the animation file
+before loading the script operand. The style path reads its second 16-bit
+operand with the native signed-word load before applying the `0x7fff` mask.
+These order and width details match the original instruction sequence rather
+than merely preserving the same call multiset.
+
+Opcode 16 now uses the signed 32-bit `operand_14` value. Its non-positive path
+sets `field_38` from `operand_10`; positive repeat handling tests `field_3c`
+for zero and one in native branch order, then decrements the remaining count
+on the other path. This removes the prior float-to-integer conversion and the
+unsigned 16-bit comparison. The one-count path resets `field_3c` and leaves the
+switch through its native common tail.
+
+The latest fresh pinned 19.44 `/Od /Ob0` object passes 210/210 E8 target/order
+checks, 53/53 switch-table alias relationships, and 34/34 primary opcode
+coverage. The stack frame remains `0x534`; in-body DIR32 relocations are 38,
+matching the native PE HIGHLOW count. The body is 12,117/12,140 bytes and
+2,480/2,490 instruction heads. This is still NONEXACT; the remaining 23-byte /
+10-head gap and exact relocation positions are unresolved.
 
 ## Language-mode experiment
 

@@ -56,16 +56,17 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,127/12,140 bytes (2,481/2,490 instruction heads; 13-byte gap). The
-Type-1 no-cancel path is a loop continuation; its threshold block now uses the
+at 12,117/12,140 bytes (2,480/2,490 instruction heads; 23-byte gap). The
+Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
-opcode stream terminator and integer-word semantics for opcodes 8, 11, 26 and
-30 are restored. Type-0 and Type-1 Laser cleanup now have separate cancel and
-normal destructor paths joined at the shared loop exit. The stack frame is
-`0x534`, and the in-body DIR32 count is 38/38 against native PE HIGHLOW fields.
-The parent remains NONEXACT. Keep this single function active until its
-complete canonical body and relocations are exact before moving on. The focused
-audit is
+opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
+and 30 are restored. Opcode-9 enemy-animation operand loads now follow native
+call order. Opcode-27 subtype dispatch compares both valid types before entering
+its two RAII parameter scopes; cancel and normal destructor paths are distinct
+and normal completion shares one loop exit. The stack frame is `0x534`, and
+the in-body DIR32 count is 38/38 against native PE HIGHLOW fields. The parent
+remains NONEXACT. Keep this single function active until its complete canonical
+body and relocations are exact before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.
 

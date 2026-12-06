@@ -238,21 +238,21 @@ void Bullet::run_extended_commands() {
             commands.at(6).word_38 = command->operand_14_word;
             break;
         case 30:
-            if (command->operand_10 < 1) {
-                ++field_38;
-                continue;
+            if (command->operand_10 > 0) {
+                command_flags.words.low |= 0x40000000;
+                commands.at(5).timer = command->operand_10;
+                break;
             }
-            command_flags.words.low |= 0x40000000;
-            commands.at(5).timer = command->operand_10;
-            break;
+            ++field_38;
+            continue;
         case 26:
-            if (command->operand_10 < 1) {
-                ++field_38;
-                continue;
+            if (command->operand_10 > 0) {
+                command_flags.words.low |= 0x04000000;
+                commands.at(13).timer = command->operand_10;
+                break;
             }
-            command_flags.words.low |= 0x04000000;
-            commands.at(13).timer = command->operand_10;
-            break;
+            ++field_38;
+            continue;
         case 8:
             command_flags.words.low |= 0x100;
             commands.at(11).timer =
@@ -263,16 +263,18 @@ void Bullet::run_extended_commands() {
         case 9: {
             if ((command->operand_10_word & 0x8000u) != 0) {
                 animation->reset();
+                EnemyController* controller = context->enemy_controller();
                 const std::int32_t enemy_type =
                     static_cast<std::int32_t>(command->operand_10_word & 0x7fffu);
+                auto* animation_file =
+                    controller->animation_file(enemy_type);
                 const std::int32_t enemy_script =
                     static_cast<std::int32_t>(command->operand_14_word & 0x7fffu);
-                context->enemy_controller()->animation_file(enemy_type)->load_script(
-                    animation, enemy_script);
+                animation_file->load_script(animation, enemy_script);
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
             } else {
                 field_4c = static_cast<std::int16_t>(command->operand_10_word);
-                field_4e = static_cast<std::int16_t>(command->operand_14_word & 0x7fffu);
+                field_4e = static_cast<std::int16_t>(command->operand_14) & 0x7fff;
                 const std::int32_t type = static_cast<std::int32_t>(command->operand_10_word);
                 const std::int32_t color = field_4e;
                 const float radius = bullet_radius(type);
@@ -383,7 +385,15 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 27: {
-            if (command->operand_10_word == 0) {
+            switch (command->operand_10_word) {
+            case 0:
+                goto laser_type0;
+            case 1:
+                goto laser_type1;
+            default:
+                continue;
+            }
+        laser_type0:
                 {
                     LaserType0Parameters parameters;
                     parameters.commands = metadata.get()->commands;
@@ -416,8 +426,8 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
-                goto laser_command_done;
-            } else if (command->operand_10_word == 1) {
+            goto laser_done;
+        laser_type1:
                 {
                     LaserType1Parameters parameters;
                     parameters.commands = metadata.get()->commands;
@@ -429,14 +439,16 @@ void Bullet::run_extended_commands() {
                     const std::int32_t cancel_after_fire =
                         static_cast<std::int32_t>(command->operand_1c_word & 0x10000u) >> 16;
                     parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & 0xff00u) >> 8;
+                    float selected_angle;
                     if (native_selector_min >= command->operand_00) {
-                        parameters.angle = static_cast<float>(angle);
+                        selected_angle = static_cast<float>(angle);
                     } else if (command->operand_00 >= native_selector_player_hi &&
                                command->operand_00 < native_selector_wobble_lo) {
-                        parameters.angle = context->player()->direction_to(position);
+                        selected_angle = context->player()->direction_to(position);
                     } else {
-                        parameters.angle = command->operand_00;
+                        selected_angle = command->operand_00;
                     }
+                    parameters.angle = selected_angle;
                     parameters.growth_speed = native_selector_min >= command->operand_04
                         ? field_24 : command->operand_04;
                     parameters.length = command->operand_08;
@@ -458,36 +470,30 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
-                goto laser_command_done;
-            } else {
-                continue;
-            }
+        laser_done:
+            continue;
         }
-        laser_command_done:
-        continue;
         case 15:
             field_2c = command->operand_10_word;
             ++field_38;
             continue;
         case 16: {
-            const std::int32_t repeat_count =
-                static_cast<std::int32_t>(command->operand_14_real);
-            if (repeat_count < 1) {
+            if (command->operand_14 <= 0) {
                 field_38 = command->operand_10_word;
                 continue;
             }
             if (field_3c == 0) {
-                field_3c = command->operand_14_word;
+                field_3c = command->operand_14;
                 field_38 = command->operand_10_word;
                 continue;
             }
-            if (field_3c != 1) {
-                --field_3c;
-                field_38 = command->operand_10_word;
-                continue;
+            if (field_3c == 1) {
+                field_3c = 0;
+                break;
             }
-            field_3c = 0;
-            break;
+            --field_3c;
+            field_38 = command->operand_10_word;
+            continue;
         }
         case 7:
             field_18 = static_cast<std::int32_t>(command->operand_10_word);
