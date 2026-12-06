@@ -70,12 +70,13 @@ normal completion shares one loop exit, Type-1 has a separate loop exit, and
 each cancel path destroys its scoped parameter object before continuing.
 Opcode 25 now uses the shared post-switch increment; opcode 29 matches the
 native `xorps` / `COMISS` / `JBE` compare sequence and negative-branch radius
-local. In-body DIR32 relocations are 38/38 against native PE HIGHLOW fields,
-and the instruction-head count is 2,490/2,490. The body remains eight bytes
-short and the frame is `0x52C` versus native `0x534`. The next local frontiers
-inside this same function are opcode 23's position-word snapshot before
-`at(12)` and opcode 6's two pointer spills after `at(4)`; do not move to another
-function until the complete body and relocations are exact.
+local. Opcode 23 now snapshots the three position words before `at(12)` via
+aggregate assignment. In-body DIR32 relocations are 38/38 against native PE
+HIGHLOW fields; the candidate has 2,492 instruction heads versus 2,490 native.
+The body remains four bytes short and the frame is `0x53C` versus native
+`0x534`. Opcode 6's two pointer spills after `at(4)` remain the other active
+frontier; do not move to another function until the complete body and
+relocations are exact.
 before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.

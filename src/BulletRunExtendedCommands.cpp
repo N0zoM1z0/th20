@@ -580,10 +580,7 @@ void Bullet::run_extended_commands() {
             ++field_38;
             continue;
         case 23: {
-            auto& slot = commands.at(12);
-            slot.vector_18.x = position.x;
-            slot.vector_18.y = position.y;
-            slot.vector_18.z = position.z;
+            commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
             commands.at(12).scalar_10 = field_24;
             ++field_38;

@@ -262,19 +262,26 @@ with an eight-byte body deficit and the frame-size difference.
 The native opcode-23 block loads the three `Bullet+0x64/0x68/0x6C` position
 words into separate stack locals before calling `BulletExtendedCommands::at(12)`.
 It then adds `0x18` to the returned `ExtendedCommand*` and copies the three words
-through a saved `Vector3*`. The stable source currently obtains the slot first
-and reads `position.x/y/z` afterwards. A `Vector3` snapshot probe restores the
-load-before-call order, but the candidate frame grows to `0x53C` and the body
-moves farther from exact; direct aggregate assignment and `memcpy` variants
-have also been tested without adoption. Keep the stable source until a form
-matches both the native stack-slot lifetime and the 12-byte body extent.
+through the destination. Production source now expresses the same value lifetime
+as `commands.at(12).vector_18 = position`; under C++20 sequencing, pinned MSVC
+materializes the three-word copy before the `at(12)` call. This restores the
+native pre-call load order and integer-word copy shape. The fresh object passes
+210/210 E8 target/order checks, 53/53 switch-table alias relationships, and
+34/34 primary opcode coverage. The body is 12,136/12,140 bytes, with 2,492/2,490
+instruction heads, 38/38 in-body DIR32/PE HIGHLOW relocations, and a `0x53C`
+frame versus native `0x534`. The opcode-23 dataflow is closer, but the parent is
+still NONEXACT: two extra instruction heads, a four-byte body deficit, and an
+eight-byte frame overrun remain.
 
-Opcode 6 now uses explicit lvalue captures so each `at(4)` call precedes its
+Opcode 6 uses explicit lvalue captures so each `at(4)` call precedes its
 constant load. Pinned MSVC still spills the returned pointer to a local and
 reloads it, while native keeps the `at()` result in a register and writes at
-`+0x18/+0x1C`. A reused pointer and register-hinted pointer probe did not remove
-the spills. The current `0x52C` frame therefore remains eight bytes below the
-native `0x534` frame.
+`+0x18/+0x1C`. Reused pointers, nested reference scopes, structured bindings,
+register hints, `std::move`, and forced-inline helper probes did not remove the
+spills. A `memcpy` intrinsic preserves call-before-load order and removes the
+pointer spill, but emits integer `mov` stores and changes the instruction count;
+it is not adopted. Keep this natural lvalue form until a compiler-native
+expression matches the target sequence.
 
 ## Type-27 scoped switch and distinct loop exits (2026-12-06)
 
@@ -311,13 +318,13 @@ order: Type-0/default normal completion shares one loop exit, Type-1 has a
 separate loop exit, and both cancel paths destroy their scoped parameter object
 before continuing. The Type-1 threshold operand order still matches the
 original `COMISS` behavior. Opcode 9 follows the native raw-operand,
-controller/file, and argument-staging order. Opcode 25 now routes through the
+controller/file, and argument-staging order. Opcode 25 routes through the
 shared post-switch increment. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
-branch and local radius lifetime. The parent remains NONEXACT at 12,132/12,140
-bytes with 2,490/2,490 instruction heads and 38/38 in-body DIR32/PE HIGHLOW
-relocations. Its stack frame is `0x52C`, eight bytes smaller than native.
-Opcode 6's explicit lvalue captures preserve evaluation order but still spill
-the returned pointer to the stack where native keeps it in a register.
+branch and local radius lifetime. Opcode 23 now snapshots the three position
+words before `at(12)` through aggregate assignment. The parent remains
+NONEXACT at 12,136/12,140 bytes with 2,492/2,490 instruction heads and 38/38
+in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
+larger than native. Opcode 6's lvalue lifetime still causes pointer spills.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because
