@@ -381,41 +381,50 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 27: {
-            if (command->operand_10_real == 0.0f) {
+            if (command->operand_10_word == 0) {
+
                 LaserType0Parameters parameters;
                 parameters.commands = metadata.get()->commands;
-                const BulletCommand* following = command + 1;
                 parameters.position = position;
-                parameters.angle = select_bullet_aim(
-                    view_index, static_cast<float>(angle), position,
-                    command->operand_00, following->operand_0c);
-                parameters.length = command->operand_0c;
-                parameters.field_14 = command->operand_08;
-                parameters.length_limit = following->operand_00;
-                parameters.width = following->operand_04;
-                parameters.speed = command->operand_04 > native_selector_min
-                    ? command->operand_04 : field_24;
                 parameters.type = command->operand_14_word;
                 parameters.color = command->operand_18_word;
-                parameters.radial_offset = following->operand_08;
-                parameters.command_index = following->operand_18_word;
-                parameters.flags |= 1;
-                parameters.field_48 = static_cast<std::int32_t>(following->operand_10_word);
-                parameters.field_4c = static_cast<std::int32_t>(following->operand_14_word);
-
+                const std::uint32_t cancel_after_fire = command->operand_1c_word;
+                const float aim_speed_step = command[1].operand_0c;
+                const float aim_angle_step = command->operand_00;
+                parameters.angle = select_bullet_aim(
+                    view_index, static_cast<float>(angle), position,
+                    aim_angle_step, aim_speed_step);
+                parameters.speed = native_selector_min >= command->operand_04
+                    ? field_24 : command->operand_04;
+                parameters.field_14 = command->operand_08;
+                parameters.length = command->operand_0c;
+                command += 1;
                 ++field_38;
+                parameters.flags |= 1;
+                parameters.field_48 = command->operand_10_word;
+                parameters.field_4c = command->operand_14_word;
+                parameters.length_limit = command->operand_00;
+                parameters.width = command->operand_04;
+                parameters.radial_offset = command->operand_08;
+                parameters.command_index = command->operand_18_word;
                 context->laser_controller()->create_laser(0, &parameters);
                 ++field_38;
-                if (command->operand_1c_real != 0.0f)
+                if (cancel_after_fire != 0)
                     cancel(0);
                 continue;
-            }
-            if (command->operand_10_real == 1.0f) {
+            } else if (command->operand_10_word == 1) {
+
                 LaserType1Parameters parameters;
                 parameters.commands = metadata.get()->commands;
-                const BulletCommand* following = command + 1;
+                parameters.flags = command->operand_1c_word & 0xffu;
+                parameters.flags |= 2;
                 parameters.position = position;
-                if (command->operand_00 <= native_selector_min) {
+                parameters.type = command->operand_14_word;
+                parameters.color = command->operand_18_word;
+                const std::int32_t cancel_after_fire =
+                    static_cast<std::int32_t>(command->operand_1c_word & 0x10000u) >> 16;
+                parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & 0xff00u) >> 8;
+                if (native_selector_min >= command->operand_00) {
                     parameters.angle = static_cast<float>(angle);
                 } else if (command->operand_00 < native_selector_player_hi ||
                            command->operand_00 >= native_selector_wobble_lo) {
@@ -423,31 +432,30 @@ void Bullet::run_extended_commands() {
                 } else {
                     parameters.angle = context->player()->direction_to(position);
                 }
-                parameters.length_limit = command->operand_0c;
+                parameters.growth_speed = native_selector_min >= command->operand_04
+                    ? field_24 : command->operand_04;
                 parameters.length = command->operand_08;
-                parameters.width = following->operand_00;
-                parameters.growth_speed = command->operand_04 > native_selector_min
-                    ? command->operand_04 : field_24;
-                parameters.delay = static_cast<std::int32_t>(following->operand_10_word);
-                parameters.grow_time = static_cast<std::int32_t>(following->operand_14_word);
-                parameters.sustain_time = static_cast<std::int32_t>(following->operand_18_word);
-                parameters.shrink_time = static_cast<std::int32_t>(following->operand_1c_word);
+                parameters.length_limit = command->operand_0c;
+                command += 1;
+                ++field_38;
                 parameters.sound = 0x12;
                 parameters.field_44 = -1;
-                parameters.radial_offset = following->operand_04;
-                parameters.command_index = (command->operand_1c_word & 0xff00u) >> 8;
-                parameters.type = command->operand_14_word;
-                parameters.color = command->operand_18_word;
-                parameters.flags = (command->operand_1c_word & 0xffu) | 2u;
-
-                ++field_38;
+                parameters.delay = static_cast<std::int32_t>(command->operand_10_word);
+                parameters.grow_time = static_cast<std::int32_t>(command->operand_14_word);
+                parameters.sustain_time = static_cast<std::int32_t>(command->operand_18_word);
+                parameters.shrink_time = static_cast<std::int32_t>(command->operand_1c_word);
+                parameters.width = command->operand_00;
+                parameters.radial_offset = command->operand_04;
                 context->laser_controller()->create_laser(1, &parameters);
                 ++field_38;
-                if ((command->operand_1c_word & 0x10000u) != 0)
+                if (cancel_after_fire != 0) {
                     cancel(0);
+                    continue;
+                }
+                return;
+            } else {
                 continue;
             }
-            return;
         }
         case 15:
             field_2c = command->operand_10_word;
