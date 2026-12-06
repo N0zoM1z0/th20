@@ -614,6 +614,9 @@ void Bullet::run_extended_commands() {
             }
             break;
         }
+        default:
+            ++field_38;
+            continue;
         case 33:
             command_flags.words.high = (command_flags.words.high & ~2u) |
                                        ((command->operand_10_word & 1u) << 1);
@@ -622,9 +625,6 @@ void Bullet::run_extended_commands() {
         case 14:
         case 28:
             break;
-        default:
-            ++field_38;
-            continue;
         }
         ++field_38;
     }
