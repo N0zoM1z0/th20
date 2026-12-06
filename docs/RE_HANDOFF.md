@@ -43,6 +43,11 @@ The source/configuration migration is committed at `d5d812f3`:
 parent also passed its 5,993-byte canonical comparison and native CFG audit.
 No whole-project cold replay was run.
 
+`AnimationPoolOwner::draw` at `0x00443880` is also exact: 5,993/5,993
+function bytes, 6,316/6,316 complete contribution bytes and 235 relocations
+under `/Od /Ob1`. Four natural `__forceinline` width adapters preserve the
+native XMM1 reloads; the native 49+31 switch CFG and 123 call roles pass.
+
 Do not repeat the VM migration staging. Its retained staged objects and
 receipts are under `.analysis/native-vm-migration-staging/validated/`, and
 the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.

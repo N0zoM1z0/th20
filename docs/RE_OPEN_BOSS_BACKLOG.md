@@ -14,7 +14,10 @@ source/byte mismatches; some old status prose predates later commits.
 
 Game loading is closed: [the complete 4,119-byte body and 4,152-byte owned
 contribution](GAME_LOADING_EXACT.md) have canonical exact proof. Front frame,
-drawing and enable are also accepted. The
+drawing and enable are also accepted. The 5,993-byte Animation main Draw
+dispatcher at `0x00443880` is now canonical exact under pinned MSVC `/Od /Ob1`;
+its 6,316-byte contribution and all 235 relocations are accepted. It is no
+longer an open Boss. See
 [Ascii queue/score roots](ASCII_SCORE_QUEUE_EXACT.md) are accepted;
 the [deeper SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
 remains private and nonexact.
@@ -51,7 +54,6 @@ canonically accepted.
 
 | Original physical Boss | What is recovered; genuine next work |
 | --- | --- |
-| **Animation main Draw** `0x00443880`, **5,993B/1,501 native i386** | `src/AnimationDrawBoss.cpp` retains all 123 ordered E8 roles and both switch-table partitions. Current retained build: **5,977B/1,497**, native **0x204 frame**, **84/123** physical E8 sites and **23/32** HIGHLOW site/target pairs. The first-result stores and frame discrepancy are closed. Four scalar register-source reloads remain, accounting for the 16B deficit. [Current C2 scorecard and source proof](ANIMATION_DRAW_BOSS_C2_DEBUG_TRACE.md#2026-11-27-current-parent-scorecard-after-first-result-local-recovery). **NONEXACT**, zero parent exact credit. |
 | **Renderer ANM resource group decoder** `0x0044EBF0`, **336B/83-i386** | `src/AnimationFileGroupParse336.cpp` now leaves the actual reader-size output uninitialized, as in native code. The earlier 336B candidate zeroed the wrong slot: native entry zero is at `[ebp-0x120]`, output is `[ebp-0x10C]`. Current candidate **326B/82**, with all six call/eight data roles and the remaining instruction/branch protocol preserved; the unmatched 10B zero store and four-byte frame allocation remain open. No inert local is added. The 1,022B loader and 269B preloader retain their exact evidence. [Native slot and source proof](ANIMATION_FILE_GROUP336_NATIVE_FRONTIER.md). |
 | **ASCII text render and submit** `0x0044B020` **578B**, `0x0044FFF0` **294B** | `src/AsciiTextRender578.cpp` and `src/AsciiTextSubmit294.cpp` remain NONEXACT. The 578B renderer's 574B candidate has five SSE operand-byte differences; the 294B submit's 292B candidate lacks two original compiler NOPs after cleanup. Owned submit EH code and metadata are independently exact. [578B conversion controls](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md), [294B cleanup controls](ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md). |
 | **Centered narrow Renderer text** `0x0044ADD0` **586B/140-i386** | `src/AnimationRendererCenteredText586.cpp` remains NONEXACT. Native order is advance → strlen → length conversion → quarter span → sprite half → subtraction. Keep the real narrow-character ABI; neither the 582B typed-length control nor the same-length reordered formula restores that sequence. [Current expression-order controls](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md#2026-11-26-expression-order-controls-after-the-narrow-abi-correction), [narrow CRT proof and separately exact 417B caller](RENDERER_TEXT_NARROW_CRT_ABI.md). |

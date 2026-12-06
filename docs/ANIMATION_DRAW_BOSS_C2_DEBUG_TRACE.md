@@ -479,3 +479,20 @@ scale/width order, all 123 call roles, 109 physical E8 positions, 26/32
 relocation roles and shared return tail. The original-PE native and ABI audits
 still pass. This restores a better parent frontier, not exactness; the two
 write-only first-result stores and four XMM1 reloads remain open.
+
+## 2026-12-06 canonical /Ob1 exact promotion
+
+The maintained `AnimationPoolOwner::draw` source is now canonical exact
+under its configured pinned-MSVC `/Od /Ob1` profile. A fresh
+`scripts/build.py --unit animation_draw_boss_5993` followed by the strict
+COFF comparator passes 5,993/5,993 function bytes and 6,316/6,316 complete
+contribution bytes, with all 235 relocations. The original native audit
+passes the 49-entry main and 31-entry nested switch tables, 80 table
+HIGHLOW pointers, 123 ordered E8 roles and all mode CFG paths.
+
+The accepted source uses four ordinary `static __forceinline` width
+adapters. With `/Ob1`, MSVC expands these adapters and retains the native
+register-register XMM1 reloads in modes 35/36/45/46. The earlier `/Ob0`
+C2 traces correctly describe the diagnostic profile's shorter
+memory-source SSE forms, but those results do not describe the canonical
+build. No assembly, volatile sink, synthetic opcode or padding is used.

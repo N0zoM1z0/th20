@@ -1,25 +1,21 @@
-> **Superseded source measurement:** The 5,969B/0x200 candidate below is the
-> 2026-11-26 checkpoint. The current retained build is 5,977B with the native
-> 0x204 frame and recovered first-result stores; four register-source reloads
-> remain. See [the current C2 scorecard](ANIMATION_DRAW_BOSS_C2_DEBUG_TRACE.md#2026-11-27-current-parent-scorecard-after-first-result-local-recovery).
-
 # 5,993B Animation Draw Boss: mode45/46 temporary and return frontier
 
-The maintained AnimationPoolOwner::draw(Animation*) at 0x00443880 remains
-SOURCE-PRESENT/NONEXACT. The immutable target body is 5,993B/1,501
-instructions with a 0x204 frame and 6,316B complete code+table contribution.
-The current source evaluates width during argument preparation and shares the
-native zero-result return path. The pre-first-result frontier in the historical
-experiments below compiled to 5,969B/1,497 instructions with a 0x200 frame.
-After recovering the two mode35/36 first getter-result stores, current HEAD
-compiles to **5,977B/1,497 instructions**, with the native 0x204 frame and a
-6,300B complete code+table contribution (native 6,316B). All 123 call roles
-remain in order; 84/123 physical call positions, 23/32 HIGHLOW site/target
-pairs and 3,726/5,360 ordinary bytes agree. The remaining 16B gap is exactly
-four explicit XMM1 reloads: native register-source addss/subss operations are
-currently folded to memory-source forms. The first getter stores and frame
-discrepancy are closed. See the current C2 trace update for the verified
-stack-home recovery in ANIMATION_DRAW_BOSS_C2_DEBUG_TRACE.md.
+**Exact promotion (2026-12-06).** The maintained natural C++ source at
+`src/AnimationDrawBoss.cpp` now passes canonical unit
+`animation_draw_boss_5993` under the pinned MSVC `/Od /Ob1` profile:
+5,993/5,993 function bytes, 6,316/6,316 complete COFF contribution bytes,
+and all 235 relocations. The four `static __forceinline` width adapters
+are expanded under `/Ob1`; this restores the native XMM1 register reloads
+for modes 35/36/45/46. The original 49-entry main and 31-entry nested
+switch tables, 123 ordered E8 roles and shared return/cookie tail are
+included in the exact comparison. The original-only native verifier also
+passes all 80 switch-table HIGHLOW pointers and the complete mode CFG.
+
+The `/Od /Ob0` C2 investigations below remain historical compiler
+diagnostics: they explain why the same source expressions fold four
+register-source SSE operations into shorter memory-source forms when
+inline expansion is disabled. They are not the accepted canonical profile.
+Keep the full C++ source and `/Ob1` unit as the maintained exact solution.
 The separate [compiler/link-context controls](ANIMATION_DRAW_BOSS_5993_COMPILER_CONTEXT.md)
 cover retained PE metadata, the older compiler and actual LTCG with the real getter.
 
