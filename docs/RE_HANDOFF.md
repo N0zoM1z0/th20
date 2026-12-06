@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,150/12,140 bytes (2,492/2,490 instruction heads; 10-byte overrun). The
+at 12,146/12,140 bytes (2,490/2,490 instruction heads; 6-byte overrun). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
@@ -76,15 +76,18 @@ and opcode 25 is 75/75 bytes. Opcode 29 matches the native `xorps` / `COMISS` /
 `JBE` compare sequence and negative-branch radius local. Opcode 23 snapshots
 the three position words before `at(12)` via aggregate assignment. In-body
 DIR32 relocations are 38/38 against native PE HIGHLOW fields; the candidate has
-2,492 instruction heads versus 2,490 native. The body is ten bytes larger and
+2,490 instruction heads, matching native. The body is six bytes larger and
 the frame is `0x53C` versus native `0x534`. Opcode 33 now falls through to the
 no-op/default group and shared increment; its tail region is 181/181 bytes and
 40/40 instruction heads, with one remaining OR destination-register mismatch.
 The native flag-mask opcode reload and opcode-7 direct player call chain are
-restored. Opcode 6's two pointer/address spills after `at(4)` remain active. C++14
-compatibility-shim, object-reference, member-setter, fastcall/vectorcall,
-proxy/property, and helper-optimization probes have not removed them without
-changing the parent call/frame shape. Do not move to another function
+restored. Opcode 6 now binds block-scoped `ExtendedCommand&` objects instead
+of individual float references; this removes the `add eax,+0x18/+0x1C`
+member-address materialization and reduces the parent by four bytes / two
+instruction heads. One pointer spill/reload per `at(4)` remains. C++14
+compatibility-shim, member-setter, fastcall/vectorcall, proxy/property, and
+helper-optimization probes have not removed those spills without changing the
+parent call/frame shape. Do not move to another function
 until the complete body and relocations are exact. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.

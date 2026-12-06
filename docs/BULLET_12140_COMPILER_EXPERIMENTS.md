@@ -383,22 +383,25 @@ code generation. No production language-mode change was made.
 
 ## Opcode-6 lvalue lifetime and calling-convention matrix (2026-12-06)
 
-The production `/Od /Ob0` source uses separate `float&` lvalues so the two
-`at(4)` calls precede their constant loads. The compiler materializes the
-member address (`add eax,0x18` / `add eax,0x1C`) and spills/reloads it before
-the `movss` store. The call-bounded regions are native 7 instructions / 39
-bytes and 10 instructions / 54 bytes; the production candidate is 10 / 52
-and 13 / 68 respectively. The extra 13 and 14 bytes are the remaining opcode-6
-pointer/address temporaries.
+The first `/Od /Ob0` production form used separate `float&` lvalues so the
+two `at(4)` calls preceded their constant loads. It materialized each member
+address (`add eax,0x18` / `add eax,0x1C`) and spilled/reloaded it. Replacing
+those with separate block-scoped `ExtendedCommand&` object references removes
+the member-address additions and reduces the parent by four bytes and two
+instruction heads. A fresh production compile is 12,146/12,140 bytes,
+2,490/2,490 instruction heads, frame `0x53C`, and 38/38 in-body relocations.
+The opcode-6 call-bounded regions improve from 10/52 and 13/68 to 9/50 and
+12/66; native is 7/39 and 10/54. The adjusted-member-address adds are gone,
+but each call still spills/reloads the returned `ExtendedCommand*` once.
 
-Several natural-C++ alternatives were compiled from isolated copies of the
-same parent: an `ExtendedCommand&` object reference, no-argument and float-
-argument member setters, `const float&` setters, `__fastcall` pointer setters,
-`__vectorcall` setters, write-through proxies, and `__declspec(property)`
-setters. Under `/Od /Ob0` they either keep the setter out of line; under
-`/Od /Ob1` they inline but still spill the object pointer (and, for by-value
-setters, the float value). Container-taking `__forceinline` helpers evaluate
-the C++20 assignment RHS before `at(4)`, so they reverse the required order.
+Several other natural-C++ alternatives were compiled from isolated copies of
+the same parent: no-argument and float-argument member setters, `const float&`
+setters, `__fastcall` pointer setters, `__vectorcall` setters, write-through
+proxies, and `__declspec(property)` setters. Under `/Od /Ob0` they either keep
+the setter out of line; under `/Od /Ob1` they inline but still spill the object
+pointer (and, for by-value setters, the float value). Container-taking
+`__forceinline` helpers evaluate the C++20 assignment RHS before `at(4)`, so
+they reverse the required order.
 Applying `#pragma optimize("t", on)` to the parent does not change the spill
 pattern. `#pragma optimize("gt", on)` can remove the spills in the opcode-6
 block, but optimizes/restructures the entire 12-KB parent: the candidate
@@ -434,10 +437,12 @@ Opcode 25's native block is not the shared post-switch increment: after writing
 `++field_38; continue;` makes the 75-byte, 19-instruction region exact. A fresh
 pinned 19.44 `/Od /Ob0` object retains 210/210 E8 target order, 53/53 switch
 alias relationships, 34/34 primary opcode coverage, and 38/38 in-body
-relocations. The full body is now 12,150/12,140 bytes (10 bytes larger) with
-2,492/2,490 instruction heads; the stack frame remains `0x53C` versus native
-`0x534`. Opcode 6's lvalue lifetime and several other call-bounded regions
-remain open.
+relocations. The full body before the opcode-6 object-reference adjustment was
+12,150/12,140 bytes (10 bytes larger) with 2,492/2,490 instruction heads.
+The current object-reference candidate is 12,146/12,140 bytes (six bytes
+larger) with 2,490/2,490 heads; the stack frame remains `0x53C` versus native
+`0x534`. Opcode 6 still has one pointer spill/reload per default-coordinate
+store, and several other call-bounded regions remain open.
 
 ## Remaining source/compiler frontier
 
@@ -450,13 +455,14 @@ controller/file, and argument-staging order. Opcode 25 uses its native case-loca
 increment/continue path. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. A fresh production compile
-is NONEXACT at 12,150/12,140 bytes with 2,492/2,490 instruction heads and 38/38
+is NONEXACT at 12,146/12,140 bytes with 2,490/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 24's spawn stores and opcode 25's loop path now match
 native in their call-bounded regions; opcode 33 has the native fallthrough tail
-shape apart from the OR destination register. Opcode 6's lvalue lifetime
-still causes pointer/address spills. C++14 direct assignment fixes evaluation
-order but still materializes the adjusted member address; C++20 direct
+shape apart from the OR destination register. Opcode 6's object-reference form
+removes the adjusted-address adds but retains pointer spills. C++14 direct
+assignment fixes evaluation order but still materializes the adjusted member
+address; C++20 direct
 assignment spills the RHS values, and `memcpy` removes the pointer spill only
 by replacing native float moves with integer moves. The PMR shim also changes
 the whole function's allocator ABI/code generation, so none of these forms is
