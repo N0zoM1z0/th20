@@ -386,14 +386,7 @@ void Bullet::run_extended_commands() {
         }
         case 27: {
             switch (command->operand_10_word) {
-            case 0:
-                goto laser_type0;
-            case 1:
-                goto laser_type1;
-            default:
-                continue;
-            }
-        laser_type0:
+            case 0: {
                 {
                     LaserType0Parameters parameters;
                     parameters.commands = metadata.get()->commands;
@@ -426,8 +419,10 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
-            goto laser_done;
-        laser_type1:
+            }
+            default:
+                goto laser_type0_done;
+            case 1: {
                 {
                     LaserType1Parameters parameters;
                     parameters.commands = metadata.get()->commands;
@@ -470,7 +465,12 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
-        laser_done:
+                goto laser_type1_done;
+            }
+            }
+        laser_type0_done:
+            continue;
+        laser_type1_done:
             continue;
         }
         case 15:

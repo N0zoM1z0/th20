@@ -56,19 +56,19 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,117/12,140 bytes (2,480/2,490 instruction heads; 23-byte gap). The
+at 12,119/12,140 bytes (2,479/2,490 instruction heads; 21-byte gap). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
 and 30 are restored. Opcode-9 enemy-animation operand loads now follow native
-call order. Opcode-27 subtype dispatch compares both valid types before entering
-its two RAII parameter scopes; cancel and normal destructor paths are distinct
-and normal completion shares one loop exit. The stack frame is `0x534`, and
-the in-body DIR32 count was 38/38 against native PE HIGHLOW fields at the last
-measured checkpoint. Opcode 9 now also restores the native style-1 conditional
-`field_34 = -1` update. The parent remains NONEXACT; refresh the focused body
-and relocation diagnostic after this latest source change. Keep this single
-function active until its complete canonical body and relocations are exact
+call order. Opcode-27 subtype dispatch is a nested C++ switch with direct equality
+branches. Type-0/default normal completion shares one loop exit, Type-1 has a
+separate loop exit, and each cancel path destroys its scoped parameter object
+before continuing. The stack frame is `0x534`; the latest in-body DIR32 count
+is 38/38 against native PE HIGHLOW fields. Opcode 9 also restores the native
+style-1 conditional `field_34 = -1` update. The parent remains NONEXACT, with a
+21-byte / 11-instruction body gap and unresolved relocation positions. Keep
+this single function active until its complete canonical body and relocations are exact
 before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.

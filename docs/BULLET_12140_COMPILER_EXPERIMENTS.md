@@ -160,13 +160,13 @@ operand-order experiments are recorded below.
 
 ## Laser dispatch, enemy-animation order, and repeat-state CFG (2026-12-06)
 
-The opcode-27 subtype dispatch now compares the raw 32-bit discriminator
-against 0 and 1 before entering either parameter-construction block. A small
-natural C++ `switch` with handler labels keeps the two comparisons ahead of
-both blocks, matching the native dispatch order without adding a discriminator
-local or enlarging the `0x534` frame. Type-0 cancellation and Type-1 cancellation
-still leave their respective nested parameter scopes before continuing; the
-normal paths leave the scopes and converge at one shared loop continuation.
+The opcode-27 subtype dispatch now uses a natural nested C++ `switch` with
+separate scoped Type-0 and Type-1 parameter objects. MSVC emits the native
+`== 0` / `== 1` comparison order before either constructor, without an extra
+EH cleanup call or stack-frame growth. Cancel paths continue from inside their
+object scopes and run the matching destructor. On normal completion, Type-0
+falls through to the same loop-exit block as the default case; Type-1 uses a
+separate loop-exit block, matching the native CFG.
 
 The opcode-9 high-bit animation-file path now obtains the enemy controller
 before reading the type/script operands, then resolves the animation file
@@ -182,12 +182,12 @@ on the other path. This removes the prior float-to-integer conversion and the
 unsigned 16-bit comparison. The one-count path resets `field_3c` and leaves the
 switch through its native common tail.
 
-The latest fresh pinned 19.44 `/Od /Ob0` object passes 210/210 E8 target/order
-checks, 53/53 switch-table alias relationships, and 34/34 primary opcode
-coverage. The stack frame remains `0x534`; in-body DIR32 relocations are 38,
-matching the native PE HIGHLOW count. The body is 12,117/12,140 bytes and
-2,480/2,490 instruction heads. This is still NONEXACT; the remaining 23-byte /
-10-head gap and exact relocation positions are unresolved.
+At the preceding checkpoint, a fresh pinned 19.44 `/Od /Ob0` object passed
+210/210 E8 target/order checks, 53/53 switch-table alias relationships, and
+34/34 primary opcode coverage. The stack frame was `0x534`; in-body DIR32
+relocations were 38, matching the native PE HIGHLOW count. That snapshot was
+12,117/12,140 bytes and 2,480/2,490 instruction heads. The newer split-loop-
+exit experiment below supersedes those body metrics.
 
 ## Opcode-9 style-one state update (2026-12-06)
 
@@ -196,9 +196,25 @@ with 1 and, on equality, writes `-1` to `Bullet+0x34` before the high-bit
 animation-flag handling. This is the native conditional sequence at
 `0x0047F691..0x0047F6A6`; the natural C++ path now expresses the same condition
 and member update. It adds no helper call and preserves the native 210-call
-order and switch-table aliases. The parent remains NONEXACT; refresh the focused
-body/instruction diagnostic after this checkpoint rather than treating the
-preceding 12,117/12,140 snapshot as the current measurement.
+order and switch-table aliases.
+
+## Type-27 scoped switch and distinct loop exits (2026-12-06)
+
+The Type-0 and Type-1 `Laser*Parameters` objects now live in independent nested
+case scopes. The switch emits direct equality branches to the two constructors;
+there are no label trampolines and no additional destructor call. Type-0 normal
+completion falls through to the default label and then a shared `laser_type0_done`
+loop exit. Type-1 normal completion branches to `laser_type1_done`. Cancellation
+continues from inside each object scope, so the destructor runs before the loop
+continues. This matches the native distinction between Type-0/default and
+Type-1 normal exits while preserving the native `0x534` stack frame.
+
+A fresh pinned 19.44 `/Od /Ob0` compile from the production source passes
+210/210 E8 target/order checks, 53/53 switch-table alias relationships, and
+34/34 primary opcode coverage. The frame is `0x534`; in-body DIR32 relocations
+are 38/38 against native PE HIGHLOW fields. The body is 12,119/12,140 bytes
+and 2,479/2,490 instruction heads. The parent remains NONEXACT: the remaining
+21-byte / 11-head body gap and exact relocation positions are unresolved.
 
 ## Language-mode experiment
 
@@ -212,12 +228,13 @@ mismatch, not a reason to use assembly or synthetic padding.
 
 ## Remaining source/compiler frontier
 
-Opcode 27 remains the active parent frontier. The Type-1 non-cancel path is
-now correctly a loop continuation. The native type-0 cleanup CFG still has
-separate cancel and non-cancel exits while the candidate merges the cleanup
-path. The Type-1 threshold operand order now matches the original instructions.
-The Type-0 cancel/non-cancel cleanup split remains open; reconcile it without
-introducing an extra EH cleanup call.
+Opcode 27 remains part of the active parent frontier, but its Laser dispatch
+and cleanup topology now match the native branch order: Type-0/default normal
+completion shares one loop exit, Type-1 has a separate loop exit, and both
+cancel paths destroy their scoped parameter object before continuing. The
+Type-1 threshold operand order still matches the original `COMISS` behavior.
+The remaining body/relocation mismatches are not yet exact; opcode 6's
+C++20 assignment sequencing remains a known compiler-order difference.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because
