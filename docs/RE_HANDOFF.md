@@ -56,20 +56,22 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,119/12,140 bytes (2,479/2,490 instruction heads; 21-byte gap). The
+at 12,160/12,140 bytes (2,491/2,490 instruction heads; 20-byte overrun). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
-and 30 are restored. Opcode-9 enemy-animation operand loads now follow native
-call order. Opcode-27 subtype dispatch is a nested C++ switch with direct equality
-branches. Type-0/default normal completion shares one loop exit, Type-1 has a
-separate loop exit, and each cancel path destroys its scoped parameter object
-before continuing. The stack frame is `0x534`; the latest in-body DIR32 count
-is 38/38 against native PE HIGHLOW fields. Opcode 9 also restores the native
-Opcode 10 now restores the native `operand_10 == 1` conditional
-`cancel_script = -1` update before `cancel(0)`. The parent remains NONEXACT, with a
-21-byte / 11-instruction body gap and unresolved relocation positions. Keep
-this single function active until its complete canonical body and relocations are exact
+and 30 are restored. Opcode 9 now follows native raw-operand and argument-staging order in both
+high-bit and low-bit paths: it uses the full 32-bit type for style indexing,
+keeps color in `field_4e`, and stages the animation pointer/file/child-script
+locals in native order. Opcode 10 restores the native `operand_10 == 1`
+conditional `cancel_script = -1` update before `cancel(0)`. Opcode-27 subtype
+dispatch is a nested C++ switch with direct equality branches. Type-0/default
+normal completion shares one loop exit, Type-1 has a separate loop exit, and
+each cancel path destroys its scoped parameter object before continuing. The
+stack frame is `0x534`; the latest in-body DIR32 count is 39 against 38 native
+PE HIGHLOW fields. The parent remains NONEXACT, with a 20-byte / one-instruction
+overrun and one extra relocation. Keep this single function active until its
+complete canonical body and relocations are exact
 before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.

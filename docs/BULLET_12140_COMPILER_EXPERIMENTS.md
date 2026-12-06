@@ -168,12 +168,18 @@ object scopes and run the matching destructor. On normal completion, Type-0
 falls through to the same loop-exit block as the default case; Type-1 uses a
 separate loop-exit block, matching the native CFG.
 
-The opcode-9 high-bit animation-file path now obtains the enemy controller
-before reading the type/script operands, then resolves the animation file
-before loading the script operand. The style path reads its second 16-bit
-operand with the native signed-word load before applying the `0x7fff` mask.
-These order and width details match the original instruction sequence rather
-than merely preserving the same call multiset.
+The opcode-9 high-bit animation-file path obtains the enemy controller
+before reading the type/script operands, resolves the animation file before
+loading the script operand, and materializes the animation pointer in its own
+local before staging the `load_script` arguments. The low-bit style path uses
+the signed 32-bit command operand directly for `bullet_radius` and
+`type_to_script`, and uses the masked `field_4e` member directly for color
+lookups rather than introducing redundant `type` and `color` locals. The
+child-script condition and second load both index `bullet_styles` with the raw
+32-bit command operand; the file pointer is materialized before the second
+child-script load, matching the native argument-staging order. These are
+source-level lifetime and operand-width corrections, not just call-multiset
+matches.
 
 Opcode 16 now uses the signed 32-bit `operand_14` value. Its non-positive path
 sets `field_38` from `operand_10`; positive repeat handling tests `field_3c`
@@ -198,6 +204,28 @@ transition using the signed 32-bit operand alias, then executes the existing
 natural C++ cancel call. This corrects the prior note's misattribution to
 opcode 9: the sequence is the primary opcode-10 case immediately after the
 opcode-9 branch. It introduces no new helper call.
+
+## Opcode-9 raw operands and argument staging (2026-12-06)
+
+The high-bit path now gives the animation pointer a local lifetime before
+`load_script`, matching the native stack staging for the two call arguments.
+The low-bit path no longer stores the command type or color into extra locals:
+`bullet_radius` and `type_to_script` consume the signed 32-bit command operand
+at their native use sites, while color lookups consume `field_4e` directly.
+The child-script test and reload both use the full 32-bit command operand as
+the style index. Inside the true branch, the file pointer is obtained first,
+then the child-script value is loaded into its own local before `spawn`.
+This reproduces the native re-read after `bullet_controller()` rather than
+reusing a pre-call local value.
+
+A fresh pinned 19.44 `/Od /Ob0` compile from production source passes 210/210
+E8 target/order checks, all 53 switch-table alias relationships, and 34/34
+primary opcode coverage. The stack frame is `0x534`. The body is
+12,160/12,140 bytes and 2,491/2,490 instruction heads; in-body DIR32 count is
+39 against 38 native PE HIGHLOW fields. The opcode-9 high-bit and low-bit
+instruction sequences now align with the native branch sequence, but the
+parent remains NONEXACT because the body is 20 bytes longer, has one extra
+instruction head, and has one extra in-body relocation.
 
 ## Type-27 scoped switch and distinct loop exits (2026-12-06)
 
@@ -229,13 +257,15 @@ mismatch, not a reason to use assembly or synthetic padding.
 
 ## Remaining source/compiler frontier
 
-Opcode 27 remains part of the active parent frontier, but its Laser dispatch
-and cleanup topology now match the native branch order: Type-0/default normal
-completion shares one loop exit, Type-1 has a separate loop exit, and both
-cancel paths destroy their scoped parameter object before continuing. The
-Type-1 threshold operand order still matches the original `COMISS` behavior.
-The remaining body/relocation mismatches are not yet exact; opcode 6's
-C++20 assignment sequencing remains a known compiler-order difference.
+Opcode 27's Laser dispatch and cleanup topology match the native branch
+order: Type-0/default normal completion shares one loop exit, Type-1 has a
+separate loop exit, and both cancel paths destroy their scoped parameter object
+before continuing. The Type-1 threshold operand order still matches the
+original `COMISS` behavior. Opcode 9 now follows the native raw-operand,
+controller/file, and argument-staging order. The current parent is still
+NONEXACT at 12,160/12,140 bytes, 2,491/2,490 instruction heads, and 39/38
+in-body DIR32/PE HIGHLOW relocations. Opcode 6's C++20 assignment sequencing
+remains a known compiler-order difference.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because

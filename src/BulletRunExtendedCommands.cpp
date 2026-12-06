@@ -270,14 +270,13 @@ void Bullet::run_extended_commands() {
                     controller->animation_file(enemy_type);
                 const std::int32_t enemy_script =
                     static_cast<std::int32_t>(command->operand_14_word & 0x7fffu);
-                animation_file->load_script(animation, enemy_script);
+                Animation* const script_animation = animation;
+                animation_file->load_script(script_animation, enemy_script);
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
             } else {
                 field_4c = static_cast<std::int16_t>(command->operand_10_word);
                 field_4e = static_cast<std::int16_t>(command->operand_14) & 0x7fff;
-                const std::int32_t type = static_cast<std::int32_t>(command->operand_10_word);
-                const std::int32_t color = field_4e;
-                const float radius = bullet_radius(type);
+                const float radius = bullet_radius(command->operand_10);
                 size.y = radius;
                 size.x = radius;
                 draw_group = bullet_styles[field_4c].draw_group;
@@ -286,15 +285,17 @@ void Bullet::run_extended_commands() {
                 animation->set_field_5e0(bullet_animation_script);
                 animation->user_data = this;
                 context->bullet_controller()->file->load_script(
-                    animation, type_to_script(type));
+                    animation, type_to_script(command->operand_10));
                 flags.bits |= 0x10;
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
                 animation_handle.retire();
-                const std::uint32_t child_script = bullet_styles[field_4c].child_script;
-                if (child_script != 0) {
-                    animation_handle = context->bullet_controller()->file->spawn(
-                        nullptr, static_cast<std::int32_t>(child_script), position,
-                        0.0f, -1, nullptr);
+                if (bullet_styles[command->operand_10].child_script != 0) {
+                    AnimationFile* const file = context->bullet_controller()->file;
+                    const std::uint32_t child_script =
+                        bullet_styles[command->operand_10].child_script;
+                    animation_handle = file->spawn(
+                        nullptr, static_cast<std::int32_t>(child_script),
+                        position, 0.0f, -1, nullptr);
                 }
 
                 switch (bullet_styles[field_4c].cancel_type) {
@@ -302,7 +303,7 @@ void Bullet::run_extended_commands() {
                     cancel_script = static_cast<std::int32_t>(field_4e) * 2 + 6;
                     break;
                 case 1:
-                    cancel_script = color < 8 ? bullet_cancel_scripts_by_color[color] : 0;
+                    cancel_script = field_4e < 8 ? bullet_cancel_scripts_by_color[field_4e] : 0;
                     break;
                 case 2:
                     cancel_script = -1;
@@ -318,8 +319,8 @@ void Bullet::run_extended_commands() {
                     cancel_script = 0x0e;
                     break;
                 case 6:
-                    cancel_script = color < 16
-                        ? static_cast<std::int32_t>(bullet_styles[field_4c].colors[color].words[3])
+                    cancel_script = field_4e < 16
+                        ? static_cast<std::int32_t>(bullet_styles[field_4c].colors[field_4e].words[3])
                         : 0;
                     flags.bits |= 0x10;
                     break;
