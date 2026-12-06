@@ -34,18 +34,23 @@ which share the original 16-byte getter body at `0x0040C300`.
 
 - `verify-bullet-command-call-coverage.py`: 34/34 primary command IDs remain
   represented in the natural C++ switch.
-- The current focused object is 12,388 bytes with 314 COFF relocations and
-  208 REL32 call sites.
-- `verify-bullet-run-extended-candidate-roles.py` maps known source symbols
-  and folded getter aliases against original PE E8 targets. Unknown symbols
-  are reported separately; the script deliberately does not grant exact credit.
+- The current focused object has a 12,228-byte complete contribution: 12,016 body
+  bytes plus the three real 34+8+11 switch tables. The native contribution is
+  12,352 bytes; the body gap is 124 bytes and 22 instruction heads.
+- `verify-bullet-command-candidate-roles.py` now verifies 210/210 REL32 targets
+  in original call-site order, all 53 switch entries and alias partitions, 34/34
+  primary opcodes, and reports the remaining stack/relocation/body differences.
+- The current frame is 0x51C versus native 0x534; body DIR32 count is 44 versus
+  38 native PE HIGHLOW fields. The parent remains NONEXACT and receives zero
+  byte credit.
 
 ## Remaining source/compiler frontier
 
-The next work is the command-9 style-animation path and its helper ownership:
-`GameRandom::signed_unit`, `Motion::set_position`, `add_angles`,
-`Angle::operator=(float)`, the `HitCtrlInf` construction path, and the
-ECL-record storage address path. Each must be tied to the original call-site
-dataflow before changing C++ expressions. The parent remains NONEXACT and
-must not be promoted until all 12,140 body bytes, complete contribution,
-and relocation roles pass the canonical comparator.
+The remaining largest case-local differences are command 2 (57 bytes/8
+instructions short), command 4 (62 bytes/8 instructions short), command 6
+(31 bytes/4 instructions long), command 13 (29 bytes/7 instructions long),
+and command 27 (59 bytes/5 instructions short). Continue by comparing their
+native stack-slot lifetimes, exact call-site order and instruction sequences;
+do not alter already converged cases. The parent remains NONEXACT until all
+12,140 body bytes, complete contribution and relocation positions pass the
+canonical comparator.

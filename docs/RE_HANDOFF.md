@@ -51,11 +51,15 @@ native XMM1 reloads; the native 49+31 switch CFG and 123 call roles pass.
 Do not repeat the VM migration staging. Its retained staged objects and
 receipts are under `.analysis/native-vm-migration-staging/validated/`, and
 the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
-The next focus is `th20::NativeParticleGridGroup::update` at
-`0x0045C360` (2,884 bytes), in
-`src/AnimationParticleGridUpdate2884.cpp`. It remains NONEXACT. Keep this
-single function active until its complete canonical body is exact before
-moving on.
+The current focus is `th20::Bullet::run_extended_commands()` at
+`0x0047DCF0` (12,140 bytes), in
+`src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
+C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
+relationships match in a fresh candidate object, but the body remains NONEXACT
+at 12,016/12,140 bytes (2,468/2,490 instruction heads; 124-byte gap). Keep this single function active until its complete
+canonical body and relocations are exact before moving on. The focused audit is
+`scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
+cold replay for this work.
 
 ## Where to resume
 

@@ -2,6 +2,43 @@
 
 The original `Bullet::run_extended_commands()` at `0x0047DCF0` is **SOURCE-PRESENT, with all 34/34 primary command IDs represented, and still NONEXACT** in `src/BulletRunExtendedCommands.cpp`. Every original primary ID `0..33` has a maintained C++ case. The three original shared no-op IDs (5, 14, 28) retain their common advance behavior; the other 31 IDs have gameplay handlers. This is complete primary opcode source coverage, not a claim that the 12,140-byte parent is byte-exact.
 
+
+## 2026-12-06: whole-parent E8 target multiset and switch aliases restored
+
+A fresh pinned-MSVC `/Od /Ob0` compile of the maintained natural-C++ source now
+has **210/210 original E8 target roles**: every candidate REL32 symbol resolves to
+the same original physical destination with the same multiplicity as the immutable
+12,140-byte PE body. The 53 after-RET dispatch pointers also preserve the original
+alias partitions exactly:
+
+- Primary 34-entry table: 32 distinct entries; IDs 5/14/28 share one entry
+- Command-4 subtype table: seven distinct entries; subtypes 1/4 share one entry
+- Command-9 style table: eleven distinct entries, all distinct
+
+`scripts/verify-bullet-command-candidate-roles.py` reproduces this check from the
+fresh COFF object and original PE. It also checks the 34/34 natural-C++ primary
+opcode parser and reports, rather than hides, the remaining whole-body gap.
+
+The current fresh diagnostic object has a **12,016-byte / 2,468-instruction**
+body versus the original **12,140-byte / 2,490-instruction** body. Its complete
+code/table contribution is **12,228 bytes** versus 12,352 native bytes. The original
+stack frame is `0x534`; the current candidate frame is `0x51C`. Candidate in-body
+DIR32 fields (44) and native PE HIGHLOW fields (38) still differ in count and
+position. The remaining body gap is 124 bytes and 22 instruction heads. Therefore
+the parent remains NONEXACT and receives zero byte credit; matching every E8
+target in original call-site order and all switch alias partitions is structural
+progress, not canonical byte acceptance.
+
+The natural source changes behind this checkpoint are grounded in native
+compiler/ABI evidence: an aligned 64-bit flag result recovers `__allshl` and
+dynamic 8-byte stack alignment; the existing legacy `shared_ptr<EtamaArgInf>`
+move specialization restores the ESI-backed by-value temporary; command 13
+preserves the raw operand word and one native metadata pointer. Opcode 18 now
+relies on the real `Angle::operator=` normalization instead of duplicating wrap
+logic. Commands 4, 9, 18 and 27 have their native branch/call ordering; the
+command-4 nested labels follow the original 8-entry table. No assembly, synthetic
+opcode, or padding is used.
+
 ## All original primary commands
 
 | Native command IDs | Current natural-C++ behavior |
