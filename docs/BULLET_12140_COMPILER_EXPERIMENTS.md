@@ -119,9 +119,44 @@ introduced an extra destructor cleanup call and enlarged the frame to `0x53C`.
 The `if/else` form restores the native `0x534` frame and the full 210-call
 target sequence. Remaining differences are still material: the type-0 normal
 cleanup is shared in the candidate where the native has distinct exit blocks,
-the type-1 threshold compares have different operand ordering, and the parent
-still has a 13-byte / 11-instruction body gap plus 40 candidate DIR32 fields
-versus 38 native PE HIGHLOW fields. No exactness or byte credit is claimed.
+the type-1 threshold compares have different operand ordering. At this
+intermediate probe snapshot, the parent had a 13-byte / 11-instruction body
+gap and 40 candidate DIR32 fields versus 38 native PE HIGHLOW fields. No
+exactness or byte credit was claimed; later cleanup/sentinel/integer-operand
+experiments are recorded below.
+
+## Command sentinel, integer timer operands, and split Laser cleanup (2026-12-06)
+
+The native loop checks the 32-bit command opcode at `BulletCommand+0x20`
+for zero immediately after the vector lookup. Ghidra expresses this as
+`if (local_194 == 0) goto LAB_00480c3f`; the machine code is the compare and
+exit branch at `0x0047DDC2..0x0047DDCB`. The zero opcode is a stream terminator,
+so the earlier natural-C++ dispatcher was missing this early return even though
+its switch table still contains the unreachable opcode-0 body. The separate
+flags check at `BulletCommand+0x24` remains conditional on a zero flags word.
+
+The native operands for opcodes 8, 11, 26 and 30 are consumed as 32-bit integer
+words, not converted from IEEE floats. In particular, the native decompiler
+shows `(int)local_188[4] < 1` for opcodes 26 and 30, and the original instructions
+compare the word at `+0x10` directly against zero (`0x0047EFE1` and
+`0x0047F069`). Opcode 8 copies the raw word into its timer; opcode 11 passes the
+raw integer to the sound request. The source now uses `operand_10` for these
+paths, avoiding the extra `CVTTSS2SI`/`COMISS` sequences produced by the float
+aliases.
+
+The Type-0 and Type-1 Laser records now use nested natural C++ scopes. A cancel
+branch performs `cancel(0)` and continues from inside the object scope; the
+non-cancel path exits the scope and jumps to a shared `laser_command_done`
+continuation. This makes MSVC emit the two distinct destructor paths per type
+and the shared normal-completion loop exit found in the original CFG. RAII
+still owns all destruction; no assembly, padding, or synthetic bytes are used.
+
+A fresh pinned 19.44 `/Od /Ob0` object now passes 210/210 E8 target/order checks,
+53/53 switch-table alias relationships, and 34/34 primary opcode coverage. The
+stack frame is `0x534`, and in-body DIR32 relocations are 38/38 against the
+native PE HIGHLOW count. The body is 12,127/12,140 bytes and 2,481/2,490
+instruction heads. The parent remains NONEXACT; the remaining 13-byte / 9-head
+gap and exact relocation positions are still under investigation.
 
 ## Language-mode experiment
 
