@@ -325,10 +325,11 @@ native instruction-for-instruction.
 Opcode 7's sentinel branch now calls
 `context->player()->direction_to(position)` directly rather than spilling a
 `Player*` local. This removes the pointer reload and restores the native
-register/dataflow shape around `0x47FD90`. The body is now 12,136/12,140 bytes
-and 2,492/2,490 instruction heads; the frame remains `0x53C` versus native
-`0x534`. The parent remains NONEXACT with a four-byte body deficit, two extra
-instruction heads, and an eight-byte frame overrun.
+register/dataflow shape around `0x47FD90`. A fresh compile after the flag-mask
+and player-call changes is 12,139/12,140 bytes and 2,493/2,490 instruction
+heads; the frame remains `0x53C` versus native `0x534`. The parent remains
+NONEXACT with a one-byte body deficit, three extra instruction heads, and an
+eight-byte frame overrun.
 
 ## C++ sequencing and intrinsic experiments (2026-12-06)
 
