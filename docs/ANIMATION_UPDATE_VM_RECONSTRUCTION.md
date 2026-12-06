@@ -2104,76 +2104,30 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The original-path staged closure now includes 405/494 existing providers
-(1,656/1,745 units), plus the complete VM as a separate staged unit.
-The 253-provider checkpoint included the complete AnimationDrawBoss
-parent and the large Animation mode/rendering children. The latest
-continuation adds Animation handle/particle/pool/renderer/ribbon owners,
-then Timer, PlayerShot, Card, Enemy, Graphics, Item, Laser, and WeaponStone
-providers. Substantial newly revalidated bodies include AnimationDrawBoss
-(5,993 bytes), AnimationDrawMode8 (4,347), AnimationDrawMode6 (2,769),
-AnimationQuadTextureStates (2,725), AnimationDrawMesh2425 (2,136),
-FrontDrawSecondary (4,179), BulletEmitter (3,735), and several 1-2KB
-gameplay/rendering routines. Each provider was compiled at its original
-source/object path and every declared canonical unit passed; complete
-object/receipt pairs are retained under
-`.analysis/native-vm-migration-staging/validated/`.
+The final original-path migration closure includes all 494/494 existing
+providers and all 1,745/1,745 existing units, plus the VM dispatcher.
+Every provider was compiled at its original source/object path and its
+canonical object/receipt pair was preserved. After installing the
+maintained natural C++ sources and staged artifacts, the final strict
+canonical replay passed 1,747/1,747 units across 495 affected objects;
+all 495/495 receipts were fresh under the final migrated inputs.
 
-The separate VM diagnostic was freshly rerun: original boundary/hash
-39,470 bytes / 8,559 instruction heads / 505 E8 / 55 PE HIGHLOW verified;
-the genuine Timer copy-assignment body passed 29/29 bytes; the isolated
-native-type C++ candidate matched the complete 40,752-byte contribution
-with 721 independently replayed relocations, 505 call sites, and all 161
-switch destinations. SHA-256: `14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829`.
-This remains diagnostic/private evidence, not maintained-source exact credit.
+The maintained `Animation::update` at `0x0042B5D0` is now exact:
+39,470/39,470 function bytes, 40,752/40,752 complete COFF contribution
+bytes, and all 721 relocations. The comparison includes the compiler's
+real dispatch data and contribution extent. The native Timer copy
+assignment is exact at 29/29 bytes; the eight focused VM leaves also
+pass at 305/305 bytes. `scripts/verify-animation-vm-leaves-native.py`
+replays the original PE bodies, instruction boundaries, returns and
+relocations for those leaves.
 
-The staging runner now accepts both `src/` and `probes/` providers.
-`probes/EnemyShotAllocation.cpp` was staged at its original path and all
-eight units passed, including the shared-pointer and control-block routines.
-The temporary migration source and canonical-artifact changes are restored
-after each provider. The maintained VM source and authored credit remain
-withheld until all affected providers and final receipts are accepted.
-Many pre-migration Animation.hpp receipts were already stale before this
-work; use the actual staged receipts rather than rewritten receipt hashes.
+The final migration uses ordinary C++: named Animation flag bitfields,
+the real `Timer::operator=(const Timer&)`, native bool conversion,
+correct child-pointer ownership and the actual `EnemyPattern` type
+traits. There are no assembly stubs or padding bytes. The exact authored
+match is recorded in `functions.csv` and `matches.csv`; the shared
+dependency closure was replayed without an unrelated full cold replay.
 
-## 2026-12-06: native Animation::update migration accepted
-
-The shared native-type migration is now installed in maintained source and
-canonical manifest. `Animation::update` at `0x0042B5D0` is EXACT as natural
-C++: `animation_update_vm_39470` strictly compares 39,470/39,470 coverage
-bytes and 40,752/40,752 complete contribution bytes. The complete
-contribution includes the compiler-generated 644-byte jump table, 636-byte
-opcode map and genuine 2-byte alignment. All 721 relocations are accounted
-for (216 DIR32 / PE HIGHLOW and 505 REL32), all 505 call targets and all
-161 switch destinations agree. Complete contribution SHA-256:
-`14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829`.
-
-The accepted source uses the real `Timer::operator=(const Timer&)` protocol
-at `0x00429280` (29/29 bytes), the observed packed `AnimationFlags`
-bitfields, native bool conversion, and natural child/parent pointer
-lifetimes. `EnemyPattern` now asserts the actual standard-layout, trivial
-copy-construction and trivial-destruction properties; the raw AnimationBase
-copy protocol remains a byte copy.
-
-Final dependency evidence:
-
-- 495 affected object providers / 1,746 header-closure units staged.
-- 1,746/1,746 closure units passed strict canonical comparison; all 495/495
-  object receipts were fresh and matched the final migrated inputs.
-- A second strict replay covering 1,747 units across the 495 affected objects
-  also completed with 1,747/1,747 exact and zero failures.
-- The independent VM leaf verifier passed 8/8 leaves (305/305 bytes),
-  including the 43-byte Color3 constructor, the 29-byte Timer assignment,
-  four Angle interpolation leaves, and two Animation speed setters.
-- `AnimationDrawBoss` passed its full 5,993-byte canonical unit and the
-  independent native CFG/dispatch audit.
-- `scripts/build.py --check`, `scripts/validate-tracking.py --require-target`,
-  and the focused VM/draw-Boss verifiers all passed.
-
-No full-project cold replay was run. Only the captured shared-header
-dependency closure, the VM Boss, and its independently required leaf set
-were strictly replayed. The accepted source/configuration migration is
-committed as `d5d812f3` (`gpt-web: install exact native Animation VM
-reconstruction`). The original staged object/receipt pairs and pre-install
-backup are retained under `.analysis/native-vm-migration-staging/` and
-`.analysis/native-vm-migration-install-backup/` for audit/recovery.
+The previous private/staging milestones above are retained as historical
+notes; this final maintained-source result supersedes their NONEXACT and
+pending-migration status.
