@@ -22,6 +22,14 @@
 #include "SoundInf.hpp"
 #include <cstdint>
 
+// Preserve the original legacy MSVC shared_ptr rvalue-forwarding call.
+// Its concrete specialization is defined by ShotSharedPtrMoveLegacy.cpp.
+namespace std {
+template <>
+shared_ptr<EtamaArgInf>&& move<shared_ptr<EtamaArgInf>&>(
+    shared_ptr<EtamaArgInf>& other) noexcept;
+}
+
 namespace th20 {
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_screen_height_448_56d7c0;
@@ -37,28 +45,24 @@ void __fastcall set_animation_flag_byte_01_one(Animation* animation);
 void __fastcall set_animation_flag_byte_01_two(Animation* animation);
 void Bullet::run_extended_commands() {
     for (;;) {
-        if (field_38 >= 24)
+        if (static_cast<std::int32_t>(field_38) >= 24)
             return;
-        if (field_38 >= metadata->commands.size())
+        if (field_38 >= metadata.get()->commands.size())
             return;
 
-        const BulletCommand& command = metadata->commands[field_38];
-        if (command.opcode == 0)
+        const BulletCommand& command = metadata.get()->commands[field_38];
+        const std::uint32_t opcode = command.opcode;
+        if (opcode == 0)
             return;
 
         if (command.flags == 0) {
-            const std::uint64_t opcode_bit = command.opcode < 64
-                ? (std::uint64_t{1} << command.opcode) : 0;
-            if ((command_flags.bits & ~(opcode_bit | 0x200000100ull)) != 0)
+            alignas(8) const std::uint64_t unhandled_flags = command_flags.bits &
+                ~((std::uint64_t{1} << opcode) | 0x200000100ull);
+            if (unhandled_flags != 0)
                 return;
         }
 
-        if (command.opcode > 33) {
-            ++field_38;
-            continue;
-        }
-
-        switch (command.opcode) {
+        switch (opcode) {
         case 0:
             command_flags.words.low |= 1;
             commands.at(0).timer = 0;
@@ -123,6 +127,9 @@ void Bullet::run_extended_commands() {
                     target_angle + commands.at(12).scalar_14);
                 break;
             case 5:
+                commands.at(3).scalar_14 =
+                    script_random.signed_unit() * command.operand_00;
+                break;
             case 6:
                 commands.at(3).scalar_14 =
                     script_random.signed_unit() * command.operand_00;
@@ -266,15 +273,15 @@ void Bullet::run_extended_commands() {
         case 13: {
             auto spawned_metadata =
                 std::allocate_shared<ShotMetadata>(DebugAllocator<ShotMetadata>{});
+            ShotMetadata* spawned = spawned_metadata.get();
             ShotParameters parameters;
-            spawned_metadata->field_38 =
-                static_cast<std::int16_t>(command.operand_10_word);
-            spawned_metadata->field_44 = command.operand_14_real;
+            spawned->field_38 = static_cast<std::int16_t>(command.operand_10_word);
+            spawned->field_44 = command.operand_14_word;
 
             parameters.position = position;
             parameters.count = static_cast<std::int16_t>(command.operand_18_word);
             parameters.rows = static_cast<std::int16_t>(command.operand_1c_word);
-            const BulletCommand& following = metadata->commands[field_38 + 1];
+            const BulletCommand& following = *(&command + 1);
             parameters.angle = select_bullet_aim(
                 view_index, static_cast<float>(angle), position,
                 command.operand_00, following.operand_0c);
@@ -287,7 +294,7 @@ void Bullet::run_extended_commands() {
             parameters.type = following.operand_10_word;
             parameters.color = following.operand_14_word;
             const bool cancel_after_fire = following.operand_18_real != 0.0f;
-            spawned_metadata->commands = metadata->commands;
+            spawned->commands = metadata.get()->commands;
             context->bullet_controller()->fire(
                 parameters, std::move(spawned_metadata));
             ++field_38;
@@ -327,7 +334,7 @@ void Bullet::run_extended_commands() {
                     } else if (next_angle > 999.0f) {
                         next_angle -= 360.0f;
                     }
-                    angle.value = next_angle;
+                    angle = next_angle;
                 }
             } else {
                 float next_angle = context->player()->direction_to(position) +
@@ -338,7 +345,7 @@ void Bullet::run_extended_commands() {
                 } else if (next_angle > 999.0f) {
                     next_angle -= 360.0f;
                 }
-                angle.value = next_angle;
+                angle = next_angle;
             }
             if (command.operand_04 >= -998.0f)
                 field_24 = command.operand_04;
@@ -406,7 +413,7 @@ void Bullet::run_extended_commands() {
         case 27: {
             if (command.operand_10_real == 0.0f) {
                 LaserType0Parameters parameters;
-                parameters.commands = metadata->commands;
+                parameters.commands = metadata.get()->commands;
                 const BulletCommand& following = *(&command + 1);
                 parameters.position = position;
                 parameters.angle = select_bullet_aim(
@@ -435,7 +442,7 @@ void Bullet::run_extended_commands() {
             }
             if (command.operand_10_real == 1.0f) {
                 LaserType1Parameters parameters;
-                parameters.commands = metadata->commands;
+                parameters.commands = metadata.get()->commands;
                 const BulletCommand& following = *(&command + 1);
                 parameters.position = position;
                 if (command.operand_00 > native_selector_min) {
@@ -595,7 +602,8 @@ void Bullet::run_extended_commands() {
                                        ((command.operand_10_word & 1u) << 1);
             break;
         default:
-            return;
+            ++field_38;
+            continue;
         }
         ++field_38;
     }

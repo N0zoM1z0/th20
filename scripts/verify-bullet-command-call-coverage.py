@@ -120,7 +120,10 @@ def target_e8(pe: bytes, f: dict, address: int) -> int:
 
 
 def primary_switch_case_ids(source: str) -> set[int]:
-    start = source.index("switch (command.opcode)")
+    match = re.search(r"switch\s*\(\s*(?:command\.opcode|opcode)\s*\)", source)
+    if match is None:
+        raise AssertionError("primary opcode switch is missing")
+    start = match.start()
     opening = source.index("{", start)
     depth = 1
     position = opening + 1
