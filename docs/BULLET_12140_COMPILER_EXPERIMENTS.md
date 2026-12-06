@@ -40,9 +40,19 @@ which share the original 16-byte getter body at `0x0040C300`.
 - `verify-bullet-command-candidate-roles.py` now verifies 210/210 REL32 targets
   in original call-site order, all 53 switch entries and alias partitions, 34/34
   primary opcodes, and reports the remaining stack/relocation/body differences.
-- The current frame is 0x534 versus native 0x534; body DIR32 count is 44 versus
+- The current frame is 0x53C versus native 0x534; body DIR32 count is 43 versus
   38 native PE HIGHLOW fields. The parent remains NONEXACT and receives zero
   byte credit.
+
+## Language-mode experiment
+
+A minimal pinned-MSVC probe confirms that `/std:c++20` sequences the assignment
+right operand before the left operand, while `/std:c++14` emits the legacy
+left-first order seen in the native opcode-6 default-coordinate stores. The
+full dispatcher cannot use `/std:c++14` with the installed 14.44 STL: even
+with `_HAS_CXX17=1`, the PMR headers require C++17 language constructs. No
+production language-mode change was made. Opcode 6 remains a compiler-order
+mismatch, not a reason to use assembly or synthetic padding.
 
 ## Remaining source/compiler frontier
 
