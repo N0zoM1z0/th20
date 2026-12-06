@@ -216,12 +216,12 @@ void Bullet::run_extended_commands() {
         case 6: {
             command_flags.words.low |= 0x40;
             commands.at(4).scalar_10 = command.operand_00;
-            if ((command.operand_14_word & 0x20u) == 0) {
-                commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
-                commands.at(4).vector_18.y = native_screen_height_448_56d7c0;
-            } else {
+            if ((command.operand_14_word & 0x20u) != 0) {
                 commands.at(4).vector_18.x = command.operand_04;
                 commands.at(4).vector_18.y = command.operand_08;
+            } else {
+                commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
+                commands.at(4).vector_18.y = native_screen_height_448_56d7c0;
             }
             commands.at(4).word_34 = command.operand_10_word;
             commands.at(4).word_30 = 0;
