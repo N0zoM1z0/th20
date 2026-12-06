@@ -45,10 +45,10 @@ The authored VM credit row is deliberately not yet added. AnimationBinding's
 raw template-copy contract has been prepared in the maintained source.
 
 The captured changed-header closure has 494 existing objects / 1,745 units.
-Original-path staging currently covers 253 providers / 1,450 units, plus
-the complete VM unit; 241 providers / 295 units remain. The complete
-5,993-byte AnimationDrawBoss parent and the large mode/rendering children
-also passed under the proposed native-type interface. Do not run unrelated
+Original-path staging currently covers 354 providers / 1,598 units, plus
+the complete VM unit; 140 providers / 147 units remain. The private native-type
+VM replay also passed its full 40,752-byte contribution and 721 relocations.
+The maintained source still awaits final closure installation. Do not run unrelated
 whole-graph replay. Stage individual affected providers at their original
 source and object paths:
 

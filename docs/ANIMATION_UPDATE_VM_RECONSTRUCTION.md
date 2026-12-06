@@ -2104,40 +2104,31 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The original-path staged closure now includes 253/494 existing providers
-(1,450/1,745 units), plus the complete VM as a separate staged unit.
-Since the 183-provider checkpoint, 70 more original-path providers have
-passed strict canonical replay. This batch includes the complete
-AnimationDrawBoss parent (5,993/5,993 coverage bytes; 6,316/6,316
-complete contribution bytes), AnimationDrawMode8 (4,347 bytes),
-AnimationDrawMode6 (2,769), AnimationDrawMesh2425 (2,136),
-AnimationDrawMode7Setup (1,996), AnimationCornerRotated (1,486),
-AnimationDrawMode6Setup (1,378), AnimationCornerProjection (985),
-AnimationFileSpawn (922), AnimationRendererClassificationAction (806),
-AnimationFileSpriteApply (716), AnimationRendererFileDetach (691),
-AnimationFileSpawnChildUpdate (619), AnimationFileSpawnChild (604),
-AnimationDrawStripMode9 (612), AnimationDrawStripMode11 (534),
-AnimationRendererListUpdate (508/511), AnimationQuadTextureStates
-(2,725), and the Animation pool, ribbon, particle-grid, renderer, and
-file-lifetime owners. Every provider was compiled at its original
-source/object path and all declared canonical units passed.
-
-The earlier 183-provider batches also covered the Animation handle,
-child, geometry, rendering, interpolation and pool paths; Card, Dialogue,
-Enemy, Player, Bullet, Item, Laser, WeaponStone and ECL runtime owners.
-Complete object/receipt pairs remain under
+The original-path staged closure now includes 354/494 existing providers
+(1,598/1,745 units), plus the complete VM as a separate staged unit.
+The 253-provider checkpoint included the complete AnimationDrawBoss
+parent and the large Animation mode/rendering children. The latest
+continuation adds Animation handle/particle/pool/renderer/ribbon owners,
+then Timer, PlayerShot, Card, Enemy, Graphics, Item, Laser, and WeaponStone
+providers. Substantial newly revalidated bodies include AnimationDrawBoss
+(5,993 bytes), AnimationDrawMode8 (4,347), AnimationDrawMode6 (2,769),
+AnimationQuadTextureStates (2,725), AnimationDrawMesh2425 (2,136),
+FrontDrawSecondary (4,179), BulletEmitter (3,735), and several 1-2KB
+gameplay/rendering routines. Each provider was compiled at its original
+source/object path and every declared canonical unit passed; complete
+object/receipt pairs are retained under
 `.analysis/native-vm-migration-staging/validated/`.
 
-The VM itself passed at its original source path: 39,470/39,470 coverage
-bytes and 40,752/40,752 complete contribution bytes, including the
-compiler-generated tables and all 721 relocations. The temporary source
-and canonical-artifact changes were restored after each provider. This
-remains a staged closure, not yet a maintained-source migration: VM
-authored credit and production source changes stay withheld until every
-affected provider and its final receipt are accepted.
+The separate VM diagnostic was freshly rerun: original boundary/hash
+39,470 bytes / 8,559 instruction heads / 505 E8 / 55 PE HIGHLOW verified;
+the genuine Timer copy-assignment body passed 29/29 bytes; the isolated
+native-type C++ candidate matched the complete 40,752-byte contribution
+with 721 independently replayed relocations, 505 call sites, and all 161
+switch destinations. SHA-256: `14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829`.
+This remains diagnostic/private evidence, not maintained-source exact credit.
 
-Many earlier baseline Animation.hpp receipts were already stale before this
-migration (292 objects in the captured closure); restoring those unchanged
-original artifacts does not make them fresh. Continue using real staged
-receipts, not rewritten receipt hashes. The maintained tracking ledger
-remains unchanged until the full affected scope is ready.
+The temporary migration source and canonical-artifact changes are restored
+after each provider. The maintained VM source and authored credit remain
+withheld until all affected providers and final receipts are accepted.
+Many pre-migration Animation.hpp receipts were already stale before this
+work; use the actual staged receipts rather than rewritten receipt hashes.
