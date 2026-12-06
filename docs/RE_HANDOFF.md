@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,139/12,140 bytes (2,493/2,490 instruction heads; 1-byte deficit). The
+at 12,135/12,140 bytes (2,491/2,490 instruction heads; 5-byte deficit). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
@@ -72,10 +72,12 @@ Opcode 25 now uses the shared post-switch increment; opcode 29 matches the
 native `xorps` / `COMISS` / `JBE` compare sequence and negative-branch radius
 local. Opcode 23 now snapshots the three position words before `at(12)` via
 aggregate assignment. In-body DIR32 relocations are 38/38 against native PE
-HIGHLOW fields; the candidate has 2,493 instruction heads versus 2,490 native.
-The body is one byte short and the frame is `0x53C` versus native `0x534`.
-The native flag-mask opcode reload and opcode-7 direct player call chain are
-restored. Opcode 6's two pointer spills after `at(4)` remain active. A C++14
+HIGHLOW fields; the candidate has 2,491 instruction heads versus 2,490 native.
+The body is five bytes short and the frame is `0x53C` versus native `0x534`.
+Opcode 33 is now ordered after the default label and before no-op opcodes 5/14/28,
+so its flag update falls through to the shared increment like native. The native
+flag-mask opcode reload and opcode-7 direct player call chain are restored.
+Opcode 6's two pointer spills after `at(4)` remain active. A C++14
 compatibility-shim probe reproduces the local opcode-6 assignment order but
 changes the whole function's PMR code generation and seven call-target order
 relationships, so production remains C++20. Do not move to another function

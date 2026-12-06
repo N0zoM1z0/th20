@@ -325,11 +325,11 @@ native instruction-for-instruction.
 Opcode 7's sentinel branch now calls
 `context->player()->direction_to(position)` directly rather than spilling a
 `Player*` local. This removes the pointer reload and restores the native
-register/dataflow shape around `0x47FD90`. A fresh compile after the flag-mask
-and player-call changes is 12,139/12,140 bytes and 2,493/2,490 instruction
-heads; the frame remains `0x53C` versus native `0x534`. The parent remains
-NONEXACT with a one-byte body deficit, three extra instruction heads, and an
-eight-byte frame overrun.
+register/dataflow shape around `0x47FD90`. A fresh compile after the flag-mask,
+player-call, and opcode-33 tail changes is 12,135/12,140 bytes and
+2,491/2,490 instruction heads; the frame remains `0x53C` versus native
+`0x534`. The parent remains NONEXACT with a five-byte body deficit, one extra
+instruction head, and an eight-byte frame overrun.
 
 ## C++ sequencing and intrinsic experiments (2026-12-06)
 
@@ -393,6 +393,20 @@ contribution and section layout substantially. These probes are not adopted.
 Removing `alignas(8)` from the 64-bit flag local has no effect: the current
 frame remains `0x53C`.
 
+## Opcode-33 fallthrough layout (2026-12-06)
+
+The final switch labels are now ordered as default, opcode 33, then the
+no-op opcodes 5/14/28. This is a semantic-preserving switch-label reorder:
+the default path still increments and continues, opcode 33 still updates the
+high flag word and reaches the shared post-switch increment, and the no-op
+cases still use that same increment. Pinned MSVC now places the opcode-33
+flag update immediately before the shared loop tail, matching the native
+fallthrough shape and removing two instruction heads / four bytes from the
+previous candidate. A fresh object retains 210/210 E8 target order, 53/53
+switch-table alias relationships, 34/34 primary opcode coverage, and 38/38
+in-body relocations. The parent is now 12,135/12,140 bytes and 2,491/2,490
+instruction heads; the remaining frame is `0x53C` versus native `0x534`.
+
 ## Remaining source/compiler frontier
 
 Opcode 27's Laser dispatch and cleanup topology match the native branch
@@ -404,7 +418,7 @@ controller/file, and argument-staging order. Opcode 25 routes through the
 shared post-switch increment. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. A fresh production compile
-is NONEXACT at 12,139/12,140 bytes with 2,493/2,490 instruction heads and 38/38
+is NONEXACT at 12,135/12,140 bytes with 2,491/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 6's lvalue lifetime still causes pointer spills;
 C++20 direct assignment instead spills the RHS values, while `memcpy` removes
