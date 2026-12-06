@@ -357,6 +357,41 @@ extra helper calls or stack temporaries. None is adopted. Moving the 64-bit
 flag local between function and loop scopes also leaves the `0x53C` frame
 unchanged.
 
+## C++14 assignment-order and helper ABI probes (2026-12-06)
+
+The direct C++20 form for opcode 6,
+`commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4`,
+loads the constant before the `at(4)` call and spills that float to a local.
+The corresponding y assignment behaves the same. This candidate is
+12,146/12,140 bytes with 2,491/2,490 instruction heads and a `0x53C` frame;
+it is not closer overall than the production lvalue-reference form.
+
+A C++14 compile using a local, minimal PMR compatibility shim makes the same
+direct member assignments emit the native opcode-6 call/load/store order:
+`call at(4)`, `movss` from the native width constant, `movss [eax+0x18]`, then
+the equivalent height sequence at `+0x1C`. This confirms the source-order
+cause is the C++17 assignment sequencing rule, not a guessed MSVC register
+allocation effect. However, the shim changes the standard allocator/template
+implementation: the whole direct-assignment candidate is only 10,093/12,140
+bytes and 2,178/2,490 instruction heads, with a `0x2B4` frame and seven E8
+target-order mismatches. It is a local compiler experiment, not a production
+candidate.
+
+The installed 14.44 PMR header is not directly usable under `/std:c++14`.
+Enabling `_HAS_CXX17` exposes C++17-only syntax throughout the STL include
+closure (`type_traits`, `atomic`, `utility`, `tuple`, `vector`, `xmemory`,
+`xstring`, `memory`, and related headers). A local compatibility shim can
+compile the function, but cannot preserve the real PMR implementation or its
+code generation. No production language-mode change was made.
+
+Additional natural-C++ attempts using `ExtendedCommand` member setters,
+`__fastcall`/`__vectorcall` helpers, write-through proxy objects, and compiler
+barriers still materialize pointer/value temporaries or add helper calls under
+`/Od`. `/Ob1`/`/O1` can remove some spills, but changes the function's call
+contribution and section layout substantially. These probes are not adopted.
+Removing `alignas(8)` from the 64-bit flag local has no effect: the current
+frame remains `0x53C`.
+
 ## Remaining source/compiler frontier
 
 Opcode 27's Laser dispatch and cleanup topology match the native branch
@@ -367,12 +402,15 @@ original `COMISS` behavior. Opcode 9 follows the native raw-operand,
 controller/file, and argument-staging order. Opcode 25 routes through the
 shared post-switch increment. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
-words before `at(12)` through aggregate assignment. The parent remains
-NONEXACT at 12,136/12,140 bytes with 2,492/2,490 instruction heads and 38/38
+words before `at(12)` through aggregate assignment. A fresh production compile
+is NONEXACT at 12,139/12,140 bytes with 2,493/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 6's lvalue lifetime still causes pointer spills;
-`memcpy` removes them only by replacing the native float moves with integer
-moves and is not adopted.
+C++20 direct assignment instead spills the RHS values, while `memcpy` removes
+the pointer spill only by replacing native float moves with integer moves.
+The C++14 direct-assignment probe matches the local opcode-6 order but changes
+the whole function and its PMR ABI/code generation, so none of these forms is
+adopted.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because
