@@ -85,17 +85,29 @@ native lifetimes:
 - Type 1 initializes its flags from the low byte plus bit 1, copies position
   and type/color, extracts the cancel bit and command index with signed shifts,
   performs the three-threshold angle selection, then advances the pointer before
-  copying the four timing words and the width/radial-offset fields. Cancellation
-  continues the loop; the non-cancel path returns from the function.
+  copying the four timing words and the width/radial-offset fields. Both
+  cancel and non-cancel paths destroy the parameter record and continue the
+  command loop; neither path returns from the function.
 
 The maintained C++ source now expresses these as separate natural `if/else`
-branches. A nested C++ `switch` probe preserved the branch semantics but
+branches. The original PE settles the Type-1 exit semantics: the call at
+`0x0047FF0C` is followed by a cancel branch at `0x0047FF2F` and a no-cancel
+branch at `0x0047FF54`. Both execute `LaserType1Parameters` destruction; the
+no-cancel path jumps through `0x0047FF67` to the loop header at `0x0047DD36`.
+The earlier source `return` was therefore incorrect. A pinned 19.44 `/Od /Ob0`
+scratch compile using `if (cancel_after_fire != 0) cancel(0); continue;`
+retains 210/210 E8 roles, all 53 switch aliases, all 34 primary opcodes and
+the native `0x534` stack frame. Its body is 12,127/12,140 bytes and 2,479/2,490
+instruction heads, with 40 in-body DIR32 fields versus 38 native PE HIGHLOW
+fields. This is a semantic correction, not an exactness claim.
+
+A nested C++ `switch` probe preserved the branch semantics but
 introduced an extra destructor cleanup call and enlarged the frame to `0x53C`.
 The `if/else` form restores the native `0x534` frame and the full 210-call
 target sequence. Remaining differences are still material: the type-0 normal
 cleanup is shared in the candidate where the native has distinct exit blocks,
 the type-1 threshold compares have different operand ordering, and the parent
-still has a 9-byte / 11-instruction body gap plus 40 candidate DIR32 fields
+still has a 13-byte / 11-instruction body gap plus 40 candidate DIR32 fields
 versus 38 native PE HIGHLOW fields. No exactness or byte credit is claimed.
 
 ## Language-mode experiment
@@ -110,10 +122,11 @@ mismatch, not a reason to use assembly or synthetic padding.
 
 ## Remaining source/compiler frontier
 
-Opcode 27 remains the active parent frontier. Its native type-0 cleanup CFG
-has separate cancel and non-cancel exits; the current candidate merges the
-normal cleanup path. Its type-1 threshold comparisons also need native operand
-ordering. Reconcile those paths without introducing an extra EH cleanup call.
+Opcode 27 remains the active parent frontier. The Type-1 non-cancel path is
+now correctly a loop continuation. The native type-0 cleanup CFG still has
+separate cancel and non-cancel exits while the candidate merges the cleanup
+path. The Type-1 threshold comparisons also need native operand ordering.
+Reconcile those paths without introducing an extra EH cleanup call.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because

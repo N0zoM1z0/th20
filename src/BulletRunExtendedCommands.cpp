@@ -448,11 +448,9 @@ void Bullet::run_extended_commands() {
                 parameters.radial_offset = command->operand_04;
                 context->laser_controller()->create_laser(1, &parameters);
                 ++field_38;
-                if (cancel_after_fire != 0) {
+                if (cancel_after_fire != 0)
                     cancel(0);
-                    continue;
-                }
-                return;
+                continue;
             } else {
                 continue;
             }
