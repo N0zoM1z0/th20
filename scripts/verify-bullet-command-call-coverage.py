@@ -247,7 +247,7 @@ def main() -> None:
     assert "std::allocate_shared<ShotMetadata>" in partial_source
     assert "context->bullet_controller()->fire(" in partial_source
     assert "EnemySpawn parameters;" in partial_source
-    assert "context->enemy_controller()->create(command.script, parameters, nullptr)" in partial_source
+    assert re.search(r"context->enemy_controller\(\)->create\(command(?:\.|->)script, parameters, nullptr\)", partial_source)
     print("PASS maintained natural-C++ primary opcode switch: 34/34 IDs, 31 gameplay handlers + 3 shared no-op IDs")
 
     print(f"PASS entire original Bullet Boss {BYTES}B / {len(ops)} i386, "

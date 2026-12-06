@@ -50,9 +50,9 @@ void Bullet::run_extended_commands() {
         if (field_38 >= metadata.get()->commands.size())
             return;
 
-        const BulletCommand& command = metadata.get()->commands[field_38];
-        const std::uint32_t opcode = command.opcode;
-        if (command.flags == 0) {
+        const BulletCommand* command = &metadata.get()->commands[field_38];
+        const std::uint32_t opcode = command->opcode;
+        if (command->flags == 0) {
             alignas(8) const std::uint64_t unhandled_flags = command_flags.bits &
                 ~((std::uint64_t{1} << opcode) | 0x200000100ull);
             if (unhandled_flags != 0)
@@ -61,7 +61,7 @@ void Bullet::run_extended_commands() {
 
         switch (opcode) {
         case 1:
-            animation->interrupt(static_cast<std::int16_t>(command.operand_10) + 7);
+            animation->interrupt(static_cast<std::int16_t>(command->operand_10) + 7);
             state = 2;
             position -= velocity * 4.0f;
             ++field_38;
@@ -73,9 +73,9 @@ void Bullet::run_extended_commands() {
             break;
         case 2: {
             command_flags.words.low |= 4;
-            commands.at(1).scalar_10 = command.operand_00;
-            const float aim_angle_step = command.operand_08;
-            const float aim_speed_step = command.operand_04;
+            commands.at(1).scalar_10 = command->operand_00;
+            const float aim_angle_step = command->operand_08;
+            const float aim_speed_step = command->operand_04;
             const float current_angle = static_cast<float>(angle);
             const std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
@@ -83,7 +83,7 @@ void Bullet::run_extended_commands() {
                 aim_speed_step, aim_angle_step);
             commands.at(1).scalar_14 = target_angle;
             commands.at(1).timer = 0;
-            commands.at(1).word_30 = command.operand_10_word;
+            commands.at(1).word_30 = command->operand_10_word;
             const float polar_length = commands.at(1).scalar_10;
             const float polar_angle = commands.at(1).scalar_14;
             Vector3& polar_vector = commands.at(1).vector_24;
@@ -94,11 +94,11 @@ void Bullet::run_extended_commands() {
         }
         case 32: {
             command_flags.words.low |= 4;
-            const float step = (command.operand_00 * speed - speed) /
-                static_cast<float>(command.operand_10);
+            const float step = (command->operand_00 * speed - speed) /
+                static_cast<float>(command->operand_10);
             commands.at(1).scalar_10 = step;
-            const float aim_angle_step = command.operand_08;
-            const float aim_speed_step = command.operand_04;
+            const float aim_angle_step = command->operand_08;
+            const float aim_speed_step = command->operand_04;
             const float current_angle = static_cast<float>(angle);
             const std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
@@ -106,7 +106,7 @@ void Bullet::run_extended_commands() {
                 aim_speed_step, aim_angle_step);
             commands.at(1).scalar_14 = target_angle;
             commands.at(1).timer = 0;
-            commands.at(1).word_30 = command.operand_10_word;
+            commands.at(1).word_30 = command->operand_10_word;
             const float polar_length = commands.at(1).scalar_10;
             const float polar_angle = commands.at(1).scalar_14;
             Vector3& polar_vector = commands.at(1).vector_24;
@@ -117,11 +117,11 @@ void Bullet::run_extended_commands() {
         }
         case 21: {
             command_flags.words.low |= 0x200000;
-            const float step = (command.operand_00 - speed) /
-                static_cast<float>(command.operand_10);
+            const float step = (command->operand_00 - speed) /
+                static_cast<float>(command->operand_10);
             commands.at(10).scalar_10 = step;
-            const float aim_angle_step = command.operand_08;
-            const float aim_speed_step = command.operand_04;
+            const float aim_angle_step = command->operand_08;
+            const float aim_speed_step = command->operand_04;
             const float current_angle = static_cast<float>(angle);
             const std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
@@ -129,7 +129,7 @@ void Bullet::run_extended_commands() {
                 aim_speed_step, aim_angle_step);
             commands.at(10).scalar_14 = target_angle;
             commands.at(10).timer = 0;
-            commands.at(10).word_30 = command.operand_10_word;
+            commands.at(10).word_30 = command->operand_10_word;
             const float polar_length = commands.at(10).scalar_10;
             const float polar_angle = commands.at(10).scalar_14;
             Vector3& polar_vector = commands.at(10).vector_24;
@@ -140,29 +140,29 @@ void Bullet::run_extended_commands() {
         }
         case 3:
             command_flags.words.low |= 8;
-            commands.at(2).scalar_10 = command.operand_00;
-            commands.at(2).scalar_14 = command.operand_04;
+            commands.at(2).scalar_10 = command->operand_00;
+            commands.at(2).scalar_14 = command->operand_04;
             commands.at(2).timer = 0;
-            commands.at(2).word_30 = command.operand_10_word;
+            commands.at(2).word_30 = command->operand_10_word;
             if (field_38 != 0 && static_cast<std::int32_t>(field_40) >= 0)
                 process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
             break;
         case 4: {
             command_flags.words.low |= 0x10;
             float selected_speed;
-            if (command.operand_04 > native_selector_min)
-                selected_speed = command.operand_04;
+            if (command->operand_04 > native_selector_min)
+                selected_speed = command->operand_04;
             else
                 selected_speed = speed;
             commands.at(3).scalar_10 = selected_speed;
-            float aim_angle_step = command.operand_08;
-            float aim_speed_step = command.operand_00;
+            float aim_angle_step = command->operand_08;
+            float aim_speed_step = command->operand_00;
             const float current_angle = static_cast<float>(angle);
             std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
                 aim_speed_step, aim_angle_step);
-            switch (command.operand_18) {
+            switch (command->operand_18) {
             case 0:
                 commands.at(3).scalar_14 = target_angle;
                 break;
@@ -183,95 +183,95 @@ void Bullet::run_extended_commands() {
                 break;
             case 6:
                 commands.at(3).scalar_14 =
-                    script_random.signed_unit() * command.operand_00;
+                    script_random.signed_unit() * command->operand_00;
                 break;
             case 5:
                 commands.at(3).scalar_14 =
-                    script_random.signed_unit() * command.operand_00;
+                    script_random.signed_unit() * command->operand_00;
                 break;
             case 7: {
                 float selected_angle;
-                if (command.operand_00 <= native_selector_min) {
+                if (command->operand_00 <= native_selector_min) {
                     selected_angle = static_cast<float>(angle);
-                } else if (command.operand_00 >= 990.0f) {
+                } else if (command->operand_00 >= 990.0f) {
                     Player* player = context->player();
                     selected_angle = player->direction_to(position);
                 } else {
-                    const float command_angle = command.operand_00;
+                    const float command_angle = command->operand_00;
                     selected_angle = command_angle;
                 }
                 commands.at(3).scalar_14 = selected_angle;
                 commands.at(3).scalar_10 =
-                    script_random.signed_unit() * command.operand_04 + speed;
+                    script_random.signed_unit() * command->operand_04 + speed;
                 break;
             }
             }
 
             commands.at(3).timer = 0;
-            commands.at(3).word_30 = command.operand_10_word;
-            commands.at(3).word_34 = command.operand_14_word;
+            commands.at(3).word_30 = command->operand_10_word;
+            commands.at(3).word_34 = command->operand_14_word;
             commands.at(3).word_38 = 0;
-            commands.at(3).word_3c = command.operand_18_word;
+            commands.at(3).word_3c = command->operand_18_word;
             break;
         }
         case 6: {
             command_flags.words.low |= 0x40;
-            commands.at(4).scalar_10 = command.operand_00;
-            if ((command.operand_14_word & 0x20u) != 0) {
-                commands.at(4).vector_18.x = command.operand_04;
-                commands.at(4).vector_18.y = command.operand_08;
+            commands.at(4).scalar_10 = command->operand_00;
+            if ((command->operand_14_word & 0x20u) != 0) {
+                commands.at(4).vector_18.x = command->operand_04;
+                commands.at(4).vector_18.y = command->operand_08;
             } else {
                 commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
                 commands.at(4).vector_18.y = native_screen_height_448_56d7c0;
             }
-            commands.at(4).word_34 = command.operand_10_word;
+            commands.at(4).word_34 = command->operand_10_word;
             commands.at(4).word_30 = 0;
-            commands.at(4).word_3c = command.operand_14_word;
+            commands.at(4).word_3c = command->operand_14_word;
             break;
         }
         case 12:
             command_flags.words.low |= 0x1000;
-            commands.at(6).word_34 = command.operand_10_word;
+            commands.at(6).word_34 = command->operand_10_word;
             commands.at(6).word_30 = 0;
-            commands.at(6).word_38 = command.operand_14_word;
+            commands.at(6).word_38 = command->operand_14_word;
             break;
         case 30:
-            if (command.operand_10_real < 1.0f) {
+            if (command->operand_10_real < 1.0f) {
                 ++field_38;
                 continue;
             }
             command_flags.words.low |= 0x40000000;
-            commands.at(5).timer = static_cast<std::int32_t>(command.operand_10_real);
+            commands.at(5).timer = static_cast<std::int32_t>(command->operand_10_real);
             break;
         case 26:
-            if (command.operand_10_real < 1.0f) {
+            if (command->operand_10_real < 1.0f) {
                 ++field_38;
                 continue;
             }
             command_flags.words.low |= 0x04000000;
-            commands.at(13).timer = static_cast<std::int32_t>(command.operand_10_real);
+            commands.at(13).timer = static_cast<std::int32_t>(command->operand_10_real);
             break;
         case 8:
             command_flags.words.low |= 0x100;
             commands.at(11).timer =
-                static_cast<std::int32_t>(command.operand_10_real);
-            commands.at(11).word_30 = command.operand_14_word;
+                static_cast<std::int32_t>(command->operand_10_real);
+            commands.at(11).word_30 = command->operand_14_word;
             ++field_38;
             continue;
         case 9: {
-            if ((command.operand_10_word & 0x8000u) != 0) {
+            if ((command->operand_10_word & 0x8000u) != 0) {
                 animation->reset();
                 const std::int32_t enemy_type =
-                    static_cast<std::int32_t>(command.operand_10_word & 0x7fffu);
+                    static_cast<std::int32_t>(command->operand_10_word & 0x7fffu);
                 const std::int32_t enemy_script =
-                    static_cast<std::int32_t>(command.operand_14_word & 0x7fffu);
+                    static_cast<std::int32_t>(command->operand_14_word & 0x7fffu);
                 context->enemy_controller()->animation_file(enemy_type)->load_script(
                     animation, enemy_script);
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
             } else {
-                field_4c = static_cast<std::int16_t>(command.operand_10_word);
-                field_4e = static_cast<std::int16_t>(command.operand_14_word & 0x7fffu);
-                const std::int32_t type = static_cast<std::int32_t>(command.operand_10_word);
+                field_4c = static_cast<std::int16_t>(command->operand_10_word);
+                field_4e = static_cast<std::int16_t>(command->operand_14_word & 0x7fffu);
+                const std::int32_t type = static_cast<std::int32_t>(command->operand_10_word);
                 const std::int32_t color = field_4e;
                 const float radius = bullet_radius(type);
                 size.y = radius;
@@ -336,7 +336,7 @@ void Bullet::run_extended_commands() {
                     flags.bits |= 0x10;
                     break;
                 }
-                if ((command.operand_14_word & 0x8000u) != 0)
+                if ((command->operand_14_word & 0x8000u) != 0)
                     interrupt_animation_mode2(animation);
             }
             ++field_38;
@@ -347,7 +347,7 @@ void Bullet::run_extended_commands() {
             break;
         case 11:
             process_sound.request_effect_at(
-                static_cast<std::int32_t>(command.operand_10_real), position.x);
+                static_cast<std::int32_t>(command->operand_10_real), position.x);
             ++field_38;
             continue;
         case 13: {
@@ -356,22 +356,22 @@ void Bullet::run_extended_commands() {
             ShotMetadata* spawned = spawned_metadata.get();
             ShotParameters parameters;
             parameters.position = position;
-            spawned->field_38 = static_cast<std::int16_t>(command.operand_10_word);
-            spawned->field_44 = command.operand_14_word;
-            parameters.count = static_cast<std::int16_t>(command.operand_18_word);
-            parameters.rows = static_cast<std::int16_t>(command.operand_1c_word);
+            spawned->field_38 = static_cast<std::int16_t>(command->operand_10_word);
+            spawned->field_44 = command->operand_14_word;
+            parameters.count = static_cast<std::int16_t>(command->operand_18_word);
+            parameters.rows = static_cast<std::int16_t>(command->operand_1c_word);
             parameters.angle = select_bullet_aim(
                 view_index, static_cast<float>(angle), position,
-                command.operand_00, (&command)[1].operand_0c);
-            parameters.angle_step = command.operand_04;
-            parameters.speed = native_selector_min < command.operand_08
-                ? command.operand_08 : speed;
-            parameters.speed_step = command.operand_0c;
-            const BulletCommand& following = *(&command + 1);
+                command->operand_00, command[1].operand_0c);
+            parameters.angle_step = command->operand_04;
+            parameters.speed = native_selector_min >= command->operand_08
+                ? speed : command->operand_08;
+            parameters.speed_step = command->operand_0c;
+            command += 1;
             ++field_38;
-            parameters.type = following.operand_10_word;
-            parameters.color = following.operand_14_word;
-            const std::uint32_t cancel_after_fire = following.operand_18_word;
+            parameters.type = command->operand_10_word;
+            parameters.color = command->operand_14_word;
+            const std::uint32_t cancel_after_fire = command->operand_18_word;
             spawned->commands = metadata.get()->commands;
             context->bullet_controller()->fire(
                 parameters, std::move(spawned_metadata));
@@ -381,158 +381,158 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 27: {
-            if (command.operand_10_real == 0.0f) {
+            if (command->operand_10_real == 0.0f) {
                 LaserType0Parameters parameters;
                 parameters.commands = metadata.get()->commands;
-                const BulletCommand& following = *(&command + 1);
+                const BulletCommand* following = command + 1;
                 parameters.position = position;
                 parameters.angle = select_bullet_aim(
                     view_index, static_cast<float>(angle), position,
-                    command.operand_00, following.operand_0c);
-                parameters.length = command.operand_0c;
-                parameters.field_14 = command.operand_08;
-                parameters.length_limit = following.operand_00;
-                parameters.width = following.operand_04;
-                parameters.speed = command.operand_04 > native_selector_min
-                    ? command.operand_04 : field_24;
-                parameters.type = command.operand_14_word;
-                parameters.color = command.operand_18_word;
-                parameters.radial_offset = following.operand_08;
-                parameters.command_index = following.operand_18_word;
+                    command->operand_00, following->operand_0c);
+                parameters.length = command->operand_0c;
+                parameters.field_14 = command->operand_08;
+                parameters.length_limit = following->operand_00;
+                parameters.width = following->operand_04;
+                parameters.speed = command->operand_04 > native_selector_min
+                    ? command->operand_04 : field_24;
+                parameters.type = command->operand_14_word;
+                parameters.color = command->operand_18_word;
+                parameters.radial_offset = following->operand_08;
+                parameters.command_index = following->operand_18_word;
                 parameters.flags |= 1;
-                parameters.field_48 = static_cast<std::int32_t>(following.operand_10_word);
-                parameters.field_4c = static_cast<std::int32_t>(following.operand_14_word);
+                parameters.field_48 = static_cast<std::int32_t>(following->operand_10_word);
+                parameters.field_4c = static_cast<std::int32_t>(following->operand_14_word);
 
                 ++field_38;
                 context->laser_controller()->create_laser(0, &parameters);
                 ++field_38;
-                if (command.operand_1c_real != 0.0f)
+                if (command->operand_1c_real != 0.0f)
                     cancel(0);
                 continue;
             }
-            if (command.operand_10_real == 1.0f) {
+            if (command->operand_10_real == 1.0f) {
                 LaserType1Parameters parameters;
                 parameters.commands = metadata.get()->commands;
-                const BulletCommand& following = *(&command + 1);
+                const BulletCommand* following = command + 1;
                 parameters.position = position;
-                if (command.operand_00 <= native_selector_min) {
+                if (command->operand_00 <= native_selector_min) {
                     parameters.angle = static_cast<float>(angle);
-                } else if (command.operand_00 < native_selector_player_hi ||
-                           command.operand_00 >= native_selector_wobble_lo) {
-                    parameters.angle = command.operand_00;
+                } else if (command->operand_00 < native_selector_player_hi ||
+                           command->operand_00 >= native_selector_wobble_lo) {
+                    parameters.angle = command->operand_00;
                 } else {
                     parameters.angle = context->player()->direction_to(position);
                 }
-                parameters.length_limit = command.operand_0c;
-                parameters.length = command.operand_08;
-                parameters.width = following.operand_00;
-                parameters.growth_speed = command.operand_04 > native_selector_min
-                    ? command.operand_04 : field_24;
-                parameters.delay = static_cast<std::int32_t>(following.operand_10_word);
-                parameters.grow_time = static_cast<std::int32_t>(following.operand_14_word);
-                parameters.sustain_time = static_cast<std::int32_t>(following.operand_18_word);
-                parameters.shrink_time = static_cast<std::int32_t>(following.operand_1c_word);
+                parameters.length_limit = command->operand_0c;
+                parameters.length = command->operand_08;
+                parameters.width = following->operand_00;
+                parameters.growth_speed = command->operand_04 > native_selector_min
+                    ? command->operand_04 : field_24;
+                parameters.delay = static_cast<std::int32_t>(following->operand_10_word);
+                parameters.grow_time = static_cast<std::int32_t>(following->operand_14_word);
+                parameters.sustain_time = static_cast<std::int32_t>(following->operand_18_word);
+                parameters.shrink_time = static_cast<std::int32_t>(following->operand_1c_word);
                 parameters.sound = 0x12;
                 parameters.field_44 = -1;
-                parameters.radial_offset = following.operand_04;
-                parameters.command_index = (command.operand_1c_word & 0xff00u) >> 8;
-                parameters.type = command.operand_14_word;
-                parameters.color = command.operand_18_word;
-                parameters.flags = (command.operand_1c_word & 0xffu) | 2u;
+                parameters.radial_offset = following->operand_04;
+                parameters.command_index = (command->operand_1c_word & 0xff00u) >> 8;
+                parameters.type = command->operand_14_word;
+                parameters.color = command->operand_18_word;
+                parameters.flags = (command->operand_1c_word & 0xffu) | 2u;
 
                 ++field_38;
                 context->laser_controller()->create_laser(1, &parameters);
                 ++field_38;
-                if ((command.operand_1c_word & 0x10000u) != 0)
+                if ((command->operand_1c_word & 0x10000u) != 0)
                     cancel(0);
                 continue;
             }
             return;
         }
         case 15:
-            field_2c = command.operand_10_word;
+            field_2c = command->operand_10_word;
             ++field_38;
             continue;
         case 16: {
             const std::int32_t repeat_count =
-                static_cast<std::int32_t>(command.operand_14_real);
+                static_cast<std::int32_t>(command->operand_14_real);
             if (repeat_count < 1) {
-                field_38 = command.operand_10_word;
+                field_38 = command->operand_10_word;
                 continue;
             }
             if (field_3c == 0) {
-                field_3c = command.operand_14_word;
-                field_38 = command.operand_10_word;
+                field_3c = command->operand_14_word;
+                field_38 = command->operand_10_word;
                 continue;
             }
             if (field_3c != 1) {
                 --field_3c;
-                field_38 = command.operand_10_word;
+                field_38 = command->operand_10_word;
                 continue;
             }
             field_3c = 0;
             break;
         }
         case 7:
-            field_18 = static_cast<std::int32_t>(command.operand_10_word);
+            field_18 = static_cast<std::int32_t>(command->operand_10_word);
             break;
         case 31:
             command_flags.words.low |= 0x80000000;
-            commands.at(7).scalar_10 = command.operand_00;
-            commands.at(7).scalar_14 = command.operand_04;
-            commands.at(7).vector_24.x = command.operand_08;
+            commands.at(7).scalar_10 = command->operand_00;
+            commands.at(7).scalar_14 = command->operand_04;
+            commands.at(7).vector_24.x = command->operand_08;
             commands.at(7).timer = 0;
-            commands.at(7).word_30 = command.operand_10_word;
+            commands.at(7).word_30 = command->operand_10_word;
             break;
         case 17: {
             command_flags.words.low |= 0x20000;
-            commands.at(8).vector_24.x = command.operand_00;
-            commands.at(8).vector_24.y = command.operand_04;
-            if ((command.operand_14_word & 0x100u) != 0)
+            commands.at(8).vector_24.x = command->operand_00;
+            commands.at(8).vector_24.y = command->operand_04;
+            if ((command->operand_14_word & 0x100u) != 0)
                 commands.at(8).vector_24 += position;
             commands.at(8).scalar_10 = field_24;
             commands.at(8).vector_24.z = 0.0f;
-            commands.at(8).word_30 = command.operand_10_word;
-            commands.at(8).word_34 = command.operand_14_word & 0xffu;
+            commands.at(8).word_30 = command->operand_10_word;
+            commands.at(8).word_34 = command->operand_14_word & 0xffu;
             commands.at(8).timer = 0;
             interpolation_420.set_start(position);
             interpolation_420.set_end(commands.at(8).vector_24);
             interpolation_420.set_tangent_start(native_zero_position);
             interpolation_420.set_tangent_end(native_zero_position);
             interpolation_420.set_duration(
-                static_cast<std::int32_t>(command.operand_10_word));
+                static_cast<std::int32_t>(command->operand_10_word));
             interpolation_420.set_mode(
-                static_cast<std::int32_t>(command.operand_14_word & 0xffu));
+                static_cast<std::int32_t>(command->operand_14_word & 0xffu));
             interpolation_420.reset_timer();
             break;
         }
         case 18: {
-            if (command.operand_00 >= 990.0f) {
+            if (command->operand_00 >= 990.0f) {
                 angle = add_angles(
                     context->player()->direction_to(position),
-                    command.operand_00 - 999.0f);
-            } else if (command.operand_00 >= -998.0f) {
-                angle = command.operand_00;
+                    command->operand_00 - 999.0f);
+            } else if (command->operand_00 >= -998.0f) {
+                angle = command->operand_00;
             }
-            if (command.operand_04 >= -998.0f)
-                field_24 = command.operand_04;
+            if (command->operand_04 >= -998.0f)
+                field_24 = command->operand_04;
             polar(velocity, static_cast<float>(angle), field_24);
             ++field_38;
             continue;
         }
         case 19:
             command_flags.words.low &= ~0x80000u;
-            polar(commands.at(9).vector_24, command.operand_00, command.operand_04);
+            polar(commands.at(9).vector_24, command->operand_00, command->operand_04);
             commands.at(9).vector_24.z = 0.0f;
-            commands.at(9).scalar_14 = command.operand_00;
-            commands.at(9).scalar_10 = command.operand_04;
-            commands.at(9).word_30 = command.operand_10_word;
+            commands.at(9).scalar_14 = command->operand_00;
+            commands.at(9).scalar_10 = command->operand_04;
+            commands.at(9).word_30 = command->operand_10_word;
             commands.at(9).timer = 0;
             break;
         case 20:
-            if (command.operand_10_word == 2)
+            if (command->operand_10_word == 2)
                 set_animation_flag_byte_01_two(animation);
-            else if (command.operand_10_word == 1)
+            else if (command->operand_10_word == 1)
                 set_animation_flag_byte_01_one(animation);
             else
                 set_animation_flag_byte_01_zero(animation);
@@ -540,14 +540,14 @@ void Bullet::run_extended_commands() {
             continue;
         case 22:
             command_flags.words.low &= ~0x400000u;
-            interpolation_474.set_start(command.operand_00);
-            interpolation_474.set_end(command.operand_04);
+            interpolation_474.set_start(command->operand_00);
+            interpolation_474.set_end(command->operand_04);
             interpolation_474.set_tangent_start(0.0f);
             interpolation_474.set_tangent_end(0.0f);
             interpolation_474.set_duration(
-                static_cast<std::int32_t>(command.operand_10_word));
+                static_cast<std::int32_t>(command->operand_10_word));
             interpolation_474.set_mode(
-                static_cast<std::int32_t>(command.operand_14_word));
+                static_cast<std::int32_t>(command->operand_14_word));
             interpolation_474.reset_timer();
             flags.bits |= 0x40;
             ++field_38;
@@ -566,31 +566,31 @@ void Bullet::run_extended_commands() {
             EnemySpawn parameters;
             parameters.position = position;
             parameters.health = 10000;
-            parameters.variables.field_00 = command.operand_10_word;
-            parameters.variables.field_04 = command.operand_14_word;
-            parameters.variables.field_08 = command.operand_18_word;
-            parameters.variables.field_0c = command.operand_1c_word;
-            parameters.variables.field_10 = command.operand_00;
-            parameters.variables.field_14 = command.operand_04;
-            parameters.variables.field_18 = command.operand_08;
-            parameters.variables.field_1c = command.operand_0c;
-            context->enemy_controller()->create(command.script, parameters, nullptr);
+            parameters.variables.field_00 = command->operand_10_word;
+            parameters.variables.field_04 = command->operand_14_word;
+            parameters.variables.field_08 = command->operand_18_word;
+            parameters.variables.field_0c = command->operand_1c_word;
+            parameters.variables.field_10 = command->operand_00;
+            parameters.variables.field_14 = command->operand_04;
+            parameters.variables.field_18 = command->operand_08;
+            parameters.variables.field_1c = command->operand_0c;
+            context->enemy_controller()->create(command->script, parameters, nullptr);
             break;
         }
         case 25:
-            draw_group = command.operand_10_word;
+            draw_group = command->operand_10_word;
             ++field_38;
             continue;
         case 29: {
-            const float radius = command.operand_00 >= 0.0f
-                ? command.operand_00 : bullet_radius(field_4c);
+            const float radius = command->operand_00 >= 0.0f
+                ? command->operand_00 : bullet_radius(field_4c);
             size.y = radius;
             size.x = size.y;
             break;
         }
         case 33:
             command_flags.words.high = (command_flags.words.high & ~2u) |
-                                       ((command.operand_10_word & 1u) << 1);
+                                       ((command->operand_10_word & 1u) << 1);
             break;
         case 5:
         case 14:
