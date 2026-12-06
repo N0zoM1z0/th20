@@ -196,8 +196,7 @@ void Bullet::run_extended_commands() {
                 if (command->operand_00 <= native_selector_min) {
                     selected_angle = static_cast<float>(angle);
                 } else if (command->operand_00 >= 990.0f) {
-                    Player* player = context->player();
-                    selected_angle = player->direction_to(position);
+                    selected_angle = context->player()->direction_to(position);
                 } else {
                     const float command_angle = command->operand_00;
                     selected_angle = command_angle;
