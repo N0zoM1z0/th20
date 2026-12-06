@@ -189,14 +189,15 @@ relocations were 38, matching the native PE HIGHLOW count. That snapshot was
 12,117/12,140 bytes and 2,480/2,490 instruction heads. The newer split-loop-
 exit experiment below supersedes those body metrics.
 
-## Opcode-9 style-one state update (2026-12-06)
+## Opcode-10 conditional cancel-script update (2026-12-06)
 
-The original opcode-9 style path compares the raw `BulletCommand+0x10` word
-with 1 and, on equality, writes `-1` to `Bullet+0x34` before the high-bit
-animation-flag handling. This is the native conditional sequence at
-`0x0047F691..0x0047F6A6`; the natural C++ path now expresses the same condition
-and member update. It adds no helper call and preserves the native 210-call
-order and switch-table aliases.
+The native opcode-10 case compares the raw `BulletCommand+0x10` dword with 1
+and, on equality, writes `-1` to `Bullet+0x34` before calling `cancel(0)`. The
+sequence is at `0x0047F691..0x0047F6B6`. The source now preserves that state
+transition using the signed 32-bit operand alias, then executes the existing
+natural C++ cancel call. This corrects the prior note's misattribution to
+opcode 9: the sequence is the primary opcode-10 case immediately after the
+opcode-9 branch. It introduces no new helper call.
 
 ## Type-27 scoped switch and distinct loop exits (2026-12-06)
 

@@ -347,6 +347,8 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 10:
+            if (command->operand_10 == 1)
+                cancel_script = -1;
             cancel(0);
             break;
         case 11:

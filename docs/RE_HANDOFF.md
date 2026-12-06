@@ -66,7 +66,8 @@ branches. Type-0/default normal completion shares one loop exit, Type-1 has a
 separate loop exit, and each cancel path destroys its scoped parameter object
 before continuing. The stack frame is `0x534`; the latest in-body DIR32 count
 is 38/38 against native PE HIGHLOW fields. Opcode 9 also restores the native
-style-1 conditional `field_34 = -1` update. The parent remains NONEXACT, with a
+Opcode 10 now restores the native `operand_10 == 1` conditional
+`cancel_script = -1` update before `cancel(0)`. The parent remains NONEXACT, with a
 21-byte / 11-instruction body gap and unresolved relocation positions. Keep
 this single function active until its complete canonical body and relocations are exact
 before moving on. The focused audit is
