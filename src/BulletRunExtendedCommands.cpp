@@ -56,7 +56,7 @@ void Bullet::run_extended_commands() {
             return;
         if (command->flags == 0) {
             alignas(8) const std::uint64_t unhandled_flags = command_flags.bits &
-                ~((std::uint64_t{1} << opcode) | 0x200000100ull);
+                ~((std::uint64_t{1} << command->opcode) | 0x200000100ull);
             if (unhandled_flags != 0)
                 return;
         }

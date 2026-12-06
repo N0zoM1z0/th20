@@ -267,11 +267,12 @@ as `commands.at(12).vector_18 = position`; under C++20 sequencing, pinned MSVC
 materializes the three-word copy before the `at(12)` call. This restores the
 native pre-call load order and integer-word copy shape. The fresh object passes
 210/210 E8 target/order checks, 53/53 switch-table alias relationships, and
-34/34 primary opcode coverage. The body is 12,136/12,140 bytes, with 2,492/2,490
+34/34 primary opcode coverage. The body is 12,139/12,140 bytes, with 2,493/2,490
 instruction heads, 38/38 in-body DIR32/PE HIGHLOW relocations, and a `0x53C`
-frame versus native `0x534`. The opcode-23 dataflow is closer, but the parent is
-still NONEXACT: two extra instruction heads, a four-byte body deficit, and an
-eight-byte frame overrun remain.
+frame versus native `0x534`. The opcode-23 dataflow and flag-mask opcode reload
+are now aligned with native. The parent remains NONEXACT: three extra
+instruction heads, a one-byte body deficit, and an eight-byte frame overrun
+remain.
 
 Opcode 6 uses explicit lvalue captures so each `at(4)` call precedes its
 constant load. Pinned MSVC still spills the returned pointer to a local and
@@ -311,11 +312,23 @@ with `_HAS_CXX17=1`, the PMR headers require C++17 language constructs. No
 production language-mode change was made. Opcode 6 remains a compiler-order
 mismatch, not a reason to use assembly or synthetic padding.
 
+## Native flag-mask opcode reload (2026-12-06)
+
+The 64-bit ignored-flag mask now shifts by `command->opcode` directly rather
+than reusing the cached `opcode` local. This restores the native reload sequence
+(`mov ecx,[command]`, then `mov ecx,[ecx+0x20]`) before `__allshl`, matching the
+native instruction order across the complete guard block. The fresh object
+passes 210/210 E8 target/order checks, 53/53 switch aliases, 34/34 primary
+opcode coverage, and 38/38 in-body relocations. The body is now 12,139/12,140
+bytes and 2,493/2,490 instruction heads; the frame remains `0x53C` versus
+native `0x534`. The guard-block correction gains three bytes and one head, but
+the parent is still NONEXACT.
+
 ## C++ sequencing and intrinsic experiments (2026-12-06)
 
 A fresh `/std:c++17` build is byte-for-byte equivalent to the production
-`/std:c++20` candidate for this function: 12,136/12,140 body bytes,
-2,492/2,490 instruction heads, `0x53C` frame, and 38/38 in-body relocations.
+`/std:c++20` candidate for this function: 12,139/12,140 body bytes,
+2,493/2,490 instruction heads, `0x53C` frame, and 38/38 in-body relocations.
 The language-mode change does not restore the native left-before-right
 assignment sequence. `/std:c++14` remains unavailable with the installed 14.44
 STL/PMR include closure; enabling `_HAS_CXX17` still exposes C++17-only library
@@ -349,7 +362,7 @@ controller/file, and argument-staging order. Opcode 25 routes through the
 shared post-switch increment. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. The parent remains
-NONEXACT at 12,136/12,140 bytes with 2,492/2,490 instruction heads and 38/38
+NONEXACT at 12,139/12,140 bytes with 2,493/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 6's lvalue lifetime still causes pointer spills;
 `memcpy` removes them only by replacing the native float moves with integer

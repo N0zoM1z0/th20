@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,136/12,140 bytes (2,492/2,490 instruction heads; 4-byte deficit). The
+at 12,139/12,140 bytes (2,493/2,490 instruction heads; 1-byte deficit). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
@@ -72,9 +72,10 @@ Opcode 25 now uses the shared post-switch increment; opcode 29 matches the
 native `xorps` / `COMISS` / `JBE` compare sequence and negative-branch radius
 local. Opcode 23 now snapshots the three position words before `at(12)` via
 aggregate assignment. In-body DIR32 relocations are 38/38 against native PE
-HIGHLOW fields; the candidate has 2,492 instruction heads versus 2,490 native.
-The body remains four bytes short and the frame is `0x53C` versus native
-`0x534`. Opcode 6's two pointer spills after `at(4)` remain the other active
+HIGHLOW fields; the candidate has 2,493 instruction heads versus 2,490 native.
+The body remains one byte short and the frame is `0x53C` versus native
+`0x534`. The native flag-mask opcode reload is restored. Opcode 6's two pointer
+spills after `at(4)` remain the other active
 frontier; do not move to another function until the complete body and
 relocations are exact.
 before moving on. The focused audit is
