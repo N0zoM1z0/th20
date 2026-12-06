@@ -32,7 +32,11 @@ struct EnemyPattern {
     void clear_counts();
 };
 
-static_assert(std::is_trivially_copyable_v<EnemyPattern>);
+// The native value record has trivial construction from an existing
+// record and destruction, but Timer assignment is a separate protocol.
+static_assert(std::is_standard_layout_v<EnemyPattern>);
+static_assert(std::is_trivially_copy_constructible_v<EnemyPattern>);
+static_assert(std::is_trivially_destructible_v<EnemyPattern>);
 static_assert(sizeof(EnemyPattern) == 168);
 static_assert(offsetof(EnemyPattern, counts) == 0x0c);
 static_assert(offsetof(EnemyPattern, extra_counts) == 0x4c);

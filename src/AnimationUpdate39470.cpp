@@ -114,8 +114,7 @@ LAB_0042b831:
         else {
           local_554 = (&instruction->first_operand)[0];
         }
-        base.flags.word_04 =
-             base.flags.word_04 & 0xfffffeff | (local_554 & 1) << 8;
+        base.flags.bits_04.bit_8 = static_cast<std::uint8_t>(local_554);
         break;
       }
       case 0x1f4: {
@@ -219,19 +218,11 @@ LAB_0042b831:
         break;
       }
       case 0x1fa: {
-        AnimationFile* local_5b4;
-        Animation* local_114;
-        std::uint32_t local_108;
-        local_5b4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
-        local_114 = this;
-        if ((instruction->operand_flags & 1U) != 0) {
-          local_108 = this->integer_value((&instruction->first_operand)[0]);
-        }
-        else {
-          local_108 = (&instruction->first_operand)[0];
-        }
-        AnimationHandle local_handle = local_5b4->spawn_child_and_update(local_108,local_114,0);
-        local_114 = local_handle.resolve();
+        AnimationHandle local_handle = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child_and_update(
+            (instruction->operand_flags & 1U) != 0
+                ? this->integer_value((&instruction->first_operand)[0])
+                : (&instruction->first_operand)[0], this, 0);
+        Animation* local_114 = local_handle.resolve();
         Vector3 local_a8{
             (instruction->operand_flags & 2U) != 0 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]) : (reinterpret_cast<float*>(&instruction->first_operand)[1]),
             (instruction->operand_flags & 4U) != 0 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]) : (reinterpret_cast<float*>(&instruction->first_operand)[2]),
@@ -588,8 +579,7 @@ LAB_0042b831:
         break;
       }
       case 0x1b7: {
-        base.flags.word_04 =
-             base.flags.word_04 & 0xffefffff | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 0x14;
+        base.flags.bits_04.bit_20 = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
         base.field_4b8 = (reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         base.field_4bc = (reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         break;
@@ -763,7 +753,7 @@ LAB_0042b831:
         else {
           local_1d8 = (&instruction->first_operand)[0];
         }
-        base.flags.field_0a = base.flags.field_0a & 0xe3 | ((std::uint8_t)local_1d8 & 7) << 2;
+        base.flags.bits_0a.middle_3 = static_cast<std::uint8_t>(local_1d8);
         break;
       }
       case 0x6: {
@@ -827,7 +817,7 @@ LAB_0042de0b:
             local_dc = local_1e0;
           }
 LAB_0042df8e:
-          reinterpret_cast<Timer*>(this)->set_from_current(timer_4c8);
+          base.timer = timer_4c8;
           base.field_10 = base.field_28;
           local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
           (timer_4c8=static_cast<std::int32_t>((int)scan_instruction->frame));
@@ -839,13 +829,13 @@ LAB_0042df8e:
         }
       }
       case 0x7: {
-        timer_4c8.set_from_current(base.timer);
+        timer_4c8 = base.timer;
         base.field_28 = base.field_10;
         goto LAB_0042b831;
       }
       case 0x136: {
         base.flags.bits_02.bit_10 =
-            *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand) != std::uint8_t{0};
+            static_cast<bool>(*reinterpret_cast<const std::uint8_t*>(&instruction->first_operand));
         break;
       }
       case 0x1a5: {
@@ -1487,8 +1477,7 @@ LAB_0042df8e:
         else {
           local_2cc = (&instruction->first_operand)[0];
         }
-        base.flags.word_04 =
-             base.flags.word_04 & 0xfffff7ff | (local_2cc & 1) << 0xb;
+        base.flags.bits_04.bit_11 = static_cast<std::uint8_t>(local_2cc);
         break;
       }
       case 0x25b: {
@@ -2219,8 +2208,7 @@ LAB_0042df8e:
         else {
           local_400 = (&instruction->first_operand)[0];
         }
-        base.flags.word_04 =
-             base.flags.word_04 & 0xffffefff | (local_400 & 1) << 0xc;
+        base.flags.bits_04.bit_12 = static_cast<std::uint8_t>(local_400);
         break;
       }
       case 0x138: {
@@ -2232,14 +2220,14 @@ LAB_0042df8e:
         else {
           local_404 = (&instruction->first_operand)[0];
         }
-        base.flags.field_0a = base.flags.field_0a & 0xfc | (std::uint8_t)local_404 & 3;
+        base.flags.bits_0a.low_2 = static_cast<std::uint8_t>(local_404);
         if ((instruction->operand_flags & 2U) != 0) {
           local_408 = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
           local_408 = (&instruction->first_operand)[1];
         }
-        base.flags.byte_09 = base.flags.byte_09 & 0x9f | ((std::uint8_t)local_408 & 3) << 5;
+        base.flags.bits_09.other_09_5_6 = static_cast<std::uint8_t>(local_408);
         break;
       }
       case 0x139: {
@@ -2262,8 +2250,7 @@ LAB_0042df8e:
         else {
           local_410 = (&instruction->first_operand)[0];
         }
-        base.flags.word_04 =
-             base.flags.word_04 & 0xffffffdf | (local_410 & 1) << 5;
+        base.flags.bits_04.bit_5 = static_cast<std::uint8_t>(local_410);
         break;
       }
       case 0x13e: {
@@ -2274,8 +2261,7 @@ LAB_0042df8e:
         else {
           local_414 = (&instruction->first_operand)[0];
         }
-        base.flags.word_04 =
-             base.flags.word_04 & 0xffbfffff | (local_414 & 1) << 0x16;
+        base.flags.bits_04.bit_22 = static_cast<std::uint8_t>(local_414);
         break;
       }
       case 0x64: {
@@ -2773,8 +2759,7 @@ LAB_0042df8e:
         break;
       }
       case 0x1af: {
-        base.flags.word_04 =
-             base.flags.word_04 & 0xffffff7f | ((reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]) & 1) << 7;
+        base.flags.bits_04.bit_7 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x130: {
@@ -2791,8 +2776,7 @@ LAB_0042df8e:
         break;
       }
       case 0x133: {
-        base.flags.word_04 =
-             ((reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0] & 1U) << 9) | (base.flags.word_04 & 0xfffffdff);
+        base.flags.bits_04.bit_9 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0xca: {

@@ -24,14 +24,14 @@ LEAVES=(
  (0x00439390,62,'e33da2021ccad68b005ec917faaf6eeecc870ae43f8a274a3c14cf6a76eb99b4',18,'8',()),
 )
 CANDIDATES=(
- ('build/gptweb-animation-vm-leaves/Color3.obj','??0Color3@th20@@QAE@EEE@Z',0x00429150,43,()),
- ('build/gptweb-animation-vm-leaves/Timer.obj','?set_from_current@Timer@th20@@QAEXABU12@@Z',0x00429280,29,((0x12,'REL32','?set@Timer@th20@@QAEXH@Z',0x00423F80),)),
- ('build/gptweb-animation-vm-leaves/Interpolation.obj','?set_end@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x00438AE0,24,()),
- ('build/gptweb-animation-vm-leaves/Interpolation.obj','?set_tangent_end@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x00438B50,24,()),
- ('build/gptweb-animation-vm-leaves/Interpolation.obj','?set_start@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x00439440,23,()),
- ('build/gptweb-animation-vm-leaves/Interpolation.obj','?set_tangent_start@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x004394B0,24,()),
- ('build/gptweb-animation-vm-leaves/AnimationParameters.obj','?set_rotation_speed@Animation@th20@@QAEXMMM@Z',0x00439280,76,()),
- ('build/gptweb-animation-vm-leaves/AnimationParameters.obj','?set_scale_speed@Animation@th20@@QAEXMM@Z',0x00439390,62,()),
+ ('build/core141-canonical/Color3.obj','??0Color3@th20@@QAE@EEE@Z',0x00429150,43,()),
+ ('build/core141-canonical/Timer.obj','??4Timer@th20@@QAEXABU01@@Z',0x00429280,29,((0x12,'REL32','?set@Timer@th20@@QAEXH@Z',0x00423F80),)),
+ ('build/gpt61-player-state-canonical/Interpolation.obj','?set_end@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x00438AE0,24,()),
+ ('build/gpt61-player-state-canonical/Interpolation.obj','?set_tangent_end@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x00438B50,24,()),
+ ('build/gpt61-player-state-canonical/Interpolation.obj','?set_start@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x00439440,23,()),
+ ('build/gpt61-player-state-canonical/Interpolation.obj','?set_tangent_start@?$Interpolation@UAngle@th20@@@th20@@QAEXABUAngle@2@@Z',0x004394B0,24,()),
+ ('build/gpt61-player-state-canonical/AnimationParameters.obj','?set_rotation_speed@Animation@th20@@QAEXMMM@Z',0x00439280,76,()),
+ ('build/gpt61-player-state-canonical/AnimationParameters.obj','?set_scale_speed@Animation@th20@@QAEXMM@Z',0x00439390,62,()),
 )
 def original_bodies():
  image,_=pe.verified_target();base,sections=pe.parse_sections(image);decoder=Cs(CS_ARCH_X86,CS_MODE_32)

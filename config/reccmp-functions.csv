@@ -1666,7 +1666,7 @@ th20::AnimationFile::apply_sprite,0x00438620,function
 th20::AnimationFile::spawn_child,0x00451050,function
 th20::AnimationFile::spawn_child_and_update,0x004512B0,function
 "th20::Color3::Color3(std::uint8_t,std::uint8_t,std::uint8_t)",0x00429150,function
-th20::Timer::set_from_current,0x00429280,function
+th20::Timer::operator=(const Timer&),0x00429280,function
 th20::Interpolation<Angle>::set_end,0x00438AE0,function
 th20::Interpolation<Angle>::set_tangent_end,0x00438B50,function
 th20::Interpolation<Angle>::set_start,0x00439440,function

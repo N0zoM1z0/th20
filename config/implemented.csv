@@ -1650,7 +1650,7 @@ th20::AnimationFile::apply_sprite
 th20::AnimationFile::spawn_child
 th20::AnimationFile::spawn_child_and_update
 "th20::Color3::Color3(std::uint8_t,std::uint8_t,std::uint8_t)"
-th20::Timer::set_from_current
+th20::Timer::operator=(const Timer&)
 th20::Interpolation<Angle>::set_end
 th20::Interpolation<Angle>::set_tangent_end
 th20::Interpolation<Angle>::set_start

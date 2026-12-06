@@ -45,7 +45,20 @@ struct AnimationModeBits {
 struct AnimationWord04Bits {
     std::uint32_t other_00_03 : 4;
     std::uint32_t depth_write_disabled : 1;
-    std::uint32_t other_05_23 : 19;
+    std::uint32_t bit_5 : 1;
+    std::uint32_t bit_6 : 1;
+    std::uint32_t bit_7 : 1;
+    std::uint32_t bit_8 : 1;
+    std::uint32_t bit_9 : 1;
+    std::uint32_t bit_10 : 1;
+    std::uint32_t bit_11 : 1;
+    std::uint32_t bit_12 : 1;
+    std::uint32_t other_13_18 : 6;
+    std::uint32_t bit_19 : 1;
+    std::uint32_t bit_20 : 1;
+    std::uint32_t bit_21 : 1;
+    std::uint32_t bit_22 : 1;
+    std::uint32_t bit_23 : 1;
     std::uint32_t bit_24 : 1;
     std::uint32_t high : 7;
 };
@@ -64,7 +77,8 @@ struct AnimationFlagByte09 {
         struct {
             std::uint8_t other_09_low : 2;
             std::uint8_t color_mode : 3;
-            std::uint8_t other_09_high : 3;
+            std::uint8_t other_09_5_6 : 2;
+            std::uint8_t other_09_bit_7 : 1;
         };
         struct {
             std::uint8_t bit_0 : 1;
@@ -101,7 +115,7 @@ struct AnimationFlags {
     // original one-byte raw alias for existing consumers.
     union {
         std::uint8_t field_0a;
-        struct { std::uint8_t low_5 : 5; std::uint8_t upper_3 : 3; } bits_0a;
+        struct { std::uint8_t low_2 : 2; std::uint8_t middle_3 : 3; std::uint8_t upper_3 : 3; } bits_0a;
     };
     // Selects the screen/viewport placement path; values 1 and 2 choose
     // distinct WindowState origin pairs, while zero stays mesh-relative.

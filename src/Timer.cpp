@@ -76,7 +76,7 @@ void Timer::set_mode(std::uint32_t mode) {
     flag_bits.mode = mode;
 }
 
-void Timer::set_from_current(const Timer& source) {
+void Timer::operator=(const Timer& source) {
     set(source.current);
 }
 
