@@ -2104,30 +2104,37 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The original-path staged closure now includes 183/494 existing providers
-(1,362/1,745 units), plus the complete VM as a separate staged unit.
-Since the prior 36-provider checkpoint, this session has added 147 more
-original-path provider replays. The new providers include Animation
-handle/child/geometry/rendering paths; Card, Dialogue, Enemy and Player
-state/runtime paths; Bullet, Item, Laser and WeaponStone paths; ECL
-argument/runtime paths; and several substantial functions including
-Animation::update_geometry (5,388 bytes), AnimationQuadSubmit (3,159),
-DamageRegion::intersects (2,696), EnemyMovement interpolation sampling
-(2,433), FrontEnable (1,647), Dialogue construction (1,738),
-StoneMenu transition (1,490), Graphics scene update (1,402),
-Enemy defeat (1,371), laser draw/run/cancellation routines, and the
-existing player-shot and item spawn paths. Every listed provider was
-compiled at its original source/object path and passed all of its
-declared canonical units; actual object/receipt pairs are retained in
+The original-path staged closure now includes 253/494 existing providers
+(1,450/1,745 units), plus the complete VM as a separate staged unit.
+Since the 183-provider checkpoint, 70 more original-path providers have
+passed strict canonical replay. This batch includes the complete
+AnimationDrawBoss parent (5,993/5,993 coverage bytes; 6,316/6,316
+complete contribution bytes), AnimationDrawMode8 (4,347 bytes),
+AnimationDrawMode6 (2,769), AnimationDrawMesh2425 (2,136),
+AnimationDrawMode7Setup (1,996), AnimationCornerRotated (1,486),
+AnimationDrawMode6Setup (1,378), AnimationCornerProjection (985),
+AnimationFileSpawn (922), AnimationRendererClassificationAction (806),
+AnimationFileSpriteApply (716), AnimationRendererFileDetach (691),
+AnimationFileSpawnChildUpdate (619), AnimationFileSpawnChild (604),
+AnimationDrawStripMode9 (612), AnimationDrawStripMode11 (534),
+AnimationRendererListUpdate (508/511), AnimationQuadTextureStates
+(2,725), and the Animation pool, ribbon, particle-grid, renderer, and
+file-lifetime owners. Every provider was compiled at its original
+source/object path and all declared canonical units passed.
+
+The earlier 183-provider batches also covered the Animation handle,
+child, geometry, rendering, interpolation and pool paths; Card, Dialogue,
+Enemy, Player, Bullet, Item, Laser, WeaponStone and ECL runtime owners.
+Complete object/receipt pairs remain under
 `.analysis/native-vm-migration-staging/validated/`.
 
-The VM itself previously re-passed at its original source path:
-39,470/39,470 coverage bytes and 40,752/40,752 complete contribution
-bytes, including the compiler-generated tables and 721 relocations.
-The temporary source and canonical-artifact changes were restored after
-each provider. This is still a staged closure, not yet a maintained-source
-migration: the VM authored credit and production source changes remain
-withheld until all affected providers and their final receipts are accepted.
+The VM itself passed at its original source path: 39,470/39,470 coverage
+bytes and 40,752/40,752 complete contribution bytes, including the
+compiler-generated tables and all 721 relocations. The temporary source
+and canonical-artifact changes were restored after each provider. This
+remains a staged closure, not yet a maintained-source migration: VM
+authored credit and production source changes stay withheld until every
+affected provider and its final receipt are accepted.
 
 Many earlier baseline Animation.hpp receipts were already stale before this
 migration (292 objects in the captured closure); restoring those unchanged
