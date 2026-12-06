@@ -1,10 +1,10 @@
 # Animation Draw compiler and link-context controls
 
-These controls address the missing first-result stores and scalar register
-reloads in the 5,993B Draw at `0x00443880`, using the
-[locked target](../config/target.toml) and MSVC 19.44.35211. The maintained
-5,969B source and compiler profile remain unchanged.
-
+**Canonical acceptance:** the maintained 5,993-byte Draw Boss is exact
+under the match-unit `/Od /Ob1` profile. Four natural `static __forceinline`
+width adapters are expanded and preserve the native scalar register reloads.
+The `/Ob0` experiments below are retained as compiler diagnostics for the
+shorter memory-source SSE forms; they are not the accepted build profile.
 ## Retained target metadata
 
 The original PE reports linker **14.44** and retains an RSDS record:

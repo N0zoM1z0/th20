@@ -51,9 +51,11 @@ native XMM1 reloads; the native 49+31 switch CFG and 123 call roles pass.
 Do not repeat the VM migration staging. Its retained staged objects and
 receipts are under `.analysis/native-vm-migration-staging/validated/`, and
 the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
-The next focus should be selected from the still-open Boss backlog below;
-keep one function as the active target until its own full canonical unit is
-exact before moving on.
+The next focus is `th20::NativeParticleGridGroup::update` at
+`0x0045C360` (2,884 bytes), in
+`src/AnimationParticleGridUpdate2884.cpp`. It remains NONEXACT. Keep this
+single function active until its complete canonical body is exact before
+moving on.
 
 ## Where to resume
 
