@@ -64,9 +64,12 @@ and 30 are restored. Opcode-9 enemy-animation operand loads now follow native
 call order. Opcode-27 subtype dispatch compares both valid types before entering
 its two RAII parameter scopes; cancel and normal destructor paths are distinct
 and normal completion shares one loop exit. The stack frame is `0x534`, and
-the in-body DIR32 count is 38/38 against native PE HIGHLOW fields. The parent
-remains NONEXACT. Keep this single function active until its complete canonical
-body and relocations are exact before moving on. The focused audit is
+the in-body DIR32 count was 38/38 against native PE HIGHLOW fields at the last
+measured checkpoint. Opcode 9 now also restores the native style-1 conditional
+`field_34 = -1` update. The parent remains NONEXACT; refresh the focused body
+and relocation diagnostic after this latest source change. Keep this single
+function active until its complete canonical body and relocations are exact
+before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.
 

@@ -189,6 +189,17 @@ matching the native PE HIGHLOW count. The body is 12,117/12,140 bytes and
 2,480/2,490 instruction heads. This is still NONEXACT; the remaining 23-byte /
 10-head gap and exact relocation positions are unresolved.
 
+## Opcode-9 style-one state update (2026-12-06)
+
+The original opcode-9 style path compares the raw `BulletCommand+0x10` word
+with 1 and, on equality, writes `-1` to `Bullet+0x34` before the high-bit
+animation-flag handling. This is the native conditional sequence at
+`0x0047F691..0x0047F6A6`; the natural C++ path now expresses the same condition
+and member update. It adds no helper call and preserves the native 210-call
+order and switch-table aliases. The parent remains NONEXACT; refresh the focused
+body/instruction diagnostic after this checkpoint rather than treating the
+preceding 12,117/12,140 snapshot as the current measurement.
+
 ## Language-mode experiment
 
 A minimal pinned-MSVC probe confirms that `/std:c++20` sequences the assignment
