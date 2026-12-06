@@ -362,16 +362,17 @@ The corresponding y assignment behaves the same. This candidate is
 12,146/12,140 bytes with 2,491/2,490 instruction heads and a `0x53C` frame;
 it is not closer overall than the production lvalue-reference form.
 
-A C++14 compile using a local, minimal PMR compatibility shim makes the same
-direct member assignments emit the native opcode-6 call/load/store order:
-`call at(4)`, `movss` from the native width constant, `movss [eax+0x18]`, then
-the equivalent height sequence at `+0x1C`. This confirms the source-order
-cause is the C++17 assignment sequencing rule, not a guessed MSVC register
-allocation effect. However, the shim changes the standard allocator/template
-implementation: the whole direct-assignment candidate is only 10,093/12,140
-bytes and 2,178/2,490 instruction heads, with a `0x2B4` frame and seven E8
-target-order mismatches. It is a local compiler experiment, not a production
-candidate.
+A C++14 compile using a local PMR compatibility shim changes the source
+sequencing as expected: the direct assignment evaluates `at(4)` before loading
+the width/height constants. It still does not reproduce the native local
+sequence. For x, the shim build emits `call at(4)`, `add eax,0x18`, spills and
+reloads that adjusted address, then loads the constant and stores through
+`[eax]`; y has the analogous `+0x1C` address materialization. Thus C++14 fixes
+the RHS/LHS order but does not remove MSVC's address temporary. The shim also
+changes the PMR allocator/template implementation: the whole candidate is
+10,093/12,140 bytes and 2,178/2,490 instruction heads, with a `0x2B4` frame
+and seven E8 target-order mismatches. It is a local compiler experiment, not
+a production candidate.
 
 The installed 14.44 PMR header is not directly usable under `/std:c++14`.
 Enabling `_HAS_CXX17` exposes C++17-only syntax throughout the STL include
@@ -380,13 +381,36 @@ closure (`type_traits`, `atomic`, `utility`, `tuple`, `vector`, `xmemory`,
 compile the function, but cannot preserve the real PMR implementation or its
 code generation. No production language-mode change was made.
 
-Additional natural-C++ attempts using `ExtendedCommand` member setters,
-`__fastcall`/`__vectorcall` helpers, write-through proxy objects, and compiler
-barriers still materialize pointer/value temporaries or add helper calls under
-`/Od`. `/Ob1`/`/O1` can remove some spills, but changes the function's call
-contribution and section layout substantially. These probes are not adopted.
-Removing `alignas(8)` from the 64-bit flag local has no effect: the current
-frame remains `0x53C`.
+## Opcode-6 lvalue lifetime and calling-convention matrix (2026-12-06)
+
+The production `/Od /Ob0` source uses separate `float&` lvalues so the two
+`at(4)` calls precede their constant loads. The compiler materializes the
+member address (`add eax,0x18` / `add eax,0x1C`) and spills/reloads it before
+the `movss` store. The call-bounded regions are native 7 instructions / 39
+bytes and 10 instructions / 54 bytes; the production candidate is 10 / 52
+and 13 / 68 respectively. The extra 13 and 14 bytes are the remaining opcode-6
+pointer/address temporaries.
+
+Several natural-C++ alternatives were compiled from isolated copies of the
+same parent: an `ExtendedCommand&` object reference, no-argument and float-
+argument member setters, `const float&` setters, `__fastcall` pointer setters,
+`__vectorcall` setters, write-through proxies, and `__declspec(property)`
+setters. Under `/Od /Ob0` they either keep the setter out of line; under
+`/Od /Ob1` they inline but still spill the object pointer (and, for by-value
+setters, the float value). Container-taking `__forceinline` helpers evaluate
+the C++20 assignment RHS before `at(4)`, so they reverse the required order.
+Applying `#pragma optimize("t", on)` to the parent does not change the spill
+pattern. `#pragma optimize("gt", on)` can remove the spills in the opcode-6
+block, but optimizes/restructures the entire 12-KB parent: the candidate
+contribution falls to 6,151 bytes / 1,392 instruction heads and the canonical
+210-call structure no longer matches. Optimizing only the helper definition
+also leaves the parent pointer spills in place. None of these experiments is
+adopted.
+
+Other previously tested copy, range, atomic-reference, deferred-reference,
+and immediately-invoked-lambda forms still add helper calls or stack
+temporaries. Moving the 64-bit flag local between function and loop scopes or
+removing its `alignas(8)` has no effect: the current frame remains `0x53C`.
 
 ## Opcode-33 fallthrough layout (2026-12-06)
 
@@ -430,11 +454,12 @@ is NONEXACT at 12,150/12,140 bytes with 2,492/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 24's spawn stores and opcode 25's loop path now match
 native in their call-bounded regions; opcode 33 has the native fallthrough tail
-shape apart from the OR destination register. Opcode 6's lvalue lifetime still causes pointer spills;
-C++20 direct assignment instead spills the RHS values, while `memcpy` removes
-the pointer spill only by replacing native float moves with integer moves.
-The C++14 direct-assignment probe matches the local opcode-6 order but changes
-the whole function and its PMR ABI/code generation, so none of these forms is
+shape apart from the OR destination register. Opcode 6's lvalue lifetime
+still causes pointer/address spills. C++14 direct assignment fixes evaluation
+order but still materializes the adjusted member address; C++20 direct
+assignment spills the RHS values, and `memcpy` removes the pointer spill only
+by replacing native float moves with integer moves. The PMR shim also changes
+the whole function's allocator ABI/code generation, so none of these forms is
 adopted.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;

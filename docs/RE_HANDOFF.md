@@ -81,10 +81,10 @@ the frame is `0x53C` versus native `0x534`. Opcode 33 now falls through to the
 no-op/default group and shared increment; its tail region is 181/181 bytes and
 40/40 instruction heads, with one remaining OR destination-register mismatch.
 The native flag-mask opcode reload and opcode-7 direct player call chain are
-restored. Opcode 6's two pointer spills after `at(4)` remain active. A C++14
-compatibility-shim probe reproduces the local opcode-6 assignment order but
-changes the whole function's PMR code generation and seven call-target order
-relationships, so production remains C++20. Do not move to another function
+restored. Opcode 6's two pointer/address spills after `at(4)` remain active. C++14
+compatibility-shim, object-reference, member-setter, fastcall/vectorcall,
+proxy/property, and helper-optimization probes have not removed them without
+changing the parent call/frame shape. Do not move to another function
 until the complete body and relocations are exact. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.
