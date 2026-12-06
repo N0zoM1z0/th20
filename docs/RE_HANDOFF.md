@@ -45,8 +45,8 @@ The authored VM credit row is deliberately not yet added. AnimationBinding's
 raw template-copy contract has been prepared in the maintained source.
 
 The captured changed-header closure has 494 existing objects / 1,745 units.
-Original-path staging currently covers 36 providers / 628 units, plus the
-complete VM unit; 458 providers / 1,117 units remain. Do not run unrelated
+Original-path staging currently covers 183 providers / 1,362 units, plus the
+complete VM unit; 311 providers / 383 units remain. Do not run unrelated
 whole-graph replay. Stage individual affected providers at their original
 source and object paths:
 

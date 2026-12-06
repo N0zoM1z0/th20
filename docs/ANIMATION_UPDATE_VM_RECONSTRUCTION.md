@@ -2104,25 +2104,30 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The original-path staged closure now includes 36/494 existing providers
-(628/1,745 units), plus the complete VM as a separate staged unit. The
-first continuation added strict receipts for Interpolation.cpp (64),
-AnimationPoolDrawCallbacks.cpp (52), TitleInf.cpp (45),
-FrontDrawSupport.cpp (29), AnimationOperands.cpp (8), and
-AnimationUpdates.cpp (4). The next 19 providers also passed at their
-original source paths: AnimationFileLoad1022 (15), AnimationCallback (9),
-AnimationDrawAccess (4), BulletStageReset (18), HitCtrlInf (16),
-IntrusiveLink (16), Item (16), CardTextCallback111 (15),
-ItemLifecycleAccess (14), HudGauge (14), FrontFrameSupport (14),
-Bomb (13), PlayerStateNativeAccessors (13), BulletController (12),
-DamageQueryProtocol (12), EclArguments (12), EclRuntimeLifetime (12),
-PlayerDeathProtocol (12), and PlayerShotBeamInterfaces (12).
+The original-path staged closure now includes 183/494 existing providers
+(1,362/1,745 units), plus the complete VM as a separate staged unit.
+Since the prior 36-provider checkpoint, this session has added 147 more
+original-path provider replays. The new providers include Animation
+handle/child/geometry/rendering paths; Card, Dialogue, Enemy and Player
+state/runtime paths; Bullet, Item, Laser and WeaponStone paths; ECL
+argument/runtime paths; and several substantial functions including
+Animation::update_geometry (5,388 bytes), AnimationQuadSubmit (3,159),
+DamageRegion::intersects (2,696), EnemyMovement interpolation sampling
+(2,433), FrontEnable (1,647), Dialogue construction (1,738),
+StoneMenu transition (1,490), Graphics scene update (1,402),
+Enemy defeat (1,371), laser draw/run/cancellation routines, and the
+existing player-shot and item spawn paths. Every listed provider was
+compiled at its original source/object path and passed all of its
+declared canonical units; actual object/receipt pairs are retained in
+`.analysis/native-vm-migration-staging/validated/`.
 
-The VM itself re-passed at its original source path: 39,470/39,470
-coverage bytes and 40,752/40,752 complete contribution bytes. These
-complete object/receipt pairs are preserved under
-`.analysis/native-vm-migration-staging/validated/`; the temporary source
-and canonical-artifact changes were restored after each provider.
+The VM itself previously re-passed at its original source path:
+39,470/39,470 coverage bytes and 40,752/40,752 complete contribution
+bytes, including the compiler-generated tables and 721 relocations.
+The temporary source and canonical-artifact changes were restored after
+each provider. This is still a staged closure, not yet a maintained-source
+migration: the VM authored credit and production source changes remain
+withheld until all affected providers and their final receipts are accepted.
 
 Many earlier baseline Animation.hpp receipts were already stale before this
 migration (292 objects in the captured closure); restoring those unchanged
