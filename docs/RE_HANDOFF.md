@@ -83,8 +83,9 @@ no-op/default group and shared increment; its tail region is 181/181 bytes and
 The native flag-mask opcode reload and opcode-7 direct player call chain are
 restored. Opcode 4 subtype 7 now uses the native nested selector and
 `native_selector_player_hi` boundary; the former `990.0f` literal was wrong.
-The native two-local float staging still compiles to one candidate local, a
-16-byte gap in that call-bounded region. Opcode 6 now binds block-scoped
+The inverted inner predicate keeps the player call on the fallthrough path and
+restores native instruction/byte counts across call-bounded regions 70–73.
+Opcode 6 now binds block-scoped
 `ExtendedCommand&` objects instead
 of individual float references; this removes the `add eax,+0x18/+0x1C`
 member-address materialization and reduces the parent by four bytes / two

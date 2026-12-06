@@ -197,10 +197,10 @@ void Bullet::run_extended_commands() {
                     target_angle = static_cast<float>(angle);
                 } else {
                     float selected_angle;
-                    if (command->operand_00 < native_selector_player_hi)
-                        selected_angle = command->operand_00;
-                    else
+                    if (command->operand_00 >= native_selector_player_hi)
                         selected_angle = context->player()->direction_to(position);
+                    else
+                        selected_angle = command->operand_00;
                     target_angle = selected_angle;
                 }
                 commands.at(3).scalar_14 = target_angle;
