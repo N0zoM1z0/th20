@@ -81,7 +81,11 @@ the frame is `0x53C` versus native `0x534`. Opcode 33 now falls through to the
 no-op/default group and shared increment; its tail region is 181/181 bytes and
 40/40 instruction heads, with one remaining OR destination-register mismatch.
 The native flag-mask opcode reload and opcode-7 direct player call chain are
-restored. Opcode 6 now binds block-scoped `ExtendedCommand&` objects instead
+restored. Opcode 4 subtype 7 now uses the native nested selector and
+`native_selector_player_hi` boundary; the former `990.0f` literal was wrong.
+The native two-local float staging still compiles to one candidate local, a
+16-byte gap in that call-bounded region. Opcode 6 now binds block-scoped
+`ExtendedCommand&` objects instead
 of individual float references; this removes the `add eax,+0x18/+0x1C`
 member-address materialization and reduces the parent by four bytes / two
 instruction heads. One pointer spill/reload per `at(4)` remains. C++14

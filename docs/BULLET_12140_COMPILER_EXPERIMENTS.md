@@ -381,6 +381,24 @@ closure (`type_traits`, `atomic`, `utility`, `tuple`, `vector`, `xmemory`,
 compile the function, but cannot preserve the real PMR implementation or its
 code generation. No production language-mode change was made.
 
+## Opcode-4 subtype-7 selector branch (2026-12-07)
+
+The native decompilation and disassembly establish a nested selector, not the
+previous flat `else if` chain: when `operand_00 <= native_selector_min`, use
+the Bullet `Angle` conversion; otherwise compare against
+`native_selector_player_hi`, using the raw operand below that boundary and
+`Context::player()->direction_to(position)` at or above it. The old source used
+an incorrect literal `990.0f` for the player boundary. The production source
+now uses the actual native constant and preserves the outer-angle / inner-
+player branch layout. A fresh `/Od /Ob0` compile retains the 210/210 E8 target
+order, 53/53 switch alias relationships, 34/34 natural-C++ opcode coverage,
+2,490 instruction heads, and 38/38 in-body relocations. The parent remains
+12,146/12,140 bytes with a `0x53C` frame. The native subtype-7 path materializes
+both the branch-selected float and a second target-angle local before storing
+to command slot 3; MSVC 19.44 coalesces those natural-C++ locals into one stack
+slot, leaving the same 16-byte / two-instruction local gap in the call-bounded
+region. No volatile, inline assembly, or padding workaround is adopted.
+
 ## Opcode-6 lvalue lifetime and calling-convention matrix (2026-12-06)
 
 The first `/Od /Ob0` production form used separate `float&` lvalues so the

@@ -192,16 +192,18 @@ void Bullet::run_extended_commands() {
                     script_random.signed_unit() * command->operand_00;
                 break;
             case 7: {
-                float selected_angle;
+                float target_angle;
                 if (command->operand_00 <= native_selector_min) {
-                    selected_angle = static_cast<float>(angle);
-                } else if (command->operand_00 >= 990.0f) {
-                    selected_angle = context->player()->direction_to(position);
+                    target_angle = static_cast<float>(angle);
                 } else {
-                    const float command_angle = command->operand_00;
-                    selected_angle = command_angle;
+                    float selected_angle;
+                    if (command->operand_00 < native_selector_player_hi)
+                        selected_angle = command->operand_00;
+                    else
+                        selected_angle = context->player()->direction_to(position);
+                    target_angle = selected_angle;
                 }
-                commands.at(3).scalar_14 = selected_angle;
+                commands.at(3).scalar_14 = target_angle;
                 commands.at(3).scalar_10 =
                     script_random.signed_unit() * command->operand_04 + speed;
                 break;
