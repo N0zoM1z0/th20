@@ -311,6 +311,33 @@ with `_HAS_CXX17=1`, the PMR headers require C++17 language constructs. No
 production language-mode change was made. Opcode 6 remains a compiler-order
 mismatch, not a reason to use assembly or synthetic padding.
 
+## C++ sequencing and intrinsic experiments (2026-12-06)
+
+A fresh `/std:c++17` build is byte-for-byte equivalent to the production
+`/std:c++20` candidate for this function: 12,136/12,140 body bytes,
+2,492/2,490 instruction heads, `0x53C` frame, and 38/38 in-body relocations.
+The language-mode change does not restore the native left-before-right
+assignment sequence. `/std:c++14` remains unavailable with the installed 14.44
+STL/PMR include closure; enabling `_HAS_CXX17` still exposes C++17-only library
+constructs.
+
+A three-word `std::memcpy` snapshot with `#pragma intrinsic(memcpy)` restores
+the native `0x534` stack frame and retains 210/210 calls, 53/53 switch aliases,
+34/34 opcode coverage, and 38/38 relocations. Its local word array is placed
+near `EBP` rather than in the native deep stack slots, however, shortening the
+body to 12,124/12,140 bytes while retaining 2,492/2,490 instruction heads.
+It is not adopted over the direct aggregate assignment.
+
+For opcode 6, `memcpy` intrinsic calls with `&commands.at(4).vector_18.x` as the
+destination evaluate `at(4)` before the source load and remove the pointer
+spill. The intrinsic emits integer `mov` loads/stores instead of native
+`movss`, reducing the parent to 12,100/12,140 bytes and 2,486/2,490 instruction
+heads (frame `0x534`). `std::copy_n`, `std::ranges::copy_n`, `atomic_ref`,
+deferred-reference conversions, and immediately invoked lambdas all introduce
+extra helper calls or stack temporaries. None is adopted. Moving the 64-bit
+flag local between function and loop scopes also leaves the `0x53C` frame
+unchanged.
+
 ## Remaining source/compiler frontier
 
 Opcode 27's Laser dispatch and cleanup topology match the native branch
@@ -324,7 +351,9 @@ branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. The parent remains
 NONEXACT at 12,136/12,140 bytes with 2,492/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
-larger than native. Opcode 6's lvalue lifetime still causes pointer spills.
+larger than native. Opcode 6's lvalue lifetime still causes pointer spills;
+`memcpy` removes them only by replacing the native float moves with integer
+moves and is not adopted.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because
