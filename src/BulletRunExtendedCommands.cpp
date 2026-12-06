@@ -223,8 +223,10 @@ void Bullet::run_extended_commands() {
                 commands.at(4).vector_18.x = command->operand_04;
                 commands.at(4).vector_18.y = command->operand_08;
             } else {
-                commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
-                commands.at(4).vector_18.y = native_screen_height_448_56d7c0;
+                float& default_x = commands.at(4).vector_18.x;
+                default_x = native_screen_rect_inner_width_384_56cda4;
+                float& default_y = commands.at(4).vector_18.y;
+                default_y = native_screen_height_448_56d7c0;
             }
             commands.at(4).word_34 = command->operand_10_word;
             commands.at(4).word_30 = 0;
