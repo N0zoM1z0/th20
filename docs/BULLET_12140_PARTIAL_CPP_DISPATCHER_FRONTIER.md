@@ -19,12 +19,12 @@ alias partitions exactly:
 fresh COFF object and original PE. It also checks the 34/34 natural-C++ primary
 opcode parser and reports, rather than hides, the remaining whole-body gap.
 
-The current fresh diagnostic object has a **12,016-byte / 2,468-instruction**
+The current fresh diagnostic object has a **12,119-byte / 2,482-instruction**
 body versus the original **12,140-byte / 2,490-instruction** body. Its complete
-code/table contribution is **12,228 bytes** versus 12,352 native bytes. The original
-stack frame is `0x534`; the current candidate frame is `0x51C`. Candidate in-body
+code/table contribution is **12,332 bytes** versus 12,352 native bytes. The original
+stack frame is `0x534`; the current candidate frame is `0x534`. Candidate in-body
 DIR32 fields (44) and native PE HIGHLOW fields (38) still differ in count and
-position. The remaining body gap is 124 bytes and 22 instruction heads. Therefore
+position. The remaining body gap is 21 bytes and 8 instruction heads. Therefore
 the parent remains NONEXACT and receives zero byte credit; matching every E8
 target in original call-site order and all switch alias partitions is structural
 progress, not canonical byte acceptance.

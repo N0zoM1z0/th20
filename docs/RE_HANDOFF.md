@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,016/12,140 bytes (2,468/2,490 instruction heads; 124-byte gap). Keep this single function active until its complete
+at 12,119/12,140 bytes (2,482/2,490 instruction heads; 21-byte gap). Keep this single function active until its complete
 canonical body and relocations are exact before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.

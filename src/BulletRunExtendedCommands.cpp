@@ -149,12 +149,19 @@ void Bullet::run_extended_commands() {
             break;
         case 4: {
             command_flags.words.low |= 0x10;
-            commands.at(3).scalar_10 = command.operand_04 <= native_selector_min
-                ? field_24 : command.operand_04;
+            float selected_speed;
+            if (command.operand_04 > native_selector_min)
+                selected_speed = command.operand_04;
+            else
+                selected_speed = speed;
+            commands.at(3).scalar_10 = selected_speed;
+            float aim_angle_step = command.operand_08;
+            float aim_speed_step = command.operand_00;
             const float current_angle = static_cast<float>(angle);
+            std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
-                view_index, current_angle, position,
-                command.operand_00, command.operand_08);
+                aim_view_index, current_angle, position,
+                aim_speed_step, aim_angle_step);
             switch (command.operand_18) {
             case 0:
                 commands.at(3).scalar_14 = target_angle;
@@ -189,11 +196,12 @@ void Bullet::run_extended_commands() {
                 } else if (command.operand_00 < 990.0f) {
                     selected_angle = command.operand_00;
                 } else {
-                    selected_angle = context->player()->direction_to(position);
+                    Player* player = context->player();
+                    selected_angle = player->direction_to(position);
                 }
                 commands.at(3).scalar_14 = selected_angle;
                 commands.at(3).scalar_10 =
-                    script_random.signed_unit() * command.operand_04 + field_24;
+                    script_random.signed_unit() * command.operand_04 + speed;
                 break;
             }
             }

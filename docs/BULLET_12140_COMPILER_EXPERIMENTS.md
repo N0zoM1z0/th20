@@ -34,13 +34,13 @@ which share the original 16-byte getter body at `0x0040C300`.
 
 - `verify-bullet-command-call-coverage.py`: 34/34 primary command IDs remain
   represented in the natural C++ switch.
-- The current focused object has a 12,228-byte complete contribution: 12,016 body
+- The current focused object has a 12,332-byte complete contribution: 12,119 body
   bytes plus the three real 34+8+11 switch tables. The native contribution is
-  12,352 bytes; the body gap is 124 bytes and 22 instruction heads.
+  12,352 bytes; the body gap is 21 bytes and 8 instruction heads.
 - `verify-bullet-command-candidate-roles.py` now verifies 210/210 REL32 targets
   in original call-site order, all 53 switch entries and alias partitions, 34/34
   primary opcodes, and reports the remaining stack/relocation/body differences.
-- The current frame is 0x51C versus native 0x534; body DIR32 count is 44 versus
+- The current frame is 0x534 versus native 0x534; body DIR32 count is 44 versus
   38 native PE HIGHLOW fields. The parent remains NONEXACT and receives zero
   byte credit.
 
