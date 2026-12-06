@@ -116,8 +116,8 @@ def main():
                     f'"effect",{script},nullptr,0.0f,effect_index);')
         assert source.count(expression)==1,(index,expression)
     assert 'AnimationHandle handle=file->spawn_45d210' not in source
-    assert '    timer_1930.time++;' in source, 'native Timer call is postfix operator++(int)'
-    assert '    ++timer_1930.time;' not in source, 'prefix Timer operator++() is a different native function'
+    assert '    timer_1930++;' in source, 'native Timer call is postfix operator++(int)'
+    assert '    ++timer_1930;' not in source, 'prefix Timer operator++() is a different native function'
     image,_=pe.verified_target()
     base,sections=pe.parse_sections(image)
     original=pe.raw_at(image,base,sections,HEAD,ORIGINAL_SIZE)

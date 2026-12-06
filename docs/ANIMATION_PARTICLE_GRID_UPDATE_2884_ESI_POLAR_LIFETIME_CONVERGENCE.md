@@ -258,3 +258,48 @@ push/spill order and some per-loop register lifetimes. The strict **26B EffectIn
 **51B Event**, **92B Stop** and associated already exact descendants
 are separate functions and were not modified; no all-project cold replay
 was performed.
+
+## 2026-12-06 C1 typed-IL and C2 Stack Allocation trace
+
+The current maintained group layout has a direct `Timer timer_1930` member;
+the update expression is `timer_1930++` (postfix `Timer::operator++(int)`),
+not a `NativeGridTimedDelta.time++` wrapper. The wrapper wording in earlier
+notes describes a reverted experiment, not the current source.
+
+A fresh `/Od /Ob0` one-function probe reports 2,888 bytes / 770 i386
+instructions, a 0x19C frame (matching native), 99/99 E8 targets, 25/25
+DIR32 data targets, 6/99 physical E8 offsets and 430 total absolute
+displacement difference. The five vector local homes are uniformly four
+bytes below the native slots.
+
+The C1 `-il` capture produced five segments (0x44F4C, 0x3490E, 0xBBD8A,
+0x6F2F, 0x839E9). The identifier segment exposes these local IDs:
+
+| Local | C1 symbol ID |
+| --- | ---: |
+| `center` | `0x0392BA` |
+| `child` | `0x0392BB` |
+| `effect_index` | `0x0392BC` |
+| `tangent` | `0x0392BD` |
+| `emission_index` | `0x0392BE` |
+| `basis` | `0x0392C0` |
+| `angle` | `0x0392C1` |
+| `position` | `0x0392C2` |
+| `processed` | `0x0392C3` |
+| `velocity` | `0x0392C4` |
+| `gradient` | `0x0392E2` |
+
+The live C2 trace reached the x86 Stack Allocation pass at RVA `0x0F7604`.
+Its function object records frame size `0x19C` at `+0xB0`. Wrapper 7
+(`0x284E94`) changes the allocation flags at `+0x150` from `0x4800` to
+`0xC800` and the pool block count at `+0x48` from 30 to 27. The GDB
+all-stop trace later hit a multi-thread internal error, but the entry and
+post-wrapper snapshots were preserved under
+`.analysis/draw-boss-session/c2debug/pass-snapshots-AnimationParticleGridUpdate2884/`.
+
+The `/d2SSAOptimizer-` control changed the whole COFF object hash but left
+the complete 2,888-byte function contribution and all 124 relocations
+byte-identical to the baseline. SSA optimizer toggling is therefore ruled
+out as the source of the four-byte local-home shift. The next experiment
+must map the C1 local IDs through the C2 stack-allocation records rather
+than permuting declarations by guesswork.
