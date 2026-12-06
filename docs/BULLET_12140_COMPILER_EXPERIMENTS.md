@@ -90,7 +90,20 @@ native lifetimes:
   command loop; neither path returns from the function.
 
 The maintained C++ source now expresses these as separate natural `if/else`
-branches. The original PE settles the Type-1 exit semantics: the call at
+branches. The Type-1 angle-selection condition is written in the positive
+player-selection form (`angle >= player_hi && angle < wobble_lo`), rather than
+its negative disjunction. This is important under x86 `COMISS` unordered
+flags: the native branches to the raw-angle arm for an unordered operand, and
+the positive form preserves that behavior. It also makes MSVC emit the exact
+native operand order: `COMISS angle, player_hi; JB raw_angle`, then
+`COMISS wobble_lo, angle; JBE raw_angle`. Reversing the C++ comparison
+operands alone was canonicalized back to the previous sequence; a stack-local
+angle probe also changed the frame to `0x53C` and was rejected. The positive
+form retains the `0x534` frame and the existing 210/210 call-role proof. A
+bounded 38-byte comparison of candidate offset `0x2056` against native VA
+`0x0047FD4F`, after normalizing the two COFF DIR32 fields, is byte-identical.
+
+The original PE settles the Type-1 exit semantics: the call at
 `0x0047FF0C` is followed by a cancel branch at `0x0047FF2F` and a no-cancel
 branch at `0x0047FF54`. Both execute `LaserType1Parameters` destruction; the
 no-cancel path jumps through `0x0047FF67` to the loop header at `0x0047DD36`.
@@ -125,8 +138,9 @@ mismatch, not a reason to use assembly or synthetic padding.
 Opcode 27 remains the active parent frontier. The Type-1 non-cancel path is
 now correctly a loop continuation. The native type-0 cleanup CFG still has
 separate cancel and non-cancel exits while the candidate merges the cleanup
-path. The Type-1 threshold comparisons also need native operand ordering.
-Reconcile those paths without introducing an extra EH cleanup call.
+path. The Type-1 threshold operand order now matches the original instructions.
+The Type-0 cancel/non-cancel cleanup split remains open; reconcile it without
+introducing an extra EH cleanup call.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because

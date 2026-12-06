@@ -58,9 +58,11 @@ C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
 at 12,127/12,140 bytes (2,479/2,490 instruction heads; 13-byte gap). The
 Type-1 no-cancel path was corrected from `return` to a loop continuation after
-checking the original `0x0047FF54 -> 0x0047FF67 -> 0x0047DD36` CFG. The Type-0
-cleanup split and Type-1 threshold operand order remain open. Keep this single
-function active until its complete canonical body and relocations are exact
+checking the original `0x0047FF54 -> 0x0047FF67 -> 0x0047DD36` CFG. The
+Type-1 threshold block now uses the native `COMISS` operand order and unordered
+branch behavior. The Type-0 cancel/non-cancel cleanup split remains
+open. Keep this single function active until its complete canonical body and
+relocations are exact
 before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.

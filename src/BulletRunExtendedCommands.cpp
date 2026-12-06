@@ -426,11 +426,11 @@ void Bullet::run_extended_commands() {
                 parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & 0xff00u) >> 8;
                 if (native_selector_min >= command->operand_00) {
                     parameters.angle = static_cast<float>(angle);
-                } else if (command->operand_00 < native_selector_player_hi ||
-                           command->operand_00 >= native_selector_wobble_lo) {
-                    parameters.angle = command->operand_00;
-                } else {
+                } else if (command->operand_00 >= native_selector_player_hi &&
+                           command->operand_00 < native_selector_wobble_lo) {
                     parameters.angle = context->player()->direction_to(position);
+                } else {
+                    parameters.angle = command->operand_00;
                 }
                 parameters.growth_speed = native_selector_min >= command->operand_04
                     ? field_24 : command->operand_04;
