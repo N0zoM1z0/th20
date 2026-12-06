@@ -236,11 +236,26 @@ native local before writing both size members. This also removes the prior
 `__real@00000000` DIR32 relocation: the candidate's in-body relocation count
 is now 38/38 against the native PE HIGHLOW count.
 
-The fresh pinned 19.44 `/Od /Ob0` candidate still passes 210/210 E8 target/order
-checks, 53/53 switch-table alias relationships, and 34/34 primary opcode
-coverage. The body is 12,153/12,140 bytes and 2,495/2,490 instruction heads;
-the frame is `0x52C` versus native `0x534`. The parent remains NONEXACT, with a
-13-byte overrun, five extra instruction heads, and an eight-byte smaller frame.
+The fresh pinned 19.44 `/Od /Ob0` candidate at this checkpoint passed
+210/210 E8 target/order checks, 53/53 switch-table alias relationships, and
+34/34 primary opcode coverage. The body was 12,153/12,140 bytes and
+2,495/2,490 instruction heads; the frame was `0x52C` versus native `0x534`.
+The shared-loop-tail correction below supersedes these body metrics.
+
+## Opcode-25 shared loop tail (2026-12-06)
+
+Opcode 25 now assigns `draw_group` and exits the switch with `break`, using the
+existing post-switch `field_38` increment and loop continuation. This keeps the
+increment in the shared native tail rather than emitting a second per-case
+increment/continue sequence. The change is semantically equivalent and retains
+the natural C++ dispatcher.
+
+The fresh pinned 19.44 `/Od /Ob0` object passes 210/210 E8 target/order checks,
+53/53 switch-table alias relationships, and 34/34 primary opcode coverage.
+The body is 12,132/12,140 bytes and 2,490/2,490 instruction heads; in-body
+DIR32 relocations are 38/38 against native PE HIGHLOW fields. The frame remains
+`0x52C`, eight bytes smaller than native `0x534`. The parent remains NONEXACT
+with an eight-byte body deficit and the frame-size difference.
 
 ## Type-27 scoped switch and distinct loop exits (2026-12-06)
 
@@ -277,13 +292,13 @@ order: Type-0/default normal completion shares one loop exit, Type-1 has a
 separate loop exit, and both cancel paths destroy their scoped parameter object
 before continuing. The Type-1 threshold operand order still matches the
 original `COMISS` behavior. Opcode 9 follows the native raw-operand,
-controller/file, and argument-staging order. Opcode 29 now matches the native
-`xorps`/`COMISS`/`JBE` branch and local radius lifetime, bringing in-body
-relocations back to 38/38. The parent remains NONEXACT at 12,153/12,140 bytes
-and 2,495/2,490 instruction heads; its stack frame is `0x52C`, eight bytes
-smaller than native. Opcode 6's explicit lvalue captures preserve evaluation
-order but still spill the returned pointer to the stack where native keeps it
-in a register.
+controller/file, and argument-staging order. Opcode 25 now routes through the
+shared post-switch increment. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
+branch and local radius lifetime. The parent remains NONEXACT at 12,132/12,140
+bytes with 2,490/2,490 instruction heads and 38/38 in-body DIR32/PE HIGHLOW
+relocations. Its stack frame is `0x52C`, eight bytes smaller than native.
+Opcode 6's explicit lvalue captures preserve evaluation order but still spill
+the returned pointer to the stack where native keeps it in a register.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because

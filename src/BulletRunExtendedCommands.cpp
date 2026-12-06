@@ -606,8 +606,7 @@ void Bullet::run_extended_commands() {
         }
         case 25:
             draw_group = command->operand_10_word;
-            ++field_38;
-            continue;
+            break;
         case 29: {
             if (command->operand_00 < 0.0f) {
                 const float radius = bullet_radius(field_4c);

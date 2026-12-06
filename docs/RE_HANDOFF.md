@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,153/12,140 bytes (2,495/2,490 instruction heads; 13-byte overrun). The
+at 12,132/12,140 bytes (2,490/2,490 instruction heads; 8-byte deficit). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
@@ -68,11 +68,12 @@ conditional `cancel_script = -1` update before `cancel(0)`. Opcode-27 subtype
 dispatch is a nested C++ switch with direct equality branches. Type-0/default
 normal completion shares one loop exit, Type-1 has a separate loop exit, and
 each cancel path destroys its scoped parameter object before continuing.
-Opcode 29 now matches the native `xorps` / `COMISS` / `JBE` compare sequence and
-negative-branch radius local. In-body DIR32 relocations are 38/38 against native
-PE HIGHLOW fields. The frame is currently `0x52C` versus native `0x534`; the
-body is 13 bytes longer with five extra instruction heads. Keep this single
-function active until its complete canonical body and relocations are exact
+Opcode 25 now uses the shared post-switch increment; opcode 29 matches the
+native `xorps` / `COMISS` / `JBE` compare sequence and negative-branch radius
+local. In-body DIR32 relocations are 38/38 against native PE HIGHLOW fields,
+and the instruction-head count is 2,490/2,490. The body remains eight bytes
+short and the frame is `0x52C` versus native `0x534`. Keep this single function
+active until its complete canonical body and relocations are exact
 before moving on. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
 cold replay for this work.
