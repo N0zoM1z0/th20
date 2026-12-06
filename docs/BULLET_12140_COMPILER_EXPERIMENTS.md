@@ -218,14 +218,29 @@ then the child-script value is loaded into its own local before `spawn`.
 This reproduces the native re-read after `bullet_controller()` rather than
 reusing a pre-call local value.
 
-A fresh pinned 19.44 `/Od /Ob0` compile from production source passes 210/210
-E8 target/order checks, all 53 switch-table alias relationships, and 34/34
-primary opcode coverage. The stack frame is `0x534`. The body is
-12,160/12,140 bytes and 2,491/2,490 instruction heads; in-body DIR32 count is
-39 against 38 native PE HIGHLOW fields. The opcode-9 high-bit and low-bit
-instruction sequences now align with the native branch sequence, but the
-parent remains NONEXACT because the body is 20 bytes longer, has one extra
-instruction head, and has one extra in-body relocation.
+At the previous checkpoint, a fresh pinned 19.44 `/Od /Ob0` compile passed
+210/210 E8 target/order checks, all 53 switch-table alias relationships, and
+34/34 primary opcode coverage. That snapshot was `0x534` stack frame,
+12,160/12,140 bytes, 2,491/2,490 instruction heads, and 39/38 in-body
+DIR32/PE HIGHLOW relocations. Opcode 29's branch correction below supersedes
+those metrics.
+
+## Opcode-29 unordered comparison and radius lifetime (2026-12-06)
+
+Opcode 29 now expresses the negative-radius branch first, with a local radius
+value used for both size stores. The source condition is `operand_00 < 0.0f`;
+MSVC emits `xorps xmm0,xmm0`, `comiss xmm0,[command+0]`, and `jbe` to the
+non-negative branch, exactly matching the native compare operand order and
+branch target. The negative branch spills the `bullet_radius` result to the
+native local before writing both size members. This also removes the prior
+`__real@00000000` DIR32 relocation: the candidate's in-body relocation count
+is now 38/38 against the native PE HIGHLOW count.
+
+The fresh pinned 19.44 `/Od /Ob0` candidate still passes 210/210 E8 target/order
+checks, 53/53 switch-table alias relationships, and 34/34 primary opcode
+coverage. The body is 12,153/12,140 bytes and 2,495/2,490 instruction heads;
+the frame is `0x52C` versus native `0x534`. The parent remains NONEXACT, with a
+13-byte overrun, five extra instruction heads, and an eight-byte smaller frame.
 
 ## Type-27 scoped switch and distinct loop exits (2026-12-06)
 
@@ -261,11 +276,14 @@ Opcode 27's Laser dispatch and cleanup topology match the native branch
 order: Type-0/default normal completion shares one loop exit, Type-1 has a
 separate loop exit, and both cancel paths destroy their scoped parameter object
 before continuing. The Type-1 threshold operand order still matches the
-original `COMISS` behavior. Opcode 9 now follows the native raw-operand,
-controller/file, and argument-staging order. The current parent is still
-NONEXACT at 12,160/12,140 bytes, 2,491/2,490 instruction heads, and 39/38
-in-body DIR32/PE HIGHLOW relocations. Opcode 6's C++20 assignment sequencing
-remains a known compiler-order difference.
+original `COMISS` behavior. Opcode 9 follows the native raw-operand,
+controller/file, and argument-staging order. Opcode 29 now matches the native
+`xorps`/`COMISS`/`JBE` branch and local radius lifetime, bringing in-body
+relocations back to 38/38. The parent remains NONEXACT at 12,153/12,140 bytes
+and 2,495/2,490 instruction heads; its stack frame is `0x52C`, eight bytes
+smaller than native. Opcode 6's explicit lvalue captures preserve evaluation
+order but still spill the returned pointer to the stack where native keeps it
+in a register.
 
 Command 13 now compiles to 153 instruction heads, matching the native 153;
 the native block is 675 bytes and the candidate block is 674 bytes because

@@ -609,10 +609,14 @@ void Bullet::run_extended_commands() {
             ++field_38;
             continue;
         case 29: {
-            const float radius = command->operand_00 >= 0.0f
-                ? command->operand_00 : bullet_radius(field_4c);
-            size.y = radius;
-            size.x = size.y;
+            if (command->operand_00 < 0.0f) {
+                const float radius = bullet_radius(field_4c);
+                size.y = radius;
+                size.x = radius;
+            } else {
+                size.y = command->operand_00;
+                size.x = size.y;
+            }
             break;
         }
         case 33:
