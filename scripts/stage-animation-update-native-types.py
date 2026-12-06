@@ -105,7 +105,9 @@ def restore():
 def stage(source):
     if ACTIVE.exists():
         raise ValueError("interrupted stage exists; inspect and use --recover")
-    source = "src/" + source.removeprefix("src/")
+    source = source.removeprefix("./")
+    if not source.startswith(("src/", "probes/")):
+        source = "src/" + source
     if source != "src/AnimationUpdate39470.cpp" and not any(
             group[0][1]["source"] == source for group in scope().values()):
         raise ValueError(f"source is outside captured migration scope: {source}")

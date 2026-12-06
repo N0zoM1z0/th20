@@ -2104,8 +2104,8 @@ multi-provider stage timed out after Animation/AnimationParameters passed;
 their staged pairs remain intact and the exact inverse source patches and
 protected object backups were restored. No reset of unrelated work was used.
 
-The original-path staged closure now includes 354/494 existing providers
-(1,598/1,745 units), plus the complete VM as a separate staged unit.
+The original-path staged closure now includes 405/494 existing providers
+(1,656/1,745 units), plus the complete VM as a separate staged unit.
 The 253-provider checkpoint included the complete AnimationDrawBoss
 parent and the large Animation mode/rendering children. The latest
 continuation adds Animation handle/particle/pool/renderer/ribbon owners,
@@ -2127,6 +2127,9 @@ with 721 independently replayed relocations, 505 call sites, and all 161
 switch destinations. SHA-256: `14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829`.
 This remains diagnostic/private evidence, not maintained-source exact credit.
 
+The staging runner now accepts both `src/` and `probes/` providers.
+`probes/EnemyShotAllocation.cpp` was staged at its original path and all
+eight units passed, including the shared-pointer and control-block routines.
 The temporary migration source and canonical-artifact changes are restored
 after each provider. The maintained VM source and authored credit remain
 withheld until all affected providers and final receipts are accepted.
