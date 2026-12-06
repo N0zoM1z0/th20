@@ -244,18 +244,13 @@ The shared-loop-tail correction below supersedes these body metrics.
 
 ## Opcode-25 shared loop tail (2026-12-06)
 
-Opcode 25 now assigns `draw_group` and exits the switch with `break`, using the
-existing post-switch `field_38` increment and loop continuation. This keeps the
-increment in the shared native tail rather than emitting a second per-case
-increment/continue sequence. The change is semantically equivalent and retains
-the natural C++ dispatcher.
-
-The fresh pinned 19.44 `/Od /Ob0` object passes 210/210 E8 target/order checks,
-53/53 switch-table alias relationships, and 34/34 primary opcode coverage.
-The body is 12,132/12,140 bytes and 2,490/2,490 instruction heads; in-body
-DIR32 relocations are 38/38 against native PE HIGHLOW fields. The frame remains
-`0x52C`, eight bytes smaller than native `0x534`. The parent remains NONEXACT
-with an eight-byte body deficit and the frame-size difference.
+Opcode 25 was initially routed through the shared post-switch increment.
+The later call-bounded disassembly shows that this is not the native topology:
+the native case stores `draw_group`, increments `field_38` locally, and jumps
+back to the loop head. The current source restores that case-local increment
+and `continue`; the opcode-25 region now matches native at 75/75 bytes and
+19/19 instruction heads. The historical shared-tail experiment is retained
+here as a superseded result, not the current implementation.
 
 ## Opcode-23 position lifetime and opcode-6 pointer spills (2026-12-06)
 
@@ -395,17 +390,30 @@ frame remains `0x53C`.
 
 ## Opcode-33 fallthrough layout (2026-12-06)
 
-The final switch labels are now ordered as default, opcode 33, then the
-no-op opcodes 5/14/28. This is a semantic-preserving switch-label reorder:
-the default path still increments and continues, opcode 33 still updates the
-high flag word and reaches the shared post-switch increment, and the no-op
-cases still use that same increment. Pinned MSVC now places the opcode-33
-flag update immediately before the shared loop tail, matching the native
-fallthrough shape and removing two instruction heads / four bytes from the
-previous candidate. A fresh object retains 210/210 E8 target order, 53/53
-switch-table alias relationships, 34/34 primary opcode coverage, and 38/38
-in-body relocations. The parent is now 12,135/12,140 bytes and 2,491/2,490
-instruction heads; the remaining frame is `0x53C` versus native `0x534`.
+Opcode 33 now explicitly falls through into the no-op/default label group
+(5/14/28/default), which reaches the shared post-switch increment. The default
+path therefore retains its increment-and-continue semantics without a separate
+increment block. This aligns the tail region to 181/181 bytes and 40/40
+instruction heads. The remaining byte-level tail difference is the destination
+register of the final OR (`or edx, ecx` versus native `or ecx, edx`); the branch
+relocations also remain shifted by the unresolved earlier body-size deltas.
+
+## Opcode-24 spawn initialization and opcode-25 loop path (2026-12-06)
+
+The native opcode-24 parent writes `EnemySpawn::field_0c` and `field_10` to zero
+after setting health. Relying only on the out-of-line constructor did not emit
+those parent stores. Explicit natural C++ assignments restore the exact
+212/212-byte, 37/37-instruction call-bounded region.
+
+Opcode 25's native block is not the shared post-switch increment: after writing
+`draw_group`, it increments `field_38` and jumps to the loop head. Restoring
+`++field_38; continue;` makes the 75-byte, 19-instruction region exact. A fresh
+pinned 19.44 `/Od /Ob0` object retains 210/210 E8 target order, 53/53 switch
+alias relationships, 34/34 primary opcode coverage, and 38/38 in-body
+relocations. The full body is now 12,150/12,140 bytes (10 bytes larger) with
+2,492/2,490 instruction heads; the stack frame remains `0x53C` versus native
+`0x534`. Opcode 6's lvalue lifetime and several other call-bounded regions
+remain open.
 
 ## Remaining source/compiler frontier
 
@@ -414,13 +422,15 @@ order: Type-0/default normal completion shares one loop exit, Type-1 has a
 separate loop exit, and both cancel paths destroy their scoped parameter object
 before continuing. The Type-1 threshold operand order still matches the
 original `COMISS` behavior. Opcode 9 follows the native raw-operand,
-controller/file, and argument-staging order. Opcode 25 routes through the
-shared post-switch increment. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
+controller/file, and argument-staging order. Opcode 25 uses its native case-local
+increment/continue path. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. A fresh production compile
-is NONEXACT at 12,135/12,140 bytes with 2,491/2,490 instruction heads and 38/38
+is NONEXACT at 12,150/12,140 bytes with 2,492/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
-larger than native. Opcode 6's lvalue lifetime still causes pointer spills;
+larger than native. Opcode 24's spawn stores and opcode 25's loop path now match
+native in their call-bounded regions; opcode 33 has the native fallthrough tail
+shape apart from the OR destination register. Opcode 6's lvalue lifetime still causes pointer spills;
 C++20 direct assignment instead spills the RHS values, while `memcpy` removes
 the pointer spill only by replacing native float moves with integer moves.
 The C++14 direct-assignment probe matches the local opcode-6 order but changes

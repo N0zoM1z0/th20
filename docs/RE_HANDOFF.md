@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,135/12,140 bytes (2,491/2,490 instruction heads; 5-byte deficit). The
+at 12,150/12,140 bytes (2,492/2,490 instruction heads; 10-byte overrun). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
@@ -68,16 +68,20 @@ conditional `cancel_script = -1` update before `cancel(0)`. Opcode-27 subtype
 dispatch is a nested C++ switch with direct equality branches. Type-0/default
 normal completion shares one loop exit, Type-1 has a separate loop exit, and
 each cancel path destroys its scoped parameter object before continuing.
-Opcode 25 now uses the shared post-switch increment; opcode 29 matches the
-native `xorps` / `COMISS` / `JBE` compare sequence and negative-branch radius
-local. Opcode 23 now snapshots the three position words before `at(12)` via
-aggregate assignment. In-body DIR32 relocations are 38/38 against native PE
-HIGHLOW fields; the candidate has 2,491 instruction heads versus 2,490 native.
-The body is five bytes short and the frame is `0x53C` versus native `0x534`.
-Opcode 33 is now ordered after the default label and before no-op opcodes 5/14/28,
-so its flag update falls through to the shared increment like native. The native
-flag-mask opcode reload and opcode-7 direct player call chain are restored.
-Opcode 6's two pointer spills after `at(4)` remain active. A C++14
+Opcode 24 now explicitly writes the two zero-valued spawn fields after health,
+matching the native parent stores. Opcode 25 has its own `field_38` increment
+and loop continuation, matching the native case-local loop path. Both focused
+call-bounded regions now match native byte-for-byte: opcode 24 is 212/212 bytes
+and opcode 25 is 75/75 bytes. Opcode 29 matches the native `xorps` / `COMISS` /
+`JBE` compare sequence and negative-branch radius local. Opcode 23 snapshots
+the three position words before `at(12)` via aggregate assignment. In-body
+DIR32 relocations are 38/38 against native PE HIGHLOW fields; the candidate has
+2,492 instruction heads versus 2,490 native. The body is ten bytes larger and
+the frame is `0x53C` versus native `0x534`. Opcode 33 now falls through to the
+no-op/default group and shared increment; its tail region is 181/181 bytes and
+40/40 instruction heads, with one remaining OR destination-register mismatch.
+The native flag-mask opcode reload and opcode-7 direct player call chain are
+restored. Opcode 6's two pointer spills after `at(4)` remain active. A C++14
 compatibility-shim probe reproduces the local opcode-6 assignment order but
 changes the whole function's PMR code generation and seven call-target order
 relationships, so production remains C++20. Do not move to another function

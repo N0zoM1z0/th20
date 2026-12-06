@@ -589,6 +589,8 @@ void Bullet::run_extended_commands() {
             EnemySpawn parameters;
             parameters.position = position;
             parameters.health = 10000;
+            parameters.field_0c = 0;
+            parameters.field_10 = 0;
             parameters.variables.field_00 = command->operand_10_word;
             parameters.variables.field_04 = command->operand_14_word;
             parameters.variables.field_08 = command->operand_18_word;
@@ -602,7 +604,8 @@ void Bullet::run_extended_commands() {
         }
         case 25:
             draw_group = command->operand_10_word;
-            break;
+            ++field_38;
+            continue;
         case 29: {
             if (command->operand_00 < 0.0f) {
                 const float radius = bullet_radius(field_4c);
@@ -614,16 +617,14 @@ void Bullet::run_extended_commands() {
             }
             break;
         }
-        default:
-            ++field_38;
-            continue;
         case 33:
-            command_flags.words.high = (command_flags.words.high & ~2u) |
-                                       ((command->operand_10_word & 1u) << 1);
-            break;
+            command_flags.words.high = ((command->operand_10_word & 1u) << 1) |
+                                       (command_flags.words.high & ~2u);
+            [[fallthrough]];
         case 5:
         case 14:
         case 28:
+        default:
             break;
         }
         ++field_38;
