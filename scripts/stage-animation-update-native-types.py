@@ -67,7 +67,7 @@ def list_scope():
             pending.append(group)
     print(f"Staged existing providers: {len(done)}/{len(groups)} objects, "
           f"{sum(map(len, done))}/{sum(map(len, groups.values()))} units")
-    print("Staged pairs still require receipt validation under final migrated inputs.")
+    print("Presence/hash only: use strict canonical unit comparison to validate receipts and relocations.")
     for group in sorted(pending, key=lambda g: (-len(g), g[0][1]["source"])):
         print(group[0][1]["source"], len(group))
 

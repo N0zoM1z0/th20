@@ -2135,3 +2135,45 @@ after each provider. The maintained VM source and authored credit remain
 withheld until all affected providers and final receipts are accepted.
 Many pre-migration Animation.hpp receipts were already stale before this
 work; use the actual staged receipts rather than rewritten receipt hashes.
+
+## 2026-12-06: native Animation::update migration accepted
+
+The shared native-type migration is now installed in maintained source and
+canonical manifest. `Animation::update` at `0x0042B5D0` is EXACT as natural
+C++: `animation_update_vm_39470` strictly compares 39,470/39,470 coverage
+bytes and 40,752/40,752 complete contribution bytes. The complete
+contribution includes the compiler-generated 644-byte jump table, 636-byte
+opcode map and genuine 2-byte alignment. All 721 relocations are accounted
+for (216 DIR32 / PE HIGHLOW and 505 REL32), all 505 call targets and all
+161 switch destinations agree. Complete contribution SHA-256:
+`14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829`.
+
+The accepted source uses the real `Timer::operator=(const Timer&)` protocol
+at `0x00429280` (29/29 bytes), the observed packed `AnimationFlags`
+bitfields, native bool conversion, and natural child/parent pointer
+lifetimes. `EnemyPattern` now asserts the actual standard-layout, trivial
+copy-construction and trivial-destruction properties; the raw AnimationBase
+copy protocol remains a byte copy.
+
+Final dependency evidence:
+
+- 495 affected object providers / 1,746 header-closure units staged.
+- 1,746/1,746 closure units passed strict canonical comparison; all 495/495
+  object receipts were fresh and matched the final migrated inputs.
+- A second strict replay covering 1,747 units across the 495 affected objects
+  also completed with 1,747/1,747 exact and zero failures.
+- The independent VM leaf verifier passed 8/8 leaves (305/305 bytes),
+  including the 43-byte Color3 constructor, the 29-byte Timer assignment,
+  four Angle interpolation leaves, and two Animation speed setters.
+- `AnimationDrawBoss` passed its full 5,993-byte canonical unit and the
+  independent native CFG/dispatch audit.
+- `scripts/build.py --check`, `scripts/validate-tracking.py --require-target`,
+  and the focused VM/draw-Boss verifiers all passed.
+
+No full-project cold replay was run. Only the captured shared-header
+dependency closure, the VM Boss, and its independently required leaf set
+were strictly replayed. The accepted source/configuration migration is
+committed as `d5d812f3` (`gpt-web: install exact native Animation VM
+reconstruction`). The original staged object/receipt pairs and pre-install
+backup are retained under `.analysis/native-vm-migration-staging/` and
+`.analysis/native-vm-migration-install-backup/` for audit/recovery.

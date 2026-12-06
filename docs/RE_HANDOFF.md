@@ -28,49 +28,27 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Active focus — Animation::update VM Boss
+## Completed focus — Animation::update VM Boss
 
-Do not switch away from `Animation::update` at 0x0042B5D0 until the
-native-type migration is accepted. The maintained source remains NONEXACT,
-but the proposed natural C++ migration has passed the real canonical
-comparator at the original source path: 39,470/39,470 coverage bytes,
-40,752/40,752 complete contribution bytes (including the generated tables),
-all 721 relocations. The real Timer copy-assignment overload at 0x429280
-also passes its original 29-byte body. See
-[Animation VM reconstruction](ANIMATION_UPDATE_VM_RECONSTRUCTION.md).
+`Animation::update` at `0x0042B5D0` is now EXACT and the native-type
+migration is installed. The complete function contribution strictly
+compares 39,470/39,470 coverage bytes and 40,752/40,752 bytes including
+all 721 relocations. `Timer::operator=(const Timer&)` is exact at 29/29
+bytes. The final changed-header closure passed 1,746/1,746 strict units
+with 495/495 fresh receipts; a second strict run passed 1,747/1,747 units
+across the same 495 objects. The 8-leaf verifier passed 305/305 bytes.
 
-Two pending patches under scripts/ contain the precise source/type migration
-and the complete canonical unit manifest (including the Timer symbol rename).
-The authored VM credit row is deliberately not yet added. AnimationBinding's
-raw template-copy contract has been prepared in the maintained source.
+The source/configuration migration is committed at `d5d812f3`:
+`gpt-web: install exact native Animation VM reconstruction`. The draw-Boss
+parent also passed its 5,993-byte canonical comparison and native CFG audit.
+No whole-project cold replay was run.
 
-The captured changed-header closure has 494 existing objects / 1,745 units.
-Original-path staging currently covers 405 providers / 1,656 units, plus
-the complete VM unit; 89 providers / 89 units remain. The private native-type
-VM replay also passed its full 40,752-byte contribution and 721 relocations.
-The maintained source still awaits final closure installation. Do not run unrelated
-whole-graph replay. Stage individual affected providers at their original
-source and object paths:
-
-```sh
-scripts/repo-python scripts/stage-animation-update-native-types.py --list
-scripts/repo-python scripts/stage-animation-update-native-types.py --source Interpolation.cpp
-```
-
-Use a timeout appropriate to the number of units in the selected provider.
-Completed actual compiler objects and receipts are preserved under
-`.analysis/native-vm-migration-staging/validated/` at their original
-relative paths; original maintained inputs and objects are restored
-after each stage. If interrupted, inspect the actual worktree and use
-`--recover` for a stage with saved active backups, without resetting
-unrelated changes. The earlier private-path lambda mismatch is resolved
-by using the real source path. A portion of the pre-migration receipts
-already reference older Animation.hpp hashes; the new staged receipts
-must be verified against the final migrated inputs rather than relying on
-those old receipts. Once all affected providers pass, install the proposed
-sources and actual staged artifacts, strictly recheck receipts and
-complete canonical units, and only then credit the Boss. Commit prefix:
-`gpt-web: ...`.
+Do not repeat the VM migration staging. Its retained staged objects and
+receipts are under `.analysis/native-vm-migration-staging/validated/`, and
+the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
+The next focus should be selected from the still-open Boss backlog below;
+keep one function as the active target until its own full canonical unit is
+exact before moving on.
 
 ## Where to resume
 
