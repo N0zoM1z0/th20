@@ -822,3 +822,55 @@ pointers, not a broad source rewrite.
 No production source was changed and no exactness credit is claimed by this
 trace. The parent remains NONEXACT at 12,161/12,140 bytes with four extra
 instruction heads concentrated in Opcode 6 regions 86-89.
+
+
+## 2026-12-07: reference-home vs direct-assignment C2 graph comparison
+
+A second controlled compile changed only the two Opcode 6 default-component
+statements: the tracked reference-local form
+
+```cpp
+ExtendedCommand& default_command = commands.at(4);
+default_command.vector_18.x = native_screen_rect_inner_width_384_56cda4;
+```
+
+was compared with the direct-member form
+
+```cpp
+commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
+```
+
+(and the corresponding `y` statement). Both were traced with the same locked
+compiler profile and the same one-worker C2 instrumentation described above.
+The reference-local output is 12,161 bytes / 2,494 instruction heads; the
+direct-member output is 12,146 bytes / 2,491 heads. Both retain the 210 direct
+call sites. In the reference-local output, the two `at(4)` return pointers are
+stored/reloaded through `[ebp-0x360]` and `[ebp-0x368]`. In the direct-member
+output, the constants are evaluated before the calls and held in float
+stack-homes instead, so the returned `EAX` pointers can be used directly.
+
+The important compiler result is that the normalized C2 `Build Interferences`,
+`Liveness`, `Post Spill`, and `Insert Physreg Spills` data are effectively the
+same between these two source forms. In particular, the captured Liveness
+helper arrays (`R9`/`R10`) and the post-spill records are byte-identical after
+normalizing heap/stack addresses. The later register-allocation graph is
+therefore not showing extra interference or register pressure for the
+reference-local version. The first persistent non-pointer metadata delta in
+the function's `+0x48` record is a single qword (`0x13C` vs `0x144`), while the
+prolog frame reservations are `0x58C` and `0x5A0` respectively. The exact
+meaning of that record qword is still undecoded; do not label it a frame-size
+field merely from its value.
+
+This corrects the earlier working hypothesis that the pointer spill pairs
+were caused by C2 register pressure during Liveness. The evidence instead
+points to the source/front-end temporary-home representation created by the
+named reference locals (or the earlier stack-allocation record that carries
+them). The existing 59-operand `0x092C` walk still does not expose those two
+homes, so the remaining task is to locate the separate local/temporary record
+that contributes them. A `register` pointer spelling (MSVC warns that the
+storage-class specifier is ignored) and a `__restrict` pointer spelling both
+left the generated code unchanged.
+
+The direct-member form is not adopted: although it is shorter, it moves the
+constant loads before the `at(4)` calls and does not reproduce the native
+instruction sequence. No production source changed in this comparison.
