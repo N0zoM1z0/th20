@@ -999,3 +999,55 @@ controls similarly introduce calls under the locked `/Od /Ob0` profile.
 No production source was changed. The maintained reference-local source
 remains intact pending a natural C++ expression that reproduces both the
 native sequencing and the exact scalar SSE instructions.
+
+
+## 2026-12-07: x-only vs y-only C1 typed-IL byte comparison
+
+The earlier statement that the x-only and y-only experiments had the same
+C1 record payload was too broad. A byte-for-byte comparison of the five
+captured C1 typed-IL segments corrects that interpretation:
+
+| Segment | x-only vs y-only |
+| --- | --- |
+| 0 (source/function identifiers) | 33 differing bytes in two runs; includes the one-character local-name change and capture-specific metadata |
+| 1 (identifier records) | exactly one differing byte at `+0x2AF80` (`x` vs `y`) |
+| 2 (typed expression/statement stream) | 228 differing bytes in eight runs, all within `0x96A6F..0x96B5F` |
+| 3 (source/function mapping) | byte-identical |
+| 4 (type/symbol records) | 80 differing bytes in ten 8-byte runs, consistent with capture-specific identifiers |
+
+The segment-2 difference runs are:
+
+```text
+[0x96A6F, 0x96A87)  24 bytes
+[0x96A89, 0x96A8C)   3 bytes
+[0x96A8D, 0x96ABE)  49 bytes
+[0x96ABF, 0x96AEB)  44 bytes
+[0x96AEC, 0x96AF6)  10 bytes
+[0x96AF8, 0x96B0F)  23 bytes
+[0x96B13, 0x96B50)  61 bytes
+[0x96B51, 0x96B5F)  14 bytes
+```
+
+This is a useful correction to the prior C2-only interpretation. The x-only
+and y-only C2 `0x092A`/`0x0932` node graphs have the same pointer-normalized
+topology, but their C1 typed expression streams are not identical. The
+single-byte identifier change in segment 1 and the localized segment-2 delta
+are now separate anchors for tracing how a local reference and its selected
+member are represented before C2 constructs the graph. The segment-2 bytes
+are still opaque: they have not yet been decoded into named C1 opcodes or
+assigned to a specific expression, so this is not evidence that the differing
+bytes alone cause the pointer home.
+
+A reproducible comparator is now available as
+`scripts/compare-c1-typedil-segments.py`. It reports segment hashes, changed
+byte counts, and contiguous differing ranges without relying on heuristic
+sequence alignment. The targeted comparison is:
+
+```sh
+scripts/repo-python scripts/compare-c1-typedil-segments.py \\
+  .analysis/draw-boss-session/c2debug/il-segments-BulletRunExtendedCommands-op6-one-reference-x \\
+  .analysis/draw-boss-session/c2debug/il-segments-BulletRunExtendedCommands-op6-one-reference-y
+```
+
+No production source was changed and no exactness credit is claimed. Opcode 6
+remains NONEXACT; the maintained block-scoped reference form is unchanged.
