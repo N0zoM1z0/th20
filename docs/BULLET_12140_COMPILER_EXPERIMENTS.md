@@ -1482,10 +1482,13 @@ The C++14 control is **rejected as a production candidate**. Its compatibility
 header aliases `std::pmr::vector` to a C++14 `std::vector` instantiation rather
 than using the real MSVC C++17 PMR implementation. The actual MSVC 14.44
 `<memory_resource>` header is unavailable in `/std:c++14`; forcing
-`_HAS_CXX17=1` also fails in the 14.44 STL headers. The ordered C++14 object
-therefore remains only a compiler experiment: 10,143/12,140 diagnostic body
-bytes, 2,184/2,490 instruction heads, and a `0x2BC` frame versus the native
-`0x534`. Matching call roles does not make this body close or exact.
+`_HAS_CXX17=1` also fails in the 14.44 STL headers. A fresh receipt-backed
+rebuild of the ordered control with the canonical compatibility include path
+has a 10,356-byte function contribution, 2,291 instruction heads, and a
+`0x2BC` frame versus the native 12,140 bytes / 2,490 heads / `0x534` frame.
+It confirms the 210/210 call-target order, but matching call roles does not
+make this body close or exact. Earlier 10,143-byte diagnostic figures belong
+to a different pre-rebuild object and are not used as the current baseline.
 
 The best maintained-language baseline remains the natural C++20
 wrapper-reference control. Its only source changes are two block-scoped
@@ -1506,3 +1509,45 @@ NONEXACT.
 A minimal `/Zc:evalOrder-` attempt was also rejected: MSVC 19.44 reports
 D9002 and ignores that option. The compiler mode must not be treated as changed
 by that probe.
+
+
+## 2026-12-07: Opcode-6 native store bytes and C++20 sequencing controls
+
+A direct decode of the locked PE bytes, independent of the decompiler, fixes
+the two default-coordinate store windows precisely. The X path is:
+
+```asm
+0047EE42  mov     [ebp-0x358], ecx
+0047EE48  push    4
+0047EE4A  mov     ecx, [ebp-0x358]
+0047EE50  call    0x0047C680
+0047EE55  movss   xmm0, dword ptr [0x0056CDA4]
+0047EE5D  movss   dword ptr [eax+0x18], xmm0
+```
+
+The Y path independently uses `[ebp-0x35c]`, calls the same `at(4)`
+function at `0x0047EE7C`, loads `0x0056D7C0` at `0x0047EE81`, and stores to
+`[eax+0x1c]` at `0x0047EE89`. These bytes establish that the native function
+homes the **container** pointer before the call, then keeps the returned
+`ExtendedCommand*` in EAX across the scalar load. It does not home the returned
+pointer or the float value.
+
+Additional `/std:c++20 /Od /Ob1` source controls tested no-argument and
+`__forceinline` member setters, overloaded assignment/tag operators, empty
+base setters, `__declspec(property)` setters, free/fastcall helpers, pointer
+and float parameters, and `__vectorcall` scalar/SSE helpers. The member-call
+forms do sequence `at(4)` before the global load, but C2 homes the returned
+object pointer; parameterized forms additionally home the scalar or build
+vector temporaries. The free-function and calling-convention variants retain
+the same pointer home, and the vectorcall variants add alignment and XMM
+spill traffic. None reproduces the native EAX-live store window without extra
+code or stack storage. The `std::atomic_ref` path remains rejected for the
+same reason: the pinned STL emits helper/store traffic unless stronger
+optimization is enabled, which changes the parent.
+
+This narrows the current C++20 mismatch to the source-level sequencing shape,
+not a late register-allocation spill: the 12,172-byte wrapper-reference parent
+has four extra instruction heads and two 4-byte RHS homes (`0x53c` versus
+`0x534`). No one of these experiments changes maintained source or receives
+exactness credit. Continue with the single `Bullet::run_extended_commands()`
+parent; do not promote a helper or switch to another function yet.
