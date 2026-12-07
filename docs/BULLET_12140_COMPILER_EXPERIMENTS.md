@@ -1737,3 +1737,13 @@ disassembly audit has not yet certified both native homes
 call/load/store order and `0x534` frame but homes the pointers four bytes too
 low. Continue with the C2 local-allocation consumer trace. No production
 source is promoted.
+
+## 2026-12-07: C2 local-allocation trace evidence collected
+
+The existing C2 register-allocation and local-record traces have been
+collected into the ignored build-session report
+`build/gptweb-bullet-12140-session/c2-stack-allocation-evidence.txt`.
+This preserves the raw node-scan, frame-record, and stack-allocation entries
+for the next pass that maps the parent pointer locals to the native EBP homes.
+No inference is made from a node kind alone; the downstream frame consumer
+remains the authority for physical stack-slot assignment.
