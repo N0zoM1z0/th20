@@ -874,3 +874,52 @@ left the generated code unchanged.
 The direct-member form is not adopted: although it is shorter, it moves the
 constant loads before the `at(4)` calls and does not reproduce the native
 instruction sequence. No production source changed in this comparison.
+
+
+## 2026-12-07: reuse one Opcode 6 destination pointer and compare the C2 frame record
+
+A focused source experiment replaced the two separately scoped
+`ExtendedCommand& default_command` locals in Opcode 6 with one ordinary pointer
+local that is assigned from `&commands.at(4)` before each component store:
+
+```cpp
+ExtendedCommand* default_command = &commands.at(4);
+default_command->vector_18.x = native_screen_rect_inner_width_384_56cda4;
+default_command = &commands.at(4);
+default_command->vector_18.y = native_screen_height_448_56d7c0;
+```
+
+This is still natural C++, and it preserves the two independent `at(4)` calls
+and the X-then-Y store order. The locked `/Od /Ob0` candidate still has 210
+calls and the same 12,376-byte COFF function contribution, but the C1-generated
+frame is eight bytes smaller: the after-Wrapper-7 function-object field at
+`+0xB0` changes from `0x54C` to `0x544`, and the x86 prologue changes from
+`sub esp,0x53C` to `sub esp,0x534`. The pointer's stack home is reused at
+`[ebp-0x180]` instead of allocating the two separate homes used by the
+reference-local candidate. Each component still has a store/reload pair for
+that pointer, so this is a frame-allocation improvement, not an exact Opcode 6
+body.
+
+The C2 frame-record trace was also run for direct-member assignment,
+one-reference-X, one-reference-Y, and the reused-pointer candidate. The
+16-KiB `stack-entry-field-0a8.bin` snapshots have the same non-pointer qwords
+across all four candidates; the differing qwords are process-specific pointer
+values. In particular, the C2 function-object graph reached by the existing
+Build Interferences, Liveness, Post Spill, and Insert Physreg Spills trace does
+not change with these source forms. This agrees with the earlier same-graph
+comparison: the choice between pointer homes and float-value homes is already
+present before those C2 graph passes, rather than being introduced by a
+candidate-specific interference edge or a later physical-register spill.
+
+The remaining source-level distinction is therefore narrower: direct member
+assignment makes the RHS float value live across `at(4)` and stores that value
+in a stack home; a named reference makes the returned `at(4)` pointer live
+across the constant load and stores that pointer in a stack home; reusing one
+pointer local shares the home but still requires the spill/reload pair. The
+native sequence keeps the `at(4)` result directly in EAX while loading the
+constant afterward. The next useful investigation is the C1/front-end
+lowering that creates these temporaries, not another broad C2 register
+allocation sweep.
+
+No production source was changed and no exactness credit is claimed by this
+experiment. Opcode 6 regions 86-89 remain NONEXACT.
