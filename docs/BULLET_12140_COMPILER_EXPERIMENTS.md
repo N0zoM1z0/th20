@@ -1207,3 +1207,70 @@ also kept the scalar load after the call, so this isolates the remaining
 mismatch to the pointer home rather than evaluation order. `__restrict` and
 `register` did not make the result stay in EAX; none of these variants is
 promoted.
+
+## 2026-12-07: Opcode-6 assignment sequencing is language-mode sensitive
+
+A minimal MSVC 19.44.35207 x86 control isolated the central ordering difference
+without relying on the larger translation unit. With `/Od /Ob0`, this source:
+
+```cpp
+commands.at(4).vector_18.x = native_x;
+commands.at(4).vector_18.y = native_y;
+```
+
+emits `call at(4)` before the global scalar load under `/std:c++14`. The same
+source under `/std:c++17` and `/std:c++20` loads each global first, homes the
+float in a stack slot, then calls `at(4)` and reloads the float. The latter is
+the language-mandated assignment sequencing introduced in C++17; MSVC's
+pre-C++17 ordering in this control is the ordering present in the TH20 native
+function.
+
+A direct-intrinsic attempt using `_mm_store_ss(&commands.at(4).vector_18.x,
+_mm_load_ss(&native_x))` does not fix the C++20 ordering. MSVC evaluates the
+source value first, then calls `at(4)`, materializes the destination address
+with an extra `add eax, 0x18`, and uses a 16-byte `movaps` temporary. The
+intrinsic form is rejected.
+
+The source form that best explains the native default branch is two separate
+block-scoped references to the *wrapper object*, not references to the returned
+`ExtendedCommand`:
+
+```cpp
+{
+    BulletExtendedCommands& default_commands = commands;
+    default_commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
+}
+{
+    BulletExtendedCommands& default_commands = commands;
+    default_commands.at(4).vector_18.y = native_screen_height_448_56d7c0;
+}
+```
+
+A C++14 probe of this form produces, for each component, the native structural
+sequence: materialize the `BulletExtendedCommands` object pointer in a
+per-expression stack home, push index 4, reload `this`, call `at(4)`, load the
+absolute global with `movss`, and store directly through EAX at `+0x18` or
+`+0x1c`. The two homes and register choices differ from the target's exact
+`[ebp-0x358]` / `[ebp-0x35c]` and ECX/EDX sequence, but the result pointer is
+not spilled and the global load follows the call. By contrast, C++14 direct
+member assignments have the correct call/load/store order but do not create
+the two object-pointer homes; block-scoped `ExtendedCommand&` locals home the
+*returned* pointer and are also unsuitable.
+
+The full translation unit was also compiled in C++14 mode with a temporary,
+build-only compatibility header for the project's C++17 `std::pmr` declarations.
+This is a compiler-behavior probe, not a maintained build configuration: the
+compatibility header is not committed and its object is not eligible for strict
+comparison. Its complete function contribution is 10,344 bytes versus the
+native 12,140-byte extent, so no prefix comparison or exactness credit is
+claimed. The maintained production source remains unchanged.
+
+### Next decision
+
+The remaining question is whether the target's translation unit was compiled
+under pre-C++17 sequencing, or whether an equivalent source construct under the
+repository's C++20 profile can preserve the same natural expression order. The
+next useful experiment is to verify the source-specific build/profile path and
+the `BulletExtendedCommands` wrapper's C1/C2 local records. Do not change the
+production translation unit's language mode or add the temporary PMR shim until
+the complete owner/relocation comparison explains the rest of the function.
