@@ -436,6 +436,26 @@ native 67/305: one fewer instruction but four extra bytes remain in its branch
 layout. The two direct continues produce separate jumps to the loop head;
 native uses a shared short-jump trampoline. The parent frame remains `0x53C`.
 
+## Opcode-13 allocator object lifetime (2026-12-07)
+
+The native opcode-13 preamble constructs the allocator-backed shared owner in a
+stable eight-byte local: the native sequence zeroes that local with
+`FUN_0040c080` (a `memset(this, 0, size)` helper) before the shared-owner
+construction path. The previous temporary expression
+`allocate_shared<ShotMetadata>(DebugAllocator<ShotMetadata>{})` caused MSVC to
+place the related local at `ebp-0x1c`, three bytes away from the native
+`ebp-0x20` object layout, and the pre-call argument setup was 11 rather than
+8 bytes. Giving the semantically equivalent allocator object an explicit
+case-local lifetime (`DebugAllocator<ShotMetadata> metadata_allocator{};`) moves
+the temporary owner layout to the native stack slot and makes call-bounded
+region 117 exactly 4 instructions / 8 bytes. The natural-C++ parent falls from
+12,151 to 12,148 bytes while retaining 2,491/2,490 instruction heads,
+210/210 E8 targets, 53/53 switch aliases, 34/34 opcode coverage, and 38/38
+in-body relocations. The frame remains `0x53C`; the parent is still NONEXACT.
+Remaining deltas are in regions 86, 87, 88, 89, 95, 97, 129, 131, and 201,
+which still require source/compiler investigation. No assembly or padding is
+used.
+
 ## Opcode-16 shared loop continuation (2026-12-07)
 
 Native Opcode 16 routes its three ordinary loop-continuation outcomes through

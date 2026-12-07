@@ -91,9 +91,11 @@ byte counts (12/58 and 58/337), restoring the previously missing 16 bytes.
 The two separate laser completion gotos have now been replaced with direct
 continues. Opcode 16 now funnels its ordinary outcomes through one shared
 `continue`, while preserving the `field_3c == 1` switch exit. This restores
-native instruction/byte counts in call-bounded segment 152 (67/305). The parent
-is now 12,151/12,140 bytes (2,491/2,490 heads), frame `0x53C`, with 38/38
-in-body relocations; the remaining 11-byte delta spans ten other call-bounded
+native instruction/byte counts in call-bounded segment 152 (67/305). Opcode 13
+now gives its `DebugAllocator<ShotMetadata>` a named case-local lifetime; this
+matches native region 117 (4/8) and reduces the parent by three bytes. The
+parent is now 12,148/12,140 bytes (2,491/2,490 heads), frame `0x53C`, with
+38/38 in-body relocations; remaining deltas span nine other call-bounded
 regions. Opcode 6 now binds block-scoped
 `ExtendedCommand&` objects instead
 of individual float references; this removes the `add eax,+0x18/+0x1C`

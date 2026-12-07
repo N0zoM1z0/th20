@@ -365,8 +365,9 @@ void Bullet::run_extended_commands() {
             ++field_38;
             continue;
         case 13: {
+            DebugAllocator<ShotMetadata> metadata_allocator{};
             auto spawned_metadata =
-                std::allocate_shared<ShotMetadata>(DebugAllocator<ShotMetadata>{});
+                std::allocate_shared<ShotMetadata>(metadata_allocator);
             ShotMetadata* spawned = spawned_metadata.get();
             ShotParameters parameters;
             parameters.position = position;
