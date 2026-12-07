@@ -1702,3 +1702,26 @@ The next experiment passes `commands` directly as the sole parameter to a
 C++14 free helper, eliminating the parent-side alias and the redundant
 `Bullet*` helper object. The scratch parent remains NONEXACT and no
 production source is promoted.
+
+## 2026-12-07: Bullet-member LTCG helper and the remaining four-byte C2 slot
+
+A second cross-language LTCG control places the C++14 helper methods on
+`Bullet` itself. With the parent compiled as C++20 `/Od /Ob0 /GL` and the
+helper TU compiled as C++14 `/Od /Ob1 /GL`, the linker inlines the helper
+bodies into `Bullet::run_extended_commands()`. The resulting default X/Y
+paths have the required `at(4) -> global movss -> [eax+0x18/0x1c]` ordering,
+and the parent frame is `0x534`.
+
+The member-helper body was then varied without changing the parent call
+sites: a block-local `BulletExtendedCommands&`, a block-local pointer, and a
+static helper taking `Bullet&`. All retain homes four bytes below the native
+pair (`-0x35c/-0x360` rather than `-0x358/-0x35c`). Marking the helper
+`noexcept` adds EH-state stores around the inlined body; removing
+`noexcept` removes those stores but does not repair the home offsets. The
+static helper likewise does not remove the extra slot.
+
+This isolates the remaining member-helper mismatch to the C2 local/stack-slot
+allocation representation, not the source-level assignment order or frame
+size. Continue tracing the local-allocation consumer; do not promote these
+member-helper variants. Production `Bullet.hpp` and
+`BulletRunExtendedCommands.cpp` remain unchanged.
