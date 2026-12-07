@@ -1323,3 +1323,23 @@ Trace the `0x092B` local record's consumer and stack-slot assignment, and
 identify which C2 pass turns the wrapper-reference node into the two native
 container-pointer homes. Keep the production source and project profile
 unchanged until the complete parent and its relocations can be replayed.
+
+## 2026-12-07: C2 local-record construction has a two-stage wrapper path
+
+The C2 disassembly explains how the compiler builds one family of local
+records. The generic node factory at RVA `0x116814` allocates a 0x48-byte
+node, records its payload pointer at `+0x38`, and records its selected node
+kind at `+0x08`. The separate constructor at RVA `0x1AAA8` allocates another
+0x48-byte node, sets kind `0x0837`, and stores its second argument at `+0x40`.
+
+The parent builder at RVA `0x1A8C4` uses this pair twice: it calls the generic
+factory at `0x1A9B2`, wraps its result through `0x1AAA8` at `0x1A9CC`, then
+repeats the sequence at `0x1AA47` and `0x1AA61`. A second builder in the
+`0x1A300` range also reaches the `0x0837` constructor. The wrapper's `+0x40`
+field therefore links a generic C2 node to a separate local-record payload;
+it is not itself the stack address visible in the generated x86 function.
+
+This gives a concrete next trace point: follow the `0x0837` wrapper's `+0x40`
+payload into the pass that assigns or consumes local storage. Do not infer the
+meaning of the `0x092B` or `0x0932` fields from their numeric kind alone; the
+C2 constructor and consumer path must establish that relationship.
