@@ -244,22 +244,28 @@ void Bullet::run_extended_commands() {
             commands.at(6).word_30 = 0;
             commands.at(6).word_38 = command->operand_14_word;
             break;
-        case 30:
+        case 30: {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= 0x40000000;
                 commands.at(5).timer = command->operand_10;
-                break;
+                goto opcode_30_switch_break;
             }
             ++field_38;
             continue;
-        case 26:
+        opcode_30_switch_break:
+            break;
+        }
+        case 26: {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= 0x04000000;
                 commands.at(13).timer = command->operand_10;
-                break;
+                goto opcode_26_switch_break;
             }
             ++field_38;
             continue;
+        opcode_26_switch_break:
+            break;
+        }
         case 8:
             command_flags.words.low |= 0x100;
             commands.at(11).timer =
@@ -584,6 +590,11 @@ void Bullet::run_extended_commands() {
             flags.bits |= 0x40;
             ++field_38;
             continue;
+        case 5:
+        case 14:
+        case 28:
+        default:
+            break;
         case 23: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
@@ -626,11 +637,6 @@ void Bullet::run_extended_commands() {
         case 33:
             command_flags.words.high = ((command->operand_10_word & 1u) << 1) |
                                        (command_flags.words.high & ~2u);
-            [[fallthrough]];
-        case 5:
-        case 14:
-        case 28:
-        default:
             break;
         }
         ++field_38;

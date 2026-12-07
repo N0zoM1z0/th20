@@ -593,3 +593,39 @@ Continue by comparing native stack-slot lifetimes and exception-state
 transitions; do not alter already converged cases. The parent remains NONEXACT
 until all 12,140 body bytes, complete contribution and relocation positions
 pass the canonical comparator.
+
+
+## Switch-exit layout and remaining call-bounded regions (2026-12-07)
+
+Opcode 30 and Opcode 26 positive paths now use case-local break trampolines:
+the positive branch jumps to a label immediately before that case's `break`,
+while the non-positive branch retains its own increment-and-continue path.
+This reproduces the native branch topology at the call boundaries: region 95 is
+**27/27 instructions, 123/123 bytes** and region 97 is **24/24 instructions,
+112/112 bytes**. These are native-equivalent natural C++ control-flow blocks,
+not byte padding.
+
+The no-op cases 5/14/28 and `default` now precede Opcode 23 in source order.
+Opcode 33 ends with its own `break` instead of falling through to that group.
+The compiler consequently emits the native separate default-to-switch-exit
+branch before Opcode 23; region 201 is now **25/25 instructions, 113/113
+bytes**. The combined fresh `/Od /Ob0` candidate retains 210/210 original E8
+target order, 53/53 switch-table alias relationships, 34/34 primary opcode
+coverage, and 38/38 in-body DIR32 relocations. Its parent is **12,162/12,140
+bytes**, **2,495/2,490 instruction heads**, with frame `0x53C` versus native
+`0x534`; it remains NONEXACT.
+
+Only five call-bounded regions remain nonexact in this comparison:
+
+| Region | Native | Candidate | Focus |
+|---:|---:|---:|---|
+| 86 | 7/39 | 9/50 | Opcode 6 default X store |
+| 87 | 10/54 | 12/66 | Opcode 6 default Y store |
+| 88 | 7/35 | 7/34 | Opcode 6 following field store |
+| 89 | 9/48 | 9/47 | Opcode 6 following field store |
+| 129 | 2/10 | 3/11 | Opcode 13 cleanup-state entry |
+
+Regions 95, 97, and 201 are now exact. No whole-project cold replay was run;
+validation was limited to the touched parent object, its E8/role verifier, and
+its 210 call-bounded regions. The parent remains NONEXACT until the complete
+12,140-byte contribution and all relocation positions match.

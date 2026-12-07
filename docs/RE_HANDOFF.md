@@ -52,63 +52,51 @@ Do not repeat the VM migration staging. Its retained staged objects and
 receipts are under `.analysis/native-vm-migration-staging/validated/`, and
 the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
 The current focus is `th20::Bullet::run_extended_commands()` at
-`0x0047DCF0` (12,140 bytes), in
-`src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
-C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
-relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,162/12,140 bytes (2,492/2,490 instruction heads; 22-byte overrun). The
-Type-1 no-cancel path is a loop continuation; its threshold block uses the
-native `COMISS` operand order and unordered branch behavior. The native zero-
-opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
-and 30 are restored. Opcode 9 now follows native raw-operand and argument-staging order in both
-high-bit and low-bit paths: it uses the full 32-bit type for style indexing,
-keeps color in `field_4e`, and stages the animation pointer/file/child-script
-locals in native order. Opcode 10 restores the native `operand_10 == 1`
-conditional `cancel_script = -1` update before `cancel(0)`. Opcode-27 subtype
-dispatch is a nested C++ switch with direct equality branches. Type-0/default
-normal completion shares one loop exit, Type-1 has a separate loop exit, and
-each cancel path destroys its scoped parameter object before continuing.
-Opcode 24 now explicitly writes the two zero-valued spawn fields after health,
-matching the native parent stores. Opcode 25 has its own `field_38` increment
-and loop continuation, matching the native case-local loop path. Both focused
-call-bounded regions now match native byte-for-byte: opcode 24 is 212/212 bytes
-and opcode 25 is 75/75 bytes. Opcode 29 matches the native `xorps` / `COMISS` /
-`JBE` compare sequence and negative-branch radius local. Opcode 23 snapshots
-the three position words before `at(12)` via aggregate assignment. In-body
-DIR32 relocations are 38/38 against native PE HIGHLOW fields; the candidate has
-2,490 instruction heads, matching native. The body is six bytes larger and
-the frame is `0x53C` versus native `0x534`. Opcode 33 now falls through to the
-no-op/default group and shared increment; its tail region is 181/181 bytes and
-40/40 instruction heads, with one remaining OR destination-register mismatch.
-The native flag-mask opcode reload and opcode-7 direct player call chain are
-restored. Opcode 4 subtype 7 now uses the native nested selector and
-`native_selector_player_hi` boundary; the former `990.0f` literal was wrong.
-The inverted inner predicate keeps the player call on the fallthrough path and
-restores native instruction/byte counts across call-bounded regions 70–73.
-Opcode 27 Type-1 now uses the native two-local angle staging and player-first
-fallthrough; its call-bounded regions 145 and 147 match native instruction and
-byte counts (12/58 and 58/337), restoring the previously missing 16 bytes.
-The two separate laser completion gotos have now been replaced with direct
-continues. Opcode 16 now funnels its ordinary outcomes through one shared
-`continue`, while preserving the `field_3c == 1` switch exit. This restores
-native instruction/byte counts in call-bounded segment 152 (67/305). Opcode 13
-gives its `DebugAllocator<ShotMetadata>` a named case-local lifetime, matching
-native region 117 (4/8). Its owner/parameters now live in an inner scope and
-the loop continuation follows that scope; this restores the normal-path loop
-back-edge and makes region 131 exact (11/54). The parent is now 12,153/12,140
-bytes (2,492/2,490 heads), frame `0x53C`, with 38/38 in-body relocations; eight
-call-bounded regions remain open (86, 87, 88, 89, 95, 97, 129, 201). Opcode 6
-now binds block-scoped
-`ExtendedCommand&` objects instead
-of individual float references; this removes the `add eax,+0x18/+0x1C`
-member-address materialization and reduces the parent by four bytes / two
-instruction heads. One pointer spill/reload per `at(4)` remains. C++14
-compatibility-shim, member-setter, fastcall/vectorcall, proxy/property, and
-helper-optimization probes have not removed those spills without changing the
-parent call/frame shape. Do not move to another function
-until the complete body and relocations are exact. The focused audit is
-`scripts/verify-bullet-command-candidate-roles.py`; do not run a whole-project
-cold replay for this work.
+`0x0047DCF0` (12,140 native bytes), in
+`src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes have natural C++
+handlers; the fresh MSVC 19.44 `/Od /Ob0` candidate preserves 210/210 original
+E8 target roles, all 53 switch-table alias relationships, 34/34 primary opcode
+coverage, and 38/38 in-body DIR32 relocations. The parent remains NONEXACT at
+12,162/12,140 bytes and 2,495/2,490 instruction heads; frame `0x53C` versus
+native `0x534`.
+
+The native zero-opcode terminator and integer-word semantics for opcodes 8,
+11, 16, 26 and 30 are restored. Opcode 9 follows native raw-operand and
+argument-staging order in both high-bit and low-bit paths. Opcode 10 restores
+the conditional `cancel_script = -1` update before `cancel(0)`. Opcode 27 uses
+nested C++ subtype dispatch with native Type-0/default and Type-1 completion
+paths; cancel paths destroy their scoped parameter objects before continuing.
+Opcode 24 explicitly writes the two zero-valued spawn fields after health.
+Opcode 25 has its own `field_38` increment and loop continuation. Opcode 29
+matches the native `xorps` / `COMISS` / `JBE` compare sequence. Opcode 23
+snapshots the position words before `at(12)` through aggregate assignment.
+
+Recent compiler-directed control-flow work restored three call-bounded regions:
+Opcode 30/26 case-local break trampolines make regions 95 and 97 exact
+(27/123 and 24/112); moving the no-op/default labels 5/14/28/default before
+Opcode 23 and giving Opcode 33 its own break makes region 201 exact (25/113).
+Opcode 13's named allocator lifetime matches native region 117 (4/8), and its
+scoped owner/parameters plus loop continuation make region 131 exact (11/54).
+
+Only five call-bounded regions remain nonexact:
+
+| Region | Native | Candidate | Focus |
+|---:|---:|---:|---|
+| 86 | 7/39 | 9/50 | Opcode 6 default X store |
+| 87 | 10/54 | 12/66 | Opcode 6 default Y store |
+| 88 | 7/35 | 7/34 | Opcode 6 following field store |
+| 89 | 9/48 | 9/47 | Opcode 6 following field store |
+| 129 | 2/10 | 3/11 | Opcode 13 cleanup-state entry |
+
+Opcode 6 remains the main compiler problem: C++20 built-in assignment evaluates
+the RHS before the LHS, while native code calls `at(4)` before loading the
+screen constants. Block-scoped references preserve that order but spill and
+reload the returned pointer. Pointer-returning `at()` changes the decorated
+COFF target and fails the native call-role verifier, so the API must remain a
+reference. Continue with compiler-behavior and lifetime experiments focused on
+these five regions; do not run a whole-project cold replay or move to another
+function before this parent is exact. The focused audit is
+`scripts/verify-bullet-command-candidate-roles.py`.
 
 ## Where to resume
 
