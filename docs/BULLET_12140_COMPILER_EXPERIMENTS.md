@@ -691,3 +691,14 @@ out of line and introduced two E8 targets absent from the native call sequence:
 rejects both call sites. This form is strictly unsuitable for the current
 parent and is not retained; the previously committed block-scoped reference
 form remains the better natural-C++ baseline for Opcode 6.
+
+## Rejected Opcode-6 SSE setter experiment (2026-12-07)
+
+A second dirty two-file variant used `_mm_load_ss` at the call site and
+`__forceinline` `__m128` member setters that called `_mm_store_ss`. Under the
+locked `/Od /Ob0` profile, MSVC still emitted out-of-line calls to
+`set_vector_18_x` and `set_vector_18_y`, which are absent from the native call
+sequence. It also retained the `at(4)` pointer spills, materialized each value
+through an extra `movaps` stack temporary, and added `xorps`/`movss` setup.
+The candidate-role verifier reports both setter calls as unmapped. The form is
+rejected and the two source/header edits are reverted.
