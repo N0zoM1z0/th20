@@ -1747,3 +1747,34 @@ This preserves the raw node-scan, frame-record, and stack-allocation entries
 for the next pass that maps the parent pointer locals to the native EBP homes.
 No inference is made from a node kind alone; the downstream frame consumer
 remains the authority for physical stack-slot assignment.
+
+## 2026-12-07: C++14 opcode-6 sequencing helpers promoted into the maintained parent
+
+The maintained `Bullet::run_extended_commands()` now calls two ordinary
+`Bullet` member helpers for the Opcode-6 default-coordinate branch. Their
+C++14 definitions live in `src/BulletRunExtendedCommandsCxx14.cpp`; the parent
+remains C++20. The explicit-coordinate branch remains direct C++20 assignment,
+which already matches the native RHS-before-LHS order for the command operands.
+The helper TU must be compiled `/std:c++14 /GL /EHs-c-` with the pinned MSVC
+14.44 C++17 compatibility overlay; the parent TU is `/std:c++20 /Od /Ob0 /GL`
+and the final link uses `/LTCG`. The helper anchor keeps both force-inline
+bodies in LTCG IR and is discarded by `/OPT:REF`.
+
+A targeted production-source compile/link was run for the parent, helper,
+reflection accessor, and native float globals. The resulting linked parent
+contains both expected scalar store windows: `at(4)` is called before the
+absolute native width/height load, and the returned object pointer remains in
+EAX through the `movss` store. This is a real source-level improvement, not
+ASM or padding. It is not yet exact: the current helper-inlined candidate
+homes the two container pointers at `-0x35c/-0x360`, while the locked target
+uses `-0x358/-0x35c`; the same four-byte displacement propagates into earlier
+case-local homes even though the total frame remains `0x534`.
+
+The C2 Stack Allocation pass trace narrows the next investigation. At pass
+entry (`C2+0x0f7604`), the local record of kind `0x0837` carries `+0x58 =
+0x29000`. After stack wrapper 7 (`C2+0x284e94`), that field is `0x61004` and
+child records of kinds `0x0833` and `0x0838` have been materialized. `0x61004`
+is an intermediate allocation token, not yet proven to be the final EBP
+offset. The next trace follows the write to `node+0x58` and the later consumer
+that maps this token to the concrete frame slot. Keep the work on this same
+parent until the four-byte home displacement and full function extent match.
