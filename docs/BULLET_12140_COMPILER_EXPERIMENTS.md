@@ -1274,3 +1274,47 @@ next useful experiment is to verify the source-specific build/profile path and
 the `BulletExtendedCommands` wrapper's C1/C2 local records. Do not change the
 production translation unit's language mode or add the temporary PMR shim until
 the complete owner/relocation comparison explains the rest of the function.
+
+## 2026-12-07: the wrapper-reference source form has a distinct C2 local record
+
+The earlier C++14 experiment used a temporary PMR compatibility header whose
+allocator model was too small to trust as a production substitute. A second
+probe now mirrors the MSVC 19.44 `memory_resource` virtual layout and the
+`polymorphic_allocator` member layout and operations used by this translation
+unit. Compile-time checks confirm the MSVC container sizes used here:
+`pmr::string` 28 bytes, `pmr::vector` 16, `pmr::list` 12,
+`pmr::forward_list` 8, `polymorphic_allocator<int>` 4, and
+`memory_resource` 4. This improves the experiment's ABI discipline, but does
+not turn the shim into a maintained replacement for the MSVC standard library.
+
+Under `/std:c++14 /Od /Ob0`, the wrapper-reference form still emits the native
+opcode-6 store sequence. The full parent contribution remains 10,344 bytes
+against the original 12,140-byte extent, with 210 direct calls; the remaining
+whole-function mismatch is therefore not explained by container object sizes
+alone. No prefix comparison or exactness credit is claimed.
+
+C2 graph captures isolate the source-form difference. Under the same C++14
+mode and the same compatibility declarations, direct member assignment and
+the two block-scoped `BulletExtendedCommands&` references each produce 28
+local nodes with the same node-kind counts. Their principal graph difference
+is node #17, kind `0x092B`: the wrapper-reference form records a stack address
+in its `+0x110` field, while the direct form does not. Replacing the wrapper
+reference with an `ExtendedCommand&` bound to `commands.at(4)` changes that
+same local record back; the graph comparison reports only this one node as
+different. This matches the machine-code distinction: the wrapper reference
+homes the container object before calling `at(4)`, whereas the command
+reference homes the returned `ExtendedCommand*` after the call.
+
+The C++20 wrapper-reference graph is different again: it has 27 nodes rather
+than 28, and its `0x0932` nodes retain the C++20 RHS temporary metadata. Its
+machine code loads each global before calling `at(4)` and spills both the
+returned pointer and the float. C++14 produces the post-call `movss` load and
+direct `[eax+member]` store, but still does not reproduce the rest of the
+12,140-byte function.
+
+### Next C2 question
+
+Trace the `0x092B` local record's consumer and stack-slot assignment, and
+identify which C2 pass turns the wrapper-reference node into the two native
+container-pointer homes. Keep the production source and project profile
+unchanged until the complete parent and its relocations can be replayed.
