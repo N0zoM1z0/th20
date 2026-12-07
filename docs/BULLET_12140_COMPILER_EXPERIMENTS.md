@@ -1725,3 +1725,15 @@ allocation representation, not the source-level assignment order or frame
 size. Continue tracing the local-allocation consumer; do not promote these
 member-helper variants. Production `Bullet.hpp` and
 `BulletRunExtendedCommands.cpp` remain unchanged.
+
+## 2026-12-07: direct free-helper and pointer-parameter stack-home controls
+
+The parent now calls C++14 free helpers directly with `commands`, and a
+separate control passes `&commands` to a pointer-parameter helper. These
+controls remove the explicit parent-side alias and avoid the extra
+`Bullet*` helper object from the member-method form. The targeted linked
+disassembly audit has not yet certified both native homes
+(`-0x358/-0x35c`); the Bullet-member helper still reproduces the
+call/load/store order and `0x534` frame but homes the pointers four bytes too
+low. Continue with the C2 local-allocation consumer trace. No production
+source is promoted.
