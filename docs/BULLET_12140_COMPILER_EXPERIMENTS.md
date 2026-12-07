@@ -762,3 +762,63 @@ lead to C1 metadata chains, but those chains have not yet been decoded to
 source names. The next useful trace is the later interference/register-allocation
 path, following the temporary pointer's live range and physical-register
 candidate mask rather than changing the source syntax again.
+
+
+## 2026-12-07: serial live C2 allocator trace for Opcode 6
+
+The current `Bullet::run_extended_commands` candidate was rebuilt from the
+tracked source with the locked MSVC 19.44.35207 x86-target compiler and the
+same `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
+probe profile. To make the remote GDB session deterministic, the debugger
+changed four *in-process C2 instructions only* at the loaded `c2.dll` base:
+RVA `0x1CE283`, `0x2990F3`, `0x2991E6`, and `0x41B8F9`. Each instruction reads
+the compiler's worker count; replacing that read with `1` limited the compiler
+to one C2 worker. `worker-winedbg.log` records one worker creation and a clean
+worker exit. No compiler binary, tracked source, or compiler option was
+changed by this diagnostic patch.
+
+With the one-worker run, the following C2 boundaries were hit on the same
+translation unit/function object:
+
+| Stage | C2 RVA | Live hits |
+| --- | ---: | ---: |
+| Stack Allocation entry | `0x0F7604` | 1 |
+| Build Interferences | `0x0F7964` | 1 |
+| Interference helper A | `0x0F65F0` | 8 |
+| Interference helper B | `0x0F6690` | 8 |
+| Liveness dispatcher | `0x1B7DAB` | 1 |
+| Liveness helper | `0x1B5E80` | 4 |
+| Post Spill | `0x1B7EA3` | 1 |
+| Insert Physreg Spills boundary | `0x1B7EDB` | 1 |
+
+`SpillAvoid` (`0x1B7FDA`) and the candidate liveness-node entry (`0x1B80D4`)
+were not hit in this run. The `Insert Physreg Spills` row records a live pass
+boundary, not proof that this function inserted a physical-register spill.
+The full GDB log and per-stage register/arena snapshots are retained under
+`.analysis/draw-boss-session/c2debug/BulletRunExtendedCommands-op6-baseline-regalloc-allphases/`
+and `.analysis/draw-boss-session/c2debug/regalloc-allphases-BulletRunExtendedCommands-op6-baseline-regalloc-allphases/`.
+
+This is new evidence that the x64-host `c2.dll` pass blocks at
+`0x1B7DAB`, `0x1B7EA3`, and `0x1B7EDB` really do execute while compiling this
+x86-target translation unit. It supersedes the earlier provisional statement
+in `ANIMATION_DRAW_BOSS_C2_DEBUG_TRACE.md` that those named passes belonged to
+an unrelated path and were not reached by this unit. Keep the distinction:
+these are functions in the x64-host compiler process, but the live run was
+compiling the x86 `BulletRunExtendedCommands.cpp` object.
+
+The trace also establishes a useful allocator boundary for the two default
+float stores in Opcode 6. The pre-register-allocation stack-operand walk still
+contains 59 operand records and does not contain the final candidate's
+`[ebp-0x360]` / `[ebp-0x368]` pointer homes. The final code's two extra
+pointer spill/reload pairs therefore are not ordinary named C1 stack locals
+from that operand list; their exact creator within the subsequent C2
+interference/liveness/register-allocation work remains open. The native
+sequence for each default component is `call at(4)`, `movss xmm0,[constant]`,
+`movss [eax+member],xmm0`; the current reference-local candidate saves and
+reloads the `at(4)` result through those extra homes. This narrows the next
+experiment to the lifetime/virtual-register representation of those two
+pointers, not a broad source rewrite.
+
+No production source was changed and no exactness credit is claimed by this
+trace. The parent remains NONEXACT at 12,161/12,140 bytes with four extra
+instruction heads concentrated in Opcode 6 regions 86-89.

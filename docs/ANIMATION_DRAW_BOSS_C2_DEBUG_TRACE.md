@@ -412,11 +412,18 @@ The breakpoint at `0x1F5F58` did not fire. There is therefore no evidence from
 this run for the previously claimed virtual-call path or for a vtable target
 loaded from `[R14+0x10]` at that address.
 
-The `Liveness`, `SpillAvoid`, `Post Spill`, `Insert Physreg Spills`, `NColor`,
-and `Assign Combining` strings previously found in `c2.dll` belong to another
-compiler path. Their candidate functions were not reached by this x86
-translation unit. They must not be used as labels for TH20's x86 stack or
-register allocation stages without a live hit.
+**Correction (2026-12-07):** the serial live C2 trace of
+`BulletRunExtendedCommands.cpp` now hits `Liveness` at RVA `0x1B7DAB`,
+`Post Spill` at `0x1B7EA3`, and the `Insert Physreg Spills` boundary at
+`0x1B7EDB` while compiling the x86-target object in the x64-host compiler.
+The Liveness helper at `0x1B5E80` is also hit four times. Thus the earlier
+statement that these functions were not reached by the x86-target translation
+unit is superseded. The `SpillAvoid` block (`0x1B7FDA`) and liveness-node entry
+(`0x1B80D4`) were not hit in this particular run, and the `Insert Physreg
+Spills` boundary hit does not by itself prove that physical-register spills
+were inserted. See the 2026-12-07 section in
+`BULLET_12140_COMPILER_EXPERIMENTS.md` for the exact profile, single-worker
+instrumentation, and retained register/arena snapshots.
 
 ### Wrapper `0x284E94` and the pool/frame transition
 
