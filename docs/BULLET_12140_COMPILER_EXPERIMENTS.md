@@ -629,3 +629,23 @@ Regions 95, 97, and 201 are now exact. No whole-project cold replay was run;
 validation was limited to the touched parent object, its E8/role verifier, and
 its 210 call-bounded regions. The parent remains NONEXACT until the complete
 12,140-byte contribution and all relocation positions match.
+
+
+## Opcode-13 cancel/cleanup sequencing (2026-12-07)
+
+The cancel condition is now expressed as the short-circuit expression
+`cancel_after_fire && (cancel(0), true)`. It preserves the original behavior:
+zero skips `cancel(0)`, nonzero invokes it, and the case then exits the loop
+through the same scoped `shared_ptr` cleanup. Under the pinned MSVC `/Od /Ob0`
+profile this removes the extra one-byte NOP immediately before the native
+exception-state reset and shared-pointer destructor. The focused cleanup entry
+region 129 is now **2/2 instructions, 10/10 bytes**; regions 130 and 131 remain
+exact (4/16 and 11/54). The 210 E8 call sequence, all switch aliases and all
+primary opcode roles remain verified.
+
+This source form currently grows the parent by five bytes relative to the
+previous checkpoint (12,167/12,140 bytes, 2,494/2,490 instruction heads).
+The opcode-6 regions 86–89 are unchanged; branch-distance encodings in several
+later call-bounded regions also move by one byte. Treat the local cleanup match
+as a real but partial improvement, not a parent exactness claim. Continue with
+Opcode 6 and re-evaluate the full call-bounded map after its size is corrected.
