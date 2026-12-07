@@ -1778,3 +1778,14 @@ is an intermediate allocation token, not yet proven to be the final EBP
 offset. The next trace follows the write to `node+0x58` and the later consumer
 that maps this token to the concrete frame slot. Keep the work on this same
 parent until the four-byte home displacement and full function extent match.
+
+## 2026-12-07: Reproducible targeted C++14/C++20 LTCG build
+
+Added `scripts/build-bullet-run-extended-commands-ltcg.py` to reproduce the
+per-translation-unit compiler profile without a full cold replay. It compiles
+only `BulletRunExtendedCommands.cpp`, `BulletRunExtendedCommandsCxx14.cpp`,
+`BulletReflection.cpp`, and `NativeFloatGlobals.cpp`; the helper is C++14 and
+the parent is C++20, with `/GL` on all four objects and `/LTCG` at link. The
+script emits a DLL, linker map, per-TU logs, and a SHA-256 build receipt under
+`build/bullet-run-extended-commands-ltcg/`. This gives us a repeatable artifact
+for the remaining exactness and C2 stack-allocation work.
