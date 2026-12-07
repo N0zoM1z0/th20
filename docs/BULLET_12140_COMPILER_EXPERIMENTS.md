@@ -702,3 +702,23 @@ sequence. It also retained the `at(4)` pointer spills, materialized each value
 through an extra `movaps` stack temporary, and added `xorps`/`movss` setup.
 The candidate-role verifier reports both setter calls as unmapped. The form is
 rejected and the two source/header edits are reverted.
+
+## Opcode-6 C2 stack-operand list scan (2026-12-07)
+
+A breakpoint at C2 RVA `0x286165`, immediately after the stack-allocation
+helper loads its node-list head, exposed a top-level `0x092C` node with 59
+operand records followed by a `0x092B` sentinel. The operand descriptors carry
+type tag `0x7245`; their `+0x70` field is the assigned frame displacement.
+Across the captured operand records, only two nonzero frame displacements occur:
+`-0x178` and `-0x518`. The `-0x360` and `-0x368` slots used by the two
+`at(4)` pointer spills in the emitted object do not occur anywhere in this
+stack-allocation operand list.
+
+This separates the source-local stack layout from the remaining mismatch:
+the two pointer spill slots are not assigned as ordinary operands by this
+`0x2860A4` stack-allocation pass. They are introduced later, during register
+allocation or final code generation. The operand descriptors' `+0x18` pointers
+lead to C1 metadata chains, but those chains have not yet been decoded to
+source names. The next useful trace is the later interference/register-allocation
+path, following the temporary pointer's live range and physical-register
+candidate mask rather than changing the source syntax again.
