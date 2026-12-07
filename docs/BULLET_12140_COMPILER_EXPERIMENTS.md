@@ -1457,3 +1457,52 @@ native `/Od` candidate. A minimal `std::atomic_ref<float>::store` member
 control also failed to reproduce the target under `/Od /Ob1` with the pinned
 STL: it leaves an `_Atomic_storage::store` call; the simple store only appears
 under stronger optimization, which does not preserve the parent shape.
+
+## 2026-12-07: C++14 call-order repair and C++20 wrapper-reference baseline
+
+A full-function C++14 control initially had seven call-sequence mismatches in
+three source expressions. The differences were not missing calls: they were
+argument/object evaluation-order swaps introduced by compiling the translation
+unit in C++14 mode:
+
+- `context->player()` versus `commands.at(12)` in the `direction_to` call;
+- `context->bullet_controller()` versus `type_to_script(...)` in the animation
+  load call;
+- `context->bullet_controller()` versus the `shared_ptr` move construction in
+  the bullet-fire call.
+
+A build-only source control introduced explicit local controller/player/file
+pointers before those three expressions. This restored the original order of
+all 210 direct call targets and all 53 switch-table entries/alias partitions.
+The role verifier reports 34/34 primary opcode cases. This is useful evidence
+that the three swaps are language-mode sequencing effects and can be repaired
+with ordinary source-level sequencing when testing C++14.
+
+The C++14 control is **rejected as a production candidate**. Its compatibility
+header aliases `std::pmr::vector` to a C++14 `std::vector` instantiation rather
+than using the real MSVC C++17 PMR implementation. The actual MSVC 14.44
+`<memory_resource>` header is unavailable in `/std:c++14`; forcing
+`_HAS_CXX17=1` also fails in the 14.44 STL headers. The ordered C++14 object
+therefore remains only a compiler experiment: 10,143/12,140 diagnostic body
+bytes, 2,184/2,490 instruction heads, and a `0x2BC` frame versus the native
+`0x534`. Matching call roles does not make this body close or exact.
+
+The best maintained-language baseline remains the natural C++20
+wrapper-reference control. Its only source changes are two block-scoped
+`BulletExtendedCommands&` references around the default x/y stores. The fresh
+role audit passes 210/210 original call-site targets, all 53 switch entries,
+and 34/34 primary opcode cases. Its diagnostic body is 12,172/12,140 bytes
+with 2,494/2,490 instruction heads and a `0x53C` frame versus `0x534` native.
+
+The instruction-level difference is now explicit. Native Opcode 6 performs
+`call at(4)`, then the absolute `movss` load, then `movss [eax+0x18/0x1c]`.
+The C++20 wrapper-reference candidate performs the global `movss` first,
+homes the float, calls `at(4)`, reloads the float, and stores it. Thus the
+remaining four instruction heads and eight frame bytes are consistent with
+the two C++20 right-hand-side float homes; this is not a later C2 physical
+register spill. No production source was changed and the parent remains
+NONEXACT.
+
+A minimal `/Zc:evalOrder-` attempt was also rejected: MSVC 19.44 reports
+D9002 and ignores that option. The compiler mode must not be treated as changed
+by that probe.
