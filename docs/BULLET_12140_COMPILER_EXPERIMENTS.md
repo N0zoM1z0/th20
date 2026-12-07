@@ -1051,3 +1051,101 @@ scripts/repo-python scripts/compare-c1-typedil-segments.py \\
 
 No production source was changed and no exactness credit is claimed. Opcode 6
 remains NONEXACT; the maintained block-scoped reference form is unchanged.
+
+## 2026-12-07: Opcode-6 native store order and C2 local-node differential
+
+The native acceptance window for the default-coordinate branch is now pinned
+from `resources/th20.exe`, not inferred from the reconstructed source. The two
+stores are separate `at(4)` calls, and each returned pointer stays in EAX
+through one absolute-address scalar load:
+
+```asm
+0047ee36  mov     ecx, [ebp-0x174]
+0047ee3c  add     ecx, 0xa0
+0047ee42  mov     [ebp-0x358], ecx
+0047ee48  push    4
+0047ee4a  mov     ecx, [ebp-0x358]
+0047ee50  call    0x47c680                 ; at(4)
+0047ee55  movss   xmm0, dword ptr [0x56cda4]
+0047ee5d  movss   dword ptr [eax+0x18], xmm0
+0047ee62  mov     edx, [ebp-0x174]
+0047ee68  add     edx, 0xa0
+0047ee6e  mov     [ebp-0x35c], edx
+0047ee74  push    4
+0047ee76  mov     ecx, [ebp-0x35c]
+0047ee7c  call    0x47c680                 ; at(4)
+0047ee81  movss   xmm0, dword ptr [0x56d7c0]
+0047ee89  movss   dword ptr [eax+0x1c], xmm0
+```
+
+The required shape is therefore **two calls, two post-call absolute `movss`
+loads, two direct `[eax+member]` stores, and no saved `at(4)` result**. The
+native order is not one shared `at(4)` result reused for both coordinates.
+
+### Source-form controls under the pinned `/Od /Ob0 /std:c++20` profile
+
+The following are compiler experiments only; none changed the maintained
+production source:
+
+| Source form | Observed result | Decision |
+|---|---|---|
+| Direct member assignments | Global values are loaded before `at(4)`; stores use EAX directly | Reject: wrong order |
+| Separate `ExtendedCommand&` locals | Correct `at(4)`-before-global ordering, but each reference is materialized in a stack home and reloaded | Reject: pointer lifetime differs |
+| Separate `float&` / `float*` locals | Same ordering and pointer-home problem as the object reference | Reject |
+| One `Vector3&` local for both stores | One `at(4)` call and one saved pointer reused for x/y | Reject: native has two calls |
+| No-argument member setters | The `/Od /Ob0` profile emits an out-of-line helper call; separate setters also call `at(4)` separately | Reject: extra call |
+| Setter with pointer/reference argument | C2 hoists the scalar read before `at(4)`; volatile variants still introduce a helper call | Reject |
+| Template helper and lambda controls | Add helper/lambda call and/or pointer home; do not recover the native window | Reject |
+| Comma-expression controls | Preserve an extra `at(4)` call on the right-hand side, then call `at(4)` again for the store | Reject: duplicate call |
+
+A `/std:c++14` probe was also attempted to test the pre-C++17 assignment
+sequencing rule. This translation unit cannot compile in that mode: its current
+headers require C++17 library facilities such as `std::pmr`, and enabling the
+MSVC `_HAS_CXX17` library switch under `/std:c++14` then fails in the C++17
+library headers. The pinned `/std:c++20` and `/std:c++17` direct-assignment
+controls both lower the scalar load before the destination `at(4)` call.
+
+### C1 identifier-to-expression links and C2 graph comparison
+
+The C1 identifier segment gives a direct anchor from local names to segment-2
+records:
+
+- The maintained two-reference source has two `default_command` records at
+  segment-1 offsets `0x2af78` and `0x2af9f`, linked to segment-2 offsets
+  `0x6abac` and `0x6abaf`.
+- The x-only and y-only controls each have one corresponding local record at
+  `0x2af78`, linked to segment-2 offset `0x6abae`.
+- In the x-only and y-only C2 captures, pointer-normalized local-node graphs
+  are byte-identical: 27 nodes, the same node-kind counts, and zero differing
+  node records. This confirms that changing x to y changes the selected
+  coordinate expression, not the local-node topology.
+- Direct assignment and one-reference controls also have 27 nodes with the
+  same traversal topology, but eight node records differ after pointer
+  normalization. Most of the scalar metadata differences occur in `0x0932`
+  and `0x092a` nodes. Their exact compiler-internal field meanings remain
+  undecoded; the values are recorded as evidence, not assigned speculative
+  names.
+
+The graph comparison is reproducible with:
+
+```sh
+scripts/repo-python scripts/compare-c2-local-node-graphs.py \\
+  .analysis/draw-boss-session/c2debug/local-nodes-BulletRunExtendedCommands-op6-one-reference-x \\
+  .analysis/draw-boss-session/c2debug/local-nodes-BulletRunExtendedCommands-op6-one-reference-y
+```
+
+The tool normalizes pointers to captured nodes to stable node IDs and collapses
+other process-heap pointers to an opaque marker. It compares captured local
+node structure and scalar metadata; it is diagnostic and does not award
+exactness.
+
+### Current conclusion and next compiler question
+
+Opcode 6 remains **NONEXACT**. The maintained block-scoped reference source is
+unchanged. The target's key property is not merely the `movss` instruction: it
+is that each `at(4)` call returns directly into the store's base register and
+that the global scalar load is delayed until after that call. The next step is
+to trace the differing `0x0932` / `0x092a` metadata through the relevant C2
+allocation and lowering consumers, then find a natural source expression that
+preserves the two-call order without introducing a reference/pointer home.
+No ASM, padding, or full cold replay was used.
