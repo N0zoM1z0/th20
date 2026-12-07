@@ -923,3 +923,71 @@ allocation sweep.
 
 No production source was changed and no exactness credit is claimed by this
 experiment. Opcode 6 regions 86-89 remain NONEXACT.
+
+
+## 2026-12-07: per-reference Stack Allocation record and sibling-node trace
+
+The earlier 59-entry `0x092C` operand walk was not a sufficient test for
+whether a named reference had a stack home. A fresh set of one-function C2
+traces captured the function object's `+0xA8` Stack Allocation record at the
+actual x86 Stack Allocation entry (`C2 RVA 0x0F7604`) and again at Liveness and
+Post Spill. The raw qwords at record offsets `+0x20` and `+0x28` change in a
+strict per-reference pattern:
+
+| Source form | Stack-entry `+0x20` | Stack-entry `+0x28` | Liveness `+0x20` | Liveness `+0x28` |
+| --- | ---: | ---: | ---: | ---: |
+| Direct member assignments | `0x35DD2` | `-0xD0` | `0x35E48` | `-0x10` |
+| Only the x reference local | `0x35DD3` | `-0xD4` | `0x35E49` | `-0x10` |
+| Only the y reference local | `0x35DD3` | `-0xD4` | `0x35E49` | `-0x10` |
+| Both reference locals | `0x35DD4` | `-0xD8` | `0x35E4A` | `-0x10` |
+
+The values are raw record contents; the exact field schema is still not
+claimed. The controlled one-reference builds are particularly useful: x-only
+and y-only each add exactly one count and four bytes at Stack Allocation entry,
+while the two-reference source adds two counts and eight bytes. The count delta
+survives through Liveness/Post Spill, whereas the cursor-like `+0x28` value is
+normalized to `-0x10` by Liveness. This is direct evidence that each named
+`ExtendedCommand&` contributes a 32-bit local home before the later register
+allocation stages; it is not evidence of a physical-register spill.
+
+A broader node-graph capture also followed the `0x092B` sibling node that the
+original `0x092C` operand-only walk did not decode. Its reachable graph
+contains `0x092D`, `0x092A`, and `0x0932` nodes. After pointer normalization,
+the x-only and y-only graphs are identical, while the direct-member and
+reference forms differ in several `0x092A`/`0x0932` records. The node kinds and
+changed fields are retained in the ignored
+`.analysis/draw-boss-session/c2debug/local-nodes-*` snapshots, but their schema
+is not yet decoded and none is yet mapped uniquely to `[ebp-0x360]` or
+`[ebp-0x368]`. Do not infer a local-variable meaning from the node-kind number
+alone. This establishes a second metadata path worth tracing; it does not
+replace the per-reference Stack Allocation evidence above.
+
+### Sequencing controls
+
+`std::move`/rvalue-cast forms do put the `at(4)` call before the eventual store,
+but MSVC materializes the scalar into a float stack home before the call, so
+they do not match the native load-from-global sequence. Placement-new forms
+produce the desired `at(4)`-then-`movss` order, but retain an extra placement
+`operator new` call and a pointer home; they are rejected.
+
+A controlled `#pragma intrinsic(memcpy)` form is the first no-reference
+expression tested that preserves the call-before-source-load order without a
+pointer home:
+
+```cpp
+::memcpy(&commands.at(4).vector_18.x,
+         &native_screen_rect_inner_width_384_56cda4, 4);
+```
+
+The emitted sequence is `call at(4)`, `mov edx,[native constant]`, then
+`mov [eax+0x18],edx`; the y store is analogous. It has 210 direct call sites
+and its COFF contribution is 12,344 bytes, but it uses integer `mov` rather
+than the native `movss` load/store pair. It is an ordering control, not an
+accepted implementation. Recasting the source/destination pointers as
+`__m128*` and using `std::copy` did not improve the instruction form; the
+latter also reintroduced helper calls. Atomic-reference and proxy-member
+controls similarly introduce calls under the locked `/Od /Ob0` profile.
+
+No production source was changed. The maintained reference-local source
+remains intact pending a natural C++ expression that reproduces both the
+native sequencing and the exact scalar SSE instructions.
