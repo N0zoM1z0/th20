@@ -1789,3 +1789,43 @@ the parent is C++20, with `/GL` on all four objects and `/LTCG` at link. The
 script emits a DLL, linker map, per-TU logs, and a SHA-256 build receipt under
 `build/bullet-run-extended-commands-ltcg/`. This gives us a repeatable artifact
 for the remaining exactness and C2 stack-allocation work.
+
+
+## 2026-12-07: C++14 free helpers with block-scoped wrapper references
+
+The two Opcode 6 default-coordinate assignments now use ordinary C++14 free
+helpers, while the C++20 parent creates one block-scoped
+BulletExtendedCommands& for each independent at(4) store:
+
+    {
+        BulletExtendedCommands& default_commands = commands;
+        set_default_screen_width_cxx14(default_commands);
+    }
+    {
+        BulletExtendedCommands& default_commands = commands;
+        set_default_screen_height_cxx14(default_commands);
+    }
+
+The C++14 helper bodies are ordinary assignments to
+commands.at(4).vector_18.x/y. Under the pinned MSVC 19.44 LTCG build this
+preserves the native call-before-global-load order. Both default stores retain
+separate at(4) calls. The complete linked parent has a 0x534 frame, unlike
+the two-member-helper form (0x53C) and the direct free-helper form (0x52C).
+
+A dependency-resolved diagnostic link was made from the maintained parent and
+helper objects plus the relevant canonical dependency objects and the pinned
+libcmt.lib/libvcruntime.lib. Its run_extended_commands contribution is
+exactly 12,140 bytes and 2,490 instruction heads, including one final RET.
+All 210 direct call targets match the native call-target sequence in order.
+The three native switch tables also match their 34/8/11-entry alias
+partitions. The stack frame is exactly 0x534.
+
+This is not yet an exact function. A relocation-normalized instruction
+comparison still reports 316 differences: 289 EBP-relative local accesses
+are uniformly shifted by four bytes, four branch targets differ in the
+return/cleanup and nested command paths, and nine register choices differ in
+the final state update. The remaining operand differences include unresolved
+absolute data references and several ExtendedCommand member offsets
+(0x20 versus 0x24). The function remains the sole focus; next work is to
+remove the extra local home and reconcile the member/cleanup roles before
+claiming byte exactness.

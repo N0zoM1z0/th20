@@ -48,6 +48,9 @@ struct BulletExtendedCommands {
     BulletExtendedCommands() noexcept;
     ExtendedCommand& at(std::int32_t index);
 };
+// C++14 sequencing helpers; definitions live in a dedicated /GL translation unit.
+__forceinline void __fastcall set_default_screen_width_cxx14(BulletExtendedCommands& commands);
+__forceinline void __fastcall set_default_screen_height_cxx14(BulletExtendedCommands& commands);
 struct Bullet {
     IntrusiveLink<Bullet> link;
     BulletFlags flags;
@@ -97,9 +100,6 @@ struct Bullet {
     std::int32_t update_physics();
     std::int32_t advance_command11();
     void run_extended_commands();
-    // C++14 sequencing helpers; definitions live in a dedicated /GL translation unit.
-    __forceinline void set_default_screen_width_cxx14() noexcept;
-    __forceinline void set_default_screen_height_cxx14() noexcept;
     std::int32_t process_collision(std::int32_t mode);
     std::int32_t advance_command0();
     std::int32_t advance_command2();

@@ -224,8 +224,14 @@ void Bullet::run_extended_commands() {
                 commands.at(4).vector_18.x = command->operand_04;
                 commands.at(4).vector_18.y = command->operand_08;
             } else {
-                set_default_screen_width_cxx14();
-                set_default_screen_height_cxx14();
+                {
+                    BulletExtendedCommands& default_commands = commands;
+                    set_default_screen_width_cxx14(default_commands);
+                }
+                {
+                    BulletExtendedCommands& default_commands = commands;
+                    set_default_screen_height_cxx14(default_commands);
+                }
             }
             commands.at(4).word_34 = command->operand_10_word;
             commands.at(4).word_30 = 0;
