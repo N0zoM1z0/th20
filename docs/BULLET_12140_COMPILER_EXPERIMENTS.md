@@ -679,3 +679,15 @@ therefore need to be traced through C2's temporary/record graph rather than
 attributed automatically to a named source local. A separate `/Od /Ob1`
 `__forceinline` helper taking `Vector3&` and `const float&` still emits one
 pointer spill/reload per default-coordinate store, so that form is not adopted.
+
+## Rejected dirty Opcode-6 setter form (2026-12-07)
+
+The two-file worktree experiment that replaced the scoped references with
+`ExtendedCommand::set_vector_18_x/y(const float&)` was rebuilt under the
+production `/Od /Ob0` profile before deciding its fate. Both setters remained
+out of line and introduced two E8 targets absent from the native call sequence:
+`?set_vector_18_x@ExtendedCommand@th20@@QAQXM@Z` and
+`?set_vector_18_y@ExtendedCommand@th20@@QAQXM@Z`. The candidate-role verifier
+rejects both call sites. This form is strictly unsuitable for the current
+parent and is not retained; the previously committed block-scoped reference
+form remains the better natural-C++ baseline for Opcode 6.
