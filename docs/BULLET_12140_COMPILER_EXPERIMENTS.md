@@ -1343,3 +1343,54 @@ This gives a concrete next trace point: follow the `0x0837` wrapper's `+0x40`
 payload into the pass that assigns or consumes local storage. Do not infer the
 meaning of the `0x092B` or `0x0932` fields from their numeric kind alone; the
 C2 constructor and consumer path must establish that relationship.
+
+## 2026-12-07: C++20 store-call ordering and language-mode controls
+
+A fresh full-translation-unit control confirms that `/std:c++17` and
+`/std:c++20` produce the same `Bullet::run_extended_commands()` candidate
+under `/Od /Ob0`: 12,161 body bytes, 2,494 instruction heads and a `0x53c`
+frame. Both modes load the default screen-width/height globals before the
+`at(4)` call for ordinary scalar assignment. Switching the complete unit to
+C++14 with the temporary PMR compatibility layer instead shrinks the body to
+10,344 bytes and the frame to `0x2bc`; its call-order differences and large
+extent loss rule out that profile as a whole-function solution.
+
+Several controlled attempts to change only C++20 scheduling were negative:
+`__declspec(noalias)`, `__restrict` on the wrapper pointer/reference, and
+`#pragma optimize("g", on)` do not move the global load past `at(4)` under
+`/Od /Ob0`. `/O2` with the `at()` body visible in the same translation unit
+can move the load after the call, but it also inlines/changes too many of the
+parent's original call sites. The `/Ob1` full-unit control similarly loses
+many required calls. These modes are not accepted as parent profiles.
+
+A useful new compiler lead comes from the distinction between the two opcode-6
+paths. The operand-driven path naturally evaluates its scalar operand before
+`at(4)`. The default path requires an object expression to be evaluated before
+the global scalar argument. A minimal, standard-defined control using an
+inline `Vector3` member that stores through `std::atomic_ref<float>` reproduces
+the target's default-store window under `/Od /Ob1`:
+
+```cpp
+__forceinline void store_x_atomic(float value) noexcept {
+    std::atomic_ref<float>(x).store(value, std::memory_order_relaxed);
+}
+
+{
+    BulletExtendedCommands& default_commands = commands;
+    default_commands.at(4).vector_18.store_x_atomic(native_screen_width);
+}
+```
+
+With a separate block for y, the emitted sequence is a wrapper-pointer stack
+home, `at(4)`, the absolute `movss` global load, and a direct `movss [eax+0x18]`
+(or `+0x1c`) store. The direct temporary `std::atomic_ref<float>(
+commands.at(4).vector_18.x).store(...)` form does not work: it materializes the
+field pointer, adds the member offset and spills/reloads the pointer. A
+reinterpret-cast view containing `std::atomic<float>` can also produce the
+sequence, but that view is not a live atomic object and is undefined behavior;
+it is rejected.
+
+The member-helper result is a minimal compiler control, not yet an exact parent
+solution. Its `/Ob1` inlining behavior must be reconciled with the parent's 210
+call roles and the other three failing regions before any production promotion.
+The experiment leaves the maintained `Vector3` and opcode-6 source unchanged.

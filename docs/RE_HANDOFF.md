@@ -98,7 +98,9 @@ reload the returned pointer. Pointer-returning `at()` changes the decorated
 COFF target and fails the native call-role verifier, so the API must remain a
 reference. Continue with compiler-behavior and lifetime experiments focused on
 this parent; do not run a whole-project cold replay or move to another function
-before it is exact. The focused audit is
+before it is exact.
+
+A new minimal C++20 control uses an inline `Vector3` member backed by `std::atomic_ref<float>::store` to reproduce the native default-store window under `/Ob1`. The full `/Ob1` parent still loses required call roles, so this is a compiler lead rather than a promoted solution; see [the focused compiler experiments](BULLET_12140_COMPILER_EXPERIMENTS.md). The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`.
 
 ## Where to resume
