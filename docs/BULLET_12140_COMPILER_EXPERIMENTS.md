@@ -1829,3 +1829,31 @@ absolute data references and several ExtendedCommand member offsets
 (0x20 versus 0x24). The function remains the sole focus; next work is to
 remove the extra local home and reconcile the member/cleanup roles before
 claiming byte exactness.
+
+## 2026-12-07: Primary switch shared-increment control-flow recovery
+
+The main 34-entry opcode switch now models the original shared increment path
+directly in natural C++. The default label branches to a single
+increment_command label after the switch. Opcode 33 updates the high flag
+word and explicitly falls through to opcodes 5, 14, and 28; those three
+otherwise-empty opcodes branch to the same increment label. The ordinary
+break paths also reach that label naturally.
+
+This layout was derived from the native CFG, not from source-style preference:
+the native default trampoline at +0x2c47 jumps to the shared
+field_38 increment at +0x2f35; opcode 33's flag update falls through to
+that same increment; and main-table entries 5, 14, and 28 point directly to
++0x2f35. A pinned MSVC 19.44 C++20 /Od /Ob0 /GL + LTCG experiment with
+the new source form reproduces all three native switch tables by target
+address: 34/34 main entries, 8/8 secondary entries, and 11/11 tertiary
+entries. It also retains the native 12,140-byte body, 2,490 instruction
+heads, 0x534 stack frame, and 210 direct calls. This avoids both the
+earlier five-byte default-trampoline displacement and the duplicate
+increment block produced by spelling the no-op cases as independent
+continue statements.
+
+This is a control-flow improvement, not full function exactness. The
+relocation-normalized comparison still has the known 289 EBP-local accesses
+shifted by four bytes, plus remaining register and local-layout differences.
+The parent remains NONEXACT; no assembly, padding, or synthetic byte credit
+is used.

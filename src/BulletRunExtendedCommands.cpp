@@ -589,11 +589,8 @@ void Bullet::run_extended_commands() {
             flags.bits |= 0x40;
             ++field_38;
             continue;
-        case 5:
-        case 14:
-        case 28:
         default:
-            break;
+            goto increment_command;
         case 23: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
@@ -636,8 +633,13 @@ void Bullet::run_extended_commands() {
         case 33:
             command_flags.words.high = ((command->operand_10_word & 1u) << 1) |
                                        (command_flags.words.high & ~2u);
-            break;
+            [[fallthrough]];
+        case 5:
+        case 14:
+        case 28:
+            goto increment_command;
         }
+    increment_command:
         ++field_38;
     }
 }
