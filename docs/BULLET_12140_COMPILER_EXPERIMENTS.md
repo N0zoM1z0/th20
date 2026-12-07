@@ -1394,3 +1394,66 @@ The member-helper result is a minimal compiler control, not yet an exact parent
 solution. Its `/Ob1` inlining behavior must be reconciled with the parent's 210
 call roles and the other three failing regions before any production promotion.
 The experiment leaves the maintained `Vector3` and opcode-6 source unchanged.
+
+
+## 2026-12-07: full-current C++14 wrapper-reference control
+
+The earlier 10,344-byte C++14 wrapper-reference object was built from an old
+snapshot, `BulletRunExtendedCommands-op6-cxx14-wrapper-ref-per-store.cpp`, which
+predates several later opcode handlers. It has only 25 calls in the parent and
+is not a full-function comparison. Do not use its extent or frame size as
+evidence about the target language mode.
+
+A new control was generated from the current complete source, changing only
+the two opcode-6 default-coordinate references to block-scoped
+`BulletExtendedCommands&` locals. It compiles with the temporary C++14 PMR
+compatibility headers under `/std:c++14 /Od /Ob0`. Both default-coordinate
+stores now have the native instruction order and addressing shape:
+
+```asm
+mov     ecx, [ebp-0x174]
+add     ecx, 0xa0
+mov     [ebp-0x358], ecx
+push    4
+mov     ecx, [ebp-0x358]
+call    at
+movss   xmm0, dword ptr [0x56cda4]
+movss   dword ptr [eax+0x18], xmm0
+```
+
+The Y store independently repeats the wrapper-address home and `at(4)` call,
+then loads `0x56d7c0` and stores directly to `[eax+0x1c]`. This is the first
+full-current-source control that reproduces both native default-store windows.
+
+The parent is still NONEXACT: its contribution is 12,213 bytes against the
+native 12,140, and its frame is `0x53c` against `0x534`. The focused call-role
+audit finds one mismatch among 210 calls (zero-based call index 113): native
+`0x0047c570`, candidate `0x0047c7c0`. The remaining 209 call targets agree.
+The next step is to identify these two helper bodies and determine why the
+C++14 PMR compatibility build selects the alternate helper, then account for
+the remaining 73 bytes. No full cold replay was run.
+
+### C1 and C2 evidence for the wrapper-reference form
+
+A fresh C1 Typed-IL capture was made for the C++20 wrapper-reference source.
+Compared with the current two-`ExtendedCommand&` control, segment 2 differs by
+132 bytes in 20 small runs, beginning at `0x96a7d`; the other segment sizes are
+unchanged apart from small identifier/metadata growth. The identifier segment
+contains two `default_commands` records at offsets `0x2af78` and `0x2afa0`.
+The first links to segment-2 offset `0x6abac`; the second links to `0x10004`.
+This localizes the C1 change to the two wrapper-reference expressions rather
+than a broad change in the function's typed-IL stream.
+
+The corresponding C2 local-node graph has 27 nodes, as does the one-reference
+control, with 10 differing node records including `0x0932` nodes. The C++14
+wrapper-reference graph has 28 nodes. These graphs help locate local-reference
+representations; they do not award exactness.
+
+The C++20 wrapper-reference control preserves the 210 native call targets but
+still loads the screen-size global before `at(4)`. `/Zc:evalOrder-` does not
+change this C++20 assignment ordering. `/O1` can move the load after `at(4)` in
+a small control, but its full-function frame and code shape diverge from the
+native `/Od` candidate. A minimal `std::atomic_ref<float>::store` member
+control also failed to reproduce the target under `/Od /Ob1` with the pinned
+STL: it leaves an `_Atomic_storage::store` call; the simple store only appears
+under stronger optimization, which does not preserve the parent shape.
