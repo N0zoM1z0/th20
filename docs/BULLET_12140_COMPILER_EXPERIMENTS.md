@@ -649,3 +649,33 @@ bytes: **12,161/12,140 bytes**, **2,494/2,490 instruction heads**. This also
 removes the 19 one-byte branch-distance shifts previously observed in later
 call-bounded regions. Only Opcode-6 regions 86–89 remain nonexact. Continue
 with Opcode 6; the parent is not yet exact.
+
+## Opcode-6 typed-IL and x86 stack-allocation trace (2026-12-07)
+
+A fresh `/Od /Ob0 /std:c++20` compile of the current parent was captured with
+C1's typed-IL option and followed into the x86 C2 stack-allocation pipeline.
+The C1 identifier segment contains two distinct `default_command` declaration
+records at offsets `0x2AF78` and `0x2AF9F`, matching the two block-scoped
+`ExtendedCommand&` bindings in the default-coordinate branch.
+
+The live C2 trace reached Stack Allocation at RVA `0x0F7604` and the return
+from wrapper 7 at `0x0F78B1`. After wrapper 7, the function object has
+`+0x98 == 2`, `+0xA8` pointing to an 8-KiB local-metadata record, and
+`+0x150 == 0xC811` (up from `0x4811` at Stack Allocation entry). The `+0x98`
+value is a count in this object layout, not a record pointer. The `+0xA8`
+record exposes `_cancel_after_fire` and `_spawned_metadata` names alongside
+negative frame displacements; its complete field schema is not yet decoded.
+
+The pool's linked records at `+0x330` and `+0x338` contain repeated identifiers
+`0x092B`, `0x0837`, `0x0838`, and `0x0833`. These values also occur in C1's
+segment 2, providing a concrete join key between the typed-IL stream and C2's
+allocation records. The record graph has been captured at 4 KiB per node, but
+the identifiers have not yet been mapped to physical registers or stack slots.
+
+This trace narrows the next question: the C1 source-name table contains the two
+reference declarations, while the post-wrapper local-metadata record exposes
+only `_cancel_after_fire` and `_spawned_metadata`. The `at(4)` pointer spills
+therefore need to be traced through C2's temporary/record graph rather than
+attributed automatically to a named source local. A separate `/Od /Ob1`
+`__forceinline` helper taking `Vector3&` and `const float&` still emits one
+pointer spill/reload per default-coordinate store, so that form is not adopted.
