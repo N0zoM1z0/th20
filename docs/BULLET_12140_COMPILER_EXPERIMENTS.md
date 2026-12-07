@@ -1195,3 +1195,15 @@ scanner and correlate it with the `0x092c` root captured at Stack Allocation.
 No production source was changed. Opcode 6 remains NONEXACT; the current
 reference form is retained while the C2 field meanings and per-function join
 are investigated.
+
+### `/Od /Ob0` restrict-pointer control
+
+A final source-level control used block-scoped `ExtendedCommand* __restrict`
+(and `const __restrict`) pointers, plus a `Vector3* __restrict` variant. All
+compiled successfully, but the Opcode-6 default branch retained the same
+shape as the ordinary pointer-local control: each `at(4)` result was stored to
+a frame slot, reloaded, and only then used for the `movss` store. The compiler
+also kept the scalar load after the call, so this isolates the remaining
+mismatch to the pointer home rather than evaluation order. `__restrict` and
+`register` did not make the result stay in EAX; none of these variants is
+promoted.
