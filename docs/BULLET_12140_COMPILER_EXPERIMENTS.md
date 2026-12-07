@@ -680,6 +680,46 @@ attributed automatically to a named source local. A separate `/Od /Ob1`
 `__forceinline` helper taking `Vector3&` and `const float&` still emits one
 pointer spill/reload per default-coordinate store, so that form is not adopted.
 
+## C2 register-allocation pass map for Opcode 6 (2026-12-07)
+
+The pinned MSVC 14.44 c2.dll exposes pass labels in .rdata, and the
+corresponding RIP-relative references map the later code-generation pipeline.
+With the DLL image base 0x180000000, the following pass labels and dispatch
+blocks are present:
+
+| Pass label | Label-reference RVA | Dispatch block RVA |
+|---|---:|---:|
+| Build Interferences | 0x3E1236 / 0x61B076 | 0x0F7964 |
+| Liveness | 0x415EA1 | 0x1B7DAB |
+| SpillAvoid | 0x416215 | 0x1B7FDA |
+| Post Spill | 0x416538 | 0x1B7EA3 |
+| Insert Physreg Spills | 0x416606 | 0x1B7EDB |
+
+The Liveness dispatcher at 0x1B7DAB passes the function object in RCX
+and the phase indices in EDX/R8D to helper 0x1B5E80. Its subsequent
+linked-node walk calls 0x1B80D4 for each node. SpillAvoid, Post Spill,
+and Insert Physreg Spills are distinct phase blocks in the same larger
+dispatcher, not independent C++ functions: the blocks share the surrounding
+frame and branch into the common cleanup path. The Build Interferences
+entry at 0x0F7964 also calls the small predicate helpers at 0x0F65F0 and
+0x0F6690; those helpers inspect compiler-internal state and are not the
+register allocator itself.
+
+A live trace of Stack Allocation at 0x0F7604 still captures the target
+function object and pool. However, GDB 15.0.50's Wine remote backend raises
+finish_step_over: Assertion ecs->event_thread->control.trap_expected when
+resuming from the stack-allocation breakpoint after C2 creates its worker
+threads. The failure reproduces with sequential breakpoints and
+scheduler-locking step; scheduler-locking on instead stalls the compiler's
+worker pool. This is a debugger limitation, not evidence about the compiler's
+spill decision. The pass map above is from static C2 disassembly and string
+cross-references; no live Liveness/SpillAvoid state has yet been claimed.
+
+The next trace should either constrain C2's worker count before process start
+or use a debugger backend that can step over breakpoints with the C2 worker
+threads active. Keep the existing natural-C++ opcode-6 source unchanged until
+the live-range/spill cause is established.
+
 ## Rejected dirty Opcode-6 setter form (2026-12-07)
 
 The two-file worktree experiment that replaced the scoped references with
