@@ -436,6 +436,24 @@ native 67/305: one fewer instruction but four extra bytes remain in its branch
 layout. The two direct continues produce separate jumps to the loop head;
 native uses a shared short-jump trampoline. The parent frame remains `0x53C`.
 
+## Opcode-16 shared loop continuation (2026-12-07)
+
+Native Opcode 16 routes its three ordinary loop-continuation outcomes through
+a single local trampoline: a nonpositive operand stores the requested command
+index; a zero counter loads the operand into `field_3c` and stores the index; a
+counter above one decrements the counter and stores the index. Only the
+`field_3c == 1` case resets the counter and exits the opcode switch rather than
+continuing the command loop. The former source put a `continue` in each normal
+branch, so MSVC emitted separate long jumps directly to the loop head. Expressing
+the three normal outcomes as one `if / else if / else` chain followed by one
+`continue`, while retaining the special switch `break`, makes MSVC emit the
+native shared short-jump trampoline. Call-bounded region 152 is now exactly
+67 instructions / 305 bytes, matching native. The full natural-C++ parent is
+12,151/12,140 bytes with 2,491/2,490 instruction heads, frame `0x53C`, and
+38/38 in-body relocations. The remaining body delta is 11 bytes across ten
+other call-bounded regions; all 210 call targets, 53 switch aliases, and 34
+primary opcode handlers still pass. No assembly or padding is involved.
+
 ## Opcode-6 lvalue lifetime and calling-convention matrix (2026-12-06)
 
 The first `/Od /Ob0` production form used separate `float&` lvalues so the

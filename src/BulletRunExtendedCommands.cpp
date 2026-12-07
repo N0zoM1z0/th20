@@ -489,19 +489,16 @@ void Bullet::run_extended_commands() {
         case 16: {
             if (command->operand_14 <= 0) {
                 field_38 = command->operand_10_word;
-                continue;
-            }
-            if (field_3c == 0) {
+            } else if (field_3c == 0) {
                 field_3c = command->operand_14;
                 field_38 = command->operand_10_word;
-                continue;
-            }
-            if (field_3c == 1) {
+            } else if (field_3c == 1) {
                 field_3c = 0;
                 break;
+            } else {
+                --field_3c;
+                field_38 = command->operand_10_word;
             }
-            --field_3c;
-            field_38 = command->operand_10_word;
             continue;
         }
         case 7:
