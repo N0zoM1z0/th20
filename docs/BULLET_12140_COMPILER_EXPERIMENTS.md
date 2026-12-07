@@ -1149,3 +1149,49 @@ to trace the differing `0x0932` / `0x092a` metadata through the relevant C2
 allocation and lowering consumers, then find a natural source expression that
 preserves the two-call order without introducing a reference/pointer home.
 No ASM, padding, or full cold replay was used.
+
+## 2026-12-07: C2 node-kind scan and `0x0837` metadata follow-up
+
+The C2 DLL itself now provides a second independent anchor for the local-node
+records. In the pinned `c2.dll`, the function at image RVA `0x1662c` walks a
+linked node list, branches on node kinds `0x0932` and `0x0933`, reads the
+16-bit field at node offset `+0x30`, and stores that value into thread-local
+compiler state at offsets based on `+0xf99c` / `+0xf990`. This establishes
+that `+0x30` participates in C2's local-node bookkeeping. It does **not** yet
+prove that this number is the same namespace as the compact C1 identifier
+byte; those IDs must not be equated without a direct join.
+
+The function at image RVA `0x1aaa8` constructs a node with kind `0x0837` and
+stores its input pointer at `+0x40`. Thus `0x0837` is a real C2 node kind,
+not a padding value or an arbitrary stack-slot number. Other C2 code checks
+for kinds `0x0838` and `0x083c`; their semantic names are still open.
+
+The targeted Stack Allocation graph gives a reproducible field-level
+differential between direct assignment and one-reference source forms:
+
+| Node | Field | One-reference | Direct assignment |
+|---|---:|---:|---:|
+| `0x0932`, local node ID 2 | `+0x98` / `+0xa0` | zero / zero | `0x1000100000837` / `0x61004` |
+| `0x0932`, local node ID 3 | `+0x98` / `+0xa0` | zero / zero | `0x1000100000837` / `0x61004` |
+
+The `0x0932` and `0x0933` graph nodes also carry local-node IDs at `+0x30`
+(1–6 in this captured subgraph). Their exact relationship to source-level
+reference lifetimes is not yet decoded. The new inspection helper prints
+these fields without assigning speculative names:
+
+```sh
+scripts/repo-python scripts/inspect-c2-node-kind-fields.py \\
+  .analysis/draw-boss-session/c2debug/local-nodes-BulletRunExtendedCommands-op6-one-reference-x \\
+  --fields 0x8,0xc,0x30,0x50,0x58,0x78,0x80,0x98,0xa0
+```
+
+A separate live trace of the `0x1662c` scanner sees a broad 256-node list on
+its first hit, followed by smaller lists. That first list is an aggregate
+compiler structure, not the 27-node per-function Stack Allocation graph. It
+is therefore not safe to join its `+0x30` values directly to the C1 local
+records yet. The next step is to identify the per-function context in this
+scanner and correlate it with the `0x092c` root captured at Stack Allocation.
+
+No production source was changed. Opcode 6 remains NONEXACT; the current
+reference form is retained while the C2 field meanings and per-function join
+are investigated.
