@@ -56,7 +56,7 @@ The current focus is `th20::Bullet::run_extended_commands()` at
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes now have natural
 C++ handlers, all 210 original E8 target roles and all 53 switch-table alias
 relationships match in a fresh candidate object, but the body remains NONEXACT
-at 12,146/12,140 bytes (2,490/2,490 instruction heads; 6-byte overrun). The
+at 12,162/12,140 bytes (2,492/2,490 instruction heads; 22-byte overrun). The
 Type-1 no-cancel path is a loop continuation; its threshold block uses the
 native `COMISS` operand order and unordered branch behavior. The native zero-
 opcode stream terminator and integer-word semantics for opcodes 8, 11, 16, 26
@@ -85,7 +85,11 @@ restored. Opcode 4 subtype 7 now uses the native nested selector and
 `native_selector_player_hi` boundary; the former `990.0f` literal was wrong.
 The inverted inner predicate keeps the player call on the fallthrough path and
 restores native instruction/byte counts across call-bounded regions 70–73.
-Opcode 6 now binds block-scoped
+Opcode 27 Type-1 now uses the native two-local angle staging and player-first
+fallthrough; its call-bounded regions 145 and 147 match native instruction and
+byte counts (12/58 and 58/337), restoring the previously missing 16 bytes.
+The parent now measures 12,162/12,140 bytes (2,492/2,490 heads) with a
+`0x53C` frame; remaining deltas are elsewhere. Opcode 6 now binds block-scoped
 `ExtendedCommand&` objects instead
 of individual float references; this removes the `add eax,+0x18/+0x1C`
 member-address materialization and reduces the parent by four bytes / two

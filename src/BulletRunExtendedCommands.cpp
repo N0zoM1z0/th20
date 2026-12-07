@@ -444,16 +444,19 @@ void Bullet::run_extended_commands() {
                     const std::int32_t cancel_after_fire =
                         static_cast<std::int32_t>(command->operand_1c_word & 0x10000u) >> 16;
                     parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & 0xff00u) >> 8;
-                    float selected_angle;
+                    float target_angle;
                     if (native_selector_min >= command->operand_00) {
-                        selected_angle = static_cast<float>(angle);
-                    } else if (command->operand_00 >= native_selector_player_hi &&
-                               command->operand_00 < native_selector_wobble_lo) {
-                        selected_angle = context->player()->direction_to(position);
+                        target_angle = static_cast<float>(angle);
                     } else {
-                        selected_angle = command->operand_00;
+                        float selected_angle;
+                        if (command->operand_00 >= native_selector_player_hi &&
+                            command->operand_00 < native_selector_wobble_lo)
+                            selected_angle = context->player()->direction_to(position);
+                        else
+                            selected_angle = command->operand_00;
+                        target_angle = selected_angle;
                     }
-                    parameters.angle = selected_angle;
+                    parameters.angle = target_angle;
                     parameters.growth_speed = native_selector_min >= command->operand_04
                         ? field_24 : command->operand_04;
                     parameters.length = command->operand_08;

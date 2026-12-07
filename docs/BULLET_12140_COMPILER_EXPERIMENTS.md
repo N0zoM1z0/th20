@@ -398,9 +398,29 @@ instruction counts and byte lengths: 9/49, 8/39, 5/22, and 12/67. Stack-slot
 offsets, constant relocations, and branch displacements remain subject to the
 parent's unresolved layout differences. A fresh `/Od /Ob0` compile retains the
 210/210 E8 target order, 53/53 switch alias relationships, 34/34 natural-C++
-opcode coverage, 2,490 instruction heads, and 38/38 in-body relocations. The
-parent remains 12,146/12,140 bytes with a `0x53C` frame. No volatile, inline
+opcode coverage, 2,492 instruction heads, and 38/38 in-body relocations. The
+parent after the subsequent Opcode-27 Type-1 staging correction is
+12,162/12,140 bytes with a `0x53C` frame. No volatile, inline
 assembly, or padding workaround is adopted.
+
+## Opcode-27 Type-1 laser angle staging (2026-12-07)
+
+The Type-1 laser branch has the same native two-float staging pattern as the
+Opcode-4 subtype-7 branch. Native control flow first selects the Bullet Angle
+conversion when `operand_00 <= native_selector_min`; otherwise it stages a
+branch-selected value in one local, copies it to a separate target-angle local,
+and then stores the target into `LaserType1Parameters::angle`. The player path
+must remain the fallthrough branch so the command-angle path is emitted after
+the player-direction call. The production source now expresses that as a
+nested `target_angle` / `selected_angle` pair with the player condition first.
+The candidate retains the original 210/210 E8 target order and 53/53 switch
+aliases. Call-bounded regions 145 and 147 now match native instruction counts
+and byte lengths (12/58 and 58/337); the prior flat form was short by 16 bytes
+in region 147. This source-shape correction adds two instructions and 16 bytes
+to the whole parent; the current body is 12,162/12,140 bytes with 2,492/2,490
+instruction heads and a `0x53C` frame. The 16-byte local mismatch is resolved,
+but the parent still has a 22-byte overrun across other regions. No assembly or
+padding is used.
 
 ## Opcode-6 lvalue lifetime and calling-convention matrix (2026-12-06)
 
@@ -476,7 +496,7 @@ controller/file, and argument-staging order. Opcode 25 uses its native case-loca
 increment/continue path. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. A fresh production compile
-is NONEXACT at 12,146/12,140 bytes with 2,490/2,490 instruction heads and 38/38
+is NONEXACT at 12,162/12,140 bytes with 2,492/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 24's spawn stores and opcode 25's loop path now match
 native in their call-bounded regions; opcode 33 has the native fallthrough tail
