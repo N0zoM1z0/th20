@@ -77,10 +77,12 @@ Opcode 30/26 case-local break trampolines make regions 95 and 97 exact
 Opcode 23 and giving Opcode 33 its own break makes region 201 exact (25/113).
 Opcode 13's named allocator lifetime matches native region 117 (4/8), and its
 scoped owner/parameters plus loop continuation make region 131 exact (11/54).
-Its short-circuit cancel expression also restores cleanup-entry region 129
-(2/10), while keeping the original conditional cancel call.
+Its short-circuit cancel expression restores cleanup-entry region 129 (2/10)
+while preserving conditional cancellation. Using the original nonzero value
+as the comma-expression result shrinks the parent to 12,161/12,140 bytes
+(2,494/2,490 heads) and removes the 19 prior one-byte branch-distance shifts.
 
-Four high-signal source/control-flow hotspots remain:
+Only four call-bounded regions remain nonexact:
 
 | Region | Native | Candidate | Focus |
 |---:|---:|---:|---|
@@ -94,13 +96,9 @@ the RHS before the LHS, while native code calls `at(4)` before loading the
 screen constants. Block-scoped references preserve that order but spill and
 reload the returned pointer. Pointer-returning `at()` changes the decorated
 COFF target and fails the native call-role verifier, so the API must remain a
-reference. The latest Opcode-13 cleanup expression makes region 129 exact but
-increases the parent to 12,167/12,140 bytes (2,494/2,490 heads). Besides the
-four Opcode-6 hotspots above, this shifts 19 later call-bounded regions by
-one byte through changed branch encodings (segments 153–188); these must be
-rechecked after the parent size is corrected. Continue with compiler-behavior
-and lifetime experiments focused on this parent; do not run a whole-project
-cold replay or move to another function before it is exact. The focused audit is
+reference. Continue with compiler-behavior and lifetime experiments focused on
+this parent; do not run a whole-project cold replay or move to another function
+before it is exact. The focused audit is
 `scripts/verify-bullet-command-candidate-roles.py`.
 
 ## Where to resume

@@ -611,11 +611,12 @@ The compiler consequently emits the native separate default-to-switch-exit
 branch before Opcode 23; region 201 is now **25/25 instructions, 113/113
 bytes**. The combined fresh `/Od /Ob0` candidate retains 210/210 original E8
 target order, 53/53 switch-table alias relationships, 34/34 primary opcode
-coverage, and 38/38 in-body DIR32 relocations. Its parent is **12,162/12,140
-bytes**, **2,495/2,490 instruction heads**, with frame `0x53C` versus native
-`0x534`; it remains NONEXACT.
+coverage, and 38/38 in-body DIR32 relocations. With the later Opcode-13 cleanup
+expression below, the parent is **12,161/12,140 bytes**, **2,494/2,490
+instruction heads**, with frame `0x53C` versus native `0x534`; it remains
+NONEXACT.
 
-Only five call-bounded regions remain nonexact in this comparison:
+Only four call-bounded regions remain nonexact:
 
 | Region | Native | Candidate | Focus |
 |---:|---:|---:|---|
@@ -623,29 +624,28 @@ Only five call-bounded regions remain nonexact in this comparison:
 | 87 | 10/54 | 12/66 | Opcode 6 default Y store |
 | 88 | 7/35 | 7/34 | Opcode 6 following field store |
 | 89 | 9/48 | 9/47 | Opcode 6 following field store |
-| 129 | 2/10 | 3/11 | Opcode 13 cleanup-state entry |
 
-Regions 95, 97, and 201 are now exact. No whole-project cold replay was run;
-validation was limited to the touched parent object, its E8/role verifier, and
-its 210 call-bounded regions. The parent remains NONEXACT until the complete
-12,140-byte contribution and all relocation positions match.
+Regions 95, 97, 129, 130, 131, and 201 are now exact. No whole-project cold
+replay was run; validation was limited to the touched parent object, its
+E8/role verifier, and its 210 call-bounded regions. The parent remains NONEXACT
+until the complete 12,140-byte contribution and all relocation positions match.
 
 
 ## Opcode-13 cancel/cleanup sequencing (2026-12-07)
 
-The cancel condition is now expressed as the short-circuit expression
-`cancel_after_fire && (cancel(0), true)`. It preserves the original behavior:
-zero skips `cancel(0)`, nonzero invokes it, and the case then exits the loop
-through the same scoped `shared_ptr` cleanup. Under the pinned MSVC `/Od /Ob0`
-profile this removes the extra one-byte NOP immediately before the native
-exception-state reset and shared-pointer destructor. The focused cleanup entry
-region 129 is now **2/2 instructions, 10/10 bytes**; regions 130 and 131 remain
-exact (4/16 and 11/54). The 210 E8 call sequence, all switch aliases and all
-primary opcode roles remain verified.
+The cancel condition is expressed as the short-circuit expression
+`cancel_after_fire && (cancel(0), cancel_after_fire != 0)`. It preserves the
+original behavior: zero skips `cancel(0)`, nonzero invokes it, and the case then
+exits the loop through the same scoped `shared_ptr` cleanup. Under the pinned
+MSVC `/Od /Ob0` profile this removes the extra one-byte NOP immediately before
+the native exception-state reset and shared-pointer destructor. The focused
+cleanup entry region 129 is **2/2 instructions, 10/10 bytes**; regions 130 and
+131 remain exact (4/16 and 11/54). The 210 E8 call sequence, all switch aliases
+and all primary opcode roles remain verified.
 
-This source form currently grows the parent by five bytes relative to the
-previous checkpoint (12,167/12,140 bytes, 2,494/2,490 instruction heads).
-The opcode-6 regions 86–89 are unchanged; branch-distance encodings in several
-later call-bounded regions also move by one byte. Treat the local cleanup match
-as a real but partial improvement, not a parent exactness claim. Continue with
-Opcode 6 and re-evaluate the full call-bounded map after its size is corrected.
+Using the original nonzero value as the comma-expression result instead of the
+literal `true` preserves region 129 while shrinking the parent by another six
+bytes: **12,161/12,140 bytes**, **2,494/2,490 instruction heads**. This also
+removes the 19 one-byte branch-distance shifts previously observed in later
+call-bounded regions. Only Opcode-6 regions 86–89 remain nonexact. Continue
+with Opcode 6; the parent is not yet exact.

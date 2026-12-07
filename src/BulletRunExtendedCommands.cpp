@@ -398,7 +398,7 @@ void Bullet::run_extended_commands() {
                 context->bullet_controller()->fire(
                     parameters, std::move(spawned_metadata));
                 ++field_38;
-                cancel_after_fire && (cancel(0), true);
+                cancel_after_fire && (cancel(0), cancel_after_fire != 0);
                 continue;
             }
             continue;
