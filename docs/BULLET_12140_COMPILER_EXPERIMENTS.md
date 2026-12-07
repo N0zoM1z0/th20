@@ -1551,3 +1551,33 @@ has four extra instruction heads and two 4-byte RHS homes (`0x53c` versus
 `0x534`). No one of these experiments changes maintained source or receives
 exactness credit. Continue with the single `Bullet::run_extended_commands()`
 parent; do not promote a helper or switch to another function yet.
+
+## 2026-12-07: C++17/C++20 mode and accessor-temporary controls
+
+The direct-assignment ordering control was repeated with both `/std:c++17` and
+`/std:c++20` under the pinned MSVC 19.44 `/Od /Ob0` profile. Both modes load
+the global float before evaluating `at(4)` and home the scalar across the call.
+There is no useful C++17-vs-C++20 language-mode distinction for this expression.
+The `/Zc:evalOrder-` spelling remains invalid for this compiler (D9002), so it
+cannot be used to request legacy sequencing.
+
+Additional focused C++20 controls attempted to keep the post-`at(4)` object
+address in EAX while deferring the global load: no-argument and explicit
+assignment member calls; free helpers with pointer/reference parameters;
+`__fastcall`/`__vectorcall` variants including `__m128`; `__declspec(noalias)`
+and `__declspec(nothrow)` on accessors/setters; a `__declspec(restrict)`
+pointer-returning accessor; lazy RHS/reference wrappers; compound-assignment
+and overloaded-comma proxies; direct `std::atomic_ref` stores; and typed
+`memcpy`/`std::copy_n` controls. These are not promoted: they either retain a
+4-byte home for the returned object pointer, materialize the scalar in a stack
+home, add a helper/atomic call, or use integer-copy instructions instead of
+the native scalar SSE load/store pair. In particular, adding noalias/nothrow
+attributes to the accessor or setter does not remove the C1 local home.
+
+The current source remains unchanged. Keep the direct-member C++20 object as
+the closest code-size/instruction-count reference (12,146/12,140 diagnostic
+bytes; 2,491/2,490 instruction heads; `0x53C`/`0x534` frame), not the worse
+wrapper-reference control (12,172 bytes; 2,494 heads). Neither is exact, and
+neither reproduces the native Opcode-6 load/call/store order. The next useful
+step remains a C1/C2 front-end representation investigation of the temporary
+created by the C++20 expression, rather than another broad syntax sweep.
