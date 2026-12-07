@@ -1511,6 +1511,36 @@ D9002 and ignores that option. The compiler mode must not be treated as changed
 by that probe.
 
 
+## 2026-12-07: maintained direct-member baseline and targeted inline control
+
+The maintained `src/BulletRunExtendedCommands.cpp` still uses the two
+block-scoped `ExtendedCommand&` locals. Its C++20 `/Od /Ob0` candidate is the
+best maintained baseline: 12,146/12,140 body bytes, 2,490/2,490 instruction
+heads, and frame `0x53C` versus `0x534`. It preserves the 210-call order, all
+53 switch aliases, and 34/34 primary opcode coverage. The 12,172-byte
+wrapper-reference variant is an experimental alternative, not the maintained
+baseline; its extra RHS homes and four instruction heads make it worse.
+
+A full-parent natural-C++ control added `__forceinline` no-argument
+`ExtendedCommand::set_default_screen_width/height()` members and changed only
+the two default stores to `commands.at(4).set_default_screen_*()`. It was
+compiled with `/std:c++20 /Od /Ob1` and `#pragma auto_inline(off)` at the parent
+function. This did sequence `at(4)` before the global load, but C2 still homed
+the returned `ExtendedCommand*` and reloaded it for the store. More
+importantly, `/Ob1` still inlined nine other native call sites despite the
+pragma: the parent grew to 12,496 bytes and retained only 201 direct calls.
+The control is rejected; it does not improve the maintained baseline. The
+production `BulletValues.hpp` and `BulletRunExtendedCommands.cpp` were restored
+immediately after the build-only test.
+
+The C2 local-node graph comparison also confirms that direct-member and
+wrapper-reference source forms are not interchangeable front-end inputs: the
+direct form has 28 nodes, the wrapper-reference form 27, and their `0x0932`
+records differ. A capture of the `0x0837` local-record payload does not directly
+expose the native EBP-relative homes `-0x358` / `-0x35c`; those homes must be
+followed through the downstream stack-allocation consumer rather than inferred
+from node kind or a single payload field. That consumer trace remains open.
+
 ## 2026-12-07: Opcode-6 native store bytes and C++20 sequencing controls
 
 A direct decode of the locked PE bytes, independent of the decompiler, fixes
