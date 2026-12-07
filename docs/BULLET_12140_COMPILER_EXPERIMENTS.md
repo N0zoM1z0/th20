@@ -1296,19 +1296,19 @@ alone. No prefix comparison or exactness credit is claimed.
 C2 graph captures isolate the source-form difference. Under the same C++14
 mode and the same compatibility declarations, direct member assignment and
 the two block-scoped `BulletExtendedCommands&` references each produce 28
-local nodes with the same node-kind counts. The wrapper-reference graph adds
-stack-slot references to two `0x0932` nodes: node #11 has a stack address at
-`+0x118`, and node #14 has one at `+0x160`; the corresponding fields are zero
-in the direct-assignment graph. Those are the two C2 local records that
-correlate with the two container-pointer homes emitted by the wrapper-reference
-source form. The `0x092B` node #17 also changes, but only at byte `+0x148`
-(`0x4e` versus `0x54`) when the local is changed from `ExtendedCommand&` to
-`BulletExtendedCommands&`. Its `+0x110` qword is `0x0000000100000001` in both
-captures; it is a flag, not a stack pointer. The C2 graph exposes the local
-record distinction, while the generated machine code identifies which
-pointer is actually homed: the wrapper-reference form homes the container
-object before calling `at(4)`, whereas the command-reference form homes the
-returned `ExtendedCommand*` after the call.
+local nodes with the same node-kind counts. In the wrapper-reference graph,
+two `0x0932` nodes carry stack-slot references at `+0x118` (node #11) and
+`+0x160` (node #14); the corresponding fields are zero in the direct-assignment
+graph. These two records correlate with the two container-pointer homes in
+the generated wrapper-reference code. The `0x092B` node #17 also changes when
+the local is changed from `ExtendedCommand&` to `BulletExtendedCommands&`, but
+only at byte `+0x148` (`0x4e` versus `0x54`). Its `+0x110` qword is
+`0x0000000100000001` in both captures; it is a flag, not a stack pointer. The
+C2 graph exposes both the local-record distinction and the two stack-slot
+references, while the generated machine code identifies which pointer is
+actually homed: the wrapper-reference form homes the container object before
+calling `at(4)`, whereas the command-reference form homes the returned
+`ExtendedCommand*` after the call.
 
 The C++20 wrapper-reference graph is different again: it has 27 nodes rather
 than 28, and its `0x0932` nodes retain the C++20 RHS temporary metadata. Its
