@@ -1611,3 +1611,78 @@ wrapper-reference control (12,172 bytes; 2,494 heads). Neither is exact, and
 neither reproduces the native Opcode-6 load/call/store order. The next useful
 step remains a C1/C2 front-end representation investigation of the temporary
 created by the C++20 expression, rather than another broad syntax sweep.
+
+
+## 2026-12-07: C++14 helper semantics imported into the C++20 parent with LTCG
+
+A two-translation-unit control establishes a useful way to isolate the legacy
+assignment sequencing without compiling the whole parent in C++14 mode. The
+helper TU is compiled `/std:c++14 /Od /Ob1 /GL`; the caller TU is compiled
+`/std:c++20 /Od /Ob0 /GL`. Both are linked with `/LTCG`. Even with `/Ob0` on
+the C++20 caller, the linker inlines an explicitly `__forceinline` helper from
+the C++14 TU. Its C++14 evaluation order survives the inline expansion: the
+caller contains `at(4)`, then the absolute scalar load, then the direct field
+store, with no helper call left behind.
+
+The full `run_extended_commands()` scratch parent was then changed to call two
+C++14-compiled `__forceinline` member helpers on its existing
+`BulletExtendedCommands& commands` reference. The helper bodies are ordinary
+C++ assignments:
+
+```cpp
+__forceinline void BulletExtendedCommands::set_default_screen_width_cxx14() noexcept {
+    at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
+}
+
+__forceinline void BulletExtendedCommands::set_default_screen_height_cxx14() noexcept {
+    at(4).vector_18.y = native_screen_height_448_56d7c0;
+}
+```
+
+The parent remains C++20 `/Od /Ob0 /GL`; only the helper TU uses C++14 with the
+MSVC 14.44 C++17 library compatibility overlay. Compiling the helper with
+`/EHs-c-` avoids introducing helper-local EH state transitions into the
+inlined stores. A noinline anchor in the helper TU keeps the force-inline
+bodies present in its LTCG IR; it is not intended to survive the final link.
+
+The direct member-helper form (calling `commands.set_default_screen_*_cxx14()`
+without an additional wrapper-reference local) now reproduces both native
+Opcode-6 default-store windows, including the native container-pointer homes:
+
+```asm
+; X
+mov     ecx, [ebp-0x174]
+add     ecx, 0xa0
+mov     [ebp-0x358], ecx
+push    4
+mov     ecx, [ebp-0x358]
+call    at
+movss   xmm0, dword ptr [native_screen_width]
+movss   dword ptr [eax+0x18], xmm0
+
+; Y
+mov     edx, [ebp-0x174]
+add     edx, 0xa0
+mov     [ebp-0x35c], edx
+push    4
+mov     ecx, [ebp-0x35c]
+call    at
+movss   xmm0, dword ptr [native_screen_height]
+movss   dword ptr [eax+0x1c], xmm0
+```
+
+This is a stronger result than the whole-function C++14 build: the parent
+keeps the C++20 code-generation path while only these two expressions receive
+C++14 sequencing. An intermediate variant that introduced an additional
+block-scoped `BulletExtendedCommands& default_commands` before each helper call
+shifted the homes to `-0x35c/-0x360`; the direct calls on the existing
+`commands` reference are the matching form.
+
+The scratch link used `/FORCE:UNRESOLVED`, so the emitted call to `at` appears
+through an unresolved IAT slot in the test DLL. The real `at` definition must
+be resolved in the final build to verify the direct relative call. The linked
+parent's complete function extent, frame, call roles, switch aliases and
+byte-for-byte comparison have not yet been accepted; this is not an exactness
+claim and no production source has been promoted. Next: resolve the real `at`
+implementation under the project's normal linkage, measure the full parent,
+and check that LTCG drops the helper anchor and out-of-line helper copies.
