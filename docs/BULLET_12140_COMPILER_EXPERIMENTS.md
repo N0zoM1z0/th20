@@ -1686,3 +1686,19 @@ byte-for-byte comparison have not yet been accepted; this is not an exactness
 claim and no production source has been promoted. Next: resolve the real `at`
 implementation under the project's normal linkage, measure the full parent,
 and check that LTCG drops the helper anchor and out-of-line helper copies.
+
+## 2026-12-07: LTCG Bullet-member helper stack-home investigation
+
+A C++14 helper method on `Bullet`, inlined into the C++20 parent through
+LTCG, reproduces the native Opcode-6 call/load/store ordering and the
+`0x534` frame. The helper's block-local container reference still lands at
+`-0x35c/-0x360`, four bytes below the native `-0x358/-0x35c` homes.
+Removing `noexcept` eliminates the helper's EH-state stores but does not
+change those homes; a static helper taking `Bullet&` and a pointer-local
+variant also retain the same offset. The discrepancy is therefore not merely
+the helper's EH state or reference-vs-pointer spelling.
+
+The next experiment passes `commands` directly as the sole parameter to a
+C++14 free helper, eliminating the parent-side alias and the redundant
+`Bullet*` helper object. The scratch parent remains NONEXACT and no
+production source is promoted.
