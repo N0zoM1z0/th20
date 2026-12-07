@@ -436,6 +436,24 @@ native 67/305: one fewer instruction but four extra bytes remain in its branch
 layout. The two direct continues produce separate jumps to the loop head;
 native uses a shared short-jump trampoline. The parent frame remains `0x53C`.
 
+## Opcode-13 owner-scope exit topology (2026-12-07)
+
+The named allocator corrected the temporary owner slot but still left the
+normal, non-cancel path's cleanup call falling through into the next switch
+case in the candidate layout. Native has an explicit loop-back edge after each
+of the two `shared_ptr` cleanup calls. Giving the allocator, owner, metadata
+pointer, and shot parameters a dedicated inner scope, then placing the outer
+loop `continue` after that scope, causes MSVC to emit the missing five-byte
+loop-back edge on the normal path. Call-bounded region 131 now matches native
+exactly at 11 instructions / 54 bytes; region 117 remains exact at 4 / 8.
+The parent grows from 12,148 to 12,153 bytes and from 2,491 to 2,492 heads
+because the previously missing native edge is now present. It remains
+NONEXACT at 12,153/12,140 bytes, frame `0x53C`, with 38/38 in-body relocations,
+210/210 E8 targets, 53/53 switch aliases, and 34/34 primary handlers. Eight
+call-bounded regions remain open: 86, 87, 88, 89, 95, 97, 129, and 201. The
+one-byte excess in region 129 is still the cancel-call return/cleanup-label
+NOP. This is a source-scope/lifetime correction, not padding or assembly.
+
 ## Opcode-13 allocator object lifetime (2026-12-07)
 
 The native opcode-13 preamble constructs the allocator-backed shared owner in a

@@ -365,34 +365,37 @@ void Bullet::run_extended_commands() {
             ++field_38;
             continue;
         case 13: {
-            DebugAllocator<ShotMetadata> metadata_allocator{};
-            auto spawned_metadata =
-                std::allocate_shared<ShotMetadata>(metadata_allocator);
-            ShotMetadata* spawned = spawned_metadata.get();
-            ShotParameters parameters;
-            parameters.position = position;
-            spawned->field_38 = static_cast<std::int16_t>(command->operand_10_word);
-            spawned->field_44 = command->operand_14_word;
-            parameters.count = static_cast<std::int16_t>(command->operand_18_word);
-            parameters.rows = static_cast<std::int16_t>(command->operand_1c_word);
-            parameters.angle = select_bullet_aim(
-                view_index, static_cast<float>(angle), position,
-                command->operand_00, command[1].operand_0c);
-            parameters.angle_step = command->operand_04;
-            parameters.speed = native_selector_min >= command->operand_08
-                ? speed : command->operand_08;
-            parameters.speed_step = command->operand_0c;
-            command += 1;
-            ++field_38;
-            parameters.type = command->operand_10_word;
-            parameters.color = command->operand_14_word;
-            const std::uint32_t cancel_after_fire = command->operand_18_word;
-            spawned->commands = metadata.get()->commands;
-            context->bullet_controller()->fire(
-                parameters, std::move(spawned_metadata));
-            ++field_38;
-            if (cancel_after_fire)
-                cancel(0);
+            {
+                DebugAllocator<ShotMetadata> metadata_allocator{};
+                auto spawned_metadata =
+                    std::allocate_shared<ShotMetadata>(metadata_allocator);
+                ShotMetadata* spawned = spawned_metadata.get();
+                ShotParameters parameters;
+                parameters.position = position;
+                spawned->field_38 = static_cast<std::int16_t>(command->operand_10_word);
+                spawned->field_44 = command->operand_14_word;
+                parameters.count = static_cast<std::int16_t>(command->operand_18_word);
+                parameters.rows = static_cast<std::int16_t>(command->operand_1c_word);
+                parameters.angle = select_bullet_aim(
+                    view_index, static_cast<float>(angle), position,
+                    command->operand_00, command[1].operand_0c);
+                parameters.angle_step = command->operand_04;
+                parameters.speed = native_selector_min >= command->operand_08
+                    ? speed : command->operand_08;
+                parameters.speed_step = command->operand_0c;
+                command += 1;
+                ++field_38;
+                parameters.type = command->operand_10_word;
+                parameters.color = command->operand_14_word;
+                const std::uint32_t cancel_after_fire = command->operand_18_word;
+                spawned->commands = metadata.get()->commands;
+                context->bullet_controller()->fire(
+                    parameters, std::move(spawned_metadata));
+                ++field_38;
+                if (cancel_after_fire)
+                    cancel(0);
+                continue;
+            }
             continue;
         }
         case 27: {
