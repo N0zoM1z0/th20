@@ -940,15 +940,23 @@ strict per-reference pattern:
 | Only the x reference local | `0x35DD3` | `-0xD4` | `0x35E49` | `-0x10` |
 | Only the y reference local | `0x35DD3` | `-0xD4` | `0x35E49` | `-0x10` |
 | Both reference locals | `0x35DD4` | `-0xD8` | `0x35E4A` | `-0x10` |
+| `#pragma intrinsic(memcpy)` ordering control | `0x35DD4` | `-0xD0` | — | — |
 
 The values are raw record contents; the exact field schema is still not
 claimed. The controlled one-reference builds are particularly useful: x-only
-and y-only each add exactly one count and four bytes at Stack Allocation entry,
-while the two-reference source adds two counts and eight bytes. The count delta
-survives through Liveness/Post Spill, whereas the cursor-like `+0x28` value is
-normalized to `-0x10` by Liveness. This is direct evidence that each named
-`ExtendedCommand&` contributes a 32-bit local home before the later register
-allocation stages; it is not evidence of a physical-register spill.
+and y-only each move the `+0x28` cursor by four bytes at Stack Allocation
+entry, while the two-reference source moves it by eight bytes. The `+0x28`
+value is normalized to `-0x10` by Liveness. This is direct evidence that each
+named `ExtendedCommand&` contributes a 32-bit local home before the later
+register-allocation stages; it is not evidence of a physical-register spill.
+
+**Correction to the initial interpretation:** `+0x20` is not a local-home
+count. The `memcpy` ordering control has no reference locals and leaves the
+`+0x28` cursor at the direct-assignment value `-0xD0`, but its raw `+0x20`
+value is `0x35DD4`, the same value as the two-reference build. Thus `+0x20`
+tracks some other front-end/stack-allocation metadata and must remain
+unlabelled until its schema is decoded. Only the per-reference `+0x28` delta
+currently supports the 4-byte-home conclusion.
 
 A broader node-graph capture also followed the `0x092B` sibling node that the
 original `0x092C` operand-only walk did not decode. Its reachable graph
