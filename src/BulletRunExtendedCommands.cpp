@@ -431,7 +431,7 @@ void Bullet::run_extended_commands() {
                 }
             }
             default:
-                goto laser_type0_done;
+                continue;
             case 1: {
                 {
                     LaserType1Parameters parameters;
@@ -478,13 +478,9 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
-                goto laser_type1_done;
+                continue;
             }
             }
-        laser_type0_done:
-            continue;
-        laser_type1_done:
-            continue;
         }
         case 15:
             field_2c = command->operand_10_word;

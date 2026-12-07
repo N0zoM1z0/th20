@@ -88,8 +88,11 @@ restores native instruction/byte counts across call-bounded regions 70–73.
 Opcode 27 Type-1 now uses the native two-local angle staging and player-first
 fallthrough; its call-bounded regions 145 and 147 match native instruction and
 byte counts (12/58 and 58/337), restoring the previously missing 16 bytes.
-The parent now measures 12,162/12,140 bytes (2,492/2,490 heads) with a
-`0x53C` frame; remaining deltas are elsewhere. Opcode 6 now binds block-scoped
+The two separate laser completion gotos have now been replaced with direct
+continues; this reduces the parent to 12,155/12,140 bytes and restores the
+2,490/2,490 instruction count. Type-1 exit segment 152 is still 66/309 versus
+native 67/305 (one fewer instruction, four extra bytes). The frame remains
+`0x53C`; remaining deltas are elsewhere. Opcode 6 now binds block-scoped
 `ExtendedCommand&` objects instead
 of individual float references; this removes the `add eax,+0x18/+0x1C`
 member-address materialization and reduces the parent by four bytes / two

@@ -422,6 +422,20 @@ instruction heads and a `0x53C` frame. The 16-byte local mismatch is resolved,
 but the parent still has a 22-byte overrun across other regions. No assembly or
 padding is used.
 
+## Opcode-27 laser loop exits (2026-12-07)
+
+The separate `laser_type0_done` / `laser_type1_done` labels were redundant C++
+control-flow scaffolding. Type-0 normal completion falls through to the
+switch's `default` continue, while Type-1 normal completion reaches its own
+continue; both cancel paths retain their immediate loop continuation. Replacing
+the two `goto` labels with direct `continue` statements preserves all 210 E8
+targets, all 53 switch aliases, all 34 natural opcode handlers, and the
+2,490-instruction count, while reducing the parent by seven bytes from
+12,162 to 12,155. The Type-1 exit call-bounded segment 152 is now 66/309 versus
+native 67/305: one fewer instruction but four extra bytes remain in its branch
+layout. The two direct continues produce separate jumps to the loop head;
+native uses a shared short-jump trampoline. The parent frame remains `0x53C`.
+
 ## Opcode-6 lvalue lifetime and calling-convention matrix (2026-12-06)
 
 The first `/Od /Ob0` production form used separate `float&` lvalues so the
@@ -496,7 +510,7 @@ controller/file, and argument-staging order. Opcode 25 uses its native case-loca
 increment/continue path. Opcode 29 matches the native `xorps`/`COMISS`/`JBE`
 branch and local radius lifetime. Opcode 23 now snapshots the three position
 words before `at(12)` through aggregate assignment. A fresh production compile
-is NONEXACT at 12,162/12,140 bytes with 2,492/2,490 instruction heads and 38/38
+is NONEXACT at 12,155/12,140 bytes with 2,490/2,490 instruction heads and 38/38
 in-body DIR32/PE HIGHLOW relocations. Its stack frame is `0x53C`, eight bytes
 larger than native. Opcode 24's spawn stores and opcode 25's loop path now match
 native in their call-bounded regions; opcode 33 has the native fallthrough tail
