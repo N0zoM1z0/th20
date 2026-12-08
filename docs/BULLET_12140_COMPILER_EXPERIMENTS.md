@@ -2213,3 +2213,44 @@ A pinned full-context LTCG build of this source form reports:
 Only the main switch out-of-range/default branch at +0x0151 remains different.
 This result is a natural-C++ compiler reconstruction, with no assembly,
 padding, or manual lifetime management.
+
+## 2026-12-08: isolate the remaining primary-switch default edge
+
+After opcode-13 cleanup convergence, the production source has one remaining
+internal branch-target mismatch: native +0x0151 targets +0x2F35, while the
+candidate targets +0x2C47. The candidate +0x2C47 instruction is an
+unconditional jump to +0x2F35, so the two paths are semantically equivalent
+but not layout-exact.
+
+Native disassembly and Ghidra cross-reference analysis establish:
+- +0x0151 is the unsigned range guard for opcode > 33.
+- +0x2F35 is the common field_38 increment and loop-back block.
+- +0x2C47 is a five-byte jump to +0x2F35.
+- Ghidra reports no code or data references to +0x2C47; it is an orphaned
+  block in the native function, not a live primary or nested switch-table
+  destination.
+- The native primary switch table has 34 entries and all values 0..33 are
+  represented. Ghidra's decompilation has the common increment after the
+  switch and no visible default case.
+
+The maintained source currently has a default goto to the common increment
+label. That makes MSVC route the range-guard edge through +0x2C47. The
+following natural-C++ variants were compiled with the pinned full-context
+LTCG toolchain and rejected because they either still route through the
+trampoline, move the common tail by five bytes, or alter primary switch
+destinations: removing the explicit default; replacing default goto with
+break; moving default to the end of the switch; making the common increment
+fall through; placing the increment in default; using an explicit opcode
+range guard; using an enum-typed opcode; wrapping the switch in a do/while;
+and signed/unsigned out-of-range sentinel cases.
+
+Compiler-profile probes with /O1, /O2, and /Ob1 were also rejected: they
+changed the wider function layout and did not provide an exact parent.
+The production /Od /Ob0 build remains the closest verified candidate.
+
+No source change was accepted for this remaining edge. The current production
+state retains the opcode-13 exact cleanup branch, 12,140 bytes / 2,490
+instruction heads, 210/210 direct-call positions, 1,127/1,127 ordered stack
+references, all three switch tables exact, and zero global ImageBase
+collapses. The parent remains NONEXACT until +0x0151 is exact; no ASM,
+padding, dead-code injection, or full cold replay was used.
