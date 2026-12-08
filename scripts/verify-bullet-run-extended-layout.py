@@ -124,9 +124,13 @@ def main() -> int:
         all_tables_exact &= matched == count
         print(f"switch {native_table:#010x}: {matched}/{count} destinations exact")
 
-    frame = [ins.op_str for ins in candidate_instructions[:32]
-             if ins.mnemonic == "sub" and ins.op_str.startswith("esp,")]
-    print(f"candidate stack-frame allocation: {frame}")
+    native_frame = [ins.op_str for ins in native_instructions[:32]
+                    if ins.mnemonic == "sub" and ins.op_str.startswith("esp,")]
+    candidate_frame = [ins.op_str for ins in candidate_instructions[:32]
+                       if ins.mnemonic == "sub" and ins.op_str.startswith("esp,")]
+    frame_exact = native_frame == candidate_frame
+    print(f"stack-frame allocation: native={native_frame}; candidate={candidate_frame}; "
+          f"identical={frame_exact}")
     checks = (
         native_size == NATIVE_SIZE,
         candidate_size == native_size,
@@ -135,7 +139,8 @@ def main() -> int:
         len(native_calls) == 210 and native_calls == candidate_calls,
         len(native_stack) == 1127 and native_stack == candidate_stack,
         all_tables_exact,
-        "esp, 0x534" in frame,
+        frame_exact,
+        "esp, 0x534" in candidate_frame,
     )
     if not all(checks):
         print("FAIL: focused parent layout differs; no exactness credit")

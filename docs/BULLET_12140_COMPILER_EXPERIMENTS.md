@@ -1964,3 +1964,37 @@ instructions. The independent 12,140-byte layout verifier still reports the
 three switch tables, 210 direct-call sites, 1,127 stack references and
 instruction-head layout as a separate gate; no parent exactness credit is
 claimed by the speed-field correction or runtime-role mapping alone.
+
+
+## 2026-12-08: case-13 A/B rejection and full-context parent layout recovery
+
+The pre-existing dirty source change replaced the conditional expression
+`cancel_after_fire.bits && cancel(0);` with
+`cancel_after_fire.bits == 0 ? 0 : cancel(0);`. I tested both versions with
+the same pinned MSVC 19.44 compiler, C++14 helper TU, C++20 parent TU, reflection
+and float-global TUs, and all 33 pinned dependency objects in the LTCG link.
+Only that one expression differed.
+
+The committed short-circuit version produced 12,140 body bytes and 2,490
+instruction heads, with 210/210 direct-call sites, 1,127/1,127 ordered stack
+references, and all switch destinations exact (34/34, 8/8, 11/11). The
+ternary version produced 12,158 bytes and 2,493 heads; only 16/34 primary
+switch destinations remained at the native offsets. The ternary was reverted;
+no other dirty source was reset.
+
+After restoring the short-circuit expression, the maintained source (including
+the five semantically required `Bullet::speed` reads at `+0x20`) passes the
+focused full-context LTCG layout verifier. The native and candidate prologue
+allocation sequence is identical (`sub esp, 8`, then `sub esp, 0x534`). The
+runtime helper verifier passes the original `__allshl` and
+`__security_check_cookie` bodies/owners, and the non-LTCG role analysis maps
+all 210 direct-call roles with no missing, extra, or unresolved roles.
+
+These results close the previously reported opcode-6 layout windows and prove
+structural alignment for the complete parent. They do not yet prove every
+linked-image relocation field or constitute a canonical exactness receipt.
+The positional `compare-coff-function.py` diagnostic was run against the
+separate non-LTCG role-analysis object, not the linked LTCG parent, so its raw
+byte mismatch must not be interpreted as a failure of the linked candidate.
+The next task is a relocation-aware comparison of the linked PE function
+against the native body, preserving the separate canonical acceptance gate.

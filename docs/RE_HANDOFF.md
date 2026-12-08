@@ -54,11 +54,15 @@ the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
 The current focus is `th20::Bullet::run_extended_commands()` at
 `0x0047DCF0` (12,140 native bytes), in
 `src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes have natural C++
-handlers; the fresh MSVC 19.44 `/Od /Ob0` candidate preserves 210/210 original
-E8 target roles, all 53 switch-table alias relationships, 34/34 primary opcode
-coverage, and 38/38 in-body DIR32 relocations. The parent remains NONEXACT at
-12,162/12,140 bytes and 2,495/2,490 instruction heads; frame `0x53C` versus
-native `0x534`.
+handlers. The current pinned MSVC 19.44 full-context LTCG candidate now matches
+the native parent layout: 12,140/12,140 body bytes, 2,490/2,490 instruction
+heads, 210/210 direct-call sites, 1,127/1,127 ordered EBP/ESP references, and
+all three switch tables (34/34, 8/8, 11/11 destinations). The native and
+candidate prologue allocation sequence is `sub esp, 8` followed by
+`sub esp, 0x534`. The runtime helper and call-role audits also pass. This is
+structural/codegen alignment, not yet a whole-parent relocation replay or a
+canonical exactness receipt; do not promote the function or move to another
+function until that final byte-level gate passes.
 
 The native zero-opcode terminator and integer-word semantics for opcodes 8,
 11, 16, 26 and 30 are restored. Opcode 9 follows native raw-operand and
@@ -71,37 +75,34 @@ Opcode 25 has its own `field_38` increment and loop continuation. Opcode 29
 matches the native `xorps` / `COMISS` / `JBE` compare sequence. Opcode 23
 snapshots the position words before `at(12)` through aggregate assignment.
 
-Recent compiler-directed control-flow work restored three call-bounded regions:
-Opcode 30/26 case-local break trampolines make regions 95 and 97 exact
-(27/123 and 24/112); moving the no-op/default labels 5/14/28/default before
-Opcode 23 and giving Opcode 33 its own break makes region 201 exact (25/113).
-Opcode 13's named allocator lifetime matches native region 117 (4/8), and its
-scoped owner/parameters plus loop continuation make region 131 exact (11/54).
-Its short-circuit cancel expression restores cleanup-entry region 129 (2/10)
-while preserving conditional cancellation. Using the original nonzero value
-as the comma-expression result shrinks the parent to 12,161/12,140 bytes
-(2,494/2,490 heads) and removes the 19 prior one-byte branch-distance shifts.
+Recent compiler-directed control-flow work restored the opcode-specific
+break/continuation regions for opcodes 13, 23, 26, 30 and 33. Native operand
+analysis also corrected five opcode-17/18/23/27 speed reads to the actual
+`Bullet::speed` member at `+0x20`; these semantic fixes are retained.
 
-Only four call-bounded regions remain nonexact:
+The four previously reported opcode-6 call-bounded layout mismatches are now
+resolved by the C++14 sequencing helpers, block-scoped wrapper references, and
+the full 33-object dependency context during LTCG. Native and candidate now
+have identical instruction-head offsets, call-site offsets, stack references,
+and switch destinations. An A/B test of the pre-existing dirty case-13 ternary
+proved it regressed the parent to 12,158 bytes / 2,493 heads and only 16/34
+primary switch destinations; that one-line experiment was therefore reverted
+to `cancel_after_fire.bits && cancel(0);`. The five correct speed-field accesses
+were not reverted.
 
-| Region | Native | Candidate | Focus |
-|---:|---:|---:|---|
-| 86 | 7/39 | 9/50 | Opcode 6 default X store |
-| 87 | 10/54 | 12/66 | Opcode 6 default Y store |
-| 88 | 7/35 | 7/34 | Opcode 6 following field store |
-| 89 | 9/48 | 9/47 | Opcode 6 following field store |
+The remaining gate is a whole-parent byte comparison after resolving all
+linked-image relocations, followed by an accepted canonical receipt. The
+positional non-LTCG COFF diagnostic is not that proof: its analysis object is
+not the full-context LTCG-linked parent. Do not run a whole-project cold replay
+or move to another function before the parent is canonically exact.
 
-Opcode 6 remains the main compiler problem: C++20 built-in assignment evaluates
-the RHS before the LHS, while native code calls `at(4)` before loading the
-screen constants. Block-scoped references preserve that order but spill and
-reload the returned pointer. Pointer-returning `at()` changes the decorated
-COFF target and fails the native call-role verifier, so the API must remain a
-reference. Continue with compiler-behavior and lifetime experiments focused on
-this parent; do not run a whole-project cold replay or move to another function
-before it is exact.
-
-A new minimal C++20 control uses an inline `Vector3` member backed by `std::atomic_ref<float>::store` to reproduce the native default-store window under `/Ob1`. The full `/Ob1` parent still loses required call roles, so this is a compiler lead rather than a promoted solution; see [the focused compiler experiments](BULLET_12140_COMPILER_EXPERIMENTS.md). The focused audit is
-`scripts/verify-bullet-command-candidate-roles.py`.
+A minimal C++20 control using an inline `Vector3` member backed by
+`std::atomic_ref<float>::store` remains an unpromoted `/Ob1` compiler experiment;
+the full `/Ob1` parent loses required call roles. See
+[the focused compiler experiments](BULLET_12140_COMPILER_EXPERIMENTS.md).
+The focused audits are `scripts/verify-bullet-run-extended-layout.py`,
+`scripts/verify-bullet-run-extended-candidate-roles.py`, and
+`scripts/verify-bullet-run-extended-runtime-helpers.py`.
 
 ## Where to resume
 
