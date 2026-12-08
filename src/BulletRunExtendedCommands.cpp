@@ -403,8 +403,10 @@ void Bullet::run_extended_commands() {
                 context->bullet_controller()->fire(
                     parameters, std::move(spawned_metadata));
                 ++field_38;
-                cancel_after_fire.bits && cancel(0);
-                continue;
+                if (cancel_after_fire.bits != 0) {
+                    cancel(0);
+                    continue;
+                }
             }
             continue;
         }

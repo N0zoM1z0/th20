@@ -2169,3 +2169,47 @@ therefore remains at the 12,140-byte checkpoint with only +0x0151 and
 +0x1C76 unresolved. Further work should investigate the native MSVC EH
 state and shared_ptr return construction rather than adding source-level
 padding or accepting an extra destructor.
+
+## 2026-12-08: opcode-13 distinct natural continue exits
+
+The native +0x1C76 branch is the zero-cancel-word path. It must leave the
+inner shared_ptr lifetime scope and then reach the outer command-loop
+continue. The nonzero path calls Bullet::cancel(0) and continues from inside
+that inner scope. The source now expresses those two exits directly:
+
+    if (cancel_after_fire.bits != 0) {
+        cancel(0);
+        continue;
+    }
+}
+continue;
+
+This is different from the earlier short-circuit expression followed by an
+unconditional inner-scope continue, and different from the tested variant
+which also retained an unconditional continue inside the inner scope. The
+two-exit form produces exactly the two native shared_ptr destructor calls:
+one after cancel and one on the zero-word path. It does not introduce the
+third destructor call seen in the three-continue experiment.
+
+The native MSVC EH3 FuncInfo at 0x005AA544 was decoded from the original PE.
+It has maxState 3 and exactly three unwind-map entries:
+- state 0: shared_ptr cleanup at 0x00569100 (lea ecx,[ebp-0x20]);
+- state 1: LaserType0 cleanup at 0x00569108 (lea ecx,[ebp-0xA0]);
+- state 2: LaserType1 cleanup at 0x00569113 (lea ecx,[ebp-0x118]).
+
+The focused candidate retains the same three EH states and cleanup funclets.
+The two normal-flow shared_ptr destructor calls are distinct from the
+exception-unwind funclet; the native branch association is recovered by the
+two lexical continue exits, not by changing exception specifications.
+
+A pinned full-context LTCG build of this source form reports:
+- 12,140 / 12,140 body bytes and 2,490 / 2,490 instruction heads;
+- 210 / 210 direct-call sites at identical offsets;
+- 1,127 / 1,127 ordered stack references;
+- all three switch tables exact (34/34, 8/8, 11/11);
+- identical 0x534 stack-frame allocation;
+- opcode-13 branch +0x1C76 now has the native target +0x1C9A.
+
+Only the main switch out-of-range/default branch at +0x0151 remains different.
+This result is a natural-C++ compiler reconstruction, with no assembly,
+padding, or manual lifetime management.
