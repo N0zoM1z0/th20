@@ -61,8 +61,12 @@ all three switch tables (34/34, 8/8, 11/11 destinations). The native and
 candidate prologue allocation sequence is `sub esp, 8` followed by
 `sub esp, 0x534`. The runtime helper and call-role audits also pass. This is
 structural/codegen alignment, not yet a whole-parent relocation replay or a
-canonical exactness receipt; do not promote the function or move to another
-function until that final byte-level gate passes.
+canonical exactness receipt. A linked-image absolute-operand scan also found
+28 references to native `process_sound` at `0x005BA830` and one unnamed native
+data operand at `0x005BA9F0` collapsed to candidate `ImageBase` `0x10000000`.
+The 33-object link therefore still has unresolved data ownership; do not
+promote the function or move to another function until those symbols are
+bound to their real C++ owners and the final byte-level gate passes.
 
 The native zero-opcode terminator and integer-word semantics for opcodes 8,
 11, 16, 26 and 30 are restored. Opcode 9 follows native raw-operand and

@@ -1998,3 +1998,26 @@ separate non-LTCG role-analysis object, not the linked LTCG parent, so its raw
 byte mismatch must not be interpreted as a failure of the linked candidate.
 The next task is a relocation-aware comparison of the linked PE function
 against the native body, preserving the separate canonical acceptance gate.
+
+
+## 2026-12-08: linked-image global data binding remains open
+
+A Capstone comparison of the linked LTCG PE against the native parent, aligned
+by the already-verified instruction-head offsets, exposed a separate closure
+problem that the layout and call-role checks do not cover. At 28 instruction
+locations the native absolute operand is `0x005BA830` (the `process_sound`
+object declared in `Bullet.hpp`), while the linked candidate operand is
+`0x10000000`, the candidate DLL ImageBase. One further native operand at
+`0x005BA9F0` is also collapsed to `0x10000000`; its C++ owner remains unnamed
+until the source/COFF ownership trace establishes it.
+
+This is consistent with unresolved data externals being tolerated by the
+focused linker configuration. It is not a harmless relocation difference: a
+reference to ImageBase is not a substitute for the original global object.
+The new focused diagnostic is
+`scripts/diagnose-bullet-run-extended-global-bindings.py`. It reports these
+known sites and fails while any remain collapsed. Next, locate the defining
+translation unit or reconstruct the natural C++ global owner, add that real
+object to the focused LTCG closure, and rerun the same function-only checks.
+Do not add absolute-address stubs, padding, or assembly to make the diagnostic
+pass.
