@@ -443,9 +443,8 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
+                break;
             }
-            default:
-                continue;
             case 1: {
                 {
                     LaserType1Parameters parameters;
@@ -492,9 +491,12 @@ void Bullet::run_extended_commands() {
                         continue;
                     }
                 }
-                continue;
+                break;
             }
+            default:
+                break;
             }
+            continue;
         }
         case 15:
             field_2c = command->operand_10_word;

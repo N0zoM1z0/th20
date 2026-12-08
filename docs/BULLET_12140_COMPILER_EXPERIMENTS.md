@@ -2098,3 +2098,36 @@ are aligned, but four internal branch destinations still differ at offsets
 fallthrough and opcode-13/opcode-27 cleanup/continue paths. Continue using
 source-scope and compiler A/B experiments; do not accept equivalent-looking
 branch destinations as exact.
+
+## 2026-12-08: opcode-27 shared post-switch continuation
+
+The nested opcode-27 switch now models the native common exit explicitly.
+Type 0 and type 1 retain their own scoped parameter lifetimes and their
+cancel branches still call cancel(0) before continuing the command loop.
+On normal completion, each case uses break; the default case also breaks;
+one continue follows the nested switch. This is ordinary C++ control flow
+and preserves the distinct cancel cleanup paths.
+
+The pinned full-context LTCG build now places both the default branch at
++0x1CD4 and the type-1 normal-exit branch at +0x1F68 on the native common
+continuation at body offset +0x2277. Previously the default branch reached
+a candidate-only trampoline at +0x1F68. The source-level switch join removes
+that trampoline without changing the parent body size or any instruction-head
+offset.
+
+Focused layout after this source change:
+
+- 12,140 / 12,140 body bytes and 2,490 / 2,490 i386 instruction heads.
+- 210 / 210 direct-call sites at identical offsets.
+- 1,127 / 1,127 ordered EBP/ESP references.
+- All three switch tables exact (34/34, 8/8, 11/11).
+- Native and candidate stack-frame allocation identical (0x534).
+- Global data-binding diagnostic: 20 native data-reference sites checked,
+  zero candidate-ImageBase collapses.
+- Candidate call-role audit: 210 mapped calls, zero unresolved roles.
+
+The parent is still NONEXACT. The only remaining internal branch-target
+mismatches reported by the focused layout verifier are +0x0151 (main
+switch out-of-range/default path) and +0x1C76 (opcode-13 cancel-after-fire
+cleanup split). The opcode-13 A/B work remains isolated; no full cold replay,
+assembly, or padding was used.
