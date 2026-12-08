@@ -11,7 +11,7 @@ import struct
 from pathlib import Path
 
 import pefile
-from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_OP_MEM
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_OP_IMM, CS_OP_MEM
 
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE_PATH = ROOT / "resources/th20.exe"
@@ -70,6 +70,22 @@ def indirect_switches(instructions):
             and ins.operands[0].mem.index and ins.operands[0].mem.scale == 4]
 
 
+def internal_branch_targets(instructions, start: int, size: int):
+    result = []
+    for ins in instructions:
+        if ins.mnemonic == "call" or not ins.operands:
+            continue
+        if ins.mnemonic != "jmp" and not ins.mnemonic.startswith("j") and not ins.mnemonic.startswith("loop"):
+            continue
+        operand = ins.operands[0]
+        if operand.type != CS_OP_IMM:
+            continue
+        target = operand.imm & 0xFFFFFFFF
+        if start <= target < start + size:
+            result.append((ins.address - start, target - start))
+    return result
+
+
 def table_entries(pe: pefile.PE, address: int, count: int):
     raw = pe.get_data(address - pe.OPTIONAL_HEADER.ImageBase, count * 4)
     if len(raw) != count * 4:
@@ -91,6 +107,9 @@ def main() -> int:
 
     native_calls = call_sites(native_instructions, NATIVE_START)
     candidate_calls = call_sites(candidate_instructions, candidate_start)
+    native_branches = internal_branch_targets(native_instructions, NATIVE_START, native_size)
+    candidate_branches = internal_branch_targets(candidate_instructions, candidate_start, candidate_size)
+    branch_targets_exact = native_branches == candidate_branches
     native_stack = stack_references(native_instructions, NATIVE_START)
     candidate_stack = stack_references(candidate_instructions, candidate_start)
 
@@ -106,6 +125,16 @@ def main() -> int:
     print(f"candidate body: {candidate_size} bytes / {len(candidate_instructions)} i386 heads")
     print(f"direct calls: {len(native_calls)}/{len(candidate_calls)}; "
           f"same call-site offsets: {native_calls == candidate_calls}")
+    print(f"internal direct branches: {len(native_branches)}/{len(candidate_branches)}; "
+          f"same target offsets: {branch_targets_exact}")
+    if not branch_targets_exact:
+        native_branch_map = dict(native_branches)
+        candidate_branch_map = dict(candidate_branches)
+        for offset in sorted(set(native_branch_map) | set(candidate_branch_map)):
+            left = native_branch_map.get(offset)
+            right = candidate_branch_map.get(offset)
+            if left != right:
+                print(f"  branch +{offset:#x}: native={left!r}; candidate={right!r}")
     print(f"stack references: {len(native_stack)}/{len(candidate_stack)}; "
           f"same ordered EBP/ESP references: {native_stack == candidate_stack}")
     native_heads = [ins.address - NATIVE_START for ins in native_instructions]
@@ -137,6 +166,7 @@ def main() -> int:
         len(native_instructions) == len(candidate_instructions),
         heads_exact,
         len(native_calls) == 210 and native_calls == candidate_calls,
+        branch_targets_exact,
         len(native_stack) == 1127 and native_stack == candidate_stack,
         all_tables_exact,
         frame_exact,
