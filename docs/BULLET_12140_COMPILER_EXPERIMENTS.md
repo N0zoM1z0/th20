@@ -2021,3 +2021,43 @@ translation unit or reconstruct the natural C++ global owner, add that real
 object to the focused LTCG closure, and rerun the same function-only checks.
 Do not add absolute-address stubs, padding, or assembly to make the diagnostic
 pass.
+
+
+## 2026-12-08: opcode-33 native bitfield update and linked relocation boundary
+
+The final non-relocation instruction differences were isolated to the opcode-33
+fallthrough path. The native body writes bit 33 of the 64-bit command flags:
+`((operand_10_word & 1) << 1) | (high_word & ~2)`. Reversing the `|`
+operands changes MSVC's register lifetimes and moves the subsequent increment;
+splitting the values into locals introduces an extra stack home. Both variants
+were rejected by the focused layout verifier.
+
+The natural C++ representation is a third view in `BulletCommandFlags`:
+64-bit `bits`, 32-bit `words`, and a bitfield view containing the low word,
+`high_bit_0`, `high_bit_1`, and the remaining 30 high-word bits. Opcode 33 now
+assigns the raw `operand_10_word` directly to `fields.high_bit_1`; the bitfield
+assignment itself truncates to one bit and preserves every other flag.
+This is the source-level operation evidenced by the native `and`, `shl`, and
+`or` sequence. No assembly, padding, or synthetic instruction bytes are used.
+
+The maintained production LTCG build now passes the focused parent layout
+verifier with 12,140 bytes / 2,490 i386 instruction heads, all 210 direct-call
+sites, all 1,127 ordered EBP/ESP references, the 0x534 stack frame, and all
+three switch tables exact (34/34, 8/8, 11/11). The non-LTCG call-role audit
+also maps all 210 direct calls with no unresolved call roles. A linked-image
+Capstone comparison found 252 differing instructions, but all 955 differing
+bytes are contained in encoded immediate/displacement fields; there are no
+remaining non-relocation instruction-byte differences.
+
+This does not close the data relocation gate. The focused link currently
+permits unresolved externals, and a separate absolute-operand audit finds 19
+native data-reference sites collapsed to the candidate ImageBase. They cover
+five `process_sound` references, three `script_random` references, six
+`native_selector_min` references, two zero-vector references, and three
+selector/threshold operands (including the 990.0f threshold). The 28-site
+`process_sound` count in the earlier exploratory note was an intermediate
+pre-alignment observation, not the current count. These are real global-owner
+references, not harmless code-address relocations. Next, recover the exact
+native global owners and fix the parent threshold names against native xrefs;
+keep the global-binding diagnostic separate from the already-passing layout
+and instruction-byte checks.

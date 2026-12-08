@@ -41,7 +41,16 @@ struct BulletFlags {
 // Native 64-bit command flags also have a 32-bit low-word consumer in the
 // original full Bullet boundary dispatcher; preserve both views and size.
 struct BulletCommandFlags {
-    union { std::uint64_t bits; struct { std::uint32_t low, high; } words; };
+    union {
+        std::uint64_t bits;
+        struct { std::uint32_t low, high; } words;
+        struct {
+            std::uint32_t low;
+            std::uint32_t high_bit_0 : 1;
+            std::uint32_t high_bit_1 : 1;
+            std::uint32_t high_reserved : 30;
+        } fields;
+    };
 };
 struct BulletExtendedCommands {
     ExtendedCommand slots[14];

@@ -635,8 +635,9 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 33:
-            command_flags.words.high = ((command->operand_10_word & 1u) << 1) |
-                                       (command_flags.words.high & ~2u);
+            // The one-bit view preserves every other flag and truncates the
+            // raw operand to its low bit, matching the native bit-33 update.
+            command_flags.fields.high_bit_1 = command->operand_10_word;
             [[fallthrough]];
         case 5:
         case 14:
