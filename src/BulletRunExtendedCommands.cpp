@@ -34,8 +34,9 @@ namespace th20 {
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_screen_height_448_56d7c0;
 extern const float native_selector_min;
+extern const float native_990;
+extern const float native_selector_player_lo;
 extern const float native_selector_player_hi;
-extern const float native_selector_wobble_lo;
 extern GameRandom script_random;
 extern const Vector3 native_zero_position;
 extern std::int32_t bullet_cancel_scripts_by_color[8];
@@ -197,7 +198,7 @@ void Bullet::run_extended_commands() {
                     target_angle = static_cast<float>(angle);
                 } else {
                     float selected_angle;
-                    if (command->operand_00 >= native_selector_player_hi)
+                    if (command->operand_00 >= native_990)
                         selected_angle = context->player()->direction_to(position);
                     else
                         selected_angle = command->operand_00;
@@ -462,8 +463,8 @@ void Bullet::run_extended_commands() {
                         target_angle = static_cast<float>(angle);
                     } else {
                         float selected_angle;
-                        if (command->operand_00 >= native_selector_player_hi &&
-                            command->operand_00 < native_selector_wobble_lo)
+                        if (command->operand_00 >= native_selector_player_lo &&
+                            command->operand_00 < native_selector_player_hi)
                             selected_angle = context->player()->direction_to(position);
                         else
                             selected_angle = command->operand_00;

@@ -21,4 +21,16 @@ extern const float native_screen_rect_inner_width_384_56cda4 = 384.0f;
 extern const float native_screen_height_448_56d7c0 = 448.0f;
 extern const float native_viewport_near_56f280 = 30.0f;
 extern const float native_viewport_far_571e9c = 8000.0f;
+// Native Bullet/ECL selector boundaries recovered from original PE operands.
+// These names remain independent symbols even when numeric values coincide.
+extern const float native_990 = 990.0f;
+extern const float native_448 = 448.0f;
+extern const float native_selector_min = -999990.0f;
+extern const float native_selector_player_lo = 999990.0f;
+extern const float native_selector_player_hi = 1999990.0f;
+extern const float native_selector_wobble_lo = 2999990.0f;
+extern const float native_selector_wobble_hi = 3999990.0f;
+extern const float native_selector_random_hi = 4999990.0f;
+extern const float native_pi = 3.1415927410125732f;
+
 } // namespace th20

@@ -20,10 +20,17 @@ CANDIDATE_PATH = ROOT / "build/bullet-run-extended-commands-ltcg/BulletRunExtend
 NATIVE_START = 0x0047DCF0
 BODY_SIZE = 12140
 EXPORT = b"?run_extended_commands@Bullet@th20@@QAEXXZ"
-# The repeated native reference is the SoundInf global declared in Bullet.hpp.
-# 0x005BA9F0 is retained as an unnamed target data operand until its owner is
-# established; do not guess a C++ name for it.
-KNOWN_NATIVE_DATA = {0x005BA830, 0x005BA9F0}
+# Native absolute operands and xrefs identify these process/global owners.
+# This is a focused unresolved-external check, not a complete data exactness oracle.
+KNOWN_NATIVE_DATA = {
+    0x005BA830,  # process_sound
+    0x005BA4A8,  # script_random
+    0x0056FC08,  # native_zero_position
+    0x0056FD80,  # native_selector_min
+    0x0056FD4C,  # native_990
+    0x0056FD54,  # native_selector_player_lo
+    0x0056FD58,  # native_selector_player_hi
+}
 
 
 def absolute_operands(insn, candidate_base: int, candidate_end: int) -> list[int]:

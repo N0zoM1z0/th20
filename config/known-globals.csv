@@ -38,3 +38,12 @@ address,name,module,confidence,evidence
 0x005AFD20,th20::initial_table_218,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
 0x005AFD38,th20::initial_table_21c,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
 0x0056E058,th20::native_animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
+0x0056E0F0,th20::native_pi,float,high,Same file-backed 3.141592741f value as native_pi_56e0f0; original BulletAimSelector threshold/fallback xrefs.
+0x0056FC08,th20::native_zero_position,Vector3,high,Original 12-byte all-zero vector passed by Bullet opcode 27 to native interpolation setters at 0x004803DC and 0x004803FD.
+0x0056FD4C,th20::native_990,float,high,Original PE .rdata float 990.0f; native Bullet::run_extended_commands references at 0x0047EB6E and 0x00480481.
+0x0056FD54,th20::native_selector_player_lo,float,high,Original PE .rdata float 999990.0f; native Bullet aim selector/player-boundary comparison.
+0x0056FD58,th20::native_selector_player_hi,float,high,Original PE .rdata float 1999990.0f; native Bullet aim selector/player-boundary comparison.
+0x0056FD5C,th20::native_selector_wobble_lo,float,high,Original PE .rdata float 2999990.0f; native Bullet aim selector wobble-boundary comparison.
+0x0056FD60,th20::native_selector_wobble_hi,float,high,Original PE .rdata float 3999990.0f; native Bullet aim selector wobble-boundary comparison.
+0x0056FD64,th20::native_selector_random_hi,float,high,Original PE .rdata float 4999990.0f; native Bullet aim selector random-boundary comparison.
+0x0056FD80,th20::native_selector_min,float,high,Original PE .rdata float -999990.0f; native Bullet command and aim selector sentinel comparison.

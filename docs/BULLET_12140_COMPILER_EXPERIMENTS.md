@@ -2061,3 +2061,40 @@ references, not harmless code-address relocations. Next, recover the exact
 native global owners and fix the parent threshold names against native xrefs;
 keep the global-binding diagnostic separate from the already-passing layout
 and instruction-byte checks.
+
+
+## 2026-12-08: native data-owner closure and threshold names
+
+The focused link now supplies real C++ owners for the parent's previously
+unresolved data references. `NativeGameGlobals.cpp` defines `script_random`
+with stream ID zero (the native startup path calls `GameRandom` construction
+for `0x005BA4A8`) and the immutable zero `Vector3` used at `0x0056FC08`.
+`SoundLoading.cpp` now defines `process_sound` at the C++ owner level and a
+`SoundInf` constructor: member constructors initialize the request/effect/
+command storage and the constructor assigns all 90 effect-channel IDs, as
+shown by native startup construction at `0x00425D70`.
+
+Native PE float contents and Ghidra xrefs also exposed two misleading names in
+the parent source. The opcode-4 selector uses the distinct `990.0f` global at
+`0x0056FD4C`, not `native_selector_player_hi`. Opcode 13's player interval is
+`[999990.0f, 1999990.0f)`, so it now uses `native_selector_player_lo` and
+`native_selector_player_hi` at `0x0056FD54` and `0x0056FD58`. The shared
+`NativeFloatGlobals.cpp` owner now defines these boundaries, the remaining
+BulletAimSelector thresholds, `native_pi`, and the `native_448` alias.
+
+The three global-owner translation units are intentionally compiled as normal
+COFF objects (without `/GL`) and linked beside the LTCG parent. This prevents
+whole-program constant propagation from folding native `.rdata` loads into
+immediates: the parent must retain its original address-bearing memory
+operands. The targeted global-binding diagnostic now checks 20 native data
+reference sites and reports zero candidate-ImageBase collapses; the broader
+absolute-operand scanner likewise reports zero. The 210-call role audit and
+CRT helper audit still pass.
+
+The remaining focused-layout blocker is now control-flow-only: instruction
+heads, calls, ordered stack references, frame size, and switch destinations
+are aligned, but four internal branch destinations still differ at offsets
+`+0x0151`, `+0x1C76`, `+0x1CD4`, and `+0x1F68`. These map to the main switch
+fallthrough and opcode-13/opcode-27 cleanup/continue paths. Continue using
+source-scope and compiler A/B experiments; do not accept equivalent-looking
+branch destinations as exact.
