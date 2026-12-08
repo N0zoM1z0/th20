@@ -2131,3 +2131,41 @@ mismatches reported by the focused layout verifier are +0x0151 (main
 switch out-of-range/default path) and +0x1C76 (opcode-13 cancel-after-fire
 cleanup split). The opcode-13 A/B work remains isolated; no full cold replay,
 assembly, or padding was used.
+
+## Opcode 13 cleanup-path A/B results (not adopted)
+
+The current short-circuit form
+
+    cancel_after_fire.bits && cancel(0);
+    continue;
+
+preserves the 12,140-byte parent and all 2,490 instruction-head offsets, but
+MSVC sends the +0x1C76 zero-flag branch to +0x1C85; the native branch
+lands at +0x1C9A, where it has a separate shared_ptr cleanup block.
+
+Replacing the short-circuit with an explicit if (bits) { cancel; continue; }
+continue; reproduces the native +0x1C76 target exactly. It also creates a
+third call to the same shared_ptr<EtamaArgInf>::~shared_ptr at candidate
+offset +0x1CB9, making the parent 12,156 bytes with 2,494 instruction
+heads. The extra cleanup block persists when the caller sees nothrow
+declarations and when the cancel, fire, and bullet-aim leaf definitions are
+all rebuilt with nothrow signatures. It is therefore not yet attributed to
+one throwing callee.
+
+Other controlled variants were rejected:
+
+- if/else and two-goto exits introduce cleanup trampolines or additional
+  instruction heads.
+- Temporary allocator construction changes the pre-case stack/code shape
+  and does not retain the native branch offset.
+- Explicit copy/direct/list initialization of the shared_ptr return does not
+  change the original short-circuit code shape.
+- Manual storage plus destroy_at avoids the third automatic cleanup but
+  adds code and shifts the native stack references; it is not a natural
+  reconstruction.
+
+No opcode-13 experiment was copied into production. The committed source
+therefore remains at the 12,140-byte checkpoint with only +0x0151 and
++0x1C76 unresolved. Further work should investigate the native MSVC EH
+state and shared_ptr return construction rather than adding source-level
+padding or accepting an extra destructor.
