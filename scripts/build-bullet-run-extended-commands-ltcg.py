@@ -86,6 +86,14 @@ def main() -> int:
     env = probe.compiler_environment()
     cl = vc / "bin/HostX64/x86/cl.exe"
     linker = vc / "bin/HostX64/x86/link.exe"
+    runtime_libraries = [
+        vc / "lib/x86/libvcruntime.lib",
+        vc / "lib/x86/libcmt.lib",
+    ]
+    missing_runtime_libraries = [path for path in runtime_libraries if not path.is_file()]
+    if missing_runtime_libraries:
+        raise RuntimeError("missing pinned x86 CRT libraries: " +
+                           ", ".join(str(path.relative_to(ROOT)) for path in missing_runtime_libraries))
     if not OVERLAY.is_dir():
         raise RuntimeError(f"missing C++14 compatibility overlay: {OVERLAY}")
     missing_dependencies = [path for path in DEPENDENCIES if not path.is_file()]
@@ -138,7 +146,7 @@ def main() -> int:
 
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
-        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats")] + DEPENDENCIES
+        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats")] + DEPENDENCIES + runtime_libraries
         link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
@@ -154,6 +162,7 @@ def main() -> int:
             "sources": {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()},
             "objects": {k: {"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for k, v in objects.items()},
             "dependencies": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in DEPENDENCIES],
+            "runtime_libraries": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in runtime_libraries],
             "role_analysis_object": {"path": str(analysis_obj.relative_to(ROOT)),
                                      "bytes": analysis_obj.stat().st_size,
                                      "sha256": sha256(analysis_obj)},

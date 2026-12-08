@@ -423,7 +423,7 @@ void Bullet::run_extended_commands() {
                         view_index, static_cast<float>(angle), position,
                         aim_angle_step, aim_speed_step);
                     parameters.speed = native_selector_min >= command->operand_04
-                        ? field_24 : command->operand_04;
+                        ? speed : command->operand_04;
                     parameters.field_14 = command->operand_08;
                     parameters.length = command->operand_0c;
                     command += 1;
@@ -471,7 +471,7 @@ void Bullet::run_extended_commands() {
                     }
                     parameters.angle = target_angle;
                     parameters.growth_speed = native_selector_min >= command->operand_04
-                        ? field_24 : command->operand_04;
+                        ? speed : command->operand_04;
                     parameters.length = command->operand_08;
                     parameters.length_limit = command->operand_0c;
                     command += 1;
@@ -531,7 +531,7 @@ void Bullet::run_extended_commands() {
             commands.at(8).vector_24.y = command->operand_04;
             if ((command->operand_14_word & 0x100u) != 0)
                 commands.at(8).vector_24 += position;
-            commands.at(8).scalar_10 = field_24;
+            commands.at(8).scalar_10 = speed;
             commands.at(8).vector_24.z = 0.0f;
             commands.at(8).word_30 = command->operand_10_word;
             commands.at(8).word_34 = command->operand_14_word & 0xffu;
@@ -556,8 +556,8 @@ void Bullet::run_extended_commands() {
                 angle = command->operand_00;
             }
             if (command->operand_04 >= -998.0f)
-                field_24 = command->operand_04;
-            polar(velocity, static_cast<float>(angle), field_24);
+                speed = command->operand_04;
+            polar(velocity, static_cast<float>(angle), speed);
             ++field_38;
             continue;
         }
@@ -598,7 +598,7 @@ void Bullet::run_extended_commands() {
         case 23: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
-            commands.at(12).scalar_10 = field_24;
+            commands.at(12).scalar_10 = speed;
             ++field_38;
             continue;
         }

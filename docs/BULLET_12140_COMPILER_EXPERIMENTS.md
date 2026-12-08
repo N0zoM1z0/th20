@@ -1940,3 +1940,27 @@ also emits a separate non-LTCG analysis COFF object so the call-role verifier
 does not silently inspect an older/stale object or attempt to parse LTCG
 bitcode. The analysis object is not linked into the candidate. This remains
 a targeted build, not a cold replay.
+
+## Compiler-runtime call closure and speed-field correction
+
+The focused LTCG link now includes the pinned x86 libvcruntime.lib and
+libcmt.lib archives and records both archive hashes in its receipt. This
+resolves the two original compiler-runtime call roles through their real
+library contributions rather than leaving synthetic unresolved placeholders:
+__allshl is the complete 31-byte libcmt.lib(llshl.obj) body and is byte
+identical to the native 0x005432F0 helper; __security_check_cookie is the
+complete 14-byte libcmt.lib(secchk.obj) body, with its only differences
+being the expected absolute cookie address and tail-branch displacement.
+The checker resolves to the linked ___security_cookie and the linked
+___report_gsfailure; the cookie value is the original 0xBB40E64E.
+The parent call sites remain at their original offsets and resolve to these
+real linked functions. This closes the two compiler-runtime call roles,
+not the original parent's whole-byte exactness gate.
+
+Native operand analysis also corrected five mistaken Bullet::field_24
+(speed) accesses in opcodes 17, 18, 23 and 27 to Bullet::speed at +0x20.
+The source now reads/writes the same native speed field as the original
+instructions. The independent 12,140-byte layout verifier still reports the
+three switch tables, 210 direct-call sites, 1,127 stack references and
+instruction-head layout as a separate gate; no parent exactness credit is
+claimed by the speed-field correction or runtime-role mapping alone.
