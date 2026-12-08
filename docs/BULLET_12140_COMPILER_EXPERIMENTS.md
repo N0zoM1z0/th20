@@ -1857,3 +1857,86 @@ relocation-normalized comparison still has the known 289 EBP-local accesses
 shifted by four bytes, plus remaining register and local-layout differences.
 The parent remains NONEXACT; no assembly, padding, or synthetic byte credit
 is used.
+
+## 2026-12-08: Case-13 union home and case-4 float operand order
+
+The next C2/local-allocation pass isolated the remaining four-byte stack
+colouring problem to the case-13 cancel-after-fire operand. With the operand
+declared as a plain uint32_t, MSVC homes it at EBP-0x1b0, displacing the later
+command-27 switch temporary to EBP-0x1b4. The native code instead homes the
+cancel word at EBP-0x3e8, uses the adjacent pointer at EBP-0x3e4, and reuses
+EBP-0x1b0 for the later switch temporary.
+
+A float-only local moved the stack home but changed the zero test into floating
+code and grew the body. A local union with an integer bit view and a float
+view restores the native integer test and C2 local classification. The
+short-circuit expression cancel_after_fire.bits && cancel(0); is the natural
+C++ form that retains that union home without introducing the extra one-byte
+NOP emitted by the equivalent standalone if form. The union's bits member is
+populated from the raw command operand; the float member documents the same
+four-byte operand representation.
+
+A second two-slot discrepancy at +0x0c9d/+0x0ca5 was traced to the case-4
+angle combination. The native instruction sequence loads the result of
+direction_to first and adds the stored target angle second. Reversing the
+source expression from target_angle + player_angle to player_angle +
+target_angle reproduces that order and makes every EBP/ESP memory
+displacement in the 12,140-byte body match at the same instruction offset.
+
+Pinned MSVC 19.44 C++20 /Od /Ob0 /GL plus the C++14 sequencing TU and
+targeted LTCG now produce a candidate with:
+- exactly 12,140 body bytes and 2,490 i386 instruction heads;
+- exactly 210 direct calls at the original call-site offsets;
+- the original 0x534 stack frame;
+- all 34/34, 8/8, and 11/11 switch-table destinations exact;
+- zero EBP/ESP displacement mismatches across the body.
+
+This is a strong code-generation alignment milestone, not a canonical exact
+receipt. Relocation-bearing call/global references still need the dedicated
+whole-parent oracle; the maintained parent remains NONEXACT and receives no
+12,140-byte exact credit. No inline assembly, padding, or synthetic bytes
+were introduced.
+
+## 2026-12-08: Reproducible case-13/case-4 layout and LTCG link context
+
+The dirty source checkpoint contained two useful source-level adjustments:
+case 13 now keeps the raw 32-bit cancel operand in a natural union (integer
+and float views) and uses the short-circuit expression
+cancel_after_fire.bits && cancel(0); the case-4 angle sum evaluates
+normalize_angle(player_angle + target_angle) in native operand order.
+Both changes were retained and revalidated rather than discarded.
+
+The full-dependency candidate in
+build/gptweb-bullet-12140-session/case13-union-cancel-reversed-add/
+reproduces the native parent layout exactly:
+- body 12,140 bytes, 2,490 i386 instruction heads, 210 direct calls;
+- stack frame 0x534;
+- 1,127 EBP/ESP memory references, with every displacement matching at
+  the same instruction offset;
+- main/secondary/tertiary switch destinations 34/34, 8/8, and 11/11;
+- all 210 direct-call sites at the same offsets.
+
+The non-LTCG role-analysis COFF object now preserves the source symbols and
+relocations separately from the linked LTCG candidate. Six previously
+unresolved roles were matched from their native leaf semantics: the two
+screen-default wrappers each map to BulletExtendedCommands::at, shared_ptr
+autoclass initialization maps to the native zero-initialization helper,
+std::move maps to the identity-reference leaf, Interpolation<Vector3>'s
+set_start maps to the twelve-byte Vector3 copy, and the decorated security
+check maps to the native cookie checker. The diagnostic now reports 210/210
+mapped direct-call roles with no missing, extra, or unresolved roles. This
+remains a role diagnostic, not a byte-exact relocation replay or canonical
+exactness receipt, and receives no parent byte credit.
+
+A control experiment exposed why the earlier four-TU convenience link was
+misleading: linking only the parent, C++14 helper, reflection, and float
+globals produced a 12,261-byte body with different switch destinations,
+despite using the same source. LTCG needs the focused prebuilt dependency
+objects present so its whole-program optimizer sees the same live call graph
+and COMDAT owners. scripts/build-bullet-run-extended-commands-ltcg.py
+now compiles only the four changed TUs but links the 33 pinned dependency
+objects as well, recording their hashes in the receipt. The same builder
+also emits a separate non-LTCG analysis COFF object so the call-role verifier
+does not silently inspect an older/stale object or attempt to parse LTCG
+bitcode. The analysis object is not linked into the candidate. This remains
+a targeted build, not a cold replay.

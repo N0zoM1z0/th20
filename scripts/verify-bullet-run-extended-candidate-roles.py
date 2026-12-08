@@ -23,10 +23,10 @@ COFF = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
 spec.loader.exec_module(COFF)
 
-OBJECT = ROOT / "build/gptweb-bullet-12140-session/BulletRunExtendedCommands-current.obj"
+OBJECT = ROOT / "build/bullet-run-extended-commands-ltcg/BulletRunExtendedCommands-analysis.obj"
 SYMBOL = "?run_extended_commands@Bullet@th20@@QAEXXZ"
 BODY_SIZE = 12140
-CONTRIBUTION_SIZE = 12388
+CONTRIBUTION_SIZE = 12324
 
 ALIASES = {
     # These methods share the same original 16-byte getter bodies.
@@ -39,6 +39,16 @@ ALIASES = {
     "?at@BulletExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z": 0x0047C680,
     "__allshl": 0x005432F0,
     "__security_check_cookie": 0x005429EE,
+    # Each C++14 screen-default helper performs one commands.at(4) access.
+    "?set_default_screen_width_cxx14@th20@@YIXAAUBulletExtendedCommands@1@@Z": 0x0047C680,
+    "?set_default_screen_height_cxx14@th20@@YIXAAUBulletExtendedCommands@1@@Z": 0x0047C680,
+    # MSVC's shared_ptr local initialization is the native four-byte
+    # zero-initialization helper; std::move is the identity-reference leaf.
+    "?__autoclassinit2@?$shared_ptr@UEtamaArgInf@@@std@@QAEXI@Z": 0x0040C080,
+    "??$move@AAV?$shared_ptr@UEtamaArgInf@@@std@@@std@@YA$$QAV?$shared_ptr@UEtamaArgInf@@@0@AAV10@@Z": 0x0040B280,
+    # Vector3 set_start is the native twelve-byte Vector3 copy operation.
+    "?set_start@?$Interpolation@UVector3@th20@@@th20@@QAEXABUVector3@2@@Z": 0x004393F0,
+    "@__security_check_cookie@4": 0x005429EE,
 }
 
 

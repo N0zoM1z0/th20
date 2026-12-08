@@ -25,6 +25,46 @@ SOURCES = {
     "native_floats": ROOT / "src/NativeFloatGlobals.cpp",
 }
 
+# LTCG must see the same live callers/callees and COMDAT owners as the focused
+# native parent. Compiling only the four changed TUs is targeted; omitting
+# these already-built dependency objects from the link changes C2/LTCG's
+# inlining, register allocation, and even the parent body length.
+DEPENDENCIES = [
+    ROOT / "build/core1052-canonical/GlyphMaskComposite2245.obj",
+    ROOT / "build/core1114-canonical/GameFileExists157.obj",
+    ROOT / "build/core141-canonical/BulletStyle.obj",
+    ROOT / "build/core141-canonical/BulletValues.obj",
+    ROOT / "build/core141-canonical/LockRegistry.obj",
+    ROOT / "build/core141-canonical/ShotMetadata.obj",
+    ROOT / "build/core141-canonical/Timer.obj",
+    ROOT / "build/core141-canonical/Vector3.obj",
+    ROOT / "build/core145-canonical/GameRandom.obj",
+    ROOT / "build/core167-canonical/SoundEffects.obj",
+    ROOT / "build/core195-canonical/LaserFactory.obj",
+    ROOT / "build/core577-canonical/ShotSharedPtrMoveLegacy.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/BulletEmitter.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/MotionMath.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/PlayerDirection.obj",
+    ROOT / "build/gpt61-player-state-canonical/Angle.obj",
+    ROOT / "build/gpt61-player-state-canonical/Animation.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationBinding.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationCallback.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationFileScriptLoad.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationHandleRetire.obj",
+    ROOT / "build/gpt61-player-state-canonical/BulletAimSelector.obj",
+    ROOT / "build/gpt61-player-state-canonical/BulletCancel.obj",
+    ROOT / "build/gpt61-player-state-canonical/BulletCommandAnimationHelpers.obj",
+    ROOT / "build/gpt61-player-state-canonical/BulletFire.obj",
+    ROOT / "build/gpt61-player-state-canonical/Context.obj",
+    ROOT / "build/gpt61-player-state-canonical/EnemyResourceSelection.obj",
+    ROOT / "build/gpt61-player-state-canonical/EnemySpawn.obj",
+    ROOT / "build/gpt61-player-state-canonical/EnemySpawning.obj",
+    ROOT / "build/gpt61-player-state-canonical/Interpolation.obj",
+    ROOT / "build/gpt61-player-state-canonical/LaserParameters.obj",
+    ROOT / "build/gpt61-player-state-canonical/MeshResourceAccess.obj",
+    ROOT / "build/gptweb-bullet-12140-session/ltcg-cxx14-helper/data.obj",
+]
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -48,12 +88,17 @@ def main() -> int:
     linker = vc / "bin/HostX64/x86/link.exe"
     if not OVERLAY.is_dir():
         raise RuntimeError(f"missing C++14 compatibility overlay: {OVERLAY}")
+    missing_dependencies = [path for path in DEPENDENCIES if not path.is_file()]
+    if missing_dependencies:
+        raise RuntimeError("missing focused LTCG dependency objects: " +
+                           ", ".join(str(path.relative_to(ROOT)) for path in missing_dependencies))
 
     profiles = {
         "helper": ["/std:c++14", "/D_HAS_CXX17=1", "/wd4984", "/wd5051", "/Od", "/Ob1", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHs-c-", "/I" + probe.wine_path(OVERLAY)],
         "parent": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "reflection": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "native_floats": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
+        "role_analysis": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
     }
     objects = {}
     commands = {}
@@ -72,9 +117,29 @@ def main() -> int:
             commands[key] = cmd
             print(f"compiled {source.name}: {obj.stat().st_size} bytes")
 
+        # Keep a conventional COFF view of the same parent for relocation-role
+        # analysis. It is deliberately not a link input: the actual candidate
+        # still comes from the full-context LTCG build below.
+        analysis_obj = OUT / "BulletRunExtendedCommands-analysis.obj"
+        analysis_pdb = OUT / "BulletRunExtendedCommands-analysis.pdb"
+        analysis_cmd = ["wine", str(cl), "/nologo", "/c", *profiles["role_analysis"],
+                        "/I" + probe.wine_path(ROOT / "src"),
+                        probe.wine_path(SOURCES["parent"]),
+                        "/Fo" + probe.wine_path(analysis_obj),
+                        "/Fd" + probe.wine_path(analysis_pdb)]
+        analysis_log = OUT / "BulletRunExtendedCommands-analysis.compile.log"
+        result = subprocess.run(analysis_cmd, cwd=ROOT, env=env, text=True,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
+        analysis_log.write_text(result.stdout)
+        if result.returncode != 0 or not analysis_obj.exists() or analysis_obj.stat().st_size == 0:
+            raise RuntimeError(f"role-analysis compile failed; see {analysis_log}")
+        commands["role_analysis"] = analysis_cmd
+        print(f"compiled non-LTCG role-analysis parent: {analysis_obj.stat().st_size} bytes")
+
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
-        link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(objects[k]) for k in ("parent", "helper", "reflection", "native_floats")]]
+        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats")] + DEPENDENCIES
+        link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
         link_log.write_text(result.stdout)
@@ -88,6 +153,10 @@ def main() -> int:
             "ltcg": True,
             "sources": {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()},
             "objects": {k: {"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for k, v in objects.items()},
+            "dependencies": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in DEPENDENCIES],
+            "role_analysis_object": {"path": str(analysis_obj.relative_to(ROOT)),
+                                     "bytes": analysis_obj.stat().st_size,
+                                     "sha256": sha256(analysis_obj)},
             "dll": {"path": str(dll.relative_to(ROOT)), "bytes": dll.stat().st_size, "sha256": sha256(dll)},
             "map": str(map_file.relative_to(ROOT)),
             "commands": commands,

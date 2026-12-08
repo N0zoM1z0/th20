@@ -171,7 +171,7 @@ void Bullet::run_extended_commands() {
             case 2: {
                 const float player_angle = context->player()->direction_to(
                     commands.at(12).vector_18);
-                const float adjusted_angle = normalize_angle(target_angle + player_angle);
+                const float adjusted_angle = normalize_angle(player_angle + target_angle);
                 commands.at(3).scalar_14 = adjusted_angle;
                 break;
             }
@@ -393,12 +393,16 @@ void Bullet::run_extended_commands() {
                 ++field_38;
                 parameters.type = command->operand_10_word;
                 parameters.color = command->operand_14_word;
-                const std::uint32_t cancel_after_fire = command->operand_18_word;
+                union CancelAfterFire {
+                    float real;
+                    std::uint32_t bits;
+                } cancel_after_fire;
+                cancel_after_fire.bits = command->operand_18_word;
                 spawned->commands = metadata.get()->commands;
                 context->bullet_controller()->fire(
                     parameters, std::move(spawned_metadata));
                 ++field_38;
-                cancel_after_fire && (cancel(0), cancel_after_fire != 0);
+                cancel_after_fire.bits && cancel(0);
                 continue;
             }
             continue;
