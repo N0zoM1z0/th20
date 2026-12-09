@@ -31,7 +31,7 @@ int Enemy::apply_spawn(const EnemySpawn& parameters) {
     if (state.field_50 < 4)
         main.rank = static_cast<std::uint8_t>(1u << state.field_50);
     else main.rank = 2;
-    state.counters = parameters.variables;
+    state.counters = parameters.script_variables;
     state.timer_288 = 2;
     state.flags.fields_04.viewport_relative = parameters.flags_1c.bits & 1u;
     state.field_30 = 0;

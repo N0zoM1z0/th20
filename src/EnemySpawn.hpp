@@ -16,7 +16,7 @@ struct EnemySpawn {
     std::int32_t field_0c, field_10, health;
     std::uint32_t flags_18;
     SpawnFlags flags_1c;
-    EnemyCounters variables;
+    EnemyCounters script_variables;
     EnemyHandle field_50;
 
     EnemySpawn();
@@ -28,7 +28,7 @@ static_assert(sizeof(EnemySpawn) == 84);
 static_assert(offsetof(EnemySpawn, field_0c) == 0x0c);
 static_assert(offsetof(EnemySpawn, health) == 0x14);
 static_assert(offsetof(EnemySpawn, flags_1c) == 0x1c);
-static_assert(offsetof(EnemySpawn, variables) == 0x20);
+static_assert(offsetof(EnemySpawn, script_variables) == 0x20);
 static_assert(offsetof(EnemySpawn, field_50) == 0x50);
 
 } // namespace th20

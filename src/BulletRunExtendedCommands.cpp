@@ -615,14 +615,14 @@ void Bullet::run_extended_commands() {
             parameters.health = 10000;
             parameters.field_0c = 0;
             parameters.field_10 = 0;
-            parameters.variables.field_00 = command->operand_10_word;
-            parameters.variables.field_04 = command->operand_14_word;
-            parameters.variables.field_08 = command->operand_18_word;
-            parameters.variables.field_0c = command->operand_1c_word;
-            parameters.variables.field_10 = command->operand_00;
-            parameters.variables.field_14 = command->operand_04;
-            parameters.variables.field_18 = command->operand_08;
-            parameters.variables.field_1c = command->operand_0c;
+            parameters.script_variables.field_00 = command->operand_10_word;
+            parameters.script_variables.field_04 = command->operand_14_word;
+            parameters.script_variables.field_08 = command->operand_18_word;
+            parameters.script_variables.field_0c = command->operand_1c_word;
+            parameters.script_variables.field_10 = command->operand_00;
+            parameters.script_variables.field_14 = command->operand_04;
+            parameters.script_variables.field_18 = command->operand_08;
+            parameters.script_variables.field_1c = command->operand_0c;
             context->enemy_controller()->create(command->script, parameters, nullptr);
             break;
         }
