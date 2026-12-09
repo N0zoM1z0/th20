@@ -2372,3 +2372,33 @@ instruction layout. No volatile qualifier or artificial spill was accepted.
 The production source was restored to the committed 062cdaf0 checkpoint.
 The implicit-default variants establish a useful control-flow distinction,
 but none is a production improvement or exact reconstruction.
+
+## 2026-12-09: lexical common-exit placement probes
+
+Further controlled source experiments tested whether the default edge could
+fall directly into a common increment label while preserving the native
+case-table destinations.
+
+- Moving default to the bottom of the switch while retaining the shared
+  case-5/14/28 goto produced the same 12,135-byte / 2,489-head no-default
+  layout. The range edge reached +0x2F30, not native +0x2F35; the primary
+  table remained 26/34 exact.
+- Moving the common increment label inside the switch, placing it after
+  cases 5/14/28 and default, and routing the other outer-switch break exits
+  to that label retained 12,140 bytes / 2,490 heads. It still moved the
+  common increment to +0x2F30 and left the primary table at 26/34 exact.
+  The explicit shared label did not recreate the native +0x2F35 edge.
+- Replacing the default break with an explicit __assume(opcode > 33) followed
+  by break preserved the closest 12,140-byte / 2,490-head candidate but did
+  not change the +0x0151 target from +0x2C47.
+- Marking the default arm [[unlikely]] also left the +0x0151 target and
+  complete candidate layout unchanged.
+- Making the BulletCommand pointer non-const in the no-default variant did
+  not preserve the native switch table or recover the branch target.
+- Moving the zero-opcode guard after the flags check did not preserve the
+  native case-0 destination and did not improve the no-default layout.
+
+These variants were discarded. The canonical production source remains the
+ordinary default-break version at commit 062cdaf0, and the parent remains
+NONEXACT. No volatile qualifier, artificial stack spill, assembly, padding,
+or synthetic instruction was accepted.
