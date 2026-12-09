@@ -79,18 +79,30 @@ interpreter's complex spawn branches:
 - ShotMetadata: radial_spawn_offset (+0x00), spread_pattern (+0x38), and
   initial_command_index (+0x44). The spread field selects the 13 native
   emission modes; the command index seeds Bullet, Line, and Curve interpreters.
+- Bullet: script_parameter (+0x2C) is the raw 32-bit payload copied by ECL
+  extended-command opcode 15. The constructor and deactivation path clear it;
+  no in-tree gameplay reader has been identified, so its name deliberately
+  stops at the observed script-parameter role.
 - LaserType0Parameters: initial_length (+0x14), initial_sound (+0x48), and
   motion_sound (+0x4C). The initial length seeds the live Line endpoint; the
   two sound fields have distinct creation and command/reflection lifetimes.
-- EnemySpawn: script_variables (+0x20), the eight-word ECL variable payload
-  copied into EnemyState when the enemy is created.
+- LaserType1Parameters: alternate_sound (+0x44) preserves the second sound
+  value copied from ShotMetadata by EnemyState laser opcode 703. No current
+  in-tree consumer has been identified.
+- EnemySpawn: identifier (+0x0C), base_pattern_kind (+0x10), and
+  script_variables (+0x20). The first two initialize EnemyState identity and
+  EnemyPattern base kind; the variable block is copied into the new EnemyState.
+- EnemyCounters: four script_integer slots at +0x00..+0x0C and eight
+  script_float slots at +0x10..+0x2C. Enemy::integer_destination and
+  Enemy::float_destination map the native negative ECL variable indices to
+  these exact typed slots.
 
 Compile-time offset assertions preserve these native layouts. The focused
-semantic-debt router now reports 12 anonymous-identifier candidates in the
-parent source, down from 71 at the start of the naming work. It reports zero
-raw-member-access, absolute-address, and opaque-storage candidates. This
-lexical report is a routing aid, not semantic-completion or exactness credit.
-The pinned parent codegen remains unchanged.
+semantic-debt router now reports zero anonymous identifiers, raw-member
+accesses, absolute addresses, and opaque-storage candidates for the parent
+source, down from 71 anonymous identifiers before the naming work. This is a
+lexical routing heuristic, not semantic-completion or exactness credit. The
+pinned parent codegen remains unchanged.
 
 This is stronger than the previous structural-only result, but it is still
 local diagnostic evidence, not a Factory-accepted canonical exactness

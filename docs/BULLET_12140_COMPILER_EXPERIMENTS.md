@@ -2830,3 +2830,69 @@ the explicit error that repository th20 is not registered with the configured
 replay worker. source_present and codegen_exact candidate counts remain zero.
 Do not select another function until a fresh canonical codegen_exact receipt
 for this parent is accepted.
+
+
+## 2026-12-09: close the remaining parent-source naming frontier
+
+The opcode-15 destination and the opcode-24 Enemy variable/spawn records were
+traced through their native producers, lifetime paths, and typed ECL accessors.
+
+Bullet::script_parameter is the raw 32-bit member at +0x2C. Native opcode 15
+copies command operand +0x10 directly to this slot with a plain MOV, not a
+numeric float conversion. Bullet construction and deactivation both clear
+the word. A focused scan of the registered Bullet method bodies found no
+in-tree gameplay read of the member; the one +0x2C read in
+BulletController::rebuild_active_bullets is a controller draw-array slot,
+not a Bullet receiver field. The name therefore records the observed script
+parameter role without inventing an undocumented consumer. An offsetof
+assertion protects +0x2C.
+
+EnemyCounters is the 48-byte ECL variable block: four integer slots at
++0x00..+0x0C followed by eight float slots at +0x10..+0x2C. The exact mapping
+is corroborated by Enemy::integer_destination and Enemy::float_destination:
+the native negative ECL variable indices resolve to these typed slots for
+the current Enemy, selected Enemy, and EnemyController data. The names are
+script_integer_0..3 and script_float_0..7. EnemyStateBulletClearOpcode's
+duration source is now explicitly script_float_0.
+
+EnemySpawn now names +0x0C identifier and +0x10 base_pattern_kind. The
+native consumer copies the former into EnemyState::identifier_188 and passes
+the latter to EnemyPattern::set_base_kind. The +0x20 script_variables block
+retains the named EnemyCounters layout and all original offsets.
+
+LaserType1Parameters::alternate_sound at +0x44 preserves the second sound
+value assigned from ShotMetadata::alternate_sound by EnemyState opcode 703.
+The original -1 sentinel in the Bullet opcode-13 laser branch is retained.
+No in-tree consumer of this type-1 field has been found, so the name describes
+the observed data mapping rather than claiming a playback path.
+
+The semantic commits for this continuation are:
+- 66928747 (name Bullet opcode 15 script parameter)
+- 3ed79798 (name Enemy ECL variables and spawn fields)
+- 8cd51248 (name LaserType1 alternate sound)
+
+All directly affected translation units were compiled with pinned x86 MSVC
+profiles. After each group the full-context parent LTCG candidate was rebuilt
+and the focused layout and relocation-replay checks were rerun. The final
+parent check remains:
+- 12,140/12,140 native body bytes after relocation replay;
+- 2,490/2,490 instruction heads;
+- 210/210 E8 call sites and targets;
+- 130/130 internal branch targets;
+- 1,127/1,127 ordered stack references;
+- 38/38 HIGHLOW and 210/210 REL32 relocations;
+- 53/53 destinations across all three native switch tables.
+
+The semantic-debt router now reports zero candidates in all four categories
+for src/BulletRunExtendedCommands.cpp: anonymous-identifier,
+raw-member-access, absolute-address, and opaque-storage. This is a lexical
+source-routing result only; it is not proof that every gameplay behavior is
+understood and does not award exactness credit.
+
+The Factory gate is still external to the local source/codegen result. The
+replay submission for claim claim:th20-main:function:0047dcf0:boundary was
+previously rejected because th20 is not registered with the configured
+canonical replay worker. source_present and codegen_exact candidates remain
+absent. Keep this 12,140-byte parent as the only active focus until a fresh
+canonical codegen_exact receipt is accepted; do not switch functions and do
+not run a whole-project cold replay.
