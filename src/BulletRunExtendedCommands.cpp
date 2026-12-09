@@ -81,6 +81,8 @@ constexpr std::uint32_t opcode27_type1_command_index_mask = 0x0000ff00u;
 constexpr std::uint32_t opcode27_type1_cancel_after_create_mask = 0x00010000u;
 // This bit is copied to child Type-0 flag bit 0 when Infinite segments split.
 constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
+// Type-0 bit 0 is the destination for the Infinite Type-1 child-segment bit.
+constexpr std::uint32_t laser_type0_flag_bit_0 = 0x1u;
 }
 
 extern const float native_screen_rect_inner_width_384_56cda4;
@@ -488,7 +490,7 @@ void Bullet::run_extended_commands() {
                     // length, width, radial offset and the child command index.
                     command += 1;
                     ++extended_command_index;
-                    line_laser_parameters.flags |= 1;
+                    line_laser_parameters.flags |= laser_type0_flag_bit_0;
                     line_laser_parameters.initial_sound = command->operand_10_word;
                     line_laser_parameters.motion_sound = command->operand_14_word;
                     line_laser_parameters.length_limit = command->operand_00;
