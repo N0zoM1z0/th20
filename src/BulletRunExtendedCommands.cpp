@@ -599,9 +599,9 @@ void Bullet::run_extended_commands() {
             flags.bits |= 0x40;
             ++extended_command_index;
             continue;
-            // Keep the unreachable no-match fallthrough block: MSVC emits the
-            // native orphan jump here while the switch range check skips it.
-            goto increment_command;
+            // Preserve the native switch-exit edge emitted by /Od even though
+            // the preceding continue makes this break unreachable at runtime.
+            break;
         case 23: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
