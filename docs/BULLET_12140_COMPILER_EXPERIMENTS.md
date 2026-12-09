@@ -2682,3 +2682,37 @@ candidate for this subject. Therefore the local full relocation replay
 evidence only. No canonical acceptance receipt exists, and the function
 remains locked as the only active focus until the worker is registered and
 the codegen_exact replay is accepted.
+
+## 2026-12-09: include all native switch-table destinations in relocation proof
+
+The linked-image replay verifier now checks the three indirect-switch tables
+as part of the same reproducible run, rather than relying on a separate
+layout-only report. It reads the original PE tables at 0x00480C5C (34 entries),
+0x00480CE4 (8 entries), and 0x00480D04 (11 entries), locates the three
+candidate indirect jumps, reads their linked table data, and compares every
+destination as an offset from the parent function. All 53/53 destinations
+match.
+
+The verifier also checks the original data word at 0x0056FD74 directly:
+0xC4778000, the exact -990.0f value used by the corrected C++ global.
+This guards against a future accidental regression to -998.0f while leaving
+the parent instruction layout unchanged.
+
+Latest focused verifier result:
+
+- 38/38 HIGHLOW targets replayed;
+- 210/210 REL32 targets replayed;
+- 53/53 switch-table destinations exact;
+- native -990.0f data identity verified;
+- all 12,140 parent bytes exact after relocation replay.
+
+The strengthened verifier is committed at 2c064fed
+(gpt-web: verify all parent switch table targets).
+
+The remaining limitation is external to source/codegen: the live factory
+replay-submission configuration still does not register repository th20.
+The inventory exposes the parent boundary but has no imported source_present
+or codegen_exact claim, and the configured worker repository list excludes
+th20. Until that worker is registered and a fresh canonical codegen_exact
+receipt is accepted, this function remains the only active focus. No
+function switch is permitted.
