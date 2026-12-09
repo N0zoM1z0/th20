@@ -480,7 +480,7 @@ void Bullet::run_extended_commands() {
                     command += 1;
                     ++extended_command_index;
                     parameters.sound = 0x12;
-                    parameters.field_44 = -1;
+                    parameters.alternate_sound = -1;
                     parameters.delay = static_cast<std::int32_t>(command->operand_10_word);
                     parameters.grow_time = static_cast<std::int32_t>(command->operand_14_word);
                     parameters.sustain_time = static_cast<std::int32_t>(command->operand_18_word);

@@ -40,7 +40,7 @@ struct LaserType0Parameters {
 struct LaserType1Parameters {
     Vector3 position, velocity;
     float angle, angular_velocity, length_limit, length, width, growth_speed;
-    std::int32_t delay, grow_time, sustain_time, shrink_time, sound, field_44;
+    std::int32_t delay, grow_time, sustain_time, shrink_time, sound, alternate_sound;
     std::uint32_t handle;
     float radial_offset;
     std::uint32_t command_index, type, color;
@@ -160,6 +160,7 @@ static_assert(offsetof(LaserType3Parameters, field_1c) == 0x1c);
 static_assert(offsetof(LaserType0Parameters, initial_sound) == 0x48);
 static_assert(offsetof(LaserType0Parameters, motion_sound) == 0x4c);
 static_assert(offsetof(LaserType0Parameters, commands) == 0x38);
+static_assert(offsetof(LaserType1Parameters, alternate_sound) == 0x44);
 static_assert(offsetof(LaserType1Parameters, commands) == 0x60);
 static_assert(offsetof(LaserType2Parameters, flags) == 0x28);
 static_assert(offsetof(LaserType2Parameters, commands) == 0x2c);

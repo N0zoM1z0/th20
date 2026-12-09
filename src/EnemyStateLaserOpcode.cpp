@@ -148,7 +148,7 @@ bool execute_enemy_laser_opcode(EnemyState& state, std::int32_t opcode) {
         laser.shrink_time = static_cast<std::int32_t>(metadata.field_30);
         laser.flags = metadata.field_34 | 2u;
         laser.sound = metadata.sound;
-        laser.field_44 = metadata.alternate_sound;
+        laser.alternate_sound = metadata.alternate_sound;
         laser.radial_offset = metadata.radial_spawn_offset;
         // The original 703 branch reads integer operand 1 after the metadata
         // and parameter fields have been copied, preserving VM operand order.

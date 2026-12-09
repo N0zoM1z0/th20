@@ -32,7 +32,7 @@ LaserType0Parameters& LaserType0Parameters::operator=(const LaserType0Parameters
 LaserType1Parameters::LaserType1Parameters() noexcept
     : angle(0), angular_velocity(0), length_limit(0), length(0), width(0),
       growth_speed(8), delay(0), grow_time(0), sustain_time(0), shrink_time(0),
-      sound(0), field_44(0), handle(0), radial_offset(0), command_index(0),
+      sound(0), alternate_sound(0), handle(0), radial_offset(0), command_index(0),
       type(0), color(0), flags(0), view_index(0) {}
 LaserType1Parameters::~LaserType1Parameters() = default;
 LaserType1Parameters& LaserType1Parameters::operator=(const LaserType1Parameters& other) {
@@ -49,7 +49,7 @@ LaserType1Parameters& LaserType1Parameters::operator=(const LaserType1Parameters
     sustain_time=other.sustain_time;
     shrink_time=other.shrink_time;
     sound=other.sound;
-    field_44=other.field_44;
+    alternate_sound=other.alternate_sound;
     handle=other.handle;
     radial_offset=other.radial_offset;
     command_index=other.command_index;
