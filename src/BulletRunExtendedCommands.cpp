@@ -598,8 +598,9 @@ void Bullet::run_extended_commands() {
             flags.bits |= 0x40;
             ++field_38;
             continue;
-        default:
-            break;
+            // Keep the unreachable no-match fallthrough block: MSVC emits the
+            // native orphan jump here while the switch range check skips it.
+            goto increment_command;
         case 23: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
