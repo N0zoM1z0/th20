@@ -2896,3 +2896,50 @@ canonical replay worker. source_present and codegen_exact candidates remain
 absent. Keep this 12,140-byte parent as the only active focus until a fresh
 canonical codegen_exact receipt is accepted; do not switch functions and do
 not run a whole-project cold replay.
+
+
+## 2026-12-09: assert the full Bullet dispatcher receiver contract
+
+The parent source reads/writes a broad set of direct Bullet members. The
+maintained Bullet.hpp now asserts their native receiver offsets explicitly:
+flags +0x14, collision cooldown +0x18, animation +0x1C, speed +0x20,
+script parameter +0x2C, command cursor +0x30, cancel script +0x34,
+extended-command cursor +0x38, loop counter +0x3C, sound +0x40,
+draw group +0x44, scale +0x48, type/color +0x4C/+0x4E, state +0x50,
+animation handle +0x5C, draw link +0x60, position/velocity +0x64/+0x70,
+size +0x7C, angle +0x84, command flags +0x90, metadata +0x98,
+commands +0xA0, Vector3/float interpolation +0x420/+0x474, Timer block
++0x4A0, view index +0x51C, and Context +0x520. Existing assertions for
+Bullet size, style, color, flags and controller storage remain in place.
+
+The first compile intentionally caught an incorrect proposed flags offset:
+IntrusiveLink<Bullet> contains five pointers (0x14 bytes), so flags begin
+at +0x14 and not +0x10. The assertion was corrected to the actual type layout;
+the complete set compiles under the pinned i386 MSVC profile. The follow-up
+assertions cover the two members not added in the first commit (AnimationHandle,
+draw_next) and the native Vector2 size at +0x7C.
+
+The original opcode-13 cancel flag was also rechecked at native instruction
+level. 0x0047F95F performs CMP dword ptr [EBP-0x3E8], 0, so the source's
+raw-word union check is the correct representation. Do not change it to a
+floating-point comparison merely because the decompiler inferred a float
+local.
+
+The two source commits are:
+- 256ab095 — gpt-web: assert Bullet dispatcher receiver offsets
+- 369414c0 — gpt-web: assert Bullet animation and size offsets
+
+The focused parent rebuild after both changes retains the exact local
+relocation-replayed result: 12,140/12,140 body bytes, 2,490/2,490 instruction
+heads, 210/210 direct calls, 130/130 internal branches, 1,127/1,127 ordered
+stack references, 53/53 switch destinations, 38/38 HIGHLOW and 210/210
+REL32 targets.
+
+Factory registration was independently rechecked. The th20 repository and
+target-bound Ghidra provider are present, but the explicit canonical replay
+worker configuration still registers only th04, th08, th09, th095, th10 and
+th105. factory_list_claims returns zero source_present and zero
+codegen_exact candidates for th20; no th20 replay job exists. Keep the
+12,140-byte parent locked as the sole target. A local replay pass is not an
+accepted Factory receipt, and no next function may be selected before the
+canonical codegen_exact claim is accepted.

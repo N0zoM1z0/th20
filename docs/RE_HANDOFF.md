@@ -104,6 +104,39 @@ source, down from 71 anonymous identifiers before the naming work. This is a
 lexical routing heuristic, not semantic-completion or exactness credit. The
 pinned parent codegen remains unchanged.
 
+The 2026-12-09 receiver-layout pass added explicit offsetof assertions for
+the Bullet members read or written by the dispatcher: flags, animation,
+speed, script parameter, command cursor, cancellation script, command flags,
+animation handle, draw link, position, velocity, size, angle, both active
+interpolations, the first Timer block, view index and Context. The native
+IntrusiveLink<Bullet> is 20 bytes, so Bullet::flags is at +0x14, not
++0x10; the failed initial assertion was corrected from the actual five-pointer
+link layout before committing. The additional assertions compile in the pinned
+i386 profile and do not alter the receiver layout or parent codegen.
+
+The opcode-13 cancel_after_fire operand remains a raw 32-bit comparison.
+The original branch at 0x0047F95F compares the loaded dword against zero;
+the maintained union/word test is intentional and must not be replaced with a
+floating-point comparison based only on decompiler type inference.
+
+Two receiver-layout commits were added:
+- 256ab095 — gpt-web: assert Bullet dispatcher receiver offsets
+- 369414c0 — gpt-web: assert Bullet animation and size offsets
+
+After both commits, the focused pinned-MSVC parent build and native replay
+still report 12,140/12,140 body bytes, 2,490/2,490 instruction heads,
+210/210 direct calls, 130/130 internal branches, 1,127/1,127 ordered stack
+references, all 53 switch destinations, 38/38 HIGHLOW and 210/210 REL32
+relocations exact after replay.
+
+The Factory submission boundary was rechecked from its live configuration:
+th20 is a registered inventory repository and has a target-bound Ghidra
+provider, but the explicit replay-worker repository list is still only
+th04, th08, th09, th095, th10, and th105. The th20 adapter still
+has zero source_present and zero codegen_exact candidates, and there are
+no th20 replay jobs. This is a worker-registration blocker, not a reason to
+weaken the source or claim local replay as Factory acceptance.
+
 This is stronger than the previous structural-only result, but it is still
 local diagnostic evidence, not a Factory-accepted canonical exactness
 receipt. The Factory inventory has the 12,140-byte boundary claim but no
