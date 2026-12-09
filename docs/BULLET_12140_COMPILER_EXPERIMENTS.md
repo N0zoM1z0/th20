@@ -2662,3 +2662,23 @@ factory-accepted canonical receipt: the factory currently exposes zero
 source_present and zero codegen_exact claim candidates for this parent.
 Therefore the function remains the sole locked focus; no next function may
 be selected until the canonical acceptance gate is available and passes.
+
+## 2026-12-09: canonical replay worker registration blocker
+
+The live Factory inventory exposes the exact native boundary claim for this
+parent: claim:th20-main:function:0047dcf0:boundary, subject
+th20-main:function:0047dcf0, start 0x0047DCF0, size 12,140, source
+src/BulletRunExtendedCommands.cpp.
+
+A replay submission was attempted with a stable idempotency key. The Factory
+rejected it before queueing because repository th20 is not registered with
+the configured replay worker. The service explicitly reports that repository
+shell and analysis remain available, but native replay requires an operator
+worker registration.
+
+The current imported claim inventory has no source_present or codegen_exact
+candidate for this subject. Therefore the local full relocation replay
+(38/38 HIGHLOW, 210/210 REL32, 12,140/12,140 body bytes) remains diagnostic
+evidence only. No canonical acceptance receipt exists, and the function
+remains locked as the only active focus until the worker is registered and
+the codegen_exact replay is accepted.
