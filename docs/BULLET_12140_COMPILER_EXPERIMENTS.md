@@ -2457,3 +2457,28 @@ offsets, but its range guard targets that jump instead of bypassing it.
 Thus the remaining reconstruction problem is now isolated to expressing
 the original orphaned five-byte jump in natural C++ while keeping the
 no-default direct range edge.
+
+## 2026-12-09: reject case-22 and shared-break trampoline substitutes
+
+The native decompilation at the opcode-22 case (case value 3.08286e-44,
+raw integer 22) explicitly performs the interpolation updates, increments
+field_38 inline, and transfers to the command-loop head. It is not a switch
+break that falls through to the common increment.
+
+A controlled no-default variant changed only that case's final
+"increment + continue" to "break". The result shrank to 12,114 bytes /
+2,484 instruction heads, with 1,125 ordered stack references and the
+primary table at 26/34 exact. The common tail moved 26 bytes earlier. This
+cannot be used to synthesize the native +0x2C47 block: it contradicts the
+native opcode-22 control flow and removes the case's inline increment.
+
+A separate variant changed cases 5/14/28 from the shared increment label to
+ordinary switch breaks and removed the label. With the default arm retained,
+the body remained 12,140 bytes / 2,490 heads, but the primary table fell to
+31/34 exact and +0x0151 still targeted +0x2C47. Removing default then
+returned to the 12,135-byte no-default layout and its missing five-byte
+block. The shared no-op cases therefore do not naturally account for the
+orphaned jump.
+
+Both experiments were discarded. The production C++ file was restored to
+the default-break checkpoint; the function remains the only active focus.
