@@ -3098,3 +3098,52 @@ remain 210/210 with no unresolved symbols; both CRT runtime helper checks
 pass; the 20 native global-reference sites still have zero ImageBase
 collapses. The semantic-debt router reports zero candidates in all four
 lexical categories, which is not exactness credit.
+
+
+## 2026-12-09: opcode-9 selector bits and opcode-27 laser creation schema
+
+Opcode 9 uses bit 15 of operand_10_word to choose between loading an enemy
+animation script and replacing the Bullet style. It separately uses bit 15
+of operand_14_word, only on the style-replacement path, to request the
+mode-2 animation interrupt. Although both masks are 0x8000, they are distinct
+semantic flags attached to distinct operands. The low 15 bits of either
+payload are selected by the shared 0x7FFF mask. These are now named
+opcode9_enemy_animation_script_flag, opcode9_interrupt_animation_mode2_flag,
+and opcode9_payload_mask.
+
+Opcode 27's inner selector is now a uint32_t-backed LaserCreationKind enum:
+line=0 creates LaserType0Parameters and enters LaserLineInf initialization;
+infinite=1 creates LaserType1Parameters and enters LaserInfiniteInf
+initialization. The full DWORD is deliberately retained: native code compares
+the full 32-bit operand and routes any other value to the existing retry path.
+No 16-bit narrowing is allowed.
+
+The Type-1 operand_1C packing is named explicitly:
+- bits 0..7: LaserType1Parameters::flags;
+- bits 8..15: the command index;
+- bit 16: cancel after create_laser;
+- bit 1 is forced on and later copied by LaserInfiniteInf::cancel_segments
+  to child Type-0 flag bit 0;
+- bit 0 of the low-byte flags is consumed by LaserInfiniteInf::slot_18 to
+  follow the currently selected enemy when one exists.
+
+The Type-1 post-create cancellation local is now named cancel_after_create,
+whereas opcode 13 retains cancel_after_fire for the post-fire Bullet path.
+This reflects their actual distinct side-effect points.
+
+The source commits are:
+- f993e408 (name opcode 9 animation flags)
+- c8bfa2ae (name opcode 27 packed laser fields)
+- 9389d60f (distinguish laser create cancellation)
+- 2eac1e26 (type opcode 27 laser creation kind)
+- 0a2a6686 (document Infinite laser flag flow)
+
+Each source change was rebuilt with the pinned full-context LTCG profile and
+passed the focused parent layout and complete native relocation replay. The
+latest result remains 12,140/12,140 body bytes, 2,490/2,490 instruction heads,
+210/210 direct calls, 130/130 internal branches, 1,127/1,127 ordered stack
+references, all 53 switch destinations, 38/38 HIGHLOW and 210/210 REL32
+relocations. The frame remains 0x534. A trial that introduced a local pointer
+alias for the opcode-13 second command record changed the body to 12,143 bytes
+and the ordered stack layout; that experiment was reverted and is not part of
+the committed source.

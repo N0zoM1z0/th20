@@ -258,3 +258,39 @@ and passed. Earlier checkpoint scopes are recorded in their own documents. Keep 
 canonical directories `build/claude-canonical/`,
 `build/claude-menuwindow-canonical/`, `build/claude-title-canonical/`,
 `build/claude-big-canonical/` and `build/claude-replay-canonical/`.
+
+
+The 2026-12-09 opcode-9/opcode-27 parameter pass adds further source-level
+names while preserving the original command-record and parameter layouts:
+
+- Opcode 9 now names its operand-10 bit-15 selector as
+  opcode9_enemy_animation_script_flag and the independent operand-14 bit-15
+  action as opcode9_interrupt_animation_mode2_flag. Both bits are 0x8000,
+  but they belong to different operands and trigger different operations.
+  The common 0x7FFF payload mask is named separately.
+- Opcode 27's nested 32-bit selector is LaserCreationKind: line (0) or
+  infinite (1). Its underlying type intentionally remains uint32_t because
+  the native switch compares the full DWORD; narrowing it would misroute
+  values with high bits set.
+- Opcode 27 Type-1's packed operand-1C is documented as low-byte flags,
+  byte-1 command index, and bit-16 cancel-after-create. The low-byte bit 0
+  makes an Infinite laser follow the selected enemy; bit 1 is forwarded to
+  Type-0 bit 0 when Infinite segments split. Laser cancellation after
+  create_laser is named cancel_after_create, distinct from opcode 13's
+  cancel_after_fire after BulletController::fire.
+
+The four semantic source commits and the final explanatory source-comment
+commit are:
+- f993e408 — gpt-web: name opcode 9 animation flags
+- c8bfa2ae — gpt-web: name opcode 27 packed laser fields
+- 9389d60f — gpt-web: distinguish laser create cancellation
+- 2eac1e26 — gpt-web: type opcode 27 laser creation kind
+- 0a2a6686 — gpt-web: document Infinite laser flag flow
+
+The focused MSVC 19.44 full-context LTCG build and relocation replay were
+rerun after each source group. The parent remains 12,140/12,140 bytes exact
+after relocation replay, with 2,490/2,490 instruction heads, 210/210 direct
+calls, 130/130 internal branches, 1,127/1,127 ordered stack references,
+53/53 switch destinations, 38/38 HIGHLOW and 210/210 REL32 targets. The
+stack frame remains 0x534. The 12,143-byte result from a temporary local
+pointer alias experiment was rejected and reverted; it is not part of HEAD.
