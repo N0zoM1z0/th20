@@ -2482,3 +2482,26 @@ orphaned jump.
 
 Both experiments were discarded. The production C++ file was restored to
 the default-break checkpoint; the function remains the only active focus.
+
+## 2026-12-09: orphan-block xrefs and function optimization pragma
+
+A bounded read-only Ghidra xrefs_to(0x00480937) query confirms that the
+native five-byte jump at function offset +0x2C47 has **zero incoming
+references**. Its bytes are E9 E9 02 00 00, and its destination is the
+common increment block at +0x2F35. The immediately preceding opcode-22 path
+already transfers to the loop head at +0x2C42. This confirms that the
+five-byte jump is an orphaned compiler-emitted block, not a live opcode-22
+break path and not a jump-table destination.
+
+A function-scoped #pragma optimize("g", on) probe on the no-default source
+was also rejected. MSVC optimized the function to 6,127 bytes / 1,385
+instruction heads, reduced the stack frame from 0x534 to 0x138, and changed
+the parent call-site layout. It does not reproduce the native orphan block
+and is not a viable local switch fix.
+
+The production source remains the default-break version. The baseline
+focused build was rerun after restoring all probes: 12,140 bytes / 2,490
+heads, 210/210 direct calls at identical offsets, 1,127/1,127 ordered stack
+references, and all three switch tables exact. The sole reported layout
+difference remains the +0x0151 branch target: native +0x2F35, candidate
++0x2C47. No exactness credit is claimed.
