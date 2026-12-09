@@ -20,7 +20,7 @@ import sys
 import tomllib
 
 import pefile
-from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_OP_MEM
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +32,9 @@ TARGET_ADDRESS = 0x0047DCF0
 BODY_SIZE = 12140
 EXPECTED_CALLS = 210
 EXPECTED_HIGHLOW = 38
+SWITCH_TABLES = ((0x00480C5C, 34), (0x00480CE4, 8), (0x00480D04, 11))
+NATIVE_MINUS_990 = 0x0056FD74
+NATIVE_MINUS_990_BITS = 0xC4778000
 BULLET_STYLES = "?bullet_styles@th20@@3PAUBulletStyle@1@A"
 EH_PREFIX = bytes.fromhex("90908b5424088d420c8b8ac0faffff33c8e8")
 
@@ -85,6 +88,84 @@ def direct_call_targets(body: bytes, start: int) -> dict[int, int]:
         displacement = struct.unpack_from("<i", instruction.bytes, 1)[0]
         targets[offset] = (instruction.address + 5 + displacement) & 0xFFFFFFFF
     return targets
+
+
+
+def verify_switch_tables(
+    native_image: pefile.PE,
+    candidate_image: pefile.PE,
+    native_body: bytes,
+    candidate_body: bytes,
+    native_start: int,
+    candidate_start: int,
+) -> int:
+    """Verify every original indirect-switch destination, including table data."""
+    def indirect_jumps(body: bytes, start: int):
+        decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+        decoder.detail = True
+        return [
+            instruction
+            for instruction in decoder.disasm(body, start)
+            if instruction.mnemonic == "jmp"
+            and instruction.operands
+            and instruction.operands[0].type == CS_OP_MEM
+            and instruction.operands[0].mem.index
+            and instruction.operands[0].mem.scale == 4
+        ]
+
+    native_jumps = indirect_jumps(native_body, native_start)
+    candidate_jumps = indirect_jumps(candidate_body, candidate_start)
+    expected_native_tables = [address for address, _ in SWITCH_TABLES]
+    observed_native_tables = [
+        instruction.operands[0].mem.disp & 0xFFFFFFFF for instruction in native_jumps
+    ]
+    if observed_native_tables != expected_native_tables:
+        raise ValueError(
+            f"native switch-table references differ: {observed_native_tables!r}"
+        )
+    if len(candidate_jumps) != len(SWITCH_TABLES):
+        raise ValueError(
+            f"expected {len(SWITCH_TABLES)} candidate indirect switches, "
+            f"found {len(candidate_jumps)}"
+        )
+
+    native_base = int(native_image.OPTIONAL_HEADER.ImageBase)
+    candidate_base = int(candidate_image.OPTIONAL_HEADER.ImageBase)
+    total = 0
+    for (native_table, count), candidate_jump in zip(SWITCH_TABLES, candidate_jumps):
+        candidate_table = candidate_jump.operands[0].mem.disp & 0xFFFFFFFF
+        native_data = native_image.get_data(native_table - native_base, count * 4)
+        candidate_data = candidate_image.get_data(candidate_table - candidate_base, count * 4)
+        if len(native_data) != count * 4 or len(candidate_data) != count * 4:
+            raise ValueError(f"truncated switch table at native {native_table:#x}")
+        native_entries = struct.unpack("<" + "I" * count, native_data)
+        candidate_entries = struct.unpack("<" + "I" * count, candidate_data)
+        mismatches = [
+            (index, native_entry, candidate_entry)
+            for index, (native_entry, candidate_entry) in enumerate(
+                zip(native_entries, candidate_entries)
+            )
+            if native_entry - native_start != candidate_entry - candidate_start
+        ]
+        if mismatches:
+            raise ValueError(
+                f"switch table {native_table:#x} differs at entries {mismatches[:8]}"
+            )
+        print(f"switch table {native_table:#010x}: {count}/{count} destinations exact")
+        total += count
+    return total
+
+
+def verify_native_minus_990(native_image: pefile.PE) -> None:
+    base = int(native_image.OPTIONAL_HEADER.ImageBase)
+    offset = native_image.get_offset_from_rva(NATIVE_MINUS_990 - base)
+    observed = struct.unpack_from("<I", native_image.__data__, offset)[0]
+    if observed != NATIVE_MINUS_990_BITS:
+        raise ValueError(
+            f"native -990.0f global changed: expected {NATIVE_MINUS_990_BITS:#010x}, "
+            f"found {observed:#010x}"
+        )
+
 
 
 def load_symbol_context(receipt: dict) -> tuple[dict, dict, dict, dict, dict, int]:
@@ -317,6 +398,12 @@ def main() -> int:
     call_targets = resolve_call_targets(
         candidate_calls, native_calls, functions, map_symbols, aliases
     )
+    switch_entries = verify_switch_tables(
+        native_image, candidate_image, native, candidate, native_start, candidate_start
+    )
+    if switch_entries != sum(count for _, count in SWITCH_TABLES):
+        raise ValueError(f"switch-table coverage incomplete: {switch_entries}")
+    verify_native_minus_990(native_image)
     eh_address = native_eh_handler(native_image, NATIVE.read_bytes())
     highlow_targets = resolve_highlow_targets(
         candidate,
@@ -358,6 +445,8 @@ def main() -> int:
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
     print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
+    print(f"switch-table destinations verified: {switch_entries}/53")
+    print("native_minus_990: 0x0056FD74 = -990.0f (0xC4778000)")
     print(f"full body: {BODY_SIZE}/{BODY_SIZE} bytes exact after relocation replay")
     print("PASS: complete linked parent body matches after native relocation replay")
     print("DIAGNOSTIC ONLY: canonical factory acceptance remains a separate gate")
