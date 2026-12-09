@@ -430,9 +430,9 @@ void Bullet::run_extended_commands() {
             // 0x0C to aim selection, then type/color/cancel after cursor advance.
             {
                 DebugAllocator<ShotMetadata> shot_metadata_allocator{};
-                auto spawned_metadata =
+                auto spawned_shot_metadata_owner =
                     std::allocate_shared<ShotMetadata>(shot_metadata_allocator);
-                ShotMetadata* spawned_shot_metadata = spawned_metadata.get();
+                ShotMetadata* spawned_shot_metadata = spawned_shot_metadata_owner.get();
                 ShotParameters shot_parameters;
                 shot_parameters.position = position;
                 spawned_shot_metadata->spread_pattern = static_cast<std::int16_t>(command->operand_10_word);
@@ -456,7 +456,7 @@ void Bullet::run_extended_commands() {
                 // while BulletEmitter assigns alternate_sound to each Bullet.
                 spawned_shot_metadata->commands = metadata.get()->commands;
                 context->bullet_controller()->fire(
-                    shot_parameters, std::move(spawned_metadata));
+                    shot_parameters, std::move(spawned_shot_metadata_owner));
                 ++extended_command_index;
                 if (cancel_after_fire != 0) {
                     cancel(0);
