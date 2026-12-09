@@ -282,7 +282,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->flags.bits &= ~0x1800u;
     bullet->draw_group=bullet_styles[shot.type].draw_group;
     // Native +0xC4D reads metadata+0x40 (alternate_sound), NOT +0x44.
-    bullet->field_40=metadata_source->alternate_sound;
+    bullet->sound_effect_index=metadata_source->alternate_sound;
     bullet->command_index=5;
     // Original x87 result is stored once at [EBP-0x54], then separately
     // MOVSS-copied into Bullet+0x80 (Y) followed by +0x7C (X).

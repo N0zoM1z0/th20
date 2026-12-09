@@ -9,7 +9,7 @@ namespace th20 {
 std::int32_t Bullet::advance_command3() {
     float new_speed;
     if (commands.at(3).timer.at_least(commands.at(3).word_30)) {
-        if (static_cast<std::int32_t>(field_40) >= 0) process_sound.request_effect(field_40, 0);
+        if (sound_effect_index >= 0) process_sound.request_effect(sound_effect_index, 0);
         ++commands.at(3).word_38;
         switch (commands.at(3).word_3c) {
             case 0:

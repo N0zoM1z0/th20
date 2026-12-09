@@ -68,7 +68,9 @@ struct Bullet {
     float speed,field_24;
     std::uint32_t index,field_2c,command_index;
     std::int32_t cancel_script;
-    std::uint32_t extended_command_index,field_3c,field_40,draw_group;
+    std::uint32_t extended_command_index,field_3c;
+    std::int32_t sound_effect_index;
+    std::uint32_t draw_group;
     float scale;
     std::int16_t field_4c,field_4e;
     std::int32_t state;
@@ -179,6 +181,7 @@ BulletController* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)
 static_assert(sizeof(Bullet)==0x528);
 static_assert(offsetof(Bullet,extended_command_index)==0x38);
+static_assert(offsetof(Bullet,sound_effect_index)==0x40);
 static_assert(offsetof(Bullet,command_flags)==0x90);
 static_assert(sizeof(BulletCommandFlags)==8);
 static_assert(sizeof(BulletFlags)==4);

@@ -44,7 +44,7 @@ std::int32_t Bullet::wrap_screen() {
         if(hit) {
 wrapped:
             ++commands.at(6).word_30;
-            if (static_cast<std::int32_t>(field_40)>=0) process_sound.request_effect(field_40,0);
+            if (sound_effect_index>=0) process_sound.request_effect(sound_effect_index,0);
             if (static_cast<std::int32_t>(commands.at(6).word_30)>=static_cast<std::int32_t>(commands.at(6).word_34)) {
                 command_flags.words.low &= ~0x1000u;
                 return 1;

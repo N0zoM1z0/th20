@@ -92,8 +92,8 @@ void Bullet::run_extended_commands() {
             const float polar_angle = commands.at(1).scalar_14;
             Vector3& polar_vector = commands.at(1).vector_24;
             polar(polar_vector, polar_angle, polar_length);
-            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
-                process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
+            if (extended_command_index != 0 && sound_effect_index >= 0)
+                process_sound.request_effect(sound_effect_index, 0);
             break;
         }
         case 32: {
@@ -115,8 +115,8 @@ void Bullet::run_extended_commands() {
             const float polar_angle = commands.at(1).scalar_14;
             Vector3& polar_vector = commands.at(1).vector_24;
             polar(polar_vector, polar_angle, polar_length);
-            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
-                process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
+            if (extended_command_index != 0 && sound_effect_index >= 0)
+                process_sound.request_effect(sound_effect_index, 0);
             break;
         }
         case 21: {
@@ -138,8 +138,8 @@ void Bullet::run_extended_commands() {
             const float polar_angle = commands.at(10).scalar_14;
             Vector3& polar_vector = commands.at(10).vector_24;
             polar(polar_vector, polar_angle, polar_length);
-            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
-                process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
+            if (extended_command_index != 0 && sound_effect_index >= 0)
+                process_sound.request_effect(sound_effect_index, 0);
             break;
         }
         case 3:
@@ -148,8 +148,8 @@ void Bullet::run_extended_commands() {
             commands.at(2).scalar_14 = command->operand_04;
             commands.at(2).timer = 0;
             commands.at(2).word_30 = command->operand_10_word;
-            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
-                process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
+            if (extended_command_index != 0 && sound_effect_index >= 0)
+                process_sound.request_effect(sound_effect_index, 0);
             break;
         case 4: {
             command_flags.words.low |= 0x10;
