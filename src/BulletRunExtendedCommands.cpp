@@ -70,6 +70,8 @@ void Bullet::run_extended_commands() {
             position -= velocity * 4.0f;
             ++extended_command_index;
             continue;
+        // Opcode zero is terminated by the guard above. Keep its original
+        // table destination and body for the native dispatcher layout.
         case 0:
             command_flags.words.low |= 1;
             commands.at(0).timer = 0;
