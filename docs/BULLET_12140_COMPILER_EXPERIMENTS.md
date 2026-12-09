@@ -3044,3 +3044,57 @@ profile after each source change. The final focused replay remains 12,140/
 switch destinations, 38/38 HIGHLOW and 210/210 REL32 relocations exact after
 native relocation replay. The call-role audit maps all 210 calls, and the
 20-site global-reference audit finds zero candidate-ImageBase collapses.
+
+
+## 2026-12-09: typed aim/cancel modes and a goto-free dispatcher tail
+
+The nested opcode-4 switch now uses a local fixed-underlying-type
+BulletAimMode enum (int32_t). Its eight values correspond to the native
+0x00480CE4 table. Modes 0, 1 and 4 store the selected aim; mode 2 adds the
+selected target angle to the direction toward the saved position; mode 3 adds
+the selected angle to the saved angle; modes 5 and 6 independently consume a
+signed random value and scale it by operand_00; mode 7 chooses current angle,
+player direction, or a literal angle from operand_00 and independently adds a
+random speed offset. Modes 1 and 4 share a native target; modes 5 and 6 remain
+separate cases and separate random calls.
+
+The opcode-4 mode-7 sentinel globals were verified in NativeFloatGlobals.cpp
+and against the native COMISS branches: native_selector_min is -999990.0f,
+which selects the current Bullet angle, and native_990 is +990.0f, which
+selects direction_to(player). Values between them are used literally. The
+native COMISS/JB behavior also agrees with the C++ ordered comparisons for
+unordered inputs; NaNs take the explicit-angle branch.
+
+The opcode-9 BulletStyle cancel_type dispatch now uses a local
+BulletCancelBehavior enum (uint32_t). Values 0..10 describe the native
+cancel-script policy: color-index-derived script, per-color script table,
+no-script sentinel, fixed scripts 0x12/0x08/0x0E, color-record script, and
+fixed scripts 0x107/0x10A/0x10D/0x116. The raw BulletStyle field and all shared
+record layouts remain unchanged. Unknown values still fall through without a
+default action.
+
+The primary switch's last goto increment_command was removed. Opcode 33 still
+falls through to the no-op opcode 5/14/28 group; that group now uses break and
+naturally reaches the single increment after the switch. The switch remains
+without a default, so the native unsigned out-of-range branch also reaches
+that same increment. This leaves the parent source with no goto statements
+and no cross-switch labels.
+
+The explicit alignas(8) on the local uint64_t unhandled_flags mask was also
+removed. MSVC 19.44's natural x86 alignment preserves the original 0x534
+stack frame, all ordered stack references and the complete parent bytes.
+
+The three source commits are:
+- ab21c301 — gpt-web: type Bullet aim and cancel modes
+- b4b499d8 — gpt-web: remove final dispatcher goto
+- 86e19636 — gpt-web: use natural mask alignment
+
+The focused full-context LTCG build and complete native relocation replay
+were run after each source change. The final result remains 12,140/12,140
+body bytes, 2,490/2,490 instruction heads, 210/210 direct calls, 130/130
+internal branches, 1,127/1,127 ordered stack references, 53/53 switch
+destinations, 38/38 HIGHLOW and 210/210 REL32 targets. Candidate call roles
+remain 210/210 with no unresolved symbols; both CRT runtime helper checks
+pass; the 20 native global-reference sites still have zero ImageBase
+collapses. The semantic-debt router reports zero candidates in all four
+lexical categories, which is not exactness credit.

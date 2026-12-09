@@ -124,8 +124,33 @@ i386 profile and do not alter the receiver layout or parent codegen.
 
 The opcode-13 cancel_after_fire operand remains a raw 32-bit comparison.
 The original branch at 0x0047F95F compares the loaded dword against zero;
-the maintained union/word test is intentional and must not be replaced with a
+the direct uint32_t test is intentional and must not be replaced with a
 floating-point comparison based only on decompiler type inference.
+
+The latest source pass gives opcode-4 aim modes and opcode-9 style cancel
+behaviors local fixed-underlying-type enums without changing any shared data
+layout. The eight aim modes remain distinct, including the separate native
+random-angle modes 5 and 6. The eleven cancel behaviors name the script source
+or fixed script selected by each BulletStyle cancel_type. The opcode-4 mode-7
+angle sentinels were checked against the native globals: -999990.0f retains
+the current angle, +990.0f selects player direction, and intermediate values
+are literal angles. The final common increment path no longer needs a goto or
+label: opcodes 5/14/28 break out of the switch and naturally reach the shared
+increment; the unsigned out-of-range edge does the same. The uint64_t command
+mask also uses natural MSVC x86 alignment without an explicit alignas(8).
+
+These three source commits were added:
+- ab21c301 — gpt-web: type Bullet aim and cancel modes
+- b4b499d8 — gpt-web: remove final dispatcher goto
+- 86e19636 — gpt-web: use natural mask alignment
+
+The full-context MSVC 19.44 candidate after these changes still matches all
+12,140 native body bytes after relocation replay, with 2,490 instruction
+heads, 210 direct calls, 130 internal branches, 1,127 ordered stack references,
+all 53 switch destinations, 38 HIGHLOW and 210 REL32 targets. The focused
+semantic-debt router continues to report zero candidates in its four lexical
+categories; this is only a routing heuristic and not semantic-completion or
+exactness evidence.
 
 Two receiver-layout commits were added:
 - 256ab095 — gpt-web: assert Bullet dispatcher receiver offsets
