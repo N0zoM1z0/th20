@@ -31,6 +31,39 @@ shared_ptr<EtamaArgInf>&& move<shared_ptr<EtamaArgInf>&>(
 }
 
 namespace th20 {
+namespace {
+// The nested opcode-4 switch has eight native destinations. Modes 1/4
+// share the direct target result; modes 5/6 remain separate native cases.
+enum class BulletAimMode : std::int32_t {
+    selected_aim = 0,
+    selected_aim_mode_1 = 1,
+    stored_position_relative = 2,
+    stored_angle_relative = 3,
+    selected_aim_mode_4 = 4,
+    random_angle_mode_5 = 5,
+    random_angle_mode_6 = 6,
+    explicit_or_player_aim_with_random_speed = 7,
+};
+static_assert(sizeof(BulletAimMode) == sizeof(std::int32_t));
+
+// Values select the cancel-script source and persistent-bullet flag policy
+// used when opcode 9 changes a Bullet's style.
+enum class BulletCancelBehavior : std::uint32_t {
+    color_index_pair = 0,
+    per_color_script = 1,
+    no_cancel_script = 2,
+    fixed_script_12 = 3,
+    fixed_script_08 = 4,
+    fixed_script_0e = 5,
+    color_entry_script = 6,
+    fixed_script_107 = 7,
+    fixed_script_10a = 8,
+    fixed_script_10d = 9,
+    fixed_script_116 = 10,
+};
+static_assert(sizeof(BulletCancelBehavior) == sizeof(std::uint32_t));
+}
+
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_screen_height_448_56d7c0;
 extern const float native_selector_min;
@@ -168,34 +201,34 @@ void Bullet::run_extended_commands() {
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
                 aim_speed_step, aim_angle_step);
-            switch (command->operand_18) {
-            case 0:
+            switch (static_cast<BulletAimMode>(command->operand_18)) {
+            case BulletAimMode::selected_aim:
                 commands.at(3).scalar_14 = target_angle;
                 break;
-            case 2: {
+            case BulletAimMode::stored_position_relative: {
                 const float player_angle = context->player()->direction_to(
                     commands.at(12).vector_18);
                 const float adjusted_angle = normalize_angle(player_angle + target_angle);
                 commands.at(3).scalar_14 = adjusted_angle;
                 break;
             }
-            case 3:
+            case BulletAimMode::stored_angle_relative:
                 commands.at(3).scalar_14 = normalize_angle(
                     target_angle + commands.at(12).scalar_14);
                 break;
-            case 1:
-            case 4:
+            case BulletAimMode::selected_aim_mode_1:
+            case BulletAimMode::selected_aim_mode_4:
                 commands.at(3).scalar_14 = target_angle;
                 break;
-            case 6:
+            case BulletAimMode::random_angle_mode_6:
                 commands.at(3).scalar_14 =
                     script_random.signed_unit() * command->operand_00;
                 break;
-            case 5:
+            case BulletAimMode::random_angle_mode_5:
                 commands.at(3).scalar_14 =
                     script_random.signed_unit() * command->operand_00;
                 break;
-            case 7: {
+            case BulletAimMode::explicit_or_player_aim_with_random_speed: {
                 float target_angle;
                 if (command->operand_00 <= native_selector_min) {
                     target_angle = static_cast<float>(angle);
@@ -313,45 +346,45 @@ void Bullet::run_extended_commands() {
                         position, 0.0f, -1, nullptr);
                 }
 
-                switch (bullet_styles[bullet_type].cancel_type) {
-                case 0:
+                switch (static_cast<BulletCancelBehavior>(bullet_styles[bullet_type].cancel_type)) {
+                case BulletCancelBehavior::color_index_pair:
                     cancel_script = static_cast<std::int32_t>(bullet_color_index) * 2 + 6;
                     break;
-                case 1:
+                case BulletCancelBehavior::per_color_script:
                     cancel_script = bullet_color_index < 8 ? bullet_cancel_scripts_by_color[bullet_color_index] : 0;
                     break;
-                case 2:
+                case BulletCancelBehavior::no_cancel_script:
                     cancel_script = -1;
                     flags.bits |= 0x10;
                     break;
-                case 3:
+                case BulletCancelBehavior::fixed_script_12:
                     cancel_script = 0x12;
                     break;
-                case 4:
+                case BulletCancelBehavior::fixed_script_08:
                     cancel_script = 8;
                     break;
-                case 5:
+                case BulletCancelBehavior::fixed_script_0e:
                     cancel_script = 0x0e;
                     break;
-                case 6:
+                case BulletCancelBehavior::color_entry_script:
                     cancel_script = bullet_color_index < 16
                         ? static_cast<std::int32_t>(bullet_styles[bullet_type].colors[bullet_color_index].words[3])
                         : 0;
                     flags.bits |= 0x10;
                     break;
-                case 7:
+                case BulletCancelBehavior::fixed_script_107:
                     cancel_script = 0x107;
                     flags.bits |= 0x10;
                     break;
-                case 8:
+                case BulletCancelBehavior::fixed_script_10a:
                     cancel_script = 0x10a;
                     flags.bits |= 0x10;
                     break;
-                case 9:
+                case BulletCancelBehavior::fixed_script_10d:
                     cancel_script = 0x10d;
                     flags.bits |= 0x10;
                     break;
-                case 10:
+                case BulletCancelBehavior::fixed_script_116:
                     cancel_script = 0x116;
                     flags.bits |= 0x10;
                     break;
