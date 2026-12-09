@@ -428,13 +428,13 @@ void Bullet::run_extended_commands() {
                         aim_angle_step, aim_speed_step);
                     parameters.speed = native_selector_min >= command->operand_04
                         ? speed : command->operand_04;
-                    parameters.field_14 = command->operand_08;
+                    parameters.initial_length = command->operand_08;
                     parameters.length = command->operand_0c;
                     command += 1;
                     ++extended_command_index;
                     parameters.flags |= 1;
-                    parameters.field_48 = command->operand_10_word;
-                    parameters.field_4c = command->operand_14_word;
+                    parameters.initial_sound = command->operand_10_word;
+                    parameters.motion_sound = command->operand_14_word;
                     parameters.length_limit = command->operand_00;
                     parameters.width = command->operand_04;
                     parameters.radial_offset = command->operand_08;

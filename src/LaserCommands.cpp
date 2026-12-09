@@ -111,7 +111,7 @@ std::int32_t LaserCurveInf::advance_command2() {
 std::int32_t LaserLineInf::advance_command3() {
     float new_speed;
     if (commands.at(3).timer.at_least(commands.at(3).word_30)) {
-        if (parameters.field_4c >= 0) process_sound.request_effect(parameters.field_4c, 0);
+        if (parameters.motion_sound >= 0) process_sound.request_effect(parameters.motion_sound, 0);
         ++commands.at(3).word_38;
         float a_delta = commands.at(3).scalar_14;
         float prior_angle = angle;

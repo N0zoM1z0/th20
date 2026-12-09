@@ -64,7 +64,8 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
 
     timer_6ac = 30;
     timer_6bc = 3;
-    if (parameters.field_48 >= 0) process_sound.request_effect_at(parameters.field_48, 0.0f);
+    if (parameters.initial_sound >= 0)
+        process_sound.request_effect_at(parameters.initial_sound, 0.0f);
 
     timer_38 = 0;
     timer_48 = 0;
@@ -75,7 +76,7 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
         position.x += offset.x;
         position.y += offset.y;
     }
-    field_74 = parameters.field_14;
+    field_74 = parameters.initial_length;
     speed = parameters.width;
     field_7c = parameters.speed;
     angle = parameters.angle;

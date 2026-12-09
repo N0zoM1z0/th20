@@ -41,7 +41,7 @@ split_remaining:
                 ++span;
             }
             LaserType0Parameters child;
-            child.length = child.field_14 = static_cast<float>(span) * native_screen_top_16_56cd90;
+            child.length = child.initial_length = static_cast<float>(span) * native_screen_top_16_56cd90;
             child.position = position + step * static_cast<float>(start);
             child.speed = native_screen_duration_8_56d7bc;
             child.angle = angle;
@@ -51,8 +51,8 @@ split_remaining:
             child.length_limit = parameters.length_limit - static_cast<float>(start) * native_screen_top_16_56cd90;
             child.flags_alias_34.bit_0 = (parameters.flags >> 1) & 1u;
             child.radial_offset = 0.0f;
-            child.field_48 = -1;
-            child.field_4c = -1;
+            child.initial_sound = -1;
+            child.motion_sound = -1;
             child.view_index = view_index;
             context->laser_controller()->create_laser(0, &child);
         }

@@ -22,17 +22,17 @@ struct LaserType0FlagFields {
 };
 static_assert(sizeof(LaserType0FlagFields) == 4);
 
-// Four real dispatcher temporaries, with separate command-vector lifetimes.
-// Neutral field names retain unresolved opcode-specific roles.
+// Type-0 line-laser parameters. initial_length seeds the live endpoint;
+// initial_sound plays on creation and motion_sound on command/reflection events.
 struct LaserType0Parameters {
     Vector3 position;
-    float angle, length, field_14, length_limit, width, speed;
+    float angle, length, initial_length, length_limit, width, speed;
     std::uint32_t type, color;
     float radial_offset;
     std::uint32_t command_index;
     union { LaserType0FlagFields flags_alias_34; std::uint32_t flags; };
     std::pmr::vector<BulletCommand> commands;
-    std::int32_t field_48, field_4c, view_index;
+    std::int32_t initial_sound, motion_sound, view_index;
     LaserType0Parameters() noexcept;
     ~LaserType0Parameters();
     LaserType0Parameters& operator=(const LaserType0Parameters&);
@@ -149,6 +149,7 @@ static_assert(sizeof(LaserType3Parameters) == 0x50);
 // lane at Laser+0x704 and the scalar lane at Laser+0x714, although their
 // type-specific meanings differ (velocity/vector vs. angle/width/etc.).
 static_assert(offsetof(LaserType0Parameters, angle) == 0x0c);
+static_assert(offsetof(LaserType0Parameters, initial_length) == 0x14);
 static_assert(offsetof(LaserType1Parameters, velocity) == 0x0c);
 static_assert(offsetof(LaserType2Parameters, angle) == 0x0c);
 static_assert(offsetof(LaserType3Parameters, vector_0c) == 0x0c);
@@ -156,6 +157,8 @@ static_assert(offsetof(LaserType0Parameters, width) == 0x1c);
 static_assert(offsetof(LaserType1Parameters, angular_velocity) == 0x1c);
 static_assert(offsetof(LaserType2Parameters, color) == 0x1c);
 static_assert(offsetof(LaserType3Parameters, field_1c) == 0x1c);
+static_assert(offsetof(LaserType0Parameters, initial_sound) == 0x48);
+static_assert(offsetof(LaserType0Parameters, motion_sound) == 0x4c);
 static_assert(offsetof(LaserType0Parameters, commands) == 0x38);
 static_assert(offsetof(LaserType1Parameters, commands) == 0x60);
 static_assert(offsetof(LaserType2Parameters, flags) == 0x28);

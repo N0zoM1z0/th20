@@ -108,13 +108,13 @@ bool execute_enemy_laser_opcode(EnemyState& state, std::int32_t opcode) {
         laser.color = record.parameters.color;
         laser.angle = normalize_angle(record.parameters.angle);
         laser.speed = record.parameters.speed;
-        laser.field_14 = record.parameters.position.x;
+        laser.initial_length = record.parameters.position.x;
         laser.length = record.parameters.position.y;
         laser.length_limit = record.parameters.position.z;
         laser.width = metadata.field_14;
         laser.flags = metadata.field_34 | 1u;
-        laser.field_48 = metadata.sound;
-        laser.field_4c = metadata.alternate_sound;
+        laser.initial_sound = metadata.sound;
+        laser.motion_sound = metadata.alternate_sound;
         laser.radial_offset = metadata.radial_spawn_offset;
         laser.view_index = static_cast<std::int32_t>(state.field_2e8);
 

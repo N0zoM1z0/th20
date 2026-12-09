@@ -77,8 +77,8 @@ std::int32_t LaserLineInf::slot_6c() {
         }
         if (changed != 0) {
             active_command_words.low &= ~0x40u;
-            if (parameters.field_4c >= 0)
-                process_sound.request_effect(parameters.field_4c, 0);
+            if (parameters.motion_sound >= 0)
+                process_sound.request_effect(parameters.motion_sound, 0);
             return 1;
         }
     }

@@ -60,8 +60,8 @@ void LaserLineInf::slot_08() {
             commands.at(1).word_30 = command->operand_10_word;
             polar(commands.at(1).vector_24, commands.at(1).scalar_14,
                   commands.at(1).scalar_10);
-            if (command_index != 0 && parameters.field_4c >= 0)
-                process_sound.request_effect(parameters.field_4c, 0);
+            if (command_index != 0 && parameters.motion_sound >= 0)
+                process_sound.request_effect(parameters.motion_sound, 0);
             break;
         case 21:
             active_command_words.low |= 0x200000;
@@ -73,8 +73,8 @@ void LaserLineInf::slot_08() {
             commands.at(10).word_30 = command->operand_10_word;
             polar(commands.at(10).vector_24, commands.at(10).scalar_14,
                   commands.at(10).scalar_10);
-            if (command_index != 0 && parameters.field_4c >= 0)
-                process_sound.request_effect(parameters.field_4c, 0);
+            if (command_index != 0 && parameters.motion_sound >= 0)
+                process_sound.request_effect(parameters.motion_sound, 0);
             break;
         case 3:
             active_command_words.low |= 8;
@@ -82,8 +82,8 @@ void LaserLineInf::slot_08() {
             commands.at(2).scalar_14 = command->operand_04;
             commands.at(2).timer = 0;
             commands.at(2).word_30 = command->operand_10_word;
-            if (command_index != 0 && parameters.field_4c >= 0)
-                process_sound.request_effect(parameters.field_4c, 0);
+            if (command_index != 0 && parameters.motion_sound >= 0)
+                process_sound.request_effect(parameters.motion_sound, 0);
             break;
         case 4: {
             active_command_words.low |= 0x10;

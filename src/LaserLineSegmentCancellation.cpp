@@ -48,7 +48,7 @@ std::int32_t LaserLineInf::cancel_segments(std::uint8_t* mask, std::int32_t coun
                 ++span;
             }
             LaserType0Parameters child(parameters);
-            child.length = child.field_14 = static_cast<float>(span) * native_screen_top_16_56cd90;
+            child.length = child.initial_length = static_cast<float>(span) * native_screen_top_16_56cd90;
             if (child.length > native_screen_top_16_56cd90 * 1.5f) {
                 child.position = original_position + step * static_cast<float>(start);
                 context->laser_controller()->create_laser(0, &child);

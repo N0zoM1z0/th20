@@ -5,15 +5,15 @@
 namespace th20 {
 
 LaserType0Parameters::LaserType0Parameters() noexcept
-    : angle(0), length(0), field_14(0), length_limit(0), width(0), speed(0),
+    : angle(0), length(0), initial_length(0), length_limit(0), width(0), speed(0),
       type(0), color(0), radial_offset(0), command_index(0), flags(0),
-      field_48(0), field_4c(0), view_index(0) {}
+      initial_sound(0), motion_sound(0), view_index(0) {}
 LaserType0Parameters::~LaserType0Parameters() = default;
 LaserType0Parameters& LaserType0Parameters::operator=(const LaserType0Parameters& other) {
     position=other.position;
     angle=other.angle;
     length=other.length;
-    field_14=other.field_14;
+    initial_length=other.initial_length;
     length_limit=other.length_limit;
     width=other.width;
     speed=other.speed;
@@ -24,8 +24,8 @@ LaserType0Parameters& LaserType0Parameters::operator=(const LaserType0Parameters
     flags_alias_34=other.flags_alias_34;
     flags=other.flags;
     commands=other.commands;
-    field_48=other.field_48;
-    field_4c=other.field_4c;
+    initial_sound=other.initial_sound;
+    motion_sound=other.motion_sound;
     view_index=other.view_index;
     return *this;
 }
