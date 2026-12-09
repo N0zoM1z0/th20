@@ -3198,3 +3198,26 @@ relocation replay after the final source edit still match 12,140/12,140 body
 bytes, 2,490/2,490 instruction heads, 210/210 direct calls, 130/130 internal
 branches, 1,127/1,127 ordered stack references, 53/53 switch destinations,
 38/38 HIGHLOW and 210/210 REL32 targets, with the original 0x534 frame.
+
+
+## 2026-12-09: close the Type-0/Type-1 segment flag bridge
+
+Opcode 27 Type-0 Line Laser creation now ORs the named
+`laser_type0_flag_bit_0` into its parameter word instead of using a literal.
+The matching Type-1 `laser_type1_child_segment_flag` is 0x2; the Infinite
+segment cancellation path copies `(parameters.flags >> 1) & 1` into the child
+Type-0 bit-0 field. The Type-0 name is deliberately neutral: the transfer is
+confirmed, but the full runtime meaning of Type-0 bit 0 has not been promoted
+beyond that evidence.
+
+Three compile-time assertions verify that Type-1 operand_1C's low-byte flags,
+8-bit command index and bit-16 cancel flag have pairwise-disjoint masks. The
+source commits are 42ed84fd (name Type0 laser segment flag) and 6f12985f
+(assert packed laser operand masks).
+
+The full-context MSVC 19.44 LTCG build and focused parent relocation replay
+were rerun. They remain 12,140/12,140 body bytes, 2,490/2,490 instruction
+heads, 210/210 direct calls, 130/130 internal branches, 1,127/1,127 ordered
+stack references, 53/53 switch destinations, 38/38 HIGHLOW and 210/210
+REL32. The original 0x534 stack frame is unchanged. Canonical Factory
+acceptance remains a separate gate.

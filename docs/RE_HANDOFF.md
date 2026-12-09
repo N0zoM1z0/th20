@@ -338,3 +338,25 @@ stack frame. A temporary selector-local rename with a changed operand load
 order was rejected when it altered the stack-reference order; the native load
 order was restored before committing. The failed opcode-13 pointer-alias
 experiment also remains reverted.
+
+
+The 2026-12-09 follow-up to the locked parent adds two small but evidence-led
+semantic improvements. Opcode 27 Type-0 line creation now uses the named
+`laser_type0_flag_bit_0` instead of a raw `1`; the corresponding Type-1
+`laser_type1_child_segment_flag` is bit 1 and is copied by
+LaserInfiniteInf::cancel_segments into Type-0 bit 0 when Infinite segments
+split. The bit name intentionally remains neutral because the complete
+runtime meaning of Type-0 bit 0 is not yet fully identified. Three compile-time
+assertions prove that the packed Type-1 low-byte flags, command-index byte and
+bit-16 cancel flag do not overlap.
+
+The corresponding commits are:
+- 42ed84fd — gpt-web: name Type0 laser segment flag
+- 6f12985f — gpt-web: assert packed laser operand masks
+
+The pinned full-context parent rebuild and focused relocation replay after
+both changes remain 12,140/12,140 body bytes, 2,490/2,490 instruction heads,
+210/210 calls, 130/130 internal branches, 1,127/1,127 stack references,
+53/53 switch destinations, 38/38 HIGHLOW and 210/210 REL32. The frame remains
+0x534. These are local build/replay diagnostics, not a Factory canonical
+exact receipt.
