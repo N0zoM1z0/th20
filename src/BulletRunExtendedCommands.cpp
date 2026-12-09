@@ -462,7 +462,7 @@ void Bullet::run_extended_commands() {
                     parameters.position = position;
                     parameters.type = command->operand_14_word;
                     parameters.color = command->operand_18_word;
-                    const std::uint32_t cancel_after_fire = command->operand_1c_word;
+                    const std::uint32_t cancel_after_create = command->operand_1c_word;
                     const float aim_speed_step = command[1].operand_0c;
                     const float aim_angle_step = command->operand_00;
                     parameters.angle = select_bullet_aim(
@@ -483,7 +483,7 @@ void Bullet::run_extended_commands() {
                     parameters.command_index = command->operand_18_word;
                     context->laser_controller()->create_laser(0, &parameters);
                     ++extended_command_index;
-                    if (cancel_after_fire != 0) {
+                    if (cancel_after_create != 0) {
                         cancel(0);
                         continue;
                     }
@@ -499,7 +499,7 @@ void Bullet::run_extended_commands() {
                     parameters.position = position;
                     parameters.type = command->operand_14_word;
                     parameters.color = command->operand_18_word;
-                    const std::int32_t cancel_after_fire =
+                    const std::int32_t cancel_after_create =
                         static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_cancel_after_create_mask) >> 16;
                     parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_command_index_mask) >> 8;
                     float target_angle;
@@ -531,7 +531,7 @@ void Bullet::run_extended_commands() {
                     parameters.radial_offset = command->operand_04;
                     context->laser_controller()->create_laser(1, &parameters);
                     ++extended_command_index;
-                    if (cancel_after_fire != 0) {
+                    if (cancel_after_create != 0) {
                         cancel(0);
                         continue;
                     }
