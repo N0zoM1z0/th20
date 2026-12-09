@@ -2539,3 +2539,25 @@ restored to the default-break checkpoint. The sole remaining focused
 mismatch is still the native range edge at +0x0151: its destination must
 be +0x2F35 while the unreferenced natural five-byte default block at +0x2C47
 remains emitted and the entire function layout stays fixed.
+
+## 2026-12-09: split shared no-op cases from the default edge
+
+A useful source-shape control separates the three primary no-op opcodes
+(5/14/28) from the default arm:
+
+- Changing cases 5/14/28 from the shared increment goto to ordinary switch
+  breaks while retaining default break preserves 12,140 bytes / 2,490
+  instruction heads, 210/210 call positions, 1,127/1,127 ordered stack
+  references, and the 0x534 frame. The primary table is only 31/34 exact:
+  those three entries no longer target the native common increment.
+- Keeping those three cases as ordinary breaks but changing default to an
+  explicit goto to the common increment restores all 34/34 primary table
+  destinations, plus 8/8 and 11/11 nested destinations. The full 12,140-byte
+  body, 2,490 instruction heads, all 210 call positions, all 1,127 stack
+  references, and frame are again exact. The only internal branch mismatch
+  remains +0x0151 -> +0x2C47 instead of native +0x2F35.
+
+This proves the 5/14/28 table aliases can be restored without their explicit
+shared goto. It does not change the default range-edge lowering, so the
+variant is discarded and the production source remains the prior
+default-break checkpoint.
