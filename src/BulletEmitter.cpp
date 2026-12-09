@@ -293,7 +293,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     // Original writes zero to Bullet+0x3C, then the full 32-bit
     // metadata+0x44 word to Bullet+0x38. Prior source incorrectly
     // read a signed byte from metadata+0x48 and skipped the clear.
-    bullet->field_3c=0;
+    bullet->command_loop_remaining=0;
     bullet->extended_command_index=metadata_source->field_44;
     // Original out-of-range (0x004825A5) and non-opcode-1 (0x004825CD)
     // branches share ONE native interrupt(2) site at 0x004826AC,

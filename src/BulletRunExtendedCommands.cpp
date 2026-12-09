@@ -508,14 +508,14 @@ void Bullet::run_extended_commands() {
         case 16: {
             if (command->operand_14 <= 0) {
                 extended_command_index = command->operand_10_word;
-            } else if (field_3c == 0) {
-                field_3c = command->operand_14;
+            } else if (command_loop_remaining == 0) {
+                command_loop_remaining = command->operand_14;
                 extended_command_index = command->operand_10_word;
-            } else if (field_3c == 1) {
-                field_3c = 0;
+            } else if (command_loop_remaining == 1) {
+                command_loop_remaining = 0;
                 break;
             } else {
-                --field_3c;
+                --command_loop_remaining;
                 extended_command_index = command->operand_10_word;
             }
             continue;
