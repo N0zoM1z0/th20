@@ -599,7 +599,7 @@ void Bullet::run_extended_commands() {
             ++field_38;
             continue;
         default:
-            goto increment_command;
+            break;
         case 23: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
