@@ -393,16 +393,12 @@ void Bullet::run_extended_commands() {
                 ++extended_command_index;
                 parameters.type = command->operand_10_word;
                 parameters.color = command->operand_14_word;
-                union CancelAfterFire {
-                    float real;
-                    std::uint32_t bits;
-                } cancel_after_fire;
-                cancel_after_fire.bits = command->operand_18_word;
+                const std::uint32_t cancel_after_fire = command->operand_18_word;
                 spawned->commands = metadata.get()->commands;
                 context->bullet_controller()->fire(
                     parameters, std::move(spawned_metadata));
                 ++extended_command_index;
-                if (cancel_after_fire.bits != 0) {
+                if (cancel_after_fire != 0) {
                     cancel(0);
                     continue;
                 }
