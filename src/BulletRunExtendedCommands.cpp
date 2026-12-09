@@ -451,6 +451,9 @@ void Bullet::run_extended_commands() {
                 shot_parameters.type = command->operand_10_word;
                 shot_parameters.color = command->operand_14_word;
                 const std::uint32_t cancel_after_fire = command->operand_18_word;
+                // Copy only the command program. The new metadata keeps its
+                // constructor sound defaults (21 / 38): fire() plays sound,
+                // while BulletEmitter assigns alternate_sound to each Bullet.
                 spawned_shot_metadata->commands = metadata.get()->commands;
                 context->bullet_controller()->fire(
                     shot_parameters, std::move(spawned_metadata));
