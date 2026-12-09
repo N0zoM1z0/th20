@@ -649,6 +649,8 @@ void Bullet::run_extended_commands() {
         case 28:
             goto increment_command;
         }
+        // Keep the primary switch without a default: the native unsigned
+        // range-check edge joins this shared increment tail directly.
     increment_command:
         ++extended_command_index;
     }
