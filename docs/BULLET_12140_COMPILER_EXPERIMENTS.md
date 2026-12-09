@@ -2613,3 +2613,52 @@ Exactness is not yet claimed. The 38 HIGHLOW target values still require
 complete canonical relocation-target replay and an accepted factory receipt.
 The focused source/layout breakthrough is complete, but this parent remains
 locked as the sole active function until that final gate passes.
+
+## 2026-12-09: native negative-990 global and complete relocation replay
+
+A full HIGHLOW-target audit found a real semantic mismatch that the earlier
+layout-only and masked-byte checks could not detect. Native operands at
+function offsets +0x2832 and +0x2868 both reference 0x0056FD74. The original
+PE stores the float bit pattern 0xC4778000 there (-990.0f), and Ghidra shows
+six readers, including both sites in this parent. The previous source used
+-998.0f (0xC4798000), which was wrong.
+
+The correction is now maintained as natural C++:
+
+- src/NativeFloatGlobals.cpp defines native_minus_990 as -990.0f;
+- src/BulletRunExtendedCommands.cpp declares and uses native_minus_990 at
+  both comparisons;
+- config/known-globals.csv records the native data identity at 0x0056FD74.
+
+The pinned LTCG build retains the exact parent layout: 12,140 bytes,
+2,490 instruction heads, 210 direct-call positions, 130 internal direct
+branches, 1,127 ordered stack references, 34/34 + 8/8 + 11/11 switch
+destinations, and the 0x534 frame.
+
+The relocation verifier was upgraded from masking relocation fields to
+actually replaying every target. It resolves the 38 HIGHLOW fields through
+the native symbol/global manifests, local switch labels, PE load-config
+security-cookie address, literal contents, and the function-specific EH
+handler signature. It resolves all 210 REL32 calls through the pinned link
+map and native function ownership. It then rewrites those fields to native
+addresses and compares the complete function body.
+
+Current result:
+
+- 38/38 HIGHLOW target fields replayed;
+- 210/210 REL32 call targets replayed;
+- 12,140/12,140 complete function bytes identical after relocation replay;
+- focused layout verifier PASS;
+- 20 native global-reference sites checked, zero ImageBase collapses;
+- 210 call roles mapped, zero unresolved roles.
+
+The source/global correction is committed at 79418fe4
+(gpt-web: restore native negative 990 threshold). The full relocation replay
+verifier is committed at aeb7816a
+(gpt-web: replay all parent relocation targets).
+
+This is a complete local relocation-replayed body match, but it is not yet a
+factory-accepted canonical receipt: the factory currently exposes zero
+source_present and zero codegen_exact claim candidates for this parent.
+Therefore the function remains the sole locked focus; no next function may
+be selected until the canonical acceptance gate is available and passes.
