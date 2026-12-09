@@ -62,6 +62,11 @@ enum class BulletCancelBehavior : std::uint32_t {
     fixed_script_116 = 10,
 };
 static_assert(sizeof(BulletCancelBehavior) == sizeof(std::uint32_t));
+
+// Opcode 9 reuses bit 15 in two different operands for distinct actions.
+constexpr std::uint32_t opcode9_enemy_animation_script_flag = 0x8000u;
+constexpr std::uint32_t opcode9_interrupt_animation_mode2_flag = 0x8000u;
+constexpr std::int32_t opcode9_payload_mask = 0x7fff;
 }
 
 extern const float native_screen_rect_inner_width_384_56cda4;
@@ -309,21 +314,21 @@ void Bullet::run_extended_commands() {
             ++extended_command_index;
             continue;
         case 9: {
-            if ((command->operand_10_word & 0x8000u) != 0) {
+            if ((command->operand_10_word & opcode9_enemy_animation_script_flag) != 0) {
                 animation->reset();
                 EnemyController* controller = context->enemy_controller();
                 const std::int32_t enemy_type =
-                    static_cast<std::int32_t>(command->operand_10_word & 0x7fffu);
+                    static_cast<std::int32_t>(command->operand_10_word & opcode9_payload_mask);
                 auto* animation_file =
                     controller->animation_file(enemy_type);
                 const std::int32_t enemy_script =
-                    static_cast<std::int32_t>(command->operand_14_word & 0x7fffu);
+                    static_cast<std::int32_t>(command->operand_14_word & opcode9_payload_mask);
                 Animation* const script_animation = animation;
                 animation_file->load_script(script_animation, enemy_script);
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
             } else {
                 bullet_type = static_cast<std::int16_t>(command->operand_10_word);
-                bullet_color_index = static_cast<std::int16_t>(command->operand_14) & 0x7fff;
+                bullet_color_index = static_cast<std::int16_t>(command->operand_14) & opcode9_payload_mask;
                 const float radius = bullet_radius(command->operand_10);
                 size.y = radius;
                 size.x = radius;
@@ -389,7 +394,7 @@ void Bullet::run_extended_commands() {
                     flags.bits |= 0x10;
                     break;
                 }
-                if ((command->operand_14_word & 0x8000u) != 0)
+                if ((command->operand_14_word & opcode9_interrupt_animation_mode2_flag) != 0)
                     interrupt_animation_mode2(animation);
             }
             ++extended_command_index;
