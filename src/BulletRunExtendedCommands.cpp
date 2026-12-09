@@ -132,13 +132,13 @@ void Bullet::run_extended_commands() {
         case 2: {
             command_flags.words.low |= 4;
             commands.at(1).scalar_10 = command->operand_00;
-            const float aim_angle_step = command->operand_08;
-            const float aim_speed_step = command->operand_04;
+            const float aim_deviation = command->operand_08;
+            const float aim_direction_code = command->operand_04;
             const float current_angle = static_cast<float>(angle);
             const std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
-                aim_speed_step, aim_angle_step);
+                aim_direction_code, aim_deviation);
             commands.at(1).scalar_14 = target_angle;
             commands.at(1).timer = 0;
             commands.at(1).word_30 = command->operand_10_word;
@@ -155,13 +155,13 @@ void Bullet::run_extended_commands() {
             const float step = (command->operand_00 * speed - speed) /
                 static_cast<float>(command->operand_10);
             commands.at(1).scalar_10 = step;
-            const float aim_angle_step = command->operand_08;
-            const float aim_speed_step = command->operand_04;
+            const float aim_deviation = command->operand_08;
+            const float aim_direction_code = command->operand_04;
             const float current_angle = static_cast<float>(angle);
             const std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
-                aim_speed_step, aim_angle_step);
+                aim_direction_code, aim_deviation);
             commands.at(1).scalar_14 = target_angle;
             commands.at(1).timer = 0;
             commands.at(1).word_30 = command->operand_10_word;
@@ -178,13 +178,13 @@ void Bullet::run_extended_commands() {
             const float step = (command->operand_00 - speed) /
                 static_cast<float>(command->operand_10);
             commands.at(10).scalar_10 = step;
-            const float aim_angle_step = command->operand_08;
-            const float aim_speed_step = command->operand_04;
+            const float aim_deviation = command->operand_08;
+            const float aim_direction_code = command->operand_04;
             const float current_angle = static_cast<float>(angle);
             const std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
-                aim_speed_step, aim_angle_step);
+                aim_direction_code, aim_deviation);
             commands.at(10).scalar_14 = target_angle;
             commands.at(10).timer = 0;
             commands.at(10).word_30 = command->operand_10_word;
@@ -213,13 +213,13 @@ void Bullet::run_extended_commands() {
             else
                 selected_speed = speed;
             commands.at(3).scalar_10 = selected_speed;
-            float aim_angle_step = command->operand_08;
-            float aim_speed_step = command->operand_00;
+            float aim_deviation = command->operand_08;
+            float aim_direction_code = command->operand_00;
             const float current_angle = static_cast<float>(angle);
             std::int32_t aim_view_index = view_index;
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
-                aim_speed_step, aim_angle_step);
+                aim_direction_code, aim_deviation);
             switch (static_cast<BulletAimMode>(command->operand_18)) {
             case BulletAimMode::selected_aim:
                 commands.at(3).scalar_14 = target_angle;
@@ -475,11 +475,11 @@ void Bullet::run_extended_commands() {
                     line_laser_parameters.type = command->operand_14_word;
                     line_laser_parameters.color = command->operand_18_word;
                     const std::uint32_t cancel_after_create = command->operand_1c_word;
-                    const float aim_speed_step = command[1].operand_0c;
-                    const float aim_angle_step = command->operand_00;
+                    const float aim_deviation = command[1].operand_0c;
+                    const float aim_direction_code = command->operand_00;
                     line_laser_parameters.angle = select_bullet_aim(
                         view_index, static_cast<float>(angle), position,
-                        aim_angle_step, aim_speed_step);
+                        aim_direction_code, aim_deviation);
                     line_laser_parameters.speed = native_selector_min >= command->operand_04
                         ? speed : command->operand_04;
                     line_laser_parameters.initial_length = command->operand_08;
