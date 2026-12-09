@@ -80,7 +80,7 @@ constexpr std::uint32_t opcode27_type1_flags_mask = 0x000000ffu;
 constexpr std::uint32_t opcode27_type1_command_index_mask = 0x0000ff00u;
 constexpr std::uint32_t opcode27_type1_cancel_after_create_mask = 0x00010000u;
 // This bit is copied to child Type-0 flag bit 0 when Infinite segments split.
-constexpr std::uint32_t laser_type1_split_segment_flag = 0x2u;
+constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
 }
 
 extern const float native_screen_rect_inner_width_384_56cda4;
@@ -500,8 +500,10 @@ void Bullet::run_extended_commands() {
                 {
                     LaserType1Parameters parameters;
                     parameters.commands = metadata.get()->commands;
+                    // Packed bit 0 makes the Infinite laser follow the selected enemy.
                     parameters.flags = command->operand_1c_word & opcode27_type1_flags_mask;
-                    parameters.flags |= laser_type1_split_segment_flag;
+                    // Bit 1 is forwarded to Type-0 bit 0 when segments split.
+                    parameters.flags |= laser_type1_child_segment_flag;
                     parameters.position = position;
                     parameters.type = command->operand_14_word;
                     parameters.color = command->operand_18_word;
