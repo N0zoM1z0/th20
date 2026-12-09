@@ -67,6 +67,14 @@ static_assert(sizeof(BulletCancelBehavior) == sizeof(std::uint32_t));
 constexpr std::uint32_t opcode9_enemy_animation_script_flag = 0x8000u;
 constexpr std::uint32_t opcode9_interrupt_animation_mode2_flag = 0x8000u;
 constexpr std::int32_t opcode9_payload_mask = 0x7fff;
+
+// Opcode 27 Type-1 packs its low-byte flags, command cursor and
+// cancel-after-create bit into one operand word.
+constexpr std::uint32_t opcode27_type1_flags_mask = 0x000000ffu;
+constexpr std::uint32_t opcode27_type1_command_index_mask = 0x0000ff00u;
+constexpr std::uint32_t opcode27_type1_cancel_after_create_mask = 0x00010000u;
+// This bit is copied to child Type-0 flag bit 0 when Infinite segments split.
+constexpr std::uint32_t laser_type1_split_segment_flag = 0x2u;
 }
 
 extern const float native_screen_rect_inner_width_384_56cda4;
@@ -486,14 +494,14 @@ void Bullet::run_extended_commands() {
                 {
                     LaserType1Parameters parameters;
                     parameters.commands = metadata.get()->commands;
-                    parameters.flags = command->operand_1c_word & 0xffu;
-                    parameters.flags |= 2;
+                    parameters.flags = command->operand_1c_word & opcode27_type1_flags_mask;
+                    parameters.flags |= laser_type1_split_segment_flag;
                     parameters.position = position;
                     parameters.type = command->operand_14_word;
                     parameters.color = command->operand_18_word;
                     const std::int32_t cancel_after_fire =
-                        static_cast<std::int32_t>(command->operand_1c_word & 0x10000u) >> 16;
-                    parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & 0xff00u) >> 8;
+                        static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_cancel_after_create_mask) >> 16;
+                    parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_command_index_mask) >> 8;
                     float target_angle;
                     if (native_selector_min >= command->operand_00) {
                         target_angle = static_cast<float>(angle);
