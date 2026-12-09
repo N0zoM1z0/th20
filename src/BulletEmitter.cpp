@@ -221,8 +221,8 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->scale=native_one;
     bullet->interpolation_474.stop();
     polar(bullet->velocity,heading,speed);
-    bullet->field_4e=static_cast<std::int16_t>(shot.color);
-    bullet->field_4c=static_cast<std::int16_t>(shot.type);
+    bullet->bullet_color_index=static_cast<std::int16_t>(shot.color);
+    bullet->bullet_type=static_cast<std::int16_t>(shot.type);
     bullet->field_54=0;
     bullet->flags.bits&=~8u;
     bullet->flags.bits&=~4u;
@@ -271,8 +271,8 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         // Original +0xB48/+0xB74 sign-extends the *stored Bullet type*
         // at +0x4C, not the 32-bit ShotParameters.type, before each
         // independently indexed 0x158-byte style/palette read.
-        bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->field_4c)].colors[shot.color].words[3];
-        bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->field_4c)].colors[shot.color].words[4];
+        bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[3];
+        bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[4];
         bullet->flags.bits|=0x10u;break;
       case 7: bullet->cancel_script=263;bullet->flags.bits|=0x10u;break;
       case 8: bullet->cancel_script=266;bullet->flags.bits|=0x10u;break;

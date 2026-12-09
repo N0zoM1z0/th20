@@ -22,8 +22,8 @@ void Animation::interrupt(std::int32_t event) {
     if (callback) callback->interrupt(event);
     base.field_438 = event;
 }
-std::int32_t Bullet::type() const { return field_4c; }
-std::int32_t Bullet::color_index() const { return field_4e; }
+std::int32_t Bullet::type() const { return bullet_type; }
+std::int32_t Bullet::color_index() const { return bullet_color_index; }
 std::int32_t bullet_animation_script(Animation* animation, std::int32_t script) {
     Bullet* bullet = static_cast<Bullet*>(animation->user_data);
     if (static_cast<std::int32_t>(bullet_styles[bullet->type()].colors[0].words[0]) >= 0)

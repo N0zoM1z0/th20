@@ -72,7 +72,7 @@ struct Bullet {
     std::int32_t sound_effect_index;
     std::uint32_t draw_group;
     float scale;
-    std::int16_t field_4c,field_4e;
+    std::int16_t bullet_type,bullet_color_index;
     std::int32_t state;
     std::uint32_t field_54;
     BulletStyle* style;
@@ -182,6 +182,8 @@ BulletController* bullet_controller(std::int32_t index);
 static_assert(sizeof(Bullet)==0x528);
 static_assert(offsetof(Bullet,extended_command_index)==0x38);
 static_assert(offsetof(Bullet,sound_effect_index)==0x40);
+static_assert(offsetof(Bullet,bullet_type)==0x4c);
+static_assert(offsetof(Bullet,bullet_color_index)==0x4e);
 static_assert(offsetof(Bullet,command_flags)==0x90);
 static_assert(sizeof(BulletCommandFlags)==8);
 static_assert(sizeof(BulletFlags)==4);

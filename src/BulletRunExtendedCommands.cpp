@@ -289,12 +289,12 @@ void Bullet::run_extended_commands() {
                 animation_file->load_script(script_animation, enemy_script);
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
             } else {
-                field_4c = static_cast<std::int16_t>(command->operand_10_word);
-                field_4e = static_cast<std::int16_t>(command->operand_14) & 0x7fff;
+                bullet_type = static_cast<std::int16_t>(command->operand_10_word);
+                bullet_color_index = static_cast<std::int16_t>(command->operand_14) & 0x7fff;
                 const float radius = bullet_radius(command->operand_10);
                 size.y = radius;
                 size.x = radius;
-                draw_group = bullet_styles[field_4c].draw_group;
+                draw_group = bullet_styles[bullet_type].draw_group;
 
                 animation->reset();
                 animation->set_field_5e0(bullet_animation_script);
@@ -313,12 +313,12 @@ void Bullet::run_extended_commands() {
                         position, 0.0f, -1, nullptr);
                 }
 
-                switch (bullet_styles[field_4c].cancel_type) {
+                switch (bullet_styles[bullet_type].cancel_type) {
                 case 0:
-                    cancel_script = static_cast<std::int32_t>(field_4e) * 2 + 6;
+                    cancel_script = static_cast<std::int32_t>(bullet_color_index) * 2 + 6;
                     break;
                 case 1:
-                    cancel_script = field_4e < 8 ? bullet_cancel_scripts_by_color[field_4e] : 0;
+                    cancel_script = bullet_color_index < 8 ? bullet_cancel_scripts_by_color[bullet_color_index] : 0;
                     break;
                 case 2:
                     cancel_script = -1;
@@ -334,8 +334,8 @@ void Bullet::run_extended_commands() {
                     cancel_script = 0x0e;
                     break;
                 case 6:
-                    cancel_script = field_4e < 16
-                        ? static_cast<std::int32_t>(bullet_styles[field_4c].colors[field_4e].words[3])
+                    cancel_script = bullet_color_index < 16
+                        ? static_cast<std::int32_t>(bullet_styles[bullet_type].colors[bullet_color_index].words[3])
                         : 0;
                     flags.bits |= 0x10;
                     break;
@@ -632,7 +632,7 @@ void Bullet::run_extended_commands() {
             continue;
         case 29: {
             if (command->operand_00 < 0.0f) {
-                const float radius = bullet_radius(field_4c);
+                const float radius = bullet_radius(bullet_type);
                 size.y = radius;
                 size.x = radius;
             } else {
