@@ -2561,3 +2561,55 @@ This proves the 5/14/28 table aliases can be restored without their explicit
 shared goto. It does not change the default range-edge lowering, so the
 variant is discarded and the production source remains the prior
 default-break checkpoint.
+
+## 2026-12-09: restore the orphaned switch block with natural C++
+
+The remaining +0x0151 mismatch is now resolved in maintained source
+src/BulletRunExtendedCommands.cpp at commit bff81b7e
+(gpt-web: reproduce orphaned switch exit naturally).
+
+The primary switch no longer has a default label. Immediately after
+opcode-22's unconditional continue, the source retains a bare
+goto increment_command statement before case 23. This statement is
+unreachable by every switch path:
+
+- opcode 22 executes continue before it;
+- all other in-range opcodes dispatch directly to their own case labels;
+- an out-of-range opcode in a switch with no default skips the switch body
+  and proceeds directly to the common increment after the switch.
+
+Under the pinned MSVC 19.44 /Od /Ob0 /GL full-context build, MSVC nevertheless
+emits this unreachable statement as the native five-byte orphan jump at
++0x2C47. Crucially, the no-match range guard skips the statement and branches
+directly to +0x2F35. This reproduces both the orphan block and the native
+range-edge destination without assembly, padding, byte injection, volatile
+spills, or artificial runtime behavior.
+
+The focused layout verifier now reports:
+
+- 12,140 / 12,140 body bytes and 2,490 / 2,490 instruction heads;
+- 210 / 210 direct calls at identical offsets;
+- 130 / 130 internal direct branches at identical offsets and targets;
+- 1,127 / 1,127 ordered EBP/ESP stack references;
+- primary and nested switch destinations 34/34, 8/8, and 11/11;
+- identical 0x534 stack-frame allocation.
+
+A new reproducible diagnostic,
+scripts/verify-bullet-run-extended-relocation-normalized.py,
+also compares the linked candidate against the native body while excluding
+only relocation-controlled fields. It verifies 38/38 HIGHLOW offsets and
+210/210 E8 call offsets. The candidate link map resolves every one of those
+210 calls to the same native target at the same call site. The remaining
+11,148 non-relocation bytes compare exactly; the 992 masked bytes are the
+38 four-byte HIGHLOW fields plus 210 four-byte E8 displacements.
+
+The global-binding diagnostic still finds 20 native data-reference sites
+and zero candidate-ImageBase collapses; the call-role diagnostic resolves
+all 210 calls with zero unresolved symbol roles. The source repair is
+committed separately from the diagnostic script at
+122426c0 (gpt-web: verify relocation-normalized parent bytes).
+
+Exactness is not yet claimed. The 38 HIGHLOW target values still require
+complete canonical relocation-target replay and an accepted factory receipt.
+The focused source/layout breakthrough is complete, but this parent remains
+locked as the sole active function until that final gate passes.
