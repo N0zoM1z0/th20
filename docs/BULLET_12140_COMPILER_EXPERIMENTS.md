@@ -2299,3 +2299,35 @@ Additional natural-C++ A/B variants were rejected:
 No assembly, padding, synthetic bytes, or full cold replay was used. The
 function remains the sole active focus; canonical replay acceptance is still
 required before any function switch.
+
+## 2026-12-09: orphaned +0x2C47 block and lexical-loop probes
+
+A read-only Ghidra listing of native `0x00480910..0x00480960` confirms the
+instruction at `0x00480932` unconditionally jumps back to the command-loop
+header. The next listed instruction is the opcode-23 entry at `0x0048093C`;
+Ghidra does not decode the five raw bytes at `0x00480937`. A bounded
+`xrefs_to(0x00480937)` query reports no references. The raw bytes there are
+`E9 E9 02 00 00`, a jump to the common increment block at `0x00480C25`
+(function offset `+0x2F35`). The primary range guard at `+0x0151` targets
+that common block directly. This is an unlisted orphaned jump, not a live
+case-table target or a gameplay edge.
+
+Further source-shape probes were rejected:
+
+- Replacing the outer `for (;;)` with `while (true)` changed the parent to
+  12,153 bytes / 2,493 instruction heads and moved the early loop branches.
+- Wrapping the switch in a one-iteration `do { ... } while (false)`, using
+  `default: continue` for that inner loop and explicit outer-loop gotos for
+  existing continue paths, produced 12,148 bytes / 2,492 heads; the range
+  guard still reached the candidate default stub.
+- Removing the switch default and introducing a lexical
+  `increment_command: goto increment_tail;` trampoline before case 23
+  produced 12,145 bytes / 2,491 heads. It moved the common increment by five
+  bytes and added a candidate-only backward branch; it did not recreate the
+  native orphan block/edge relationship.
+- An additional block scope around the switch had no effect on the
+  +0x0151 target or the 12,140-byte closest layout.
+
+All variants were rejected and the source was restored to the committed
+`ef78fe19` state. The +0x0151 edge remains the sole focused-layout blocker;
+no exactness is claimed and the active function remains unchanged.
