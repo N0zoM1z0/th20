@@ -2505,3 +2505,37 @@ heads, 210/210 direct calls at identical offsets, 1,127/1,127 ordered stack
 references, and all three switch tables exact. The sole reported layout
 difference remains the +0x0151 branch target: native +0x2F35, candidate
 +0x2C47. No exactness credit is claimed.
+
+## 2026-12-09: guarded switch and default-assumption probes
+
+The exact orphan-block question was narrowed further with function-local
+source-only variants under the pinned /Od /Ob0 /GL build:
+
+- default with __assume(opcode > 33u) followed by goto increment_command
+  leaves the closest default-goto body unchanged at 12,140 bytes / 2,490
+  heads. All call sites, stack references, instruction heads, and 34+8+11
+  switch destinations remain exact; +0x0151 still targets +0x2C47 instead
+  of +0x2F35. The assumption does not redirect the range edge.
+- An explicit if (opcode > 33u) goto increment_command before a default-goto
+  switch produces two independent range checks. The body grows to 12,154
+  bytes / 2,493 heads; the added early guard and switch guard both shift the
+  wider function. Adding __assume(opcode <= 33u) after the guard does not
+  remove the second check.
+- Wrapping the switch in if (opcode <= 33u) and sending the false path to the
+  common increment still emits a second switch range check. The build is
+  12,153 bytes / 2,492 heads; the original table and call offsets are not
+  preserved. Adding the same assumption inside the guarded block does not
+  improve the result.
+- Materializing switch_opcode as a separate local, guarding it, and
+  applying __assume(switch_opcode <= 33u) grows the body to 12,166 bytes /
+  2,495 heads, with additional stack references and shifted call sites. The
+  compiler homes the intermediate separately from its switch temporary.
+- Function-scoped #pragma optimize("g", on) under the parent /Od /Ob0
+  profile changes the entire function to 6,127 bytes / 1,385 heads and a
+  0x138 frame; it is not a local switch-only optimization and is rejected.
+
+All these source experiments were discarded. The production source is
+restored to the default-break checkpoint. The sole remaining focused
+mismatch is still the native range edge at +0x0151: its destination must
+be +0x2F35 while the unreferenced natural five-byte default block at +0x2C47
+remains emitted and the entire function layout stays fixed.
