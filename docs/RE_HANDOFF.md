@@ -67,9 +67,11 @@ relocation-replayed match against the original parent:
 - 20 native global-reference sites audited with zero candidate-ImageBase
   collapses.
 
-The orphaned default-switch exit is reproduced by the natural unreachable
-goto following opcode 22's continue. The two -990.0f comparisons use the
-native global at 0x0056FD74. The shared Bullet layout names the command cursor,
+The orphaned switch-exit instruction is reproduced by an unreachable
+switch break following opcode 22's continue. This is the natural C++ form of
+the native five-byte jump and preserves the exact parent codegen. The two
+-990.0f comparisons use the native global at 0x0056FD74. The shared Bullet
+layout names the command cursor,
 loop countdown, alternate sound index, bullet type, bullet color index, and
 collision cooldown while preserving their asserted native offsets.
 

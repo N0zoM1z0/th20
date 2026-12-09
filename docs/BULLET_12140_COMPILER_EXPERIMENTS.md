@@ -2943,3 +2943,30 @@ codegen_exact candidates for th20; no th20 replay job exists. Keep the
 12,140-byte parent locked as the sole target. A local replay pass is not an
 accepted Factory receipt, and no next function may be selected before the
 canonical codegen_exact claim is accepted.
+
+
+## 2026-12-09: express the orphaned opcode-22 edge as a switch break
+
+The unreachable statement after opcode 22's unconditional continue is now
+break rather than goto increment_command in
+src/BulletRunExtendedCommands.cpp. It is a switch exit to the same shared
+increment tail, and MSVC /Od emits the same native orphan branch without a
+named cross-scope goto.
+
+The focused MSVC 19.44 /Od /Ob0 /GL full-context build and relocation replay
+were rerun after this source change. The complete linked function remains
+12,140/12,140 bytes with 2,490/2,490 instruction heads, 210/210 direct calls,
+130/130 internal branches, 1,127/1,127 ordered stack references, 53/53 switch
+destinations, 38/38 HIGHLOW and 210/210 REL32 targets. The linked candidate
+was also inspected directly: its bytes at function offsets +0x2C47 and
++0x0151 are respectively E9 E9 02 00 00 and 0F 87 DE 2D 00, identical to
+the original PE; the orphan jump still reaches the common increment tail at
++0x2F35. Candidate role mapping remains 210/210 with no unresolved symbols,
+and the 20-site global-binding audit reports no candidate-ImageBase collapse.
+
+This supersedes the earlier source-spelling note in the orphan-block section:
+the exact unreachable edge is now expressed as a break, not a goto.
+The semantic commit is fd330025 (gpt-web: express orphan switch edge with
+break). The Factory canonical replay worker remains unavailable for th20,
+so this remains a locally relocation-replayed result rather than an accepted
+Factory exact receipt.
