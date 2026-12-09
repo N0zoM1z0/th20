@@ -2716,3 +2716,55 @@ or codegen_exact claim, and the configured worker repository list excludes
 th20. Until that worker is registered and a fresh canonical codegen_exact
 receipt is accepted, this function remains the only active focus. No
 function switch is permitted.
+
+
+## 2026-12-09: semantic names for Bullet interpreter state
+
+The full local parent match allowed several strongly evidenced Bullet state
+members to be named without changing their layout or generated instructions.
+The shared Bullet structure now records these original offsets explicitly:
+
+- extended_command_index at +0x38: indexes metadata.commands, is incremented
+  after commands, and is initialized from ShotMetadata::field_44 by the
+  emitter;
+- command_loop_remaining at +0x3C: opcode 16 loads the repeat count, decrements
+  it on each backward command transfer, and clears it on loop completion;
+- sound_effect_index at +0x40: receives ShotMetadata::alternate_sound and is
+  passed to request_effect by the command interpreter, command-3, boundary,
+  and wrap paths. Its signed 32-bit type preserves the -1/no-sound sentinel;
+- bullet_type and bullet_color_index at +0x4C/+0x4E: the existing Bullet::type
+  and Bullet::color_index accessors return these fields, and the emitter uses
+  them to select BulletStyle and color data;
+- collision_cooldown at +0x18: is set by the bullet-clear command, decremented
+  during physics, and gates collision, graze, and cancellation paths. The
+  related set/clear helpers now use collision-cooldown names.
+
+Compile-time offsetof assertions preserve all five native offsets. The
+affected producer/consumer translation units were compiled with explicit
+pinned x86 MSVC profiles, including Bullet, BulletEmitter, BulletCommand3,
+BulletBoundary, BulletWrap, BulletCollision, BulletPhysics, all three
+cancellation paths, and EnemyStateBulletClearOpcode. The full-context LTCG
+parent was rebuilt after each header/source change.
+
+The semantic-debt router for src/BulletRunExtendedCommands.cpp now reports
+17 anonymous-identifier candidates, down from 71 before these focused
+renames. It reports zero raw-member-access, absolute-address, or opaque-
+storage candidates for this file. This is a lexical routing heuristic, not
+semantic-completion credit; remaining identifiers belong to other records
+such as ShotMetadata, LaserParameters, EnemySpawn variables, and still-opaque
+Bullet state.
+
+The five semantic commits are:
+c26c53db (name Bullet extended command cursor),
+73220b54 (name Bullet alternate sound index),
+26b9b375 (name Bullet style type and color fields),
+c51f48af (name Bullet command loop counter), and
+c41f799a (name Bullet collision cooldown).
+After these changes, the focused layout verifier still passes and the
+relocation verifier still reports 38/38 HIGHLOW, 210/210 REL32, 53/53 switch
+destinations, and 12,140/12,140 body bytes exact after native relocation
+replay.
+
+Factory canonical acceptance remains blocked by the replay-worker
+registration boundary described above. The parent remains the only active
+function until that separate canonical gate passes.

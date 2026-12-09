@@ -51,54 +51,39 @@ native XMM1 reloads; the native 49+31 switch CFG and 123 call roles pass.
 Do not repeat the VM migration staging. Its retained staged objects and
 receipts are under `.analysis/native-vm-migration-staging/validated/`, and
 the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
-The current focus is `th20::Bullet::run_extended_commands()` at
-`0x0047DCF0` (12,140 native bytes), in
-`src/BulletRunExtendedCommands.cpp`. All 34 primary opcodes have natural C++
-handlers. The current pinned MSVC 19.44 full-context LTCG candidate now matches
-the native parent layout: 12,140/12,140 body bytes, 2,490/2,490 instruction
-heads, 210/210 direct-call sites, 1,127/1,127 ordered EBP/ESP references, and
-all three switch tables (34/34, 8/8, 11/11 destinations). The native and
-candidate prologue allocation sequence is `sub esp, 8` followed by
-`sub esp, 0x534`. The runtime helper and call-role audits also pass. This is
-structural/codegen alignment, not yet a whole-parent relocation replay or a
-canonical exactness receipt. A linked-image absolute-operand scan also found
-28 references to native `process_sound` at `0x005BA830` and one unnamed native
-data operand at `0x005BA9F0` collapsed to candidate `ImageBase` `0x10000000`.
-The 33-object link therefore still has unresolved data ownership; do not
-promote the function or move to another function until those symbols are
-bound to their real C++ owners and the final byte-level gate passes.
+The current focus is th20::Bullet::run_extended_commands() at 0x0047DCF0
+(12,140 native bytes), in src/BulletRunExtendedCommands.cpp. All 34 native
+opcode values and both nested dispatchers are represented by natural C++.
+The pinned MSVC 19.44 full-context LTCG candidate has a complete local
+relocation-replayed match against the original parent:
 
-The native zero-opcode terminator and integer-word semantics for opcodes 8,
-11, 16, 26 and 30 are restored. Opcode 9 follows native raw-operand and
-argument-staging order in both high-bit and low-bit paths. Opcode 10 restores
-the conditional `cancel_script = -1` update before `cancel(0)`. Opcode 27 uses
-nested C++ subtype dispatch with native Type-0/default and Type-1 completion
-paths; cancel paths destroy their scoped parameter objects before continuing.
-Opcode 24 explicitly writes the two zero-valued spawn fields after health.
-Opcode 25 has its own `field_38` increment and loop continuation. Opcode 29
-matches the native `xorps` / `COMISS` / `JBE` compare sequence. Opcode 23
-snapshots the position words before `at(12)` through aggregate assignment.
+- 12,140/12,140 body bytes and 2,490/2,490 i386 instruction heads;
+- 210/210 direct E8 calls at identical offsets and native targets;
+- 130/130 internal direct branches at identical offsets and targets;
+- 1,127/1,127 ordered EBP/ESP references and the identical 0x534 frame;
+- all three switch tables: 34/34, 8/8, and 11/11 destinations;
+- 38/38 HIGHLOW targets and 210/210 REL32 targets replayed to native
+  addresses, followed by a 12,140/12,140 full-body byte comparison;
+- 20 native global-reference sites audited with zero candidate-ImageBase
+  collapses.
 
-Recent compiler-directed control-flow work restored the opcode-specific
-break/continuation regions for opcodes 13, 23, 26, 30 and 33. Native operand
-analysis also corrected five opcode-17/18/23/27 speed reads to the actual
-`Bullet::speed` member at `+0x20`; these semantic fixes are retained.
+The orphaned default-switch exit is reproduced by the natural unreachable
+goto following opcode 22's continue. The two -990.0f comparisons use the
+native global at 0x0056FD74. The shared Bullet layout now names the command
+cursor, loop countdown, alternate sound index, bullet type, bullet color
+index, and collision cooldown while preserving their asserted native offsets.
+These are source-level semantic improvements; the pinned parent codegen
+remains unchanged.
 
-The four previously reported opcode-6 call-bounded layout mismatches are now
-resolved by the C++14 sequencing helpers, block-scoped wrapper references, and
-the full 33-object dependency context during LTCG. Native and candidate now
-have identical instruction-head offsets, call-site offsets, stack references,
-and switch destinations. An A/B test of the pre-existing dirty case-13 ternary
-proved it regressed the parent to 12,158 bytes / 2,493 heads and only 16/34
-primary switch destinations; that one-line experiment was therefore reverted
-to `cancel_after_fire.bits && cancel(0);`. The five correct speed-field accesses
-were not reverted.
-
-The remaining gate is a whole-parent byte comparison after resolving all
-linked-image relocations, followed by an accepted canonical receipt. The
-positional non-LTCG COFF diagnostic is not that proof: its analysis object is
-not the full-context LTCG-linked parent. Do not run a whole-project cold replay
-or move to another function before the parent is canonically exact.
+This is stronger than the previous structural-only result, but it is still
+local diagnostic evidence, not a Factory-accepted canonical exactness
+receipt. The Factory inventory has the 12,140-byte boundary claim but no
+source_present or codegen_exact candidate for this parent. Its replay
+submission configuration registers th04, th08, th09, th095, th10, and th105,
+not th20; submission for th20 is therefore blocked before a worker can run.
+Do not mark this function exact or select another function until th20 is
+registered with the canonical replay worker and a fresh codegen_exact receipt
+is accepted. Do not run a whole-project cold replay.
 
 A minimal C++20 control using an inline `Vector3` member backed by
 `std::atomic_ref<float>::store` remains an unpromoted `/Ob1` compiler experiment;
