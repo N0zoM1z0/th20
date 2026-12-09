@@ -2402,3 +2402,21 @@ These variants were discarded. The canonical production source remains the
 ordinary default-break version at commit 062cdaf0, and the parent remains
 NONEXACT. No volatile qualifier, artificial stack spill, assembly, padding,
 or synthetic instruction was accepted.
+
+## 2026-12-09: split in-switch and post-switch increment exits
+
+One additional lexical arrangement placed the default and case-5/14/28
+increment/continue block inside the switch, while retaining a second
+post-switch increment for the other cases that use break. This preserves
+the semantic distinction between direct switch exits and ordinary case
+completion without adding synthetic operations.
+
+The pinned build rejected it: 12,161 bytes / 2,495 instruction heads,
+210/210 calls but shifted call sites, 1,127/1,129 ordered stack references,
+and 26/34 primary destinations. The range edge reached +0x2F30 rather than
+native +0x2F35. The compiler did not merge the two increment paths into the
+native single common block.
+
+The experiment was discarded and the canonical source restored. The only
+accepted source change remains the natural default-break cleanup at
+ef78fe19; all later commits in this line are experiment records.
