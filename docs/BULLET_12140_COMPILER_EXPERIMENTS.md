@@ -2970,3 +2970,33 @@ The semantic commit is fd330025 (gpt-web: express orphan switch edge with
 break). The Factory canonical replay worker remains unavailable for th20,
 so this remains a locally relocation-replayed result rather than an accepted
 Factory exact receipt.
+
+
+## 2026-12-09: replace opcode 26 and 30 local goto exits
+
+Opcodes 30 and 26 both had a positive-operand path that jumped to a label
+immediately before the switch break, while the non-positive path incremented
+the command index and continued the interpreter loop. Each has now been
+expressed as a direct if/else followed by an ordinary switch break:
+
+- opcode 30 keeps its flag 0x40000000 and slot-5 Timer assignment;
+- opcode 26 keeps its flag 0x04000000 and slot-13 Timer assignment;
+- both non-positive paths still increment the cursor exactly once and
+  immediately continue the loop.
+
+Each edit was built separately with the pinned full-context MSVC 19.44
+/Od /Ob0 /GL profile and passed the complete linked parent replay. After
+both edits the parent remains 12,140/12,140 bytes and 2,490/2,490 instruction
+heads; all 210 direct calls, 130 internal branches, 1,127 ordered stack
+references, 53 switch destinations, 38 HIGHLOW and 210 REL32 targets match.
+The final candidate role audit maps 210/210 calls with no unresolved symbols;
+the 20-site global audit reports zero ImageBase collapses.
+
+The source commits are:
+- da6c4941 — gpt-web: simplify opcode 30 switch exit
+- 0df41db0 — gpt-web: simplify opcode 26 switch exit
+
+These changes preserve the locked 12,140-byte Bullet command interpreter as
+the sole active target. The local linked-image replay remains distinct from
+Factory canonical acceptance, which is still blocked by th20 worker
+registration.
