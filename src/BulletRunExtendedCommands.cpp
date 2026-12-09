@@ -613,16 +613,16 @@ void Bullet::run_extended_commands() {
             EnemySpawn parameters;
             parameters.position = position;
             parameters.health = 10000;
-            parameters.field_0c = 0;
-            parameters.field_10 = 0;
-            parameters.script_variables.field_00 = command->operand_10_word;
-            parameters.script_variables.field_04 = command->operand_14_word;
-            parameters.script_variables.field_08 = command->operand_18_word;
-            parameters.script_variables.field_0c = command->operand_1c_word;
-            parameters.script_variables.field_10 = command->operand_00;
-            parameters.script_variables.field_14 = command->operand_04;
-            parameters.script_variables.field_18 = command->operand_08;
-            parameters.script_variables.field_1c = command->operand_0c;
+            parameters.identifier = 0;
+            parameters.base_pattern_kind = 0;
+            parameters.script_variables.script_integer_0 = command->operand_10_word;
+            parameters.script_variables.script_integer_1 = command->operand_14_word;
+            parameters.script_variables.script_integer_2 = command->operand_18_word;
+            parameters.script_variables.script_integer_3 = command->operand_1c_word;
+            parameters.script_variables.script_float_0 = command->operand_00;
+            parameters.script_variables.script_float_1 = command->operand_04;
+            parameters.script_variables.script_float_2 = command->operand_08;
+            parameters.script_variables.script_float_3 = command->operand_0c;
             context->enemy_controller()->create(command->script, parameters, nullptr);
             break;
         }

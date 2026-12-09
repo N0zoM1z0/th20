@@ -30,7 +30,7 @@ int EnemyState::clear_bullets_in_animation_rectangle() {
             const float center_x = position_ref().x;
             if (geometry::rectangle_circle(center_x, center_y, width, height, direction,
                                            bullet_x, bullet_y, native_six_56f00c)) {
-                bullet->set_timer_4d8(counters.field_10);
+                bullet->set_timer_4d8(counters.script_float_0);
                 bullet->animation_ref()->set_packed_color(0xffa05000u);
                 bullet->set_collision_cooldown_to_ten();
             }
@@ -43,7 +43,7 @@ int EnemyState::clear_bullets_in_animation_rectangle() {
     const float center_x = position_ref().x;
     if (geometry::rectangle_circle(center_x, center_y, width, height, direction,
                                    player_x, player_y, native_ten_56e734)) {
-        player(0)->set_field_20ec(counters.field_10);
+        player(0)->set_field_20ec(counters.script_float_0);
     }
     return 0;
 }

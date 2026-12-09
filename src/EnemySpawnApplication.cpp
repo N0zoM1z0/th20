@@ -17,7 +17,7 @@ int Enemy::apply_spawn(const EnemySpawn& parameters) {
     auto& active_movements = state.movements;
     active_movements[0].motion.set_position(parameters.position);
     auto& identifier = state.identifier_188;
-    identifier = parameters.field_0c;
+    identifier = parameters.identifier;
     auto& health = state.health;
     health.set_health(parameters.health);
     auto& initial_health = state.health;
@@ -25,7 +25,7 @@ int Enemy::apply_spawn(const EnemySpawn& parameters) {
     auto& phase_health = state.health;
     phase_health.set_phase(parameters.health);
     auto& pattern = state.pattern;
-    pattern.set_base_kind(parameters.field_10);
+    pattern.set_base_kind(parameters.base_pattern_kind);
     state.flags.fields_04.spawn_mirrored = parameters.flags_18;
     state.field_50 = session.mode();
     if (state.field_50 < 4)

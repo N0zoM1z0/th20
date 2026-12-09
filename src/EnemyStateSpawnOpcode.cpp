@@ -35,8 +35,8 @@ int EnemyState::spawn_from_opcode() {
         parameters.flags_18 ^= 1;
     }
     parameters.health = integer_argument_value(3, SPAWN_INTEGER(instruction, words + 2));
-    parameters.field_0c = integer_argument_value(4, SPAWN_INTEGER(instruction, words + 3));
-    parameters.field_10 = integer_argument_value(5, SPAWN_INTEGER(instruction, words + 4));
+    parameters.identifier = integer_argument_value(4, SPAWN_INTEGER(instruction, words + 3));
+    parameters.base_pattern_kind = integer_argument_value(5, SPAWN_INTEGER(instruction, words + 4));
     parameters.script_variables = counters;
     auto& enemy = *entity;
     parameters.field_50 = enemy.identifier_value();

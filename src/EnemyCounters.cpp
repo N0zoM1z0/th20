@@ -3,33 +3,33 @@
 namespace th20 {
 
 EnemyCounters::EnemyCounters() {
-    field_00 = 0;
-    field_04 = 0;
-    field_08 = 0;
-    field_0c = 0;
-    field_10 = 0.0f;
-    field_14 = 0.0f;
-    field_18 = 0.0f;
-    field_1c = 0.0f;
-    field_20 = 0.0f;
-    field_24 = 0.0f;
-    field_28 = 0.0f;
-    field_2c = 0.0f;
+    script_integer_0 = 0;
+    script_integer_1 = 0;
+    script_integer_2 = 0;
+    script_integer_3 = 0;
+    script_float_0 = 0.0f;
+    script_float_1 = 0.0f;
+    script_float_2 = 0.0f;
+    script_float_3 = 0.0f;
+    script_float_4 = 0.0f;
+    script_float_5 = 0.0f;
+    script_float_6 = 0.0f;
+    script_float_7 = 0.0f;
 }
 
 void EnemyCounters::reset() {
-    field_0c = 0;
-    field_08 = 0;
-    field_04 = 0;
-    field_00 = 0;
-    field_2c = 0.0f;
-    field_28 = 0.0f;
-    field_24 = 0.0f;
-    field_20 = 0.0f;
-    field_1c = 0.0f;
-    field_18 = 0.0f;
-    field_14 = 0.0f;
-    field_10 = 0.0f;
+    script_integer_3 = 0;
+    script_integer_2 = 0;
+    script_integer_1 = 0;
+    script_integer_0 = 0;
+    script_float_7 = 0.0f;
+    script_float_6 = 0.0f;
+    script_float_5 = 0.0f;
+    script_float_4 = 0.0f;
+    script_float_3 = 0.0f;
+    script_float_2 = 0.0f;
+    script_float_1 = 0.0f;
+    script_float_0 = 0.0f;
 }
 
 } // namespace th20
