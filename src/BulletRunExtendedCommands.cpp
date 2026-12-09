@@ -79,6 +79,9 @@ constexpr std::int32_t opcode9_payload_mask = 0x7fff;
 constexpr std::uint32_t opcode27_type1_flags_mask = 0x000000ffu;
 constexpr std::uint32_t opcode27_type1_command_index_mask = 0x0000ff00u;
 constexpr std::uint32_t opcode27_type1_cancel_after_create_mask = 0x00010000u;
+static_assert((opcode27_type1_flags_mask & opcode27_type1_command_index_mask) == 0);
+static_assert((opcode27_type1_flags_mask & opcode27_type1_cancel_after_create_mask) == 0);
+static_assert((opcode27_type1_command_index_mask & opcode27_type1_cancel_after_create_mask) == 0);
 // This bit is copied to child Type-0 flag bit 0 when Infinite segments split.
 constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
 // Type-0 bit 0 is the destination for the Infinite Type-1 child-segment bit.
