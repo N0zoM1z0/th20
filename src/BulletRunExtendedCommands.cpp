@@ -491,6 +491,8 @@ void Bullet::run_extended_commands() {
                 break;
             }
             default:
+                // The native default edge returns to the command-loop head
+                // without advancing the cursor; preserve this retry behavior.
                 break;
             }
             continue;
