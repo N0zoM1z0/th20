@@ -22,7 +22,7 @@ void Bullet::deactivate() {
     timer_4b0 = 0;
     timer_4c0 = 0;
     field_54 = 0;
-    field_2c = 0;
+    script_parameter = 0;
     flags.bits &= ~1u;
     flags.bits &= ~0x100u;
     flags.bits &= ~0x200u;

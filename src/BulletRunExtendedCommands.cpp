@@ -502,7 +502,7 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 15:
-            field_2c = command->operand_10_word;
+            script_parameter = command->operand_10_word;
             ++extended_command_index;
             continue;
         case 16: {

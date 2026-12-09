@@ -66,7 +66,12 @@ struct Bullet {
     std::int32_t collision_cooldown;
     Animation* animation;
     float speed,field_24;
-    std::uint32_t index,field_2c,command_index;
+    std::uint32_t index;
+    // Raw 32-bit value copied by ECL extended-command opcode 15. Its native
+    // writer and Bullet lifetime resets are known; no gameplay reader has
+    // been identified, so keep the name limited to the observed role.
+    std::uint32_t script_parameter;
+    std::uint32_t command_index;
     std::int32_t cancel_script;
     std::uint32_t extended_command_index,command_loop_remaining;
     std::int32_t sound_effect_index;
@@ -181,6 +186,7 @@ BulletController* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)
 static_assert(sizeof(Bullet)==0x528);
 static_assert(offsetof(Bullet,collision_cooldown)==0x18);
+static_assert(offsetof(Bullet,script_parameter)==0x2c);
 static_assert(offsetof(Bullet,extended_command_index)==0x38);
 static_assert(offsetof(Bullet,command_loop_remaining)==0x3c);
 static_assert(offsetof(Bullet,sound_effect_index)==0x40);
