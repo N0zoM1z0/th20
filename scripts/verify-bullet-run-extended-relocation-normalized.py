@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Compare the focused Bullet parent after masking only linked relocation fields.
+"""Replay the focused Bullet parent's linked relocations against the native PE.
 
-This is a diagnostic byte-layout check, not canonical relocation replay or an
-exactness receipt. It verifies that the pinned LTCG candidate and native
-function agree byte-for-byte outside HIGHLOW base-relocation fields and the
-displacements of corresponding direct E8 calls.
+The pinned LTCG link is a diagnostic image with its own addresses for external
+symbols. This tool resolves those symbols through the linker map and the
+repository's native ownership manifests, replays HIGHLOW and E8 REL32 fields
+to native addresses, and compares the complete 12,140-byte parent body.
+It is not a factory acceptance receipt.
 """
 from __future__ import annotations
 
@@ -31,6 +32,8 @@ TARGET_ADDRESS = 0x0047DCF0
 BODY_SIZE = 12140
 EXPECTED_CALLS = 210
 EXPECTED_HIGHLOW = 38
+BULLET_STYLES = "?bullet_styles@th20@@3PAUBulletStyle@1@A"
+EH_PREFIX = bytes.fromhex("90908b5424088d420c8b8ac0faffff33c8e8")
 
 
 def sha256(path: Path) -> str:
@@ -84,9 +87,7 @@ def direct_call_targets(body: bytes, start: int) -> dict[int, int]:
     return targets
 
 
-
-def native_call_targets() -> tuple[dict[str, int], dict[int, list[str]], dict[str, int]]:
-    """Resolve candidate link-map call targets back to native symbol addresses."""
+def load_symbol_context(receipt: dict) -> tuple[dict, dict, dict, dict, dict, int]:
     sys.path.insert(0, str(ROOT / "scripts"))
     role_spec = importlib.util.spec_from_file_location(
         "bullet_candidate_roles", ROOT / "scripts" / "verify-bullet-run-extended-candidate-roles.py"
@@ -96,39 +97,62 @@ def native_call_targets() -> tuple[dict[str, int], dict[int, list[str]], dict[st
     role_module = importlib.util.module_from_spec(role_spec)
     role_spec.loader.exec_module(role_module)
 
-    functions = {}
+    functions: dict[str, int] = {}
     with (ROOT / "config" / "functions.csv").open(newline="") as stream:
         for row in csv.DictReader(stream):
             if row.get("signature") and row.get("address"):
                 functions[row["signature"]] = int(row["address"], 0)
+
     with (ROOT / "config" / "match-units.toml").open("rb") as stream:
         units = tomllib.load(stream)["units"]
+    unit_targets: dict[str, set[int]] = {}
     for unit in units.values():
         functions[unit["symbol"]] = int(unit["target_address"])
+        for relocation in unit.get("relocations", []):
+            unit_targets.setdefault(relocation["symbol"], set()).add(
+                int(relocation["target"])
+            )
 
-    map_path = ROOT / json.loads(RECEIPT.read_text())["map"]
-    by_address: dict[int, list[str]] = {}
+    globals_by_name: dict[str, set[int]] = {}
+    for filename in ("known-globals.csv", "known-symbols.csv", "reccmp-globals.csv"):
+        with (ROOT / "config" / filename).open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                name = row.get("name", "").split("::")[-1]
+                address = row.get("address", "")
+                if name and address:
+                    globals_by_name.setdefault(name, set()).add(int(address, 0))
+
+    map_path = ROOT / receipt["map"]
+    map_symbols: dict[int, list[str]] = {}
     row_pattern = re.compile(
-        r"^\s*[0-9A-Fa-f]{4}:[0-9A-Fa-f]{8}\s+(\S+)\s+([0-9A-Fa-f]{8})\s"
+        r"^ *[0-9A-Fa-f]{4}:[0-9A-Fa-f]{8} +([^ ]+) +([0-9A-Fa-f]{8}) +"
     )
     for line in map_path.read_text(errors="replace").splitlines():
         match = row_pattern.match(line)
         if match:
-            name = match.group(1)
-            address = int(match.group(2), 16)
-            by_address.setdefault(address, []).append(name)
+            map_symbols.setdefault(int(match.group(2), 16), []).append(match.group(1))
 
-    aliases = role_module.ALIASES
-    return functions, by_address, aliases
+    style_targets = unit_targets.get(BULLET_STYLES, set())
+    if len(style_targets) != 1:
+        raise ValueError(f"bullet_styles ownership is ambiguous: {style_targets}")
+    return (
+        functions,
+        unit_targets,
+        globals_by_name,
+        map_symbols,
+        role_module.ALIASES,
+        next(iter(style_targets)),
+    )
 
 
-def resolve_candidate_call_targets(
+def resolve_call_targets(
     candidate_calls: dict[int, int],
     native_calls: dict[int, int],
     functions: dict[str, int],
     map_symbols: dict[int, list[str]],
     aliases: dict[str, int],
-) -> None:
+) -> dict[int, int]:
+    replayed = {}
     unresolved = []
     mismatches = []
     for offset, candidate_target in candidate_calls.items():
@@ -140,13 +164,109 @@ def resolve_candidate_call_targets(
                 targets.add(int(functions[name]))
         if len(targets) != 1:
             unresolved.append((offset, candidate_target, sorted(map_symbols.get(candidate_target, []))))
-        elif native_calls.get(offset) != next(iter(targets)):
-            mismatches.append((offset, candidate_target, next(iter(targets)), native_calls.get(offset)))
+        else:
+            target = next(iter(targets))
+            replayed[offset] = target
+            if native_calls.get(offset) != target:
+                mismatches.append((offset, candidate_target, target, native_calls.get(offset)))
     if unresolved or mismatches:
         raise ValueError(
             f"direct-call target replay failed: unresolved={unresolved[:12]}, "
             f"mismatches={mismatches[:12]}"
         )
+    return replayed
+
+
+def native_eh_handler(native_image: pefile.PE, native_bytes: bytes) -> int:
+    offset = native_bytes.find(EH_PREFIX)
+    if offset < 0 or native_bytes.find(EH_PREFIX, offset + 1) >= 0:
+        raise ValueError("the parent EH handler signature is not unique in the native image")
+    return int(native_image.OPTIONAL_HEADER.ImageBase) + native_image.get_rva_from_offset(offset)
+
+
+def resolve_highlow_targets(
+    candidate_body: bytes,
+    native_body: bytes,
+    candidate_image: pefile.PE,
+    native_image: pefile.PE,
+    candidate_start: int,
+    native_start: int,
+    offsets: set[int],
+    functions: dict[str, int],
+    unit_targets: dict[str, set[int]],
+    globals_by_name: dict[str, set[int]],
+    map_symbols: dict[int, list[str]],
+    style_base: int,
+    eh_address: int,
+) -> dict[int, int]:
+    candidate_base = int(candidate_image.OPTIONAL_HEADER.ImageBase)
+    native_base = int(native_image.OPTIONAL_HEADER.ImageBase)
+    cookie = int(native_image.DIRECTORY_ENTRY_LOAD_CONFIG.struct.SecurityCookie)
+    replayed = {}
+    unresolved = []
+    mismatches = []
+
+    for offset in sorted(offsets):
+        candidate_target = struct.unpack_from("<I", candidate_body, offset)[0]
+        native_target = struct.unpack_from("<I", native_body, offset)[0]
+        names = map_symbols.get(candidate_target, [])
+        expected = None
+        reason = ""
+
+        if names:
+            name = names[0]
+            if name.startswith("$LN"):
+                expected = native_start + (candidate_target - candidate_start)
+                reason = "local label/table"
+            elif name.startswith("__ehhandler$"):
+                expected = eh_address
+                reason = "function EH handler"
+            elif name == "___security_cookie":
+                expected = cookie
+                reason = "native PE security cookie"
+            elif name.startswith("__real@"):
+                bits = int(name.split("@", 1)[1], 16)
+                expected = native_target
+                file_offset = native_image.get_offset_from_rva(native_target - native_base)
+                if struct.unpack_from("<I", native_image.__data__, file_offset)[0] != bits:
+                    expected = None
+                reason = "float literal content"
+            elif name in functions:
+                expected = functions[name]
+                reason = "function symbol"
+            elif name in unit_targets and len(unit_targets[name]) == 1:
+                expected = next(iter(unit_targets[name]))
+                reason = "unit-owned data symbol"
+            else:
+                matches = {
+                    address
+                    for short_name, addresses in globals_by_name.items()
+                    if len(short_name) >= 4 and short_name in name
+                    for address in addresses
+                }
+                if len(matches) == 1:
+                    expected = next(iter(matches))
+                    reason = "known native global"
+        else:
+            addend = candidate_target - candidate_base
+            if 0 <= addend < 0x200:
+                expected = style_base + addend
+                reason = "unresolved bullet_styles symbol plus addend"
+
+        if expected is None:
+            unresolved.append((offset, candidate_target, names, native_target))
+        elif expected != native_target:
+            mismatches.append((offset, candidate_target, expected, native_target, reason))
+        else:
+            replayed[offset] = expected
+
+    if unresolved or mismatches:
+        raise ValueError(
+            f"HIGHLOW target replay failed: unresolved={unresolved[:12]}, "
+            f"mismatches={mismatches[:12]}"
+        )
+    return replayed
+
 
 def main() -> int:
     target_manifest = tomllib.loads((ROOT / "config" / "target.toml").read_text())
@@ -155,8 +275,10 @@ def main() -> int:
         raise ValueError("native executable hash differs from config/target.toml")
 
     receipt = json.loads(RECEIPT.read_text())
-    if receipt["sources"]["parent"]["sha256"] != sha256(SOURCE):
-        raise ValueError("focused LTCG receipt is stale for the current parent source")
+    for source in receipt["sources"].values():
+        path = ROOT / source["path"]
+        if sha256(path) != source["sha256"]:
+            raise ValueError(f"focused LTCG receipt is stale for {source['path']}")
     candidate_path = ROOT / receipt["dll"]["path"]
     if receipt["dll"]["sha256"] != sha256(candidate_path):
         raise ValueError("focused LTCG DLL hash differs from its receipt")
@@ -167,8 +289,9 @@ def main() -> int:
     candidate_relocs = highlow_offsets(candidate_image, candidate_start)
     native_calls = direct_call_targets(native, native_start)
     candidate_calls = direct_call_targets(candidate, candidate_start)
-    functions, map_symbols, aliases = native_call_targets()
-    resolve_candidate_call_targets(candidate_calls, native_calls, functions, map_symbols, aliases)
+    functions, unit_targets, globals_by_name, map_symbols, aliases, style_base = (
+        load_symbol_context(receipt)
+    )
 
     if len(native_relocs) != EXPECTED_HIGHLOW or len(candidate_relocs) != EXPECTED_HIGHLOW:
         raise ValueError(
@@ -187,41 +310,57 @@ def main() -> int:
         )
     if set(native_calls) != set(candidate_calls):
         raise ValueError(
-            f"direct-call offsets differ: native-only={sorted(native_calls-candidate_calls)}, "
-            f"candidate-only={sorted(candidate_calls-native_calls)}"
+            f"direct-call offsets differ: native-only={sorted(native_calls.keys()-candidate_calls.keys())}, "
+            f"candidate-only={sorted(candidate_calls.keys()-native_calls.keys())}"
         )
 
-    masked = set()
-    for offset in native_relocs:
-        masked.update(range(offset, offset + 4))
-    for offset in native_calls:
-        if native[offset] != 0xE8 or candidate[offset] != 0xE8:
-            raise ValueError(f"direct-call opcode differs at {offset:#x}")
-        masked.update(range(offset + 1, offset + 5))
-    if len(masked) != (EXPECTED_HIGHLOW + EXPECTED_CALLS) * 4:
-        raise ValueError(f"unexpected relocation-mask size: {len(masked)} bytes")
+    call_targets = resolve_call_targets(
+        candidate_calls, native_calls, functions, map_symbols, aliases
+    )
+    eh_address = native_eh_handler(native_image, NATIVE.read_bytes())
+    highlow_targets = resolve_highlow_targets(
+        candidate,
+        native,
+        candidate_image,
+        native_image,
+        candidate_start,
+        native_start,
+        native_relocs,
+        functions,
+        unit_targets,
+        globals_by_name,
+        map_symbols,
+        style_base,
+        eh_address,
+    )
+
+    replayed = bytearray(candidate)
+    for offset, target in highlow_targets.items():
+        struct.pack_into("<I", replayed, offset, target)
+    for offset, target in call_targets.items():
+        displacement = target - (native_start + offset + 5)
+        if not -(1 << 31) <= displacement < (1 << 31):
+            raise ValueError(f"REL32 target out of range at +{offset:#x}")
+        struct.pack_into("<i", replayed, offset + 1, displacement)
 
     differences = [
-        (offset, native[offset], candidate[offset])
+        (offset, native[offset], replayed[offset])
         for offset in range(BODY_SIZE)
-        if offset not in masked and native[offset] != candidate[offset]
+        if native[offset] != replayed[offset]
     ]
     if differences:
         preview = ", ".join(
             f"{offset:#x}:{left:02x}!={right:02x}"
             for offset, left, right in differences[:16]
         )
-        raise ValueError(
-            f"{len(differences)} non-relocation byte differences remain: {preview}"
-        )
+        raise ValueError(f"{len(differences)} bytes differ after relocation replay: {preview}")
 
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
-    print(f"HIGHLOW fields: {len(native_relocs)}/{len(candidate_relocs)} at identical offsets")
-    print(f"direct E8 calls: {len(native_calls)}/{len(candidate_calls)} at identical offsets and native targets")
-    print(f"masked relocation bytes: {len(masked)}")
-    print(f"non-relocation bytes: {BODY_SIZE-len(masked)}/{BODY_SIZE-len(masked)} exact")
-    print("PASS: relocation-normalized body bytes match")
-    print("DIAGNOSTIC ONLY: relocation target replay and canonical exactness remain separate gates")
+    print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
+    print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
+    print(f"full body: {BODY_SIZE}/{BODY_SIZE} bytes exact after relocation replay")
+    print("PASS: complete linked parent body matches after native relocation replay")
+    print("DIAGNOSTIC ONLY: canonical factory acceptance remains a separate gate")
     return 0
 
 
