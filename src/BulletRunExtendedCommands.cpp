@@ -425,32 +425,35 @@ void Bullet::run_extended_commands() {
             ++extended_command_index;
             continue;
         case 13: {
+            // This opcode consumes two adjacent 44-byte records. The first
+            // supplies spread/count/aim data; the second contributes operand
+            // 0x0C to aim selection, then type/color/cancel after cursor advance.
             {
-                DebugAllocator<ShotMetadata> metadata_allocator{};
+                DebugAllocator<ShotMetadata> shot_metadata_allocator{};
                 auto spawned_metadata =
-                    std::allocate_shared<ShotMetadata>(metadata_allocator);
-                ShotMetadata* spawned = spawned_metadata.get();
-                ShotParameters parameters;
-                parameters.position = position;
-                spawned->spread_pattern = static_cast<std::int16_t>(command->operand_10_word);
-                spawned->initial_command_index = command->operand_14_word;
-                parameters.count = static_cast<std::int16_t>(command->operand_18_word);
-                parameters.rows = static_cast<std::int16_t>(command->operand_1c_word);
-                parameters.angle = select_bullet_aim(
+                    std::allocate_shared<ShotMetadata>(shot_metadata_allocator);
+                ShotMetadata* spawned_shot_metadata = spawned_metadata.get();
+                ShotParameters shot_parameters;
+                shot_parameters.position = position;
+                spawned_shot_metadata->spread_pattern = static_cast<std::int16_t>(command->operand_10_word);
+                spawned_shot_metadata->initial_command_index = command->operand_14_word;
+                shot_parameters.count = static_cast<std::int16_t>(command->operand_18_word);
+                shot_parameters.rows = static_cast<std::int16_t>(command->operand_1c_word);
+                shot_parameters.angle = select_bullet_aim(
                     view_index, static_cast<float>(angle), position,
                     command->operand_00, command[1].operand_0c);
-                parameters.angle_step = command->operand_04;
-                parameters.speed = native_selector_min >= command->operand_08
+                shot_parameters.angle_step = command->operand_04;
+                shot_parameters.speed = native_selector_min >= command->operand_08
                     ? speed : command->operand_08;
-                parameters.speed_step = command->operand_0c;
+                shot_parameters.speed_step = command->operand_0c;
                 command += 1;
                 ++extended_command_index;
-                parameters.type = command->operand_10_word;
-                parameters.color = command->operand_14_word;
+                shot_parameters.type = command->operand_10_word;
+                shot_parameters.color = command->operand_14_word;
                 const std::uint32_t cancel_after_fire = command->operand_18_word;
-                spawned->commands = metadata.get()->commands;
+                spawned_shot_metadata->commands = metadata.get()->commands;
                 context->bullet_controller()->fire(
-                    parameters, std::move(spawned_metadata));
+                    shot_parameters, std::move(spawned_metadata));
                 ++extended_command_index;
                 if (cancel_after_fire != 0) {
                     cancel(0);
