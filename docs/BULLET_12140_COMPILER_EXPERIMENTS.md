@@ -2420,3 +2420,40 @@ native single common block.
 The experiment was discarded and the canonical source restored. The only
 accepted source change remains the natural default-break cleanup at
 ef78fe19; all later commits in this line are experiment records.
+
+## 2026-12-09: exact no-default table delta and the missing five-byte block
+
+A fresh pinned build of the no-default variant was disassembled at its actual
+jump-table address (RVA 0x4478), rather than comparing against the previous
+default-bearing table address (RVA 0x447C). This corrects the initial
+interpretation of the no-default result: **case 0 is still present and its
+destination remains +0x1F2**. The table was not rebased to opcode 1.
+
+The 34-entry table values are exact for 26 entries. The eight differing
+destinations are all explained by the absent five-byte block:
+
+| Opcode | Native target | No-default target |
+|---:|---:|---:|
+| 5 | +0x2F35 | +0x2F30 |
+| 14 | +0x2F35 | +0x2F30 |
+| 23 | +0x2C4C | +0x2C47 |
+| 24 | +0x2D47 | +0x2D42 |
+| 25 | +0x2E61 | +0x2E5C |
+| 28 | +0x2F35 | +0x2F30 |
+| 29 | +0x2E8D | +0x2E88 |
+| 33 | +0x2F0A | +0x2F05 |
+
+Every one of these candidate destinations is exactly five bytes earlier.
+The no-default body is 12,135 bytes / 2,489 instruction heads; the native
+body is 12,140 bytes / 2,490 heads. The no-default range guard correctly
+targets its common increment at +0x2F30. The five-byte native jump at
++0x2C47 is absent, so case 23 and all later blocks shift left by five bytes.
+This is the precise structural debt, not a missing case-0 entry or a
+zero-based versus one-based switch index.
+
+The closest default-break build retains the five-byte candidate jump at
++0x2C47 and restores all native table destinations and all instruction-head
+offsets, but its range guard targets that jump instead of bypassing it.
+Thus the remaining reconstruction problem is now isolated to expressing
+the original orphaned five-byte jump in natural C++ while keeping the
+no-default direct range edge.
