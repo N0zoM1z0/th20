@@ -1,8 +1,8 @@
-// Partial natural-C++ restoration of the original 12,140-byte Bullet
-// command interpreter. The whole parent remains NONEXACT: the animation,
-// ECL, interpolation, enemy and laser command families are still being
-// restored. Unsupported native opcodes deliberately remain pending rather
-// than being silently consumed as no-ops.
+// Natural-C++ reconstruction of the original 12,140-byte Bullet
+// command interpreter. All 34 native opcode values and both nested
+// dispatchers are represented. The pinned MSVC 19.44 full-context LTCG
+// candidate matches the complete parent after relocation replay;
+// canonical Factory acceptance remains pending worker registration.
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationCallback.hpp"
@@ -47,12 +47,12 @@ void __fastcall set_animation_flag_byte_01_one(Animation* animation);
 void __fastcall set_animation_flag_byte_01_two(Animation* animation);
 void Bullet::run_extended_commands() {
     for (;;) {
-        if (static_cast<std::int32_t>(field_38) >= 24)
+        if (static_cast<std::int32_t>(extended_command_index) >= 24)
             return;
-        if (field_38 >= metadata.get()->commands.size())
+        if (extended_command_index >= metadata.get()->commands.size())
             return;
 
-        const BulletCommand* command = &metadata.get()->commands[field_38];
+        const BulletCommand* command = &metadata.get()->commands[extended_command_index];
         const std::uint32_t opcode = command->opcode;
         if (opcode == 0)
             return;
@@ -68,7 +68,7 @@ void Bullet::run_extended_commands() {
             animation->interrupt(static_cast<std::int16_t>(command->operand_10) + 7);
             state = 2;
             position -= velocity * 4.0f;
-            ++field_38;
+            ++extended_command_index;
             continue;
         case 0:
             command_flags.words.low |= 1;
@@ -92,7 +92,7 @@ void Bullet::run_extended_commands() {
             const float polar_angle = commands.at(1).scalar_14;
             Vector3& polar_vector = commands.at(1).vector_24;
             polar(polar_vector, polar_angle, polar_length);
-            if (field_38 != 0 && static_cast<std::int32_t>(field_40) >= 0)
+            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
                 process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
             break;
         }
@@ -115,7 +115,7 @@ void Bullet::run_extended_commands() {
             const float polar_angle = commands.at(1).scalar_14;
             Vector3& polar_vector = commands.at(1).vector_24;
             polar(polar_vector, polar_angle, polar_length);
-            if (field_38 != 0 && static_cast<std::int32_t>(field_40) >= 0)
+            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
                 process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
             break;
         }
@@ -138,7 +138,7 @@ void Bullet::run_extended_commands() {
             const float polar_angle = commands.at(10).scalar_14;
             Vector3& polar_vector = commands.at(10).vector_24;
             polar(polar_vector, polar_angle, polar_length);
-            if (field_38 != 0 && static_cast<std::int32_t>(field_40) >= 0)
+            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
                 process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
             break;
         }
@@ -148,7 +148,7 @@ void Bullet::run_extended_commands() {
             commands.at(2).scalar_14 = command->operand_04;
             commands.at(2).timer = 0;
             commands.at(2).word_30 = command->operand_10_word;
-            if (field_38 != 0 && static_cast<std::int32_t>(field_40) >= 0)
+            if (extended_command_index != 0 && static_cast<std::int32_t>(field_40) >= 0)
                 process_sound.request_effect(static_cast<std::int32_t>(field_40), 0);
             break;
         case 4: {
@@ -252,7 +252,7 @@ void Bullet::run_extended_commands() {
                 commands.at(5).timer = command->operand_10;
                 goto opcode_30_switch_break;
             }
-            ++field_38;
+            ++extended_command_index;
             continue;
         opcode_30_switch_break:
             break;
@@ -263,7 +263,7 @@ void Bullet::run_extended_commands() {
                 commands.at(13).timer = command->operand_10;
                 goto opcode_26_switch_break;
             }
-            ++field_38;
+            ++extended_command_index;
             continue;
         opcode_26_switch_break:
             break;
@@ -273,7 +273,7 @@ void Bullet::run_extended_commands() {
             commands.at(11).timer =
                 command->operand_10;
             commands.at(11).word_30 = command->operand_14_word;
-            ++field_38;
+            ++extended_command_index;
             continue;
         case 9: {
             if ((command->operand_10_word & 0x8000u) != 0) {
@@ -359,7 +359,7 @@ void Bullet::run_extended_commands() {
                 if ((command->operand_14_word & 0x8000u) != 0)
                     interrupt_animation_mode2(animation);
             }
-            ++field_38;
+            ++extended_command_index;
             continue;
         }
         case 10:
@@ -370,7 +370,7 @@ void Bullet::run_extended_commands() {
         case 11:
             process_sound.request_effect_at(
                 command->operand_10, position.x);
-            ++field_38;
+            ++extended_command_index;
             continue;
         case 13: {
             {
@@ -392,7 +392,7 @@ void Bullet::run_extended_commands() {
                     ? speed : command->operand_08;
                 parameters.speed_step = command->operand_0c;
                 command += 1;
-                ++field_38;
+                ++extended_command_index;
                 parameters.type = command->operand_10_word;
                 parameters.color = command->operand_14_word;
                 union CancelAfterFire {
@@ -403,7 +403,7 @@ void Bullet::run_extended_commands() {
                 spawned->commands = metadata.get()->commands;
                 context->bullet_controller()->fire(
                     parameters, std::move(spawned_metadata));
-                ++field_38;
+                ++extended_command_index;
                 if (cancel_after_fire.bits != 0) {
                     cancel(0);
                     continue;
@@ -431,7 +431,7 @@ void Bullet::run_extended_commands() {
                     parameters.field_14 = command->operand_08;
                     parameters.length = command->operand_0c;
                     command += 1;
-                    ++field_38;
+                    ++extended_command_index;
                     parameters.flags |= 1;
                     parameters.field_48 = command->operand_10_word;
                     parameters.field_4c = command->operand_14_word;
@@ -440,7 +440,7 @@ void Bullet::run_extended_commands() {
                     parameters.radial_offset = command->operand_08;
                     parameters.command_index = command->operand_18_word;
                     context->laser_controller()->create_laser(0, &parameters);
-                    ++field_38;
+                    ++extended_command_index;
                     if (cancel_after_fire != 0) {
                         cancel(0);
                         continue;
@@ -478,7 +478,7 @@ void Bullet::run_extended_commands() {
                     parameters.length = command->operand_08;
                     parameters.length_limit = command->operand_0c;
                     command += 1;
-                    ++field_38;
+                    ++extended_command_index;
                     parameters.sound = 0x12;
                     parameters.field_44 = -1;
                     parameters.delay = static_cast<std::int32_t>(command->operand_10_word);
@@ -488,7 +488,7 @@ void Bullet::run_extended_commands() {
                     parameters.width = command->operand_00;
                     parameters.radial_offset = command->operand_04;
                     context->laser_controller()->create_laser(1, &parameters);
-                    ++field_38;
+                    ++extended_command_index;
                     if (cancel_after_fire != 0) {
                         cancel(0);
                         continue;
@@ -503,20 +503,20 @@ void Bullet::run_extended_commands() {
         }
         case 15:
             field_2c = command->operand_10_word;
-            ++field_38;
+            ++extended_command_index;
             continue;
         case 16: {
             if (command->operand_14 <= 0) {
-                field_38 = command->operand_10_word;
+                extended_command_index = command->operand_10_word;
             } else if (field_3c == 0) {
                 field_3c = command->operand_14;
-                field_38 = command->operand_10_word;
+                extended_command_index = command->operand_10_word;
             } else if (field_3c == 1) {
                 field_3c = 0;
                 break;
             } else {
                 --field_3c;
-                field_38 = command->operand_10_word;
+                extended_command_index = command->operand_10_word;
             }
             continue;
         }
@@ -564,7 +564,7 @@ void Bullet::run_extended_commands() {
             if (command->operand_04 >= native_minus_990)
                 speed = command->operand_04;
             polar(velocity, static_cast<float>(angle), speed);
-            ++field_38;
+            ++extended_command_index;
             continue;
         }
         case 19:
@@ -583,7 +583,7 @@ void Bullet::run_extended_commands() {
                 set_animation_flag_byte_01_one(animation);
             else
                 set_animation_flag_byte_01_zero(animation);
-            ++field_38;
+            ++extended_command_index;
             continue;
         case 22:
             command_flags.words.low &= ~0x400000u;
@@ -597,7 +597,7 @@ void Bullet::run_extended_commands() {
                 static_cast<std::int32_t>(command->operand_14_word));
             interpolation_474.reset_timer();
             flags.bits |= 0x40;
-            ++field_38;
+            ++extended_command_index;
             continue;
             // Keep the unreachable no-match fallthrough block: MSVC emits the
             // native orphan jump here while the switch range check skips it.
@@ -606,7 +606,7 @@ void Bullet::run_extended_commands() {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
             commands.at(12).scalar_10 = speed;
-            ++field_38;
+            ++extended_command_index;
             continue;
         }
         case 24: {
@@ -628,7 +628,7 @@ void Bullet::run_extended_commands() {
         }
         case 25:
             draw_group = command->operand_10_word;
-            ++field_38;
+            ++extended_command_index;
             continue;
         case 29: {
             if (command->operand_00 < 0.0f) {
@@ -652,7 +652,7 @@ void Bullet::run_extended_commands() {
             goto increment_command;
         }
     increment_command:
-        ++field_38;
+        ++extended_command_index;
     }
 }
 } // namespace th20

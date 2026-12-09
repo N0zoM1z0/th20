@@ -294,26 +294,26 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     // metadata+0x44 word to Bullet+0x38. Prior source incorrectly
     // read a signed byte from metadata+0x48 and skipped the clear.
     bullet->field_3c=0;
-    bullet->field_38=metadata_source->field_44;
+    bullet->extended_command_index=metadata_source->field_44;
     // Original out-of-range (0x004825A5) and non-opcode-1 (0x004825CD)
     // branches share ONE native interrupt(2) site at 0x004826AC,
     // not the two independent calls emitted by the previous nested if.
-    if (bullet->field_38<metadata_source->commands.size() &&
-        metadata_source->commands[bullet->field_38].opcode==1) {
+    if (bullet->extended_command_index<metadata_source->commands.size() &&
+        metadata_source->commands[bullet->extended_command_index].opcode==1) {
             // Original native 0x004825EC and 0x0048261F make TWO
             // additional, separate pmr::vector::operator[] calls after
             // testing opcode at 0x004825C4. The opcode-1 operand at +0x10
             // is a genuine signed 16-bit ECL event ID (MOVSX WORD), not
             // the 32-bit view used for other BulletCommand opcodes.
-            if (static_cast<std::int16_t>(metadata_source->commands[bullet->field_38].operand_10)!=1)
+            if (static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].operand_10)!=1)
                 bullet->animation->interrupt(
-                    static_cast<std::int16_t>(metadata_source->commands[bullet->field_38].operand_10)+7);
+                    static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].operand_10)+7);
             bullet->state=2;
             // Original 0x00482681 uses Vector3::operator-=, not +=.
             // Its native scalar at +0xD7F is the actual file-backed 4.0f
             // at 0x0056C8E0; the older assumed 2.0f was a gameplay bug.
             bullet->position-=bullet->velocity*4.0f;
-            ++bullet->field_38;
+            ++bullet->extended_command_index;
     } else bullet->animation->interrupt(2);
     bullet->run_extended_commands();
     bullet->animation->update();
