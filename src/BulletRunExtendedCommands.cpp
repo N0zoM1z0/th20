@@ -250,11 +250,10 @@ void Bullet::run_extended_commands() {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= 0x40000000;
                 commands.at(5).timer = command->operand_10;
-                goto opcode_30_switch_break;
+            } else {
+                ++extended_command_index;
+                continue;
             }
-            ++extended_command_index;
-            continue;
-        opcode_30_switch_break:
             break;
         }
         case 26: {
