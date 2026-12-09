@@ -466,31 +466,33 @@ void Bullet::run_extended_commands() {
             switch (static_cast<LaserCreationKind>(command->operand_10_word)) {
             case LaserCreationKind::line: {
                 {
-                    LaserType0Parameters parameters;
-                    parameters.commands = metadata.get()->commands;
-                    parameters.position = position;
-                    parameters.type = command->operand_14_word;
-                    parameters.color = command->operand_18_word;
+                    LaserType0Parameters line_laser_parameters;
+                    line_laser_parameters.commands = metadata.get()->commands;
+                    line_laser_parameters.position = position;
+                    line_laser_parameters.type = command->operand_14_word;
+                    line_laser_parameters.color = command->operand_18_word;
                     const std::uint32_t cancel_after_create = command->operand_1c_word;
                     const float aim_speed_step = command[1].operand_0c;
                     const float aim_angle_step = command->operand_00;
-                    parameters.angle = select_bullet_aim(
+                    line_laser_parameters.angle = select_bullet_aim(
                         view_index, static_cast<float>(angle), position,
                         aim_angle_step, aim_speed_step);
-                    parameters.speed = native_selector_min >= command->operand_04
+                    line_laser_parameters.speed = native_selector_min >= command->operand_04
                         ? speed : command->operand_04;
-                    parameters.initial_length = command->operand_08;
-                    parameters.length = command->operand_0c;
+                    line_laser_parameters.initial_length = command->operand_08;
+                    line_laser_parameters.length = command->operand_0c;
+                    // The next record carries initial/motion sounds, target
+                    // length, width, radial offset and the child command index.
                     command += 1;
                     ++extended_command_index;
-                    parameters.flags |= 1;
-                    parameters.initial_sound = command->operand_10_word;
-                    parameters.motion_sound = command->operand_14_word;
-                    parameters.length_limit = command->operand_00;
-                    parameters.width = command->operand_04;
-                    parameters.radial_offset = command->operand_08;
-                    parameters.command_index = command->operand_18_word;
-                    context->laser_controller()->create_laser(0, &parameters);
+                    line_laser_parameters.flags |= 1;
+                    line_laser_parameters.initial_sound = command->operand_10_word;
+                    line_laser_parameters.motion_sound = command->operand_14_word;
+                    line_laser_parameters.length_limit = command->operand_00;
+                    line_laser_parameters.width = command->operand_04;
+                    line_laser_parameters.radial_offset = command->operand_08;
+                    line_laser_parameters.command_index = command->operand_18_word;
+                    context->laser_controller()->create_laser(0, &line_laser_parameters);
                     ++extended_command_index;
                     if (cancel_after_create != 0) {
                         cancel(0);
@@ -501,18 +503,18 @@ void Bullet::run_extended_commands() {
             }
             case LaserCreationKind::infinite: {
                 {
-                    LaserType1Parameters parameters;
-                    parameters.commands = metadata.get()->commands;
+                    LaserType1Parameters infinite_laser_parameters;
+                    infinite_laser_parameters.commands = metadata.get()->commands;
                     // Packed bit 0 makes the Infinite laser follow the selected enemy.
-                    parameters.flags = command->operand_1c_word & opcode27_type1_flags_mask;
+                    infinite_laser_parameters.flags = command->operand_1c_word & opcode27_type1_flags_mask;
                     // Bit 1 is forwarded to Type-0 bit 0 when segments split.
-                    parameters.flags |= laser_type1_child_segment_flag;
-                    parameters.position = position;
-                    parameters.type = command->operand_14_word;
-                    parameters.color = command->operand_18_word;
+                    infinite_laser_parameters.flags |= laser_type1_child_segment_flag;
+                    infinite_laser_parameters.position = position;
+                    infinite_laser_parameters.type = command->operand_14_word;
+                    infinite_laser_parameters.color = command->operand_18_word;
                     const std::int32_t cancel_after_create =
                         static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_cancel_after_create_mask) >> 16;
-                    parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_command_index_mask) >> 8;
+                    infinite_laser_parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_command_index_mask) >> 8;
                     float target_angle;
                     if (native_selector_min >= command->operand_00) {
                         target_angle = static_cast<float>(angle);
@@ -525,22 +527,24 @@ void Bullet::run_extended_commands() {
                             selected_angle = command->operand_00;
                         target_angle = selected_angle;
                     }
-                    parameters.angle = target_angle;
-                    parameters.growth_speed = native_selector_min >= command->operand_04
+                    infinite_laser_parameters.angle = target_angle;
+                    infinite_laser_parameters.growth_speed = native_selector_min >= command->operand_04
                         ? speed : command->operand_04;
-                    parameters.length = command->operand_08;
-                    parameters.length_limit = command->operand_0c;
+                    infinite_laser_parameters.length = command->operand_08;
+                    infinite_laser_parameters.length_limit = command->operand_0c;
+                    // The continuation record supplies the four phase timers
+                    // and the Infinite laser's width/radial offset.
                     command += 1;
                     ++extended_command_index;
-                    parameters.sound = 0x12;
-                    parameters.alternate_sound = -1;
-                    parameters.delay = static_cast<std::int32_t>(command->operand_10_word);
-                    parameters.grow_time = static_cast<std::int32_t>(command->operand_14_word);
-                    parameters.sustain_time = static_cast<std::int32_t>(command->operand_18_word);
-                    parameters.shrink_time = static_cast<std::int32_t>(command->operand_1c_word);
-                    parameters.width = command->operand_00;
-                    parameters.radial_offset = command->operand_04;
-                    context->laser_controller()->create_laser(1, &parameters);
+                    infinite_laser_parameters.sound = 0x12;
+                    infinite_laser_parameters.alternate_sound = -1;
+                    infinite_laser_parameters.delay = static_cast<std::int32_t>(command->operand_10_word);
+                    infinite_laser_parameters.grow_time = static_cast<std::int32_t>(command->operand_14_word);
+                    infinite_laser_parameters.sustain_time = static_cast<std::int32_t>(command->operand_18_word);
+                    infinite_laser_parameters.shrink_time = static_cast<std::int32_t>(command->operand_1c_word);
+                    infinite_laser_parameters.width = command->operand_00;
+                    infinite_laser_parameters.radial_offset = command->operand_04;
+                    context->laser_controller()->create_laser(1, &infinite_laser_parameters);
                     ++extended_command_index;
                     if (cancel_after_create != 0) {
                         cancel(0);
