@@ -294,3 +294,47 @@ calls, 130/130 internal branches, 1,127/1,127 ordered stack references,
 53/53 switch destinations, 38/38 HIGHLOW and 210/210 REL32 targets. The
 stack frame remains 0x534. The 12,143-byte result from a temporary local
 pointer alias experiment was rejected and reverted; it is not part of HEAD.
+
+
+The latest opcode-13/27 source pass clarifies the actual argument contract of
+select_bullet_aim(direction_code, deviation). The previous locals named
+`aim_speed_step` and `aim_angle_step` described downstream concepts rather
+than the selector's real inputs. They are now `aim_direction_code` and
+`aim_deviation` at opcodes 2, 32, 21, 4 and the Type-0 Line Laser branch. The
+Line Laser's first record operand_00 is the direction code and its second
+record operand_0C is the deviation. The declaration/load order remains the
+native order (second-record deviation first, first-record direction code
+second) to preserve the ordered stack references and exact instruction map.
+
+Opcode 13's two-record shot path now uses `shot_metadata_allocator`,
+`spawned_shot_metadata_owner`, `spawned_shot_metadata`, and
+`shot_parameters`. The command records are each 44 bytes. The first record
+supplies spread pattern, initial child command index, count/rows, selector
+code/deviation and shot movement values. Its adjacent second record supplies
+the selector deviation before the cursor moves, then type/color and the raw
+cancel-after-fire DWORD. Each record advances the interpreter cursor once.
+The metadata owner is moved into BulletController::fire after the command
+program is copied into the new metadata object.
+
+Only the command vector is copied into the spawned metadata. Its constructor
+sound defaults (sound=21, alternate_sound=38) remain intact: BulletController
+fire plays the former after its row/column emission loop, while BulletEmitter
+uses the latter as each Bullet's sound_effect_index. This is why a full parent
+metadata assignment would be semantically wrong.
+
+The five commits for this continuation are:
+- e591fd1e — gpt-web: clarify paired shot command records
+- 35acb7e8 — gpt-web: distinguish line and infinite laser payloads
+- 17e51ab6 — gpt-web: document spawned shot sound ownership
+- ef37312d — gpt-web: name spawned shot metadata owner
+- cbb54ffe — gpt-web: name aim selector inputs
+
+The focused full-context LTCG rebuild and complete native relocation replay
+were rerun after every source group. The final result remains 12,140/12,140
+body bytes, 2,490/2,490 instruction heads, 210/210 direct calls, 130/130
+internal branches, 1,127/1,127 ordered stack references, 53/53 switch
+destinations, 38/38 HIGHLOW and 210/210 REL32 targets, and the same 0x534
+stack frame. A temporary selector-local rename with a changed operand load
+order was rejected when it altered the stack-reference order; the native load
+order was restored before committing. The failed opcode-13 pointer-alias
+experiment also remains reverted.

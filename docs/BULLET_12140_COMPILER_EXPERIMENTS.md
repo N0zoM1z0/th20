@@ -3147,3 +3147,54 @@ relocations. The frame remains 0x534. A trial that introduced a local pointer
 alias for the opcode-13 second command record changed the body to 12,143 bytes
 and the ordered stack layout; that experiment was reverted and is not part of
 the committed source.
+
+
+## 2026-12-09: clarify selector inputs and shot metadata ownership
+
+The shared selector signature is
+`select_bullet_aim(view_index, fixed_angle, position, direction_code, deviation)`.
+The parent locals are now named after these actual inputs, not the movement
+fields that consume the selected result:
+- opcodes 2, 32 and 21: operand_04 is direction_code; operand_08 is deviation;
+- opcode 4: operand_00 is direction_code; operand_08 is deviation;
+- opcode 27 Type-0 Line Laser: first-record operand_00 is direction_code;
+  second-record operand_0C is deviation;
+- opcode 13: first-record operand_00 is direction_code; second-record
+  operand_0C is deviation.
+
+The Type-0 Line Laser source keeps the original native load order when naming
+these locals: it reads the second-record deviation first and the first-record
+direction code second, then passes them in the selector's direction/deviation
+argument order. A trial that swapped those declaration loads retained the
+same byte count but changed ordered stack references and instruction heads;
+that version was rejected. The corrected load order restores exact replay.
+
+Opcode 13 is a paired 44-byte command-record protocol. The first record
+provides spread_pattern, initial_command_index, count, rows, selector code,
+angle step, speed and speed step. The second record's operand_0C is consumed
+as selector deviation before advancing the command pointer. After advancing,
+its operand_10, operand_14 and operand_18 provide shot type, color and the raw
+cancel-after-fire DWORD. The cursor advances once for each record.
+
+The local ownership names are now shot_metadata_allocator,
+spawned_shot_metadata_owner (the shared_ptr owner),
+spawned_shot_metadata (a non-owning raw observer) and shot_parameters. Only
+the parent command vector is copied into the new metadata. EtamaArgInf's
+constructor defaults sound=21 and alternate_sound=38 remain unchanged.
+BulletController::fire emits rows/columns and plays metadata.sound after the
+emission loop; BulletEmitter copies metadata.alternate_sound to each Bullet's
+sound_effect_index. These are two distinct sound lifetimes, so copying the
+entire parent metadata object would be incorrect.
+
+Opcode 27's two stack parameter objects are now independently named
+line_laser_parameters and infinite_laser_parameters. Their continuation
+records are distinct: Line consumes initial/motion sounds, target length,
+width, radial offset and command index; Infinite consumes delay/grow/sustain/
+shrink timers plus width and radial offset.
+
+The five source commits are e591fd1e, 35acb7e8, 17e51ab6, ef37312d and
+cbb54ffe. The pinned MSVC 19.44 full-context LTCG build and complete
+relocation replay after the final source edit still match 12,140/12,140 body
+bytes, 2,490/2,490 instruction heads, 210/210 direct calls, 130/130 internal
+branches, 1,127/1,127 ordered stack references, 53/53 switch destinations,
+38/38 HIGHLOW and 210/210 REL32 targets, with the original 0x534 frame.
