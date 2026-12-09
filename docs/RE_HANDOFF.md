@@ -69,11 +69,28 @@ relocation-replayed match against the original parent:
 
 The orphaned default-switch exit is reproduced by the natural unreachable
 goto following opcode 22's continue. The two -990.0f comparisons use the
-native global at 0x0056FD74. The shared Bullet layout now names the command
-cursor, loop countdown, alternate sound index, bullet type, bullet color
-index, and collision cooldown while preserving their asserted native offsets.
-These are source-level semantic improvements; the pinned parent codegen
-remains unchanged.
+native global at 0x0056FD74. The shared Bullet layout names the command cursor,
+loop countdown, alternate sound index, bullet type, bullet color index, and
+collision cooldown while preserving their asserted native offsets.
+
+Additional source-level names now follow the actual data flow through the
+interpreter's complex spawn branches:
+
+- ShotMetadata: radial_spawn_offset (+0x00), spread_pattern (+0x38), and
+  initial_command_index (+0x44). The spread field selects the 13 native
+  emission modes; the command index seeds Bullet, Line, and Curve interpreters.
+- LaserType0Parameters: initial_length (+0x14), initial_sound (+0x48), and
+  motion_sound (+0x4C). The initial length seeds the live Line endpoint; the
+  two sound fields have distinct creation and command/reflection lifetimes.
+- EnemySpawn: script_variables (+0x20), the eight-word ECL variable payload
+  copied into EnemyState when the enemy is created.
+
+Compile-time offset assertions preserve these native layouts. The focused
+semantic-debt router now reports 12 anonymous-identifier candidates in the
+parent source, down from 71 at the start of the naming work. It reports zero
+raw-member-access, absolute-address, and opaque-storage candidates. This
+lexical report is a routing aid, not semantic-completion or exactness credit.
+The pinned parent codegen remains unchanged.
 
 This is stronger than the previous structural-only result, but it is still
 local diagnostic evidence, not a Factory-accepted canonical exactness

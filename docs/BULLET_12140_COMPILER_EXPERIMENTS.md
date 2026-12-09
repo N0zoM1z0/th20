@@ -2768,3 +2768,65 @@ replay.
 Factory canonical acceptance remains blocked by the replay-worker
 registration boundary described above. The parent remains the only active
 function until that separate canonical gate passes.
+
+
+## 2026-12-09: semantic names across Bullet, shot, laser, and enemy spawn records
+
+The interpreter's opcode 13, opcode 24, and opcode 27 paths were followed
+through their actual producers and consumers. The resulting names preserve
+the original ABI/layout while making the natural C++ source describe the
+gameplay data flow.
+
+ShotMetadata / EtamaArgInf now names:
+- radial_spawn_offset at +0x00: BulletEmitter applies it as a polar offset to
+  each emitted bullet; all four EnemyState laser opcodes copy it to the
+  corresponding laser radial_offset.
+- spread_pattern at +0x38: BulletEmitter switches over the native 0..12
+  emission-pattern modes. EnemyState queued-shot property opcode 607 writes
+  this exact 16-bit field; Line and Curve ECL firing copy the same pattern.
+- initial_command_index at +0x44: BulletEmitter copies this 32-bit value to
+  Bullet::extended_command_index; Line and Curve shot creation propagate it
+  as the child command index.
+
+LaserType0Parameters now names:
+- initial_length at +0x14: LaserLineInf::initialize_laser copies this into
+  its live endpoint length, and LaserLineInf::advance grows it toward the
+  separate target length.
+- initial_sound at +0x48: the line-laser initializer plays it once on create.
+- motion_sound at +0x4C: line command transitions and boundary reflections
+  play it through request_effect. EnemyState opcode 702 maps the metadata
+  sound/alternate_sound pair to these two distinct roles.
+
+EnemySpawn now names its +0x20 EnemyCounters payload script_variables.
+Opcode 24 populates its eight ECL argument slots; Enemy::apply_spawn copies
+the payload into the new EnemyState's counter/variable block, and the
+existing EnemyState spawn opcode copies that same block back into EnemySpawn.
+The original 84-byte EnemySpawn layout is preserved with an offsetof assertion.
+
+The following commits contain the source changes:
+7691ab08 (name shot metadata pattern and cursor),
+afc044bb (name line laser initial and motion fields), and
+69c9672c (name EnemySpawn script variable block).
+
+The directly affected producer/consumer translation units were compiled with
+the pinned x86 MSVC profiles. The full-context parent LTCG build was rerun.
+The focused parent layout verifier still passes, and the complete relocation
+replay remains 38/38 HIGHLOW, 210/210 REL32, 53/53 switch destinations, and
+12,140/12,140 body bytes exact after replaying all native relocation targets.
+The call-role audit still maps all 210 calls with zero unresolved roles, and
+the global-binding audit still finds zero candidate-ImageBase collapses.
+
+The semantic-debt router now reports 12 anonymous-identifier candidates for
+src/BulletRunExtendedCommands.cpp, down from 17 after the first Bullet-only
+renames and 71 before the naming work. It reports zero raw-member-access,
+absolute-address, and opaque-storage candidates for the parent source. This
+heuristic is not semantic-completion credit.
+
+Factory canonical acceptance remains unavailable: the current replay-worker
+configuration lists th04, th08, th09, th095, th10, and th105, but not th20.
+A fresh submission for claim
+claim:th20-main:function:0047dcf0:boundary was rejected before queueing with
+the explicit error that repository th20 is not registered with the configured
+replay worker. source_present and codegen_exact candidate counts remain zero.
+Do not select another function until a fresh canonical codegen_exact receipt
+for this parent is accepted.
