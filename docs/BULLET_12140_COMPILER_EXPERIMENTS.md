@@ -2331,3 +2331,44 @@ Further source-shape probes were rejected:
 All variants were rejected and the source was restored to the committed
 `ef78fe19` state. The +0x0151 edge remains the sole focused-layout blocker;
 no exactness is claimed and the active function remains unchanged.
+
+## 2026-12-09: implicit default dispatch with distinct switch input
+
+The primary-switch range edge is controlled by the distinction between an
+implicit no-match exit and an explicit default arm. Removing the default
+does make the generated unsigned range guard branch directly to the common
+increment block, but the exact source expression used for the switch input
+also changes the compiler's case table and local materialization.
+
+Two controlled no-default variants were built:
+
+1. Keeping switch(opcode) on the same local already tested by the early
+   zero guard yields a 12,135-byte / 2,489-head body. The range guard goes
+   directly to candidate +0x2F30, but the primary table has only 26/34
+   exact destinations. The compiler folds the zero guard into switch
+   reachability and no longer retains the native case-0 entry.
+2. Re-reading command->opcode for the switch after the early guard keeps
+   the case-0 entry and produces a 12,138-byte / 2,490-head body. The range
+   guard goes directly to candidate +0x2F33. However, the switch input is
+   loaded from the command object again (rather than copied from the
+   previously materialized opcode local as in the native code), and the
+   dispatch sequence is three bytes longer. Case destinations and the
+   remaining function offsets consequently differ; the focused verifier
+   reports 0/34 exact switch destinations.
+
+The native dispatch sequence at +0x13E is a six-byte load from the saved
+opcode local followed by a six-byte store into the switch temporary. The
+second variant instead reloads the command pointer, reads command->opcode,
+and stores that value into the switch temporary. This distinction is
+observable in the native/candidate disassembly and is not treated as a
+mere equivalent encoding.
+
+Adding an explicit intermediate switch_opcode local does not recover the
+native copy. MSVC homes that local separately and then creates another
+switch temporary; the resulting body grows to 12,147 bytes / 2,491 heads.
+A volatile intermediate similarly fails to reproduce the native frame and
+instruction layout. No volatile qualifier or artificial spill was accepted.
+
+The production source was restored to the committed 062cdaf0 checkpoint.
+The implicit-default variants establish a useful control-flow distinction,
+but none is a production improvement or exact reconstruction.
