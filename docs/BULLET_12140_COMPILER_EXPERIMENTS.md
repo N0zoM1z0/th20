@@ -2254,3 +2254,48 @@ instruction heads, 210/210 direct-call positions, 1,127/1,127 ordered stack
 references, all three switch tables exact, and zero global ImageBase
 collapses. The parent remains NONEXACT until +0x0151 is exact; no ASM,
 padding, dead-code injection, or full cold replay was used.
+
+## 2026-12-09: primary-switch default-edge and loop-increment probes
+
+The maintained source now expresses the primary switch's unknown-opcode arm
+as an ordinary `default: break;` rather than an explicit `goto` to the shared
+increment label. The `case 5/14/28` paths retain their original shared label;
+this is a natural C++ cleanup and preserves the full closest-candidate layout.
+The checkpoint is `ef78fe19` (`gpt-web: use natural switch break for unknown
+opcode`). It is **not exact**.
+
+A fresh pinned full-context LTCG build of that committed source reports:
+
+- 12,140 / 12,140 body bytes and 2,490 / 2,490 instruction heads;
+- all 210 direct-call sites at identical offsets;
+- all 1,127 ordered EBP/ESP stack references identical;
+- all three switch tables exact (34/34, 8/8, 11/11);
+- identical 0x534 stack-frame allocation;
+- the 20-site native global-binding audit still has zero candidate-ImageBase
+  collapses, and the 210-call role audit has zero unresolved symbol roles.
+
+The only focused internal-branch mismatch remains +0x0151: native targets
++0x2F35, candidate targets +0x2C47. The candidate +0x2C47 block is a five-byte
+`jmp +0x2F35`; the original +0x2C47 block is also an orphaned five-byte jump,
+but the original range-guard edge bypasses it. Thus semantic equivalence is
+not being counted as exactness.
+
+Additional natural-C++ A/B variants were rejected:
+
+- Moving all one-step `field_38` increments into a `for (;; ++field_38)`
+  iteration expression, retaining the first increments of the two-record
+  opcode-13/opcode-27 paths and an explicit loop-head transfer for opcode 16,
+  changed the parent to 11,830 bytes / 2,419 instruction heads and shifted
+  many stack/call offsets. This is not the original loop shape.
+- Grouping `default`, cases 5/14/28 and an inline `++field_38; continue;`
+  preserved 12,140 bytes / 2,490 heads but changed the primary jump table to
+  31/34 exact destinations and split the common exit between +0x2F30 and
+  +0x2F3A. Rejected.
+- An explicit `opcode > 33` guard followed by `__assume(opcode <= 33)` retained
+  an additional range check and grew the body to 12,162 bytes / 2,494 heads.
+  A conditional switch expression (`opcode > 33 ? 5 : opcode`) grew it to
+  12,173 bytes / 2,496 heads. Both rejected.
+
+No assembly, padding, synthetic bytes, or full cold replay was used. The
+function remains the sole active focus; canonical replay acceptance is still
+required before any function switch.
