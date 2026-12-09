@@ -35,6 +35,7 @@ extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_screen_height_448_56d7c0;
 extern const float native_selector_min;
 extern const float native_990;
+extern const float native_minus_990;
 extern const float native_selector_player_lo;
 extern const float native_selector_player_hi;
 extern GameRandom script_random;
@@ -557,10 +558,10 @@ void Bullet::run_extended_commands() {
                 angle = add_angles(
                     context->player()->direction_to(position),
                     command->operand_00 - 999.0f);
-            } else if (command->operand_00 >= -998.0f) {
+            } else if (command->operand_00 >= native_minus_990) {
                 angle = command->operand_00;
             }
-            if (command->operand_04 >= -998.0f)
+            if (command->operand_04 >= native_minus_990)
                 speed = command->operand_04;
             polar(velocity, static_cast<float>(angle), speed);
             ++field_38;
