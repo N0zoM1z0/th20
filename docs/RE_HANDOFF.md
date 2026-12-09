@@ -69,10 +69,15 @@ relocation-replayed match against the original parent:
 
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
-ordinary if/else and switch-break flow instead of local goto labels. All
-three changes preserve the exact parent codegen. The two -990.0f comparisons
-use the native global at 0x0056FD74. The shared Bullet layout names the
-command cursor,
+ordinary if/else and switch-break flow instead of local goto labels. Opcode
+13's cancel-after-fire flag is a direct raw uint32_t value. The opcode-27
+unsupported-kind path intentionally retries the same command without cursor
+advance; opcode zero remains an unreachable switch arm because the earlier
+terminator guard returns, but its native table body is retained. The primary
+switch intentionally has no default so its unsigned range edge joins the
+shared increment tail. These source clarifications preserve the exact parent
+codegen. The two -990.0f comparisons use the native global at 0x0056FD74.
+The shared Bullet layout names the command cursor,
 loop countdown, alternate sound index, bullet type, bullet color index, and
 collision cooldown while preserving their asserted native offsets.
 

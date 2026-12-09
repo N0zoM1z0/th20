@@ -3000,3 +3000,47 @@ These changes preserve the locked 12,140-byte Bullet command interpreter as
 the sole active target. The local linked-image replay remains distinct from
 Factory canonical acceptance, which is still blocked by th20 worker
 registration.
+
+
+## 2026-12-09: preserve raw cancel words and uncommon dispatcher edges
+
+Opcode 13's cancel-after-fire operand is a raw 32-bit word. Its native branch
+compares the saved DWORD against zero after the BulletController fire call;
+it does not perform a floating-point comparison. The source's local union
+had only its bits member read, so it is now a direct const uint32_t copied
+from operand_18_word. The post-fire cursor increment, cancel call and loop
+continue retain their original order. The pinned full-context parent replay
+remains byte exact.
+
+The opcode-27 nested laser-kind switch handles kinds zero and one. Its native
+default branch jumps directly to the command-loop header without incrementing
+the extended-command cursor. The C++ default-break followed by the outer
+continue intentionally preserves this retry behavior; it is not a missing
+cursor increment. A raw PE disassembly of the native default target confirms
+the direct jump to 0x0047DD36.
+
+Opcode zero is terminated by the early command-opcode guard before the
+primary switch, but the 34-entry native jump table still contains a real
+opcode-zero destination at 0x0047DEE2. That body sets the first command flag,
+resets its Timer and clears the vector Z component before joining the shared
+increment tail. The unreachable C++ case is retained to preserve the native
+table destination and code body.
+
+The primary switch deliberately has no default label. The native unsigned
+range check for values above 33 branches directly to the common increment
+tail at 0x00480C25. The source keeps that no-default structure and the shared
+increment label after the switch.
+
+The relevant source commits are:
+- 9fb6f3b7 — gpt-web: simplify opcode 13 cancel flag
+- 57cc0207 — gpt-web: document opcode 27 retry default
+- 47c8d8af — gpt-web: retain unreachable opcode zero arm
+- 0e847e96 — gpt-web: document primary switch range tail
+
+The affected parent was rebuilt with the pinned MSVC 19.44 full-context LTCG
+profile after each source change. The final focused replay remains 12,140/
+12,140 body bytes, 2,490/2,490 instruction heads, 210/210 direct calls,
+130/130 internal branches, 1,127/1,127 ordered stack references, 53/53
+switch destinations, 38/38 HIGHLOW and 210/210 REL32 relocations exact after
+native relocation replay. The call-role audit maps all 210 calls, and the
+20-site global-reference audit finds zero candidate-ImageBase collapses.
