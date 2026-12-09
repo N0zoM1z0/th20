@@ -63,6 +63,12 @@ enum class BulletCancelBehavior : std::uint32_t {
 };
 static_assert(sizeof(BulletCancelBehavior) == sizeof(std::uint32_t));
 
+enum class LaserCreationKind : std::uint32_t {
+    line = 0,
+    infinite = 1,
+};
+static_assert(sizeof(LaserCreationKind) == sizeof(std::uint32_t));
+
 // Opcode 9 reuses bit 15 in two different operands for distinct actions.
 constexpr std::uint32_t opcode9_enemy_animation_script_flag = 0x8000u;
 constexpr std::uint32_t opcode9_interrupt_animation_mode2_flag = 0x8000u;
@@ -454,8 +460,8 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 27: {
-            switch (command->operand_10_word) {
-            case 0: {
+            switch (static_cast<LaserCreationKind>(command->operand_10_word)) {
+            case LaserCreationKind::line: {
                 {
                     LaserType0Parameters parameters;
                     parameters.commands = metadata.get()->commands;
@@ -490,7 +496,7 @@ void Bullet::run_extended_commands() {
                 }
                 break;
             }
-            case 1: {
+            case LaserCreationKind::infinite: {
                 {
                     LaserType1Parameters parameters;
                     parameters.commands = metadata.get()->commands;
