@@ -3,7 +3,7 @@ namespace th20 {
 BulletColor::BulletColor():value(0) {}
 std::uint32_t BulletColor::operator=(std::uint32_t input) { value = input; return input; }
 Bullet::Bullet()
-    :link(this),flags{},field_18(0),animation(nullptr),speed(0),field_24(0),
+    :link(this),flags{},collision_cooldown(0),animation(nullptr),speed(0),field_24(0),
      index(0),field_2c(0),command_index(0),cancel_script(0),extended_command_index(0),command_loop_remaining(0),
      sound_effect_index(0),draw_group(0),scale(0),bullet_type(0),bullet_color_index(0),state(0),field_54(0),
      style(nullptr),draw_next(nullptr),angle(0.0f),command_flags{},field_4d0(0),
@@ -11,6 +11,6 @@ Bullet::Bullet()
 Bullet::~Bullet() = default;
 Vector3& Bullet::position_ref() { return position; }
 Animation* Bullet::animation_ref() { return animation; }
-void Bullet::set_field_18_to_ten() { field_18 = 10; }
-void Bullet::clear_field_18() { field_18 = 0; }
+void Bullet::set_collision_cooldown_to_ten() { collision_cooldown = 10; }
+void Bullet::clear_collision_cooldown() { collision_cooldown = 0; }
 }

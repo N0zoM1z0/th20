@@ -15,7 +15,7 @@ std::int32_t BulletController::cancel_near_limited(const Vector3& center, float 
             auto* entry=it.get();
             auto* bullet=entry->node_value();
             if (bullet->state!=2 && bullet->state!=1) continue;
-            if (bullet->field_18!=0) continue;
+            if (bullet->collision_cooldown!=0) continue;
             if (bullet_distance_within(bullet->position,center,bullet->size.x/native_two+radius)) {
                 bullet->flags.fields.effect_mode = effects;
                 bullet->cancel(mode);

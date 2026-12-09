@@ -63,7 +63,7 @@ __forceinline void __fastcall set_default_screen_height_cxx14(BulletExtendedComm
 struct Bullet {
     IntrusiveLink<Bullet> link;
     BulletFlags flags;
-    std::int32_t field_18;
+    std::int32_t collision_cooldown;
     Animation* animation;
     float speed,field_24;
     std::uint32_t index,field_2c,command_index;
@@ -99,8 +99,8 @@ struct Bullet {
     Animation* animation_ref();
     void set_timer_4d8(float value);
     // Native callback leaves at 0x0049C760 and 0x0049C260.
-    void set_field_18_to_ten();
-    void clear_field_18();
+    void set_collision_cooldown_to_ten();
+    void clear_collision_cooldown();
     Bullet();
     ~Bullet();
     void select_context(std::int32_t index);
@@ -180,6 +180,7 @@ public:
 BulletController* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)
 static_assert(sizeof(Bullet)==0x528);
+static_assert(offsetof(Bullet,collision_cooldown)==0x18);
 static_assert(offsetof(Bullet,extended_command_index)==0x38);
 static_assert(offsetof(Bullet,command_loop_remaining)==0x3c);
 static_assert(offsetof(Bullet,sound_effect_index)==0x40);

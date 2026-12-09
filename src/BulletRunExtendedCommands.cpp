@@ -521,7 +521,7 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 7:
-            field_18 = static_cast<std::int32_t>(command->operand_10_word);
+            collision_cooldown = static_cast<std::int32_t>(command->operand_10_word);
             break;
         case 31:
             command_flags.words.low |= 0x80000000;

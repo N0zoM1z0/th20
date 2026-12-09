@@ -109,7 +109,7 @@ after_motion:
             }
         }
     }
-    if (field_18 != 0) --field_18;
+    if (collision_cooldown != 0) --collision_cooldown;
     if (static_cast<std::int32_t>(command_index) > 0) --command_index;
     if (!((flags.bits >> 9) & 1u) && animation->update() != 0) {
         deactivate();

@@ -57,7 +57,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             timer_4a0 = 0;
         }
     }
-    if (result == 1 && field_18 == 0) {
+    if (result == 1 && collision_cooldown == 0) {
     hit_effect:
         state = 3;
         animation->interrupt(1);
@@ -91,7 +91,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
                 --field_4d4;
                 if (player_record(0)->graze_enabled()) {
                     player_record(0)->add_bullet_graze(1);
-                    if (player_record(0)->bullet_graze_count() > 22 && field_18 == 0) {
+                    if (player_record(0)->bullet_graze_count() > 22 && collision_cooldown == 0) {
                         weapon_stone_info(0)->passive_weapon()->set_passive(1);
                         if (player_record(0)->field_2f_value() != 0) {
                             PlayerRecord* r=player_record(0);

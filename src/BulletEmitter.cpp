@@ -217,7 +217,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->flags.bits|=1u;
     bullet->timer_4f8=0;
     bullet->timer_508=0;
-    bullet->field_18=0;
+    bullet->collision_cooldown=0;
     bullet->scale=native_one;
     bullet->interpolation_474.stop();
     polar(bullet->velocity,heading,speed);

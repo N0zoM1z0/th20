@@ -32,7 +32,7 @@ int EnemyState::clear_bullets_in_animation_rectangle() {
                                            bullet_x, bullet_y, native_six_56f00c)) {
                 bullet->set_timer_4d8(counters.field_10);
                 bullet->animation_ref()->set_packed_color(0xffa05000u);
-                bullet->set_field_18_to_ten();
+                bullet->set_collision_cooldown_to_ten();
             }
         }
     }
@@ -58,7 +58,7 @@ int EnemyState::clear_all_bullets_for_enemy_clear() {
             Bullet* const bullet = link->node_value();
             bullet->set_timer_4d8(native_one_56c8cc);
             bullet->animation_ref()->set_packed_color(0xffffffffu);
-            bullet->clear_field_18();
+            bullet->clear_collision_cooldown();
         }
     }
 

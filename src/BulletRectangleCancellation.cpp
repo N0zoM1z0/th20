@@ -23,7 +23,7 @@ std::int32_t BulletController::cancel_in_rectangle(const Vector3& center,
             auto* entry=it.get();
             auto* bullet=entry->node_value();
             if (bullet->state!=2 && bullet->state!=1) continue;
-            if (bullet->field_18!=0) continue;
+            if (bullet->collision_cooldown!=0) continue;
             if (!(geometry::rectangle_circle(center.x, center.y, dimensions.x,
                                                dimensions.y, direction,
                                                bullet->position.x, bullet->position.y,
