@@ -185,21 +185,37 @@ public:
 BulletController* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)
 static_assert(sizeof(Bullet)==0x528);
+// The 12,140-byte native command dispatcher reads these members directly.
+// Keep its receiver ABI explicit rather than relying on the aggregate size.
+static_assert(offsetof(Bullet,flags)==0x14);
 static_assert(offsetof(Bullet,collision_cooldown)==0x18);
+static_assert(offsetof(Bullet,animation)==0x1c);
+static_assert(offsetof(Bullet,speed)==0x20);
 static_assert(offsetof(Bullet,script_parameter)==0x2c);
+static_assert(offsetof(Bullet,command_index)==0x30);
+static_assert(offsetof(Bullet,cancel_script)==0x34);
 static_assert(offsetof(Bullet,extended_command_index)==0x38);
 static_assert(offsetof(Bullet,command_loop_remaining)==0x3c);
 static_assert(offsetof(Bullet,sound_effect_index)==0x40);
+static_assert(offsetof(Bullet,draw_group)==0x44);
+static_assert(offsetof(Bullet,scale)==0x48);
 static_assert(offsetof(Bullet,bullet_type)==0x4c);
 static_assert(offsetof(Bullet,bullet_color_index)==0x4e);
+static_assert(offsetof(Bullet,state)==0x50);
 static_assert(offsetof(Bullet,command_flags)==0x90);
 static_assert(sizeof(BulletCommandFlags)==8);
 static_assert(sizeof(BulletFlags)==4);
 static_assert(offsetof(Bullet,color)==0x88);
 static_assert(offsetof(Bullet,style)==0x58);
 static_assert(offsetof(Bullet,metadata)==0x98);
+static_assert(offsetof(Bullet,position)==0x64);
+static_assert(offsetof(Bullet,velocity)==0x70);
+static_assert(offsetof(Bullet,angle)==0x84);
 static_assert(offsetof(Bullet,commands)==0xa0);
 static_assert(offsetof(Bullet,interpolation_420)==0x420);
+static_assert(offsetof(Bullet,interpolation_474)==0x474);
+static_assert(offsetof(Bullet,timer_4a0)==0x4a0);
+static_assert(offsetof(Bullet,view_index)==0x51c);
 static_assert(offsetof(Bullet,context)==0x520);
 static_assert(sizeof(BulletController)==0x286da8);
 static_assert(offsetof(BulletController,vector_4c)==0x4c);
