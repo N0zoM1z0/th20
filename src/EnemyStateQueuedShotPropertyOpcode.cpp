@@ -11,7 +11,7 @@ static_assert(offsetof(ShotParameters, speed) == 0x1c);
 static_assert(offsetof(ShotParameters, speed_step) == 0x20);
 static_assert(offsetof(ShotParameters, count) == 0x24);
 static_assert(offsetof(ShotParameters, rows) == 0x26);
-static_assert(offsetof(ShotMetadata, field_38) == 0x38);
+static_assert(offsetof(ShotMetadata, spread_pattern) == 0x38);
 static_assert(offsetof(ShotMetadata, sound) == 0x3c);
 static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
@@ -20,8 +20,8 @@ static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 // record as 602-604/618/620. The first two are ensure-only shared accesses;
 // the latter two are writable accesses and must perform the native metadata
 // copy-on-write before reading their value operands. Their narrow/wide stores
-// target ShotMetadata::field_38/sound/alternate_sound, not the queued record's
-// adjacent Vector3 fields.
+// target ShotMetadata::spread_pattern/sound/alternate_sound, not the
+// queued record's adjacent Vector3 fields.
 bool execute_enemy_queued_shot_property_opcode(EnemyState& state,
                                                std::int32_t opcode) {
     switch (opcode) {
@@ -51,7 +51,7 @@ bool execute_enemy_queued_shot_property_opcode(EnemyState& state,
         auto* record = std::get<0>(std::move(selected));
         auto* metadata = std::get<1>(std::move(selected));
         (void)record;
-        metadata->field_38 = static_cast<std::int16_t>(state.integer_argument(1));
+        metadata->spread_pattern = static_cast<std::int16_t>(state.integer_argument(1));
         return true;
     }
     case 608: {

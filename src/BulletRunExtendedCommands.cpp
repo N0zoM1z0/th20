@@ -380,8 +380,8 @@ void Bullet::run_extended_commands() {
                 ShotMetadata* spawned = spawned_metadata.get();
                 ShotParameters parameters;
                 parameters.position = position;
-                spawned->field_38 = static_cast<std::int16_t>(command->operand_10_word);
-                spawned->field_44 = command->operand_14_word;
+                spawned->spread_pattern = static_cast<std::int16_t>(command->operand_10_word);
+                spawned->initial_command_index = command->operand_14_word;
                 parameters.count = static_cast<std::int16_t>(command->operand_18_word);
                 parameters.rows = static_cast<std::int16_t>(command->operand_1c_word);
                 parameters.angle = select_bullet_aim(

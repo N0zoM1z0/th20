@@ -179,8 +179,8 @@ void LaserCurveInf::slot_08() {
             polar(spawn.position, angle, field_74);
             spawn.position += position;
             spawn.position.z = 0.0f;
-            shot->field_38 = static_cast<std::int16_t>(command->operand_10);
-            shot->field_44 = command->operand_14_word;
+            shot->spread_pattern = static_cast<std::int16_t>(command->operand_10);
+            shot->initial_command_index = command->operand_14_word;
             spawn.count = static_cast<std::int16_t>(command->operand_18_word);
             spawn.rows = static_cast<std::int16_t>(command->operand_1c_word);
 

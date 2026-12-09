@@ -84,7 +84,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->field_24 = speed;
     // The original /Od source stores exactly one switch-word copy rather
     // than both a named `mode` local and a compiler switch temporary.
-    switch (static_cast<std::uint16_t>(metadata_source->field_38)) {
+    switch (static_cast<std::uint16_t>(metadata_source->spread_pattern)) {
       case 0: case 1: {
         float angular;
         // Original +0x1AD checks odd count, executing the odd branch
@@ -99,7 +99,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         // Original +0x223 re-reads the actual 16-bit mode from metadata
         // and tests it as an unsigned word, rather than using the earlier
         // widened switch-local copy.
-        if (static_cast<std::uint16_t>(metadata_source->field_38)==0) heading+=player_direction;
+        if (static_cast<std::uint16_t>(metadata_source->spread_pattern)==0) heading+=player_direction;
         heading+=shot.angle;
         break;
       }
@@ -170,7 +170,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         }
         if (row&1)heading*=native_alternate_sign;
         // Original +0x596 reloads the 16-bit metadata mode separately.
-        if (static_cast<std::uint16_t>(metadata_source->field_38)==9)heading+=player_direction;
+        if (static_cast<std::uint16_t>(metadata_source->spread_pattern)==9)heading+=player_direction;
         heading+=shot.angle;
         break;
       case 11: {
@@ -206,9 +206,9 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->speed=speed;
     bullet->angle=add_angles(heading,0.0f);
     bullet->position=shot.position;
-    if (metadata_source->field_00!=0.0f) {
+    if (metadata_source->radial_spawn_offset!=0.0f) {
         Vector3 delta;
-        polar(delta,static_cast<float>(bullet->angle),metadata_source->field_00);
+        polar(delta,static_cast<float>(bullet->angle),metadata_source->radial_spawn_offset);
         bullet->position.x += delta.x;
         bullet->position.y += delta.y;
     }
@@ -290,11 +290,12 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->size.y=native_radius;
     bullet->size.x=native_radius;
     bullet->command_flags.bits=0;
-    // Original writes zero to Bullet+0x3C, then the full 32-bit
-    // metadata+0x44 word to Bullet+0x38. Prior source incorrectly
-    // read a signed byte from metadata+0x48 and skipped the clear.
+    // Original writes zero to Bullet+0x3C, then copies the full 32-bit
+    // ShotMetadata::initial_command_index to Bullet::extended_command_index.
+    // Prior source incorrectly read a signed byte from metadata+0x48 and
+    // skipped the clear.
     bullet->command_loop_remaining=0;
-    bullet->extended_command_index=metadata_source->field_44;
+    bullet->extended_command_index=metadata_source->initial_command_index;
     // Original out-of-range (0x004825A5) and non-opcode-1 (0x004825CD)
     // branches share ONE native interrupt(2) site at 0x004826AC,
     // not the two independent calls emitted by the previous nested if.

@@ -16,7 +16,7 @@ bool execute_enemy_queued_parameters_opcode(EnemyState& state, std::int32_t opco
         auto* record = std::get<0>(std::move(selected));
         auto* metadata = std::get<1>(std::move(selected));
         (void)record;
-        metadata->field_00 = state.float_argument(1);
+        metadata->radial_spawn_offset = state.float_argument(1);
         return true;
     }
     case 633: {

@@ -115,7 +115,7 @@ bool execute_enemy_laser_opcode(EnemyState& state, std::int32_t opcode) {
         laser.flags = metadata.field_34 | 1u;
         laser.field_48 = metadata.sound;
         laser.field_4c = metadata.alternate_sound;
-        laser.radial_offset = metadata.field_00;
+        laser.radial_offset = metadata.radial_spawn_offset;
         laser.view_index = static_cast<std::int32_t>(state.field_2e8);
 
         (void)state.context->laser_controller()->create_laser(0, &laser);
@@ -149,7 +149,7 @@ bool execute_enemy_laser_opcode(EnemyState& state, std::int32_t opcode) {
         laser.flags = metadata.field_34 | 2u;
         laser.sound = metadata.sound;
         laser.field_44 = metadata.alternate_sound;
-        laser.radial_offset = metadata.field_00;
+        laser.radial_offset = metadata.radial_spawn_offset;
         // The original 703 branch reads integer operand 1 after the metadata
         // and parameter fields have been copied, preserving VM operand order.
         laser.handle = static_cast<std::uint32_t>(state.integer_argument(1));
@@ -178,7 +178,7 @@ bool execute_enemy_laser_opcode(EnemyState& state, std::int32_t opcode) {
         laser.speed = record.parameters.speed;
         laser.count = metadata.field_24;
         laser.width = metadata.field_14;
-        laser.radial_offset = metadata.field_00;
+        laser.radial_offset = metadata.radial_spawn_offset;
         // The native type-2 constructor zeroes flags, then the case ORs bit 0.
         laser.flags.word = 1u;
         laser.sound = metadata.sound;
@@ -207,7 +207,7 @@ bool execute_enemy_laser_opcode(EnemyState& state, std::int32_t opcode) {
         laser.field_34 = metadata.field_24;
         laser.field_24 = metadata.field_14;
         laser.field_20 = record.parameters.position.z;
-        laser.field_30 = metadata.field_00;
+        laser.field_30 = metadata.radial_spawn_offset;
         laser.handle = static_cast<std::uint32_t>(state.integer_argument(1));
         laser.view_index = static_cast<std::int32_t>(state.field_2e8);
 
