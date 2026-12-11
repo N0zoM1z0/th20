@@ -734,3 +734,20 @@ Front frame update. The independent 71/22/34-byte HUD call-graph audit
 passes. The retired CPU fixture's declaration was updated but it was not run.
 StageResourceScriptAdapters has no configured exact unit; its unused include
 was removed. No duplicate physical credit is added.
+
+The focused dispatcher link now includes the actual BulletCancelHandles,
+CardHudSpellCleanup71, BulletLifecycle, BulletController, EffectParameters,
+BulletDrops, BulletCollisionAnimationHelpers, ItemLifecycleAccess,
+EffectQueue and AnimationPoolAllocate providers. All 51 configured units
+from those exact linked-input objects pass strict replay (4,162 coverage
+bytes, 4,199 complete comparison bytes). Fifteen formerly unresolved
+decorated symbols now have actual definitions; nineteen deeper
+dependencies are newly exposed. The linked cancellation handles pass
+91/91 bytes with their 22-byte folded array accessor and both actual
+Bullet::cancel call targets. The verifier rejects a shifted target in a
+negative map-only probe. The parent retains its 12,140/12,140 body bytes,
+12,352/12,352 complete contiguous contribution, 38 HIGHLOW, 210 REL32,
+53 switch destinations and 132 EH bytes. The link still requires
+/FORCE:UNRESOLVED; in particular the Animation VM
+update and view selection remain missing. Scoped evidence:
+.analysis/gptweb-bullet-link-closure. No new parent exact credit.

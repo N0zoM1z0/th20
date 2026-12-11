@@ -806,6 +806,64 @@ def verify_linked_laser_factory(native, candidate, unit_targets, globals_by_name
     print("linked laser factory: 492/492 bytes; 13 HIGHLOW, 8 REL32, 4 strings; allocator initially null")
 
 
+def verify_linked_cancel_handles(native, candidate, map_symbols):
+    """Check the actual cancellation caller and its two handle accessors."""
+    units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
+
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous cancellation owner: {symbol}")
+        return addresses[0]
+
+    def read(image, address, length):
+        body = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, length)
+        if len(body) != length:
+            raise ValueError(f"truncated cancellation body at {address:#x}")
+        return body
+
+    # The original array subscript is folded with Vector3's four-byte element
+    # accessor; the linked array specialization must implement that same body.
+    subscript = "??A?$array@UAnimationHandle@th20@@$0HNB@@std@@QAEAAUAnimationHandle@th20@@I@Z"
+    subscript_start = linked(subscript)
+    if (read(native, 0x00414580, 22) != read(candidate, subscript_start, 22) or
+            highlow_offsets(native, 0x00414580, 22) or
+            highlow_offsets(candidate, subscript_start, 22)):
+        raise ValueError("linked cancellation array subscript differs")
+
+    caller = units["bullet_cancel"]
+    native_start = caller["target_address"]
+    candidate_start = linked(caller["symbol"])
+    native_body = read(native, native_start, caller["size"])
+    candidate_body = read(candidate, candidate_start, caller["size"])
+
+    for unit_name, caller_offset in (("bullet_store_cancel_handle", 0xF0),
+                                     ("bullet_get_cancel_handle", 0x12C)):
+        unit = units[unit_name]
+        original_start, size = unit["target_address"], unit["size"]
+        actual_start = linked(unit["symbol"])
+        original = read(native, original_start, size)
+        actual = bytearray(read(candidate, actual_start, size))
+        for body, start, target in ((native_body, native_start, original_start),
+                                    (candidate_body, candidate_start, actual_start)):
+            if (body[caller_offset - 1] != 0xE8 or
+                    start + caller_offset + 4 + struct.unpack_from("<i", body, caller_offset)[0] != target):
+                raise ValueError(f"{unit_name}: cancellation caller target differs")
+        relocation = unit["relocations"]
+        if relocation != [{"offset": 0x1C, "type": "REL32", "symbol": subscript,
+                           "target": 0x00414580}]:
+            raise ValueError(f"{unit_name}: unexpected relocation roles")
+        if (direct_call_targets(original, original_start) != {0x1B: 0x00414580} or
+                direct_call_targets(actual, actual_start) != {0x1B: subscript_start} or
+                highlow_offsets(native, original_start, size) or
+                highlow_offsets(candidate, actual_start, size)):
+            raise ValueError(f"{unit_name}: linked array call differs")
+        struct.pack_into("<i", actual, 0x1C, 0x00414580 - (original_start + 0x20))
+        if actual != original:
+            raise ValueError(f"{unit_name}: linked body differs")
+    print("linked cancellation handles: 91/91 accessor bytes, 22/22 array subscript bytes; both actual caller targets match")
+
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -1114,6 +1172,7 @@ def main() -> int:
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
+    verify_linked_cancel_handles(native_image, candidate_image, map_symbols)
     verify_parent_startup(native_image, candidate_image, functions, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
