@@ -1762,4 +1762,50 @@ now have canonical support units (`82b86c02`); no-EH COMDAT selection
 at link time is still open. The separate ASCII frame update remains
 251 versus 259 bytes; the original empty member's identity is unknown.
 The next useful work includes that update identity, nested empty-lambda
-forwarding, or the remaining ANM postload and graphics reset frontiers.
+forwarding, or graphics reset. The ANM postload frontier is now closed
+as described below.
+
+
+### ANM postload and notice scene
+
+At `e95263fb`, the 1,436-byte ANM group postload at 0x0044E350
+became exact by recovering the actual SpriteData members at offsets
+0x50 and 0x54. The two disputed scale coefficients are not independent
+stack locals. Store them in the sprite record before publishing it.
+All 30 relocation fields, CP932 literal data and the unsigned conversion
+constant were checked.
+
+At `70e63396`, the 138-byte native Cursor constructor matches with
+its natural five-byte alignment. The real noexcept constructor is
+in CursorConstruction.cpp under the EH-enabled profile; the other
+Cursor methods retain their original canonical profile. Its owned
+EH data and dependent constructors were compared independently.
+
+At `d729f9cb`, the 0x130-byte NoticeInf owner replaces the provisional
+title/Graphics receiver. Construction, destruction, allocation, creation,
+initialization, asynchronous resource loading, update callback, interrupt
+and animation spawn match. The native vtable slots, lifetime EH records,
+folded methods and allocator support were checked without claiming
+duplicate physical functions.
+
+At `bcad8bef`, NoticeInf::update at 0x004DECF0 matches its 2,379-byte
+body and complete 2,428-byte contribution (two native jump tables,
+122 relocation fields). The original animation-handle assignment,
+phase exit and preload scope account for the remaining codegen
+differences. Three Cursor operations, the animation texture-record
+accessor and the secure image-name formatter also match. NoticeText.cpp
+owns the actual 25 pairs of CP932 PMR strings. Its 1,018-byte generated
+initializer, 35-byte destructor, 154 initializer relocations, handler,
+FuncInfo, unwind table and 49 cleanup funclets match. Those two compiler
+support units do not increase authored coverage.
+
+The original initial Vector3 has no observed later read; its native
+construction is retained. The five empty-completion std::function
+constructors still emit 93 rather than 102 bytes, as with the earlier
+Japanese-text callback. The centered-text callee at 0x0044ADD0 remains
+nonexact. The reconstructed notice owner and update therefore do not
+establish a fully exact dependency closure or a tested running scene.
+
+Scoped cold replays passed 16, 36, 59 and 48 units respectively.
+Evidence: .analysis/gptweb-anm-next/. Full-game linkage, runtime and
+Factory independent acceptance remain unverified.
