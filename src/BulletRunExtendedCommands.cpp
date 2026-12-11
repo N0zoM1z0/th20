@@ -69,6 +69,33 @@ enum class LaserCreationKind : std::uint32_t {
 };
 static_assert(sizeof(LaserCreationKind) == sizeof(std::uint32_t));
 
+// Active command bits are consumed by Bullet::update_physics and its
+// individual state updates. Opcodes 8 and 33 do not block sequencing;
+// bit 33 suppresses the graze visual response in process_collision.
+constexpr std::uint32_t initial_speed_transition_active = 1u << 0;
+constexpr std::uint32_t velocity_delta_active = 1u << 2;
+constexpr std::uint32_t angle_speed_delta_active = 1u << 3;
+constexpr std::uint32_t repeated_speed_angle_active = 1u << 4;
+constexpr std::uint32_t boundary_reflection_active = 1u << 6;
+constexpr std::uint32_t edge_lifetime_active = 1u << 8;
+constexpr std::uint32_t screen_wrap_active = 1u << 12;
+constexpr std::uint32_t position_interpolation_active = 1u << 17;
+constexpr std::uint32_t translation_active = 1u << 19;
+constexpr std::uint32_t target_speed_delta_active = 1u << 21;
+constexpr std::uint32_t scale_interpolation_active = 1u << 22;
+constexpr std::uint32_t freeze_wait_active = 1u << 26;
+constexpr std::uint32_t timed_wait_active = 1u << 30;
+constexpr std::uint32_t homing_velocity_active = 1u << 31;
+constexpr std::uint64_t suppress_graze_visuals = std::uint64_t{1} << 33;
+constexpr std::uint64_t nonblocking_command_flags =
+    std::uint64_t{edge_lifetime_active} | suppress_graze_visuals;
+static_assert(nonblocking_command_flags == 0x200000100ull);
+
+// These receiver flags select the collision shape and whether its size is
+// multiplied by Bullet::scale. They are separate from the command flags.
+constexpr std::uint32_t circular_collision = 1u << 4;
+constexpr std::uint32_t scaled_collision = 1u << 6;
+
 // Opcode 9 reuses bit 15 in two different operands for distinct actions.
 constexpr std::uint32_t opcode9_enemy_animation_script_flag = 0x8000u;
 constexpr std::uint32_t opcode9_interrupt_animation_mode2_flag = 0x8000u;
@@ -115,7 +142,7 @@ void Bullet::run_extended_commands() {
             return;
         if (command->flags == 0) {
             const std::uint64_t unhandled_flags = command_flags.bits &
-                ~((std::uint64_t{1} << command->opcode) | 0x200000100ull);
+                ~((std::uint64_t{1} << command->opcode) | nonblocking_command_flags);
             if (unhandled_flags != 0)
                 return;
         }
@@ -130,12 +157,12 @@ void Bullet::run_extended_commands() {
         // Opcode zero is terminated by the guard above. Keep its original
         // table destination and body for the native dispatcher layout.
         case 0:
-            command_flags.words.low |= 1;
+            command_flags.words.low |= initial_speed_transition_active;
             commands.at(0).timer = 0;
             commands.at(0).vector_24.z = 0.0f;
             break;
         case 2: {
-            command_flags.words.low |= 4;
+            command_flags.words.low |= velocity_delta_active;
             commands.at(1).scalar_10 = command->operand_00;
             const float aim_deviation = command->operand_08;
             const float aim_direction_code = command->operand_04;
@@ -156,7 +183,7 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 32: {
-            command_flags.words.low |= 4;
+            command_flags.words.low |= velocity_delta_active;
             const float step = (command->operand_00 * speed - speed) /
                 static_cast<float>(command->operand_10);
             commands.at(1).scalar_10 = step;
@@ -179,7 +206,7 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 21: {
-            command_flags.words.low |= 0x200000;
+            command_flags.words.low |= target_speed_delta_active;
             const float step = (command->operand_00 - speed) /
                 static_cast<float>(command->operand_10);
             commands.at(10).scalar_10 = step;
@@ -202,7 +229,7 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 3:
-            command_flags.words.low |= 8;
+            command_flags.words.low |= angle_speed_delta_active;
             commands.at(2).scalar_10 = command->operand_00;
             commands.at(2).scalar_14 = command->operand_04;
             commands.at(2).timer = 0;
@@ -211,7 +238,7 @@ void Bullet::run_extended_commands() {
                 process_sound.request_effect(sound_effect_index, 0);
             break;
         case 4: {
-            command_flags.words.low |= 0x10;
+            command_flags.words.low |= repeated_speed_angle_active;
             float selected_speed;
             if (command->operand_04 > native_selector_min)
                 selected_speed = command->operand_04;
@@ -279,7 +306,7 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 6: {
-            command_flags.words.low |= 0x40;
+            command_flags.words.low |= boundary_reflection_active;
             commands.at(4).scalar_10 = command->operand_00;
             if ((command->operand_14_word & 0x20u) != 0) {
                 commands.at(4).vector_18.x = command->operand_04;
@@ -300,14 +327,14 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 12:
-            command_flags.words.low |= 0x1000;
+            command_flags.words.low |= screen_wrap_active;
             commands.at(6).word_34 = command->operand_10_word;
             commands.at(6).word_30 = 0;
             commands.at(6).word_38 = command->operand_14_word;
             break;
         case 30: {
             if (command->operand_10 > 0) {
-                command_flags.words.low |= 0x40000000;
+                command_flags.words.low |= timed_wait_active;
                 commands.at(5).timer = command->operand_10;
             } else {
                 ++extended_command_index;
@@ -317,7 +344,7 @@ void Bullet::run_extended_commands() {
         }
         case 26: {
             if (command->operand_10 > 0) {
-                command_flags.words.low |= 0x04000000;
+                command_flags.words.low |= freeze_wait_active;
                 commands.at(13).timer = command->operand_10;
             } else {
                 ++extended_command_index;
@@ -326,7 +353,7 @@ void Bullet::run_extended_commands() {
             break;
         }
         case 8:
-            command_flags.words.low |= 0x100;
+            command_flags.words.low |= edge_lifetime_active;
             commands.at(11).timer =
                 command->operand_10;
             commands.at(11).word_30 = command->operand_14_word;
@@ -358,7 +385,7 @@ void Bullet::run_extended_commands() {
                 animation->user_data = this;
                 context->bullet_controller()->file->load_script(
                     animation, type_to_script(command->operand_10));
-                flags.bits |= 0x10;
+                flags.bits |= circular_collision;
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
                 animation_handle.retire();
                 if (bullet_styles[command->operand_10].child_script != 0) {
@@ -379,7 +406,7 @@ void Bullet::run_extended_commands() {
                     break;
                 case BulletCancelBehavior::no_cancel_script:
                     cancel_script = -1;
-                    flags.bits |= 0x10;
+                    flags.bits |= circular_collision;
                     break;
                 case BulletCancelBehavior::fixed_script_12:
                     cancel_script = 0x12;
@@ -394,23 +421,23 @@ void Bullet::run_extended_commands() {
                     cancel_script = bullet_color_index < 16
                         ? static_cast<std::int32_t>(bullet_styles[bullet_type].colors[bullet_color_index].words[3])
                         : 0;
-                    flags.bits |= 0x10;
+                    flags.bits |= circular_collision;
                     break;
                 case BulletCancelBehavior::fixed_script_107:
                     cancel_script = 0x107;
-                    flags.bits |= 0x10;
+                    flags.bits |= circular_collision;
                     break;
                 case BulletCancelBehavior::fixed_script_10a:
                     cancel_script = 0x10a;
-                    flags.bits |= 0x10;
+                    flags.bits |= circular_collision;
                     break;
                 case BulletCancelBehavior::fixed_script_10d:
                     cancel_script = 0x10d;
-                    flags.bits |= 0x10;
+                    flags.bits |= circular_collision;
                     break;
                 case BulletCancelBehavior::fixed_script_116:
                     cancel_script = 0x116;
-                    flags.bits |= 0x10;
+                    flags.bits |= circular_collision;
                     break;
                 }
                 if ((command->operand_14_word & opcode9_interrupt_animation_mode2_flag) != 0)
@@ -591,7 +618,7 @@ void Bullet::run_extended_commands() {
             collision_cooldown = static_cast<std::int32_t>(command->operand_10_word);
             break;
         case 31:
-            command_flags.words.low |= 0x80000000;
+            command_flags.words.low |= homing_velocity_active;
             commands.at(7).scalar_10 = command->operand_00;
             commands.at(7).scalar_14 = command->operand_04;
             commands.at(7).vector_24.x = command->operand_08;
@@ -599,7 +626,7 @@ void Bullet::run_extended_commands() {
             commands.at(7).word_30 = command->operand_10_word;
             break;
         case 17: {
-            command_flags.words.low |= 0x20000;
+            command_flags.words.low |= position_interpolation_active;
             commands.at(8).vector_24.x = command->operand_00;
             commands.at(8).vector_24.y = command->operand_04;
             if ((command->operand_14_word & 0x100u) != 0)
@@ -635,7 +662,7 @@ void Bullet::run_extended_commands() {
             continue;
         }
         case 19:
-            command_flags.words.low &= ~0x80000u;
+            command_flags.words.low &= ~translation_active;
             polar(commands.at(9).vector_24, command->operand_00, command->operand_04);
             commands.at(9).vector_24.z = 0.0f;
             commands.at(9).scalar_14 = command->operand_00;
@@ -653,7 +680,7 @@ void Bullet::run_extended_commands() {
             ++extended_command_index;
             continue;
         case 22:
-            command_flags.words.low &= ~0x400000u;
+            command_flags.words.low &= ~scale_interpolation_active;
             interpolation_474.set_start(command->operand_00);
             interpolation_474.set_end(command->operand_04);
             interpolation_474.set_tangent_start(0.0f);
@@ -663,7 +690,7 @@ void Bullet::run_extended_commands() {
             interpolation_474.set_mode(
                 static_cast<std::int32_t>(command->operand_14_word));
             interpolation_474.reset_timer();
-            flags.bits |= 0x40;
+            flags.bits |= scaled_collision;
             ++extended_command_index;
             continue;
             // Preserve the native switch-exit edge emitted by /Od even though
