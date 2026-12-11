@@ -46,5 +46,5 @@ address,name,module,confidence,evidence
 0x0056FD5C,th20::native_selector_wobble_lo,float,high,Original PE .rdata float 2999990.0f; native Bullet aim selector wobble-boundary comparison.
 0x0056FD60,th20::native_selector_wobble_hi,float,high,Original PE .rdata float 3999990.0f; native Bullet aim selector wobble-boundary comparison.
 0x0056FD64,th20::native_selector_random_hi,float,high,Original PE .rdata float 4999990.0f; native Bullet aim selector random-boundary comparison.
-0x0056FD74,th20::native_minus_990,float,high,Original PE .rdata float -990.0f; native Bullet::run_extended_commands comparisons at 0x0048051F and 0x00480555 plus independent consumers at 0x00482C97, 0x004D647C, 0x004D68D0, and 0x00492E0D.
+0x0056FD74,th20::native_minus_990,float,high,"Original PE .rdata float -990.0f; native Bullet::run_extended_commands comparisons at 0x0048051F and 0x00480555 plus independent consumers at 0x00482C97, 0x004D647C, 0x004D68D0, and 0x00492E0D."
 0x0056FD80,th20::native_selector_min,float,high,Original PE .rdata float -999990.0f; native Bullet command and aim selector sentinel comparison.
