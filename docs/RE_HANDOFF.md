@@ -208,6 +208,41 @@ Checkpoints: a298cca5, d58e052c, 23eb6383, 5622298f, 5ba60908, 829f5e68,
 not register th20 with the replay worker. Keep the active function at
 0x0047DCF0; no new accepted exact credit is claimed.
 
+The timer/motion continuation unifies native_one_56c8cc with the
+existing native_one spelling at 0x0056C8CC, retaining one actual float
+definition. All 23 units in the 14 affected providers pass strict scoped
+comparison (13,116 bytes). Two stale Bullet collision-cooldown helper
+spellings in the original Enemy clear manifest were corrected without
+changing their independently verified native targets. Relevant source
+checks were refreshed; the older ASCII candidate diagnostic still reports
+its separate four-byte mismatch and receives no new exact credit. The
+broader Enemy dispatcher source check was syntax-checked, not fully run.
+
+ClockScalar, TimerFloat, CollisionGeometry and Easing are now linked using
+their existing canonical profiles. Their nine units pass (4,632 bytes).
+The native clock pointer at 0x005AEFE0 genuinely points at the writable
+1.0f clock at 0x005AEFE4, and both linked symbols retain that relationship
+and the proper HIGHLOW relocation. Their relative physical ordering in
+the diagnostic link differs from the native image; reversing the source
+definitions did not change it and the experiment was reverted. The
+verifier compares the two independent objects rather than claiming a
+contiguous layout match.
+
+The emitter's half-spread, alternating-heading and spawn-height constants
+now have real read-only C++ definitions: 0.5f at 0x0056E0EC, -1.0f at
+0x0056E0F4 and 0.1f at 0x0056EF28. Their native/linked contents and
+independent relocation anchors were verified; other historical aliases
+remain declarations. The focused parent remains 12,352/12,352 text bytes
+and 132/132 EH bytes. The diagnostic link now has 238 unresolved-symbol
+mentions (99 unique reported symbols), versus 268 mentions before this
+continuation. It is not a complete game image.
+
+Checkpoints: e77bcacc, d361115c, fc8764c7. Private scoped results and the
+rejected clock-order experiment are in .analysis/bullet-one-alias and
+.analysis/bullet-clock-link. No full cold replay was run. Factory still
+has no TH20 replay worker or codegen_exact candidate; the active function
+remains 0x0047DCF0.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
