@@ -1,5 +1,6 @@
 #include "BulletStyle.hpp"
 #include "GameRandom.hpp"
+#include "LockRegistry.hpp"
 #include "Vector3.hpp"
 
 namespace th20 {
@@ -9,6 +10,10 @@ BulletStyle bullet_styles[50];
 
 // Original startup initializer constructs stream zero at 0x005BA4A8.
 GameRandom script_random(0);
+
+// Native startup 0x00401240 constructs the process-wide mutex registry.
+// Its real constructor owns all 22 recursive mutexes and tracking state.
+LockRegistry process_locks;
 
 // Native immutable zero vector shared by Bullet and Animation consumers.
 extern constinit const Vector3 native_zero_position = Vector3::zero();
