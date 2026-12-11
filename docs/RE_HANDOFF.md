@@ -112,6 +112,37 @@ Source/build checkpoints: ed0f39ff, 5dab0dec, 50579560, aed4c522.
 Factory worker registration remains the blocker to canonical acceptance;
 retain the current function lock at 0x0047DCF0.
 
+The subsequent source pass names the fourteen runtime command slots, the
+three rendering blend modes exposed by opcode 20, and the repeated-angle
+setup modes according to their later physics consumers. It also names the
+24-record dispatch limit, reflection extent selector, interpolation mode
+and relative-endpoint bits, and immediate player-angle encoding. All source
+changes retain the complete focused parent and EH byte matches.
+
+The focused relocation verifier now independently binds all eleven directly
+referenced data symbols by their exact decorated names and native ledger
+anchors. The seven float values, eight-entry cancel-script table, zero vector,
+and pre-constructor random/sound BSS contents match. The original zero vector
+at 0x0056FC08 is read-only, whereas the current Vector3 constructor-based
+candidate resides in writable storage. This is an open data-storage issue,
+not a parent instruction mismatch. The validator reports it explicitly.
+
+Private probes under .analysis/bullet-zero-vector-storage establish that
+constinit with bit_cast fails for the current non-literal Vector3 (MSVC
+C2127). Exposing the existing non-constexpr constructor to /Od or /O2
+still produces writable BSS, even when /O2 eliminates the initializer.
+A private copy of the actual header with the three-float constructor made
+constexpr instead produces twelve read-only bytes with the same decorated
+symbol and no dynamic initializer. This is a viable type-level direction,
+but it has not been installed: the available canonical include receipts
+already identify 250 affected units, and many provider receipts are absent.
+Do not change the shared Vector3 constructor or claim global storage exact
+without addressing its affected ABI and build closure. The parent remains
+the only active function. Factory acceptance still lacks a TH20 worker and
+codegen_exact candidate.
+
+Checkpoints: f755382b, 92bc46e4, 981a50c8. No full cold replay was run.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
