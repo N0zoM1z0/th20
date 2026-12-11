@@ -2876,3 +2876,8 @@ th20::CSound::play,0x0045ADD0,function
 th20::SoundEffectChannel::play,0x00426EF0,function
 th20::SoundInf::find_track,0x00428420,function
 th20::CSound::resume,0x0045BBE0,function
+th20::StreamingSound::recreate,0x0045B150,function
+th20::StreamingSound::elapsed_seconds,0x0045BD10,function
+th20::StreamingSound::seek_seconds,0x0045BEB0,function
+th20::SoundInf::reopen_track,0x00426BE0,function
+th20::StreamingSound::change_track,0x0045BAB0,function

@@ -24,3 +24,20 @@ std::int32_t SoundInf::find_track(const char* path) {
 }
 
 } // namespace th20
+
+#include "SoundStream.hpp"
+#include "EclDiagnostic.hpp"
+
+namespace th20 {
+
+std::int32_t SoundInf::reopen_track(const char* path) {
+    if (!stream)
+        return -1;
+    int index = find_track(path);
+    stream->reopen(&track_formats[index], 0);
+    ecl_diagnostic_hint("Streming BGM Reopen %d\r\n", index);
+    strcpy_s(current_track, sizeof(current_track), path);
+    return 0;
+}
+
+} // namespace th20

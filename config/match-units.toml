@@ -58445,3 +58445,84 @@ relocations = [
   { offset = 0xDD, type = "REL32", symbol = "_strcmp", target = 0x0054FD10 },
   { offset = 0x136, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.sound_stream_recreate]
+source = "src/SoundStreamRecreate.cpp"
+object = "build/gptweb-sound-poll/SoundStreamRecreate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StreamingSound::recreate"]
+symbol = "?recreate@StreamingSound@th20@@QAEJPAUTrackFormat@2@@Z"
+target_address = 0x0045B150
+size = 701
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x92, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x97, type = "REL32", symbol = "??$release_array@PAUIDirectSoundBuffer@@@DiagnosticAllocator@th20@@QAEXPAPAUIDirectSoundBuffer@@@Z", target = 0x0040D840 },
+  { offset = 0xBB, type = "DIR32", symbol = "$SG170072", target = 0x0056E958 },
+  { offset = 0xC1, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xC6, type = "REL32", symbol = "??$allocate_array@PAUIDirectSoundBuffer@@@DiagnosticAllocator@th20@@QAEPAPAUIDirectSoundBuffer@@PBDH@Z", target = 0x00447480 },
+  { offset = 0x17A, type = "DIR32", symbol = "_IID_IDirectSoundNotify", target = 0x00576C28 },
+  { offset = 0x1A1, type = "DIR32", symbol = "$SG170076", target = 0x0056E9A0 },
+  { offset = 0x1A7, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1AC, type = "REL32", symbol = "??$allocate_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEPAU_DSBPOSITIONNOTIFY@@PBDH@Z", target = 0x00459350 },
+  { offset = 0x256, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x25B, type = "REL32", symbol = "??$release_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEXPAU_DSBPOSITIONNOTIFY@@@Z", target = 0x0040D840 },
+  { offset = 0x294, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x299, type = "REL32", symbol = "??$release_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEXPAU_DSBPOSITIONNOTIFY@@@Z", target = 0x0040D840 },
+  { offset = 0x2B3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_stream_elapsed]
+source = "src/SoundStreamRecreate.cpp"
+object = "build/gptweb-sound-poll/SoundStreamRecreate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StreamingSound::elapsed_seconds"]
+symbol = "?elapsed_seconds@StreamingSound@th20@@QAENXZ"
+target_address = 0x0045BD10
+size = 409
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
+  { offset = 0xF, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x6C, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
+  { offset = 0x74, type = "DIR32", symbol = "__real@4020000000000000", target = 0x0056EC08 },
+  { offset = 0x117, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
+  { offset = 0x141, type = "DIR32", symbol = "__real@4020000000000000", target = 0x0056EC08 },
+]
+
+[units.sound_stream_seek]
+source = "src/SoundStreamRecreate.cpp"
+object = "build/gptweb-sound-poll/SoundStreamRecreate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StreamingSound::seek_seconds"]
+symbol = "?seek_seconds@StreamingSound@th20@@QAEXN@Z"
+target_address = 0x0045BEB0
+size = 475
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?seek_seconds@StreamingSound@th20@@QAEXN@Z", target = 0x0056828D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x93, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
+  { offset = 0x10C, type = "REL32", symbol = "?recreate@StreamingSound@th20@@QAEJPAUTrackFormat@2@@Z", target = 0x0045B150 },
+  { offset = 0x17D, type = "REL32", symbol = "?fill_buffer@CSound@th20@@QAEJPAUIDirectSoundBuffer@@HK@Z", target = 0x0045A240 },
+  { offset = 0x197, type = "REL32", symbol = "?play@CSound@th20@@QAEJKKK@Z", target = 0x0045ADD0 },
+  { offset = 0x1BB, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x1D1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_reopen_track]
+source = "src/SoundTrackLookup.cpp"
+object = "build/gptweb-sound-poll/SoundTrackLookup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::reopen_track"]
+symbol = "?reopen_track@SoundInf@th20@@QAEHPBD@Z"
+target_address = 0x00426BE0
+size = 129
+relocations = [
+  { offset = 0x22, type = "REL32", symbol = "?find_track@SoundInf@th20@@QAEHPBD@Z", target = 0x00428420 },
+  { offset = 0x49, type = "REL32", symbol = "?reopen@CSound@th20@@QAEJPAUTrackFormat@2@K@Z", target = 0x0045AF10 },
+  { offset = 0x52, type = "DIR32", symbol = "$SG169670", target = 0x0056DDB4 },
+  { offset = 0x57, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x72, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+]

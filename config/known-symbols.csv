@@ -1411,3 +1411,8 @@ address,name,module,confidence,evidence
 0x00426EF0,th20::SoundEffectChannel::play,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x00428420,th20::SoundInf::find_track,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x0045BBE0,th20::CSound::resume,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
+0x0045B150,th20::StreamingSound::recreate,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045BD10,th20::StreamingSound::elapsed_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045BEB0,th20::StreamingSound::seek_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x00426BE0,th20::SoundInf::reopen_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045BAB0,th20::StreamingSound::change_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"

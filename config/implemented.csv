@@ -2873,3 +2873,8 @@ th20::CSound::play
 th20::SoundEffectChannel::play
 th20::SoundInf::find_track
 th20::CSound::resume
+th20::StreamingSound::recreate
+th20::StreamingSound::elapsed_seconds
+th20::StreamingSound::seek_seconds
+th20::SoundInf::reopen_track
+th20::StreamingSound::change_track
