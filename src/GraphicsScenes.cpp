@@ -44,10 +44,6 @@ TaskInfo* create_title_scene_4d85c0();
 extern InputInf* process_input_inf;
 
 // Non-owning views of per-frame members still under review.
-struct NativeSceneSound : SoundInf {
-    std::int32_t update_4277f0();
-    void update_streams_4d9710();
-};
 struct NativeScenePool : AnimationPoolOwner {
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
@@ -243,8 +239,8 @@ std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
         !static_cast<Graphics*>(graphics)->worker_0.joinable()) {
         process_graphics.set_next_scene_4be250(3);
     }
-    static_cast<NativeSceneSound&>(process_sound).update_4277f0();
-    static_cast<NativeSceneSound&>(process_sound).update_streams_4d9710();
+    process_sound.poll();
+    process_sound.update_streams();
     process_input_inf->poll_frame();
     if (static_cast<NativeScenePool*>(current_animation_pool)->update_44dfb0() != 0) {
         return 4;
@@ -271,7 +267,7 @@ std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
 // and the five surface sprites.
 std::int32_t shutdown_graphics_4dd490(Graphics*) {
     ecl_diagnostic_hint("shutdown MotherInf\n");
-    while (static_cast<NativeSceneSound&>(process_sound).update_4277f0() != 0) {
+    while (process_sound.poll() != 0) {
     }
     process_graphics.worker_1.close_and_join();
     process_graphics.bail_out_4d9e30();

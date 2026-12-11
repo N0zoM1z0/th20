@@ -55,4 +55,13 @@ std::int32_t CSound::update_fade_out() {
     return 0;
 }
 
+void SoundInf::update_streams() {
+    if (stream) {
+        stream->update_fade_out();
+        stream->update_fade_in();
+        stream->update_duck_out();
+        stream->update_duck_in();
+    }
+}
+
 } // namespace th20
