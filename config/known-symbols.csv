@@ -1271,3 +1271,5 @@ address,name,module,confidence,evidence
 0x00472100,th20::StageResourceOwner::update,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x004739E0,th20::StageResourceOwner::update_objects,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x004722E0,th20::StageBackgroundFogOwner::update_meshes,StageResource,high,GPTWEB/STAGE-MESH; native two-mode loops and Angle phase fields; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00471210,th20::DiagnosticAllocator::release_referenced_object<RenderMesh>,DiagnosticAllocator,high,GPTWEB/STAGE-VM-LEAVES; native Stage VM caller and independently identified template member; full locked compiler replay
+0x00474E20,th20::FogInterpolation::duration_value,Interpolation,high,GPTWEB/STAGE-VM-LEAVES; native Stage VM caller and independently identified template member; full locked compiler replay

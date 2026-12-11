@@ -1010,3 +1010,11 @@ The floating-point distance and depth comparisons preserve the
 original unordered branch behavior. The old mathematical projection
 helper remains available to retired CPU experiments; no CPU suite
 was run. Evidence: .analysis/gptweb-stage-cull/.
+
+The Stage VM's referenced RenderMesh release at 0x00471210 is now
+an explicit instantiation of the real allocator protocol, matching
+103 bytes including all eight relocation fields. The signed Fog
+interpolation duration accessor at 0x00474E20 matches the existing
+template's 20-byte body; its origin remains under review, so it adds
+no authored exact credit. The two affected providers pass scoped
+replay. Evidence: .analysis/gptweb-stage-vm/.

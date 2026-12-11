@@ -2735,3 +2735,5 @@ th20::StageResourceOwner::update,0x00472100,function
 th20::StageResourceOwner::update_objects,0x004739E0,function
 th20::StageBackgroundFogOwner::update_meshes,0x004722E0,function
 th20::StageResourceObjectRecord::is_outside_viewport,0x00473B20,function
+th20::DiagnosticAllocator::release_referenced_object<RenderMesh>,0x00471210,function
+th20::FogInterpolation::duration_value,0x00474E20,function
