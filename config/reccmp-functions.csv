@@ -2966,3 +2966,12 @@ th20::Animation::set_base_position_y,0x00470B40,function
 th20::Animation::set_sprite_size,0x00470E90,function
 th20::AsciiInf::draw_text_line,0x0046D300,function
 th20::Cursor::Cursor,0x004AEF00,function
+th20::NoticeInf::NoticeInf,0x004DEA60,function
+th20::NoticeInf::~NoticeInf,0x004DEB80,function
+th20::DiagnosticAllocator::allocate_object<NoticeInf>,0x004DEA10,function
+th20::create_notice,0x004DFB90,function
+th20::NoticeInf::initialize,0x004DF670,function
+th20::load_notice_resources,0x004DF6E0,function
+th20::notice_update_callback,0x004DFAC0,function
+th20::NoticeInf::interrupt_notice,0x004DFAF0,function
+th20::NoticeInf::spawn_notice,0x004DFB30,function

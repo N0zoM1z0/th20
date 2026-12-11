@@ -4110,16 +4110,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DE8F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572034."
 0x004DE950,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x00572050."
 0x004DE9B0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0057206C."
-0x004DEA10,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; notice.cpp:154 NoticeInf at caller 0x004DFB9F.
-0x004DEA60,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; NoticeInf constructor writes vptr 0x00571EA8 at 0x004DEA91; complete 281-byte body.
-0x004DEB80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; NoticeInf destructor writes vptr 0x00571EA8 at 0x004DEBA9; complete 167-byte body.
+0x004DEA10,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DEA60,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DEB80,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DEC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DEC50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DEC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004DECB0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00571EA8; 49-byte wrapper calls 0x004DEB80 and optionally sized delete(304).
 0x004DECF0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2379-byte body; receiver 0x005BA830 loaded at 0x004DEDED, call 0x004DEDF2 to th20::SoundInf::request_effect at 0x00426D70; table 0x004DF63C (4 slots), table 0x004DF64C (8 slots)."
-0x004DF670,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 103-byte body; receiver 0x005C4D40 loaded at 0x004DF6B0, call site 0x004DF6B5, th20::Graphics::start_background_task."
-0x004DF6E0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 107-byte body; 'notice.anm' at original operand 0x004DF6E4, call 0x004DF6F1 to 0x0044EB30."
+0x004DF670,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DF6E0,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DF750,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00571FFC; complete native 47-byte body.
 0x004DF780,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00572018; complete native 47-byte body.
 0x004DF7B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00572034; complete native 47-byte body.
@@ -4135,11 +4135,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFA90,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572040; complete native 16-byte body.
 0x004DFAA0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0057205C; complete native 16-byte body.
 0x004DFAB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x00572078; complete native 16-byte body.
-0x004DFAC0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004DF682, callback 0x004DFAC0, member 0x004DECF0."
+0x004DFAC0,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFAD0,authored,StoneMenuInfo,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; StoneMenuInfo stone name row: returns names[stone * 4] at +0xF4 for the result of stone_menu_info(); complete 32-byte body."
-0x004DFAF0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 59-byte body; receiver 0x005C0028 loaded at 0x004DFB19, call 0x004DFB1F to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
-0x004DFB30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004DFB90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 100-byte body; game/notice.cpp:154 NoticeInf at 0x004DFB94 to 0x004DEA10.
+0x004DFAF0,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DFB30,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DFB90,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFC00,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; option.cpp:60 OptionTaskInf at caller 0x004E108F.
 0x004DFC50,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf constructor writes vptr 0x00572090 at 0x004DFC81; complete 189-byte body.
 0x004DFD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf destructor writes vptr 0x00572090 at 0x004DFD49; complete 152-byte body.

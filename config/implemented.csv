@@ -2964,3 +2964,12 @@ th20::Animation::set_base_position_y
 th20::Animation::set_sprite_size
 th20::AsciiInf::draw_text_line
 th20::Cursor::Cursor
+th20::NoticeInf::NoticeInf
+th20::NoticeInf::~NoticeInf
+th20::DiagnosticAllocator::allocate_object<NoticeInf>
+th20::create_notice
+th20::NoticeInf::initialize
+th20::load_notice_resources
+th20::notice_update_callback
+th20::NoticeInf::interrupt_notice
+th20::NoticeInf::spawn_notice

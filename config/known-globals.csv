@@ -109,3 +109,4 @@ address,name,module,confidence,evidence
 0x0056F7B8,th20::native_ascii_thirty_five,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
 0x0056F7BC,th20::native_ascii_forty_seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
 0x0056F7C0,th20::native_ascii_punctuation,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x005C5B38,th20::current_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol; native publication and retirement"

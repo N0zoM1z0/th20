@@ -1,6 +1,7 @@
 // TitleInf mode, handle-slot and callback members (original game/title.cpp).
 #include "WindowState.hpp"
 #include "TitleInf.hpp"
+#include "NoticeInf.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "BulletCollisionHandle.hpp"
@@ -72,12 +73,6 @@ extern const char* title_demo_replays[4];
 // Character and shot restored when returning to the title from a game.
 extern std::int32_t title_saved_character;
 extern std::int32_t title_saved_shot;
-// Notice task shown on the main menu; 0x00426370 reads its finished word (+0x90).
-struct NativeTitleNoticeTaskView { std::int32_t finished_426370(); };
-extern void* native_scene_task_5c5b38;
-struct NoticeInf;
-// Creates the notice task for a saved metadata event (game/notice.cpp, 0x004DFB90).
-NoticeInf* create_notice(std::uint32_t event);
 // Option and help screens, opened from the main menu.
 struct OptionTaskInf;
 struct HelpInf;
@@ -1913,15 +1908,15 @@ std::int32_t TitleInf::update_main_menu() {
             set_substate(2);
         break;
     case 2:
-        if (native_scene_task_5c5b38 == nullptr) {
+        if (current_notice == nullptr) {
             if (progress_save_manager_5c6108->has_saved_metadata()) {
                 const std::uint32_t event = progress_save_manager_5c6108->pop_metadata();
                 create_notice(event);
                 break;
             }
         } else {
-            if (static_cast<NativeTitleNoticeTaskView*>(native_scene_task_5c5b38)->finished_426370())
-                release_scene_task_4217c0(native_scene_task_5c5b38);
+            if (current_notice->finished())
+                release_scene_task_4217c0(current_notice);
             else
                 break;
         }

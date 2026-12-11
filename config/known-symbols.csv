@@ -1500,3 +1500,12 @@ address,name,module,confidence,evidence
 0x00470E90,th20::Animation::set_sprite_size,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x0046D300,th20::AsciiInf::draw_text_line,Ascii,high,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"
 0x004AEF00,th20::Cursor::Cursor,Cursor,high,GPTWEB/CURSOR-CONSTRUCTION; native owner initialization and no-unwind EH
+0x004DEA60,th20::NoticeInf::NoticeInf,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DEB80,th20::NoticeInf::~NoticeInf,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DEA10,th20::DiagnosticAllocator::allocate_object<NoticeInf>,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DFB90,th20::create_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DF670,th20::NoticeInf::initialize,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DF6E0,th20::load_notice_resources,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DFAC0,th20::notice_update_callback,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DFAF0,th20::NoticeInf::interrupt_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
+0x004DFB30,th20::NoticeInf::spawn_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
