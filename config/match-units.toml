@@ -56133,3 +56133,28 @@ relocations = [
   { offset = 0x15F, type = "REL32", symbol = "??4DamageHandle@th20@@QAEXI@Z", target = 0x004117A0 },
   { offset = 0x16A, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
 ]
+
+[units.reimu_motion_add_orbit_radius]
+source = "src/ReimuBombNativeViews.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombNativeViews.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuMotionView::add_orbit_radius"]
+symbol = "?add_orbit_radius@ReimuMotionView@th20@@QAEXM@Z"
+target_address = 0x0047A210
+size = 34
+relocations = [
+]
+
+[units.reimu_damage_handle_set_position]
+source = "src/ReimuBombNativeViews.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombNativeViews.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuDamageHandleView::set_position"]
+symbol = "?set_position@ReimuDamageHandleView@th20@@QAEXABUVector3@2@@Z"
+target_address = 0x004C1FF0
+size = 51
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x19, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x28, type = "REL32", symbol = "?set_position@DamageRegion@th20@@QAEXABUVector3@2@@Z", target = 0x004C2030 },
+]

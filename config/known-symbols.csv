@@ -1317,3 +1317,5 @@ address,name,module,confidence,evidence
 0x00479FD0,th20::ReimuBomb::start,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A090,th20::ReimuBombOrb::initialize,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479E10,th20::ReimuBombOrb::retire,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A210,th20::ReimuMotionView::add_orbit_radius,Motion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
+0x004C1FF0,th20::ReimuDamageHandleView::set_position,DamageRegion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay

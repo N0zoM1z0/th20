@@ -1220,3 +1220,12 @@ Generated and uncertain-origin constructors do not add authored credit.
 All eleven new units passed in three cold objects, with no existing
 shared-header changes. The two update members at 0x00479360 and
 0x00479860 still need definitions. Evidence: .analysis/gptweb-reimu-bomb/.
+
+The Reimu orb update's radius addition (0x0047A210, 34 bytes) and
+DamageHandle position forwarder (0x004C1FF0, 51 bytes) pass strict
+replay. The latter re-resolves before using the existing 37-byte
+DamageRegion setter. The actual DamageRegion +0x98 read is a 20-byte
+fold of the existing EnemyController capacity head at 0x0045BCF0.
+The localized non-owning call views avoid expanding unrelated shared
+header regression scope; their final owner declaration unification
+remains open. Both new units passed in one cold object.

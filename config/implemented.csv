@@ -2779,3 +2779,5 @@ th20::ReimuBomb::finish
 th20::ReimuBomb::start
 th20::ReimuBombOrb::initialize
 th20::ReimuBombOrb::retire
+th20::ReimuMotionView::add_orbit_radius
+th20::ReimuDamageHandleView::set_position
