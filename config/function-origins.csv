@@ -3620,7 +3620,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD5C0,authored,PlayerTable,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004BA0C7; complete 73-byte player_table_clamped_field_1f8 body.
 0x004BD610,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; ProgressSaveManager selects and reads the current progress counter under its original lock; complete 151-byte body; original call at 0x004E4F70 in 0x004E4D50; handler 0x0056808D.
 0x004BD6B0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; progress record reads its original indexed counter at +0x168; complete 40-byte body; original call at 0x004BD672 in 0x004BD610.
-0x004BD6E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD6E0,authored,Session,authored,high,GPTWEB/SESSION-LOAD-CLOCK; independent GameController loading call and original WindowState clock owner; complete locked compiler replay
 0x004BD710,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained game_frame_stage_flag3 agrees over the complete 26-byte body; original call at 0x004BA61F in 0x004BA4A0.
 0x004BD730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BD760,authored,Session,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004BA113; complete 23-byte session_flag2_value body.

@@ -1202,3 +1202,9 @@ validated: all 1,033 prior units in 309 source providers passed scoped
 cold replay, resuming only the missing providers after interrupted
 batches. No duplicate physical credit for the 29-byte Player scalar
 setter: the sole canonical unit is player_set_field_20ec.
+
+The actual Session::capture_load_time at 0x004BD6E0 is now defined.
+The GameController loading path uses this 45-byte member to record the
+WindowState clock in Session+0x2B0 only when the game is not restarting.
+The true WindowState storage is used, with all four relocations and
+all 45 bytes passing strict ordinary COFF replay.

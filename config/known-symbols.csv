@@ -1305,3 +1305,4 @@ address,name,module,confidence,evidence
 0x00478F00,th20::Animation::raw_world_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00478F70,th20::Animation::transform_raw_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00479080,th20::Player::set_field_20ec,Player,high,GPTWEB/PLAYER-FIELD-20EC; independent Enemy opcode and Marisa Bomb frame consumers; complete locked compiler replay
+0x004BD6E0,th20::Session::capture_load_time,Session,high,GPTWEB/SESSION-LOAD-CLOCK; independent GameController loading call and original WindowState clock owner; complete locked compiler replay

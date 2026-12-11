@@ -2770,3 +2770,4 @@ th20::NativeBombPulse::update,0x00478680,function
 th20::Animation::raw_world_position,0x00478F00,function
 th20::Animation::transform_raw_position,0x00478F70,function
 th20::Player::set_field_20ec,0x00479080,function
+th20::Session::capture_load_time,0x004BD6E0,function

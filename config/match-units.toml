@@ -55917,3 +55917,18 @@ symbol = "?set_field_20ec@Player@th20@@QAEXM@Z"
 target_address = 0x00479080
 size = 29
 relocations = []
+
+[units.session_capture_load_time]
+source = "src/SessionLoadTime.cpp"
+object = "build/gptweb-session-clock/SessionLoadTime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::capture_load_time"]
+symbol = "?capture_load_time@Session@th20@@QAEXXZ"
+target_address = 0x004BD6E0
+size = 45
+relocations = [
+  { offset = 0x9, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0xE, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x17, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x1C, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+]
