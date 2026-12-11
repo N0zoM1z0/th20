@@ -8,7 +8,7 @@
 #include "Angle.hpp"
 
 namespace th20 {
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 // Seven original native immutable float boundaries; true values are
 // -999990, 999990, 1999990, 2999990, 3999990, 4999990 and pi.
 // They remain external data until game startup/global ownership is resolved.
@@ -36,10 +36,10 @@ float select_bullet_aim(std::int32_t view_index, float fixed_angle,
             : (direction_code >= native_selector_wobble_lo &&
                direction_code < native_selector_wobble_hi)
                 ? player(view_index)->direction_to(position)
-                      + process_bullet_random.signed_unit() * deviation
+                      + script_random.signed_unit() * deviation
                 : (direction_code >= native_selector_wobble_hi &&
                    direction_code < native_selector_random_hi)
-                    ? process_bullet_random.signed_unit() * deviation
+                    ? script_random.signed_unit() * deviation
                           + fixed_angle
                     : (direction_code >= native_selector_random_hi
                         ? geometry::direction_xy(

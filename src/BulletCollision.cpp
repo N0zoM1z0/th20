@@ -17,7 +17,7 @@
 namespace th20 {
 extern const Vector3 native_zero_position;
 extern const float native_zero, native_one;
-extern GameRandom process_bullet_random, process_bullet_visual_random;
+extern GameRandom script_random, process_bullet_visual_random;
 PlayerRecord* player_record(std::int32_t index);
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
@@ -95,11 +95,11 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
                         weapon_stone_info(0)->passive_weapon()->set_passive(1);
                         if (player_record(0)->field_2f_value() != 0) {
                             PlayerRecord* r=player_record(0);
-                            std::uint32_t choice=process_bullet_random.next() % 10 + 7;
+                            std::uint32_t choice=script_random.next() % 10 + 7;
                             r->set_bullet_graze(choice);
                         } else {
                             PlayerRecord* r=player_record(0);
-                            std::uint32_t choice=process_bullet_random.next() % 10;
+                            std::uint32_t choice=script_random.next() % 10;
                             r->set_bullet_graze(choice);
                         }
                         goto hit_effect;

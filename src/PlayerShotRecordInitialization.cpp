@@ -4,7 +4,7 @@
 #include "CollisionGeometry.hpp"
 #include "GameRandom.hpp"
 namespace th20 {
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 extern const float native_negative_pi, native_two;
 std::int32_t PlayerShot::initialize_vertical_target_spread(std::int32_t) {
     float closest = 999.0f;
@@ -22,7 +22,7 @@ std::int32_t PlayerShot::initialize_vertical_target_spread(std::int32_t) {
                 closest = entry->node_access()->position_ref().y - motion.position_ref().y;
                 auto* record = context->player()->shot_record(record_index);
                 auto& movement = motion;
-                movement.set_angle(geometry::direction_xy(motion.position_ref(), entry->node_access()->position_ref()) + process_bullet_random.signed_unit() * record->launch_spread);
+                movement.set_angle(geometry::direction_xy(motion.position_ref(), entry->node_access()->position_ref()) + script_random.signed_unit() * record->launch_spread);
             }
         }
     }

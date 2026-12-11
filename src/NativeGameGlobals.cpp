@@ -9,6 +9,7 @@ namespace th20 {
 BulletStyle bullet_styles[50];
 
 // Original startup initializer constructs stream zero at 0x005BA4A8.
+// ECL, Bullet aiming/emission and player-shot effects share this same state.
 GameRandom script_random(0);
 
 // Native startup 0x00401240 constructs the process-wide mutex registry.

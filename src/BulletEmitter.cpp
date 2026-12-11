@@ -47,7 +47,7 @@ namespace th20 {
 // .data section is a byte-for-byte copy of the original eight words.
 std::int32_t bullet_cancel_scripts_by_color[8] = {6,10,14,18,22,26,30,36};
 
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 extern const float native_zero, native_one, native_two;
 extern const float native_pi, native_half, native_alternate_sign;
 extern const float native_origin_z;
@@ -122,7 +122,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         // Original x87 RNG result first lives in its own float slot;
         // only afterward does the game fetch shot.angle and add it.
         float sample_angle6;
-        sample_angle6 = process_bullet_random.signed_range(shot.angle_step);
+        sample_angle6 = script_random.signed_range(shot.angle_step);
         heading = sample_angle6 + shot.angle;
         break;
       }
@@ -130,7 +130,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         // Native RNG x87 range return is stored before the independent
         // shot.speed operand is fetched; do not fuse call and addition.
         float sample_speed7;
-        sample_speed7 = process_bullet_random.range(shot.speed_step);
+        sample_speed7 = script_random.range(shot.speed_step);
         speed = sample_speed7 + shot.speed;
         // Original adds column/pi fraction to heading first, not last.
         heading += (static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count);
@@ -141,10 +141,10 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         // Both original RNG calls have independent x87->stack float
         // lifetimes, then separate real ShotParameters member loads.
         float sample_angle8;
-        sample_angle8 = process_bullet_random.signed_range(shot.angle_step);
+        sample_angle8 = script_random.signed_range(shot.angle_step);
         heading = sample_angle8 + shot.angle;
         float sample_speed8;
-        sample_speed8 = process_bullet_random.range(shot.speed_step);
+        sample_speed8 = script_random.range(shot.speed_step);
         speed = sample_speed8 + shot.speed;
         break;
       }

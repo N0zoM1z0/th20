@@ -67,7 +67,7 @@ void release_scene_task_4217c0(void* task);
 extern std::int32_t native_screen_stopped_5ba518;
 extern std::int32_t native_starting_mode_5afcfc;
 extern char native_replay_filename_5c4b20[];
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 // Demo replays played from the idle title, in turn.
 extern const char* title_demo_replays[4];
 // Character and shot restored when returning to the title from a game.
@@ -2118,7 +2118,7 @@ std::int32_t TitleInf::update_frame() {
         native_starting_mode_5afcfc = -1;
         {
             std::random_device device;
-            process_bullet_random.seed(device());
+            script_random.seed(device());
             progress_random.seed(device());
             stone_menu_info()->enable();
         }

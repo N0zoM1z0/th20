@@ -13,7 +13,7 @@
 #include "EffectParameters.hpp"
 
 namespace th20 {
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 void Player::record_bullet_graze(const Vector3& location, std::uint32_t bullet_color) {
     {
         context->player_record()->add_field_e4(1);
@@ -23,7 +23,7 @@ void Player::record_bullet_graze(const Vector3& location, std::uint32_t bullet_c
     effect.color = bullet_color;
     *(reinterpret_cast<std::uint8_t*>(&effect.color.value) + 3) = 0xff;
     {
-        context->effect_info()->queue_effect(process_bullet_random.next() % 4u,4,effect,0);
+        context->effect_info()->queue_effect(script_random.next() % 4u,4,effect,0);
     }
     WeaponStoneInfo* stones=weapon_stone_info(0);
     std::int32_t amount;

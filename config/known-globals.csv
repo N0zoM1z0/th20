@@ -7,7 +7,7 @@ address,name,module,confidence,evidence
 0x005C6B38,th20::archive_dictionary,ArchiveLzss,high,EXACT-054; Complete decoder/compressor/reset consumers establish8192-byte shared persistent ring; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x005C8B38,th20::archive_lzss_nodes,ArchiveLzss,high,EXACT-054; Seven complete operations/reset establish8193 real12-byte parent/left/right nodes; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x00576A20,th20::ecl_missing_subroutine_format,EclDiagnostic,high,EXACT-056; native caller and COFF data symbol whole28-byte CP932/NUL comparison; docs/EXACT_ECL_CALL_RECONSTRUCTION.md
-0x005BA4A8,th20::script_random,GameRandom,high,EXACT-057; startup00401120 passes streamID0 to real00422C50/28-byte owner and independent game consumers; source storage defined in NativeGameGlobals.cpp; docs/EXACT_ECL_TICK_RECONSTRUCTION.md
+0x005BA4A8,th20::script_random,GameRandom,high,EXACT-057; startup00401120 passes streamID0 to real00422C50/28-byte owner and independent game consumers; single source storage defined in NativeGameGlobals.cpp; Bullet and ECL consumers share stream zero (former process_bullet_random alias); docs/EXACT_ECL_TICK_RECONSTRUCTION.md
 0x005BA568,th20::session,Session,high,EXACT-073; original initializer401180/CRT56C3CC/ctor422E40/704-byte BSS; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x005B66D8,th20::process_chain,FunctionChainController,high,CORE/EXACT-097; four registration helpers and HitCtrlInf destruction independently read controller pointer; startup open
 0x005C06A4,th20::current_front,FrontInf,high,"CORE159; FrontInf constructor4AF2E5 publication, destructor4AFBCE clearing and independent HUD/ECL consumers; docs/FRONT_OWNER_RECONSTRUCTION.md"

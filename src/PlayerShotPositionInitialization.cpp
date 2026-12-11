@@ -3,13 +3,13 @@
 #include "CollisionGeometry.hpp"
 #include "GameRandom.hpp"
 namespace th20 {
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 extern const float native_pi, native_negative_pi, native_two;
 void Motion::add_position_x(float value) { position.x += value; }
 Vector3& Player::vector_20c4_ref() { return vector_20c4; }
 std::int32_t PlayerShot::initialize_horizontal_jitter_scale(std::int32_t) {
     auto& movement = motion;
-    movement.add_position_x(process_bullet_random.signed_unit() * 32.0f);
+    movement.add_position_x(script_random.signed_unit() * 32.0f);
     auto& animation = handle_18;
     animation.set_scale(native_two, native_two);
     return 0;
@@ -18,7 +18,7 @@ std::int32_t PlayerShot::initialize_bottom_horizontal_jitter(std::int32_t) {
     auto& movement = motion;
     movement.set_position_y(480.0f);
     auto& jitter_movement = motion;
-    jitter_movement.add_position_x(process_bullet_random.signed_unit() * 32.0f);
+    jitter_movement.add_position_x(script_random.signed_unit() * 32.0f);
     return 0;
 }
 std::int32_t PlayerShot::initialize_retained_target(std::int32_t) {
@@ -78,7 +78,7 @@ std::int32_t PlayerShot::initialize_retained_target_spread(std::int32_t) {
                 handle_a0 = 0;
                 goto finished;
             }
-            float direction = geometry::direction_xy(motion.position_ref(), enemy->position_ref()) + process_bullet_random.signed_unit() * native_pi * 5.0f / 90.0f;
+            float direction = geometry::direction_xy(motion.position_ref(), enemy->position_ref()) + script_random.signed_unit() * native_pi * 5.0f / 90.0f;
             auto& movement = motion;
             movement.set_angle(direction);
         }

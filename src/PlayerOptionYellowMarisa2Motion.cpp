@@ -4,11 +4,11 @@
 #include <cmath>
 
 namespace th20 {
-extern GameRandom process_bullet_random;
+extern GameRandom script_random;
 extern const float native_pi;
 void PlayerOption::update_yellow_marisa2_motion() {
     if (timer_e4.equals(0))
-        direction_d4=process_bullet_random.radians();
+        direction_d4=script_random.radians();
     Angle offset_direction;
     if (!player(0)->focused_mode())
         offset_direction=offsets[0].to_vector2();
@@ -25,7 +25,7 @@ void PlayerOption::update_yellow_marisa2_motion() {
     else
         fixed_position+=offsets[1];
     direction_d4+=native_pi*2.0f/1000.0f+
-        process_bullet_random.unit()*(native_pi*2.0f)/1000.0f;
+        script_random.unit()*(native_pi*2.0f)/1000.0f;
     timer_e4++;
 }
 }
