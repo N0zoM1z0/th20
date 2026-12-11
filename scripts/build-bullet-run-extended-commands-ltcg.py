@@ -28,7 +28,7 @@ SOURCES = {
 }
 
 # LTCG must see the same live callers/callees and COMDAT owners as the focused
-# native parent. Compiling only the four changed TUs is targeted; omitting
+# native parent. Compiling only the six focused TUs is targeted; omitting
 # these already-built dependency objects from the link changes C2/LTCG's
 # inlining, register allocation, and even the parent body length.
 DEPENDENCIES = [
@@ -75,6 +75,40 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def select_dependencies(probe, lock: dict) -> list[dict]:
+    """Reuse fresh canonical objects; refresh stale ones in the focused cache."""
+    from project import load_manifest, source_tree_paths, verify_build_receipt
+
+    units = load_manifest("match-units.toml")["units"]
+    expected = {"compiler_hash": lock["files"]["bin/HostX64/x86/cl.exe"],
+                "target_hash": load_manifest("target.toml")["target"]["sha256"],
+                "source_paths": source_tree_paths()}
+    selected = []
+    for original in DEPENDENCIES:
+        provider = str(original.relative_to(ROOT))
+        owners = [unit for unit in units.values() if unit["object"] == provider]
+        if len({(u["source"], tuple(u["profile"])) for u in owners}) != 1:
+            raise ValueError(f"ambiguous focused dependency provider: {provider}")
+        unit = owners[0]
+        try:
+            verify_build_receipt(unit, **expected)
+            obj = original
+        except (OSError, ValueError):
+            obj = OUT / "dependencies" / original.name
+            refreshed = {**unit, "object": str(obj.relative_to(ROOT))}
+            try:
+                verify_build_receipt(refreshed, **expected)
+            except (OSError, ValueError):
+                print(f"refreshing stale focused dependency: {unit['source']}", flush=True)
+                probe.compile_probe(ROOT / unit["source"], obj, unit["profile"])
+                verify_build_receipt(refreshed, **expected)
+        selected.append({"path": str(obj.relative_to(ROOT)),
+                         "provider": provider, "bytes": obj.stat().st_size,
+                         "sha256": sha256(obj),
+                         "receipt_sha256": sha256(obj.with_suffix(".receipt.json"))})
+    return selected
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -83,7 +117,7 @@ def main() -> int:
         raise RuntimeError("cannot load scripts/compile-probe.py")
     probe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(probe)
-    _, vc = probe.attest_compiler()
+    lock, vc = probe.attest_compiler()
     env = probe.compiler_environment()
     cl = vc / "bin/HostX64/x86/cl.exe"
     linker = vc / "bin/HostX64/x86/link.exe"
@@ -97,10 +131,7 @@ def main() -> int:
                            ", ".join(str(path.relative_to(ROOT)) for path in missing_runtime_libraries))
     if not OVERLAY.is_dir():
         raise RuntimeError(f"missing C++14 compatibility overlay: {OVERLAY}")
-    missing_dependencies = [path for path in DEPENDENCIES if not path.is_file()]
-    if missing_dependencies:
-        raise RuntimeError("missing focused LTCG dependency objects: " +
-                           ", ".join(str(path.relative_to(ROOT)) for path in missing_dependencies))
+    dependencies = select_dependencies(probe, lock)
 
     profiles = {
         "helper": ["/std:c++14", "/D_HAS_CXX17=1", "/wd4984", "/wd5051", "/Od", "/Ob1", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHs-c-", "/I" + probe.wine_path(OVERLAY)],
@@ -149,7 +180,7 @@ def main() -> int:
 
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
-        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading")] + DEPENDENCIES + runtime_libraries
+        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
         link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
@@ -164,7 +195,7 @@ def main() -> int:
             "ltcg": True,
             "sources": {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()},
             "objects": {k: {"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for k, v in objects.items()},
-            "dependencies": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in DEPENDENCIES],
+            "dependencies": dependencies,
             "runtime_libraries": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in runtime_libraries],
             "role_analysis_object": {"path": str(analysis_obj.relative_to(ROOT)),
                                      "bytes": analysis_obj.stat().st_size,
