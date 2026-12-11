@@ -54089,3 +54089,40 @@ size = 48
 relocations = [
   { offset = 0x1c, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0HNB@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
 ]
+
+# Bullet graze progress is clamped in all three native accessors.
+[units.player_record_add_bullet_graze]
+source = "src/PlayerRecordBulletGraze.cpp"
+object = "build/gptweb-bullet-graze/PlayerRecordBulletGraze.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::add_bullet_graze"]
+symbol = "?add_bullet_graze@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00484850
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_bullet_graze_count]
+source = "src/PlayerRecordBulletGraze.cpp"
+object = "build/gptweb-bullet-graze/PlayerRecordBulletGraze.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::bullet_graze_count"]
+symbol = "?bullet_graze_count@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00485920
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_set_bullet_graze]
+source = "src/PlayerRecordBulletGraze.cpp"
+object = "build/gptweb-bullet-graze/PlayerRecordBulletGraze.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_bullet_graze"]
+symbol = "?set_bullet_graze@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00486430
+size = 78
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]

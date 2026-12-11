@@ -1249,3 +1249,6 @@ address,name,module,confidence,evidence
 0x00443880,th20::AnimationPoolOwner::draw,Animation,high,"CORE/RECON-1162; docs/ANIMATION_DRAW_BOSS_5993_MODE45_MODE46_RETURN_FRONTIER.md; pinned MSVC /Od /Ob1 canonical replay exact: 5,993/5,993 function bytes, 6,316/6,316 complete contribution bytes and 235/235 relocations; 123 ordered E8 roles, 80 switch-table pointers and independent native CFG audit."
 0x00485690,th20::BulletController::get_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
 0x00486390,th20::BulletController::store_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
+0x00484850,th20::PlayerRecord::add_bullet_graze,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
+0x00485920,th20::PlayerRecord::bullet_graze_count,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
+0x00486430,th20::PlayerRecord::set_bullet_graze,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay

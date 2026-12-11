@@ -2709,3 +2709,6 @@ th20::TitleInf::update_spell_practice
 th20::TitleInf::update_stone_select
 th20::BulletController::get_cancel_handle
 th20::BulletController::store_cancel_handle
+th20::PlayerRecord::add_bullet_graze
+th20::PlayerRecord::bullet_graze_count
+th20::PlayerRecord::set_bullet_graze

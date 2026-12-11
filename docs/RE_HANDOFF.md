@@ -780,3 +780,14 @@ parent continues to match all 12,140 body bytes, 12,352 contiguous bytes,
 deeper unresolved dependencies, so /FORCE:UNRESOLVED remains necessary.
 No new physical ledger credit for previously exact bodies; no full cold
 replay. Scoped evidence: .analysis/gptweb-bullet-vm-link.
+
+Bullet::process_collision now has three real PlayerRecord graze progress
+accessors at 0x00484850, 0x00485920 and 0x00486430. They operate on the
+signed word at +0xb4 and clamp it to 0..100 after addition, on reading,
+and after direct assignment, respectively. The add path preserves the
+native 32-bit wrapping before clamping. The locked build and strict replay
+match 87/87, 73/73 and 78/78 bytes, including the three std::clamp<int>
+calls to 0x00471170. The graze-enabled byte getter at +0xb0 also has a
+real definition; its complete 21-byte body matches the independently
+known folded StoneEnemyController head at 0x00485A40, without duplicate
+physical credit.
