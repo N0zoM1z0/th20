@@ -20,10 +20,6 @@ struct NativeFrameGraphicsView {
     void frame_complete_4dbd70();
 };
 extern NativeFrameGraphicsView native_frame_graphics_5c4d40;
-struct NativeFrameAnimationPoolView {
-    void frame_lost_41dbe0();
-    void frame_restored_41d9f0();
-};
 extern D3DPRESENT_PARAMETERS native_frame_present_5c4e24;
 extern std::int32_t native_frame_status_5c586c;
 extern const double native_scheduler_one_56c468;
@@ -91,11 +87,11 @@ void NativeWindowFrameScheduleView::schedule_frame_4193e0() {
         IDirect3DDevice9* device=GFX().device_412730();
         if (device->Present(nullptr,nullptr,nullptr,nullptr)<0) {
             GFX().frame_recover_4dd840();
-            reinterpret_cast<NativeFrameAnimationPoolView*>(current_animation_pool)->frame_lost_41dbe0();
+            current_animation_pool->frame_lost_41dbe0();
             {
                 IDirect3DDevice9* reset_device=GFX().device_412730();
                 if (reset_device->Reset(&native_frame_present_5c4e24)==D3D_OK) {
-                    reinterpret_cast<NativeFrameAnimationPoolView*>(current_animation_pool)->frame_restored_41d9f0();
+                    current_animation_pool->frame_restored_41d9f0();
                     GFX().frame_complete_4dbd70();
                     window_frame_initialize_41a2c0();
                     native_frame_status_5c586c=2;

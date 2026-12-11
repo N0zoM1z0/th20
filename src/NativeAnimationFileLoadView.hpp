@@ -9,7 +9,7 @@ struct NativeAnmGroupHeader {
     std::uint32_t signature;
     std::uint16_t sprite_count;
     std::uint16_t script_count;
-    std::uint32_t field_08, field_0c;
+    std::uint16_t field_08, texture_width, texture_height, texture_format;
     std::uint32_t embedded_name_offset;
     std::uint32_t field_14,field_18,field_1c;
     // Original per-group parser makes a BYTE read at header+0x20.
@@ -20,6 +20,9 @@ struct NativeAnmGroupHeader {
 static_assert(sizeof(NativeAnmGroupHeader)==0x28);
 static_assert(offsetof(NativeAnmGroupHeader,sprite_count)==4);
 static_assert(offsetof(NativeAnmGroupHeader,script_count)==6);
+static_assert(offsetof(NativeAnmGroupHeader,texture_width)==0x0a);
+static_assert(offsetof(NativeAnmGroupHeader,texture_height)==0x0c);
+static_assert(offsetof(NativeAnmGroupHeader,texture_format)==0x0e);
 static_assert(offsetof(NativeAnmGroupHeader,flag_20)==0x20);
 static_assert(offsetof(NativeAnmGroupHeader,next_header_offset)==0x24);
 struct NativeAnimationFileLoadView : AnimationFile {

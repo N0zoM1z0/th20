@@ -8,6 +8,8 @@ namespace th20 {
 // AnimationPool owner view. It has no data or virtual dispatch; these methods
 // retain their independently recovered native thiscall entry points.
 struct NativeAnimationResetHooks {
+    void frame_lost_41dbe0();
+    void frame_restored_41d9f0();
     void restart_state_41db40();
     void restart_state_41db60();
     void restart_state_41db80();
