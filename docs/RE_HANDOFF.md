@@ -1846,6 +1846,49 @@ Scoped replay passed 10/10 lifetime units after the literal fix,
 text-submit units. The first lifetime replay also checked the existing
 TitleInf, Graphics and sound consumers before reaching the diagnostic
 literal failure. The 586-byte centered-text renderer and 578-byte ASCII
-renderer remain nonexact in the SSE expression. The option update
-still depends on the not-yet-restored key-configuration task. Evidence:
+renderer remain nonexact in the SSE expression. The option update now uses the reconstructed key-configuration task
+described below. Evidence:
 .analysis/gptweb-option/.
+
+### Key configuration scene
+
+At `f63cbd6a`, the real 0x114-byte KeyConfigTaskInf owns its Cursor,
+three 32-byte edit arrays, three Timers, position, routing selection
+and state fields. Eleven lifetime and dispatch functions match, including
+the 339-byte constructor and 201-byte update dispatcher with its
+original switch table. The virtual slots, owned EH data and folded
+allocator/lifetime methods were checked. OptionTaskInf and Graphics
+use the typed current_keyconfig owner.
+
+At `cbb98da5`, the original InputInf routing and selected-device
+accessors, device-kind predicates, raw button accessor, both eight-slot
+binding copy directions and 301-byte conflict/swap edit match. The
+shared default InputBindings object uses the actual existing native
+constructor; its 16-byte compiler-generated static initializer matches
+without authored coverage credit. InputInf::device_count is a verified
+folded 17-byte accessor, not another physical function.
+
+At `d70cbee5`, the 1,526-byte device-selection update and 2,272-byte
+binding-edit update match their complete 1,548- and 2,292-byte
+contributions. Both five-case switch tables and all 211 relocations
+are anchored. Keyboard handling precedes the pad branch, uses the
+native integer pressed flag, and shares the real save label.
+The 72-byte selectable virtual-key table matches the original PE.
+The persistent and live binding records retain the original separate
+subrecord copy order.
+
+At `6a418ac1`, the 1,584-byte binding drawing function, 1,335-byte
+controller-selection drawing function and 181-byte locked input-name
+lookup match. Two separate coordinate additions and direct nested
+text expressions recover the original float and temporary lifetimes.
+The lookup has the native no-EH profile and uses its original
+ten-byte fallback formatter. Seven text pointer tables, totaling
+300 slots (including 256 keyboard and 12 XInput names), match their
+original pointed-to string contents and order. All 242 relocation
+fields across these three functions were checked independently.
+
+Scoped cold replay passed 18, 36, 25 and 27 units respectively.
+Evidence: .analysis/gptweb-keyconfig/. Full-game linkage and runtime
+have not been exercised. Useful adjacent frontiers are the HelpInf
+scene, the remaining centered/ASCII text floating-point expression
+mismatches, and graphics device configuration.
