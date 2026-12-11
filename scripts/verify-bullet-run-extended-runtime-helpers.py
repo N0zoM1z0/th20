@@ -70,7 +70,7 @@ def main() -> int:
         raise RuntimeError("missing linked CRT symbols: " + ", ".join(missing))
 
     runtime_paths = {Path(row["path"]).name for row in receipt["runtime_libraries"]}
-    if runtime_paths != {"libcmt.lib", "libvcruntime.lib"}:
+    if runtime_paths != {"libcmt.lib", "libvcruntime.lib", "libucrt.lib"}:
         raise RuntimeError(f"unexpected runtime library receipt: {sorted(runtime_paths)}")
     if "libcmt:secchk.obj" not in owners["@__security_check_cookie@4"]:
         raise RuntimeError("security checker is not owned by libcmt:secchk.obj")

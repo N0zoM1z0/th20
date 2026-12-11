@@ -134,12 +134,14 @@ def main() -> int:
     probe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(probe)
     lock, vc = probe.attest_compiler()
+    _, _, sdk = probe.toolchain_paths()
     env = probe.compiler_environment()
     cl = vc / "bin/HostX64/x86/cl.exe"
     linker = vc / "bin/HostX64/x86/link.exe"
     runtime_libraries = [
         vc / "lib/x86/libvcruntime.lib",
         vc / "lib/x86/libcmt.lib",
+        sdk / "Lib" / lock["sdk_version"] / "ucrt/x86/libucrt.lib",
     ]
     missing_runtime_libraries = [path for path in runtime_libraries if not path.is_file()]
     if missing_runtime_libraries:
