@@ -2882,3 +2882,6 @@ th20::StreamingSound::seek_seconds,0x0045BEB0,function
 th20::SoundInf::reopen_track,0x00426BE0,function
 th20::StreamingSound::change_track,0x0045BAB0,function
 th20::SoundInf::poll,0x004277F0,function
+th20::SoundInf::start_file_stream,0x004286B0,function
+th20::StreamingSound::handle_notification,0x0045A580,function
+th20::sound_notification_thread,0x00426C70,function

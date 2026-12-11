@@ -2879,3 +2879,6 @@ th20::StreamingSound::seek_seconds
 th20::SoundInf::reopen_track
 th20::StreamingSound::change_track
 th20::SoundInf::poll
+th20::SoundInf::start_file_stream
+th20::StreamingSound::handle_notification
+th20::sound_notification_thread

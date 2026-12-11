@@ -58526,3 +58526,29 @@ relocations = [
   { offset = 0x57, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
   { offset = 0x72, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
 ]
+
+[units.sound_start_file_stream]
+source = "src/SoundNotification.cpp"
+object = "build/gptweb-poll-closure/SoundNotification.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::start_file_stream"]
+symbol = "?start_file_stream@SoundInf@th20@@QAEHPBD@Z"
+target_address = 0x004286B0
+size = 348
+relocations = [
+  { offset = 0x1D, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x46, type = "DIR32", symbol = "$SG177977", target = 0x0056DD54 },
+  { offset = 0x4B, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x56, type = "REL32", symbol = "?stop_stream@SoundInf@th20@@QAEXXZ", target = 0x00428990 },
+  { offset = 0xAB, type = "DIR32", symbol = "__imp__CreateEventW@16", target = 0x0056C054 },
+  { offset = 0xC2, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xC8, type = "DIR32", symbol = "?sound_notification_thread@th20@@YGKPAX@Z", target = 0x00426C70 },
+  { offset = 0xD2, type = "DIR32", symbol = "__imp__CreateThread@24", target = 0x0056C058 },
+  { offset = 0xFF, type = "DIR32", symbol = "_GUID_NULL", target = 0x00576B38 },
+  { offset = 0x107, type = "DIR32", symbol = "_GUID_NULL", target = 0x00576B38 },
+  { offset = 0x10F, type = "DIR32", symbol = "_GUID_NULL", target = 0x00576B38 },
+  { offset = 0x118, type = "DIR32", symbol = "_GUID_NULL", target = 0x00576B38 },
+  { offset = 0x135, type = "REL32", symbol = "?create_file_stream@SoundDeviceOwner@th20@@QAEJPAPAVStreamingSound@2@PBDKU_GUID@@KKPAXPAUTrackFormat@2@@Z", target = 0x00459A70 },
+  { offset = 0x143, type = "DIR32", symbol = "$SG177979", target = 0x0056DD70 },
+  { offset = 0x148, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+]

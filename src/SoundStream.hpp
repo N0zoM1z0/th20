@@ -74,6 +74,7 @@ public:
     HRESULT reset(DWORD offset) override;
     HRESULT recreate(TrackFormat* track);
     HRESULT change_track(TrackFormat* track);
+    HRESULT handle_notification(BOOL repeat);
     double elapsed_seconds();
     void seek_seconds(double seconds);
 

@@ -2326,3 +2326,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0045BD10,th20::StreamingSound::elapsed_seconds,409,matching,100.00,sound_stream_elapsed,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
 0x0045BEB0,th20::StreamingSound::seek_seconds,475,matching,100.00,sound_stream_seek,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
 0x00426BE0,th20::SoundInf::reopen_track,129,matching,100.00,sound_reopen_track,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x004286B0,th20::SoundInf::start_file_stream,348,matching,100.00,sound_start_file_stream,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"

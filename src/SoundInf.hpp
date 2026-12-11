@@ -66,6 +66,7 @@ struct SoundInf {
     std::int32_t poll();
     std::int32_t preload(std::int32_t, const char*);
     std::int32_t load_track(std::int32_t);
+    std::int32_t start_file_stream(const char*);
     std::int32_t find_track(const char*);
     void stop_stream();
     std::int32_t shutdown();
