@@ -70,3 +70,5 @@ address,name,module,confidence,evidence
 0x005C06A0,th20::native_scene_task_5c06a0,StageResource,high,Secondary background publication and game transition consumers.
 0x0056FA4C,th20::native_stage_cull_distance_56fa4c,Constants,high,Native read-only 3100.0f squared by background initialization.
 0x0056F7C8,th20::native_stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.
+0x00573170,th20::native_feedback_x_enter,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
+0x0057316C,th20::native_feedback_x_exit,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.

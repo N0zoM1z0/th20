@@ -1345,8 +1345,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004505C0,authored,Animation,authored,high,CORE/EXACT-376; docs/ANGLE_ANIMATION_DRAW_ABI_EXACT_RECONSTRUCTION.md; entire original function and independently native PE anchors; one physical folded Angle ClockScalar float converter
 0x004505F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00450630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00450670,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004506B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00450670,authored,Animation,authored,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
+0x004506B0,authored,Animation,authored,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004506F0,authored,AnimationFileDescriptors,authored,high,"CORE/EXACT-133: Independent postload producer and geometry/texture consumers establish whole 88-byte descriptor copy, ordered UV/dimension writes and original input-scale reads on the actual File array. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
 0x00450850,authored,AnimationHandle,authored,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; Resolve live/fallback animation and store real callback owner at Animation+0x5C8.
 0x00450870,library,STL,exclude,high,"CORE/RECON-974; docs/ANIMATION_FILE_SLOT_SIZE16_STRICT_EXACT.md; native entire 16B/8-i386 std::array<AnimationFile*,42>::size() compiler-generated 42 constant, true 209B parent physical E8; 16/16 MSVC strict exact library origin"
@@ -4551,7 +4551,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F7170,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00572BAC; 49-byte wrapper calls 0x004F5320 and optionally sized delete(84060).
 0x004F71B0,compiler,CrtFacet,exclude,high,"docs/CRT_FACET_VIRTUAL_LIFETIME_ORIGIN_REVIEW.md; Complete 46B ??_G_Facet_base@std@@UAEPAXI@Z is emitted naturally by pinned SDK headers; full body/relocations, original vtable/RTTI and constructor/destructor chains reviewed."
 0x004F71E0,compiler,CrtFacet,exclude,high,"docs/CRT_FACET_VIRTUAL_LIFETIME_ORIGIN_REVIEW.md; Complete 46B ??_Gfacet@locale@std@@MAEPAXI@Z is emitted naturally by pinned SDK headers; full body/relocations, original vtable/RTTI and constructor/destructor chains reviewed."
-0x004F7210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004F7210,authored,PlayerFeedback,authored,high,GPTWEB/PLAYER-FEEDBACK-UPDATE; native Player state frame receiver and actual feedback draw/storage consumers; complete source probe
 0x004F7430,authored,Player,authored,high,"docs/PLAYER_STATE4043_NATIVE_FRONTIER.md; Player-specific state/input/death/item protocol, ECX layout and independently exact Player callees"
 0x004F8420,authored,Player,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
 0x004F86C0,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately

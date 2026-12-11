@@ -2211,3 +2211,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004780A0,th20::BombController::can_start,131,matching,100.00,bomb_controller_can_start,GPTWEB/BOMB-CAN-START; original Player state callers and HUD receiver; full locked compiler replay
 0x0047A4A0,th20::DamageRegion::enable_flag4,26,matching,100.00,damage_region_enable_flag4,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
 0x004C1C10,th20::DamageHandle::enable_damage_flag4,54,matching,100.00,damage_handle_enable_flag4,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
+0x00450670,th20::AnimationPoolOwner::set_handle_scale,64,matching,100.00,animation_pool_set_handle_scale,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
+0x004506B0,th20::AnimationHandle::set_scale,53,matching,100.00,animation_handle_set_scale,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay

@@ -1288,3 +1288,6 @@ address,name,module,confidence,evidence
 0x004780A0,th20::BombController::can_start,Bomb,high,GPTWEB/BOMB-CAN-START; original Player state callers and HUD receiver; full locked compiler replay
 0x0047A4A0,th20::DamageRegion::enable_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
 0x004C1C10,th20::DamageHandle::enable_damage_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
+0x00450670,th20::AnimationPoolOwner::set_handle_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
+0x004506B0,th20::AnimationHandle::set_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
+0x004F7210,th20::PlayerFeedback::update,PlayerFeedback,high,GPTWEB/PLAYER-FEEDBACK-UPDATE; native Player state frame receiver and actual feedback draw/storage consumers; complete source probe

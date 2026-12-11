@@ -1099,3 +1099,15 @@ now matches all 54 bytes, including both real resolver calls and the
 26-byte DamageRegion bit setter at 0x0047A4A0. Both new units and all
 144 prior units in 24 affected DamageRegion header providers pass.
 Evidence: .analysis/gptweb-player-damage/.
+
+The actual AnimationHandle scale chain at 0x004506B0 -> 0x00450670
+now matches 53/64 bytes. The pool setter resolves the handle and writes
+the two scale lanes without the direct Animation setter's dirty bit.
+All 480 previously configured units in 161 affected owner-header
+providers passed (the interrupted fourth batch was resumed using its
+per-unit results). PlayerFeedback::update at 0x004F7210 now has its
+real timer/hysteresis/scale/reset source. The native 543-byte body remains
+nonexact: two zero-vector construction calls lack a demonstrated use,
+and the associated frame and float argument staging remain open.
+No inert local objects are introduced merely to reproduce those bytes.
+Evidence: .analysis/gptweb-player-feedback/.
