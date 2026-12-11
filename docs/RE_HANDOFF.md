@@ -865,3 +865,19 @@ stack cookie. All five calls and three HIGHLOW fields pass, with the actual
 5,993-byte AnimationPoolOwner::draw owner linked. Shifted call/data owners
 are rejected. This is a linked diagnostic, not ordinary COFF credit. See
 [BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md).
+
+The renderer classification body at 0x0044F3D0 is now the real
+AnimationPoolOwner::select_draw_layer. Its existing Bullet, Player, popup,
+Laser, and Graphics consumers agree on the same owner; all 83 affected
+units in six providers passed. The WindowState startup owner at 0x005B6758
+now has its actual 741-byte constructor at 0x00418AC0. The native Win32
+frequency/counter API arguments at 0x0041B582 and 0x0041B58D establish the
+two 8-byte counter slots; the unsigned quad view preserves the existing
+seconds-clock calculation. The native initializer clears those slots as
+two word lanes, not independent scalar uint64_t stores. The installed
+constructor matches 741/741 body bytes and 746/746 complete bytes, with
+all seven relocation fields; the repeat-counter constructor folds with
+the existing 43-byte IntegerTriple head and adds no separate credit.
+All 139 old units in 41 affected WindowState-header providers passed
+(60+41+38). The static wrapper and remaining window startup routine
+are not claimed exact. Evidence: .analysis/gptweb-window-ctor/.

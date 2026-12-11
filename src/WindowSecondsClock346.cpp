@@ -19,12 +19,12 @@ double NativeCardWindowTimeView::current_seconds_41cb10() {
     // This is a used arithmetic value shared by mutually exclusive paths,
     // not an artificial scratch local for byte alignment.
     double elapsed;
-    if (window_state.performance_frequency != 0) {
+    if (window_state.performance_frequency.value != 0) {
         LARGE_INTEGER stamp;
         QueryPerformanceCounter(&stamp);
         elapsed =
-            static_cast<double>(stamp.QuadPart - static_cast<std::int64_t>(window_state.performance_origin))/
-            static_cast<double>(window_state.performance_frequency);
+            static_cast<double>(stamp.QuadPart - static_cast<std::int64_t>(window_state.performance_origin.value))/
+            static_cast<double>(window_state.performance_frequency.value);
         if (elapsed < window_state.clock_offset)
             window_state.clock_offset = elapsed;
         return elapsed - window_state.clock_offset;

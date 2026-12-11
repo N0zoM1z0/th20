@@ -26,8 +26,9 @@ union WindowFlags {
 
 // Native global construction and frame/path consumers establish these fields.
 // Unnamed fields retain their observed storage; natural alignment supplies the
-// actual inter-member gaps. Original construction and global startup stay open.
+// actual inter-member gaps. The native constructor is defined in WindowLifetime.cpp.
 struct WindowState {
+    WindowState() noexcept;
     HWND__* window;
     HWND__* previous_window;
     std::int32_t quit_requested;
@@ -42,7 +43,12 @@ struct WindowState {
     std::uint8_t active, cursor_latch;
     std::uint32_t startup_status;
     std::int8_t draw_counter;
-    std::uint64_t performance_frequency, performance_origin;
+    // Win32 performance counter storage: two word lanes and an unsigned quad view.
+    union PerformanceCounter {
+        std::uint32_t words[2];
+        std::uint64_t value;
+    };
+    PerformanceCounter performance_frequency, performance_origin;
     std::uint8_t field_0088;
     char user_data_directory[0x1000];
     char module_directory[0x1000];
@@ -59,6 +65,7 @@ struct WindowState {
     std::int32_t field_20f8, sleep_budget;
     std::uint32_t input_latch;
     struct RepeatCounter {
+        RepeatCounter() noexcept;
         std::int32_t first, second, elapsed;
         void reset(std::int32_t value);
     };
@@ -136,7 +143,7 @@ static_assert(sizeof(void*) != 4 || offsetof(WindowState, scaled_width) == 0x20a
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, scaled_height) == 0x20a4);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, repeat) == 0x2104);
 
-// Storage is deliberately undefined until original startup is reconstructed.
+// Process storage constructed at startup, before window creation.
 extern WindowState window_state;
 void bring_window_to_foreground(HWND__* window);
 int is_japanese_user_locale();

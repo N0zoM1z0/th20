@@ -2715,3 +2715,4 @@ th20::PlayerRecord::set_bullet_graze
 th20::Graphics::~Graphics
 th20::LaserInfiniteInf::set_position
 th20::LaserController::find_laser
+th20::WindowState::WindowState
