@@ -48,9 +48,6 @@ struct NativeSceneSound : SoundInf {
     std::int32_t update_4277f0();
     void update_streams_4d9710();
 };
-struct NativeSceneInput : InputInf {
-    void poll_41fe80();
-};
 struct NativeScenePool : AnimationPoolOwner {
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
@@ -248,7 +245,7 @@ std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
     }
     static_cast<NativeSceneSound&>(process_sound).update_4277f0();
     static_cast<NativeSceneSound&>(process_sound).update_streams_4d9710();
-    static_cast<NativeSceneInput*>(process_input_inf)->poll_41fe80();
+    process_input_inf->poll_frame();
     if (static_cast<NativeScenePool*>(current_animation_pool)->update_44dfb0() != 0) {
         return 4;
     }

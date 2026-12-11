@@ -49,6 +49,7 @@ struct InputDevice {
     void initialize_xinput(std::int32_t physical, std::int32_t logical);
     // Whole 3490B native poll; source and canonical unit are strict exact.
     std::uint32_t poll();
+    InputButtonState* button_state();
     // Native whole 218B DirectInput pad registration with real WinSDK COM.
     void initialize_directinput(std::int32_t physical, std::int32_t logical);
 };

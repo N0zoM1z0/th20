@@ -77,3 +77,7 @@ address,name,module,confidence,evidence
 0x0056ED14,th20::native_frame_origin_y,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x005AEFEC,th20::bomb_factories,Bomb,high,Native writable two-entry factory table; original HIGHLOW slots target 0x0047A610 and 0x00479120; actual candidate COFF has both distinct function relocations.
 0x00572664,th20::player_zero_motion_572664,Player,high,Read-only 12-byte zero Vector3 immediately after the independently referenced 400.0f at 0x00572660 and before the std::bad_cast complete-object locator pointer at 0x00572670. Attested native data xref and complete Vector3 setter identify the role; no candidate-solved destination.
+0x005B8898,th20::process_input_inf,Input,high,Native owner pointer published and cleared by InputInf lifetime.
+0x005B889C,th20::process_input_views,Input,high,Four native state pointers initialized by InputInf::start.
+0x005B88B0,th20::process_button_states,Input,high,Four 0x2C0 native button states constructed at 0x004010B0.
+0x005B93B0,th20::previous_button_states,Input,high,Four 0x2C0 native snapshot states constructed at 0x004010D0.

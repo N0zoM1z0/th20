@@ -708,7 +708,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041FDF0,unknown,TaskInfo,review,pending,REF-003; custom class RTTI known; empty/defaulted lifetime contribution authorship versus compiler synthesis unresolved
 0x0041FE10,compiler,InputInf,exclude,high,"docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056D4D0; 49-byte wrapper calls 0x0041FD70 and optionally sized delete(12024). Previous evidence: CORE/EXACT-472; docs/INPUT_INF_DESTRUCTOR_120_EXACT_RECONSTRUCTION.md; 120B original whole game destructor, 49B compiler-emitted scalar deleting wrapper, independently original native fields and RTTI"
 0x0041FE50,compiler,CxxRuntime,exclude,high,GPT61/TASK-CALLBACK-ACTIVATION-01; docs/TASK_CALLBACK_ACTIVATION_EXACT.md
-0x0041FE80,authored,WindowsImageInput,authored,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; input frame polls original device state and publishes processed controls under the lock; complete 762-byte body; original call at 0x004DC564 in 0x004DC510; handler 0x005680CD.
+0x0041FE80,authored,Input,authored,high,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"
 0x00420180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00420220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004202C0,authored,InputInf,authored,high,"CORE/EXACT-476; docs/INPUT_INF_SHUTDOWN_466_EXACT_RECONSTRUCTION.md; fully original InputInf real COM device teardown, lock and native methods"
@@ -736,7 +736,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00421850,authored,InputInf,authored,high,CORE/EXACT-480; docs/INPUT_DEVICE_FRAME_3490_NATIVE_FRONTIER.md; actual InputInf RTTI/native fields and original 3490B input device frame consumer
 0x00421870,authored,InputInf,authored,high,CORE/EXACT-480; docs/INPUT_DEVICE_FRAME_3490_NATIVE_FRONTIER.md; actual InputInf RTTI/native fields and original 3490B input device frame consumer
 0x00421890,authored,WindowsImageInput,authored,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; input configuration formats the original Button label from its selected control; complete 181-byte body; original call at 0x004C6EAE in 0x004C6B30.
-0x00421950,authored,WindowsImageInput,authored,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; InputInf selects original 0x3D4-byte device record and resolves its button state; complete 32-byte body; original call at 0x0041FFC3 in 0x0041FE80.
+0x00421950,authored,Input,authored,high,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"
 0x00421970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00421990,authored,InputInf,authored,high,CORE/EXACT-480; docs/INPUT_DEVICE_FRAME_3490_NATIVE_FRONTIER.md; actual InputInf RTTI/native fields and original 3490B input device frame consumer
 0x004219D0,authored,InputState,authored,high,CORE/EXACT-495; docs/INPUT_INF_DIRECTINPUT_DISCOVERY_726_EXACT_RECONSTRUCTION.md; whole original SDK DirectInput COM discovery/registration with independent PE relocations and no folded-alias double credit

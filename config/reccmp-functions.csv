@@ -2789,3 +2789,5 @@ th20::ReimuBomb::update,0x00479860,function
 th20::Graphics::set_next_scene_4be250,0x004BE250,function
 th20::Graphics::preload_stage_music,0x004D9A70,function
 th20::release_scene_task_4217c0,0x004217C0,function
+th20::InputInf::poll_frame,0x0041FE80,function
+th20::InputInf::device_buttons,0x00421950,function

@@ -1324,3 +1324,5 @@ address,name,module,confidence,evidence
 0x004BE250,th20::Graphics::set_next_scene_4be250,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004D9A70,th20::Graphics::preload_stage_music,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004217C0,th20::release_scene_task_4217c0,TaskInfo,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
+0x0041FE80,th20::InputInf::poll_frame,Input,high,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"
+0x00421950,th20::InputInf::device_buttons,Input,high,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"

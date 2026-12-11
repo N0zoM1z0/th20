@@ -56,6 +56,8 @@ public:
     InputBindings bindings[4];
     // Whole original 26B signed selector: returns a view index, not a pointer.
     std::int32_t for_view(std::int32_t logical_index);
+    std::int32_t poll_frame();
+    InputButtonState* device_buttons(std::int32_t index);
     // The entire original 3490B device polling frame calls both of these
     // authentic input-owner address/routing methods.
     std::int32_t routing_for_view(std::int32_t view) const;

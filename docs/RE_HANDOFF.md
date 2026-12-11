@@ -1281,3 +1281,15 @@ The release helper uses the actual TaskInfo virtual lifetime; its
 97-byte allocator release and 27-byte destroy_at contributions fold
 with the existing Bomb heads and add no duplicate credit. All three
 new units replay in one cold object, without shared-header changes.
+
+The InputInf frame poll at 0x0041FE80 and device-state accessor at
+0x00421950 now replay all 762/32 bytes and 33/1 relocations. The real
+InputDevice button-state member folds to the independently identified
+17-byte head at 0x00421970; no extra physical credit. The two four-element
+InputButtonState arrays have their actual process storage, with both
+28-byte native startup constructors checked. The 39-byte EH handler,
+36-byte FuncInfo, eight-byte unwind table and cleanup also match.
+Graphics now calls the real integer-returning InputInf member instead
+of its void borrowed view. All 110 prior units in the 17 affected header
+providers passed (reusing the freshly built Title object after timeout).
+Evidence: .analysis/gptweb-input-frame/.

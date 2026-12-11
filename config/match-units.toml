@@ -36136,7 +36136,7 @@ relocations = [
   { offset = 0x45, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x4A, type = "REL32", symbol = "?update_streams_4d9710@NativeSceneSound@th20@@QAEXXZ", target = 0x004D9710 },
   { offset = 0x50, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
-  { offset = 0x55, type = "REL32", symbol = "?poll_41fe80@NativeSceneInput@th20@@QAEXXZ", target = 0x0041FE80 },
+  { offset = 0x55, type = "REL32", symbol = "?poll_frame@InputInf@th20@@QAEHXZ", target = 0x0041FE80 },
   { offset = 0x5C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x61, type = "REL32", symbol = "?update_44dfb0@NativeScenePool@th20@@QAEHXZ", target = 0x0044DFB0 },
   { offset = 0x71, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
@@ -56501,4 +56501,60 @@ size = 42
 relocations = [
   { offset = 0x16, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x1B, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.input_inf_poll_frame]
+source = "src/InputFrame.cpp"
+object = "build/gptweb-input-frame/InputFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputInf::poll_frame"]
+symbol = "?poll_frame@InputInf@th20@@QAEHXZ"
+target_address = 0x0041FE80
+size = 762
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?poll_frame@InputInf@th20@@QAEHXZ", target = 0x005680CD },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x30, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x35, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3E, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x6A, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x77, type = "DIR32", symbol = "?previous_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B93B0 },
+  { offset = 0xB0, type = "REL32", symbol = "?poll@InputDevice@th20@@QAEIXZ", target = 0x00421B00 },
+  { offset = 0xD8, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0xEF, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0xF5, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x104, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x116, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x126, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x144, type = "REL32", symbol = "?device_buttons@InputInf@th20@@QAEPAUInputButtonState@2@H@Z", target = 0x00421950 },
+  { offset = 0x154, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x171, type = "REL32", symbol = "?device_buttons@InputInf@th20@@QAEPAUInputButtonState@2@H@Z", target = 0x00421950 },
+  { offset = 0x187, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x195, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x1C8, type = "REL32", symbol = "?device_buttons@InputInf@th20@@QAEPAUInputButtonState@2@H@Z", target = 0x00421950 },
+  { offset = 0x1DB, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x1F2, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x208, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x229, type = "REL32", symbol = "?device_buttons@InputInf@th20@@QAEPAUInputButtonState@2@H@Z", target = 0x00421950 },
+  { offset = 0x23C, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x252, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x25C, type = "REL32", symbol = "?device_buttons@InputInf@th20@@QAEPAUInputButtonState@2@H@Z", target = 0x00421950 },
+  { offset = 0x26F, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x286, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x2AB, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x2B0, type = "REL32", symbol = "?update@InputButtonState@th20@@QAEXXZ", target = 0x004228B0 },
+  { offset = 0x2D8, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x2F2, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.input_inf_device_buttons]
+source = "src/InputFrame.cpp"
+object = "build/gptweb-input-frame/InputFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputInf::device_buttons"]
+symbol = "?device_buttons@InputInf@th20@@QAEPAUInputButtonState@2@H@Z"
+target_address = 0x00421950
+size = 32
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?button_state@InputDevice@th20@@QAEPAUInputButtonState@2@XZ", target = 0x00421970 },
 ]
