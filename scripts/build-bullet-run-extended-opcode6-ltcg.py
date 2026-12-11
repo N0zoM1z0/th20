@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Targeted mixed-language LTCG build for Bullet::run_extended_commands Opcode 6."""
+"""Audit opcode 6 using the actual focused mixed-language parent link."""
 from __future__ import annotations
 
 import hashlib
@@ -22,38 +22,9 @@ def load_script(name: str, path: Path):
     return module
 
 
-compile_probe = load_script("compile_probe", ROOT / "scripts/compile-probe.py")
-overlay_module = load_script("prepare_cxx14_overlay", ROOT / "scripts/prepare-msvc-cxx14-overlay.py")
-
-
-def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def compile_one(vc: Path, env: dict, source: Path, output: Path, standard: str,
-                optimization: str, overlay: Path | None = None) -> None:
-    command = [
-        "wine", str(vc / "bin/HostX64/x86/cl.exe"), "/nologo", "/c", "/showIncludes",
-        standard, "/Od", optimization, "/GL", "/GS", "/Gy", "/Zl",
-        "/arch:SSE2", "/fp:precise", "/sdl",
-        ("/EHs-c-" if overlay is not None else "/EHsc"),
-        "/I" + compile_probe.wine_path(ROOT / "src"),
-    ]
-    if overlay is not None:
-        command += [
-            "/D_HAS_CXX17=1", "/wd4984", "/wd5051",
-            "/I" + compile_probe.wine_path(overlay),
-        ]
-    command += [
-        compile_probe.wine_path(source),
-        "/Fo" + compile_probe.wine_path(output),
-        "/Fd" + compile_probe.wine_path(output.with_suffix(".pdb")),
-    ]
-    result = subprocess.run(command, cwd=ROOT, env=env, text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
-    if result.returncode:
-        raise RuntimeError(f"compile failed for {source}:\n{result.stdout}")
-    print(f"COMPILED {source.relative_to(ROOT)} -> {output.relative_to(ROOT)}")
+focused_verify = load_script(
+    "focused_verify", ROOT / "scripts/verify-bullet-run-extended-relocation-normalized.py"
+)
 
 
 def parse_instructions(disassembly: str):
@@ -65,32 +36,6 @@ def parse_instructions(disassembly: str):
         match = pattern.match(line)
         if match:
             yield int(match.group(1), 16), len(match.group(2).split()), match.group(3).lower(), match.group(4), line
-
-
-def find_parent_range(map_file: Path):
-    rows = []
-    for line in map_file.read_text(errors="replace").splitlines():
-        parts = line.split()
-        if len(parts) < 4 or not re.fullmatch(r"[0-9a-fA-F]{4}:[0-9a-fA-F]{8}", parts[0]):
-            continue
-        try:
-            address = int(parts[2], 16)
-        except ValueError:
-            continue
-        rows.append((parts[0].split(":", 1)[0], parts[1], address, parts[3:]))
-    parent = next((x for x in rows
-                   if "run_extended_commands@Bullet@th20" in x[1]), None)
-    if parent is None:
-        raise RuntimeError("link map does not contain Bullet::run_extended_commands")
-    following = next(
-        (x for x in rows if x[0] == parent[0] and x[2] > parent[2]
-         and "f" in x[3] and not x[1].startswith("$")
-         and not x[1].startswith("__unwind")),
-        None,
-    )
-    if following is None:
-        raise RuntimeError("link map has no following text function for a bounded extent")
-    return parent[2], following[2]
 
 
 def audit_opcode6(disassembly: str, start: int, end: int):
@@ -157,84 +102,43 @@ def audit_opcode6(disassembly: str, start: int, end: int):
 
 
 def main() -> int:
-    parent = ROOT / "src/BulletRunExtendedCommands.cpp"
-    helper = ROOT / "src/BulletRunExtendedCommandsCxx14.cpp"
-    if not parent.exists() or not helper.exists():
-        raise RuntimeError("production parent/helper source files are missing")
-
-    lock, vc = compile_probe.attest_compiler()
-    env = compile_probe.compiler_environment()
-    overlay = overlay_module.prepare_overlay()
-    outdir = ROOT / "build/gptweb-bullet-12140-session"
-    outdir.mkdir(parents=True, exist_ok=True)
-
-    parent_obj = outdir / "targeted-BulletRunExtendedCommands-ltcg.obj"
-    helper_obj = outdir / "targeted-BulletRunExtendedCommandsOpcode6Helpers-ltcg.obj"
-    entry_cpp = outdir / "targeted-ltcg-entry.cpp"
-    entry_obj = outdir / "targeted-ltcg-entry.obj"
-    entry_cpp.write_text('extern "C" void entry() {}\n')
-
-    compile_one(vc, env, helper, helper_obj, "/std:c++14", "/Ob1", overlay)
-    compile_one(vc, env, parent, parent_obj, "/std:c++20", "/Ob0")
-    compile_one(vc, env, entry_cpp, entry_obj, "/std:c++20", "/Ob0")
-
-    dll = outdir / "targeted-BulletRunExtendedCommands-opcode6-ltcg.dll"
-    map_file = outdir / "targeted-BulletRunExtendedCommands-opcode6-ltcg.map"
-    command = [
-        "wine", str(vc / "bin/HostX64/x86/link.exe"), "/NOLOGO", "/DLL",
-        "/MACHINE:X86", "/INCREMENTAL:NO", "/LTCG", "/NODEFAULTLIB",
-        "/ENTRY:entry", "/FORCE:UNRESOLVED", "/OPT:NOREF", "/OPT:NOICF",
-        "/MAP:" + compile_probe.wine_path(map_file),
-        "/OUT:" + compile_probe.wine_path(dll),
-        "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ",
-        *[compile_probe.wine_path(x) for x in (parent_obj, helper_obj, entry_obj)],
-    ]
-    linked = subprocess.run(command, cwd=ROOT, env=env, text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
-    if linked.returncode:
-        raise RuntimeError(f"LTCG link failed:\n{linked.stdout}")
-
-    disassembly = subprocess.check_output(["objdump", "-d", "-Mintel", str(dll)], text=True)
-    start, end = find_parent_range(map_file)
+    # The original standalone experiment intentionally omitted most real
+    # dependencies. Use the maintained focused recipe instead, so the
+    # two observed stores have the same actual callable targets as the parent.
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts/build-bullet-run-extended-commands-ltcg.py")],
+        cwd=ROOT, check=True,
+    )
+    if focused_verify.main() != 0:
+        raise RuntimeError("focused parent relocation replay failed")
+    receipt = json.loads(focused_verify.RECEIPT.read_text())
+    dll = ROOT / receipt["dll"]["path"]
+    _, start, body = focused_verify.load_body(dll, None)
+    end = start + len(body)
+    disassembly = subprocess.check_output(
+        ["objdump", "-d", "-Mintel", f"--start-address={start:#x}",
+         f"--stop-address={end:#x}", str(dll)], text=True,
+    )
     opcode6, instructions = audit_opcode6(disassembly, start, end)
-    calls = sum(1 for x in instructions if x[2].startswith("call"))
-    frame_lines = [x[4] for x in instructions[:80]
-                   if x[2] in ("sub", "and", "add") and "esp" in x[4].lower()]
-    receipt = {
+    if not all(window["home_match"] for window in opcode6.values()):
+        raise RuntimeError("opcode-6 stack homes differ in the real focused link")
+    result = {
         "function": "Bullet::run_extended_commands",
         "native_address": "0x0047DCF0",
-        "native_contribution_bytes": 12140,
-        "compiler_version": lock.get("version"),
-        "linker_version": lock.get("linker_version"),
-        "profile_parent": ["/std:c++20", "/Od", "/Ob0", "/GL"],
-        "profile_helper": ["/std:c++14", "/Od", "/Ob1", "/GL", "/EHs-c-", "/D_HAS_CXX17=1"],
-        "parent_sha256": digest(parent),
-        "helper_sha256": digest(helper),
-        "linked_dll_sha256": digest(dll),
+        "focused_receipt": str(focused_verify.RECEIPT.relative_to(ROOT)),
+        "focused_receipt_sha256": hashlib.sha256(focused_verify.RECEIPT.read_bytes()).hexdigest(),
+        "linked_dll_sha256": receipt["dll"]["sha256"],
         "parent_range": [hex(start), hex(end)],
-        "parent_range_bytes": end - start,
-        "native_size_delta": (end - start) - 12140,
-        "decoded_instruction_heads": len(instructions),
-        "decoded_call_heads": calls,
-        "frame_prologue": frame_lines,
-        "frame_size": max((int(m.group(1), 16)
-                           for x in frame_lines if "sub" in x.lower()
-                           and "esp" in x.lower()
-                           for m in [re.search(r"0x([0-9a-fA-F]+)", x)] if m), default=None),
-        "native_frame_size": 0x534,
-        "frame_size_delta": None,
+        "parent_body_bytes": len(body),
         "opcode6": opcode6,
-        "opcode6_homes_exact": all(x["home_match"] for x in opcode6.values()),
-        "full_parent_exact": False,
+        "opcode6_homes_exact": True,
+        "local_parent_relocation_replay": "pass",
+        "factory_acceptance": "not established",
     }
-    if receipt["frame_size"] is not None:
-        receipt["frame_size_delta"] = receipt["frame_size"] - receipt["native_frame_size"]
-    receipt_path = outdir / "targeted-BulletRunExtendedCommands-opcode6-ltcg.receipt.json"
-    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps(receipt, indent=2))
-    print("TARGETED CODEGEN RECORDED: " +
-          ("Opcode-6 homes match native" if receipt["opcode6_homes_exact"]
-           else "Opcode-6 homes still differ from native"))
+    out = focused_verify.RECEIPT.parent / "opcode6-audit.json"
+    out.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+    print("PASS opcode 6: both real at(4) -> scalar load -> store windows and stack homes match")
     return 0
 
 
