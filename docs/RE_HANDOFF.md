@@ -1149,3 +1149,8 @@ plus the attested xref and complete setter role. The separate dialogue
 command and feedback member identify the remaining direct calls.
 See docs/PLAYER_STATE4043_NATIVE_FRONTIER.md. Dialogue transition
 implementation and full runtime linkage remain open.
+
+Bomb::start at 0x00477D30 now implements the real base virtual slot
+and strictly matches 139 bytes with all ten relocations. It binds the
+Context, Card refresh, EnemyData counter and Player Motion owners.
+The concrete Marisa lifetime and update reconstruction is separate.

@@ -1294,3 +1294,4 @@ address,name,module,confidence,evidence
 0x00477E30,th20::BombController::start_bomb,Bomb,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
 0x004E1710,th20::PlayerRecord::consume_bomb,PlayerRecord,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
 0x004FEDA0,th20::player_state_frame_callback,Player,high,"GPTWEB/PLAYER-STATE-EXACT; complete native state protocol, isolated read-only Vector3 boundary, independently attested call roles and locked compiler replay"
+0x00477D30,th20::Bomb::start,Bomb,high,"GPTWEB/BOMB-BASE-START; native six-slot base vtable and independent Context, Card and EnemyController owners; complete locked compiler replay"

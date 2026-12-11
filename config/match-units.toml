@@ -55632,3 +55632,24 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?update_state_frame@Player@th20@@QAEHXZ", target = 0x004F7430 },
 ]
+
+[units.bomb_base_start]
+source = "src/BombBaseStart.cpp"
+object = "build/gptweb-marisa-bomb/BombBaseStart.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Bomb::start"]
+symbol = "?start@Bomb@th20@@UAEHH@Z"
+target_address = 0x00477D30
+size = 139
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?select_context@Bomb@th20@@QAEXH@Z", target = 0x00478290 },
+  { offset = 0x1E, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x2E, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+  { offset = 0x3C, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCard@2@XZ", target = 0x00411700 },
+  { offset = 0x43, type = "REL32", symbol = "?refresh_487bb0@NativeCardCaptureRefreshView@th20@@QAEXXZ", target = 0x00487BB0 },
+  { offset = 0x51, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x5E, type = "REL32", symbol = "?advance_477f40@NativeBombEnemyCounterView@th20@@QAEXH@Z", target = 0x00477F40 },
+  { offset = 0x6C, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayer@2@XZ", target = 0x0040FF90 },
+  { offset = 0x73, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x7F, type = "REL32", symbol = "??4Motion@th20@@QAEAAU01@ABUVector3@1@@Z", target = 0x00477B80 },
+]

@@ -2756,3 +2756,4 @@ th20::PlayerFeedback::update
 th20::BombController::start_bomb
 th20::PlayerRecord::consume_bomb
 th20::player_state_frame_callback
+th20::Bomb::start
