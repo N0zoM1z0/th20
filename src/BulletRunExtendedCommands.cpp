@@ -98,16 +98,19 @@ enum class BulletBlendMode : std::uint32_t {
     reverse_subtract = 2,
 };
 
-// The nested opcode-4 switch has eight native destinations. Modes 1/4
-// share the direct target result; modes 5/6 remain separate native cases.
+// Setup modes also select the subsequent angle update in advance_command3.
+// Modes 0/5 add to the current heading, 1/6 re-aim at the player each
+// time, and 2/3/4 use an absolute angle. Mode 7 has its own randomized
+// speed setup and no angle assignment in that later switch. Keep the two
+// native random setup cases and the shared setup for modes 1/4 distinct.
 enum class BulletAimMode : std::int32_t {
-    selected_aim = 0,
-    selected_aim_mode_1 = 1,
-    stored_position_relative = 2,
-    stored_angle_relative = 3,
-    selected_aim_mode_4 = 4,
-    random_angle_mode_5 = 5,
-    random_angle_mode_6 = 6,
+    relative_to_heading = 0,
+    relative_to_player = 1,
+    absolute_from_saved_position = 2,
+    absolute_from_saved_heading = 3,
+    absolute_selected = 4,
+    random_relative_to_heading = 5,
+    random_relative_to_player = 6,
     explicit_or_player_aim_with_random_speed = 7,
 };
 static_assert(sizeof(BulletAimMode) == sizeof(std::int32_t));
@@ -162,6 +165,22 @@ static_assert(nonblocking_command_flags == 0x200000100ull);
 constexpr std::uint32_t circular_collision = 1u << 4;
 constexpr std::uint32_t scaled_collision = 1u << 6;
 
+// The sequencer's limit is independent of the vector's allocated size.
+constexpr std::int32_t max_extended_command_records = 24;
+
+// A reflection command can supply a private rectangle rather than the
+// original playfield dimensions. Position interpolation encodes the mode
+// in the low byte and a relative endpoint in the next bit.
+constexpr std::uint32_t reflection_use_command_extents = 0x20u;
+constexpr std::uint32_t interpolation_mode_mask = 0xffu;
+constexpr std::uint32_t interpolation_relative_endpoint = 0x100u;
+
+// The immediate velocity command encodes player-relative angles around
+// 999.0f. Keep the native literal here rather than substituting the separate
+// selector global used by the repeated-speed/angle command.
+constexpr float immediate_player_angle_threshold = 990.0f;
+constexpr float immediate_player_angle_origin = 999.0f;
+
 // Opcode 9 reuses bit 15 in two different operands for distinct actions.
 constexpr std::uint32_t opcode9_enemy_animation_script_flag = 0x8000u;
 constexpr std::uint32_t opcode9_interrupt_animation_mode2_flag = 0x8000u;
@@ -197,7 +216,7 @@ void __fastcall set_animation_flag_byte_01_one(Animation* animation);
 void __fastcall set_animation_flag_byte_01_two(Animation* animation);
 void Bullet::run_extended_commands() {
     for (;;) {
-        if (static_cast<std::int32_t>(extended_command_index) >= 24)
+        if (static_cast<std::int32_t>(extended_command_index) >= max_extended_command_records)
             return;
         if (extended_command_index >= metadata.get()->commands.size())
             return;
@@ -207,9 +226,9 @@ void Bullet::run_extended_commands() {
         if (opcode == BulletOpcode::end)
             return;
         if (command->flags == 0) {
-            const std::uint64_t unhandled_flags = command_flags.bits &
+            const std::uint64_t blocking_flags = command_flags.bits &
                 ~((std::uint64_t{1} << command->opcode) | nonblocking_command_flags);
-            if (unhandled_flags != 0)
+            if (blocking_flags != 0)
                 return;
         }
 
@@ -319,29 +338,29 @@ void Bullet::run_extended_commands() {
                 aim_view_index, current_angle, position,
                 aim_direction_code, aim_deviation);
             switch (static_cast<BulletAimMode>(command->operand_18)) {
-            case BulletAimMode::selected_aim:
+            case BulletAimMode::relative_to_heading:
                 commands.at(command_slot::repeated_speed_angle).scalar_14 = target_angle;
                 break;
-            case BulletAimMode::stored_position_relative: {
+            case BulletAimMode::absolute_from_saved_position: {
                 const float player_angle = context->player()->direction_to(
                     commands.at(command_slot::saved_motion).vector_18);
                 const float adjusted_angle = normalize_angle(player_angle + target_angle);
                 commands.at(command_slot::repeated_speed_angle).scalar_14 = adjusted_angle;
                 break;
             }
-            case BulletAimMode::stored_angle_relative:
+            case BulletAimMode::absolute_from_saved_heading:
                 commands.at(command_slot::repeated_speed_angle).scalar_14 = normalize_angle(
                     target_angle + commands.at(command_slot::saved_motion).scalar_14);
                 break;
-            case BulletAimMode::selected_aim_mode_1:
-            case BulletAimMode::selected_aim_mode_4:
+            case BulletAimMode::relative_to_player:
+            case BulletAimMode::absolute_selected:
                 commands.at(command_slot::repeated_speed_angle).scalar_14 = target_angle;
                 break;
-            case BulletAimMode::random_angle_mode_6:
+            case BulletAimMode::random_relative_to_player:
                 commands.at(command_slot::repeated_speed_angle).scalar_14 =
                     script_random.signed_unit() * command->operand_00;
                 break;
-            case BulletAimMode::random_angle_mode_5:
+            case BulletAimMode::random_relative_to_heading:
                 commands.at(command_slot::repeated_speed_angle).scalar_14 =
                     script_random.signed_unit() * command->operand_00;
                 break;
@@ -374,7 +393,7 @@ void Bullet::run_extended_commands() {
         case BulletOpcode::reflect_boundary: {
             command_flags.words.low |= boundary_reflection_active;
             commands.at(command_slot::boundary_reflection).scalar_10 = command->operand_00;
-            if ((command->operand_14_word & 0x20u) != 0) {
+            if ((command->operand_14_word & reflection_use_command_extents) != 0) {
                 commands.at(command_slot::boundary_reflection).vector_18.x = command->operand_04;
                 commands.at(command_slot::boundary_reflection).vector_18.y = command->operand_08;
             } else {
@@ -695,12 +714,12 @@ void Bullet::run_extended_commands() {
             command_flags.words.low |= position_interpolation_active;
             commands.at(command_slot::position_interpolation).vector_24.x = command->operand_00;
             commands.at(command_slot::position_interpolation).vector_24.y = command->operand_04;
-            if ((command->operand_14_word & 0x100u) != 0)
+            if ((command->operand_14_word & interpolation_relative_endpoint) != 0)
                 commands.at(command_slot::position_interpolation).vector_24 += position;
             commands.at(command_slot::position_interpolation).scalar_10 = speed;
             commands.at(command_slot::position_interpolation).vector_24.z = 0.0f;
             commands.at(command_slot::position_interpolation).word_30 = command->operand_10_word;
-            commands.at(command_slot::position_interpolation).word_34 = command->operand_14_word & 0xffu;
+            commands.at(command_slot::position_interpolation).word_34 = command->operand_14_word & interpolation_mode_mask;
             commands.at(command_slot::position_interpolation).timer = 0;
             interpolation_420.set_start(position);
             interpolation_420.set_end(commands.at(command_slot::position_interpolation).vector_24);
@@ -709,15 +728,15 @@ void Bullet::run_extended_commands() {
             interpolation_420.set_duration(
                 static_cast<std::int32_t>(command->operand_10_word));
             interpolation_420.set_mode(
-                static_cast<std::int32_t>(command->operand_14_word & 0xffu));
+                static_cast<std::int32_t>(command->operand_14_word & interpolation_mode_mask));
             interpolation_420.reset_timer();
             break;
         }
         case BulletOpcode::set_velocity: {
-            if (command->operand_00 >= 990.0f) {
+            if (command->operand_00 >= immediate_player_angle_threshold) {
                 angle = add_angles(
                     context->player()->direction_to(position),
-                    command->operand_00 - 999.0f);
+                    command->operand_00 - immediate_player_angle_origin);
             } else if (command->operand_00 >= native_minus_990) {
                 angle = command->operand_00;
             }
