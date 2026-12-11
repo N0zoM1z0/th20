@@ -398,6 +398,29 @@ Other historical same-value constants are not merged without their
 own native address evidence. No full cold replay or canonical credit
 change. Keep 0x0047DCF0 as the only active function.
 
+Opcode 9 now reads the shared 32-bit BulletCancelBehavior field directly
+from BulletStyle. The 50 initialized records use its typed values, and
+the emission and three Laser initialization consumers retain their
+different native case subsets. BulletColorStyle keeps the five-word
+dynamic remap array, with named indices for the first-remap sentinel,
+cancel script and graze color. All 23 existing units in the ten direct
+style providers pass strict scoped replay (16,865 bytes); the original
+and alternate palette materializations still match 17,200 bytes.
+Checkpoint 9602c700; evidence: .analysis/bullet-style-types.
+
+The existing BulletColor assignment is now linked through Bullet.obj,
+and its previously declaration-only getter has a natural implementation.
+The ordinary COFF constructor (23 bytes), assignment (24 bytes), and
+getter (16 bytes) match their independently established folded native
+heads at 0x00425CC0, 0x0045D650, and 0x0040C300 respectively, with no
+relocations. The actual linked assignment also matches all 24 bytes.
+Both existing Bullet constructor/destructor units pass (582 bytes).
+These shared native heads receive no duplicate exact credit.
+Checkpoint c7176c2f; evidence: .analysis/bullet-color-provider.
+The full parent body, tables, EH and data replay pass. The focused
+link still has unresolved deeper emission/animation dependencies.
+Keep 0x0047DCF0 as the only active function.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
