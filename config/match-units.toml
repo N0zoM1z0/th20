@@ -62817,3 +62817,147 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?draw@KeyConfigTaskInf@th20@@QAEHXZ", target = 0x004C5870 },
 ]
+
+[units.keyconfig_selected_device]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputInf::selected_device"]
+symbol = "?selected_device@InputInf@th20@@QAEPAUInputDevice@2@H@Z"
+target_address = 0x004C5E20
+size = 37
+relocations = [
+
+]
+
+[units.keyconfig_set_routing]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputInf::set_routing"]
+symbol = "?set_routing@InputInf@th20@@QAEXHH@Z"
+target_address = 0x004C6210
+size = 29
+relocations = [
+
+]
+
+[units.keyconfig_reset_bindings]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputInf::reset_bindings"]
+symbol = "?reset_bindings@InputInf@th20@@QAEXH@Z"
+target_address = 0x004C6130
+size = 43
+relocations = [
+  { offset = 0x1D, type = "DIR32", symbol = "?default_input_bindings@th20@@3UInputBindings@1@A", target = 0x005B9EB0 },
+]
+
+[units.keyconfig_raw_buttons]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputDevice::raw_buttons"]
+symbol = "?raw_buttons@InputDevice@th20@@QAEPAEXZ"
+target_address = 0x004C5E00
+size = 29
+relocations = [
+
+]
+
+[units.keyconfig_is_keyboard]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputDevice::is_keyboard"]
+symbol = "?is_keyboard@InputDevice@th20@@QAEHXZ"
+target_address = 0x004C5E80
+size = 40
+relocations = [
+
+]
+
+[units.keyconfig_is_directinput]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputDevice::is_directinput"]
+symbol = "?is_directinput@InputDevice@th20@@QAEHXZ"
+target_address = 0x004C5E50
+size = 40
+relocations = [
+
+]
+
+[units.keyconfig_is_xinput]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputDevice::is_xinput"]
+symbol = "?is_xinput@InputDevice@th20@@QAEHXZ"
+target_address = 0x004C5EB0
+size = 40
+relocations = [
+
+]
+
+[units.keyconfig_copy_to_edit]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::copy_binding_to_edit"]
+symbol = "?copy_binding_to_edit@th20@@YAXPAFPBUInputBindingSlots@1@@Z"
+target_address = 0x004C5EE0
+size = 179
+relocations = [
+
+]
+
+[units.keyconfig_copy_from_edit]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::copy_edit_to_binding"]
+symbol = "?copy_edit_to_binding@th20@@YAXPBFPAUInputBindingSlots@1@@Z"
+target_address = 0x004C7D10
+size = 179
+relocations = [
+
+]
+
+[units.keyconfig_assign_binding]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::assign_binding"]
+symbol = "?assign_binding@KeyConfigTaskInf@th20@@QAEXHH@Z"
+target_address = 0x004C7DD0
+size = 301
+relocations = [
+  { offset = 0x16, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x1B, type = "REL32", symbol = "?selected_device@InputInf@th20@@QAEPAUInputDevice@2@H@Z", target = 0x004C5E20 },
+  { offset = 0x22, type = "REL32", symbol = "?is_directinput@InputDevice@th20@@QAEHXZ", target = 0x004C5E50 },
+  { offset = 0x41, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x46, type = "REL32", symbol = "?selected_device@InputInf@th20@@QAEPAUInputDevice@2@H@Z", target = 0x004C5E20 },
+  { offset = 0x4D, type = "REL32", symbol = "?is_xinput@InputDevice@th20@@QAEHXZ", target = 0x004C5EB0 },
+  { offset = 0xA0, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0xA5, type = "REL32", symbol = "?selected_device@InputInf@th20@@QAEPAUInputDevice@2@H@Z", target = 0x004C5E20 },
+  { offset = 0xAC, type = "REL32", symbol = "?is_keyboard@InputDevice@th20@@QAEHXZ", target = 0x004C5E80 },
+  { offset = 0x10C, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x111, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x121, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.keyconfig_default_bindings_init]
+source = "src/KeyConfigBindings.cpp"
+object = "build/gptweb-keyconfig/KeyConfigBindings.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["Default InputBindings static initializer"]
+symbol = "??__Edefault_input_bindings@th20@@YAXXZ"
+target_address = 0x004010F0
+size = 16
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?default_input_bindings@th20@@3UInputBindings@1@A", target = 0x005B9EB0 },
+  { offset = 0x9, type = "REL32", symbol = "??0InputBindings@th20@@QAE@XZ", target = 0x0041FB10 },
+]

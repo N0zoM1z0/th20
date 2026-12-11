@@ -3841,12 +3841,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C5D80,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5D90,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack empty query calls the underlying deque; complete 19-byte body; original call at 0x004C601D in 0x004C6010.
 0x004C5DB0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
-0x004C5E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C5E20,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu resolves its selected record through a 0x3D4-byte indexed layout; complete 37-byte body; original call at 0x004C6C0B in 0x004C6B30.
-0x004C5E50,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu record predicate tests state 1 before its UI transition; complete 40-byte body; original call at 0x004C6266 in 0x004C6230.
-0x004C5E80,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu record predicate tests state 0 before its UI transition; complete 40-byte body; original call at 0x004C634E in 0x004C6230.
-0x004C5EB0,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu record predicate tests state 2 before its UI transition; complete 40-byte body; original call at 0x004C62B0 in 0x004C6230.
-0x004C5EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004C5E00,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C5E20,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C5E50,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C5E80,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C5EB0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C5EE0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C5FA0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator supplies the maximum count for its four-byte element; complete 10-byte body; original call at 0x004C5FC2 in 0x004C5FB0.
 0x004C5FB0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque max_size combines the signed limit and original standard allocator limit; complete 59-byte body; original call at 0x004C5A29 in 0x004C59C0.
 0x004C5FF0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack pop removes the underlying deque back element; complete 20-byte body; original call at 0x004C6042 in 0x004C6010.
@@ -3854,19 +3854,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C6080,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack push forwards the original saved value to deque append; complete 34-byte body; original call at 0x004C60C9 in 0x004C60B0.
 0x004C60B0,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_save agrees over the complete 70-byte body; original call at 0x0052391C in 0x00523440.
 0x004C6100,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor deque push invalidates iterators and appends the original value; complete 34-byte body; original call at 0x004C6096 in 0x004C6080.
-0x004C6130,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu copies the original 48-byte default binding record into the selected slot; complete 43-byte body; original call at 0x004C75F2 in 0x004C7160.
+0x004C6130,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C6160,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1C8 style field; complete 25-byte body; original call at 0x004E67F6 in 0x004E67E0.
 0x004C6180,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1E4 style field; complete 25-byte body; original call at 0x004E6859 in 0x004E67E0.
 0x004C61A0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C61D0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
-0x004C6210,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu stores the selected index in the original record map; complete 29-byte body; original call at 0x004C7518 in 0x004C7160.
+0x004C6210,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C6230,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2272-byte body; receiver 0x005BA830 loaded at 0x004C656F, call 0x004C6574 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C6B10 (5 slots)."
 0x004C6B30,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1584-byte body; receiver 0x005C0698 loaded at 0x004C6B46, call 0x004C6B4C to th20::AsciiInf::set_font at 0x00488B00."
 0x004C7160,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1526-byte body; receiver 0x005BA830 loaded at 0x004C7324, call 0x004C7329 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C7758 (5 slots)."
 0x004C7770,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1335-byte body; receiver 0x005C0698 loaded at 0x004C7785, call 0x004C778B to th20::AsciiInf::set_font at 0x00488B00."
 0x004C7CB0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
-0x004C7D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004C7DD0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 301-byte body; receiver 0x005BA830 loaded at 0x004C7EDB, call 0x004C7EE0 to th20::SoundInf::request_effect at 0x00426D70."
+0x004C7D10,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C7DD0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C7F00,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack top returns the underlying deque back element; complete 19-byte body; original call at 0x004C6030 in 0x004C6010.
 0x004C7F20,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004C7F90,authored,LaserCurve,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 57-byte allocate_object body; laser.cpp:2638 CurveEquationInf at caller 0x004D387B.

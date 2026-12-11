@@ -3005,3 +3005,13 @@ th20::KeyConfigTaskInf::change_substate,0x004C61A0,function
 th20::KeyConfigTaskInf::change_mode,0x004C61D0,function
 th20::keyconfig_update_callback,0x004C5D70,function
 th20::keyconfig_draw_callback,0x004C5D80,function
+th20::InputInf::selected_device,0x004C5E20,function
+th20::InputInf::set_routing,0x004C6210,function
+th20::InputInf::reset_bindings,0x004C6130,function
+th20::InputDevice::raw_buttons,0x004C5E00,function
+th20::InputDevice::is_keyboard,0x004C5E80,function
+th20::InputDevice::is_directinput,0x004C5E50,function
+th20::InputDevice::is_xinput,0x004C5EB0,function
+th20::copy_binding_to_edit,0x004C5EE0,function
+th20::copy_edit_to_binding,0x004C7D10,function
+th20::KeyConfigTaskInf::assign_binding,0x004C7DD0,function

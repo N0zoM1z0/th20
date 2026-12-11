@@ -3003,3 +3003,13 @@ th20::KeyConfigTaskInf::change_substate
 th20::KeyConfigTaskInf::change_mode
 th20::keyconfig_update_callback
 th20::keyconfig_draw_callback
+th20::InputInf::selected_device
+th20::InputInf::set_routing
+th20::InputInf::reset_bindings
+th20::InputDevice::raw_buttons
+th20::InputDevice::is_keyboard
+th20::InputDevice::is_directinput
+th20::InputDevice::is_xinput
+th20::copy_binding_to_edit
+th20::copy_edit_to_binding
+th20::KeyConfigTaskInf::assign_binding

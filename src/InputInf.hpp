@@ -62,6 +62,10 @@ public:
     // authentic input-owner address/routing methods.
     std::int32_t routing_for_view(std::int32_t view) const;
     InputBindings* bindings_for_view(std::int32_t view);
+    InputDevice* selected_device(std::int32_t view);
+    void set_routing(std::int32_t view, std::int32_t device);
+    void reset_bindings(std::int32_t view);
+    std::int32_t device_count();
     // Whole original COM pad pointer and pointer-slot getters.
     IDirectInputDevice8W* pad_device(std::int32_t index) const;
     IDirectInputDevice8W** pad_device_slot(std::int32_t index);
