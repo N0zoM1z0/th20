@@ -1550,3 +1550,39 @@ renderer owner layout and main codegen frontier, rather than allocate
 an invented renderer object. Scoped replays passed 24, 18, 24 and 43
 units; the sound enqueue test passed. No whole-project replay or linked
 runtime was attempted.
+
+### Renderer owner lifetime closure
+
+The native 2794-byte renderer constructor at 0x00447E00 now matches
+its complete 2799-byte COFF contribution, including five naturally
+emitted trailing alignment bytes, all 177 relocations, and the original
+no-unwind EH records (`e3d38784`). AnimationRendererStorage has the real
+0x7D40E94-byte extent: 65536 pooled animations, 1048576 textured vertices,
+65536 colored vertices, the worker, resident animations, intrusive
+lists, file slots, matrices and observed scalar members. The constructor
+registers the original 52 callbacks. The 113-byte record and 45-byte
+group constructors also match. The one-element group-array constructor
+and pool iteration aliases were independently compared without extra
+physical credit.
+
+At `fbc73b7c`, the same owner replaced the destructor-only overlay.
+The 138-byte destructor (143-byte comparison), 73-byte allocation,
+97-byte release, destroy_at, sized deleting wrapper and preclear helper
+match. MainStartup.cpp calls the real typed allocation/retirement
+specializations. Its complete candidate remains 2539 versus 2537 bytes;
+the folded constant-return call and remaining codegen differences are
+open. Unknown scalar roles, the inferred uncolored quad-template
+layout and existing borrowed-view interfaces still require semantic
+review; no linked game or renderer runtime was exercised.
+
+The sound device's native class key restores its missing /sdl
+preclear and exact 67-byte allocation (`1df2f197`). WaveReader::reset
+now retains the two original seek-result stores in one DWORD local,
+matching all 396 bytes and four relocations (`834b9e83`). The file
+base at 0x005C0004 is zero-initialized BSS; its two direct PE references
+are reads, but indirect producers have not been ruled out.
+
+Evidence: .analysis/gptweb-pool-lifetime/. Scoped replay batches passed
+101, 55, 28 and 37 units. The 697-byte graphics configuration retry
+still has the same seven ordinary stack-home byte differences; the
+main startup and sound poll/notification remain nonexact.
