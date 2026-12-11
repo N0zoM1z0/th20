@@ -72,3 +72,6 @@ address,name,module,confidence,evidence
 0x0056F7C8,th20::native_stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.
 0x00573170,th20::native_feedback_x_enter,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
 0x0057316C,th20::native_feedback_x_exit,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
+0x0056C8DC,th20::native_font_size_56c8dc,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x00570560,th20::native_radius_margin_minimum,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x0056ED14,th20::native_frame_origin_y,Constants,high,Original shared float; independently identified consumers and file-backed value.

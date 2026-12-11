@@ -1111,3 +1111,13 @@ nonexact: two zero-vector construction calls lack a demonstrated use,
 and the associated frame and float argument staging remain open.
 No inert local objects are introduced merely to reproduce those bytes.
 Evidence: .analysis/gptweb-player-feedback/.
+
+Player::update_state_frame retains all 3,256 matching ordinary bytes
+of the 4,072-byte contribution. The true shared constants, actual
+Bomb start predicate, DamageHandle operation and mapped PlayerFeedback
+owner bring its independent relocation closure to 200/204 fields.
+The remaining two Bomb start calls, dialogue transition and
+sole-reference zero-vector anchor stay open. The real 3.5, 40, 224
+float definitions and distinct constant-initialized zero Vector3
+are now maintained; the changed ribbon provider passes its complete
+697-byte exact replay. See docs/PLAYER_STATE4043_NATIVE_FRONTIER.md.

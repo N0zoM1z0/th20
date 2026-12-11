@@ -28,4 +28,6 @@ LockRegistry process_locks;
 extern constinit const Vector3 native_zero_position = Vector3::zero();
 // The Animation VM tangent constant is a distinct native read-only object.
 extern constinit const Vector3 native_animation_zero_tangent = Vector3::zero();
+// The Player state update clears extra motion with a separate constant.
+extern constinit const Vector3 player_zero_motion_572664 = Vector3::zero();
 } // namespace th20

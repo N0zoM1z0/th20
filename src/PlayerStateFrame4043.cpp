@@ -18,12 +18,12 @@
 namespace th20 {
 extern InputInf* process_input_inf;
 extern InputButtonState* process_input_views[4];
-extern const float native_one, native_two, native_128;
-extern const float player_clear_growth_56f114, player_clear_frames_56f280, player_clear_start_56fa28;
-extern const float player_drop_pi_56e0f0, player_drop_spread_56fd48, player_drop_center_56c8dc;
-extern const float player_spawn_y_56cda8;
-extern const float player_dash_frames_570560, player_scale_threshold_56e730;
-extern const float player_drop_target_y_56ed14;
+extern const float native_one, native_two, native_screen_height_128_56cd98;
+extern const float native_stage_period_512, native_viewport_near_56f280, native_mesh_frame_x_56fa28;
+extern const float native_pi, native_progress_marker_spacing_56fd48, native_font_size_56c8dc;
+extern const float native_cull_screen_height_56cda8;
+extern const float native_radius_margin_minimum;
+extern const float native_frame_origin_y;
 extern const Vector3 player_zero_motion_572664;
 
 std::int32_t Player::update_state_frame() {
@@ -32,7 +32,7 @@ std::int32_t Player::update_state_frame() {
     switch (state_value()) {
     case 6:
         timer_644 = 0;
-        position = {0.0f, player_spawn_y_56cda8, 0.0f};
+        position = {0.0f, native_cull_screen_height_56cda8, 0.0f};
         fixed_position = {0, 480};
         break;
     case 0: {
@@ -42,7 +42,7 @@ std::int32_t Player::update_state_frame() {
             static_cast<std::int32_t>(static_cast<std::uint32_t>(
                 static_cast<std::int32_t>(timer_644)) * static_cast<std::uint32_t>(-0x2800)) / 60 + 0xf000;
         fixed_position_ref().y = fixed_y;
-        position_ref().y = static_cast<float>(fixed_position_ref().y) / native_128;
+        position_ref().y = static_cast<float>(fixed_position_ref().y) / native_screen_height_128_56cd98;
         set_option_field_fc(1);
         {
             auto& history = points_20fc;
@@ -59,8 +59,8 @@ std::int32_t Player::update_state_frame() {
                 position_ref(), 120.0f, 0.0f, 1, 10).enable_damage_flag4();
         } else {
             const float radius = (static_cast<float>(static_cast<std::int32_t>(timer_644)) *
-                                  player_clear_growth_56f114) / player_clear_frames_56f280 +
-                                  player_clear_start_56fa28;
+                                  native_stage_period_512) / native_viewport_near_56f280 +
+                                  native_mesh_frame_x_56fa28;
             context->laser_controller()->cancel_near(vector_638, radius, 0, 1);
             context->laser_controller()->cancel_near(vector_638, radius / 4.0f, 0, 0);
         }
@@ -111,14 +111,14 @@ death_state:
                 player_record(0)->consume_power((player_record(0)->starting_power() * 50) / 100);
             else
                 player_record(0)->consume_power((player_record(0)->starting_power() * 40) / 100);
-            Vector3 target(0.0f, position_ref().y - player_drop_target_y_56ed14, 0.0f);
+            Vector3 target(0.0f, position_ref().y - native_frame_origin_y, 0.0f);
             const float drop_direction = direction_from(target);
             const std::int32_t item_types[7] = {1, 1, 1, 1, 1, 1, 1};
             for (std::int32_t index = 0; index < 7; ++index) {
-                const float angle = ((static_cast<float>(index) * player_drop_pi_56e0f0) /
-                                     player_drop_spread_56fd48 + drop_direction) -
-                                    (player_drop_pi_56e0f0 * player_drop_center_56c8dc) /
-                                     player_drop_spread_56fd48;
+                const float angle = ((static_cast<float>(index) * native_pi) /
+                                     native_progress_marker_spacing_56fd48 + drop_direction) -
+                                    (native_pi * native_font_size_56c8dc) /
+                                     native_progress_marker_spacing_56fd48;
                 item_controller(0)->spawn(item_types[index], position_ref(), 0xffffffffu,
                                          angle, 3.0f, 0, 0, -1);
             }
@@ -146,7 +146,7 @@ death_state:
                 bombs += player_record(0)->clamped_field_cc();
             player_record(0)->set_field_cc_clamped(bombs);
             vector_638 = position_ref();
-            set_position_xy(0.0f, player_spawn_y_56cda8);
+            set_position_xy(0.0f, native_cull_screen_height_56cda8);
             timer_2050 = 280;
             timer_644 = 0;
         }
@@ -162,9 +162,9 @@ death_state:
         direction.to_vector(movement, nullptr, native_one);
         normalize_to_length(movement, movement,
             native_two - (static_cast<float>(static_cast<std::int32_t>(timer_644)) * native_two) /
-                         player_dash_frames_570560);
-        apply_move_delta(static_cast<std::int32_t>(movement.x * native_128),
-                         static_cast<std::int32_t>(movement.y * native_128));
+                         native_radius_margin_minimum);
+        apply_move_delta(static_cast<std::int32_t>(movement.x * native_screen_height_128_56cd98),
+                         static_cast<std::int32_t>(movement.y * native_screen_height_128_56cd98));
         if (timer_644.at_least(40)) {
             state = 1;
             timer_644 = 0;
@@ -188,7 +188,7 @@ death_state:
                 display.set_secondary_color(0xffff0000u);
                 display.base.flags.bits_09.color_mode = 1;
             }
-        } else if (player_scale_threshold_56e730 < motion_scale_value()) {
+        } else if (1.01f < motion_scale_value()) {
             auto& display = animation;
             if (timer_644 % 8 < 4) {
                 display.set_secondary_color(0xffffff00u);

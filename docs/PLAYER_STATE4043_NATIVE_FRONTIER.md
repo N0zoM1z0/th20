@@ -140,3 +140,17 @@ Earlier compiled trial batteries were retired; the private source hypotheses
 and current open-binding evidence remain.
 The reviewed return-ABI controls, public comparisons, affected closure and
 old-product hashes are retained in `.analysis/player-state4043-abi/`.
+
+## Shared constant owners and direct-call closure
+
+The maintained state frame now uses the existing 512, 30, 64, pi, 28, 480
+and 128 float owners, a natural 1.01f comparison, and the real shared
+3.5, 40 and 224 float definitions. The 224 ribbon bias uses the same
+owner as its other original consumers. The dedicated zero-motion
+Vector3 has real constant-initialized storage; its sole original
+reference still needs independent anchoring for canonical replay.
+The current complete 4,072-byte COFF contribution matches all 3,256
+ordinary bytes and 200 of 204 independently bound relocation fields.
+The remaining roles are the two Bomb start calls, the dialogue
+transition and the zero-motion constant. PlayerFeedback now has
+maintained nonexact source, so its independent member body is mapped.

@@ -8,6 +8,9 @@ extern const float native_origin_z = 0.1f;
 // Shared 2.0f divisor used by Player direction and Bullet boundary helpers.
 extern const float native_two = 2.0f;
 extern const float native_four = 4.0f;
+extern const float native_font_size_56c8dc = 3.5f;
+extern const float native_radius_margin_minimum = 40.0f;
+extern const float native_frame_origin_y = 224.0f;
 extern const float native_three = 3.0f;
 extern const float native_card_y_edge_96_56fe7c = 96.0f;
 extern const float native_laser_enemy_sprite_scale_571788 = 0.75f;

@@ -24406,7 +24406,7 @@ relocations = [
   { offset = 0x061, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
   { offset = 0x066, type = "REL32", symbol = "?signed_unit@GameRandom@th20@@QAEMXZ", target = 0x004298E0 },
   { offset = 0x076, type = "DIR32", symbol = "?native_sixteen@th20@@3MB", target = 0x0056CD90 },
-  { offset = 0x07E, type = "DIR32", symbol = "?native_ribbon_color_bias224@th20@@3MB", target = 0x0056ED14 },
+  { offset = 0x07E, type = "DIR32", symbol = "?native_frame_origin_y@th20@@3MB", target = 0x0056ED14 },
   { offset = 0x09D, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
   { offset = 0x0A8, type = "REL32", symbol = "?end_45dca0@NativeRibbonScalarSpan@th20@@QAEPAMXZ", target = 0x0045DCA0 },
   { offset = 0x0CD, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },

@@ -11,7 +11,7 @@
 namespace th20 {
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_eight;
-extern const float native_sixteen, native_ribbon_color_bias224;
+extern const float native_sixteen, native_frame_origin_y;
 void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
     NativeRibbonScalarSpan* const colors = reinterpret_cast<NativeRibbonScalarSpan*>(&color_cells_1e0);
     auto* color = reinterpret_cast<float*>(&reinterpret_cast<Motion*>(colors)->position_ref());
@@ -19,7 +19,7 @@ void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
     for (; color != color_end; ++color) {
         float* const active = color;
         *(reinterpret_cast<std::uint8_t*>(active) + 2) = static_cast<std::uint8_t>(
-            progress_random.signed_unit() * native_sixteen + native_ribbon_color_bias224);
+            progress_random.signed_unit() * native_sixteen + native_frame_origin_y);
     }
     NativeRibbonScalarSpan* const radius = &radius_2d0;
     auto* current = reinterpret_cast<float*>(&reinterpret_cast<Motion*>(radius)->position_ref());
