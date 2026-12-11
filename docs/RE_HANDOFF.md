@@ -91,6 +91,27 @@ still exposes zero TH20 codegen_exact candidates or accepted facts and its
 explicit replay worker list does not include th20. These local byte-exact
 results are not a canonical Factory receipt. Do not switch functions.
 
+The latest continuation also recovered all 34 primary opcode names in a
+fixed-width BulletOpcode enum, and named the active command flags, parallel
+command exceptions, and circular/scaled collision bits from their existing
+consumers. The full parent still matches after each natural C++ source edit.
+
+The focused build now verifies existing canonical dependency receipts before
+reuse. Thirteen stale providers were rebuilt with their own recorded profiles
+in the private focused dependency cache; nineteen fresh providers were reused.
+The original canonical objects were not overwritten. The six focused TUs and
+ordinary role-analysis build also capture their actual /showIncludes closure,
+including the C++14 compatibility headers. The replay validates these headers,
+all selected dependency receipts, the complete body, all 53 switch-table
+HIGHLOW entries, and the EH3 graph. Negative controls reject stale header and
+dependency-receipt hashes. The latest full focused result is unchanged:
+12,140/12,140 parent bytes and 132/132 EH bytes, with the three switch tables
+and all original call targets matching. No full cold replay was run.
+
+Source/build checkpoints: ed0f39ff, 5dab0dec, 50579560, aed4c522.
+Factory worker registration remains the blocker to canonical acceptance;
+retain the current function lock at 0x0047DCF0.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
