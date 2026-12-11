@@ -2349,3 +2349,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00418730,th20::DiagnosticAllocator::release_object<AnimationRendererStorage>,97,matching,100.00,renderer_owner_release,"GPTWEB/RENDERER-OWNER-LIFETIME; complete 0x7D40E94 storage, original constructor/destructor, sized delete and typed destroy_at support"
 0x004259A0,th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>,67,matching,100.00,sound_device_allocate,"GPTWEB/SOUND-DEVICE-CLASS-KEY; original class allocation preclear, typed constructor and complete relocation replay"
 0x0045B5F0,th20::WaveReader::reset,396,matching,100.00,sound_wave_reader_reset,"GPTWEB/WAVE-RESET-SEEK; original shared seek-result local, BSS and SetFilePointer import roles"
+0x004277F0,th20::SoundInf::poll,2909,matching,100.00,sound_poll,"GPTWEB/SOUND-POLL-CLOSURE; independently anchored native case table, message literals, callees and owned EH"
