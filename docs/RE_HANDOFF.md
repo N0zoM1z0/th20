@@ -1170,3 +1170,17 @@ complete candidate remains nonexact; the split raw-position calls
 and argument staging remain open. Reimu factory definition and
 full runtime linkage are not yet closed.
 Evidence: .analysis/gptweb-marisa-bomb/.
+
+The Marisa Bomb update at 0x00478680 now passes strict ordinary COFF
+replay of all 1,390 bytes and 81 relocation fields. The two separate
+Animation raw-position members at 0x00478F00 and 0x00478F70 also
+match 103/163 bytes with three/seven relocations. Natural direct
+argument expressions and literal-pool constants recover the native
+evaluation order, frame and child-loop shape without any padding.
+The 208.0f and 304.0f constants have unique aligned read-only native
+addresses. All three new exact units replay. The additive nonvirtual
+Animation header declarations preserve object layout; the captured
+regression closure is 309 providers / 1,033 prior units. At this
+checkpoint 616 distinct prior units have passed; the remaining 417
+must be resumed from .analysis/gptweb-marisa-bomb-next/remaining-sources.txt
+rather than repeating completed cold objects. No full runtime claim.

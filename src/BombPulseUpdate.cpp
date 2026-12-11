@@ -9,21 +9,13 @@
 
 namespace th20 {
 extern const float native_one, native_half, native_pi, native_zero_56e0e8;
-extern const float native_stage_offset_1200, native_stage_period_512;
-extern const float native_screen_height_128_56cd98;
-extern const float native_bomb_pulse_length_208 = 208.0f;
-extern const float native_bomb_pulse_length_240 = 240.0f;
-extern const float native_bomb_pulse_length_304 = 304.0f;
-extern const float native_bomb_pulse_scale_48 = 48.0f;
-extern const float native_bomb_pulse_scale_160 = 160.0f;
-extern const float native_bomb_pulse_width_32 = 32.0f;
-extern const float native_bomb_pulse_width_256 = 256.0f;
+extern const float native_stage_offset_1200;
 
 std::int32_t NativeBombPulse::update() {
     Animation* animation = pulse_handle.resolve();
     auto* owner = reinterpret_cast<NativeBombPlayerView*>(player(0));
     owner->set_invulnerability_479060(40);
-    const std::int32_t duration = 300;
+    std::int32_t duration = 300;
     if (!animation) {
         cancel_animation_handle(handle_74);
         return -1;
@@ -46,45 +38,40 @@ std::int32_t NativeBombPulse::update() {
         if (age.every(3)) {
             Vector3 center;
             center.z = 0.0f;
-            polar(center, static_cast<float>(spawn_heading), native_bomb_pulse_length_208);
+            polar(center, static_cast<float>(spawn_heading), 208.0f);
             center += spawn_position;
             DamageHandle damage;
-            HitCtrlInf* hits = hit_controller(0);
-            damage = hits->create_rectangle(center, native_stage_period_512,
-                native_bomb_pulse_width_32, static_cast<float>(spawn_heading), 0, 50);
+            damage = hit_controller(0)->create_rectangle(center, 512.0f,
+                32.0f, static_cast<float>(spawn_heading), 0, 50);
             damage.enable_damage_flag4();
 
-            polar(center, static_cast<float>(spawn_heading), native_bomb_pulse_length_240);
+            polar(center, static_cast<float>(spawn_heading), 240.0f);
             center += spawn_position;
-            hits = hit_controller(0);
-            damage = hits->create_rectangle(center, native_stage_period_512,
-                native_screen_height_128_56cd98, static_cast<float>(spawn_heading), 0, 15);
+            damage = hit_controller(0)->create_rectangle(center, 512.0f,
+                128.0f, static_cast<float>(spawn_heading), 0, 15);
             damage.enable_damage_flag4();
 
-            polar(center, static_cast<float>(spawn_heading), native_bomb_pulse_length_304);
+            polar(center, static_cast<float>(spawn_heading), 304.0f);
             center += spawn_position;
-            hits = hit_controller(0);
-            damage = hits->create_rectangle(center, native_stage_period_512,
-                native_bomb_pulse_width_256, static_cast<float>(spawn_heading), 0, 15);
+            damage = hit_controller(0)->create_rectangle(center, 512.0f,
+                256.0f, static_cast<float>(spawn_heading), 0, 15);
             damage.enable_damage_flag4();
         }
     }
 
     Vector3 center, dimensions;
-    for (std::int32_t ordinal = 0;; ++ordinal) {
-        Animation* child = pulse_handle.find_child(0x39, ordinal);
-        if (!child)
-            break;
-        dimensions.x = animation->scale_x_value() * native_bomb_pulse_scale_48;
-        dimensions.y = animation->scale_y_value() * native_bomb_pulse_scale_160;
-        // Native Marisa uses separate raw-position and parent-transform
-        // members. The established spawn helper expresses the same
-        // unscaled recursive composition; that call boundary is still open.
-        child->world_position_for_spawn(center);
+    std::int32_t ordinal = 0;
+    std::int32_t child_script = 0x39;
+    Animation* child;
+    while ((child = pulse_handle.find_child(child_script, ordinal)) != nullptr) {
+        dimensions.x = animation->scale_x_value() * 48.0f;
+        dimensions.y = animation->scale_y_value() * 160.0f;
+        child->raw_world_position(center);
         bullet_controller(0)->cancel_in_rectangle(
             center, dimensions, static_cast<float>(spawn_heading), 0, 0);
         laser_controller(0)->cancel_in_rectangle(
             center, dimensions, static_cast<float>(spawn_heading), 0, 1);
+        ++ordinal;
     }
     age++;
     return 0;

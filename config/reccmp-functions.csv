@@ -2767,3 +2767,5 @@ th20::DiagnosticAllocator::allocate_object<NativeBombPulse>,0x004783A0,function
 th20::NativeBombPulse::finish,0x00478E40,function
 th20::create_marisa_bomb,0x00479120,function
 th20::NativeBombPulse::update,0x00478680,function
+th20::Animation::raw_world_position,0x00478F00,function
+th20::Animation::transform_raw_position,0x00478F70,function
