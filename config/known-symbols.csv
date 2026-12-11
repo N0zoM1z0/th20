@@ -1263,3 +1263,8 @@ address,name,module,confidence,evidence
 0x00474870,th20::stage_background_early_callback,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00472D10,th20::StageResourceOwner::draw_background_early,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x004395D0,th20::Interpolation<Vector3>::begin,Interpolation,high,GPTWEB/INTERPOLATION-BEGIN; independent Animation position and color callers and five existing native setter targets; complete locked compiler replay
+0x004BD4A0,th20::stage_background_path,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00474E70,th20::StageResourceOwner::load_background_file,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00474E40,th20::StageResourceOwner::load_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00473160,th20::StageResourceOwner::initialize_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x004739D0,th20::stage_background_update_callback,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay

@@ -2723,3 +2723,8 @@ th20::NativeRendererTintOwner::set_draw_tint
 th20::stage_background_early_callback
 th20::StageResourceOwner::draw_background_early
 th20::Interpolation<Vector3>::begin
+th20::stage_background_path
+th20::StageResourceOwner::load_background_file
+th20::StageResourceOwner::load_background
+th20::StageResourceOwner::initialize_background
+th20::stage_background_update_callback

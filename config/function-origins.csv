@@ -2059,11 +2059,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00472A30,authored,StageResource,authored,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00472D10,authored,StageResource,authored,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00473140,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x004735FD and complete 24-byte body.
-0x00473160,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 661-byte body; receiver 0x005BA568 loaded at 0x00473184, call 0x00473189 to th20::Session::clamped_field_1f4 at 0x00474D60."
+0x00473160,authored,StageResource,authored,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x00473400,game-user,GameGeometryAnimationValues,authored,high,docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; retained fog_pack agrees over the complete 137-byte body; original call at 0x00471931 in 0x004718D0.
 0x00473490,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x0056F810; complete 250-byte body.
 0x00473590,authored,Interpolation,authored,medium,"CORE/ORIGIN-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; independently decoded original source PE E8 call users, complete custom game interpolation instantiations and precise original field anchors; all native body bytes strictly exact"
-0x004739D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x00473356, callback 0x004739D0, member 0x00472100."
+0x004739D0,authored,StageResource,authored,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x004739E0,authored,StageResource,authored,high,"CORE/RECON-1301; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; original file/object/primitive layout, animation-pool forwarding, active-count and rotation-lock behavior"
 0x00473B20,authored,StageResource,authored,high,"CORE/RECON-1303; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; original 3153-byte object-specific culling body is tied to StageResourceObjectRecord fields, per-instance translation, Background camera/Viewports, the original 16-point bounds sample and fixed stage-screen clipping. It is game-owned behavior, not a generic D3DX or compiler helper. Semantic C++ reconstruction is verified against the original call path; no native-byte exactness is claimed."
 0x00474780,authored,StageResource,authored,high,"CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md; the original inline draw helper iterates the eight StageBackground inline Animation records, filters by the script-owned layer table and drives the game clip/fog/depth/draw ordering. It is coupled to the StageResource Background subobject and AnimationPool."
@@ -2077,8 +2077,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00474DD0,authored,Animation,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 42-byte animation_is_active body; independently documented original operand path at 0x00473A78 (STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md).
 0x00474E00,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x00474E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00474E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00474E70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 555-byte body; game/background.cpp:601 StageFileHeaderInf at 0x00474EC3 to 0x0041F610.
+0x00474E40,authored,StageResource,authored,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00474E70,authored,StageResource,authored,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x004750A0,authored,Animation,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x00475120,authored,Animation,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x00475150,authored,Animation,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
@@ -3611,7 +3611,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD3D0,authored,GameController,authored,high,GPT61/EXACT-GAME-CONTROLLER-RELEASE-01; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release
 0x004BD410,authored,PlayerRecord,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004BD460,authored,ProgressSelection,authored,high,"GPT61/EXACT-GAME-LOAD-PROFILE-01; docs/GAME_LOADING_PROGRESS_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
-0x004BD4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BD4A0,authored,StageResource,authored,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x004BD4E0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 115-byte body; receiver 0x005BA568 loaded at 0x004BD4E8, call 0x004BD4ED to th20::Session::clamped_continue_count at 0x004B7FA0."
 0x004BD560,authored,FrontInf,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 10-byte body; receiver 0x005C06A4 loaded at 0x004BD563, call site 0x004BAAF1, FrontInf pointer returned for virtual dispatch."
 0x004BD570,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."

@@ -240,6 +240,9 @@ struct StageResourceOwner {
     std::int32_t __fastcall update();
     std::int32_t draw_objects_for_layer(std::int32_t layer);
     std::int32_t draw_background_early();
+    std::int32_t initialize_background(const char* filename, std::int32_t index);
+    std::int32_t load_background(const char* filename);
+    std::int32_t load_background_file(const char* filename);
     std::int32_t draw_background_late();
 };
 

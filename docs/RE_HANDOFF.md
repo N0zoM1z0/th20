@@ -961,3 +961,20 @@ Independent Animation position/color callers and the five native
 setter/Timer anchors establish the full 100-byte strict Vector3 match.
 The IntegerTriple emission has the same complete structure and folded
 destinations; it adds no duplicate physical credit.
+
+The Stage background resource path (0x004BD4A0), file loader (0x00474E70),
+load wrapper (0x00474E40), initializer (0x00473160), and update callback
+(0x004739D0) now match 55, 555, 36, 661, and 13 bytes respectively.
+The file loader restores the copied resource's three table pointers and
+each object-relative pointer, loads the AnimationFile, and allocates and
+clears native primitive Animation storage. The type-deducing conversion
+helper is inferred from the destination pointer and table-address arguments;
+all three emitted eight-byte specializations fold with the existing
+placement-new return-address head. The initializer publishes the primary
+or secondary background, sets the native camera, squares the actual
+3100.0f cull radius, and registers the three disabled FunctionChain
+callbacks. The original CP932 diagnostic strings and both allocator labels
+are checked by strict literal replay. All five new units and the 34 old
+units in ten affected header consumers pass. The update callback binds
+the existing nonexact 473-byte update body; full TaskInfo lifetime and
+resource destruction remain open. Evidence: .analysis/gptweb-stage-load/.
