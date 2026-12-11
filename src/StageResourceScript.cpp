@@ -38,6 +38,8 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
         advance_stage_instruction(owner->instructions, instruction_offset);
     while (instruction->time <= static_cast<std::int32_t>(timer)) {
         switch (instruction->opcode) {
+        case 15: break;
+        case 16: break;
         case 0:
             goto sample_camera;
         case 1:
@@ -56,8 +58,8 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             position_interpolation.set_duration(instruction->arguments[0]);
             position_interpolation.set_mode(instruction->arguments[1]);
             position_interpolation.set_start(camera.vector_00);
-            position_interpolation.set_end(Vector3(instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]));
+            position_interpolation.set_end({instruction->real_arguments[2],
+                instruction->real_arguments[3], instruction->real_arguments[4]});
             position_interpolation.reset_timer();
             break;
         case 4:
@@ -69,8 +71,8 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             direction_interpolation.set_duration(instruction->arguments[0]);
             direction_interpolation.set_mode(instruction->arguments[1]);
             direction_interpolation.set_start(camera.vector_0c);
-            direction_interpolation.set_end(Vector3(instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]));
+            direction_interpolation.set_end({instruction->real_arguments[2],
+                instruction->real_arguments[3], instruction->real_arguments[4]});
             direction_interpolation.reset_timer();
             break;
         case 6:
@@ -82,8 +84,8 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             up_interpolation.set_duration(instruction->arguments[0]);
             up_interpolation.set_mode(instruction->arguments[1]);
             up_interpolation.set_start(camera.vector_18);
-            up_interpolation.set_end(Vector3(instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]));
+            up_interpolation.set_end({instruction->real_arguments[2],
+                instruction->real_arguments[3], instruction->real_arguments[4]});
             up_interpolation.reset_timer();
             break;
 
@@ -119,24 +121,24 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             position_interpolation.set_duration(instruction->arguments[0]);
             position_interpolation.set_mode(8);
             position_interpolation.set_start(camera.vector_00);
-            position_interpolation.set_tangent_start(Vector3(instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]));
-            position_interpolation.set_end(Vector3(instruction->real_arguments[5],
-                instruction->real_arguments[6], instruction->real_arguments[7]));
-            position_interpolation.set_tangent_end(Vector3(instruction->real_arguments[8],
-                instruction->real_arguments[9], instruction->real_arguments[10]));
+            position_interpolation.set_tangent_start({instruction->real_arguments[2],
+                instruction->real_arguments[3], instruction->real_arguments[4]});
+            position_interpolation.set_end({instruction->real_arguments[5],
+                instruction->real_arguments[6], instruction->real_arguments[7]});
+            position_interpolation.set_tangent_end({instruction->real_arguments[8],
+                instruction->real_arguments[9], instruction->real_arguments[10]});
             position_interpolation.reset_timer();
             break;
         case 11:
             direction_interpolation.set_duration(instruction->arguments[0]);
             direction_interpolation.set_mode(8);
             direction_interpolation.set_start(camera.vector_0c);
-            direction_interpolation.set_tangent_start(Vector3(instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]));
-            direction_interpolation.set_end(Vector3(instruction->real_arguments[5],
-                instruction->real_arguments[6], instruction->real_arguments[7]));
-            direction_interpolation.set_tangent_end(Vector3(instruction->real_arguments[8],
-                instruction->real_arguments[9], instruction->real_arguments[10]));
+            direction_interpolation.set_tangent_start({instruction->real_arguments[2],
+                instruction->real_arguments[3], instruction->real_arguments[4]});
+            direction_interpolation.set_end({instruction->real_arguments[5],
+                instruction->real_arguments[6], instruction->real_arguments[7]});
+            direction_interpolation.set_tangent_end({instruction->real_arguments[8],
+                instruction->real_arguments[9], instruction->real_arguments[10]});
             direction_interpolation.reset_timer();
             break;
 

@@ -2202,3 +2202,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00473490,th20::StageResourceOwner::enable,250,matching,100.00,stage_resource_enable,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
 0x00471280,th20::DiagnosticAllocator::allocate_object<StageResourceOwner>,73,matching,100.00,stage_resource_allocate,GPTWEB/STAGE-FACTORY; original RTTI .?AVBackGroundInf@@ and source label; complete locked compiler replay
 0x00477880,th20::create_stage_resource,96,matching,100.00,stage_resource_create,GPTWEB/STAGE-FACTORY; original RTTI .?AVBackGroundInf@@ and source label; complete locked compiler replay
+0x004751B0,th20::StageBackgroundFogOwner::execute_script,8572,matching,100.00,stage_resource_execute_script,GPTWEB/STAGE-VM-EXACT; native opcode and camera tables; complete locked compiler replay; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md

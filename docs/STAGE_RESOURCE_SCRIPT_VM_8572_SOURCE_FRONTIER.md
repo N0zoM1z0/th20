@@ -67,3 +67,20 @@ full-function exact match is claimed. All 43 already-matched units in the
 16 affected header consumers replay; the current CPU fixtures and full
 link have not been validated. The typed instruction stride helper folds
 with the independently matched 0x00471160 head, adding no physical credit.
+
+## Complete ordinary COFF match
+
+Implicit list construction of the Vector3 arguments (rather than explicit
+temporary construction) restores the original left-to-right address
+calculation, subsequent right-to-left argument staging and temporary address
+passed to the interpolation setter. Explicit no-op opcodes 15 and 16 account
+for the original two redundant dispatch branches. The maintained C++20
+source now matches 8,572/8,572 body bytes and 8,716/8,716 complete bytes,
+including both contiguous switch tables. Strict replay covers 191 REL32
+and 157 DIR32 fields, of which 38 are same-section table pointers or entries.
+All external anchors come from the independently bound native owner graph,
+the previously verified 17 camera globals and the original two allocation
+labels. The 11-byte instruction advance folds with the existing primitive
+stride. No special compiler profiles, assembly or padding were added.
+Evidence: .analysis/gptweb-stage-vm-next/. This supersedes the previous
+8,508-byte nonexact candidate. Full linked runtime execution remains open.

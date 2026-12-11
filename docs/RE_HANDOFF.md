@@ -1055,3 +1055,13 @@ call sequence. The generated autoclassinit2 body folds with the existing
 31-byte head at 0x0040C080. GameController loading and all affected
 providers replay: 51/51 prior units in 18 providers, plus both new
 factory units. Evidence: .analysis/gptweb-stage-lifetime/.
+
+The Stage VM at 0x004751B0 now has a complete ordinary COFF match.
+Implicit list initialization of the nine Vector3 setter arguments and
+explicit no-op opcodes 15/16 restore the original temporary addresses and
+dispatch branch shape. Unit stage_resource_execute_script replays
+8,572/8,572 coverage bytes and 8,716/8,716 complete bytes, including
+191 REL32 and 157 DIR32 fields, 38 internal label roles, and both 23/13
+entry switch tables. The previous nonexact candidate is superseded.
+No compiler setting changes were needed. Full runtime/link integration
+remains open. Evidence: .analysis/gptweb-stage-vm-next/.
