@@ -751,3 +751,15 @@ negative map-only probe. The parent retains its 12,140/12,140 body bytes,
 /FORCE:UNRESOLVED; in particular the Animation VM
 update and view selection remain missing. Scoped evidence:
 .analysis/gptweb-bullet-link-closure. No new parent exact credit.
+
+The native 25-byte view selector at 0x004776A0 now belongs to
+AnimationPoolOwner::select_view rather than a disconnected view-only method.
+The existing layout view provides the field at +0x6c4; the full pool layout
+is not assumed. Its canonical unit passes 25/25. Three affected unconfigured
+or nonexact callers were compiled before and after migration: ItemInf update
+(4840 bytes, 284 relocations), Player state frame (4072 bytes, 204 relocations),
+and Stage mesh reset (351 bytes, 14 relocations). Their complete COFF code
+contributions are byte-identical; only the view-selector symbol and a
+compiler-generated name for the same Stage string literal changed.
+These are regression probes, not new native exact claims. The retired Stage
+CPU fixture was updated but not executed.

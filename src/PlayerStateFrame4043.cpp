@@ -12,7 +12,6 @@
 #include "Item.hpp"
 #include "HitCtrlInf.hpp"
 #include "FrontInfDialogueCommand626.hpp"
-#include "NativeViewIndexOwner.hpp"
 #include "ClockScalar.hpp"
 #include "MotionMath.hpp"
 
@@ -28,7 +27,7 @@ extern const float player_drop_target_y_56ed14;
 extern const Vector3 player_zero_motion_572664;
 
 std::int32_t Player::update_state_frame() {
-    reinterpret_cast<NativeViewIndexOwner*>(current_animation_pool)->set_view_index(view_index);
+    current_animation_pool->select_view(view_index);
     const std::int32_t input_view = process_input_inf->for_view(view_index);
     switch (state_value()) {
     case 6:

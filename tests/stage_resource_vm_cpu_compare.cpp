@@ -272,8 +272,8 @@ const ViewportState& stage_resource_viewport(std::int32_t) {
     return source_camera_viewport;
 }
 
-void NativeViewIndexOwner::set_view_index(std::int32_t value) {
-    view_index_6c4 = value;
+void AnimationPoolOwner::select_view(std::int32_t value) {
+    reinterpret_cast<NativeViewIndexOwner*>(this)->view_index_6c4 = value;
 }
 Angle& Angle::operator-=(float input) {
     value = normalize_angle(value - input);
@@ -319,7 +319,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         state.mesh_phase_x[index] = 0.0f;
         state.mesh_phase_y[index] = 0.0f;
         state.mesh_timers[index] = 0;
-        reinterpret_cast<NativeViewIndexOwner*>(current_animation_pool)->set_view_index(index);
+        current_animation_pool->select_view(index);
     }
 }
 void stage_vm_interrupt_animations(StageResourceOwner& owner, std::uint32_t event) {

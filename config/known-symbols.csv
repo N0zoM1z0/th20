@@ -1025,7 +1025,7 @@ address,name,module,confidence,evidence
 0x004C4960,th20::item_award_reward_type_1,Item,medium,CORE/RECON-1145
 0x004C4B90,th20::item_award_reward_type_0,Item,medium,CORE/RECON-1145
 0x004C4DA0,th20::item_award_reward_type_2,Item,high,CORE/RECON-1145
-0x004776A0,th20::NativeViewIndexOwner::set_view_index,NativeViewIndexOwner,high,CORE/RECON-1146; docs/NATIVE_VIEW_INDEX_OWNER_EXACT.md
+0x004776A0,th20::AnimationPoolOwner::select_view,NativeViewIndexOwner,high,CORE/RECON-1146; docs/NATIVE_VIEW_INDEX_OWNER_EXACT.md
 0x005C0028,th20::current_animation_pool,AnimationPoolOwner,high,Native main publishes and clears the shared animation pool pointer
 0x004C46F0,th20::ItemInf::update_callback,ItemInf,high,CORE/RECON-1147
 0x004B80B0,th20::PlayerRecord::clamped_field_b8,PlayerRecord,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md

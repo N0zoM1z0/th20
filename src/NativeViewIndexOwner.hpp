@@ -7,7 +7,6 @@ namespace th20 {
 struct NativeViewIndexOwner {
     std::uint8_t unknown_000_6c4[0x6c4];
     std::int32_t view_index_6c4;
-    void set_view_index(std::int32_t value);
 };
 static_assert(offsetof(NativeViewIndexOwner,view_index_6c4)==0x6c4);
 }
