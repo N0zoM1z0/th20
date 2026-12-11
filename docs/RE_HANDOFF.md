@@ -109,15 +109,29 @@ private /GL link of the same direct aggregate still emits 38,619 bytes
 and preinitializes those five words; LTCG does not resolve the BSS
 difference. The maintained initializer remains unchanged at 40,203 bytes.
 
-The focused build now generates its C++14 compatibility headers into its
-private build directory from the installed locked toolchain. The previous
-generator missed one of the two signed/unsigned int128 constructor guards;
-both are now patched. All 19 regenerated headers are byte-identical to the
-previous working overlay; the actual helper includes 17 of them, and no
-C++20 translation unit includes the overlay. The full parent, owned switch
-tables, EH, and initialized style-data replays still pass after the fresh
-build. Checkpoint 72be757c. The ordinary COFF oracle and Factory acceptance
-policy are unchanged.
+The focused build no longer requires a modified STL overlay. The actual
+BulletExtendedCommands declaration is in its own small shared header,
+included by Bullet.hpp and by the legacy sequencing TU. Its layout and
+member ABI are unchanged. The C++14 helper now compiles against the stock
+locked MSVC headers with 16 captured includes instead of 135, and its
+object is 17,983 bytes instead of 954,568. The parent body, owned switch
+tables, EH and data checks pass after the fresh mixed-language link.
+All 31 existing units in seven affected providers pass scoped strict
+comparison (7,520 bytes), including BulletController and BulletReflection.
+Other transitive Bullet.hpp consumers have not been replayed in this
+checkpoint; their compile receipts must be refreshed when used.
+
+The two force-inline helper bodies still require the existing IR-retention
+anchor. Removing it with /Zc:inline- left unresolved helper calls; ordinary
+out-of-line functions instead emitted a 12,112-byte parent with extra
+HIGHLOW sites. Both experiments were discarded and their diffs saved in
+.analysis/bullet-helper-header. The old opcode-6 standalone builder now
+uses the maintained focused link and full relocation verifier, then checks
+the two real at(4)/scalar-load/store windows and -0x358/-0x35c stack homes.
+It no longer creates an empty entry or an overlay for a separate link.
+Checkpoints 668ba613 and cbff09b6. The prior overlay generator remains
+historical tooling; the ordinary COFF oracle and Factory acceptance policy
+are unchanged.
 
 The dispatcher also has 132/132 additional EH3 code/data bytes replayed:
 42-byte handler, three cleanup funclets (8/11/11 bytes), 36-byte FuncInfo,
