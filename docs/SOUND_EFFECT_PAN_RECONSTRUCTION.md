@@ -86,8 +86,8 @@ original E8 plus one original HIGHLOW field**.
 The real 12-request/60-pan queue and 90-channel cooldown
 protocol are maintained in the existing SoundEffects
 source owner. The original effect table absolute field
-at `0x005AE6F2` is base `0x005AE6EA` plus native
-signed volume offset `+8`; its COFF field addend is
+at `0x005AE6F2` is the independently identified base `0x005AE6E8` plus native
+signed cooldown offset `+0xA`; its COFF field addend is
 not erased or double-added. The new game boss's
 actual old SoundEffects.hpp/SoundInf.hpp receipt
 closure replays **25/25 native strict units in

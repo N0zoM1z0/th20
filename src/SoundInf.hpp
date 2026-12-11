@@ -24,7 +24,7 @@ struct PreloadedTrack {
     std::uint32_t size;
 };
 static_assert(sizeof(void*) != 4 || sizeof(PreloadedTrack) == 16);
-extern const SoundEffectDefinition sound_effect_definitions[90];
+extern SoundEffectDefinition sound_effect_definitions[90];
 struct SoundInf {
     IDirectSound8* direct_sound = nullptr;
     IDirectSoundBuffer* silent_buffer = nullptr;

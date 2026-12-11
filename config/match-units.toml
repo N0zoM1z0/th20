@@ -19792,7 +19792,7 @@ symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z"
 target_address = 0x00426D70
 size = 320
 relocations = [
-  { offset = 0x10, type = "DIR32", symbol = "?sound_effect_definitions@th20@@3QBUSoundEffectDefinition@1@B", target = 0x005AE6EA },
+  { offset = 0x10, type = "DIR32", symbol = "?sound_effect_definitions@th20@@3PAUSoundEffectDefinition@1@A", target = 0x005AE6E8 },
   { offset = 0x2B, type = "REL32", symbol = "?_Unchecked_begin@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEPAUSoundEffectRequest@th20@@XZ", target = 0x0040BDA0 },
   { offset = 0x36, type = "REL32", symbol = "?_Unchecked_end@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEPAUSoundEffectRequest@th20@@XZ", target = 0x00428C40 },
   { offset = 0xC9, type = "REL32", symbol = "?at@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEAAUSoundEffectRequest@th20@@I@Z", target = 0x00428E20 },

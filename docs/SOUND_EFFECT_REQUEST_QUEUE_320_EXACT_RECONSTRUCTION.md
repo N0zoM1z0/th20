@@ -59,7 +59,7 @@ the same four-byte field write. It receives
 **zero additional physical exact byte credit**;
 this is only one original folded address.
 
-## Original 7 direct E8 fields and one real absolute volume lookup
+## Original 7 direct E8 fields and one real absolute cooldown lookup
 
 The complete 320-byte original x86 was independently decoded
 from the immutable PE. **Exactly seven native direct E8 fields
@@ -78,18 +78,17 @@ offsets/types and the true physical destinations are:
 | `+0x126` | REL32 | `0x004260F0` | 90-channel array index |
 | `+0x135` | REL32 | `0x00411570` | live channel cooldown setter, folded |
 
-**Important original PE/COFF addend distinction:**
-the absolute original field at `+0x10` encodes
-`0x005AE6F2`, whereas the canonical compiler
-symbol is `sound_effect_definitions` with actual
-record base **`0x005AE6EA`** and original emitted
-`+8` addend. The manifest therefore stores
-**base 0x005AE6EA**, *not* the already-field-offset
-native 0x005AE6F2; the strict oracle adds the
-real eight-byte field addend to reproduce the
-immutable original. The literal table bytes
-were reread from the PE. No guess at other
-unspecified original table members is made.
+**Corrected original PE/COFF addend distinction:**
+the absolute original field at `+0x10` encodes `0x005AE6F2`.
+The independently observed channel lookup at `0x00426390` starts at
+`0x005AE6E8`, compares the first DWORD against the requested ID and
+advances by 20 bytes. The queue reads the signed cooldown at record
+offset `+0xA`, not the volume at `+0x8`. The earlier unaligned base
+`0x005AE6EA` compensated for the wrong member selection. The maintained
+manifest now binds the real base `0x005AE6E8` and the actual COFF addend
+`+0xA`. The 90 typed source records retain the native physical order and
+match all 1,800 file-backed bytes in writable storage. The 320-byte
+queue body still passes complete strict relocation replay.
 
 The raw begin at `0x0040BDA0` also shares
 a previously accepted exact physical body with
