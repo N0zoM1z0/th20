@@ -11,7 +11,7 @@
 namespace th20 {
 extern const float native_screen_top_16_56cd90;
 extern const float native_screen_half_2_56c8d0;
-extern const float native_four, native_three, native_one_56c8cc;
+extern const float native_four, native_three, native_one;
 extern const float native_screen_duration_8_56d7bc;
 extern const float native_card_y_edge_96_56fe7c;
 extern const float native_laser_enemy_sprite_scale_571788;
@@ -78,16 +78,16 @@ std::int32_t LaserLineInf::count_rectangle_hits(
             } else if (field_7c >= native_four && field_7c < native_laser_weight_speed_high_56f7a8) {
                 weight = static_cast<std::int32_t>(weight *
                     ((field_7c - native_four) / native_screen_duration_8_56d7bc *
-                     native_screen_half_2_56c8d0 + native_one_56c8cc));
+                     native_screen_half_2_56c8d0 + native_one));
             }
             if (speed >= native_card_y_edge_96_56fe7c) {
                 weight = static_cast<std::int32_t>(weight +
                     (native_card_y_edge_96_56fe7c - native_screen_top_16_56cd90) / native_laser_weight_width_span_56fa30 *
-                    native_three + native_one_56c8cc);
+                    native_three + native_one);
             } else if (speed >= native_screen_top_16_56cd90 && speed < native_card_y_edge_96_56fe7c) {
                 weight = static_cast<std::int32_t>(weight +
                     (speed - native_screen_top_16_56cd90) / native_laser_weight_width_span_56fa30 *
-                    native_three + native_one_56c8cc);
+                    native_three + native_one);
             }
             context->laser_controller()->field_4c += weight;
         }

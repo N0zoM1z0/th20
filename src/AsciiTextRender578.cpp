@@ -19,7 +19,7 @@
 namespace th20 {
 extern const float native_text_sizes_56c768[];
 extern const float native_double_56c8d0;
-extern const float native_one_56c8cc;
+extern const float native_one;
 extern const double native_unsigned_length_correction_56cdd0[2];
 NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
  Animation* animation,
@@ -46,7 +46,7 @@ NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
     // The signed cvtsi2sd plus sign-selected native correction table preserves
     // the original unsigned byte-count conversion for the full uint32 range.
     const float width_factor =
-        glyph_width*native_double_56c8d0-native_one_56c8cc;
+        glyph_width*native_double_56c8d0-native_one;
     const std::uint32_t byte_length = static_cast<std::uint32_t>(
         std::strlen(formatted));
     const double corrected_length =

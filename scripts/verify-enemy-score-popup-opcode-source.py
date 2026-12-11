@@ -71,7 +71,7 @@ def main() -> None:
     assert "if (amount>=0)" in popup
     assert "entry->digits[count]=10;" in popup
     assert "entry->position=*position;" in popup
-    assert "entry->clock_value=native_one_56c8cc;" in popup
+    assert "entry->speed=native_one;" in popup
     session = (ROOT / "src/SessionScore.cpp").read_text()
     assert "void Session::add_score(std::uint32_t amount)" in session
     assert "void PlayerRecord::add_score(std::uint64_t amount)" in session

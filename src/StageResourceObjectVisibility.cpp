@@ -9,7 +9,7 @@
 namespace th20 {
 
 extern const float native_zero_56e0e8;
-extern const float native_one_56c8cc;
+extern const float native_one;
 extern const float native_cull_screen_width_56cdac;
 extern const float native_cull_screen_height_56cda8;
 extern const float native_cull_screen_margin_56d7bc;
@@ -135,7 +135,7 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
     float maximum_y = top - native_cull_screen_margin_56d7bc;
 
     for (const Vector3& point : projected) {
-        if (point.z < native_zero_56e0e8 || point.z > native_one_56c8cc)
+        if (point.z < native_zero_56e0e8 || point.z > native_one)
             continue;
         if (point.x <= minimum_x && minimum_x != point.x)
             minimum_x = point.x;

@@ -8,7 +8,7 @@
 
 namespace th20 {
 
-extern const float native_one_56c8cc;
+extern const float native_one;
 extern const float native_six_56f00c;
 extern const float native_ten_56e734;
 
@@ -56,14 +56,14 @@ int EnemyState::clear_all_bullets_for_enemy_clear() {
         for (; iterator.differs(end); iterator.advance()) {
             auto* const link = iterator.get();
             Bullet* const bullet = link->node_value();
-            bullet->set_timer_4d8(native_one_56c8cc);
+            bullet->set_timer_4d8(native_one);
             bullet->animation_ref()->set_packed_color(0xffffffffu);
             bullet->clear_collision_cooldown();
         }
     }
 
     Player* const target_player = player(0);
-    target_player->set_field_20ec(native_one_56c8cc);
+    target_player->set_field_20ec(native_one);
     return 0;
 }
 

@@ -4,7 +4,7 @@
 
 namespace th20 {
 extern const float native_16, native_32, native_half, native_four, native_five;
-extern const float native_one_56c8cc, native_screen_half_2_56c8d0, native_three;
+extern const float native_one, native_screen_half_2_56c8d0, native_three;
 
 std::int32_t LaserLineInf::build_hit_records(LaserRuntimeState* output) {
     LaserRuntimeState* record = runtime_state_6d8;
@@ -27,8 +27,8 @@ std::int32_t LaserLineInf::build_hit_records(LaserRuntimeState* output) {
         record->flags.word |= 4u;
         record->flags.word |= 8u;
         record->field_2c = field_7c;
-        record->vector_18.x = length * native_one_56c8cc;
-        record->vector_18.y = half_width * native_one_56c8cc;
+        record->vector_18.x = length * native_one;
+        record->vector_18.y = half_width * native_one;
         if (output != nullptr)
             *output = *record;
         ++count;

@@ -206,15 +206,15 @@ def main() -> None:
         "position_ref().y",
         "position_ref().x",
         "geometry::rectangle_circle",
-        "bullet->set_timer_4d8(counters.field_10)",
+        "bullet->set_timer_4d8(counters.script_float_0)",
         "bullet->animation_ref()->set_packed_color(0xffa05000u)",
-        "bullet->set_field_18_to_ten()",
+        "bullet->set_collision_cooldown_to_ten()",
         "context->player()->position_ref().y",
         "context->player()->position_ref().x",
         "position_ref().y",
         "position_ref().x",
         "geometry::rectangle_circle",
-        "player(0)->set_field_20ec(counters.field_10)",
+        "player(0)->set_field_20ec(counters.script_float_0)",
     ]
     cursor = 0
     for token in first_order:
@@ -224,12 +224,12 @@ def main() -> None:
     globals_source = (ROOT / "src/NativeFloatGlobals.cpp").read_text()
     assert "native_six_56f00c = 6.0f" in globals_source
     assert "native_ten_56e734 = 10.0f" in globals_source
-    assert "bullet->state" not in first and "bullet->field_18 != 0" not in first
+    assert "bullet->state" not in first and "bullet->collision_cooldown != 0" not in first
     bullet_source = (ROOT / "src/Bullet.cpp").read_text()
     assert "Vector3& Bullet::position_ref() { return position; }" in bullet_source
     assert "Animation* Bullet::animation_ref() { return animation; }" in bullet_source
-    assert "void Bullet::set_field_18_to_ten() { field_18 = 10; }" in bullet_source
-    assert "void Bullet::clear_field_18() { field_18 = 0; }" in bullet_source
+    assert "void Bullet::set_collision_cooldown_to_ten() { collision_cooldown = 10; }" in bullet_source
+    assert "void Bullet::clear_collision_cooldown() { collision_cooldown = 0; }" in bullet_source
     assert first.count("auto* const link = iterator.get();") == 1
     assert second.count("auto* const link = iterator.get();") == 1
     assert "auto* controller = context->bullet_controller()" not in first + second
@@ -243,11 +243,11 @@ def main() -> None:
         "context->bullet_controller()",
         "active_list()",
         "active.begin()",
-        "bullet->set_timer_4d8(native_one_56c8cc)",
+        "bullet->set_timer_4d8(native_one)",
         "bullet->animation_ref()->set_packed_color(0xffffffffu)",
-        "bullet->clear_field_18()",
+        "bullet->clear_collision_cooldown()",
         "Player* const target_player = player(0)",
-        "target_player->set_field_20ec(native_one_56c8cc)",
+        "target_player->set_field_20ec(native_one)",
     ]
     cursor = 0
     for token in second_order:

@@ -66,7 +66,7 @@ def main() -> None:
 
     source = SOURCE.read_text(encoding="utf8")
     assert "extern const float native_speed_override_threshold;" in source
-    assert "extern const float native_one_56c8cc;" in source
+    assert "extern const float native_one;" in source
     assert "pair_first_address" not in source
     assert "pair_second_address" not in source
     start = source.index("    case 620:")
@@ -83,7 +83,7 @@ def main() -> None:
         "record->vector_40.y = y",
         "if (x < native_speed_override_threshold)",
         "record->vector_40.z = 0.0f",
-        "record->vector_40.z = native_one_56c8cc",
+        "record->vector_40.z = native_one",
     ]
     positions = []
     cursor = 0

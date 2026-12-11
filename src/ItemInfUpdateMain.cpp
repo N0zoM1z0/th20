@@ -14,7 +14,7 @@
 #include "ScalarMath.hpp"
 
 namespace th20 {
-extern const float native_one_56c8cc;
+extern const float native_one;
 extern const float native_screen_half_2_56c8d0;
 extern const float native_screen_top_16_56cd90;
 extern const float native_screen_height_448_56d7c0;
@@ -292,8 +292,8 @@ next_item:
         iterator.advance();
     }
 
-    if (speed_scale<=native_one_56c8cc &&
-        native_one_56c8cc!=speed_scale)
+    if (speed_scale<=native_one &&
+        native_one!=speed_scale)
         set_speed_scale(speed_scale+native_item_speed_scale_step_56ef28);
     attract=0;
     return 1;

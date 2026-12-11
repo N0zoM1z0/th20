@@ -57,7 +57,7 @@ DATA_TARGET_FRAGMENTS = (
     '?process_locks@th20@@3VLockRegistry@1@A',
     '?native_text_sizes_56c768@th20',
     '?native_double_56c8d0@th20',
-    '?native_one_56c8cc@th20',
+    '?native_one@th20',
     '?native_unsigned_length_correction_56cdd0@th20',
     '?native_double_56c8d0@th20',
 )

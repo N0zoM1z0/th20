@@ -8,7 +8,7 @@
 
 namespace th20 {
 extern const float native_zero_56e0e8, native_pi, native_two, native_half;
-extern const float native_one_56c8cc;
+extern const float native_one;
 
 std::int32_t LaserCurveInf::draw() {
     SpriteTexturedVertex* vertex = field_132c;
@@ -17,7 +17,7 @@ std::int32_t LaserCurveInf::draw() {
     Angle perpendicular;
     Angle previous;
     for (std::int32_t i = 0; i < static_cast<std::int32_t>(parameters.count); ++i) {
-        vertex->reciprocal_w = native_one_56c8cc;
+        vertex->reciprocal_w = native_one;
         vertex->color = 0xffffffffu;
         vertex->u = u;
         vertex->v = animation_0.texture_v(0);
@@ -34,7 +34,7 @@ std::int32_t LaserCurveInf::draw() {
         vertex->position.y += static_cast<float>(window_state.mesh_view_y(view_index));
         vertex->position.z = 0.0f;
         ++vertex;
-        vertex->reciprocal_w = native_one_56c8cc;
+        vertex->reciprocal_w = native_one;
         vertex->color = 0xffffffffu;
         vertex->u = u;
         vertex->v = animation_0.texture_v(2);
@@ -52,7 +52,7 @@ std::int32_t LaserCurveInf::draw() {
         vertex->position.z = 0.0f;
         ++vertex;
         ++point;
-        u = native_one_56c8cc /
+        u = native_one /
             static_cast<float>(static_cast<std::int32_t>(parameters.count) - 1) + u;
     }
     animation_0.base.flags.word_04 |= 0x200000u;

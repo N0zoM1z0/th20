@@ -5,7 +5,7 @@
 
 namespace th20 {
 extern const float native_16, native_half;
-extern const float native_one_56c8cc, native_screen_half_2_56c8d0;
+extern const float native_one, native_screen_half_2_56c8d0;
 
 std::int32_t LaserCurveInf::build_hit_records(LaserRuntimeState* output) {
     LaserRuntimeState* record = runtime_state_6d8;
@@ -13,7 +13,7 @@ std::int32_t LaserCurveInf::build_hit_records(LaserRuntimeState* output) {
     flags |= 0x40;
     float distance = 0.0f;
     LaserCurvePathPoint* point = point_data;
-    field_84_real = native_one_56c8cc;
+    field_84_real = native_one;
     for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count) - 1; ++index) {
         Vector3 center;
         polar(center, point->direction, point->speed * native_half);

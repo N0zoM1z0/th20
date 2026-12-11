@@ -6,7 +6,7 @@
 namespace th20 {
 
 extern const float native_speed_override_threshold;
-extern const float native_one_56c8cc;
+extern const float native_one;
 
 bool execute_enemy_shared_queued_parameters_opcode(EnemyState& state,
                                                     std::int32_t opcode) {
@@ -64,7 +64,7 @@ bool execute_enemy_shared_queued_parameters_opcode(EnemyState& state,
         if (x < native_speed_override_threshold) {
             record->vector_40.z = 0.0f;
         } else {
-            record->vector_40.z = native_one_56c8cc;
+            record->vector_40.z = native_one;
         }
         return true;
     }

@@ -1,6 +1,6 @@
 // Original shared .rdata float globals referenced by independent game systems.
 namespace th20 {
-extern const float native_one_56c8cc = 1.0f;
+extern const float native_one = 1.0f;
 // Shared 2.0f divisor used by Player direction and Bullet boundary helpers.
 extern const float native_two = 2.0f;
 extern const float native_curve_path_end_time_571790 = 999999.0f;

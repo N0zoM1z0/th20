@@ -566,7 +566,7 @@ def main() -> None:
     assert 'auto& active = context->bullet_controller()->active_list();' in bullet_clear_source
     assert bullet_clear_source.count('auto* const link = iterator.get();') == 2
     assert 'Player* const target_player = player(0);' in bullet_clear_source
-    assert 'target_player->set_field_20ec(native_one_56c8cc);' in bullet_clear_source
+    assert 'target_player->set_field_20ec(native_one);' in bullet_clear_source
     popup_queue_source=(ROOT/'src/ItemRewardPopupQueue.cpp').read_text()
     session_score_source=(ROOT/'src/SessionScore.cpp').read_text()
     animation_packed_color_source=(ROOT/'src/AnimationPackedColor.cpp').read_text()
@@ -601,7 +601,7 @@ def main() -> None:
     assert 'queue->enqueue(&position, -1, static_cast<std::uint32_t>(amount))' in score_popup_source
     assert 'entry->digits[count]=10;' in popup_queue_source
     assert 'entry->position=*position;' in popup_queue_source
-    assert 'entry->clock_value=native_one_56c8cc;' in popup_queue_source
+    assert 'entry->speed=native_one;' in popup_queue_source
     assert 'void PlayerRecord::add_score(std::uint64_t amount)' in session_score_source
     assert 'void Session::add_score(std::uint32_t amount)' in session_score_source
     assert 'record.add_score(amount);' in session_score_source
@@ -1042,7 +1042,7 @@ def main() -> None:
     assert 'float_argument@EnemyState@th20' in shared_queued_calls[get0_index+3]
     assert 'comiss' in shared_queued_function and 'jbe' in shared_queued_function
     assert '?native_speed_override_threshold@th20@@3MB' in shared_queued_function
-    assert '?native_one_56c8cc@th20@@3MB' in shared_queued_function
+    assert '?native_one@th20@@3MB' in shared_queued_function
     assert '0x34(' in shared_queued_function and '0x38(' in shared_queued_function
     assert '0x40(' in shared_queued_function and '0x44(' in shared_queued_function and '0x48(' in shared_queued_function
     assert 'pair_first_address' not in shared_queued_dump and 'pair_second_address' not in shared_queued_dump
@@ -1165,7 +1165,7 @@ def main() -> None:
         '?set_timer_4d8@Bullet@th20',
         '?animation_ref@Bullet@th20',
         '?set_packed_color@Animation@th20',
-        '?set_field_18_to_ten@Bullet@th20',
+        '?set_collision_cooldown_to_ten@Bullet@th20',
         '??1?$IntrusiveIterator@UBullet',
         '?player@Context@th20',
         '?position_ref@Player@th20',
@@ -1196,7 +1196,7 @@ def main() -> None:
         '?set_timer_4d8@Bullet@th20',
         '?animation_ref@Bullet@th20',
         '?set_packed_color@Animation@th20',
-        '?clear_field_18@Bullet@th20',
+        '?clear_collision_cooldown@Bullet@th20',
         '??1?$IntrusiveIterator@UBullet',
         '?player@th20',
         '?set_field_20ec@Player@th20',

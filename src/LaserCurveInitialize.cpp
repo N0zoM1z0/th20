@@ -13,7 +13,7 @@ namespace th20 {
 
 extern const Vector3 native_curve_zero_velocity_571068;
 extern const float native_zero_56e0e8;
-extern const float native_one_56c8cc;
+extern const float native_one;
 extern const float native_curve_path_end_time_571790;
 void __fastcall set_animation_flag_byte_01_one(Animation* animation);
 
@@ -120,7 +120,7 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
         path_state.next = nullptr;
         path_state.field_30 = field_7c;
         path_state.angle_2c = angle;
-        polar(path_state.vector_14, angle, native_one_56c8cc);
+        polar(path_state.vector_14, angle, native_one);
         path_state.vector_14.z = 0.0f;
         path_state.field_10 = 0;
         path_state.field_08 = 0.0f;
@@ -148,8 +148,8 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     if (parameters.sound >= 0)
         process_sound.request_effect_at(parameters.sound, 0.0f);
     timer_38 = 0;
-    field_88_real = native_one_56c8cc;
-    field_84_real = native_one_56c8cc;
+    field_88_real = native_one;
+    field_84_real = native_one;
     field_6dc = parameters.count - 1;
     runtime_state_6d8 = static_cast<LaserRuntimeState*>(process_allocator->allocate_bytes(
         field_6dc * 0x3c,

@@ -5,7 +5,7 @@
 #include "Player.hpp"
 
 namespace th20 {
-extern const float native_32, native_one_56c8cc;
+extern const float native_32, native_one;
 
 std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
     LaserRuntimeState* record = runtime_state_6d8;
@@ -17,7 +17,7 @@ std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
         if (((record->flags.word >> 3) & 1u) == 0)
             return 0;
     }
-    field_84_real = native_one_56c8cc;
+    field_84_real = native_one;
     Vector3 center;
     Vector3 player_position;
     std::int32_t force_graze = 0;

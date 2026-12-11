@@ -1,7 +1,7 @@
 #include "ItemRewardPopupQueue.hpp"
 #include "Session.hpp"
 namespace th20 {
-extern const float native_one_56c8cc;
+extern const float native_one;
 ItemRewardPopupQueue* __cdecl item_reward_popup_queue(std::int32_t index) {
     return session.context(index).item_reward_popup_queue();
 }
@@ -29,7 +29,7 @@ void ItemRewardPopupQueue::enqueue(const Vector3* position,std::int32_t amount,s
     entry->color=color;
     entry->age=0;
     entry->position=*position;
-    entry->speed=native_one_56c8cc;
+    entry->speed=native_one;
     ++current;
 }
 }
