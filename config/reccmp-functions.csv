@@ -2791,3 +2791,5 @@ th20::Graphics::preload_stage_music,0x004D9A70,function
 th20::release_scene_task_4217c0,0x004217C0,function
 th20::InputInf::poll_frame,0x0041FE80,function
 th20::InputInf::device_buttons,0x00421950,function
+th20::DiagnosticAllocator::allocate_object<InputInf>,0x0041F830,function
+th20::create_input_422b00,0x00422B00,function

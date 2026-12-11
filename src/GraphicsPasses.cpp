@@ -39,7 +39,8 @@ std::uint32_t __fastcall animation_draw_enabled(Animation* animation);
 
 // Startup factories in other subsystems; their results are owned elsewhere.
 void* create_task_4ac1a0();
-void* create_input_422b00();
+class InputInf;
+InputInf* create_input_422b00();
 
 // Centres the scaled frame inside the window viewport.
 void Graphics::apply_render_offset() {

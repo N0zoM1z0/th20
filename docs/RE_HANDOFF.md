@@ -1293,3 +1293,11 @@ Graphics now calls the real integer-returning InputInf member instead
 of its void borrowed view. All 110 prior units in the 17 affected header
 providers passed (reusing the freshly built Title object after timeout).
 Evidence: .analysis/gptweb-input-frame/.
+
+The actual InputInf allocation and creation at 0x0041F830/0x00422B00
+now match 73/96 bytes. Natural class value initialization emits the
+original 0x2EF8 allocation and folded 31-byte autoclassinit2. The factory
+uses the native pad.cpp label, publishes the initialized owner and
+releases failed startup through TaskInfo. Graphics startup now references
+the real typed factory result. Both new units and all 19 GraphicsPasses
+units pass in two cold objects. Evidence: .analysis/gptweb-input-factory/.

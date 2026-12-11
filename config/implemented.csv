@@ -2788,3 +2788,5 @@ th20::Graphics::preload_stage_music
 th20::release_scene_task_4217c0
 th20::InputInf::poll_frame
 th20::InputInf::device_buttons
+th20::DiagnosticAllocator::allocate_object<InputInf>
+th20::create_input_422b00

@@ -35692,7 +35692,7 @@ relocations = [
   { offset = 0x8D, type = "DIR32", symbol = "?native_random_5ba4fc@th20@@3UGameRandom@1@A", target = 0x005BA4FC },
   { offset = 0x92, type = "REL32", symbol = "?seed@GameRandom@th20@@QAEXI@Z", target = 0x004D9940 },
   { offset = 0x97, type = "REL32", symbol = "?create_task_4ac1a0@th20@@YAPAXXZ", target = 0x004AC1A0 },
-  { offset = 0x9C, type = "REL32", symbol = "?create_input_422b00@th20@@YAPAXXZ", target = 0x00422B00 },
+  { offset = 0x9C, type = "REL32", symbol = "?create_input_422b00@th20@@YAPAVInputInf@1@XZ", target = 0x00422B00 },
   { offset = 0xA2, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0xA7, type = "REL32", symbol = "?load_resources_44d020@NativeRendererClassificationOwner@th20@@QAEXXZ", target = 0x0044D020 },
   { offset = 0xAC, type = "DIR32", symbol = "$SG198866", target = 0x0057199C },
@@ -56557,4 +56557,36 @@ target_address = 0x00421950
 size = 32
 relocations = [
   { offset = 0x16, type = "REL32", symbol = "?button_state@InputDevice@th20@@QAEPAUInputButtonState@2@XZ", target = 0x00421970 },
+]
+
+[units.input_inf_allocate]
+source = "src/InputFactory.cpp"
+object = "build/gptweb-input-factory/InputFactory.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<InputInf>"]
+symbol = "??$allocate_object@VInputInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVInputInf@1@PBD@Z"
+target_address = 0x0041F830
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@InputInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0InputInf@th20@@QAE@XZ", target = 0x0041F8A0 },
+]
+
+[units.input_inf_create]
+source = "src/InputFactory.cpp"
+object = "build/gptweb-input-factory/InputFactory.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_input_422b00"]
+symbol = "?create_input_422b00@th20@@YAPAVInputInf@1@XZ"
+target_address = 0x00422B00
+size = 96
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG78516", target = 0x0056D698 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VInputInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVInputInf@1@PBD@Z", target = 0x0041F830 },
+  { offset = 0x25, type = "REL32", symbol = "?start@InputInf@th20@@QAEHXZ", target = 0x00420990 },
+  { offset = 0x35, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x4A, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4F, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]
