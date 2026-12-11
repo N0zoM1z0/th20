@@ -2411,3 +2411,5 @@ address,name,size,status,match_percent,unit,evidence
 0x0046A550,th20::format_japanese_text,30,matching,100.00,text_format_japanese,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046B390,th20::TextJobTask::operator(),334,matching,100.00,text_job_async_callback,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046C210,th20::AsciiInf::render_japanese_format,1823,matching,100.00,text_japanese_cache,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x00470B40,th20::Animation::set_base_position_y,26,matching,100.00,ascii_glyph_set_y,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
+0x00470E90,th20::Animation::set_sprite_size,60,matching,100.00,ascii_glyph_set_size,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout

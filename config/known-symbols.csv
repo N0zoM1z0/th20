@@ -1496,3 +1496,5 @@ address,name,module,confidence,evidence
 0x0046B390,th20::TextJobTask::operator(),Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046C210,th20::AsciiInf::render_japanese_format,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046A5E0,th20::TextJobTask::TextJobTask,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x00470B40,th20::Animation::set_base_position_y,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
+0x00470E90,th20::Animation::set_sprite_size,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout

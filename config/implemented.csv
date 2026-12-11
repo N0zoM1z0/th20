@@ -2960,3 +2960,5 @@ th20::format_japanese_text
 th20::TextJobTask::operator()
 th20::AsciiInf::render_japanese_format
 th20::TextJobTask::TextJobTask
+th20::Animation::set_base_position_y
+th20::Animation::set_sprite_size

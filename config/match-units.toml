@@ -61118,3 +61118,27 @@ relocations = [
   { offset = 0x28, type = "REL32", symbol = "??$forward@UTextJobTask@th20@@@std@@YA$$QAUTextJobTask@th20@@AAU12@@Z", target = 0x0040B280 },
   { offset = 0x34, type = "REL32", symbol = "??0TextJobTask@th20@@QAE@$$QAU01@@Z", target = 0x0046A5A0 },
 ]
+
+[units.ascii_glyph_set_y]
+source = "src/AsciiGlyphGeometry.cpp"
+object = "build/gptweb-ascii-render/AsciiGlyphGeometry.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_base_position_y"]
+symbol = "?set_base_position_y@Animation@th20@@QAEXM@Z"
+target_address = 0x00470B40
+size = 26
+relocations = [
+
+]
+
+[units.ascii_glyph_set_size]
+source = "src/AsciiGlyphGeometry.cpp"
+object = "build/gptweb-ascii-render/AsciiGlyphGeometry.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_sprite_size"]
+symbol = "?set_sprite_size@Animation@th20@@QAEXMM@Z"
+target_address = 0x00470E90
+size = 60
+relocations = [
+
+]

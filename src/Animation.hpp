@@ -271,6 +271,9 @@ public:
     void activate_display(std::int32_t value);
     void set_collision_color_mode(std::uint8_t value);
     void set_base_position(const Vector3& value);
+    void set_base_position_x(float x);
+    void set_base_position_y(float y);
+    void set_sprite_size(float width, float height);
     void set_tint_channels(std::uint8_t red, std::uint8_t green,
                            std::uint8_t blue, std::uint8_t alpha);
     SpriteTexturedVertex* mesh_vertices();
