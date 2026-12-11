@@ -376,6 +376,28 @@ are not established by these pointer definitions. No whole-graph replay
 was run and no new canonical exact credit is claimed. Keep the sole
 active function at 0x0047DCF0.
 
+The opcode-6 default rectangle now shares its actual constant storage
+with the downstream Bullet, Laser, Animation and Player bounds consumers.
+Native 448.0f at 0x0056D7C0 had two C++ definitions and a third declared
+alias; all 36 former alias relocation spellings now use
+native_screen_height_448_56d7c0. Native 384.0f at 0x0056CDA4 retains
+native_screen_rect_inner_width_384_56cda4 as its only definition; four
+other declarations and their 24 relocation spellings were unified.
+All original relocation target addresses are unchanged. Both linked
+values match the original immutable four-byte objects.
+
+All 19 units in the 13 affected height providers (19,396 bytes) and
+all ten units in the nine affected width providers (7,298 bytes) pass
+fresh scoped comparisons. The two batches cover 21 distinct units;
+the independent Mode6 source/COFF role check also passes. Evidence:
+.analysis/bullet-height-owner and .analysis/bullet-width-owner.
+The old retired enemy fixture's names were updated but the fixture
+was not executed. The complete parent, owned switch tables, EH and
+data replay remain unchanged. Checkpoints eb81e6bb and fb4acbe4.
+Other historical same-value constants are not merged without their
+own native address evidence. No full cold replay or canonical credit
+change. Keep 0x0047DCF0 as the only active function.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
