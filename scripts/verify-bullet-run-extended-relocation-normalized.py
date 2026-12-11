@@ -355,15 +355,12 @@ def verify_parent_data(native, candidate, unit_targets, globals_by_name, map_sym
             raise ValueError(f"expected writable data storage: {short_name}")
         if storage in ("zero_bss", "zero_vector") and original != bytes(size):
             raise ValueError(f"expected zero-initialized data: {short_name}")
-        if storage == "zero_vector":
-            if native_writable:
-                raise ValueError("native zero vector is not read-only")
-            if candidate_writable:
-                print("DATA STORAGE FRONTIER: native_zero_position is readonly in native PE, writable in candidate")
+        if storage == "zero_vector" and (native_writable or candidate_writable):
+            raise ValueError("expected read-only zero vector storage: native_zero_position")
         bindings[c] = n
     if len(bindings) != len(PARENT_DATA):
         raise ValueError("distinct direct data symbols unexpectedly share linked storage")
-    print("direct data: 7/7 float values, 32/32 cancel table bytes, zero vector and pre-constructor BSS contents match")
+    print("direct data: 7/7 float values, 32/32 cancel table bytes, 12/12 read-only zero vector bytes and pre-constructor BSS contents match")
     return bindings
 
 
