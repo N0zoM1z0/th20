@@ -56769,3 +56769,17 @@ relocations = [
   { offset = 0x71, type = "DIR32", symbol = "__imp__SetKeyboardState@4", target = 0x0056C2BC },
   { offset = 0x7C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.register_dialog_raw_input]
+source = "src/WindowRawInput.cpp"
+object = "build/gptweb-startup-dialog/WindowRawInput.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::register_dialog_raw_input"]
+symbol = "?register_dialog_raw_input@th20@@YAXPAUHWND__@@@Z"
+target_address = 0x0041A1B0
+size = 76
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x39, type = "DIR32", symbol = "__imp__RegisterRawInputDevices@12", target = 0x0056C28C },
+  { offset = 0x44, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

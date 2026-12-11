@@ -1336,3 +1336,4 @@ address,name,module,confidence,evidence
 0x00420220,th20::original_directinput_enumerate_devices,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md
 0x00420180,th20::original_directinput_pad_object_callback,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md
 0x00421040,th20::clear_keyboard_toggles,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md
+0x0041A1B0,th20::register_dialog_raw_input,WindowApi,high,GPTWEB/STARTUP-DIALOG-RAW; native dialog caller and named User32 import; complete locked compiler replay

@@ -2798,3 +2798,4 @@ th20::is_xinput_device
 th20::original_directinput_enumerate_devices
 th20::original_directinput_pad_object_callback
 th20::clear_keyboard_toggles
+th20::register_dialog_raw_input
