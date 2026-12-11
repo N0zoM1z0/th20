@@ -2360,7 +2360,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00485580,authored,Bullet,authored,high,"CORE/EXACT-243; docs/BULLET_WRAP_BOUNDARY_EXACT_RECONSTRUCTION.md; native game-owned original Bullet full-playfield bound protocol and original 781B gameplay caller, full 181B code, float constants and relocation evidence"
 0x00485640,authored,AnimationCallback,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 18-byte bullet_type body; typed native call and complete retained caller at 0x0047D595 (bullet_animation_script).
 0x00485660,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed retained caller relocation agrees with the original complete body; complete 43-byte body; original call at 0x004986C2 in 0x00498600; retained enemy_selected.
-0x00485690,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00485690,authored,BulletController,authored,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
 0x004856C0,authored,Bullet,authored,high,"CORE/ORIGIN-563; docs/BULLET_EMITTER_REAL_CALLS_18_EXACT_RECONSTRUCTION.md; immutable original E8 from entire 3735B Bullet emitter 0x00482297 to actual native 18B style script getter, one original PE HIGHLOW at 0x004856CC to native 0x005C06A8, whole 18/18 native strict exact"
 0x004856E0,authored,BulletStyle,authored,high,CORE/EXACT-1239; docs/LASER_INFINITE_ANIMATION_CALLBACK_EXACT.md; native caller/factory boundary and object offsets independently grounded
 0x00485700,authored,BulletStyle,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 18-byte bullet_radius body; typed native call and complete retained caller at 0x00482543 (bullet_emitter_whole_3735).
@@ -2386,7 +2386,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00486330,authored,Animation,authored,high,"CORE/RECON-752; docs/BULLET_COMMAND_ANIMATION_HELPERS_EXACT_RECONSTRUCTION.md; complete original 22B native helper, Bullet 12,140B parent nonexact"
 0x00486350,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 22-byte fastcall animation handle interrupt mode-3 forwarder, original 0x0044EF90 target and 22/22 bytes; used in original Bullet collision and the separately accepted 662B cancel boss."
 0x00486370,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 22-byte fastcall Animation interrupt mode-3 forwarder, genuine 0x004388F0 native Animation::interrupt callee and 22/22 bytes; called from native 2018B collision path."
-0x00486390,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00486390,authored,BulletController,authored,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
 0x004863C0,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 45-byte game-owned Animation flag setter: actual +0x4A1 byte, original 3-bit color mode in bits2..4, real native mask 0xE3; zero relocations, 45/45 original bytes."
 0x004863F0,authored,AnimationFileRetirement,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 55-byte animation_file_retirement body; typed native call and complete retained caller at 0x0047C419 (bullet_controller_destructor).
 0x00486430,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -714,3 +714,12 @@ both changes remain 12,140/12,140 body bytes, 2,490/2,490 instruction heads,
 53/53 switch destinations, 38/38 HIGHLOW and 210/210 REL32. The frame remains
 0x534. These are local build/replay diagnostics, not a Factory canonical
 exact receipt.
+
+Bullet cancellation now has its native controller handle publication and
+value-return access bodies. Bullet::cancel calls 0x00486390 and 0x00485690
+with the bullet pool index. Both operate on the existing 2001-element
+AnimationHandle array at controller+0x284e08 and call the folded 4-byte
+array subscript at 0x00414580. The store writes the returned animation ID;
+the getter copies the four-byte value to the hidden return object. The
+locked MSVC 19.44 build and strict comparison pass 43/43 and 48/48 bytes,
+including both REL32 fields. No new shared header or unrelated replay.

@@ -54064,3 +54064,28 @@ relocations = [
   { offset = 0x9CAC, type = "DIR32", symbol = "$LN270", target = 0x00430153 },
   { offset = 0x9CB0, type = "DIR32", symbol = "$LN23", target = 0x0042B8D3 },
 ]
+
+# Bullet cancellation handle publication and value-return access.
+[units.bullet_store_cancel_handle]
+source = "src/BulletCancelHandles.cpp"
+object = "build/gptweb-bullet-cancel-handles/BulletCancelHandles.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::store_cancel_handle"]
+symbol = "?store_cancel_handle@BulletController@th20@@QAEXHI@Z"
+target_address = 0x00486390
+size = 43
+relocations = [
+  { offset = 0x1c, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0HNB@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+]
+
+[units.bullet_get_cancel_handle]
+source = "src/BulletCancelHandles.cpp"
+object = "build/gptweb-bullet-cancel-handles/BulletCancelHandles.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::get_cancel_handle"]
+symbol = "?get_cancel_handle@BulletController@th20@@QAE?AUAnimationHandle@2@H@Z"
+target_address = 0x00485690
+size = 48
+relocations = [
+  { offset = 0x1c, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$0HNB@@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+]

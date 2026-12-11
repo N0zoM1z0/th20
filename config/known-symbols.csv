@@ -1247,3 +1247,5 @@ address,name,module,confidence,evidence
 0x004BD960,th20::SoundInf::clear_queued_track,SoundInf,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004BA440,th20::SoundInf::clear_effect_requests,SoundInf,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x00443880,th20::AnimationPoolOwner::draw,Animation,high,"CORE/RECON-1162; docs/ANIMATION_DRAW_BOSS_5993_MODE45_MODE46_RETURN_FRONTIER.md; pinned MSVC /Od /Ob1 canonical replay exact: 5,993/5,993 function bytes, 6,316/6,316 complete contribution bytes and 235/235 relocations; 123 ordered E8 roles, 80 switch-table pointers and independent native CFG audit."
+0x00485690,th20::BulletController::get_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
+0x00486390,th20::BulletController::store_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay

@@ -2707,3 +2707,5 @@ th20::TitleInf::update_music_room
 th20::TitleInf::update_practice_select
 th20::TitleInf::update_spell_practice
 th20::TitleInf::update_stone_select
+th20::BulletController::get_cancel_handle
+th20::BulletController::store_cancel_handle

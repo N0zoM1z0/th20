@@ -2710,3 +2710,5 @@ th20::TitleInf::update_music_room,0x005205D0,function
 th20::TitleInf::update_practice_select,0x00529430,function
 th20::TitleInf::update_spell_practice,0x00527F00,function
 th20::TitleInf::update_stone_select,0x0052B8E0,function
+th20::BulletController::get_cancel_handle,0x00485690,function
+th20::BulletController::store_cancel_handle,0x00486390,function
