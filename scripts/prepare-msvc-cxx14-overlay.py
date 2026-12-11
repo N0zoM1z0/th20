@@ -58,10 +58,10 @@ def replace_once(path: Path, old: str, new: str) -> None:
     path.write_text(text.replace(old, new, 1))
 
 
-def prepare_overlay() -> Path:
+def prepare_overlay(destination: Path | None = None) -> Path:
     _, vc, _ = toolchain_paths()
     include = vc / "include"
-    overlay = include / "gptweb-cxx14-overlay"
+    overlay = destination if destination is not None else include / "gptweb-cxx14-overlay"
     overlay.mkdir(parents=True, exist_ok=True)
     for name in HEADERS:
         shutil.copy2(include / name, overlay / name)
@@ -94,11 +94,13 @@ def prepare_overlay() -> Path:
     patch_guide(overlay / "functional", "function(_Ret(CALL_OPT*)(_Types...)) ->")
 
     int128 = overlay / "__msvc_int128.hpp"
-    replace_once(
-        int128,
-        "#if !_HAS_CXX17 || (_HAS_CXX20 && !defined(__clang__) && !defined(__EDG__))",
-        "#if !_HAS_CXX17 || _MSVC_LANG < 201703L || (_HAS_CXX20 && !defined(__clang__) && !defined(__EDG__))",
-    )
+    # Both signed and unsigned default constructors need this guard.
+    old_guard = "#if !_HAS_CXX17 || (_HAS_CXX20 && !defined(__clang__) && !defined(__EDG__))"
+    new_guard = "#if !_HAS_CXX17 || _MSVC_LANG < 201703L || (_HAS_CXX20 && !defined(__clang__) && !defined(__EDG__))"
+    text = int128.read_text()
+    if text.count(old_guard) != 2:
+        raise RuntimeError("unexpected signed/unsigned int128 constructor guards")
+    int128.write_text(text.replace(old_guard, new_guard))
     xtr1 = overlay / "xtr1common"
     replace_once(
         xtr1,
@@ -107,11 +109,11 @@ def prepare_overlay() -> Path:
     )
 
     # Variable templates are C++14; the inline specifier on them is C++17.
-    for path in overlay.iterdir():
-        if path.is_file():
-            text = path.read_text(errors="replace")
-            text = re.sub(r"\binline(?=\s+constexpr\b)", "", text)
-            path.write_text(text)
+    for name in HEADERS:
+        path = overlay / name
+        text = path.read_text()
+        text = re.sub(r"\binline(?=\s+constexpr\b)", "", text)
+        path.write_text(text)
     return overlay
 
 

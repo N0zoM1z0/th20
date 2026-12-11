@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "bullet-run-extended-commands-ltcg"
-OVERLAY = ROOT / ".tools/msvc/VC/Tools/MSVC/14.44.35207/include/gptweb-cxx14-overlay"
+OVERLAY = OUT / "cxx14-overlay"
 SOURCES = {
     "helper": ROOT / "src/BulletRunExtendedCommandsCxx14.cpp",
     "parent": ROOT / "src/BulletRunExtendedCommands.cpp",
@@ -152,8 +152,13 @@ def main() -> int:
     if missing_runtime_libraries:
         raise RuntimeError("missing pinned x86 CRT libraries: " +
                            ", ".join(str(path.relative_to(ROOT)) for path in missing_runtime_libraries))
-    if not OVERLAY.is_dir():
-        raise RuntimeError(f"missing C++14 compatibility overlay: {OVERLAY}")
+    overlay_spec = importlib.util.spec_from_file_location(
+        "prepare_cxx14_overlay", ROOT / "scripts/prepare-msvc-cxx14-overlay.py"
+    )
+    if overlay_spec is None or overlay_spec.loader is None:
+        raise RuntimeError("cannot load C++14 compatibility overlay generator")
+    overlay = importlib.util.module_from_spec(overlay_spec)
+    overlay_spec.loader.exec_module(overlay)
     dependencies = select_dependencies(probe, lock)
 
     profiles = {
@@ -172,6 +177,7 @@ def main() -> int:
     sources = {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()}
     with (ROOT / ".tools/compiler.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        overlay.prepare_overlay(OVERLAY)
         for key, source in SOURCES.items():
             obj = OUT / (source.stem + ".obj")
             pdb = OUT / (source.stem + ".pdb")
