@@ -11,6 +11,8 @@ public:
     FunctionChainList update_chain, draw_chain;
     std::uint32_t shutting_down;
     FunctionChainController();
+    ~FunctionChainController();
+    void shutdown();
     FunctionChainNode* create(FunctionChainCallback callback);
     void remove_unlocked(FunctionChainNode* node);
     void remove(FunctionChainNode* node);

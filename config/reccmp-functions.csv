@@ -2822,3 +2822,7 @@ th20::Graphics::load_configuration,0x004DC1C0,function
 th20::NativeAnimationResetHooks::frame_lost_41dbe0,0x0041DBE0,function
 th20::NativeAnimationResetHooks::frame_restored_41d9f0,0x0041D9F0,function
 th20::initialize_glyph_fonts,0x00416D20,function
+th20::FunctionChainController::shutdown,0x004125B0,function
+th20::FunctionChainController::~FunctionChainController,0x00418E40,function
+th20::DiagnosticAllocator::allocate_object<FunctionChainController>,0x004187A0,function
+th20::DiagnosticAllocator::release_object<FunctionChainController>,0x004186C0,function

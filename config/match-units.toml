@@ -57569,3 +57569,88 @@ relocations = [
   { offset = 0xD53, type = "REL32", symbol = "??A?$array@PAUHFONT__@@$0BG@@std@@QAEAAPAUHFONT__@@I@Z", target = 0x00414580 },
   { offset = 0xD65, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.function_chain_shutdown]
+source = "src/FunctionChainLifetime.cpp"
+object = "build/gptweb-startup-next/FunctionChainLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FunctionChainController::shutdown"]
+symbol = "?shutdown@FunctionChainController@th20@@QAEXXZ"
+target_address = 0x004125B0
+size = 349
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?shutdown@FunctionChainController@th20@@QAEXXZ", target = 0x00567BD5 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x31, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
+  { offset = 0x43, type = "REL32", symbol = "?update@FunctionChainController@th20@@QAEHXZ", target = 0x00412810 },
+  { offset = 0x57, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x63, type = "REL32", symbol = "?begin@?$IntrusiveList@VFunctionChainNode@th20@@@th20@@QAE?AV?$IntrusiveIterator@VFunctionChainNode@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x72, type = "REL32", symbol = "?end@?$IntrusiveList@VFunctionChainNode@th20@@@th20@@QAEPAV?$IntrusiveIterator@VFunctionChainNode@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x7F, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x8C, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x9B, type = "REL32", symbol = "?get@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAEPAV?$IntrusiveLink@VFunctionChainNode@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0xA6, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VFunctionChainNode@th20@@@th20@@QAEPAVFunctionChainNode@2@XZ", target = 0x0040C300 },
+  { offset = 0xAF, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0xC1, type = "REL32", symbol = "??1?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0xD5, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0xE1, type = "REL32", symbol = "?begin@?$IntrusiveList@VFunctionChainNode@th20@@@th20@@QAE?AV?$IntrusiveIterator@VFunctionChainNode@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0xF0, type = "REL32", symbol = "?end@?$IntrusiveList@VFunctionChainNode@th20@@@th20@@QAEPAV?$IntrusiveIterator@VFunctionChainNode@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0xFD, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x10A, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x119, type = "REL32", symbol = "?get@?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAEPAV?$IntrusiveLink@VFunctionChainNode@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x124, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VFunctionChainNode@th20@@@th20@@QAEPAVFunctionChainNode@2@XZ", target = 0x0040C300 },
+  { offset = 0x12D, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x13F, type = "REL32", symbol = "??1?$IntrusiveIterator@VFunctionChainNode@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0x155, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.function_chain_destruct]
+source = "src/FunctionChainLifetime.cpp"
+object = "build/gptweb-startup-next/FunctionChainLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FunctionChainController::~FunctionChainController"]
+symbol = "??1FunctionChainController@th20@@QAE@XZ"
+target_address = 0x00418E40
+size = 62
+compare_size = 67
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1FunctionChainController@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "?shutdown@FunctionChainController@th20@@QAEXXZ", target = 0x004125B0 },
+]
+
+[units.function_chain_allocate]
+source = "src/FunctionChainLifetime.cpp"
+object = "build/gptweb-startup-next/FunctionChainLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<FunctionChainController>"]
+symbol = "??$allocate_object@VFunctionChainController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVFunctionChainController@1@PBD@Z"
+target_address = 0x004187A0
+size = 129
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VFunctionChainController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVFunctionChainController@1@PBD@Z", target = 0x00567F24 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x48, type = "REL32", symbol = "?__autoclassinit2@FunctionChainController@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x50, type = "REL32", symbol = "??0FunctionChainController@th20@@QAE@XZ", target = 0x00418A80 },
+]
+
+[units.function_chain_release]
+source = "src/FunctionChainLifetime.cpp"
+object = "build/gptweb-startup-next/FunctionChainLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::release_object<FunctionChainController>"]
+symbol = "??$release_object@VFunctionChainController@th20@@@DiagnosticAllocator@th20@@QAEXPAVFunctionChainController@1@@Z"
+target_address = 0x004186C0
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VFunctionChainController@th20@@@std@@YAXQAVFunctionChainController@th20@@@Z", target = 0x00418880 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
