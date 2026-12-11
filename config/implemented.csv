@@ -2716,3 +2716,4 @@ th20::Graphics::~Graphics
 th20::LaserInfiniteInf::set_position
 th20::LaserController::find_laser
 th20::WindowState::WindowState
+th20::NativeGraphicsModeAction::set_render_state_4d9db0

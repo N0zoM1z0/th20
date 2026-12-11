@@ -15,7 +15,7 @@ struct NativeGraphicsModeAction {
     void set_clip_41dce0(int value);
     void reset_stage_4dda60();
     void reset_view_4ddf80();
-    void set_render_state_4d9db0(int mode, int value);
+    int set_render_state_4d9db0(int mode, int value);
     void recompute_current_4da1f0(ViewportState* state, NativeViewport* adjusted);
     void prepare_device_4da120(ViewportState* state);
     void recompute_view_4d9f60(ViewportState* state);

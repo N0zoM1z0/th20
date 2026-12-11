@@ -2719,3 +2719,4 @@ th20::Graphics::~Graphics,0x004D8DA0,function
 th20::LaserInfiniteInf::set_position,0x004D7D80,function
 th20::LaserController::find_laser,0x00498FF0,function
 th20::WindowState::WindowState,0x00418AC0,function
+th20::NativeGraphicsModeAction::set_render_state_4d9db0,0x004D9DB0,function

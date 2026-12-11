@@ -14,7 +14,6 @@
 namespace th20 {
 extern const float native_one,native_two,native_pi;
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
-struct NativeEllipticLineGraphicsView { std::int32_t set_render_state(std::int32_t,std::int32_t); };
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43c4e0(
         float x,float y,float radius_x,float radius_y,float rotation,
@@ -47,7 +46,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43c4e0(
         current_angle=add_angles(current_angle,step);
     }
     graphics_disable_depth_writes(&process_graphics);
-    reinterpret_cast<NativeEllipticLineGraphicsView*>(&process_graphics)->set_render_state(0x17,8);
+    process_graphics.set_render_state_4d9db0(0x17,8);
     *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);

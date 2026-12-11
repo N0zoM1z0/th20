@@ -18,7 +18,6 @@ extern const float native_two;
 extern const float native_one;
 extern const float native_pi;
 extern const float native_negative_pi;
-struct NativeShapeGraphicsView { std::int32_t set_render_state(std::int32_t,std::int32_t); };
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43ab20(
@@ -90,7 +89,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43ab20(
         current_angle=add_angles(current_angle,step);
     }
     graphics_disable_depth_writes(&process_graphics);
-    reinterpret_cast<NativeShapeGraphicsView*>(&process_graphics)->set_render_state(0x17,8);
+    process_graphics.set_render_state_4d9db0(0x17,8);
     *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);

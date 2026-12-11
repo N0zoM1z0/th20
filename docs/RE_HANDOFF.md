@@ -900,3 +900,13 @@ and other transitive dependencies remain unresolved. The existing
 Bullet dispatcher, Animation VM and both Laser rectangle methods
 retain their full linked replay. Scoped evidence:
 .analysis/gptweb-draw-boss-link/.
+
+The 67-byte render-state setter at 0x004D9DB0 now flushes the real
+AnimationPoolOwner batch and forwards the state/value to the actual D3D9
+device, preserving its returned integer status. The previous void
+declaration produced an extra NOP; eight existing shape providers already
+used an integer-return thiscall ABI. All now share the real Graphics base
+method rather than disconnected view declarations. The new body and both
+relocations pass strict replay. The actual shared-header closure passed
+240/240 units in 86 providers, including the new leaf (38+27+58+53+64).
+Evidence: .analysis/gptweb-render-state-set/.

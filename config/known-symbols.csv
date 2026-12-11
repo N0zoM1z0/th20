@@ -1256,3 +1256,4 @@ address,name,module,confidence,evidence
 0x004D7D80,th20::LaserInfiniteInf::set_position,LaserInfiniteInf,high,GPTWEB/INFINITE-POSITION; native vtable 0x005712E8 slot 0 and complete locked compiler replay
 0x00498FF0,th20::LaserController::find_laser,LaserController,high,GPTWEB/LASER-LOOKUP; eight native Enemy ECL calls and complete locked compiler replay
 0x00418AC0,th20::WindowState::WindowState,WindowState,high,GPTWEB/WINDOW-LIFETIME; native CRT initializer 0x00401090 and Win32 performance counter callers; complete locked compiler replay
+0x004D9DB0,th20::NativeGraphicsModeAction::set_render_state_4d9db0,Graphics,high,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
