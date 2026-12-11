@@ -269,7 +269,7 @@ std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
 // Process shutdown of the Graphics owner: drains the sound queue, stops both
 // workers, releases the version data, scenes, vertex buffer, music, archive
 // and the five surface sprites.
-std::int32_t shutdown_graphics_4dd490() {
+std::int32_t shutdown_graphics_4dd490(Graphics*) {
     ecl_diagnostic_hint("shutdown MotherInf\n");
     while (static_cast<NativeSceneSound&>(process_sound).update_4277f0() != 0) {
     }

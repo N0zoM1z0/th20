@@ -91,7 +91,7 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
     return TRUE;
 }
 
-void show_startup_dialog() {
+void show_startup_dialog(HINSTANCE) {
     std::int32_t disabled[10] = {0,0,0,0,0,0,0,0,0,0};
     MSG message;
     if (process_graphics.configuration.flags.bit7 ||

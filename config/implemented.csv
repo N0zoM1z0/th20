@@ -2894,3 +2894,4 @@ th20::save_snapshot_bitmap
 th20::snapshot_worker
 th20::Graphics::write_snapshot_4de040
 th20::Graphics::save_configuration
+th20::game_main

@@ -18,6 +18,7 @@ struct GraphicsFlags {
 // viewports and two actual Workers. Unknown scalar roles retain offsets.
 struct Graphics : NativeGraphicsModeAction {
     void* object_00;
+    void set_instance_handle(void* instance);
     graphics_api::Direct3D* direct3d;
     graphics_api::Device* device;
     graphics_api::WindowRect window_rectangle;

@@ -6,7 +6,7 @@ namespace th20 {
 
 HANDLE process_instance_mutex = nullptr;
 
-std::int32_t initialize_instance_mutex() {
+std::int32_t initialize_instance_mutex(HINSTANCE) {
     process_instance_mutex = CreateMutexW(nullptr, TRUE, L"th20 App");
     if (GetLastError() == ERROR_ALREADY_EXISTS) {
         report_log_error(&diagnostic_log, "\x93\xF1\x82\xC2\x82\xCD\x8B\x4E\x93\xAE\x82\xC5\x82\xAB\x82\xDC\x82\xB9\x82\xF1\r\n");

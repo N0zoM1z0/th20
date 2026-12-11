@@ -2897,3 +2897,4 @@ th20::save_snapshot_bitmap,0x004D9C40,function
 th20::snapshot_worker,0x004D9210,function
 th20::Graphics::write_snapshot_4de040,0x004DE040,function
 th20::Graphics::save_configuration,0x004DD910,function
+th20::game_main,0x0041E7D0,function
