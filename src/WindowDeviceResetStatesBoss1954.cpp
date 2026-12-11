@@ -1,19 +1,12 @@
-// Original game Window/Graphics D3D9 reset-state Boss 0x0041A2C0
-// (1954B/507-i386). Real 24 render, eight texture-stage and six sampler
-// device state calls plus five Animation Renderer restore hooks.
-// Full 1911B MSVC source candidate retains the native call and data
-// destination sequence, including three real float-valued RenderStates
-// read before their device calls. The 1954B parent remains NONEXACT
-// because the original GS frame/cookie and stack lifetimes differ.
-// No synthetic stack arrays or padding to force a size-only match.
+// Native 1954-byte D3D9 reset-state initialization: 24 render states,
+// eight texture-stage states, six sampler states and five renderer hooks.
+// The original scoped fog-density value and reused fog-distance value
+// preserve the actual float bit representation and compiler stack lifetime.
 #include "Graphics.hpp"
 #include "NativeAnimationResetHooksView.hpp"
 #include <cstdint>
 #include <d3d9.h>
 namespace th20 {
-extern const float native_reset_one_56c8cc;
-extern const float native_reset_thousand_56cdb0;
-extern const float native_reset_five_thousand_56cdb8;
 void __cdecl window_frame_initialize_41a2c0() {
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x7),1);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x89),0);
@@ -31,16 +24,18 @@ void __cdecl window_frame_initialize_41a2c0() {
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0xF),1);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x18),1);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x19),7);
-    process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x1C),1);
-    const DWORD reset_value_one_56c8cc = *reinterpret_cast<const DWORD*>(&native_reset_one_56c8cc);
-    process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x26),reset_value_one_56c8cc);
+    process_graphics.get_device()->SetRenderState(D3DRS_FOGENABLE,1);
+    {
+        float fog_density = 1.0f;
+        process_graphics.get_device()->SetRenderState(D3DRS_FOGDENSITY,*reinterpret_cast<DWORD*>(&fog_density));
+    }
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x23),0);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x8C),3);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x22),0xFFA0A0A0);
-    const DWORD reset_value_thousand_56cdb0 = *reinterpret_cast<const DWORD*>(&native_reset_thousand_56cdb0);
-    process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x24),reset_value_thousand_56cdb0);
-    const DWORD reset_value_five_thousand_56cdb8 = *reinterpret_cast<const DWORD*>(&native_reset_five_thousand_56cdb8);
-    process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x25),reset_value_five_thousand_56cdb8);
+    float fog_distance = 1000.0f;
+    process_graphics.get_device()->SetRenderState(D3DRS_FOGSTART,*reinterpret_cast<DWORD*>(&fog_distance));
+    fog_distance = 5000.0f;
+    process_graphics.get_device()->SetRenderState(D3DRS_FOGEND,*reinterpret_cast<DWORD*>(&fog_distance));
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0xA1),0);
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(0x4),4);
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(0x5),2);

@@ -2333,3 +2333,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0045A0C0,th20::CSound::update_fade_in,102,matching,100.00,sound_update_fade_in,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
 0x0045A130,th20::CSound::update_duck_out,103,matching,100.00,sound_update_duck_out,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
 0x0045A1A0,th20::CSound::update_fade_out,145,matching,100.00,sound_update_fade_out,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0041A2C0,th20::window_frame_initialize_41a2c0,1954,matching,100.00,window_device_reset_states,"GPTWEB/WINDOW-RESET-STATES; complete native D3D9 state call sequence, true scoped float fog parameters, original MSVC GS frame and all relocation identities"
