@@ -70,6 +70,7 @@ struct Configuration {
     std::uint8_t value_a0, value_a1, value_a2, value_a3, value_a4;
     ConfigurationCounterPair values_a8;
     Configuration() noexcept;
+    std::int32_t save();
 };
 static_assert(sizeof(Configuration)==0xb0);
 static_assert(offsetof(Configuration,flags)==0x84);

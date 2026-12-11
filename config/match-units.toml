@@ -57273,3 +57273,26 @@ relocations = [
   { offset = 0x8A, type = "DIR32", symbol = "__imp__MessageBoxW@16", target = 0x0056C2A8 },
   { offset = 0x95, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.configuration_save]
+source = "src/ConfigurationFile.cpp"
+object = "build/gptweb-main-support/ConfigurationFile.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Configuration::save"]
+symbol = "?save@Configuration@th20@@QAEHXZ"
+target_address = 0x0041AA70
+size = 184
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?save@Configuration@th20@@QAEHXZ", target = 0x00567FB5 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x36, type = "REL32", symbol = "??$?0$$BY0BAAA@D$0A@@path@filesystem@std@@QAE@AAY0BAAA@$$CBDW4format@012@@Z", target = 0x00417CD0 },
+  { offset = 0x42, type = "DIR32", symbol = "$SG124732", target = 0x0056C9A8 },
+  { offset = 0x4A, type = "REL32", symbol = "??$?_0$$BY08D$0A@@path@filesystem@std@@QAEAAV012@AAY08$$CBD@Z", target = 0x00417E40 },
+  { offset = 0x56, type = "REL32", symbol = "?string@path@filesystem@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@XZ", target = 0x0041E790 },
+  { offset = 0x62, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ", target = 0x0040FF30 },
+  { offset = 0x77, type = "REL32", symbol = "?write_game_cp932_file_410e70@th20@@YAHPBDPBXI@Z", target = 0x00410E70 },
+  { offset = 0x89, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
+  { offset = 0x98, type = "REL32", symbol = "??1path@filesystem@std@@QAE@XZ", target = 0x0040E6C0 },
+  { offset = 0xB0, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

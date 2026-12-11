@@ -1352,3 +1352,4 @@ address,name,module,confidence,evidence
 0x0041C730,th20::configure_graphics_device,Graphics,high,"GPTWEB/GRAPHICS-DEVICE-STARTUP; original main and device retry callers, SDK COM and import identities, complete locked compiler replay"
 0x00419BE0,th20::DiagnosticLog::clear_text,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x00453220,th20::DiagnosticLog::show_errors,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
+0x0041AA70,th20::Configuration::save,Configuration,high,"GPTWEB/CONFIGURATION-SAVE; native startup caller, path/string SDK contributions, configuration file name and EH ownership"
