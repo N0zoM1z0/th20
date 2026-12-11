@@ -54210,3 +54210,78 @@ relocations = [
   { offset = 0xB, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x10, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
 ]
+
+
+# Native StageResource late background pass and fade completion.
+[units.stage_resource_draw_background_late]
+source = "src/StageResourceRenderPasses.cpp"
+object = "build/gptweb-stage-render/StageResourceRenderPasses.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::draw_background_late"]
+symbol = "?draw_background_late@StageResourceOwner@th20@@QAEHXZ"
+target_address = 0x00472A30
+size = 732
+relocations = [
+  { offset = 0x41, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x50, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x55, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
+  { offset = 0x76, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x9E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xBC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xCA, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xCF, type = "REL32", symbol = "?select_view_477520@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x00477520 },
+  { offset = 0xD4, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xD9, type = "REL32", symbol = "?graphics_disable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDA60 },
+  { offset = 0xDE, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xE3, type = "REL32", symbol = "?graphics_disable_depth_writes@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDF80 },
+  { offset = 0xEC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xF1, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0xF9, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xFE, type = "REL32", symbol = "?select_renderer_group_449e40@NativeRendererClassificationOwner@th20@@QAEHH@Z", target = 0x00449E40 },
+  { offset = 0x107, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x10C, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0x114, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x119, type = "REL32", symbol = "?select_renderer_group_449e40@NativeRendererClassificationOwner@th20@@QAEHH@Z", target = 0x00449E40 },
+  { offset = 0x122, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x127, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0x138, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x13D, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0x14E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x153, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0x164, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x169, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0x189, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x1AD, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1B2, type = "REL32", symbol = "?graphics_disable_depth_writes@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDF80 },
+  { offset = 0x1B7, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1BC, type = "REL32", symbol = "?graphics_enable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDAC0 },
+  { offset = 0x1C6, type = "REL32", symbol = "?draw_objects_for_layer@StageResourceOwner@th20@@QAEHH@Z", target = 0x00474880 },
+  { offset = 0x1D0, type = "REL32", symbol = "?draw_objects_for_layer@StageResourceOwner@th20@@QAEHH@Z", target = 0x00474880 },
+  { offset = 0x1DA, type = "REL32", symbol = "?draw_objects_for_layer@StageResourceOwner@th20@@QAEHH@Z", target = 0x00474880 },
+  { offset = 0x1E4, type = "REL32", symbol = "?draw_objects_for_layer@StageResourceOwner@th20@@QAEHH@Z", target = 0x00474880 },
+  { offset = 0x1EA, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1EF, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
+  { offset = 0x1F6, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1FB, type = "REL32", symbol = "?reset_draw_cache_475120@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x00475120 },
+  { offset = 0x20A, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x228, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+  { offset = 0x23E, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x2B0, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2B5, type = "REL32", symbol = "?graphics_disable_depth_writes@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDF80 },
+  { offset = 0x2BE, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2C3, type = "REL32", symbol = "?set_render_state_4d9db0@NativeGraphicsModeAction@th20@@QAEHHH@Z", target = 0x004D9DB0 },
+  { offset = 0x2C8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2CD, type = "REL32", symbol = "?graphics_disable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDA60 },
+]
+
+[units.stage_background_late_callback]
+source = "src/StageResourceRenderPasses.cpp"
+object = "build/gptweb-stage-render/StageResourceRenderPasses.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::stage_background_late_callback"]
+symbol = "?stage_background_late_callback@th20@@YAHPAX@Z"
+target_address = 0x00474860
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw_background_late@StageResourceOwner@th20@@QAEHXZ", target = 0x00472A30 },
+]

@@ -178,7 +178,12 @@ struct StageBackgroundFogOwner {
     float mesh_phase_x[2];
     float mesh_phase_y[2];
     std::uint32_t mesh_mode;
-    std::uint32_t overlay_color;
+    union {
+        std::uint32_t overlay_color;
+        struct {
+            std::uint8_t blue, green, red, alpha;
+        } overlay_channels;
+    };
 
     void set_fog(std::int32_t duration, std::int32_t mode,
                  const FogValue& target);
@@ -234,6 +239,8 @@ struct StageResourceOwner {
     std::int32_t __fastcall update_objects();
     std::int32_t __fastcall update();
     std::int32_t draw_objects_for_layer(std::int32_t layer);
+    std::int32_t draw_background_early();
+    std::int32_t draw_background_late();
 };
 
 extern StageResourceOwner* process_stage_resource;

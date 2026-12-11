@@ -932,3 +932,14 @@ replay of Bullet, Animation VM/draw, the Laser rectangle methods and
 window/graphics lifetime contributions still passes. The link remains
 a diagnostic requiring /FORCE:UNRESOLVED for transitive dependencies.
 Evidence: .analysis/gptweb-classification-link/.
+
+The StageResource late background draw at 0x00472A30 and its actual
+cdecl FunctionChain bridge at 0x00474860 now pass strict ordinary COFF
+replay (732 and 13 bytes, respectively). The late pass publishes the
+camera and its retained point lanes, draws renderer groups 0x27/0x28
+and object layers 8-11, resets the draw cache even when object drawing
+is disabled, and independently completes the fade timer. The original
+hidden flag gates only the transition to hidden; the white overlay and
+fade-state clears occur on both completion paths. All 30 prior units
+in nine affected StageResource-header providers pass. Private compiler
+evidence: .analysis/gptweb-stage-render/.

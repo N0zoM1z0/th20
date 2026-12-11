@@ -2717,3 +2717,5 @@ th20::LaserInfiniteInf::set_position
 th20::LaserController::find_laser
 th20::WindowState::WindowState
 th20::NativeGraphicsModeAction::set_render_state_4d9db0
+th20::StageResourceOwner::draw_background_late
+th20::stage_background_late_callback
