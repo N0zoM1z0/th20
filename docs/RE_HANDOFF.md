@@ -104,7 +104,10 @@ remaining mapped byte differences. MSVC places the first five words
 startup. Because the native object is entirely zero before initialization,
 this experiment is not installed or counted exact. Placement-new experiments
 also produced larger code and are rejected. Evidence is retained in
-.analysis/bullet-style-inplace/direct-aggregate-replay.json.
+.analysis/bullet-style-inplace/direct-aggregate-replay.json. A subsequent
+private /GL link of the same direct aggregate still emits 38,619 bytes
+and preinitializes those five words; LTCG does not resolve the BSS
+difference. The maintained initializer remains unchanged at 40,203 bytes.
 
 The focused build now generates its C++14 compatibility headers into its
 private build directory from the installed locked toolchain. The previous
@@ -283,6 +286,28 @@ rejected clock-order experiment are in .analysis/bullet-one-alias and
 .analysis/bullet-clock-link. No full cold replay was run. Factory still
 has no TH20 replay worker or codegen_exact candidate; the active function
 remains 0x0047DCF0.
+
+The opcode-27 dependency continuation restores the real writable null
+process_allocator pointer at native 0x005B8894 in DiagnosticAllocator.cpp.
+The main-program startup path at 0x0041E821..0x0041E869 publishes the heap
+owner; that startup and its constructor are not reconstructed by this
+definition. Both native and linked four-byte pointer slots are initially
+zero, with no pointer relocation. DiagnosticAllocator and DebugMemoryResource
+are linked with their existing profiles; all ten units (756 bytes) pass.
+The four concrete Laser allocation/constructor providers and the
+registration provider are also included, with all fifteen units (1,232
+bytes) passing. LaserFactory.obj now has no direct unresolved-symbol
+diagnostics. The added virtual tables expose unresolved deeper Laser
+methods, so the diagnostic image is not a runtime-complete laser factory.
+No new virtual implementation or allocator startup was fabricated.
+The full parent, switch tables, EH and data replays still pass. The current
+link includes 50 dependency providers and reports 490 unresolved-symbol
+mentions (194 distinct reported symbols); the increase exposes the deeper
+virtual dependencies rather than a change to the matching parent.
+The private comparison results are in .analysis/bullet-allocator-link
+and .analysis/bullet-laser-link. Checkpoints: 601fbee4, 60a18518.
+The only active function remains 0x0047DCF0. No whole-project cold replay
+or acceptance promotion was performed.
 
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
