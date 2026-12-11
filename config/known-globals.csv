@@ -127,3 +127,4 @@ address,name,module,confidence,evidence
 0x005AFE28,th20::keyconfig_keyboard_labels,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 9 keyboard labels
 0x005AFE4C,th20::keyconfig_pad_help,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 6 pad help strings
 0x005AFE64,th20::keyconfig_keyboard_help,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 9 keyboard help strings
+0x005C4D24,th20::current_help,Help,high,GPTWEB/HELP-LIFETIME; native publication and retirement

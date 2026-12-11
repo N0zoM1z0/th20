@@ -16,6 +16,7 @@
 #include "LoadingInf.hpp"
 #include "NoticeInf.hpp"
 #include "OptionTaskInf.hpp"
+#include "HelpInf.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "LockRegistry.hpp"
 #include "Session.hpp"
@@ -30,7 +31,6 @@ namespace th20 {
 extern GameController* current_game_controller;
 
 // Scene task owners released when the game returns to the title or quits.
-extern void* native_scene_task_5c4d24;
 extern void* native_scene_task_5c49e8;
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c6114;
@@ -67,7 +67,7 @@ void Graphics::release_scenes_4dd730() {
     release_scene_task_4217c0(native_scene_task_5c60fc);
     scene_resources::release_effects(0);
     scene_resources::release_weapon_stone(0);
-    release_scene_task_4217c0(native_scene_task_5c4d24);
+    release_scene_task_4217c0(current_help);
     release_scene_task_4217c0(current_notice);
     release_scene_task_4217c0(native_scene_task_5c6114);
 }

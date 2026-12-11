@@ -3,6 +3,7 @@
 #include "TitleInf.hpp"
 #include "NoticeInf.hpp"
 #include "OptionTaskInf.hpp"
+#include "HelpInf.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "BulletCollisionHandle.hpp"
@@ -75,15 +76,6 @@ extern const char* title_demo_replays[4];
 extern std::int32_t title_saved_character;
 extern std::int32_t title_saved_shot;
 // Option and help screens, opened from the main menu.
-struct HelpInf;
-// Creates the help task (game/help.cpp, 0x004BFC70).
-HelpInf* create_help_task();
-// Help task: 0x004E6770 reads its finished word (+0xA8); 0x004E6B10 sets +0xAC.
-struct NativeTitleHelpTaskView {
-    std::int32_t finished_4e6770();
-    void set_field_ac_4e6b10(float value);
-};
-extern void* native_scene_task_5c4d24;
 // Spell entry restored when the spell-practice list is re-entered.
 extern std::int32_t title_spell_selection;
 // Key state sampled by title_sample_keyboard for the practice stage shortcut.
@@ -1850,15 +1842,15 @@ std::int32_t TitleInf::update_help() {
         create_help_task();
         substate = 1;
         mode_timer = 0;
-        static_cast<NativeTitleHelpTaskView*>(native_scene_task_5c4d24)->set_field_ac_4e6b10(192.0f);
+        current_help->set_image_x(192.0f);
         break;
     case 1:
-        if (static_cast<NativeTitleHelpTaskView*>(native_scene_task_5c4d24)->finished_4e6770()) {
+        if (current_help->finished()) {
             cancel_animation_handle(handle_390);
             handle_390 = 0;
             interrupt_and_clear_handle(0x2D);
             set_mode(1);
-            release_scene_task_4217c0(native_scene_task_5c4d24);
+            release_scene_task_4217c0(current_help);
         }
     }
     return 0;

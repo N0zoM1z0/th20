@@ -3705,29 +3705,29 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BEC70,authored,GameController,authored,high,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
 0x004BED20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BED50,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained stone_menu_cursor agrees over the complete 157-byte body; original call at 0x0051A4AB in 0x0051A0B0.
-0x004BEDF0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; help.cpp:86 HelpInf at caller 0x004BFC7F.
+0x004BEDF0,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BEE40,authored,Notice,authored,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
-0x004BEE70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; HelpInf constructor writes vptr 0x00570BE4 at 0x004BEEA1; complete 252-byte body.
-0x004BEF80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; HelpInf destructor writes vptr 0x00570BE4 at 0x004BEFA9; complete 154-byte body.
+0x004BEE70,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BEF80,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BF020,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor advances by one; complete 24-byte body; original call at 0x004E29A8 in 0x004E2260.
 0x004BF040,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor retreats by one; complete 24-byte body; original call at 0x004E63F0 in 0x004E6250.
 0x004BF060,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570BE4; 49-byte wrapper calls 0x004BEF80 and optionally sized delete(320).
 0x004BF0A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2072-byte body; receiver 0x005BA830 loaded at 0x004BF2D6, call 0x004BF2DB to th20::SoundInf::request_effect at 0x00426D70; table 0x004BF8B8 (6 slots)."
-0x004BF8D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BF930,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 89-byte body; 'help.anm' at original operand 0x004BF934, call 0x004BF941 to 0x0044EB30."
-0x004BF990,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 103-byte body; receiver 0x005C4D40 loaded at 0x004BF9D0, call site 0x004BF9D5, th20::Graphics::start_background_task."
+0x004BF8D0,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BF930,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BF990,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BFA00,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; cursor step clamps or wraps the index against the original bounds and skips excluded selections; complete 198-byte body; original call at 0x004E200E in 0x004E2000.
-0x004BFAD0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x004BF9A2, callback 0x004BFAD0, member 0x004BF0A0."
+0x004BFAD0,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BFAE0,authored,Animation,authored,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004BFB00,authored,Animation,authored,high,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md; Animation/AnimationFile game member used by Graphics surface-target setup; strict exact unit.
-0x004BFB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BFB50,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 38-byte body; receiver 0x005C0028 loaded at 0x004BFB64, call 0x004BFB6A to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
-0x004BFB80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BFBB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BFB20,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BFB50,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BFB80,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BFBB0,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BFBE0,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_set_wrapping agrees over the complete 22-byte body; original call at 0x004C5933 in 0x004C58D0.
 0x004BFC00,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_snapshot agrees over the complete 22-byte body; original call at 0x004DFE9A in 0x004DFE00.
-0x004BFC20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004BFC70,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/help.cpp:86 HelpInf at 0x004BFC74 to 0x004BEDF0.
+0x004BFC20,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BFC70,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BFCD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BFDE0,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Original hit.cpp:73 HitCtrlInf diagnostic and actual custom allocator receiver/owner constructor establish application allocation. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
@@ -4212,7 +4212,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E66F0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Graphics reads its original transition word at +0xB40; complete 20-byte body; original call at 0x004E4AD1 in 0x004E2260.
 0x004E6710,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; SoundInf reads timing through the stream owner at +0x57C4; complete 33-byte body; original call at 0x004E5CC9 in 0x004E5BD0.
 0x004E6740,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; original Animation resolves its active sprite value through AnimationFile; complete 48-byte body; original call at 0x004E61DE in 0x004E60C0.
-0x004E6770,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; scene state reads its live +0xA8 word; complete 20-byte body; original call at 0x004E45BD in 0x004E2260.
+0x004E6770,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004E6790,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; CardPlay tests bit 1 of the live +0x25C flags; complete 25-byte body; original call at 0x004E5F3F in 0x004E5F30.
 0x004E67B0,library,PmrCursorVector,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; PMR vector push_back forwards the actual result exclusion index to append; complete 35-byte body; original call at 0x004E1AE4 in 0x004E1AB0.
 0x004E67E0,authored,FrontResultState,authored,high,"docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf restores its original style, scale and formatting defaults; complete 190-byte body; original call at 0x004E4FB1 in 0x004E4D50."
@@ -4231,7 +4231,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004E6A70,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Session subobject stores the original requested value at +0x1F4; complete 25-byte body; original call at 0x004E6A5B in 0x004E6A40.
 0x004E6A90,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result mode update retains the previous mode and resets timers and pending entries; complete 94-byte body; original call at 0x004E5A33 in 0x004E59E0.
 0x004E6AF0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1F0 style field; complete 25-byte body; original call at 0x004E686D in 0x004E67E0.
-0x004E6B10,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; scene state writes the original floating-point value at +0xAC; complete 29-byte body; original call at 0x004E45A8 in 0x004E2260.
+0x004E6B10,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004E6B30,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result owner clears animation flag 0 on both indexed handles; complete 71-byte body; original call at 0x004E606D in 0x004E5F30.
 0x004E6B80,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 78-byte body; game/pause.cpp:238 PauseInf at 0x004E6B84 to 0x004E1BA0.
 0x004E6BD0,library,StlFormatOutput,exclude,high,docs/ORIGIN_STL_FORMAT_OUTPUT_REVIEW.md; basic_format_args binds the actual one-entry argument store and count; complete 34-byte body; original call at 0x004F34CC in 0x004F3460.

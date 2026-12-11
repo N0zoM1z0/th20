@@ -35996,7 +35996,7 @@ relocations = [
   { offset = 0x9F, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0xA9, type = "REL32", symbol = "?release_effects@scene_resources@th20@@YAXH@Z", target = 0x0049DEB0 },
   { offset = 0xB3, type = "REL32", symbol = "?release_weapon_stone@scene_resources@th20@@YAXH@Z", target = 0x00534110 },
-  { offset = 0xBB, type = "DIR32", symbol = "?native_scene_task_5c4d24@th20@@3PAXA", target = 0x005C4D24 },
+  { offset = 0xBB, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
   { offset = 0xC1, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0xCA, type = "DIR32", symbol = "?current_notice@th20@@3PAVNoticeInf@1@A", target = 0x005C5B38 },
   { offset = 0xD0, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
@@ -52572,18 +52572,18 @@ relocations = [
   { offset = 0x4B, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437950 },
   { offset = 0x62, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x77, type = "REL32", symbol = "?spawn_handle@TitleInf@th20@@QAEXH@Z", target = 0x0052CF80 },
-  { offset = 0x7C, type = "REL32", symbol = "?create_help_task@th20@@YAPAUHelpInf@1@XZ", target = 0x004BFC70 },
+  { offset = 0x7C, type = "REL32", symbol = "?create_help_task@th20@@YAPAVHelpInf@1@XZ", target = 0x004BFC70 },
   { offset = 0x96, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0x9F, type = "DIR32", symbol = "__real@43400000", target = 0x0056E050 },
-  { offset = 0xAA, type = "DIR32", symbol = "?native_scene_task_5c4d24@th20@@3PAXA", target = 0x005C4D24 },
-  { offset = 0xAF, type = "REL32", symbol = "?set_field_ac_4e6b10@NativeTitleHelpTaskView@th20@@QAEXM@Z", target = 0x004E6B10 },
-  { offset = 0xB8, type = "DIR32", symbol = "?native_scene_task_5c4d24@th20@@3PAXA", target = 0x005C4D24 },
-  { offset = 0xBD, type = "REL32", symbol = "?finished_4e6770@NativeTitleHelpTaskView@th20@@QAEHXZ", target = 0x004E6770 },
+  { offset = 0xAA, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0xAF, type = "REL32", symbol = "?set_image_x@HelpInf@th20@@QAEXM@Z", target = 0x004E6B10 },
+  { offset = 0xB8, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0xBD, type = "REL32", symbol = "?finished@HelpInf@th20@@QAEHXZ", target = 0x004E6770 },
   { offset = 0xCF, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
   { offset = 0xDF, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
   { offset = 0xE9, type = "REL32", symbol = "?interrupt_and_clear_handle@TitleInf@th20@@QAEXH@Z", target = 0x0052CC30 },
   { offset = 0xF3, type = "REL32", symbol = "?set_mode@TitleInf@th20@@QAEXH@Z", target = 0x0052CED0 },
-  { offset = 0xF9, type = "DIR32", symbol = "?native_scene_task_5c4d24@th20@@3PAXA", target = 0x005C4D24 },
+  { offset = 0xF9, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
   { offset = 0xFF, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
 ]
 
@@ -63470,4 +63470,243 @@ relocations = [
   { offset = 0x51B, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x520, type = "REL32", symbol = "?set_alignment@AsciiInf@th20@@QAEXII@Z", target = 0x004B8620 },
   { offset = 0x52F, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.help_construct]
+source = "src/HelpInfLifetime.cpp"
+object = "build/gptweb-help/HelpInfLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::HelpInf"]
+symbol = "??0HelpInf@th20@@QAE@XZ"
+target_address = 0x004BEE70
+size = 252
+compare_size = 257
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0HelpInf@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0TaskInfo@th20@@QAE@XZ", target = 0x0041FD20 },
+  { offset = 0x33, type = "DIR32", symbol = "??_7HelpInf@th20@@6B@", target = 0x00570BE4 },
+  { offset = 0x48, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x53, type = "REL32", symbol = "??0Cursor@th20@@QAE@XZ", target = 0x004AEF00 },
+  { offset = 0x58, type = "DIR32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x68, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+  { offset = 0xC0, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0xD5, type = "DIR32", symbol = "$SG82854", target = 0x00570BF0 },
+  { offset = 0xDA, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xE6, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+]
+
+[units.help_destruct]
+source = "src/HelpInfLifetime.cpp"
+object = "build/gptweb-help/HelpInfLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::~HelpInf"]
+symbol = "??1HelpInf@th20@@UAE@XZ"
+target_address = 0x004BEF80
+size = 154
+compare_size = 159
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1HelpInf@th20@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7HelpInf@th20@@6B@", target = 0x00570BE4 },
+  { offset = 0x30, type = "DIR32", symbol = "$SG82859", target = 0x00570C18 },
+  { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x4A, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x57, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x5C, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x64, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x69, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0x6F, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x7E, type = "REL32", symbol = "??1Cursor@th20@@QAE@XZ", target = 0x004AFA70 },
+  { offset = 0x86, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.help_allocate]
+source = "src/HelpInfLifetime.cpp"
+object = "build/gptweb-help/HelpInfLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<HelpInf>"]
+symbol = "??$allocate_object@VHelpInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVHelpInf@1@PBD@Z"
+target_address = 0x004BEDF0
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@HelpInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0HelpInf@th20@@QAE@XZ", target = 0x004BEE70 },
+]
+
+[units.help_create]
+source = "src/HelpInfLifetime.cpp"
+object = "build/gptweb-help/HelpInfLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_help_task"]
+symbol = "?create_help_task@th20@@YAPAVHelpInf@1@XZ"
+target_address = 0x004BFC70
+size = 88
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG82873", target = 0x00570C2C },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VHelpInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVHelpInf@1@PBD@Z", target = 0x004BEDF0 },
+  { offset = 0x25, type = "REL32", symbol = "?initialize@HelpInf@th20@@QAEHXZ", target = 0x004BF990 },
+  { offset = 0x42, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x47, type = "REL32", symbol = "??$release_object@VHelpInf@th20@@@DiagnosticAllocator@th20@@QAEXPAVHelpInf@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.help_load_image]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::load_help_image"]
+symbol = "?load_help_image@th20@@YAXPAX@Z"
+target_address = 0x004BF8D0
+size = 87
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x13, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x1F, type = "REL32", symbol = "?read_game_resource@th20@@YAPAEPBDPAHH@Z", target = 0x00410AA0 },
+  { offset = 0x2B, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x3A, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x49, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x4E, type = "REL32", symbol = "?close_and_detach@Worker@th20@@QAEXXZ", target = 0x004BA8B0 },
+]
+
+[units.help_load_resources]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::load_help_resources"]
+symbol = "?load_help_resources@th20@@YAXPAX@Z"
+target_address = 0x004BF930
+size = 89
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG179364", target = 0x00570C0C },
+  { offset = 0xD, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x12, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x1A, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x30, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x35, type = "REL32", symbol = "?close_and_detach@Worker@th20@@QAEXXZ", target = 0x004BA8B0 },
+  { offset = 0x3B, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x43, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x48, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
+  { offset = 0x50, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+]
+
+[units.help_initialize]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::initialize"]
+symbol = "?initialize@HelpInf@th20@@QAEHXZ"
+target_address = 0x004BF990
+size = 103
+relocations = [
+  { offset = 0xC, type = "DIR32", symbol = "?help_update_callback@th20@@YAHPAX@Z", target = 0x004BFAD0 },
+  { offset = 0x13, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0x25, type = "DIR32", symbol = "?help_draw_callback@th20@@YAHPAX@Z", target = 0x0049DEA0 },
+  { offset = 0x2C, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0x3C, type = "DIR32", symbol = "?load_help_resources@th20@@YAXPAX@Z", target = 0x004BF930 },
+  { offset = 0x41, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x46, type = "REL32", symbol = "?start_background_task@Graphics@th20@@QAEHA6AXPAX@Z0@Z", target = 0x004B99F0 },
+  { offset = 0x53, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.help_update_callback]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::help_update_callback"]
+symbol = "?help_update_callback@th20@@YAHPAX@Z"
+target_address = 0x004BFAD0
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update@HelpInf@th20@@QAEHXZ", target = 0x004BF0A0 },
+]
+
+[units.help_select_entry]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::select_entry"]
+symbol = "?select_entry@HelpInf@th20@@QAEXH@Z"
+target_address = 0x004BFB20
+size = 38
+relocations = [
+  { offset = 0x16, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1B, type = "REL32", symbol = "?update_descendants_44efc0@NativeEventDescendantPoolView@th20@@QAEXIH@Z", target = 0x0044EFC0 },
+]
+
+[units.help_interrupt_entry]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::interrupt_entry"]
+symbol = "?interrupt_entry@HelpInf@th20@@QAEXH@Z"
+target_address = 0x004BFB50
+size = 38
+relocations = [
+  { offset = 0x16, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1B, type = "REL32", symbol = "?interrupt_handle@AnimationPoolOwner@th20@@QAEXIH@Z", target = 0x0044EE90 },
+]
+
+[units.help_deselect_entry]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::deselect_entry"]
+symbol = "?deselect_entry@HelpInf@th20@@QAEXH@Z"
+target_address = 0x004BFB80
+size = 38
+relocations = [
+  { offset = 0x16, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1B, type = "REL32", symbol = "?update_descendants_44efc0@NativeEventDescendantPoolView@th20@@QAEXIH@Z", target = 0x0044EFC0 },
+]
+
+[units.help_page_transition]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::page_transition"]
+symbol = "?page_transition@HelpInf@th20@@QAEXHF@Z"
+target_address = 0x004BFBB0
+size = 42
+relocations = [
+  { offset = 0x1F, type = "REL32", symbol = "?update_descendants_event_44f0d0@AnimationHandle@th20@@QAEXH@Z", target = 0x0044F0D0 },
+]
+
+[units.help_spawn_entry]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::spawn_entry"]
+symbol = "?spawn_entry@HelpInf@th20@@QAEXHABUVector3@2@@Z"
+target_address = 0x004BFC20
+size = 66
+relocations = [
+  { offset = 0x20, type = "DIR32", symbol = "$SG179394", target = 0x00570C04 },
+  { offset = 0x2C, type = "REL32", symbol = "?spawn_flag4@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@PAPAVAnimation@2@@Z", target = 0x00464600 },
+]
+
+[units.help_finished]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::finished"]
+symbol = "?finished@HelpInf@th20@@QAEHXZ"
+target_address = 0x004E6770
+size = 20
+relocations = [
+
+]
+
+[units.help_set_image_x]
+source = "src/HelpInfResources.cpp"
+object = "build/gptweb-help/HelpInfResources.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::HelpInf::set_image_x"]
+symbol = "?set_image_x@HelpInf@th20@@QAEXM@Z"
+target_address = 0x004E6B10
+size = 29
+relocations = [
+
 ]
