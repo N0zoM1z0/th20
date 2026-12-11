@@ -844,3 +844,15 @@ map probes reject shifted call/data/vtable owners. Both Bullet and
 Animation VM parents still pass the same complete replay. These two
 methods remain outside ordinary-COFF canonical credit. See
 [the focused evidence](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md).
+
+Infinite Laser position publication at 0x004D7D80 now copies the input
+to the live position before publishing that live value into the parameter
+record. The full 68-byte virtual setter matches, and all eight units in
+its affected command-method provider passed. LaserController::find_laser
+at 0x00498FF0 now explicitly scopes its active-list iterator before the
+null return. The previously 240-byte implementation compiles to the
+native 230 bytes with 13 exact relocation fields. Eight native Enemy
+ECL calls independently identify the lookup. The 13-byte unwind span
+and 39-byte EH handler also structurally match the existing folded
+LaserController::draw contributions and their relocation destinations;
+no duplicate physical credit is claimed for these shared helpers.

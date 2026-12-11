@@ -2686,7 +2686,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00498F90,authored,EnemyCreation,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 30-byte enemy_identifier_value body; typed native call and complete retained caller at 0x004AAD4B (enemy_nearest_target).
 0x00498FB0,authored,InputInf,authored,high,"CORE/EXACT-508; docs/INPUT_INF_VIEW_INDEX_ABI_CORRECTION.md; corrected actual InputInf native 26B signed index ABI observed from original three callers 0x004F7430/0x004F9C30/0x00505A30, 26/26 exact game body, no duplicate credit"
 0x00498FD0,authored,ItemProtocol,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 26-byte body; receiver 0x005BA568 loaded at 0x00498FD7, call 0x00498FDC to th20::Session::context at 0x0040BBC0."
-0x00498FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00498FF0,authored,LaserController,authored,high,GPTWEB/LASER-LOOKUP; eight native Enemy ECL calls and complete locked compiler replay
 0x004990E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004990F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00499110,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; original Enemy command queries readiness on the live FrontInf receiver; retained front_dialogue_ready agrees over the complete 25-byte body; original call at 0x00494094 in 0x0048C010.

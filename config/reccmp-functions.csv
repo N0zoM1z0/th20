@@ -2717,3 +2717,4 @@ th20::PlayerRecord::bullet_graze_count,0x00485920,function
 th20::PlayerRecord::set_bullet_graze,0x00486430,function
 th20::Graphics::~Graphics,0x004D8DA0,function
 th20::LaserInfiniteInf::set_position,0x004D7D80,function
+th20::LaserController::find_laser,0x00498FF0,function

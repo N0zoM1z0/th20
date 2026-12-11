@@ -12,12 +12,15 @@ static_assert(offsetof(Laser, handle) == 0x8c);
 // reads the link's Laser pointer once for the +0x8C comparison and again for
 // the returned pointer, before destroying the iterator.
 Laser* LaserController::find_laser(std::int32_t handle) {
-    auto iterator = active.begin();
-    auto* const last = active.end();
-    for (; iterator.differs(last); iterator.advance()) {
-        auto* const link = iterator.get();
-        if (link->node_value()->handle == static_cast<std::uint32_t>(handle))
-            return link->node_value();
+    IntrusiveList<Laser>* list = &active;
+    {
+        auto iterator = list->begin();
+        auto* const last = list->end();
+        for (; iterator.differs(last); iterator.advance()) {
+            auto* const link = iterator.get();
+            if (link->node_value()->handle == static_cast<std::uint32_t>(handle))
+                return link->node_value();
+        }
     }
     return nullptr;
 }
