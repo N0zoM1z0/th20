@@ -9,7 +9,7 @@ namespace th20 {
 // Complete native storage. Unnamed scalars retain observed offsets;
 // original startup remains an open interface; shutdown owns resource retirement.
 // All fields have native storage evidence; there is no appended service context.
-struct SoundDeviceOwner;
+class SoundDeviceOwner;
 class StreamingSound;
 struct TrackFormat {
     char name[16];

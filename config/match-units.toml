@@ -57821,12 +57821,12 @@ source = "src/SoundDeviceLifetime.cpp"
 object = "build/gptweb-startup-next/SoundDeviceLifetime.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::DiagnosticAllocator::release_object<SoundDeviceOwner>"]
-symbol = "??$release_object@USoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAUSoundDeviceOwner@1@@Z"
+symbol = "??$release_object@VSoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAVSoundDeviceOwner@1@@Z"
 target_address = 0x00425930
 size = 97
 relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@USoundDeviceOwner@th20@@@std@@YAXQAUSoundDeviceOwner@th20@@@Z", target = 0x004259F0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VSoundDeviceOwner@th20@@@std@@YAXQAVSoundDeviceOwner@th20@@@Z", target = 0x004259F0 },
   { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
   { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
   { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
@@ -57878,7 +57878,7 @@ relocations = [
   { offset = 0x100, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x105, type = "REL32", symbol = "??$release_object@VStreamingSound@th20@@@DiagnosticAllocator@th20@@QAEXPAVStreamingSound@1@@Z", target = 0x0041F7C0 },
   { offset = 0x128, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x12D, type = "REL32", symbol = "??$release_object@USoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAUSoundDeviceOwner@1@@Z", target = 0x00425930 },
+  { offset = 0x12D, type = "REL32", symbol = "??$release_object@VSoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAVSoundDeviceOwner@1@@Z", target = 0x00425930 },
   { offset = 0x157, type = "REL32", symbol = "?size@?$vector@UPreloadedTrack@th20@@V?$polymorphic_allocator@UPreloadedTrack@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x004290F0 },
   { offset = 0x168, type = "REL32", symbol = "?free_preload@SoundInf@th20@@QAEXH@Z", target = 0x00428EE0 },
 ]
@@ -58203,13 +58203,13 @@ relocations = [
   { offset = 0x54, type = "REL32", symbol = "?fill@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEXABUSoundEffectRequest@th20@@@Z", target = 0x00428F80 },
   { offset = 0x5A, type = "DIR32", symbol = "$SG171481", target = 0x0056DC48 },
   { offset = 0x60, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x65, type = "REL32", symbol = "??$allocate_object@USoundDeviceOwner@th20@@$$V@DiagnosticAllocator@th20@@QAEPAUSoundDeviceOwner@1@PBD@Z", target = 0x004259A0 },
+  { offset = 0x65, type = "REL32", symbol = "??$allocate_object@VSoundDeviceOwner@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVSoundDeviceOwner@1@PBD@Z", target = 0x004259A0 },
   { offset = 0x8B, type = "REL32", symbol = "?initialize@SoundDeviceOwner@th20@@QAEJPAUHWND__@@KKKK@Z", target = 0x0045AAA0 },
   { offset = 0x94, type = "DIR32", symbol = "$SG171483", target = 0x0056DC8C },
   { offset = 0x99, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
   { offset = 0x9E, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
   { offset = 0xB7, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0xBC, type = "REL32", symbol = "??$release_object@USoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAUSoundDeviceOwner@1@@Z", target = 0x00425930 },
+  { offset = 0xBC, type = "REL32", symbol = "??$release_object@VSoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAVSoundDeviceOwner@1@@Z", target = 0x00425930 },
   { offset = 0xD9, type = "REL32", symbol = "?get_direct_sound@SoundDeviceOwner@th20@@QBEPAUIDirectSound8@@XZ", target = 0x0040C300 },
   { offset = 0xF5, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x11A, type = "REL32", symbol = "_memset", target = 0x00544760 },
@@ -59190,4 +59190,18 @@ relocations = [
   { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
   { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_device_allocate]
+source = "src/SoundDeviceLifetime.cpp"
+object = "build/gptweb-startup-next/SoundDeviceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>"]
+symbol = "??$allocate_object@VSoundDeviceOwner@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVSoundDeviceOwner@1@PBD@Z"
+target_address = 0x004259A0
+size = 67
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x22, type = "REL32", symbol = "?__autoclassinit2@SoundDeviceOwner@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x2A, type = "REL32", symbol = "??0SoundDeviceOwner@th20@@QAE@XZ", target = 0x00425CC0 },
 ]
