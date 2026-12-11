@@ -389,6 +389,40 @@ def verify_parent_data(native, candidate, unit_targets, globals_by_name, map_sym
     return bindings
 
 
+def verify_sound_cooldown_table(native, candidate, unit_targets, map_symbols):
+    """Verify the actual sound data used through the parent's request_effect calls."""
+    symbol = "?sound_effect_definitions@th20@@3PAUSoundEffectDefinition@1@A"
+    request = "?request_effect@SoundInf@th20@@QAEXHH@Z"
+    # The independent native channel lookup starts at this aligned record
+    # base. The request queue accesses the signed short at +0xA.
+    native_table = 0x005AE6E8
+    native_queue = 0x00426D70
+    size = 90 * 20
+    if unit_targets.get(symbol) != {native_table}:
+        raise ValueError("sound definition table must retain its true native base")
+    addresses = {name: [a for a, names in map_symbols.items() if name in names]
+                 for name in (symbol, request)}
+    if any(len(values) != 1 for values in addresses.values()):
+        raise ValueError("missing or ambiguous linked sound table/queue owner")
+    linked_table, linked_queue = addresses[symbol][0], addresses[request][0]
+    if native_table % 4 or linked_table % 4:
+        raise ValueError("sound definition table is misaligned")
+    original = initial_data(native, native_table, size)
+    observed = initial_data(candidate, linked_table, size)
+    if not original[1] or observed != original:
+        raise ValueError("sound definition table bytes or writable storage differ")
+    if highlow_offsets(native, native_table, size) or highlow_offsets(candidate, linked_table, size):
+        raise ValueError("unexpected relocation within the sound definition records")
+    for image, queue, table in ((native, native_queue, native_table),
+                                (candidate, linked_queue, linked_table)):
+        if highlow_offsets(image, queue, 320) != {0x10}:
+            raise ValueError("unexpected sound queue HIGHLOW fields")
+        operand = image.get_data(queue + 0x10 - image.OPTIONAL_HEADER.ImageBase, 4)
+        if struct.unpack("<I", operand)[0] != table + 0xA:
+            raise ValueError("sound queue must reference the real cooldown member")
+    print("sound cooldown data: 1800/1800 bytes; true base +0xA in both queue bodies")
+
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -693,6 +727,7 @@ def main() -> int:
     verify_eh_contribution(
         native_image, candidate_image, eh_address, functions, unit_targets, map_symbols, aliases,
     )
+    verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
     print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
