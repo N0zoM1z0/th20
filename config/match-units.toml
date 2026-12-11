@@ -55863,3 +55863,47 @@ relocations = [
   { offset = 0x55A, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0x566, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.bomb_pulse_start]
+source = "src/BombPulseStart500.cpp"
+object = "build/gptweb-bomb-pulse-start/BombPulseStart500.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeBombPulse::start"]
+symbol = "?start@NativeBombPulse@th20@@UAEHH@Z"
+target_address = 0x00478C00
+size = 500
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x17, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x1E, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x28, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x49, type = "DIR32", symbol = "?native_negative_pi@th20@@3MB", target = 0x0056E0F8 },
+  { offset = 0x51, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
+  { offset = 0x65, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+  { offset = 0x6E, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x73, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x7B, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x85, type = "REL32", symbol = "?animation_file_ref@Player@th20@@QBEPAVAnimationFile@2@XZ", target = 0x00421810 },
+  { offset = 0xA6, type = "DIR32", symbol = "$SG207073", target = 0x0056FB24 },
+  { offset = 0xB2, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0xD5, type = "REL32", symbol = "?bind_owner_450850@NativeBombEffectHandleView@th20@@QAEXPAX@Z", target = 0x00450850 },
+  { offset = 0xE6, type = "DIR32", symbol = "?bomb_pulse_animation_callback_478380@th20@@YAHPAVAnimation@1@@Z", target = 0x00478380 },
+  { offset = 0xEE, type = "REL32", symbol = "?set_entry_callback_forward_44f100@AnimationHandle@th20@@QAEXP6AHPAVAnimation@2@@Z@Z", target = 0x0044F100 },
+  { offset = 0xF6, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x100, type = "REL32", symbol = "?animation_file_ref@Player@th20@@QBEPAVAnimationFile@2@XZ", target = 0x00421810 },
+  { offset = 0x121, type = "DIR32", symbol = "$SG207074", target = 0x0056FB24 },
+  { offset = 0x12D, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x14A, type = "REL32", symbol = "?bind_owner_450850@NativeBombEffectHandleView@th20@@QAEXPAX@Z", target = 0x00450850 },
+  { offset = 0x158, type = "DIR32", symbol = "?bomb_pulse_animation_callback_478380@th20@@YAHPAVAnimation@1@@Z", target = 0x00478380 },
+  { offset = 0x160, type = "REL32", symbol = "?set_entry_callback_forward_44f100@AnimationHandle@th20@@QAEXP6AHPAVAnimation@2@@Z@Z", target = 0x0044F100 },
+  { offset = 0x180, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x18A, type = "REL32", symbol = "?refresh_487bb0@NativeCardCaptureRefreshView@th20@@QAEXXZ", target = 0x00487BB0 },
+  { offset = 0x191, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1A1, type = "REL32", symbol = "?set_invulnerability_479060@NativeBombPlayerView@th20@@QAEXH@Z", target = 0x00479060 },
+  { offset = 0x1A8, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0x1B8, type = "REL32", symbol = "?advance_477f40@NativeBombEnemyCounterView@th20@@QAEXH@Z", target = 0x00477F40 },
+  { offset = 0x1CA, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x1D4, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1DE, type = "REL32", symbol = "?mark_bomb_used_4790a0@NativeBombPlayerView@th20@@QAEXXZ", target = 0x004790A0 },
+  { offset = 0x1EA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

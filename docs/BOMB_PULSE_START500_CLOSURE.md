@@ -64,3 +64,14 @@ table and alignment) in
 [SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md](SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md).
 The Bomb parent remains NONEXACT and the factory itself is still
 a separate reconstruction boundary.
+
+## Complete strict ordinary COFF resolution
+
+The first AnimationFile spawn/bind/callback sequence has its own lexical
+scope. Keeping that resource temporary's scope separate from the second
+spawn naturally restores the original two compiler NOPs and temporary
+lifetime layout. All 500 native bytes and 33 relocation fields pass the
+locked compiler replay (25 REL32, 8 DIR32). The two original literals
+refer to the uniquely aligned "pl01" string at 0x0056FB24. The derived
+update, raw-coordinate members, factory and lifetime also have their
+independent exact units. No artificial byte emission is used.

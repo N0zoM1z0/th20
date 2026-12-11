@@ -1184,3 +1184,9 @@ regression closure is 309 providers / 1,033 prior units. At this
 checkpoint 616 distinct prior units have passed; the remaining 417
 must be resumed from .analysis/gptweb-marisa-bomb-next/remaining-sources.txt
 rather than repeating completed cold objects. No full runtime claim.
+
+Marisa's 500-byte start at 0x00478C00 now passes all 33 relocation
+fields and the complete body. The first spawn/bind/callback sequence
+has its own real lexical scope; this naturally restores both original
+compiler NOPs and stack lifetime shape. See
+docs/BOMB_PULSE_START500_CLOSURE.md and .analysis/gptweb-bomb-pulse-start/.

@@ -2146,7 +2146,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00478640,compiler,CxxRuntime,exclude,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00478680,authored,Bomb,authored,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00478BF0,unknown,WeaponStoneInfo,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
-0x00478C00,authored,Bomb,authored,high,"CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; real Bomb-derived vtable 0x0056FB10, two genuine AnimationFile spawn/Callback protocol, Card and Player integration; whole native 500B source frontier NONEXACT"
+0x00478C00,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-START; original second virtual slot, two scoped Animation resource callbacks and unique native pl01 literal; complete locked compiler replay"
 0x00478E00,authored,DamageQueryProtocol,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 61-byte timer_every body; typed native call and complete retained caller at 0x00484E84 (bullet_process_collision).
 0x00478E40,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00478E80,authored,Bullet,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 26-byte body; receiver 0x005BA568 loaded at 0x00478E87, call 0x00478E8C to th20::Session::context at 0x0040BBC0."

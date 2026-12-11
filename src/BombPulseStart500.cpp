@@ -1,5 +1,5 @@
 // Original 500B second virtual entry of the six-slot Bomb vtable at
-// 0x0056FB0C. Natural C++ source-present frontier, not yet whole exact.
+// 0x0056FB0C. Complete native source reconstruction.
 #include "Bomb.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
@@ -21,10 +21,12 @@ std::int32_t NativeBombPulse::start(std::int32_t) {
     spawn_heading=native_negative_pi/native_two;
     process_sound.request_effect(0x31,0);
 
-    AnimationFile* first_file=player(0)->animation_file_ref();
-    pulse_handle=first_file->spawn("pl01",0x33,spawn_position,0.0f,-1,nullptr);
-    reinterpret_cast<NativeBombEffectHandleView*>(&pulse_handle)->bind_owner_450850(this);
-    pulse_handle.set_entry_callback_forward_44f100(bomb_pulse_animation_callback_478380);
+    {
+        AnimationFile* first_file=player(0)->animation_file_ref();
+        pulse_handle=first_file->spawn("pl01",0x33,spawn_position,0.0f,-1,nullptr);
+        reinterpret_cast<NativeBombEffectHandleView*>(&pulse_handle)->bind_owner_450850(this);
+        pulse_handle.set_entry_callback_forward_44f100(bomb_pulse_animation_callback_478380);
+    }
 
     AnimationFile* second_file=player(0)->animation_file_ref();
     handle_74=second_file->spawn("pl01",0x41,spawn_position,0.0f,-1,nullptr);
