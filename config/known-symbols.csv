@@ -1525,3 +1525,4 @@ address,name,module,confidence,evidence
 0x004E0F80,th20::OptionTaskInf::change_state,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0F40,th20::SoundInf::queue_volume_update,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0FC0,th20::OptionTaskInf::apply_volume,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004DFE00,th20::OptionTaskInf::update,Option,high,"GPTWEB/OPTION-STATE; native mode mappings, input receiver and independent relocation identities"

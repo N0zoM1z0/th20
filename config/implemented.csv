@@ -2989,3 +2989,4 @@ th20::option_draw_callback
 th20::OptionTaskInf::change_state
 th20::SoundInf::queue_volume_update
 th20::OptionTaskInf::apply_volume
+th20::OptionTaskInf::update

@@ -2441,3 +2441,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004E0F80,th20::OptionTaskInf::change_state,39,matching,100.00,option_change_state,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0F40,th20::SoundInf::queue_volume_update,29,matching,100.00,sound_queue_volume_update,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0FC0,th20::OptionTaskInf::apply_volume,185,matching,100.00,option_apply_volume,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004DFE00,th20::OptionTaskInf::update,2291,matching,100.00,option_state_update,"GPTWEB/OPTION-STATE; native mode mappings, input receiver and independent relocation identities"
