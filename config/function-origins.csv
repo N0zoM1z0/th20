@@ -2158,7 +2158,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00479020,authored,Player,authored,high,GPT61/SHOT-POSITION-INITIALIZE-01; docs/PLAYER_SHOT_POSITION_INITIALIZATION.md
 0x00479040,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 22-byte fastcall animation handle interrupt mode-1 forwarder, native original true target 0x0044EF90 and 22/22 bytes; used in separately complete 662B Bullet cancellation boss."
 0x00479060,authored,Player,authored,high,"CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; Player+0x2050 real Timer receives original integer assignment, not set(int)."
-0x00479080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00479080,authored,Player,authored,high,GPTWEB/PLAYER-FIELD-20EC; independent Enemy opcode and Marisa Bomb frame consumers; complete locked compiler replay
 0x004790A0,authored,Player,authored,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; Marks Player entity flag bit2 after Bomb pulse initialization.
 0x004790C0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004790E0,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Item effect calls preserve Item+BE4 position, script94, layer-1 and flags-zero forwarding into the custom File/VM producer with separate optional output and hidden result. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."

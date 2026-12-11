@@ -55907,3 +55907,13 @@ relocations = [
   { offset = 0x1DE, type = "REL32", symbol = "?mark_bomb_used_4790a0@NativeBombPlayerView@th20@@QAEXXZ", target = 0x004790A0 },
   { offset = 0x1EA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.player_set_field_20ec]
+source = "src/PlayerAccessors.cpp"
+object = "build/gpt61-player-state-canonical/PlayerAccessors.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::set_field_20ec"]
+symbol = "?set_field_20ec@Player@th20@@QAEXM@Z"
+target_address = 0x00479080
+size = 29
+relocations = []

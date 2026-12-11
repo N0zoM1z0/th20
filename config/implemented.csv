@@ -2766,3 +2766,4 @@ th20::create_marisa_bomb
 th20::NativeBombPulse::update
 th20::Animation::raw_world_position
 th20::Animation::transform_raw_position
+th20::Player::set_field_20ec

@@ -1190,3 +1190,9 @@ fields and the complete body. The first spawn/bind/callback sequence
 has its own real lexical scope; this naturally restores both original
 compiler NOPs and stack lifetime shape. See
 docs/BOMB_PULSE_START500_CLOSURE.md and .analysis/gptweb-bomb-pulse-start/.
+
+The actual Player scalar setter at 0x00479080 stores +0x20EC, not the
+separate clock-scale lane +0x223C. Its two independent Enemy opcode
+consumers and the Marisa update establish the owner. The existing
+PlayerAccessors source now has a dedicated 29-byte strict unit, and
+all seven units in that provider pass.
