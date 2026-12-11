@@ -2878,3 +2878,4 @@ th20::StreamingSound::elapsed_seconds
 th20::StreamingSound::seek_seconds
 th20::SoundInf::reopen_track
 th20::StreamingSound::change_track
+th20::SoundInf::poll

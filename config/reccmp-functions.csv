@@ -2881,3 +2881,4 @@ th20::StreamingSound::elapsed_seconds,0x0045BD10,function
 th20::StreamingSound::seek_seconds,0x0045BEB0,function
 th20::SoundInf::reopen_track,0x00426BE0,function
 th20::StreamingSound::change_track,0x0045BAB0,function
+th20::SoundInf::poll,0x004277F0,function

@@ -1416,3 +1416,4 @@ address,name,module,confidence,evidence
 0x0045BEB0,th20::StreamingSound::seek_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
 0x00426BE0,th20::SoundInf::reopen_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
 0x0045BAB0,th20::StreamingSound::change_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x004277F0,th20::SoundInf::poll,SoundStream,high,"GPTWEB/SOUND-POLL; original nine-slot dispatch, independently attested Ghidra and complete COFF candidate"
