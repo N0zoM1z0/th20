@@ -2887,3 +2887,9 @@ th20::CSound::update_duck_in
 th20::CSound::update_fade_in
 th20::CSound::update_duck_out
 th20::CSound::update_fade_out
+th20::DiagnosticAllocator::allocate_object<BITMAPINFO>
+th20::DiagnosticAllocator::allocate_array<Gdiplus::ImageCodecInfo>
+th20::find_image_encoder
+th20::save_snapshot_bitmap
+th20::snapshot_worker
+th20::Graphics::write_snapshot_4de040

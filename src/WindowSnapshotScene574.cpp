@@ -6,6 +6,7 @@
 // /Od emits the false mode test before testing the input table's +8B
 // (third 32-bit pointer) and falls back to zero if either rejects it.
 #include "AnimationRuntimeOwner.hpp"
+#include "Graphics.hpp"
 #include "NativeWindowFrameScheduleView.hpp"
 #include "NativeWindowCaptureRenderer.hpp"
 #include "InputState.hpp"
@@ -19,10 +20,6 @@ bool game_file_exists_4107a0(const char* filename);
 extern InputButtonState* process_input_views[4];
 extern const char native_snapshot_subdir_56caac[9];
 extern const char native_snapshot_pattern_56cabc[14];
-struct NativeWindowCaptureGraphics {
-    void write_snapshot_4de040(const char* path);
-};
-extern NativeWindowCaptureGraphics native_window_capture_graphics_5c4d40;
 int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
                                            const char* pattern, std::int32_t number);
 
@@ -54,7 +51,7 @@ void NativeWindowFrameScheduleView::update_scene_419760() {
         if (index<10000) {
             const std::string expanded=target.string();
             const char* expanded_name=expanded.c_str();
-            native_window_capture_graphics_5c4d40.write_snapshot_4de040(expanded_name);
+            process_graphics.write_snapshot_4de040(expanded_name);
         }
     }
 }

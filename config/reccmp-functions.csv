@@ -2890,3 +2890,9 @@ th20::CSound::update_duck_in,0x0045A050,function
 th20::CSound::update_fade_in,0x0045A0C0,function
 th20::CSound::update_duck_out,0x0045A130,function
 th20::CSound::update_fade_out,0x0045A1A0,function
+th20::DiagnosticAllocator::allocate_object<BITMAPINFO>,0x004D8740,function
+th20::DiagnosticAllocator::allocate_array<Gdiplus::ImageCodecInfo>,0x004D86A0,function
+th20::find_image_encoder,0x004D97F0,function
+th20::save_snapshot_bitmap,0x004D9C40,function
+th20::snapshot_worker,0x004D9210,function
+th20::Graphics::write_snapshot_4de040,0x004DE040,function

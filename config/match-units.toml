@@ -29338,8 +29338,8 @@ relocations = [
   { offset = 0x1B4, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
   { offset = 0x1D8, type = "REL32", symbol = "?string@path@filesystem@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@XZ", target = 0x0041E790 },
   { offset = 0x1E7, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ", target = 0x0040FF30 },
-  { offset = 0x1F9, type = "DIR32", symbol = "?native_window_capture_graphics_5c4d40@th20@@3UNativeWindowCaptureGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x1FE, type = "REL32", symbol = "?write_snapshot_4de040@NativeWindowCaptureGraphics@th20@@QAEXPBD@Z", target = 0x004DE040 },
+  { offset = 0x1F9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1FE, type = "REL32", symbol = "?write_snapshot_4de040@Graphics@th20@@QAEHPBD@Z", target = 0x004DE040 },
   { offset = 0x20D, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
   { offset = 0x220, type = "REL32", symbol = "??1path@filesystem@std@@QAE@XZ", target = 0x0040E6C0 },
   { offset = 0x236, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
@@ -58737,4 +58737,127 @@ relocations = [
   { offset = 0x78A, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x78F, type = "REL32", symbol = "?restart_state_41dbc0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBC0 },
   { offset = 0x79A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.snapshot_bitmap_info_allocate]
+source = "src/GraphicsSnapshot.cpp"
+object = "build/gptweb-sound-tail/GraphicsSnapshot.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<BITMAPINFO>"]
+symbol = "??$allocate_object@UtagBITMAPINFO@@$$V@DiagnosticAllocator@th20@@QAEPAUtagBITMAPINFO@@PBD@Z"
+target_address = 0x004D8740
+size = 68
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x25, type = "REL32", symbol = "_memset", target = 0x00544760 },
+]
+
+[units.snapshot_codec_array_allocate]
+source = "src/GraphicsSnapshot.cpp"
+object = "build/gptweb-sound-tail/GraphicsSnapshot.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_array<Gdiplus::ImageCodecInfo>"]
+symbol = "??$allocate_array@VImageCodecInfo@Gdiplus@@@DiagnosticAllocator@th20@@QAEPAVImageCodecInfo@Gdiplus@@PBDH@Z"
+target_address = 0x004D86A0
+size = 158
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_array@VImageCodecInfo@Gdiplus@@@DiagnosticAllocator@th20@@QAEPAVImageCodecInfo@Gdiplus@@PBDH@Z", target = 0x005676ED },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x5B, type = "REL32", symbol = "??_U@YAPAXI@Z", target = 0x00542A01 },
+  { offset = 0x7C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x94, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.snapshot_find_encoder]
+source = "src/GraphicsSnapshot.cpp"
+object = "build/gptweb-sound-tail/GraphicsSnapshot.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::find_image_encoder"]
+symbol = "?find_image_encoder@th20@@YAHPB_WPAU_GUID@@@Z"
+target_address = 0x004D97F0
+size = 270
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x27, type = "REL32", symbol = "?GetImageEncodersSize@Gdiplus@@YA?AW4Status@1@PAI0@Z", target = 0x004D9920 },
+  { offset = 0x40, type = "DIR32", symbol = "$SG187211", target = 0x00571BB0 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$allocate_array@VImageCodecInfo@Gdiplus@@@DiagnosticAllocator@th20@@QAEPAVImageCodecInfo@Gdiplus@@PBDH@Z", target = 0x004D86A0 },
+  { offset = 0x6C, type = "REL32", symbol = "?GetImageEncoders@Gdiplus@@YA?AW4Status@1@IIPAVImageCodecInfo@1@@Z", target = 0x004D9900 },
+  { offset = 0x9E, type = "REL32", symbol = "_wcscmp", target = 0x005513B0 },
+  { offset = 0xCF, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xD4, type = "REL32", symbol = "??$release_array@VImageCodecInfo@Gdiplus@@@DiagnosticAllocator@th20@@QAEXPAVImageCodecInfo@Gdiplus@@@Z", target = 0x0040D840 },
+  { offset = 0xEE, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF3, type = "REL32", symbol = "??$release_array@VImageCodecInfo@Gdiplus@@@DiagnosticAllocator@th20@@QAEXPAVImageCodecInfo@Gdiplus@@@Z", target = 0x0040D840 },
+  { offset = 0x106, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.snapshot_save_bitmap]
+source = "src/GraphicsSnapshot.cpp"
+object = "build/gptweb-sound-tail/GraphicsSnapshot.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::save_snapshot_bitmap"]
+symbol = "?save_snapshot_bitmap@th20@@YAXPAUHBITMAP__@@PBD@Z"
+target_address = 0x004D9C40
+size = 363
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?save_snapshot_bitmap@th20@@YAXPAUHBITMAP__@@PBD@Z", target = 0x00569D40 },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x38, type = "REL32", symbol = "??0GdiplusStartupInput@Gdiplus@@QAE@P6GXW4DebugEventLevel@1@PAD@ZHH@Z", target = 0x004D8830 },
+  { offset = 0x4D, type = "REL32", symbol = "_GdiplusStartup@12", target = 0x00543DEC },
+  { offset = 0x58, type = "REL32", symbol = "?FromHBITMAP@Bitmap@Gdiplus@@SAPAV12@PAUHBITMAP__@@PAUHPALETTE__@@@Z", target = 0x004D9760 },
+  { offset = 0x74, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x96, type = "DIR32", symbol = "__imp__MultiByteToWideChar@24", target = 0x0056C124 },
+  { offset = 0xA3, type = "DIR32", symbol = "$SG187226", target = 0x00571B98 },
+  { offset = 0xA8, type = "REL32", symbol = "?find_image_encoder@th20@@YAHPB_WPAU_GUID@@@Z", target = 0x004D97F0 },
+  { offset = 0xB6, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0xBB, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0xC7, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0xE9, type = "REL32", symbol = "?Save@Image@Gdiplus@@QAE?AW4Status@2@PB_WPBU_GUID@@PBVEncoderParameters@2@@Z", target = 0x004D9C10 },
+  { offset = 0xFB, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x14D, type = "REL32", symbol = "_GdiplusShutdown@4", target = 0x00543DF2 },
+  { offset = 0x163, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.snapshot_worker]
+source = "src/GraphicsSnapshot.cpp"
+object = "build/gptweb-sound-tail/GraphicsSnapshot.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::snapshot_worker"]
+symbol = "?snapshot_worker@th20@@YAHPAX@Z"
+target_address = 0x004D9210
+size = 521
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x11, type = "DIR32", symbol = "$SG187253", target = 0x00571C00 },
+  { offset = 0x17, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1C, type = "REL32", symbol = "??$allocate_object@UtagBITMAPINFO@@$$V@DiagnosticAllocator@th20@@QAEPAUtagBITMAPINFO@@PBD@Z", target = 0x004D8740 },
+  { offset = 0x3B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x5A, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x68, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x8C, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x97, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xB6, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xC1, type = "DIR32", symbol = "__imp__GetDC@4", target = 0x0056C2AC },
+  { offset = 0xDC, type = "DIR32", symbol = "__imp__CreateDIBSection@24", target = 0x0056C020 },
+  { offset = 0xEC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xFF, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x106, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x111, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x12E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x153, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x192, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x19B, type = "REL32", symbol = "?save_snapshot_bitmap@th20@@YAXPAUHBITMAP__@@PBD@Z", target = 0x004D9C40 },
+  { offset = 0x1A8, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0056C038 },
+  { offset = 0x1B9, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1BE, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x1CB, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1D3, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1DA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1DF, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x1E5, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1F5, type = "DIR32", symbol = "__imp__ReleaseDC@8", target = 0x0056C2B0 },
+  { offset = 0x201, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
