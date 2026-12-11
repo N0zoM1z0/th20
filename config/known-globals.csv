@@ -82,3 +82,6 @@ address,name,module,confidence,evidence
 0x005B88B0,th20::process_button_states,Input,high,Four 0x2C0 native button states constructed at 0x004010B0.
 0x005B93B0,th20::previous_button_states,Input,high,Four 0x2C0 native snapshot states constructed at 0x004010D0.
 0x005B9EF0,th20::joystick_caps,Input,high,"Two actual 0x2D8-byte JOYCAPSW records in writable native storage, independently identified by both initialization calls."
+0x005AE128,th20::display_mode_buttons,WindowApi,high,Ten original writable radio IDs in persisted mode order. All 40 initialized bytes independently verified.
+0x005AE1D0,th20::display_mode_scales,WindowApi,high,Ten writable scale choices in persisted mode order. All 40 initialized bytes independently verified.
+0x005AE1F8,th20::display_navigation_buttons,WindowApi,high,Ten writable radio IDs in controller navigation order. All 40 initialized bytes independently verified.

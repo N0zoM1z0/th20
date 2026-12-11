@@ -2802,3 +2802,6 @@ th20::original_directinput_enumerate_devices,0x00420220,function
 th20::original_directinput_pad_object_callback,0x00420180,function
 th20::clear_keyboard_toggles,0x00421040,function
 th20::register_dialog_raw_input,0x0041A1B0,function
+th20::read_startup_dialog_choices,0x0041AB30,function
+th20::startup_dialog_procedure,0x0041ABE0,function
+th20::show_startup_dialog,0x0041AE70,function

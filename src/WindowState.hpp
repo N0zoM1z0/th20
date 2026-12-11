@@ -74,6 +74,8 @@ struct WindowState {
     // Folded original native getters: the physical 16B and 17B bodies
     // are already strict exact under other game-class aliases.
     HWND__* window_handle() const;
+    HWND__* dialog_handle() const;
+    void set_dialog_handle(HWND__* value);
     HINSTANCE__* instance_handle() const;
     float scale_value();
     std::int32_t field_0058_value();

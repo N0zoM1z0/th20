@@ -1312,3 +1312,18 @@ thresholds, input history and Graphics bit 12 operations. The two
 JOYCAPSW records at 0x005B9EF0 are defined; native initialization
 arguments and WinMM IAT identities establish their anchors. The
 larger startup/configuration dialog callers remain open.
+
+The native startup configuration dialog is now complete ordinary COFF exact:
+show_startup_dialog (0x0041AE70, 1546 bytes), startup_dialog_procedure
+(0x0041ABE0, 655), read_startup_dialog_choices (0x0041AB30, 169), and the
+raw-input registration leaf (0x0041A1B0, 76). The explicit ten-element
+selection initializer, SDK message lifetime and positive startup condition
+recover the original large frame. The HID report and confirmation button
+share the native commit branch. WM_CLOSE clears the handle unconditionally.
+The three initialized writable radio/scale tables match all 120 bytes.
+Actual WindowState dialog accessors fold to the existing 17/22-byte heads;
+no duplicate credit. All 145 relocation fields across the four new bodies
+match. All 141 prior units in 43 affected WindowState header providers pass.
+The original callback pairs array allocation with scalar sized deletion;
+this exact reconstruction retains that native mismatch and has not been
+runtime-tested. Evidence: .analysis/gptweb-startup-dialog/.
