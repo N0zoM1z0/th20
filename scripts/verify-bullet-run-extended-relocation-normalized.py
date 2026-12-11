@@ -665,6 +665,91 @@ def verify_sound_cooldown_table(native, candidate, unit_targets, map_symbols):
     print("sound cooldown data: 1800/1800 bytes; true base +0xA in both queue bodies")
 
 
+def verify_linked_laser_factory(native, candidate, unit_targets, globals_by_name, map_symbols):
+    """Replay the existing exact factory unit in the actual parent link context."""
+    unit = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]["laser_controller_create_laser"]
+    native_start, size = unit["target_address"], unit["compare_size"]
+    if (native_start, unit["size"], size) != (0x004D47F0, 474, 492):
+        raise ValueError("unexpected native laser factory extent")
+
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous laser factory owner: {symbol}")
+        return addresses[0]
+
+    def read(image, address, length):
+        data = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, length)
+        if len(data) != length:
+            raise ValueError(f"truncated laser factory data at {address:#x}")
+        return data
+
+    allocator = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A"
+    native_allocator = 0x005B8894
+    if (unit_targets.get(allocator) != {native_allocator} or
+            globals_by_name.get("process_allocator") != {native_allocator}):
+        raise ValueError("laser allocator pointer ownership differs")
+    linked_allocator = linked(allocator)
+    for image, address in ((native, native_allocator), (candidate, linked_allocator)):
+        if initial_data(image, address, 4) != (bytes(4), True) or highlow_offsets(image, address, 4):
+            raise ValueError("laser allocator pointer must be writable null storage before startup")
+
+    candidate_start = linked(unit["symbol"])
+    original = read(native, native_start, size)
+    observed = bytearray(read(candidate, candidate_start, size))
+    relocations = unit["relocations"]
+    absolute = {r["offset"] for r in relocations if r["type"] == "DIR32"}
+    relative = {r["offset"] - 1 for r in relocations if r["type"] == "REL32"}
+    if (len(absolute) != 13 or len(relative) != 8 or
+            highlow_offsets(native, native_start, size) != absolute or
+            highlow_offsets(candidate, candidate_start, size) != absolute):
+        raise ValueError("laser factory HIGHLOW fields differ")
+    # Indirect virtual initialization calls are part of the ordinary bytes;
+    # only the eight direct E8 fields are relocated.
+    for image, start, body in ((native, native_start, original),
+                                (candidate, candidate_start, observed)):
+        decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+        calls = {i.address - start for i in decoder.disasm(bytes(body[:unit["size"]]), start)
+                 if i.mnemonic == "call" and i.size == 5 and i.bytes[0] == 0xe8}
+        if calls != relative:
+            raise ValueError("laser factory direct-call offsets differ")
+
+    strings = 0
+    for relocation in relocations:
+        offset, symbol, target = (relocation[k] for k in ("offset", "symbol", "target"))
+        if relocation["type"] == "REL32":
+            old_target = native_start + offset + 4 + struct.unpack_from("<i", original, offset)[0]
+            new_target = candidate_start + offset + 4 + struct.unpack_from("<i", observed, offset)[0]
+            if old_target != target or new_target != linked(symbol):
+                raise ValueError(f"laser factory call owner differs at +{offset:#x}")
+            struct.pack_into("<i", observed, offset, target - (native_start + offset + 4))
+        elif relocation["type"] == "DIR32":
+            old_target = struct.unpack_from("<I", original, offset)[0]
+            new_target = struct.unpack_from("<I", observed, offset)[0]
+            if old_target != target:
+                raise ValueError(f"laser factory native operand differs at +{offset:#x}")
+            if symbol.startswith("$LN"):
+                expected = candidate_start + target - native_start
+            elif symbol.startswith("$SG"):
+                # Compare complete NUL-terminated literals, not merely their
+                # four-byte addresses. The native anchors are in the old unit.
+                text = native.get_string_at_rva(target - native.OPTIONAL_HEADER.ImageBase)
+                if not text or read(candidate, new_target, len(text) + 1) != text + b"\0":
+                    raise ValueError(f"laser factory diagnostic string differs at +{offset:#x}")
+                expected = new_target
+                strings += 1
+            else:
+                expected = linked(symbol)
+            if new_target != expected:
+                raise ValueError(f"laser factory data owner differs at +{offset:#x}")
+            struct.pack_into("<I", observed, offset, target)
+        else:
+            raise ValueError("unsupported laser factory relocation")
+    if strings != 4 or observed != original:
+        raise ValueError("linked laser factory contribution differs")
+    print("linked laser factory: 492/492 bytes; 13 HIGHLOW, 8 REL32, 4 strings; allocator initially null")
+
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -972,6 +1057,7 @@ def main() -> int:
     verify_initialized_styles(native_image, candidate_image, globals_by_name, map_symbols, style_base)
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
+    verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
     print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
