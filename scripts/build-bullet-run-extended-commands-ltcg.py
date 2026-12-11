@@ -64,7 +64,6 @@ DEPENDENCIES = [
     ROOT / "build/gpt61-player-state-canonical/Interpolation.obj",
     ROOT / "build/gpt61-player-state-canonical/LaserParameters.obj",
     ROOT / "build/gpt61-player-state-canonical/MeshResourceAccess.obj",
-    ROOT / "build/gptweb-bullet-12140-session/ltcg-cxx14-helper/data.obj",
 ]
 
 

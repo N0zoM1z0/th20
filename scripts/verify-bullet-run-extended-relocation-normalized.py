@@ -36,6 +36,8 @@ SWITCH_TABLES = ((0x00480C5C, 34), (0x00480CE4, 8), (0x00480D04, 11))
 NATIVE_MINUS_990 = 0x0056FD74
 NATIVE_MINUS_990_BITS = 0xC4778000
 BULLET_STYLES = "?bullet_styles@th20@@3PAUBulletStyle@1@A"
+BULLET_STYLE_SIZE = 0x158
+BULLET_STYLE_COUNT = 50
 EH_PREFIX = bytes.fromhex("90908b5424088d420c8b8ac0faffff33c8e8")
 
 
@@ -292,6 +294,22 @@ def resolve_float_literal(
     return next(iter(matches))
 
 
+def verify_style_storage(image: pefile.PE, address: int) -> None:
+    """Check the native or linked array's actual writable, zero-initialized extent."""
+    rva = address - int(image.OPTIONAL_HEADER.ImageBase)
+    section = image.get_section_by_rva(rva)
+    if section is None or not section.Characteristics & 0x80000000:
+        raise ValueError(f"bullet_styles is not in writable storage: {address:#x}")
+    offset = rva - section.VirtualAddress
+    size = BULLET_STYLE_SIZE * BULLET_STYLE_COUNT
+    if offset < 0 or offset + size > section.Misc_VirtualSize:
+        raise ValueError(f"bullet_styles extent exceeds its section: {address:#x}")
+    # A PE may include part of BSS in the zero-padded last raw data page.
+    backed = min(size, max(0, section.SizeOfRawData - offset))
+    if backed and image.get_data(rva, backed) != bytes(backed):
+        raise ValueError(f"bullet_styles initial storage is not zero: {address:#x}")
+
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -307,8 +325,13 @@ def resolve_highlow_targets(
     style_base: int,
     eh_address: int,
 ) -> dict[int, int]:
-    candidate_base = int(candidate_image.OPTIONAL_HEADER.ImageBase)
-    native_base = int(native_image.OPTIONAL_HEADER.ImageBase)
+    style_symbols = [address for address, names in map_symbols.items()
+                     if BULLET_STYLES in names]
+    if len(style_symbols) != 1:
+        raise ValueError(f"linked bullet_styles symbol must have one address: {style_symbols}")
+    candidate_style_base = style_symbols[0]
+    verify_style_storage(native_image, style_base)
+    verify_style_storage(candidate_image, candidate_style_base)
     cookie = int(native_image.DIRECTORY_ENTRY_LOAD_CONFIG.struct.SecurityCookie)
     replayed = {}
     unresolved = []
@@ -321,7 +344,11 @@ def resolve_highlow_targets(
         expected = None
         reason = ""
 
-        if names:
+        style_addend = candidate_target - candidate_style_base
+        if 0 <= style_addend < BULLET_STYLE_SIZE:
+            expected = style_base + style_addend
+            reason = "linked bullet_styles member"
+        elif names:
             name = names[0]
             if name.startswith("$LN"):
                 expected = native_start + (candidate_target - candidate_start)
@@ -355,11 +382,6 @@ def resolve_highlow_targets(
                 if len(matches) == 1:
                     expected = next(iter(matches))
                     reason = "known native global"
-        else:
-            addend = candidate_target - candidate_base
-            if 0 <= addend < 0x200:
-                expected = style_base + addend
-                reason = "unresolved bullet_styles symbol plus addend"
 
         if expected is None:
             unresolved.append((offset, candidate_target, names, native_target))
