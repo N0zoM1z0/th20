@@ -3820,16 +3820,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C5390,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque map value construction supplies the complete original pointer span; complete 27-byte body; original call at 0x0052E9E6 in 0x0052E860.
 0x004C53B0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque map pointer value initialization clears that validated byte span; complete 64-byte body; original call at 0x004C53A1 in 0x004C5390.
 0x004C53F0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator constructs the original four-byte element in its block slot; complete 30-byte body; original call at 0x004C5290 in 0x004C5160.
-0x004C5410,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; keyconfig.cpp:74 KeyConfigTaskInf at caller 0x004C7CBF.
+0x004C5410,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5460,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque map transfer unwraps and rewraps the original pointer iterators; complete 150-byte body; original call at 0x0052E991 in 0x0052E860.
 0x004C5500,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; original element-wise backout guard stores matching start and current pointers; complete 33-byte body; original call at 0x004C5325 in 0x004C52E0.
-0x004C5530,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; KeyConfigTaskInf constructor writes vptr 0x00570DD0 at 0x004C5561; complete 339-byte body.
+0x004C5530,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5690,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; pointer backout guard passes its original constructed range to the destruction helper; complete 32-byte body; original call at 0x004C5368 in 0x004C52E0.
-0x004C56B0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; KeyConfigTaskInf destructor writes vptr 0x00570DD0 at 0x004C56D9; complete 152-byte body.
+0x004C56B0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5750,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570DD0; 49-byte wrapper calls 0x004C56B0 and optionally sized delete(276).
-0x004C5790,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 201-byte callback member; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
-0x004C5870,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 92-byte body; receiver 0x005C0698 loaded at 0x004C58AB, call 0x004C58B1 to th20::AsciiInf::set_font at 0x00488B00."
-0x004C58D0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 192-byte task registration; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
+0x004C5790,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
+0x004C5870,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
+0x004C58D0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5990,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque resolves the original block index; complete 38-byte body; original call at 0x004C520A in 0x004C5160.
 0x004C59C0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque grows its pointer map and transfers the wrapped map ranges; complete 703-byte body; original call at 0x004C51B2 in 0x004C5160.
 0x004C5C80,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque indexes the original map block and selects one of its four elements; complete 63-byte body; original call at 0x0052EE3B in 0x0052EE10.
@@ -3837,8 +3837,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C5D00,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque _Xlen passes the original deque-specific length diagnostic to MSVC; complete 16-byte body; original call at 0x0052E8E3 in 0x0052E860.
 0x004C5D10,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard allocator scales the original count and selects the allocation path; complete 34-byte body; original call at 0x004C507C in 0x004C5070.
 0x004C5D40,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; deque back uses the original size-minus-one subscript; complete 33-byte body; original call at 0x004C7F0A in 0x004C7F00.
-0x004C5D70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004C58E4, callback 0x004C5D70, member 0x004C5790."
-0x004C5D80,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; registered menu draw adapter forwards the original task receiver; complete 13-byte body; original callback at 0x004C58F6 in 0x004C58D0.
+0x004C5D70,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
+0x004C5D80,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5D90,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack empty query calls the underlying deque; complete 19-byte body; original call at 0x004C601D in 0x004C6010.
 0x004C5DB0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004C5E00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3857,14 +3857,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004C6130,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu copies the original 48-byte default binding record into the selected slot; complete 43-byte body; original call at 0x004C75F2 in 0x004C7160.
 0x004C6160,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1C8 style field; complete 25-byte body; original call at 0x004E67F6 in 0x004E67E0.
 0x004C6180,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; AsciiInf writes its +0x1A1E4 style field; complete 25-byte body; original call at 0x004E6859 in 0x004E67E0.
-0x004C61A0,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu changes substate and resets its original timer; complete 42-byte body; original call at 0x004C7206 in 0x004C7160.
-0x004C61D0,authored,CursorMenuState,authored,high,"docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu changes mode, clears substate and resets the original timer; complete 55-byte body; original call at 0x004C7702 in 0x004C7160."
+0x004C61A0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
+0x004C61D0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C6210,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; menu stores the selected index in the original record map; complete 29-byte body; original call at 0x004C7518 in 0x004C7160.
 0x004C6230,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2272-byte body; receiver 0x005BA830 loaded at 0x004C656F, call 0x004C6574 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C6B10 (5 slots)."
 0x004C6B30,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1584-byte body; receiver 0x005C0698 loaded at 0x004C6B46, call 0x004C6B4C to th20::AsciiInf::set_font at 0x00488B00."
 0x004C7160,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1526-byte body; receiver 0x005BA830 loaded at 0x004C7324, call 0x004C7329 to th20::SoundInf::request_effect at 0x00426D70; table 0x004C7758 (5 slots)."
 0x004C7770,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1335-byte body; receiver 0x005C0698 loaded at 0x004C7785, call 0x004C778B to th20::AsciiInf::set_font at 0x00488B00."
-0x004C7CB0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/keyconfig.cpp:74 KeyConfigTaskInf at 0x004C7CB4 to 0x004C5410.
+0x004C7CB0,authored,KeyConfig,authored,high,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C7D10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004C7DD0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 301-byte body; receiver 0x005BA830 loaded at 0x004C7EDB, call 0x004C7EE0 to th20::SoundInf::request_effect at 0x00426D70."
 0x004C7F00,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; cursor stack top returns the underlying deque back element; complete 19-byte body; original call at 0x004C6030 in 0x004C6010.

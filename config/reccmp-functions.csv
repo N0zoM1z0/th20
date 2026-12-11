@@ -2994,3 +2994,14 @@ th20::OptionTaskInf::apply_volume,0x004E0FC0,function
 th20::OptionTaskInf::update,0x004DFE00,function
 th20::style_menu_entry,0x0046B590,function
 th20::OptionTaskInf::draw,0x004E07B0,function
+th20::KeyConfigTaskInf::KeyConfigTaskInf,0x004C5530,function
+th20::KeyConfigTaskInf::~KeyConfigTaskInf,0x004C56B0,function
+th20::DiagnosticAllocator::allocate_object<KeyConfigTaskInf>,0x004C5410,function
+th20::create_keyconfig_task,0x004C7CB0,function
+th20::KeyConfigTaskInf::initialize,0x004C58D0,function
+th20::KeyConfigTaskInf::update,0x004C5790,function
+th20::KeyConfigTaskInf::draw,0x004C5870,function
+th20::KeyConfigTaskInf::change_substate,0x004C61A0,function
+th20::KeyConfigTaskInf::change_mode,0x004C61D0,function
+th20::keyconfig_update_callback,0x004C5D70,function
+th20::keyconfig_draw_callback,0x004C5D80,function

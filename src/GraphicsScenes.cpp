@@ -16,6 +16,7 @@
 #include "LoadingInf.hpp"
 #include "NoticeInf.hpp"
 #include "OptionTaskInf.hpp"
+#include "KeyConfigTaskInf.hpp"
 #include "LockRegistry.hpp"
 #include "Session.hpp"
 #include "SceneResources.hpp"
@@ -30,7 +31,6 @@ extern GameController* current_game_controller;
 
 // Scene task owners released when the game returns to the title or quits.
 extern void* native_scene_task_5c4d24;
-extern void* native_scene_task_5c4d28;
 extern void* native_scene_task_5c49e8;
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c6114;
@@ -58,7 +58,7 @@ void Graphics::release_scenes_4dd730() {
     if (process_graphics.flags.bits5_6 == 0) {
         process_graphics.flags.bits5_6 = 1;
     }
-    release_scene_task_4217c0(native_scene_task_5c4d28);
+    release_scene_task_4217c0(current_keyconfig);
     release_scene_task_4217c0(current_option);
     destroy_game_controller_4bd3d0(current_game_controller);
     release_scene_task_4217c0(native_scene_task_5c6124);

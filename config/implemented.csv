@@ -2992,3 +2992,14 @@ th20::OptionTaskInf::apply_volume
 th20::OptionTaskInf::update
 th20::style_menu_entry
 th20::OptionTaskInf::draw
+th20::KeyConfigTaskInf::KeyConfigTaskInf
+th20::KeyConfigTaskInf::~KeyConfigTaskInf
+th20::DiagnosticAllocator::allocate_object<KeyConfigTaskInf>
+th20::create_keyconfig_task
+th20::KeyConfigTaskInf::initialize
+th20::KeyConfigTaskInf::update
+th20::KeyConfigTaskInf::draw
+th20::KeyConfigTaskInf::change_substate
+th20::KeyConfigTaskInf::change_mode
+th20::keyconfig_update_callback
+th20::keyconfig_draw_callback

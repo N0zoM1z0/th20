@@ -35980,7 +35980,7 @@ relocations = [
   { offset = 0x21, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x2F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x3B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x41, type = "DIR32", symbol = "?native_scene_task_5c4d28@th20@@3PAXA", target = 0x005C4D28 },
+  { offset = 0x41, type = "DIR32", symbol = "?current_keyconfig@th20@@3PAVKeyConfigTaskInf@1@A", target = 0x005C4D28 },
   { offset = 0x47, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0x4F, type = "DIR32", symbol = "?current_option@th20@@3PAVOptionTaskInf@1@A", target = 0x005C60B8 },
   { offset = 0x55, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
@@ -62205,7 +62205,7 @@ target_address = 0x004DFE00
 size = 2291
 compare_size = 2468
 relocations = [
-  { offset = 0xE, type = "DIR32", symbol = "?native_scene_task_5c4d28@th20@@3PAXA", target = 0x005C4D28 },
+  { offset = 0xE, type = "DIR32", symbol = "?current_keyconfig@th20@@3PAVKeyConfigTaskInf@1@A", target = 0x005C4D28 },
   { offset = 0x3B, type = "DIR32", symbol = "$LN117", target = 0x004E06F4 },
   { offset = 0x4E, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
   { offset = 0x5B, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
@@ -62458,7 +62458,7 @@ size = 1670
 compare_size = 1736
 relocations = [
   { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x19, type = "DIR32", symbol = "?native_scene_task_5c4d28@th20@@3PAXA", target = 0x005C4D28 },
+  { offset = 0x19, type = "DIR32", symbol = "?current_keyconfig@th20@@3PAVKeyConfigTaskInf@1@A", target = 0x005C4D28 },
   { offset = 0x2E, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x33, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
   { offset = 0x52, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
@@ -62626,4 +62626,194 @@ relocations = [
   { offset = 0xD5, type = "REL32", symbol = "?native_text_core_415830@th20@@YA?AUNativeTextDrawResult8@1@PBUNativeTextTransform4@1@HHIPBDPAUIDirect3DBaseTexture9@@HHHPAEV?$function@$$A6AXXZ@std@@@Z", target = 0x00415830 },
   { offset = 0xFB, type = "REL32", symbol = "??1?$function@$$A6AXXZ@std@@QAE@XZ", target = 0x00414400 },
   { offset = 0x110, type = "REL32", symbol = "??1?$function@$$A6AXXZ@std@@QAE@XZ", target = 0x00414400 },
+]
+
+[units.keyconfig_construct]
+source = "src/KeyConfigLifetime.cpp"
+object = "build/gptweb-keyconfig/KeyConfigLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::KeyConfigTaskInf"]
+symbol = "??0KeyConfigTaskInf@th20@@QAE@XZ"
+target_address = 0x004C5530
+size = 339
+compare_size = 344
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0KeyConfigTaskInf@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0TaskInfo@th20@@QAE@XZ", target = 0x0041FD20 },
+  { offset = 0x33, type = "DIR32", symbol = "??_7KeyConfigTaskInf@th20@@6B@", target = 0x00570DD0 },
+  { offset = 0x48, type = "REL32", symbol = "??0Cursor@th20@@QAE@XZ", target = 0x004AEF00 },
+  { offset = 0xB9, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0xC7, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0xD5, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0xE3, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x12C, type = "DIR32", symbol = "$SG177377", target = 0x00570DDC },
+  { offset = 0x131, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x13D, type = "DIR32", symbol = "?current_keyconfig@th20@@3PAVKeyConfigTaskInf@1@A", target = 0x005C4D28 },
+]
+
+[units.keyconfig_destruct]
+source = "src/KeyConfigLifetime.cpp"
+object = "build/gptweb-keyconfig/KeyConfigLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::~KeyConfigTaskInf"]
+symbol = "??1KeyConfigTaskInf@th20@@UAE@XZ"
+target_address = 0x004C56B0
+size = 152
+compare_size = 157
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1KeyConfigTaskInf@th20@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7KeyConfigTaskInf@th20@@6B@", target = 0x00570DD0 },
+  { offset = 0x30, type = "DIR32", symbol = "$SG177385", target = 0x00570DF8 },
+  { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x4A, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x57, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x5C, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x62, type = "DIR32", symbol = "?current_keyconfig@th20@@3PAVKeyConfigTaskInf@1@A", target = 0x005C4D28 },
+  { offset = 0x6B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x70, type = "REL32", symbol = "?save_configuration@Graphics@th20@@QAEHXZ", target = 0x004DD910 },
+  { offset = 0x7C, type = "REL32", symbol = "??1Cursor@th20@@QAE@XZ", target = 0x004AFA70 },
+  { offset = 0x84, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.keyconfig_allocate]
+source = "src/KeyConfigLifetime.cpp"
+object = "build/gptweb-keyconfig/KeyConfigLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<KeyConfigTaskInf>"]
+symbol = "??$allocate_object@VKeyConfigTaskInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVKeyConfigTaskInf@1@PBD@Z"
+target_address = 0x004C5410
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@KeyConfigTaskInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0KeyConfigTaskInf@th20@@QAE@XZ", target = 0x004C5530 },
+]
+
+[units.keyconfig_create]
+source = "src/KeyConfigLifetime.cpp"
+object = "build/gptweb-keyconfig/KeyConfigLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_keyconfig_task"]
+symbol = "?create_keyconfig_task@th20@@YAPAVKeyConfigTaskInf@1@PBUVector3@1@@Z"
+target_address = 0x004C7CB0
+size = 92
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG177400", target = 0x00570E10 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VKeyConfigTaskInf@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVKeyConfigTaskInf@1@PBD@Z", target = 0x004C5410 },
+  { offset = 0x29, type = "REL32", symbol = "?initialize@KeyConfigTaskInf@th20@@QAEHPBUVector3@2@@Z", target = 0x004C58D0 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$release_object@VKeyConfigTaskInf@th20@@@DiagnosticAllocator@th20@@QAEXPAVKeyConfigTaskInf@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.keyconfig_initialize]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::initialize"]
+symbol = "?initialize@KeyConfigTaskInf@th20@@QAEHPBUVector3@2@@Z"
+target_address = 0x004C58D0
+size = 192
+relocations = [
+  { offset = 0xE, type = "DIR32", symbol = "?keyconfig_update_callback@th20@@YAHPAX@Z", target = 0x004C5D70 },
+  { offset = 0x15, type = "REL32", symbol = "?register_update@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004122C0 },
+  { offset = 0x27, type = "DIR32", symbol = "?keyconfig_draw_callback@th20@@YAHPAX@Z", target = 0x004C5D80 },
+  { offset = 0x2E, type = "REL32", symbol = "?register_draw@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412360 },
+  { offset = 0x51, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
+  { offset = 0x64, type = "REL32", symbol = "?set_wrapping@Cursor@th20@@QAEXH@Z", target = 0x004BFBE0 },
+  { offset = 0x74, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0xB4, type = "REL32", symbol = "?change_mode@KeyConfigTaskInf@th20@@QAEXH@Z", target = 0x004C61D0 },
+]
+
+[units.keyconfig_update]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::update"]
+symbol = "?update@KeyConfigTaskInf@th20@@QAEHXZ"
+target_address = 0x004C5790
+size = 201
+compare_size = 220
+relocations = [
+  { offset = 0x21, type = "DIR32", symbol = "$LN11", target = 0x004C585C },
+  { offset = 0x2B, type = "REL32", symbol = "?change_mode@KeyConfigTaskInf@th20@@QAEXH@Z", target = 0x004C61D0 },
+  { offset = 0x36, type = "REL32", symbol = "?update_devices@KeyConfigTaskInf@th20@@QAEHXZ", target = 0x004C7160 },
+  { offset = 0x41, type = "REL32", symbol = "?update_bindings@KeyConfigTaskInf@th20@@QAEHXZ", target = 0x004C6230 },
+  { offset = 0x59, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x69, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
+  { offset = 0x88, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x9F, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+  { offset = 0xBB, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+  { offset = 0xCC, type = "DIR32", symbol = "$LN4", target = 0x004C57B5 },
+  { offset = 0xD0, type = "DIR32", symbol = "$LN5", target = 0x004C57C2 },
+  { offset = 0xD4, type = "DIR32", symbol = "$LN6", target = 0x004C57CD },
+  { offset = 0xD8, type = "DIR32", symbol = "$LN7", target = 0x004C57D8 },
+]
+
+[units.keyconfig_draw]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::draw"]
+symbol = "?draw@KeyConfigTaskInf@th20@@QAEHXZ"
+target_address = 0x004C5870
+size = 92
+relocations = [
+  { offset = 0x29, type = "REL32", symbol = "?draw_devices@KeyConfigTaskInf@th20@@QAEXXZ", target = 0x004C7770 },
+  { offset = 0x34, type = "REL32", symbol = "?draw_bindings@KeyConfigTaskInf@th20@@QAEXXZ", target = 0x004C6B30 },
+  { offset = 0x3D, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x42, type = "REL32", symbol = "?set_font@AsciiInf@th20@@QAEXH@Z", target = 0x00488B00 },
+  { offset = 0x4A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x4F, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+]
+
+[units.keyconfig_change_substate]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::change_substate"]
+symbol = "?change_substate@KeyConfigTaskInf@th20@@QAEXH@Z"
+target_address = 0x004C61A0
+size = 42
+relocations = [
+  { offset = 0x1F, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.keyconfig_change_mode]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::KeyConfigTaskInf::change_mode"]
+symbol = "?change_mode@KeyConfigTaskInf@th20@@QAEXH@Z"
+target_address = 0x004C61D0
+size = 55
+relocations = [
+  { offset = 0x2C, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.keyconfig_update_callback]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::keyconfig_update_callback"]
+symbol = "?keyconfig_update_callback@th20@@YAHPAX@Z"
+target_address = 0x004C5D70
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update@KeyConfigTaskInf@th20@@QAEHXZ", target = 0x004C5790 },
+]
+
+[units.keyconfig_draw_callback]
+source = "src/KeyConfigTask.cpp"
+object = "build/gptweb-keyconfig/KeyConfigTask.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::keyconfig_draw_callback"]
+symbol = "?keyconfig_draw_callback@th20@@YAHPAX@Z"
+target_address = 0x004C5D80
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw@KeyConfigTaskInf@th20@@QAEHXZ", target = 0x004C5870 },
 ]

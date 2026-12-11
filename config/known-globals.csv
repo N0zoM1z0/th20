@@ -116,3 +116,4 @@ address,name,module,confidence,evidence
 0x0056F680,th20::menu_entry_shake,Option,high,GPTWEB/OPTION-DRAW; 80 native float bytes verified
 0x005AFE88,th20::option_labels,Option,high,GPTWEB/OPTION-DRAW; six native text pointers and literals verified
 0x005AFEB0,th20::option_display_descriptions,Option,high,GPTWEB/OPTION-DRAW; ten native CP932 description pointers and literals verified
+0x005C4D28,th20::current_keyconfig,KeyConfig,high,GPTWEB/KEYCONFIG-LIFETIME; original publication and retirement

@@ -1,17 +1,17 @@
 #include "OptionTaskInf.hpp"
+#include "KeyConfigTaskInf.hpp"
 #include "TextLine.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c4d28;
 extern const char* option_labels[6];
 extern const char* option_display_descriptions[10];
 extern const float native_one;
 void style_menu_entry(Vector3*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
 
 std::int32_t OptionTaskInf::draw() {
-    if (native_scene_task_5c4d28)
+    if (current_keyconfig)
         return 1;
     current_ascii->set_font(7);
     Vector3 point = position;

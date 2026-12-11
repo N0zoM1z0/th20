@@ -1,4 +1,5 @@
 #include "OptionTaskInf.hpp"
+#include "KeyConfigTaskInf.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
 #include "InputState.hpp"
@@ -6,17 +7,14 @@
 #include "NativeScreenEffect.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c4d28;
 extern InputButtonState* process_input_views[4];
-class KeyConfigTaskInf;
-KeyConfigTaskInf* create_keyconfig_task(const Vector3* position);
 void release_scene_task_4217c0(void* task);
 
 #define OPTION_REPEAT(mask) (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->repeated_or_pressed(mask) : 0)
 #define OPTION_PRESS(mask) (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(mask) : 0)
 
 std::int32_t OptionTaskInf::update() {
-    if (native_scene_task_5c4d28)
+    if (current_keyconfig)
         return 1;
     switch (state) {
     case 0:
