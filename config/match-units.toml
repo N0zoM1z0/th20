@@ -55364,3 +55364,43 @@ relocations = [
   { offset = 0x25, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x2A, type = "REL32", symbol = "?set_handle_scale@AnimationPoolOwner@th20@@QAEXIMM@Z", target = 0x00450670 },
 ]
+
+[units.bomb_controller_start]
+source = "src/BombControllerStart.cpp"
+object = "build/gptweb-bomb-start/BombControllerStart.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BombController::start_bomb"]
+symbol = "?start_bomb@BombController@th20@@QAEHXZ"
+target_address = 0x00477E30
+size = 199
+relocations = [
+  { offset = 0x12, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x17, type = "REL32", symbol = "??$release_object@VBomb@th20@@@DiagnosticAllocator@th20@@QAEXPAVBomb@1@@Z", target = 0x0041F7C0 },
+  { offset = 0x2C, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x33, type = "REL32", symbol = "?field_08_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
+  { offset = 0x3A, type = "DIR32", symbol = "?bomb_factories@th20@@3PAP6APAVBomb@1@H@ZA", target = 0x005AEFEC },
+  { offset = 0x91, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x9C, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0xA3, type = "REL32", symbol = "?consume_bomb@PlayerRecord@th20@@QAEXXZ", target = 0x004E1710 },
+  { offset = 0xAA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xBD, type = "REL32", symbol = "?add_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x00477F60 },
+]
+
+[units.player_record_consume_bomb]
+source = "src/BombControllerStart.cpp"
+object = "build/gptweb-bomb-start/BombControllerStart.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::consume_bomb"]
+symbol = "?consume_bomb@PlayerRecord@th20@@QAEXXZ"
+target_address = 0x004E1710
+size = 161
+relocations = [
+  { offset = 0x3B, type = "REL32", symbol = "?clamped_field_d8@PlayerRecord@th20@@QAEHXZ", target = 0x004B7E20 },
+  { offset = 0x4E, type = "REL32", symbol = "?clamped_field_d8@PlayerRecord@th20@@QAEHXZ", target = 0x004B7E20 },
+  { offset = 0x5D, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x68, type = "REL32", symbol = "?clamped_field_d8@PlayerRecord@th20@@QAEHXZ", target = 0x004B7E20 },
+  { offset = 0x73, type = "REL32", symbol = "?clamped_field_d0@PlayerRecord@th20@@QAEHXZ", target = 0x004B7E70 },
+  { offset = 0x7E, type = "REL32", symbol = "?clamped_field_cc@PlayerRecord@th20@@QAEHXZ", target = 0x00477FF0 },
+  { offset = 0x93, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x98, type = "REL32", symbol = "?update_progress_handles_6c@FrontInf@th20@@QAEXHHH@Z", target = 0x004B8650 },
+]

@@ -1291,3 +1291,5 @@ address,name,module,confidence,evidence
 0x00450670,th20::AnimationPoolOwner::set_handle_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004506B0,th20::AnimationHandle::set_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004F7210,th20::PlayerFeedback::update,PlayerFeedback,high,GPTWEB/PLAYER-FEEDBACK-UPDATE; native Player state frame receiver and actual feedback draw/storage consumers; complete source probe
+0x00477E30,th20::BombController::start_bomb,Bomb,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
+0x004E1710,th20::PlayerRecord::consume_bomb,PlayerRecord,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"

@@ -1130,3 +1130,12 @@ The distinct Player zero-vector storage is defined at the source level;
 its original single-use address remains an independent-binding question.
 The rebuilt Player state frame still has zero ordinary-byte differences
 across its 4,072-byte contribution. Five symbol bindings remain open.
+
+BombController::start_bomb at 0x00477E30 and PlayerRecord::consume_bomb
+at 0x004E1710 now pass 199/161-byte strict replay. The native writable
+two-entry factory table at 0x005AEFEC has two independently checked
+HIGHLOW entries; the candidate table contains both actual character
+factory references, whose definitions remain open. All 666 prior units
+in 111 affected PlayerRecord header providers passed after resuming
+the interrupted batch. No whole-runtime linkage is claimed.
+Evidence: .analysis/gptweb-bomb-start/.

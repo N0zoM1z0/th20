@@ -2753,3 +2753,5 @@ th20::DamageHandle::enable_damage_flag4
 th20::AnimationPoolOwner::set_handle_scale
 th20::AnimationHandle::set_scale
 th20::PlayerFeedback::update
+th20::BombController::start_bomb
+th20::PlayerRecord::consume_bomb

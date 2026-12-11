@@ -75,3 +75,4 @@ address,name,module,confidence,evidence
 0x0056C8DC,th20::native_font_size_56c8dc,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x00570560,th20::native_radius_margin_minimum,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x0056ED14,th20::native_frame_origin_y,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x005AEFEC,th20::bomb_factories,Bomb,high,Native writable two-entry factory table; original HIGHLOW slots target 0x0047A610 and 0x00479120; actual candidate COFF has both distinct function relocations.

@@ -88,6 +88,7 @@ struct PlayerRecord {
     std::int32_t consume_power(std::int32_t amount);
     std::int32_t clamped_field_d4();
     void set_field_cc_clamped(std::int32_t value);
+    void consume_bomb();
     void add_field_44(std::int32_t amount);
     void add_field_c8_clamped(std::int32_t amount);
     void add_field_74_clamped(std::int32_t amount);

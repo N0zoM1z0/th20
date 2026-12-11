@@ -2756,3 +2756,5 @@ th20::DamageHandle::enable_damage_flag4,0x004C1C10,function
 th20::AnimationPoolOwner::set_handle_scale,0x00450670,function
 th20::AnimationHandle::set_scale,0x004506B0,function
 th20::PlayerFeedback::update,0x004F7210,function
+th20::BombController::start_bomb,0x00477E30,function
+th20::PlayerRecord::consume_bomb,0x004E1710,function
