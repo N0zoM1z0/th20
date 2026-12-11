@@ -1463,3 +1463,7 @@ address,name,module,confidence,evidence
 0x004D8350,th20::loading_thread,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D85A0,th20::loading_update,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D85B0,th20::loading_draw,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
+0x0050ADC0,th20::DiagnosticAllocator::allocate_object<ProgressSaveManager>,ProgressSaveManager,high,"GPTWEB/PROGRESS-OWNER-LIFETIME; native complete owner allocation, class-key preclear, constructor failure EH and original global retirement"
+0x0050AD50,th20::DiagnosticAllocator::release_object<ProgressSaveManager>,ProgressSaveManager,high,"GPTWEB/PROGRESS-OWNER-LIFETIME; native complete owner allocation, class-key preclear, constructor failure EH and original global retirement"
+0x0050FCE0,th20::create_progress_save_manager,ProgressSaveManager,high,"GPTWEB/PROGRESS-OWNER-LIFETIME; native complete owner allocation, class-key preclear, constructor failure EH and original global retirement"
+0x0050FC10,th20::release_progress_save_manager,ProgressSaveManager,high,"GPTWEB/PROGRESS-OWNER-LIFETIME; native complete owner allocation, class-key preclear, constructor failure EH and original global retirement"

@@ -2927,3 +2927,7 @@ th20::LoadingInf::initialize
 th20::loading_thread
 th20::loading_update
 th20::loading_draw
+th20::DiagnosticAllocator::allocate_object<ProgressSaveManager>
+th20::DiagnosticAllocator::release_object<ProgressSaveManager>
+th20::create_progress_save_manager
+th20::release_progress_save_manager

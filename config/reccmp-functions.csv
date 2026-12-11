@@ -2929,3 +2929,7 @@ th20::LoadingInf::initialize,0x004D8220,function
 th20::loading_thread,0x004D8350,function
 th20::loading_update,0x004D85A0,function
 th20::loading_draw,0x004D85B0,function
+th20::DiagnosticAllocator::allocate_object<ProgressSaveManager>,0x0050ADC0,function
+th20::DiagnosticAllocator::release_object<ProgressSaveManager>,0x0050AD50,function
+th20::create_progress_save_manager,0x0050FCE0,function
+th20::release_progress_save_manager,0x0050FC10,function

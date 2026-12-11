@@ -7,7 +7,8 @@ namespace th20 {
 
 // Actual owner of current/backup records, their buffers and the file Worker.
 // +0x124284 is a 16-entry value stack; +0x124280 counts its entries.
-struct ProgressSaveManager {
+class ProgressSaveManager {
+public:
     ProgressSnapshot current, backup;
     std::int32_t field_124280=0;  // signed: the metadata check uses jle
     std::array<std::uint32_t, 16> field_124284{};
