@@ -2,6 +2,7 @@
 // DirectInput, XInput and shared input-history update.
 // WHOLE STRICT EXACT through canonical unit input_device_poll (3490B);
 // the InputInf manager and higher-level Player frame remain separate.
+#include "WindowState.hpp"
 #include "InputState.hpp"
 #include "InputInf.hpp"
 #include "Graphics.hpp"
@@ -13,10 +14,8 @@
 
 namespace th20 {
 extern InputInf* process_input_inf;
-// Storage owners for these original global variables have not yet been
-// reconstructed. Both addresses were independently read from the PE.
-extern std::uint8_t keyboard_input_enabled; // 0x005B67C0
-extern const std::uint32_t xinput_button_masks[]; // 0x005AE220
+// Native XInput masks shared with the system input configuration.
+extern std::uint32_t xinput_button_masks[20]; // 0x005AE220
 
 std::uint32_t InputDevice::poll() {
     std::uint32_t flags = 0;
@@ -30,7 +29,7 @@ std::uint32_t InputDevice::poll() {
 
     switch (kind) {
     case 0: {
-        if (keyboard_input_enabled != 0) {
+        if (window_state.active != 0) {
             GetKeyboardState(raw);
             if (initial_flags != flags)
                 process_input_inf->set_last_input_kind(kind);

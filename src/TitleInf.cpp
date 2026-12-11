@@ -1,4 +1,5 @@
 // TitleInf mode, handle-slot and callback members (original game/title.cpp).
+#include "WindowState.hpp"
 #include "TitleInf.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
@@ -39,8 +40,6 @@
 namespace th20 {
 
 extern InputInf* process_input_inf;
-extern std::uint32_t native_input_latch_5b8858;
-extern std::uint8_t keyboard_input_enabled;
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 extern const char native_front_resource_error_56f610[];
@@ -2319,7 +2318,7 @@ std::int32_t TitleInf::draw_frame() {
 
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state) {
     std::memset(state, 0, 0x100);
-    if (keyboard_input_enabled) {
+    if (window_state.active) {
         const HRESULT result =
             process_input_inf->keyboard_device()->GetDeviceState(0x100, state);
         if (result == DIERR_INPUTLOST)
@@ -2335,7 +2334,7 @@ void TitleInf::enable() {
     process_input_inf->initialize_devices();
     update_node->enable();
     draw_node->enable();
-    native_input_latch_5b8858 = 1;
+    window_state.input_latch = 1;
 }
 
 void TitleInf::set_mode(std::int32_t next) {

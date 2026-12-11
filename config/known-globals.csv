@@ -85,3 +85,4 @@ address,name,module,confidence,evidence
 0x005AE128,th20::display_mode_buttons,WindowApi,high,Ten original writable radio IDs in persisted mode order. All 40 initialized bytes independently verified.
 0x005AE1D0,th20::display_mode_scales,WindowApi,high,Ten writable scale choices in persisted mode order. All 40 initialized bytes independently verified.
 0x005AE1F8,th20::display_navigation_buttons,WindowApi,high,Ten writable radio IDs in controller navigation order. All 40 initialized bytes independently verified.
+0x005AE220,th20::xinput_button_masks,Input,high,Writable mask region bounded by the next referenced keyboard-code table at 0x005AE270. Twelve supported masks followed by eight zero words; maintained twenty-slot array matches all 80 initialized bytes.

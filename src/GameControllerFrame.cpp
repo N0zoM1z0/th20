@@ -1,3 +1,4 @@
+#include "WindowState.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "Graphics.hpp"
@@ -12,7 +13,6 @@
 namespace th20 {
 
 extern std::uint32_t native_renderer_async_mode_5c5888;
-extern std::uint32_t native_input_latch_5b8858;
 extern InputButtonState* process_input_views[4];
 extern void* native_scene_task_5c06a0;
 void release_scene_task_4217c0(void* task);
@@ -40,7 +40,7 @@ std::int32_t GameController::update() {
     }
     if (native_scene_task_5c06a0 && static_cast<StageResourceOwner*>(native_scene_task_5c06a0)->flag_3_value())
         release_scene_task_4217c0(native_scene_task_5c06a0);
-    if (frame_timer.equals(5)) native_input_latch_5b8858 = 2;
+    if (frame_timer.equals(5)) window_state.input_latch = 2;
     if (game_flags.bits >> 2 & 1u) {
         game_flags.bits |= 0x100u;
         return 1;

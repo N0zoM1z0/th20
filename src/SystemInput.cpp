@@ -8,6 +8,14 @@
 namespace th20 {
 extern InputButtonState process_button_states[4];
 JOYCAPSW joystick_caps[2]{};
+// The native file-backed mask region ends at the independently referenced
+// keyboard-code table. Only the first twelve slots name supported buttons.
+std::uint32_t xinput_button_masks[20] = {
+    XINPUT_GAMEPAD_A, XINPUT_GAMEPAD_B, XINPUT_GAMEPAD_X, XINPUT_GAMEPAD_Y,
+    XINPUT_GAMEPAD_LEFT_SHOULDER, XINPUT_GAMEPAD_RIGHT_SHOULDER,
+    0x10000u, 0x20000u, XINPUT_GAMEPAD_LEFT_THUMB, XINPUT_GAMEPAD_RIGHT_THUMB,
+    XINPUT_GAMEPAD_START, XINPUT_GAMEPAD_BACK
+};
 
 std::uint32_t map_input_mask(std::uint32_t* output, std::int16_t index,
                              std::uint32_t bit, std::uint32_t input) {

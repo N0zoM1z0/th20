@@ -1327,3 +1327,17 @@ match. All 141 prior units in 43 affected WindowState header providers pass.
 The original callback pairs array allocation with scalar sized deletion;
 this exact reconstruction retains that native mismatch and has not been
 runtime-tested. Evidence: .analysis/gptweb-startup-dialog/.
+
+InputDevice and Title keyboard reads now use the real WindowState::active
+byte at +0x68. The frame controller and screenshot use WindowState::flags
+at +0x2090, and GameController creation/frame/release plus Title activation
+use WindowState::input_latch at +0x2100. The screenshot uses the actual
+process_input_views array. This replaces unresolved duplicate global
+declarations with the real storage owner. The XInput mask region at
+0x005AE220 has twelve supported button masks and eight zero words before
+the independently referenced keyboard-code table at 0x005AE270. The
+maintained 20-slot writable array matches all 80 initialized bytes; its
+extent is inferred from this data boundary rather than a source declaration.
+All 66 affected units across eight providers pass, including the 3490-byte
+InputDevice poll and 45 Title units. The independent screenshot verifier
+also passes with the corrected object path and owner addends.

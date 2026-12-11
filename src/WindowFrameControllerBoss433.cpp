@@ -16,7 +16,6 @@ struct NativeAnimationPoolStagingView:AnimationPoolOwner {
 struct NativeTickGraphicsView {
     void setup_view_41dce0(int view);
 };
-extern std::uint32_t native_window_options_5b87e8;
 extern const double native_sched_one_56c468;
 extern const double native_sched_sixty_56c470;
 extern std::uint8_t native_frame_skip_5c4f84;
@@ -27,7 +26,7 @@ std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 #define VIEW() (*reinterpret_cast<NativeTickGraphicsView*>(&process_graphics))
 #define NOW() (reinterpret_cast<NativeCardWindowTimeView*>(this)->current_seconds_41cb10())
 std::int32_t NativeWindowFrameScheduleView::frame_controller_step_419c20() {
-    if ((native_window_options_5b87e8 >> 2) & 1) {
+    if ((window_state.flags.word >> 2) & 1) {
         while (WIN().current_time > WIN().next_update_time) {
             WIN().next_update_time = native_sched_one_56c468/native_sched_sixty_56c470+WIN().next_update_time;
         }

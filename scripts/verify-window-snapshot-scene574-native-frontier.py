@@ -17,7 +17,7 @@ HEAD=0x00419760
 SIZE=574
 SHA='12c08490acf889b9d6ef21f67e6f85051f7eeb7bc00bb7b576450899b48ead57'
 SYM='?update_scene_419760@NativeWindowFrameScheduleView@th20@@QAEXXZ'
-OBJ=R/'build/core1135-canonical/WindowSnapshotScene574.obj'
+OBJ=R/'build/gpt61-player-state-canonical/WindowSnapshotScene574.obj'
 NATIVE_E8={
  0x037:0x0041BFC0,0x06F:0x00419C00,0x0B2:0x00417CD0,
  0x0C9:0x00417E40,0x0D5:0x0041C2E0,0x120:0x0041F220,
@@ -54,8 +54,7 @@ DATA_ROLE={
  '__ehhandler$':0x00567F76,
  '___security_cookie':0x005B25C0,
  '?current_animation_pool@':0x005C0028,
- '?native_snapshot_input_bindings_5b889c@':0x005B889C,
- '?native_snapshot_options_5b87e8@':0x005B87E8,
+ '?process_input_views@':0x005B889C,
  '?window_state@':0x005B6758,
  '?native_snapshot_subdir_56caac@':0x0056CAAC,
  '?native_snapshot_pattern_56cabc@':0x0056CABC,

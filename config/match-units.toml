@@ -20252,16 +20252,16 @@ relocations = [
   { offset = 0x82, type = "REL32", symbol = "?routing_for_view@InputInf@th20@@QBEHH@Z", target = 0x00421990 },
   { offset = 0xBC, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
   { offset = 0xC1, type = "REL32", symbol = "?bindings_for_view@InputInf@th20@@QAEPAUInputBindings@2@H@Z", target = 0x004217F0 },
-  { offset = 0x104, type = "DIR32", symbol = "?keyboard_input_enabled@th20@@3EA", target = 0x005B67C0 },
+  { offset = 0x104, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x11F, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x0056C294 },
   { offset = 0x13A, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
   { offset = 0x13F, type = "REL32", symbol = "?set_last_input_kind@InputInf@th20@@QAEXH@Z", target = 0x0041DE90 },
   { offset = 0x6B7, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x6CD, type = "REL32", symbol = "_XInputGetState@8", target = 0x005406C6 },
-  { offset = 0x7F4, type = "DIR32", symbol = "?xinput_button_masks@th20@@3QBIB", target = 0x005AE220 },
-  { offset = 0x816, type = "DIR32", symbol = "?xinput_button_masks@th20@@3QBIB", target = 0x005AE220 },
-  { offset = 0x838, type = "DIR32", symbol = "?xinput_button_masks@th20@@3QBIB", target = 0x005AE220 },
-  { offset = 0x85A, type = "DIR32", symbol = "?xinput_button_masks@th20@@3QBIB", target = 0x005AE220 },
+  { offset = 0x7F4, type = "DIR32", symbol = "?xinput_button_masks@th20@@3PAIA", target = 0x005AE220 },
+  { offset = 0x816, type = "DIR32", symbol = "?xinput_button_masks@th20@@3PAIA", target = 0x005AE220 },
+  { offset = 0x838, type = "DIR32", symbol = "?xinput_button_masks@th20@@3PAIA", target = 0x005AE220 },
+  { offset = 0x85A, type = "DIR32", symbol = "?xinput_button_masks@th20@@3PAIA", target = 0x005AE220 },
   { offset = 0xA07, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
   { offset = 0xA0C, type = "REL32", symbol = "?set_last_input_kind@InputInf@th20@@QAEXH@Z", target = 0x0041DE90 },
   { offset = 0xAD1, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
@@ -29315,10 +29315,10 @@ relocations = [
   { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x33, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x38, type = "REL32", symbol = "?prepare_frame_41bfc0@NativeWindowCaptureRenderer@th20@@QAEXXZ", target = 0x0041BFC0 },
-  { offset = 0x4A, type = "DIR32", symbol = "?native_snapshot_input_bindings_5b889c@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
-  { offset = 0x5A, type = "DIR32", symbol = "?native_snapshot_input_bindings_5b889c@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x4A, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x5A, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
   { offset = 0x70, type = "REL32", symbol = "?pressed_bits@InputButtonState@th20@@QBEII@Z", target = 0x00419C00 },
-  { offset = 0x95, type = "DIR32", symbol = "?native_snapshot_options_5b87e8@th20@@3IA", target = 0x005B87E8 },
+  { offset = 0x95, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0xA8, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0xB3, type = "REL32", symbol = "??$?0$$BY0BAAA@D$0A@@path@filesystem@std@@QAE@AAY0BAAA@$$CBDW4format@012@@Z", target = 0x00417CD0 },
   { offset = 0xBF, type = "DIR32", symbol = "?native_snapshot_subdir_56caac@th20@@3QBDB", target = 0x0056CAAC },
@@ -29355,7 +29355,7 @@ symbol = "?frame_controller_step_419c20@NativeWindowFrameScheduleView@th20@@QAEH
 target_address = 0x00419C20
 size = 433
 relocations = [
-  { offset = 0xA, type = "DIR32", symbol = "?native_window_options_5b87e8@th20@@3IA", target = 0x005B87E8 },
+  { offset = 0xA, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x32, type = "DIR32", symbol = "?native_sched_one_56c468@th20@@3NB", target = 0x0056C468 },
   { offset = 0x3A, type = "DIR32", symbol = "?native_sched_sixty_56c470@th20@@3NB", target = 0x0056C470 },
   { offset = 0x58, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
@@ -39299,7 +39299,7 @@ symbol = "?destroy_game_controller_4bd3d0@th20@@YAXPAVGameController@1@@Z"
 target_address = 0x004BD3D0
 size = 52
 relocations = [
-  { offset = 0xC, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+  { offset = 0xC, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x20, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x25, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]
@@ -40432,7 +40432,7 @@ relocations = [
   { offset = 0x7, type = "DIR32", symbol = "$SG180170", target = 0x00570B8C },
   { offset = 0xD, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x12, type = "REL32", symbol = "??$allocate_object@VGameController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVGameController@1@PBD@Z", target = 0x004B9B10 },
-  { offset = 0x1B, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+  { offset = 0x1B, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x24, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x29, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0x43, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
@@ -41691,7 +41691,7 @@ relocations = [
   { offset = 0x18A, type = "DIR32", symbol = "?native_scene_task_5c06a0@th20@@3PAXA", target = 0x005C06A0 },
   { offset = 0x190, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0x1A6, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
-  { offset = 0x1B3, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+  { offset = 0x1B3, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x1F0, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x20E, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
   { offset = 0x21F, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
@@ -49279,7 +49279,7 @@ relocations = [
   { offset = 0xE, type = "REL32", symbol = "?initialize_devices@InputInf@th20@@QAEHXZ", target = 0x00420D80 },
   { offset = 0x19, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x24, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
-  { offset = 0x2A, type = "DIR32", symbol = "?native_input_latch_5b8858@th20@@3IA", target = 0x005B8858 },
+  { offset = 0x2A, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
 ]
 
 [units.title_set_mode]
@@ -49811,7 +49811,7 @@ target_address = 0x0051F310
 size = 168
 relocations = [
   { offset = 0x12, type = "REL32", symbol = "_memset", target = 0x00544760 },
-  { offset = 0x1C, type = "DIR32", symbol = "?keyboard_input_enabled@th20@@3EA", target = 0x005B67C0 },
+  { offset = 0x1C, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x26, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
   { offset = 0x2B, type = "REL32", symbol = "?keyboard_device@InputInf@th20@@QAEPAUIDirectInputDevice8W@@XZ", target = 0x0052C2A0 },
   { offset = 0x5B, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
