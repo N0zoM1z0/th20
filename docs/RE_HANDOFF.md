@@ -1889,6 +1889,38 @@ fields across these three functions were checked independently.
 
 Scoped cold replay passed 18, 36, 25 and 27 units respectively.
 Evidence: .analysis/gptweb-keyconfig/. Full-game linkage and runtime
-have not been exercised. Useful adjacent frontiers are the HelpInf
-scene, the remaining centered/ASCII text floating-point expression
-mismatches, and graphics device configuration.
+have not been exercised. The HelpInf scene is now reconstructed as described below. The
+remaining centered/ASCII text floating-point expression mismatches
+and graphics device configuration remain useful frontiers.
+
+### Help scene
+
+At `bcb5399e`, the native 0x140-byte HelpInf owns a Cursor, Timer,
+14 animation handles, page resource pointer and its 128-byte image
+name. Fifteen lifetime, resource loading, callback and animation
+operations match, including the 252-byte constructor, 154-byte
+destructor, native vtable and EH records. The original handle assignment
+and early return from unsuccessful ANM loading are retained. TitleInf
+and Graphics now use the actual typed current_help owner. The folded
+draw/enable and allocator support were independently compared without
+additional physical coverage credit.
+
+At `a37e4f17`, the 2,072-byte page navigation and resource-loading
+state machine matches its complete 2,096-byte contribution. All 99
+relocation fields and the six-entry switch table were verified.
+The image filename uses the native one-based page index. Independent
+direction exits and the original cancellation branch recover the
+native stage convergence without artificial instructions.
+
+Scoped cold replays passed 65/65 lifetime/consumer units and 21/21
+update-related units. Evidence: .analysis/gptweb-help/.
+
+Fifteen bounded ASCII width-expression/compiler-profile controls did
+not improve the five ordinary SSE register bytes in the 578-byte
+natural-conversion candidate; the maintained 574-byte source was
+restored. The 586-byte centered-text body remains nonexact in
+evaluation order. Four additional declarations of the first device
+refresh result all leave the same seven stack-home differences in
+the 697-byte configuration function. Neither source was changed.
+Full-game linkage, runtime, and independent Factory acceptance remain
+unverified.
