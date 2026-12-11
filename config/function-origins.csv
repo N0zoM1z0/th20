@@ -623,7 +623,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041BEA0,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string assignment grows before the wide copy; complete 148-byte body; original call at 0x0041BF29 in 0x0041BEA0.
 0x0041BF40,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; wide string assignment grows for an explicit source count; complete 120-byte body; original call at 0x0041BFAD in 0x0041BF40.
 0x0041BFC0,authored,AnimationTextureResources,authored,high,"CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md; unique 88B game Renderer four pending surface command retire loop, all original bytes/physical E8 relocation exact; genuine 439B blit callee previously whole exact and not re-credited"
-0x0041C020,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 188-byte body; 'th20 App' at original operand 0x0041C033, call 0x0041C03C to CreateMutexW."
+0x0041C020,authored,WindowApi,authored,high,"GPTWEB/STARTUP-INSTANCE; native main caller, actual mutex slot and User32/Kernel32 imports; complete locked compiler replay"
 0x0041C0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041C100,library,StlFilesystemPath,exclude,high,docs/ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md; wide character traits comparison selects the constant-evaluation or runtime comparison; complete 148-byte body; original call at 0x0041867F in 0x00418660.
 0x0041C1A0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 319-byte body; receiver 0x005C4D40 loaded at 0x0041C1B3, call site 0x0041C1B8, th20::Graphics::reference_rasterizer_enabled."

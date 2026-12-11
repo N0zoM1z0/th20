@@ -56958,3 +56958,28 @@ relocations = [
   { offset = 0x5F2, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
   { offset = 0x602, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.startup_instance_mutex]
+source = "src/StartupInstance.cpp"
+object = "build/gptweb-window-startup/StartupInstance.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::initialize_instance_mutex"]
+symbol = "?initialize_instance_mutex@th20@@YAHXZ"
+target_address = 0x0041C020
+size = 188
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x14, type = "DIR32", symbol = "$SG167612", target = 0x0056CD0C },
+  { offset = 0x1E, type = "DIR32", symbol = "__imp__CreateMutexW@12", target = 0x0056C114 },
+  { offset = 0x23, type = "DIR32", symbol = "?process_instance_mutex@th20@@3PAXA", target = 0x005B8890 },
+  { offset = 0x29, type = "DIR32", symbol = "__imp__GetLastError@0", target = 0x0056C130 },
+  { offset = 0x35, type = "DIR32", symbol = "$SG167615", target = 0x0056CD20 },
+  { offset = 0x3A, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x3F, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0x63, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x7A, type = "DIR32", symbol = "__imp__GetModuleFileNameW@12", target = 0x0056C10C },
+  { offset = 0x8C, type = "DIR32", symbol = "__imp__GetConsoleTitleW@8", target = 0x0056C04C },
+  { offset = 0x99, type = "DIR32", symbol = "__imp__GetStartupInfoW@4", target = 0x0056C110 },
+  { offset = 0xA0, type = "DIR32", symbol = "?process_instance_mutex@th20@@3PAXA", target = 0x005B8890 },
+  { offset = 0xB4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

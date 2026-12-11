@@ -2802,3 +2802,4 @@ th20::register_dialog_raw_input
 th20::read_startup_dialog_choices
 th20::startup_dialog_procedure
 th20::show_startup_dialog
+th20::initialize_instance_mutex
