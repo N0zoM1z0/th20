@@ -1180,10 +1180,10 @@ evaluation order, frame and child-loop shape without any padding.
 The 208.0f and 304.0f constants have unique aligned read-only native
 addresses. All three new exact units replay. The additive nonvirtual
 Animation header declarations preserve object layout; the captured
-regression closure is 309 providers / 1,033 prior units. At this
-checkpoint 616 distinct prior units have passed; the remaining 417
-must be resumed from .analysis/gptweb-marisa-bomb-next/remaining-sources.txt
-rather than repeating completed cold objects. No full runtime claim.
+regression closure is 309 providers / 1,033 prior units. All 1,033
+distinct prior units have passed, including the batches resumed
+after timeouts. Evidence: .analysis/gptweb-marisa-bomb-next/.
+No full runtime claim.
 
 Marisa's 500-byte start at 0x00478C00 now passes all 33 relocation
 fields and the complete body. The first spawn/bind/callback sequence
