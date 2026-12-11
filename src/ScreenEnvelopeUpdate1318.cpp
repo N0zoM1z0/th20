@@ -8,7 +8,7 @@
 namespace th20 {
 extern std::int32_t native_screen_stopped_5ba518;
 extern GameController* current_game_controller;
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern float native_texture_scale_5b8818;
 extern const float native_camera_min_z_56c8cc;
 extern const double native_unsigned_double_bias_56cdd0[2];
@@ -58,7 +58,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     }
     progress=static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_1c))*progress;
 
-    switch (native_polygon_random_5ba4c4.bounded(3)) {
+    switch (progress_random.bounded(3)) {
     case 0:
     default:
         process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=0.0f;
@@ -84,7 +84,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     }
     }
 
-    switch (native_polygon_random_5ba4c4.bounded(3)) {
+    switch (progress_random.bounded(3)) {
     case 0:
     default:
         process_graphics.viewports[3].points[2].y=0.0f;

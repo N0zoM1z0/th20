@@ -14,7 +14,7 @@
 #include <cstdint>
 #include <ranges>
 namespace th20 {
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 
 struct NativePolygonGeometryView {
@@ -34,7 +34,7 @@ void NativePolygonSegmentSlot::update_polygon_dynamics_45f670(float limit) {
 
     // Native std::views::drop(1) visits radii 1..61, with COMISS bounds.
     for (float& current_radius : reinterpret_cast<NativePolygonGeometryView*>(this)->radius | std::views::drop(1)) {
-        current_radius += native_polygon_random_5ba4c4.signed_unit() * native_two;
+        current_radius += progress_random.signed_unit() * native_two;
         if (current_radius > limit + native_four) {
             current_radius = limit + native_four;
         } else if (current_radius < limit - native_four) {

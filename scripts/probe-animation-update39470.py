@@ -346,7 +346,7 @@ def compile_candidate(original_targets):
  assert 'float sampled_outer_radius = (instruction->operand_flags & 8U) != 0' in case25
  assert '? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])' in case25
  assert 'local_4e8' not in case25 and 'local_4ec' not in case25
- assert 'local_75c = (sampled_outer_radius - local_4f0) * native_polygon_random_5ba4c4.signed_unit() + local_4f0;' in case25
+ assert 'local_75c = (sampled_outer_radius - local_4f0) * progress_random.signed_unit() + local_4f0;' in case25
  for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
   assert forbidden not in text,forbidden
  obj=ROOT/'build/gptweb-animation-vm-boss/AnimationUpdate39470.obj';obj.parent.mkdir(parents=True,exist_ok=True)
@@ -1381,7 +1381,7 @@ def compile_candidate(original_targets):
  assert sum(external_dir32.values())==CANDIDATE_EXTERNAL_DIR32,external_dir32
  expected_owner_relocations={
   '?default_timer_clock@th20@@3UClockScalar@1@A':7,
-  '?native_polygon_random_5ba4c4@th20@@3UGameRandom@1@A':6,
+  '?progress_random@th20@@3UGameRandom@1@A':6,
   '?current_game_controller@th20@@3PAVGameController@1@A':2,
   '?native_animation_zero_tangent@th20@@3UVector3@1@B':6,
   '?native_pi@th20@@3MB':8,

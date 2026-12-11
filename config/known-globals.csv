@@ -58,3 +58,4 @@ address,name,module,confidence,evidence
 0x005C06A8,th20::bullet_styles,BulletStyle,high,Original 50 writable 344-byte records; CRT initializer at 0x00401280 assigns 17200 bytes; real C++ BSS and typed startup records in BulletStyleData.cpp.
 0x0056D7C0,th20::native_screen_height_448_56d7c0,Constants,high,Native read-only 448.0f shared by Bullet reflection and wrapping and card and animation consumers; one source definition in NativeFloatGlobals.cpp.
 0x0056CDA4,th20::native_screen_rect_inner_width_384_56cda4,Constants,high,Native read-only 384.0f shared by Bullet reflection and wrapping and spawn bounds; one source definition in NativeFloatGlobals.cpp.
+0x005BA4C4,th20::progress_random,GameRandom,high,Native CRT slot 0x0056C3C0 calls stream-one initializer 0x00401100; shared Animation and progress consumers

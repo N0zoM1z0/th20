@@ -36,7 +36,7 @@ extern "C" {
 }
 
 extern GameController* current_game_controller;
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern const Vector3 native_animation_zero_tangent;
 extern const float native_zero_56e0e8, native_one, native_two, native_four;
 extern const float native_half, native_pi, native_negative_one;
@@ -362,7 +362,7 @@ LAB_0042b831:
               ((instruction->operand_flags & 1U) != 0
               ? this->integer_value((&instruction->first_operand)[0])
               : (&instruction->first_operand)[0]) +
-              native_polygon_random_5ba4c4.next() % ((instruction->operand_flags & 2U) != 0
+              progress_random.next() % ((instruction->operand_flags & 2U) != 0
               ? this->integer_value((&instruction->first_operand)[1])
               : (&instruction->first_operand)[1]));
         }
@@ -370,7 +370,7 @@ LAB_0042b831:
           sprite_index = ((instruction->operand_flags & 1U) != 0
               ? this->integer_value((&instruction->first_operand)[0])
               : (&instruction->first_operand)[0]) +
-              native_polygon_random_5ba4c4.next() % ((instruction->operand_flags & 2U) != 0
+              progress_random.next() % ((instruction->operand_flags & 2U) != 0
               ? this->integer_value((&instruction->first_operand)[1])
               : (&instruction->first_operand)[1]);
         }
@@ -2614,7 +2614,7 @@ LAB_0042df8e:
         else {
           local_4c0 = (&instruction->first_operand)[1];
         }
-        local_728 = native_polygon_random_5ba4c4.bounded(local_4c0);
+        local_728 = progress_random.bounded(local_4c0);
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_728;
         break;
       }
@@ -2627,7 +2627,7 @@ LAB_0042df8e:
         else {
           local_4c4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_72c = native_polygon_random_5ba4c4.range(local_4c4);
+        local_72c = progress_random.range(local_4c4);
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_72c;
         break;
       }
@@ -2746,8 +2746,8 @@ LAB_0042df8e:
         float sampled_outer_radius = (instruction->operand_flags & 8U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])
             : (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        local_75c = (sampled_outer_radius - local_4f0) * native_polygon_random_5ba4c4.signed_unit() + local_4f0;
-        local_760 = native_polygon_random_5ba4c4.radians();
+        local_75c = (sampled_outer_radius - local_4f0) * progress_random.signed_unit() + local_4f0;
+        local_760 = progress_random.radians();
         polar(*reinterpret_cast<Vector3*>(&local_c0),local_760,local_75c);
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_c0.x;
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = local_c0.y;

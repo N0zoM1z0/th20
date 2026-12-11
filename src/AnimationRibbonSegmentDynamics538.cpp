@@ -10,7 +10,7 @@
 #include "MotionMath.hpp"
 #include <cstdint>
 namespace th20 {
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 void NativeRibbonSegment::update_ribbon_45e800(float limit) {
     NativeRibbonScalarSpan* const radius = &radius_2d0;
@@ -19,7 +19,7 @@ void NativeRibbonSegment::update_ribbon_45e800(float limit) {
     auto* finish = radius->end_45dca0();
     for (; current != finish; ++current) {
         float* const active = current;
-        *active += native_polygon_random_5ba4c4.signed_unit() * native_two;
+        *active += progress_random.signed_unit() * native_two;
         if (*active > limit + native_four) {
             *active = limit + native_four;
         } else if (*active < limit - native_four) {

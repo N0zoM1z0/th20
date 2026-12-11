@@ -24,7 +24,7 @@
 
 namespace th20 {
 
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern GameRandom native_random_5ba4e0;
 extern GameRandom native_random_5ba4fc;
 extern template Animation* DiagnosticAllocator::allocate_object<Animation>(const char*);
@@ -153,7 +153,7 @@ std::int32_t __cdecl graphics_startup_4dd600(void*) {
     process_graphics.apply_render_offset();
     process_graphics.startup_seed = timeGetTime();
     script_random.seed(process_graphics.startup_seed);
-    native_polygon_random_5ba4c4.seed(process_graphics.startup_seed);
+    progress_random.seed(process_graphics.startup_seed);
     native_random_5ba4e0.seed(process_graphics.startup_seed >> 1);
     native_random_5ba4fc.seed(process_graphics.startup_seed / 3);
     create_task_4ac1a0();

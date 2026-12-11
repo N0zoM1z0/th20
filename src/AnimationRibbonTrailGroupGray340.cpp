@@ -4,14 +4,14 @@
 #include "GameRandom.hpp"
 #include <cstdint>
 namespace th20 {
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern const float native_pi;
 void __fastcall set_animation_flag_byte_01_zero(Animation* animation);
 struct NativeTrailRGBA {std::uint8_t r,g,b,a;};
 std::int32_t NativeRibbonTrailGroup::configure_gray_45e240(const Vector3& position, std::int32_t unused_token) {
     vertices_08[0].x=0.0f;
     vertices_08[0].y=0.0f;
-    angle_308=native_polygon_random_5ba4c4.range(native_pi);
+    angle_308=progress_random.range(native_pi);
     timer_30c = 1;
     std::int32_t tail_alpha=0;
     for (std::int32_t index=0;index<64;++index) {

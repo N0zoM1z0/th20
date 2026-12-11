@@ -10,7 +10,7 @@
 #include "Angle.hpp"
 #include <cstdint>
 namespace th20 {
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern const float native_five, native_four;
 struct ColorChannels { unsigned char r,g,b,a; };
 struct NativeRibbonGate { std::int32_t changed_45d030(); };
@@ -26,14 +26,14 @@ std::int32_t NativeRibbonTrailGroup::update() {
                     reinterpret_cast<ColorChannels*>(&reinterpret_cast<Vector3*>(&colors_208)->operator[](index))->a=0;
                 }
             }
-            float radius = native_polygon_random_5ba4c4.unit()*native_five + native_four;
+            float radius = progress_random.unit()*native_five + native_four;
             float direction=angle_308;
             Vector2* const point = &vertices_08[count];
             polar(*reinterpret_cast<Vector3*>(point), direction, radius);
             if (count>0) {
                 (void)(vertices_08[count] += vertices_08[count-1]);
             }
-            angle_308=add_angles(angle_308,native_polygon_random_5ba4c4.radians()/native_five);
+            angle_308=add_angles(angle_308,progress_random.radians()/native_five);
         }
     } else {
         return 1;

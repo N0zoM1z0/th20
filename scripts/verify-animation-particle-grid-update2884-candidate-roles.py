@@ -76,7 +76,7 @@ DATA_ROLES={
  '?native_particle_radius_300@':0x0056EC9C,
  '?native_particle_radius_150@':0x0056EC94,
  '$SG':0x0056EC84, # four original literal "effect" string references
- '?native_polygon_random_5ba4c4@':0x005BA4C4,
+ '?progress_random@':0x005BA4C4,
  '?native_particle_radius_50@':0x0056EC90,
  '?native_particle_radius_200@':0x0056EC98,
  '?native_particle_radius_100@':0x0056E04C,

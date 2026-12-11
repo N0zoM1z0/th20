@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 namespace th20 {
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_eight;
 extern const float native_sixteen, native_ribbon_color_bias224;
 void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
@@ -19,14 +19,14 @@ void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
     for (; color != color_end; ++color) {
         float* const active = color;
         *(reinterpret_cast<std::uint8_t*>(active) + 2) = static_cast<std::uint8_t>(
-            native_polygon_random_5ba4c4.signed_unit() * native_sixteen + native_ribbon_color_bias224);
+            progress_random.signed_unit() * native_sixteen + native_ribbon_color_bias224);
     }
     NativeRibbonScalarSpan* const radius = &radius_2d0;
     auto* current = reinterpret_cast<float*>(&reinterpret_cast<Motion*>(radius)->position_ref());
     auto* finish = radius->end_45dca0();
     for (; current != finish; ++current) {
         float* const active = current;
-        *active += native_polygon_random_5ba4c4.signed_unit() * native_two;
+        *active += progress_random.signed_unit() * native_two;
         if (*active > limit / native_four + limit) {
             *active = limit / native_four + limit;
         } else if (*active < limit - limit / native_four) {

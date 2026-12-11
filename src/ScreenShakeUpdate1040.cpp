@@ -7,7 +7,7 @@
 #include "GameRandom.hpp"
 #include <cstdint>
 namespace th20 {
-extern GameRandom native_polygon_random_5ba4c4;
+extern GameRandom progress_random;
 std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
     static_cast<NativeScreenInf*>(task)->timer_30++;
@@ -21,7 +21,7 @@ std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
     amplitude+=static_cast<float>(static_cast<std::int32_t>(
         static_cast<NativeScreenInf*>(task)->field_20));
 
-    switch (native_polygon_random_5ba4c4.bounded(3)) {
+    switch (progress_random.bounded(3)) {
     case 0:
     default:
         process_graphics.viewports[3].points[0].x=0.0f;
@@ -47,7 +47,7 @@ std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
     }
     }
 
-    switch (native_polygon_random_5ba4c4.bounded(3)) {
+    switch (progress_random.bounded(3)) {
     case 0:
     default:
         process_graphics.viewports[1].points[static_cast<NativeScreenInf*>(task)->view_40].y=0.0f;

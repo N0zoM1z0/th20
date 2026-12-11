@@ -683,6 +683,8 @@ def verify_parent_startup(native, candidate, functions, unit_targets, globals_by
     for name, data_symbol, native_data, data_size, ctor_symbol, native_ctor, native_entry, native_slot, size, absolute in (
         ("script_random", "?script_random@th20@@3UGameRandom@1@A", 0x005BA4A8, 28,
          "??0GameRandom@th20@@QAE@I@Z", 0x00422C50, 0x00401120, 0x0056C3BC, 18, 6),
+        ("progress_random", "?progress_random@th20@@3UGameRandom@1@A", 0x005BA4C4, 28,
+         "??0GameRandom@th20@@QAE@I@Z", 0x00422C50, 0x00401100, 0x0056C3C0, 18, 6),
         ("process_locks", "?process_locks@th20@@3VLockRegistry@1@A", 0x005C0240, 0x438,
          "??0LockRegistry@th20@@QAE@XZ", 0x00452E00, 0x00401240, 0x0056C3D8, 16, 4),
     ):
@@ -716,9 +718,9 @@ def verify_parent_startup(native, candidate, functions, unit_targets, globals_by
         struct.pack_into("<i", observed, relative, native_ctor - (native_entry + relative + 4))
         if original != observed:
             raise ValueError(f"startup initializer bytes differ: {name}")
-    if not (slots[0][0] < slots[1][0] and slots[0][1] < slots[1][1]):
+    if not all(a[0] < b[0] and a[1] < b[1] for a, b in zip(slots, slots[1:])):
         raise ValueError("random stream and lock registry CRT order differs")
-    print("parent startup: 34/34 initializer bytes, 8/8 CRT slot bytes; RNG/lock relative order matches")
+    print("parent startup: 52/52 initializer bytes, 12/12 CRT slot bytes; RNG/lock relative order matches")
 
 
 def verify_linked_laser_factory(native, candidate, unit_targets, globals_by_name, map_symbols):
