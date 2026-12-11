@@ -9,7 +9,7 @@
 namespace th20 {
 extern const float native_screen_duration_8_56d7bc;
 extern const float native_frame_origin_y;
-extern const float native_gameplay_width;
+extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float blue_reimu2_phase_follow_rate;
 extern const float blue_reimu2_phase_center_offset;
 
@@ -27,7 +27,7 @@ int StoneBlueReimu2Inf::update_phase() {
         phase_y -= (phase_y - target_y) * blue_reimu2_phase_follow_rate;
         Vector3 center(0.0f, phase_y, 0.0f);
         phase_animation.set_position_forward(center);
-        Vector3 dimensions(native_gameplay_width, native_frame_origin_y, 0.0f);
+        Vector3 dimensions(native_screen_rect_inner_width_384_56cda4, native_frame_origin_y, 0.0f);
         center.y += blue_reimu2_phase_center_offset;
         bullet_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
         laser_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);

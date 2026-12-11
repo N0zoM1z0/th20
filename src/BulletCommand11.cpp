@@ -11,7 +11,7 @@
 #include "BulletRayMath.hpp"
 
 namespace th20 {
-extern const float native_minus_384, native_minus_448, native_384, native_screen_height_448_56d7c0;
+extern const float native_minus_384, native_minus_448, native_screen_rect_inner_width_384_56cda4, native_screen_height_448_56d7c0;
 extern const float native_one, native_two, native_zero_56e0e8;
 extern const float native_minus_998, native_minus_999;
 
@@ -35,7 +35,7 @@ std::int32_t Bullet::advance_command11() {
             // load original 384.0f / 448.0f and initialize distinct local
             // stack slots -0x78 / -0x7C. No later instructions read them;
             // the original source-level scalar initializations survive /Od.
-            const float screen_half_width = native_384;
+            const float screen_half_width = native_screen_rect_inner_width_384_56cda4;
             const float screen_half_height = native_screen_height_448_56d7c0;
 
             corner.x = (native_minus_384 - animation->sprite_data()->extent_4c) / native_two - position.x;
@@ -44,7 +44,7 @@ std::int32_t Bullet::advance_command11() {
             crossed[0] = cross_components(direction,corner);
             projected[0] = dot_components(direction,corner);
 
-            corner.x = (native_384 + animation->sprite_data()->extent_4c) / native_two - position.x;
+            corner.x = (native_screen_rect_inner_width_384_56cda4 + animation->sprite_data()->extent_4c) / native_two - position.x;
             corner.y = (native_screen_height_448_56d7c0 / native_two + (native_minus_448 - animation->sprite_data()->extent_48) / native_two) - position.y;
             normalize_vector2(corner,corner);
             crossed[1] = cross_components(direction,corner);
@@ -56,7 +56,7 @@ std::int32_t Bullet::advance_command11() {
             crossed[2] = cross_components(direction,corner);
             projected[2] = dot_components(direction,corner);
 
-            corner.x = (native_384 + animation->sprite_data()->extent_4c) / native_two - position.x;
+            corner.x = (native_screen_rect_inner_width_384_56cda4 + animation->sprite_data()->extent_4c) / native_two - position.x;
             corner.y = (native_screen_height_448_56d7c0 / native_two + (native_screen_height_448_56d7c0 + animation->sprite_data()->extent_48) / native_two) - position.y;
             normalize_vector2(corner,corner);
             crossed[3] = cross_components(direction,corner);

@@ -6,7 +6,7 @@
 namespace th20 {
 extern const float native_two;
 extern const float native_screen_height_448_56d7c0;
-extern const float native_gameplay_width;
+extern const float native_screen_rect_inner_width_384_56cda4;
 std::int32_t BulletController::cancel_in_rectangle(const Vector3& center,
     const Vector3& dimensions, float direction, std::int32_t mode, std::uint32_t effects) {
     Vector3 start;
@@ -29,7 +29,7 @@ std::int32_t BulletController::cancel_in_rectangle(const Vector3& center,
                                                bullet->position.x, bullet->position.y,
                                                bullet->size.x * bullet->scale) &&
                   geometry::rectangle_circle(0.0f, native_screen_height_448_56d7c0 / native_two,
-                                               native_gameplay_width, native_screen_height_448_56d7c0,
+                                               native_screen_rect_inner_width_384_56cda4, native_screen_height_448_56d7c0,
                                                0.0f, bullet->position.x,
                                                bullet->position.y,
                                                bullet->size.x * bullet->scale))) continue;

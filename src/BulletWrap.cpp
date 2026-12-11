@@ -7,7 +7,7 @@
 #include "BulletWrapBounds.hpp"
 #include "SoundInf.hpp"
 namespace th20 {
-extern const float native_screen_height_448_56d7c0,native_384,native_minus_384,native_two;
+extern const float native_screen_height_448_56d7c0,native_screen_rect_inner_width_384_56cda4,native_minus_384,native_two;
 std::int32_t Bullet::wrap_screen() {
     std::int32_t hit=0;
     const float height=animation->sprite_data()->extent_48;
@@ -28,14 +28,14 @@ std::int32_t Bullet::wrap_screen() {
             goto wrapped;
 }
         if ((commands.at(6).word_38 & 4) && position.x<native_minus_384/native_two) {
-            float extent=native_384+animation->sprite_data()->extent_4c;
+            float extent=native_screen_rect_inner_width_384_56cda4+animation->sprite_data()->extent_4c;
             float old=position.x;
             position.x=old+extent;
             hit=1;
             goto wrapped;
 }
-        if ((commands.at(6).word_38 & 8) && position.x>native_384/native_two) {
-            float extent=native_384+animation->sprite_data()->extent_4c;
+        if ((commands.at(6).word_38 & 8) && position.x>native_screen_rect_inner_width_384_56cda4/native_two) {
+            float extent=native_screen_rect_inner_width_384_56cda4+animation->sprite_data()->extent_4c;
             float old=position.x;
             position.x=old-extent;
             hit=1;
