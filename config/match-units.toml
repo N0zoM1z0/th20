@@ -54140,3 +54140,14 @@ relocations = [
   { offset = 0x11, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x0040B980 },
   { offset = 0x1F, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x0040B980 },
 ]
+
+# Native Infinite Laser virtual position setter updates both live and parameter position.
+[units.laser_infinite_set_position]
+source = "src/LaserCommandMethods.cpp"
+object = "build/gpt61-player-state-canonical/LaserCommandMethods.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::LaserInfiniteInf::set_position"]
+symbol = "?set_position@LaserInfiniteInf@th20@@UAEXABUVector3@2@@Z"
+target_address = 0x004D7D80
+size = 68
+relocations = []

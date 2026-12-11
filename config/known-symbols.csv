@@ -1253,3 +1253,4 @@ address,name,module,confidence,evidence
 0x00485920,th20::PlayerRecord::bullet_graze_count,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x00486430,th20::PlayerRecord::set_bullet_graze,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x004D8DA0,th20::Graphics::~Graphics,Graphics,high,GPTWEB/GRAPHICS-LIFETIME; native atexit invoker 0x0056B3F0 and complete locked compiler replay
+0x004D7D80,th20::LaserInfiniteInf::set_position,LaserInfiniteInf,high,GPTWEB/INFINITE-POSITION; native vtable 0x005712E8 slot 0 and complete locked compiler replay

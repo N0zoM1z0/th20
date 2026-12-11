@@ -2713,3 +2713,4 @@ th20::PlayerRecord::add_bullet_graze
 th20::PlayerRecord::bullet_graze_count
 th20::PlayerRecord::set_bullet_graze
 th20::Graphics::~Graphics
+th20::LaserInfiniteInf::set_position

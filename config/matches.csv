@@ -2178,3 +2178,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00484850,th20::PlayerRecord::add_bullet_graze,87,matching,100.00,player_record_add_bullet_graze,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x00485920,th20::PlayerRecord::bullet_graze_count,73,matching,100.00,player_record_bullet_graze_count,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x00486430,th20::PlayerRecord::set_bullet_graze,78,matching,100.00,player_record_set_bullet_graze,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
+0x004D7D80,th20::LaserInfiniteInf::set_position,68,matching,100.00,laser_infinite_set_position,GPTWEB/INFINITE-POSITION; native vtable 0x005712E8 slot 0 and complete locked compiler replay

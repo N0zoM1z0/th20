@@ -18,7 +18,7 @@ void Laser::set_handle(std::uint32_t value) { handle = value; }
 
 void LaserInfiniteInf::set_position(const Vector3& value) {
     position = value;
-    parameters.position = value;
+    parameters.position = position;
 }
 void LaserInfiniteInf::set_parameter_velocity(const Vector3& value) {
     parameters.velocity = value;
