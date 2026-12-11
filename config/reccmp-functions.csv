@@ -2733,3 +2733,4 @@ th20::StageResourceOwner::initialize_background,0x00473160,function
 th20::stage_background_update_callback,0x004739D0,function
 th20::StageResourceOwner::update,0x00472100,function
 th20::StageResourceOwner::update_objects,0x004739E0,function
+th20::StageBackgroundFogOwner::update_meshes,0x004722E0,function

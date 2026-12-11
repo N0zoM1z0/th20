@@ -54474,3 +54474,64 @@ relocations = [
   { offset = 0xE7, type = "DIR32", symbol = "?native_zero_56e0e8@th20@@3MB", target = 0x0056E0E8 },
   { offset = 0x119, type = "REL32", symbol = "?normalize_angle@th20@@YAMM@Z", target = 0x00438540 },
 ]
+
+[units.stage_resource_update_meshes]
+source = "src/StageResourceMeshUpdate.cpp"
+object = "build/gptweb-stage-mesh/StageResourceMeshUpdate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageBackgroundFogOwner::update_meshes"]
+symbol = "?update_meshes@StageBackgroundFogOwner@th20@@QAIXXZ"
+target_address = 0x004722E0
+size = 1375
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x5A, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0xA3, type = "DIR32", symbol = "?native_screen_height_128_56cd98@th20@@3MB", target = 0x0056CD98 },
+  { offset = 0xB1, type = "DIR32", symbol = "?native_screen_rect_inner_width_384_56cda4@th20@@3MB", target = 0x0056CDA4 },
+  { offset = 0xC8, type = "DIR32", symbol = "?native_mesh_origin_x_56fa6c@th20@@3MB", target = 0x0056FA6C },
+  { offset = 0xD5, type = "REL32", symbol = "?initialize@RenderMesh@th20@@QAEXMMMM@Z", target = 0x0049D850 },
+  { offset = 0x151, type = "DIR32", symbol = "?native_mesh_amplitude_24_56f7b4@th20@@3MB", target = 0x0056F7B4 },
+  { offset = 0x174, type = "DIR32", symbol = "?native_mesh_amplitude_24_56f7b4@th20@@3MB", target = 0x0056F7B4 },
+  { offset = 0x185, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x18E, type = "REL32", symbol = "?sine@scalar_math@th20@@YAMM@Z", target = 0x00439820 },
+  { offset = 0x1AB, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x1B4, type = "REL32", symbol = "?sine@scalar_math@th20@@YAMM@Z", target = 0x00439820 },
+  { offset = 0x210, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
+  { offset = 0x22E, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x236, type = "DIR32", symbol = "?native_mesh_phase_row_56fa24@th20@@3MB", target = 0x0056FA24 },
+  { offset = 0x244, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x263, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x26B, type = "DIR32", symbol = "?native_mesh_phase_column_56fa20@th20@@3MB", target = 0x0056FA20 },
+  { offset = 0x279, type = "REL32", symbol = "??ZAngle@th20@@QAEAAU01@M@Z", target = 0x00472060 },
+  { offset = 0x287, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x28F, type = "DIR32", symbol = "?native_mesh_frame_x_56fa28@th20@@3MB", target = 0x0056FA28 },
+  { offset = 0x2A7, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x2AF, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x2B7, type = "DIR32", symbol = "?native_eighty_56fa30@th20@@3MB", target = 0x0056FA30 },
+  { offset = 0x2CF, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x2FE, type = "DIR32", symbol = "?native_screen_height_448_56d7c0@th20@@3MB", target = 0x0056D7C0 },
+  { offset = 0x30C, type = "DIR32", symbol = "?native_screen_rect_inner_width_384_56cda4@th20@@3MB", target = 0x0056CDA4 },
+  { offset = 0x323, type = "DIR32", symbol = "?native_mesh_origin_x_56fa6c@th20@@3MB", target = 0x0056FA6C },
+  { offset = 0x330, type = "REL32", symbol = "?initialize@RenderMesh@th20@@QAEXMMMM@Z", target = 0x0049D850 },
+  { offset = 0x3AC, type = "DIR32", symbol = "?native_mesh_amplitude_24_56f7b4@th20@@3MB", target = 0x0056F7B4 },
+  { offset = 0x3CF, type = "DIR32", symbol = "?native_mesh_amplitude_24_56f7b4@th20@@3MB", target = 0x0056F7B4 },
+  { offset = 0x3E0, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x3E9, type = "REL32", symbol = "?sine@scalar_math@th20@@YAMM@Z", target = 0x00439820 },
+  { offset = 0x406, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x40F, type = "REL32", symbol = "?sine@scalar_math@th20@@YAMM@Z", target = 0x00439820 },
+  { offset = 0x46B, type = "REL32", symbol = "??YVector3@th20@@QAEAAU01@ABU01@@Z", target = 0x004296E0 },
+  { offset = 0x489, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x491, type = "DIR32", symbol = "?native_mesh_phase_row_56fa24@th20@@3MB", target = 0x0056FA24 },
+  { offset = 0x49F, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x4BE, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x4C6, type = "DIR32", symbol = "?native_mesh_phase_column_56fa20@th20@@3MB", target = 0x0056FA20 },
+  { offset = 0x4D4, type = "REL32", symbol = "??ZAngle@th20@@QAEAAU01@M@Z", target = 0x00472060 },
+  { offset = 0x4E2, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x4EA, type = "DIR32", symbol = "?native_mesh_frame_x_56fa28@th20@@3MB", target = 0x0056FA28 },
+  { offset = 0x502, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x50A, type = "DIR32", symbol = "?native_pi_56e0f0@th20@@3MB", target = 0x0056E0F0 },
+  { offset = 0x512, type = "DIR32", symbol = "?native_eighty_56fa30@th20@@3MB", target = 0x0056FA30 },
+  { offset = 0x52A, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x547, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x557, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

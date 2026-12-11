@@ -988,3 +988,14 @@ pointer and shared signed primitive advance, the original float-zero
 anchor and rotation bit. Its six relocation fields also match.
 The Stage VM and mesh updater remain separate nonexact callees.
 Evidence: .analysis/gptweb-stage-update/.
+
+The Stage mesh updater at 0x004722E0 now matches all 1,375 bytes and
+50 relocation fields. Its two modes have separate grid loops, with the
+native 128/448 heights, shared position pointer, real Angle phase copies,
+sine-derived displacement and direct stored-angle advancement. Mode 2
+uses the original postfix Timer increment. The typed scalar slot and
+Angle field corrections preserve the x86 layout. All 41 previously
+matched units in 14 affected header consumers pass; the nonexact script
+adapter compiles after preserving its raw phase-reset writes. The
+retired CPU fixture was updated for the field type but not run.
+Evidence: .analysis/gptweb-stage-mesh/.

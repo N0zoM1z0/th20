@@ -31,8 +31,8 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         state.fields_3294[11 + index] = std::bit_cast<std::uint32_t>(112.0f);
         state.fields_3294[13 + index] = std::bit_cast<std::uint32_t>(192.0f);
         state.fields_3294[15 + index] = 0xffffffffu;
-        state.mesh_phase_x[index] = 0.0f;
-        state.mesh_phase_y[index] = 0.0f;
+        state.mesh_phase_x[index].value = 0.0f;
+        state.mesh_phase_y[index].value = 0.0f;
         state.mesh_timers[index] = 0;
         current_animation_pool->select_view(index);
         if (native_zero_56e0e8 < 112.0f) {

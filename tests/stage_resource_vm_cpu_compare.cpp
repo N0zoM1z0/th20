@@ -316,8 +316,8 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         state.fields_3294[11 + index] = std::bit_cast<std::uint32_t>(112.0f);
         state.fields_3294[13 + index] = std::bit_cast<std::uint32_t>(192.0f);
         state.fields_3294[15 + index] = 0xffffffffu;
-        state.mesh_phase_x[index] = 0.0f;
-        state.mesh_phase_y[index] = 0.0f;
+        state.mesh_phase_x[index].value = 0.0f;
+        state.mesh_phase_y[index].value = 0.0f;
         state.mesh_timers[index] = 0;
         current_animation_pool->select_view(index);
     }
@@ -484,8 +484,8 @@ int wmain(int argc, wchar_t** argv) {
                     state.mesh_timers[index].current = static_cast<std::int32_t>(random());
                     state.mesh_timers[index].current_fraction = finite();
                     state.mesh_timers[index].flags = random();
-                    state.mesh_phase_x[index] = finite();
-                    state.mesh_phase_y[index] = finite();
+                    state.mesh_phase_x[index].value = finite();
+                    state.mesh_phase_y[index].value = finite();
                 }
             }
             const float rate_value = float(random() % 5) * 0.5f;
@@ -621,8 +621,8 @@ int wmain(int argc, wchar_t** argv) {
                 }
                 state.fields_3294[9 + index] = static_cast<std::uint32_t>(
                     reinterpret_cast<std::uintptr_t>(mesh_storage[index]));
-                state.mesh_phase_x[index] = float(random() % 6284u) / 1000.0f - 3.1415927f;
-                state.mesh_phase_y[index] = float(random() % 6284u) / 1000.0f - 3.1415927f;
+                state.mesh_phase_x[index].value = float(random() % 6284u) / 1000.0f - 3.1415927f;
+                state.mesh_phase_y[index].value = float(random() % 6284u) / 1000.0f - 3.1415927f;
                 state.mesh_timers[index].previous = static_cast<std::int32_t>(random());
                 state.mesh_timers[index].current = static_cast<std::int32_t>(random());
                 state.mesh_timers[index].current_fraction = finite();

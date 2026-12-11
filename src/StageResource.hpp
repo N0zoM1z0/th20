@@ -147,10 +147,12 @@ static_assert(offsetof(StageResourceInstructionHeader, arguments) == 0x8);
 struct StageBackgroundScriptScalars {
     std::uint32_t fields_before_cull_distance[8];
     float cull_distance_squared;
-    std::uint32_t fields_after_cull_distance[8];
+    std::uint32_t mesh_addresses[2];
+    std::uint32_t mesh_parameters[6];
 };
 static_assert(sizeof(StageBackgroundScriptScalars) == 0x44);
 static_assert(offsetof(StageBackgroundScriptScalars, cull_distance_squared) == 0x20);
+static_assert(offsetof(StageBackgroundScriptScalars, mesh_addresses) == 0x24);
 
 // Native ScriptState is the 0x3310-byte subobject at Background+0x10.
 // Its historical class/type spelling is still unresolved; this view names
@@ -175,8 +177,8 @@ struct StageBackgroundFogOwner {
         StageBackgroundScriptScalars scalars;
     };
     Timer mesh_timers[2];
-    float mesh_phase_x[2];
-    float mesh_phase_y[2];
+    Angle mesh_phase_x[2];
+    Angle mesh_phase_y[2];
     std::uint32_t mesh_mode;
     union {
         std::uint32_t overlay_color;
