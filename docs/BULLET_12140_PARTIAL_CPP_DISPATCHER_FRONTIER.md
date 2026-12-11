@@ -1,6 +1,26 @@
 # CORE/RECON-1140 through 1142 — natural-C++ source frontier for the 12,140B Bullet command Boss
 
-The original `Bullet::run_extended_commands()` at `0x0047DCF0` is **SOURCE-PRESENT, with all 34/34 primary command IDs represented, and still NONEXACT** in `src/BulletRunExtendedCommands.cpp`. Every original primary ID `0..33` has a maintained C++ case. The three original shared no-op IDs (5, 14, 28) retain their common advance behavior; the other 31 IDs have gameplay handlers. This is complete primary opcode source coverage, not a claim that the 12,140-byte parent is byte-exact.
+The original `Bullet::run_extended_commands()` at `0x0047DCF0` is **SOURCE-PRESENT**, with all 34/34 primary command IDs represented by maintained C++. Its current pinned-MSVC full-context LTCG candidate now has a complete **local relocation-replayed match** for the 12,140-byte parent body and its compiler-generated EH3 contribution; the latest focused evidence is recorded below. This is not canonical exact credit: `config/functions.csv` remains `reconstructed, 0.00`, there is no canonical parent unit in `config/match-units.toml`, and Factory currently exposes no TH20 `source_present` or `codegen_exact` claim for this function.
+
+Every original primary ID `0..33` has a maintained C++ case. The three original shared no-op IDs (5, 14, 28) retain their common advance behavior; the other 31 IDs have gameplay handlers.
+
+## 2026-12-11: complete local parent and EH3 relocation replay
+
+A fresh, function-scoped MSVC 19.44 full-context LTCG build of the maintained source and its actual dependency objects now passes `scripts/verify-bullet-run-extended-relocation-normalized.py`. The build is restricted to the parent, its C++14 sequencing helper, reflection/global/sound owners, and the required linked dependency objects; it is not a whole-game build or cold replay.
+
+The parent body replays to the original native addresses with zero byte differences:
+
+- 12,140/12,140 body bytes and 2,490/2,490 i386 instruction heads;
+- 210/210 direct E8 calls and 130/130 internal branch targets;
+- 1,127/1,127 ordered EBP/ESP references and the original `0x534` frame;
+- 38/38 HIGHLOW targets and 210/210 REL32 targets independently replayed;
+- all three native switch tables: 34/34, 8/8 and 11/11 destinations.
+
+The compiler-generated EH3 contribution is also independently replayed: 42-byte handler, 36-byte FuncInfo, 24-byte unwind table and three cleanup funclets (8-byte `shared_ptr<EtamaArgInf>`, 11-byte `LaserType0Parameters`, 11-byte `LaserType1Parameters`). This is 132/132 code/data bytes, with 5 HIGHLOW and 6 REL32 fields and all three cleanup actions matched.
+
+The parent’s `bullet_styles` references are now backed by the actual 50-entry writable BSS owner (`50 * 0x158` bytes) at native `0x005C06A8`. Both native and linked storage extents are checked for writable section ownership and zero-initialized backing. The native startup routine at `0x00401280` still owns the unresolved population of those records; this storage declaration does not claim that initializer is reconstructed.
+
+The focused structural, call-role, CRT-helper and full relocation/EH checks are diagnostic evidence only. Factory acceptance remains separate: TH20 is still registered with the `windows-pe-inventory-v1` adapter, has zero `source_present` and zero `codegen_exact` claims for this parent, and has no replay job. Do not promote this local result to canonical exactness.
 
 
 ## 2026-12-06: whole-parent E8 target multiset and switch aliases restored
@@ -87,6 +107,6 @@ The source compiles as an i386 COFF object with the repository's pinned MSVC pro
 
 The live original-PE verifier now checks the exact original E8 site/target sets for commands 9, 13, 18 and 24, as well as all 210 physical E8 calls in the parent. It independently verifies the three original switch tables (34+8+11 = 53 PE HIGHLOW pointers) and all 38 in-body HIGHLOW fields. It also parses the top-level `switch (command.opcode)` and requires every primary ID `0..33`.
 
-The original full dispatcher remains **NONEXACT**. Its 12,140 original body bytes, 38 body HIGHLOW fields, 210 E8 calls, and 53 switch-table HIGHLOW fields are not credited by this source. There is no canonical `match-units.toml` entry for the parent and no claim of whole-function exactness. The two original E8 targets still outside canonical strict source coverage are compiler runtime helpers (`__security_check_cookie` and `__allshl`); this does not make the parent link-complete or byte-exact.
+The original full dispatcher remains **not canonically accepted**. The maintained C++ now has a complete local parent-body and EH3 relocation replay, and the two CRT runtime targets (`__security_check_cookie` and `__allshl`) are independently linked and verified. However, the canonical ledger still records `reconstructed, 0.00`; there is no parent `match-units.toml` entry and no Factory-accepted `codegen_exact` receipt. Local byte equality, a clean commit, and these diagnostic scripts do not change that boundary.
 
-Next reconstruction work is whole-parent convergence: compare the current natural C++ against the 2,490-instruction original CFG, recover remaining compiler/SEH/stack lifetimes and exact call/relocation ordering, and extend the boundary into the 41,967B Enemy ECL dispatcher rather than stopping at leaf helpers.
+Next work is to obtain canonical TH20 replay registration and a fresh accepted `codegen_exact` receipt for this same parent. Do not expand the task into another function, mark this one exact, or run a whole-project cold replay before that receipt is accepted.
