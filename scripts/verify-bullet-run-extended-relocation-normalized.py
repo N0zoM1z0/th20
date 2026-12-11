@@ -265,6 +265,33 @@ def native_eh_handler(native_image: pefile.PE, native_bytes: bytes) -> int:
     return int(native_image.OPTIONAL_HEADER.ImageBase) + native_image.get_rva_from_offset(offset)
 
 
+def resolve_float_literal(
+    bits: int, candidate_image: pefile.PE, candidate_address: int,
+    native_image: pefile.PE, independent_targets: set[int],
+) -> int:
+    """Resolve a real32 symbol without reading the native relocation operand."""
+    pattern = struct.pack("<I", bits)
+    candidate_base = int(candidate_image.OPTIONAL_HEADER.ImageBase)
+    if candidate_image.get_data(candidate_address - candidate_base, 4) != pattern:
+        raise ValueError(f"candidate real32 contents differ for {bits:#010x}")
+    native_base = int(native_image.OPTIONAL_HEADER.ImageBase)
+    matches = set()
+    for section in native_image.sections:
+        if section.Name.rstrip(b"\0") != b".rdata":
+            continue
+        data = section.get_data()[:section.Misc_VirtualSize]
+        start = native_base + section.VirtualAddress
+        matches.update(start + offset for offset in range(0, len(data) - 3, 4)
+                       if data[offset:offset + 4] == pattern)
+    if independent_targets:
+        if not independent_targets <= matches:
+            raise ValueError(f"real32 anchor content differs for {bits:#010x}")
+        matches &= independent_targets
+    if len(matches) != 1:
+        raise ValueError(f"ambiguous native real32 {bits:#010x}: {sorted(matches)}")
+    return next(iter(matches))
+
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -307,11 +334,11 @@ def resolve_highlow_targets(
                 reason = "native PE security cookie"
             elif name.startswith("__real@"):
                 bits = int(name.split("@", 1)[1], 16)
-                expected = native_target
-                file_offset = native_image.get_offset_from_rva(native_target - native_base)
-                if struct.unpack_from("<I", native_image.__data__, file_offset)[0] != bits:
-                    expected = None
-                reason = "float literal content"
+                expected = resolve_float_literal(
+                    bits, candidate_image, candidate_target, native_image,
+                    unit_targets.get(name, set()),
+                )
+                reason = "independently located float literal"
             elif name in functions:
                 expected = functions[name]
                 reason = "function symbol"
