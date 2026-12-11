@@ -1008,6 +1008,12 @@ def verify_linked_animation_draw(native, candidate, map_symbols, receipt):
                                     units["bullet_controller_draw_groups"], "Bullet six-group draw")
     verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
                                     units["window_state_constructor"], "WindowState constructor")
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
+                                    units["animation_renderer_classification_action_806"], "Renderer layer classification")
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
+                                    units["graphics_set_render_state"], "Graphics render-state setter")
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
+                                    units["animation_draw_queue_flush_192"], "Animation draw queue flush")
 
     def linked(symbol):
         addresses = [a for a, names in map_symbols.items() if symbol in names]

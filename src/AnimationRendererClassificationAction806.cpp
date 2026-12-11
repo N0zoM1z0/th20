@@ -10,47 +10,49 @@
 #include "AnimationRuntimeOwner.hpp"
 #include <cstdint>
 namespace th20 {
+std::int32_t __fastcall graphics_disable_fog(Graphics*);
+std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 void AnimationPoolOwner::select_draw_layer(int identifier,int view_index) {
     if(identifier==0x29) {
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f720(3,view_index);
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_stage_4dda60();
+        process_graphics.set_mode_44f720(3,view_index);
+        graphics_disable_fog(&process_graphics);
         (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=view_index+1;
     } else if(identifier==0x2b || identifier==0x2c) {
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_clip_41dce0(3);
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_stage_4dda60();
+        process_graphics.set_clip_41dce0(3);
+        graphics_disable_fog(&process_graphics);
         (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=13;
     } else if(identifier<=2 || (identifier>=0x27 && identifier<=0x2a)) {
         (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=0;
     } else if(identifier<=5) {
         if((*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=view_index+1) {
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f720(0,view_index);
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_stage_4dda60();
+            process_graphics.set_mode_44f720(0,view_index);
+            graphics_disable_fog(&process_graphics);
             (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=view_index+1;
         }
     } else if(identifier<=0xb) {
         if((*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=view_index+3) {
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f720(0,view_index);
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_stage_4dda60();
+            process_graphics.set_mode_44f720(0,view_index);
+            graphics_disable_fog(&process_graphics);
             (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=view_index+3;
         }
     } else if(identifier<=0x13) {
         if((*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=view_index+5) {
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f720(0,view_index);
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_stage_4dda60();
+            process_graphics.set_mode_44f720(0,view_index);
+            graphics_disable_fog(&process_graphics);
             (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=view_index+5;
         }
     } else if(identifier<=0x17) {
         if((*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=view_index+7) {
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f700(1,view_index);
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_view_4ddf80();
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_render_state_4d9db0(0x17,8);
+            process_graphics.set_mode_44f700(1,view_index);
+            graphics_disable_depth_writes(&process_graphics);
+            process_graphics.set_render_state_4d9db0(0x17,8);
         }
     } else if(identifier<=0x19) {
         if((*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=9) {
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_clip_41dce0(4);
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_view_4ddf80();
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_render_state_4d9db0(0x17,8);
+            process_graphics.set_clip_41dce0(4);
+            graphics_disable_depth_writes(&process_graphics);
+            process_graphics.set_render_state_4d9db0(0x17,8);
             *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xc8)=0.0f;
             *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xcc)=0.0f;
             (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=9;
@@ -58,17 +60,17 @@ void AnimationPoolOwner::select_draw_layer(int identifier,int view_index) {
     } else if(identifier<=0x1f || (identifier>=0x22 && identifier<=0x24) ||
               (identifier>=0x2d && identifier<=0x30) || (identifier>=0x33 && identifier<=0x35)) {
         if((*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=10) {
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_clip_41dce0(2);
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_view_4ddf80();
-            reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_render_state_4d9db0(0x17,8);
+            process_graphics.set_clip_41dce0(2);
+            graphics_disable_depth_writes(&process_graphics);
+            process_graphics.set_render_state_4d9db0(0x17,8);
             *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xc8)=0.0f;
             *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xcc)=0.0f;
             (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=10;
         }
     } else if(((identifier>=0x20 && identifier<=0x21) || (identifier>=0x31 && identifier<=0x32)) && (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))!=view_index+11) {
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f700(5,view_index);
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_view_4ddf80();
-        reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_render_state_4d9db0(0x17,8);
+        process_graphics.set_mode_44f700(5,view_index);
+        graphics_disable_depth_writes(&process_graphics);
+        process_graphics.set_render_state_4d9db0(0x17,8);
         *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xc8)=0.0f;
         *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xcc)=0.0f;
         (*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6c0))=view_index+11;

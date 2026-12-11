@@ -910,3 +910,12 @@ method rather than disconnected view declarations. The new body and both
 relocations pass strict replay. The actual shared-header closure passed
 240/240 units in 86 providers, including the new leaf (38+27+58+53+64).
 Evidence: .analysis/gptweb-render-state-set/.
+
+The 806-byte Renderer layer classification now calls the existing fog and
+depth-write operations rather than unresolved reset aliases. The popup
+draw uses the same fog operation. Both changed providers passed all nine
+strict units. Seven additional providers (1,893 coverage bytes) resolve
+every direct classification role; the actual linked classification,
+render-state setter and draw-queue flush replay 806, 67 and 192 bytes
+respectively with their actual COFF addends. Evidence:
+.analysis/gptweb-classification-link/.

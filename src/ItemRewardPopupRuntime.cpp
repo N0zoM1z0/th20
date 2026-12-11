@@ -11,6 +11,7 @@
 #include "TextLine.hpp"
 
 namespace th20 {
+std::int32_t __fastcall graphics_disable_fog(Graphics*);
 
 extern const float popup_speed_decay_57178c;
 
@@ -71,7 +72,7 @@ std::int32_t ItemRewardPopupQueue::draw() {
     current_animation_pool->select_draw_layer(21, view_index);
     ScoreEntry* entry = entries;
     Vector3 position;
-    if (!process_graphics.fog_disabled()) process_graphics.reset_stage_4dda60();
+    if (!process_graphics.fog_disabled()) graphics_disable_fog(&process_graphics);
     std::int32_t i;
     for (i = 0; i < 13; ++i, ++entry) {
         if (!entry->active) continue;
