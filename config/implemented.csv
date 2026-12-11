@@ -2722,3 +2722,4 @@ th20::stage_background_late_callback
 th20::NativeRendererTintOwner::set_draw_tint
 th20::stage_background_early_callback
 th20::StageResourceOwner::draw_background_early
+th20::Interpolation<Vector3>::begin

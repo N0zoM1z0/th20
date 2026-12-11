@@ -1262,3 +1262,4 @@ address,name,module,confidence,evidence
 0x00477640,th20::NativeRendererTintOwner::set_draw_tint,AnimationPool,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00474870,th20::stage_background_early_callback,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00472D10,th20::StageResourceOwner::draw_background_early,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
+0x004395D0,th20::Interpolation<Vector3>::begin,Interpolation,high,GPTWEB/INTERPOLATION-BEGIN; independent Animation position and color callers and five existing native setter targets; complete locked compiler replay

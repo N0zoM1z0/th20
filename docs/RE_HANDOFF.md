@@ -954,3 +954,10 @@ internal branch edges; no code-exact credit is assigned to this body.
 The real 38-byte pool tint setter at 0x00477640 and the 13-byte callback
 at 0x00474870 are independently exact. The existing late pass and its
 callback also replay in the same affected object (4/4 exact units).
+
+The shared Vector3/IntegerTriple interpolation initialization head at
+0x004395D0 is now bound to its maintained template implementation.
+Independent Animation position/color callers and the five native
+setter/Timer anchors establish the full 100-byte strict Vector3 match.
+The IntegerTriple emission has the same complete structure and folded
+destinations; it adds no duplicate physical credit.

@@ -2725,3 +2725,4 @@ th20::stage_background_late_callback,0x00474860,function
 th20::NativeRendererTintOwner::set_draw_tint,0x00477640,function
 th20::stage_background_early_callback,0x00474870,function
 th20::StageResourceOwner::draw_background_early,0x00472D10,function
+th20::Interpolation<Vector3>::begin,0x004395D0,function
