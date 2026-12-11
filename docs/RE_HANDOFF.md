@@ -1246,3 +1246,12 @@ the earlier eleven lifecycle units and two leaves, both character
 factory definitions and the concrete Reimu virtual bodies are now
 present. The localized call views and full runtime linkage remain
 separate work. Evidence: .analysis/gptweb-reimu-bomb/.
+
+Fixed a source-file newline regression in AnimationParticleGridUpdate2884.cpp:
+the RNG-owner edit had serialized 163 physical line breaks as literal
+backslash-n characters inside a line comment, leaving the translation unit
+without its update definition. Restoring actual line breaks preserves the
+real progress_random owner and all existing C++ expressions. The scoped
+particle probe now emits the complete 2,888-byte candidate again, with
+99/99 call and 25/25 data roles verified. The original 2,884-byte function
+remains nonexact; no new exact credit is claimed.

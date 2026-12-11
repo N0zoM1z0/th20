@@ -19,4 +19,166 @@
 // compiler assigns those same roles four bytes lower; frame size itself matches.
 // The remaining frontier is local-slot coloring and two extra instructions,
 // not missing call/data roles. Keep the implementation natural C++; no padding.
-// Session -> Context -> EffectInfo -> AnimationFile -> spawn is the actual\n// resource chain, with the original four independently observed calls.\n// The native loop stage words are int32_t at +0x15E8; the 200 handles\n// and stage values use their real C++ array owners. The candidate frame is\n// 0x194 versus native 0x19C; x87/SSE argument lifetimes and some source/ABI\n// details remain.\n#include "NativeParticleGridGroup.hpp"\n#include "NativeAnimationInterpolationConfig.hpp"\n#include "Animation.hpp"\n#include "AnimationFile.hpp"\n#include "ItemResourceOwners.hpp"\n#include "ParticleEffectInfoLookup26.hpp"\n#include "NativeParticleSpawnFileView.hpp"\n#include "NativeParticleAnimationAccess.hpp"\n#include "GameRandom.hpp"\n#include "MotionMath.hpp"\n#include <cstdint>\nnamespace th20 {\nextern GameRandom progress_random;\nextern const float native_particle_radius_300, native_particle_radius_150;\nextern const float native_particle_radius_50, native_particle_radius_200;\nextern const float native_particle_radius_20, native_particle_radius_100;\nvoid normalize_vector3_45cf10(Vector3&,const Vector3&);\n\nint NativeParticleGridGroup::update() {\n    Vector3 basis, gradient, position, velocity, tangent;\n    int processed = 0;\n    int emission_index;\n    int effect_index=0;\n    Animation* child;\n    Vector3 center=animation->vector_5bc_ref();\n    extra_1920=center;\n    extra_1914=center;\n    extra_1908=center;\n    float angle=animation->rotation_z_value();\n    polar(basis,angle,native_particle_radius_300);\n    basis.z=0.0f;\n    extra_1914+=basis;\n    angle=animation->rotation_z_value();\n    angle+=animation->variables().particle_grid_angle_offset;\n    polar(basis,angle,native_particle_radius_150);\n    basis.z=0.0f;\n    extra_1908+=basis;\n    if (timer_1930.changed()) {\n        if (timer_1930.less_than(50)) {\n            emission_index=timer_1930 * 4;\n            // Physical original particle handle creation 1/4.\n            {\n                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);\n                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));\n                colors_08[emission_index+0]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);\n            }\n            // Physical original particle handle creation 2/4.\n            {\n                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);\n                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));\n                colors_08[emission_index+1]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);\n            }\n            // Physical original particle handle creation 3/4.\n            {\n                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);\n                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));\n                colors_08[emission_index+2]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);\n            }\n            // Physical original particle handle creation 4/4.\n            {\n                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);\n                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));\n                colors_08[emission_index+3]=file->spawn_45d210("effect",0x96,nullptr,0.0f,effect_index);\n            }\n            union { std::uint32_t word; AnimationColorChannels channels; } initial_color;\n            initial_color.word = reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0();\n            {\n                child=colors_08[emission_index+0].resolve();\n                if(child) {\n                    child->set_packed_color(initial_color.word);\n                    child->variables().particle_grid_count=animation->variables().particle_grid_count;\n                }\n            }\n            {\n                child=colors_08[emission_index+1].resolve();\n                if(child) {\n                    child->set_packed_color(initial_color.word);\n                    child->variables().particle_grid_count=animation->variables().particle_grid_count;\n                }\n            }\n            {\n                child=colors_08[emission_index+2].resolve();\n                if(child) {\n                    child->set_packed_color(initial_color.word);\n                    child->variables().particle_grid_count=animation->variables().particle_grid_count;\n                }\n            }\n            // Original immutable native fourth-emitter color transform:\n            // three low-order channels receive unsigned byte(300-channel).\n            initial_color.channels.red = static_cast<std::uint8_t>(300 - initial_color.channels.red);\n            initial_color.channels.green = static_cast<std::uint8_t>(300 - initial_color.channels.green);\n            initial_color.channels.blue = static_cast<std::uint8_t>(300 - initial_color.channels.blue);\n            {\n                child=colors_08[emission_index+3].resolve();\n                if(child) {\n                    child->set_packed_color(initial_color.word);\n                    child->variables().particle_grid_count=animation->variables().particle_grid_count;\n                }\n            }\n        }\n    }\n    for (int index=0;index<200;++index) {\n        child=colors_08[index].resolve();\n        if (!child) continue;\n        child->set_slowdown(animation->slowdown());\n        if (stages_15e8[index]==0) {\n            position=extra_1914;\n            polar(basis,progress_random.radians(),\n                  progress_random.unit()*native_particle_radius_150);\n            basis.z=0.0f;\n            position+=basis;\n            gradient=extra_1908;\n            polar(basis,progress_random.radians(),\n                  progress_random.unit()*native_particle_radius_50);\n            basis.z=0.0f;\n            gradient+=basis;\n            basis=gradient-position;\n            normalize_vector3_45cf10(velocity,basis);\n            basis=extra_1920-gradient;\n            normalize_vector3_45cf10(tangent,basis);\n            velocity+=tangent;\n            normalize_to_length(velocity,velocity,\n                progress_random.unit()*native_particle_radius_200+\n                native_particle_radius_200);\n            basis=gradient-position;\n            normalize_to_length(tangent,basis,\n                progress_random.unit()*native_particle_radius_100+\n                native_particle_radius_100);\n            reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(\n                static_cast<int>(animation->variables().particle_grid_count),position,tangent,gradient,velocity);\n            positions_328[index]=gradient;\n            vectors_c88[index]=velocity;\n            stages_15e8[index]=1;\n        } else {\n            if (reinterpret_cast<NativeParticleAnimationAccess*>(child)->age_45d0a0()\n                >= animation->variables().particle_grid_count+1 && stages_15e8[index]==1) {\n                gradient=animation->vector_5bc_ref();\n                polar(basis,progress_random.radians(),\n                    progress_random.unit()*native_particle_radius_20);\n                basis.z=0.0f;\n                gradient+=basis;\n                polar(tangent,progress_random.radians(),\n                    progress_random.unit()*native_particle_radius_20);\n                tangent.z=0.0f;\n                reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(\n                    static_cast<int>(animation->variables().particle_grid_count),\n                    positions_328[index],vectors_c88[index],gradient,tangent);\n                stages_15e8[index]=2;\n            }\n        }\n        ++processed;\n    }\n    if (!processed) return -1;\n    timer_1930++;\n    return 0;\n}\n}\n
+// Session -> Context -> EffectInfo -> AnimationFile -> spawn is the actual
+// resource chain, with the original four independently observed calls.
+// The native loop stage words are int32_t at +0x15E8; the 200 handles
+// and stage values use their real C++ array owners. The candidate frame is
+// 0x194 versus native 0x19C; x87/SSE argument lifetimes and some source/ABI
+// details remain.
+#include "NativeParticleGridGroup.hpp"
+#include "NativeAnimationInterpolationConfig.hpp"
+#include "Animation.hpp"
+#include "AnimationFile.hpp"
+#include "ItemResourceOwners.hpp"
+#include "ParticleEffectInfoLookup26.hpp"
+#include "NativeParticleSpawnFileView.hpp"
+#include "NativeParticleAnimationAccess.hpp"
+#include "GameRandom.hpp"
+#include "MotionMath.hpp"
+#include <cstdint>
+namespace th20 {
+extern GameRandom progress_random;
+extern const float native_particle_radius_300, native_particle_radius_150;
+extern const float native_particle_radius_50, native_particle_radius_200;
+extern const float native_particle_radius_20, native_particle_radius_100;
+void normalize_vector3_45cf10(Vector3&,const Vector3&);
+
+int NativeParticleGridGroup::update() {
+    Vector3 basis, gradient, position, velocity, tangent;
+    int processed = 0;
+    int emission_index;
+    int effect_index=0;
+    Animation* child;
+    Vector3 center=animation->vector_5bc_ref();
+    extra_1920=center;
+    extra_1914=center;
+    extra_1908=center;
+    float angle=animation->rotation_z_value();
+    polar(basis,angle,native_particle_radius_300);
+    basis.z=0.0f;
+    extra_1914+=basis;
+    angle=animation->rotation_z_value();
+    angle+=animation->variables().particle_grid_angle_offset;
+    polar(basis,angle,native_particle_radius_150);
+    basis.z=0.0f;
+    extra_1908+=basis;
+    if (timer_1930.changed()) {
+        if (timer_1930.less_than(50)) {
+            emission_index=timer_1930 * 4;
+            // Physical original particle handle creation 1/4.
+            {
+                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                colors_08[emission_index+0]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
+            }
+            // Physical original particle handle creation 2/4.
+            {
+                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                colors_08[emission_index+1]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
+            }
+            // Physical original particle handle creation 3/4.
+            {
+                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                colors_08[emission_index+2]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
+            }
+            // Physical original particle handle creation 4/4.
+            {
+                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                colors_08[emission_index+3]=file->spawn_45d210("effect",0x96,nullptr,0.0f,effect_index);
+            }
+            union { std::uint32_t word; AnimationColorChannels channels; } initial_color;
+            initial_color.word = reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0();
+            {
+                child=colors_08[emission_index+0].resolve();
+                if(child) {
+                    child->set_packed_color(initial_color.word);
+                    child->variables().particle_grid_count=animation->variables().particle_grid_count;
+                }
+            }
+            {
+                child=colors_08[emission_index+1].resolve();
+                if(child) {
+                    child->set_packed_color(initial_color.word);
+                    child->variables().particle_grid_count=animation->variables().particle_grid_count;
+                }
+            }
+            {
+                child=colors_08[emission_index+2].resolve();
+                if(child) {
+                    child->set_packed_color(initial_color.word);
+                    child->variables().particle_grid_count=animation->variables().particle_grid_count;
+                }
+            }
+            // Original immutable native fourth-emitter color transform:
+            // three low-order channels receive unsigned byte(300-channel).
+            initial_color.channels.red = static_cast<std::uint8_t>(300 - initial_color.channels.red);
+            initial_color.channels.green = static_cast<std::uint8_t>(300 - initial_color.channels.green);
+            initial_color.channels.blue = static_cast<std::uint8_t>(300 - initial_color.channels.blue);
+            {
+                child=colors_08[emission_index+3].resolve();
+                if(child) {
+                    child->set_packed_color(initial_color.word);
+                    child->variables().particle_grid_count=animation->variables().particle_grid_count;
+                }
+            }
+        }
+    }
+    for (int index=0;index<200;++index) {
+        child=colors_08[index].resolve();
+        if (!child) continue;
+        child->set_slowdown(animation->slowdown());
+        if (stages_15e8[index]==0) {
+            position=extra_1914;
+            polar(basis,progress_random.radians(),
+                  progress_random.unit()*native_particle_radius_150);
+            basis.z=0.0f;
+            position+=basis;
+            gradient=extra_1908;
+            polar(basis,progress_random.radians(),
+                  progress_random.unit()*native_particle_radius_50);
+            basis.z=0.0f;
+            gradient+=basis;
+            basis=gradient-position;
+            normalize_vector3_45cf10(velocity,basis);
+            basis=extra_1920-gradient;
+            normalize_vector3_45cf10(tangent,basis);
+            velocity+=tangent;
+            normalize_to_length(velocity,velocity,
+                progress_random.unit()*native_particle_radius_200+
+                native_particle_radius_200);
+            basis=gradient-position;
+            normalize_to_length(tangent,basis,
+                progress_random.unit()*native_particle_radius_100+
+                native_particle_radius_100);
+            reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(
+                static_cast<int>(animation->variables().particle_grid_count),position,tangent,gradient,velocity);
+            positions_328[index]=gradient;
+            vectors_c88[index]=velocity;
+            stages_15e8[index]=1;
+        } else {
+            if (reinterpret_cast<NativeParticleAnimationAccess*>(child)->age_45d0a0()
+                >= animation->variables().particle_grid_count+1 && stages_15e8[index]==1) {
+                gradient=animation->vector_5bc_ref();
+                polar(basis,progress_random.radians(),
+                    progress_random.unit()*native_particle_radius_20);
+                basis.z=0.0f;
+                gradient+=basis;
+                polar(tangent,progress_random.radians(),
+                    progress_random.unit()*native_particle_radius_20);
+                tangent.z=0.0f;
+                reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(
+                    static_cast<int>(animation->variables().particle_grid_count),
+                    positions_328[index],vectors_c88[index],gradient,tangent);
+                stages_15e8[index]=2;
+            }
+        }
+        ++processed;
+    }
+    if (!processed) return -1;
+    timer_1930++;
+    return 0;
+}
+}
