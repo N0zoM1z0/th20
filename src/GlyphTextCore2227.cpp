@@ -41,7 +41,7 @@ extern template NativeGlyphCanvasStorage* DiagnosticAllocator::allocate_object<
 // The native 542B canvas alpha processor and 2,245B outline compositor
 // are independently accounted for. This Boss invokes those real methods
 // rather than replacing their internals with approximations.
-std::uint64_t __cdecl native_text_core_415830(
+NativeTextDrawResult8 __cdecl native_text_core_415830(
     const NativeTextTransform4* transform, std::int32_t horizontal_offset,
     std::int32_t text_color_word, std::uint32_t outline_color, const char* formatted,
     IDirect3DBaseTexture9* texture, std::int32_t font, std::int32_t align,
@@ -181,12 +181,11 @@ std::uint64_t __cdecl native_text_core_415830(
                 completion_flag,callback});
 
     }
-    // The original result is the eight object-representation bytes of SIZE
-    // returned directly in i386 EDX:EAX. This MSVC x86-specific view avoids
-    // fabricating a non-native 64-bit shift helper in the function body.
+    // The measured SIZE is the original two-word return value. The x86 ABI
+    // returns this trivial aggregate in EDX:EAX.
 #if defined(_M_IX86)
-    static_assert(sizeof(SIZE)==sizeof(std::uint64_t));
+    static_assert(sizeof(SIZE)==sizeof(NativeTextDrawResult8));
 #endif
-    return *reinterpret_cast<const std::uint64_t*>(&extent);
+    return *reinterpret_cast<const NativeTextDrawResult8*>(&extent);
 }
 } // namespace th20

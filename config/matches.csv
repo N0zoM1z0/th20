@@ -2444,3 +2444,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004DFE00,th20::OptionTaskInf::update,2291,matching,100.00,option_state_update,"GPTWEB/OPTION-STATE; native mode mappings, input receiver and independent relocation identities"
 0x0046B590,th20::style_menu_entry,332,matching,100.00,menu_entry_style,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
 0x004E07B0,th20::OptionTaskInf::draw,1670,matching,100.00,option_state_draw,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
+0x0044FFF0,th20::NativeTextSubmitOwner::submit_text_44fff0,294,matching,100.00,ascii_text_submit_294,GPTWEB/TEXT-SUBMIT-AGGREGATE; typed GDI extent return and original complete cleanup
