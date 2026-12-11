@@ -80,17 +80,41 @@ bytes with the original palette and with a second palette supplied only
 to the bounded data-flow model. The output hash agrees with the earlier
 independent native audit. The generated CRT registration and real
 constructor target are checked; shifted palette and constructor targets
-are rejected. The candidate constructor is 40,923 bytes versus the
-original 38,669-byte compiler-generated initializer; this is a data
-restoration, not a byte-exact claim for that initializer or full game
-startup. Twelve existing units in the three affected focused providers
+are rejected. The candidate constructor is now 40,203 bytes versus the original
+38,669-byte compiler-generated initializer. Omitting the final two
+zero-valued fields in 120 disabled-color aggregates recovers the native
+value-initialization form and removes 720 candidate bytes while preserving
+both palette data replays. This remains a data restoration, not an
+initializer code-exact claim or a whole-game startup proof. Twelve existing units in the three affected focused providers
 pass (4,185 bytes). Private evidence: .analysis/bullet-style-data.
 
 All five dispatcher member references still resolve to the linked array.
 The three real32 constants (4, 990 and 999) are independently resolved
 from the candidate bits, original read-only data and existing native
 anchors. The active function remains 0x0047DCF0; checkpoints 16dfdd9a
-and 70ca1c60.
+and 70ca1c60. The subsequent value-initialization checkpoint is 77aa239b.
+
+The direct aggregate experiment using the omitted zero fields emits 38,619
+bytes under all three tested C++14/17/20 modes. Its full emitted contribution
+matches the original initializer after explicitly accounting for the five
+missing initial stores (50 original bytes): 3,959 HIGHLOW and 20 REL32 fields
+replay with independent palette, style, literal and memset anchors, and no
+remaining mapped byte differences. MSVC places the first five words
+(37, 0, 323, 336, 164) in file-backed storage instead of writing them at
+startup. Because the native object is entirely zero before initialization,
+this experiment is not installed or counted exact. Placement-new experiments
+also produced larger code and are rejected. Evidence is retained in
+.analysis/bullet-style-inplace/direct-aggregate-replay.json.
+
+The focused build now generates its C++14 compatibility headers into its
+private build directory from the installed locked toolchain. The previous
+generator missed one of the two signed/unsigned int128 constructor guards;
+both are now patched. All 19 regenerated headers are byte-identical to the
+previous working overlay; the actual helper includes 17 of them, and no
+C++20 translation unit includes the overlay. The full parent, owned switch
+tables, EH, and initialized style-data replays still pass after the fresh
+build. Checkpoint 72be757c. The ordinary COFF oracle and Factory acceptance
+policy are unchanged.
 
 The dispatcher also has 132/132 additional EH3 code/data bytes replayed:
 42-byte handler, three cleanup funclets (8/11/11 bytes), 36-byte FuncInfo,
