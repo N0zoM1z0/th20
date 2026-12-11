@@ -1,30 +1,4 @@
-// Original 2,884B particle-grid virtual Update at 0x0045C360.
-// Full game-owned C++ logic, SOURCE-PRESENT NONEXACT. Current /Od /Ob0
-// candidate is 2,888B/770 instructions with the native 0x19C stack frame.
-// It preserves 99/99 E8 targets and 25/25 DIR32 targets; 6/99 E8 sites
-// physically align and the total absolute E8 displacement delta is 430.
-// The five Vector3 local roles remain four bytes below their native homes.
-// Four emitter child updates and the 200-slot loop reuse one Animation*
-// local. Each owner access reloads the current animation member from the
-// group, matching the original repeated this+4 loads rather than caching it.
-// The native early ESI lifetime is recovered by comparing the actual child age
-// directly against the current animation member, without a saved int.
-// The emission slot is assigned by the Timer before its first use. The two
-// polar-angle getters retain their effectful order and share one reused angle;
-// the terminal Timer update is the original postfix increment (`timer_1930++`).
-// Native vector dataflow reuses `basis` as the polar-output/difference
-// temporary. `tangent` is the separately normalized second direction; it is
-// not the first polar scratch. Native EBP locals map basis/gradient/position/
-// velocity/tangent to -0x10/-0x1c/-0x40/-0x34/-0x4c respectively. The current
-// compiler assigns those same roles four bytes lower; frame size itself matches.
-// The remaining frontier is local-slot coloring and two extra instructions,
-// not missing call/data roles. Keep the implementation natural C++; no padding.
-// Session -> Context -> EffectInfo -> AnimationFile -> spawn is the actual
-// resource chain, with the original four independently observed calls.
-// The native loop stage words are int32_t at +0x15E8; the 200 handles
-// and stage values use their real C++ array owners. The candidate frame is
-// 0x194 versus native 0x19C; x87/SSE argument lifetimes and some source/ABI
-// details remain.
+// Native particle-grid virtual update at 0x0045C360.
 #include "NativeParticleGridGroup.hpp"
 #include "NativeAnimationInterpolationConfig.hpp"
 #include "Animation.hpp"
@@ -38,13 +12,10 @@
 #include <cstdint>
 namespace th20 {
 extern GameRandom progress_random;
-extern const float native_particle_radius_300, native_particle_radius_150;
-extern const float native_particle_radius_50, native_particle_radius_200;
-extern const float native_particle_radius_20, native_particle_radius_100;
 void normalize_vector3_45cf10(Vector3&,const Vector3&);
 
 int NativeParticleGridGroup::update() {
-    Vector3 basis, gradient, position, velocity, tangent;
+    Vector3 position, gradient, tangent, velocity, basis;
     int processed = 0;
     int emission_index;
     int effect_index=0;
@@ -53,13 +24,10 @@ int NativeParticleGridGroup::update() {
     extra_1920=center;
     extra_1914=center;
     extra_1908=center;
-    float angle=animation->rotation_z_value();
-    polar(basis,angle,native_particle_radius_300);
+    polar(basis,animation->rotation_z_value(),300.0f);
     basis.z=0.0f;
     extra_1914+=basis;
-    angle=animation->rotation_z_value();
-    angle+=animation->variables().particle_grid_angle_offset;
-    polar(basis,angle,native_particle_radius_150);
+    polar(basis,animation->rotation_z_value()+animation->variables().particle_grid_angle_offset,150.0f);
     basis.z=0.0f;
     extra_1908+=basis;
     if (timer_1930.changed()) {
@@ -89,7 +57,7 @@ int NativeParticleGridGroup::update() {
                 auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
                 colors_08[emission_index+3]=file->spawn_45d210("effect",0x96,nullptr,0.0f,effect_index);
             }
-            union { std::uint32_t word; AnimationColorChannels channels; } initial_color;
+            union { std::uint32_t word; struct { std::uint8_t blue, green, red, alpha; }; } initial_color;
             initial_color.word = reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0();
             {
                 child=colors_08[emission_index+0].resolve();
@@ -114,9 +82,9 @@ int NativeParticleGridGroup::update() {
             }
             // Original immutable native fourth-emitter color transform:
             // three low-order channels receive unsigned byte(300-channel).
-            initial_color.channels.red = static_cast<std::uint8_t>(300 - initial_color.channels.red);
-            initial_color.channels.green = static_cast<std::uint8_t>(300 - initial_color.channels.green);
-            initial_color.channels.blue = static_cast<std::uint8_t>(300 - initial_color.channels.blue);
+            initial_color.red = static_cast<std::uint8_t>(300 - initial_color.red);
+            initial_color.green = static_cast<std::uint8_t>(300 - initial_color.green);
+            initial_color.blue = static_cast<std::uint8_t>(300 - initial_color.blue);
             {
                 child=colors_08[emission_index+3].resolve();
                 if(child) {
@@ -133,12 +101,12 @@ int NativeParticleGridGroup::update() {
         if (stages_15e8[index]==0) {
             position=extra_1914;
             polar(basis,progress_random.radians(),
-                  progress_random.unit()*native_particle_radius_150);
+                  progress_random.unit()*150.0f);
             basis.z=0.0f;
             position+=basis;
             gradient=extra_1908;
             polar(basis,progress_random.radians(),
-                  progress_random.unit()*native_particle_radius_50);
+                  progress_random.unit()*50.0f);
             basis.z=0.0f;
             gradient+=basis;
             basis=gradient-position;
@@ -147,12 +115,12 @@ int NativeParticleGridGroup::update() {
             normalize_vector3_45cf10(tangent,basis);
             velocity+=tangent;
             normalize_to_length(velocity,velocity,
-                progress_random.unit()*native_particle_radius_200+
-                native_particle_radius_200);
+                progress_random.unit()*200.0f+
+                200.0f);
             basis=gradient-position;
             normalize_to_length(tangent,basis,
-                progress_random.unit()*native_particle_radius_100+
-                native_particle_radius_100);
+                progress_random.unit()*100.0f+
+                100.0f);
             reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(
                 static_cast<int>(animation->variables().particle_grid_count),position,tangent,gradient,velocity);
             positions_328[index]=gradient;
@@ -163,11 +131,11 @@ int NativeParticleGridGroup::update() {
                 >= animation->variables().particle_grid_count+1 && stages_15e8[index]==1) {
                 gradient=animation->vector_5bc_ref();
                 polar(basis,progress_random.radians(),
-                    progress_random.unit()*native_particle_radius_20);
+                    progress_random.unit()*20.0f);
                 basis.z=0.0f;
                 gradient+=basis;
                 polar(tangent,progress_random.radians(),
-                    progress_random.unit()*native_particle_radius_20);
+                    progress_random.unit()*20.0f);
                 tangent.z=0.0f;
                 reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(
                     static_cast<int>(animation->variables().particle_grid_count),

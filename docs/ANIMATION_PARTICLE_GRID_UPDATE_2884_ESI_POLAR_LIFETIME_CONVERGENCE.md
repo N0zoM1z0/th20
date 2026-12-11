@@ -303,3 +303,24 @@ byte-identical to the baseline. SSA optimizer toggling is therefore ruled
 out as the source of the four-byte local-home shift. The next experiment
 must map the C1 local IDs through the C2 stack-allocation records rather
 than permuting declarations by guesswork.
+
+## Complete ordinary COFF resolution
+
+Direct polar expressions with literal radii recover the original x87/SSE
+argument staging and instruction order; they also remove the need for
+the previously declaration-only particle radius globals. The natural
+Vector3 declaration order follows the five observed constructor destinations.
+The remaining stack-home mismatch was caused by representing the local
+packed color as a union containing a nested channel struct. A flat anonymous
+four-byte channel struct within the union reproduces its native stack home,
+which in turn restores all vector, receiver and child-pointer slots. Both
+representations describe the same actual packed color; no unused storage
+or artificial emitted bytes were introduced.
+
+Under the original C++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
+/sdl /EHsc profile, all 2,884 bytes and 124 relocations now strictly
+replay through animation_particle_grid_update_2884. All 768 instruction
+positions and 99 E8 offsets align; the independent original-role checker
+also passes 99/99 call and 25/25 data destinations. This supersedes the
+earlier nonexact stack-allocation frontier. Evidence:
+.analysis/gptweb-particle-grid-next/. Whole-runtime linkage remains open.

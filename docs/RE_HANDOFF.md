@@ -1255,3 +1255,12 @@ real progress_random owner and all existing C++ expressions. The scoped
 particle probe now emits the complete 2,888-byte candidate again, with
 99/99 call and 25/25 data roles verified. The original 2,884-byte function
 remains nonexact; no new exact credit is claimed.
+
+NativeParticleGridGroup::update at 0x0045C360 is now ordinary COFF exact
+(2,884 bytes, 768 instructions, 99 REL32 and 25 DIR32). Natural direct polar
+expressions and literal radii restore native argument staging. The actual
+flat four-channel union restores the native packed-color stack home and
+the displaced vector/receiver locals. All 99 call offsets align, and the
+independent role checker plus canonical cold replay pass. No shared-header
+or compiler profile changes were necessary. The previous NONEXACT frontier
+is superseded; see docs/ANIMATION_PARTICLE_GRID_UPDATE_2884_ESI_POLAR_LIFETIME_CONVERGENCE.md.

@@ -2238,3 +2238,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004C1FF0,th20::ReimuDamageHandleView::set_position,51,matching,100.00,reimu_damage_handle_set_position,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
 0x00479360,th20::ReimuBombOrb::update,1279,matching,100.00,reimu_bomb_orb_update,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x00479860,th20::ReimuBomb::update,1456,matching,100.00,reimu_bomb_update,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
+0x0045C360,th20::NativeParticleGridGroup::update,2884,matching,100.00,animation_particle_grid_update_2884,"GPTWEB/PARTICLE-GRID-EXACT; native virtual slot, independent 99 call and 25 data roles; complete locked compiler replay"

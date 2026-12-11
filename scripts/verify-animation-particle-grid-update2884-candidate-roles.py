@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compare the real 2,884B particle Update's 99 call roles with a NONEXACT COFF.
+"""Compare the real 2,884B particle Update's 99 call roles with a complete COFF.
 
 Source-independent original targets are locked by the PE/native verifier.
 Candidate C++ symbols are mapped to original physical callees/data; offsets
-may differ while the source is NONEXACT. This never grants whole-game credit.
+are checked independently of the strict match unit.
 """
 from __future__ import annotations
 
@@ -73,14 +73,14 @@ CALL_ROLES={
 }
 DATA_ROLES={
  '___security_cookie':0x005B25C0,
- '?native_particle_radius_300@':0x0056EC9C,
- '?native_particle_radius_150@':0x0056EC94,
+ '__real@43960000':0x0056EC9C,
+ '__real@43160000':0x0056EC94,
  '$SG':0x0056EC84, # four original literal "effect" string references
  '?progress_random@':0x005BA4C4,
- '?native_particle_radius_50@':0x0056EC90,
- '?native_particle_radius_200@':0x0056EC98,
- '?native_particle_radius_100@':0x0056E04C,
- '?native_particle_radius_20@':0x0056EC8C,
+ '__real@42480000':0x0056EC90,
+ '__real@43480000':0x0056EC98,
+ '__real@42c80000':0x0056E04C,
+ '__real@41a00000':0x0056EC8C,
 }
 
 
@@ -155,7 +155,7 @@ def main():
                for i in instruction_list), 'native ESI lifetime still missing'
     assert any(i.mnemonic=='mov' and i.op_str=='esi, eax'
                for i in instruction_list), 'native age return cross-call register lifetime missing'
-    print(f'PASS whole candidate {len(body)}B/{len(instruction_list)}-i386, source-present NONEXACT vs original 2884B/768-i386')
+    print(f'PASS whole candidate {len(body)}B/{len(instruction_list)}-i386, vs original 2884B/768-i386')
     print('PASS all 99 candidate E8 REL32 symbols and source roles match all original native E8 destinations IN ORDER')
     print('PASS all 25 candidate DIR32 symbols match original PE HIGHLOW role order and physical destinations')
     print(f'PASS native ESI callee-saved lifetime, {same}/99 E8 instruction addresses exactly aligned; abs-delta={sum(abs(x) for x in call_delta)}')
