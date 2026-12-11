@@ -158,6 +158,41 @@ codegen_exact candidates. Do not treat the local comparison as acceptance.
 Checkpoints: f755382b, 92bc46e4, 981a50c8, af995d49, 7b7f55d0.
 No full cold replay was run.
 
+The latest local link work closes the parent text contribution at 12,352
+bytes: 12,140 body bytes plus 212 contiguous jump-table bytes, ending at
+the next native function head 0x00480D30. The verifier checks that boundary
+against the linked map, including a negative control for an overlapping
+function head. The separate 132-byte EH contribution remains exact locally.
+
+Native startup 0x00401240 constructs the shared 0x438-byte LockRegistry at
+0x005C0240; the focused C++ global now uses its real constructor. Its
+initializer follows script_random in the CRT registration order. The
+existing GameRandomStream.cpp provider is linked, and its three canonical
+units pass (99/139/94 bytes). The old process_bullet_random name referred to
+the same native stream at 0x005BA4A8 as script_random, not a second RNG.
+All fourteen old source consumers and 36 relocation symbol spellings now
+use the one storage owner. The 86 units in their 14 affected providers pass
+scoped strict comparison. Likewise, native_zero is unified with the defined
+native_zero_56e0e8 at 0x0056E0E8 (11 providers, 30 units, all passing), and
+native_two has a real read-only 2.0f definition at 0x0056C8D0. Other
+provisional two-valued symbol names remain declarations only.
+
+ScalarMath, GeometryMetrics, Session, Player, Enemy and EnemyVariables
+are now linked using their canonical profiles. All 75 units in those six
+providers pass strict local replay. The parent, BulletAimSelector and
+PlayerDirection objects have no unresolved external symbol diagnostics;
+the wider diagnostic DLL still has unresolved CRT/math and game dependencies
+and is not a runnable whole-game image. The complete focused parent and
+owned switch tables, EH graph and direct data checks still pass. Scoped
+results are under .analysis/bullet-rng-alias, .analysis/bullet-zero-alias
+and .analysis/bullet-aim-link; private object paths preserve existing canonical
+products. No whole-project cold replay was run.
+
+Checkpoints: a298cca5, d58e052c, 23eb6383, 5622298f, 5ba60908, 829f5e68,
+30fb6275. Factory still exposes no TH20 codegen_exact candidate and does
+not register th20 with the replay worker. Keep the active function at
+0x0047DCF0; no new accepted exact credit is claimed.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
