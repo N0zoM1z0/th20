@@ -69,3 +69,4 @@ address,name,module,confidence,evidence
 0x005C4C20,th20::stage_background_path_buffer,StageResource,high,Native path helper uses all 260 bytes of the writable process buffer.
 0x005C06A0,th20::native_scene_task_5c06a0,StageResource,high,Secondary background publication and game transition consumers.
 0x0056FA4C,th20::native_stage_cull_distance_56fa4c,Constants,high,Native read-only 3100.0f squared by background initialization.
+0x0056F7C8,th20::native_stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.

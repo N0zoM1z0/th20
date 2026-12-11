@@ -1,7 +1,7 @@
 #include "StageResource.hpp"
 #include "StageResourceObjectVisibility.hpp"
 
-#include <array>
+#include <d3dx9math.h>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -67,90 +67,114 @@ Vector3* project_culling_vertices(Vector3* output, std::uint32_t output_stride,
     return output;
 }
 
+
+// The native world matrix is initialized from a shared identity value.
+extern const D3DMATRIX native_stage_world_identity = {.m = {
+    {1.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 1.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 1.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f, 1.0f}
+}};
+extern const float native_two;
+float __cdecl animation_depth_squared(const Vector3& delta);
+
 std::int32_t StageResourceObjectRecord::is_outside_viewport(
     const Vector3& instance_offset, float max_distance_squared,
     const ViewportState& viewport) const {
-    // Native object parameters +0x18 and +0x24 are two consecutive Vector3
-    // values: object-space center and full bounds extent.
-    const Vector3 position = parameters.bounds_center;
-    const Vector3 half_extent{parameters.bounds_extent.x / 2.0f,
-                              parameters.bounds_extent.y / 2.0f,
-                              parameters.bounds_extent.z / 2.0f};
-    const Vector3 relative = position + instance_offset -
-                             (viewport.vector_00 + viewport.vector_3c);
-    const float distance_squared = relative.x * relative.x +
-                                   relative.y * relative.y +
-                                   relative.z * relative.z;
-    if (!(distance_squared <= max_distance_squared))
+    Vector3 corners[16];
+    Vector3 half_extent;
+    Vector3 projected[16];
+    Matrix4 world;
+
+    corners[0] = parameters.bounds_center + instance_offset;
+    corners[0] = corners[0] - (viewport.vector_00 + viewport.vector_3c);
+    if (animation_depth_squared(corners[0]) > max_distance_squared)
         return 1;
-    // The original gate reads the raw DWORD at object+4: any nonzero value
-    // bypasses projected bounds.
     if (parameters.projected_bounds_bypass != 0)
         return 0;
 
-    const float x = position.x;
-    const float y = position.y;
-    const float z = position.z;
-    const float hx = half_extent.x;
-    const float hy = half_extent.y;
-    const float hz = half_extent.z;
-    const float half_z = hz / 2.0f;
-    const std::array<Vector3, 16> corners{{
-        {x + hx, y + hy, z + hz},
-        {x + hx, y + hy, z - hz},
-        {x + hx, y - hy, z + hz},
-        {x + hx, y - hy, z - hz},
-        {x - hx, y + hy, z + hz},
-        {x - hx, y + hy, z - hz},
-        {x - hx, y - hy, z + hz},
-        {x - hx, y - hy, z - hz},
-        {x, y - hy, z - hz},
-        {x, y + hy, z - hz},
-        {x, y - hy, z + hz},
-        {x, y + hy, z + hz},
-        {x, y - hy, z},
-        {x, y + hy, z},
-        {x, y - hy, z - half_z},
-        {x, y + hy, z + half_z}}};
+    half_extent = parameters.bounds_extent / native_two;
+    corners[0].x = parameters.bounds_center.x + half_extent.x;
+    corners[0].y = parameters.bounds_center.y + half_extent.y;
+    corners[0].z = parameters.bounds_center.z + half_extent.z;
+    corners[1].x = parameters.bounds_center.x + half_extent.x;
+    corners[1].y = parameters.bounds_center.y + half_extent.y;
+    corners[1].z = parameters.bounds_center.z - half_extent.z;
+    corners[2].x = parameters.bounds_center.x + half_extent.x;
+    corners[2].y = parameters.bounds_center.y - half_extent.y;
+    corners[2].z = parameters.bounds_center.z + half_extent.z;
+    corners[3].x = parameters.bounds_center.x + half_extent.x;
+    corners[3].y = parameters.bounds_center.y - half_extent.y;
+    corners[3].z = parameters.bounds_center.z - half_extent.z;
+    corners[4].x = parameters.bounds_center.x - half_extent.x;
+    corners[4].y = parameters.bounds_center.y + half_extent.y;
+    corners[4].z = parameters.bounds_center.z + half_extent.z;
+    corners[5].x = parameters.bounds_center.x - half_extent.x;
+    corners[5].y = parameters.bounds_center.y + half_extent.y;
+    corners[5].z = parameters.bounds_center.z - half_extent.z;
+    corners[6].x = parameters.bounds_center.x - half_extent.x;
+    corners[6].y = parameters.bounds_center.y - half_extent.y;
+    corners[6].z = parameters.bounds_center.z + half_extent.z;
+    corners[7].x = parameters.bounds_center.x - half_extent.x;
+    corners[7].y = parameters.bounds_center.y - half_extent.y;
+    corners[7].z = parameters.bounds_center.z - half_extent.z;
+    corners[8].x = parameters.bounds_center.x;
+    corners[8].y = parameters.bounds_center.y - half_extent.y;
+    corners[8].z = parameters.bounds_center.z - half_extent.z;
+    corners[9].x = parameters.bounds_center.x;
+    corners[9].y = parameters.bounds_center.y + half_extent.y;
+    corners[9].z = parameters.bounds_center.z - half_extent.z;
+    corners[10].x = parameters.bounds_center.x;
+    corners[10].y = parameters.bounds_center.y - half_extent.y;
+    corners[10].z = parameters.bounds_center.z + half_extent.z;
+    corners[11].x = parameters.bounds_center.x;
+    corners[11].y = parameters.bounds_center.y + half_extent.y;
+    corners[11].z = parameters.bounds_center.z + half_extent.z;
+    corners[12].x = parameters.bounds_center.x;
+    corners[12].y = parameters.bounds_center.y - half_extent.y;
+    corners[12].z = parameters.bounds_center.z;
+    corners[13].x = parameters.bounds_center.x;
+    corners[13].y = parameters.bounds_center.y + half_extent.y;
+    corners[13].z = parameters.bounds_center.z;
+    corners[14].x = parameters.bounds_center.x;
+    corners[14].y = parameters.bounds_center.y - half_extent.y;
+    corners[14].z = parameters.bounds_center.z - half_extent.z / native_two;
+    corners[15].x = parameters.bounds_center.x;
+    corners[15].y = parameters.bounds_center.y + half_extent.y;
+    corners[15].z = half_extent.z / native_two + parameters.bounds_center.z;
 
-    Matrix4 world{};
-    matrix_identity(&world);
-    world.elements[3][0] = instance_offset.x;
-    world.elements[3][1] = instance_offset.y;
-    world.elements[3][2] = instance_offset.z;
-    Matrix4 projection{};
-    Matrix4 view{};
-    std::memcpy(&projection, &viewport.projection, sizeof(projection));
-    std::memcpy(&view, &viewport.view, sizeof(view));
-    std::array<Vector3, 16> projected{};
-    project_culling_vertices(projected.data(), sizeof(Vector3), corners.data(),
-                             sizeof(Vector3), viewport.viewport, projection, view,
-                             world, static_cast<std::uint32_t>(corners.size()));
+    world = *reinterpret_cast<const Matrix4*>(&native_stage_world_identity);
+    D3DXMatrixTranslation(reinterpret_cast<D3DXMATRIX*>(&world),
+        instance_offset.x, instance_offset.y, instance_offset.z);
+    D3DXVec3ProjectArray(reinterpret_cast<D3DXVECTOR3*>(projected), sizeof(Vector3),
+        reinterpret_cast<const D3DXVECTOR3*>(corners), sizeof(Vector3),
+        reinterpret_cast<const D3DVIEWPORT9*>(&viewport.viewport),
+        reinterpret_cast<const D3DXMATRIX*>(&viewport.projection),
+        reinterpret_cast<const D3DXMATRIX*>(&viewport.view),
+        reinterpret_cast<const D3DXMATRIX*>(&world), 16);
 
-    const float left = static_cast<float>(viewport.viewport.x);
-    const float top = static_cast<float>(viewport.viewport.y);
-    float minimum_x = left + native_cull_screen_width_56cdac + native_eight_56d7bc;
-    float maximum_x = left - native_eight_56d7bc;
-    float minimum_y = top + native_cull_screen_height_56cda8 + native_eight_56d7bc;
-    float maximum_y = top - native_eight_56d7bc;
+    float minimum_x = 0.0f + native_cull_screen_width_56cdac + native_eight_56d7bc + static_cast<float>(viewport.viewport.x);
+    float minimum_y = 0.0f + native_cull_screen_height_56cda8 + native_eight_56d7bc + static_cast<float>(viewport.viewport.y);
+    float maximum_x = 0.0f - native_eight_56d7bc + static_cast<float>(viewport.viewport.x);
+    float maximum_y = 0.0f - native_eight_56d7bc + static_cast<float>(viewport.viewport.y);
 
-    for (const Vector3& point : projected) {
-        if (point.z < native_zero_56e0e8 || point.z > native_one)
-            continue;
-        if (point.x <= minimum_x && minimum_x != point.x)
-            minimum_x = point.x;
-        if (maximum_x < point.x)
-            maximum_x = point.x;
-        if (point.y <= minimum_y && minimum_y != point.y)
-            minimum_y = point.y;
-        if (maximum_y < point.y)
-            maximum_y = point.y;
+    for (std::uint32_t index = 0; index < 16; ++index) {
+        if (projected[index].z >= native_zero_56e0e8 && native_one >= projected[index].z) {
+            if (minimum_x > projected[index].x)
+                minimum_x = projected[index].x;
+            if (projected[index].x > maximum_x)
+                maximum_x = projected[index].x;
+            if (minimum_y > projected[index].y)
+                minimum_y = projected[index].y;
+            if (projected[index].y > maximum_y)
+                maximum_y = projected[index].y;
+        }
     }
 
-    if (left + native_zero_56e0e8 <= maximum_x &&
-        minimum_x <= left + native_cull_screen_width_56cdac + native_zero_56e0e8 &&
-        top + native_zero_56e0e8 <= maximum_y &&
-        minimum_y <= top + native_cull_screen_height_56cda8 + native_zero_56e0e8)
+    if (maximum_x >= static_cast<float>(viewport.viewport.x) + native_zero_56e0e8 &&
+        0.0f + native_cull_screen_width_56cdac + static_cast<float>(viewport.viewport.x) >= minimum_x &&
+        maximum_y >= static_cast<float>(viewport.viewport.y) + native_zero_56e0e8 &&
+        0.0f + native_cull_screen_height_56cda8 + static_cast<float>(viewport.viewport.y) >= minimum_y)
         return 0;
     return 1;
 }

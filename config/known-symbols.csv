@@ -283,7 +283,7 @@ address,name,module,confidence,evidence
 0x00477520,th20::NativeGraphicsModeAction::select_view_477520,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x004D9F60,th20::NativeGraphicsModeAction::recompute_view_4d9f60,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00477770,th20::NativeAnimationResetHooks::set_draw_mode_477770,Animation,medium,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x00473B20,th20::StageResourceObjectRecord::is_outside_viewport,StageResource,high,CORE/RECON-1303; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00473B20,th20::StageResourceObjectRecord::is_outside_viewport,StageResource,high,GPTWEB/STAGE-CULL; original object-layer draw consumer and D3DX import thunks; complete locked compiler replay
 0x00473140,th20::FogInterpolation::stop,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
 0x00474CE0,th20::FogInterpolation::factor,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
 0x004750A0,th20::NativeAnimationResetHooks::reset_after_stage_draw_4750a0,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md

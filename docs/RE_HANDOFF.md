@@ -999,3 +999,14 @@ matched units in 14 affected header consumers pass; the nonexact script
 adapter compiles after preserving its raw phase-reset writes. The
 retired CPU fixture was updated for the field type but not run.
 Evidence: .analysis/gptweb-stage-mesh/.
+
+StageResourceObjectRecord::is_outside_viewport at 0x00473B20 now
+strictly replays all 3,153 bytes and 39 relocations. The native uses
+two separately constructed Vector3 arrays, fills the 16 points
+component-wise, computes distance with the existing depth helper,
+copies the file-backed identity matrix at 0x0056F7C8 and invokes the
+real D3DXMatrixTranslation and D3DXVec3ProjectArray import stubs.
+The floating-point distance and depth comparisons preserve the
+original unordered branch behavior. The old mathematical projection
+helper remains available to retired CPU experiments; no CPU suite
+was run. Evidence: .analysis/gptweb-stage-cull/.

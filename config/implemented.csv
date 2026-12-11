@@ -2731,3 +2731,4 @@ th20::stage_background_update_callback
 th20::StageResourceOwner::update
 th20::StageResourceOwner::update_objects
 th20::StageBackgroundFogOwner::update_meshes
+th20::StageResourceObjectRecord::is_outside_viewport
