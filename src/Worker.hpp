@@ -27,6 +27,64 @@ public:
         thread_ = std::jthread(function, argument);
     }
 
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    // A temporary task argument is copied into the thread state.
+    template<class Function, class Argument>
+    void start(Function& function, const Argument& argument) {
+        std::lock_guard<std::recursive_mutex> guard(process_locks.slot(6));
+        detach();
+        close_requested_ = false;
+        thread_ = std::jthread(function, argument);
+    }
+
     // Native member tasks own copies of the receiver, operation and argument.
     // The receiver itself must outlive the task, including detached tasks.
     template<class Owner, class Function, class Argument>

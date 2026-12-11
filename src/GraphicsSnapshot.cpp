@@ -100,10 +100,11 @@ std::int32_t Graphics::write_snapshot_4de040(const char* filename) {
         return -1;
     strcpy_s(snapshot_path, sizeof(snapshot_path), filename);
     switch (presentation.BackBufferFormat) {
-    case D3DFMT_R5G6B5:
+    case D3DFMT_R5G6B5: {
         ecl_diagnostic_hint("16bit \x82""\xcd""\x8e""\xe6""\x82""\xe8""\x8d""\x9e""\x82""\xdf""\x82""\xc8""\x82""\xa2""\r\n");
         report_log_message(&diagnostic_log, "16bit \x82""\xcd""\x8e""\xe6""\x82""\xe8""\x8d""\x9e""\x82""\xdf""\x82""\xc8""\x82""\xa2""\r\n");
-        break;
+        goto release_surface;
+    }
     case D3DFMT_A8R8G8B8:
     case D3DFMT_X8R8G8B8: {
         D3DLOCKED_RECT locked;
@@ -113,15 +114,17 @@ std::int32_t Graphics::write_snapshot_4de040(const char* filename) {
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:424 BYTE"));
         std::memcpy(process_graphics.snapshot_pixels, locked.pBits, locked.Pitch * window_state.viewport_height);
         process_graphics.snapshot_pitch = locked.Pitch;
-        back_buffer->UnlockRect();
-        void* argument = nullptr;
-        process_graphics.worker_1.start(snapshot_worker, argument);
+        {
+            back_buffer->UnlockRect();
+        }
+        process_graphics.worker_1.start(snapshot_worker, static_cast<void*>(nullptr));
         break;
     }
     default:
         report_log_message(&diagnostic_log, "error : snapShotScreen\n");
         return 1;
     }
+release_surface:
     if (back_buffer) {
         back_buffer->Release();
         back_buffer = nullptr;
