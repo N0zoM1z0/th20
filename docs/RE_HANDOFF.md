@@ -1625,3 +1625,39 @@ array-header variants did not improve it. Both remain nonexact.
 The 697-byte graphics device configuration retry also remains
 nonexact. Whole-game linkage, runtime execution and Factory
 independent acceptance were not performed.
+
+### Viewport, HUD feedback and renderer vertex resource closure
+
+At `288baeab`, the 435-byte camera recomputation (0x004D9F60),
+285-byte viewport selector (0x00477520), and 132-byte cross product
+(0x004D9680) became exact. The camera preserves the original direction
+copy, eye and target addition order, and normalizes the cross product
+into vector_30, not vector_0c. The viewport selector clears its cached
+state before publishing the original raw point lanes. The two existing
+viewport sources now have canonical source mappings.
+
+At `aa0192a7`, PlayerFeedback::update (543 bytes at 0x004F7210)
+became exact. The two native zero-vector constructor calls have no
+observed later reads; their semantic roles are unknown. Separate scoped
+Timer receiver aliases, the original timer branch and scale argument
+evaluation restore all 29 relocations and the native body.
+
+At `ba591eae`, the 2143-byte renderer resource initializer at
+0x0044D020 became exact, with all 49 relocation fields. The real
+AnimationRendererStorage member at +0x6000E1C is now a typed
+IDirect3DVertexBuffer9 pointer. The native nine-quad managed buffer
+uses 20-byte SpriteCorner records and the original column-major copy
+order. The independent 96-byte global vertex template at 0x005AEF80
+matches its original initialized white color lanes and zero coordinates.
+Graphics startup now calls the actual owning member. The constructor,
+allocator, destructor and WinMain remain exact.
+
+Scoped cold replay batches passed 8, 5 and 27 units. Evidence is under
+.analysis/gptweb-stage-frontier/. The 1063-byte early background pass
+still emits 1064 bytes: multiple natural branch and scope alternatives
+did not remove the extra transition instruction. EnemyState::update_mesh
+still emits 1548/1649 under its strict floating-point profile; the
+unconsumed radius-conversion byte's source role remains unknown.
+The failed source experiments were reverted to their existing
+maintained candidates. The device retry and sound-thread frontiers
+are unchanged. Whole-game linkage and runtime remain unverified.
