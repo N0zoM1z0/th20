@@ -54285,3 +54285,25 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?draw_background_late@StageResourceOwner@th20@@QAEHXZ", target = 0x00472A30 },
 ]
+
+[units.renderer_set_draw_tint]
+source = "src/StageResourceRenderPasses.cpp"
+object = "build/gptweb-stage-render/StageResourceRenderPasses.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeRendererTintOwner::set_draw_tint"]
+symbol = "?set_draw_tint@NativeRendererTintOwner@th20@@QAEXI@Z"
+target_address = 0x00477640
+size = 38
+relocations = []
+
+[units.stage_background_early_callback]
+source = "src/StageResourceRenderPasses.cpp"
+object = "build/gptweb-stage-render/StageResourceRenderPasses.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::stage_background_early_callback"]
+symbol = "?stage_background_early_callback@th20@@YAHPAX@Z"
+target_address = 0x00474870
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw_background_early@StageResourceOwner@th20@@QAEHXZ", target = 0x00472D10 },
+]

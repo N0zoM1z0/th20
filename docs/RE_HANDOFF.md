@@ -943,3 +943,14 @@ hidden flag gates only the transition to hidden; the white overlay and
 fade-state clears occur on both completion paths. All 30 prior units
 in nine affected StageResource-header providers pass. Private compiler
 evidence: .analysis/gptweb-stage-render/.
+
+The adjacent early background pass at 0x00472D10 is now fully expressed
+in maintained C++ (including both viewport-clear branches, signed frame
+threshold, fade transition, overlay tint and layers 0-7). The current
+1064-byte candidate differs from the 1063-byte native body by an extra
+compiler NOP at +0x203. The diagnostic instruction correspondence checks
+all 280 original instructions, 61 independent relocation roles and 12
+internal branch edges; no code-exact credit is assigned to this body.
+The real 38-byte pool tint setter at 0x00477640 and the 13-byte callback
+at 0x00474870 are independently exact. The existing late pass and its
+callback also replay in the same affected object (4/4 exact units).

@@ -2722,3 +2722,6 @@ th20::WindowState::WindowState,0x00418AC0,function
 th20::NativeGraphicsModeAction::set_render_state_4d9db0,0x004D9DB0,function
 th20::StageResourceOwner::draw_background_late,0x00472A30,function
 th20::stage_background_late_callback,0x00474860,function
+th20::NativeRendererTintOwner::set_draw_tint,0x00477640,function
+th20::stage_background_early_callback,0x00474870,function
+th20::StageResourceOwner::draw_background_early,0x00472D10,function

@@ -2719,3 +2719,6 @@ th20::WindowState::WindowState
 th20::NativeGraphicsModeAction::set_render_state_4d9db0
 th20::StageResourceOwner::draw_background_late
 th20::stage_background_late_callback
+th20::NativeRendererTintOwner::set_draw_tint
+th20::stage_background_early_callback
+th20::StageResourceOwner::draw_background_early
