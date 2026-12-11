@@ -864,6 +864,97 @@ def verify_linked_cancel_handles(native, candidate, map_symbols):
     print("linked cancellation handles: 91/91 accessor bytes, 22/22 array subscript bytes; both actual caller targets match")
 
 
+
+def verify_linked_animation_vm(native, candidate, map_symbols):
+    """Check the view/event/VM chain and the VM's currently linked contribution.
+
+    Unmapped VM relocation roles are explicitly unverified, not replayed as
+    though /FORCE:UNRESOLVED had supplied their native definitions.
+    """
+    units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
+    view = units["native_view_index_owner_set"]
+    event = units["card_hud_animation_vm_event_34"]
+    vm = units["animation_update_vm_39470"]
+
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous VM owner: {symbol}")
+        return addresses[0]
+
+    def read(image, address, length):
+        data = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, length)
+        if len(data) != length:
+            raise ValueError(f"truncated VM chain body at {address:#x}")
+        return data
+
+    starts = {u["symbol"]: linked(u["symbol"]) for u in (view, event, vm)}
+    native_starts = {u["symbol"]: u["target_address"] for u in (view, event, vm)}
+    edges = 0
+    for caller in (units["bullet_cancel"], units["bullet_emitter_whole_3735"], event):
+        ns, cs = caller["target_address"], linked(caller["symbol"])
+        a, b = read(native, ns, caller["size"]), read(candidate, cs, caller["size"])
+        for r in caller["relocations"]:
+            symbol, offset = r["symbol"], r["offset"]
+            if symbol not in starts:
+                continue
+            if r["type"] != "REL32" or r["target"] != native_starts[symbol]:
+                raise ValueError("unexpected VM chain relocation role")
+            for body, start, dest in ((a, ns, r["target"]), (b, cs, starts[symbol])):
+                if (body[offset - 1] != 0xE8 or
+                        start + offset + 4 + struct.unpack_from("<i", body, offset)[0] != dest):
+                    raise ValueError(f"VM chain call target differs: {caller['symbol']} +{offset:#x}")
+            edges += 1
+    if edges != 5:
+        raise ValueError(f"unexpected view/event/VM chain edge count: {edges}")
+
+    for unit in (view, event):
+        ns, cs, size = unit["target_address"], starts[unit["symbol"]], unit["size"]
+        original, actual = read(native, ns, size), bytearray(read(candidate, cs, size))
+        if highlow_offsets(native, ns, size) or highlow_offsets(candidate, cs, size):
+            raise ValueError("unexpected HIGHLOW in linked view/event")
+        for r in unit["relocations"]:
+            struct.pack_into("<i", actual, r["offset"], r["target"] - ns - r["offset"] - 4)
+        if actual != original:
+            raise ValueError(f"linked view/event body differs: {unit['symbol']}")
+    print("linked view/event: 59/59 bytes, 5 actual cancellation/emission/VM call edges match")
+
+    ns, cs, size = vm["target_address"], starts[vm["symbol"]], vm["compare_size"]
+    original, actual = read(native, ns, size), read(candidate, cs, size)
+    relocations = vm["relocations"]
+    absolute = {r["offset"] for r in relocations if r["type"] == "DIR32"}
+    if highlow_offsets(native, ns, size) != absolute or highlow_offsets(candidate, cs, size) != absolute:
+        raise ValueError("linked VM HIGHLOW offsets differ")
+    mask = {i for r in relocations for i in range(r["offset"], r["offset"] + 4)}
+    if any(a != b for i, (a, b) in enumerate(zip(original, actual)) if i not in mask):
+        raise ValueError("linked VM non-relocation bytes differ")
+
+    internal = mapped = unmapped = 0
+    for r in relocations:
+        off, sym, target = r["offset"], r["symbol"], r["target"]
+        old = struct.unpack_from("<I", original, off)[0]
+        new = struct.unpack_from("<I", actual, off)[0]
+        if r["type"] == "REL32":
+            old = (old + ns + off + 4) & 0xffffffff
+            new = (new + cs + off + 4) & 0xffffffff
+        elif r["type"] != "DIR32":
+            raise ValueError(f"unexpected VM relocation type: {r['type']}")
+        if sym.startswith("$LN"):
+            if old != target or not ns <= target < ns + size or new != cs + target - ns:
+                raise ValueError(f"linked VM internal target differs at +{off:#x}")
+            internal += 1
+        else:
+            addresses = [a for a, names in map_symbols.items() if sym in names]
+            if not addresses:
+                unmapped += 1
+                continue
+            if len(addresses) != 1 or new != (addresses[0] + old - target) & 0xffffffff:
+                raise ValueError(f"linked VM mapped target differs at +{off:#x}: {sym}")
+            mapped += 1
+    print(f"linked VM: {size - len(mask)}/{size - len(mask)} ordinary bytes, "
+          f"{len(absolute)} HIGHLOW offsets, {internal} internal and {mapped} mapped relocation roles; "
+          f"{unmapped} unmapped roles remain unverified (not linked exact)")
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -1173,6 +1264,7 @@ def main() -> int:
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_cancel_handles(native_image, candidate_image, map_symbols)
+    verify_linked_animation_vm(native_image, candidate_image, map_symbols)
     verify_parent_startup(native_image, candidate_image, functions, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")

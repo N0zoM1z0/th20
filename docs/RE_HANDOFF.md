@@ -763,3 +763,20 @@ contributions are byte-identical; only the view-selector symbol and a
 compiler-generated name for the same Stage string literal changed.
 These are regression probes, not new native exact claims. The retired Stage
 CPU fixture was updated but not executed.
+
+The focused Bullet link now includes the real view selector and the existing
+39,470-byte Animation VM body. The actual linked-input COFF objects pass
+strict replay (25/25 selector bytes and 40,752/40,752 VM contribution bytes,
+including all 721 relocation fields). Both formerly missing definitions are
+present in the link map. Linked cancellation/emission/event calls bind five
+actual edges to the recovered owners; the view and event bodies match all
+59 bytes after replay. The linked VM has 37,868/37,868 ordinary bytes, all
+216 HIGHLOW offsets, all 163 internal relocation targets and 133 map-bound
+external relocation roles verified. The remaining 425 relocation roles are
+unmapped and explicitly unverified; this is not a linked VM exact claim.
+A negative probe shifting the linked VM symbol is rejected. The Bullet
+parent continues to match all 12,140 body bytes, 12,352 contiguous bytes,
+38 HIGHLOW, 210 REL32, 53 switch destinations and 132 EH bytes. The VM adds
+deeper unresolved dependencies, so /FORCE:UNRESOLVED remains necessary.
+No new physical ledger credit for previously exact bodies; no full cold
+replay. Scoped evidence: .analysis/gptweb-bullet-vm-link.

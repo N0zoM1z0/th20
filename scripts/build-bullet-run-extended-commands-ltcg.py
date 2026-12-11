@@ -80,6 +80,8 @@ DEPENDENCIES = [
     ROOT / "build/gpt61-player-state-canonical/ItemLifecycleAccess.obj",
     ROOT / "build/gpt61-player-state-canonical/EffectQueue.obj",
     ROOT / "build/gpt61-player-state-canonical/AnimationPoolAllocate.obj",
+    ROOT / "build/native-view-index-owner/NativeViewIndexOwner.obj",
+    ROOT / "build/gptweb-animation-vm-boss/AnimationUpdate39470-exact.obj",
     ROOT / "build/gpt61-player-state-canonical/BulletCommandAnimationHelpers.obj",
     ROOT / "build/gpt61-player-state-canonical/BulletFire.obj",
     ROOT / "build/gpt61-player-state-canonical/Bullet.obj",
