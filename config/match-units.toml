@@ -60061,3 +60061,28 @@ size = 62
 relocations = [
 
 ]
+
+[units.anm_preload_group]
+source = "src/AnimationFileGroupParse336.cpp"
+object = "build/gptweb-anm-closure/AnimationFileGroupParse336.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeRendererAnmGroupView::parse_group_44ebf0"]
+symbol = "?parse_group_44ebf0@NativeRendererAnmGroupView@th20@@QAEHPAUNativeAnimationFileLoadView@2@HPBUNativeAnmGroupHeader@2@@Z"
+target_address = 0x0044EBF0
+size = 336
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "DIR32", symbol = "?native_anm_err_corrupt_56e428@th20@@3QBDB", target = 0x0056E428 },
+  { offset = 0x2F, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x34, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0x58, type = "DIR32", symbol = "?native_anm_err_version_56e464@th20@@3QBDB", target = 0x0056E464 },
+  { offset = 0x5D, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x62, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0xBB, type = "DIR32", symbol = "$SG79232", target = 0x0056E0E4 },
+  { offset = 0xC7, type = "REL32", symbol = "??$sprintf_s@$0BAE@@@YAHAAY0BAE@DPBDZZ", target = 0x00429120 },
+  { offset = 0xDF, type = "REL32", symbol = "?read_game_resource@th20@@YAPAEPBDPAHH@Z", target = 0x00410AA0 },
+  { offset = 0xFD, type = "DIR32", symbol = "?native_anm_err_texture_56e488@th20@@3QBDB", target = 0x0056E488 },
+  { offset = 0x102, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x107, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0x146, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

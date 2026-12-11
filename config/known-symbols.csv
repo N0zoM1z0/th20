@@ -1452,3 +1452,4 @@ address,name,module,confidence,evidence
 0x0044CF50,th20::NativeFrameDeviceClockView::elapsed_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044DFB0,th20::AnimationRendererStorage::update_44dfb0,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x004DAB40,th20::AnimationRendererStorage::release_vertex_buffer_4dab40,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x0044EBF0,th20::NativeRendererAnmGroupView::parse_group_44ebf0,AnimationFile,high,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"

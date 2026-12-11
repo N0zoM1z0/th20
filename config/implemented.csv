@@ -2916,3 +2916,4 @@ th20::NativeFrameDeviceClockView::sample_time_slot
 th20::NativeFrameDeviceClockView::elapsed_time_slot
 th20::AnimationRendererStorage::update_44dfb0
 th20::AnimationRendererStorage::release_vertex_buffer_4dab40
+th20::NativeRendererAnmGroupView::parse_group_44ebf0
