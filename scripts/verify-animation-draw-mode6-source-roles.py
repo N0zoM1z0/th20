@@ -42,7 +42,7 @@ DATA_TARGETS={
  '?native_two@th20@@3MB':0x0056C8D0,
  '?native_quad_vertices@th20@@3PAUSpriteTexturedVertex@1@A':0x005AEF10,
  '?window_state@th20@@3UWindowState@1@A':0x005B6758,
- '?native_448@th20@@3MB':0x0056D7C0,
+ '?native_screen_height_448_56d7c0@th20@@3MB':0x0056D7C0,
 }
 # Independent original case heads and after-RET table base, not byte-field
 # relocation solutions. Source COFF label values must corroborate all four.

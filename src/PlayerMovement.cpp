@@ -6,7 +6,7 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_448, native_16, native_128;
+extern const float native_screen_height_448_56d7c0, native_16, native_128;
 void Player::apply_move_delta(std::int32_t x, std::int32_t y) {
     vector_20c4.x = static_cast<float>(x) * static_cast<float>(default_timer_clock);
     vector_20c4.y = static_cast<float>(y) * static_cast<float>(default_timer_clock);
@@ -35,9 +35,9 @@ void Player::apply_move_delta(std::int32_t x, std::int32_t y) {
         if (fixed_position_ref().y < 0x1000)
             fixed_position_ref().y = 0x1000;
         else if (fixed_position_ref().y >
-                 static_cast<std::int32_t>((native_448 - native_16) * native_128)) {
+                 static_cast<std::int32_t>((native_screen_height_448_56d7c0 - native_16) * native_128)) {
             // The native clamp recomputes the bound after the comparison.
-            fixed_position_ref().y = static_cast<std::int32_t>((native_448 - native_16) * native_128);
+            fixed_position_ref().y = static_cast<std::int32_t>((native_screen_height_448_56d7c0 - native_16) * native_128);
         }
     }
     const float world_x = static_cast<float>(fixed_position_ref().x) / native_128;

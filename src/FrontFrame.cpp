@@ -22,7 +22,7 @@
 namespace th20 {
 extern const float native_one, native_two, native_zero_56e0e8, native_pi, native_32;
 extern const float native_card_y_edge_128_56cd98;
-extern const float native_card_screen_height_448_56d7c0;
+extern const float native_screen_height_448_56d7c0;
 extern const float popup_half_width_56e050;
 extern const float native_laser_weight_width_span_56fa30;
 extern const float native_card_y_edge_96_56fe7c;
@@ -71,7 +71,7 @@ std::int32_t FrontInf::update() {
             if ((reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()==0 &&
                  player(0)->position_ref().y<native_card_y_edge_128_56cd98) ||
                 (reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()!=0 &&
-                 player(0)->position_ref().y>native_card_screen_height_448_56d7c0-native_card_y_edge_128_56cd98)) {
+                 player(0)->position_ref().y>native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98)) {
                 front_flags.fields.field_9=1;
                 interrupt_animation_mode5(*animations_88.slot(0));
                 interrupt_animation_mode5(*animations_88.slot(1));
@@ -80,7 +80,7 @@ std::int32_t FrontInf::update() {
             if ((reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()==0 &&
                  player(0)->position_ref().y<front_hide_y_56fb80) ||
                 (reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()!=0 &&
-                 player(0)->position_ref().y>native_card_screen_height_448_56d7c0-front_hide_y_56fb80)) {
+                 player(0)->position_ref().y>native_screen_height_448_56d7c0-front_hide_y_56fb80)) {
                 interrupt_animation_mode4(*animations_88.slot(0));
                 interrupt_animation_mode4(*animations_88.slot(1));
                 front_flags.fields.field_9=0;

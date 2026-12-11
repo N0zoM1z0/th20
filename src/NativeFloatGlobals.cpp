@@ -31,7 +31,6 @@ extern const float native_viewport_far_571e9c = 8000.0f;
 // These names remain independent symbols even when numeric values coincide.
 extern const float native_990 = 990.0f;
 extern const float native_minus_990 = -990.0f;
-extern const float native_448 = 448.0f;
 extern const float native_selector_min = -999990.0f;
 extern const float native_selector_player_lo = 999990.0f;
 extern const float native_selector_player_hi = 1999990.0f;

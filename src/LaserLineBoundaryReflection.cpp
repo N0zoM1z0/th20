@@ -7,7 +7,7 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern const float native_negative_256, native_256, native_448;
+extern const float native_negative_256, native_256, native_screen_height_448_56d7c0;
 extern const float native_neg_384, native_pos_384;
 extern const float native_screen_half_2_56c8d0;
 extern const float native_pi;
@@ -32,10 +32,10 @@ std::int32_t LaserLineInf::slot_6c() {
             }
             changed = 1;
         }
-        if ((commands.at(4).word_38 & 2u) != 0 && endpoint.y > native_448) {
+        if ((commands.at(4).word_38 & 2u) != 0 && endpoint.y > native_screen_height_448_56d7c0) {
             if ((commands.at(4).word_38 & 0x10u) == 0) {
                 geometry::segment_intersection_point(parameters.position.x, parameters.position.y,
-                    native_negative_256, native_448, native_256, native_448,
+                    native_negative_256, native_screen_height_448_56d7c0, native_256, native_screen_height_448_56d7c0,
                     endpoint.x, endpoint.y, position.x, position.y);
                 parameters.position.z = 0;
                 parameters.angle = -angle;
@@ -50,7 +50,7 @@ std::int32_t LaserLineInf::slot_6c() {
             if ((commands.at(4).word_38 & 0x10u) == 0) {
                 geometry::segment_intersection_point(parameters.position.x, parameters.position.y,
                     native_neg_384 / native_screen_half_2_56c8d0, -192.0f,
-                    native_neg_384 / native_screen_half_2_56c8d0, native_448 + 192.0f,
+                    native_neg_384 / native_screen_half_2_56c8d0, native_screen_height_448_56d7c0 + 192.0f,
                     endpoint.x, endpoint.y, position.x, position.y);
                 parameters.position.z = 0;
                 parameters.angle = normalize_angle(-angle - native_pi);
@@ -65,7 +65,7 @@ std::int32_t LaserLineInf::slot_6c() {
             if ((commands.at(4).word_38 & 0x10u) == 0) {
                 geometry::segment_intersection_point(parameters.position.x, parameters.position.y,
                     native_pos_384 / native_screen_half_2_56c8d0, -192.0f,
-                    native_pos_384 / native_screen_half_2_56c8d0, native_448 + 192.0f,
+                    native_pos_384 / native_screen_half_2_56c8d0, native_screen_height_448_56d7c0 + 192.0f,
                     endpoint.x, endpoint.y, position.x, position.y);
                 parameters.position.z = 0;
                 parameters.angle = normalize_angle(-angle - native_pi);

@@ -4,17 +4,17 @@
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-extern const float native_448;
+extern const float native_screen_height_448_56d7c0;
 extern const float native_pi;
 extern const float native_two;
 std::int32_t Bullet::reflect_at_y_limit() {
     float upper = context->bullet_controller()->vector_4c_ref().y <= 0.0f
         ? commands.at(4).vector_18.y
         : context->bullet_controller()->vector_4c_ref().y;
-    if (position.y >= native_448/native_two + upper/native_two) {
+    if (position.y >= native_screen_height_448_56d7c0/native_two + upper/native_two) {
         if (!(commands.at(4).word_3c & 0x10)) {
             angle = -static_cast<float>(angle);
-            position.y = (native_448 + upper) - position.y;
+            position.y = (native_screen_height_448_56d7c0 + upper) - position.y;
         }
         return 1;
     }
@@ -68,10 +68,10 @@ int Bullet::reflect_at_upper_y() {
     float upper = context->bullet_controller()->vector_4c_ref().y <= 0.0f
         ? commands.at(4).vector_18.y
         : context->bullet_controller()->vector_4c_ref().y;
-    if (position.y < native_448/native_two - upper/native_two) {
+    if (position.y < native_screen_height_448_56d7c0/native_two - upper/native_two) {
         if (!(commands.at(4).word_3c & 0x10)) {
             angle = -static_cast<float>(angle);
-            position.y = (native_448 - upper) - position.y;
+            position.y = (native_screen_height_448_56d7c0 - upper) - position.y;
         }
         return 1;
     }

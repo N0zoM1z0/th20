@@ -13,7 +13,7 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_two, native_448, native_128, native_negative_128, native_256, native_negative_256;
+extern const float native_two, native_screen_height_448_56d7c0, native_128, native_negative_128, native_256, native_negative_256;
 std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animation) {
     // Original order constructs the projection value at [ebp-0x80]
     // before the 64B rotation matrix at [ebp-0xC0].
@@ -46,7 +46,7 @@ std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animati
     transformed.elements[3][0] += animation->vector_5bc.x + animation->base.vector_2c.x + animation->base.vector_484.x;
     if (animation->base.flags.bits_0b.viewport_placement_mode && !animation->parent_55c) {
         transformed.elements[3][0] += static_cast<float>(window_state.scaled_width)/native_two;
-        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-native_448)/native_two;
+        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/native_two;
     }
     transformed.elements[3][1] += animation->vector_5bc.y + animation->base.vector_2c.y + animation->base.vector_484.y;
     transformed.elements[3][2] = animation->base.vector_2c.z + animation->vector_5bc.z + animation->base.vector_484.z;

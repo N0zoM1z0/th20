@@ -5,7 +5,7 @@
 #include "CollisionGeometry.hpp"
 namespace th20 {
 extern const float native_two;
-extern const float native_448;
+extern const float native_screen_height_448_56d7c0;
 extern const float native_gameplay_width;
 std::int32_t BulletController::cancel_in_rectangle(const Vector3& center,
     const Vector3& dimensions, float direction, std::int32_t mode, std::uint32_t effects) {
@@ -28,8 +28,8 @@ std::int32_t BulletController::cancel_in_rectangle(const Vector3& center,
                                                dimensions.y, direction,
                                                bullet->position.x, bullet->position.y,
                                                bullet->size.x * bullet->scale) &&
-                  geometry::rectangle_circle(0.0f, native_448 / native_two,
-                                               native_gameplay_width, native_448,
+                  geometry::rectangle_circle(0.0f, native_screen_height_448_56d7c0 / native_two,
+                                               native_gameplay_width, native_screen_height_448_56d7c0,
                                                0.0f, bullet->position.x,
                                                bullet->position.y,
                                                bullet->size.x * bullet->scale))) continue;

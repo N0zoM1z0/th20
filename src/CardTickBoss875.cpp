@@ -15,7 +15,7 @@ namespace th20 {
 // just like its original pooled __real@3d4ccccd operand; no fake global.
 extern const float native_card_y_edge_96_56fe7c;
 extern const float native_card_y_edge_128_56cd98;
-extern const float native_card_screen_height_448_56d7c0;
+extern const float native_screen_height_448_56d7c0;
 
 std::int32_t NativeCardTickView::update_486f60() {
     if ((reinterpret_cast<Card*>(this)->spell_flags.bits&1u)!=0) {
@@ -33,7 +33,7 @@ std::int32_t NativeCardTickView::update_486f60() {
                  native_card_y_edge_96_56fe7c>reinterpret_cast<Card*>(this)->context->player()->position_ref().y) ||
                 (reinterpret_cast<NativeCardBit8GetterView*>(this)->flag8_value_4888a0()!=0 &&
                  reinterpret_cast<Card*>(this)->context->player()->position_ref().y>
-                    native_card_screen_height_448_56d7c0-native_card_y_edge_96_56fe7c)) {
+                    native_screen_height_448_56d7c0-native_card_y_edge_96_56fe7c)) {
                 for (std::int32_t i=0;i<3;++i) reinterpret_cast<Card*>(this)->info_handles[i].interrupt(3);
                 reinterpret_cast<Card*>(this)->spell_flags.bits|=4u;
             }
@@ -42,7 +42,7 @@ std::int32_t NativeCardTickView::update_486f60() {
                     reinterpret_cast<Card*>(this)->context->player()->position_ref().y>native_card_y_edge_128_56cd98 ||
                 ((reinterpret_cast<Card*>(this)->spell_flags.bits>>8)&1u)!=0 &&
                     reinterpret_cast<Card*>(this)->context->player()->position_ref().y<
-                    native_card_screen_height_448_56d7c0-native_card_y_edge_128_56cd98) {
+                    native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98) {
                 for (std::int32_t i=0;i<3;++i) reinterpret_cast<Card*>(this)->info_handles[i].interrupt(2);
                 reinterpret_cast<Card*>(this)->spell_flags.bits&=~4u;
             }

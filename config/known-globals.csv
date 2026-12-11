@@ -56,3 +56,4 @@ address,name,module,confidence,evidence
 0x0056EF28,th20::native_origin_z,Constants,high,Native file-backed 0.1f assigned to the emitted Bullet position z lane; original BulletEmitter relocation anchors.
 0x005AF018,th20::bullet_palette,BulletStyle,high,Original 16 packed color DWORDs in writable .data; 479 independently decoded native style initializer loads.
 0x005C06A8,th20::bullet_styles,BulletStyle,high,Original 50 writable 344-byte records; CRT initializer at 0x00401280 assigns 17200 bytes; real C++ BSS and typed startup records in BulletStyleData.cpp.
+0x0056D7C0,th20::native_screen_height_448_56d7c0,Constants,high,Native read-only 448.0f shared by Bullet reflection and wrapping and card and animation consumers; one source definition in NativeFloatGlobals.cpp.

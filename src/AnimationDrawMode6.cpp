@@ -15,7 +15,7 @@
 #include <cstddef>
 
 namespace th20 {
-extern const float native_one, native_two, native_448;
+extern const float native_one, native_two, native_screen_height_448_56d7c0;
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t a,std::uint8_t b);
 std::uint8_t __cdecl multiply_color_255(std::uint8_t a,std::uint8_t b);
 
@@ -50,7 +50,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
                   animation->base.vector_484 - process_graphics.current_viewport->vector_00;
     if (animation->base.flags.bits_0b.viewport_placement_mode && animation->parent_55c==nullptr) {
         camera_vector.x+=static_cast<float>(window_state.scaled_width)/native_two;
-        camera_vector.y+=(static_cast<float>(window_state.scaled_height)-native_448)/native_two;
+        camera_vector.y+=(static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/native_two;
     }
     float depth=animation_depth(camera_vector);
     Mode6PackedColor main_color, other_color;
