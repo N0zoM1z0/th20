@@ -867,12 +867,8 @@ def verify_linked_cancel_handles(native, candidate, map_symbols):
 
 
 
-def verify_linked_animation_vm(native, candidate, map_symbols):
-    """Check the view/event/VM chain and the VM's currently linked contribution.
-
-    Unmapped VM relocation roles are explicitly unverified, not replayed as
-    though /FORCE:UNRESOLVED had supplied their native definitions.
-    """
+def verify_linked_animation_vm(native, candidate, map_symbols, receipt):
+    """Replay the actual VM contribution using its independently anchored COFF relocations."""
     units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
     view = units["native_view_index_owner_set"]
     event = units["card_hud_animation_vm_event_34"]
@@ -931,31 +927,130 @@ def verify_linked_animation_vm(native, candidate, map_symbols):
     if any(a != b for i, (a, b) in enumerate(zip(original, actual)) if i not in mask):
         raise ValueError("linked VM non-relocation bytes differ")
 
-    internal = mapped = unmapped = 0
+    # The compiler's original relocation addends are independent of the
+    # native and linked fields being compared. Never solve an addend from
+    # the native address under comparison.
+    deps = [d for d in receipt["dependencies"] if d["provider"] == vm["object"]]
+    if len(deps) != 1:
+        raise ValueError("missing actual linked VM COFF input")
+    spec = importlib.util.spec_from_file_location(
+        "vm_coff", ROOT / "scripts" / "compare-coff-function.py")
+    coff = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(coff)
+    code, records = coff.object_function(ROOT / deps[0]["path"], vm["symbol"], size)
+    by_offset = {r["offset"]: r for r in records}
+    if len(records) != len(relocations) or set(by_offset) != {r["offset"] for r in relocations}:
+        raise ValueError("linked VM COFF relocation extent differs")
+    if any(a != b for i, (a, b) in enumerate(zip(code, actual)) if i not in mask):
+        raise ValueError("linked VM ordinary bytes differ from the actual input object")
+
+    internal = mapped = 0
+    replayed = bytearray(actual)
     for r in relocations:
         off, sym, target = r["offset"], r["symbol"], r["target"]
-        old = struct.unpack_from("<I", original, off)[0]
-        new = struct.unpack_from("<I", actual, off)[0]
-        if r["type"] == "REL32":
-            old = (old + ns + off + 4) & 0xffffffff
-            new = (new + cs + off + 4) & 0xffffffff
-        elif r["type"] != "DIR32":
-            raise ValueError(f"unexpected VM relocation type: {r['type']}")
+        co = by_offset[off]
+        if co["type"] != r["type"]:
+            raise ValueError(f"linked VM COFF relocation kind differs at +{off:#x}")
+        addend = co["addend"]
         if sym.startswith("$LN"):
-            if old != target or not ns <= target < ns + size or new != cs + target - ns:
-                raise ValueError(f"linked VM internal target differs at +{off:#x}")
+            delta = co["section_delta"]
+            if (not coff.numbered_label(co["symbol"], "$LN") or delta is None or
+                    target != ns + delta or not 0 <= delta < size):
+                raise ValueError(f"linked VM internal anchor differs at +{off:#x}")
+            linked_target = cs + delta
             internal += 1
         else:
-            addresses = [a for a, names in map_symbols.items() if sym in names]
-            if not addresses:
-                unmapped += 1
-                continue
-            if len(addresses) != 1 or new != (addresses[0] + old - target) & 0xffffffff:
-                raise ValueError(f"linked VM mapped target differs at +{off:#x}: {sym}")
+            if co["symbol"] != sym:
+                raise ValueError(f"linked VM COFF symbol differs at +{off:#x}")
+            linked_target = linked(sym)
             mapped += 1
-    print(f"linked VM: {size - len(mask)}/{size - len(mask)} ordinary bytes, "
-          f"{len(absolute)} HIGHLOW offsets, {internal} internal and {mapped} mapped relocation roles; "
-          f"{unmapped} unmapped roles remain unverified (not linked exact)")
+        old = (target + addend) & 0xffffffff
+        new = (linked_target + addend) & 0xffffffff
+        if r["type"] == "REL32":
+            old = (old - ns - off - 4) & 0xffffffff
+            new = (new - cs - off - 4) & 0xffffffff
+        elif r["type"] != "DIR32":
+            raise ValueError(f"unexpected VM relocation kind at +{off:#x}")
+        if (struct.unpack_from("<I", original, off)[0] != old or
+                struct.unpack_from("<I", actual, off)[0] != new):
+            raise ValueError(f"linked VM relocation target differs at +{off:#x}: {sym}")
+        struct.pack_into("<I", replayed, off, old)
+    if replayed != original:
+        raise ValueError("complete linked VM contribution differs after replay")
+    print(f"linked VM: {size}/{size} bytes after replay; {internal} internal and "
+          f"{mapped} external relocation roles verified with actual COFF addends; "
+          f"{len(absolute)} HIGHLOW offsets")
+
+
+def verify_graphics_lifetime(native, candidate, map_symbols):
+    """Bind the actual static Graphics object, constructor and exit callback."""
+    def linked(symbol):
+        matches = [a for a, names in map_symbols.items() if symbol in names]
+        if len(matches) != 1:
+            raise ValueError(f"missing or ambiguous Graphics owner: {symbol}")
+        return matches[0]
+
+    def read(image, start, size):
+        return image.get_data(start - image.OPTIONAL_HEADER.ImageBase, size)
+
+    obj = linked("?process_graphics@th20@@3UGraphics@1@A")
+    ctor = linked("??0Graphics@th20@@QAE@XZ")
+    dtor = linked("??1Graphics@th20@@QAE@XZ")
+    worker = linked("??1Worker@th20@@QAE@XZ")
+    init = linked("??__Eprocess_graphics@th20@@YAXXZ")
+    fini = linked("??__Fprocess_graphics@th20@@YAXXZ")
+    slot = linked("?process_graphics$initializer$@th20@@3P6AXXZA")
+    atexit = linked("_atexit")
+    for image, address in ((native, 0x005C4D40), (candidate, obj)):
+        if (initial_data(image, address, 0xde8) != (bytes(0xde8), True) or
+                highlow_offsets(image, address, 0xde8)):
+            raise ValueError("Graphics storage differs before initialization")
+    for image, address, entry in ((native, 0x0056C3F4, 0x0040AA10), (candidate, slot, init)):
+        if (read(image, address, 4) != struct.pack("<I", entry) or
+                highlow_offsets(image, address, 4) != {0}):
+            raise ValueError("Graphics CRT registration differs")
+    original = read(native, 0x0040AA10, 43)
+    observed = read(candidate, init, 28)
+    if (original[:4] != bytes.fromhex("558bec68") or
+            struct.unpack_from("<I", original, 4)[0] != 0xde8 or
+            struct.unpack_from("<I", original, 9)[0] != 0x005C4D40 or
+            direct_call_targets(original, 0x0040AA10) !=
+            {13: 0x0040C080, 23: 0x004D8990, 33: 0x005429D9} or
+            highlow_offsets(native, 0x0040AA10, 43) != {9, 19, 29}):
+        raise ValueError("native Graphics zero/construct/register roles differ")
+    if (direct_call_targets(observed, init) != {8: ctor, 18: atexit} or
+            highlow_offsets(candidate, init, 28) != {4, 14} or
+            struct.unpack_from("<I", observed, 4)[0] != obj or
+            struct.unpack_from("<I", observed, 14)[0] != fini):
+        raise ValueError("linked Graphics constructor or exit registration differs")
+    normalized = bytearray(observed)
+    struct.pack_into("<I", normalized, 4, 0x005C4D40)
+    struct.pack_into("<i", normalized, 9, 0x004D8990 - (0x0040AA10 + 28))
+    struct.pack_into("<I", normalized, 14, 0x0056B3F0)
+    struct.pack_into("<i", normalized, 19, 0x005429D9 - (0x0040AA10 + 38))
+    if bytes(normalized) != original[:3] + original[18:]:
+        raise ValueError("Graphics initializer differs beyond the explicit native clear")
+    for image, entry, target, storage in ((native, 0x0056B3F0, 0x004D8DA0, 0x005C4D40),
+                                           (candidate, fini, dtor, obj)):
+        body = read(image, entry, 16)
+        if (body[:4] != bytes.fromhex("558becb9") or body[13:] != bytes.fromhex("905dc3") or
+                struct.unpack_from("<I", body, 4)[0] != storage or
+                direct_call_targets(body, entry) != {8: target} or
+                highlow_offsets(image, entry, 16) != {4}):
+            raise ValueError("Graphics exit callback differs")
+    original_dtor = read(native, 0x004D8DA0, 40)
+    linked_dtor = bytearray(read(candidate, dtor, 40))
+    if (direct_call_targets(original_dtor, 0x004D8DA0) != {0x10: 0x0040B980, 0x1e: 0x0040B980} or
+            direct_call_targets(linked_dtor, dtor) != {0x10: worker, 0x1e: worker} or
+            highlow_offsets(native, 0x004D8DA0, 40) or highlow_offsets(candidate, dtor, 40)):
+        raise ValueError("Graphics Worker destruction roles differ")
+    for off in (0x11, 0x1f):
+        struct.pack_into("<i", linked_dtor, off, 0x0040B980 - (0x004D8DA0 + off + 4))
+    if linked_dtor != original_dtor:
+        raise ValueError("Graphics linked destructor differs")
+    print("Graphics lifetime: 3560-byte zero storage, constructor and CRT/exit bindings; "
+          "40/40 destructor bytes; startup 28 vs native 43 bytes (explicit clear not emitted)")
+
 
 def resolve_highlow_targets(
     candidate_body: bytes,
@@ -1266,7 +1361,8 @@ def main() -> int:
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_cancel_handles(native_image, candidate_image, map_symbols)
-    verify_linked_animation_vm(native_image, candidate_image, map_symbols)
+    verify_linked_animation_vm(native_image, candidate_image, map_symbols, receipt)
+    verify_graphics_lifetime(native_image, candidate_image, map_symbols)
     verify_parent_startup(native_image, candidate_image, functions, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")

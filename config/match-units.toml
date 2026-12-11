@@ -54126,3 +54126,17 @@ size = 78
 relocations = [
   { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
 ]
+
+# The Graphics static owner destroys both real Worker members.
+[units.graphics_destruct]
+source = "src/GraphicsLifetime.cpp"
+object = "build/gptweb-graphics-lifetime/GraphicsLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::~Graphics"]
+symbol = "??1Graphics@th20@@QAE@XZ"
+target_address = 0x004D8DA0
+size = 40
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x0040B980 },
+  { offset = 0x1F, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x0040B980 },
+]

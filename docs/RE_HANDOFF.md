@@ -791,3 +791,44 @@ calls to 0x00471170. The graze-enabled byte getter at +0xb0 also has a
 real definition; its complete 21-byte body matches the independently
 known folded StoneEnemyController head at 0x00485A40, without duplicate
 physical credit.
+
+The continuation repaired a real Color3 class/struct tag mismatch in the
+RGB interpolation providers and unified stream-one RNG storage under
+progress_random. The original 28-byte stream at 0x005BA4C4 is constructed
+with ID 1 by 0x00401100; CRT slot 0x0056C3C0 establishes its relative
+initialization order. Both RNG owners and the lock registry now pass
+52 initializer bytes and 12 CRT-slot bytes in the actual link. Scoped
+source replays passed 4/4 color/VM units and 58/58 RNG-consumer units;
+the two nonexact RNG consumers compiled without a new exact claim.
+The 4.0f and -1.0f global aliases were unified, the distinct VM zero
+tangent and GameController pointer restored, and all 11 affected exact
+units passed. The two distinct read-only zero vectors retain separate
+linked addresses. Evidence: .analysis/gptweb-stream-one-*.log and
+.analysis/gptweb-vm-tail-link.
+
+The Graphics process owner is now real C++ static storage rather than an
+unresolved symbol. The original initializer at 0x0040AA10 registers an
+exit invoker at 0x0056B3F0, which calls the 40-byte destructor at
+0x004D8DA0. The defaulted destructor destroys Worker members at +0xda0
+then +0xd90; all 40 bytes and both calls pass strict replay. Authored
+versus compiler-generated origin remains under review, so this body is
+not credited as authored exact. Native and linked objects each have
+3560 bytes of writable zero storage before initialization and correct
+constructor/CRT/exit bindings. MSVC emits a 28-byte startup wrapper
+instead of native 43: the native wrapper explicitly clears the object
+before construction. Three natural initializer spellings all emitted 28
+bytes. This startup wrapper is not code-exact; no fake initialization or
+padding is installed. Scoped evidence: .analysis/gptweb-graphics-lifetime.
+
+The focused Bullet link now includes all direct Animation VM owners.
+The VM's complete linked contribution replays 40,752/40,752 bytes,
+including 163 internal and 558 external relocation roles, using the
+actual receipt-bound COFF addends rather than solving them from target
+fields. All 216 PE HIGHLOW offsets match; shifted graphics, float-value,
+and Worker targets are rejected. Newly included provider batches pass
+55/55, 42/42 and 18/18 strict COFF units. The Bullet parent remains
+12,140/12,140 body bytes, 12,352/12,352 contiguous contribution bytes
+and 132/132 EH bytes. Both large bodies now have complete direct
+relocation replay in the same diagnostic link. Deeper unresolved
+dependencies still require /FORCE:UNRESOLVED, and no Factory canonical
+receipt is claimed. Keep the active Bullet parent at 0x0047DCF0.
