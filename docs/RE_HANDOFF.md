@@ -1341,3 +1341,18 @@ extent is inferred from this data boundary rather than a source declaration.
 All 66 affected units across eight providers pass, including the 3490-byte
 InputDevice poll and 45 Title units. The independent screenshot verifier
 also passes with the corrected object path and owner addends.
+
+The main startup's named-instance mutex initialization at 0x0041C020
+now matches all 188 bytes and 14 relocations. Its actual HANDLE at
+0x005B8890 lies just past WindowState. The two wide startup buffers
+are consistent with MAX_PATH+1 capacity and the original MAX_PATH API
+limits. The duplicate-instance diagnostic and SDK imports are bound.
+WindowState::initialize_paths at 0x0041B4F0 now matches all 902 bytes
+and 61 relocations. It records the three system settings and performance
+counters, builds the actual per-user and module paths, and reuses the
+same c_str pointer local. Both EH cleanups, unwind entries, FuncInfo and
+42-byte handler match. Seven separate STL contributions independently
+match their native constructor/append/parent/move boundaries. The
+204 affected WindowState units in 49 sources pass after resuming the
+interrupted replay without recompiling the fresh Title object.
+Evidence: .analysis/gptweb-window-startup/.

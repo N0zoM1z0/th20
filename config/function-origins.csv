@@ -607,7 +607,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041AE70,authored,WindowApi,authored,high,"GPTWEB/STARTUP-DIALOG; native startup call, actual Win32 callbacks and complete writable display tables; strict locked compiler replay"
 0x0041B480,authored,WindowsImageInput,authored,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; game startup wrapper passes its actual HWND to SetForegroundWindow; complete 16-byte body; original call at 0x0041EA3C in 0x0041E7D0.
 0x0041B490,authored,WindowState,authored,high,REF-009; Original window construction and independent main/frame consumers corroborate storage and game-specific member role
-0x0041B4F0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 902-byte body; 'ShanghaiAlice' at original operand 0x0041B625, call 0x0041B630 to 0x00417E40; EH 0x00567FFB."
+0x0041B4F0,authored,WindowState,authored,high,"GPTWEB/WINDOW-PATHS; original main caller, complete SDK path and string contributions, actual EH and locked compiler replay"
 0x0041B880,library,StlFilesystemPath,exclude,high,docs/ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md; string offset guard rejects positions beyond the original size; complete 30-byte body; original call at 0x0041CA16 in 0x0041CA00.
 0x0041B8A0,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; PMR string publishes length and writes the terminator at that offset; complete 55-byte body; original call at 0x0041B8C0 in 0x0041B8A0.
 0x0041B8E0,library,StlFilesystemPath,exclude,high,docs/ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md; relative-path search starts after the original root and skips leading separators; complete 60-byte body; original call at 0x0041BB9A in 0x0041BB70.
