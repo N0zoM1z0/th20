@@ -1435,3 +1435,47 @@ all assignments retain the same seven-byte difference, while discarding
 the return produces only 694 bytes. The maintained source was kept
 unchanged. The first native GetDeviceCaps return's stack home is still
 the blocker. The 2537-byte main startup remains the next large target.
+
+### Startup font, callback and sound ownership checkpoint
+
+The 3,437-byte glyph-font initializer at 0x00416D20 now matches its
+complete body and all 148 relocations, including 41 CreateFontW sites,
+two font enumerations and the three native selection paths. The
+original 22-handle table and font probe storage have typed definitions.
+The FunctionChainController shutdown (349 bytes), destructor (62),
+allocation (129) and release (97) also match; the actual process_chain
+owner is defined. Native EH handlers, cleanup funclets and folded
+allocator support were compared separately.
+
+SoundStream.hpp restores the SDK-backed 0xA0 WaveReader, 0x88 CSound
+and 0xA8 StreamingSound layouts. The native buffer pointer follows
+MSVC's natural vptr alignment, not a synthetic field. Twelve sound
+lifetime contributions pass canonical replay; the native WaveReader
+and CSound destructors include their naturally emitted trailing CC
+bytes in comparison without counting those bytes as function coverage.
+Deleting wrappers, destroy_at and folded allocator contributions were
+checked against the complete native extents, without duplicate credit.
+The 252-byte SoundInf::stop_stream and 373-byte SoundInf::shutdown
+now implement the real notification-thread and device retirement.
+
+WaveReader file open (327 bytes), read (347), CSound buffer recovery
+(194) and StreamingSound reset (349) also pass strict replay. The
+complete natural C++ candidates for WaveReader::reset and
+CSound::fill_buffer emit 388/396 and 539/540 bytes respectively. The
+former still lacks two native discarded seek-result stores and the
+file-base BSS producer at 0x005C0004; the latter lacks the original NOP
+after the discarded reset call. Neither is credited as exact. The
+SoundDeviceOwner allocation specialization emits 57/67 bytes after
+the actual noexcept constructor is established; the missing native
+zero-initialization helper remains unresolved. The constructor itself
+folds to an existing physical head and receives no duplicate credit.
+
+These checkpoints are 18bedc93, 65df38e6, ebb6bd06, 38e2bb4d and
+3095b131. Scoped cold replays passed 14, 20, 12, 19 and 16 units in
+their respective batches (overlapping units are rechecked, not new
+coverage). Private native exports, structural comparisons, EH evidence
+and replay logs reside under .analysis/gptweb-startup-next/. The
+whole-project replay and linked runtime were not exercised. Continue
+the 2537-byte main startup with the remaining renderer and sound
+initialization dependencies; the complete memory-stream factory and
+sound poll dispatcher still need maintained source.
