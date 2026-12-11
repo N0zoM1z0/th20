@@ -1,3 +1,13 @@
+## Aggregate return closure
+
+The former 292B frontier is closed at `ff25b60e`. The native GDI core
+returns the actual two-word extent rather than a uint64_t scalar.
+Returning that aggregate directly restores all 294 bytes, nine
+relocations and the original parameter cleanup without adding manual
+instructions. The GDI core's complete 2316-byte contribution, owned EH
+and 417B caller remain exact. The previous observations below describe
+the scalar-return candidate, not the current source.
+
 # Text-submit parameter cleanup and compiler controls
 
 The two missing NOPs in the 294B text submitter follow destruction of its

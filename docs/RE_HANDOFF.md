@@ -1809,3 +1809,43 @@ establish a fully exact dependency closure or a tested running scene.
 Scoped cold replays passed 16, 36, 59 and 48 units respectively.
 Evidence: .analysis/gptweb-anm-next/. Full-game linkage, runtime and
 Factory independent acceptance remain unverified.
+
+### Option scene and text submission
+
+At `c761a8c9`, the actual 0xA4-byte OptionTaskInf owns its cursor,
+three timers and position. Ten native lifetime, registration, transition
+and sound-volume functions match. TitleInf and Graphics now use its
+typed owner pointer. The original destructor saves configuration.
+The native 20-byte shutdown diagnostic has its own named array; this
+avoids confusing the COFF literal pool's alignment gap with the
+adjacent PE source label. Its entire string was independently checked.
+
+At `728dddbb`, the 2,291-byte update state machine became exact
+(2,468-byte complete contribution, six switch tables, 203 relocations).
+The original signed-byte volume arithmetic and the if/else path for
+returning to the menu account for the final differences. All display
+mode cases, input queries, key configuration launch, save and retirement
+are retained. KeyConfigTaskInf itself remains an outstanding callee.
+At `4ced78b1`, the 1,670-byte draw path (1,736 compared bytes, two
+switch tables, 149 relocations) and 332-byte shared menu entry style
+also match. OptionTaskText owns six label pointers and ten CP932
+display descriptions. All sixteen literal contents and pointer slots,
+and the 80-byte shake table, were independently checked.
+
+At `ff25b60e`, the 294-byte text submit at 0x0044FFF0 became exact.
+The GDI core returns the actual trivial two-word extent in EDX:EAX,
+not a scalar uint64_t. Direct aggregate return in both submit paths
+naturally restores the original incoming callback cleanup and its two
+previously missing NOPs. The 2,227-byte core retains all 2,316 compared
+bytes, all 90 relocations and full EH ownership with the corrected
+return signature. The submit's nine relocations, handler, FuncInfo,
+unwind table and cleanup contribution match as well.
+
+Scoped replay passed 10/10 lifetime units after the literal fix,
+11/11 update-related units, 62/62 drawing-related units and 13/13
+text-submit units. The first lifetime replay also checked the existing
+TitleInf, Graphics and sound consumers before reaching the diagnostic
+literal failure. The 586-byte centered-text renderer and 578-byte ASCII
+renderer remain nonexact in the SSE expression. The option update
+still depends on the not-yet-restored key-configuration task. Evidence:
+.analysis/gptweb-option/.
