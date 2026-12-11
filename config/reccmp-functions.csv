@@ -2847,3 +2847,8 @@ th20::CSound::restore_buffer,0x0045B780,function
 th20::StreamingSound::reset,0x0045B490,function
 th20::WaveReader::reset,0x0045B5F0,function
 th20::CSound::fill_buffer,0x0045A240,function
+th20::DiagnosticAllocator::allocate_object<WaveReader>,0x004594D0,function
+th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>,0x00459350,function
+th20::DiagnosticAllocator::allocate_object<StreamingSound>,0x004593F0,function
+th20::SoundDeviceOwner::create_memory_stream,0x00459D70,function
+th20::SoundDeviceOwner::create_file_stream,0x00459A70,function

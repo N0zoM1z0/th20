@@ -10,6 +10,7 @@ struct SoundDeviceOwner {
     ~SoundDeviceOwner();
     HRESULT create_memory_stream(StreamingSound**, BYTE*, ULONG, TrackFormat*,
         DWORD, GUID, DWORD, DWORD, HANDLE);
+    HRESULT create_file_stream(StreamingSound**, const char*, DWORD, GUID, DWORD, DWORD, HANDLE, TrackFormat*);
 };
 static_assert(sizeof(void*) != 4 || sizeof(SoundDeviceOwner) == 4);
 }

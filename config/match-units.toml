@@ -57948,3 +57948,120 @@ relocations = [
   { offset = 0x113, type = "REL32", symbol = "?reset@WaveReader@th20@@QAEJ_NK@Z", target = 0x0045B5F0 },
   { offset = 0x153, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.sound_wave_reader_allocate]
+source = "src/SoundStreamFactories.cpp"
+object = "build/gptweb-sound-factory/SoundStreamFactories.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<WaveReader>"]
+symbol = "??$allocate_object@VWaveReader@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWaveReader@1@PBD@Z"
+target_address = 0x004594D0
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@WaveReader@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0WaveReader@th20@@QAE@XZ", target = 0x004596D0 },
+]
+
+[units.sound_notification_array_allocate]
+source = "src/SoundStreamFactories.cpp"
+object = "build/gptweb-sound-factory/SoundStreamFactories.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>"]
+symbol = "??$allocate_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEPAU_DSBPOSITIONNOTIFY@@PBDH@Z"
+target_address = 0x00459350
+size = 158
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEPAU_DSBPOSITIONNOTIFY@@PBDH@Z", target = 0x005676ED },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x5B, type = "REL32", symbol = "??_U@YAPAXI@Z", target = 0x00542A01 },
+  { offset = 0x7C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x94, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_stream_allocate]
+source = "src/SoundStreamFactories.cpp"
+object = "build/gptweb-sound-factory/SoundStreamFactories.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StreamingSound>"]
+symbol = "??$allocate_object@VStreamingSound@th20@@PAUIDirectSoundBuffer@@KPAVWaveReader@2@K@DiagnosticAllocator@th20@@QAEPAVStreamingSound@1@PBDPAUIDirectSoundBuffer@@KPAVWaveReader@1@K@Z"
+target_address = 0x004593F0
+size = 219
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStreamingSound@th20@@PAUIDirectSoundBuffer@@KPAVWaveReader@2@K@DiagnosticAllocator@th20@@QAEPAVStreamingSound@1@PBDPAUIDirectSoundBuffer@@KPAVWaveReader@1@K@Z", target = 0x00568817 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@StreamingSound@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@K@std@@YA$$QAKAAK@Z", target = 0x0040B280 },
+  { offset = 0x68, type = "REL32", symbol = "??$forward@PAVWaveReader@th20@@@std@@YA$$QAPAVWaveReader@th20@@AAPAV12@@Z", target = 0x0040B280 },
+  { offset = 0x79, type = "REL32", symbol = "??$forward@K@std@@YA$$QAKAAK@Z", target = 0x0040B280 },
+  { offset = 0x8A, type = "REL32", symbol = "??$forward@PAUIDirectSoundBuffer@@@std@@YA$$QAPAUIDirectSoundBuffer@@AAPAU1@@Z", target = 0x0040B280 },
+  { offset = 0xAA, type = "REL32", symbol = "??0StreamingSound@th20@@QAE@PAUIDirectSoundBuffer@@KPAVWaveReader@1@K@Z", target = 0x00459630 },
+]
+
+[units.sound_create_memory_stream]
+source = "src/SoundStreamFactories.cpp"
+object = "build/gptweb-sound-factory/SoundStreamFactories.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundDeviceOwner::create_memory_stream"]
+symbol = "?create_memory_stream@SoundDeviceOwner@th20@@QAEJPAPAVStreamingSound@2@PAEKPAUTrackFormat@2@KU_GUID@@KKPAX@Z"
+target_address = 0x00459D70
+size = 735
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x16, type = "DIR32", symbol = "$SG161398", target = 0x0056E81C },
+  { offset = 0x1B, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x4A, type = "DIR32", symbol = "$SG161400", target = 0x0056E838 },
+  { offset = 0x50, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x55, type = "REL32", symbol = "??$allocate_object@VWaveReader@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWaveReader@1@PBD@Z", target = 0x004594D0 },
+  { offset = 0x6E, type = "REL32", symbol = "?open_memory@WaveReader@th20@@QAEJPAEKPAUTrackFormat@2@K@Z", target = 0x0045AC90 },
+  { offset = 0x85, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x12C, type = "DIR32", symbol = "_IID_IDirectSoundNotify", target = 0x00576C28 },
+  { offset = 0x15F, type = "DIR32", symbol = "$SG161404", target = 0x0056E878 },
+  { offset = 0x165, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x16A, type = "REL32", symbol = "??$allocate_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEPAU_DSBPOSITIONNOTIFY@@PBDH@Z", target = 0x00459350 },
+  { offset = 0x20B, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x210, type = "REL32", symbol = "??$release_object@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEXPAU_DSBPOSITIONNOTIFY@@@Z", target = 0x00413B70 },
+  { offset = 0x24C, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x251, type = "REL32", symbol = "??$release_object@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEXPAU_DSBPOSITIONNOTIFY@@@Z", target = 0x00413B70 },
+  { offset = 0x26D, type = "DIR32", symbol = "$SG161411", target = 0x0056E8C0 },
+  { offset = 0x273, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x278, type = "REL32", symbol = "??$allocate_object@VStreamingSound@th20@@PAUIDirectSoundBuffer@@KPAVWaveReader@2@K@DiagnosticAllocator@th20@@QAEPAVStreamingSound@1@PBDPAUIDirectSoundBuffer@@KPAVWaveReader@1@K@Z", target = 0x004593F0 },
+  { offset = 0x2BF, type = "DIR32", symbol = "$SG161412", target = 0x0056E904 },
+  { offset = 0x2C4, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x2D5, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_create_file_stream]
+source = "src/SoundStreamFactories.cpp"
+object = "build/gptweb-sound-factory/SoundStreamFactories.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundDeviceOwner::create_file_stream"]
+symbol = "?create_file_stream@SoundDeviceOwner@th20@@QAEJPAPAVStreamingSound@2@PBDKU_GUID@@KKPAXPAUTrackFormat@2@@Z"
+target_address = 0x00459A70
+size = 757
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x3D, type = "DIR32", symbol = "$SG161453", target = 0x0056E750 },
+  { offset = 0x43, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x48, type = "REL32", symbol = "??$allocate_object@VWaveReader@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVWaveReader@1@PBD@Z", target = 0x004594D0 },
+  { offset = 0x5D, type = "REL32", symbol = "?open_file@WaveReader@th20@@QAEJPBDPAUTrackFormat@2@K@Z", target = 0x0045AB40 },
+  { offset = 0x6B, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x70, type = "REL32", symbol = "??$release_object@VWaveReader@th20@@@DiagnosticAllocator@th20@@QAEXPAVWaveReader@1@@Z", target = 0x004592E0 },
+  { offset = 0x98, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x14F, type = "DIR32", symbol = "_IID_IDirectSoundNotify", target = 0x00576C28 },
+  { offset = 0x182, type = "DIR32", symbol = "$SG161459", target = 0x0056E790 },
+  { offset = 0x188, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x18D, type = "REL32", symbol = "??$allocate_array@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEPAU_DSBPOSITIONNOTIFY@@PBDH@Z", target = 0x00459350 },
+  { offset = 0x22E, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x233, type = "REL32", symbol = "??$release_object@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEXPAU_DSBPOSITIONNOTIFY@@@Z", target = 0x00413B70 },
+  { offset = 0x26F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x274, type = "REL32", symbol = "??$release_object@U_DSBPOSITIONNOTIFY@@@DiagnosticAllocator@th20@@QAEXPAU_DSBPOSITIONNOTIFY@@@Z", target = 0x00413B70 },
+  { offset = 0x290, type = "DIR32", symbol = "$SG161466", target = 0x0056E7D8 },
+  { offset = 0x296, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x29B, type = "REL32", symbol = "??$allocate_object@VStreamingSound@th20@@PAUIDirectSoundBuffer@@KPAVWaveReader@2@K@DiagnosticAllocator@th20@@QAEPAVStreamingSound@1@PBDPAUIDirectSoundBuffer@@KPAVWaveReader@1@K@Z", target = 0x004593F0 },
+  { offset = 0x2EB, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

@@ -2844,3 +2844,8 @@ th20::CSound::restore_buffer
 th20::StreamingSound::reset
 th20::WaveReader::reset
 th20::CSound::fill_buffer
+th20::DiagnosticAllocator::allocate_object<WaveReader>
+th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>
+th20::DiagnosticAllocator::allocate_object<StreamingSound>
+th20::SoundDeviceOwner::create_memory_stream
+th20::SoundDeviceOwner::create_file_stream

@@ -1382,3 +1382,8 @@ address,name,module,confidence,evidence
 0x0045B490,th20::StreamingSound::reset,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045B5F0,th20::WaveReader::reset,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045A240,th20::CSound::fill_buffer,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x004594D0,th20::DiagnosticAllocator::allocate_object<WaveReader>,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
+0x00459350,th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
+0x004593F0,th20::DiagnosticAllocator::allocate_object<StreamingSound>,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
+0x00459D70,th20::SoundDeviceOwner::create_memory_stream,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
+0x00459A70,th20::SoundDeviceOwner::create_file_stream,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
