@@ -80,6 +80,9 @@ public:
 
     AnimationRendererStorage() noexcept;
     void load_resources_44d020();
+    std::int32_t postload_group(AnimationFile*, std::uint32_t, std::int32_t, std::int32_t, struct NativeAnmGroupHeader*);
+    AnimationFile* postload_file(AnimationFile*);
+    bool files_ready();
     ~AnimationRendererStorage() noexcept;
 };
 

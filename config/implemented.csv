@@ -2907,3 +2907,7 @@ th20::NativeGraphicsModeAction::select_view_477520
 th20::AnimationRendererStorage::load_resources_44d020
 th20::NativeRendererTextureMemoryView::create_embedded_texture
 th20::NativeRendererTextureMemoryView::refresh_texture
+th20::AnimationFile::prepare_template
+th20::AnimationRendererStorage::postload_file
+th20::AnimationRendererStorage::files_ready
+th20::AnimationRendererStorage::postload_group

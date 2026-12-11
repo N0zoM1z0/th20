@@ -11,7 +11,8 @@ struct NativeAnmGroupHeader {
     std::uint16_t script_count;
     std::uint16_t field_08, texture_width, texture_height, texture_format;
     std::uint32_t embedded_name_offset;
-    std::uint32_t field_14,field_18,field_1c;
+    union { std::uint32_t field_14; struct { std::int16_t texture_x, texture_y; }; };
+    std::uint32_t field_18,field_1c;
     // Original per-group parser makes a BYTE read at header+0x20.
     // The earlier uint32 field was a decompiler-induced width mistake.
     std::uint8_t flag_20, reserved_21, reserved_22, reserved_23;

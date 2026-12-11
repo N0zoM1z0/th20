@@ -59908,3 +59908,71 @@ relocations = [
   { offset = 0x10C, type = "DIR32", symbol = "?texture_byte_sizes@th20@@3QBIB", target = 0x0056E22C },
   { offset = 0x11B, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.anm_prepare_template]
+source = "src/AnimationFilePostload.cpp"
+object = "build/gptweb-renderer-retirement/AnimationFilePostload.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AnimationFile::prepare_template"]
+symbol = "?prepare_template@AnimationFile@th20@@QAEHPAVAnimation@2@H@Z"
+target_address = 0x00438940
+size = 226
+relocations = [
+  { offset = 0x22, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x35, type = "REL32", symbol = "?reset@Animation@th20@@QAEXXZ", target = 0x004299D0 },
+  { offset = 0x3D, type = "REL32", symbol = "?clear_pending_fields@Animation@th20@@QAEXXZ", target = 0x00429E30 },
+  { offset = 0xB1, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0xC1, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.anm_postload_file]
+source = "src/AnimationFilePostload.cpp"
+object = "build/gptweb-renderer-retirement/AnimationFilePostload.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AnimationRendererStorage::postload_file"]
+symbol = "?postload_file@AnimationRendererStorage@th20@@QAEPAVAnimationFile@2@PAV32@@Z"
+target_address = 0x0044E150
+size = 504
+relocations = [
+  { offset = 0x10, type = "DIR32", symbol = "$SG179341", target = 0x0056E4CC },
+  { offset = 0x15, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x55, type = "REL32", symbol = "??B?$atomic@I@std@@QBEIXZ", target = 0x004292C0 },
+  { offset = 0x79, type = "REL32", symbol = "?postload_group@AnimationRendererStorage@th20@@QAEHPAVAnimationFile@2@IHHPAUNativeAnmGroupHeader@2@@Z", target = 0x0044E350 },
+  { offset = 0x8D, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x93, type = "DIR32", symbol = "$SG179344", target = 0x0056E4E4 },
+  { offset = 0x98, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xA8, type = "REL32", symbol = "??4?$atomic@I@std@@QAEII@Z", target = 0x004493C0 },
+  { offset = 0x106, type = "REL32", symbol = "??B?$atomic@I@std@@QBEIXZ", target = 0x004292C0 },
+  { offset = 0x124, type = "REL32", symbol = "??E?$_Atomic_integral@I$03@std@@QAEIH@Z", target = 0x00449530 },
+  { offset = 0x164, type = "REL32", symbol = "?reset@Animation@th20@@QAEXXZ", target = 0x004299D0 },
+  { offset = 0x176, type = "REL32", symbol = "?clear_pending_fields@Animation@th20@@QAEXXZ", target = 0x00429E30 },
+  { offset = 0x190, type = "REL32", symbol = "?prepare_template@AnimationFile@th20@@QAEHPAVAnimation@2@H@Z", target = 0x00438940 },
+  { offset = 0x1AB, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x1C6, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x1D8, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x1EB, type = "REL32", symbol = "??4?$atomic@I@std@@QAEII@Z", target = 0x004493C0 },
+]
+
+[units.anm_files_ready]
+source = "src/AnimationFilePostload.cpp"
+object = "build/gptweb-renderer-retirement/AnimationFilePostload.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AnimationRendererStorage::files_ready"]
+symbol = "?files_ready@AnimationRendererStorage@th20@@QAE_NXZ"
+target_address = 0x0044D880
+size = 236
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x16, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x1B, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x24, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x3E, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x5A, type = "REL32", symbol = "?_Unchecked_begin@?$array@PAVAnimationFile@th20@@$0CK@@std@@QAEPAPAVAnimationFile@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x65, type = "REL32", symbol = "?_Unchecked_end@?$array@PAVAnimationFile@th20@@$0CK@@std@@QAEPAPAVAnimationFile@th20@@XZ", target = 0x0041BE70 },
+  { offset = 0xA0, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xB4, type = "REL32", symbol = "??B?$atomic@I@std@@QBEIXZ", target = 0x004292C0 },
+  { offset = 0xC4, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xD7, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0xE4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

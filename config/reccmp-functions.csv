@@ -2910,3 +2910,7 @@ th20::NativeGraphicsModeAction::select_view_477520,0x00477520,function
 th20::AnimationRendererStorage::load_resources_44d020,0x0044D020,function
 th20::NativeRendererTextureMemoryView::create_embedded_texture,0x0044D9D0,function
 th20::NativeRendererTextureMemoryView::refresh_texture,0x0044DC20,function
+th20::AnimationFile::prepare_template,0x00438940,function
+th20::AnimationRendererStorage::postload_file,0x0044E150,function
+th20::AnimationRendererStorage::files_ready,0x0044D880,function
+th20::AnimationRendererStorage::postload_group,0x0044E350,function
