@@ -2748,3 +2748,5 @@ th20::BombController::update
 th20::BombController::update_callback
 th20::BombController::draw_callback
 th20::BombController::can_start
+th20::DamageRegion::enable_flag4
+th20::DamageHandle::enable_damage_flag4

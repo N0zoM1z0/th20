@@ -1093,3 +1093,9 @@ bytes and nine relocation fields. The actual short-circuit condition
 checks the Context PlayerRecord bomb count, controller active state,
 current FrontInf dialogue and Context EnemyController count. This closes
 one of the remaining direct calls in the 4,043-byte Player state frame.
+
+The Player state frame's DamageHandle flag-4 operation at 0x004C1C10
+now matches all 54 bytes, including both real resolver calls and the
+26-byte DamageRegion bit setter at 0x0047A4A0. Both new units and all
+144 prior units in 24 affected DamageRegion header providers pass.
+Evidence: .analysis/gptweb-player-damage/.

@@ -55314,3 +55314,28 @@ relocations = [
   { offset = 0x5C, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
   { offset = 0x63, type = "REL32", symbol = "?count@EnemyController@th20@@QBEHXZ", target = 0x00478080 },
 ]
+
+[units.damage_region_enable_flag4]
+source = "src/DamageHandleFlag4.cpp"
+object = "build/gptweb-player-damage/DamageHandleFlag4.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageRegion::enable_flag4"]
+symbol = "?enable_flag4@DamageRegion@th20@@QAEXXZ"
+target_address = 0x0047A4A0
+size = 26
+relocations = [
+]
+
+[units.damage_handle_enable_flag4]
+source = "src/DamageHandleFlag4.cpp"
+object = "build/gptweb-player-damage/DamageHandleFlag4.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DamageHandle::enable_damage_flag4"]
+symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ"
+target_address = 0x004C1C10
+size = 54
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x17, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x1E, type = "REL32", symbol = "?enable_flag4@DamageRegion@th20@@QAEXXZ", target = 0x0047A4A0 },
+]

@@ -2751,3 +2751,5 @@ th20::BombController::update,0x00477C20,function
 th20::BombController::update_callback,0x00477FB0,function
 th20::BombController::draw_callback,0x00477FC0,function
 th20::BombController::can_start,0x004780A0,function
+th20::DamageRegion::enable_flag4,0x0047A4A0,function
+th20::DamageHandle::enable_damage_flag4,0x004C1C10,function
