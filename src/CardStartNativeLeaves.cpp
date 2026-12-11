@@ -1,6 +1,7 @@
 // Exact original Card start flag/record/HUD state chain. The real Card owner,
 // borrowed HUD and record views retain their independently observed ABI.
 #include "Card.hpp"
+#include "Animation.hpp"
 #include "NativeCardStartFlagsView.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "NativeCardSpellViews.hpp"
@@ -26,7 +27,7 @@ void NativeSpellRecordView::increment_attempt_488590(std::int32_t kind) {
         ++reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC8)[kind];
 }
 void NativeHudAnimationView::start_stage_4888e0() {
-    set_vm_event_477450(2);
+    reinterpret_cast<Animation*>(this)->activate_display(2);
 }
 void NativeCardHudView::start_spell_effects_488a60() {
     (*reinterpret_cast<std::array<NativeHudAnimationView*,2>*>(

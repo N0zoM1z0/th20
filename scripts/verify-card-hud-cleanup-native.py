@@ -15,7 +15,7 @@ s=importlib.util.spec_from_file_location('card_hud_cmp',ROOT/'scripts/compare-co
 coff=importlib.util.module_from_spec(s);s.loader.exec_module(coff)
 SPECS={
  'vm_setter':(0x00477450,34,13,'cca7a010f22f156820752be560ac83387443c77ba38a234138310dd0c427f4d3',
-              '?set_vm_event_477450@NativeHudAnimationView@th20@@QAEXH@Z',{0x16:0x0042B5D0},'4'),
+              '?activate_display@Animation@th20@@QAEXH@Z',{0x16:0x0042B5D0},'4'),
  'bridge':(0x00488900,22,11,'e36c4547389b0ea8bbdc98f42f9eb75e763dd34f0d3b481650c537fb74f77741',
            '?finish_stage_488900@NativeHudAnimationView@th20@@QAEXXZ',{0x0C:0x00477450},''),
  'hud_boss':(0x00488AB0,71,24,'098426e2c54ec1c6bae79b2fd7d55292ca34ccbd5bbc085ca0e6b28564c3c1c9',

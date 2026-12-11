@@ -1,7 +1,6 @@
 #include "HudGauge.hpp"
 #include "Animation.hpp"
 #include "NativeAnimationLegacyFileView.hpp"
-#include "NativeCardHudAnimationView.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "Enemy.hpp"
 #include "EnemyController.hpp"
@@ -31,7 +30,7 @@ std::int32_t EnemyHealth::phase_health_value() { return static_cast<std::int32_t
 
 void __fastcall interrupt_animation_mode4(Animation* animation) { animation->interrupt(4); }
 void __fastcall restart_hud_animation(Animation* animation) {
-    reinterpret_cast<NativeHudAnimationView*>(animation)->set_vm_event_477450(4);
+    animation->activate_display(4);
 }
 void Animation::set_rotation_x(float angle) {
     base.vector_38.x=angle;

@@ -5,7 +5,6 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "Graphics.hpp"
 #include "NativeViewIndexOwner.hpp"
-#include "NativeCardHudAnimationView.hpp"
 #include "RenderMesh.hpp"
 #include <bit>
 #include <cstdint>

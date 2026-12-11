@@ -294,10 +294,9 @@ std::int32_t Animation::update() {
     if ((base.flags.word_1c & 1u) == 0) outside_scope();
     return 0;
 }
-void NativeHudAnimationView::set_vm_event_477450(std::int32_t event) {
-    auto* animation = reinterpret_cast<Animation*>(this);
-    animation->base.field_438 = event;
-    (void)animation->update();
+void Animation::activate_display(std::int32_t event) {
+    base.field_438 = event;
+    (void)update();
 }
 void Animation::stop() {
     base.field_28 = -1;

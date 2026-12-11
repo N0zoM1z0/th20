@@ -723,3 +723,14 @@ array subscript at 0x00414580. The store writes the returned animation ID;
 the getter copies the four-byte value to the hidden return object. The
 locked MSVC 19.44 build and strict comparison pass 43/43 and 48/48 bytes,
 including both REL32 fields. No new shared header or unrelated replay.
+
+The immediate Animation VM event method at 0x00477450 now has one real
+Animation owner: Animation::activate_display writes base.field_438 and
+calls update(), without the callback notification in interrupt(). Its Card,
+Front and Stage callers use that same method rather than a borrowed HUD
+view with a raw offset. The 34-byte native head and all 24 configured units
+in five affected providers pass strict replay, including the 6,073-byte
+Front frame update. The independent 71/22/34-byte HUD call-graph audit
+passes. The retired CPU fixture's declaration was updated but it was not run.
+StageResourceScriptAdapters has no configured exact unit; its unused include
+was removed. No duplicate physical credit is added.
