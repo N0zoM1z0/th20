@@ -2919,3 +2919,13 @@ th20::NativeFrameDeviceClockView::sample_time_slot,0x004515E0,function
 th20::NativeFrameDeviceClockView::elapsed_time_slot,0x0044CF50,function
 th20::AnimationRendererStorage::update_44dfb0,0x0044DFB0,function
 th20::AnimationRendererStorage::release_vertex_buffer_4dab40,0x004DAB40,function
+th20::LoadingInf::LoadingInf,0x004D7EF0,function
+th20::LoadingInf::~LoadingInf,0x004D7FD0,function
+th20::DiagnosticAllocator::allocate_object<LoadingInf>,0x004D7EA0,function
+th20::create_title_scene_4d85c0,0x004D85C0,function
+th20::LoadingInf::update,0x004D80F0,function
+th20::LoadingInf::draw,0x004D8160,function
+th20::LoadingInf::initialize,0x004D8220,function
+th20::loading_thread,0x004D8350,function
+th20::loading_update,0x004D85A0,function
+th20::loading_draw,0x004D85B0,function

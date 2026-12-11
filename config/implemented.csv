@@ -2917,3 +2917,13 @@ th20::NativeFrameDeviceClockView::elapsed_time_slot
 th20::AnimationRendererStorage::update_44dfb0
 th20::AnimationRendererStorage::release_vertex_buffer_4dab40
 th20::NativeRendererAnmGroupView::parse_group_44ebf0
+th20::LoadingInf::LoadingInf
+th20::LoadingInf::~LoadingInf
+th20::DiagnosticAllocator::allocate_object<LoadingInf>
+th20::create_title_scene_4d85c0
+th20::LoadingInf::update
+th20::LoadingInf::draw
+th20::LoadingInf::initialize
+th20::loading_thread
+th20::loading_update
+th20::loading_draw

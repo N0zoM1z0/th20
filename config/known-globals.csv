@@ -98,3 +98,6 @@ address,name,module,confidence,evidence
 0x005C0010,th20::effect_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
 0x005C0004,th20::wave_file_base_offset,SoundStream,high,GPTWEB/WAVE-RESET-SEEK; original BSS word and both direct read references
 0x005AEF80,th20::native_resource_quad_vertices,AnimationPool,high,GPTWEB/RENDERER-RESOURCE-GRID; verified 96 initialized bytes and 12 native relocation references
+0x005C4D2C,th20::current_loading,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native constructor, worker and destructor publication"
+0x005C5880,th20::shared_text_animation_file,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native text.anm publication and Ascii accessor"
+0x005B8858,th20::native_loading_flag_5b8858,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native zero-filled flag set by loading transition; other scene consumers remain under review"
