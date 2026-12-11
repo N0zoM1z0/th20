@@ -121,11 +121,19 @@ comparison (7,520 bytes), including BulletController and BulletReflection.
 Other transitive Bullet.hpp consumers have not been replayed in this
 checkpoint; their compile receipts must be refreshed when used.
 
-The two force-inline helper bodies still require the existing IR-retention
-anchor. Removing it with /Zc:inline- left unresolved helper calls; ordinary
-out-of-line functions instead emitted a 12,112-byte parent with extra
-HIGHLOW sites. Both experiments were discarded and their diffs saved in
-.analysis/bullet-helper-header. The old opcode-6 standalone builder now
+The IR-retention anchor is no longer required. The C++14 implementation
+uses a single force-inline function template with a Vector3 member pointer
+and a pointer to the native extent constant as template parameters.
+Explicit instantiation for X/width and Y/height retains the real bodies
+in LTCG IR without an artificial caller. Neither specialization survives
+as an out-of-line call in the focused link, and the full parent and EH
+contributions still match. The helper object is 17,721 bytes, with the same
+16 stock header includes. Both diagnostic COFF call roles are accounted
+for, and all 31 affected existing units pass again (7,520 bytes).
+Checkpoint 28af9db7; scoped evidence is in .analysis/bullet-helper-template.
+The earlier /Zc:inline- experiment left unresolved calls, and ordinary
+out-of-line functions emitted a 12,112-byte parent with extra HIGHLOW
+sites. Those rejected diffs remain in .analysis/bullet-helper-header. The old opcode-6 standalone builder now
 uses the maintained focused link and full relocation verifier, then checks
 the two real at(4)/scalar-load/store windows and -0x358/-0x35c stack homes.
 It no longer creates an empty entry or an overlay for a separate link.
