@@ -1392,3 +1392,46 @@ lifetime, configuration, frame and startup providers passed cold replay.
 Transitive includers outside that directly relevant scope were not
 rebuilt. Evidence: .analysis/gptweb-device-startup/. The main startup
 body and full runtime device reset remain open.
+
+The startup configuration/diagnostics and renderer reset chain now has
+six further exact game bodies. DiagnosticLog::clear_text (0x00419BE0,
+20 bytes) preserves the error flag; show_errors (0x00453220, 157) appends
+the shutdown separator and converts CP932 into the native Unicode error
+dialog only if needed. Configuration::save (0x0041AA70, 184) writes the
+real 176-byte record through the filesystem path and existing file
+writer. Graphics::load_configuration (0x004DC1C0, 836) restores defaults,
+validates the original file size/version/options, reports the original
+diagnostics, and persists the resulting configuration. Separate if
+branches and the shared defaults/options labels reproduce the original
+control flow without artificial instructions. All 75 relocation fields
+in the loader match. Both configuration methods' handlers, unwind
+tables, FuncInfo and destructor funclets pass
+`scripts/verify-startup-configuration-eh.py` after the two source units
+are built; these compiler contributions are not additional authored
+game heads.
+
+Renderer loss (0x0041DBE0, 221) and restoration (0x0041D9F0, 322)
+now share the existing AnimationPool reset-hook interface. A natural
+std::array range loop emits the original unchecked begin/end calls
+(both complete STL leaves independently match); a switch on the
+two-bit texture kind emits the original restoration branch structure.
+The real ANM header width, height and format fields are at +0x0A,
++0x0C and +0x0E. Managed textures remain untouched. The three existing
+window present/scheduler callers now call the common interface instead
+of duplicate borrowed class declarations and all three retain exact
+bodies. The full Renderer storage layout is still unresolved.
+
+The 50 canonical units in 18 directly relevant configuration,
+diagnostic, startup, resource and animation providers pass cold replay;
+the separate five-unit/four-object renderer reset and caller replay
+also passes. The nonexact ANM group parser compiles with the refined
+header. Broad transitive includers and the linked runtime were not
+rebuilt or tested. Evidence: .analysis/gptweb-main-support/.
+
+The 697-byte resolution retry remains seven stack-home bytes away from
+exact. Four more variants (separate assignment, early declaration,
+standalone discarded API return and declaration before GetDC) failed:
+all assignments retain the same seven-byte difference, while discarding
+the return produces only 694 bytes. The maintained source was kept
+unchanged. The first native GetDeviceCaps return's stack home is still
+the blocker. The 2537-byte main startup remains the next large target.
