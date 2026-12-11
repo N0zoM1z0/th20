@@ -140,6 +140,10 @@ def verify_switch_tables(
         candidate_data = candidate_image.get_data(candidate_table - candidate_base, count * 4)
         if len(native_data) != count * 4 or len(candidate_data) != count * 4:
             raise ValueError(f"truncated switch table at native {native_table:#x}")
+        expected_offsets = set(range(0, count * 4, 4))
+        if (highlow_offsets(native_image, native_table, count * 4) != expected_offsets or
+                highlow_offsets(candidate_image, candidate_table, count * 4) != expected_offsets):
+            raise ValueError(f"switch table {native_table:#x} HIGHLOW fields differ")
         native_entries = struct.unpack("<" + "I" * count, native_data)
         candidate_entries = struct.unpack("<" + "I" * count, candidate_data)
         mismatches = [
@@ -496,6 +500,33 @@ def verify_eh_contribution(
     print("EH contribution: 132/132 code and data bytes; 3/3 cleanup actions, 5 HIGHLOW, 6 REL32")
 
 
+def verify_compile_inputs(receipt: dict) -> None:
+    """Reject stale included headers or reused dependency compilation receipts."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from project import attest_compiler, load_manifest, source_tree_paths, verify_build_receipt
+
+    groups = receipt["headers"]
+    if set(groups) != set(receipt["sources"]) | {"role_analysis"}:
+        raise ValueError("missing focused compile header groups")
+    for group in groups.values():
+        for name, digest in group.items():
+            if sha256(ROOT / name) != digest:
+                raise ValueError(f"focused included header changed: {name}")
+    lock, _ = attest_compiler()
+    units = load_manifest("match-units.toml")["units"]
+    expected = {"compiler_hash": lock["files"]["bin/HostX64/x86/cl.exe"],
+                "target_hash": load_manifest("target.toml")["target"]["sha256"],
+                "source_paths": source_tree_paths()}
+    for dependency in receipt["dependencies"]:
+        path = ROOT / dependency["path"]
+        if sha256(path.with_suffix(".receipt.json")) != dependency["receipt_sha256"]:
+            raise ValueError(f"focused dependency receipt changed: {path}")
+        owners = [u for u in units.values() if u["object"] == dependency["provider"]]
+        if len({(u["source"], tuple(u["profile"])) for u in owners}) != 1:
+            raise ValueError(f"ambiguous focused dependency: {path}")
+        verify_build_receipt({**owners[0], "object": dependency["path"]}, **expected)
+
+
 def main() -> int:
     target_manifest = tomllib.loads((ROOT / "config" / "target.toml").read_text())
     expected_target_hash = str(target_manifest["target"]["sha256"]).lower()
@@ -511,6 +542,7 @@ def main() -> int:
         path = ROOT / artifact["path"]
         if sha256(path) != artifact["sha256"]:
             raise ValueError(f"focused LTCG receipt is stale for {artifact['path']}")
+    verify_compile_inputs(receipt)
     candidate_path = ROOT / receipt["dll"]["path"]
 
     native_image, native_start, native = load_body(NATIVE, TARGET_ADDRESS)

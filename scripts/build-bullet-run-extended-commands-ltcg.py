@@ -75,6 +75,15 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def capture_headers(probe, output: str) -> dict[str, str]:
+    headers = {}
+    for line in output.splitlines():
+        if line.startswith("Note: including file:"):
+            path = probe.native_include_path(line.split("Note: including file:", 1)[1].strip())
+            headers[str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)] = sha256(path)
+    return headers
+
+
 def select_dependencies(probe, lock: dict) -> list[dict]:
     """Reuse fresh canonical objects; refresh stale ones in the focused cache."""
     from project import load_manifest, source_tree_paths, verify_build_receipt
@@ -144,17 +153,20 @@ def main() -> int:
     }
     objects = {}
     commands = {}
+    headers = {}
+    sources = {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()}
     with (ROOT / ".tools/compiler.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         for key, source in SOURCES.items():
             obj = OUT / (source.stem + ".obj")
             pdb = OUT / (source.stem + ".pdb")
-            cmd = ["wine", str(cl), "/nologo", "/c", *profiles[key], "/I" + probe.wine_path(ROOT / "src"), probe.wine_path(source), "/Fo" + probe.wine_path(obj), "/Fd" + probe.wine_path(pdb)]
+            cmd = ["wine", str(cl), "/nologo", "/c", "/showIncludes", *profiles[key], "/I" + probe.wine_path(ROOT / "src"), probe.wine_path(source), "/Fo" + probe.wine_path(obj), "/Fd" + probe.wine_path(pdb)]
             log = OUT / (source.stem + ".compile.log")
             result = subprocess.run(cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
             log.write_text(result.stdout)
             if result.returncode != 0 or not obj.exists() or obj.stat().st_size == 0:
                 raise RuntimeError(f"compile failed for {source.name}; see {log}")
+            headers[key] = capture_headers(probe, result.stdout)
             objects[key] = obj
             commands[key] = cmd
             print(f"compiled {source.name}: {obj.stat().st_size} bytes")
@@ -164,7 +176,7 @@ def main() -> int:
         # still comes from the full-context LTCG build below.
         analysis_obj = OUT / "BulletRunExtendedCommands-analysis.obj"
         analysis_pdb = OUT / "BulletRunExtendedCommands-analysis.pdb"
-        analysis_cmd = ["wine", str(cl), "/nologo", "/c", *profiles["role_analysis"],
+        analysis_cmd = ["wine", str(cl), "/nologo", "/c", "/showIncludes", *profiles["role_analysis"],
                         "/I" + probe.wine_path(ROOT / "src"),
                         probe.wine_path(SOURCES["parent"]),
                         "/Fo" + probe.wine_path(analysis_obj),
@@ -175,6 +187,7 @@ def main() -> int:
         analysis_log.write_text(result.stdout)
         if result.returncode != 0 or not analysis_obj.exists() or analysis_obj.stat().st_size == 0:
             raise RuntimeError(f"role-analysis compile failed; see {analysis_log}")
+        headers["role_analysis"] = capture_headers(probe, result.stdout)
         commands["role_analysis"] = analysis_cmd
         print(f"compiled non-LTCG role-analysis parent: {analysis_obj.stat().st_size} bytes")
 
@@ -188,12 +201,17 @@ def main() -> int:
         if result.returncode != 0 or not dll.exists() or dll.stat().st_size == 0:
             raise RuntimeError(f"LTCG link failed; see {link_log}")
         commands["link"] = link_cmd
+        if any(sha256(ROOT / row["path"]) != row["sha256"] for row in sources.values()):
+            raise RuntimeError("focused source changed during compilation")
+        if any(sha256(ROOT / name) != digest for group in headers.values() for name, digest in group.items()):
+            raise RuntimeError("focused header changed during compilation")
         receipt = {
             "compiler": "MSVC 19.44 / 14.44.35207",
             "helper_language_mode": "C++14",
             "parent_language_mode": "C++20",
             "ltcg": True,
-            "sources": {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()},
+            "sources": sources,
+            "headers": headers,
             "objects": {k: {"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for k, v in objects.items()},
             "dependencies": dependencies,
             "runtime_libraries": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in runtime_libraries],
