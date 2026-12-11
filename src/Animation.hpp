@@ -298,6 +298,7 @@ public:
     void set_scale_speed(float x, float y);
     void set_scale(float x, float y);
     void set_anchors(std::uint32_t horizontal, std::uint32_t vertical);
+    void set_texture_rectangle(std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height);
     void set_scale_x(float x);
     void set_scale_y(float y);
     void set_scale_58(float x, float y);

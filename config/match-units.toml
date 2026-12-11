@@ -60938,3 +60938,19 @@ relocations = [
   { offset = 0x235, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0x24E, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.text_atlas_rectangle]
+source = "src/TextAtlasRectangle.cpp"
+object = "build/gptweb-text-cache/TextAtlasRectangle.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_texture_rectangle"]
+symbol = "?set_texture_rectangle@Animation@th20@@QAEXHHHH@Z"
+target_address = 0x00470B80
+size = 709
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?sprite_data@Animation@th20@@QAEPAUSpriteData@2@XZ", target = 0x00437CD0 },
+  { offset = 0x187, type = "DIR32", symbol = "?native_text_identity_56f308@th20@@3UMatrix4@1@B", target = 0x0056F308 },
+  { offset = 0x19C, type = "DIR32", symbol = "?native_text_identity_56f308@th20@@3UMatrix4@1@B", target = 0x0056F308 },
+  { offset = 0x1AE, type = "DIR32", symbol = "?native_item_attraction_radius_56cda0@th20@@3MB", target = 0x0056CDA0 },
+  { offset = 0x1DD, type = "DIR32", symbol = "?native_item_attraction_radius_56cda0@th20@@3MB", target = 0x0056CDA0 },
+]

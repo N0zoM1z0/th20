@@ -101,3 +101,4 @@ address,name,module,confidence,evidence
 0x005C4D2C,th20::current_loading,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native constructor, worker and destructor publication"
 0x005C5880,th20::shared_text_animation_file,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native text.anm publication and Ascii accessor"
 0x005B8858,th20::native_loading_flag_5b8858,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native zero-filled flag set by loading transition; other scene consumers remain under review"
+0x0056F308,th20::native_text_identity_56f308,Ascii,high,GPTWEB/TEXT-ATLAS-RECTANGLE; verified native 64-byte identity matrix and COFF constant

@@ -1491,3 +1491,4 @@ address,name,module,confidence,evidence
 0x0046D170,th20::AsciiInf::prepare_text_job,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x0046BB90,th20::AsciiInf::draw_text_jobs,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470680,th20::AsciiInf::reserve_text_atlas,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x00470B80,th20::Animation::set_texture_rectangle,Ascii,high,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"

@@ -2019,7 +2019,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470B20,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00470B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470B60,authored,AnimationParameters,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 25-byte animation_alpha body; typed native call and complete retained caller at 0x004B43A2 (front_frame_update).
-0x00470B80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470B80,authored,Ascii,authored,high,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
 0x00470E50,authored,AnimationParameters,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 60-byte animation_scale body; typed native call and complete retained caller at 0x00496C92 (enemy_change_animation).
 0x00470E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470ED0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md

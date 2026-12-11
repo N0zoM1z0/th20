@@ -2407,3 +2407,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0046D170,th20::AsciiInf::prepare_text_job,396,matching,100.00,text_prepare_job,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x0046BB90,th20::AsciiInf::draw_text_jobs,1264,matching,100.00,text_draw_jobs,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470680,th20::AsciiInf::reserve_text_atlas,600,matching,100.00,text_reserve_atlas,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x00470B80,th20::Animation::set_texture_rectangle,709,matching,100.00,text_atlas_rectangle,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"

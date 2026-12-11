@@ -2955,3 +2955,4 @@ th20::Animation::set_anchors
 th20::AsciiInf::prepare_text_job
 th20::AsciiInf::draw_text_jobs
 th20::AsciiInf::reserve_text_atlas
+th20::Animation::set_texture_rectangle
