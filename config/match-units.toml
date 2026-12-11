@@ -61378,3 +61378,46 @@ relocations = [
   { offset = 0x16D0, type = "DIR32", symbol = "$LN110", target = 0x0046E064 },
   { offset = 0x16D4, type = "DIR32", symbol = "$LN113", target = 0x0046E0C6 },
 ]
+
+[units.text_pmr_default_constructor]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::pmr::string default constructor"]
+symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ"
+target_address = 0x00447CC0
+size = 87
+compare_size = 92
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00567750 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x37, type = "REL32", symbol = "??$?0$$V@?$_Compressed_pair@V?$polymorphic_allocator@D@pmr@std@@V?$_String_val@U?$_Simple_types@D@std@@@3@$0A@@std@@QAE@U_Zero_then_variadic_args_t@1@@Z", target = 0x00446C10 },
+  { offset = 0x40, type = "REL32", symbol = "?_Construct_empty@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@AAEXXZ", target = 0x0044B2B0 },
+]
+
+[units.text_pmr_default_compressed_pair]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::pmr::string default compressed pair"]
+symbol = "??$?0$$V@?$_Compressed_pair@V?$polymorphic_allocator@D@pmr@std@@V?$_String_val@U?$_Simple_types@D@std@@@3@$0A@@std@@QAE@U_Zero_then_variadic_args_t@1@@Z"
+target_address = 0x00446C10
+size = 43
+relocations = [
+  { offset = 0x12, type = "REL32", symbol = "??0?$polymorphic_allocator@D@pmr@std@@QAE@XZ", target = 0x004141A0 },
+  { offset = 0x1D, type = "REL32", symbol = "??0?$_String_val@U?$_Simple_types@D@std@@@std@@QAE@XZ", target = 0x0040D9B0 },
+]
+
+[units.text_pmr_construct_empty]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::pmr::string::_Construct_empty"]
+symbol = "?_Construct_empty@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@AAEXXZ"
+target_address = 0x0044B2B0
+size = 97
+relocations = [
+  { offset = 0x1F, type = "REL32", symbol = "?_Alloc_proxy@_Container_base0@std@@QAEXABU_Fake_allocator@2@@Z", target = 0x0040EC90 },
+  { offset = 0x3C, type = "REL32", symbol = "?_Activate_SSO_buffer@?$_String_val@U?$_Simple_types@D@std@@@std@@QAEXXZ", target = 0x0040EBA0 },
+  { offset = 0x56, type = "REL32", symbol = "?assign@?$_Narrow_char_traits@DH@std@@SAXAADABD@Z", target = 0x0040FE90 },
+]
