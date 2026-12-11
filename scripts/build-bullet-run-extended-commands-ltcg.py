@@ -17,7 +17,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "bullet-run-extended-commands-ltcg"
-OVERLAY = OUT / "cxx14-overlay"
 SOURCES = {
     "helper": ROOT / "src/BulletRunExtendedCommandsCxx14.cpp",
     "parent": ROOT / "src/BulletRunExtendedCommands.cpp",
@@ -159,17 +158,10 @@ def main() -> int:
     if missing_runtime_libraries:
         raise RuntimeError("missing pinned x86 CRT libraries: " +
                            ", ".join(str(path.relative_to(ROOT)) for path in missing_runtime_libraries))
-    overlay_spec = importlib.util.spec_from_file_location(
-        "prepare_cxx14_overlay", ROOT / "scripts/prepare-msvc-cxx14-overlay.py"
-    )
-    if overlay_spec is None or overlay_spec.loader is None:
-        raise RuntimeError("cannot load C++14 compatibility overlay generator")
-    overlay = importlib.util.module_from_spec(overlay_spec)
-    overlay_spec.loader.exec_module(overlay)
     dependencies = select_dependencies(probe, lock)
 
     profiles = {
-        "helper": ["/std:c++14", "/D_HAS_CXX17=1", "/wd4984", "/wd5051", "/Od", "/Ob1", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHs-c-", "/I" + probe.wine_path(OVERLAY)],
+        "helper": ["/std:c++14", "/Od", "/Ob1", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHs-c-"],
         "parent": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "reflection": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "native_floats": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
@@ -184,7 +176,6 @@ def main() -> int:
     sources = {k: {"path": str(v.relative_to(ROOT)), "sha256": sha256(v)} for k, v in SOURCES.items()}
     with (ROOT / ".tools/compiler.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        overlay.prepare_overlay(OVERLAY)
         for key, source in SOURCES.items():
             obj = OUT / (source.stem + ".obj")
             pdb = OUT / (source.stem + ".pdb")

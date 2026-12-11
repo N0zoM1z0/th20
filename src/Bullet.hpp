@@ -2,6 +2,7 @@
 #include "TaskInfo.hpp"
 #include "Angle.hpp"
 #include "BulletValues.hpp"
+#include "BulletExtendedCommands.hpp"
 #include "AnimationHandle.hpp"
 #include "IntrusiveLink.hpp"
 #include "Interpolation.hpp"
@@ -52,14 +53,6 @@ struct BulletCommandFlags {
         } fields;
     };
 };
-struct BulletExtendedCommands {
-    ExtendedCommand slots[14];
-    BulletExtendedCommands() noexcept;
-    ExtendedCommand& at(std::int32_t index);
-};
-// C++14 sequencing helpers; definitions live in a dedicated /GL translation unit.
-__forceinline void __fastcall set_default_screen_width_cxx14(BulletExtendedCommands& commands);
-__forceinline void __fastcall set_default_screen_height_cxx14(BulletExtendedCommands& commands);
 struct Bullet {
     IntrusiveLink<Bullet> link;
     BulletFlags flags;

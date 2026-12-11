@@ -1,7 +1,7 @@
 // Compile this translation unit with /std:c++14 /GL /EHs-c- and link the
 // C++20 parent with /GL /LTCG. The helpers are ordinary C++ assignments;
 // their C++14 evaluation order is imported into run_extended_commands by LTCG.
-#include "Bullet.hpp"
+#include "BulletExtendedCommands.hpp"
 
 namespace th20 {
 extern const float native_screen_rect_inner_width_384_56cda4;
