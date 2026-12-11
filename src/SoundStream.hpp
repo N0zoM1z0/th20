@@ -1,0 +1,87 @@
+#pragma once
+#include "SoundInf.hpp"
+
+namespace th20 {
+
+class WaveReader {
+public:
+    HMMIO mmio_handle;
+    MMCKINFO chunk, riff_chunk;
+    DWORD initial_size;
+    MMIOINFO mmio_info;
+    DWORD mode;
+    BOOL memory_mode;
+    BYTE* data;
+    BYTE* current;
+    ULONG data_size;
+    HANDLE file;
+    TrackFormat* format;
+    const char* filename;
+    DWORD paused_offset;
+    DWORD loop_mode;
+
+    WaveReader() noexcept;
+    ~WaveReader();
+    HRESULT close_file();
+    HRESULT open_memory(BYTE*, ULONG, TrackFormat*, DWORD);
+    HRESULT reset(bool loop, DWORD offset);
+};
+
+class CSound {
+public:
+    CSound(IDirectSoundBuffer**, DWORD, DWORD, WaveReader*);
+    virtual ~CSound();
+    virtual HRESULT reset(DWORD offset);
+
+    HRESULT stop(std::int32_t close_file);
+    HRESULT restore_buffer(IDirectSoundBuffer*, BOOL*);
+    HRESULT fill_buffer(IDirectSoundBuffer*, BOOL, DWORD);
+
+    // The native first buffer pointer is at +8. The natural MSVC alignment
+    // follows the vptr; unclassified playback fields retain offset names.
+    IDirectSoundBuffer** buffers;
+    DWORD buffer_size;
+    WaveReader* wave;
+    DWORD buffer_count;
+    std::int32_t fade_progress, fade_total, fade_type;
+    DWORD priority, play_flags, field_2c, field_30;
+    double start_time, pause_time, accumulated_pause, field_50;
+    BOOL playing, paused;
+    DSBUFFERDESC description;
+    SoundDeviceOwner* manager;
+};
+
+class StreamingSound : public CSound {
+public:
+    StreamingSound(IDirectSoundBuffer*, DWORD, WaveReader*, DWORD);
+    ~StreamingSound() override;
+    HRESULT reset(DWORD offset) override;
+
+    DWORD last_play_position, play_progress, next_write_offset;
+    BOOL fill_silence;
+    DWORD field_98, notify_size;
+    HANDLE notify_event;
+    BOOL busy;
+};
+
+#if defined(_M_IX86)
+static_assert(sizeof(WaveReader) == 0xa0);
+static_assert(offsetof(WaveReader, mmio_info) == 0x30);
+static_assert(offsetof(WaveReader, mode) == 0x78);
+static_assert(offsetof(WaveReader, file) == 0x8c);
+static_assert(offsetof(WaveReader, format) == 0x90);
+static_assert(sizeof(CSound) == 0x88);
+static_assert(offsetof(CSound, buffers) == 8);
+static_assert(offsetof(CSound, buffer_size) == 0xc);
+static_assert(offsetof(CSound, wave) == 0x10);
+static_assert(offsetof(CSound, buffer_count) == 0x14);
+static_assert(offsetof(CSound, fade_type) == 0x20);
+static_assert(offsetof(CSound, start_time) == 0x38);
+static_assert(offsetof(CSound, playing) == 0x58);
+static_assert(offsetof(CSound, description) == 0x60);
+static_assert(sizeof(StreamingSound) == 0xa8);
+static_assert(offsetof(StreamingSound, notify_size) == 0x9c);
+static_assert(offsetof(StreamingSound, busy) == 0xa4);
+#endif
+
+} // namespace th20

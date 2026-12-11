@@ -3,10 +3,10 @@
 
 namespace th20 {
 // Native factories access the actual DirectSound pointer at owner offset zero.
-// Original initialization/retirement and factory implementation remain open.
+// Construction and retirement are defined in the sound lifetime sources.
 struct SoundDeviceOwner {
     IDirectSound8* direct_sound;
-    SoundDeviceOwner();
+    SoundDeviceOwner() noexcept;
     ~SoundDeviceOwner();
     HRESULT create_memory_stream(StreamingSound**, BYTE*, ULONG, TrackFormat*,
         DWORD, GUID, DWORD, DWORD, HANDLE);

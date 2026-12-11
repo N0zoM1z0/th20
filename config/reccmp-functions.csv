@@ -2826,3 +2826,16 @@ th20::FunctionChainController::shutdown,0x004125B0,function
 th20::FunctionChainController::~FunctionChainController,0x00418E40,function
 th20::DiagnosticAllocator::allocate_object<FunctionChainController>,0x004187A0,function
 th20::DiagnosticAllocator::release_object<FunctionChainController>,0x004186C0,function
+th20::WaveReader::WaveReader,0x004596D0,function
+th20::WaveReader::close_file,0x00459A30,function
+th20::WaveReader::~WaveReader,0x00459920,function
+th20::WaveReader::open_memory,0x0045AC90,function
+th20::CSound::CSound,0x00459530,function
+th20::CSound::~CSound,0x004597B0,function
+th20::CSound::stop,0x0045BB00,function
+th20::StreamingSound::StreamingSound,0x00459630,function
+th20::StreamingSound::~StreamingSound,0x00459900,function
+th20::DiagnosticAllocator::release_object<WaveReader>,0x004592E0,function
+th20::SoundDeviceOwner::~SoundDeviceOwner,0x004598A0,function
+th20::DiagnosticAllocator::release_object<SoundDeviceOwner>,0x00425930,function
+th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>,0x004259A0,function
