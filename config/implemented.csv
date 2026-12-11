@@ -2836,3 +2836,5 @@ th20::DiagnosticAllocator::release_object<WaveReader>
 th20::SoundDeviceOwner::~SoundDeviceOwner
 th20::DiagnosticAllocator::release_object<SoundDeviceOwner>
 th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>
+th20::SoundInf::stop_stream
+th20::SoundInf::shutdown

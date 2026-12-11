@@ -57834,3 +57834,51 @@ relocations = [
   { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.sound_stop_stream]
+source = "src/SoundShutdown.cpp"
+object = "build/gptweb-startup-next/SoundShutdown.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::stop_stream"]
+symbol = "?stop_stream@SoundInf@th20@@QAEXXZ"
+target_address = 0x00428990
+size = 252
+relocations = [
+  { offset = 0x1A, type = "DIR32", symbol = "$SG169757", target = 0x0056DE74 },
+  { offset = 0x1F, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x38, type = "REL32", symbol = "?stop@CSound@th20@@QAEJH@Z", target = 0x0045BB00 },
+  { offset = 0x59, type = "DIR32", symbol = "__imp__PostThreadMessageW@16", target = 0x0056C2C0 },
+  { offset = 0x5E, type = "DIR32", symbol = "$SG169759", target = 0x0056DE88 },
+  { offset = 0x63, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x78, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x0056C050 },
+  { offset = 0x8F, type = "DIR32", symbol = "__imp__PostThreadMessageW@16", target = 0x0056C2C0 },
+  { offset = 0x97, type = "DIR32", symbol = "$SG169760", target = 0x0056DEA4 },
+  { offset = 0x9C, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xAC, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x0056C134 },
+  { offset = 0xBC, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x0056C134 },
+  { offset = 0xE2, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xE7, type = "REL32", symbol = "??$release_object@VStreamingSound@th20@@@DiagnosticAllocator@th20@@QAEXPAVStreamingSound@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.sound_shutdown]
+source = "src/SoundShutdown.cpp"
+object = "build/gptweb-startup-next/SoundShutdown.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::shutdown"]
+symbol = "?shutdown@SoundInf@th20@@QAEHXZ"
+target_address = 0x00426170
+size = 373
+relocations = [
+  { offset = 0x2D, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x32, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x6E, type = "REL32", symbol = "??A?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEAAUSoundEffectChannel@th20@@I@Z", target = 0x004260F0 },
+  { offset = 0x75, type = "REL32", symbol = "?release@SoundEffectChannel@th20@@QAEXXZ", target = 0x00428380 },
+  { offset = 0x97, type = "DIR32", symbol = "__imp__KillTimer@8", target = 0x0056C2C4 },
+  { offset = 0x9F, type = "REL32", symbol = "?stop_stream@SoundInf@th20@@QAEXXZ", target = 0x00428990 },
+  { offset = 0x100, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x105, type = "REL32", symbol = "??$release_object@VStreamingSound@th20@@@DiagnosticAllocator@th20@@QAEXPAVStreamingSound@1@@Z", target = 0x0041F7C0 },
+  { offset = 0x128, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x12D, type = "REL32", symbol = "??$release_object@USoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAUSoundDeviceOwner@1@@Z", target = 0x00425930 },
+  { offset = 0x157, type = "REL32", symbol = "?size@?$vector@UPreloadedTrack@th20@@V?$polymorphic_allocator@UPreloadedTrack@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x004290F0 },
+  { offset = 0x168, type = "REL32", symbol = "?free_preload@SoundInf@th20@@QAEXH@Z", target = 0x00428EE0 },
+]

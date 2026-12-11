@@ -7,7 +7,7 @@
 
 namespace th20 {
 // Complete native storage. Unnamed scalars retain observed offsets;
-// original startup and resource-owning retirement remain undefined interfaces.
+// original startup remains an open interface; shutdown owns resource retirement.
 // All fields have native storage evidence; there is no appended service context.
 struct SoundDeviceOwner;
 class StreamingSound;
@@ -64,6 +64,7 @@ struct SoundInf {
     std::int32_t load_track(std::int32_t);
     std::int32_t find_track(const char*);
     void stop_stream();
+    std::int32_t shutdown();
     void clear_queued_track();
     void clear_effect_requests();
     void fade_out(float);
