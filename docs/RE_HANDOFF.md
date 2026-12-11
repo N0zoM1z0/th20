@@ -1030,3 +1030,18 @@ exact credit is assigned. All 43 affected existing exact units in 16
 header consumers replay. The historical CPU fixture was adjusted for the
 removed camera helper but not run, and its old adapter seams and full
 link remain to be reconciled. Evidence: .analysis/gptweb-stage-vm/.
+
+StageResourceOwner now derives from the actual 16-byte TaskInfo base,
+with real construction, destruction and enable methods at 0x00471480,
+0x00471980 and 0x00473490 (307, 691 and 250 bytes). The ScriptState
+constructor/destructor, flags constructor and compiler deleting wrapper
+also pass strict replay (447, 80, 79 and 49 bytes). The four lifetime
+bodies include their compiler-owned five-byte trailing extents; all
+four 29-byte EH handlers and their shared 36-byte FuncInfo independently
+replay. The three vtable slots bind the real scalar-deleting wrapper
+through the compiler weak alias, the Stage enable method and TaskInfo
+disable. The overlay constructor folds with the existing 23-byte
+zero-word head. The two uncertain constructor origins stay in review;
+generated wrappers add no authored credit. All 43 old units in 16
+affected header providers pass. Full lifecycle execution is untested.
+Evidence: .analysis/gptweb-stage-lifetime/.

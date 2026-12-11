@@ -37,9 +37,9 @@ std::int32_t StageResourceOwner::initialize_background(const char* filename, std
     script_state.scalars.cull_distance_squared =
         native_stage_cull_distance_56fa4c * native_stage_cull_distance_56fa4c;
 
-    reinterpret_cast<TaskInfo*>(this)->update_node = register_update_disabled(
+    update_node = register_update_disabled(
         index + 0x16, stage_background_update_callback, this);
-    reinterpret_cast<TaskInfo*>(this)->draw_node = register_draw_disabled(
+    draw_node = register_draw_disabled(
         index + 3, stage_background_early_callback, this);
     additional_draw = register_draw_disabled(index + 6, stage_background_late_callback, this);
 

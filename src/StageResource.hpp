@@ -1,5 +1,6 @@
 #pragma once
 #include "Animation.hpp"
+#include "TaskInfo.hpp"
 #include "Interpolation.hpp"
 #include "Timer.hpp"
 #include "Viewport.hpp"
@@ -163,7 +164,14 @@ static_assert(offsetof(StageBackgroundScriptScalars, mesh_addresses) == 0x24);
 // Native ScriptState is the 0x3310-byte subobject at Background+0x10.
 // Its historical class/type spelling is still unresolved; this view names
 // only fields independently anchored by the original VM and Fog routines.
+struct StageOverlayColor {
+    std::uint32_t packed;
+    StageOverlayColor() noexcept;
+};
+
 struct StageBackgroundFogOwner {
+    StageBackgroundFogOwner() noexcept;
+    ~StageBackgroundFogOwner() noexcept;
     Timer timer;
     std::uint32_t instruction_offset;
     std::uint8_t camera_motion;
@@ -188,6 +196,7 @@ struct StageBackgroundFogOwner {
     std::uint32_t mesh_mode;
     union {
         std::uint32_t overlay_color;
+        StageOverlayColor overlay;
         struct {
             std::uint8_t blue, green, red, alpha;
         } overlay_channels;
@@ -204,8 +213,20 @@ using StageBackgroundScriptState = StageBackgroundFogOwner;
 // Process Background owner at 0x005C069C. The first subobject is the complete
 // VM state; the trailing fields are anchored by native resource/animation,
 // update, fade and frame-count consumers. Original class name remains open.
-struct StageResourceOwner {
-    std::byte unknown_000[0x10];
+struct StageResourceFlags {
+    std::uint32_t active : 1;
+    std::uint32_t hide_on_fade : 1;
+    std::uint32_t fading : 1;
+    std::uint32_t hidden : 1;
+    std::uint32_t primary_rotation : 1;
+    std::uint32_t reserved_flags_high : 27;
+    StageResourceFlags() noexcept;
+};
+
+struct StageResourceOwner : TaskInfo {
+    StageResourceOwner() noexcept;
+    ~StageResourceOwner() override;
+    void enable() override;
     StageBackgroundScriptState script_state;
     Animation* primitive_animations;
     const StageResourceFileHeader* file;
@@ -221,18 +242,14 @@ struct StageResourceOwner {
     // for the other StageResource flag consumers sharing this owner word.
     union {
         std::uint32_t state_flags;
-        struct {
-            std::uint32_t reserved_flags_low : 4;
-            std::uint32_t primary_rotation : 1;
-            std::uint32_t reserved_flags_high : 27;
-        } state_flags_bits;
+        StageResourceFlags state_flags_bits;
     };
     Timer fade_timer;
     std::int32_t stage_id;
     std::uint32_t frame_count;
     const std::byte* original_data;
     std::uint32_t data_size;
-    void* additional_draw;
+    FunctionChainNode* additional_draw;
 
     AnimationFile* animation_file();
     std::uint32_t flag_3_value() const;

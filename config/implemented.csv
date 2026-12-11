@@ -2734,3 +2734,10 @@ th20::StageBackgroundFogOwner::update_meshes
 th20::StageResourceObjectRecord::is_outside_viewport
 th20::DiagnosticAllocator::release_referenced_object<RenderMesh>
 th20::FogInterpolation::duration_value
+th20::StageResourceFlags::StageResourceFlags
+th20::StageBackgroundFogOwner::StageBackgroundFogOwner
+th20::StageBackgroundFogOwner::~StageBackgroundFogOwner
+th20::StageResourceOwner::StageResourceOwner
+th20::StageResourceOwner::~StageResourceOwner
+th20::StageResourceOwner::enable
+th20::StageResourceOwner::scalar_deleting_destructor

@@ -54614,3 +54614,158 @@ symbol = "?duration_value@?$Interpolation@UFogValue@th20@@@th20@@QBEHXZ"
 target_address = 0x00474E20
 size = 20
 relocations = []
+
+[units.stage_resource_flags_construct]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceFlags::StageResourceFlags"]
+symbol = "??0StageResourceFlags@th20@@QAE@XZ"
+target_address = 0x004713C0
+size = 79
+relocations = [
+]
+
+[units.stage_script_state_construct]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageBackgroundFogOwner::StageBackgroundFogOwner"]
+symbol = "??0StageBackgroundFogOwner@th20@@QAE@XZ"
+target_address = 0x004715C0
+size = 447
+compare_size = 452
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0StageBackgroundFogOwner@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x46, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x51, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x5C, type = "REL32", symbol = "??0?$Interpolation@UVector3@th20@@@th20@@QAE@XZ", target = 0x00447B30 },
+  { offset = 0x6A, type = "REL32", symbol = "??0?$Interpolation@UVector3@th20@@@th20@@QAE@XZ", target = 0x00447B30 },
+  { offset = 0x78, type = "REL32", symbol = "??0?$Interpolation@UVector3@th20@@@th20@@QAE@XZ", target = 0x00447B30 },
+  { offset = 0x86, type = "REL32", symbol = "??0?$Interpolation@UFogValue@th20@@@th20@@QAE@XZ", target = 0x00471410 },
+  { offset = 0x94, type = "REL32", symbol = "??0?$Interpolation@M@th20@@QAE@XZ", target = 0x004479E0 },
+  { offset = 0xA2, type = "REL32", symbol = "??0ViewportState@th20@@QAE@XZ", target = 0x00471790 },
+  { offset = 0xB4, type = "DIR32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0xB9, type = "DIR32", symbol = "??0Animation@th20@@QAE@XZ", target = 0x00448B40 },
+  { offset = 0xCE, type = "REL32", symbol = "??_L@YGXPAXIIP6EX0@Z1@Z", target = 0x00542EAF },
+  { offset = 0x14B, type = "DIR32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x15E, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+  { offset = 0x163, type = "DIR32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0x176, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+  { offset = 0x17B, type = "DIR32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0x18D, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+  { offset = 0x1A8, type = "REL32", symbol = "??0StageOverlayColor@th20@@QAE@XZ", target = 0x00425CC0 },
+]
+
+[units.stage_script_state_destruct]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageBackgroundFogOwner::~StageBackgroundFogOwner"]
+symbol = "??1StageBackgroundFogOwner@th20@@QAE@XZ"
+target_address = 0x00471C40
+size = 80
+compare_size = 85
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1StageBackgroundFogOwner@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x27, type = "DIR32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+  { offset = 0x3C, type = "REL32", symbol = "??_M@YGXPAXIIP6EX0@Z@Z", target = 0x00542F23 },
+]
+
+[units.stage_resource_construct]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::StageResourceOwner"]
+symbol = "??0StageResourceOwner@th20@@QAE@XZ"
+target_address = 0x00471480
+size = 307
+compare_size = 312
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0StageResourceOwner@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0TaskInfo@th20@@QAE@XZ", target = 0x0041FD20 },
+  { offset = 0x33, type = "DIR32", symbol = "??_7StageResourceOwner@th20@@6B@", target = 0x0056F80C },
+  { offset = 0x3E, type = "REL32", symbol = "??0StageBackgroundFogOwner@th20@@QAE@XZ", target = 0x004715C0 },
+  { offset = 0xC1, type = "REL32", symbol = "??0StageResourceFlags@th20@@QAE@XZ", target = 0x004713C0 },
+  { offset = 0xCF, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x115, type = "DIR32", symbol = "$SG83372", target = 0x0056F818 },
+  { offset = 0x11A, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+]
+
+[units.stage_resource_destruct]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::~StageResourceOwner"]
+symbol = "??1StageResourceOwner@th20@@UAE@XZ"
+target_address = 0x00471980
+size = 691
+compare_size = 696
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1StageResourceOwner@th20@@UAE@XZ", target = 0x005674F0 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2D, type = "DIR32", symbol = "??_7StageResourceOwner@th20@@6B@", target = 0x0056F80C },
+  { offset = 0x32, type = "DIR32", symbol = "$SG83392", target = 0x0056F86C },
+  { offset = 0x37, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x47, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x4C, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x59, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x5E, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x6E, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x73, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0xB8, type = "REL32", symbol = "?release_resources@Animation@th20@@QAEXXZ", target = 0x0044C240 },
+  { offset = 0xE2, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xE7, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x122, type = "REL32", symbol = "?release_resources@Animation@th20@@QAEXXZ", target = 0x0044C240 },
+  { offset = 0x14D, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x152, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x187, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x18C, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x1D4, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1D9, type = "REL32", symbol = "??$release_referenced_object@VRenderMesh@th20@@@DiagnosticAllocator@th20@@QAEXABQAVRenderMesh@1@@Z", target = 0x00471210 },
+  { offset = 0x21D, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x222, type = "REL32", symbol = "??$release_referenced_object@VRenderMesh@th20@@@DiagnosticAllocator@th20@@QAEXABQAVRenderMesh@1@@Z", target = 0x00471210 },
+  { offset = 0x23D, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x242, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x25C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x261, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0x268, type = "DIR32", symbol = "?process_stage_resource@th20@@3PAUStageResourceOwner@1@A", target = 0x005C069C },
+  { offset = 0x273, type = "DIR32", symbol = "?process_stage_resource@th20@@3PAUStageResourceOwner@1@A", target = 0x005C069C },
+  { offset = 0x27D, type = "DIR32", symbol = "?native_scene_task_5c06a0@th20@@3PAXA", target = 0x005C06A0 },
+  { offset = 0x288, type = "DIR32", symbol = "?native_scene_task_5c06a0@th20@@3PAXA", target = 0x005C06A0 },
+  { offset = 0x297, type = "REL32", symbol = "??1StageBackgroundFogOwner@th20@@QAE@XZ", target = 0x00471C40 },
+  { offset = 0x29F, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.stage_resource_enable]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::enable"]
+symbol = "?enable@StageResourceOwner@th20@@UAEXXZ"
+target_address = 0x00473490
+size = 250
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x1B, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x29, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0xB6, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H@Z", target = 0x00438380 },
+  { offset = 0xDB, type = "REL32", symbol = "?advance_stage_resource_primitive@th20@@YAPAUStageResourcePrimitiveHeader@1@PAU21@H@Z", target = 0x00471160 },
+]
+
+[units.stage_resource_scalar_deleting_destructor]
+source = "src/StageResourceLifetime.cpp"
+object = "build/gptweb-stage-lifetime/StageResourceLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::scalar_deleting_destructor"]
+symbol = "??_GStageResourceOwner@th20@@UAEPAXI@Z"
+target_address = 0x00472090
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1StageResourceOwner@th20@@UAE@XZ", target = 0x00471980 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
