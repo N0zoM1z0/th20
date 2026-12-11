@@ -1698,3 +1698,45 @@ source-only recheck passed its three exact units after the unsuccessful
 scale-local experiments. Evidence: .analysis/gptweb-renderer-retirement/.
 Full-game linkage, runtime and Factory independent acceptance remain
 unverified.
+
+### Loading scene, progress owner and ASCII startup
+
+The ANM group preload at 0x0044EBF0 is now exact (336 bytes,
+`12d5ebd9`), including the original initial result store and the three
+native CP932 diagnostics. The postload group at 0x0044E350 remains
+nonexact; a two-float union did not solve its scale-coefficient stack
+homes, and that experiment was reverted.
+
+`f50db892` restores the actual 0x61C-byte LoadingInf owner, its worker,
+resident animation and signal-file slots. The ten exact heads include
+the 524-byte background loading routine, 152-byte initialization,
+207-byte construction and 215-byte destruction. The assignment inside
+the signal-file failure check is important for its native stack home.
+The constructor/destructor EH records, vtable slots and folded release
+and worker-start entries were checked. The nested SDK jthread
+contribution is still 120 versus 150 bytes; no exact credit is claimed
+for it. Graphics now uses the restored loading owner.
+
+`e1bb434a` supplies the progress manager's allocation, release, creation
+and retirement (309 bytes). The native class-key preclear and constructor
+failure cleanup match. All affected ProgressSaveManager symbol identities
+were updated consistently, without changing the owner layout.
+
+`357c69b6` restores the ASCII destructor (466 bytes), initialization
+(387), queue compaction (424), layer drawing (365), transition drawing
+(117), allocation, creation, enable and six callbacks (2155 bytes over
+14 heads). The original if/else threshold order, cached intrusive end
+iterator, counted subrange operand order and explicit continue branch
+resolve the respective codegen differences. The destructor EH and
+FuncInfo, scalar deleting wrapper, virtual slots and folded container
+and allocator entries were compared. The incomplete TextJob release
+specialization and detailed text/job drawing are real outstanding
+callee dependencies, not placeholder implementations. The frame update
+is maintained but nonexact (251 versus 259 bytes); the folded empty
+member call at 0x0040E5E0 has unknown source identity. No fabricated
+empty member was added. Next useful targets are the 0x46D300 text-line
+renderer, 0x46BB90 job renderer and actual Japanese text job lifetime.
+
+Scoped cold replays passed 16, 26, 95 and 39 units respectively.
+Evidence: .analysis/gptweb-anm-closure/. Full-game linkage, runtime and
+Factory independent acceptance remain unverified.
