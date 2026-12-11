@@ -119,29 +119,44 @@ setup modes according to their later physics consumers. It also names the
 and relative-endpoint bits, and immediate player-angle encoding. All source
 changes retain the complete focused parent and EH byte matches.
 
-The focused relocation verifier now independently binds all eleven directly
-referenced data symbols by their exact decorated names and native ledger
-anchors. The seven float values, eight-entry cancel-script table, zero vector,
-and pre-constructor random/sound BSS contents match. The original zero vector
-at 0x0056FC08 is read-only, whereas the current Vector3 constructor-based
-candidate resides in writable storage. This is an open data-storage issue,
-not a parent instruction mismatch. The validator reports it explicitly.
+The focused relocation verifier independently binds all eleven directly
+referenced data symbols by decorated names and native ledger anchors. The
+seven float values, eight-entry cancel-script table, read-only zero vector,
+and pre-constructor random/sound BSS contents match.
 
-Private probes under .analysis/bullet-zero-vector-storage establish that
-constinit with bit_cast fails for the current non-literal Vector3 (MSVC
-C2127). Exposing the existing non-constexpr constructor to /Od or /O2
-still produces writable BSS, even when /O2 eliminates the initializer.
-A private copy of the actual header with the three-float constructor made
-constexpr instead produces twelve read-only bytes with the same decorated
-symbol and no dynamic initializer. This is a viable type-level direction,
-but it has not been installed: the available canonical include receipts
-already identify 250 affected units, and many provider receipts are absent.
-Do not change the shared Vector3 constructor or claim global storage exact
-without addressing its affected ABI and build closure. The parent remains
-the only active function. Factory acceptance still lacks a TH20 worker and
-codegen_exact candidate.
+The zero vector at 0x0056FC08 now has matching immutable storage. The earlier
+ordinary Vector3 constructor produced writable BSS; bit_cast/constinit and
+non-constexpr constructor probes did not fix it. Rather than inline or
+alter either native runtime constructor, a private constexpr zero-init
+constructor and Vector3::zero() factory allow constant initialization of
+native_zero_position. The focused NativeGameGlobals object contains the same
+decorated 12-byte read-only symbol and no zero-vector dynamic initializer.
+The verifier now rejects even equal-valued writable zero storage, with a
+negative control against the linked candidate's BSS.
 
-Checkpoints: f755382b, 92bc46e4, 981a50c8. No full cold replay was run.
+The six-TU parent build and affected link closure were replayed. All
+12,140/12,140 parent bytes, 132/132 EH bytes, and 53 switch entries still match.
+In addition, 253/253 existing canonical units (39,197 covered native bytes)
+were compared using 28 freshly attested local objects in the focused/private
+cache and an otherwise unchanged private match manifest. This includes all
+11 Vector3.cpp units, existing vector interpolation units, and the 2,018-byte
+Bullet::process_collision, the other direct zero-vector consumer. Original
+canonical objects and acceptance ledgers were not overwritten. Results are
+in .analysis/bullet-zero-vector-storage/scoped-match-results.json. A serial
+retry cached per-object input/target attestations after an initial run was
+terminated at 200/200 matches.
+
+The shared header has a wider transitive include closure (1,964 configured
+units across 567 providers, conservatively estimated); most provider objects
+are absent in this workspace. The new private constructor does not replace
+existing constructors or change object layout, but no full closure replay
+or fresh acceptance of those unavailable units is claimed. Rebuild affected
+providers when used, with their own recorded profiles. The parent remains
+the only active function: Factory still has no TH20 replay worker and zero
+codegen_exact candidates. Do not treat the local comparison as acceptance.
+
+Checkpoints: f755382b, 92bc46e4, 981a50c8, af995d49, 7b7f55d0.
+No full cold replay was run.
 
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
