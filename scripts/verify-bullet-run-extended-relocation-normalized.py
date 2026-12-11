@@ -298,20 +298,73 @@ def resolve_float_literal(
     return next(iter(matches))
 
 
-def verify_style_storage(image: pefile.PE, address: int) -> None:
-    """Check the native or linked array's actual writable, zero-initialized extent."""
+def initial_data(image: pefile.PE, address: int, size: int) -> tuple[bytes, bool]:
+    """Read PE loader-initialized data, including the zero-filled virtual tail."""
     rva = address - int(image.OPTIONAL_HEADER.ImageBase)
     section = image.get_section_by_rva(rva)
-    if section is None or not section.Characteristics & 0x80000000:
-        raise ValueError(f"bullet_styles is not in writable storage: {address:#x}")
+    if section is None:
+        raise ValueError(f"data address has no section: {address:#x}")
     offset = rva - section.VirtualAddress
-    size = BULLET_STYLE_SIZE * BULLET_STYLE_COUNT
     if offset < 0 or offset + size > section.Misc_VirtualSize:
-        raise ValueError(f"bullet_styles extent exceeds its section: {address:#x}")
-    # A PE may include part of BSS in the zero-padded last raw data page.
+        raise ValueError(f"data extent exceeds its section: {address:#x}, {size}")
     backed = min(size, max(0, section.SizeOfRawData - offset))
-    if backed and image.get_data(rva, backed) != bytes(backed):
-        raise ValueError(f"bullet_styles initial storage is not zero: {address:#x}")
+    data = image.get_data(rva, backed) if backed else b""
+    if len(data) != backed:
+        raise ValueError(f"truncated file-backed data: {address:#x}")
+    return data + bytes(size - backed), bool(section.Characteristics & 0x80000000)
+
+
+def verify_style_storage(image: pefile.PE, address: int) -> None:
+    size = BULLET_STYLE_SIZE * BULLET_STYLE_COUNT
+    data, writable = initial_data(image, address, size)
+    if not writable or data != bytes(size):
+        raise ValueError(f"bullet_styles must have zero-initialized writable storage: {address:#x}")
+
+
+# Exact linked symbol spellings and complete typed extents for the parent's
+# direct data dependencies. Anchors come from the independent repository ledgers.
+PARENT_DATA = {
+    **{f"?{name}@th20@@3MB": (4, "readonly") for name in (
+        "native_selector_min", "native_990", "native_minus_990",
+        "native_selector_player_lo", "native_selector_player_hi",
+        "native_screen_rect_inner_width_384_56cda4", "native_screen_height_448_56d7c0",
+    )},
+    "?bullet_cancel_scripts_by_color@th20@@3PAHA": (32, "writable"),
+    "?script_random@th20@@3UGameRandom@1@A": (28, "zero_bss"),
+    "?process_sound@th20@@3USoundInf@1@A": (0x57e8, "zero_bss"),
+    "?native_zero_position@th20@@3UVector3@1@B": (12, "zero_vector"),
+}
+
+
+def verify_parent_data(native, candidate, unit_targets, globals_by_name, map_symbols):
+    bindings = {}
+    for symbol, (size, storage) in PARENT_DATA.items():
+        short_name = symbol.split("@", 1)[0][1:]
+        anchors = set(unit_targets.get(symbol, set())) | globals_by_name.get(short_name, set())
+        linked = [address for address, names in map_symbols.items() if symbol in names]
+        if len(anchors) != 1 or len(linked) != 1:
+            raise ValueError(f"ambiguous direct data owner {symbol}: native={anchors}, linked={linked}")
+        n, c = next(iter(anchors)), linked[0]
+        original, native_writable = initial_data(native, n, size)
+        observed, candidate_writable = initial_data(candidate, c, size)
+        if original != observed:
+            raise ValueError(f"direct data contents differ: {short_name}")
+        if storage == "readonly" and (native_writable or candidate_writable):
+            raise ValueError(f"expected read-only float storage: {short_name}")
+        if storage in ("writable", "zero_bss") and not (native_writable and candidate_writable):
+            raise ValueError(f"expected writable data storage: {short_name}")
+        if storage in ("zero_bss", "zero_vector") and original != bytes(size):
+            raise ValueError(f"expected zero-initialized data: {short_name}")
+        if storage == "zero_vector":
+            if native_writable:
+                raise ValueError("native zero vector is not read-only")
+            if candidate_writable:
+                print("DATA STORAGE FRONTIER: native_zero_position is readonly in native PE, writable in candidate")
+        bindings[c] = n
+    if len(bindings) != len(PARENT_DATA):
+        raise ValueError("distinct direct data symbols unexpectedly share linked storage")
+    print("direct data: 7/7 float values, 32/32 cancel table bytes, zero vector and pre-constructor BSS contents match")
+    return bindings
 
 
 def resolve_highlow_targets(
@@ -336,6 +389,7 @@ def resolve_highlow_targets(
     candidate_style_base = style_symbols[0]
     verify_style_storage(native_image, style_base)
     verify_style_storage(candidate_image, candidate_style_base)
+    direct_data = verify_parent_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     cookie = int(native_image.DIRECTORY_ENTRY_LOAD_CONFIG.struct.SecurityCookie)
     replayed = {}
     unresolved = []
@@ -352,6 +406,9 @@ def resolve_highlow_targets(
         if 0 <= style_addend < BULLET_STYLE_SIZE:
             expected = style_base + style_addend
             reason = "linked bullet_styles member"
+        elif candidate_target in direct_data:
+            expected = direct_data[candidate_target]
+            reason = "independently bound direct data owner"
         elif names:
             name = names[0]
             if name.startswith("$LN"):
@@ -373,19 +430,6 @@ def resolve_highlow_targets(
             elif name in functions:
                 expected = functions[name]
                 reason = "function symbol"
-            elif name in unit_targets and len(unit_targets[name]) == 1:
-                expected = next(iter(unit_targets[name]))
-                reason = "unit-owned data symbol"
-            else:
-                matches = {
-                    address
-                    for short_name, addresses in globals_by_name.items()
-                    if len(short_name) >= 4 and short_name in name
-                    for address in addresses
-                }
-                if len(matches) == 1:
-                    expected = next(iter(matches))
-                    reason = "known native global"
 
         if expected is None:
             unresolved.append((offset, candidate_target, names, native_target))

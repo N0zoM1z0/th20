@@ -7,7 +7,7 @@ address,name,module,confidence,evidence
 0x005C6B38,th20::archive_dictionary,ArchiveLzss,high,EXACT-054; Complete decoder/compressor/reset consumers establish8192-byte shared persistent ring; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x005C8B38,th20::archive_lzss_nodes,ArchiveLzss,high,EXACT-054; Seven complete operations/reset establish8193 real12-byte parent/left/right nodes; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x00576A20,th20::ecl_missing_subroutine_format,EclDiagnostic,high,EXACT-056; native caller and COFF data symbol whole28-byte CP932/NUL comparison; docs/EXACT_ECL_CALL_RECONSTRUCTION.md
-0x005BA4A8,th20::script_random,GameRandom,high,EXACT-057; startup00401120 passes streamID0 to real00422C50/28-byte owner and independent game consumers; declaration only; docs/EXACT_ECL_TICK_RECONSTRUCTION.md
+0x005BA4A8,th20::script_random,GameRandom,high,EXACT-057; startup00401120 passes streamID0 to real00422C50/28-byte owner and independent game consumers; source storage defined in NativeGameGlobals.cpp; docs/EXACT_ECL_TICK_RECONSTRUCTION.md
 0x005BA568,th20::session,Session,high,EXACT-073; original initializer401180/CRT56C3CC/ctor422E40/704-byte BSS; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x005B66D8,th20::process_chain,FunctionChainController,high,CORE/EXACT-097; four registration helpers and HitCtrlInf destruction independently read controller pointer; startup open
 0x005C06A4,th20::current_front,FrontInf,high,"CORE159; FrontInf constructor4AF2E5 publication, destructor4AFBCE clearing and independent HUD/ECL consumers; docs/FRONT_OWNER_RECONSTRUCTION.md"
@@ -39,7 +39,7 @@ address,name,module,confidence,evidence
 0x005AFD38,th20::initial_table_21c,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
 0x0056E058,th20::native_animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
 0x0056E0F0,th20::native_pi,float,high,Same file-backed 3.141592741f value as native_pi_56e0f0; original BulletAimSelector threshold/fallback xrefs.
-0x0056FC08,th20::native_zero_position,Vector3,high,Original 12-byte all-zero vector passed by Bullet opcode 27 to native interpolation setters at 0x004803DC and 0x004803FD.
+0x0056FC08,th20::native_zero_position,Vector3,high,Original 12-byte read-only all-zero vector passed by Bullet opcode 17 to native interpolation setters at 0x004803DC and 0x004803FD.
 0x0056FD4C,th20::native_990,float,high,Original PE .rdata float 990.0f; native Bullet::run_extended_commands references at 0x0047EB6E and 0x00480481.
 0x0056FD54,th20::native_selector_player_lo,float,high,Original PE .rdata float 999990.0f; native Bullet aim selector/player-boundary comparison.
 0x0056FD58,th20::native_selector_player_hi,float,high,Original PE .rdata float 1999990.0f; native Bullet aim selector/player-boundary comparison.
