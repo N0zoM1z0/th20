@@ -3033,3 +3033,4 @@ th20::HelpInf::page_transition
 th20::HelpInf::spawn_entry
 th20::HelpInf::finished
 th20::HelpInf::set_image_x
+th20::HelpInf::update

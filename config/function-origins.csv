@@ -3712,7 +3712,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BF020,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor advances by one; complete 24-byte body; original call at 0x004E29A8 in 0x004E2260.
 0x004BF040,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; result cursor retreats by one; complete 24-byte body; original call at 0x004E63F0 in 0x004E6250.
 0x004BF060,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00570BE4; 49-byte wrapper calls 0x004BEF80 and optionally sized delete(320).
-0x004BF0A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2072-byte body; receiver 0x005BA830 loaded at 0x004BF2D6, call 0x004BF2DB to th20::SoundInf::request_effect at 0x00426D70; table 0x004BF8B8 (6 slots)."
+0x004BF0A0,authored,Help,authored,high,"GPTWEB/HELP-STATE; native input queries, original image format and switch case destinations, complete compiled contribution"
 0x004BF8D0,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BF930,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BF990,authored,Help,authored,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"

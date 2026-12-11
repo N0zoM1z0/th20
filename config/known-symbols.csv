@@ -1569,3 +1569,4 @@ address,name,module,confidence,evidence
 0x004BFC20,th20::HelpInf::spawn_entry,Help,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004E6770,th20::HelpInf::finished,Help,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004E6B10,th20::HelpInf::set_image_x,Help,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
+0x004BF0A0,th20::HelpInf::update,Help,high,"GPTWEB/HELP-STATE; native input queries, original image format and switch case destinations, complete compiled contribution"
