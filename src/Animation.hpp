@@ -341,6 +341,9 @@ struct AnimationPool {
     PooledAnimation records[capacity];
     AnimationPool() noexcept;
     ~AnimationPool() noexcept;
+    PooledAnimation* begin() noexcept { return records; }
+    PooledAnimation* end() noexcept { return records + capacity; }
+    PooledAnimation& operator[](std::size_t index) { return records[index]; }
 };
 static_assert(offsetof(AnimationFlags, field_0d) == 0x0d);
 static_assert(sizeof(AnimationBase) == 0x4c0);

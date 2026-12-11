@@ -11,6 +11,7 @@ namespace th20 {
 class Animation;
 struct NativeGenerationPool {
     std::uint32_t value;
+    NativeGenerationPool() noexcept : value(0) {}
     std::uint32_t operator++(int ignored);
     void operator&=(std::uint32_t mask);
     bool slot_matches_449430(int input);

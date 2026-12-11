@@ -2899,3 +2899,6 @@ th20::Graphics::write_snapshot_4de040,0x004DE040,function
 th20::Graphics::save_configuration,0x004DD910,function
 th20::game_main,0x0041E7D0,function
 th20::SoundInf::update_streams,0x004D9710,function
+th20::RendererRecord::RendererRecord,0x00447D40,function
+th20::RendererGroup::RendererGroup,0x00448D40,function
+th20::AnimationRendererStorage::AnimationRendererStorage,0x00447E00,function

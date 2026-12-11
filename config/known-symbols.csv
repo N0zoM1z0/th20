@@ -1434,3 +1434,6 @@ address,name,module,confidence,evidence
 0x004DD910,th20::Graphics::save_configuration,Graphics,high,"GPTWEB/GRAPHICS-SAVE-CONFIG; original CP932 error literal, shared configuration owner, filesystem and EH contributions"
 0x0041E7D0,th20::game_main,Startup,high,"GPTWEB/MAIN-STARTUP; native WinMain four-argument ABI, real window/graphics globals and native game call sequence"
 0x004D9710,th20::SoundInf::update_streams,SoundStream,high,GPTWEB/STREAM-FADE-DISPATCH; native Graphics update caller and four independently established fade routines
+0x00447D40,th20::RendererRecord::RendererRecord,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
+0x00448D40,th20::RendererGroup::RendererGroup,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
+0x00447E00,th20::AnimationRendererStorage::AnimationRendererStorage,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
