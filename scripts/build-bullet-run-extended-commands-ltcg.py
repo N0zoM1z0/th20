@@ -41,6 +41,7 @@ DEPENDENCIES = [
     ROOT / "build/core141-canonical/Timer.obj",
     ROOT / "build/core141-canonical/Vector3.obj",
     ROOT / "build/core145-canonical/GameRandom.obj",
+    ROOT / "build/core145-canonical/GameRandomStream.obj",
     ROOT / "build/core167-canonical/SoundEffects.obj",
     ROOT / "build/core195-canonical/LaserFactory.obj",
     ROOT / "build/core577-canonical/ShotSharedPtrMoveLegacy.obj",
