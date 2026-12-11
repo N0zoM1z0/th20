@@ -8,6 +8,7 @@
 #include "NativeRendererPoolRegister.hpp"
 #include "EffectParameters.hpp"
 #include <array>
+struct IDirect3DVertexBuffer9;
 
 namespace th20 {
 struct SpriteData;
@@ -63,7 +64,7 @@ public:
     std::uint8_t field_6000e0f = 0, field_6000e10 = 0, field_6000e11 = 0;
     std::uint8_t field_6000e12 = 0, field_6000e13 = 0, field_6000e14 = 0;
     SpriteData* cached_sprite = nullptr;
-    std::uint32_t field_6000e1c = 0;
+    IDirect3DVertexBuffer9* corner_vertex_buffer = nullptr;
     SpriteCorner corners[4];
     std::uint32_t quad_count = 0;
     SpriteTexturedVertex textured_vertices[0x100000];
@@ -78,6 +79,7 @@ public:
     std::uint32_t color_override = 0;
 
     AnimationRendererStorage() noexcept;
+    void load_resources_44d020();
     ~AnimationRendererStorage() noexcept;
 };
 
@@ -91,6 +93,7 @@ static_assert(offsetof(AnimationRendererStorage, free_head) == 0x6000718);
 static_assert(offsetof(AnimationRendererStorage, files) == 0x6000730);
 static_assert(offsetof(AnimationRendererStorage, matrix) == 0x60007d8);
 static_assert(offsetof(AnimationRendererStorage, resident_6000818) == 0x6000818);
+static_assert(offsetof(AnimationRendererStorage, corner_vertex_buffer) == 0x6000e1c);
 static_assert(offsetof(AnimationRendererStorage, corners) == 0x6000e20);
 static_assert(offsetof(AnimationRendererStorage, textured_vertices) == 0x6000e74);
 static_assert(offsetof(AnimationRendererStorage, colored_vertices) == 0x7c00e80);

@@ -6,6 +6,7 @@
 #include <cstdio>
 
 #include "Animation.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationFile.hpp"
 #include "ArchiveOwner.hpp"
 #include "ClockScalar.hpp"
@@ -159,7 +160,7 @@ std::int32_t __cdecl graphics_startup_4dd600(void*) {
     native_random_5ba4fc.seed(process_graphics.startup_seed / 3);
     create_task_4ac1a0();
     create_input_422b00();
-    static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->load_resources_44d020();
+    static_cast<AnimationRendererStorage*>(current_animation_pool)->load_resources_44d020();
     process_graphics.surface_sprite_0 = process_allocator->allocate_object<Animation>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:233 SprtInf");
     process_graphics.surface_sprite_1 = process_allocator->allocate_object<Animation>(

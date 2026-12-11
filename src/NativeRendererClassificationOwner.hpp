@@ -12,6 +12,5 @@ struct NativeRendererClassificationOwner : AnimationPoolOwner {
     void clear_view_selection_44ee70();
     // Writes 0xFF to the +0x6000E12 layer marker at frame start.
     void reset_layer_marker_4dd820();
-    void load_resources_44d020();
 };
 }

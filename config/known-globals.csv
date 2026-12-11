@@ -97,3 +97,4 @@ address,name,module,confidence,evidence
 0x005C000C,th20::music_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
 0x005C0010,th20::effect_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
 0x005C0004,th20::wave_file_base_offset,SoundStream,high,GPTWEB/WAVE-RESET-SEEK; original BSS word and both direct read references
+0x005AEF80,th20::native_resource_quad_vertices,AnimationPool,high,GPTWEB/RENDERER-RESOURCE-GRID; verified 96 initialized bytes and 12 native relocation references

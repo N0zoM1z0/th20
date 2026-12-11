@@ -92,7 +92,7 @@ AnimationRendererStorage::AnimationRendererStorage() noexcept : records_18() {
     native_quad_vertices[3].u = 1.0f;
     native_quad_vertices[3].v = 1.0f;
 
-    field_6000e1c = 0;
+    corner_vertex_buffer = nullptr;
     texture_id = -1;
     field_6000e0c = 0;
     field_6000e0d = 0;
