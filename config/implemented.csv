@@ -2812,3 +2812,5 @@ th20::Graphics::release_device
 th20::Graphics::release_direct3d
 th20::Graphics::device_slot
 th20::configure_graphics_device
+th20::DiagnosticLog::clear_text
+th20::DiagnosticLog::show_errors

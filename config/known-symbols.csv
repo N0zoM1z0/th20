@@ -1350,3 +1350,5 @@ address,name,module,confidence,evidence
 0x0041A200,th20::Graphics::release_direct3d,Graphics,high,"GPTWEB/GRAPHICS-DEVICE-STARTUP; original main and device retry callers, SDK COM and import identities, complete locked compiler replay"
 0x0041CA70,th20::Graphics::device_slot,Graphics,high,"GPTWEB/GRAPHICS-DEVICE-STARTUP; original main and device retry callers, SDK COM and import identities, complete locked compiler replay"
 0x0041C730,th20::configure_graphics_device,Graphics,high,"GPTWEB/GRAPHICS-DEVICE-STARTUP; original main and device retry callers, SDK COM and import identities, complete locked compiler replay"
+0x00419BE0,th20::DiagnosticLog::clear_text,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
+0x00453220,th20::DiagnosticLog::show_errors,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"

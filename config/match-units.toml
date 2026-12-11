@@ -57240,3 +57240,36 @@ target_address = 0x0041CA70
 size = 17
 relocations = [
 ]
+
+[units.diagnostic_clear_text]
+source = "src/StartupDiagnosticLog.cpp"
+object = "build/gptweb-main-support/StartupDiagnosticLog.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticLog::clear_text"]
+symbol = "?clear_text@DiagnosticLog@th20@@QAEXXZ"
+target_address = 0x00419BE0
+size = 20
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?clear@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXXZ", target = 0x0041C0E0 },
+]
+
+[units.diagnostic_show_errors]
+source = "src/StartupDiagnosticLog.cpp"
+object = "build/gptweb-main-support/StartupDiagnosticLog.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticLog::show_errors"]
+symbol = "?show_errors@DiagnosticLog@th20@@QAEXXZ"
+target_address = 0x00453220
+size = 157
+relocations = [
+  { offset = 0x9, type = "REL32", symbol = "__chkstk", target = 0x00542C40 },
+  { offset = 0xE, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x24, type = "REL32", symbol = "?empty@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBE_NXZ", target = 0x00454450 },
+  { offset = 0x30, type = "DIR32", symbol = "$SG167615", target = 0x0056E6CC },
+  { offset = 0x3C, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x66, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x74, type = "DIR32", symbol = "__imp__MultiByteToWideChar@24", target = 0x0056C124 },
+  { offset = 0x7B, type = "DIR32", symbol = "$SG167617", target = 0x0056E70C },
+  { offset = 0x8A, type = "DIR32", symbol = "__imp__MessageBoxW@16", target = 0x0056C2A8 },
+  { offset = 0x95, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

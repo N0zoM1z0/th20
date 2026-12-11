@@ -10,6 +10,8 @@ namespace th20 {
 struct DiagnosticLog {
     std::pmr::string text;
     std::int8_t error;
+    void clear_text();
+    void show_errors();
 };
 extern DiagnosticLog diagnostic_log;
 // Native variadic cdecl entry returns its format pointer after formatting.
