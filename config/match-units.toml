@@ -55653,3 +55653,89 @@ relocations = [
   { offset = 0x73, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
   { offset = 0x7F, type = "REL32", symbol = "??4Motion@th20@@QAEAAU01@ABUVector3@1@@Z", target = 0x00477B80 },
 ]
+
+[units.bomb_pulse_construct]
+source = "src/BombPulseConstructor.cpp"
+object = "build/gptweb-marisa-bomb/BombPulseConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHs-c-"]
+functions = ["th20::NativeBombPulse::NativeBombPulse"]
+symbol = "??0NativeBombPulse@th20@@QAE@XZ"
+target_address = 0x004784E0
+size = 74
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Bomb@th20@@QAE@XZ", target = 0x00478430 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7NativeBombPulse@th20@@6B@", target = 0x0056FB0C },
+  { offset = 0x22, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x30, type = "REL32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0x3E, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+]
+
+[units.bomb_pulse_destruct]
+source = "src/BombPulseConstructor.cpp"
+object = "build/gptweb-marisa-bomb/BombPulseConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHs-c-"]
+functions = ["th20::NativeBombPulse::~NativeBombPulse"]
+symbol = "??1NativeBombPulse@th20@@UAE@XZ"
+target_address = 0x004785C0
+size = 20
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1Bomb@th20@@UAE@XZ", target = 0x00477A60 },
+]
+
+[units.bomb_pulse_scalar_deleting_destructor]
+source = "src/BombPulseConstructor.cpp"
+object = "build/gptweb-marisa-bomb/BombPulseConstructor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHs-c-"]
+functions = ["th20::NativeBombPulse::scalar_deleting_destructor"]
+symbol = "??_GNativeBombPulse@th20@@UAEPAXI@Z"
+target_address = 0x00478640
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1NativeBombPulse@th20@@UAE@XZ", target = 0x004785C0 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.bomb_pulse_allocate]
+source = "src/BombPulseLifetime.cpp"
+object = "build/gptweb-marisa-bomb/BombPulseLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<NativeBombPulse>"]
+symbol = "??$allocate_object@VNativeBombPulse@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVNativeBombPulse@1@PBD@Z"
+target_address = 0x004783A0
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VNativeBombPulse@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVNativeBombPulse@1@PBD@Z", target = 0x00568F37 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@NativeBombPulse@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x56, type = "REL32", symbol = "??0NativeBombPulse@th20@@QAE@XZ", target = 0x004784E0 },
+]
+
+[units.bomb_pulse_finish]
+source = "src/BombPulseLifetime.cpp"
+object = "build/gptweb-marisa-bomb/BombPulseLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeBombPulse::finish"]
+symbol = "?finish@NativeBombPulse@th20@@UAEHXZ"
+target_address = 0x00478E40
+size = 53
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x1C, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x26, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x2B, type = "REL32", symbol = "??$release_object@VBomb@th20@@@DiagnosticAllocator@th20@@QAEXPAVBomb@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.bomb_pulse_factory]
+source = "src/BombPulseLifetime.cpp"
+object = "build/gptweb-marisa-bomb/BombPulseLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_marisa_bomb"]
+symbol = "?create_marisa_bomb@th20@@YAPAVBomb@1@H@Z"
+target_address = 0x00479120
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "$SG79948", target = 0x0056FB30 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VNativeBombPulse@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVNativeBombPulse@1@PBD@Z", target = 0x004783A0 },
+]

@@ -23,7 +23,12 @@ public:
     Vector3 spawn_position;
     Angle spawn_heading;
     AnimationHandle pulse_handle;
+    NativeBombPulse();
+    ~NativeBombPulse() override = default;
     std::int32_t start(std::int32_t index) override;
+    std::int32_t update() override;
+    std::int32_t draw() override;
+    std::int32_t finish() override;
 };
 #if defined(_M_IX86)
 static_assert(sizeof(Bomb)==0xb8);

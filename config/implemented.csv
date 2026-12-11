@@ -2757,3 +2757,10 @@ th20::BombController::start_bomb
 th20::PlayerRecord::consume_bomb
 th20::player_state_frame_callback
 th20::Bomb::start
+th20::NativeBombPulse::NativeBombPulse
+th20::NativeBombPulse::~NativeBombPulse
+th20::NativeBombPulse::scalar_deleting_destructor
+th20::DiagnosticAllocator::allocate_object<NativeBombPulse>
+th20::NativeBombPulse::finish
+th20::create_marisa_bomb
+th20::NativeBombPulse::update

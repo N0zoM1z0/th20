@@ -1154,3 +1154,19 @@ Bomb::start at 0x00477D30 now implements the real base virtual slot
 and strictly matches 139 bytes with all ten relocations. It binds the
 Context, Card refresh, EnemyData counter and Player Motion owners.
 The concrete Marisa lifetime and update reconstruction is separate.
+
+Marisa's Bomb factory at 0x00479120 and allocator at 0x004783A0
+now replay 21/135 bytes, with 74-byte construction, 20-byte
+defaulted destruction, 49-byte generated deletion and 53-byte
+finish. The constructor uses an isolated /EHs-c- provider to
+match its observed absence of cleanup registration; the allocator
+retains /EHsc and all original EH contributions (29-byte handler,
+36-byte FuncInfo, 8-byte unwind table and 18-byte cleanup). The actual
+six-slot vtable includes the real start/update/draw/finish/event
+owners. The return-one draw folds with the existing 16-byte head.
+All seven previous affected units and all six new units replay.
+The 1,390-byte update has maintained natural C++ source, but its
+complete candidate remains nonexact; the split raw-position calls
+and argument staging remain open. Reimu factory definition and
+full runtime linkage are not yet closed.
+Evidence: .analysis/gptweb-marisa-bomb/.

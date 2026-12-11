@@ -2136,19 +2136,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004782D0,authored,Bomb,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 45-byte body; receiver 0x005BA568 loaded at 0x004782E7, call 0x004782EC to th20::Session::context at 0x0040BBC0."
 0x00478300,authored,Bomb,authored,high,CORE/EXACT-394; docs/BOMB_HIT_FACTORY_COMPLETE_EXACT_RECONSTRUCTION.md; original Bomb diagnostic bomb.cpp owned real Session/Context publisher and independent target
 0x00478380,authored,BombAnimation,authored,high,"CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md; Original genuine 20B callback creates natural empty C++ delegate, one E8 to 0x00478610; isolated /GS- source profile, no padding."
-0x004783A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; bomb_marisaa.cpp:172 BombMarisaAInf at caller 0x0047912E.
+0x004783A0,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00478430,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; Bomb constructor installs the original game vtable and composite state; complete 162-byte body; original call at 0x004792A9 in 0x00479280; retained bomb_ctor.
-0x004784E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004784E0,unknown,Bomb,review,pending,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00478530,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x00478466; complete 142-byte motion_construct body.
-0x004785C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004785C0,compiler,CxxRuntime,exclude,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x004785E0,authored,Timer,authored,high,"REF-015; Original StageClear state thresholds independently call this Timer receiver predicate; custom game Timer member, full signed current comparison and bool/RET4 ABI. Complete46-byte extent ends after RET4; no padding/table/relocations or source shaping."
 0x00478610,authored,BombAnimation,authored,high,"CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md; Native 39B callback reads Animation.user_data (+0x5C8), derives true Bomb+0xB8 position and relays to Animation at 0x00450320."
-0x00478640,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056FB0C; 49-byte wrapper calls 0x004785C0 and optionally sized delete(204).
-0x00478680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00478640,compiler,CxxRuntime,exclude,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
+0x00478680,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00478BF0,unknown,WeaponStoneInfo,review,pending,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x00478C00,authored,Bomb,authored,high,"CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; real Bomb-derived vtable 0x0056FB10, two genuine AnimationFile spawn/Callback protocol, Card and Player integration; whole native 500B source frontier NONEXACT"
 0x00478E00,authored,DamageQueryProtocol,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 61-byte timer_every body; typed native call and complete retained caller at 0x00484E84 (bullet_process_collision).
-0x00478E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00478E40,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00478E80,authored,Bullet,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 26-byte body; receiver 0x005BA568 loaded at 0x00478E87, call 0x00478E8C to th20::Session::context at 0x0040BBC0."
 0x00478EA0,authored,Card,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 26-byte body; receiver 0x005BA568 loaded at 0x00478EA7, call 0x00478EAC to th20::Session::context at 0x0040BBC0."
 0x00478EC0,authored,HitCtrlInf,authored,high,"CORE/EXACT-131: Actual Session Context publication and application callers establish the game-controller getter. Complete native body/control flow and full configured compiler contribution strictly replay with independent canonical relocations. Only the 73-byte Region factory adds physical coverage; the 97-byte ECL/Region release and 31/5-byte compiler/trivial-destruction aliases receive no duplicate credit. Six actual header consumers build once and all 57 prior affected units remain exact; 157 objects are reused. Original source spelling/global compiler profile, whole query and native game startup/runtime remain open. See docs/DAMAGE_REGION_ALLOCATION_EXACT_RECONSTRUCTION.md."
@@ -2162,7 +2162,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004790A0,authored,Player,authored,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md; Marks Player entity flag bit2 after Bomb pulse initialization.
 0x004790C0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004790E0,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Item effect calls preserve Item+BE4 position, script94, layer-1 and flags-zero forwarding into the custom File/VM producer with separate optional output and hidden result. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
-0x00479120,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/bomb_marisaa.cpp:172 BombMarisaAInf at 0x00479123 to 0x004783A0.
+0x00479120,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00479140,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; bomb_reimua.cpp:295 BombReimuAInf at caller 0x0047A61E.
 0x004791D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00479280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

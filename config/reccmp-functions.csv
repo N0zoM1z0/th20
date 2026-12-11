@@ -2760,3 +2760,10 @@ th20::BombController::start_bomb,0x00477E30,function
 th20::PlayerRecord::consume_bomb,0x004E1710,function
 th20::player_state_frame_callback,0x004FEDA0,function
 th20::Bomb::start,0x00477D30,function
+th20::NativeBombPulse::NativeBombPulse,0x004784E0,function
+th20::NativeBombPulse::~NativeBombPulse,0x004785C0,function
+th20::NativeBombPulse::scalar_deleting_destructor,0x00478640,function
+th20::DiagnosticAllocator::allocate_object<NativeBombPulse>,0x004783A0,function
+th20::NativeBombPulse::finish,0x00478E40,function
+th20::create_marisa_bomb,0x00479120,function
+th20::NativeBombPulse::update,0x00478680,function
