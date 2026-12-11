@@ -2818,3 +2818,4 @@ th20::Configuration::save
 th20::Graphics::load_configuration
 th20::NativeAnimationResetHooks::frame_lost_41dbe0
 th20::NativeAnimationResetHooks::frame_restored_41d9f0
+th20::initialize_glyph_fonts

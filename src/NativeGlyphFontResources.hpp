@@ -7,5 +7,6 @@ namespace th20 {
 // Actual original std::array<_Unchecked_begin/_Unchecked_end> methods
 // establish this native fixed extent independently of the GDI text owner.
 extern std::array<HFONT,22> native_glyph_fonts_5b66f0;
+void initialize_glyph_fonts();
 void release_glyph_fonts_4155b0();
 }
