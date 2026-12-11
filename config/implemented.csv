@@ -2805,3 +2805,10 @@ th20::show_startup_dialog
 th20::initialize_instance_mutex
 th20::WindowState::initialize_paths
 th20::DiagnosticAllocator::DiagnosticAllocator
+th20::initialize_direct3d
+th20::create_graphics_device
+th20::WindowState::initialize_graphics_device
+th20::Graphics::release_device
+th20::Graphics::release_direct3d
+th20::Graphics::device_slot
+th20::configure_graphics_device

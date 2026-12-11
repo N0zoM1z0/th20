@@ -2808,3 +2808,10 @@ th20::show_startup_dialog,0x0041AE70,function
 th20::initialize_instance_mutex,0x0041C020,function
 th20::WindowState::initialize_paths,0x0041B4F0,function
 th20::DiagnosticAllocator::DiagnosticAllocator,0x0041F5B0,function
+th20::initialize_direct3d,0x0041C320,function
+th20::create_graphics_device,0x0041C1A0,function
+th20::WindowState::initialize_graphics_device,0x0041C3E0,function
+th20::Graphics::release_device,0x0041A240,function
+th20::Graphics::release_direct3d,0x0041A200,function
+th20::Graphics::device_slot,0x0041CA70,function
+th20::configure_graphics_device,0x0041C730,function

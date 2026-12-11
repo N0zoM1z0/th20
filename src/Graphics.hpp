@@ -68,6 +68,11 @@ struct Graphics : NativeGraphicsModeAction {
     std::int32_t play_front_dialogue_voice_4d9b50(std::int32_t selector,
                                                    std::int32_t voice_id);
     graphics_api::Device* get_device();
+    graphics_api::Direct3D* get_direct3d() const;
+    void set_direct3d(graphics_api::Direct3D* value);
+    graphics_api::Device** device_slot();
+    void release_direct3d();
+    void release_device();
     std::int32_t start_background_task(void (&task)(void*), void* argument);
     // The locked target's texture-format predicate is a constant-zero method.
     std::int32_t texture_format_mode();

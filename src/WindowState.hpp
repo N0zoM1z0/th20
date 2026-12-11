@@ -121,6 +121,7 @@ struct WindowState {
     void set_window(HWND__* value);
     std::int32_t create_window(HINSTANCE__* instance);
     std::int32_t initialize_paths();
+    std::int32_t initialize_graphics_device();
     std::uint32_t reset_delay_value();
     void add_reset_delay(std::int32_t delta);
 };

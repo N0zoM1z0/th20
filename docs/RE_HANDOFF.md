@@ -1370,3 +1370,25 @@ type, and the existing COFF constructor-symbol inventory agrees.
 Transitive header includers without constructor use were not rebuilt;
 269 object paths were absent from the broader COFF inventory. The
 legacy host fixture and full linked runtime remain untested.
+
+The Direct3D startup/device chain now has six exact ordinary COFF
+units: Direct3D creation (0x0041C320, 180 bytes), HAL/reference device
+creation (0x0041C1A0, 319), WindowState device initialization
+(0x0041C3E0, 838), the two COM release methods (0x0041A200 and
+0x0041A240, 50 bytes each), and the actual device output slot
+(0x0041CA70, 17). All 107 relocation fields in these six bodies
+match. The 17/22-byte Direct3D getter/setter fold to existing heads
+and add no duplicate credit. The actual writable resolution table
+at 0x005AE150 matches 128 bytes, bounded by the startup radio and
+scale tables. The native resolution retry body at 0x0041C730 now
+has its complete 697-byte natural source and all 52 relocation roles
+match. Seven ordinary stack-home bytes still differ: the first
+GetDeviceCaps rate is stored but unused in the native function; its
+candidate slot follows the subsequent temporaries instead of preceding
+them. The retry body remains nonexact, with no exact credit.
+The additive owner declarations retain layout and existing overloads.
+All six new units and 75 prior units in 17 direct Graphics/WindowState
+lifetime, configuration, frame and startup providers passed cold replay.
+Transitive includers outside that directly relevant scope were not
+rebuilt. Evidence: .analysis/gptweb-device-startup/. The main startup
+body and full runtime device reset remain open.

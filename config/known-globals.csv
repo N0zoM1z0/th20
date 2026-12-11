@@ -87,3 +87,4 @@ address,name,module,confidence,evidence
 0x005AE1F8,th20::display_navigation_buttons,WindowApi,high,Ten writable radio IDs in controller navigation order. All 40 initialized bytes independently verified.
 0x005AE220,th20::xinput_button_masks,Input,high,Writable mask region bounded by the next referenced keyboard-code table at 0x005AE270. Twelve supported masks followed by eight zero words; maintained twenty-slot array matches all 80 initialized bytes.
 0x005B8890,th20::process_instance_mutex,WindowApi,high,Native named mutex HANDLE word immediately following the complete WindowState and preceding the allocator pointer.
+0x005AE150,th20::display_resolutions,Graphics,high,Original writable 16-by-2 resolution table bounded by the independently restored radio and scale arrays; all 128 initialized bytes match the COFF contribution.

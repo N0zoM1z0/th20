@@ -57067,3 +57067,176 @@ size = 53
 relocations = [
   { offset = 0x21, type = "REL32", symbol = "??0DebugMemoryResource@th20@@QAE@XZ", target = 0x00418DB0 },
 ]
+
+[units.graphics_initialize_direct3d]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::initialize_direct3d"]
+symbol = "?initialize_direct3d@th20@@YAHXZ"
+target_address = 0x0041C320
+size = 180
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x16, type = "REL32", symbol = "_Direct3DCreate9@4", target = 0x0054066C },
+  { offset = 0x1C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x21, type = "REL32", symbol = "?set_direct3d@Graphics@th20@@QAEXPAUIDirect3D9@@@Z", target = 0x00411570 },
+  { offset = 0x27, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2C, type = "REL32", symbol = "?get_direct3d@Graphics@th20@@QBEPAUIDirect3D9@@XZ", target = 0x0040FF90 },
+  { offset = 0x35, type = "DIR32", symbol = "$SG176509", target = 0x0056CACC },
+  { offset = 0x3A, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x3F, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0x5C, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x77, type = "DIR32", symbol = "__imp__EnumDisplaySettingsW@12", target = 0x0056C280 },
+  { offset = 0x80, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x88, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x8E, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x94, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x9A, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xA0, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xAC, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.graphics_create_device]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_graphics_device"]
+symbol = "?create_graphics_device@th20@@YAHPAU_D3DPRESENT_PARAMETERS_@@@Z"
+target_address = 0x0041C1A0
+size = 319
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xF, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x14, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x19, type = "REL32", symbol = "?reference_rasterizer_enabled@Graphics@th20@@QBEIXZ", target = 0x0041D0A0 },
+  { offset = 0x2C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x31, type = "REL32", symbol = "?get_direct3d@Graphics@th20@@QBEPAUIDirect3D9@@XZ", target = 0x0040FF90 },
+  { offset = 0x44, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x49, type = "REL32", symbol = "?device_slot@Graphics@th20@@QAEPAPAUIDirect3DDevice9@@XZ", target = 0x0041CA70 },
+  { offset = 0x51, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x56, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0x7C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x85, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x91, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x96, type = "REL32", symbol = "?get_direct3d@Graphics@th20@@QBEPAUIDirect3D9@@XZ", target = 0x0040FF90 },
+  { offset = 0xA9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xAE, type = "REL32", symbol = "?device_slot@Graphics@th20@@QAEPAPAUIDirect3DDevice9@@XZ", target = 0x0041CA70 },
+  { offset = 0xB6, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xBB, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0xE4, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xE9, type = "REL32", symbol = "?get_direct3d@Graphics@th20@@QBEPAUIDirect3D9@@XZ", target = 0x0040FF90 },
+  { offset = 0xFC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x101, type = "REL32", symbol = "?device_slot@Graphics@th20@@QAEPAPAUIDirect3DDevice9@@XZ", target = 0x0041CA70 },
+  { offset = 0x109, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x10E, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+]
+
+[units.window_initialize_graphics_device]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WindowState::initialize_graphics_device"]
+symbol = "?initialize_graphics_device@WindowState@th20@@QAEHXZ"
+target_address = 0x0041C3E0
+size = 838
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1E, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x26, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2B, type = "REL32", symbol = "?get_direct3d@Graphics@th20@@QBEPAUIDirect3D9@@XZ", target = 0x0040FF90 },
+  { offset = 0x5C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x65, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x6E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x76, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x7B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x80, type = "REL32", symbol = "?windowed@Graphics@th20@@QBEHXZ", target = 0x00415800 },
+  { offset = 0x90, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x99, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xA0, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xAA, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xB3, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xB8, type = "REL32", symbol = "?windowed@Graphics@th20@@QBEHXZ", target = 0x00415800 },
+  { offset = 0xC5, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xCA, type = "REL32", symbol = "?texture_format_mode@Graphics@th20@@QAEHXZ", target = 0x00412540 },
+  { offset = 0xDC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xE6, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xFA, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x100, type = "DIR32", symbol = "$SG176575", target = 0x0056CBF8 },
+  { offset = 0x105, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x10A, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x116, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x130, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x139, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x151, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1A7, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1BE, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x1C6, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x1CE, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x1FF, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x208, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x20E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x21F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x228, type = "REL32", symbol = "?configure_graphics_device@th20@@YAHH@Z", target = 0x0041C730 },
+  { offset = 0x23E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x243, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x256, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x264, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x26E, type = "DIR32", symbol = "$SG176591", target = 0x0056CC28 },
+  { offset = 0x273, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x278, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x281, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x28C, type = "DIR32", symbol = "$SG176593", target = 0x0056CC78 },
+  { offset = 0x291, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x296, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x29E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2A3, type = "REL32", symbol = "?texture_format_mode@Graphics@th20@@QAEHXZ", target = 0x00412540 },
+  { offset = 0x2AC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2B1, type = "REL32", symbol = "?get_direct3d@Graphics@th20@@QBEPAUIDirect3D9@@XZ", target = 0x0040FF90 },
+  { offset = 0x2DE, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2E7, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2EF, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2F8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2FD, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x305, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x30A, type = "DIR32", symbol = "$SG176597", target = 0x0056CCC8 },
+  { offset = 0x30F, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x314, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x31D, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x326, type = "REL32", symbol = "?window_frame_initialize_41a2c0@th20@@YAXXZ", target = 0x0041A2C0 },
+  { offset = 0x32C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x33E, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.graphics_release_device]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::release_device"]
+symbol = "?release_device@Graphics@th20@@QAEXXZ"
+target_address = 0x0041A240
+size = 50
+relocations = [
+]
+
+[units.graphics_release_direct3d]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::release_direct3d"]
+symbol = "?release_direct3d@Graphics@th20@@QAEXXZ"
+target_address = 0x0041A200
+size = 50
+relocations = [
+]
+
+[units.graphics_device_slot]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::device_slot"]
+symbol = "?device_slot@Graphics@th20@@QAEPAPAUIDirect3DDevice9@@XZ"
+target_address = 0x0041CA70
+size = 17
+relocations = [
+]
