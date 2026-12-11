@@ -30,7 +30,6 @@ struct AnmSpriteRecord {
 std::int32_t AnimationRendererStorage::postload_group(AnimationFile* file,
     std::uint32_t group_index, std::int32_t sprite_index, std::int32_t script_index,
     NativeAnmGroupHeader* group) {
-    float scale_x, scale_y;
     [[maybe_unused]] int result = 0;
     if (!group) {
         ecl_diagnostic_hint("\x83""A\x83""j\x83""\x81""\x82""\xaa""\x93""\xc7""\x82""\xdd""\x8d""\x9e""\x82""\xdf""\x82""\xdc""\x82""\xb9""\x82""\xf1""\x81""B\x83""f\x81""[\x83""^\x82""\xaa""\x8e""\xb8""\x82""\xed""\x82""\xea""\x82""\xc4""\x82""\xe9""\x82""\xa9""\x89""\xf3""\x82""\xea""\x82""\xc4""\x82""\xa2""\x82""\xdc""\x82""\xb7"" %s\n", file->filename.c_str());
@@ -89,12 +88,12 @@ std::int32_t AnimationRendererStorage::postload_group(AnimationFile* file,
         sprite.file_id = file->id;
         sprite.texture_id = file->texture_id(group_index);
         sprite.texture_index = group_index;
-        scale_x = static_cast<float>(desc.Width) / header->texture_width;
-        scale_y = static_cast<float>(desc.Height) / header->texture_height;
-        sprite.left = record->x * scale_x;
-        sprite.top = record->y * scale_y;
-        sprite.right = (record->x + record->width) * scale_x;
-        sprite.bottom = (record->y + record->height) * scale_y;
+        sprite.scale_50 = static_cast<float>(desc.Width) / header->texture_width;
+        sprite.scale_54 = static_cast<float>(desc.Height) / header->texture_height;
+        sprite.left = record->x * sprite.scale_50;
+        sprite.top = record->y * sprite.scale_54;
+        sprite.right = (record->x + record->width) * sprite.scale_50;
+        sprite.bottom = (record->y + record->height) * sprite.scale_54;
         sprite.extent_20 = static_cast<float>(desc.Width);
         sprite.extent_1c = static_cast<float>(desc.Height);
         sprite.field_24 = record->field_14;
