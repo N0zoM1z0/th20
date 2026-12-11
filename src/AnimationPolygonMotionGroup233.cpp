@@ -33,10 +33,9 @@ NativePolygonSegmentSlot* NativePolygonSegmentArray::end() {
 // The following 4 PE INT3 bytes are alignment, not game function code.
 // The unaccepted 827B per-segment update and the timer gate keep
 // provisional ABI names, separate from the accepted group state.
-struct NativePolygonTimerGate { std::int32_t changed_45d030(); };
 
 std::int32_t NativePolygonMotionGroup::update() {
-    if (reinterpret_cast<NativePolygonTimerGate*>(&timer_b88)->changed_45d030()) {
+    if (timer_b88.changed()) {
         NativePolygonSegmentArray* const segment_array=reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
         auto* current = reinterpret_cast<NativePolygonSegmentSlot*>(
             &reinterpret_cast<Motion*>(segment_array)->position_ref());

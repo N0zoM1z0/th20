@@ -2,9 +2,8 @@
 #include "Animation.hpp"
 #include "Motion.hpp"
 namespace th20 {
-struct NativeRibbonGate { std::int32_t changed_45d030(); };
 std::int32_t NativeRibbonSoloGroup::update() {
-    if (reinterpret_cast<NativeRibbonGate*>(&timer_3cc)->changed_45d030()) {
+    if (timer_3cc.changed()) {
         NativeRibbonSoloSegmentArray* const array = reinterpret_cast<NativeRibbonSoloSegmentArray*>(&segments_08);
         auto* current = reinterpret_cast<NativeRibbonSegment*>(
             &reinterpret_cast<Motion*>(array)->position_ref());

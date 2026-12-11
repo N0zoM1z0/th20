@@ -1264,3 +1264,10 @@ the displaced vector/receiver locals. All 99 call offsets align, and the
 independent role checker plus canonical cold replay pass. No shared-header
 or compiler profile changes were necessary. The previous NONEXACT frontier
 is superseded; see docs/ANIMATION_PARTICLE_GRID_UPDATE_2884_ESI_POLAR_LIFETIME_CONVERGENCE.md.
+
+The folded 45-byte Timer::changed body is independently identical to
+the existing Cursor::changed head at 0x0045D030. Polygon motion and the
+three Ribbon group updates now call the actual Timer member instead of
+their unresolved borrowed gate declarations. All 12 units of the Timer
+provider and all nine affected Polygon/Ribbon units, plus the new
+particle grid update, passed scoped replay. No duplicate physical credit.

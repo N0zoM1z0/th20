@@ -13,10 +13,9 @@ namespace th20 {
 extern GameRandom progress_random;
 extern const float native_five, native_four;
 struct ColorChannels { unsigned char r,g,b,a; };
-struct NativeRibbonGate { std::int32_t changed_45d030(); };
 std::int32_t NativeRibbonTrailGroup::update() {
     if (timer_30c.less_than(64)) {
-        if (reinterpret_cast<NativeRibbonGate*>(&timer_30c)->changed_45d030()) {
+        if (timer_30c.changed()) {
             std::int32_t count = static_cast<std::int32_t>(timer_30c);
             for (std::int32_t index=0;index<count;++index) {
                 if ((reinterpret_cast<ColorChannels*>(&reinterpret_cast<Vector3*>(&colors_208)->operator[](index))->a) >= 16) {

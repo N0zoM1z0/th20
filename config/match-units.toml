@@ -23350,7 +23350,7 @@ symbol = "?update@NativePolygonMotionGroup@th20@@UAEHXZ"
 target_address = 0x0045F5E0
 size = 140
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?changed_45d030@NativePolygonTimerGate@th20@@QAEHXZ", target = 0x0045D030 },
+  { offset = 0x13, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
   { offset = 0x28, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
   { offset = 0x33, type = "REL32", symbol = "?end@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@XZ", target = 0x0045FD40 },
   { offset = 0x5D, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
@@ -23974,7 +23974,7 @@ symbol = "?update@NativeRibbonGroup@th20@@UAEHXZ"
 target_address = 0x0045E770
 size = 140
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?changed_45d030@NativeRibbonGate@th20@@QAEHXZ", target = 0x0045D030 },
+  { offset = 0x13, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
   { offset = 0x28, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
   { offset = 0x33, type = "REL32", symbol = "?end_45eca0@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ", target = 0x0045ECA0 },
   { offset = 0x5D, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
@@ -24333,7 +24333,7 @@ symbol = "?update@NativeRibbonSoloGroup@th20@@UAEHXZ"
 target_address = 0x0045D6F0
 size = 140
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?changed_45d030@NativeRibbonGate@th20@@QAEHXZ", target = 0x0045D030 },
+  { offset = 0x13, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
   { offset = 0x28, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
   { offset = 0x33, type = "REL32", symbol = "?end_45dce0@NativeRibbonSoloSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ", target = 0x0045DCE0 },
   { offset = 0x5D, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
@@ -24598,7 +24598,7 @@ target_address = 0x0045DF80
 size = 520
 relocations = [
  { offset = 0x01A, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
- { offset = 0x033, type = "REL32", symbol = "?changed_45d030@NativeRibbonGate@th20@@QAEHXZ", target = 0x0045D030 },
+ { offset = 0x033, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
  { offset = 0x049, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
  { offset = 0x07E, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
  { offset = 0x09F, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },

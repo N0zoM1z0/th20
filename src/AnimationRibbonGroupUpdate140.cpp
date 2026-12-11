@@ -5,11 +5,8 @@
 #include "Animation.hpp"
 #include "Motion.hpp"
 namespace th20 {
-// Original 0x45D030 timer-gate body is not yet attributed to its genuine
-// C++ class; this ABI-only interface does not construct a separate object.
-struct NativeRibbonGate { std::int32_t changed_45d030(); };
 std::int32_t NativeRibbonGroup::update() {
-    if (reinterpret_cast<NativeRibbonGate*>(&timer_b4c)->changed_45d030()) {
+    if (timer_b4c.changed()) {
         NativeRibbonSegmentArray* const segment_array =
             reinterpret_cast<NativeRibbonSegmentArray*>(&segments_08);
         auto* current = reinterpret_cast<NativeRibbonSegment*>(
