@@ -2886,3 +2886,7 @@ th20::SoundInf::start_file_stream,0x004286B0,function
 th20::StreamingSound::handle_notification,0x0045A580,function
 th20::sound_notification_thread,0x00426C70,function
 th20::SoundInf::update_levels,0x00428560,function
+th20::CSound::update_duck_in,0x0045A050,function
+th20::CSound::update_fade_in,0x0045A0C0,function
+th20::CSound::update_duck_out,0x0045A130,function
+th20::CSound::update_fade_out,0x0045A1A0,function

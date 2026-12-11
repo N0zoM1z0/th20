@@ -1421,3 +1421,7 @@ address,name,module,confidence,evidence
 0x0045A580,th20::StreamingSound::handle_notification,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x00426C70,th20::sound_notification_thread,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x00428560,th20::SoundInf::update_levels,SoundStream,high,"GPTWEB/SOUND-LEVELS; independently decoded request traversal, configuration offsets and volume constants"
+0x0045A050,th20::CSound::update_duck_in,SoundStream,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0045A0C0,th20::CSound::update_fade_in,SoundStream,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0045A130,th20::CSound::update_duck_out,SoundStream,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0045A1A0,th20::CSound::update_fade_out,SoundStream,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"

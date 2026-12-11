@@ -45,6 +45,10 @@ public:
     WaveReader* get_wave() const;
     HRESULT reset_positions();
     void fade_out(float seconds);
+    std::int32_t update_fade_out();
+    std::int32_t update_fade_in();
+    std::int32_t update_duck_in();
+    std::int32_t update_duck_out();
     HRESULT pause();
     HRESULT resume();
     HRESULT reopen(TrackFormat*, DWORD);

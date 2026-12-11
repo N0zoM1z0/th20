@@ -2883,3 +2883,7 @@ th20::SoundInf::start_file_stream
 th20::StreamingSound::handle_notification
 th20::sound_notification_thread
 th20::SoundInf::update_levels
+th20::CSound::update_duck_in
+th20::CSound::update_fade_in
+th20::CSound::update_duck_out
+th20::CSound::update_fade_out

@@ -1514,10 +1514,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00459A30,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x00459A70,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
 0x00459D70,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
-0x0045A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045A0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045A130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045A1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045A050,authored,SoundStream,authored,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0045A0C0,authored,SoundStream,authored,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0045A130,authored,SoundStream,authored,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
+0x0045A1A0,authored,SoundStream,authored,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
 0x0045A240,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045A460,authored,SoundStream,authored,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x0045A4A0,authored,SoundStream,authored,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"

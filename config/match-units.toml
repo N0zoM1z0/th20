@@ -58587,3 +58587,51 @@ relocations = [
   { offset = 0x84, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
   { offset = 0x89, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
 ]
+
+[units.sound_update_duck_in]
+source = "src/SoundFades.cpp"
+object = "build/gptweb-sound-tail/SoundFades.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::CSound::update_duck_in"]
+symbol = "?update_duck_in@CSound@th20@@QAEHXZ"
+target_address = 0x0045A050
+size = 102
+relocations = [
+  { offset = 0x5B, type = "REL32", symbol = "?set_volume@CSound@th20@@QAEJH@Z", target = 0x0045B9B0 },
+]
+
+[units.sound_update_fade_in]
+source = "src/SoundFades.cpp"
+object = "build/gptweb-sound-tail/SoundFades.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::CSound::update_fade_in"]
+symbol = "?update_fade_in@CSound@th20@@QAEHXZ"
+target_address = 0x0045A0C0
+size = 102
+relocations = [
+  { offset = 0x5B, type = "REL32", symbol = "?set_volume@CSound@th20@@QAEJH@Z", target = 0x0045B9B0 },
+]
+
+[units.sound_update_duck_out]
+source = "src/SoundFades.cpp"
+object = "build/gptweb-sound-tail/SoundFades.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::CSound::update_duck_out"]
+symbol = "?update_duck_out@CSound@th20@@QAEHXZ"
+target_address = 0x0045A130
+size = 103
+relocations = [
+  { offset = 0x5C, type = "REL32", symbol = "?set_volume@CSound@th20@@QAEJH@Z", target = 0x0045B9B0 },
+]
+
+[units.sound_update_fade_out]
+source = "src/SoundFades.cpp"
+object = "build/gptweb-sound-tail/SoundFades.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::CSound::update_fade_out"]
+symbol = "?update_fade_out@CSound@th20@@QAEHXZ"
+target_address = 0x0045A1A0
+size = 145
+relocations = [
+  { offset = 0x86, type = "REL32", symbol = "?set_volume@CSound@th20@@QAEJH@Z", target = 0x0045B9B0 },
+]
