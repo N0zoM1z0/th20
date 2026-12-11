@@ -1509,3 +1509,44 @@ Worker::start overload does not compile; preserve the real signature.
 Evidence is under .analysis/gptweb-sound-tail/. Scoped cold replays
 passed 44/44, 4/4 and 22/22 units. The main startup and the sound
 poll/notification discrepancies remain open, as does a linked runtime.
+
+### Main startup candidate and snapshot closure
+
+The 425-byte screenshot capture at 0x004DE040 is now exact
+(`10460344`), including all 26 relocation fields. The original
+temporary worker argument binds naturally to a const-reference overload.
+Its 176-byte Worker body and EH data agree with the existing physical
+head; the nested SDK jthread constructor still differs (120/150 bytes).
+No duplicate physical function credit is taken. The complete screenshot
+capture, conversion and PNG save chain now has exact authored bodies.
+
+Graphics::save_configuration at 0x004DD910 is exact (255 bytes,
+19 relocations and owned EH records; `16c0025d`).
+
+MainStartup.cpp now owns the four-argument WinMain lifecycle
+(`7cac0fe6`). The candidate compiles to 2539 bytes under the pinned
+C++20 /Od /GS /EHs-c- profile, versus 2537 native bytes; /EHsc emits
+additional unwind scaffolding. The complete ordinary startup, message
+dispatch, device recovery, mode transition, restart and shutdown paths
+are represented. The constant-return call to 0x004111E0 is not yet
+identified at source level and is omitted. The renderer's native
+0x7D40E94-byte owner still lacks a complete lifetime implementation;
+the actual allocate_object/release_object specializations are declared,
+not instantiated against the empty borrowed view. The main root remains
+nonexact and cannot yet be linked as a complete game startup. The
+instance setter folds to the existing 21-byte native body. Native
+startup dialog, instance mutex and graphics shutdown signatures now
+include their original unused parameters and retain exact replay.
+
+The 80-byte SoundInf::update_streams dispatcher now calls all four
+fade updates in original order (`d9920fac`). The existing scene update
+and shutdown bodies call the actual SoundInf::poll and update_streams
+members instead of unresolved borrowed aliases; both callers remain
+exact. The poll itself remains nonexact.
+
+Evidence: .analysis/gptweb-startup-resume/ (including main-second-diff.txt,
+capture.json, worker-const.json and scoped replay logs). Continue the
+renderer owner layout and main codegen frontier, rather than allocate
+an invented renderer object. Scoped replays passed 24, 18, 24 and 43
+units; the sound enqueue test passed. No whole-project replay or linked
+runtime was attempted.
