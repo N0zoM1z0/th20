@@ -306,7 +306,18 @@ mentions (194 distinct reported symbols); the increase exposes the deeper
 virtual dependencies rather than a change to the matching parent.
 The private comparison results are in .analysis/bullet-allocator-link
 and .analysis/bullet-laser-link. Checkpoints: 601fbee4, 60a18518.
-The only active function remains 0x0047DCF0. No whole-project cold replay
+The focused relocation verifier now checks the linked factory's full
+492-byte contribution against its existing canonical unit, including
+13 HIGHLOW fields, eight direct calls, four complete diagnostic strings,
+the switch table and the writable null allocator slot. It also compares
+the two real RNG/lock startup wrappers (34 bytes) and their CRT registration
+slots (eight bytes), verifies their relative registration order, and
+checks the pre-constructor BSS extents. Negative controls reject incorrect
+allocation/registration and constructor/CRT bindings. Checkpoints:
+04399940, a3e3b1bd. These are scoped linked comparisons, not proofs of
+the missing allocator publication or virtual initialization paths.
+The only active function remains 0x0047DCF0. Factory still has no TH20
+replay worker or codegen_exact candidate. No whole-project cold replay
 or acceptance promotion was performed.
 
 The orphaned switch-exit instruction is reproduced by an unreachable
