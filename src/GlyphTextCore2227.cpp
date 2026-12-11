@@ -29,7 +29,7 @@ extern const float native_font_size_56c8d0;
 extern const float native_font_size_56c8d4;
 extern const float native_font_size_56c8d8;
 extern const float native_font_size_56c8dc;
-extern const float native_font_size_56c8e0;
+extern const float native_four;
 
 // Native original 73B allocator-body owner now has its own canonical
 // template instantiation; this large nonexact producer borrows that exact
@@ -76,7 +76,7 @@ std::uint64_t __cdecl native_text_core_415830(
       case 9:
         outline_radius=native_font_size_56c8dc; baseline=3; break;
       case 10:
-        outline_radius=native_font_size_56c8e0; baseline=4; break;
+        outline_radius=native_four; baseline=4; break;
       case 12: case 13:
         outline_radius=native_font_size_56c8d0; baseline=6; break;
       case 14:
@@ -84,9 +84,9 @@ std::uint64_t __cdecl native_text_core_415830(
       case 15:
         outline_radius=native_font_size_56c8d8; baseline=6; break;
       case 16:
-        outline_radius=native_font_size_56c8e0; baseline=6; break;
+        outline_radius=native_four; baseline=6; break;
       case 17:
-        outline_radius=native_font_size_56c8e0; baseline=6; break;
+        outline_radius=native_four; baseline=6; break;
       case 18: case 19:
         outline_radius=native_font_size_56c8d0; baseline=2; break;
       case 20:

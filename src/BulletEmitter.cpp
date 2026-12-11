@@ -49,7 +49,7 @@ std::int32_t bullet_cancel_scripts_by_color[8] = {6,10,14,18,22,26,30,36};
 
 extern GameRandom script_random;
 extern const float native_zero_56e0e8, native_one, native_two;
-extern const float native_pi, native_half, native_alternate_sign;
+extern const float native_pi, native_half, native_negative_one;
 extern const float native_origin_z;
 
 std::int32_t BulletController::emit(const ShotParameters& shot,
@@ -95,7 +95,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
         else
             angular = static_cast<float>(column/2) * shot.angle_step + shot.angle_step*native_half;
         heading+=angular;
-        if (column & 1) heading*=native_alternate_sign;
+        if (column & 1) heading*=native_negative_one;
         // Original +0x223 re-reads the actual 16-bit mode from metadata
         // and tests it as an unsigned word, rather than using the earlier
         // widened switch-local copy.
@@ -168,7 +168,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
              speed=(static_cast<float>(row&0xfffe)*(shot.speed_step-shot.speed)) /
                    static_cast<float>(shot.rows-1)+shot.speed;
         }
-        if (row&1)heading*=native_alternate_sign;
+        if (row&1)heading*=native_negative_one;
         // Original +0x596 reloads the 16-bit metadata mode separately.
         if (static_cast<std::uint16_t>(metadata_source->spread_pattern)==9)heading+=player_direction;
         heading+=shot.angle;

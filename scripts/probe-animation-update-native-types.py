@@ -99,8 +99,6 @@ def main():
     for symbol, address in p.SPECIAL_CALL_TARGETS.items():
         bodies[symbol].add(address)
     bodies["@__security_check_cookie@4"].add(p.SECURITY_COOKIE)
-    anchors["?native_negative_one@th20@@3MB"] = anchors[
-        "?native_camera_negative_one_56e0f4@th20@@3MB"]
     with open(ROOT / "config/known-globals.csv", newline="") as file:
         globals_by_name = {r["name"]: int(r["address"], 0)
                            for r in csv.DictReader(file)}

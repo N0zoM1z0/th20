@@ -11,7 +11,7 @@
 namespace th20 {
 extern const float native_camera_half_divisor_56c8d0;
 extern const float native_camera_min_z_56c8cc;
-extern const float native_camera_negative_one_56e0f4;
+extern const float native_negative_one;
 extern const float native_camera_max_z_571ea0;
 void NativeGraphicsModeAction::recompute_current_4da1f0(ViewportState* state, NativeViewport* viewport) {
     Vector3 camera_eye(
@@ -22,7 +22,7 @@ void NativeGraphicsModeAction::recompute_current_4da1f0(ViewportState* state, Na
         static_cast<float>(state->viewport.x) + static_cast<float>(state->viewport.width) / native_camera_half_divisor_56c8d0,
         static_cast<float>(state->viewport.y) + static_cast<float>(state->viewport.height) / native_camera_half_divisor_56c8d0,
         0.0f);
-    Vector3 up(0.0f,native_camera_negative_one_56e0f4,0.0f);
+    Vector3 up(0.0f,native_negative_one,0.0f);
     D3DXMatrixLookAtLH(reinterpret_cast<D3DXMATRIX*>(&state->view),
                        reinterpret_cast<const D3DXVECTOR3*>(&camera_eye),
                        reinterpret_cast<const D3DXVECTOR3*>(&camera_target),

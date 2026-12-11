@@ -62,7 +62,7 @@ DATA_ROLES = (
  ('?native_font_size_56c8d4@',0x0056C8D4),
  ('?native_font_size_56c8d8@',0x0056C8D8),
  ('?native_font_size_56c8dc@',0x0056C8DC),
- ('?native_font_size_56c8e0@',0x0056C8E0),
+ ('?native_four@',0x0056C8E0),
  ('$SG',0x0056C860),
  ('?process_allocator@',0x005B8894),
  ('$LN',0x004160E4),

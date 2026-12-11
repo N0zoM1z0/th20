@@ -4,6 +4,10 @@
 #include "Vector3.hpp"
 
 namespace th20 {
+class GameController;
+
+// GameController creation publishes this pointer; retirement clears it.
+GameController* current_game_controller = nullptr;
 // Main startup publishes this pointer at 0x0041E99A and clears it on
 // shutdown at 0x0041EF7A. Preserve null storage until publication.
 AnimationPoolOwner* current_animation_pool = nullptr;
@@ -22,4 +26,6 @@ LockRegistry process_locks;
 
 // Native immutable zero vector shared by Bullet and Animation consumers.
 extern constinit const Vector3 native_zero_position = Vector3::zero();
+// The Animation VM tangent constant is a distinct native read-only object.
+extern constinit const Vector3 native_animation_zero_tangent = Vector3::zero();
 } // namespace th20
