@@ -2948,3 +2948,8 @@ th20::ascii_draw_layer3_callback,0x004704F0,function
 th20::ascii_draw_layer4_callback,0x00470510,function
 th20::ascii_draw_main_callback,0x00470530,function
 th20::AsciiInf::update_text_queue,0x0046B6E0,function
+th20::TextJob::TextJob,0x0046AC80,function
+th20::TextJob::~TextJob,0x0046B0D0,function
+th20::DiagnosticAllocator::allocate_object<TextJob>,0x0046A1C0,function
+th20::DiagnosticAllocator::release_object<TextJob>,0x0046A100,function
+th20::DiagnosticAllocator::release_referenced_object<TextJob>,0x0046A090,function

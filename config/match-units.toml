@@ -16226,7 +16226,7 @@ relocations = [
   { offset = 188, type = "DIR32", symbol = "__real@3f800000", target = 5687500 },
   { offset = 353, type = "REL32", symbol = "??0IntPoint@th20@@QAE@XZ", target = 4276272 },
   { offset = 381, type = "REL32", symbol = "??0Angle@th20@@QAE@M@Z", target = 4362768 },
-  { offset = 395, type = "REL32", symbol = "??0?$IntrusiveList@UTextJob@th20@@@th20@@QAE@XZ", target = 4295248 },
+  { offset = 395, type = "REL32", symbol = "??0?$IntrusiveList@VTextJob@th20@@@th20@@QAE@XZ", target = 4295248 },
   { offset = 409, type = "REL32", symbol = "??0Worker@th20@@QAE@XZ", target = 4241280 },
   { offset = 423, type = "REL32", symbol = "??0?$list@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAE@XZ", target = 4630704 },
   { offset = 476, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 4349120 },
@@ -60432,16 +60432,16 @@ relocations = [
   { offset = 0xD8, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0xDD, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
   { offset = 0xE3, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
-  { offset = 0xFD, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@UTextJob@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
-  { offset = 0x109, type = "REL32", symbol = "?begin@?$IntrusiveList@UTextJob@th20@@@th20@@QAE?AV?$IntrusiveIterator@UTextJob@th20@@@2@XZ", target = 0x00412280 },
-  { offset = 0x111, type = "REL32", symbol = "?end@?$IntrusiveList@UTextJob@th20@@@th20@@QAEPAV?$IntrusiveIterator@UTextJob@th20@@@2@XZ", target = 0x00412540 },
-  { offset = 0x11E, type = "REL32", symbol = "?advance@?$IntrusiveIterator@UTextJob@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
-  { offset = 0x12B, type = "REL32", symbol = "?differs@?$IntrusiveIterator@UTextJob@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
-  { offset = 0x13A, type = "REL32", symbol = "?get@?$IntrusiveIterator@UTextJob@th20@@@th20@@QAEPAV?$IntrusiveLink@UTextJob@th20@@@2@XZ", target = 0x0040C300 },
-  { offset = 0x145, type = "REL32", symbol = "?node_access@?$IntrusiveLink@UTextJob@th20@@@th20@@QAEAAPAUTextJob@2@XZ", target = 0x0040F160 },
+  { offset = 0xFD, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VTextJob@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x109, type = "REL32", symbol = "?begin@?$IntrusiveList@VTextJob@th20@@@th20@@QAE?AV?$IntrusiveIterator@VTextJob@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x111, type = "REL32", symbol = "?end@?$IntrusiveList@VTextJob@th20@@@th20@@QAEPAV?$IntrusiveIterator@VTextJob@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x11E, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VTextJob@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x12B, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VTextJob@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x13A, type = "REL32", symbol = "?get@?$IntrusiveIterator@VTextJob@th20@@@th20@@QAEPAV?$IntrusiveLink@VTextJob@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x145, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VTextJob@th20@@@th20@@QAEAAPAVTextJob@2@XZ", target = 0x0040F160 },
   { offset = 0x152, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x157, type = "REL32", symbol = "??$release_referenced_object@UTextJob@th20@@@DiagnosticAllocator@th20@@QAEXABQAUTextJob@1@@Z", target = 0x0046A090 },
-  { offset = 0x162, type = "REL32", symbol = "??1?$IntrusiveIterator@UTextJob@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0x157, type = "REL32", symbol = "??$release_referenced_object@VTextJob@th20@@@DiagnosticAllocator@th20@@QAEXABQAVTextJob@1@@Z", target = 0x0046A090 },
+  { offset = 0x162, type = "REL32", symbol = "??1?$IntrusiveIterator@VTextJob@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
   { offset = 0x168, type = "REL32", symbol = "?release_glyph_fonts_4155b0@th20@@YAXXZ", target = 0x004155B0 },
   { offset = 0x177, type = "REL32", symbol = "??1?$list@V?$function@$$A6AXXZ@std@@V?$allocator@V?$function@$$A6AXXZ@std@@@2@@std@@QAE@XZ", target = 0x0046AED0 },
   { offset = 0x185, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x0040B980 },
@@ -60693,4 +60693,91 @@ target_address = 0x00470530
 size = 15
 relocations = [
   { offset = 0x9, type = "REL32", symbol = "?draw_text_layer@AsciiInf@th20@@QAEHH@Z", target = 0x0046BA20 },
+]
+
+[units.text_job_construct]
+source = "src/TextJobConstruction.cpp"
+object = "build/gptweb-japanese-text/TextJobConstruction.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHs-c-"]
+functions = ["th20::TextJob::TextJob"]
+symbol = "??0TextJob@th20@@QAE@XZ"
+target_address = 0x0046AC80
+size = 349
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "??0?$IntrusiveLink@VTextJob@th20@@@th20@@QAE@XZ", target = 0x00418A10 },
+  { offset = 0x18, type = "REL32", symbol = "??0Animation@th20@@QAE@XZ", target = 0x00448B40 },
+  { offset = 0x26, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00447CC0 },
+  { offset = 0x34, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x92, type = "REL32", symbol = "??0IntRectangle@th20@@QAE@XZ", target = 0x0040DE30 },
+  { offset = 0x10A, type = "REL32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0x151, type = "REL32", symbol = "??0?$atomic@_N@std@@QAE@_N@Z", target = 0x0040B710 },
+]
+
+[units.text_job_destruct]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TextJob::~TextJob"]
+symbol = "??1TextJob@th20@@QAE@XZ"
+target_address = 0x0046B0D0
+size = 88
+compare_size = 93
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1TextJob@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "?detach@?$IntrusiveLink@VTextJob@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+  { offset = 0x39, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x44, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x00449370 },
+]
+
+[units.text_job_allocate]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<TextJob>"]
+symbol = "??$allocate_object@VTextJob@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVTextJob@1@PBD@Z"
+target_address = 0x0046A1C0
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@TextJob@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0TextJob@th20@@QAE@XZ", target = 0x0046AC80 },
+]
+
+[units.text_job_release]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::release_object<TextJob>"]
+symbol = "??$release_object@VTextJob@th20@@@DiagnosticAllocator@th20@@QAEXPAVTextJob@1@@Z"
+target_address = 0x0046A100
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VTextJob@th20@@@std@@YAXQAVTextJob@th20@@@Z", target = 0x0046A210 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.text_job_release_reference]
+source = "src/TextJobLifetime.cpp"
+object = "build/gptweb-japanese-text/TextJobLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::release_referenced_object<TextJob>"]
+symbol = "??$release_referenced_object@VTextJob@th20@@@DiagnosticAllocator@th20@@QAEXABQAVTextJob@1@@Z"
+target_address = 0x0046A090
+size = 103
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x24, type = "REL32", symbol = "??$destroy_at@VTextJob@th20@@@std@@YAXQAVTextJob@th20@@@Z", target = 0x0046A210 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x47, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x52, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x5D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]

@@ -1,4 +1,5 @@
 #include "TextLine.hpp"
+#include "TextJob.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "FunctionChainController.hpp"
 #include "NativeRendererAnmFindOrLoadView.hpp"
@@ -19,10 +20,7 @@ std::int32_t ascii_draw_layer2_callback(void*);
 std::int32_t ascii_draw_layer3_callback(void*);
 std::int32_t ascii_draw_layer4_callback(void*);
 
-// TextJob is the actual Japanese text job referred to by this list. Its
-// owning layout and destructor remain open; do not instantiate release
-// against an invented complete type.
-template<> void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
+extern template void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
 
 AsciiInf::~AsciiInf() {
     ecl_diagnostic_hint("shutdown AsciiInf\n");

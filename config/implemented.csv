@@ -2946,3 +2946,8 @@ th20::ascii_draw_layer3_callback
 th20::ascii_draw_layer4_callback
 th20::ascii_draw_main_callback
 th20::AsciiInf::update_text_queue
+th20::TextJob::TextJob
+th20::TextJob::~TextJob
+th20::DiagnosticAllocator::allocate_object<TextJob>
+th20::DiagnosticAllocator::release_object<TextJob>
+th20::DiagnosticAllocator::release_referenced_object<TextJob>

@@ -57,7 +57,7 @@ static_assert(offsetof(TextLine, align_y) == 0x13C);
 static_assert(std::is_trivially_copyable_v<TextLine>);
 
 class AnimationFile;
-struct TextJob;
+class TextJob;
 
 // The text queue and resource receiver at process slot 0x005c0698.
 // The three Animations are separate members in the native constructor.

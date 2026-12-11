@@ -1482,3 +1482,8 @@ address,name,module,confidence,evidence
 0x00470510,th20::ascii_draw_layer4_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470530,th20::ascii_draw_main_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046B6E0,th20::AsciiInf::update_text_queue,Ascii,high,GPTWEB/ASCII-STARTUP; native update control flow
+0x0046AC80,th20::TextJob::TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x0046B0D0,th20::TextJob::~TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x0046A1C0,th20::DiagnosticAllocator::allocate_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x0046A100,th20::DiagnosticAllocator::release_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x0046A090,th20::DiagnosticAllocator::release_referenced_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
