@@ -12,7 +12,7 @@
 
 namespace th20 {
 extern const float native_minus_384, native_minus_448, native_384, native_448;
-extern const float native_one, native_two, native_zero;
+extern const float native_one, native_two, native_zero_56e0e8;
 extern const float native_minus_998, native_minus_999;
 
 // This Vector2-based XY polar call shares the observed native 0x00439330
@@ -66,15 +66,15 @@ std::int32_t Bullet::advance_command11() {
             for (std::int32_t i = 0; i < 4; ++i) {
                 if (crossed[i] <= 0.0f &&
                     last_negative < projected[i] &&
-                    native_zero <= projected[i]) {
+                    native_zero_56e0e8 <= projected[i]) {
                     last_negative = projected[i];
                 }
             }
             float last_positive = native_minus_999;
             for (std::int32_t i = 0; i < 4; ++i) {
-                if (native_zero <= crossed[i] &&
+                if (native_zero_56e0e8 <= crossed[i] &&
                     last_positive < projected[i] &&
-                    native_zero <= projected[i]) {
+                    native_zero_56e0e8 <= projected[i]) {
                     last_positive = projected[i];
                 }
             }

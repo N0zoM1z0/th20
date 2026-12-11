@@ -10,7 +10,7 @@
 #include <algorithm>
 
 namespace th20 {
-extern const float native_zero, native_pi, native_two, native_128;
+extern const float native_zero_56e0e8, native_pi, native_two, native_128;
 void Player::set_state_value(std::int32_t value) { state = value; }
 void Player::revive_after_bomb() {
     timer_644 = 60;
@@ -19,7 +19,7 @@ void Player::revive_after_bomb() {
 float Player::direction_from(const Vector3& target) {
     const float dx = target.x - position_ref().x;
     const float dy = target.y - position_ref().y;
-    if (dy == native_zero && dx == native_zero) return native_pi / native_two;
+    if (dy == native_zero_56e0e8 && dx == native_zero_56e0e8) return native_pi / native_two;
     return scalar_math::arctangent(dy, dx);
 }
 void Player::set_position_xy(float x, float y) {

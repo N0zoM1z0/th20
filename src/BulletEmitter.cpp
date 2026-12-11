@@ -48,7 +48,7 @@ namespace th20 {
 std::int32_t bullet_cancel_scripts_by_color[8] = {6,10,14,18,22,26,30,36};
 
 extern GameRandom script_random;
-extern const float native_zero, native_one, native_two;
+extern const float native_zero_56e0e8, native_one, native_two;
 extern const float native_pi, native_half, native_alternate_sign;
 extern const float native_origin_z;
 

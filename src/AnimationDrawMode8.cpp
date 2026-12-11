@@ -18,7 +18,7 @@ std::uint32_t __fastcall animation_draw_enabled(Animation*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t,std::uint8_t);
-extern const float native_one, native_zero, native_half;
+extern const float native_one, native_zero_56e0e8, native_half;
 struct NativeMode8MatrixView { D3DXMATRIX* data(); };
 struct NativeMode8RotationBits { std::uint8_t low2:2; std::uint8_t mode:3; std::uint8_t high3:3; };
 union Mode8PackedColor { std::uint32_t word; AnimationColorChannels lanes; };
@@ -130,8 +130,8 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
             reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))));
     }
 
-    if ((*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))!=sprite || animation->base.field_78!=native_zero ||
-        animation->base.field_7c!=native_zero ||
+    if ((*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
+        animation->base.field_7c!=native_zero_56e0e8 ||
         animation->base.vector_68.x!=native_one || animation->base.vector_68.y!=native_one) {
         (*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))=sprite;
         texture=*reinterpret_cast<const Matrix4*>(reinterpret_cast<NativeMode8MatrixView*>(&animation->base.matrix_3f8)->data());

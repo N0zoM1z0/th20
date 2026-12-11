@@ -7,14 +7,14 @@
 #include "SoundInf.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-extern const float native_zero;
+extern const float native_zero_56e0e8;
 extern const float native_speed_override_threshold;
 
 int Bullet::handle_boundary() {
     if ((context->bullet_controller()->vector_4c_ref().x <= 0.0f &&
          bullet_outside_rectangle(position, 0.0f, 0.0f,
                        commands.at(4).vector_18.x, commands.at(4).vector_18.y)) ||
-        (context->bullet_controller()->vector_4c_ref().x > native_zero &&
+        (context->bullet_controller()->vector_4c_ref().x > native_zero_56e0e8 &&
          bullet_outside_rectangle(position, 0.0f, 0.0f,
                       context->bullet_controller()->vector_4c_ref().x,
                       context->bullet_controller()->vector_4c_ref().y))) {

@@ -16,7 +16,7 @@
 
 namespace th20 {
 extern const Vector3 native_zero_position;
-extern const float native_zero, native_one;
+extern const float native_zero_56e0e8, native_one;
 extern GameRandom script_random, process_bullet_visual_random;
 PlayerRecord* player_record(std::int32_t index);
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
@@ -29,7 +29,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
     animation->set_collision_color_mode(0);
     animation->set_base_position(native_zero_position);
     if (((flags.bits >> 1) & 1u) != 0) {
-      if (size.x > native_zero) {
+      if (size.x > native_zero_56e0e8) {
     timer_4d8 = native_one;
     if (((flags.bits >> 6) & 1u) == 0) {
         if (((flags.bits >> 4) & 1u) == 0) {

@@ -20,7 +20,7 @@
 #include "Angle.hpp"
 
 namespace th20 {
-extern const float native_one, native_two, native_zero, native_pi, native_32;
+extern const float native_one, native_two, native_zero_56e0e8, native_pi, native_32;
 extern const float native_card_y_edge_128_56cd98;
 extern const float native_card_screen_height_448_56d7c0;
 extern const float popup_half_width_56e050;
@@ -42,7 +42,7 @@ std::int32_t FrontInf::update() {
     if (front_flags.fields.field_11) {
         timer_1a8++;
         if (front_flags.fields.field_11==1 && timer_1a8.at_least(90)) {
-            if (field_120>native_zero) {
+            if (field_120>native_zero_56e0e8) {
                 if (timer_1a8%4==0) process_sound.request_effect(0x27,0);
                 field_120-=native_one;
                 field_12c+=field_130;
@@ -181,7 +181,7 @@ std::int32_t FrontInf::update() {
             rotated.z=0.0f;
             for (std::int32_t j=0;j<4;++j) {
                 animation=boss_panels[i].handles[j+3].resolve();
-                if (boss_panels[i].gauges[j].fraction==native_zero ||
+                if (boss_panels[i].gauges[j].fraction==native_zero_56e0e8 ||
                     boss_panels[i].gauges[j].fraction>=boss_panels[i].field_00) {
                     animation->clear_flag0_recursively();
                     continue;

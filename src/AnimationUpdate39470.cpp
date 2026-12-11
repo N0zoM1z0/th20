@@ -38,7 +38,7 @@ extern "C" {
 extern GameController* current_game_controller;
 extern GameRandom native_polygon_random_5ba4c4;
 extern const Vector3 native_animation_zero_tangent;
-extern const float native_zero, native_one, native_two, native_four;
+extern const float native_zero_56e0e8, native_one, native_two, native_four;
 extern const float native_half, native_pi, native_negative_one;
 
 // Every original VM helper call below is expressed through a maintained C++
@@ -55,7 +55,7 @@ std::int32_t Animation::update() {
   if ((base.flags.word_04 >> 8 & 1) != 0) {
     default_timer_clock.set(native_one);
   }
-  if (native_zero < this->slowdown()) {
+  if (native_zero_56e0e8 < this->slowdown()) {
     const float slowdown = this->slowdown();
     default_timer_clock.set(initial_clock_value - slowdown * initial_clock_value);
     if (static_cast<float>(default_timer_clock) < 0.0f) {

@@ -34,7 +34,7 @@ std::int32_t PlayerShot::update_downward_steering() {
     return 0;
 }
 extern GameRandom script_random;
-extern const float native_pi, native_zero;
+extern const float native_pi, native_zero_56e0e8;
 std::int32_t PlayerShot::update_delayed_acceleration() {
     if (field_9c!=1) return 0;
     {
@@ -58,7 +58,7 @@ std::int32_t PlayerShot::update_wandering() {
         parameters_b8.values[1]=script_random.signed_unit()*0.2f;
     }
     { auto& movement=motion; movement.advance_angle(parameters_b8.values[0]); }
-    if (motion.speed()>=native_two || parameters_b8.values[1]>=native_zero) {
+    if (motion.speed()>=native_two || parameters_b8.values[1]>=native_zero_56e0e8) {
         auto& movement=motion; movement.accelerate(parameters_b8.values[1]);
     }
     return 0;
