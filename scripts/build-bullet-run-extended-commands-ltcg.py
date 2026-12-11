@@ -72,6 +72,7 @@ DEPENDENCIES = [
     ROOT / "build/gpt61-player-state-canonical/BulletCancel.obj",
     ROOT / "build/gpt61-player-state-canonical/BulletCommandAnimationHelpers.obj",
     ROOT / "build/gpt61-player-state-canonical/BulletFire.obj",
+    ROOT / "build/gpt61-player-state-canonical/Bullet.obj",
     ROOT / "build/gpt61-player-state-canonical/Context.obj",
     ROOT / "build/gpt61-player-state-canonical/Session.obj",
     ROOT / "build/gpt61-player-state-canonical/Player.obj",

@@ -2,6 +2,7 @@
 namespace th20 {
 BulletColor::BulletColor():value(0) {}
 std::uint32_t BulletColor::operator=(std::uint32_t input) { value = input; return input; }
+std::uint32_t BulletColor::get() const { return value; }
 Bullet::Bullet()
     :link(this),flags{},collision_cooldown(0),animation(nullptr),speed(0),field_24(0),
      index(0),script_parameter(0),command_index(0),cancel_script(0),extended_command_index(0),command_loop_remaining(0),
