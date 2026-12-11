@@ -399,11 +399,11 @@ void Bullet::run_extended_commands() {
             } else {
                 {
                     BulletExtendedCommands& default_commands = commands;
-                    set_default_screen_width_cxx14(default_commands);
+                    set_default_screen_extent_cxx14<&Vector3::x, &native_screen_rect_inner_width_384_56cda4>(default_commands);
                 }
                 {
                     BulletExtendedCommands& default_commands = commands;
-                    set_default_screen_height_cxx14(default_commands);
+                    set_default_screen_extent_cxx14<&Vector3::y, &native_screen_height_448_56d7c0>(default_commands);
                 }
             }
             commands.at(command_slot::boundary_reflection).word_34 = command->operand_10_word;

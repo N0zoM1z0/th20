@@ -7,18 +7,14 @@ namespace th20 {
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_screen_height_448_56d7c0;
 
-__forceinline void __fastcall set_default_screen_width_cxx14(BulletExtendedCommands& commands) {
-    commands.at(4).vector_18.x = native_screen_rect_inner_width_384_56cda4;
+template<float Vector3::*Coordinate, const float* Extent>
+__forceinline void __fastcall set_default_screen_extent_cxx14(BulletExtendedCommands& commands) {
+    commands.at(4).vector_18.*Coordinate = *Extent;
 }
 
-__forceinline void __fastcall set_default_screen_height_cxx14(BulletExtendedCommands& commands) {
-    commands.at(4).vector_18.y = native_screen_height_448_56d7c0;
-}
+template void __fastcall set_default_screen_extent_cxx14<
+    &Vector3::x, &native_screen_rect_inner_width_384_56cda4>(BulletExtendedCommands&);
+template void __fastcall set_default_screen_extent_cxx14<
+    &Vector3::y, &native_screen_height_448_56d7c0>(BulletExtendedCommands&);
 
-// Retain the force-inline bodies in this TU's LTCG IR. /OPT:REF removes this
-// anchor from the final image; it is not a runtime call site.
-__declspec(noinline) void __fastcall bullet_extended_commands_cxx14_anchor(BulletExtendedCommands& commands) {
-    set_default_screen_width_cxx14(commands);
-    set_default_screen_height_cxx14(commands);
-}
 } // namespace th20

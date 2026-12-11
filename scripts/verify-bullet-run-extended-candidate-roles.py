@@ -39,9 +39,10 @@ ALIASES = {
     "?at@BulletExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z": 0x0047C680,
     "__allshl": 0x005432F0,
     "__security_check_cookie": 0x005429EE,
-    # Each C++14 screen-default helper performs one commands.at(4) access.
-    "?set_default_screen_width_cxx14@th20@@YIXAAUBulletExtendedCommands@1@@Z": 0x0047C680,
-    "?set_default_screen_height_cxx14@th20@@YIXAAUBulletExtendedCommands@1@@Z": 0x0047C680,
+    # Each explicit screen-extent specialization performs one commands.at(4)
+    # access. These are diagnostic COFF call roles, not native function aliases.
+    "??$set_default_screen_extent_cxx14@$0A@$1?native_screen_rect_inner_width_384_56cda4@th20@@3MB@th20@@YIXAAUBulletExtendedCommands@0@@Z": 0x0047C680,
+    "??$set_default_screen_extent_cxx14@$03$1?native_screen_height_448_56d7c0@th20@@3MB@th20@@YIXAAUBulletExtendedCommands@0@@Z": 0x0047C680,
     # MSVC's shared_ptr local initialization is the native four-byte
     # zero-initialization helper; std::move is the identity-reference leaf.
     "?__autoclassinit2@?$shared_ptr@UEtamaArgInf@@@std@@QAEXI@Z": 0x0040C080,
