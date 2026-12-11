@@ -93,6 +93,28 @@ def direct_call_targets(body: bytes, start: int) -> dict[int, int]:
 
 
 
+def verify_text_extent(native_start: int, candidate_start: int, map_text: str) -> int:
+    """Bind the body and all contiguous jump tables to the next function heads."""
+    with (ROOT / "config" / "functions.csv").open(newline="") as stream:
+        native_heads = [int(row["address"], 0) for row in csv.DictReader(stream)]
+    linked_heads = []
+    for line in map_text.splitlines():
+        fields = line.split()
+        if len(fields) >= 4 and fields[3] == "f" and re.fullmatch(r"[0-9A-Fa-f]{4}:[0-9A-Fa-f]{8}", fields[0]):
+            linked_heads.append(int(fields[2], 16))
+    if native_start not in native_heads or candidate_start not in linked_heads:
+        raise ValueError("missing parent function head in native inventory or linked map")
+    native_end = min(head for head in native_heads if head > native_start)
+    candidate_end = min(head for head in linked_heads if head > candidate_start)
+    extent = BODY_SIZE + sum(count * 4 for _, count in SWITCH_TABLES)
+    if native_end - native_start != extent or candidate_end - candidate_start != extent:
+        raise ValueError(
+            f"parent text contribution extent differs: expected {extent}, "
+            f"native {native_end - native_start}, candidate {candidate_end - candidate_start}"
+        )
+    return extent
+
+
 def verify_switch_tables(
     native_image: pefile.PE,
     candidate_image: pefile.PE,
@@ -136,6 +158,9 @@ def verify_switch_tables(
     total = 0
     for (native_table, count), candidate_jump in zip(SWITCH_TABLES, candidate_jumps):
         candidate_table = candidate_jump.operands[0].mem.disp & 0xFFFFFFFF
+        table_offset = BODY_SIZE + total * 4
+        if native_table != native_start + table_offset or candidate_table != candidate_start + table_offset:
+            raise ValueError(f"noncontiguous parent switch table at offset {table_offset:#x}")
         native_data = native_image.get_data(native_table - native_base, count * 4)
         candidate_data = candidate_image.get_data(candidate_table - candidate_base, count * 4)
         if len(native_data) != count * 4 or len(candidate_data) != count * 4:
@@ -617,6 +642,7 @@ def main() -> int:
             f"candidate-only={sorted(candidate_calls.keys()-native_calls.keys())}"
         )
 
+    extent = verify_text_extent(native_start, candidate_start, (ROOT / receipt["map"]).read_text())
     call_targets = resolve_call_targets(
         candidate_calls, native_calls, functions, map_symbols, aliases
     )
@@ -673,7 +699,8 @@ def main() -> int:
     print(f"switch-table destinations verified: {switch_entries}/53")
     print("native_minus_990: 0x0056FD74 = -990.0f (0xC4778000)")
     print(f"full body: {BODY_SIZE}/{BODY_SIZE} bytes exact after relocation replay")
-    print("PASS: complete linked parent body matches after native relocation replay")
+    print(f"complete contiguous text contribution: {extent}/{extent} bytes (body + switch tables)")
+    print("PASS: complete linked parent body and owned switch tables match after native relocation replay")
     print("DIAGNOSTIC ONLY: canonical factory acceptance remains a separate gate")
     return 0
 
