@@ -978,3 +978,13 @@ are checked by strict literal replay. All five new units and the 34 old
 units in ten affected header consumers pass. The update callback binds
 the existing nonexact 473-byte update body; full TaskInfo lifetime and
 resource destruction remain open. Evidence: .analysis/gptweb-stage-load/.
+
+The Stage frame update (0x00472100) and object update (0x004739E0)
+now pass 473/473 and 305/305 ordinary COFF bytes. The frame update
+uses separate native fade gates, direct camera publication, and a real
+named Vector3 calculation result, preserving the original stack cookie
+and all 12 relocation fields. The object update uses the actual object
+pointer and shared signed primitive advance, the original float-zero
+anchor and rotation bit. Its six relocation fields also match.
+The Stage VM and mesh updater remain separate nonexact callees.
+Evidence: .analysis/gptweb-stage-update/.

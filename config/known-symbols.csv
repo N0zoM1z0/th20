@@ -1268,3 +1268,5 @@ address,name,module,confidence,evidence
 0x00474E40,th20::StageResourceOwner::load_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x00473160,th20::StageResourceOwner::initialize_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x004739D0,th20::stage_background_update_callback,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00472100,th20::StageResourceOwner::update,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004739E0,th20::StageResourceOwner::update_objects,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md

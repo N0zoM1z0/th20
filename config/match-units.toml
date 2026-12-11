@@ -54434,3 +54434,43 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?update@StageResourceOwner@th20@@QAIHXZ", target = 0x00472100 },
 ]
+
+[units.stage_resource_update]
+source = "src/StageResourceUpdate.cpp"
+object = "build/gptweb-stage-update/StageResourceUpdate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::update"]
+symbol = "?update@StageResourceOwner@th20@@QAIHXZ"
+target_address = 0x00472100
+size = 473
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x4B, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0xBB, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0xF6, type = "REL32", symbol = "??HVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429570 },
+  { offset = 0x109, type = "REL32", symbol = "?normalize_vector3_45cf10@th20@@YAXAAUVector3@1@ABU21@@Z", target = 0x0045CF10 },
+  { offset = 0x138, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x145, type = "REL32", symbol = "?update_objects@StageResourceOwner@th20@@QAIHXZ", target = 0x004739E0 },
+  { offset = 0x150, type = "REL32", symbol = "?execute_script@StageBackgroundFogOwner@th20@@QAIXXZ", target = 0x004751B0 },
+  { offset = 0x168, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x19D, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
+  { offset = 0x1AB, type = "REL32", symbol = "?update_meshes@StageBackgroundFogOwner@th20@@QAIXXZ", target = 0x004722E0 },
+  { offset = 0x1D1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.stage_resource_update_objects]
+source = "src/StageResourceObjectUpdate.cpp"
+object = "build/gptweb-stage-update/StageResourceObjectUpdate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageResourceOwner::update_objects"]
+symbol = "?update_objects@StageResourceOwner@th20@@QAIHXZ"
+target_address = 0x004739E0
+size = 305
+relocations = [
+  { offset = 0x8B, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x90, type = "REL32", symbol = "?update_animation@AnimationPoolOwner@th20@@QAEHPAVAnimation@2@@Z", target = 0x00435500 },
+  { offset = 0x99, type = "REL32", symbol = "?is_active@Animation@th20@@QBE_NXZ", target = 0x00474DD0 },
+  { offset = 0xBA, type = "REL32", symbol = "?advance_stage_resource_primitive@th20@@YAPAUStageResourcePrimitiveHeader@1@PAU21@H@Z", target = 0x00471160 },
+  { offset = 0xE7, type = "DIR32", symbol = "?native_zero_56e0e8@th20@@3MB", target = 0x0056E0E8 },
+  { offset = 0x119, type = "REL32", symbol = "?normalize_angle@th20@@YAMM@Z", target = 0x00438540 },
+]

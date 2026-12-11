@@ -2728,3 +2728,5 @@ th20::StageResourceOwner::load_background_file
 th20::StageResourceOwner::load_background
 th20::StageResourceOwner::initialize_background
 th20::stage_background_update_callback
+th20::StageResourceOwner::update
+th20::StageResourceOwner::update_objects
