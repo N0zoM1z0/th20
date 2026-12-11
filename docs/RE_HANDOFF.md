@@ -903,7 +903,7 @@ retain their full linked replay. Scoped evidence:
 
 The 67-byte render-state setter at 0x004D9DB0 now flushes the real
 AnimationPoolOwner batch and forwards the state/value to the actual D3D9
-device, preserving its returned integer status. The previous void
+device, preserving its returned HRESULT. The previous void
 declaration produced an extra NOP; eight existing shape providers already
 used an integer-return thiscall ABI. All now share the real Graphics base
 method rather than disconnected view declarations. The new body and both
@@ -919,3 +919,16 @@ every direct classification role; the actual linked classification,
 render-state setter and draw-queue flush replay 806, 67 and 192 bytes
 respectively with their actual COFF addends. Evidence:
 .analysis/gptweb-classification-link/.
+
+The 806-byte layer-classification body now uses the real fog and depth
+write state transitions rather than its two disconnected method names.
+The popup draw consumer also uses the actual fog transition; all nine
+affected units passed. Seven additional linked providers pass all seven
+strict units (1,893 bytes). The complete linked classification, new
+render-state setter and queue flush compare 806/806, 67/67 and 192/192
+bytes, with all 50, 2 and 4 relocation roles verified respectively.
+Shifted fog, setter and flush owners are rejected. The complete focused
+replay of Bullet, Animation VM/draw, the Laser rectangle methods and
+window/graphics lifetime contributions still passes. The link remains
+a diagnostic requiring /FORCE:UNRESOLVED for transitive dependencies.
+Evidence: .analysis/gptweb-classification-link/.
