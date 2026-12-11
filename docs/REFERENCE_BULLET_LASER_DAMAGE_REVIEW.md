@@ -96,6 +96,12 @@ derived result: 50 actual records of 344 bytes, radius at offset 0x144.
 
 The resulting data SHA-256 is
 `35d796ee81e65835bbaebca3c537ab39d188f3b22941a2f27abba2baf09fa56e`.
+
+The later Bullet dispatcher continuation materializes these records in
+`src/BulletStyleData.cpp`. Its focused linked-data replay matches this
+digest and independently checks the mutable palette relationship. The
+earlier declaration-only state below describes the original review
+checkpoint, not the current source.
 This audit does not execute native initialization or establish initializer code
 exactness. The original reference recovery tool and its hardcoded Windows path
 were read, not run. Its literal array is const; original storage is writable.
