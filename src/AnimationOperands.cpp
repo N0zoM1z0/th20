@@ -126,5 +126,4 @@ Vector3& Animation::transform_direction(Vector3& value, std::int32_t rotate, std
     return value;
 }
 AnmInstruction* AnimationFile::script(std::int32_t index) { return scripts[index]; }
-float GameRandom::range(float limit) { return unit()*limit; }
 } // namespace th20

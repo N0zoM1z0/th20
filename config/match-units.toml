@@ -12286,8 +12286,8 @@ relocations = [
 ]
 
 [units.random_signed_range]
-source = "src/Item.cpp"
-object = "build/gpt61-player-state-canonical/Item.obj"
+source = "src/GameRandomRange.cpp"
+object = "build/gptweb-rng-range/GameRandomRange.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::GameRandom::signed_range"]
 symbol = "?signed_range@GameRandom@th20@@QAEMM@Z"
@@ -13818,9 +13818,9 @@ relocations = [
 ]
 
 [units.game_random_range]
-source = "src/AnimationOperands.cpp"
-object = "build/gpt61-player-state-canonical/AnimationOperands.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+source = "src/GameRandomRange.cpp"
+object = "build/gptweb-rng-range/GameRandomRange.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::GameRandom::range"]
 symbol = "?range@GameRandom@th20@@QAEMM@Z"
 target_address = 0x00429800
