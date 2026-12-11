@@ -2818,3 +2818,4 @@ th20::configure_graphics_device,0x0041C730,function
 th20::DiagnosticLog::clear_text,0x00419BE0,function
 th20::DiagnosticLog::show_errors,0x00453220,function
 th20::Configuration::save,0x0041AA70,function
+th20::Graphics::load_configuration,0x004DC1C0,function

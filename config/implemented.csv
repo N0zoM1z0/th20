@@ -2815,3 +2815,4 @@ th20::configure_graphics_device
 th20::DiagnosticLog::clear_text
 th20::DiagnosticLog::show_errors
 th20::Configuration::save
+th20::Graphics::load_configuration

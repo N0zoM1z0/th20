@@ -2269,3 +2269,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00419BE0,th20::DiagnosticLog::clear_text,20,matching,100.00,diagnostic_clear_text,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x00453220,th20::DiagnosticLog::show_errors,157,matching,100.00,diagnostic_show_errors,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x0041AA70,th20::Configuration::save,184,matching,100.00,configuration_save,"GPTWEB/CONFIGURATION-SAVE; native startup caller, path/string SDK contributions, configuration file name and EH ownership"
+0x004DC1C0,th20::Graphics::load_configuration,836,matching,100.00,graphics_load_configuration,"GPTWEB/CONFIGURATION-LOAD; native main caller, original configuration validation branches, SDK path/string roles, CP932 literals and owned EH"

@@ -1353,3 +1353,4 @@ address,name,module,confidence,evidence
 0x00419BE0,th20::DiagnosticLog::clear_text,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x00453220,th20::DiagnosticLog::show_errors,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x0041AA70,th20::Configuration::save,Configuration,high,"GPTWEB/CONFIGURATION-SAVE; native startup caller, path/string SDK contributions, configuration file name and EH ownership"
+0x004DC1C0,th20::Graphics::load_configuration,Graphics,high,"GPTWEB/CONFIGURATION-LOAD; native main caller, original configuration validation branches, SDK path/string roles, CP932 literals and owned EH"
