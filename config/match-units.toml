@@ -55161,3 +55161,29 @@ relocations = [
   { offset = 0x2204, type = "DIR32", symbol = "$LN68", target = 0x00476C0A },
   { offset = 0x2208, type = "DIR32", symbol = "$LN70", target = 0x00476D07 },
 ]
+
+[units.stage_inline_animation_draw]
+source = "src/StageResourceInlineDraw.cpp"
+object = "build/gptweb-stage-draw-finish/StageResourceInlineDraw.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StageBackgroundScriptState::draw_inline_animations_for_layer"]
+symbol = "?draw_inline_animations_for_layer@StageBackgroundFogOwner@th20@@QAEXH@Z"
+target_address = 0x00474780
+size = 212
+relocations = [
+  { offset = 0x37, type = "REL32", symbol = "?sprite_data@Animation@th20@@QAEPAUSpriteData@2@XZ", target = 0x00437CD0 },
+  { offset = 0x58, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x5D, type = "REL32", symbol = "?set_clip_41dce0@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x0041DCE0 },
+  { offset = 0x62, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x67, type = "REL32", symbol = "?graphics_disable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDA60 },
+  { offset = 0x6D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x72, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
+  { offset = 0x77, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x7C, type = "REL32", symbol = "?graphics_disable_depth_writes@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDF80 },
+  { offset = 0x93, type = "REL32", symbol = "?sprite_data@Animation@th20@@QAEPAUSpriteData@2@XZ", target = 0x00437CD0 },
+  { offset = 0xAD, type = "REL32", symbol = "?submit_draw@Animation@th20@@QAEHXZ", target = 0x0044C570 },
+  { offset = 0xB3, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xB8, type = "REL32", symbol = "?graphics_enable_depth_writes@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDFE0 },
+  { offset = 0xBF, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xC4, type = "REL32", symbol = "?select_view_477520@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x00477520 },
+]

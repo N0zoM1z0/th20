@@ -1065,3 +1065,9 @@ dispatch branch shape. Unit stage_resource_execute_script replays
 entry switch tables. The previous nonexact candidate is superseded.
 No compiler setting changes were needed. Full runtime/link integration
 remains open. Evidence: .analysis/gptweb-stage-vm-next/.
+
+The Stage inline-animation draw helper at 0x00474780 now uses its real
+Graphics clip/fog/depth/viewport operations and Animation::submit_draw
+rather than the earlier direct pool-draw adapter. All 212 bytes and 15
+relocation fields pass ordinary COFF replay. The object-layer draw caller
+already has its independent 1,119-byte exact unit.

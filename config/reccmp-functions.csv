@@ -2746,3 +2746,4 @@ th20::StageResourceOwner::enable,0x00473490,function
 th20::StageResourceOwner::scalar_deleting_destructor,0x00472090,function
 th20::DiagnosticAllocator::allocate_object<StageResourceOwner>,0x00471280,function
 th20::create_stage_resource,0x00477880,function
+th20::StageBackgroundScriptState::draw_inline_animations_for_layer,0x00474780,function
