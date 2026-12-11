@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 namespace th20 {
-class Color3;
+struct Color3;
 // Borrowed Animation receiver for the two color-interpolation producers.
 struct NativeAnimationColorConfigView {
     void interpolate_secondary_alpha_438bd0(std::int32_t frames, std::int32_t curve,

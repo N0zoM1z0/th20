@@ -29808,13 +29808,13 @@ source = "src/AnimationColorConfig274.cpp"
 object = "build/gpt61-player-state-canonical/AnimationColorConfig274.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::NativeAnimationColorConfigView::interpolate_rgb_438cc0"]
-symbol = "?interpolate_rgb_438cc0@NativeAnimationColorConfigView@th20@@QAEXHHABVColor3@2@0@Z"
+symbol = "?interpolate_rgb_438cc0@NativeAnimationColorConfigView@th20@@QAEXHHABUColor3@2@0@Z"
 target_address = 0x00438CC0
 size = 142
 relocations = [
   { offset = 0x07, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x1B, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABVColor3@1@@Z", target = 0x00429180 },
-  { offset = 0x27, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABVColor3@1@@Z", target = 0x00429180 },
+  { offset = 0x1B, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABUColor3@1@@Z", target = 0x00429180 },
+  { offset = 0x27, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABUColor3@1@@Z", target = 0x00429180 },
   { offset = 0x4B, type = "REL32", symbol = "?begin@?$Interpolation@UIntegerTriple@th20@@@th20@@QAEXHHABUIntegerTriple@2@0@Z", target = 0x004395D0 },
   { offset = 0x84, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -29825,13 +29825,13 @@ source = "src/AnimationRGBInterpolation96.cpp"
 object = "build/gpt61-player-state-canonical/AnimationRGBInterpolation96.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::NativeAnimationColorConfigView::interpolate_primary_rgb_438d50"]
-symbol = "?interpolate_primary_rgb_438d50@NativeAnimationColorConfigView@th20@@QAEXHHABVColor3@2@0@Z"
+symbol = "?interpolate_primary_rgb_438d50@NativeAnimationColorConfigView@th20@@QAEXHHABUColor3@2@0@Z"
 target_address = 0x00438D50
 size = 96
 relocations = [
   { offset = 0x07, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x1B, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABVColor3@1@@Z", target = 0x00429180 },
-  { offset = 0x27, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABVColor3@1@@Z", target = 0x00429180 },
+  { offset = 0x1B, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABUColor3@1@@Z", target = 0x00429180 },
+  { offset = 0x27, type = "REL32", symbol = "??0IntegerTriple@th20@@QAE@ABUColor3@1@@Z", target = 0x00429180 },
   { offset = 0x4B, type = "REL32", symbol = "?begin@?$Interpolation@UIntegerTriple@th20@@@th20@@QAEXHHABUIntegerTriple@2@0@Z", target = 0x004395D0 },
   { offset = 0x56, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
