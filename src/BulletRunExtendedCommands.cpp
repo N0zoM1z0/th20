@@ -32,6 +32,45 @@ shared_ptr<EtamaArgInf>&& move<shared_ptr<EtamaArgInf>&>(
 
 namespace th20 {
 namespace {
+// Raw script opcode values, including the three shared reserved entries.
+// Names describe the recovered operations rather than original identifiers.
+enum class BulletOpcode : std::uint32_t {
+    end = 0,
+    enter_spawn_animation = 1,
+    add_velocity = 2,
+    add_speed_and_angle = 3,
+    repeat_speed_angle = 4,
+    reserved_5 = 5,
+    reflect_boundary = 6,
+    set_collision_cooldown = 7,
+    set_edge_lifetime = 8,
+    replace_style_or_script = 9,
+    cancel_self = 10,
+    play_sound = 11,
+    wrap_screen = 12,
+    spawn_shot = 13,
+    reserved_14 = 14,
+    set_script_parameter = 15,
+    repeat_from_index = 16,
+    interpolate_position = 17,
+    set_velocity = 18,
+    configure_translation = 19,
+    set_animation_byte_01 = 20,
+    approach_target_speed = 21,
+    configure_scale_interpolation = 22,
+    save_motion_state = 23,
+    spawn_enemy = 24,
+    set_draw_group = 25,
+    freeze_wait = 26,
+    create_laser = 27,
+    reserved_28 = 28,
+    set_collision_radius = 29,
+    timed_wait = 30,
+    home_velocity = 31,
+    scale_speed_over_time = 32,
+    set_graze_visual_suppression = 33,
+};
+
 // The nested opcode-4 switch has eight native destinations. Modes 1/4
 // share the direct target result; modes 5/6 remain separate native cases.
 enum class BulletAimMode : std::int32_t {
@@ -46,7 +85,7 @@ enum class BulletAimMode : std::int32_t {
 };
 static_assert(sizeof(BulletAimMode) == sizeof(std::int32_t));
 
-// Values select the cancel-script source and persistent-bullet flag policy
+// Values select the cancel-script source and circular collision flag policy
 // used when opcode 9 changes a Bullet's style.
 enum class BulletCancelBehavior : std::uint32_t {
     color_index_pair = 0,
@@ -137,8 +176,8 @@ void Bullet::run_extended_commands() {
             return;
 
         const BulletCommand* command = &metadata.get()->commands[extended_command_index];
-        const std::uint32_t opcode = command->opcode;
-        if (opcode == 0)
+        const BulletOpcode opcode = static_cast<BulletOpcode>(command->opcode);
+        if (opcode == BulletOpcode::end)
             return;
         if (command->flags == 0) {
             const std::uint64_t unhandled_flags = command_flags.bits &
@@ -148,7 +187,7 @@ void Bullet::run_extended_commands() {
         }
 
         switch (opcode) {
-        case 1:
+        case BulletOpcode::enter_spawn_animation:
             animation->interrupt(static_cast<std::int16_t>(command->operand_10) + 7);
             state = 2;
             position -= velocity * 4.0f;
@@ -156,12 +195,12 @@ void Bullet::run_extended_commands() {
             continue;
         // Opcode zero is terminated by the guard above. Keep its original
         // table destination and body for the native dispatcher layout.
-        case 0:
+        case BulletOpcode::end:
             command_flags.words.low |= initial_speed_transition_active;
             commands.at(0).timer = 0;
             commands.at(0).vector_24.z = 0.0f;
             break;
-        case 2: {
+        case BulletOpcode::add_velocity: {
             command_flags.words.low |= velocity_delta_active;
             commands.at(1).scalar_10 = command->operand_00;
             const float aim_deviation = command->operand_08;
@@ -182,7 +221,7 @@ void Bullet::run_extended_commands() {
                 process_sound.request_effect(sound_effect_index, 0);
             break;
         }
-        case 32: {
+        case BulletOpcode::scale_speed_over_time: {
             command_flags.words.low |= velocity_delta_active;
             const float step = (command->operand_00 * speed - speed) /
                 static_cast<float>(command->operand_10);
@@ -205,7 +244,7 @@ void Bullet::run_extended_commands() {
                 process_sound.request_effect(sound_effect_index, 0);
             break;
         }
-        case 21: {
+        case BulletOpcode::approach_target_speed: {
             command_flags.words.low |= target_speed_delta_active;
             const float step = (command->operand_00 - speed) /
                 static_cast<float>(command->operand_10);
@@ -228,7 +267,7 @@ void Bullet::run_extended_commands() {
                 process_sound.request_effect(sound_effect_index, 0);
             break;
         }
-        case 3:
+        case BulletOpcode::add_speed_and_angle:
             command_flags.words.low |= angle_speed_delta_active;
             commands.at(2).scalar_10 = command->operand_00;
             commands.at(2).scalar_14 = command->operand_04;
@@ -237,7 +276,7 @@ void Bullet::run_extended_commands() {
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
             break;
-        case 4: {
+        case BulletOpcode::repeat_speed_angle: {
             command_flags.words.low |= repeated_speed_angle_active;
             float selected_speed;
             if (command->operand_04 > native_selector_min)
@@ -305,7 +344,7 @@ void Bullet::run_extended_commands() {
             commands.at(3).word_3c = command->operand_18_word;
             break;
         }
-        case 6: {
+        case BulletOpcode::reflect_boundary: {
             command_flags.words.low |= boundary_reflection_active;
             commands.at(4).scalar_10 = command->operand_00;
             if ((command->operand_14_word & 0x20u) != 0) {
@@ -326,13 +365,13 @@ void Bullet::run_extended_commands() {
             commands.at(4).word_3c = command->operand_14_word;
             break;
         }
-        case 12:
+        case BulletOpcode::wrap_screen:
             command_flags.words.low |= screen_wrap_active;
             commands.at(6).word_34 = command->operand_10_word;
             commands.at(6).word_30 = 0;
             commands.at(6).word_38 = command->operand_14_word;
             break;
-        case 30: {
+        case BulletOpcode::timed_wait: {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= timed_wait_active;
                 commands.at(5).timer = command->operand_10;
@@ -342,7 +381,7 @@ void Bullet::run_extended_commands() {
             }
             break;
         }
-        case 26: {
+        case BulletOpcode::freeze_wait: {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= freeze_wait_active;
                 commands.at(13).timer = command->operand_10;
@@ -352,14 +391,14 @@ void Bullet::run_extended_commands() {
             }
             break;
         }
-        case 8:
+        case BulletOpcode::set_edge_lifetime:
             command_flags.words.low |= edge_lifetime_active;
             commands.at(11).timer =
                 command->operand_10;
             commands.at(11).word_30 = command->operand_14_word;
             ++extended_command_index;
             continue;
-        case 9: {
+        case BulletOpcode::replace_style_or_script: {
             if ((command->operand_10_word & opcode9_enemy_animation_script_flag) != 0) {
                 animation->reset();
                 EnemyController* controller = context->enemy_controller();
@@ -446,17 +485,17 @@ void Bullet::run_extended_commands() {
             ++extended_command_index;
             continue;
         }
-        case 10:
+        case BulletOpcode::cancel_self:
             if (command->operand_10 == 1)
                 cancel_script = -1;
             cancel(0);
             break;
-        case 11:
+        case BulletOpcode::play_sound:
             process_sound.request_effect_at(
                 command->operand_10, position.x);
             ++extended_command_index;
             continue;
-        case 13: {
+        case BulletOpcode::spawn_shot: {
             // This opcode consumes two adjacent 44-byte records. The first
             // supplies spread/count/aim data; the second contributes operand
             // 0x0C to aim selection, then type/color/cancel after cursor advance.
@@ -497,7 +536,7 @@ void Bullet::run_extended_commands() {
             }
             continue;
         }
-        case 27: {
+        case BulletOpcode::create_laser: {
             switch (static_cast<LaserCreationKind>(command->operand_10_word)) {
             case LaserCreationKind::line: {
                 {
@@ -595,11 +634,11 @@ void Bullet::run_extended_commands() {
             }
             continue;
         }
-        case 15:
+        case BulletOpcode::set_script_parameter:
             script_parameter = command->operand_10_word;
             ++extended_command_index;
             continue;
-        case 16: {
+        case BulletOpcode::repeat_from_index: {
             if (command->operand_14 <= 0) {
                 extended_command_index = command->operand_10_word;
             } else if (command_loop_remaining == 0) {
@@ -614,10 +653,10 @@ void Bullet::run_extended_commands() {
             }
             continue;
         }
-        case 7:
+        case BulletOpcode::set_collision_cooldown:
             collision_cooldown = static_cast<std::int32_t>(command->operand_10_word);
             break;
-        case 31:
+        case BulletOpcode::home_velocity:
             command_flags.words.low |= homing_velocity_active;
             commands.at(7).scalar_10 = command->operand_00;
             commands.at(7).scalar_14 = command->operand_04;
@@ -625,7 +664,7 @@ void Bullet::run_extended_commands() {
             commands.at(7).timer = 0;
             commands.at(7).word_30 = command->operand_10_word;
             break;
-        case 17: {
+        case BulletOpcode::interpolate_position: {
             command_flags.words.low |= position_interpolation_active;
             commands.at(8).vector_24.x = command->operand_00;
             commands.at(8).vector_24.y = command->operand_04;
@@ -647,7 +686,7 @@ void Bullet::run_extended_commands() {
             interpolation_420.reset_timer();
             break;
         }
-        case 18: {
+        case BulletOpcode::set_velocity: {
             if (command->operand_00 >= 990.0f) {
                 angle = add_angles(
                     context->player()->direction_to(position),
@@ -661,7 +700,7 @@ void Bullet::run_extended_commands() {
             ++extended_command_index;
             continue;
         }
-        case 19:
+        case BulletOpcode::configure_translation:
             command_flags.words.low &= ~translation_active;
             polar(commands.at(9).vector_24, command->operand_00, command->operand_04);
             commands.at(9).vector_24.z = 0.0f;
@@ -670,7 +709,7 @@ void Bullet::run_extended_commands() {
             commands.at(9).word_30 = command->operand_10_word;
             commands.at(9).timer = 0;
             break;
-        case 20:
+        case BulletOpcode::set_animation_byte_01:
             if (command->operand_10_word == 2)
                 set_animation_flag_byte_01_two(animation);
             else if (command->operand_10_word == 1)
@@ -679,7 +718,7 @@ void Bullet::run_extended_commands() {
                 set_animation_flag_byte_01_zero(animation);
             ++extended_command_index;
             continue;
-        case 22:
+        case BulletOpcode::configure_scale_interpolation:
             command_flags.words.low &= ~scale_interpolation_active;
             interpolation_474.set_start(command->operand_00);
             interpolation_474.set_end(command->operand_04);
@@ -696,14 +735,14 @@ void Bullet::run_extended_commands() {
             // Preserve the native switch-exit edge emitted by /Od even though
             // the preceding continue makes this break unreachable at runtime.
             break;
-        case 23: {
+        case BulletOpcode::save_motion_state: {
             commands.at(12).vector_18 = position;
             commands.at(12).scalar_14 = static_cast<float>(angle);
             commands.at(12).scalar_10 = speed;
             ++extended_command_index;
             continue;
         }
-        case 24: {
+        case BulletOpcode::spawn_enemy: {
             EnemySpawn parameters;
             parameters.position = position;
             parameters.health = 10000;
@@ -720,11 +759,11 @@ void Bullet::run_extended_commands() {
             context->enemy_controller()->create(command->script, parameters, nullptr);
             break;
         }
-        case 25:
+        case BulletOpcode::set_draw_group:
             draw_group = command->operand_10_word;
             ++extended_command_index;
             continue;
-        case 29: {
+        case BulletOpcode::set_collision_radius: {
             if (command->operand_00 < 0.0f) {
                 const float radius = bullet_radius(bullet_type);
                 size.y = radius;
@@ -735,14 +774,14 @@ void Bullet::run_extended_commands() {
             }
             break;
         }
-        case 33:
+        case BulletOpcode::set_graze_visual_suppression:
             // The one-bit view preserves every other flag and truncates the
             // raw operand to its low bit, matching the native bit-33 update.
             command_flags.fields.high_bit_1 = command->operand_10_word;
             [[fallthrough]];
-        case 5:
-        case 14:
-        case 28:
+        case BulletOpcode::reserved_5:
+        case BulletOpcode::reserved_14:
+        case BulletOpcode::reserved_28:
             break;
         }
         // Keep the primary switch without a default: the native unsigned

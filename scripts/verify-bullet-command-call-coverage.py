@@ -124,15 +124,22 @@ def primary_switch_case_ids(source: str) -> set[int]:
     if match is None:
         raise AssertionError("primary opcode switch is missing")
     start = match.start()
+    enum = re.search(r"enum class BulletOpcode\s*:\s*std::uint32_t\s*\{([^}]+)\}", source)
+    opcodes = {} if enum is None else {
+        name: int(value) for name, value in re.findall(r"(\w+)\s*=\s*(\d+)\s*,", enum.group(1))
+    }
     opening = source.index("{", start)
     depth = 1
     position = opening + 1
     cases: set[int] = set()
     while depth:
         if depth == 1:
-            match = re.match(r"\s*case\s+(\d+)\s*:", source[position:])
+            match = re.match(r"\s*case\s+(?:(\d+)|BulletOpcode::(\w+))\s*:", source[position:])
             if match:
-                cases.add(int(match.group(1)))
+                value = int(match.group(1)) if match.group(1) else opcodes[match.group(2)]
+                if value in cases:
+                    raise AssertionError(f"duplicate primary opcode {value}")
+                cases.add(value)
                 position += match.end()
                 continue
         character = source[position]
