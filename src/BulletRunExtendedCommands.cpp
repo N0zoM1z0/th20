@@ -55,7 +55,7 @@ enum class BulletOpcode : std::uint32_t {
     interpolate_position = 17,
     set_velocity = 18,
     configure_translation = 19,
-    set_animation_byte_01 = 20,
+    set_blend_mode = 20,
     approach_target_speed = 21,
     configure_scale_interpolation = 22,
     save_motion_state = 23,
@@ -69,6 +69,33 @@ enum class BulletOpcode : std::uint32_t {
     home_velocity = 31,
     scale_speed_over_time = 32,
     set_graze_visual_suppression = 33,
+};
+
+// The fourteen ExtendedCommand slots are distinct runtime state records,
+// not opcode indices. Their names follow the corresponding physics consumers.
+namespace command_slot {
+constexpr std::int32_t initial_speed_transition = 0;
+constexpr std::int32_t velocity_delta = 1;
+constexpr std::int32_t speed_angle_delta = 2;
+constexpr std::int32_t repeated_speed_angle = 3;
+constexpr std::int32_t boundary_reflection = 4;
+constexpr std::int32_t timed_wait = 5;
+constexpr std::int32_t screen_wrap = 6;
+constexpr std::int32_t homing_velocity = 7;
+constexpr std::int32_t position_interpolation = 8;
+constexpr std::int32_t translation = 9;
+constexpr std::int32_t target_speed_delta = 10;
+constexpr std::int32_t edge_lifetime = 11;
+constexpr std::int32_t saved_motion = 12;
+constexpr std::int32_t freeze_wait = 13;
+} // namespace command_slot
+
+// The renderer consumes Animation's byte_01 as its blend-state selector.
+// The Bullet command exposes only these three of the renderer's modes.
+enum class BulletBlendMode : std::uint32_t {
+    alpha = 0,
+    additive = 1,
+    reverse_subtract = 2,
 };
 
 // The nested opcode-4 switch has eight native destinations. Modes 1/4
@@ -197,12 +224,12 @@ void Bullet::run_extended_commands() {
         // table destination and body for the native dispatcher layout.
         case BulletOpcode::end:
             command_flags.words.low |= initial_speed_transition_active;
-            commands.at(0).timer = 0;
-            commands.at(0).vector_24.z = 0.0f;
+            commands.at(command_slot::initial_speed_transition).timer = 0;
+            commands.at(command_slot::initial_speed_transition).vector_24.z = 0.0f;
             break;
         case BulletOpcode::add_velocity: {
             command_flags.words.low |= velocity_delta_active;
-            commands.at(1).scalar_10 = command->operand_00;
+            commands.at(command_slot::velocity_delta).scalar_10 = command->operand_00;
             const float aim_deviation = command->operand_08;
             const float aim_direction_code = command->operand_04;
             const float current_angle = static_cast<float>(angle);
@@ -210,12 +237,12 @@ void Bullet::run_extended_commands() {
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
                 aim_direction_code, aim_deviation);
-            commands.at(1).scalar_14 = target_angle;
-            commands.at(1).timer = 0;
-            commands.at(1).word_30 = command->operand_10_word;
-            const float polar_length = commands.at(1).scalar_10;
-            const float polar_angle = commands.at(1).scalar_14;
-            Vector3& polar_vector = commands.at(1).vector_24;
+            commands.at(command_slot::velocity_delta).scalar_14 = target_angle;
+            commands.at(command_slot::velocity_delta).timer = 0;
+            commands.at(command_slot::velocity_delta).word_30 = command->operand_10_word;
+            const float polar_length = commands.at(command_slot::velocity_delta).scalar_10;
+            const float polar_angle = commands.at(command_slot::velocity_delta).scalar_14;
+            Vector3& polar_vector = commands.at(command_slot::velocity_delta).vector_24;
             polar(polar_vector, polar_angle, polar_length);
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
@@ -225,7 +252,7 @@ void Bullet::run_extended_commands() {
             command_flags.words.low |= velocity_delta_active;
             const float step = (command->operand_00 * speed - speed) /
                 static_cast<float>(command->operand_10);
-            commands.at(1).scalar_10 = step;
+            commands.at(command_slot::velocity_delta).scalar_10 = step;
             const float aim_deviation = command->operand_08;
             const float aim_direction_code = command->operand_04;
             const float current_angle = static_cast<float>(angle);
@@ -233,12 +260,12 @@ void Bullet::run_extended_commands() {
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
                 aim_direction_code, aim_deviation);
-            commands.at(1).scalar_14 = target_angle;
-            commands.at(1).timer = 0;
-            commands.at(1).word_30 = command->operand_10_word;
-            const float polar_length = commands.at(1).scalar_10;
-            const float polar_angle = commands.at(1).scalar_14;
-            Vector3& polar_vector = commands.at(1).vector_24;
+            commands.at(command_slot::velocity_delta).scalar_14 = target_angle;
+            commands.at(command_slot::velocity_delta).timer = 0;
+            commands.at(command_slot::velocity_delta).word_30 = command->operand_10_word;
+            const float polar_length = commands.at(command_slot::velocity_delta).scalar_10;
+            const float polar_angle = commands.at(command_slot::velocity_delta).scalar_14;
+            Vector3& polar_vector = commands.at(command_slot::velocity_delta).vector_24;
             polar(polar_vector, polar_angle, polar_length);
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
@@ -248,7 +275,7 @@ void Bullet::run_extended_commands() {
             command_flags.words.low |= target_speed_delta_active;
             const float step = (command->operand_00 - speed) /
                 static_cast<float>(command->operand_10);
-            commands.at(10).scalar_10 = step;
+            commands.at(command_slot::target_speed_delta).scalar_10 = step;
             const float aim_deviation = command->operand_08;
             const float aim_direction_code = command->operand_04;
             const float current_angle = static_cast<float>(angle);
@@ -256,12 +283,12 @@ void Bullet::run_extended_commands() {
             const float target_angle = select_bullet_aim(
                 aim_view_index, current_angle, position,
                 aim_direction_code, aim_deviation);
-            commands.at(10).scalar_14 = target_angle;
-            commands.at(10).timer = 0;
-            commands.at(10).word_30 = command->operand_10_word;
-            const float polar_length = commands.at(10).scalar_10;
-            const float polar_angle = commands.at(10).scalar_14;
-            Vector3& polar_vector = commands.at(10).vector_24;
+            commands.at(command_slot::target_speed_delta).scalar_14 = target_angle;
+            commands.at(command_slot::target_speed_delta).timer = 0;
+            commands.at(command_slot::target_speed_delta).word_30 = command->operand_10_word;
+            const float polar_length = commands.at(command_slot::target_speed_delta).scalar_10;
+            const float polar_angle = commands.at(command_slot::target_speed_delta).scalar_14;
+            Vector3& polar_vector = commands.at(command_slot::target_speed_delta).vector_24;
             polar(polar_vector, polar_angle, polar_length);
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
@@ -269,10 +296,10 @@ void Bullet::run_extended_commands() {
         }
         case BulletOpcode::add_speed_and_angle:
             command_flags.words.low |= angle_speed_delta_active;
-            commands.at(2).scalar_10 = command->operand_00;
-            commands.at(2).scalar_14 = command->operand_04;
-            commands.at(2).timer = 0;
-            commands.at(2).word_30 = command->operand_10_word;
+            commands.at(command_slot::speed_angle_delta).scalar_10 = command->operand_00;
+            commands.at(command_slot::speed_angle_delta).scalar_14 = command->operand_04;
+            commands.at(command_slot::speed_angle_delta).timer = 0;
+            commands.at(command_slot::speed_angle_delta).word_30 = command->operand_10_word;
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
             break;
@@ -283,7 +310,7 @@ void Bullet::run_extended_commands() {
                 selected_speed = command->operand_04;
             else
                 selected_speed = speed;
-            commands.at(3).scalar_10 = selected_speed;
+            commands.at(command_slot::repeated_speed_angle).scalar_10 = selected_speed;
             float aim_deviation = command->operand_08;
             float aim_direction_code = command->operand_00;
             const float current_angle = static_cast<float>(angle);
@@ -293,29 +320,29 @@ void Bullet::run_extended_commands() {
                 aim_direction_code, aim_deviation);
             switch (static_cast<BulletAimMode>(command->operand_18)) {
             case BulletAimMode::selected_aim:
-                commands.at(3).scalar_14 = target_angle;
+                commands.at(command_slot::repeated_speed_angle).scalar_14 = target_angle;
                 break;
             case BulletAimMode::stored_position_relative: {
                 const float player_angle = context->player()->direction_to(
-                    commands.at(12).vector_18);
+                    commands.at(command_slot::saved_motion).vector_18);
                 const float adjusted_angle = normalize_angle(player_angle + target_angle);
-                commands.at(3).scalar_14 = adjusted_angle;
+                commands.at(command_slot::repeated_speed_angle).scalar_14 = adjusted_angle;
                 break;
             }
             case BulletAimMode::stored_angle_relative:
-                commands.at(3).scalar_14 = normalize_angle(
-                    target_angle + commands.at(12).scalar_14);
+                commands.at(command_slot::repeated_speed_angle).scalar_14 = normalize_angle(
+                    target_angle + commands.at(command_slot::saved_motion).scalar_14);
                 break;
             case BulletAimMode::selected_aim_mode_1:
             case BulletAimMode::selected_aim_mode_4:
-                commands.at(3).scalar_14 = target_angle;
+                commands.at(command_slot::repeated_speed_angle).scalar_14 = target_angle;
                 break;
             case BulletAimMode::random_angle_mode_6:
-                commands.at(3).scalar_14 =
+                commands.at(command_slot::repeated_speed_angle).scalar_14 =
                     script_random.signed_unit() * command->operand_00;
                 break;
             case BulletAimMode::random_angle_mode_5:
-                commands.at(3).scalar_14 =
+                commands.at(command_slot::repeated_speed_angle).scalar_14 =
                     script_random.signed_unit() * command->operand_00;
                 break;
             case BulletAimMode::explicit_or_player_aim_with_random_speed: {
@@ -330,26 +357,26 @@ void Bullet::run_extended_commands() {
                         selected_angle = command->operand_00;
                     target_angle = selected_angle;
                 }
-                commands.at(3).scalar_14 = target_angle;
-                commands.at(3).scalar_10 =
+                commands.at(command_slot::repeated_speed_angle).scalar_14 = target_angle;
+                commands.at(command_slot::repeated_speed_angle).scalar_10 =
                     script_random.signed_unit() * command->operand_04 + speed;
                 break;
             }
             }
 
-            commands.at(3).timer = 0;
-            commands.at(3).word_30 = command->operand_10_word;
-            commands.at(3).word_34 = command->operand_14_word;
-            commands.at(3).word_38 = 0;
-            commands.at(3).word_3c = command->operand_18_word;
+            commands.at(command_slot::repeated_speed_angle).timer = 0;
+            commands.at(command_slot::repeated_speed_angle).word_30 = command->operand_10_word;
+            commands.at(command_slot::repeated_speed_angle).word_34 = command->operand_14_word;
+            commands.at(command_slot::repeated_speed_angle).word_38 = 0;
+            commands.at(command_slot::repeated_speed_angle).word_3c = command->operand_18_word;
             break;
         }
         case BulletOpcode::reflect_boundary: {
             command_flags.words.low |= boundary_reflection_active;
-            commands.at(4).scalar_10 = command->operand_00;
+            commands.at(command_slot::boundary_reflection).scalar_10 = command->operand_00;
             if ((command->operand_14_word & 0x20u) != 0) {
-                commands.at(4).vector_18.x = command->operand_04;
-                commands.at(4).vector_18.y = command->operand_08;
+                commands.at(command_slot::boundary_reflection).vector_18.x = command->operand_04;
+                commands.at(command_slot::boundary_reflection).vector_18.y = command->operand_08;
             } else {
                 {
                     BulletExtendedCommands& default_commands = commands;
@@ -360,21 +387,21 @@ void Bullet::run_extended_commands() {
                     set_default_screen_height_cxx14(default_commands);
                 }
             }
-            commands.at(4).word_34 = command->operand_10_word;
-            commands.at(4).word_30 = 0;
-            commands.at(4).word_3c = command->operand_14_word;
+            commands.at(command_slot::boundary_reflection).word_34 = command->operand_10_word;
+            commands.at(command_slot::boundary_reflection).word_30 = 0;
+            commands.at(command_slot::boundary_reflection).word_3c = command->operand_14_word;
             break;
         }
         case BulletOpcode::wrap_screen:
             command_flags.words.low |= screen_wrap_active;
-            commands.at(6).word_34 = command->operand_10_word;
-            commands.at(6).word_30 = 0;
-            commands.at(6).word_38 = command->operand_14_word;
+            commands.at(command_slot::screen_wrap).word_34 = command->operand_10_word;
+            commands.at(command_slot::screen_wrap).word_30 = 0;
+            commands.at(command_slot::screen_wrap).word_38 = command->operand_14_word;
             break;
         case BulletOpcode::timed_wait: {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= timed_wait_active;
-                commands.at(5).timer = command->operand_10;
+                commands.at(command_slot::timed_wait).timer = command->operand_10;
             } else {
                 ++extended_command_index;
                 continue;
@@ -384,7 +411,7 @@ void Bullet::run_extended_commands() {
         case BulletOpcode::freeze_wait: {
             if (command->operand_10 > 0) {
                 command_flags.words.low |= freeze_wait_active;
-                commands.at(13).timer = command->operand_10;
+                commands.at(command_slot::freeze_wait).timer = command->operand_10;
             } else {
                 ++extended_command_index;
                 continue;
@@ -393,9 +420,9 @@ void Bullet::run_extended_commands() {
         }
         case BulletOpcode::set_edge_lifetime:
             command_flags.words.low |= edge_lifetime_active;
-            commands.at(11).timer =
+            commands.at(command_slot::edge_lifetime).timer =
                 command->operand_10;
-            commands.at(11).word_30 = command->operand_14_word;
+            commands.at(command_slot::edge_lifetime).word_30 = command->operand_14_word;
             ++extended_command_index;
             continue;
         case BulletOpcode::replace_style_or_script: {
@@ -658,25 +685,25 @@ void Bullet::run_extended_commands() {
             break;
         case BulletOpcode::home_velocity:
             command_flags.words.low |= homing_velocity_active;
-            commands.at(7).scalar_10 = command->operand_00;
-            commands.at(7).scalar_14 = command->operand_04;
-            commands.at(7).vector_24.x = command->operand_08;
-            commands.at(7).timer = 0;
-            commands.at(7).word_30 = command->operand_10_word;
+            commands.at(command_slot::homing_velocity).scalar_10 = command->operand_00;
+            commands.at(command_slot::homing_velocity).scalar_14 = command->operand_04;
+            commands.at(command_slot::homing_velocity).vector_24.x = command->operand_08;
+            commands.at(command_slot::homing_velocity).timer = 0;
+            commands.at(command_slot::homing_velocity).word_30 = command->operand_10_word;
             break;
         case BulletOpcode::interpolate_position: {
             command_flags.words.low |= position_interpolation_active;
-            commands.at(8).vector_24.x = command->operand_00;
-            commands.at(8).vector_24.y = command->operand_04;
+            commands.at(command_slot::position_interpolation).vector_24.x = command->operand_00;
+            commands.at(command_slot::position_interpolation).vector_24.y = command->operand_04;
             if ((command->operand_14_word & 0x100u) != 0)
-                commands.at(8).vector_24 += position;
-            commands.at(8).scalar_10 = speed;
-            commands.at(8).vector_24.z = 0.0f;
-            commands.at(8).word_30 = command->operand_10_word;
-            commands.at(8).word_34 = command->operand_14_word & 0xffu;
-            commands.at(8).timer = 0;
+                commands.at(command_slot::position_interpolation).vector_24 += position;
+            commands.at(command_slot::position_interpolation).scalar_10 = speed;
+            commands.at(command_slot::position_interpolation).vector_24.z = 0.0f;
+            commands.at(command_slot::position_interpolation).word_30 = command->operand_10_word;
+            commands.at(command_slot::position_interpolation).word_34 = command->operand_14_word & 0xffu;
+            commands.at(command_slot::position_interpolation).timer = 0;
             interpolation_420.set_start(position);
-            interpolation_420.set_end(commands.at(8).vector_24);
+            interpolation_420.set_end(commands.at(command_slot::position_interpolation).vector_24);
             interpolation_420.set_tangent_start(native_zero_position);
             interpolation_420.set_tangent_end(native_zero_position);
             interpolation_420.set_duration(
@@ -702,17 +729,17 @@ void Bullet::run_extended_commands() {
         }
         case BulletOpcode::configure_translation:
             command_flags.words.low &= ~translation_active;
-            polar(commands.at(9).vector_24, command->operand_00, command->operand_04);
-            commands.at(9).vector_24.z = 0.0f;
-            commands.at(9).scalar_14 = command->operand_00;
-            commands.at(9).scalar_10 = command->operand_04;
-            commands.at(9).word_30 = command->operand_10_word;
-            commands.at(9).timer = 0;
+            polar(commands.at(command_slot::translation).vector_24, command->operand_00, command->operand_04);
+            commands.at(command_slot::translation).vector_24.z = 0.0f;
+            commands.at(command_slot::translation).scalar_14 = command->operand_00;
+            commands.at(command_slot::translation).scalar_10 = command->operand_04;
+            commands.at(command_slot::translation).word_30 = command->operand_10_word;
+            commands.at(command_slot::translation).timer = 0;
             break;
-        case BulletOpcode::set_animation_byte_01:
-            if (command->operand_10_word == 2)
+        case BulletOpcode::set_blend_mode:
+            if (command->operand_10_word == static_cast<std::uint32_t>(BulletBlendMode::reverse_subtract))
                 set_animation_flag_byte_01_two(animation);
-            else if (command->operand_10_word == 1)
+            else if (command->operand_10_word == static_cast<std::uint32_t>(BulletBlendMode::additive))
                 set_animation_flag_byte_01_one(animation);
             else
                 set_animation_flag_byte_01_zero(animation);
@@ -736,9 +763,9 @@ void Bullet::run_extended_commands() {
             // the preceding continue makes this break unreachable at runtime.
             break;
         case BulletOpcode::save_motion_state: {
-            commands.at(12).vector_18 = position;
-            commands.at(12).scalar_14 = static_cast<float>(angle);
-            commands.at(12).scalar_10 = speed;
+            commands.at(command_slot::saved_motion).vector_18 = position;
+            commands.at(command_slot::saved_motion).scalar_14 = static_cast<float>(angle);
+            commands.at(command_slot::saved_motion).scalar_10 = speed;
             ++extended_command_index;
             continue;
         }
