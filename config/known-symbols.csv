@@ -1551,3 +1551,6 @@ address,name,module,confidence,evidence
 0x004C7DD0,th20::KeyConfigTaskInf::assign_binding,KeyConfig,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C7160,th20::KeyConfigTaskInf::update_devices,KeyConfig,high,"GPTWEB/KEYCONFIG-MODES; original task state machines, typed input access, real key table, original switch destinations"
 0x004C6230,th20::KeyConfigTaskInf::update_bindings,KeyConfig,high,"GPTWEB/KEYCONFIG-MODES; original task state machines, typed input access, real key table, original switch destinations"
+0x00421890,th20::input_button_name,KeyConfig,high,"GPTWEB/KEYCONFIG-DRAW; native input name lookup, actual menu rendering and 300 independently verified text pointer slots"
+0x004C6B30,th20::KeyConfigTaskInf::draw_bindings,KeyConfig,high,"GPTWEB/KEYCONFIG-DRAW; native input name lookup, actual menu rendering and 300 independently verified text pointer slots"
+0x004C7770,th20::KeyConfigTaskInf::draw_devices,KeyConfig,high,"GPTWEB/KEYCONFIG-DRAW; native input name lookup, actual menu rendering and 300 independently verified text pointer slots"

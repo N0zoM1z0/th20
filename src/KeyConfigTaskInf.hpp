@@ -29,8 +29,8 @@ public:
     std::int32_t draw();
     std::int32_t update_devices();
     std::int32_t update_bindings();
-    void draw_devices();
-    void draw_bindings();
+    std::int32_t draw_devices();
+    std::int32_t draw_bindings();
     void change_mode(std::int32_t value);
     void change_substate(std::int32_t value);
     void assign_binding(std::int32_t slot, std::int32_t value);

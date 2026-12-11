@@ -2468,3 +2468,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004C7DD0,th20::KeyConfigTaskInf::assign_binding,301,matching,100.00,keyconfig_assign_binding,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C7160,th20::KeyConfigTaskInf::update_devices,1526,matching,100.00,keyconfig_update_devices,"GPTWEB/KEYCONFIG-MODES; original task state machines, typed input access, real key table, original switch destinations"
 0x004C6230,th20::KeyConfigTaskInf::update_bindings,2272,matching,100.00,keyconfig_update_bindings,"GPTWEB/KEYCONFIG-MODES; original task state machines, typed input access, real key table, original switch destinations"
+0x00421890,th20::input_button_name,181,matching,100.00,keyconfig_button_name,"GPTWEB/KEYCONFIG-DRAW; native input name lookup, actual menu rendering and 300 independently verified text pointer slots"
+0x004C6B30,th20::KeyConfigTaskInf::draw_bindings,1584,matching,100.00,keyconfig_draw_bindings,"GPTWEB/KEYCONFIG-DRAW; native input name lookup, actual menu rendering and 300 independently verified text pointer slots"
+0x004C7770,th20::KeyConfigTaskInf::draw_devices,1335,matching,100.00,keyconfig_draw_devices,"GPTWEB/KEYCONFIG-DRAW; native input name lookup, actual menu rendering and 300 independently verified text pointer slots"

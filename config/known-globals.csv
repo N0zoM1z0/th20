@@ -119,3 +119,11 @@ address,name,module,confidence,evidence
 0x005C4D28,th20::current_keyconfig,KeyConfig,high,GPTWEB/KEYCONFIG-LIFETIME; original publication and retirement
 0x005B9EB0,th20::default_input_bindings,KeyConfig,high,GPTWEB/KEYCONFIG-BINDINGS; native default InputBindings constructor and all three binding records
 0x005AE270,th20::keyconfig_virtual_keys,KeyConfig,high,GPTWEB/KEYCONFIG-MODES; verified 72-byte native virtual-key table
+0x005AE2B8,th20::xinput_button_names,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 12 native name pointers
+0x005AE2E8,th20::keyboard_key_names,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 256 native name pointers
+0x005B9EE0,th20::input_button_label,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; native ten-byte formatter destination
+0x005AFE00,th20::keyconfig_device_names,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 2 native device labels
+0x005AFE10,th20::keyconfig_pad_labels,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 6 pad labels
+0x005AFE28,th20::keyconfig_keyboard_labels,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 9 keyboard labels
+0x005AFE4C,th20::keyconfig_pad_help,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 6 pad help strings
+0x005AFE64,th20::keyconfig_keyboard_help,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 9 keyboard help strings

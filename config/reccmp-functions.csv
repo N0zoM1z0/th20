@@ -3017,3 +3017,6 @@ th20::copy_edit_to_binding,0x004C7D10,function
 th20::KeyConfigTaskInf::assign_binding,0x004C7DD0,function
 th20::KeyConfigTaskInf::update_devices,0x004C7160,function
 th20::KeyConfigTaskInf::update_bindings,0x004C6230,function
+th20::input_button_name,0x00421890,function
+th20::KeyConfigTaskInf::draw_bindings,0x004C6B30,function
+th20::KeyConfigTaskInf::draw_devices,0x004C7770,function
