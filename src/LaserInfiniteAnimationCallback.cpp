@@ -8,7 +8,7 @@ std::int32_t laser_infinite_animation_script_callback(Animation* animation,
                                                        std::int32_t parameter) {
     auto* laser=static_cast<Laser*>(animation->user_data);
     if (static_cast<std::int32_t>(
-            bullet_styles[laser->field_6e4].colors[0].words[0])>=0) {
+            bullet_styles[laser->field_6e4].colors[0].words[BulletColorStyle::first_remap_index])>=0) {
         return static_cast<std::int32_t>(
             bullet_styles[laser->field_6e4].colors[laser->field_6e8].words[parameter]);
     } else {

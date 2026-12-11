@@ -25,11 +25,11 @@ std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
 
     field_6d0 = 0xffd08080u;
     switch (bullet_style(field_6e4)->cancel_type) {
-    case 6: {
+    case BulletCancelBehavior::color_entry_script: {
         BulletColorStyle* colors = bullet_style(field_6e4)->colors;
         const std::uint32_t color_offset = field_6e8 * sizeof(BulletColorStyle);
         field_6d0 = reinterpret_cast<const BulletColorStyle*>(
-            reinterpret_cast<const unsigned char*>(colors) + color_offset)->words[4];
+            reinterpret_cast<const unsigned char*>(colors) + color_offset)->words[BulletColorStyle::graze_color_index];
         break;
     }
     }

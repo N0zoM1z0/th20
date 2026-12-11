@@ -115,23 +115,6 @@ enum class BulletAimMode : std::int32_t {
 };
 static_assert(sizeof(BulletAimMode) == sizeof(std::int32_t));
 
-// Values select the cancel-script source and circular collision flag policy
-// used when opcode 9 changes a Bullet's style.
-enum class BulletCancelBehavior : std::uint32_t {
-    color_index_pair = 0,
-    per_color_script = 1,
-    no_cancel_script = 2,
-    fixed_script_12 = 3,
-    fixed_script_08 = 4,
-    fixed_script_0e = 5,
-    color_entry_script = 6,
-    fixed_script_107 = 7,
-    fixed_script_10a = 8,
-    fixed_script_10d = 9,
-    fixed_script_116 = 10,
-};
-static_assert(sizeof(BulletCancelBehavior) == sizeof(std::uint32_t));
-
 enum class LaserCreationKind : std::uint32_t {
     line = 0,
     infinite = 1,
@@ -482,7 +465,7 @@ void Bullet::run_extended_commands() {
                         position, 0.0f, -1, nullptr);
                 }
 
-                switch (static_cast<BulletCancelBehavior>(bullet_styles[bullet_type].cancel_type)) {
+                switch (bullet_styles[bullet_type].cancel_type) {
                 case BulletCancelBehavior::color_index_pair:
                     cancel_script = static_cast<std::int32_t>(bullet_color_index) * 2 + 6;
                     break;
@@ -504,7 +487,7 @@ void Bullet::run_extended_commands() {
                     break;
                 case BulletCancelBehavior::color_entry_script:
                     cancel_script = bullet_color_index < 16
-                        ? static_cast<std::int32_t>(bullet_styles[bullet_type].colors[bullet_color_index].words[3])
+                        ? static_cast<std::int32_t>(bullet_styles[bullet_type].colors[bullet_color_index].words[BulletColorStyle::cancel_script_index])
                         : 0;
                     flags.bits |= circular_collision;
                     break;

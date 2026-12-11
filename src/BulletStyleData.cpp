@@ -39,7 +39,7 @@ struct BulletStyleInitializer {
             {{13, 329, 349, 203, bullet_palette[13]}},
             {{14, 329, 350, 206, bullet_palette[14]}},
             {{15, 330, 351, 209, bullet_palette[15]}},
-        }, 2.4f, 5, 6, 6, 114 };
+        }, 2.4f, 5, BulletCancelBehavior::color_entry_script, 6, 114 };
         // Type 1
         bullet_styles[1] = { 38, {
             {{0, 323, 336, 164, bullet_palette[0]}},
@@ -58,7 +58,7 @@ struct BulletStyleInitializer {
             {{13, 329, 349, 203, bullet_palette[13]}},
             {{14, 329, 350, 206, bullet_palette[14]}},
             {{15, 330, 351, 209, bullet_palette[15]}},
-        }, 2.4f, 5, 6, 6, 114 };
+        }, 2.4f, 5, BulletCancelBehavior::color_entry_script, 6, 114 };
         // Type 2
         bullet_styles[2] = { 39, {
             {{16, 323, 336, 212, bullet_palette[0]}},
@@ -77,7 +77,7 @@ struct BulletStyleInitializer {
             {{29, 329, 349, 251, bullet_palette[13]}},
             {{30, 329, 350, 254, bullet_palette[14]}},
             {{31, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 5, 6, 6, 114 };
+        }, 2.4f, 5, BulletCancelBehavior::color_entry_script, 6, 114 };
         // Type 3
         bullet_styles[3] = { 40, {
             {{48, 323, 336, 212, bullet_palette[0]}},
@@ -96,7 +96,7 @@ struct BulletStyleInitializer {
             {{61, 329, 349, 251, bullet_palette[13]}},
             {{62, 329, 350, 254, bullet_palette[14]}},
             {{63, 330, 351, 257, bullet_palette[15]}},
-        }, 2.0f, 5, 6, 6, 114 };
+        }, 2.0f, 5, BulletCancelBehavior::color_entry_script, 6, 114 };
         // Type 4
         bullet_styles[4] = { 41, {
             {{64, 323, 336, 212, bullet_palette[0]}},
@@ -115,7 +115,7 @@ struct BulletStyleInitializer {
             {{77, 329, 349, 251, bullet_palette[13]}},
             {{78, 329, 350, 254, bullet_palette[14]}},
             {{79, 330, 351, 257, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 6, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 5
         bullet_styles[5] = { 42, {
             {{80, 323, 336, 212, bullet_palette[0]}},
@@ -134,7 +134,7 @@ struct BulletStyleInitializer {
             {{93, 329, 349, 251, bullet_palette[13]}},
             {{94, 329, 350, 254, bullet_palette[14]}},
             {{95, 330, 351, 257, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 6, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 6
         bullet_styles[6] = { 43, {
             {{96, 323, 336, 212, bullet_palette[0]}},
@@ -153,7 +153,7 @@ struct BulletStyleInitializer {
             {{109, 329, 349, 251, bullet_palette[13]}},
             {{110, 329, 350, 254, bullet_palette[14]}},
             {{111, 330, 351, 257, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 6, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 7
         bullet_styles[7] = { 44, {
             {{112, 323, 336, 212, bullet_palette[0]}},
@@ -172,7 +172,7 @@ struct BulletStyleInitializer {
             {{125, 329, 349, 251, bullet_palette[13]}},
             {{126, 329, 350, 254, bullet_palette[14]}},
             {{127, 330, 351, 257, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 6, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 8
         bullet_styles[8] = { 45, {
             {{128, 323, 336, 212, bullet_palette[0]}},
@@ -191,7 +191,7 @@ struct BulletStyleInitializer {
             {{141, 329, 349, 251, bullet_palette[13]}},
             {{142, 329, 350, 254, bullet_palette[14]}},
             {{143, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 9
         bullet_styles[9] = { 46, {
             {{160, 323, 336, 212, bullet_palette[0]}},
@@ -210,7 +210,7 @@ struct BulletStyleInitializer {
             {{173, 329, 349, 251, bullet_palette[13]}},
             {{174, 329, 350, 254, bullet_palette[14]}},
             {{175, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 10
         bullet_styles[10] = { 47, {
             {{176, 323, 336, 212, bullet_palette[0]}},
@@ -229,7 +229,7 @@ struct BulletStyleInitializer {
             {{189, 329, 349, 251, bullet_palette[13]}},
             {{190, 329, 350, 254, bullet_palette[14]}},
             {{191, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 11
         bullet_styles[11] = { 48, {
             {{208, 323, 336, 212, bullet_palette[0]}},
@@ -248,7 +248,7 @@ struct BulletStyleInitializer {
             {{221, 329, 349, 251, bullet_palette[13]}},
             {{222, 329, 350, 254, bullet_palette[14]}},
             {{223, 330, 351, 257, bullet_palette[15]}},
-        }, 2.8f, 3, 6, 6, 0 };
+        }, 2.8f, 3, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 12
         bullet_styles[12] = { 49, {
             {{224, 323, 336, 212, bullet_palette[0]}},
@@ -267,7 +267,7 @@ struct BulletStyleInitializer {
             {{237, 329, 349, 251, bullet_palette[13]}},
             {{238, 329, 350, 254, bullet_palette[14]}},
             {{239, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 13
         bullet_styles[13] = { 50, {
             {{240, 323, 336, 212, bullet_palette[0]}},
@@ -286,7 +286,7 @@ struct BulletStyleInitializer {
             {{253, 329, 349, 251, bullet_palette[13]}},
             {{254, 329, 350, 254, bullet_palette[14]}},
             {{255, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 14
         bullet_styles[14] = { 51, {
             {{256, 323, 336, 212, bullet_palette[0]}},
@@ -305,7 +305,7 @@ struct BulletStyleInitializer {
             {{269, 329, 349, 251, bullet_palette[13]}},
             {{270, 329, 350, 254, bullet_palette[14]}},
             {{271, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 15
         bullet_styles[15] = { 52, {
             {{272, 323, 336, 212, bullet_palette[0]}},
@@ -324,7 +324,7 @@ struct BulletStyleInitializer {
             {{285, 329, 349, 251, bullet_palette[13]}},
             {{286, 329, 350, 254, bullet_palette[14]}},
             {{287, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 4, 6, 6, 0 };
+        }, 2.4f, 4, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 16
         bullet_styles[16] = { 53, {
             {{288, 323, 336, 212, bullet_palette[0]}},
@@ -343,13 +343,13 @@ struct BulletStyleInitializer {
             {{301, 329, 349, 251, bullet_palette[13]}},
             {{302, 329, 350, 254, bullet_palette[14]}},
             {{303, 330, 351, 257, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 6, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 6, 0 };
         // Type 17
         bullet_styles[17] = { 54, {
             {{320, 329, 340, 224, bullet_palette[4]}},
             {{321, 330, 336, 212, bullet_palette[0]}},
             {{322, 324, 337, 215, bullet_palette[1]}},
-        }, 4.0f, 3, 0, 6, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_index_pair, 6, 0 };
         // Type 18
         bullet_styles[18] = { 74, {
             {{368, 323, 0, 260, bullet_palette[0]}},
@@ -360,7 +360,7 @@ struct BulletStyleInitializer {
             {{373, 328, 0, 275, bullet_palette[10]}},
             {{374, 329, 0, 278, bullet_palette[13]}},
             {{375, 330, 0, 281, bullet_palette[15]}},
-        }, 8.5f, 1, 6, 12, 0 };
+        }, 8.5f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 19
         bullet_styles[19] = { 75, {
             {{376, 323, 0, 260, bullet_palette[0]}},
@@ -371,7 +371,7 @@ struct BulletStyleInitializer {
             {{381, 328, 0, 275, bullet_palette[10]}},
             {{382, 329, 0, 278, bullet_palette[13]}},
             {{383, 330, 0, 281, bullet_palette[15]}},
-        }, 8.5f, 1, 6, 12, 0 };
+        }, 8.5f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 20
         bullet_styles[20] = { 76, {
             {{392, 323, 0, 260, bullet_palette[0]}},
@@ -382,7 +382,7 @@ struct BulletStyleInitializer {
             {{397, 328, 0, 275, bullet_palette[10]}},
             {{398, 329, 0, 278, bullet_palette[13]}},
             {{399, 330, 0, 281, bullet_palette[15]}},
-        }, 6.0f, 2, 6, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 21
         bullet_styles[21] = { 77, {
             {{400, 323, 0, 260, bullet_palette[0]}},
@@ -393,7 +393,7 @@ struct BulletStyleInitializer {
             {{405, 328, 0, 275, bullet_palette[10]}},
             {{406, 329, 0, 278, bullet_palette[13]}},
             {{407, 330, 0, 281, bullet_palette[15]}},
-        }, 6.0f, 2, 6, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 22
         bullet_styles[22] = { 78, {
             {{408, 323, 0, 260, bullet_palette[0]}},
@@ -404,7 +404,7 @@ struct BulletStyleInitializer {
             {{413, 328, 0, 275, bullet_palette[10]}},
             {{414, 329, 0, 278, bullet_palette[13]}},
             {{415, 330, 0, 281, bullet_palette[15]}},
-        }, 7.0f, 2, 6, 12, 0 };
+        }, 7.0f, 2, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 23
         bullet_styles[23] = { 79, {
             {{416, 323, 0, 260, bullet_palette[0]}},
@@ -415,7 +415,7 @@ struct BulletStyleInitializer {
             {{421, 328, 0, 275, bullet_palette[10]}},
             {{422, 329, 0, 278, bullet_palette[13]}},
             {{423, 330, 0, 281, bullet_palette[15]}},
-        }, 7.0f, 1, 6, 12, 0 };
+        }, 7.0f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 24
         bullet_styles[24] = { 80, {
             {{424, 323, 0, 260, bullet_palette[0]}},
@@ -426,7 +426,7 @@ struct BulletStyleInitializer {
             {{429, 328, 0, 275, bullet_palette[10]}},
             {{430, 329, 0, 278, bullet_palette[13]}},
             {{431, 330, 0, 281, bullet_palette[15]}},
-        }, 7.0f, 1, 6, 12, 0 };
+        }, 7.0f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 25
         bullet_styles[25] = { 110, {
             {{0xffffffffu, 0xffffffffu, 0, 266, bullet_palette[4]}},
@@ -445,7 +445,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 6.0f, 2, 7, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::fixed_script_107, 12, 0 };
         // Type 26
         bullet_styles[26] = { 111, {
             {{0xffffffffu, 0xffffffffu, 0, 263, bullet_palette[2]}},
@@ -464,7 +464,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 6.0f, 2, 8, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::fixed_script_10a, 12, 0 };
         // Type 27
         bullet_styles[27] = { 112, {
             {{0xffffffffu, 0xffffffffu, 0, 269, bullet_palette[6]}},
@@ -483,7 +483,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 2, 9, 12, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::fixed_script_10d, 12, 0 };
         // Type 28
         bullet_styles[28] = { 113, {
             {{0xffffffffu, 0xffffffffu, 0, 278, bullet_palette[13]}},
@@ -502,7 +502,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 2, 10, 12, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::fixed_script_116, 12, 0 };
         // Type 29
         bullet_styles[29] = { 83, {
             {{444, 323, 0, 260, bullet_palette[0]}},
@@ -513,7 +513,7 @@ struct BulletStyleInitializer {
             {{449, 328, 0, 275, bullet_palette[10]}},
             {{450, 329, 0, 278, bullet_palette[13]}},
             {{451, 330, 0, 281, bullet_palette[15]}},
-        }, 10.0f, 1, 6, 12, 0 };
+        }, 10.0f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 30
         bullet_styles[30] = { 81, {
             {{384, 323, 0, 260, bullet_palette[0]}},
@@ -524,7 +524,7 @@ struct BulletStyleInitializer {
             {{389, 328, 0, 275, bullet_palette[10]}},
             {{390, 329, 0, 278, bullet_palette[13]}},
             {{391, 330, 0, 281, bullet_palette[15]}},
-        }, 7.0f, 1, 6, 12, 0 };
+        }, 7.0f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 31
         bullet_styles[31] = { 84, {
             {{452, 323, 0, 260, bullet_palette[0]}},
@@ -535,14 +535,14 @@ struct BulletStyleInitializer {
             {{457, 328, 0, 275, bullet_palette[10]}},
             {{458, 329, 0, 278, bullet_palette[13]}},
             {{459, 330, 0, 281, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 12, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 32
         bullet_styles[32] = { 82, {
             {{432, 0, 0, 284, bullet_palette[2]}},
             {{433, 0, 0, 287, bullet_palette[6]}},
             {{434, 0, 0, 290, bullet_palette[10]}},
             {{435, 0, 0, 293, bullet_palette[13]}},
-        }, 14.0f, 0, 6, 60, 0 };
+        }, 14.0f, 0, BulletCancelBehavior::color_entry_script, 60, 0 };
         // Type 33
         bullet_styles[33] = { 318, {
             {{548, 0, 0, 260, bullet_palette[0]}},
@@ -553,7 +553,7 @@ struct BulletStyleInitializer {
             {{553, 0, 0, 275, bullet_palette[10]}},
             {{554, 0, 0, 278, bullet_palette[13]}},
             {{555, 0, 0, 281, bullet_palette[15]}},
-        }, 12.0f, 2, 6, 60, 0 };
+        }, 12.0f, 2, BulletCancelBehavior::color_entry_script, 60, 0 };
         // Type 34
         bullet_styles[34] = { 109, {
             {{468, 323, 336, 212, bullet_palette[0]}},
@@ -572,7 +572,7 @@ struct BulletStyleInitializer {
             {{481, 329, 349, 251, bullet_palette[13]}},
             {{482, 329, 350, 254, bullet_palette[14]}},
             {{483, 330, 351, 257, bullet_palette[15]}},
-        }, 2.4f, 5, 6, 8, 0 };
+        }, 2.4f, 5, BulletCancelBehavior::color_entry_script, 8, 0 };
         // Type 35
         bullet_styles[35] = { 55, {
             {{144, 323, 336, 212, bullet_palette[0]}},
@@ -591,7 +591,7 @@ struct BulletStyleInitializer {
             {{157, 329, 349, 251, bullet_palette[13]}},
             {{158, 329, 350, 254, bullet_palette[14]}},
             {{159, 330, 351, 257, bullet_palette[15]}},
-        }, 3.2f, 4, 6, 8, 0 };
+        }, 3.2f, 4, BulletCancelBehavior::color_entry_script, 8, 0 };
         // Type 36
         bullet_styles[36] = { 56, {
             {{192, 323, 336, 212, bullet_palette[0]}},
@@ -610,7 +610,7 @@ struct BulletStyleInitializer {
             {{205, 329, 349, 251, bullet_palette[13]}},
             {{206, 329, 350, 254, bullet_palette[14]}},
             {{207, 330, 351, 257, bullet_palette[15]}},
-        }, 3.2f, 4, 6, 8, 0 };
+        }, 3.2f, 4, BulletCancelBehavior::color_entry_script, 8, 0 };
         // Type 37
         bullet_styles[37] = { 57, {
             {{304, 323, 336, 212, bullet_palette[0]}},
@@ -629,7 +629,7 @@ struct BulletStyleInitializer {
             {{317, 329, 349, 251, bullet_palette[13]}},
             {{318, 329, 350, 254, bullet_palette[14]}},
             {{319, 330, 351, 257, bullet_palette[15]}},
-        }, 4.0f, 3, 6, 8, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 8, 0 };
         // Type 38
         bullet_styles[38] = { 161, {
             {{352, 0xffffffffu, 336, 212, 0}},
@@ -648,7 +648,7 @@ struct BulletStyleInitializer {
             {{365, 0xffffffffu, 349, 251, 13}},
             {{366, 0xffffffffu, 350, 254, 14}},
             {{367, 0xffffffffu, 351, 257, 15}},
-        }, 4.0f, 2, 6, 30, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::color_entry_script, 30, 0 };
         // Type 39
         bullet_styles[39] = { 320, {
             {{0xffffffffu, 0xffffffffu, 0, 263, bullet_palette[2]}},
@@ -667,7 +667,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 3, 6, 12, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 40
         bullet_styles[40] = { 321, {
             {{0xffffffffu, 0xffffffffu, 0, 269, bullet_palette[6]}},
@@ -686,7 +686,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 3, 6, 12, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 41
         bullet_styles[41] = { 322, {
             {{0xffffffffu, 0xffffffffu, 0, 278, bullet_palette[13]}},
@@ -705,7 +705,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 3, 6, 12, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 42
         bullet_styles[42] = { 323, {
             {{0xffffffffu, 0xffffffffu, 0, 266, bullet_palette[4]}},
@@ -724,7 +724,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 3, 6, 12, 0 };
+        }, 4.0f, 3, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 43
         bullet_styles[43] = { 324, {
             {{568, 323, 0, 260, bullet_palette[0]}},
@@ -735,7 +735,7 @@ struct BulletStyleInitializer {
             {{573, 328, 0, 275, bullet_palette[10]}},
             {{574, 329, 0, 278, bullet_palette[13]}},
             {{575, 330, 0, 281, bullet_palette[15]}},
-        }, 5.0f, 2, 6, 12, 0 };
+        }, 5.0f, 2, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 44
         bullet_styles[44] = { 329, {
             {{596, 323, 0, 260, bullet_palette[0]}},
@@ -746,7 +746,7 @@ struct BulletStyleInitializer {
             {{601, 328, 0, 275, bullet_palette[10]}},
             {{602, 329, 0, 278, bullet_palette[13]}},
             {{603, 330, 0, 281, bullet_palette[15]}},
-        }, 10.0f, 1, 6, 12, 0 };
+        }, 10.0f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 45
         bullet_styles[45] = { 330, {
             {{604, 323, 0, 260, bullet_palette[0]}},
@@ -757,21 +757,21 @@ struct BulletStyleInitializer {
             {{609, 328, 0, 275, bullet_palette[10]}},
             {{610, 329, 0, 278, bullet_palette[13]}},
             {{611, 330, 0, 281, bullet_palette[15]}},
-        }, 10.0f, 1, 6, 12, 0 };
+        }, 10.0f, 1, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 46
         bullet_styles[46] = { 331, {
             {{612, 0, 0, 284, 2}},
             {{613, 0, 0, 287, 6}},
             {{614, 0, 0, 290, 10}},
             {{615, 0, 0, 293, 13}},
-        }, 28.0f, 0, 6, 60, 0 };
+        }, 28.0f, 0, BulletCancelBehavior::color_entry_script, 60, 0 };
         // Type 47
         bullet_styles[47] = { 332, {
             {{612, 0, 0, 284, 2}},
             {{613, 0, 0, 287, 6}},
             {{614, 0, 0, 290, 10}},
             {{615, 0, 0, 293, 13}},
-        }, 28.0f, 0, 6, 60, 0 };
+        }, 28.0f, 0, BulletCancelBehavior::color_entry_script, 60, 0 };
         // Type 48
         bullet_styles[48] = { 325, {
             {{576, 323, 0, 260, bullet_palette[0]}},
@@ -782,7 +782,7 @@ struct BulletStyleInitializer {
             {{581, 328, 0, 275, bullet_palette[10]}},
             {{582, 329, 0, 278, bullet_palette[13]}},
             {{583, 330, 0, 281, bullet_palette[15]}},
-        }, 7.0f, 2, 6, 12, 0 };
+        }, 7.0f, 2, BulletCancelBehavior::color_entry_script, 12, 0 };
         // Type 49
         bullet_styles[49] = { 326, {
             {{584, 323, 0, 260, bullet_palette[0]}},
@@ -793,7 +793,7 @@ struct BulletStyleInitializer {
             {{589, 328, 0, 275, bullet_palette[10]}},
             {{590, 329, 0, 278, bullet_palette[13]}},
             {{591, 330, 0, 281, bullet_palette[15]}},
-        }, 7.0f, 2, 6, 12, 0 };
+        }, 7.0f, 2, BulletCancelBehavior::color_entry_script, 12, 0 };
     }
 };
 BulletStyleInitializer initialize_bullet_styles;

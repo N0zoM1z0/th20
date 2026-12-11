@@ -26,7 +26,7 @@ std::int32_t Bullet::type() const { return bullet_type; }
 std::int32_t Bullet::color_index() const { return bullet_color_index; }
 std::int32_t bullet_animation_script(Animation* animation, std::int32_t script) {
     Bullet* bullet = static_cast<Bullet*>(animation->user_data);
-    if (static_cast<std::int32_t>(bullet_styles[bullet->type()].colors[0].words[0]) >= 0)
+    if (static_cast<std::int32_t>(bullet_styles[bullet->type()].colors[0].words[BulletColorStyle::first_remap_index]) >= 0)
         return static_cast<std::int32_t>(bullet_styles[bullet->type()].colors[bullet->color_index()].words[script]);
     else
         return script;

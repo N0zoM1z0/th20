@@ -258,26 +258,26 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->style=&bullet_styles[shot.type];
     bullet->color=0xffd08080u;
     switch(bullet_styles[shot.type].cancel_type) {
-      case 0: bullet->cancel_script=static_cast<int>(shot.color)*2+6;break;
-      case 1:
+      case BulletCancelBehavior::color_index_pair: bullet->cancel_script=static_cast<int>(shot.color)*2+6;break;
+      case BulletCancelBehavior::per_color_script:
         // Original +0xAFA MOV reads a real writable eight-word map at
         // 0x005AEFF8, not the raw shot.color integer.
         bullet->cancel_script=bullet_cancel_scripts_by_color[shot.color];
         break;
-      case 2: bullet->cancel_script=-1;bullet->flags.bits|=0x10u;break;
-      case 3: bullet->cancel_script=18;break;
-      case 4: bullet->cancel_script=8;break;
-      case 6:
+      case BulletCancelBehavior::no_cancel_script: bullet->cancel_script=-1;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_script_12: bullet->cancel_script=18;break;
+      case BulletCancelBehavior::fixed_script_08: bullet->cancel_script=8;break;
+      case BulletCancelBehavior::color_entry_script:
         // Original +0xB48/+0xB74 sign-extends the *stored Bullet type*
         // at +0x4C, not the 32-bit ShotParameters.type, before each
         // independently indexed 0x158-byte style/palette read.
-        bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[3];
-        bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[4];
+        bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::cancel_script_index];
+        bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::graze_color_index];
         bullet->flags.bits|=0x10u;break;
-      case 7: bullet->cancel_script=263;bullet->flags.bits|=0x10u;break;
-      case 8: bullet->cancel_script=266;bullet->flags.bits|=0x10u;break;
-      case 9: bullet->cancel_script=269;bullet->flags.bits|=0x10u;break;
-      case 10: bullet->cancel_script=278;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_script_107: bullet->cancel_script=263;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_script_10a: bullet->cancel_script=266;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_script_10d: bullet->cancel_script=269;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_script_116: bullet->cancel_script=278;bullet->flags.bits|=0x10u;break;
     }
     bullet->flags.bits &= ~0x1800u;
     bullet->draw_group=bullet_styles[shot.type].draw_group;
