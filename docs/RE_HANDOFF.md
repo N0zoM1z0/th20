@@ -1087,3 +1087,9 @@ The 42-byte active predicate now belongs to BombController itself,
 and the three Card consumers use that same owner instead of disconnected
 views. All 56 affected prior/bridge units in 22 providers passed, plus
 the new update body. Evidence: .analysis/gptweb-bomb-update/.
+
+BombController::can_start at 0x004780A0 now strictly matches all 131
+bytes and nine relocation fields. The actual short-circuit condition
+checks the Context PlayerRecord bomb count, controller active state,
+current FrontInf dialogue and Context EnemyController count. This closes
+one of the remaining direct calls in the 4,043-byte Player state frame.

@@ -2208,3 +2208,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00477C20,th20::BombController::update,130,matching,100.00,bomb_controller_update,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
 0x00477FB0,th20::BombController::update_callback,13,matching,100.00,bomb_controller_update_callback,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
 0x00477FC0,th20::BombController::draw_callback,13,matching,100.00,bomb_controller_draw_callback,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
+0x004780A0,th20::BombController::can_start,131,matching,100.00,bomb_controller_can_start,GPTWEB/BOMB-CAN-START; original Player state callers and HUD receiver; full locked compiler replay

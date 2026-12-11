@@ -55294,3 +55294,23 @@ relocations = [
   { offset = 0x61, type = "REL32", symbol = "?finish@BombController@th20@@QAEHXZ", target = 0x00477F00 },
   { offset = 0x75, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
 ]
+
+[units.bomb_controller_can_start]
+source = "src/BombControllerCanStart.cpp"
+object = "build/gptweb-player-state-closure/BombControllerCanStart.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::BombController::can_start"]
+symbol = "?can_start@BombController@th20@@QAE_NXZ"
+target_address = 0x004780A0
+size = 131
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x17, type = "REL32", symbol = "?clamped_field_cc@PlayerRecord@th20@@QAEHXZ", target = 0x00477FF0 },
+  { offset = 0x23, type = "REL32", symbol = "?active@BombController@th20@@QBE_NXZ", target = 0x00478130 },
+  { offset = 0x30, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x39, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x3E, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0x4D, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x5C, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAUEnemyController@2@XZ", target = 0x00412730 },
+  { offset = 0x63, type = "REL32", symbol = "?count@EnemyController@th20@@QBEHXZ", target = 0x00478080 },
+]

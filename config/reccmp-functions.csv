@@ -2750,3 +2750,4 @@ th20::StageBackgroundScriptState::draw_inline_animations_for_layer,0x00474780,fu
 th20::BombController::update,0x00477C20,function
 th20::BombController::update_callback,0x00477FB0,function
 th20::BombController::draw_callback,0x00477FC0,function
+th20::BombController::can_start,0x004780A0,function
