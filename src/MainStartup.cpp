@@ -4,7 +4,7 @@
 #include "NativeWindowFrameScheduleView.hpp"
 #include "NativeCardClockViews.hpp"
 #include "NativeGlyphFontResources.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "FunctionChainController.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
@@ -33,11 +33,9 @@ struct NativeFrameGraphicsView {
     void frame_recover_4dd840();
 };
 
-// These native allocator specializations require the complete renderer owner.
-// Its 0x7D40E94-byte storage and construction/destruction are still open.
-// Declare the actual boundaries without generating new/delete for a borrowed view.
-template<> AnimationPoolOwner* DiagnosticAllocator::allocate_object<AnimationPoolOwner>(const char*);
-template<> void DiagnosticAllocator::release_object<AnimationPoolOwner>(AnimationPoolOwner*);
+// These specializations own the complete native renderer, not the borrowed view.
+extern template AnimationRendererStorage* DiagnosticAllocator::allocate_object<AnimationRendererStorage>(const char*);
+extern template void DiagnosticAllocator::release_object<AnimationRendererStorage>(AnimationRendererStorage*);
 extern template void DiagnosticAllocator::release_object<FunctionChainController>(FunctionChainController*);
 
 std::int32_t WINAPI game_main(HINSTANCE instance, HINSTANCE, LPSTR, int) {
@@ -83,7 +81,7 @@ restart:
         goto cleanup;
     process_chain = process_allocator->allocate_object<FunctionChainController>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:172 FuncCtrlInf");
-    current_animation_pool = process_allocator->allocate_object<AnimationPoolOwner>(
+    current_animation_pool = process_allocator->allocate_object<AnimationRendererStorage>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:173 SprtCtrlInf");
     if (!process_graphics.windowed() || process_graphics.uses_desktop_display_mode()) {
         WINNLSEnableIME(nullptr, FALSE);
@@ -217,7 +215,7 @@ retire:
     process_chain = nullptr;
 cleanup:
     process_sound.shutdown();
-    process_allocator->release_object(current_animation_pool);
+    process_allocator->release_object(static_cast<AnimationRendererStorage*>(current_animation_pool));
     current_animation_pool = nullptr;
     if (process_graphics.resource_19c) {
         process_graphics.resource_19c->Release();

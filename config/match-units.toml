@@ -26048,13 +26048,13 @@ relocations = [
 source = "src/AnimationPoolDestructor138.cpp"
 object = "build/gpt61-player-state-canonical/AnimationPoolDestructor138.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeAnimationPoolDestructorLayout::~NativeAnimationPoolDestructorLayout"]
-symbol = "??1NativeAnimationPoolDestructorLayout@th20@@QAE@XZ"
+functions = ["th20::AnimationRendererStorage::~AnimationRendererStorage"]
+symbol = "??1AnimationRendererStorage@th20@@QAE@XZ"
 target_address = 0x00449260
 size = 138
 compare_size = 143
 relocations = [
- { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??1NativeAnimationPoolDestructorLayout@th20@@QAE@XZ", target = 0x005679A0 },
+ { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??1AnimationRendererStorage@th20@@QAE@XZ", target = 0x005679A0 },
  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
  { offset = 0x39, type = "REL32", symbol = "?renderer_index_449490@NativeRendererPoolSelector@th20@@QAEPAXH@Z", target = 0x00449490 },
  { offset = 0x40, type = "REL32", symbol = "?retire_all_renderer_44a3a0@th20@@YIXPAUNativeSpawnRendererView@1@@Z", target = 0x0044A3A0 },
@@ -59157,4 +59157,37 @@ relocations = [
   { offset = 0xAA0, type = "REL32", symbol = "?register_draw@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412360 },
   { offset = 0xAA8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xAAD, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+]
+
+[units.renderer_owner_allocate]
+source = "src/AnimationRendererLifetime.cpp"
+object = "build/gptweb-pool-lifetime/AnimationRendererLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<AnimationRendererStorage>"]
+symbol = "??$allocate_object@VAnimationRendererStorage@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVAnimationRendererStorage@1@PBD@Z"
+target_address = 0x00418830
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@AnimationRendererStorage@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0AnimationRendererStorage@th20@@QAE@XZ", target = 0x00447E00 },
+]
+
+[units.renderer_owner_release]
+source = "src/AnimationRendererLifetime.cpp"
+object = "build/gptweb-pool-lifetime/AnimationRendererLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::release_object<AnimationRendererStorage>"]
+symbol = "??$release_object@VAnimationRendererStorage@th20@@@DiagnosticAllocator@th20@@QAEXPAVAnimationRendererStorage@1@@Z"
+target_address = 0x00418730
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VAnimationRendererStorage@th20@@@std@@YAXQAVAnimationRendererStorage@th20@@@Z", target = 0x00418890 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]

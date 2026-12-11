@@ -1440,7 +1440,7 @@ th20::NativeGraphicsModeAction::set_mode_44f700
 th20::retire_all_renderer_44a3a0
 th20::NativeEventDescendantPoolView::update_descendants_44efc0
 th20::AnimationHandle::update_descendants_event_44f0d0
-th20::NativeAnimationPoolDestructorLayout::~NativeAnimationPoolDestructorLayout
+th20::AnimationRendererStorage::~AnimationRendererStorage
 th20::AnimationHandle::resolve_or_resident_44cf10
 th20::AnimationHandle::set_entry_callback_forward_44f100
 th20::particle_float_is_zero
@@ -2899,3 +2899,5 @@ th20::SoundInf::update_streams
 th20::RendererRecord::RendererRecord
 th20::RendererGroup::RendererGroup
 th20::AnimationRendererStorage::AnimationRendererStorage
+th20::DiagnosticAllocator::allocate_object<AnimationRendererStorage>
+th20::DiagnosticAllocator::release_object<AnimationRendererStorage>
