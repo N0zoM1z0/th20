@@ -2862,3 +2862,17 @@ th20::SoundInf::load_effect,0x00427050,function
 th20::find_wave_chunk,0x004283B0,function
 th20::SoundInf::initialize,0x004263E0,function
 th20::SoundInf::SoundInf,0x00425D70,function
+th20::WaveReader::file_position,0x0045BCC0,function
+th20::WaveReader::reopen,0x0045AF40,function
+th20::CSound::reopen,0x0045AF10,function
+th20::CSound::get_buffer,0x0045A460,function
+th20::CSound::get_free_buffer,0x0045A4A0,function
+th20::CSound::reset_positions,0x0045B410,function
+th20::CSound::fade_out,0x004262F0,function
+th20::SoundInf::fade_out,0x00426330,function
+th20::CSound::pause,0x0045ACF0,function
+th20::CSound::set_volume,0x0045B9B0,function
+th20::CSound::play,0x0045ADD0,function
+th20::SoundEffectChannel::play,0x00426EF0,function
+th20::SoundInf::find_track,0x00428420,function
+th20::CSound::resume,0x0045BBE0,function

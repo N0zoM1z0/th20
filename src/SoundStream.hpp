@@ -27,6 +27,10 @@ public:
     HRESULT open_file(const char*, TrackFormat*, DWORD);
     HRESULT read(BYTE*, DWORD, DWORD*);
     HRESULT reset(bool loop, DWORD offset);
+    HRESULT reopen(TrackFormat*, DWORD);
+    DWORD file_position();
+    DWORD saved_position() const;
+    TrackFormat* get_format() const;
 };
 
 class CSound {
@@ -36,6 +40,16 @@ public:
     virtual HRESULT reset(DWORD offset);
 
     HRESULT stop(std::int32_t close_file);
+    IDirectSoundBuffer* get_buffer(DWORD index);
+    IDirectSoundBuffer* get_free_buffer();
+    WaveReader* get_wave() const;
+    HRESULT reset_positions();
+    void fade_out(float seconds);
+    HRESULT pause();
+    HRESULT resume();
+    HRESULT reopen(TrackFormat*, DWORD);
+    HRESULT set_volume(std::int32_t);
+    HRESULT play(DWORD priority, DWORD flags, DWORD offset);
     HRESULT restore_buffer(IDirectSoundBuffer*, BOOL*);
     HRESULT fill_buffer(IDirectSoundBuffer*, BOOL, DWORD);
 

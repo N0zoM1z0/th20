@@ -35,6 +35,7 @@ struct SoundEffectChannel {
     SoundEffectChannel() noexcept;
     void release();
     void bind_definition(std::int32_t id);
+    void play(std::int32_t pan);
     std::int32_t initialize_buffer();
     void stop();
     void set_pan(std::int32_t value);
