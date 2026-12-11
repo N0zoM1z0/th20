@@ -9,6 +9,7 @@ It is not a factory acceptance receipt.
 """
 from __future__ import annotations
 
+import collections
 import csv
 import hashlib
 import importlib.util
@@ -20,7 +21,11 @@ import sys
 import tomllib
 
 import pefile
-from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_OP_MEM
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_OP_IMM, CS_OP_MEM, CS_OP_REG
+from capstone.x86_const import (
+    X86_REG_EAX, X86_REG_EBP, X86_REG_ECX, X86_REG_EDX,
+    X86_REG_EDI, X86_REG_ESI, X86_REG_ESP,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -344,6 +349,221 @@ def verify_style_storage(image: pefile.PE, address: int) -> None:
     data, writable = initial_data(image, address, size)
     if not writable or data != bytes(size):
         raise ValueError(f"bullet_styles must have zero-initialized writable storage: {address:#x}")
+
+
+def materialize_style_records(
+    image: pefile.PE, entry: int, limit: int, table: int, palette: int,
+    memset: int, palette_values: tuple[int, ...],
+    stack_probe: int | None = None, receiver: int = 0,
+) -> tuple[bytes, int, collections.Counter]:
+    """Model only the observed stores and copies of the two style initializers.
+
+    This checks initialized data, not initializer code exactness. The modeled
+    external calls are limited to memset and the known stack-probe ABI.
+    """
+    extent = BULLET_STYLE_SIZE * BULLET_STYLE_COUNT
+    base = image.OPTIONAL_HEADER.ImageBase
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    decoder.detail = True
+    top = 0x70000000
+    regs = {X86_REG_ESP: top, X86_REG_EBP: 0, X86_REG_ECX: receiver,
+            X86_REG_ESI: 0, X86_REG_EDI: 0}
+    memory: dict[int, int] = {}
+    written: set[int] = set()
+    counts = collections.Counter()
+
+    def require(condition, reason):
+        if not condition:
+            raise ValueError(f"style initializer: {reason}")
+
+    def addr(operand):
+        mem = operand.mem
+        base_value = regs[mem.base] if mem.base else 0
+        index_value = regs[mem.index] if mem.index else 0
+        return (mem.disp + base_value + index_value * mem.scale) & 0xffffffff
+
+    def read(address):
+        require(address % 4 == 0, f"unaligned read {address:#x}")
+        if address in memory:
+            return memory[address]
+        if palette <= address < palette + 64:
+            counts["palette"] += 1
+            return palette_values[(address - palette) // 4]
+        section = image.get_section_by_rva(address - base)
+        require(section is not None and section.Name.rstrip(b"\0") == b".rdata",
+                f"unexpected read {address:#x}")
+        data = image.get_data(address - base, 4)
+        require(len(data) == 4, "truncated literal")
+        counts["literal"] += 1
+        return struct.unpack("<I", data)[0]
+
+    def write(address, value):
+        require(address % 4 == 0, f"unaligned write {address:#x}")
+        if table <= address < table + extent:
+            require(address not in written, f"duplicate output word {address:#x}")
+            written.add(address)
+        else:
+            require(top - 0x10000 <= address < top, f"unexpected write {address:#x}")
+        memory[address] = value & 0xffffffff
+
+    def get(operand):
+        if operand.type == CS_OP_IMM:
+            return operand.imm & 0xffffffff
+        if operand.type == CS_OP_REG:
+            return regs[operand.reg]
+        require(operand.type == CS_OP_MEM and operand.size == 4, "unsupported read operand")
+        return read(addr(operand))
+
+    def put(operand, value):
+        if operand.type == CS_OP_REG:
+            regs[operand.reg] = value & 0xffffffff
+        else:
+            require(operand.type == CS_OP_MEM and operand.size == 4, "unsupported write operand")
+            write(addr(operand), value)
+
+    reached_ret = False
+    length = 0
+    for instruction in decoder.disasm(image.get_data(entry - base, limit), entry):
+        require(instruction.address == entry + length, "noncontiguous instruction")
+        length += instruction.size
+        op, operands = instruction.mnemonic, instruction.operands
+        counts["instructions"] += 1
+        if op in ("mov", "movss"):
+            put(operands[0], get(operands[1]))
+        elif op == "lea":
+            put(operands[0], addr(operands[1]))
+        elif op == "push":
+            value = get(operands[0])
+            regs[X86_REG_ESP] -= 4
+            write(regs[X86_REG_ESP], value)
+        elif op == "pop":
+            put(operands[0], read(regs[X86_REG_ESP]))
+            regs[X86_REG_ESP] += 4
+        elif op == "imul":
+            require(len(operands) == 3, "unexpected imul form")
+            put(operands[0], get(operands[1]) * get(operands[2]))
+        elif op == "shl":
+            put(operands[0], get(operands[0]) << get(operands[1]))
+        elif op == "xor":
+            require(operands[0].type == operands[1].type == CS_OP_REG and
+                    operands[0].reg == operands[1].reg, "unexpected xor form")
+            put(operands[0], 0)
+        elif op == "add":
+            put(operands[0], get(operands[0]) + get(operands[1]))
+        elif op == "call":
+            require(operands[0].type == CS_OP_IMM, "indirect call")
+            target = operands[0].imm
+            if target == memset:
+                sp = regs[X86_REG_ESP]
+                dst, fill, count = (read(sp + j * 4) for j in range(3))
+                require(fill == 0 and 0 < count <= BULLET_STYLE_SIZE and count % 4 == 0,
+                        "unexpected memset arguments")
+                for address in range(dst, dst + count, 4):
+                    write(address, 0)
+                counts["memset"] += 1
+                regs[X86_REG_EAX] = dst
+                # The cdecl callee may clobber the other volatile registers.
+                regs.pop(X86_REG_ECX, None)
+                regs.pop(X86_REG_EDX, None)
+            elif stack_probe is not None and target == stack_probe:
+                count = regs[X86_REG_EAX]
+                require(0 < count < 0x10000, "unexpected stack-probe size")
+                regs[X86_REG_ESP] -= count
+                counts["stack_probe"] += 1
+            else:
+                raise ValueError(f"style initializer: unexpected call {target:#x}")
+        elif op == "rep movsd":
+            count = regs[X86_REG_ECX]
+            require(count == BULLET_STYLE_SIZE // 4, "unexpected record copy size")
+            for j in range(count):
+                write(regs[X86_REG_EDI] + j * 4, read(regs[X86_REG_ESI] + j * 4))
+            regs[X86_REG_EDI] += 4 * count
+            regs[X86_REG_ESI] += 4 * count
+            regs[X86_REG_ECX] = 0
+            counts["record_copy"] += 1
+        elif op == "ret":
+            require(not operands and regs[X86_REG_ESP] == top and regs[X86_REG_EBP] == 0,
+                    "unbalanced initializer return")
+            reached_ret = True
+            break
+        else:
+            raise ValueError(f"style initializer: unsupported {op} at {instruction.address:#x}")
+
+    require(reached_ret, "missing return")
+    require(written == set(range(table, table + extent, 4)), "incomplete output")
+    data = struct.pack(f"<{extent // 4}I", *(memory[a] for a in range(table, table + extent, 4)))
+    return data, length, counts
+
+
+def verify_initialized_styles(native, candidate, globals_by_name, map_symbols, style_base):
+    """Verify palette ownership, CRT entry and all initialized BulletStyle fields."""
+    native_palette, native_initializer, native_slot = 0x005AF018, 0x00401280, 0x0056C3E4
+    if (globals_by_name.get("bullet_palette") != {native_palette} or
+            globals_by_name.get("bullet_styles") != {style_base}):
+        raise ValueError("missing independently recovered style/palette anchors")
+
+    def owner(name, prefix=False):
+        addresses = [a for a, names in map_symbols.items()
+                     for symbol in names
+                     if (symbol.startswith(name) if prefix else symbol == name)]
+        if len(addresses) != 1:
+            raise ValueError(f"ambiguous linked style initialization owner: {name}")
+        return addresses[0]
+
+    def read(image, address, size):
+        return image.get_data(address - image.OPTIONAL_HEADER.ImageBase, size)
+
+    linked_table = owner(BULLET_STYLES)
+    linked_palette = owner("?bullet_palette@th20@@3PAIA")
+    constructor = owner("??0BulletStyleInitializer@", prefix=True)
+    receiver = owner("?initialize_bullet_styles@", prefix=True)
+    wrapper = owner("??__Einitialize_bullet_styles@", prefix=True)
+    slot = owner("?initialize_bullet_styles$initializer$", prefix=True)
+    original = initial_data(native, native_palette, 64)
+    if not original[1] or initial_data(candidate, linked_palette, 64) != original:
+        raise ValueError("style palette bytes or writable storage differ")
+    if highlow_offsets(native, native_palette, 64) or highlow_offsets(candidate, linked_palette, 64):
+        raise ValueError("unexpected palette relocation")
+    for image, address, initializer in ((native, native_slot, native_initializer),
+                                        (candidate, slot, wrapper)):
+        if (read(image, address, 4) != struct.pack("<I", initializer) or
+                highlow_offsets(image, address, 4) != {0}):
+            raise ValueError("style initializer is not registered in its CRT slot")
+
+    # The current natural C++ initialization object has a generated wrapper
+    # calling its constructor. Check both roles, not just a table-shaped blob.
+    raw = read(candidate, wrapper, 16)
+    if (len(raw) != 16 or raw[:4] != bytes.fromhex("558becb9") or raw[8] != 0xe8 or
+            raw[13:] != bytes.fromhex("905dc3") or
+            struct.unpack_from("<I", raw, 4)[0] != receiver or
+            wrapper + 13 + struct.unpack_from("<i", raw, 9)[0] != constructor or
+            highlow_offsets(candidate, wrapper, 16) != {4}):
+        raise ValueError("linked style initializer wrapper differs")
+
+    # The second pass substitutes palette values only in this interpreter's
+    # memory model, never in the target or candidate PE. It distinguishes the
+    # actual 479 palette reads from hard-coded colors that happen to agree.
+    for label, colors in (
+        ("native palette", struct.unpack("<16I", original[0])),
+        ("alternate palette", tuple(0x12340000 + i for i in range(16))),
+    ):
+        expected, native_size, native_counts = materialize_style_records(
+            native, native_initializer, 38669, style_base, native_palette,
+            0x00544760, colors,
+        )
+        actual, linked_size, linked_counts = materialize_style_records(
+            candidate, constructor, 0x10000, linked_table, linked_palette,
+            owner("_memset"), colors, owner("__chkstk"), receiver,
+        )
+        if (native_size != 38669 or native_counts["instructions"] != 5126 or
+                native_counts["palette"] != 479 or native_counts["memset"] != 20 or
+                linked_counts["palette"] != 479 or expected != actual):
+            raise ValueError(f"initialized style data differs with {label}")
+        if label == "native palette" and hashlib.sha256(expected).hexdigest() != (
+                "35d796ee81e65835bbaebca3c537ab39d188f3b22941a2f27abba2baf09fa56e"):
+            raise ValueError("native style data differs from the independent prior audit")
+        print(f"initialized styles: {len(actual)}/{len(expected)} bytes; {label}; 479 palette reads")
+    print(f"style initialization body sizes: native {native_size}, linked {linked_size}; data proof only")
 
 
 # Exact linked symbol spellings and complete typed extents for the parent's
@@ -749,6 +969,7 @@ def main() -> int:
     verify_eh_contribution(
         native_image, candidate_image, eh_address, functions, unit_targets, map_symbols, aliases,
     )
+    verify_initialized_styles(native_image, candidate_image, globals_by_name, map_symbols, style_base)
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
@@ -766,6 +987,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (OSError, KeyError, TypeError, ValueError, struct.error) as error:
+    except (AssertionError, OSError, KeyError, TypeError, ValueError, struct.error) as error:
         print(f"FAIL: {error}")
         raise SystemExit(1)
