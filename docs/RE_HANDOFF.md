@@ -1196,3 +1196,9 @@ separate clock-scale lane +0x223C. Its two independent Enemy opcode
 consumers and the Marisa update establish the owner. The existing
 PlayerAccessors source now has a dedicated 29-byte strict unit, and
 all seven units in that provider pass.
+
+The Marisa update's additive Animation header closure is now fully
+validated: all 1,033 prior units in 309 source providers passed scoped
+cold replay, resuming only the missing providers after interrupted
+batches. No duplicate physical credit for the 29-byte Player scalar
+setter: the sole canonical unit is player_set_field_20ec.
