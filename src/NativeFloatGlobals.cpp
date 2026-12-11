@@ -1,6 +1,10 @@
 // Original shared .rdata float globals referenced by independent game systems.
 namespace th20 {
 extern const float native_one = 1.0f;
+// Original spread and spawn-position constants used by BulletEmitter.
+extern const float native_half = 0.5f;
+extern const float native_alternate_sign = -1.0f;
+extern const float native_origin_z = 0.1f;
 // Shared 2.0f divisor used by Player direction and Bullet boundary helpers.
 extern const float native_two = 2.0f;
 extern const float native_curve_path_end_time_571790 = 999999.0f;

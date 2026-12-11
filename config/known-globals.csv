@@ -51,3 +51,6 @@ address,name,module,confidence,evidence
 0x005C0240,th20::process_locks,LockRegistry,high,Native startup 0x00401240 calls the exact 0x00452E00 constructor on this 0x438-byte BSS owner; CRT slot 0x0056C3D8 follows script_random at 0x0056C3BC; independent canonical slot consumers.
 0x0056C8D0,th20::native_two,Constants,high,File-backed read-only float 2.0; independent canonical Player direction and Bullet motion consumers; other provisional names at the same address remain declarations only.
 0x005AE6E8,th20::sound_effect_definitions,SoundEffects,high,90 native writable 20-byte records; 0x00426390 scans the true base by id and 0x00426D70 reads signed cooldown at +0xA; typed source definition in SoundEffects.cpp.
+0x0056E0EC,th20::native_half,Constants,high,Native file-backed 0.5f used by alternating spread offsets and existing independent motion consumers; original BulletEmitter relocation anchors.
+0x0056E0F4,th20::native_alternate_sign,Constants,high,Native file-backed -1.0f used by the original alternating row and column heading calculations; original BulletEmitter relocation anchors.
+0x0056EF28,th20::native_origin_z,Constants,high,Native file-backed 0.1f assigned to the emitted Bullet position z lane; original BulletEmitter relocation anchors.
