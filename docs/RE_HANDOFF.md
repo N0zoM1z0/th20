@@ -1071,3 +1071,9 @@ Graphics clip/fog/depth/viewport operations and Animation::submit_draw
 rather than the earlier direct pool-draw adapter. All 212 bytes and 15
 relocation fields pass ordinary COFF replay. The object-layer draw caller
 already has its independent 1,119-byte exact unit.
+
+The Screen envelope callback at 0x004244C0 now matches all 1,318 bytes
+and 54 relocation fields. Natural unsigned count-to-float conversion
+restores the native compiler bias table and evaluation order; both
+axes consistently use the task's view_40, including the Y zero path.
+This supersedes the old 1,319-byte candidate and fixed-index hypothesis.

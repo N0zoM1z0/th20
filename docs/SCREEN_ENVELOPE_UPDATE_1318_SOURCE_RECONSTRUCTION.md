@@ -26,3 +26,14 @@ The current natural C++20 candidate compiles to **1319 bytes / 313 instructions*
 The exact helper boundaries used by this boss were rechecked with scoped canonical replay: Timer **21/21 units**, GameController **6/6 units**, and GameRandom **6/6 units**. In particular, the 40B/25B GameController gates, 22B Timer post-increment, 46B Timer comparison, 17B Timer fraction and 49B GameRandom bounded helper are all whole-function exact. This narrows the remaining reconstruction boundary to the 1318B boss itself rather than its existing callees.
 
 The adjacent 1040B mode-1 shake callback at `0x004249F0` has now been restored as a whole-function exact natural C++ implementation in the separate `screen_shake_update_1040` unit.
+
+## Complete ordinary COFF resolution
+
+The native release ratio converts the unsigned remaining count and duration
+directly to float. The locked compiler generates the original indexed
+double-bias conversion and SSE staging without explicit double locals.
+The zero/default Y branch also uses the task's view_40 for viewport 3;
+the prior fixed-index interpretation was incorrect. All 1,318 bytes and
+54 relocation fields (10 REL32, 44 DIR32) now pass strict replay.
+The native callback registration at 0x00423DCC identifies the authored
+ScreenInf mode-0 update. Evidence: .analysis/gptweb-screen-envelope/.

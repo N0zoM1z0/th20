@@ -11,7 +11,6 @@ extern GameController* current_game_controller;
 extern GameRandom progress_random;
 extern float native_texture_scale_5b8818;
 extern const float native_camera_min_z_56c8cc;
-extern const double native_unsigned_double_bias_56cdd0[2];
 
 std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
@@ -41,16 +40,12 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
                 static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20)+
                 static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_24)+
                 static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_28)) {
-                const std::int32_t remaining=static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20)+
-                    static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_24)+
-                    static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_28)-
-                    static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30);
-                double remaining_double=static_cast<double>(remaining)+
-                    native_unsigned_double_bias_56cdd0[static_cast<std::uint32_t>(remaining)>>31];
-                const std::int32_t duration=static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_28);
-                double duration_double=static_cast<double>(duration)+
-                    native_unsigned_double_bias_56cdd0[static_cast<std::uint32_t>(duration)>>31];
-                progress=static_cast<float>(remaining_double)/static_cast<float>(duration_double);
+                progress=static_cast<float>(
+                    reinterpret_cast<NativeScreenInf*>(task)->field_20+
+                    reinterpret_cast<NativeScreenInf*>(task)->field_24+
+                    reinterpret_cast<NativeScreenInf*>(task)->field_28-
+                    static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30))/
+                    static_cast<float>(reinterpret_cast<NativeScreenInf*>(task)->field_28);
             } else {
                 return 7;
             }
@@ -87,7 +82,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     switch (progress_random.bounded(3)) {
     case 0:
     default:
-        process_graphics.viewports[3].points[2].y=0.0f;
+        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
         process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
         process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
         process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
