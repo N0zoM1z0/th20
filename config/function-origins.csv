@@ -4140,19 +4140,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFAF0,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFB30,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFB90,authored,Notice,authored,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
-0x004DFC00,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; option.cpp:60 OptionTaskInf at caller 0x004E108F.
-0x004DFC50,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf constructor writes vptr 0x00572090 at 0x004DFC81; complete 189-byte body.
-0x004DFD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; OptionTaskInf destructor writes vptr 0x00572090 at 0x004DFD49; complete 152-byte body.
+0x004DFC00,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004DFC50,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004DFD20,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004DFDC0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00572090; 49-byte wrapper calls 0x004DFD20 and optionally sized delete(164).
 0x004DFE00,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2291-byte body; receiver 0x005BA830 loaded at 0x004DFF5B, call 0x004DFF60 to th20::SoundInf::request_effect at 0x00426D70; table 0x004E06F4 (6 slots), table 0x004E070C (10 slots), table 0x004E0734 (6 slots), table 0x004E074C (10 slots), table 0x004E0774 (6 slots), table 0x004E078C (6 slots)."
 0x004E07B0,authored,GameDiagnostics,authored,high,"docs/ORIGIN_GAME_JAPANESE_DIAGNOSTICS_REVIEW.md; complete 1670-byte body; options display with original game instructions; original string 0x0057228C at 0x004E0B48, call 0x004E0B4D to 0x0040DDD0."
-0x004E0E80,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 179-byte task registration; update registration 0x004E0E94, callback 0x004E0F60, member 0x004DFE00."
-0x004E0F40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E0F60,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004E0E94, callback 0x004E0F60, member 0x004DFE00."
-0x004E0F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E0F80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E0FC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004E1080,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 92-byte body; game/option.cpp:60 OptionTaskInf at 0x004E1084 to 0x004DFC00.
+0x004E0E80,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004E0F40,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004E0F60,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004E0F70,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004E0F80,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004E0FC0,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
+0x004E1080,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E10E0,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 187B PlayerRecord progress accumulator updater. Adds the requested amount, clears the sub-frame counter at the cap, clamps overflow to clamped_field_d8, emits sound 0x2E only while below the cap, and refreshes the FrontInf +0x6C seven-marker handles. All 143 non-relocation bytes match and all 11 native relocation targets resolve."
 0x004E11A0,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 172B PlayerRecord frame-tick for the +0xD0 sub-frame counter. Stops and clears at the d8 cap; otherwise accumulates the supplied tick, advances the +0xCC counter after three frames, and refreshes the FrontInf +0x6C marker group. All 140 non-relocation bytes match and all 8 native relocation targets resolve."
 0x004E1250,authored,PlayerRecord,authored,high,"CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md Complete native 188B PlayerRecord +0xB8 progress increment. Clears the +0xC0 accumulator when already at the cap, adds the requested amount, clamps overflow and resets the accumulator, then refreshes the FrontInf +0x50 marker group. All 152 non-relocation bytes match and all 9 native relocation targets resolve."

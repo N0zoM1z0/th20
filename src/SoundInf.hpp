@@ -58,6 +58,7 @@ struct SoundInf {
     void request_effect(std::int32_t id, std::int32_t pan);
     void request_effect_at(std::int32_t id, float x);
     void enqueue(std::int32_t type, std::int32_t argument, const char* name);
+    void queue_volume_update();
     IDirectSound8* get_direct_sound() const;
     std::int32_t ready() const;
     std::int32_t update_levels();

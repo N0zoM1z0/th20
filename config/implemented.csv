@@ -2979,3 +2979,13 @@ th20::Cursor::at_most
 th20::Cursor::at_least
 th20::AnimationFile::texture_record
 th20::format_notice_image
+th20::OptionTaskInf::OptionTaskInf
+th20::OptionTaskInf::~OptionTaskInf
+th20::DiagnosticAllocator::allocate_object<OptionTaskInf>
+th20::create_option_task
+th20::OptionTaskInf::initialize
+th20::option_update_callback
+th20::option_draw_callback
+th20::OptionTaskInf::change_state
+th20::SoundInf::queue_volume_update
+th20::OptionTaskInf::apply_volume

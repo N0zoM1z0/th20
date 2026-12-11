@@ -2,6 +2,7 @@
 #include "WindowState.hpp"
 #include "TitleInf.hpp"
 #include "NoticeInf.hpp"
+#include "OptionTaskInf.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "BulletCollisionHandle.hpp"
@@ -74,10 +75,7 @@ extern const char* title_demo_replays[4];
 extern std::int32_t title_saved_character;
 extern std::int32_t title_saved_shot;
 // Option and help screens, opened from the main menu.
-struct OptionTaskInf;
 struct HelpInf;
-// Creates the option task at POSITION (game/option.cpp, 0x004E1080).
-OptionTaskInf* create_option_task(const Vector3* position);
 // Creates the help task (game/help.cpp, 0x004BFC70).
 HelpInf* create_help_task();
 // Help task: 0x004E6770 reads its finished word (+0xA8); 0x004E6B10 sets +0xAC.
@@ -85,7 +83,6 @@ struct NativeTitleHelpTaskView {
     std::int32_t finished_4e6770();
     void set_field_ac_4e6b10(float value);
 };
-extern void* native_scene_task_5c60b8;
 extern void* native_scene_task_5c4d24;
 // Spell entry restored when the spell-practice list is re-entered.
 extern std::int32_t title_spell_selection;
@@ -1836,7 +1833,7 @@ std::int32_t TitleInf::update_options() {
         mode_timer = 0;
         break;
     case 1:
-        if (native_scene_task_5c60b8 == nullptr) {
+        if (current_option == nullptr) {
             set_mode(1);
             send_event_2(0);
         }
