@@ -38,6 +38,8 @@ DEPENDENCIES = [
     ROOT / "build/core141-canonical/BulletStyle.obj",
     ROOT / "build/core141-canonical/BulletValues.obj",
     ROOT / "build/core141-canonical/LockRegistry.obj",
+    ROOT / "build/core141-canonical/DiagnosticAllocator.obj",
+    ROOT / "build/core141-canonical/DebugMemoryResource.obj",
     ROOT / "build/core141-canonical/ShotMetadata.obj",
     ROOT / "build/core141-canonical/Timer.obj",
     ROOT / "build/core141-canonical/ClockScalar.obj",
