@@ -856,3 +856,12 @@ ECL calls independently identify the lookup. The 13-byte unwind span
 and 39-byte EH handler also structurally match the existing folded
 LaserController::draw contributions and their relocation destinations;
 no duplicate physical credit is claimed for these shared helpers.
+
+BulletController::draw_group at 0x0047DB70 now matches all 273 bytes in the
+focused LTCG link. Its natural C++14 rotation helper preserves the legacy
+argument order and writes into the caller's float local. The isolated C++20
+receiver uses /sdl- with /GS retained, eliminating the nonnative enhanced
+stack cookie. All five calls and three HIGHLOW fields pass, with the actual
+5,993-byte AnimationPoolOwner::draw owner linked. Shifted call/data owners
+are rejected. This is a linked diagnostic, not ordinary COFF credit. See
+[BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md).

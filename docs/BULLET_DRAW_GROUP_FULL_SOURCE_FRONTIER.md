@@ -194,3 +194,20 @@ floating-point spills remain in its maintained 283-byte version.
 The known exact 81-byte six-group orchestration parent is also
 a separate native interval and should not be double counted.
 See [the independently audited six original callees](ANGLE_ANIMATION_DRAW_ABI_EXACT_RECONSTRUCTION.md).
+
+## Mixed-language linked resolution
+
+The maintained draw loop now matches all 273 native bytes and the original
+20-byte frame in the focused mixed-language LTCG link. A natural C++14
+rotation helper computes the half-pi addition into the caller's float result.
+The reference output avoids a redundant return-value copy. C++20's enhanced
+SDL stack protection adds a cookie when the output address is taken; the
+isolated draw provider uses /sdl- while retaining /GS. The native routine has
+no cookie. The other focused providers retain their prior profiles.
+
+The direct-return helper yielded the right frame and 273-byte length but
+swapped the outgoing push and reload, so it was not accepted. All five call
+roles and three HIGHLOW fields pass independent replay, including the actual
+linked AnimationPoolOwner::draw body. Shifted draw and pi symbols fail.
+Ordinary COFF canonical acceptance remains separate. Evidence:
+`.analysis/gptweb-bullet-draw/`.

@@ -21,6 +21,8 @@ SOURCES = {
     "helper": ROOT / "src/BulletRunExtendedCommandsCxx14.cpp",
     "parent": ROOT / "src/BulletRunExtendedCommands.cpp",
     "reflection": ROOT / "src/BulletReflection.cpp",
+    "bullet_draw": ROOT / "src/BulletDrawGroup.cpp",
+    "bullet_draw_helper": ROOT / "src/BulletDrawRotationCxx14.cpp",
     "laser_rectangle_helper": ROOT / "src/LaserRectanglePolarCxx14.cpp",
     "laser_line_rectangle": ROOT / "src/LaserLineRectangleHits.cpp",
     "laser_infinite_rectangle": ROOT / "src/LaserInfiniteRectangleHits.cpp",
@@ -86,6 +88,8 @@ DEPENDENCIES = [
     ROOT / "build/gpt61-player-state-canonical/AnimationPoolAllocate.obj",
     ROOT / "build/native-view-index-owner/NativeViewIndexOwner.obj",
     ROOT / "build/gptweb-animation-vm-boss/AnimationUpdate39470-exact.obj",
+    ROOT / "build/gptweb-drawboss-session/AnimationDrawBoss-exact.obj",
+    ROOT / "build/gpt61-player-state-canonical/BulletDrawGroups.obj",
     ROOT / "build/gpt61-curve-rectangle/EnemyAnimation.obj",
     ROOT / "build/gpt61-player-state-canonical/AnimationSpriteAccess.obj",
     ROOT / "build/gpt61-player-state-canonical/RectangleCollisions.obj",
@@ -221,6 +225,8 @@ def main() -> int:
         "sound_loading": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "role_analysis": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
     }
+    profiles["bullet_draw"] = [flag for flag in profiles["parent"] if flag != "/sdl"] + ["/sdl-"]
+    profiles["bullet_draw_helper"] = profiles["helper"]
     profiles["laser_rectangle_helper"] = profiles["helper"]
     profiles["laser_line_rectangle"] = profiles["parent"]
     profiles["laser_infinite_rectangle"] = profiles["parent"]
@@ -267,8 +273,8 @@ def main() -> int:
 
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
-        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading", "bullet_style_data", "laser_line_rectangle", "laser_infinite_rectangle", "laser_rectangle_helper", "polygon_widths")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
-        link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/EXPORT:?count_rectangle_hits@LaserLineInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/EXPORT:?count_rectangle_hits@LaserInfiniteInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
+        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading", "bullet_style_data", "laser_line_rectangle", "laser_infinite_rectangle", "laser_rectangle_helper", "polygon_widths", "bullet_draw", "bullet_draw_helper")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
+        link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/EXPORT:?draw_group@BulletController@th20@@QAEHH@Z", "/EXPORT:?count_rectangle_hits@LaserLineInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/EXPORT:?count_rectangle_hits@LaserInfiniteInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
         link_log.write_text(result.stdout)

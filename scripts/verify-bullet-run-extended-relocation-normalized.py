@@ -1053,6 +1053,61 @@ def verify_graphics_lifetime(native, candidate, map_symbols):
 
 
 
+
+def verify_linked_bullet_draw(native, candidate, map_symbols, unit_targets, functions):
+    """Replay the entire draw loop with independently identified callee/data owners."""
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous Bullet draw owner: {symbol}")
+        return addresses[0]
+
+    ns, size = 0x0047DB70, 273
+    cs = linked("?draw_group@BulletController@th20@@QAEHH@Z")
+    a = native.get_data(ns - native.OPTIONAL_HEADER.ImageBase, size)
+    b = bytearray(candidate.get_data(cs - candidate.OPTIONAL_HEADER.ImageBase, size))
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    for body, start in ((a, ns), (b, cs)):
+        ins = list(decoder.disasm(bytes(body), start))
+        if (sum(i.size for i in ins) != size or
+                [(i.address - start, i.op_str) for i in ins if i.mnemonic == "ret"] != [(size - 3, "4")]):
+            raise ValueError("Bullet draw extent differs")
+    calls = (
+        (0x83, "??BAngle@th20@@QBEMXZ", 0x004292E0),
+        (0x8c, "?add_angles@th20@@YAMMM@Z", 0x00438600),
+        (0xa5, "?set_rotation@Animation@th20@@QAEXM@Z", 0x00450590),
+        (0xe1, "?set_scale_58@Animation@th20@@QAEXMM@Z", 0x004864F0),
+        (0xf4, "?draw@AnimationPoolOwner@th20@@QAEHPAVAnimation@2@@Z", 0x00443880),
+    )
+    if direct_call_targets(a, ns) != {off - 1: target for off, _, target in calls}:
+        raise ValueError("native Bullet draw call roles differ")
+    if direct_call_targets(b, cs) != {off - 1: linked(sym) for off, sym, _ in calls}:
+        raise ValueError("linked Bullet draw call roles differ")
+    for off, symbol, target in calls:
+        if target not in unit_targets.get(symbol, ()) and functions.get(symbol) != target:
+            raise ValueError(f"independent Bullet draw call anchor differs: {symbol}")
+        struct.pack_into("<i", b, off, target - ns - off - 4)
+    data = (
+        (0x67, "?native_pi@th20@@3MB", 0x0056E0F0, False),
+        (0x6f, "?native_two@th20@@3MB", 0x0056C8D0, False),
+        (0xef, "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", 0x005C0028, True),
+    )
+    if highlow_offsets(native, ns, size) != {r[0] for r in data} or highlow_offsets(candidate, cs, size) != {r[0] for r in data}:
+        raise ValueError("Bullet draw HIGHLOW fields differ")
+    for off, symbol, target, writable in data:
+        dest = linked(symbol)
+        if unit_targets.get(symbol) != {target}:
+            raise ValueError(f"independent Bullet draw data anchor differs: {symbol}")
+        if struct.unpack_from("<I", a, off)[0] != target or struct.unpack_from("<I", b, off)[0] != dest:
+            raise ValueError(f"Bullet draw data target differs: {symbol}")
+        expected = initial_data(native, target, 4)
+        if expected[1] != writable or initial_data(candidate, dest, 4) != expected:
+            raise ValueError(f"Bullet draw data differs: {symbol}")
+        struct.pack_into("<I", b, off, target)
+    if b != a:
+        raise ValueError("complete linked Bullet draw body differs")
+    print("linked Bullet draw group: 273/273 bytes; 5 REL32 and 3 HIGHLOW fields")
+
 def verify_linked_laser_rectangle_hits(native, candidate, map_symbols, functions, unit_targets):
     """Replay the full two derived methods and their real virtual dispatch slots."""
     def linked(symbol):
@@ -1441,6 +1496,7 @@ def main() -> int:
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
+    verify_linked_bullet_draw(native_image, candidate_image, map_symbols, unit_targets, functions)
     verify_linked_laser_rectangle_hits(native_image, candidate_image, map_symbols, functions, unit_targets)
     verify_linked_cancel_handles(native_image, candidate_image, map_symbols)
     verify_linked_animation_vm(native_image, candidate_image, map_symbols, receipt)
