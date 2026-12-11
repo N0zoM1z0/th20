@@ -123,7 +123,9 @@ HRESULT CSound::fill_buffer(IDirectSoundBuffer* buffer, BOOL repeat, DWORD offse
     result = buffer->Lock(0, buffer_size, reinterpret_cast<void**>(&data), &length, nullptr, nullptr, 0);
     if (FAILED(result))
         return result;
-    wave->reset(false, offset);
+    {
+        wave->reset(false, offset);
+    }
     result = wave->read(data, length, &actual);
     if (FAILED(result))
         return result;

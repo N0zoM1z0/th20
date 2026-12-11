@@ -59354,3 +59354,78 @@ relocations = [
   { offset = 0xB7C, type = "DIR32", symbol = "$LN14", target = 0x004278C6 },
   { offset = 0xB80, type = "DIR32", symbol = "$LN87", target = 0x004280AA },
 ]
+
+[units.sound_buffer_fill]
+source = "src/SoundStreamIO.cpp"
+object = "build/gptweb-startup-next/SoundStreamIO.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::CSound::fill_buffer"]
+symbol = "?fill_buffer@CSound@th20@@QAEJPAUIDirectSoundBuffer@@HK@Z"
+target_address = 0x0045A240
+size = 540
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x42, type = "REL32", symbol = "?restore_buffer@CSound@th20@@QAEJPAUIDirectSoundBuffer@@PAH@Z", target = 0x0045B780 },
+  { offset = 0xA4, type = "REL32", symbol = "?reset@WaveReader@th20@@QAEJ_NK@Z", target = 0x0045B5F0 },
+  { offset = 0xC2, type = "REL32", symbol = "?read@WaveReader@th20@@QAEJPAEKPAK@Z", target = 0x0045AFF0 },
+  { offset = 0x116, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x153, type = "REL32", symbol = "?reset@WaveReader@th20@@QAEJ_NK@Z", target = 0x0045B5F0 },
+  { offset = 0x187, type = "REL32", symbol = "?read@WaveReader@th20@@QAEJPAEKPAK@Z", target = 0x0045AFF0 },
+  { offset = 0x1E5, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x212, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_handle_notification]
+source = "src/SoundNotification.cpp"
+object = "build/gptweb-poll-closure/SoundNotification.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StreamingSound::handle_notification"]
+symbol = "?handle_notification@StreamingSound@th20@@QAEJH@Z"
+target_address = 0x0045A580
+size = 1310
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?handle_notification@StreamingSound@th20@@QAEJH@Z", target = 0x0056884D },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x5B, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x60, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x69, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0xFF, type = "DIR32", symbol = "$SG177928", target = 0x0056E9E8 },
+  { offset = 0x104, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x131, type = "REL32", symbol = "?restore_buffer@CSound@th20@@QAEJPAUIDirectSoundBuffer@@PAH@Z", target = 0x0045B780 },
+  { offset = 0x13F, type = "DIR32", symbol = "$SG177931", target = 0x0056E9F8 },
+  { offset = 0x144, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x170, type = "REL32", symbol = "?fill_buffer@CSound@th20@@QAEJPAUIDirectSoundBuffer@@HK@Z", target = 0x0045A240 },
+  { offset = 0x17E, type = "DIR32", symbol = "$SG177935", target = 0x0056EA30 },
+  { offset = 0x183, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x1F3, type = "DIR32", symbol = "$SG177938", target = 0x0056EA70 },
+  { offset = 0x1F8, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x21C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x24D, type = "REL32", symbol = "?read@WaveReader@th20@@QAEJPAEKPAK@Z", target = 0x0045AFF0 },
+  { offset = 0x25B, type = "DIR32", symbol = "$SG177945", target = 0x0056EAA8 },
+  { offset = 0x260, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x2A7, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x315, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x34D, type = "REL32", symbol = "?reset@WaveReader@th20@@QAEJ_NK@Z", target = 0x0045B5F0 },
+  { offset = 0x35B, type = "DIR32", symbol = "$SG177951", target = 0x0056EAE8 },
+  { offset = 0x360, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x38B, type = "REL32", symbol = "?read@WaveReader@th20@@QAEJPAEKPAK@Z", target = 0x0045AFF0 },
+  { offset = 0x399, type = "DIR32", symbol = "$SG177954", target = 0x0056EB2C },
+  { offset = 0x39E, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x449, type = "DIR32", symbol = "$SG177957", target = 0x0056EB70 },
+  { offset = 0x44E, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x4F9, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x514, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_stream_change_track]
+source = "src/SoundStreamRecreate.cpp"
+object = "build/gptweb-sound-poll/SoundStreamRecreate.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StreamingSound::change_track"]
+symbol = "?change_track@StreamingSound@th20@@QAEJPAUTrackFormat@2@@Z"
+target_address = 0x0045BAB0
+size = 71
+relocations = [
+  { offset = 0x14, type = "REL32", symbol = "?elapsed_seconds@StreamingSound@th20@@QAENXZ", target = 0x0045BD10 },
+  { offset = 0x3B, type = "REL32", symbol = "?seek_seconds@StreamingSound@th20@@QAEXN@Z", target = 0x0045BEB0 },
+]

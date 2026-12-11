@@ -96,6 +96,7 @@ void StreamingSound::seek_seconds(double seconds) {
 }
 
 HRESULT StreamingSound::change_track(TrackFormat* track) {
+    [[maybe_unused]] HRESULT result = S_OK;
     double elapsed = elapsed_seconds();
     wave->format = track;
     seek_seconds(elapsed);

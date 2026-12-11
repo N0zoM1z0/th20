@@ -2350,3 +2350,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004259A0,th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>,67,matching,100.00,sound_device_allocate,"GPTWEB/SOUND-DEVICE-CLASS-KEY; original class allocation preclear, typed constructor and complete relocation replay"
 0x0045B5F0,th20::WaveReader::reset,396,matching,100.00,sound_wave_reader_reset,"GPTWEB/WAVE-RESET-SEEK; original shared seek-result local, BSS and SetFilePointer import roles"
 0x004277F0,th20::SoundInf::poll,2909,matching,100.00,sound_poll,"GPTWEB/SOUND-POLL-CLOSURE; independently anchored native case table, message literals, callees and owned EH"
+0x0045A240,th20::CSound::fill_buffer,540,matching,100.00,sound_buffer_fill,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"
+0x0045A580,th20::StreamingSound::handle_notification,1310,matching,100.00,sound_handle_notification,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"
+0x0045BAB0,th20::StreamingSound::change_track,71,matching,100.00,sound_stream_change_track,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"

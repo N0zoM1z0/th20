@@ -78,7 +78,9 @@ HRESULT StreamingSound::handle_notification(BOOL repeat) {
                 }
             }
         }
-        buffers[0]->Unlock(first, length, nullptr, 0);
+        {
+            buffers[0]->Unlock(first, length, nullptr, 0);
+        }
         result = buffers[0]->GetCurrentPosition(&current, nullptr);
         if (FAILED(result)) {
             ecl_diagnostic_hint("error : m_apDSBuffer[0]->GetCurrentPosition in HandleWaveStreamNotification\r\n");
@@ -101,6 +103,8 @@ done:
 
 DWORD WINAPI sound_notification_thread(void*) {
     BOOL done = FALSE;
+    // Native worker initializes this flag and retains the notification HRESULT.
+    [[maybe_unused]] BOOL initial_flag = TRUE;
     while (!done) {
         DWORD result = MsgWaitForMultipleObjects(1, &process_sound.notification, FALSE, INFINITE, QS_ALLINPUT & ~QS_SENDMESSAGE);
         if (!process_sound.stream)
@@ -109,7 +113,7 @@ DWORD WINAPI sound_notification_thread(void*) {
         case WAIT_OBJECT_0:
             if (process_sound.stream && process_sound.stream->playing) {
                 process_sound.stream->busy = TRUE;
-                process_sound.stream->handle_notification(TRUE);
+                [[maybe_unused]] HRESULT result = process_sound.stream->handle_notification(TRUE);
                 process_sound.stream->busy = FALSE;
             }
             break;
