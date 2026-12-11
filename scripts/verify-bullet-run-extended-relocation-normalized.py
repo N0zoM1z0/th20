@@ -665,6 +665,62 @@ def verify_sound_cooldown_table(native, candidate, unit_targets, map_symbols):
     print("sound cooldown data: 1800/1800 bytes; true base +0xA in both queue bodies")
 
 
+def verify_parent_startup(native, candidate, functions, unit_targets, globals_by_name, map_symbols):
+    """Check the real startup contributions for the parent's RNG and lock state."""
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous startup owner: {symbol}")
+        return addresses[0]
+
+    def read(image, address, length):
+        data = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, length)
+        if len(data) != length:
+            raise ValueError(f"truncated startup data at {address:#x}")
+        return data
+
+    slots = []
+    for name, data_symbol, native_data, data_size, ctor_symbol, native_ctor, native_entry, native_slot, size, absolute in (
+        ("script_random", "?script_random@th20@@3UGameRandom@1@A", 0x005BA4A8, 28,
+         "??0GameRandom@th20@@QAE@I@Z", 0x00422C50, 0x00401120, 0x0056C3BC, 18, 6),
+        ("process_locks", "?process_locks@th20@@3VLockRegistry@1@A", 0x005C0240, 0x438,
+         "??0LockRegistry@th20@@QAE@XZ", 0x00452E00, 0x00401240, 0x0056C3D8, 16, 4),
+    ):
+        if (unit_targets.get(data_symbol) != {native_data} or
+                globals_by_name.get(name) != {native_data} or functions.get(ctor_symbol) != native_ctor):
+            raise ValueError(f"native startup ownership differs: {name}")
+        data = linked(data_symbol)
+        ctor = linked(ctor_symbol)
+        entry = linked(f"??__E{name}@th20@@YAXXZ")
+        slot = linked(f"?{name}$initializer$@th20@@3P6AXXZA")
+        slots.append((native_slot, slot))
+        relative = absolute + 5
+        original = read(native, native_entry, size)
+        observed = bytearray(read(candidate, entry, size))
+        for image, address, target, obj, initializer, registration, body in (
+            (native, native_entry, native_ctor, native_data, native_entry, native_slot, original),
+            (candidate, entry, ctor, data, entry, slot, observed),
+        ):
+            if (initial_data(image, obj, data_size) != (bytes(data_size), True) or
+                    highlow_offsets(image, obj, data_size)):
+                raise ValueError(f"startup storage differs: {name}")
+            if (read(image, registration, 4) != struct.pack("<I", initializer) or
+                    highlow_offsets(image, registration, 4) != {0}):
+                raise ValueError(f"startup CRT slot differs: {name}")
+            if (highlow_offsets(image, address, size) != {absolute} or
+                    struct.unpack_from("<I", body, absolute)[0] != obj or
+                    body[relative - 1] != 0xe8 or
+                    address + relative + 4 + struct.unpack_from("<i", body, relative)[0] != target):
+                raise ValueError(f"startup constructor binding differs: {name}")
+        struct.pack_into("<I", observed, absolute, native_data)
+        struct.pack_into("<i", observed, relative, native_ctor - (native_entry + relative + 4))
+        if original != observed:
+            raise ValueError(f"startup initializer bytes differ: {name}")
+    if not (slots[0][0] < slots[1][0] and slots[0][1] < slots[1][1]):
+        raise ValueError("random stream and lock registry CRT order differs")
+    print("parent startup: 34/34 initializer bytes, 8/8 CRT slot bytes; RNG/lock relative order matches")
+
+
 def verify_linked_laser_factory(native, candidate, unit_targets, globals_by_name, map_symbols):
     """Replay the existing exact factory unit in the actual parent link context."""
     unit = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]["laser_controller_create_laser"]
@@ -1058,6 +1114,7 @@ def main() -> int:
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
+    verify_parent_startup(native_image, candidate_image, functions, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
     print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
