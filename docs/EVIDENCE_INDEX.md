@@ -2093,3 +2093,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [LaserCurveInf::slot_08 natural C++ reconstruction frontier](LASER_CURVE_SLOT08_RECONSTRUCTION.md) — complete dispatch audit, compiler structural comparison, relocation and EH-tail ownership still open.
 
 - [Japanese text cache and asynchronous atlas submission](JAPANESE_TEXT_CACHE_RECONSTRUCTION.md) — typed extent ABI, complete cache and callback, independently verified literals and EH, and bounded outer callable support.
+
+- [ASCII per-character rendering](ASCII_GLYPH_RENDER_RECONSTRUCTION.md) — complete original 5639-byte renderer, four switch tables, shared geometry setters, font constants and EH-enabled PMR support.

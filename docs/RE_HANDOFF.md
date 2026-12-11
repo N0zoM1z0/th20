@@ -1752,5 +1752,14 @@ preserves the 274-byte measurement body. Capture construction and
 outer erased-callable support replay without additional authored
 credit. The inner empty-notification constructor remains 93 versus
 102 bytes. See [Japanese text cache reconstruction](JAPANESE_TEXT_CACHE_RECONSTRUCTION.md).
-The next larger ASCII target is the 5,639-byte text-line renderer at
-0x0046D300; the separate ASCII frame update remains nonexact.
+The 5,639-byte ASCII text-line renderer at 0x0046D300 is now exact
+(`5774971f`), including its 5,848-byte complete contribution and all
+224 relocation fields. The geometry setters at 0x00470B40 and
+0x00470E90 are exact (`d83ae6c2`); the X setter is a verified fold.
+See [ASCII per-character rendering](ASCII_GLYPH_RENDER_RECONSTRUCTION.md).
+The 87-byte EH-enabled PMR default constructor and two SDK callees
+now have canonical support units (`82b86c02`); no-EH COMDAT selection
+at link time is still open. The separate ASCII frame update remains
+251 versus 259 bytes; the original empty member's identity is unknown.
+The next useful work includes that update identity, nested empty-lambda
+forwarding, or the remaining ANM postload and graphics reset frontiers.
