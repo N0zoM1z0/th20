@@ -1395,3 +1395,5 @@ address,name,module,confidence,evidence
 0x00426840,th20::SoundInf::load_track_formats,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00427050,th20::SoundInf::load_effect,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x004283B0,th20::find_wave_chunk,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
+0x004263E0,th20::SoundInf::initialize,SoundStream,high,"GPTWEB/SOUND-INITIALIZATION; native constructor and startup, typed arrays and aggregate, EH and resource-name table verification"
+0x00425D70,th20::SoundInf::SoundInf,SoundStream,high,"GPTWEB/SOUND-INITIALIZATION; native constructor and startup, typed arrays and aggregate, EH and resource-name table verification"

@@ -2857,3 +2857,5 @@ th20::SoundEffectChannel::initialize_buffer
 th20::SoundInf::load_track_formats
 th20::SoundInf::load_effect
 th20::find_wave_chunk
+th20::SoundInf::initialize
+th20::SoundInf::SoundInf

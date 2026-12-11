@@ -2860,3 +2860,5 @@ th20::SoundEffectChannel::initialize_buffer,0x00426760,function
 th20::SoundInf::load_track_formats,0x00426840,function
 th20::SoundInf::load_effect,0x00427050,function
 th20::find_wave_chunk,0x004283B0,function
+th20::SoundInf::initialize,0x004263E0,function
+th20::SoundInf::SoundInf,0x00425D70,function

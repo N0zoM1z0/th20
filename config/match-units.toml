@@ -1093,9 +1093,9 @@ relocations = [
 ]
 
 [units.sound_request_construct]
-source = "src/SoundEffects.cpp"
-object = "build/core167-canonical/SoundEffects.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/Gd"]
+source = "src/SoundLoading.cpp"
+object = "build/core180-canonical/SoundLoading.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::SoundEffectRequest::SoundEffectRequest"]
 symbol = "??0SoundEffectRequest@th20@@QAE@XZ"
 target_address = 0x00425CE0
@@ -58187,4 +58187,75 @@ relocations = [
   { offset = 0x2EE, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x2F3, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
   { offset = 0x306, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_initialize]
+source = "src/SoundInitialization.cpp"
+object = "build/gptweb-sound-factory/SoundInitialization.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::initialize"]
+symbol = "?initialize@SoundInf@th20@@QAEHPAUHWND__@@@Z"
+target_address = 0x004263E0
+size = 890
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x42, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x54, type = "REL32", symbol = "?fill@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEXABUSoundEffectRequest@th20@@@Z", target = 0x00428F80 },
+  { offset = 0x5A, type = "DIR32", symbol = "$SG171481", target = 0x0056DC48 },
+  { offset = 0x60, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x65, type = "REL32", symbol = "??$allocate_object@USoundDeviceOwner@th20@@$$V@DiagnosticAllocator@th20@@QAEPAUSoundDeviceOwner@1@PBD@Z", target = 0x004259A0 },
+  { offset = 0x8B, type = "REL32", symbol = "?initialize@SoundDeviceOwner@th20@@QAEJPAUHWND__@@KKKK@Z", target = 0x0045AAA0 },
+  { offset = 0x94, type = "DIR32", symbol = "$SG171483", target = 0x0056DC8C },
+  { offset = 0x99, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x9E, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0xB7, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xBC, type = "REL32", symbol = "??$release_object@USoundDeviceOwner@th20@@@DiagnosticAllocator@th20@@QAEXPAUSoundDeviceOwner@1@@Z", target = 0x00425930 },
+  { offset = 0xD9, type = "REL32", symbol = "?get_direct_sound@SoundDeviceOwner@th20@@QBEPAUIDirectSound8@@XZ", target = 0x0040C300 },
+  { offset = 0xF5, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x11A, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x1E2, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x26A, type = "DIR32", symbol = "__imp__SetTimer@16", target = 0x0056C2C8 },
+  { offset = 0x295, type = "DIR32", symbol = "?sound_effect_files@th20@@3PAPBDA", target = 0x005AEDF0 },
+  { offset = 0x29F, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x2A4, type = "REL32", symbol = "?load_effect@SoundInf@th20@@QAEHHPBD@Z", target = 0x00427050 },
+  { offset = 0x2B2, type = "DIR32", symbol = "?sound_effect_files@th20@@3PAPBDA", target = 0x005AEDF0 },
+  { offset = 0x2B8, type = "DIR32", symbol = "$SG171488", target = 0x0056DCBC },
+  { offset = 0x2BD, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x2C2, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x2D8, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x2E0, type = "REL32", symbol = "?_Unchecked_begin@?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEPAUSoundEffectChannel@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x2EB, type = "REL32", symbol = "?_Unchecked_end@?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEPAUSoundEffectChannel@th20@@XZ", target = 0x00428C60 },
+  { offset = 0x31B, type = "REL32", symbol = "?initialize_buffer@SoundEffectChannel@th20@@QAEHXZ", target = 0x00426760 },
+  { offset = 0x351, type = "REL32", symbol = "?fill@?$array@PAUIDirectSoundBuffer@@$0EI@@std@@QAEXABQAUIDirectSoundBuffer@@@Z", target = 0x00428F60 },
+  { offset = 0x357, type = "DIR32", symbol = "$SG171490", target = 0x0056DCF4 },
+  { offset = 0x35C, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x361, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x370, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_construct]
+source = "src/SoundLoading.cpp"
+object = "build/core180-canonical/SoundLoading.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::SoundInf"]
+symbol = "??0SoundInf@th20@@QAE@XZ"
+target_address = 0x00425D70
+size = 573
+compare_size = 578
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0SoundInf@th20@@QAE@XZ", target = 0x005674F0 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x74, type = "REL32", symbol = "??0?$array@USoundEffectRequest@th20@@$0M@@std@@QAE@XZ", target = 0x00425BB0 },
+  { offset = 0x82, type = "REL32", symbol = "??0?$vector@UPreloadedTrack@th20@@V?$polymorphic_allocator@UPreloadedTrack@th20@@@pmr@std@@@std@@QAE@XZ", target = 0x004141C0 },
+  { offset = 0xB1, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0xC2, type = "REL32", symbol = "??0?$array@USoundEffectChannel@th20@@$0FK@@std@@QAE@XZ", target = 0x00425C70 },
+  { offset = 0xE5, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0xFD, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x116, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x127, type = "REL32", symbol = "??0?$array@USoundCommand@th20@@$0CA@@std@@QAE@XZ", target = 0x00425C10 },
+  { offset = 0x13D, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x155, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x16E, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x215, type = "REL32", symbol = "??A?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEAAUSoundEffectChannel@th20@@I@Z", target = 0x004260F0 },
+  { offset = 0x224, type = "REL32", symbol = "?bind_definition@SoundEffectChannel@th20@@QAEXH@Z", target = 0x00426390 },
 ]

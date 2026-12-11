@@ -604,9 +604,8 @@ void AnimationHandle::retire() {}
 Card::~Card() = default;
 void Card::finish_spell() { ++card_finish_spell_calls; }
 SoundInf process_sound;
-SoundEffectRequest::SoundEffectRequest() : id(0), count(0), pans{} {}
-SoundCommand::SoundCommand() : type(0), argument(0), stage(0), name{} {}
-SoundEffectChannel::SoundEffectChannel()
+SoundCommand::SoundCommand() noexcept : type(0), argument(0), stage(0), name{} {}
+SoundEffectChannel::SoundEffectChannel() noexcept
     : buffer(nullptr), cooldown(-1), definition(nullptr), id(0), pan(0), was_playing(0) {}
 SoundInf::SoundInf() noexcept = default;
 SoundInf::~SoundInf() = default;

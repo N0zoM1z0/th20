@@ -2307,3 +2307,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00426760,th20::SoundEffectChannel::initialize_buffer,214,matching,100.00,sound_channel_initialize_buffer,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00426840,th20::SoundInf::load_track_formats,71,matching,100.00,sound_load_track_formats,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00427050,th20::SoundInf::load_effect,784,matching,100.00,sound_load_effect,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
+0x004263E0,th20::SoundInf::initialize,890,matching,100.00,sound_initialize,"GPTWEB/SOUND-INITIALIZATION; native constructor and startup, typed arrays and aggregate, EH and resource-name table verification"
+0x00425D70,th20::SoundInf::SoundInf,573,matching,100.00,sound_construct,"GPTWEB/SOUND-INITIALIZATION; native constructor and startup, typed arrays and aggregate, EH and resource-name table verification"

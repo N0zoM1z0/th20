@@ -100,20 +100,14 @@ SoundEffectDefinition sound_effect_definitions[90] = {
     {89, 44, -2000, 0, 1, 1},
 };
 
-SoundEffectRequest::SoundEffectRequest() {
-    id = 0;
-    count = 0;
-    std::memset(pans, 0, sizeof pans);
-}
-
-SoundCommand::SoundCommand() {
+SoundCommand::SoundCommand() noexcept {
     type = 0;
     argument = 0;
     stage = 0;
     std::memset(name, 0, sizeof name);
 }
 
-SoundEffectChannel::SoundEffectChannel() {
+SoundEffectChannel::SoundEffectChannel() noexcept {
     buffer = nullptr;
     cooldown = -1;
     definition = nullptr;

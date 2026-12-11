@@ -11,10 +11,10 @@ extern void sound_log(const char*, ...);
 
 // Native startup constructs the 0x57E8-byte process sound owner at 0x005BA830.
 // Member constructors initialize the request, effect, and command arrays;
-// the original constructor then assigns each of the 90 effect-channel IDs.
+// the original constructor then binds each of the 90 effect-channel descriptors.
 SoundInf::SoundInf() noexcept {
     for (std::int32_t index = 0; index < 90; ++index)
-        effects[static_cast<std::size_t>(index)].id = index;
+        effects[static_cast<std::size_t>(index)].bind_definition(index);
 }
 
 SoundInf process_sound;

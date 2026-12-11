@@ -93,3 +93,4 @@ address,name,module,confidence,evidence
 0x005B66EE,th20::yu_mincho_available,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005B66F0,th20::native_glyph_fonts_5b66f0,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005B6748,th20::current_font_probe,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
+0x005AEDF0,th20::sound_effect_files,SoundStream,high,GPTWEB/SOUND-INITIALIZATION; 72 native pointer relocations and all terminated resource strings verified
