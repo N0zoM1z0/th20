@@ -11,5 +11,5 @@ BulletStyle bullet_styles[50];
 GameRandom script_random(0);
 
 // Native immutable zero vector shared by Bullet and Animation consumers.
-extern const Vector3 native_zero_position(0.0f, 0.0f, 0.0f);
+extern constinit const Vector3 native_zero_position = Vector3::zero();
 } // namespace th20
