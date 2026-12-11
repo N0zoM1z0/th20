@@ -1,6 +1,7 @@
 // Complete native Player state frame and seven-state protocol at 0x004F7430.
 // The 4072-byte contribution includes one NOP and seven switch pointers.
 // Independent relocation bindings remain incomplete; this owner is NONEXACT.
+#include "AnimationRuntimeOwner.hpp"
 #include "Player.hpp"
 #include "InputInf.hpp"
 #include "AnimationFile.hpp"
@@ -27,7 +28,7 @@ extern const float player_drop_target_y_56ed14;
 extern const Vector3 player_zero_motion_572664;
 
 std::int32_t Player::update_state_frame() {
-    native_view_index_owner_5c0028->set_view_index(view_index);
+    reinterpret_cast<NativeViewIndexOwner*>(current_animation_pool)->set_view_index(view_index);
     const std::int32_t input_view = process_input_inf->for_view(view_index);
     switch (state_value()) {
     case 6:

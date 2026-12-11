@@ -2,6 +2,7 @@
 // 0x00419A50. Uses true WindowState clock fields, actual 1/60 timing,
 // Win32 Sleep, screenshot scene and genuine Direct3D9 COM methods.
 // Original 0x00419A50 Window per-frame D3D9 present with pacing branch.
+#include "AnimationRuntimeOwner.hpp"
 #include "NativeWindowFrameScheduleView.hpp"
 #include "NativeCardClockViews.hpp"
 #include <windows.h>
@@ -18,7 +19,6 @@ struct NativeWindowPresentRenderer {
     void frame_lost_41dbe0();
     void frame_restored_41d9f0();
 };
-extern NativeWindowPresentRenderer* native_window_present_renderer_5c0028;
 extern D3DPRESENT_PARAMETERS native_window_d3d_parameters_5c4e24;
 extern std::int32_t native_window_present_status_5c586c;
 extern std::uint8_t native_window_frame_pacing_enabled_5c4f89;
@@ -49,10 +49,10 @@ void NativeWindowFrameScheduleView::present_paced_419a50() {
         IDirect3DDevice9* device=native_window_present_graphics_5c4d40.device_412730();
         if (device->Present(nullptr,nullptr,nullptr,nullptr)<0) {
             native_window_present_graphics_5c4d40.frame_recover_4dd840();
-            native_window_present_renderer_5c0028->frame_lost_41dbe0();
+            reinterpret_cast<NativeWindowPresentRenderer*>(current_animation_pool)->frame_lost_41dbe0();
             IDirect3DDevice9* reset_device=native_window_present_graphics_5c4d40.device_412730();
             reset_device->Reset(&native_window_d3d_parameters_5c4e24);
-            native_window_present_renderer_5c0028->frame_restored_41d9f0();
+            reinterpret_cast<NativeWindowPresentRenderer*>(current_animation_pool)->frame_restored_41d9f0();
             native_window_present_graphics_5c4d40.frame_complete_4dbd70();
             window_frame_initialize_41a2c0();
             native_window_present_status_5c586c=2;

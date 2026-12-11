@@ -1,3 +1,4 @@
+#include "AnimationRuntimeOwner.hpp"
 #include "StageResourceScriptAdapters.hpp"
 #include "AnimationFile.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -35,7 +36,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         state.mesh_phase_x[index] = 0.0f;
         state.mesh_phase_y[index] = 0.0f;
         state.mesh_timers[index] = 0;
-        native_view_index_owner_5c0028->set_view_index(index);
+        reinterpret_cast<NativeViewIndexOwner*>(current_animation_pool)->set_view_index(index);
         if (native_zero_56e0e8 < 112.0f) {
             auto* created = process_allocator->allocate_object<
                 RenderMesh, std::int32_t, std::int32_t, std::int32_t, std::int32_t>(

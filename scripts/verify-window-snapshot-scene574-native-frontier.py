@@ -53,7 +53,7 @@ CALL_ROLE={
 DATA_ROLE={
  '__ehhandler$':0x00567F76,
  '___security_cookie':0x005B25C0,
- '?native_window_capture_renderer_5c0028@':0x005C0028,
+ '?current_animation_pool@':0x005C0028,
  '?native_snapshot_input_bindings_5b889c@':0x005B889C,
  '?native_snapshot_options_5b87e8@':0x005B87E8,
  '?window_state@':0x005B6758,

@@ -190,7 +190,6 @@ template D3DXMATRIX* NativeDrawScratch<D3DXMATRIX>::get_first();
 NativeViewIndexOwner test_view_index_owner{};
 ViewportState source_camera_viewport{};
 Graphics process_graphics{};
-NativeViewIndexOwner* native_view_index_owner_5c0028 = &test_view_index_owner;
 AnimationPoolOwner* current_animation_pool =
     reinterpret_cast<AnimationPoolOwner*>(&test_view_index_owner);
 SpriteData stage_test_sprite_data{};
@@ -321,7 +320,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         state.mesh_phase_x[index] = 0.0f;
         state.mesh_phase_y[index] = 0.0f;
         state.mesh_timers[index] = 0;
-        native_view_index_owner_5c0028->set_view_index(index);
+        reinterpret_cast<NativeViewIndexOwner*>(current_animation_pool)->set_view_index(index);
     }
 }
 void stage_vm_interrupt_animations(StageResourceOwner& owner, std::uint32_t event) {

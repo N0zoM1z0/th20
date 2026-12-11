@@ -5,6 +5,7 @@
 // Screenshot binding id 4 is an even native input channel; the original
 // /Od emits the false mode test before testing the input table's +8B
 // (third 32-bit pointer) and falls back to zero if either rejects it.
+#include "AnimationRuntimeOwner.hpp"
 #include "NativeWindowFrameScheduleView.hpp"
 #include "NativeWindowCaptureRenderer.hpp"
 #include "InputState.hpp"
@@ -15,7 +16,6 @@
 #include <cstdint>
 namespace th20 {
 bool game_file_exists_4107a0(const char* filename);
-extern NativeWindowCaptureRenderer* native_window_capture_renderer_5c0028;
 extern InputButtonState* native_snapshot_input_bindings_5b889c[];
 extern std::uint32_t native_snapshot_options_5b87e8;
 extern const char native_snapshot_subdir_56caac[9];
@@ -28,7 +28,7 @@ int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
                                            const char* pattern, std::int32_t number);
 
 void NativeWindowFrameScheduleView::update_scene_419760() {
-    native_window_capture_renderer_5c0028->prepare_frame_41bfc0();
+    reinterpret_cast<NativeWindowCaptureRenderer*>(current_animation_pool)->prepare_frame_41bfc0();
     // The original x86 shifts index 4 left once as a BYTE offset (+8),
     // selecting the third four-byte input pointer, not array entry 8.
     std::uint32_t snapshot_trigger;

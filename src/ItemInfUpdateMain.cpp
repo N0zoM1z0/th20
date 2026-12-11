@@ -1,3 +1,4 @@
+#include "AnimationRuntimeOwner.hpp"
 #include "Item.hpp"
 #include "Session.hpp"
 #include "Player.hpp"
@@ -29,7 +30,7 @@ extern const float native_item_motion_divisor_56c8d8;
 extern const float native_screen_margin_8_56d7bc;
 std::uint32_t __fastcall animation_draw_enabled(Animation* animation);
 std::int32_t ItemInf::update_main() {
-    native_view_index_owner_5c0028->set_view_index(view_index);
+    reinterpret_cast<NativeViewIndexOwner*>(current_animation_pool)->set_view_index(view_index);
     special_count=0;
     processed=0;
 

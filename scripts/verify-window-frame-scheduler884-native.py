@@ -64,7 +64,7 @@ DATA_ROLES={
  '?native_frame_graphics_5c4d40@':0x005C4D40,
  '?native_scheduler_poll_56cd58@':0x0056CD58,
  '__imp__Sleep@4':0x0056C16C,
- '?native_frame_renderer_5c0028@':0x005C0028,
+ '?current_animation_pool@':0x005C0028,
  '?native_frame_present_5c4e24@':0x005C4E24,
  '?native_frame_status_5c586c@':0x005C586C,
  '__imp__timeBeginPeriod@4':0x0056C2D8,
