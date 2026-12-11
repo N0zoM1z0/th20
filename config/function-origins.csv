@@ -2168,8 +2168,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00479280,unknown,Bomb,review,pending,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x004792F0,compiler,CxxRuntime,exclude,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479320,compiler,CxxRuntime,exclude,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
-0x00479360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479860,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1456-byte body; receiver 0x005BA830 loaded at 0x00479B1A, call 0x00479B1F to th20::SoundInf::request_effect_at at 0x00426EB0."
+0x00479360,authored,Bomb,authored,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
+0x00479860,authored,Bomb,authored,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x00479E10,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479F90,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479FD0,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"

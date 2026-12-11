@@ -2784,3 +2784,5 @@ th20::ReimuBombOrb::initialize,0x0047A090,function
 th20::ReimuBombOrb::retire,0x00479E10,function
 th20::ReimuMotionView::add_orbit_radius,0x0047A210,function
 th20::ReimuDamageHandleView::set_position,0x004C1FF0,function
+th20::ReimuBombOrb::update,0x00479360,function
+th20::ReimuBomb::update,0x00479860,function

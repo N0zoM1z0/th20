@@ -1229,3 +1229,20 @@ fold of the existing EnemyController capacity head at 0x0045BCF0.
 The localized non-owning call views avoid expanding unrelated shared
 header regression scope; their final owner declaration unification
 remains open. Both new units passed in one cold object.
+
+The complete Reimu orb update (0x00479360, 1,279 bytes) and owner frame
+update (0x00479860, 1,456 bytes) now pass strict ordinary COFF replay.
+The native radius and speed arguments are staged directly from their
+literal pools; the two new 0.7f and 0.9f anchors have unique aligned
+read-only occurrences. Reusing the actual orb pointer across the
+activation and update loops restores the original 0x88 owner frame.
+The orb's target-acquisition condition gates only the refresh, not
+the subsequent stored-handle check. The owner retires an exhausted
+orb and continues to the next loop element, rather than merging the
+position-forwarding branch. Those real control-flow corrections close
+the remaining branch differences, with the native 0x98 orb frame.
+All 70/75 relocation fields match in two cold objects. Together with
+the earlier eleven lifecycle units and two leaves, both character
+factory definitions and the concrete Reimu virtual bodies are now
+present. The localized call views and full runtime linkage remain
+separate work. Evidence: .analysis/gptweb-reimu-bomb/.

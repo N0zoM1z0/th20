@@ -2236,3 +2236,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00479E10,th20::ReimuBombOrb::retire,371,matching,100.00,reimu_bomb_orb_retire,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A210,th20::ReimuMotionView::add_orbit_radius,34,matching,100.00,reimu_motion_add_orbit_radius,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
 0x004C1FF0,th20::ReimuDamageHandleView::set_position,51,matching,100.00,reimu_damage_handle_set_position,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
+0x00479360,th20::ReimuBombOrb::update,1279,matching,100.00,reimu_bomb_orb_update,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
+0x00479860,th20::ReimuBomb::update,1456,matching,100.00,reimu_bomb_update,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
