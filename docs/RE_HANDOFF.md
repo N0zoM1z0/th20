@@ -342,6 +342,40 @@ The only active function remains 0x0047DCF0. Factory still has no TH20
 replay worker or codegen_exact candidate. No whole-project cold replay
 or acceptance promotion was performed.
 
+The opcode-13 emission dependency now uses a dedicated
+GameRandomRange.cpp provider for the existing 44-byte range and
+signed_range functions, preserving /fp:strict and their original call
+anchors. Neither Item nor AnimationOperands is needed to supply these
+two symbols. All 24 affected units across the old and new providers
+pass strict local comparison (4,216 bytes); checkpoint 337eb619.
+
+The shared animation-pool pointer at 0x005C0028 now has one real null
+storage definition in NativeGameGlobals.cpp. Native main publishes it
+at 0x0041E99A and clears it at 0x0041EF7A. Four historical pointer
+spellings in view-index, window-present, frame-scheduling and capture
+consumers now borrow the same current_animation_pool pointer with
+their previously recovered view types; the seven changed canonical
+relocation names retain their original native addresses. All five
+affected existing units pass (2,032 bytes), and ItemInfUpdateMain,
+PlayerStateFrame4043 and StageResourceScriptAdapters compile in the
+private probe scope without new exact credit. The updated legacy
+window diagnostic could not complete its separate broader prerequisite
+checks because the unchanged WindowActiveRepeat31 canonical receipt
+is absent; the actual four changed window units were compared with
+fresh objects and all passed. The retired stage fixture was updated
+for the one pointer owner but not executed. Evidence is in
+.analysis/bullet-rng-range and .analysis/bullet-pool-owner.
+Checkpoint 3f3b6603.
+
+The complete focused parent, switch tables, EH and data replays still
+pass. The 51-provider diagnostic link has no unresolved references to
+the two random range functions or the shared animation-pool pointer;
+478 unresolved-symbol mentions (191 distinct reported symbols) remain
+elsewhere. Real startup publication and deeper animation/laser behavior
+are not established by these pointer definitions. No whole-graph replay
+was run and no new canonical exact credit is claimed. Keep the sole
+active function at 0x0047DCF0.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
