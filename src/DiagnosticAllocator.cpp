@@ -6,6 +6,11 @@ namespace th20 {
 // Preserve the original null storage until that startup path is executed.
 DiagnosticAllocator* process_allocator = nullptr;
 
+DiagnosticAllocator::DiagnosticAllocator()
+    : state_word_(0), resource_() {
+    state_word_ = 0;
+}
+
 DiagnosticAllocator::~DiagnosticAllocator() = default;
 
 void* DiagnosticAllocator::allocate_bytes(std::int32_t size, const char*) {

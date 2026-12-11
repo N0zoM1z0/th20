@@ -689,8 +689,8 @@ relocations = [
 ]
 
 [units.debug_resource_construct]
-source = "src/DebugMemoryResource.cpp"
-object = "build/core141-canonical/DebugMemoryResource.obj"
+source = "src/DiagnosticAllocator.cpp"
+object = "build/core141-canonical/DiagnosticAllocator.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/sdl"]
 functions = ["th20::DebugMemoryResource::DebugMemoryResource"]
 symbol = "??0DebugMemoryResource@th20@@QAE@XZ"
@@ -57054,4 +57054,16 @@ relocations = [
   { offset = 0x351, type = "REL32", symbol = "??1path@filesystem@std@@QAE@XZ", target = 0x0040E6C0 },
   { offset = 0x363, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
   { offset = 0x37E, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.diagnostic_allocator_construct]
+source = "src/DiagnosticAllocator.cpp"
+object = "build/core141-canonical/DiagnosticAllocator.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/sdl"]
+functions = ["th20::DiagnosticAllocator::DiagnosticAllocator"]
+symbol = "??0DiagnosticAllocator@th20@@QAE@XZ"
+target_address = 0x0041F5B0
+size = 53
+relocations = [
+  { offset = 0x21, type = "REL32", symbol = "??0DebugMemoryResource@th20@@QAE@XZ", target = 0x00418DB0 },
 ]

@@ -10,7 +10,7 @@ namespace th20 {
 // Equality always returns true. Process-global resource startup remains open.
 class DebugMemoryResource final : public std::pmr::memory_resource {
 public:
-    DebugMemoryResource();
+    DebugMemoryResource() = default;
     ~DebugMemoryResource() override;
 
 private:

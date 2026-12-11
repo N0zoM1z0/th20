@@ -244,7 +244,6 @@ bool pattern_drop_called = false;
 bool pattern_drop_bomb_mark = false;
 Vector3 pattern_drop_origin{};
 std::int32_t enemy_script_globals[4]{};
-DiagnosticAllocator::DiagnosticAllocator() : state_word_(0), resource_() {}
 RenderMesh::RenderMesh(std::int32_t columns_value, std::int32_t rows_value,
                        std::int32_t surface, std::int32_t view)
     : columns(columns_value), rows(rows_value), root(), strip_handles(nullptr),

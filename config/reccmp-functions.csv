@@ -2807,3 +2807,4 @@ th20::startup_dialog_procedure,0x0041ABE0,function
 th20::show_startup_dialog,0x0041AE70,function
 th20::initialize_instance_mutex,0x0041C020,function
 th20::WindowState::initialize_paths,0x0041B4F0,function
+th20::DiagnosticAllocator::DiagnosticAllocator,0x0041F5B0,function

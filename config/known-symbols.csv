@@ -1342,3 +1342,4 @@ address,name,module,confidence,evidence
 0x0041AE70,th20::show_startup_dialog,WindowApi,high,"GPTWEB/STARTUP-DIALOG; native startup call, actual Win32 callbacks and complete writable display tables; strict locked compiler replay"
 0x0041C020,th20::initialize_instance_mutex,WindowApi,high,"GPTWEB/STARTUP-INSTANCE; native main caller, actual mutex slot and User32/Kernel32 imports; complete locked compiler replay"
 0x0041B4F0,th20::WindowState::initialize_paths,WindowState,high,"GPTWEB/WINDOW-PATHS; original main caller, complete SDK path and string contributions, actual EH and locked compiler replay"
+0x0041F5B0,th20::DiagnosticAllocator::DiagnosticAllocator,DiagnosticAllocator,high,GPTWEB/ALLOCATOR-CONSTRUCT; native main allocation and embedded PMR value initialization; complete locked compiler replay

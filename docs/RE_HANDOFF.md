@@ -1356,3 +1356,17 @@ match their native constructor/append/parent/move boundaries. The
 204 affected WindowState units in 49 sources pass after resuming the
 interrupted replay without recompiling the fresh Title object.
 Evidence: .analysis/gptweb-window-startup/.
+
+DiagnosticAllocator::DiagnosticAllocator at 0x0041F5B0 now matches
+all 53 bytes. Defaulting DebugMemoryResource on its first declaration
+restores the original value initialization (out-of-line defaulting
+was user-provided and suppressed the ten-byte preinitialization).
+Its actual 31-byte constructor now emits in DiagnosticAllocator.cpp;
+the old physical unit retains its identity. The existing host fixture's
+duplicate allocator constructor is removed in favor of the real body.
+All 11 units in the two direct resource/allocator providers pass cold
+replay. The source graph has no other production construction of either
+type, and the existing COFF constructor-symbol inventory agrees.
+Transitive header includers without constructor use were not rebuilt;
+269 object paths were absent from the broader COFF inventory. The
+legacy host fixture and full linked runtime remain untested.

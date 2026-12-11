@@ -2804,3 +2804,4 @@ th20::startup_dialog_procedure
 th20::show_startup_dialog
 th20::initialize_instance_mutex
 th20::WindowState::initialize_paths
+th20::DiagnosticAllocator::DiagnosticAllocator
