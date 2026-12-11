@@ -1328,3 +1328,7 @@ address,name,module,confidence,evidence
 0x00421950,th20::InputInf::device_buttons,Input,high,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"
 0x0041F830,th20::DiagnosticAllocator::allocate_object<InputInf>,DiagnosticAllocator,high,"GPTWEB/INPUT-FACTORY; native Graphics startup caller, original pad.cpp allocation label and locked compiler replay"
 0x00422B00,th20::create_input_422b00,Input,high,"GPTWEB/INPUT-FACTORY; native Graphics startup caller, original pad.cpp allocation label and locked compiler replay"
+0x004204A0,th20::map_input_mask,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
+0x00420760,th20::poll_legacy_joystick,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
+0x00420580,th20::poll_system_input,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
+0x00420F80,th20::initialize_legacy_joysticks,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"

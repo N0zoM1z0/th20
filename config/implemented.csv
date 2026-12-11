@@ -2790,3 +2790,7 @@ th20::InputInf::poll_frame
 th20::InputInf::device_buttons
 th20::DiagnosticAllocator::allocate_object<InputInf>
 th20::create_input_422b00
+th20::map_input_mask
+th20::poll_legacy_joystick
+th20::poll_system_input
+th20::initialize_legacy_joysticks

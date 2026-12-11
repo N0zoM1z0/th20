@@ -2793,3 +2793,7 @@ th20::InputInf::poll_frame,0x0041FE80,function
 th20::InputInf::device_buttons,0x00421950,function
 th20::DiagnosticAllocator::allocate_object<InputInf>,0x0041F830,function
 th20::create_input_422b00,0x00422B00,function
+th20::map_input_mask,0x004204A0,function
+th20::poll_legacy_joystick,0x00420760,function
+th20::poll_system_input,0x00420580,function
+th20::initialize_legacy_joysticks,0x00420F80,function

@@ -56590,3 +56590,95 @@ relocations = [
   { offset = 0x4A, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x4F, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]
+
+[units.map_input_mask]
+source = "src/SystemInput.cpp"
+object = "build/gptweb-system-input/SystemInput.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::map_input_mask"]
+symbol = "?map_input_mask@th20@@YAIPAIFII@Z"
+target_address = 0x004204A0
+size = 98
+relocations = [
+]
+
+[units.poll_legacy_joystick]
+source = "src/SystemInput.cpp"
+object = "build/gptweb-system-input/SystemInput.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::poll_legacy_joystick"]
+symbol = "?poll_legacy_joystick@th20@@YAIH@Z"
+target_address = 0x00420760
+size = 550
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1F, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x2F, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x64, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x0056C2E4 },
+  { offset = 0x81, type = "REL32", symbol = "?map_input_mask@th20@@YAIPAIFII@Z", target = 0x004204A0 },
+  { offset = 0x95, type = "REL32", symbol = "?map_input_mask@th20@@YAIPAIFII@Z", target = 0x004204A0 },
+  { offset = 0xA9, type = "REL32", symbol = "?map_input_mask@th20@@YAIPAIFII@Z", target = 0x004204A0 },
+  { offset = 0xBD, type = "REL32", symbol = "?map_input_mask@th20@@YAIPAIFII@Z", target = 0x004204A0 },
+  { offset = 0xD4, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0xDA, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0xF5, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0xFB, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x132, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x138, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x16F, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x175, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x190, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x196, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x1CD, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x1D3, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x211, type = "REL32", symbol = "?update@InputButtonState@th20@@QAEXXZ", target = 0x004228B0 },
+  { offset = 0x21E, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.poll_system_input]
+source = "src/SystemInput.cpp"
+object = "build/gptweb-system-input/SystemInput.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::poll_system_input"]
+symbol = "?poll_system_input@th20@@YAIXZ"
+target_address = 0x00420580
+size = 471
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x26, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x2D, type = "REL32", symbol = "?poll_legacy_joystick@th20@@YAIH@Z", target = 0x00420760 },
+  { offset = 0x37, type = "REL32", symbol = "?poll_legacy_joystick@th20@@YAIH@Z", target = 0x00420760 },
+  { offset = 0x6A, type = "REL32", symbol = "_XInputGetState@8", target = 0x005406C6 },
+  { offset = 0x190, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x196, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x1A6, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x1B3, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x1B8, type = "REL32", symbol = "?update@InputButtonState@th20@@QAEXXZ", target = 0x004228B0 },
+  { offset = 0x1C5, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x1CF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.initialize_legacy_joysticks]
+source = "src/SystemInput.cpp"
+object = "build/gptweb-system-input/SystemInput.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::initialize_legacy_joysticks"]
+symbol = "?initialize_legacy_joysticks@th20@@YAHXZ"
+target_address = 0x00420F80
+size = 189
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x19, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x36, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x0056C2E4 },
+  { offset = 0x46, type = "DIR32", symbol = "__imp__joyGetPosEx@8", target = 0x0056C2E4 },
+  { offset = 0x4F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x59, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x73, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x7C, type = "DIR32", symbol = "__imp__joyGetDevCapsW@12", target = 0x0056C2E0 },
+  { offset = 0x8E, type = "DIR32", symbol = "?joystick_caps@th20@@3PAUtagJOYCAPSW@@A", target = 0x005B9EF0 },
+  { offset = 0x97, type = "DIR32", symbol = "__imp__joyGetDevCapsW@12", target = 0x0056C2E0 },
+  { offset = 0x9D, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xA9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xB5, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

@@ -81,3 +81,4 @@ address,name,module,confidence,evidence
 0x005B889C,th20::process_input_views,Input,high,Four native state pointers initialized by InputInf::start.
 0x005B88B0,th20::process_button_states,Input,high,Four 0x2C0 native button states constructed at 0x004010B0.
 0x005B93B0,th20::previous_button_states,Input,high,Four 0x2C0 native snapshot states constructed at 0x004010D0.
+0x005B9EF0,th20::joystick_caps,Input,high,"Two actual 0x2D8-byte JOYCAPSW records in writable native storage, independently identified by both initialization calls."

@@ -1301,3 +1301,14 @@ uses the native pad.cpp label, publishes the initialized owner and
 releases failed startup through TaskInfo. Graphics startup now references
 the real typed factory result. Both new units and all 19 GraphicsPasses
 units pass in two cold objects. Evidence: .analysis/gptweb-input-factory/.
+
+The original system-dialog input path now has its complete WinMM and
+XInput implementation: map_input_mask (0x004204A0, 98 bytes),
+poll_legacy_joystick (0x00420760, 550), poll_system_input
+(0x00420580, 471), and initialize_legacy_joysticks (0x00420F80, 189).
+All four bodies and 48 relocations match in one cold object. Actual
+JOYINFOEX/JOYCAPSW/XINPUT_STATE SDK records reproduce the native
+thresholds, input history and Graphics bit 12 operations. The two
+JOYCAPSW records at 0x005B9EF0 are defined; native initialization
+arguments and WinMM IAT identities establish their anchors. The
+larger startup/configuration dialog callers remain open.
