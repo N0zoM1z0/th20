@@ -24,7 +24,7 @@ extern const float native_one, native_two, native_zero_56e0e8, native_pi, native
 extern const float native_card_y_edge_128_56cd98;
 extern const float native_screen_height_448_56d7c0;
 extern const float popup_half_width_56e050;
-extern const float native_laser_weight_width_span_56fa30;
+extern const float native_eighty_56fa30;
 extern const float native_card_y_edge_96_56fe7c;
 extern const float front_hide_y_56fb80, front_marker_radius_56fc04;
 extern const float front_alpha_gain_570ae0;
@@ -206,7 +206,7 @@ std::int32_t FrontInf::update() {
             } else {
                 const Vector3& player_position=player(0)->position_ref();
                 const Vector3& enemy_position=enemy_controller(0)->selected(i)->position_ref();
-                if (native_laser_weight_width_span_56fa30*native_laser_weight_width_span_56fa30>
+                if (native_eighty_56fa30*native_eighty_56fa30>
                     geometry::squared_distance_xy(enemy_position,player_position)) {
                     for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode3(boss_panels[i].handles[j]);
                     boss_panels[i].field_50=1;

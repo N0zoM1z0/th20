@@ -3,7 +3,7 @@
 #include <cstdint>
 namespace th20 {
 extern const float native_screen_alpha_128_56cd98;
-extern const float native_screen_duration_8_56d7bc;
+extern const float native_eight_56d7bc;
 std::int32_t __cdecl screen_update_hold_424180(void* task) {
     if (static_cast<NativeScreenInf*>(task)->field_2c==0) {
         if (static_cast<NativeScreenInf*>(task)->field_1c!=0 &&
@@ -18,7 +18,7 @@ std::int32_t __cdecl screen_update_hold_424180(void* task) {
         if (static_cast<NativeScreenInf*>(task)->timer_30.at_most(8)) {
             static_cast<NativeScreenInf*>(task)->alpha_18=0x80u-static_cast<std::uint32_t>(
                 static_cast<std::int32_t>((static_cast<NativeScreenInf*>(task)->timer_30.fraction()*
-                    native_screen_alpha_128_56cd98)/native_screen_duration_8_56d7bc));
+                    native_screen_alpha_128_56cd98)/native_eight_56d7bc));
         } else {
             return 7;
         }

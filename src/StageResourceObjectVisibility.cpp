@@ -12,7 +12,7 @@ extern const float native_zero_56e0e8;
 extern const float native_one;
 extern const float native_cull_screen_width_56cdac;
 extern const float native_cull_screen_height_56cda8;
-extern const float native_cull_screen_margin_56d7bc;
+extern const float native_eight_56d7bc;
 
 namespace {
 
@@ -129,10 +129,10 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
 
     const float left = static_cast<float>(viewport.viewport.x);
     const float top = static_cast<float>(viewport.viewport.y);
-    float minimum_x = left + native_cull_screen_width_56cdac + native_cull_screen_margin_56d7bc;
-    float maximum_x = left - native_cull_screen_margin_56d7bc;
-    float minimum_y = top + native_cull_screen_height_56cda8 + native_cull_screen_margin_56d7bc;
-    float maximum_y = top - native_cull_screen_margin_56d7bc;
+    float minimum_x = left + native_cull_screen_width_56cdac + native_eight_56d7bc;
+    float maximum_x = left - native_eight_56d7bc;
+    float minimum_y = top + native_cull_screen_height_56cda8 + native_eight_56d7bc;
+    float maximum_y = top - native_eight_56d7bc;
 
     for (const Vector3& point : projected) {
         if (point.z < native_zero_56e0e8 || point.z > native_one)

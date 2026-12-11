@@ -7,7 +7,7 @@
 #include "AnimationHandleSetFlag0Recursive.hpp"
 
 namespace th20 {
-extern const float native_screen_duration_8_56d7bc;
+extern const float native_eight_56d7bc;
 extern const float native_frame_origin_y;
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float blue_reimu2_phase_follow_rate;
@@ -21,7 +21,7 @@ int StoneBlueReimu2Inf::update_phase() {
         player_record(0)->set_field_4c(
             (player_record(0)->clamped_field_50() * static_cast<std::int32_t>(timer_14)) /
             weapon_phase_duration());
-        float target_y = player(0)->position_ref().y + native_screen_duration_8_56d7bc;
+        float target_y = player(0)->position_ref().y + native_eight_56d7bc;
         if (target_y < native_frame_origin_y)
             target_y = native_frame_origin_y;
         phase_y -= (phase_y - target_y) * blue_reimu2_phase_follow_rate;

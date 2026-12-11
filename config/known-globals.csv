@@ -60,3 +60,9 @@ address,name,module,confidence,evidence
 0x0056CDA4,th20::native_screen_rect_inner_width_384_56cda4,Constants,high,Native read-only 384.0f shared by Bullet reflection and wrapping and spawn bounds; one source definition in NativeFloatGlobals.cpp.
 0x005BA4C4,th20::progress_random,GameRandom,high,Native CRT slot 0x0056C3C0 calls stream-one initializer 0x00401100; shared Animation and progress consumers
 0x0056C8E0,th20::native_four,Constants,high,Native read-only 4.0f shared by Animation and glyph outline consumers.
+0x0056D7BC,th20::native_eight_56d7bc,Constants,high,8.0f shared by laser sampling and stage bounds; file-backed native float and independent consumer relocation anchors.
+0x0056FA30,th20::native_eighty_56fa30,Constants,high,80.0f shared by laser width weighting and stage mesh; file-backed native float and independent consumer relocation anchors.
+0x0056C8D8,th20::native_three,Constants,high,3.0f native laser width weighting and collision bounds; file-backed native float and independent consumer relocation anchors.
+0x0056FE7C,th20::native_card_y_edge_96_56fe7c,Constants,high,96.0f native card and laser width threshold; file-backed native float and independent consumer relocation anchors.
+0x00571788,th20::native_laser_enemy_sprite_scale_571788,Constants,high,0.75f native laser enemy sprite extent factor; file-backed native float and independent consumer relocation anchors.
+0x0056F7A8,th20::native_laser_weight_speed_high_56f7a8,Constants,high,12.0f native laser speed weight threshold; file-backed native float and independent consumer relocation anchors.

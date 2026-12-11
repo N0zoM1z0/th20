@@ -5,7 +5,7 @@
 namespace th20 {
 extern const float native_screen_top_16_56cd90;
 extern const float native_screen_half_2_56c8d0;
-extern const float native_screen_duration_8_56d7bc;
+extern const float native_eight_56d7bc;
 
 std::int32_t LaserInfiniteInf::cancel_segments(std::uint8_t* mask, std::int32_t count) {
     std::int32_t cursor = 0;
@@ -43,7 +43,7 @@ split_remaining:
             LaserType0Parameters child;
             child.length = child.initial_length = static_cast<float>(span) * native_screen_top_16_56cd90;
             child.position = position + step * static_cast<float>(start);
-            child.speed = native_screen_duration_8_56d7bc;
+            child.speed = native_eight_56d7bc;
             child.angle = angle;
             child.width = speed;
             child.type = parameters.type;

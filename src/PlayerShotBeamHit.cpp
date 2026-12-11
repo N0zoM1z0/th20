@@ -10,7 +10,7 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 extern const float native_two, native_pi;
-extern const float beam_extension;
+extern const float native_eight_56d7bc;
 extern const Vector3 shot_origin;
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
 void shot_hit_notification(std::int32_t value);
@@ -46,7 +46,7 @@ std::int32_t PlayerShot::hit_beam(const Vector3& position,const Vector2* size,fl
                 entry-=motion.position_ref();
                 extent.x=bullet_velocity_magnitude(entry)+8.0f;
             } else {
-                extent.x=0.0f+beam_extension;
+                extent.x=0.0f+native_eight_56d7bc;
             }
             if (extent.x<0.0f) extent.x=0.0f;
             region->set_length(extent.x);

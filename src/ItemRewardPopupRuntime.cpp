@@ -60,7 +60,7 @@ failed:
     return nullptr;
 }
 
-extern const float popup_digit_spacing_56d7bc;
+extern const float native_eight_56d7bc;
 extern const float popup_half_width_56e050;
 extern const float popup_origin_x_56cd94;
 extern const float popup_origin_y_56cd90;
@@ -76,8 +76,8 @@ std::int32_t ItemRewardPopupQueue::draw() {
     for (i = 0; i < 13; ++i, ++entry) {
         if (!entry->active) continue;
         float spacing;
-        if (entry->age.less_than(8)) spacing = popup_digit_spacing_56d7bc / entry->age.fraction();
-        else spacing = popup_digit_spacing_56d7bc;
+        if (entry->age.less_than(8)) spacing = native_eight_56d7bc / entry->age.fraction();
+        else spacing = native_eight_56d7bc;
         animation_1c.set_position_x(entry->position.x - (float(entry->length) * spacing) / native_two_56c8d0);
         animation_1c.set_position_y(entry->position.y);
         animation_1c.set_packed_color(entry->color);

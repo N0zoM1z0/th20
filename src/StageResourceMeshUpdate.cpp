@@ -11,7 +11,7 @@ extern const float native_mesh_origin_x_56fa6c;
 extern const float native_mesh_phase_column_56fa20;
 extern const float native_mesh_phase_row_56fa24;
 extern const float native_mesh_frame_x_56fa28;
-extern const float native_mesh_frame_y_56fa30;
+extern const float native_eighty_56fa30;
 extern const float native_mesh_amplitude_24_56f7b4;
 extern const float native_screen_height_128_56cd98;
 extern const float native_screen_rect_inner_width_384_56cda4;
@@ -62,7 +62,7 @@ void __fastcall StageBackgroundFogOwner::update_meshes() {
         phase_x += native_pi_56e0f0 / native_mesh_frame_x_56fa28;
         mesh_phase_x[mesh_index] = phase_x.value;
         phase_y.value = mesh_phase_y[mesh_index];
-        phase_y += native_pi_56e0f0 / native_mesh_frame_y_56fa30;
+        phase_y += native_pi_56e0f0 / native_eighty_56fa30;
         mesh_phase_y[mesh_index] = phase_y.value;
         if (mesh_mode == 2)
             ++mesh_timers[mesh_index];
