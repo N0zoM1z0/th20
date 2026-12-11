@@ -39,6 +39,9 @@ struct Cursor {
     void next(std::int32_t unused = 0);
     void prev(std::int32_t unused = 0);
     std::int32_t current_value() const;
+    std::int32_t minus(std::int32_t value);
+    std::int32_t at_most(std::int32_t value);
+    std::int32_t at_least(std::int32_t value);
     void clear_exclusions();
     // Arithmetic on the current value. Title callers narrow the sum to 16 bits.
     std::int32_t operator+(std::int32_t offset) const;

@@ -51,6 +51,8 @@ public:
     std::uint32_t field_60, field_64, field_68, field_6c;
     AnmInstruction* script(std::int32_t index);
     std::uint32_t texture_id(std::uint32_t index);
+    TextureRecord* texture_record(std::int32_t index);
+    IDirect3DTexture9* texture(std::int32_t index);
     void store_sprite(std::int32_t index,const SpriteData& source);
     SpriteData* sprite(std::int32_t index);
     // Apply a file-owned SpriteData record to the native Animation state.

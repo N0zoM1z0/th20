@@ -2975,3 +2975,9 @@ th20::load_notice_resources,0x004DF6E0,function
 th20::notice_update_callback,0x004DFAC0,function
 th20::NoticeInf::interrupt_notice,0x004DFAF0,function
 th20::NoticeInf::spawn_notice,0x004DFB30,function
+th20::NoticeInf::update,0x004DECF0,function
+th20::Cursor::minus,0x004DEC30,function
+th20::Cursor::at_most,0x004DEC50,function
+th20::Cursor::at_least,0x004DEC80,function
+th20::AnimationFile::texture_record,0x004BFAE0,function
+th20::format_notice_image,0x004BEE40,function

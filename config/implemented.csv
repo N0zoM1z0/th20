@@ -2973,3 +2973,9 @@ th20::load_notice_resources
 th20::notice_update_callback
 th20::NoticeInf::interrupt_notice
 th20::NoticeInf::spawn_notice
+th20::NoticeInf::update
+th20::Cursor::minus
+th20::Cursor::at_most
+th20::Cursor::at_least
+th20::AnimationFile::texture_record
+th20::format_notice_image
