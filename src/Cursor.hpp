@@ -20,8 +20,8 @@ struct Cursor {
     std::stack<std::int32_t> count_history;
     std::int32_t wrapping;
 
-    // Construction is source present; native EH emission remains unresolved.
-    Cursor();
+    // Native constructor is noexcept, with a separate EH-enabled contribution.
+    Cursor() noexcept;
     ~Cursor();
     void snapshot();
     std::int32_t operator=(std::int32_t value);

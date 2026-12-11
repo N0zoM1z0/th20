@@ -2,9 +2,6 @@
 
 namespace th20 {
 
-Cursor::Cursor()
-    : current(0), previous(0), count(999), minimum(0), wrapping(1) {}
-
 Cursor::~Cursor() = default;
 
 void Cursor::snapshot() {

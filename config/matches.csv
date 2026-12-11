@@ -2415,3 +2415,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00470E90,th20::Animation::set_sprite_size,60,matching,100.00,ascii_glyph_set_size,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x0046D300,th20::AsciiInf::draw_text_line,5639,matching,100.00,ascii_draw_text_line,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"
 0x0044E350,th20::AnimationRendererStorage::postload_group,1436,matching,100.00,anm_postload_group,"GPTWEB/ANM-SPRITE-SCALE-CLOSURE; actual SpriteData scale fields, native complete control flow and verified data operands"
+0x004AEF00,th20::Cursor::Cursor,138,matching,100.00,cursor_native_construct,GPTWEB/CURSOR-CONSTRUCTION; native owner initialization and no-unwind EH

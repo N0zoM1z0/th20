@@ -1499,3 +1499,4 @@ address,name,module,confidence,evidence
 0x00470B40,th20::Animation::set_base_position_y,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x00470E90,th20::Animation::set_sprite_size,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x0046D300,th20::AsciiInf::draw_text_line,Ascii,high,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"
+0x004AEF00,th20::Cursor::Cursor,Cursor,high,GPTWEB/CURSOR-CONSTRUCTION; native owner initialization and no-unwind EH

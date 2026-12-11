@@ -61462,3 +61462,20 @@ relocations = [
   { offset = 0x511, type = "REL32", symbol = "?store_sprite@AnimationFile@th20@@QAEXHABUSpriteData@2@@Z", target = 0x004506F0 },
   { offset = 0x592, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.cursor_native_construct]
+source = "src/CursorConstruction.cpp"
+object = "build/gptweb-anm-next/CursorConstruction.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Cursor::Cursor"]
+symbol = "??0Cursor@th20@@QAE@XZ"
+target_address = 0x004AEF00
+size = 138
+compare_size = 143
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0Cursor@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x54, type = "REL32", symbol = "??0?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE@XZ", target = 0x004141C0 },
+  { offset = 0x5F, type = "REL32", symbol = "??0?$stack@HV?$deque@HV?$allocator@H@std@@@std@@@std@@QAE@XZ", target = 0x004AEEE0 },
+  { offset = 0x6A, type = "REL32", symbol = "??0?$stack@HV?$deque@HV?$allocator@H@std@@@std@@@std@@QAE@XZ", target = 0x004AEEE0 },
+]
