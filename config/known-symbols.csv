@@ -1420,3 +1420,4 @@ address,name,module,confidence,evidence
 0x004286B0,th20::SoundInf::start_file_stream,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x0045A580,th20::StreamingSound::handle_notification,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x00426C70,th20::sound_notification_thread,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
+0x00428560,th20::SoundInf::update_levels,SoundStream,high,"GPTWEB/SOUND-LEVELS; independently decoded request traversal, configuration offsets and volume constants"

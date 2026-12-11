@@ -118,7 +118,8 @@ HRESULT CSound::resume() {
     reopen(wave->get_format(), wave->saved_position());
     IDirectSoundBuffer* buffer = buffers[0];
     playing = TRUE;
-    accumulated_pause = native_card_window_time_5b6758.current_seconds_41cb10() - pause_time + accumulated_pause;
+    const double now = native_card_window_time_5b6758.current_seconds_41cb10();
+    accumulated_pause = now - pause_time + accumulated_pause;
     return buffer->Play(0, priority, play_flags);
 }
 

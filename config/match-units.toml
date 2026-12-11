@@ -58552,3 +58552,38 @@ relocations = [
   { offset = 0x143, type = "DIR32", symbol = "$SG177979", target = 0x0056DD70 },
   { offset = 0x148, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
 ]
+
+[units.sound_update_levels]
+source = "src/SoundLevels.cpp"
+object = "build/gptweb-poll-closure/SoundLevels.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::update_levels"]
+symbol = "?update_levels@SoundInf@th20@@QAEHXZ"
+target_address = 0x00428560
+size = 325
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?_Unchecked_begin@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEPAUSoundEffectRequest@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x21, type = "REL32", symbol = "?_Unchecked_end@?$array@USoundEffectRequest@th20@@$0M@@std@@QAEPAUSoundEffectRequest@th20@@XZ", target = 0x00428C40 },
+  { offset = 0x72, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x82, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x9E, type = "DIR32", symbol = "__real@42c80000", target = 0x0056E04C },
+  { offset = 0xB7, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xE7, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0xF9, type = "DIR32", symbol = "__real@459c4000", target = 0x0056CDB8 },
+]
+
+[units.sound_buffer_resume]
+source = "src/SoundPlayback.cpp"
+object = "build/gptweb-sound-poll/SoundPlayback.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::CSound::resume"]
+symbol = "?resume@CSound@th20@@QAEJXZ"
+target_address = 0x0045BBE0
+size = 211
+relocations = [
+  { offset = 0x40, type = "REL32", symbol = "?saved_position@WaveReader@th20@@QBEKXZ", target = 0x0045BCF0 },
+  { offset = 0x4E, type = "REL32", symbol = "?get_format@WaveReader@th20@@QBEPAUTrackFormat@2@XZ", target = 0x00426370 },
+  { offset = 0x61, type = "REL32", symbol = "?reopen@CSound@th20@@QAEJPAUTrackFormat@2@K@Z", target = 0x0045AF10 },
+  { offset = 0x84, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
+  { offset = 0x89, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+]

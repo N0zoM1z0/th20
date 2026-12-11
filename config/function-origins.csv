@@ -864,7 +864,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428380,authored,SoundEffects,authored,high,"REF-013; docs/REFERENCE_FUNCTION_REVIEW.md; Game-specific Channel lifecycle method, conditional COM slot2 Release then null pointer; complete replay. Native array iteration corroborates custom owner. No complete audio runtime claim."
 0x004283B0,authored,SoundStream,authored,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00428420,authored,SoundStream,authored,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
-0x00428560,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; sets the game effect and music controls through the original SoundInf fields; complete 325-byte body; original call at 0x004D848C in 0x004D8350.
+0x00428560,authored,SoundStream,authored,high,"GPTWEB/SOUND-LEVELS; independently decoded request traversal, configuration offsets and volume constants"
 0x004286B0,authored,SoundStream,authored,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x00428810,authored,SoundEffects,authored,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x00428890,authored,SoundInf,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md

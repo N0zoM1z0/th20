@@ -60,6 +60,7 @@ struct SoundInf {
     void enqueue(std::int32_t type, std::int32_t argument, const char* name);
     IDirectSound8* get_direct_sound() const;
     std::int32_t ready() const;
+    std::int32_t update_levels();
     std::int32_t initialize(HWND);
     std::int32_t load_effect(std::int32_t, const char*);
     std::int32_t load_track_formats(const char*);
