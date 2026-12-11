@@ -1306,3 +1306,14 @@ address,name,module,confidence,evidence
 0x00478F70,th20::Animation::transform_raw_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00479080,th20::Player::set_field_20ec,Player,high,GPTWEB/PLAYER-FIELD-20EC; independent Enemy opcode and Marisa Bomb frame consumers; complete locked compiler replay
 0x004BD6E0,th20::Session::capture_load_time,Session,high,GPTWEB/SESSION-LOAD-CLOCK; independent GameController loading call and original WindowState clock owner; complete locked compiler replay
+0x004791D0,th20::ReimuBombOrb::ReimuBombOrb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x004792F0,th20::ReimuBombOrbs::ReimuBombOrbs,CxxRuntime,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479280,th20::ReimuBomb::ReimuBomb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479320,th20::ReimuBomb::scalar_deleting_destructor,CxxRuntime,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479140,th20::DiagnosticAllocator::allocate_object<ReimuBomb>,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A610,th20::create_reimu_bomb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479F90,th20::ReimuBombOrbs::retire_all,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A1B0,th20::ReimuBomb::finish,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479FD0,th20::ReimuBomb::start,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A090,th20::ReimuBombOrb::initialize,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479E10,th20::ReimuBombOrb::retire,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"

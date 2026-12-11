@@ -55932,3 +55932,204 @@ relocations = [
   { offset = 0x17, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x1C, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
 ]
+
+[units.reimu_bomb_orb_ctor]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBombOrb::ReimuBombOrb"]
+symbol = "??0ReimuBombOrb@th20@@QAE@XZ"
+target_address = 0x004791D0
+size = 166
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x16, type = "REL32", symbol = "??0Motion@th20@@QAE@XZ", target = 0x00478530 },
+  { offset = 0x21, type = "REL32", symbol = "??0?$Interpolation@UVector3@th20@@@th20@@QAE@XZ", target = 0x00447B30 },
+  { offset = 0x3C, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x4A, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x58, type = "REL32", symbol = "??0EnemyHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x80, type = "REL32", symbol = "??0DamageHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+]
+
+[units.reimu_bomb_orbs_ctor]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBombOrbs::ReimuBombOrbs"]
+symbol = "??0ReimuBombOrbs@th20@@QAE@XZ"
+target_address = 0x004792F0
+size = 36
+relocations = [
+  { offset = 0x8, type = "DIR32", symbol = "??0ReimuBombOrb@th20@@QAE@XZ", target = 0x004791D0 },
+  { offset = 0x18, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+]
+
+[units.reimu_bomb_ctor]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBomb::ReimuBomb"]
+symbol = "??0ReimuBomb@th20@@QAE@XZ"
+target_address = 0x00479280
+size = 102
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0ReimuBomb@th20@@QAE@XZ", target = 0x00568FAD },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0Bomb@th20@@QAE@XZ", target = 0x00478430 },
+  { offset = 0x3A, type = "DIR32", symbol = "??_7ReimuBomb@th20@@6B@", target = 0x0056FB98 },
+  { offset = 0x48, type = "REL32", symbol = "??0ReimuBombOrbs@th20@@QAE@XZ", target = 0x004792F0 },
+]
+
+[units.reimu_bomb_scalar_deleting_destructor]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBomb::scalar_deleting_destructor"]
+symbol = "??_GReimuBomb@th20@@UAEPAXI@Z"
+target_address = 0x00479320
+size = 49
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??1ReimuBomb@th20@@UAE@XZ", target = 0x004785C0 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
+]
+
+[units.reimu_bomb_allocate]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<ReimuBomb>"]
+symbol = "??$allocate_object@VReimuBomb@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVReimuBomb@1@PBD@Z"
+target_address = 0x00479140
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VReimuBomb@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVReimuBomb@1@PBD@Z", target = 0x00568F77 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@ReimuBomb@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x56, type = "REL32", symbol = "??0ReimuBomb@th20@@QAE@XZ", target = 0x00479280 },
+]
+
+[units.reimu_bomb_factory]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_reimu_bomb"]
+symbol = "?create_reimu_bomb@th20@@YAPAVBomb@1@H@Z"
+target_address = 0x0047A610
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "$SG80014", target = 0x0056FBB0 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VReimuBomb@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVReimuBomb@1@PBD@Z", target = 0x00479140 },
+]
+
+[units.reimu_bomb_orbs_retire_all]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBombOrbs::retire_all"]
+symbol = "?retire_all@ReimuBombOrbs@th20@@QAEXXZ"
+target_address = 0x00479F90
+size = 55
+relocations = [
+  { offset = 0x2C, type = "REL32", symbol = "?retire@ReimuBombOrb@th20@@QAEXXZ", target = 0x00479E10 },
+]
+
+[units.reimu_bomb_finish]
+source = "src/ReimuBombLifetime.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBomb::finish"]
+symbol = "?finish@ReimuBomb@th20@@UAEHXZ"
+target_address = 0x0047A1B0
+size = 53
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?retire_all@ReimuBombOrbs@th20@@QAEXXZ", target = 0x00479F90 },
+  { offset = 0x1C, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x26, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x2B, type = "REL32", symbol = "??$release_object@VBomb@th20@@@DiagnosticAllocator@th20@@QAEXPAVBomb@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.reimu_bomb_start]
+source = "src/ReimuBombStart.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombStart.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBomb::start"]
+symbol = "?start@ReimuBomb@th20@@UAEHH@Z"
+target_address = 0x00479FD0
+size = 192
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x16, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x22, type = "REL32", symbol = "??4Motion@th20@@QAEAAU01@ABUVector3@1@@Z", target = 0x00477B80 },
+  { offset = 0x2B, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x30, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x37, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x41, type = "REL32", symbol = "?refresh_487bb0@NativeCardCaptureRefreshView@th20@@QAEXXZ", target = 0x00487BB0 },
+  { offset = 0x48, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0x58, type = "REL32", symbol = "?advance_477f40@NativeBombEnemyCounterView@th20@@QAEXH@Z", target = 0x00477F40 },
+  { offset = 0x60, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x6A, type = "REL32", symbol = "?animation_file_ref@Player@th20@@QBEPAVAnimationFile@2@XZ", target = 0x00421810 },
+  { offset = 0x78, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x93, type = "DIR32", symbol = "$SG207073", target = 0x0056FB8C },
+  { offset = 0x9F, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0xB4, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.reimu_bomb_orb_initialize]
+source = "src/ReimuBombOrbLifecycle.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombOrbLifecycle.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBombOrb::initialize"]
+symbol = "?initialize@ReimuBombOrb@th20@@QAEXHABUVector3@2@H@Z"
+target_address = 0x0047A090
+size = 277
+relocations = [
+  { offset = 0x1A, type = "REL32", symbol = "?set_motion_vector@Motion@th20@@QAEXABUVector3@2@@Z", target = 0x0047A5E0 },
+  { offset = 0x22, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x2C, type = "REL32", symbol = "?animation_file_ref@Player@th20@@QBEPAVAnimationFile@2@XZ", target = 0x00421810 },
+  { offset = 0x3A, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x55, type = "DIR32", symbol = "$SG184434", target = 0x0056FB8C },
+  { offset = 0x61, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x85, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x98, type = "REL32", symbol = "?hit_controller@th20@@YAPAVHitCtrlInf@1@H@Z", target = 0x00478EC0 },
+  { offset = 0xA9, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0xC7, type = "DIR32", symbol = "__real@42600000", target = 0x0056FC04 },
+  { offset = 0xDC, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUVector3@2@MMHH@Z", target = 0x004C1B80 },
+  { offset = 0xF5, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVDamageRegion@2@XZ", target = 0x004C0E10 },
+  { offset = 0x102, type = "REL32", symbol = "?set_value_a0@DamageRegion@th20@@QAEXH@Z", target = 0x0047A4E0 },
+  { offset = 0x10A, type = "REL32", symbol = "?enable_flag4@DamageRegion@th20@@QAEXXZ", target = 0x0047A4A0 },
+]
+
+[units.reimu_bomb_orb_retire]
+source = "src/ReimuBombOrbLifecycle.cpp"
+object = "build/gptweb-reimu-bomb/ReimuBombOrbLifecycle.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReimuBombOrb::retire"]
+symbol = "?retire@ReimuBombOrb@th20@@QAEXXZ"
+target_address = 0x00479E10
+size = 371
+relocations = [
+  { offset = 0x30, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x41, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x46, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
+  { offset = 0x4D, type = "REL32", symbol = "?bullet_controller@th20@@YAPAVBulletController@1@H@Z", target = 0x00478E80 },
+  { offset = 0x5E, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x73, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x84, type = "REL32", symbol = "?cancel_near_limited@BulletController@th20@@QAEHABUVector3@2@MHHI@Z", target = 0x0047CF60 },
+  { offset = 0x8B, type = "REL32", symbol = "?laser_controller@th20@@YAPAVLaserController@1@H@Z", target = 0x00478EE0 },
+  { offset = 0x9C, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0xAC, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0xBD, type = "REL32", symbol = "?cancel_near@LaserController@th20@@QAEHABUVector3@2@MHH@Z", target = 0x004CAAD0 },
+  { offset = 0xC5, type = "REL32", symbol = "?hit_controller@th20@@YAPAVHitCtrlInf@1@H@Z", target = 0x00478EC0 },
+  { offset = 0xD6, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0xE6, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0xF4, type = "DIR32", symbol = "__real@42800000", target = 0x0056FA28 },
+  { offset = 0x109, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUVector3@2@MMHH@Z", target = 0x004C1B80 },
+  { offset = 0x118, type = "REL32", symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
+  { offset = 0x121, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x13C, type = "REL32", symbol = "?get@DamageHandle@th20@@QBEIXZ", target = 0x0040C300 },
+  { offset = 0x14E, type = "REL32", symbol = "?retire@DamageHandle@th20@@QAEXXZ", target = 0x004C1F00 },
+  { offset = 0x15F, type = "REL32", symbol = "??4DamageHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+  { offset = 0x16A, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+]

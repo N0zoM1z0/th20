@@ -2771,3 +2771,14 @@ th20::Animation::raw_world_position,0x00478F00,function
 th20::Animation::transform_raw_position,0x00478F70,function
 th20::Player::set_field_20ec,0x00479080,function
 th20::Session::capture_load_time,0x004BD6E0,function
+th20::ReimuBombOrb::ReimuBombOrb,0x004791D0,function
+th20::ReimuBombOrbs::ReimuBombOrbs,0x004792F0,function
+th20::ReimuBomb::ReimuBomb,0x00479280,function
+th20::ReimuBomb::scalar_deleting_destructor,0x00479320,function
+th20::DiagnosticAllocator::allocate_object<ReimuBomb>,0x00479140,function
+th20::create_reimu_bomb,0x0047A610,function
+th20::ReimuBombOrbs::retire_all,0x00479F90,function
+th20::ReimuBomb::finish,0x0047A1B0,function
+th20::ReimuBomb::start,0x00479FD0,function
+th20::ReimuBombOrb::initialize,0x0047A090,function
+th20::ReimuBombOrb::retire,0x00479E10,function

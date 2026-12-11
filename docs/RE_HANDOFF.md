@@ -1208,3 +1208,15 @@ The GameController loading path uses this 45-byte member to record the
 WindowState clock in Session+0x2B0 only when the game is not restarting.
 The true WindowState storage is used, with all four relocations and
 all 45 bytes passing strict ordinary COFF replay.
+
+Reimu Bomb now has its real 0x14F8-byte class, including the 24-element
+0xD8-byte orb array. Eleven ordinary COFF units match: orb/array/owner
+constructors (166/36/102 bytes), deleting wrapper (49), allocation and
+factory (135/21), array retirement (55), finish (53), start (192),
+orb initialization and retirement (277/371). Native RTTI, all six
+vtable slots, the folded 20-byte destructor and 31-byte autoclassinit2,
+both EH handlers, FuncInfo, unwind tables and cleanup code were checked.
+Generated and uncertain-origin constructors do not add authored credit.
+All eleven new units passed in three cold objects, with no existing
+shared-header changes. The two update members at 0x00479360 and
+0x00479860 still need definitions. Evidence: .analysis/gptweb-reimu-bomb/.

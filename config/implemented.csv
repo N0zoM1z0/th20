@@ -2768,3 +2768,14 @@ th20::Animation::raw_world_position
 th20::Animation::transform_raw_position
 th20::Player::set_field_20ec
 th20::Session::capture_load_time
+th20::ReimuBombOrb::ReimuBombOrb
+th20::ReimuBombOrbs::ReimuBombOrbs
+th20::ReimuBomb::ReimuBomb
+th20::ReimuBomb::scalar_deleting_destructor
+th20::DiagnosticAllocator::allocate_object<ReimuBomb>
+th20::create_reimu_bomb
+th20::ReimuBombOrbs::retire_all
+th20::ReimuBomb::finish
+th20::ReimuBomb::start
+th20::ReimuBombOrb::initialize
+th20::ReimuBombOrb::retire

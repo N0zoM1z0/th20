@@ -2163,18 +2163,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004790C0,authored,Player,authored,high,CORE/EXACT-308; docs/PLAYER_RESET_MODE_EXACT_RECONSTRUCTION.md; typed original Session and Player state accessors
 0x004790E0,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Item effect calls preserve Item+BE4 position, script94, layer-1 and flags-zero forwarding into the custom File/VM producer with separate optional output and hidden result. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
 0x00479120,authored,Bomb,authored,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
-0x00479140,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; bomb_reimua.cpp:295 BombReimuAInf at caller 0x0047A61E.
-0x004791D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479280,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004792F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479320,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056FB98; 49-byte wrapper calls 0x004785C0 and optionally sized delete(5368).
+0x00479140,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x004791D0,unknown,Bomb,review,pending,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479280,unknown,Bomb,review,pending,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x004792F0,compiler,CxxRuntime,exclude,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479320,compiler,CxxRuntime,exclude,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00479860,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1456-byte body; receiver 0x005BA830 loaded at 0x00479B1A, call 0x00479B1F to th20::SoundInf::request_effect_at at 0x00426EB0."
-0x00479E10,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 371-byte body; receiver 0x005BA830 loaded at 0x00479E50, call 0x00479E55 to th20::SoundInf::request_effect_at at 0x00426EB0."
-0x00479F90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00479FD0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 192-byte body; receiver 0x005BA830 loaded at 0x00479FFA, call 0x00479FFF to th20::SoundInf::request_effect at 0x00426D70."
-0x0047A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0047A1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00479E10,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479F90,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479FD0,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A090,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A1B0,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A1F0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004C03DF; complete 28-byte motion_update body.
 0x0047A210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0047A240,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x00504554; complete 78-byte shot_frame_motion_advance_angle body.
@@ -2195,7 +2195,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047A560,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A7828; complete 78-byte motion_set_angle body.
 0x0047A5C0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A785B; complete 26-byte motion_set_speed body.
 0x0047A5E0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A7911; complete 38-byte motion_set_vector body.
-0x0047A610,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 21-byte body; game/bomb_reimua.cpp:295 BombReimuAInf at 0x0047A613 to 0x00479140.
+0x0047A610,authored,Bomb,authored,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A630,library,CrtBinaryMath,exclude,high,docs/ORIGIN_CRT_COSINE_BINARY_DISPATCH_REVIEW.md; x86 UCRT inline fabsf calls the complete double provider at 0x00550230; complete 35-byte body.
 0x0047A660,library,EnemyShotAllocation,exclude,high,"EXACT-064: Native RTTI establishes global EtamaArgInf/DebugAllocator. Real slot-1 guarded scalar allocation/release, metadata copy and five std-associated control/factory bodies; eight complete functions /1131 instruction+10 alignment bytes strictly replay. Full generated RTTI, vtable, EH and direct owned support replay without duplicate credit. Frozen-source461units/87objects/86547disjointbytes. Owned locking, recursive acquisition, allocator-selected isolated copy, move and strong/weak lifetime tests pass. Copy factory/control forwarding, whole queues, full Enemy dispatcher and whole-game linkage/runtime remain pending. See docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md. Original std RTTI, installed headers and actual control/factory ABI independently establish library association; no authored credit."
 0x0047A710,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; tuple reference construction delegates with the tuple tag; complete 78-byte body; original call at 0x0047B683 in 0x0047B670; zero-state handler 0x005679A0.
