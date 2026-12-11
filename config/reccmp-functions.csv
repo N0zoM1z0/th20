@@ -2908,3 +2908,5 @@ th20::cross_vector3,0x004D9680,function
 th20::NativeGraphicsModeAction::recompute_view_4d9f60,0x004D9F60,function
 th20::NativeGraphicsModeAction::select_view_477520,0x00477520,function
 th20::AnimationRendererStorage::load_resources_44d020,0x0044D020,function
+th20::NativeRendererTextureMemoryView::create_embedded_texture,0x0044D9D0,function
+th20::NativeRendererTextureMemoryView::refresh_texture,0x0044DC20,function

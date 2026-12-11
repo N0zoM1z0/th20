@@ -6,8 +6,11 @@
 struct IDirect3DTexture9;
 namespace th20 {
 struct TextureRecord;
+struct EmbeddedTextureHeader;
 struct NativeRendererTextureMemoryView {
     void finalize_uploaded_texture_451910(IDirect3DTexture9* texture);
+    std::int32_t create_embedded_texture(TextureRecord*, const EmbeddedTextureHeader*, std::int32_t, std::int32_t, std::int32_t);
+    std::int32_t refresh_texture(TextureRecord*, const std::uint8_t*, std::uint32_t, std::int32_t, std::int32_t, std::int32_t);
     std::int32_t create_uploaded_texture_44e8f0(
         TextureRecord* record, std::int32_t native_format,
         std::int32_t original_parameter_10,

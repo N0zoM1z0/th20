@@ -2905,3 +2905,5 @@ th20::cross_vector3
 th20::NativeGraphicsModeAction::recompute_view_4d9f60
 th20::NativeGraphicsModeAction::select_view_477520
 th20::AnimationRendererStorage::load_resources_44d020
+th20::NativeRendererTextureMemoryView::create_embedded_texture
+th20::NativeRendererTextureMemoryView::refresh_texture
