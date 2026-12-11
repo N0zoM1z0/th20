@@ -59698,3 +59698,62 @@ relocations = [
   { offset = 0x9CE, type = "REL32", symbol = "??1DebugMemoryResource@th20@@UAE@XZ", target = 0x00418E90 },
   { offset = 0x9DF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.graphics_cross_vector3]
+source = "src/GraphicsViewportSelect285.cpp"
+object = "build/gptweb-stage-frontier/GraphicsViewportSelect285.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::cross_vector3"]
+symbol = "?cross_vector3@th20@@YAXAAUVector3@1@ABU21@1@Z"
+target_address = 0x004D9680
+size = 132
+relocations = [
+
+]
+
+[units.graphics_recompute_view]
+source = "src/GraphicsViewportSelect285.cpp"
+object = "build/gptweb-stage-frontier/GraphicsViewportSelect285.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeGraphicsModeAction::recompute_view_4d9f60"]
+symbol = "?recompute_view_4d9f60@NativeGraphicsModeAction@th20@@QAEXPAUViewportState@2@@Z"
+target_address = 0x004D9F60
+size = 435
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x15, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1E, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x23, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
+  { offset = 0x54, type = "REL32", symbol = "??HVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429570 },
+  { offset = 0x64, type = "REL32", symbol = "??HVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429570 },
+  { offset = 0x7F, type = "REL32", symbol = "_D3DXMatrixLookAtLH@16", target = 0x005406BA },
+  { offset = 0x88, type = "DIR32", symbol = "?native_viewport_far_571e9c@th20@@3MB", target = 0x00571E9C },
+  { offset = 0x96, type = "DIR32", symbol = "?native_viewport_near_56f280@th20@@3MB", target = 0x0056F280 },
+  { offset = 0xBB, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
+  { offset = 0xE5, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
+  { offset = 0x116, type = "REL32", symbol = "_D3DXMatrixPerspectiveFovLH@20", target = 0x005406C0 },
+  { offset = 0x11B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x120, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x146, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x14B, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x186, type = "REL32", symbol = "?cross_vector3@th20@@YAXAAUVector3@1@ABU21@1@Z", target = 0x004D9680 },
+  { offset = 0x19C, type = "REL32", symbol = "?normalize_vector3_45cf10@th20@@YAXAAUVector3@1@ABU21@@Z", target = 0x0045CF10 },
+  { offset = 0x1A9, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.graphics_select_view]
+source = "src/GraphicsViewportSelect285.cpp"
+object = "build/gptweb-stage-frontier/GraphicsViewportSelect285.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeGraphicsModeAction::select_view_477520"]
+symbol = "?select_view_477520@NativeGraphicsModeAction@th20@@QAEXH@Z"
+target_address = 0x00477520
+size = 285
+relocations = [
+  { offset = 0x41, type = "REL32", symbol = "?recompute_current_4da1f0@NativeGraphicsModeAction@th20@@QAEXPAUViewportState@2@PAUNativeViewport@2@@Z", target = 0x004DA1F0 },
+  { offset = 0x53, type = "REL32", symbol = "?recompute_view_4d9f60@NativeGraphicsModeAction@th20@@QAEXPAUViewportState@2@@Z", target = 0x004D9F60 },
+  { offset = 0x9A, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB8, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xE3, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x106, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+]

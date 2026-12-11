@@ -2904,3 +2904,6 @@ th20::RendererGroup::RendererGroup,0x00448D40,function
 th20::AnimationRendererStorage::AnimationRendererStorage,0x00447E00,function
 th20::DiagnosticAllocator::allocate_object<AnimationRendererStorage>,0x00418830,function
 th20::DiagnosticAllocator::release_object<AnimationRendererStorage>,0x00418730,function
+th20::cross_vector3,0x004D9680,function
+th20::NativeGraphicsModeAction::recompute_view_4d9f60,0x004D9F60,function
+th20::NativeGraphicsModeAction::select_view_477520,0x00477520,function

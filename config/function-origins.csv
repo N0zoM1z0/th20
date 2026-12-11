@@ -4036,7 +4036,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D9420,library,WindowsSdkSupport,exclude,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; SDK Image Clone sets status and constructs a wrapper for the cloned native image; complete 184-byte body; original RTTI slot 0x00571918 tied to constructor 0x004D88A0; handler 0x00569CD0.
 0x004D94E0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 204-byte body; receiver 0x005C0028 loaded at 0x004D9508, call 0x004D950E to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
 0x004D95B0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 204-byte body; receiver 0x005C0028 loaded at 0x004D95D8, call 0x004D95DE to th20::AnimationPoolOwner::interrupt_handle at 0x0044EE90."
-0x004D9680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004D9680,authored,Graphics,authored,high,"GPTWEB/VIEWPORT-CAMERA; actual native eye/target and direction temporaries, global device getter, cross/normalization destination and viewport publication order"
 0x004D9710,authored,SoundStream,authored,high,GPTWEB/STREAM-FADE-DISPATCH; native Graphics update caller and four independently established fade routines
 0x004D9760,library,WindowsSdkSupport,exclude,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; SDK Bitmap FromHBITMAP allocation and constructor forwarding; complete 132-byte body; original call at 0x004D9C97 in 0x004D9C40; handler 0x00569D10.
 0x004D97F0,authored,GraphicsSnapshot,authored,high,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
