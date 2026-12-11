@@ -263,7 +263,7 @@ std::int32_t __cdecl graphics_draw_front_4d8f80(void*) {
 // View modes 7 and 12 draw surface sprite 3; the others draw sprite 4.
 std::int32_t __cdecl graphics_draw_frame_4d9040(void*) {
     if (process_graphics.resource_19c != nullptr) {
-        static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->perform_classification_44f3d0(0x1F, 0);
+        current_animation_pool->select_draw_layer(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         if (process_graphics.field_b0c_value() == 7 || process_graphics.field_b0c_value() == 12) {
             process_graphics.surface_sprite_3->submit_draw();

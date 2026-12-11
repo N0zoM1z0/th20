@@ -17,7 +17,7 @@ int NativeRendererClassificationOwner::select_renderer_group_449e40(int identifi
             reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view));
         int count=first->classify_primary_44a090(identifier);
         if(count!=0) {
-            perform_classification_44f3d0(identifier,view);
+            select_draw_layer(identifier,view);
             apply_renderer_staging_449fa0(reinterpret_cast<NativeRendererClassificationView*>(
                 reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view)));
         }
@@ -25,7 +25,7 @@ int NativeRendererClassificationOwner::select_renderer_group_449e40(int identifi
             reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view));
         count=second->classify_secondary_44a210(identifier);
         if(count!=0) {
-            perform_classification_44f3d0(identifier,view);
+            select_draw_layer(identifier,view);
             apply_renderer_staging_449fa0(reinterpret_cast<NativeRendererClassificationView*>(
                 reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view)));
         }

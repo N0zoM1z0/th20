@@ -11,7 +11,7 @@
 #include <cstdint>
 namespace th20 {
 
-void NativeRendererClassificationOwner::perform_classification_44f3d0(int identifier,int view_index) {
+void AnimationPoolOwner::select_draw_layer(int identifier,int view_index) {
     if(identifier==0x29) {
         reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).set_mode_44f720(3,view_index);
         reinterpret_cast<NativeGraphicsModeAction&>(process_graphics).reset_stage_4dda60();

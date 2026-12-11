@@ -52,7 +52,7 @@ std::int32_t LaserController::update() {
 
 std::int32_t LaserController::draw() {
     current_animation_pool->select_view(view_index);
-    static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->perform_classification_44f3d0(
+    current_animation_pool->select_draw_layer(
         12, view_index);
     {
         auto& list = active;
