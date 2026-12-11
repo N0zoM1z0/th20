@@ -1462,7 +1462,7 @@ th20::NativeHudAnimationView::start_stage_4888e0
 th20::NativeCardHudView::start_spell_effects_488a60
 th20::FrontInf::report_spell_result_4b90e0
 th20::AsciiInf::current_animation_file
-th20::NativeCardBombActiveView::active_478130
+th20::BombController::active
 th20::NativeCardTextPayload::NativeCardTextPayload
 th20::NativeCardTextPayload::~NativeCardTextPayload
 std::pmr::string::basic_string(copy)
@@ -2744,3 +2744,6 @@ th20::StageResourceOwner::scalar_deleting_destructor
 th20::DiagnosticAllocator::allocate_object<StageResourceOwner>
 th20::create_stage_resource
 th20::StageBackgroundScriptState::draw_inline_animations_for_layer
+th20::BombController::update
+th20::BombController::update_callback
+th20::BombController::draw_callback

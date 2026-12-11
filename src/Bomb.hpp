@@ -42,6 +42,7 @@ public:
     Context* context;
     BombController() noexcept;
     ~BombController() override;
+    bool active() const;
     bool can_start();
     std::int32_t start_bomb();
     std::int32_t initialize(std::int32_t index);

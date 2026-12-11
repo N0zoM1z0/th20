@@ -1467,7 +1467,7 @@ th20::NativeHudAnimationView::start_stage_4888e0,0x004888E0,function
 th20::NativeCardHudView::start_spell_effects_488a60,0x00488A60,function
 th20::FrontInf::report_spell_result_4b90e0,0x004B90E0,function
 th20::AsciiInf::current_animation_file,0x00437950,function
-th20::NativeCardBombActiveView::active_478130,0x00478130,function
+th20::BombController::active,0x00478130,function
 th20::NativeCardTextPayload::NativeCardTextPayload,0x00486B70,function
 th20::NativeCardTextPayload::~NativeCardTextPayload,0x0046ADE0,function
 std::pmr::string::basic_string(copy),0x0046A780,function
@@ -2747,3 +2747,6 @@ th20::StageResourceOwner::scalar_deleting_destructor,0x00472090,function
 th20::DiagnosticAllocator::allocate_object<StageResourceOwner>,0x00471280,function
 th20::create_stage_resource,0x00477880,function
 th20::StageBackgroundScriptState::draw_inline_animations_for_layer,0x00474780,function
+th20::BombController::update,0x00477C20,function
+th20::BombController::update_callback,0x00477FB0,function
+th20::BombController::draw_callback,0x00477FC0,function

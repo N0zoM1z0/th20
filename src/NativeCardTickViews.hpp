@@ -7,7 +7,6 @@ namespace th20 {
 struct NativeCardTickView { std::int32_t update_486f60(); };
 struct NativeCardBit8GetterView { std::uint32_t flag8_value_4888a0() const; };
 struct NativeCardTickUiView { void clear_ui_flag0_487b90(); };
-struct NativeCardTickBombView { bool active_478130() const; };
 // The original registration at 0x00487B10 publishes two C callbacks:
 // Update enters the exact 875B Card tick; draw enters the now exact
 // 797B Card Draw. Both bridges are distinct strict-exact 13B heads.

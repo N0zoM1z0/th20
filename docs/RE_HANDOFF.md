@@ -1077,3 +1077,13 @@ and 54 relocation fields. Natural unsigned count-to-float conversion
 restores the native compiler bias table and evaluation order; both
 axes consistently use the task's view_40, including the Y zero path.
 This supersedes the old 1,319-byte candidate and fixed-index hypothesis.
+
+BombController::update at 0x00477C20 and its two registered bridges
+at 0x00477FB0/0x00477FC0 pass 130/13/13-byte exact replay.
+The original branch bypasses the active-Bomb operations when no Bomb is
+present but still increments the controller Timer; moving the increment
+outside the condition eliminates the earlier extra NOP naturally.
+The 42-byte active predicate now belongs to BombController itself,
+and the three Card consumers use that same owner instead of disconnected
+views. All 56 affected prior/bridge units in 22 providers passed, plus
+the new update body. Evidence: .analysis/gptweb-bomb-update/.

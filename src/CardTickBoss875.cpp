@@ -3,6 +3,7 @@
 // owners. All 28 original physical E8 target roles and 8 PE HIGHLOW
 // destinations match; complete original code is whole strict exact.
 #include "Card.hpp"
+#include "Bomb.hpp"
 #include "NativeCardTickViews.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "Player.hpp"
@@ -54,7 +55,7 @@ std::int32_t NativeCardTickView::update_486f60() {
     }
     reinterpret_cast<Card*>(this)->effect_handle.set_position(reinterpret_cast<Card*>(this)->position);
     if (((reinterpret_cast<Card*>(this)->spell_flags.bits>>5)&1u)!=0 &&
-        !reinterpret_cast<NativeCardTickBombView*>(reinterpret_cast<Card*>(this)->context->bomb_controller())->active_478130())
+        !reinterpret_cast<Card*>(this)->context->bomb_controller()->active())
         reinterpret_cast<Card*>(this)->spell_flags.bits&=~0x20u;
     }
     return 1;

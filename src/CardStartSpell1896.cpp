@@ -33,9 +33,6 @@ template __declspec(noinline) th20::NativeCardTextPayload&&
 std::forward<th20::NativeCardTextPayload>(th20::NativeCardTextPayload&) noexcept;
 
 namespace th20 {
-// This borrowed view uses the independently whole-exact 42B BombController
-// predicate; no new BombController base/class is introduced.
-struct NativeCardStartBombView { bool active_478130() const; };
 
 // The original table is reached through the process-owned pointer at
 // 0x005C6110; it has a 0x34-byte group stride and 0x0C-byte subrecords.
@@ -88,7 +85,7 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
 
     native_card_hud_5c06a4->start_spell_effects_488a60();
     spell_flags.bits &= ~0x20u;
-    if (reinterpret_cast<NativeCardStartBombView*>(bomb_controller(0))->active_478130())
+    if (bomb_controller(0)->active())
         spell_flags.bits |= 0x20u;
     frames = 1;
     spell_flags.bits &= ~0x40u;
