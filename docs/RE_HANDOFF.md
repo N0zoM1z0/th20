@@ -1139,3 +1139,13 @@ factory references, whose definitions remain open. All 666 prior units
 in 111 affected PlayerRecord header providers passed after resuming
 the interrupted batch. No whole-runtime linkage is claimed.
 Evidence: .analysis/gptweb-bomb-start/.
+
+Player::update_state_frame at 0x004F7430 and its actual callback
+at 0x004FEDA0 now strictly replay 4,043/13 body bytes, with 4,072
+complete bytes for the state frame. All 204 state-frame relocations
+match. The dedicated zero-vector constant has independent native
+data-boundary evidence between the 400.0f object and std::bad_cast RTTI,
+plus the attested xref and complete setter role. The separate dialogue
+command and feedback member identify the remaining direct calls.
+See docs/PLAYER_STATE4043_NATIVE_FRONTIER.md. Dialogue transition
+implementation and full runtime linkage remain open.

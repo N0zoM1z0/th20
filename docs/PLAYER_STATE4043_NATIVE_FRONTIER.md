@@ -154,3 +154,29 @@ ordinary bytes and 200 of 204 independently bound relocation fields.
 The remaining roles are the two Bomb start calls, the dialogue
 transition and the zero-motion constant. PlayerFeedback now has
 maintained nonexact source, so its independent member body is mapped.
+
+## Complete ordinary COFF resolution
+
+The remaining call bindings are now independently established: the two
+BombController activation calls use the newly matched 199-byte owner,
+the dialogue command at 0x004B98F5 identifies the same 0x004E5BD0
+transition, and the feedback member has its own maintained reconstruction.
+The 30.0f viewport value shares the independently referenced native float.
+
+The previously open single-use zero-motion object has a separate native
+data-boundary proof. The independently referenced 400.0f object occupies
+0x00572660..0x00572663; the next complete-object-locator pointer at
+0x00572670 resolves to the RTTI type descriptor for std::bad_cast.
+The intervening complete 12-byte read-only, relocation-free record is
+zero. Attested Ghidra xrefs confirm its one address-taking use, and the
+independently exact Player::set_extra_motion copies the entire Vector3.
+The source defines distinct constant-initialized storage rather than
+merging it with unrelated zero vectors. No candidate relocation field
+was solved to establish this boundary.
+
+The complete locked-compiler replay now passes 4,043/4,043 body bytes,
+4,072/4,072 complete bytes and all 204 relocation fields (151 REL32,
+53 DIR32, including eight internal switch roles). The actual 13-byte
+FunctionChain bridge also matches. This supersedes the nonexact
+binding frontier above. The dialogue-transition definition and full
+linked/runtime execution remain open.

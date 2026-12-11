@@ -76,3 +76,4 @@ address,name,module,confidence,evidence
 0x00570560,th20::native_radius_margin_minimum,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x0056ED14,th20::native_frame_origin_y,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x005AEFEC,th20::bomb_factories,Bomb,high,Native writable two-entry factory table; original HIGHLOW slots target 0x0047A610 and 0x00479120; actual candidate COFF has both distinct function relocations.
+0x00572664,th20::player_zero_motion_572664,Player,high,Read-only 12-byte zero Vector3 immediately after the independently referenced 400.0f at 0x00572660 and before the std::bad_cast complete-object locator pointer at 0x00572670. Attested native data xref and complete Vector3 setter identify the role; no candidate-solved destination.

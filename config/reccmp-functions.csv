@@ -2758,3 +2758,4 @@ th20::AnimationHandle::set_scale,0x004506B0,function
 th20::PlayerFeedback::update,0x004F7210,function
 th20::BombController::start_bomb,0x00477E30,function
 th20::PlayerRecord::consume_bomb,0x004E1710,function
+th20::player_state_frame_callback,0x004FEDA0,function

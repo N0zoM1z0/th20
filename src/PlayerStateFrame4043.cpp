@@ -1,6 +1,6 @@
 // Complete native Player state frame and seven-state protocol at 0x004F7430.
 // The 4072-byte contribution includes one NOP and seven switch pointers.
-// Independent relocation bindings remain incomplete; this owner is NONEXACT.
+// Complete body and switch table pass strict ordinary COFF replay.
 #include "AnimationRuntimeOwner.hpp"
 #include "Player.hpp"
 #include "InputInf.hpp"
@@ -211,4 +211,9 @@ death_state:
     feedback.update();
     return 1;
 }
+// Native FunctionChain update registration forwards the actual Player owner.
+std::int32_t player_state_frame_callback(void* userdata) {
+    return static_cast<Player*>(userdata)->update_state_frame();
+}
+
 } // namespace th20

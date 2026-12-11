@@ -2755,3 +2755,4 @@ th20::AnimationHandle::set_scale
 th20::PlayerFeedback::update
 th20::BombController::start_bomb
 th20::PlayerRecord::consume_bomb
+th20::player_state_frame_callback
