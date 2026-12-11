@@ -1586,3 +1586,42 @@ Evidence: .analysis/gptweb-pool-lifetime/. Scoped replay batches passed
 101, 55, 28 and 37 units. The 697-byte graphics configuration retry
 still has the same seven ordinary stack-home byte differences; the
 main startup and sound poll/notification remain nonexact.
+
+### Main startup, sound dispatch and streaming closure
+
+The complete 2909-byte SoundInf::poll at 0x004277F0 now matches
+its 2948-byte contribution including the nine-entry switch table
+and native alignment (`d764925f`). The original shared retirement
+counter, retry branch and negative-effect request continue recover
+the final stack homes and branch layout. All 122 relocations, diagnostic
+strings, table targets and both unwind cleanup records were verified.
+
+The 1310-byte StreamingSound::handle_notification, 540-byte
+CSound::fill_buffer and 71-byte StreamingSound::change_track are
+exact (`0ff7faa6`). Natural scopes around Unlock and WaveReader::reset
+recover the original scope-transition instructions; the track-change
+routine retains its original HRESULT initialization. Notification
+handler EH and unwind metadata match independently.
+
+MainStartup.cpp now matches the complete 2537-byte WinMain at
+0x0041E7D0 under C++20 /Od /GS /EHs-c- (`c7993c60`). The native
+device-reset branch, window size expression, shared message-loop
+counter and teardown scopes restore the final codegen. The discarded
+call to 0x004111E0 uses the independently matched folded
+std::numeric_limits<uint32_t>::max identity. Its original source
+spelling is not established. All 258 relocations replay, including
+the real renderer owner allocation and retirement from the previous
+checkpoint. The 17-byte PMR set-default-resource wrapper, 46-byte
+allocator deleting wrapper and 21-byte instance setter were compared
+separately without duplicate coverage.
+
+Scoped cold replay batches passed 6, 23 and 18 units. Evidence is
+under .analysis/gptweb-main-closure/. The 244-byte notification
+thread candidate still has two swapped unused local stack homes
+(offsets 0x19 and 0x99); moving declarations, changing their integer
+types and hoisting MSG did not resolve them. The RIFF chunk scanner
+still differs at four index-scaling bytes; array-reference and
+array-header variants did not improve it. Both remain nonexact.
+The 697-byte graphics device configuration retry also remains
+nonexact. Whole-game linkage, runtime execution and Factory
+independent acceptance were not performed.
