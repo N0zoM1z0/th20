@@ -65,3 +65,32 @@ build receipts remain in `.analysis/gpt61-linear-rectangle/` and
 `build/gpt61-linear-rectangle/`. Only the two new providers were compiled;
 existing exact providers and their receipts are unchanged, so their replay
 scope is zero.
+
+## Mixed-language LTCG resolution
+
+A shared natural C++14 `set_rectangle_sample_step<Vector3>` template now
+expresses the nested normalization and polar call with the native argument
+evaluation order. Its explicit instantiation uses only the real Vector3,
+Angle and motion interfaces; the C++20 receivers retain their actual PMR
+owners. The template is imported by the same focused LTCG link used for
+the 12,140-byte Bullet dispatcher. No STL overlay or synthetic callee is
+needed.
+
+The installed Line and Infinite bodies match all 1,772 and 1,570 native
+bytes after independent relocation replay. Their original 37/34 direct
+call offsets and 36/29 HIGHLOW fields all match, including the complete
+16-byte sign mask and immutable float values. Both actual +0x28 virtual
+table slots point to the reconstructed methods. Shifting the linked Enemy
+animation method, width constant or Line vtable is rejected. All 18 units
+from the three additional ordinary COFF providers pass (10,130 bytes).
+The existing Bullet parent and Animation VM remain exact in the focused
+link.
+
+The real 8.0f and 80.0f constants are shared with their existing stage and
+other consumers rather than duplicated. The six added/renamed constants
+have native address anchors; the two new methods reuse the existing 2.0f
+and 16.0f owners. All 16 affected canonical units passed; the two nonexact
+stage consumers compiled. The earlier 1,808/1,606 byte C++20 probes are
+superseded by this linked result. The linked comparison is a repository
+diagnostic, not a new ordinary-COFF unit or Factory accepted receipt.
+Private evidence: `.analysis/gptweb-linear-hits/`.

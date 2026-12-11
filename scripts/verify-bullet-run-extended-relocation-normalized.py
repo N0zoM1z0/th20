@@ -1052,6 +1052,87 @@ def verify_graphics_lifetime(native, candidate, map_symbols):
           "40/40 destructor bytes; startup 28 vs native 43 bytes (explicit clear not emitted)")
 
 
+
+def verify_linked_laser_rectangle_hits(native, candidate, map_symbols, functions, unit_targets):
+    """Replay the full two derived methods and their real virtual dispatch slots."""
+    def linked(symbol):
+        addresses = [address for address, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous rectangle owner: {symbol}")
+        return addresses[0]
+
+    def anchored(address):
+        names = map_symbols.get(address, [])
+        targets = {target for name in names for target in unit_targets.get(name, ())}
+        targets.update(functions[name] for name in names if name in functions)
+        if len(targets) != 1:
+            raise ValueError(f"unbound rectangle relocation: {address:#x} {names} {targets}")
+        return next(iter(targets))
+
+    def read(image, address, size):
+        result = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, size)
+        if len(result) != size:
+            raise ValueError(f"truncated rectangle contribution at {address:#x}")
+        return result
+
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    for family, ns, size, expected_calls, expected_data, native_vtable in (
+        ("LaserLineInf", 0x004CBFA0, 1772, 37, 36, 0x00571148),
+        ("LaserInfiniteInf", 0x004CB970, 1570, 34, 29, 0x005712E8),
+    ):
+        symbol = f"?count_rectangle_hits@{family}@th20@@UAEHABUVector3@2@0MHHPAH@Z"
+        cs = linked(symbol)
+        original, actual = read(native, ns, size), read(candidate, cs, size)
+        for body, start in ((original, ns), (actual, cs)):
+            ins = list(decoder.disasm(body, start))
+            if (not ins or sum(i.size for i in ins) != size or
+                    [(i.address - start, i.op_str) for i in ins if i.mnemonic == "ret"] !=
+                    [(size - 3, "0x18")]):
+                raise ValueError(f"{family}: complete native return extent differs")
+        native_calls = direct_call_targets(original, ns)
+        linked_calls = direct_call_targets(actual, cs)
+        if len(native_calls) != expected_calls or native_calls.keys() != linked_calls.keys():
+            raise ValueError(f"{family}: direct call offsets differ")
+        native_data = highlow_offsets(native, ns, size)
+        linked_data = highlow_offsets(candidate, cs, size)
+        if len(native_data) != expected_data or native_data != linked_data:
+            raise ValueError(f"{family}: HIGHLOW offsets differ")
+
+        replayed = bytearray(actual)
+        for offset, address in linked_calls.items():
+            target = anchored(address)
+            if target != native_calls[offset]:
+                raise ValueError(f"{family}: call target differs at +{offset:#x}")
+            struct.pack_into("<i", replayed, offset + 1, target - (ns + offset + 5))
+        for offset in linked_data:
+            address = struct.unpack_from("<I", actual, offset)[0]
+            target = anchored(address)
+            if target != struct.unpack_from("<I", original, offset)[0]:
+                raise ValueError(f"{family}: data target differs at +{offset:#x}")
+            names = map_symbols[address]
+            if "___security_cookie" in names:
+                if not initial_data(native, target, 4)[1] or not initial_data(candidate, address, 4)[1]:
+                    raise ValueError("rectangle security cookie must be writable")
+            else:
+                length = 16 if any(n.startswith("__xmm@") for n in names) else 4
+                expected = initial_data(native, target, length)
+                if expected[1] or initial_data(candidate, address, length) != expected:
+                    raise ValueError(f"{family}: linked constant differs: {names}")
+            struct.pack_into("<I", replayed, offset, target)
+        if replayed != original:
+            raise ValueError(f"{family}: complete body differs after replay")
+        vtable_symbol = f"??_7{family}@th20@@6B@"
+        if unit_targets.get(vtable_symbol) != {native_vtable}:
+            raise ValueError(f"{family}: independent constructor vtable anchor differs")
+        candidate_vtable = linked(vtable_symbol)
+        for image, table, method in ((native, native_vtable, ns), (candidate, candidate_vtable, cs)):
+            if (read(image, table + 0x28, 4) != struct.pack("<I", method) or
+                    highlow_offsets(image, table + 0x28, 4) != {0}):
+                raise ValueError(f"{family}: virtual rectangle slot differs")
+        print(f"linked {family} rectangle hits: {size}/{size} bytes; "
+              f"{expected_calls} REL32, {expected_data} HIGHLOW, virtual slot +0x28")
+
+
 def resolve_highlow_targets(
     candidate_body: bytes,
     native_body: bytes,
@@ -1360,6 +1441,7 @@ def main() -> int:
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
     verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     verify_linked_laser_factory(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
+    verify_linked_laser_rectangle_hits(native_image, candidate_image, map_symbols, functions, unit_targets)
     verify_linked_cancel_handles(native_image, candidate_image, map_symbols)
     verify_linked_animation_vm(native_image, candidate_image, map_symbols, receipt)
     verify_graphics_lifetime(native_image, candidate_image, map_symbols)

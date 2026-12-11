@@ -6,11 +6,12 @@
 #include "EnemyController.hpp"
 #include "CollisionGeometry.hpp"
 #include "MotionMath.hpp"
+#include "LaserRectanglePolarCxx14.hpp"
 #include <cstring>
 
 namespace th20 {
-extern const float native_screen_top_16_56cd90;
-extern const float native_screen_half_2_56c8d0;
+extern const float native_sixteen;
+extern const float native_two;
 extern const float native_four, native_three, native_one;
 extern const float native_eight_56d7bc;
 extern const float native_card_y_edge_96_56fe7c;
@@ -31,7 +32,7 @@ std::int32_t LaserLineInf::count_rectangle_hits(
     Vector3 step;
     Vector3 local_step;
     const Vector3 base_position_snapshot = this->position;
-    float distance = native_screen_top_16_56cd90 / native_screen_half_2_56c8d0;
+    float distance = native_sixteen / native_two;
     // The native counting path retains its sampled mask without publishing it.
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
@@ -39,19 +40,18 @@ std::int32_t LaserLineInf::count_rectangle_hits(
     local_position = this->position - center;
     local_position.z = 0.0f;
     rotate_xy(local_position, local_position, direction);
-    polar(local_step, normalize_angle(angle + direction),
-          native_screen_top_16_56cd90 / native_screen_half_2_56c8d0);
+    set_rectangle_sample_step(local_step, angle, direction);
     local_step.z = 0.0f;
-    half_size = size / native_screen_half_2_56c8d0;
+    half_size = size / native_two;
     local_position += local_step;
     local_step += local_step;
-    polar(step, angle, native_screen_top_16_56cd90 / native_screen_half_2_56c8d0);
+    polar(step, angle, native_sixteen / native_two);
     step.z = 0.0f;
     sample_position = this->position + step;
     sample_position.z = 0.0f;
     step += step;
 
-    while (native_screen_top_16_56cd90 / native_screen_half_2_56c8d0 + distance <= field_74) {
+    while (native_sixteen / native_two + distance <= field_74) {
         if (*enemy_overlap == 0 && context->enemy_controller()->selected(0) != nullptr) {
             float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_48 *
                 native_laser_enemy_sprite_scale_571788;
@@ -61,7 +61,7 @@ std::int32_t LaserLineInf::count_rectangle_hits(
             float enemy_x = context->enemy_controller()->selected(0)->position_ref().x;
             if (geometry::rectangle_circle(enemy_x, enemy_y, enemy_width, enemy_height,
                     0.0f, sample_position.x, sample_position.y,
-                    native_screen_top_16_56cd90 / native_screen_half_2_56c8d0)) {
+                    native_sixteen / native_two)) {
                 *enemy_overlap = 1;
             }
         }
@@ -78,15 +78,15 @@ std::int32_t LaserLineInf::count_rectangle_hits(
             } else if (field_7c >= native_four && field_7c < native_laser_weight_speed_high_56f7a8) {
                 weight = static_cast<std::int32_t>(weight *
                     ((field_7c - native_four) / native_eight_56d7bc *
-                     native_screen_half_2_56c8d0 + native_one));
+                     native_two + native_one));
             }
             if (speed >= native_card_y_edge_96_56fe7c) {
                 weight = static_cast<std::int32_t>(weight +
-                    (native_card_y_edge_96_56fe7c - native_screen_top_16_56cd90) / native_eighty_56fa30 *
+                    (native_card_y_edge_96_56fe7c - native_sixteen) / native_eighty_56fa30 *
                     native_three + native_one);
-            } else if (speed >= native_screen_top_16_56cd90 && speed < native_card_y_edge_96_56fe7c) {
+            } else if (speed >= native_sixteen && speed < native_card_y_edge_96_56fe7c) {
                 weight = static_cast<std::int32_t>(weight +
-                    (speed - native_screen_top_16_56cd90) / native_eighty_56fa30 *
+                    (speed - native_sixteen) / native_eighty_56fa30 *
                     native_three + native_one);
             }
             context->laser_controller()->field_4c += weight;
@@ -94,7 +94,7 @@ std::int32_t LaserLineInf::count_rectangle_hits(
 line_rectangle_hit_tail:
         sample_position += step;
         local_position += local_step;
-        distance += native_screen_top_16_56cd90;
+        distance += native_sixteen;
         ++segment_count;
     }
     return hit_count;

@@ -832,3 +832,15 @@ and 132/132 EH bytes. Both large bodies now have complete direct
 relocation replay in the same diagnostic link. Deeper unresolved
 dependencies still require /FORCE:UNRESOLVED, and no Factory canonical
 receipt is claimed. Keep the active Bullet parent at 0x0047DCF0.
+
+The opcode-27 laser rectangle-hit methods at 0x004CBFA0 and 0x004CB970
+now share a natural C++14 polar-step template imported by the focused
+LTCG link. The former 36-byte argument-staging differences are eliminated:
+Line 1,772/1,772 and Infinite 1,570/1,570 bytes, 71 direct calls and 65
+HIGHLOW fields replay exactly, with both actual +0x28 vtable entries.
+The shared sampling constants and 16 affected canonical units passed;
+the three newly linked ordinary providers passed 18/18 units. Negative
+map probes reject shifted call/data/vtable owners. Both Bullet and
+Animation VM parents still pass the same complete replay. These two
+methods remain outside ordinary-COFF canonical credit. See
+[the focused evidence](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md).
