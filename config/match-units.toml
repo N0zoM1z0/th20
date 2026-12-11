@@ -59205,3 +59205,18 @@ relocations = [
   { offset = 0x22, type = "REL32", symbol = "?__autoclassinit2@SoundDeviceOwner@th20@@QAEXI@Z", target = 0x0040C080 },
   { offset = 0x2A, type = "REL32", symbol = "??0SoundDeviceOwner@th20@@QAE@XZ", target = 0x00425CC0 },
 ]
+
+[units.sound_wave_reader_reset]
+source = "src/SoundStreamIO.cpp"
+object = "build/gptweb-startup-next/SoundStreamIO.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WaveReader::reset"]
+symbol = "?reset@WaveReader@th20@@QAEJ_NK@Z"
+target_address = 0x0045B5F0
+size = 396
+relocations = [
+  { offset = 0xCA, type = "DIR32", symbol = "?wave_file_base_offset@th20@@3KA", target = 0x005C0004 },
+  { offset = 0xEA, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0056C140 },
+  { offset = 0x151, type = "DIR32", symbol = "?wave_file_base_offset@th20@@3KA", target = 0x005C0004 },
+  { offset = 0x168, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0056C140 },
+]

@@ -96,3 +96,4 @@ address,name,module,confidence,evidence
 0x005AEDF0,th20::sound_effect_files,SoundStream,high,GPTWEB/SOUND-INITIALIZATION; 72 native pointer relocations and all terminated resource strings verified
 0x005C000C,th20::music_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
 0x005C0010,th20::effect_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
+0x005C0004,th20::wave_file_base_offset,SoundStream,high,GPTWEB/WAVE-RESET-SEEK; original BSS word and both direct read references
