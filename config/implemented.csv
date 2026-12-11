@@ -2911,3 +2911,8 @@ th20::AnimationFile::prepare_template
 th20::AnimationRendererStorage::postload_file
 th20::AnimationRendererStorage::files_ready
 th20::AnimationRendererStorage::postload_group
+th20::NativeFrameDeviceClockView::reset_time_slot
+th20::NativeFrameDeviceClockView::sample_time_slot
+th20::NativeFrameDeviceClockView::elapsed_time_slot
+th20::AnimationRendererStorage::update_44dfb0
+th20::AnimationRendererStorage::release_vertex_buffer_4dab40

@@ -2914,3 +2914,8 @@ th20::AnimationFile::prepare_template,0x00438940,function
 th20::AnimationRendererStorage::postload_file,0x0044E150,function
 th20::AnimationRendererStorage::files_ready,0x0044D880,function
 th20::AnimationRendererStorage::postload_group,0x0044E350,function
+th20::NativeFrameDeviceClockView::reset_time_slot,0x00451520,function
+th20::NativeFrameDeviceClockView::sample_time_slot,0x004515E0,function
+th20::NativeFrameDeviceClockView::elapsed_time_slot,0x0044CF50,function
+th20::AnimationRendererStorage::update_44dfb0,0x0044DFB0,function
+th20::AnimationRendererStorage::release_vertex_buffer_4dab40,0x004DAB40,function

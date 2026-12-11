@@ -4,6 +4,7 @@
 #include "EclDiagnostic.hpp"
 #include "Animation.hpp"
 #include "AnimationRuntimeOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "ArchiveOwner.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "GameController.hpp"
@@ -44,10 +45,6 @@ TaskInfo* create_title_scene_4d85c0();
 extern InputInf* process_input_inf;
 
 // Non-owning views of per-frame members still under review.
-struct NativeScenePool : AnimationPoolOwner {
-    std::int32_t update_44dfb0();
-    void release_vertex_buffer_4dab40();
-};
 extern void* native_scene_task_5c4a00;
 
 // Non-owning PlayerTable view for the remaining table-selection member.
@@ -242,7 +239,7 @@ std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
     process_sound.poll();
     process_sound.update_streams();
     process_input_inf->poll_frame();
-    if (static_cast<NativeScenePool*>(current_animation_pool)->update_44dfb0() != 0) {
+    if (static_cast<AnimationRendererStorage*>(current_animation_pool)->update_44dfb0() != 0) {
         return 4;
     }
     if (window_state.reset_delay_value() != 0) {
@@ -279,7 +276,7 @@ std::int32_t shutdown_graphics_4dd490(Graphics*) {
     release_scene_task_4217c0(native_scene_task_5c4a00);
     release_scene_task_4217c0(process_input_inf);
     ecl_diagnostic_hint("VertexBuffer delete\n");
-    static_cast<NativeScenePool*>(current_animation_pool)->release_vertex_buffer_4dab40();
+    static_cast<AnimationRendererStorage*>(current_animation_pool)->release_vertex_buffer_4dab40();
     ecl_diagnostic_hint("Sound Stop\n");
     process_sound.enqueue(4, 0, "dummy");
     archive_owner.close();
