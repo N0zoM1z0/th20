@@ -181,15 +181,30 @@ ScalarMath, GeometryMetrics, Session, Player, Enemy and EnemyVariables
 are now linked using their canonical profiles. All 75 units in those six
 providers pass strict local replay. The parent, BulletAimSelector and
 PlayerDirection objects have no unresolved external symbol diagnostics;
-the wider diagnostic DLL still has unresolved CRT/math and game dependencies
-and is not a runnable whole-game image. The complete focused parent and
+the wider diagnostic DLL still has unresolved game dependencies and is not
+a runnable whole-game image. The focused link now includes the installed
+SDK's static libucrt.lib, which resolves the eight ScalarMath CRT imports.
+The existing security-cookie and 64-bit shift helper comparisons still pass. The complete focused parent and
 owned switch tables, EH graph and direct data checks still pass. Scoped
 results are under .analysis/bullet-rng-alias, .analysis/bullet-zero-alias
 and .analysis/bullet-aim-link; private object paths preserve existing canonical
 products. No whole-project cold replay was run.
 
+The sound request path exposed a previously compensated ownership error:
+0x00426390 independently establishes the true writable sound definition
+base at 0x005AE6E8 and 20-byte row stride; 0x00426D70 reads the signed
+cooldown at +0xA, not volume at +8. The typed 90-row definition now retains
+the original order and matches all 1,800 native data bytes. The corrected
+manifest and source still replay the 320-byte request queue exactly. All
+seven existing units in the three refreshed focused providers pass (1,566
+covered bytes). The focused verifier also requires the actual table extent,
+writability, independent anchor and linked cooldown operand; its negative
+control rejects the former shifted base. The shared SoundInf.hpp declaration
+changed; no replay of unrelated header consumers or full game closure is
+claimed. Results: .analysis/bullet-sound-table/results.json.
+
 Checkpoints: a298cca5, d58e052c, 23eb6383, 5622298f, 5ba60908, 829f5e68,
-30fb6275. Factory still exposes no TH20 codegen_exact candidate and does
+30fb6275. New checkpoints: 4c6a8522, 7e84e6dd, a34c405f. Factory still exposes no TH20 codegen_exact candidate and does
 not register th20 with the replay worker. Keep the active function at
 0x0047DCF0; no new accepted exact credit is claimed.
 
