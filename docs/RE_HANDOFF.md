@@ -1271,3 +1271,13 @@ three Ribbon group updates now call the actual Timer member instead of
 their unresolved borrowed gate declarations. All 12 units of the Timer
 provider and all nine affected Polygon/Ribbon units, plus the new
 particle grid update, passed scoped replay. No duplicate physical credit.
+
+Three previously undefined scene/loading operations are now exact:
+Graphics::set_next_scene_4be250 (25 bytes),
+Graphics::preload_stage_music (211 bytes), and
+release_scene_task_4217c0 (42 bytes). The music preload uses a real
+256-byte path, scoped suffix pointer, and the native sound command.
+The release helper uses the actual TaskInfo virtual lifetime; its
+97-byte allocator release and 27-byte destroy_at contributions fold
+with the existing Bomb heads and add no duplicate credit. All three
+new units replay in one cold object, without shared-header changes.

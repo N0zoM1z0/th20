@@ -56461,3 +56461,44 @@ relocations = [
   { offset = 0xB2C, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0xB39, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.graphics_set_next_scene]
+source = "src/GraphicsSceneOperations.cpp"
+object = "build/gptweb-scene-leaves/GraphicsSceneOperations.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::set_next_scene_4be250"]
+symbol = "?set_next_scene_4be250@Graphics@th20@@QAEXH@Z"
+target_address = 0x004BE250
+size = 25
+relocations = [
+]
+
+[units.graphics_preload_stage_music]
+source = "src/GraphicsSceneOperations.cpp"
+object = "build/gptweb-scene-leaves/GraphicsSceneOperations.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::preload_stage_music"]
+symbol = "?preload_stage_music@Graphics@th20@@QAEHHPBD@Z"
+target_address = 0x004D9A70
+size = 211
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x39, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },
+  { offset = 0xB4, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0xB9, type = "REL32", symbol = "?enqueue@SoundInf@th20@@QAEXHHPBD@Z", target = 0x00428C90 },
+  { offset = 0xC9, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.release_scene_task]
+source = "src/GraphicsSceneOperations.cpp"
+object = "build/gptweb-scene-leaves/GraphicsSceneOperations.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::release_scene_task_4217c0"]
+symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z"
+target_address = 0x004217C0
+size = 42
+relocations = [
+  { offset = 0x16, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1B, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]

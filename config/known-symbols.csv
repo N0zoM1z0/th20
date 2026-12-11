@@ -1321,3 +1321,6 @@ address,name,module,confidence,evidence
 0x004C1FF0,th20::ReimuDamageHandleView::set_position,DamageRegion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
 0x00479360,th20::ReimuBombOrb::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x00479860,th20::ReimuBomb::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
+0x004BE250,th20::Graphics::set_next_scene_4be250,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
+0x004D9A70,th20::Graphics::preload_stage_music,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
+0x004217C0,th20::release_scene_task_4217c0,TaskInfo,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"

@@ -729,7 +729,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00421720,authored,InputState,authored,high,REF-006; independent input storage and producer/consumer protocol; complete canonical replay
 0x00421760,authored,TaskInfo,authored,high,REF-003; independent game storage/RTTI and custom member protocol
 0x00421780,authored,TaskInfo,authored,high,REF-003; independent game storage/RTTI and custom member protocol
-0x004217C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004217C0,authored,TaskInfo,authored,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004217F0,authored,InputInf,authored,high,CORE/EXACT-480; docs/INPUT_DEVICE_FRAME_3490_NATIVE_FRONTIER.md; actual InputInf RTTI/native fields and original 3490B input device frame consumer
 0x00421810,authored,PlayerOptions,authored,high,CORE/EXACT-330; docs/PLAYER_OPTION_RESOURCE_ABI_EXACT_RECONSTRUCTION.md; complete native resource Player object ABI
 0x00421830,authored,InputInf,authored,high,CORE/EXACT-495; docs/INPUT_INF_DIRECTINPUT_DISCOVERY_726_EXACT_RECONSTRUCTION.md; whole original SDK DirectInput COM discovery/registration with independent PE relocations and no folded-alias double credit
@@ -3666,7 +3666,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BE1E0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004BE220,authored,Session,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004DD73E; complete 36-byte session_set_flag0 body.
-0x004BE250,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Graphics writes the requested scene value at +0xB0C; complete 25-byte body; original call at 0x0051E55A in 0x0051E3C0.
+0x004BE250,authored,Graphics,authored,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004BE270,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE2B0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE2D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4044,7 +4044,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004D9920,library,WindowsSdkSupport,exclude,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; SDK GetImageEncodersSize forwards both output counters; complete 18-byte body; original call at 0x004D9816 in 0x004D97F0.
 0x004D9940,authored,WindowsImageInput,authored,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; game random seed stores the original range and seeds its engine under the lock; complete 139-byte body; original call at 0x005089F6 in 0x00508480.
 0x004D99D0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; Graphics queues an original game music command; complete 151-byte body; original call at 0x004D9A59 in 0x004D99D0.
-0x004D9A70,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; Graphics queues preload with the original stage track name; complete 211-byte body; original call at 0x004D9B28 in 0x004D9A70.
+0x004D9A70,authored,Graphics,authored,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004D9B50,authored,Graphics,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 104-byte body; receiver 0x005C4D40 loaded at 0x004D9B59, call site 0x004D9B5E, th20::Graphics::uses_preloaded_music."
 0x004D9BC0,authored,Graphics,authored,high,"CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md; Graphics game member on the process_graphics receiver with game startup, configuration or menu callers; strict exact unit."
 0x004D9C10,library,WindowsSdkSupport,exclude,high,docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; SDK Image Save binds the actual native image and file arguments; complete 46-byte body; original call at 0x004D9D28 in 0x004D9C40.
