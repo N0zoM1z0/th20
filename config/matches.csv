@@ -2340,3 +2340,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004D9C40,th20::save_snapshot_bitmap,363,matching,100.00,snapshot_save_bitmap,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
 0x004D9210,th20::snapshot_worker,521,matching,100.00,snapshot_worker,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
 0x004DE040,th20::Graphics::write_snapshot_4de040,425,matching,100.00,snapshot_capture,"GPTWEB/SNAPSHOT-CAPTURE; native D3D surface protocol, real viewport height, scoped switch exits and temporary worker argument"
+0x004DD910,th20::Graphics::save_configuration,255,matching,100.00,graphics_save_configuration,"GPTWEB/GRAPHICS-SAVE-CONFIG; original CP932 error literal, shared configuration owner, filesystem and EH contributions"

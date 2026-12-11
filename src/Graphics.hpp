@@ -77,6 +77,7 @@ struct Graphics : NativeGraphicsModeAction {
     // The locked target's texture-format predicate is a constant-zero method.
     std::int32_t texture_format_mode();
     std::int32_t load_configuration(const char* filename);
+    std::int32_t save_configuration();
     std::int32_t write_snapshot_4de040(const char* path);
     std::int32_t field_b0c_value() const;
     std::int32_t windowed() const;

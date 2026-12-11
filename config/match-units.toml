@@ -58898,3 +58898,33 @@ relocations = [
   { offset = 0x16E, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
   { offset = 0x19F, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.graphics_save_configuration]
+source = "src/GraphicsSaveConfiguration.cpp"
+object = "build/gptweb-startup-resume/GraphicsSaveConfiguration.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Graphics::save_configuration"]
+symbol = "?save_configuration@Graphics@th20@@QAEHXZ"
+target_address = 0x004DD910
+size = 255
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?save_configuration@Graphics@th20@@QAEHXZ", target = 0x00569E05 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x36, type = "REL32", symbol = "??$?0$$BY0BAAA@D$0A@@path@filesystem@std@@QAE@AAY0BAAA@$$CBDW4format@012@@Z", target = 0x00417CD0 },
+  { offset = 0x42, type = "DIR32", symbol = "$SG227105", target = 0x0056C9A8 },
+  { offset = 0x4A, type = "REL32", symbol = "??$?_0$$BY08D$0A@@path@filesystem@std@@QAEAAV012@AAY08$$CBD@Z", target = 0x00417E40 },
+  { offset = 0x56, type = "REL32", symbol = "?string@path@filesystem@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@XZ", target = 0x0041E790 },
+  { offset = 0x62, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ", target = 0x0040FF30 },
+  { offset = 0x6F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x78, type = "REL32", symbol = "?write_game_cp932_file_410e70@th20@@YAHPBDPBXI@Z", target = 0x00410E70 },
+  { offset = 0x84, type = "DIR32", symbol = "$SG227107", target = 0x0056C9A8 },
+  { offset = 0x89, type = "DIR32", symbol = "$SG227108", target = 0x00571DD0 },
+  { offset = 0x8E, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x93, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0xA9, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
+  { offset = 0xB8, type = "REL32", symbol = "??1path@filesystem@std@@QAE@XZ", target = 0x0040E6C0 },
+  { offset = 0xD0, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
+  { offset = 0xDF, type = "REL32", symbol = "??1path@filesystem@std@@QAE@XZ", target = 0x0040E6C0 },
+  { offset = 0xF7, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
