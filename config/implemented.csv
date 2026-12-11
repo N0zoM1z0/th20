@@ -2794,3 +2794,7 @@ th20::map_input_mask
 th20::poll_legacy_joystick
 th20::poll_system_input
 th20::initialize_legacy_joysticks
+th20::is_xinput_device
+th20::original_directinput_enumerate_devices
+th20::original_directinput_pad_object_callback
+th20::clear_keyboard_toggles

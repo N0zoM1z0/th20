@@ -1332,3 +1332,7 @@ address,name,module,confidence,evidence
 0x00420760,th20::poll_legacy_joystick,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
 0x00420580,th20::poll_system_input,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
 0x00420F80,th20::initialize_legacy_joysticks,Input,high,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
+0x00421180,th20::is_xinput_device,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md
+0x00420220,th20::original_directinput_enumerate_devices,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md
+0x00420180,th20::original_directinput_pad_object_callback,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md
+0x00421040,th20::clear_keyboard_toggles,Input,high,GPTWEB/INPUT-ENUMERATION; complete native body and independent SDK/IAT/CRT relocation replay; docs/INPUT_DEVICE_ENUMERATION_RECONSTRUCTION.md

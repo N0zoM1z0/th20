@@ -56682,3 +56682,90 @@ relocations = [
   { offset = 0xA9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xB5, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.input_is_xinput_device]
+source = "src/InputDeviceEnumeration.cpp"
+object = "build/gptweb-input-enumeration/InputDeviceEnumeration.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::is_xinput_device"]
+symbol = "?is_xinput_device@th20@@YAHPBU_GUID@@@Z"
+target_address = 0x00421180
+size = 1276
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x31, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x78, type = "DIR32", symbol = "__imp__VariantInit@4", target = 0x0056C214 },
+  { offset = 0x80, type = "DIR32", symbol = "__imp__CoInitialize@4", target = 0x0056C368 },
+  { offset = 0xB4, type = "DIR32", symbol = "_IID_IWbemLocator", target = 0x0056D504 },
+  { offset = 0xBD, type = "DIR32", symbol = "_CLSID_WbemLocator", target = 0x0056D4F4 },
+  { offset = 0xC3, type = "DIR32", symbol = "__imp__CoCreateInstance@20", target = 0x0056C370 },
+  { offset = 0xE7, type = "DIR32", symbol = "$SG151609", target = 0x0056D514 },
+  { offset = 0xED, type = "DIR32", symbol = "__imp__SysAllocString@4", target = 0x0056C218 },
+  { offset = 0x10B, type = "DIR32", symbol = "$SG151612", target = 0x0056D534 },
+  { offset = 0x111, type = "DIR32", symbol = "__imp__SysAllocString@4", target = 0x0056C218 },
+  { offset = 0x12F, type = "DIR32", symbol = "$SG151615", target = 0x0056D554 },
+  { offset = 0x135, type = "DIR32", symbol = "__imp__SysAllocString@4", target = 0x0056C218 },
+  { offset = 0x1B4, type = "DIR32", symbol = "__imp__CoSetProxyBlanket@32", target = 0x0056C36C },
+  { offset = 0x2DD, type = "DIR32", symbol = "$SG151630", target = 0x0056D568 },
+  { offset = 0x2E6, type = "REL32", symbol = "?wcsstr@@YAPA_WPA_WPB_W@Z", target = 0x00422B60 },
+  { offset = 0x304, type = "DIR32", symbol = "$SG151631", target = 0x0056D570 },
+  { offset = 0x30D, type = "REL32", symbol = "?wcsstr@@YAPA_WPA_WPB_W@Z", target = 0x00422B60 },
+  { offset = 0x328, type = "DIR32", symbol = "$SG151633", target = 0x0056D57C },
+  { offset = 0x334, type = "REL32", symbol = "_swscanf_s", target = 0x00422BC0 },
+  { offset = 0x348, type = "DIR32", symbol = "$SG151634", target = 0x0056D58C },
+  { offset = 0x351, type = "REL32", symbol = "?wcsstr@@YAPA_WPA_WPB_W@Z", target = 0x00422B60 },
+  { offset = 0x36C, type = "DIR32", symbol = "$SG151636", target = 0x0056D598 },
+  { offset = 0x378, type = "REL32", symbol = "_swscanf_s", target = 0x00422BC0 },
+  { offset = 0x40C, type = "DIR32", symbol = "__imp__SysFreeString@4", target = 0x0056C210 },
+  { offset = 0x423, type = "DIR32", symbol = "__imp__SysFreeString@4", target = 0x0056C210 },
+  { offset = 0x43A, type = "DIR32", symbol = "__imp__SysFreeString@4", target = 0x0056C210 },
+  { offset = 0x4E2, type = "DIR32", symbol = "__imp__CoUninitialize@0", target = 0x0056C374 },
+  { offset = 0x4F4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.input_directinput_enum_devices]
+source = "src/InputDeviceEnumeration.cpp"
+object = "build/gptweb-input-enumeration/InputDeviceEnumeration.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::original_directinput_enumerate_devices"]
+symbol = "?original_directinput_enumerate_devices@th20@@YGHPBUDIDEVICEINSTANCEW@@PAX@Z"
+target_address = 0x00420220
+size = 158
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?is_xinput_device@th20@@YAHPBU_GUID@@@Z", target = 0x00421180 },
+  { offset = 0x3E, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x43, type = "REL32", symbol = "?pad_device@InputInf@th20@@QBEPAUIDirectInputDevice8W@@H@Z", target = 0x00421850 },
+  { offset = 0x4D, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x52, type = "REL32", symbol = "?direct_input_handle@InputInf@th20@@QBEPAUIDirectInput8W@@XZ", target = 0x00421810 },
+  { offset = 0x6A, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
+  { offset = 0x6F, type = "REL32", symbol = "?pad_device_slot@InputInf@th20@@QAEPAPAUIDirectInputDevice8W@@H@Z", target = 0x00421870 },
+]
+
+[units.input_directinput_pad_object]
+source = "src/InputDeviceEnumeration.cpp"
+object = "build/gptweb-input-enumeration/InputDeviceEnumeration.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::original_directinput_pad_object_callback"]
+symbol = "?original_directinput_pad_object_callback@th20@@YGHPBUDIDEVICEOBJECTINSTANCEW@@PAX@Z"
+target_address = 0x00420180
+size = 153
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x5D, type = "DIR32", symbol = "?most_recent_pad_device@th20@@3PAUIDirectInputDevice8W@@A", target = 0x005B88AC },
+  { offset = 0x8F, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.input_clear_keyboard_toggles]
+source = "src/InputDeviceEnumeration.cpp"
+object = "build/gptweb-input-enumeration/InputDeviceEnumeration.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::clear_keyboard_toggles"]
+symbol = "?clear_keyboard_toggles@th20@@YAXXZ"
+target_address = 0x00421040
+size = 132
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1C, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x0056C294 },
+  { offset = 0x71, type = "DIR32", symbol = "__imp__SetKeyboardState@4", target = 0x0056C2BC },
+  { offset = 0x7C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
