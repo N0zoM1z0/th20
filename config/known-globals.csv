@@ -49,3 +49,4 @@ address,name,module,confidence,evidence
 0x0056FD74,th20::native_minus_990,float,high,"Original PE .rdata float -990.0f; native Bullet::run_extended_commands comparisons at 0x0048051F and 0x00480555 plus independent consumers at 0x00482C97, 0x004D647C, 0x004D68D0, and 0x00492E0D."
 0x0056FD80,th20::native_selector_min,float,high,Original PE .rdata float -999990.0f; native Bullet command and aim selector sentinel comparison.
 0x005C0240,th20::process_locks,LockRegistry,high,Native startup 0x00401240 calls the exact 0x00452E00 constructor on this 0x438-byte BSS owner; CRT slot 0x0056C3D8 follows script_random at 0x0056C3BC; independent canonical slot consumers.
+0x0056C8D0,th20::native_two,Constants,high,File-backed read-only float 2.0; independent canonical Player direction and Bullet motion consumers; other provisional names at the same address remain declarations only.
