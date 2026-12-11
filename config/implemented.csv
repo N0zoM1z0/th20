@@ -2951,3 +2951,7 @@ th20::TextJob::~TextJob
 th20::DiagnosticAllocator::allocate_object<TextJob>
 th20::DiagnosticAllocator::release_object<TextJob>
 th20::DiagnosticAllocator::release_referenced_object<TextJob>
+th20::Animation::set_anchors
+th20::AsciiInf::prepare_text_job
+th20::AsciiInf::draw_text_jobs
+th20::AsciiInf::reserve_text_atlas

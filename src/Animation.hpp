@@ -297,6 +297,7 @@ public:
     void set_rotation_speed(float x, float y, float z);
     void set_scale_speed(float x, float y);
     void set_scale(float x, float y);
+    void set_anchors(std::uint32_t horizontal, std::uint32_t vertical);
     void set_scale_x(float x);
     void set_scale_y(float y);
     void set_scale_58(float x, float y);

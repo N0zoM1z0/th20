@@ -1487,3 +1487,7 @@ address,name,module,confidence,evidence
 0x0046A1C0,th20::DiagnosticAllocator::allocate_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A100,th20::DiagnosticAllocator::release_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A090,th20::DiagnosticAllocator::release_referenced_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x00470A80,th20::Animation::set_anchors,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x0046D170,th20::AsciiInf::prepare_text_job,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x0046BB90,th20::AsciiInf::draw_text_jobs,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x00470680,th20::AsciiInf::reserve_text_atlas,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"

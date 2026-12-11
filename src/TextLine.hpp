@@ -109,6 +109,8 @@ public:
     std::int32_t draw_transition_layer();
     std::int32_t draw_text_layer(std::int32_t layer);
     std::int32_t draw_text_jobs(std::int32_t layer);
+    void prepare_text_job(const Vector3& position, TextJob* job);
+    IntPoint reserve_text_atlas(std::int32_t width, std::int32_t height);
     void draw_text_line(TextLine* line);
     void create_transition_animation(float width, float height);
     void clear_loading_animation();

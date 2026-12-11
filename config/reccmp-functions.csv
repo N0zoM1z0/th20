@@ -2953,3 +2953,7 @@ th20::TextJob::~TextJob,0x0046B0D0,function
 th20::DiagnosticAllocator::allocate_object<TextJob>,0x0046A1C0,function
 th20::DiagnosticAllocator::release_object<TextJob>,0x0046A100,function
 th20::DiagnosticAllocator::release_referenced_object<TextJob>,0x0046A090,function
+th20::Animation::set_anchors,0x00470A80,function
+th20::AsciiInf::prepare_text_job,0x0046D170,function
+th20::AsciiInf::draw_text_jobs,0x0046BB90,function
+th20::AsciiInf::reserve_text_atlas,0x00470680,function

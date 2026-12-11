@@ -1926,7 +1926,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B7F0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046B9A0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046BA20,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
-0x0046BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046BB90,authored,Ascii,authored,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x0046C080,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046C210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1823-byte body; game/ascii.cpp:1118 JapaneseStrInf at 0x0046C43D to 0x0046A1C0; game/ascii.cpp:1139 JapaneseStrInf at 0x0046C5A2 to 0x0046A1C0; EH 0x00568E31.
 0x0046C930,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
@@ -1942,7 +1942,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046CFA0,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046D020,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046D090,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
-0x0046D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046D170,authored,Ascii,authored,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x0046D300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046E9E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback list allocates and self-links its sentinel before publishing it; complete 136-byte body; original call at 0x0046A8D0 in 0x0046A8B0.
 0x0046EA70,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list guard allocates one node into its original storage field; complete 47-byte body; original call at 0x00467DBE in 0x00467D80.
@@ -2003,7 +2003,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470600,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470620,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x00470670,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained ascii_text_animation_file agrees over the complete 16-byte body; original call at 0x004AF50B in 0x004AF310.
-0x00470680,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470680,authored,Ascii,authored,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x004708E0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470920,unknown,Rectangle,review,pending,"REF-022; Complete72-byte cdecl bool/AL helper independently observed in atlas470680; inclusive touching edges, signed comparisons after modulo32 endpoint additions. Natural body uses unsigned additions rather than signed-overflow UB or helper partition. Original helper spelling and authored versus generic/library provenance remain pending; exact credit is kept separate from authored credit. Public lattice intersections and overflow fixtures pass UBSan."
 0x00470970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2012,7 +2012,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470A20,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list push_back forwards the original callable to node emplacement; complete 32-byte body; original call at 0x004701DD in 0x00470180.
 0x00470A40,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; allocator traits select the default PMR allocator on container copy; complete 20-byte body; original call at 0x0046A7BB in 0x0046A780.
 0x00470A60,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; allocator-copy policy constructs the output PMR allocator using its default resource; complete 31-byte body; original call at 0x00470A4A in 0x00470A40.
-0x00470A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00470A80,authored,Ascii,authored,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470AB0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_set_shadow_color agrees over the complete 25-byte body; original call at 0x004B4A86 in 0x004B4730.
 0x00470AD0,authored,AsciiInf,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00470AF0,authored,Animation,authored,high,"CORE/EXACT-266; docs/BULLET_COLLISION_ANIMATION_PROTOCOL_EXACT_RECONSTRUCTION.md; Entire 38-byte game-owned Animation position base vector assignment: actual AnimationBase::vector_2c, all three native 32-bit lanes copied from real Vector3, zero relocations, 38/38 original bytes."

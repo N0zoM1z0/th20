@@ -2403,3 +2403,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046A1C0,th20::DiagnosticAllocator::allocate_object<TextJob>,73,matching,100.00,text_job_allocate,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A100,th20::DiagnosticAllocator::release_object<TextJob>,97,matching,100.00,text_job_release,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A090,th20::DiagnosticAllocator::release_referenced_object<TextJob>,103,matching,100.00,text_job_release_reference,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x00470A80,th20::Animation::set_anchors,37,matching,100.00,text_set_anchors,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x0046D170,th20::AsciiInf::prepare_text_job,396,matching,100.00,text_prepare_job,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x0046BB90,th20::AsciiInf::draw_text_jobs,1264,matching,100.00,text_draw_jobs,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x00470680,th20::AsciiInf::reserve_text_atlas,600,matching,100.00,text_reserve_atlas,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
