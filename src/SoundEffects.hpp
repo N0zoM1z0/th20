@@ -35,6 +35,8 @@ struct SoundEffectChannel {
     std::int32_t id, pan, was_playing;
     SoundEffectChannel();
     void release();
+    void bind_definition(std::int32_t id);
+    std::int32_t initialize_buffer();
     void stop();
     void set_pan(std::int32_t value);
     // Original 22-byte scalar sound-channel cooldown setter folds to

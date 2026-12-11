@@ -39,8 +39,8 @@ struct SoundInf {
     TrackFormat* track_formats = nullptr;
     char current_track[256]{};
     std::array<SoundEffectChannel, 90> effects;
-    IDirectSoundBuffer* source_buffers[72]{nullptr};
-    std::uint32_t duplicate_counts[72]{};
+    std::array<IDirectSoundBuffer*, 72> source_buffers{nullptr};
+    std::array<std::uint32_t, 72> duplicate_counts{};
     char queued_track[256]{};
     std::array<SoundCommand, 32> commands;
     char track_names[16][256]{{}};
@@ -58,7 +58,11 @@ struct SoundInf {
     void request_effect(std::int32_t id, std::int32_t pan);
     void request_effect_at(std::int32_t id, float x);
     void enqueue(std::int32_t type, std::int32_t argument, const char* name);
+    IDirectSound8* get_direct_sound() const;
     std::int32_t ready() const;
+    std::int32_t initialize(HWND);
+    std::int32_t load_effect(std::int32_t, const char*);
+    std::int32_t load_track_formats(const char*);
     std::int32_t poll();
     std::int32_t preload(std::int32_t, const char*);
     std::int32_t load_track(std::int32_t);

@@ -2852,3 +2852,11 @@ th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>,0x00459350,function
 th20::DiagnosticAllocator::allocate_object<StreamingSound>,0x004593F0,function
 th20::SoundDeviceOwner::create_memory_stream,0x00459D70,function
 th20::SoundDeviceOwner::create_file_stream,0x00459A70,function
+th20::SoundDeviceOwner::initialize,0x0045AAA0,function
+th20::SoundDeviceOwner::set_primary_format,0x0045B850,function
+th20::SoundInf::ready,0x00428FC0,function
+th20::SoundEffectChannel::bind_definition,0x00426390,function
+th20::SoundEffectChannel::initialize_buffer,0x00426760,function
+th20::SoundInf::load_track_formats,0x00426840,function
+th20::SoundInf::load_effect,0x00427050,function
+th20::find_wave_chunk,0x004283B0,function

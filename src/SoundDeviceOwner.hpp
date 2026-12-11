@@ -8,6 +8,9 @@ struct SoundDeviceOwner {
     IDirectSound8* direct_sound;
     SoundDeviceOwner() noexcept;
     ~SoundDeviceOwner();
+    IDirectSound8* get_direct_sound() const;
+    HRESULT initialize(HWND, DWORD, DWORD, DWORD, DWORD);
+    HRESULT set_primary_format(DWORD, DWORD, DWORD);
     HRESULT create_memory_stream(StreamingSound**, BYTE*, ULONG, TrackFormat*,
         DWORD, GUID, DWORD, DWORD, HANDLE);
     HRESULT create_file_stream(StreamingSound**, const char*, DWORD, GUID, DWORD, DWORD, HANDLE, TrackFormat*);

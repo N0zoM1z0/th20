@@ -2849,3 +2849,11 @@ th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>
 th20::DiagnosticAllocator::allocate_object<StreamingSound>
 th20::SoundDeviceOwner::create_memory_stream
 th20::SoundDeviceOwner::create_file_stream
+th20::SoundDeviceOwner::initialize
+th20::SoundDeviceOwner::set_primary_format
+th20::SoundInf::ready
+th20::SoundEffectChannel::bind_definition
+th20::SoundEffectChannel::initialize_buffer
+th20::SoundInf::load_track_formats
+th20::SoundInf::load_effect
+th20::find_wave_chunk
