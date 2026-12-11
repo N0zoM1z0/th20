@@ -389,6 +389,28 @@ def verify_parent_data(native, candidate, unit_targets, globals_by_name, map_sym
     return bindings
 
 
+def verify_timer_clock_data(native, candidate, unit_targets, globals_by_name, map_symbols):
+    """Replay the real pointer slot used by Timer, not a guessed scalar clock."""
+    pointer = "?timer_clock_sources@th20@@3PAPAUClockScalar@1@A"
+    clock = "?default_timer_clock@th20@@3UClockScalar@1@A"
+    native_pointer, native_clock = 0x005AEFE0, 0x005AEFE4
+    if unit_targets.get(pointer) != {native_pointer} or globals_by_name.get("default_timer_clock") != {native_clock}:
+        raise ValueError("timer clock native ownership differs")
+    linked = {name: [a for a, names in map_symbols.items() if name in names]
+              for name in (pointer, clock)}
+    if any(len(addresses) != 1 for addresses in linked.values()):
+        raise ValueError("missing or ambiguous timer clock owner")
+    for image, p, c in ((native, native_pointer, native_clock),
+                        (candidate, linked[pointer][0], linked[clock][0])):
+        if initial_data(image, p, 4) != (struct.pack("<I", c), True):
+            raise ValueError("timer clock pointer does not reference its writable clock owner")
+        if initial_data(image, c, 4) != (struct.pack("<f", 1.0), True):
+            raise ValueError("timer clock initial value or storage differs")
+        if highlow_offsets(image, p, 4) != {0} or highlow_offsets(image, c, 4):
+            raise ValueError("timer clock relocation fields differ")
+    print("timer clock data: 8/8 bytes after pointer replay; independent objects")
+
+
 def verify_sound_cooldown_table(native, candidate, unit_targets, map_symbols):
     """Verify the actual sound data used through the parent's request_effect calls."""
     symbol = "?sound_effect_definitions@th20@@3PAUSoundEffectDefinition@1@A"
@@ -728,6 +750,7 @@ def main() -> int:
         native_image, candidate_image, eh_address, functions, unit_targets, map_symbols, aliases,
     )
     verify_sound_cooldown_table(native_image, candidate_image, unit_targets, map_symbols)
+    verify_timer_clock_data(native_image, candidate_image, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
     print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
