@@ -3015,3 +3015,5 @@ th20::InputDevice::is_xinput,0x004C5EB0,function
 th20::copy_binding_to_edit,0x004C5EE0,function
 th20::copy_edit_to_binding,0x004C7D10,function
 th20::KeyConfigTaskInf::assign_binding,0x004C7DD0,function
+th20::KeyConfigTaskInf::update_devices,0x004C7160,function
+th20::KeyConfigTaskInf::update_bindings,0x004C6230,function

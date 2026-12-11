@@ -3013,3 +3013,5 @@ th20::InputDevice::is_xinput
 th20::copy_binding_to_edit
 th20::copy_edit_to_binding
 th20::KeyConfigTaskInf::assign_binding
+th20::KeyConfigTaskInf::update_devices
+th20::KeyConfigTaskInf::update_bindings

@@ -118,3 +118,4 @@ address,name,module,confidence,evidence
 0x005AFEB0,th20::option_display_descriptions,Option,high,GPTWEB/OPTION-DRAW; ten native CP932 description pointers and literals verified
 0x005C4D28,th20::current_keyconfig,KeyConfig,high,GPTWEB/KEYCONFIG-LIFETIME; original publication and retirement
 0x005B9EB0,th20::default_input_bindings,KeyConfig,high,GPTWEB/KEYCONFIG-BINDINGS; native default InputBindings constructor and all three binding records
+0x005AE270,th20::keyconfig_virtual_keys,KeyConfig,high,GPTWEB/KEYCONFIG-MODES; verified 72-byte native virtual-key table

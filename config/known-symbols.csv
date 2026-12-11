@@ -1549,3 +1549,5 @@ address,name,module,confidence,evidence
 0x004C5EE0,th20::copy_binding_to_edit,KeyConfig,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C7D10,th20::copy_edit_to_binding,KeyConfig,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
 0x004C7DD0,th20::KeyConfigTaskInf::assign_binding,KeyConfig,high,"GPTWEB/KEYCONFIG-BINDINGS; original input owner, default binding constructor, native callers and complete comparisons"
+0x004C7160,th20::KeyConfigTaskInf::update_devices,KeyConfig,high,"GPTWEB/KEYCONFIG-MODES; original task state machines, typed input access, real key table, original switch destinations"
+0x004C6230,th20::KeyConfigTaskInf::update_bindings,KeyConfig,high,"GPTWEB/KEYCONFIG-MODES; original task state machines, typed input access, real key table, original switch destinations"
