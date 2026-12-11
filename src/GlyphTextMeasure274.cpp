@@ -2,6 +2,7 @@
 // The source deliberately preserves native CP932 conversion, the actual
 // 22-font array, direct GetDC(window getter) call (no extra HWND local),
 // original GDI SelectObject lifetime and packed SIZE EDX:EAX return.
+#include "TextJob.hpp"
 #include "NativeGlyphFontResources.hpp"
 #include "NativeGlyphWindowHostView.hpp"
 #include <windows.h>
@@ -9,7 +10,7 @@
 #include <cstring>
 #include <cwchar>
 namespace th20 {
-std::uint64_t __cdecl measure_glyph_text_4156e0(const char* encoded,
+TextJob::Extent __cdecl measure_glyph_text_4156e0(const char* encoded,
                                                   std::int32_t font) {
     HFONT selected_font=native_glyph_fonts_5b66f0[font];
     wchar_t unicode[257];
@@ -26,6 +27,6 @@ std::uint64_t __cdecl measure_glyph_text_4156e0(const char* encoded,
     // Original Windows i386 ABI returns two 32-bit SIZE fields in EDX:EAX.
     // This intentionally preserves the native packed representation rather
     // than adding a synthesized 64-bit shift or an extra return-copy local.
-    return *reinterpret_cast<const std::uint64_t*>(&extent);
+    return *reinterpret_cast<const TextJob::Extent*>(&extent);
 }
 }

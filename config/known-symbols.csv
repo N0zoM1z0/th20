@@ -1492,3 +1492,7 @@ address,name,module,confidence,evidence
 0x0046BB90,th20::AsciiInf::draw_text_jobs,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470680,th20::AsciiInf::reserve_text_atlas,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470B80,th20::Animation::set_texture_rectangle,Ascii,high,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
+0x0046A550,th20::format_japanese_text,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046B390,th20::TextJobTask::operator(),Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046C210,th20::AsciiInf::render_japanese_format,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046A5E0,th20::TextJobTask::TextJobTask,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"

@@ -2408,3 +2408,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0046BB90,th20::AsciiInf::draw_text_jobs,1264,matching,100.00,text_draw_jobs,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470680,th20::AsciiInf::reserve_text_atlas,600,matching,100.00,text_reserve_atlas,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470B80,th20::Animation::set_texture_rectangle,709,matching,100.00,text_atlas_rectangle,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
+0x0046A550,th20::format_japanese_text,30,matching,100.00,text_format_japanese,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046B390,th20::TextJobTask::operator(),334,matching,100.00,text_job_async_callback,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046C210,th20::AsciiInf::render_japanese_format,1823,matching,100.00,text_japanese_cache,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"

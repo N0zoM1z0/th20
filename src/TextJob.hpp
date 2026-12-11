@@ -42,7 +42,10 @@ public:
     ~TextJob() noexcept;
 };
 
+TextJob::Extent measure_glyph_text_4156e0(const char* encoded, std::int32_t font);
+
 #if defined(_M_IX86)
+static_assert(sizeof(TextJob::Extent) == 8);
 static_assert(sizeof(TextJob) == 0x684);
 static_assert(offsetof(TextJob, animation) == 0x14);
 static_assert(offsetof(TextJob, text) == 0x5f8);

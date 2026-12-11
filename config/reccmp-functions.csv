@@ -2958,3 +2958,7 @@ th20::AsciiInf::prepare_text_job,0x0046D170,function
 th20::AsciiInf::draw_text_jobs,0x0046BB90,function
 th20::AsciiInf::reserve_text_atlas,0x00470680,function
 th20::Animation::set_texture_rectangle,0x00470B80,function
+th20::format_japanese_text,0x0046A550,function
+th20::TextJobTask::operator(),0x0046B390,function
+th20::AsciiInf::render_japanese_format,0x0046C210,function
+th20::TextJobTask::TextJobTask,0x0046A5E0,function

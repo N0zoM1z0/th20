@@ -27457,7 +27457,7 @@ source = "src/GlyphTextMeasure274.cpp"
 object = "build/core1067-canonical/GlyphTextMeasure274.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::measure_glyph_text_4156e0"]
-symbol = "?measure_glyph_text_4156e0@th20@@YA_KPBDH@Z"
+symbol = "?measure_glyph_text_4156e0@th20@@YA?AUExtent@TextJob@1@PBDH@Z"
 target_address = 0x004156E0
 size = 274
 relocations = [
@@ -60953,4 +60953,168 @@ relocations = [
   { offset = 0x19C, type = "DIR32", symbol = "?native_text_identity_56f308@th20@@3UMatrix4@1@B", target = 0x0056F308 },
   { offset = 0x1AE, type = "DIR32", symbol = "?native_item_attraction_radius_56cda0@th20@@3MB", target = 0x0056CDA0 },
   { offset = 0x1DD, type = "DIR32", symbol = "?native_item_attraction_radius_56cda0@th20@@3MB", target = 0x0056CDA0 },
+]
+
+[units.text_format_japanese]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::format_japanese_text"]
+symbol = "?format_japanese_text@th20@@YAXPADPBD0@Z"
+target_address = 0x0046A550
+size = 30
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "_vsprintf_s", target = 0x00439880 },
+]
+
+[units.text_job_async_callback]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TextJobTask::operator()"]
+symbol = "??RTextJobTask@th20@@QBEXXZ"
+target_address = 0x0046B390
+size = 334
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??RTextJobTask@th20@@QBEXXZ", target = 0x00567A8D },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x53, type = "REL32", symbol = "??B?$atomic@_N@std@@QBE_NXZ", target = 0x0046B230 },
+  { offset = 0x66, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x6B, type = "REL32", symbol = "??$release_object@VTextJob@th20@@@DiagnosticAllocator@th20@@QAEXPAVTextJob@1@@Z", target = 0x0046A100 },
+  { offset = 0x7A, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x8B, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0xF4, type = "REL32", symbol = "??$?0V<lambda_1>@?1???RTextJobTask@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?1???RTextJobTask@th20@@QBEXXZ@@Z", target = 0x00467E20 },
+  { offset = 0x118, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x11E, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+  { offset = 0x130, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x146, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.text_japanese_cache]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AsciiInf::render_japanese_format"]
+symbol = "?render_japanese_format@AsciiInf@th20@@QAAXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@ZZ"
+target_address = 0x0046C210
+size = 1823
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?render_japanese_format@AsciiInf@th20@@QAAXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@ZZ", target = 0x00568E31 },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2F, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x34, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x40, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x5F, type = "REL32", symbol = "?data@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBEPBDXZ", target = 0x0040C300 },
+  { offset = 0x6C, type = "REL32", symbol = "?format_japanese_text@th20@@YAXPADPBD0@Z", target = 0x0046A550 },
+  { offset = 0x86, type = "REL32", symbol = "?__autoclassinit2@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x98, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@QBD@Z", target = 0x0046A830 },
+  { offset = 0xC2, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VTextJob@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0xD4, type = "REL32", symbol = "?begin@?$IntrusiveList@VTextJob@th20@@@th20@@QAE?AV?$IntrusiveIterator@VTextJob@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0xE3, type = "REL32", symbol = "?end@?$IntrusiveList@VTextJob@th20@@@th20@@QAEPAV?$IntrusiveIterator@VTextJob@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0xF6, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VTextJob@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x109, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VTextJob@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x11F, type = "REL32", symbol = "?get@?$IntrusiveIterator@VTextJob@th20@@@th20@@QAEPAV?$IntrusiveLink@VTextJob@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x137, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VTextJob@th20@@@th20@@QAEAAPAVTextJob@2@XZ", target = 0x0040F160 },
+  { offset = 0x144, type = "REL32", symbol = "??$?8DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@0@0@Z", target = 0x00467FD0 },
+  { offset = 0x15D, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VTextJob@th20@@@th20@@QAEAAPAVTextJob@2@XZ", target = 0x0040F160 },
+  { offset = 0x17F, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VTextJob@th20@@@th20@@QAEAAPAVTextJob@2@XZ", target = 0x0040F160 },
+  { offset = 0x1A9, type = "DIR32", symbol = "?native_texture_scale_5b8818@th20@@3MA", target = 0x005B8818 },
+  { offset = 0x1C7, type = "DIR32", symbol = "?native_texture_scale_5b8818@th20@@3MA", target = 0x005B8818 },
+  { offset = 0x22E, type = "DIR32", symbol = "$SG89711", target = 0x0056F6D0 },
+  { offset = 0x234, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x239, type = "REL32", symbol = "??$allocate_object@VTextJob@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVTextJob@1@PBD@Z", target = 0x0046A1C0 },
+  { offset = 0x2AE, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00470670 },
+  { offset = 0x2CB, type = "REL32", symbol = "?initialize_sprite@AnimationFile@th20@@QAEHPAVAnimation@2@H@Z", target = 0x004708E0 },
+  { offset = 0x319, type = "REL32", symbol = "?set_texture_rectangle@Animation@th20@@QAEXHHHH@Z", target = 0x00470B80 },
+  { offset = 0x331, type = "REL32", symbol = "??4?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEAAV01@ABV01@@Z", target = 0x0046B130 },
+  { offset = 0x369, type = "REL32", symbol = "?prepare_text_job@AsciiInf@th20@@QAEXABUVector3@2@PAVTextJob@2@@Z", target = 0x0046D170 },
+  { offset = 0x380, type = "REL32", symbol = "??1?$IntrusiveIterator@VTextJob@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0x393, type = "DIR32", symbol = "$SG89713", target = 0x0056F718 },
+  { offset = 0x399, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x39E, type = "REL32", symbol = "??$allocate_object@VTextJob@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVTextJob@1@PBD@Z", target = 0x0046A1C0 },
+  { offset = 0x3B7, type = "REL32", symbol = "?prepare_text_job@AsciiInf@th20@@QAEXABUVector3@2@PAVTextJob@2@@Z", target = 0x0046D170 },
+  { offset = 0x3BF, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00470670 },
+  { offset = 0x3E8, type = "REL32", symbol = "?initialize_sprite@AnimationFile@th20@@QAEHPAVAnimation@2@H@Z", target = 0x004708E0 },
+  { offset = 0x42A, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x443, type = "REL32", symbol = "?measure_glyph_text_4156e0@th20@@YA?AUExtent@TextJob@1@PBDH@Z", target = 0x004156E0 },
+  { offset = 0x4B4, type = "DIR32", symbol = "$SG89716", target = 0x0056F75C },
+  { offset = 0x4B9, type = "REL32", symbol = "?measure_glyph_text_4156e0@th20@@YA?AUExtent@TextJob@1@PBDH@Z", target = 0x004156E0 },
+  { offset = 0x4F1, type = "REL32", symbol = "?size@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEIXZ", target = 0x0041CA90 },
+  { offset = 0x587, type = "REL32", symbol = "?reserve_text_atlas@AsciiInf@th20@@QAE?AUIntPoint@2@HH@Z", target = 0x00470680 },
+  { offset = 0x59E, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x5A3, type = "REL32", symbol = "??$release_object@VTextJob@th20@@@DiagnosticAllocator@th20@@QAEXPAVTextJob@1@@Z", target = 0x0046A100 },
+  { offset = 0x5BC, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x5CE, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x646, type = "REL32", symbol = "?set_texture_rectangle@Animation@th20@@QAEXHHHH@Z", target = 0x00470B80 },
+  { offset = 0x666, type = "REL32", symbol = "??4?$atomic@_N@std@@QAE_N_N@Z", target = 0x0040BAA0 },
+  { offset = 0x67E, type = "REL32", symbol = "??4?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEAAV01@ABV01@@Z", target = 0x0046B130 },
+  { offset = 0x6A3, type = "REL32", symbol = "??0TextJobTask@th20@@QAE@ABQAVTextJob@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@Z", target = 0x0046A5E0 },
+  { offset = 0x6C7, type = "REL32", symbol = "??$?0UTextJobTask@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUTextJobTask@th20@@@Z", target = 0x00467EE0 },
+  { offset = 0x6CF, type = "REL32", symbol = "?enqueue_470180@NativeCardAsciiTaskQueueView@th20@@QAEXV?$function@$$A6AXXZ@std@@@Z", target = 0x00470180 },
+  { offset = 0x6DE, type = "REL32", symbol = "??1TextJobTask@th20@@QAE@XZ", target = 0x0046ADE0 },
+  { offset = 0x6EE, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x700, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x717, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.text_job_capture_construct]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TextJobTask::TextJobTask"]
+symbol = "??0TextJobTask@th20@@QAE@ABQAVTextJob@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@Z"
+target_address = 0x0046A5E0
+size = 50
+relocations = [
+  { offset = 0x24, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@ABV01@@Z", target = 0x0046A780 },
+]
+
+[units.text_job_erased_construct]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::function<void()>::TextJobTask constructor"]
+symbol = "??$?0UTextJobTask@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUTextJobTask@th20@@@Z"
+target_address = 0x00467EE0
+size = 102
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$?0UTextJobTask@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUTextJobTask@th20@@@Z", target = 0x00567C8D },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0?$_Func_class@X$$V@std@@QAE@XZ", target = 0x00413F80 },
+  { offset = 0x3A, type = "REL32", symbol = "??$forward@UTextJobTask@th20@@@std@@YA$$QAUTextJobTask@th20@@AAU12@@Z", target = 0x0040B280 },
+  { offset = 0x46, type = "REL32", symbol = "??$_Reset@UTextJobTask@th20@@@?$_Func_class@X$$V@std@@IAEX$$QAUTextJobTask@th20@@@Z", target = 0x004693F0 },
+]
+
+[units.text_job_erased_reset]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Func_class::TextJobTask reset"]
+symbol = "??$_Reset@UTextJobTask@th20@@@?$_Func_class@X$$V@std@@IAEX$$QAUTextJobTask@th20@@@Z"
+target_address = 0x004693F0
+size = 90
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "??$_Test_callable@UTextJobTask@th20@@@std@@YA_NABUTextJobTask@th20@@@Z", target = 0x00413910 },
+  { offset = 0x25, type = "REL32", symbol = "??2@YAPAXIPAX@Z", target = 0x0040E700 },
+  { offset = 0x34, type = "REL32", symbol = "??$forward@UTextJobTask@th20@@@std@@YA$$QAUTextJobTask@th20@@AAU12@@Z", target = 0x0040B280 },
+  { offset = 0x46, type = "REL32", symbol = "??$?0UTextJobTask@th20@@$0A@@?$_Func_impl_no_alloc@UTextJobTask@th20@@X$$V@std@@QAE@$$QAUTextJobTask@th20@@@Z", target = 0x00467E90 },
+  { offset = 0x4F, type = "REL32", symbol = "?_Set@?$_Func_class@X$$V@std@@AAEXPAV?$_Func_base@X$$V@2@@Z", target = 0x00414C60 },
+]
+
+[units.text_job_erased_storage]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Func_impl_no_alloc::TextJobTask constructor"]
+symbol = "??$?0UTextJobTask@th20@@$0A@@?$_Func_impl_no_alloc@UTextJobTask@th20@@X$$V@std@@QAE@$$QAUTextJobTask@th20@@@Z"
+target_address = 0x00467E90
+size = 66
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "??0?$_Func_base@X$$V@std@@QAE@XZ", target = 0x0040BDA0 },
+  { offset = 0x16, type = "DIR32", symbol = "??_7?$_Func_impl_no_alloc@UTextJobTask@th20@@X$$V@std@@6B@", target = 0x0056F780 },
+  { offset = 0x28, type = "REL32", symbol = "??$forward@UTextJobTask@th20@@@std@@YA$$QAUTextJobTask@th20@@AAU12@@Z", target = 0x0040B280 },
+  { offset = 0x34, type = "REL32", symbol = "??0TextJobTask@th20@@QAE@$$QAU01@@Z", target = 0x0046A5A0 },
 ]
