@@ -158,7 +158,10 @@ int main() {
         run(owner, code);
         assert(state.camera_motion == 1);
         assert(state.motion_timer.current == 1);
-        state.update_camera_motion(nullptr);
+        auto halt = instruction(0, {});
+        owner.instructions = reinterpret_cast<const StageResourceInstructionHeader*>(halt.data());
+        state.instruction_offset = 0;
+        state.execute_script();
         assert(state.motion_timer.current == 2);
         assert(state.camera.vector_3c.x != 0.0f || state.camera.vector_3c.z != 0.0f);
         assert(state.camera.vector_48.x != 0.0f || state.camera.vector_48.z != 0.0f);

@@ -134,7 +134,11 @@ struct StageResourceInstructionHeader {
     std::int32_t time;
     std::int16_t opcode;
     std::int16_t size;
-    std::int32_t arguments[1];
+    union {
+        std::int32_t arguments[1];
+        float real_arguments[1];
+        std::uint8_t byte_arguments[4];
+    };
 };
 static_assert(sizeof(StageResourceInstructionHeader) == 12);
 static_assert(offsetof(StageResourceInstructionHeader, time) == 0x0);
@@ -148,7 +152,9 @@ struct StageBackgroundScriptScalars {
     std::uint32_t fields_before_cull_distance[8];
     float cull_distance_squared;
     std::uint32_t mesh_addresses[2];
-    std::uint32_t mesh_parameters[6];
+    float mesh_half_height[2];
+    float mesh_half_width[2];
+    std::uint32_t mesh_color[2];
 };
 static_assert(sizeof(StageBackgroundScriptScalars) == 0x44);
 static_assert(offsetof(StageBackgroundScriptScalars, cull_distance_squared) == 0x20);
@@ -189,8 +195,7 @@ struct StageBackgroundFogOwner {
 
     void set_fog(std::int32_t duration, std::int32_t mode,
                  const FogValue& target);
-    void __fastcall execute_script();
-    void update_camera_motion(const float* rate);
+    std::int32_t __fastcall execute_script();
     void __fastcall update_meshes();
     void draw_inline_animations_for_layer(std::int32_t layer);
 };

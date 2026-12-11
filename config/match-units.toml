@@ -54451,7 +54451,7 @@ relocations = [
   { offset = 0x109, type = "REL32", symbol = "?normalize_vector3_45cf10@th20@@YAXAAUVector3@1@ABU21@@Z", target = 0x0045CF10 },
   { offset = 0x138, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
   { offset = 0x145, type = "REL32", symbol = "?update_objects@StageResourceOwner@th20@@QAIHXZ", target = 0x004739E0 },
-  { offset = 0x150, type = "REL32", symbol = "?execute_script@StageBackgroundFogOwner@th20@@QAIXXZ", target = 0x004751B0 },
+  { offset = 0x150, type = "REL32", symbol = "?execute_script@StageBackgroundFogOwner@th20@@QAIHXZ", target = 0x004751B0 },
   { offset = 0x168, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x19D, type = "REL32", symbol = "?update@Animation@th20@@QAEHXZ", target = 0x0042B5D0 },
   { offset = 0x1AB, type = "REL32", symbol = "?update_meshes@StageBackgroundFogOwner@th20@@QAIXXZ", target = 0x004722E0 },

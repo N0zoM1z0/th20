@@ -1018,3 +1018,15 @@ interpolation duration accessor at 0x00474E20 matches the existing
 template's 20-byte body; its origin remains under review, so it adds
 no authored exact credit. The two affected providers pass scoped
 replay. Evidence: .analysis/gptweb-stage-vm/.
+
+The Stage VM at 0x004751B0 now has direct native owner calls, typed
+instruction/mesh arguments, the integer-return ABI and inline camera
+motion. The ordinary COFF candidate is 8508+144 bytes versus the native
+8572+144, with the original 0x2FC stack frame and all 191 ordered call
+roles independently anchored. Both allocation labels and all 17 new
+camera constants match original data. The remaining 64-byte body-size
+difference and code/table relocation correspondence remain open; no VM
+exact credit is assigned. All 43 affected existing exact units in 16
+header consumers replay. The historical CPU fixture was adjusted for the
+removed camera helper but not run, and its old adapter seams and full
+link remain to be reconciled. Evidence: .analysis/gptweb-stage-vm/.

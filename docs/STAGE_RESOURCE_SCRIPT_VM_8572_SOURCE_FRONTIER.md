@@ -46,3 +46,24 @@ The current result is **47,942 checks, 0 failures**, comparing the complete `0x3
 The same focused runner now also compares the surrounding parent update, the two-slot mesh deformation boss and the separate object/primitive updater. Their source reconstruction, origin boundary, exact test coverage and deliberate RenderMesh-initialization suppression are documented in `docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md`.
 
 The opcode 17 comparison sets both native mesh pointers to null and patches the original allocation threshold so RenderMesh creation is suppressed. It still exercises the original null-release path, both mesh state resets, Timer reset calls and shared `NativeViewIndexOwner::view_index_6c4` writes. It does not claim RenderMesh allocation or destruction equivalence. Opcode 19 now compares the original event writes across the primitive animation array and all eight embedded animations. Each Animation is prepared with the original `Animation::update` early-return bit, isolating the event bridge and owner traversal without claiming equivalence of the nontrivial 39KB Animation VM. Positive ANM rebind, non-null mesh destruction/recreation, nontrivial Animation::update paths, whole Background lifecycle, resource loading, draw integration and exact object-byte replay of the 8,572-byte boss remain open. This is semantic CPU-oracle evidence, not byte-exactness evidence. The extracted camera/interpolation helpers are source decompositions; no separate native function boundary is claimed for them.
+
+## Direct native owner reconstruction (current source)
+
+The interpreter now calls the established Timer, Vector3/Float/Fog
+interpolation, animation and allocator owners directly, and keeps the
+camera-motion switch in the interpreter. Its native integer return and
+instruction/mesh parameter views replace the previous adapter-based
+source decomposition. The 17 camera-motion constants and both allocation
+labels were independently compared to the original image. The earlier CPU
+results above apply to the prior source decomposition, not this revision.
+
+The scoped ordinary COFF candidate contains 8,508 body bytes plus 144
+switch-table bytes (native 8,572 plus 144), with the original 0x2FC frame.
+All 191 direct call sites have the original ordered relocation roles,
+independently identified from their maintained callees; the switch tables
+have 23 and 13 relocation entries. Remaining body/register/evaluation
+ordering and table target correspondence need further replay work. No
+full-function exact match is claimed. All 43 already-matched units in the
+16 affected header consumers replay; the current CPU fixtures and full
+link have not been validated. The typed instruction stride helper folds
+with the independently matched 0x00471160 head, adding no physical credit.
