@@ -89,6 +89,37 @@ DEPENDENCIES = [
     ROOT / "build/native-view-index-owner/NativeViewIndexOwner.obj",
     ROOT / "build/gptweb-animation-vm-boss/AnimationUpdate39470-exact.obj",
     ROOT / "build/gptweb-drawboss-session/AnimationDrawBoss-exact.obj",
+    ROOT / "build/core141-canonical/WindowState.obj",
+    ROOT / "build/core785-canonical/GraphicsDrawRenderStates.obj",
+    ROOT / "build/core858-canonical/AnimationShapeOutline240.obj",
+    ROOT / "build/core869-canonical/AnimationShapePoint375.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeEllipticFan863.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeEllipticLine660.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeLineStrip2169.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeRect1980.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeRotatedRing1001.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeTriangle1601.obj",
+    ROOT / "build/gpt61-origin-tangent-canonical/AnimationShapeTwoPoint1116.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawAccess.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawMesh2425.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawMode6.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawMode7.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawMode8.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawQuadModes.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawStripMode11.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationDrawStripMode9.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationQuadTextureStates.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationRendererClassificationAction806.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeAlternateFan809.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeAlternateLine583.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeAlternating899.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapePolarStrip766.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeRing1468.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeRoundedFan1174.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeRoundedLine971.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeSimpleFan755.obj",
+    ROOT / "build/gpt61-player-state-canonical/AnimationShapeSimpleLine541.obj",
+    ROOT / "build/gptweb-window-ctor/WindowLifetime.obj",
     ROOT / "build/gpt61-player-state-canonical/BulletDrawGroups.obj",
     ROOT / "build/gpt61-curve-rectangle/EnemyAnimation.obj",
     ROOT / "build/gpt61-player-state-canonical/AnimationSpriteAccess.obj",
@@ -274,7 +305,7 @@ def main() -> int:
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
         link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading", "bullet_style_data", "laser_line_rectangle", "laser_infinite_rectangle", "laser_rectangle_helper", "polygon_widths", "bullet_draw", "bullet_draw_helper")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
-        link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/EXPORT:?draw_group@BulletController@th20@@QAEHH@Z", "/EXPORT:?count_rectangle_hits@LaserLineInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/EXPORT:?count_rectangle_hits@LaserInfiniteInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
+        link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/EXPORT:?draw_group@BulletController@th20@@QAEHH@Z", "/EXPORT:?draw_groups@BulletController@th20@@QAEHXZ", "/EXPORT:?count_rectangle_hits@LaserLineInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/EXPORT:?count_rectangle_hits@LaserInfiniteInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
         link_log.write_text(result.stdout)

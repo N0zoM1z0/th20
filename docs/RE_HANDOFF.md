@@ -881,3 +881,22 @@ the existing 43-byte IntegerTriple head and adds no separate credit.
 All 139 old units in 41 affected WindowState-header providers passed
 (60+41+38). The static wrapper and remaining window startup routine
 are not claimed exact. Evidence: .analysis/gptweb-window-ctor/.
+
+The actual Bullet six-group draw entry now binds the shared 806-byte
+classification owner and the recovered 273-byte draw-group method.
+The 5,993-byte AnimationPoolOwner::draw body has all direct providers
+in the same focused link: 6,316/6,316 contribution bytes, 235/235
+relocation roles (82 internal and 153 external), and all 112 HIGHLOW
+offsets. The 81-byte six-group caller and 746-byte WindowState
+constructor contribution also match using the actual COFF addends.
+The 31 newly included objects supply 46 exact replay units (34,594
+coverage bytes); shifted draw-color, layer, window, and CRT-slot
+symbols are rejected. The native 31-byte WindowState initializer
+includes an explicit preclear that the 16-byte compiler-generated
+candidate omits. Both have real constructor calls, CRT registrations,
+and 8,504 bytes of loader-zeroed writable storage. Its startup wrapper
+is not code-exact. The classification body's deeper graphics calls
+and other transitive dependencies remain unresolved. The existing
+Bullet dispatcher, Animation VM and both Laser rectangle methods
+retain their full linked replay. Scoped evidence:
+.analysis/gptweb-draw-boss-link/.

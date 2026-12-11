@@ -917,32 +917,49 @@ def verify_linked_animation_vm(native, candidate, map_symbols, receipt):
             raise ValueError(f"linked view/event body differs: {unit['symbol']}")
     print("linked view/event: 59/59 bytes, 5 actual cancellation/emission/VM call edges match")
 
-    ns, cs, size = vm["target_address"], starts[vm["symbol"]], vm["compare_size"]
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt, vm, "VM")
+
+
+def verify_linked_coff_contribution(native, candidate, map_symbols, receipt, unit, label):
+    """Replay a receipt-bound ordinary COFF body and all its owned contributions."""
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous linked COFF owner: {symbol}")
+        return addresses[0]
+
+    def read(image, address, length):
+        data = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, length)
+        if len(data) != length:
+            raise ValueError(f"truncated linked COFF contribution at {address:#x}")
+        return data
+
+    ns, cs, size = unit["target_address"], linked(unit["symbol"]), unit.get("compare_size", unit["size"])
     original, actual = read(native, ns, size), read(candidate, cs, size)
-    relocations = vm["relocations"]
+    relocations = unit["relocations"]
     absolute = {r["offset"] for r in relocations if r["type"] == "DIR32"}
     if highlow_offsets(native, ns, size) != absolute or highlow_offsets(candidate, cs, size) != absolute:
-        raise ValueError("linked VM HIGHLOW offsets differ")
+        raise ValueError("linked COFF HIGHLOW offsets differ")
     mask = {i for r in relocations for i in range(r["offset"], r["offset"] + 4)}
     if any(a != b for i, (a, b) in enumerate(zip(original, actual)) if i not in mask):
-        raise ValueError("linked VM non-relocation bytes differ")
+        raise ValueError("linked COFF non-relocation bytes differ")
 
     # The compiler's original relocation addends are independent of the
     # native and linked fields being compared. Never solve an addend from
     # the native address under comparison.
-    deps = [d for d in receipt["dependencies"] if d["provider"] == vm["object"]]
+    deps = [d for d in receipt["dependencies"] if d["provider"] == unit["object"]]
     if len(deps) != 1:
-        raise ValueError("missing actual linked VM COFF input")
+        raise ValueError("missing actual linked COFF COFF input")
     spec = importlib.util.spec_from_file_location(
-        "vm_coff", ROOT / "scripts" / "compare-coff-function.py")
+        "linked_coff", ROOT / "scripts" / "compare-coff-function.py")
     coff = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(coff)
-    code, records = coff.object_function(ROOT / deps[0]["path"], vm["symbol"], size)
+    code, records = coff.object_function(ROOT / deps[0]["path"], unit["symbol"], size)
     by_offset = {r["offset"]: r for r in records}
     if len(records) != len(relocations) or set(by_offset) != {r["offset"] for r in relocations}:
-        raise ValueError("linked VM COFF relocation extent differs")
+        raise ValueError("linked COFF COFF relocation extent differs")
     if any(a != b for i, (a, b) in enumerate(zip(code, actual)) if i not in mask):
-        raise ValueError("linked VM ordinary bytes differ from the actual input object")
+        raise ValueError("linked COFF ordinary bytes differ from the actual input object")
 
     internal = mapped = 0
     replayed = bytearray(actual)
@@ -950,18 +967,18 @@ def verify_linked_animation_vm(native, candidate, map_symbols, receipt):
         off, sym, target = r["offset"], r["symbol"], r["target"]
         co = by_offset[off]
         if co["type"] != r["type"]:
-            raise ValueError(f"linked VM COFF relocation kind differs at +{off:#x}")
+            raise ValueError(f"linked COFF COFF relocation kind differs at +{off:#x}")
         addend = co["addend"]
         if sym.startswith("$LN"):
             delta = co["section_delta"]
             if (not coff.numbered_label(co["symbol"], "$LN") or delta is None or
                     target != ns + delta or not 0 <= delta < size):
-                raise ValueError(f"linked VM internal anchor differs at +{off:#x}")
+                raise ValueError(f"linked COFF internal anchor differs at +{off:#x}")
             linked_target = cs + delta
             internal += 1
         else:
             if co["symbol"] != sym:
-                raise ValueError(f"linked VM COFF symbol differs at +{off:#x}")
+                raise ValueError(f"linked COFF COFF symbol differs at +{off:#x}")
             linked_target = linked(sym)
             mapped += 1
         old = (target + addend) & 0xffffffff
@@ -973,13 +990,64 @@ def verify_linked_animation_vm(native, candidate, map_symbols, receipt):
             raise ValueError(f"unexpected VM relocation kind at +{off:#x}")
         if (struct.unpack_from("<I", original, off)[0] != old or
                 struct.unpack_from("<I", actual, off)[0] != new):
-            raise ValueError(f"linked VM relocation target differs at +{off:#x}: {sym}")
+            raise ValueError(f"linked COFF relocation target differs at +{off:#x}: {sym}")
         struct.pack_into("<I", replayed, off, old)
     if replayed != original:
-        raise ValueError("complete linked VM contribution differs after replay")
-    print(f"linked VM: {size}/{size} bytes after replay; {internal} internal and "
+        raise ValueError("complete linked COFF contribution differs after replay")
+    print(f"linked {label}: {size}/{size} bytes after replay; {internal} internal and "
           f"{mapped} external relocation roles verified with actual COFF addends; "
           f"{len(absolute)} HIGHLOW offsets")
+
+
+
+def verify_linked_animation_draw(native, candidate, map_symbols, receipt):
+    units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
+                                    units["animation_draw_boss_5993"], "Animation draw")
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
+                                    units["bullet_controller_draw_groups"], "Bullet six-group draw")
+    verify_linked_coff_contribution(native, candidate, map_symbols, receipt,
+                                    units["window_state_constructor"], "WindowState constructor")
+
+    def linked(symbol):
+        addresses = [a for a, names in map_symbols.items() if symbol in names]
+        if len(addresses) != 1:
+            raise ValueError(f"missing or ambiguous WindowState owner: {symbol}")
+        return addresses[0]
+
+    def read(image, address, size):
+        return image.get_data(address - image.OPTIONAL_HEADER.ImageBase, size)
+
+    obj = linked("?window_state@th20@@3UWindowState@1@A")
+    ctor = linked("??0WindowState@th20@@QAE@XZ")
+    init = linked("??__Ewindow_state@th20@@YAXXZ")
+    slot = linked("?window_state$initializer$@th20@@3P6AXXZA")
+    for image, address in ((native, 0x005B6758), (candidate, obj)):
+        if (initial_data(image, address, 0x2138) != (bytes(0x2138), True) or
+                highlow_offsets(image, address, 0x2138)):
+            raise ValueError("WindowState storage differs before initialization")
+    for image, address, entry in ((native, 0x0056C3AC, 0x00401090), (candidate, slot, init)):
+        if (read(image, address, 4) != struct.pack("<I", entry) or
+                highlow_offsets(image, address, 4) != {0}):
+            raise ValueError("WindowState CRT registration differs")
+    a = read(native, 0x00401090, 31)
+    b = bytearray(read(candidate, init, 16))
+    if (direct_call_targets(a, 0x00401090) != {13: 0x0040C080, 23: 0x00418AC0} or
+            highlow_offsets(native, 0x00401090, 31) != {9, 19} or
+            struct.unpack_from("<I", a, 4)[0] != 0x2138 or
+            struct.unpack_from("<I", a, 9)[0] != 0x005B6758 or
+            struct.unpack_from("<I", a, 19)[0] != 0x005B6758):
+        raise ValueError("native WindowState clear and constructor roles differ")
+    if (direct_call_targets(b, init) != {8: ctor} or
+            highlow_offsets(candidate, init, 16) != {4} or
+            struct.unpack_from("<I", b, 4)[0] != obj):
+        raise ValueError("linked WindowState initializer roles differ")
+    struct.pack_into("<I", b, 4, 0x005B6758)
+    struct.pack_into("<i", b, 9, 0x00418AC0 - (0x00401090 + 28))
+    if b != a[:3] + a[18:]:
+        raise ValueError("WindowState startup differs beyond the explicit native clear")
+    print("WindowState lifetime: 8504-byte zero storage, real CRT/constructor binding; "
+          "startup 16 vs native 31 bytes (explicit clear not emitted)")
 
 
 def verify_graphics_lifetime(native, candidate, map_symbols):
@@ -1500,6 +1568,7 @@ def main() -> int:
     verify_linked_laser_rectangle_hits(native_image, candidate_image, map_symbols, functions, unit_targets)
     verify_linked_cancel_handles(native_image, candidate_image, map_symbols)
     verify_linked_animation_vm(native_image, candidate_image, map_symbols, receipt)
+    verify_linked_animation_draw(native_image, candidate_image, map_symbols, receipt)
     verify_graphics_lifetime(native_image, candidate_image, map_symbols)
     verify_parent_startup(native_image, candidate_image, functions, unit_targets, globals_by_name, map_symbols)
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
