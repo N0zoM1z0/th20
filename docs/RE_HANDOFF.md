@@ -1479,3 +1479,33 @@ whole-project replay and linked runtime were not exercised. Continue
 the 2537-byte main startup with the remaining renderer and sound
 initialization dependencies; the complete memory-stream factory and
 sound poll dispatcher still need maintained source.
+
+### Render reset and screenshot pipeline checkpoint
+
+At `cfc53431`, the 1954-byte window device reset initializer
+(0x0041A2C0) became strictly exact, superseding the earlier 1911-byte
+frontier. Actual float fog values, a scoped density local, and a reused
+distance local restore the native GS cookie and scope transitions. All
+92 relocations and the three existing presentation callers replayed.
+Explicit void casts did not restore the missing NOPs in the sound
+notification or fill functions; do not insert dummy instructions.
+
+The four CSound fade updates at 0x0045A050, 0x0045A0C0, 0x0045A130 and
+0x0045A1A0 now match in full (`886a35b9`). The real attenuation local
+accounts for the original stack use.
+
+The screenshot pipeline at `d4c9c08e` restores the native BITMAPINFO
+and ImageCodecInfo allocations, encoder search, GDI+ PNG save, and
+bottom-up BGR conversion worker. The worker uses actual RGBQUAD and
+RGBTRIPLE SDK types, rather than byte-index arithmetic; the loop starts
+at height minus one. All five functions match, with their owned EH
+records independently checked. The existing 574-byte screenshot
+dispatcher now calls the actual Graphics member and remains exact.
+The 425-byte capture parent at 0x004DE040 is a complete maintained
+419-byte candidate; its switch exit and worker argument stack home
+are unresolved. Passing a temporary to the current lvalue-reference
+Worker::start overload does not compile; preserve the real signature.
+
+Evidence is under .analysis/gptweb-sound-tail/. Scoped cold replays
+passed 44/44, 4/4 and 22/22 units. The main startup and the sound
+poll/notification discrepancies remain open, as does a linked runtime.

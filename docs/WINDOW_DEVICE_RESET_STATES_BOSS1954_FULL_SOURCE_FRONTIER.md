@@ -79,3 +79,13 @@ C++ declaration and [five separate whole-exact implementations totaling
 Their canonical replay is 5/5 units in one MSVC cold source object.
 This improves the real source linkage boundary but does not change
 the 1,954B parent GS/cookie mismatch; it remains NONEXACT.
+
+## Exact closure
+
+The historical nonexact frontier above was superseded by commit
+`cfc53431`. With genuine local float fog parameters (one scoped density,
+one reused distance), the locked MSVC build emits the complete original
+1954-byte body and all 92 relocations. The canonical unit
+`window_device_reset_states` and all three presentation callers passed
+a source-scoped cold replay. No synthetic stack storage or padding is
+needed.
