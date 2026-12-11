@@ -113,3 +113,6 @@ address,name,module,confidence,evidence
 0x005C5B40,th20::notice_text,Notice,high,"GPTWEB/NOTICE-STATE; 25 pairs of native PMR strings, verified literal contents and compiler lifetime contributions"
 0x005C60B8,th20::current_option,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle; native option owner publication/retirement"
 0x005C0014,th20::option_music_attenuation_5c0014,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle; original attenuation scalar; downstream uses not yet independently identified"
+0x0056F680,th20::menu_entry_shake,Option,high,GPTWEB/OPTION-DRAW; 80 native float bytes verified
+0x005AFE88,th20::option_labels,Option,high,GPTWEB/OPTION-DRAW; six native text pointers and literals verified
+0x005AFEB0,th20::option_display_descriptions,Option,high,GPTWEB/OPTION-DRAW; ten native CP932 description pointers and literals verified

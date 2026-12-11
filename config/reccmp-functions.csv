@@ -2992,3 +2992,5 @@ th20::OptionTaskInf::change_state,0x004E0F80,function
 th20::SoundInf::queue_volume_update,0x004E0F40,function
 th20::OptionTaskInf::apply_volume,0x004E0FC0,function
 th20::OptionTaskInf::update,0x004DFE00,function
+th20::style_menu_entry,0x0046B590,function
+th20::OptionTaskInf::draw,0x004E07B0,function

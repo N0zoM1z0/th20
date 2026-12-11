@@ -1526,3 +1526,5 @@ address,name,module,confidence,evidence
 0x004E0F40,th20::SoundInf::queue_volume_update,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0FC0,th20::OptionTaskInf::apply_volume,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004DFE00,th20::OptionTaskInf::update,Option,high,"GPTWEB/OPTION-STATE; native mode mappings, input receiver and independent relocation identities"
+0x0046B590,th20::style_menu_entry,Option,high,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
+0x004E07B0,th20::OptionTaskInf::draw,Option,high,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"

@@ -2990,3 +2990,5 @@ th20::OptionTaskInf::change_state
 th20::SoundInf::queue_volume_update
 th20::OptionTaskInf::apply_volume
 th20::OptionTaskInf::update
+th20::style_menu_entry
+th20::OptionTaskInf::draw

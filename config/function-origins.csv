@@ -1921,7 +1921,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B4E0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046EB8C; 46-byte wrapper calls 0x0046AE30 and optionally sized delete(36).
 0x0046B510,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F5C0; 49-byte wrapper calls 0x0046AEF0 and optionally sized delete(107360).
 0x0046B550,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046A218; 49-byte wrapper calls 0x0046B0D0 and optionally sized delete(1668).
-0x0046B590,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 332-byte body; receiver 0x005C0698 loaded at 0x0046B5AB, call 0x0046B5B1 to th20::AsciiInf::set_color at 0x00470AD0."
+0x0046B590,authored,Option,authored,high,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
 0x0046B6E0,authored,Ascii,authored,high,GPTWEB/ASCII-STARTUP; native update control flow
 0x0046B7F0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046B9A0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
@@ -4145,7 +4145,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004DFD20,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004DFDC0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00572090; 49-byte wrapper calls 0x004DFD20 and optionally sized delete(164).
 0x004DFE00,authored,Option,authored,high,"GPTWEB/OPTION-STATE; native mode mappings, input receiver and independent relocation identities"
-0x004E07B0,authored,GameDiagnostics,authored,high,"docs/ORIGIN_GAME_JAPANESE_DIAGNOSTICS_REVIEW.md; complete 1670-byte body; options display with original game instructions; original string 0x0057228C at 0x004E0B48, call 0x004E0B4D to 0x0040DDD0."
+0x004E07B0,authored,Option,authored,high,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
 0x004E0E80,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0F40,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004E0F60,authored,Option,authored,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
