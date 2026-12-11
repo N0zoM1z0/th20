@@ -1729,14 +1729,28 @@ were updated consistently, without changing the owner layout.
 iterator, counted subrange operand order and explicit continue branch
 resolve the respective codegen differences. The destructor EH and
 FuncInfo, scalar deleting wrapper, virtual slots and folded container
-and allocator entries were compared. The incomplete TextJob release
-specialization and detailed text/job drawing are real outstanding
-callee dependencies, not placeholder implementations. The frame update
-is maintained but nonexact (251 versus 259 bytes); the folded empty
-member call at 0x0040E5E0 has unknown source identity. No fabricated
-empty member was added. Next useful targets are the 0x46D300 text-line
-renderer, 0x46BB90 job renderer and actual Japanese text job lifetime.
+and allocator entries were compared. The frame update is maintained but nonexact (251 versus 259 bytes);
+the folded empty member call at 0x0040E5E0 has unknown source identity.
+No fabricated empty member was added.
 
 Scoped cold replays passed 16, 26, 95 and 39 units respectively.
 Evidence: .analysis/gptweb-anm-closure/. Full-game linkage, runtime and
 Factory independent acceptance remain unverified.
+
+
+### Japanese text job and cache
+
+The real 0x684-byte TextJob owner, allocation and retirement are restored
+at `d89b55e5`. Job drawing, preparation, anchor handling and the atlas
+search are exact at `e0db643a`. At `40aaa6f7`, the 709-byte texture
+rectangle and its independent 64-byte identity matrix match.
+
+At `2e8fe9d8`, the 1,823-byte JPrintf cache, 334-byte asynchronous
+callback and 30-byte formatting wrapper match, including complete
+relocations and owned EH. The original typed two-word glyph extent
+preserves the 274-byte measurement body. Capture construction and
+outer erased-callable support replay without additional authored
+credit. The inner empty-notification constructor remains 93 versus
+102 bytes. See [Japanese text cache reconstruction](JAPANESE_TEXT_CACHE_RECONSTRUCTION.md).
+The next larger ASCII target is the 5,639-byte text-line renderer at
+0x0046D300; the separate ASCII frame update remains nonexact.

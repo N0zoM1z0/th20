@@ -2091,3 +2091,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Curve Laser path equations and linked nodes](LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md) — complete append, allocator and motion evaluator; literal-expression compiler investigation.
 
 - [LaserCurveInf::slot_08 natural C++ reconstruction frontier](LASER_CURVE_SLOT08_RECONSTRUCTION.md) — complete dispatch audit, compiler structural comparison, relocation and EH-tail ownership still open.
+
+- [Japanese text cache and asynchronous atlas submission](JAPANESE_TEXT_CACHE_RECONSTRUCTION.md) — typed extent ABI, complete cache and callback, independently verified literals and EH, and bounded outer callable support.
