@@ -1661,3 +1661,40 @@ unconsumed radius-conversion byte's source role remains unknown.
 The failed source experiments were reverted to their existing
 maintained candidates. The device retry and sound-thread frontiers
 are unchanged. Whole-game linkage and runtime remain unverified.
+
+### ANM texture upload, postload and retirement
+
+The embedded texture creator (579 bytes, 0x0044D9D0) and texture
+refresh (293 bytes, 0x0044DC20) are exact at `a9e654db`. The original
+16-byte embedded texture header, signed dimensions, scaling and D3DX
+surface operations are represented. Refresh retains the native embedded
+offset calculation and surface finalizer, including its unusual repeated
+offset addition.
+
+At `653eb90c`, the 504-byte incremental file postload, 236-byte
+readiness query and 226-byte animation template preparation match.
+The complete version-eight ANM group postload at 0x0044E350 is now
+maintained source but remains nonexact (1454 versus 1436 bytes).
+All texture-selection branches, sprite descriptor writes and script
+offset publication are represented. The remaining mismatch is the two
+scale coefficient stack homes and consequent displacement encoding;
+moving the scalars, declaring them inside the loop, using const locals
+or a two-float aggregate did not improve the result. Array indexing
+increased the contribution. The original initial zero store is retained;
+its source-level purpose is unknown.
+
+At `530517c7`, the 408-byte per-frame renderer postload scheduler
+and 62-byte vertex-buffer release match, and Graphics update/shutdown
+now invoke the owning AnimationRendererStorage members. The native
+1/65-second time budget requires /fp:strict to retain the division.
+The 88-, 54- and 95-byte timestamp operations use real std::chrono
+time points at native offsets +0x50 and +0x90. The 451-byte
+steady_clock::now and dependent chrono SDK contributions were compared
+without claiming extra authored coverage. The scheduler EH handler,
+FuncInfo, unwind table and cleanup match.
+
+Scoped cold replays passed 4, 30 and 25 units; the final postload
+source-only recheck passed its three exact units after the unsuccessful
+scale-local experiments. Evidence: .analysis/gptweb-renderer-retirement/.
+Full-game linkage, runtime and Factory independent acceptance remain
+unverified.
