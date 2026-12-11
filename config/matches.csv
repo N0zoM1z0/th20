@@ -2353,3 +2353,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0045A240,th20::CSound::fill_buffer,540,matching,100.00,sound_buffer_fill,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"
 0x0045A580,th20::StreamingSound::handle_notification,1310,matching,100.00,sound_handle_notification,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"
 0x0045BAB0,th20::StreamingSound::change_track,71,matching,100.00,sound_stream_change_track,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"
+0x0041E7D0,th20::game_main,2537,matching,100.00,main_startup,"GPTWEB/MAIN-STARTUP-CLOSURE; native WinMain lifecycle, independent relocation and helper identities, full code contribution"

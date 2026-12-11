@@ -15,6 +15,7 @@
 #include <cfenv>
 #include <memory_resource>
 #include <cstring>
+#include <limits>
 
 extern "C" BOOL WINAPI WINNLSEnableIME(HWND, BOOL);
 
@@ -41,6 +42,7 @@ extern template void DiagnosticAllocator::release_object<FunctionChainController
 std::int32_t WINAPI game_main(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     std::int32_t status = 0;
     MSG message;
+    int restart_messages;
     window_state.instance = instance;
     window_state.startup_status = 0;
     timeBeginPeriod(1);
@@ -68,8 +70,10 @@ std::int32_t WINAPI game_main(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     if (window_state.flags.bits.field_3_4)
         goto cleanup;
     window_state.display_mode_value = process_graphics.configuration.saved_display_mode;
-    // The original also calls a folded constant-return helper here. Its
-    // source-level role is unresolved; no side effect is established.
+    // Native startup discards the result of the shared all-ones return
+    // helper. numeric_limits::max is an independently identified folded
+    // source identity; the original spelling at this call remains unknown.
+    (void)(std::numeric_limits<std::uint32_t>::max)();
     initialize_glyph_fonts();
 
 restart:
@@ -134,73 +138,70 @@ restart:
                         goto retire;
                 }
                 process_graphics.flags.bit3 = 0;
-                continue;
-            } else if (cooperative != D3DERR_DEVICENOTRESET) {
-                continue;
-            }
+            } else if (cooperative == D3DERR_DEVICENOTRESET) {
         reset_device:
-            window_state.set_reset_delay(10);
-            if (window_state.needs_device_reset()) {
-                if (window_state.display_mode() <= 2) {
-                    GetWindowRect(window_state.window, &process_graphics.window_rectangle);
-                    process_graphics.presentation.Windowed = FALSE;
-                    if (!process_graphics.configuration.alternate_pixel_format)
-                        process_graphics.presentation.BackBufferFormat = D3DFMT_A8R8G8B8;
-                    else
-                        process_graphics.presentation.BackBufferFormat = D3DFMT_R5G6B5;
-                } else {
-                    process_graphics.presentation.BackBufferFormat = process_graphics.adapter_mode.Format;
-                    process_graphics.presentation.FullScreen_RefreshRateInHz = 0;
-                    process_graphics.presentation.Windowed = TRUE;
+                window_state.set_reset_delay(10);
+                if (window_state.needs_device_reset()) {
+                    if (window_state.display_mode() <= 2) {
+                        GetWindowRect(window_state.window, &process_graphics.window_rectangle);
+                        process_graphics.presentation.Windowed = FALSE;
+                        if (!process_graphics.configuration.alternate_pixel_format)
+                            process_graphics.presentation.BackBufferFormat = D3DFMT_A8R8G8B8;
+                        else
+                            process_graphics.presentation.BackBufferFormat = D3DFMT_R5G6B5;
+                    } else {
+                        process_graphics.presentation.BackBufferFormat = process_graphics.adapter_mode.Format;
+                        process_graphics.presentation.FullScreen_RefreshRateInHz = 0;
+                        process_graphics.presentation.Windowed = TRUE;
+                    }
+                    window_state.compute_layout(0);
                 }
-                window_state.compute_layout(0);
-            }
-            reinterpret_cast<NativeFrameGraphicsView&>(process_graphics).frame_recover_4dd840();
-            current_animation_pool->frame_lost_41dbe0();
-            if (configure_graphics_device(1))
-                goto retire;
-            window_frame_initialize_41a2c0();
-            current_animation_pool->frame_restored_41d9f0();
-            process_graphics.reset_countdown = 3;
-            process_graphics.flags.bit3 = 1;
-            if (window_state.needs_device_reset()) {
-                process_graphics.apply_render_offset();
-                if (window_state.display_mode() == 8 || window_state.display_mode() == 9) {
-                    SetWindowLongW(window_state.window, GWL_STYLE, 0);
-                    ShowWindow(window_state.window, SW_SHOW);
-                    int width = window_state.client_width;
-                    int height = window_state.client_height;
-                    ecl_diagnostic_hint("%d, %d\n", width, height);
-                    SetWindowPos(window_state.window, nullptr, 0, 0,
-                        width, height, SWP_SHOWWINDOW);
-                    WINNLSEnableIME(nullptr, FALSE);
-                    do {} while (ShowCursor(FALSE) >= 0);
-                    SetCursor(nullptr);
-                    window_state.cursor_latch = 0;
-                } else if (window_state.display_mode() == 3) {
-                    SetWindowLongW(window_state.window, GWL_STYLE, WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
-                    int width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + window_state.client_width;
-                    int height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + window_state.client_height;
-                    height += GetSystemMetrics(SM_CYCAPTION);
-                    SetWindowPos(window_state.window, nullptr, process_graphics.window_rectangle.left,
-                        process_graphics.window_rectangle.top, width, height, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
-                    ShowWindow(window_state.window, SW_SHOWNORMAL);
-                    WINNLSEnableIME(nullptr, TRUE);
-                    do {} while (ShowCursor(TRUE) < 0);
-                } else {
-                    int width = window_state.scaled_width;
-                    int height = window_state.scaled_height;
-                    SetWindowLongW(window_state.window, GWL_STYLE, WS_POPUP | WS_VISIBLE);
-                    SetWindowPos(window_state.window, nullptr, 0, 0, width, height, SWP_FRAMECHANGED);
-                    WINNLSEnableIME(nullptr, FALSE);
-                    do {} while (ShowCursor(FALSE) >= 0);
-                    SetCursor(nullptr);
-                    window_state.cursor_latch = 0;
+                reinterpret_cast<NativeFrameGraphicsView&>(process_graphics).frame_recover_4dd840();
+                current_animation_pool->frame_lost_41dbe0();
+                if (configure_graphics_device(1))
+                    goto retire;
+                window_frame_initialize_41a2c0();
+                current_animation_pool->frame_restored_41d9f0();
+                process_graphics.reset_countdown = 3;
+                process_graphics.flags.bit3 = 1;
+                if (window_state.needs_device_reset()) {
+                    process_graphics.apply_render_offset();
+                    if (window_state.display_mode() == 8 || window_state.display_mode() == 9) {
+                        SetWindowLongW(window_state.window, GWL_STYLE, 0);
+                        ShowWindow(window_state.window, SW_SHOW);
+                        int width = window_state.client_width;
+                        int height = window_state.client_height;
+                        ecl_diagnostic_hint("%d, %d\n", width, height);
+                        SetWindowPos(window_state.window, nullptr, 0, 0,
+                            width, height, SWP_SHOWWINDOW);
+                        WINNLSEnableIME(nullptr, FALSE);
+                        do {} while (ShowCursor(FALSE) >= 0);
+                        SetCursor(nullptr);
+                        window_state.cursor_latch = 0;
+                    } else if (window_state.display_mode() == 3) {
+                        SetWindowLongW(window_state.window, GWL_STYLE, WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
+                        int width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + window_state.client_width;
+                        int height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + window_state.client_height + GetSystemMetrics(SM_CYCAPTION);
+                        SetWindowPos(window_state.window, nullptr, process_graphics.window_rectangle.left,
+                            process_graphics.window_rectangle.top, width, height, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
+                        ShowWindow(window_state.window, SW_SHOWNORMAL);
+                        WINNLSEnableIME(nullptr, TRUE);
+                        do {} while (ShowCursor(TRUE) < 0);
+                    } else {
+                        int width = window_state.scaled_width;
+                        int height = window_state.scaled_height;
+                        SetWindowLongW(window_state.window, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+                        SetWindowPos(window_state.window, nullptr, 0, 0, width, height, SWP_FRAMECHANGED);
+                        WINNLSEnableIME(nullptr, FALSE);
+                        do {} while (ShowCursor(FALSE) >= 0);
+                        SetCursor(nullptr);
+                        window_state.cursor_latch = 0;
+                    }
                 }
+                GetWindowRect(window_state.window, &process_graphics.window_rectangle);
+                process_graphics.create_surface_targets_4dbd70();
+                window_state.set_device_reset(0);
             }
-            GetWindowRect(window_state.window, &process_graphics.window_rectangle);
-            process_graphics.create_surface_targets_4dbd70();
-            window_state.set_device_reset(0);
         }
     }
 retire:
@@ -242,21 +243,27 @@ cleanup:
         report_log_message(&diagnostic_log, "\x8d\xc4\x8bN\x93\xae\x82\xf0\x97v\x82\xb7\x82\xe9\x83I\x83v\x83V\x83\x87\x83\x93\x82\xaa\x95\xcf\x8dX\x82\xb3\x82\xea\x82\xbd\x82\xcc\x82\xc5\x8d\xc4\x8bN\x93\xae\x82\xb5\x82\xdc\x82\xb7\r\n");
         if (!process_graphics.windowed())
             WINNLSEnableIME(nullptr, TRUE);
-        for (int i = 0; i < 60; ++i) {
+        restart_messages = 0;
+        while (restart_messages < 60) {
             if (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
                 TranslateMessage(&message);
                 DispatchMessageW(&message);
             }
+            ++restart_messages;
         }
         process_graphics.flags.bits5_6 = 0;
         goto restart;
     }
-    process_graphics.configuration.save();
-    timeEndPeriod(1);
+    {
+        process_graphics.configuration.save();
+        timeEndPeriod(1);
+    }
     char log_path[4096];
     strcpy_s(log_path, sizeof(log_path), window_state.user_data_directory);
     strcat_s(log_path, sizeof(log_path), "log.txt");
-    diagnostic_log.show_errors();
+    {
+        diagnostic_log.show_errors();
+    }
     window_state.restore_system_settings();
     delete process_allocator;
     process_locks.disable();
