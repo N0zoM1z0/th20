@@ -1121,3 +1121,12 @@ sole-reference zero-vector anchor stay open. The real 3.5, 40, 224
 float definitions and distinct constant-initialized zero Vector3
 are now maintained; the changed ribbon provider passes its complete
 697-byte exact replay. See docs/PLAYER_STATE4043_NATIVE_FRONTIER.md.
+
+The Player state frame now uses the existing Stage, viewport, mesh, pi
+and progress-spacing constants rather than declaration-only Player aliases.
+The shared 3.5f, 40.0f and 224.0f storage is defined; the Ribbon color
+calculation uses the same 224.0f owner. Its 697-byte exact unit passes.
+The distinct Player zero-vector storage is defined at the source level;
+its original single-use address remains an independent-binding question.
+The rebuilt Player state frame still has zero ordinary-byte differences
+across its 4,072-byte contribution. Five symbol bindings remain open.
