@@ -330,7 +330,7 @@ public:
     // Writes flags.scale_mode (Animation +0x4A4).
     void set_scale_mode(std::uint8_t mode);
     void update_layer();
-    void set_flag_byte_01(std::uint8_t value);
+    void set_flag_byte_01(std::uint32_t value);
 };
 // Actual pooled storage; its constructor retains the shared child contracts.
 // The whole fixed-capacity owner follows the native array lifetime protocol.

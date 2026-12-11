@@ -2413,3 +2413,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0046C210,th20::AsciiInf::render_japanese_format,1823,matching,100.00,text_japanese_cache,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x00470B40,th20::Animation::set_base_position_y,26,matching,100.00,ascii_glyph_set_y,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x00470E90,th20::Animation::set_sprite_size,60,matching,100.00,ascii_glyph_set_size,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
+0x0046D300,th20::AsciiInf::draw_text_line,5639,matching,100.00,ascii_draw_text_line,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"

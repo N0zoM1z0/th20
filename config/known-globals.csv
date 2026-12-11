@@ -102,3 +102,10 @@ address,name,module,confidence,evidence
 0x005C5880,th20::shared_text_animation_file,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native text.anm publication and Ascii accessor"
 0x005B8858,th20::native_loading_flag_5b8858,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native zero-filled flag set by loading transition; other scene consumers remain under review"
 0x0056F308,th20::native_text_identity_56f308,Ascii,high,GPTWEB/TEXT-ATLAS-RECTANGLE; verified native 64-byte identity matrix and COFF constant
+0x0056F7A0,th20::native_ascii_seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7A4,th20::native_ascii_nine,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7AC,th20::native_ascii_fourteen,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7B0,th20::native_ascii_twenty_three,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7B8,th20::native_ascii_thirty_five,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7BC,th20::native_ascii_forty_seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7C0,th20::native_ascii_punctuation,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data

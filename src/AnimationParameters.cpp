@@ -72,7 +72,7 @@ void Animation::interpolate_alpha_494(std::int32_t duration, std::int32_t mode, 
     interpolation.begin(duration, mode, from, to);
     if (!base.flags.bits_09.color_mode) base.flags.bits_09.color_mode = 1;
 }
-void Animation::set_flag_byte_01(std::uint8_t value) {
+void Animation::set_flag_byte_01(std::uint32_t value) {
     base.flags.bytes_00.flag_byte_01 = value;
 }
 }

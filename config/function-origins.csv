@@ -1943,7 +1943,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046D020,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046D090,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x0046D170,authored,Ascii,authored,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
-0x0046D300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046D300,authored,Ascii,authored,high,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"
 0x0046E9E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback list allocates and self-links its sentinel before publishing it; complete 136-byte body; original call at 0x0046A8D0 in 0x0046A8B0.
 0x0046EA70,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list guard allocates one node into its original storage field; complete 47-byte body; original call at 0x00467DBE in 0x00467D80.
 0x0046EAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

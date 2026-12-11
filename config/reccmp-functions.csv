@@ -2964,3 +2964,4 @@ th20::AsciiInf::render_japanese_format,0x0046C210,function
 th20::TextJobTask::TextJobTask,0x0046A5E0,function
 th20::Animation::set_base_position_y,0x00470B40,function
 th20::Animation::set_sprite_size,0x00470E90,function
+th20::AsciiInf::draw_text_line,0x0046D300,function
