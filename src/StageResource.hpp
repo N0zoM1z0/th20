@@ -11,7 +11,7 @@
 namespace th20 {
 class AnimationFile;
 struct Graphics;
-struct StageResourceOwner;
+class StageResourceOwner;
 
 // The instruction stream is variable length: time/opcode/size form the
 // native eight-byte instruction header and argument zero follows at +0x08.
@@ -223,7 +223,8 @@ struct StageResourceFlags {
     StageResourceFlags() noexcept;
 };
 
-struct StageResourceOwner : TaskInfo {
+class StageResourceOwner : public TaskInfo {
+public:
     StageResourceOwner() noexcept;
     ~StageResourceOwner() override;
     void enable() override;

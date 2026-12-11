@@ -32,7 +32,7 @@ namespace th20 {
 std::int32_t loading_mode();
 std::int32_t delay_before_loading();
 Player* create_player(std::int32_t index);
-struct StageResourceOwner;
+class StageResourceOwner;
 NativeCardPlayView* create_play_task(std::int32_t mode, const char* filename);
 StageResourceOwner* create_stage_resource(const char* filename, std::int32_t index);
 BulletController* create_bullet_controller(std::int32_t index);

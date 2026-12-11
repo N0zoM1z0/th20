@@ -1045,3 +1045,13 @@ zero-word head. The two uncertain constructor origins stay in review;
 generated wrappers add no authored credit. All 43 old units in 16
 affected header providers pass. Full lifecycle execution is untested.
 Evidence: .analysis/gptweb-stage-lifetime/.
+
+The Background factory at 0x00477880 and its real allocator instantiation
+at 0x00471280 pass 96/96 and 73/73 bytes. The original complete-object
+locator at 0x005A3E28 leads to the class-tagged .?AVBackGroundInf@@ type
+descriptor. Using the class tag (with public layout) rather than the
+previous struct tag restores MSVC's 13-byte automatic initialization
+call sequence. The generated autoclassinit2 body folds with the existing
+31-byte head at 0x0040C080. GameController loading and all affected
+providers replay: 51/51 prior units in 18 providers, plus both new
+factory units. Evidence: .analysis/gptweb-stage-lifetime/.

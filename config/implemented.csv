@@ -2741,3 +2741,5 @@ th20::StageResourceOwner::StageResourceOwner
 th20::StageResourceOwner::~StageResourceOwner
 th20::StageResourceOwner::enable
 th20::StageResourceOwner::scalar_deleting_destructor
+th20::DiagnosticAllocator::allocate_object<StageResourceOwner>
+th20::create_stage_resource
