@@ -503,13 +503,15 @@ def main() -> int:
         raise ValueError("native executable hash differs from config/target.toml")
 
     receipt = json.loads(RECEIPT.read_text())
-    for source in receipt["sources"].values():
-        path = ROOT / source["path"]
-        if sha256(path) != source["sha256"]:
-            raise ValueError(f"focused LTCG receipt is stale for {source['path']}")
+    inputs = [*receipt["sources"].values(), *receipt["objects"].values(),
+              *receipt["dependencies"], *receipt["runtime_libraries"],
+              receipt["role_analysis_object"], receipt["dll"],
+              {"path": receipt["map"], "sha256": receipt["map_sha256"]}]
+    for artifact in inputs:
+        path = ROOT / artifact["path"]
+        if sha256(path) != artifact["sha256"]:
+            raise ValueError(f"focused LTCG receipt is stale for {artifact['path']}")
     candidate_path = ROOT / receipt["dll"]["path"]
-    if receipt["dll"]["sha256"] != sha256(candidate_path):
-        raise ValueError("focused LTCG DLL hash differs from its receipt")
 
     native_image, native_start, native = load_body(NATIVE, TARGET_ADDRESS)
     candidate_image, candidate_start, candidate = load_body(candidate_path, None)

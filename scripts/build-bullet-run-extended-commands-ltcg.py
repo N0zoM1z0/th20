@@ -171,6 +171,7 @@ def main() -> int:
                                      "sha256": sha256(analysis_obj)},
             "dll": {"path": str(dll.relative_to(ROOT)), "bytes": dll.stat().st_size, "sha256": sha256(dll)},
             "map": str(map_file.relative_to(ROOT)),
+            "map_sha256": sha256(map_file),
             "commands": commands,
         }
         receipt_path = OUT / "receipt.json"

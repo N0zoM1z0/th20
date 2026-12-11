@@ -67,6 +67,30 @@ relocation-replayed match against the original parent:
 - 20 native global-reference sites audited with zero candidate-ImageBase
   collapses.
 
+The latest focused continuation preserves this same function lock. The real
+50-entry BulletStyle array now has natural C++ zero-initialized storage in
+src/NativeGameGlobals.cpp. Native startup 0x00401280 still needs reconstruction;
+no initialized style values are claimed. All five dispatcher member references
+resolve to the linked array rather than an unresolved ImageBase addend. The
+three real32 constants (4, 990 and 999) are independently resolved from the
+candidate bits, original read-only data and existing native anchors.
+
+The dispatcher also has 132/132 additional EH3 code/data bytes replayed:
+42-byte handler, three cleanup funclets (8/11/11 bytes), 36-byte FuncInfo,
+and 24-byte unwind table, with all five HIGHLOW and six REL32 fields checked.
+The three cleanup actions bind the metadata shared_ptr and the Type-0/Type-1
+laser parameter destructors. Wrong cleanup roles, absent style ownership and
+inconsistent float anchors are rejected by the focused verifier.
+
+The fresh six-TU focused LTCG build plus the ordinary role-analysis compile
+and all five focused audits pass. The diagnostic receipt binds its sources,
+objects, 32 retained dependency objects, two runtime libraries, linked image,
+and linker map by SHA-256. No full cold replay was run. The previous malformed
+known-globals.csv field was corrected and tracking validation passes. Factory
+still exposes zero TH20 codegen_exact candidates or accepted facts and its
+explicit replay worker list does not include th20. These local byte-exact
+results are not a canonical Factory receipt. Do not switch functions.
+
 The orphaned switch-exit instruction is reproduced by an unreachable
 switch break following opcode 22's continue. Opcodes 26 and 30 now use
 ordinary if/else and switch-break flow instead of local goto labels. Opcode
