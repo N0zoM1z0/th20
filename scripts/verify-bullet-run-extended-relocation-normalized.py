@@ -64,13 +64,13 @@ def load_body(path: Path, start: int | None) -> tuple[pefile.PE, int, bytes]:
     return image, start, body
 
 
-def highlow_offsets(image: pefile.PE, start: int) -> set[int]:
+def highlow_offsets(image: pefile.PE, start: int, size: int = BODY_SIZE) -> set[int]:
     base = int(image.OPTIONAL_HEADER.ImageBase)
     result = set()
     for block in getattr(image, "DIRECTORY_ENTRY_BASERELOC", []):
         for entry in block.entries:
             address = int(entry.rva) + base
-            if int(entry.type) == 3 and start <= address < start + BODY_SIZE:
+            if int(entry.type) == 3 and start <= address < start + size:
                 result.add(address - start)
     return result
 
@@ -398,6 +398,104 @@ def resolve_highlow_targets(
     return replayed
 
 
+def verify_eh_contribution(
+    native: pefile.PE,
+    candidate: pefile.PE,
+    native_handler: int,
+    functions: dict[str, int],
+    unit_targets: dict[str, set[int]],
+    map_symbols: dict[int, list[str]],
+    aliases: dict[str, int],
+) -> None:
+    """Replay the parent's compiler-generated EH3 handler, state table and cleanup code."""
+    symbol = SYMBOL.decode("ascii")
+
+    def linked(name: str) -> int:
+        addresses = [address for address, names in map_symbols.items() if name in names]
+        if len(addresses) != 1:
+            raise ValueError(f"EH symbol {name} has ambiguous linked addresses: {addresses}")
+        return addresses[0]
+
+    def external(name: str) -> tuple[int, int]:
+        targets = set(unit_targets.get(name, set()))
+        for bindings in (functions, aliases):
+            if name in bindings:
+                targets.add(bindings[name])
+        if len(targets) != 1:
+            raise ValueError(f"EH external {name} has ambiguous native anchors: {targets}")
+        return next(iter(targets)), linked(name)
+
+    def read(image: pefile.PE, address: int, size: int) -> bytes:
+        data = image.get_data(address - image.OPTIONAL_HEADER.ImageBase, size)
+        if len(data) != size:
+            raise ValueError(f"truncated EH extent at {address:#x}")
+        return data
+
+    def word(image: pefile.PE, address: int) -> int:
+        return struct.unpack("<I", read(image, address, 4))[0]
+
+    def replay(
+        label: str, addresses: tuple[int, int], size: int,
+        absolute: dict[int, tuple[int, int]],
+        relative: dict[int, tuple[int, int]],
+    ) -> None:
+        n, c = addresses
+        original = read(native, n, size)
+        result = bytearray(read(candidate, c, size))
+        if highlow_offsets(native, n, size) != set(absolute) or highlow_offsets(candidate, c, size) != set(absolute):
+            raise ValueError(f"{label}: unexpected HIGHLOW sites")
+        for offset, (n_target, c_target) in absolute.items():
+            if struct.unpack_from("<I", result, offset)[0] != c_target:
+                raise ValueError(f"{label}: incorrect linked pointer at +{offset:#x}")
+            struct.pack_into("<I", result, offset, n_target)
+        for offset, (n_target, c_target) in relative.items():
+            if result[offset - 1] not in (0xE8, 0xE9):
+                raise ValueError(f"{label}: missing direct call/jump at +{offset - 1:#x}")
+            if c + offset + 4 + struct.unpack_from("<i", result, offset)[0] != c_target:
+                raise ValueError(f"{label}: incorrect linked branch at +{offset:#x}")
+            struct.pack_into("<i", result, offset, n_target - (n + offset + 4))
+        if result != original:
+            raise ValueError(f"{label}: differs after independent EH relocation replay")
+
+    candidate_handler = linked("__ehhandler$" + symbol)
+    # MSVC x86 EH3 handler loads FuncInfo into EAX, then transfers to FrameHandler3.
+    # Native ownership comes from this handler and its typed state table; the
+    # linked side must resolve to the independently named compiler symbols.
+    native_info = word(native, native_handler + 0x21)
+    candidate_info = linked("__ehfuncinfo$" + symbol)
+    if word(native, native_info) != 0x19930522 or word(native, native_info + 4) != 3:
+        raise ValueError("unexpected native EH3 FuncInfo version/state count")
+    native_table = word(native, native_info + 8)
+    candidate_table = linked("__unwindtable$" + symbol)
+
+    checker = external("@__security_check_cookie@4")
+    frame_handler = external("___CxxFrameHandler3")
+    replay("EH handler", (native_handler, candidate_handler), 42,
+           {0x21: (native_info, candidate_info)},
+           {0x12: checker, 0x1C: checker, 0x26: frame_handler})
+    replay("EH3 FuncInfo", (native_info, candidate_info), 36,
+           {8: (native_table, candidate_table)}, {})
+
+    # UnwindMap entries store the previous state followed by a cleanup action.
+    # The three actions correspond to the shared metadata owner and the two
+    # separately constructed laser parameter objects in opcodes 13 and 27.
+    actions = (
+        (0, 8, "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ"),
+        (2, 11, "??1LaserType0Parameters@th20@@QAE@XZ"),
+        (3, 11, "??1LaserType1Parameters@th20@@QAE@XZ"),
+    )
+    table_pointers = {}
+    for state, (ordinal, size, destructor) in enumerate(actions):
+        offset = state * 8 + 4
+        n_action = word(native, native_table + offset)
+        c_action = linked(f"__unwindfunclet${symbol}${ordinal}")
+        table_pointers[offset] = (n_action, c_action)
+        replay(f"EH cleanup state {state}", (n_action, c_action), size,
+               {}, {size - 4: external(destructor)})
+    replay("EH unwind table", (native_table, candidate_table), 24, table_pointers, {})
+    print("EH contribution: 132/132 code and data bytes; 3/3 cleanup actions, 5 HIGHLOW, 6 REL32")
+
+
 def main() -> int:
     target_manifest = tomllib.loads((ROOT / "config" / "target.toml").read_text())
     expected_target_hash = str(target_manifest["target"]["sha256"]).lower()
@@ -491,6 +589,9 @@ def main() -> int:
         )
         raise ValueError(f"{len(differences)} bytes differ after relocation replay: {preview}")
 
+    verify_eh_contribution(
+        native_image, candidate_image, eh_address, functions, unit_targets, map_symbols, aliases,
+    )
     print(f"native/candidate body: {BODY_SIZE}/{BODY_SIZE} bytes")
     print(f"HIGHLOW targets replayed: {len(highlow_targets)}/{EXPECTED_HIGHLOW}")
     print(f"REL32 call targets replayed: {len(call_targets)}/{EXPECTED_CALLS}")
