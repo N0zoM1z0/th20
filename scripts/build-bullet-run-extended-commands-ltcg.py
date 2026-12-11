@@ -24,6 +24,7 @@ SOURCES = {
     "reflection": ROOT / "src/BulletReflection.cpp",
     "native_floats": ROOT / "src/NativeFloatGlobals.cpp",
     "native_game_globals": ROOT / "src/NativeGameGlobals.cpp",
+    "bullet_style_data": ROOT / "src/BulletStyleData.cpp",
     "sound_loading": ROOT / "src/SoundLoading.cpp",
 }
 
@@ -161,6 +162,7 @@ def main() -> int:
         "reflection": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "native_floats": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "native_game_globals": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
+        "bullet_style_data": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "sound_loading": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "role_analysis": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
     }
@@ -206,7 +208,7 @@ def main() -> int:
 
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
-        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
+        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading", "bullet_style_data")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
         link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)

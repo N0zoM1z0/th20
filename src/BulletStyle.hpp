@@ -26,8 +26,8 @@ static_assert(offsetof(BulletStyle, colors) == 4);
 static_assert(offsetof(BulletStyle, radius) == 0x144);
 static_assert(offsetof(BulletStyle, child_script) == 0x154);
 
-// Writable BSS array defined in NativeGameGlobals.cpp. Native startup
-// 0x00401280 populates its records; that initializer remains unresolved.
+// Writable BSS array dynamically initialized in BulletStyleData.cpp.
+// Original startup 0x00401280 materializes its fifty style records.
 extern BulletStyle bullet_styles[50];
 // Valid type indices are0..49, matching the original unchecked array access.
 float bullet_radius(std::int32_t type);

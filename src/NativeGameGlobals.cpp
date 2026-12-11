@@ -1,13 +1,8 @@
-#include "BulletStyle.hpp"
 #include "GameRandom.hpp"
 #include "LockRegistry.hpp"
 #include "Vector3.hpp"
 
 namespace th20 {
-// Original 50-entry writable BSS owner at 0x005C06A8. The original
-// startup routine populates these records; its initialization is still open.
-BulletStyle bullet_styles[50];
-
 // Original startup initializer constructs stream zero at 0x005BA4A8.
 // ECL, Bullet aiming/emission and player-shot effects share this same state.
 GameRandom script_random(0);
