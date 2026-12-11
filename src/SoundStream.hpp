@@ -24,6 +24,8 @@ public:
     ~WaveReader();
     HRESULT close_file();
     HRESULT open_memory(BYTE*, ULONG, TrackFormat*, DWORD);
+    HRESULT open_file(const char*, TrackFormat*, DWORD);
+    HRESULT read(BYTE*, DWORD, DWORD*);
     HRESULT reset(bool loop, DWORD offset);
 };
 

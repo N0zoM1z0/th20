@@ -1518,23 +1518,23 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045A0C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045A240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045A240,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045A460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045A580,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; game wave-stream notification and cursor path; complete 1310-byte body; original relocated operand at 0x0045A67E in 0x0045A580; handler 0x0056884D.
 0x0045AAA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045AB40,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; game CP932 wide file opening and wave stream setup; complete 327-byte body; original relocated operand at 0x0045AB96 in 0x0045AB40.
+0x0045AB40,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045AC90,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x0045ACF0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; game stream pause tracks elapsed time and closes the wave file; complete 210-byte body; original call at 0x00428043 in 0x004277F0.
 0x0045ADD0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; game stream resume records timing and dispatches buffer playback; complete 319-byte body; original call at 0x00427AF6 in 0x004277F0.
 0x0045AF10,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; reopen forwards the filename and loop data to the existing stream wave object; complete 40-byte body; original call at 0x00426C28 in 0x00426BE0.
 0x0045AF40,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; wave reopen reports the original file and loop metadata; complete 172-byte body; original relocated operand at 0x0045AFBD in 0x0045AF40.
-0x0045AFF0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; stream reader uses the selected memory view or original Win32 file handle; complete 347-byte body; original call at 0x0045A7CC in 0x0045A580.
+0x0045AFF0,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045B150,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 701-byte body; core/zwave.cpp:322 LPDIRECTSOUNDBUFFER at 0x0045B20A to 0x00447480; core/zwave.cpp:336 DSBPOSITIONNOTIFY at 0x0045B2F0 to 0x00459350.
 0x0045B410,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045B490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0045B5F0,game-user,SoundStream,authored,high,docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md; wave reset switches between the game memory loop view and original Win32 seek path; complete 396-byte body; original call at 0x0045AC4E in 0x0045AB40.
-0x0045B780,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0045B490,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x0045B5F0,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x0045B780,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045B850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045B9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0045BAB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -2841,3 +2841,9 @@ th20::DiagnosticAllocator::release_object<SoundDeviceOwner>,0x00425930,function
 th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>,0x004259A0,function
 th20::SoundInf::stop_stream,0x00428990,function
 th20::SoundInf::shutdown,0x00426170,function
+th20::WaveReader::open_file,0x0045AB40,function
+th20::WaveReader::read,0x0045AFF0,function
+th20::CSound::restore_buffer,0x0045B780,function
+th20::StreamingSound::reset,0x0045B490,function
+th20::WaveReader::reset,0x0045B5F0,function
+th20::CSound::fill_buffer,0x0045A240,function
