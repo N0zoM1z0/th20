@@ -103,6 +103,13 @@ public:
     AsciiInf() noexcept;
     ~AsciiInf() override;
     void enable() override;
+    std::int32_t initialize();
+    std::int32_t update_text_queue();
+    void compact_text_queue();
+    std::int32_t draw_transition_layer();
+    std::int32_t draw_text_layer(std::int32_t layer);
+    std::int32_t draw_text_jobs(std::int32_t layer);
+    void draw_text_line(TextLine* line);
     void create_transition_animation(float width, float height);
     void clear_loading_animation();
     AnimationFile* current_animation_file();

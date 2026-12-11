@@ -1872,7 +1872,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046A050,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list placement constructs the original callable by copy; complete 54-byte body; original call at 0x0046A044 in 0x0046A030.
 0x0046A090,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 103-byte release_referenced_object body; original call at 0x0046B046, recursive lock slot 1."
 0x0046A100,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x0046B3FA, recursive lock slot 1."
-0x0046A170,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; ascii.cpp:111 AsciiInf at caller 0x0047106F.
+0x0046A170,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046A1C0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; ascii.cpp:1118 JapaneseStrInf at caller 0x0046C448.
 0x0046A210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046A220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -1903,7 +1903,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046AE30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046AE50,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; list emplace teardown destroys an unlinked value and releases its allocation guard; complete 118-byte body; original call at 0x0046835F in 0x004682E0; handler 0x00567750.
 0x0046AED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046AEF0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; AsciiInf destructor writes vptr 0x0056F5C0 at 0x0046AF1E; complete 466-byte body.
+0x0046AEF0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046B0D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046B130,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; PMR copy assignment checks source identity and uses original source pointer and size; complete 117-byte body; original call at 0x0046B197 in 0x0046B130.
 0x0046B1B0,game-user,Cursor,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained cursor_selected agrees over the complete 44-byte body; original call at 0x004DFF81 in 0x004DFE00.
@@ -1922,14 +1922,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B510,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F5C0; 49-byte wrapper calls 0x0046AEF0 and optionally sized delete(107360).
 0x0046B550,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046A218; 49-byte wrapper calls 0x0046B0D0 and optionally sized delete(1668).
 0x0046B590,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 332-byte body; receiver 0x005C0698 loaded at 0x0046B5AB, call 0x0046B5B1 to th20::AsciiInf::set_color at 0x00470AD0."
-0x0046B6E0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 259-byte callback member; disabled update registration 0x0046C10F, callback 0x00470300, member 0x0046B6E0."
-0x0046B7F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046B9A0,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 117-byte body; receiver 0x005C0028 loaded at 0x0046B9B3, call 0x0046B9B9 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
-0x0046BA20,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 365-byte body; receiver 0x005C0028 loaded at 0x0046BB5E, call 0x0046BB64 to th20::AnimationPoolOwner::flush_draws at 0x004455C0."
+0x0046B6E0,authored,Ascii,authored,high,GPTWEB/ASCII-STARTUP; native update control flow
+0x0046B7F0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
+0x0046B9A0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
+0x0046BA20,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046BB90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046C080,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 387-byte body; 'ascii.anm' at original operand 0x0046C09A, call 0x0046C0D0 to 0x0044EB30."
+0x0046C080,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046C210,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1823-byte body; game/ascii.cpp:1118 JapaneseStrInf at 0x0046C43D to 0x0046A1C0; game/ascii.cpp:1139 JapaneseStrInf at 0x0046C5A2 to 0x0046A1C0; EH 0x00568E31.
-0x0046C930,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x0056F5C4; complete 90-byte body.
+0x0046C930,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046C990,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CA40,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
 0x0046CC30,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-SCORE-QUEUE-01; docs/ASCII_SCORE_QUEUE_EXACT.md
@@ -1987,16 +1987,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004702B0,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 66-byte begin contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
-0x00470300,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0046C10F, callback 0x00470300, member 0x0046B6E0."
+0x00470300,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004703A0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list standard allocator scales deallocation by the original node width; complete 30-byte body; original call at 0x0046AE26 in 0x0046AE00.
 0x004703C0,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_format_padded_integer agrees over the complete 214-byte body; original call at 0x0046CD65 in 0x0046CD40.
-0x004704A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004704B0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 50-byte body; receiver 0x005C4D40 loaded at 0x004704B8, call site 0x004704BD, th20::NativeGraphicsModeAction::set_mode_44f720."
-0x004704F0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 27-byte body; receiver 0x005C4D40 loaded at 0x004704F5, call site 0x004704FA, th20::NativeGraphicsModeAction::set_clip_41dce0."
-0x00470510,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 27-byte body; receiver 0x005C4D40 loaded at 0x00470515, call site 0x0047051A, th20::NativeGraphicsModeAction::set_clip_41dce0."
-0x00470530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004704A0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
+0x004704B0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
+0x004704F0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
+0x00470510,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
+0x00470530,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470540,library,BulletRange,exclude,high,GPT61/BULLET-STAGE-RESET-01; docs/BULLET_STAGE_RESET_EXACT.md
 0x00470550,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 67-byte end contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x004705A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -2024,7 +2024,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00470E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00470ED0,authored,Animation,authored,high,GPT61/EXACT-POPUP-DRAW-01; docs/ITEM_REWARD_POPUP_DRAW_EXACT.md
 0x00471050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00471060,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ascii.cpp:111 AsciiInf at 0x00471064 to 0x0046A170.
+0x00471060,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x004710C0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 46-byte body; unsigned 32-bit to_chars: two buffer bounds, one value word, radix and two-word result; original call at 0x004F0BFC in 0x004F0A40."
 0x004710F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00471130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
