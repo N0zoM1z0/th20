@@ -42,6 +42,9 @@ struct Motion {
     void add_position(const Vector3& input);
     float position_x() const;
     float position_y() const;
+    float vector_38_x() const;
+    float vector_38_y() const;
+    float motion_heading() const;
     void set_position_x(float value);
     void add_position_x(float value);
     void set_position_y(float value);

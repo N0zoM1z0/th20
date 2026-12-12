@@ -3116,3 +3116,13 @@ th20::Dialogue::size_box,0x004B8DC0,function
 th20::Dialogue::rebuild_box,0x004B8E70,function
 th20::FrontInf::spawn_dialogue_marker,0x004B9050,function
 th20::GameController::mark_dialogue_complete,0x004B99C0,function
+th20::Motion::motion_heading,0x00497540,function
+th20::EnemyController::first_reward_target,0x00498970,function
+th20::EnemyController::data_field_40_value,0x00498E50,function
+th20::EnemyController::previous_generation,0x004990E0,function
+th20::EnemyController::data_field_38_value,0x004990F0,function
+th20::EnemyController::visible_enemy_count,0x00499130,function
+th20::Enemy::read_float,0x004995D0,function
+th20::Motion::vector_38_x,0x0049BE00,function
+th20::native_new_game_state,0x0049C000,function
+th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator(),0x0048BE20,function

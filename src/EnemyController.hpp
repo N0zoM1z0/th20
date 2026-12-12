@@ -55,6 +55,11 @@ struct EnemyController : TaskInfo {
     IntrusiveList<Enemy>& enemy_list();
     bool graze_reward_active();
     std::int32_t count() const;
+    std::int32_t visible_enemy_count();
+    Enemy* first_reward_target();
+    std::int32_t data_field_38_value() const;
+    std::int32_t data_field_3c_value() const;
+    std::int32_t data_field_40_value() const;
     std::int32_t capacity() const;
     Enemy* create(const char* name, const EnemySpawn& parameters, Enemy* parent);
     void notify_player_death();
@@ -69,6 +74,7 @@ struct EnemyController : TaskInfo {
     void set_angle_128(float angle);
     EclLoader* script_loader() const;
     std::uint32_t generation() const;
+    std::uint32_t previous_generation() const;
     std::uint32_t advance_generation();
 };
 // Actual process generation words; production initialization remains open.

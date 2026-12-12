@@ -3114,3 +3114,13 @@ th20::Dialogue::rebuild_box
 th20::FrontInf::spawn_dialogue_marker
 th20::GameController::mark_dialogue_complete
 th20::Dialogue::execute_frame
+th20::Motion::motion_heading
+th20::EnemyController::first_reward_target
+th20::EnemyController::data_field_40_value
+th20::EnemyController::previous_generation
+th20::EnemyController::data_field_38_value
+th20::EnemyController::visible_enemy_count
+th20::Enemy::read_float
+th20::Motion::vector_38_x
+th20::native_new_game_state
+th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator()

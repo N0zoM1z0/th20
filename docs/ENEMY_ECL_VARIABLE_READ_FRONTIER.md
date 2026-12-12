@@ -26,13 +26,38 @@ has 33 HIGHLOW fields and the integer body has 18. The integer body includes
 an unreachable jump at `0x0049BAEF` that Ghidra omits from its function
 listing. Preserve it when reconciling that case's exit.
 
-The first `-10000` float case masks an unsigned RNG result with `0x7FFFFFFF`
-and uses the unsigned-to-float conversion table at `0x0056CDD0`. The integer
-case returns the masked word directly. The next two cases call the matching
-random float methods and explicitly truncate their results only in the
-integer reader. This cluster provides a starting point before the
-Enemy/player fields and other cases are reconciled.
+## Float reader and direct helpers
 
-Evidence: locked Japanese 1.00a Steamless target; `.analysis/gpt62-enemy-frame/`
-contains `callers.tsv`, `variables.tsv` and `variable-extents.log`. There is no
-maintained implementation or new exact credit for either reader yet.
+[`src/EnemyReadFloat.cpp`](../src/EnemyReadFloat.cpp) matches the entire 5,612-byte
+float contribution with 344 relocations. The locked MSVC x86 build preserves
+the `0x278` frame and the complete physical case order. `-10000` masks the
+unsigned RNG result with `0x7FFFFFFF`; seven unsigned-to-float conversions use
+the same 16-byte double bias at `0x0056CDD0`. Signed counters stay signed when
+converted, despite their maintained unsigned storage. `-9988` reads the
+fraction of the timer at `Enemy+0x130`; the integer sibling reads its whole
+frame count.
+
+The selected-Enemy float branches check the handle and resolve it again on a
+hit. `-9963` and `-9962` return `0.0f` and `128.0f` on a miss, respectively.
+The integer branches with those IDs do not have the null fallback. The
+`-9874` distance path gates on graze-reward activity in controller zero, then
+resolves the first nonzero handle; it does not skip a stale result and search
+later entries. The distinct `-9908` query traverses the controller's observed
+list and counts enemies for which `Enemy::hud_hidden()` is false.
+
+The visible-count method compares 219 body bytes and separately matches its
+52-byte EH text extent at `0x00568380` and 44-byte unwind map and FuncInfo at
+`0x005A9E30`. The float reader has no disjoint EH. The motion Y-vector read and
+a controller field read fold to existing physical entries at `0x00474D40` and
+`0x00438500`; they add no duplicate credit. The 92-byte first-target method
+matches, but the separate stock `std::ranges::find_if` instantiation is 201
+bytes with the pinned headers versus 219 native. The exact 47-byte predicate takes `EnemyHandle` by value and tests its
+identifier, not the result of resolving it.
+
+Evidence for the locked Japanese 1.00a Steamless target is under
+`.analysis/gpt62-enemy-frame/`: `variables.tsv`, `variable-extents.log`,
+`canonical-primary.log`, and `owned-check.log`. Run
+`scripts/repo-python scripts/verify-enemy-variable-read-extents.py` for the
+conversion constant and visible-count EH. The two changed owner headers
+required only their captured closure: 716 existing units across 199 providers.
+The ten new physical units passed separately. The integer sibling remains open.

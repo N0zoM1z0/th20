@@ -2567,3 +2567,13 @@ address,name,size,status,match_percent,unit,evidence
 0x004B8E70,th20::Dialogue::rebuild_box,233,matching,100.00,dialogue_frame_rebuild_box,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B9050,th20::FrontInf::spawn_dialogue_marker,58,matching,100.00,dialogue_frame_spawn_marker,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B99C0,th20::GameController::mark_dialogue_complete,35,matching,100.00,dialogue_frame_mark_complete,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x00497540,th20::Motion::motion_heading,26,matching,100.00,motion_read_heading,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x00498970,th20::EnemyController::first_reward_target,92,matching,100.00,enemy_controller_first_reward_target,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x00498E50,th20::EnemyController::data_field_40_value,17,matching,100.00,enemy_controller_data_field_40,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x004990E0,th20::EnemyController::previous_generation,16,matching,100.00,enemy_controller_previous_generation,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x004990F0,th20::EnemyController::data_field_38_value,17,matching,100.00,enemy_controller_data_field_38,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x00499130,th20::EnemyController::visible_enemy_count,219,matching,100.00,enemy_controller_visible_enemy_count,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x004995D0,th20::Enemy::read_float,5102,matching,100.00,enemy_read_float_5102,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x0049BE00,th20::Motion::vector_38_x,17,matching,100.00,motion_read_vector_38_x,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x0049C000,th20::native_new_game_state,10,matching,100.00,enemy_read_native_game_state,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x0048BE20,th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator(),47,matching,100.00,enemy_controller_reward_handle_predicate,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md

@@ -28,7 +28,16 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Dialogue VM source and exact text tasks
+## Current checkpoint — Enemy ECL float reader
+
+[`Enemy::read_float`](ENEMY_ECL_VARIABLE_READ_FRONTIER.md) at `0x004995D0`
+matches all 5,612 contribution bytes, including its 127-entry table and 344
+relocations. The new helpers include the visible-Enemy count and its complete
+disjoint EH. `Enemy::read_integer` at `0x0049ABC0` is the next related target;
+its 4,157-byte body uses different default routes and integer conversions.
+Private candidate and native traces are in `.analysis/gpt62-enemy-frame/`.
+
+## Dialogue VM source and exact text tasks
 
 [Dialogue::execute_frame](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) at `0x004B0720`
 has maintained source. Its fourteen text tasks, six nonempty completions,
@@ -42,12 +51,6 @@ of case 18. The matching two-`break` probe remains private. Opcode 21's
 StageClear factory and update now match privately, including the constructor
 and destructor's shared EH; draw is still open. Evidence:
 `.analysis/gpt62-dialogue-vm/stage-clear/`.
-
-The next large target is [`Enemy::read_float`](ENEMY_ECL_VARIABLE_READ_FRONTIER.md)
-at `0x004995D0` (5,102 bytes), with `Enemy::read_integer` as its related
-4,157-byte sibling. Both owners and full jump tables are now confirmed. Start
-with the live RNG cases in physical order, then compare the shared readers
-without folding their distinct float and integer results.
 
 [StoneMenuInfo::draw and stock counts](STONE_MENU_DRAW_RECONSTRUCTION.md)
 and [StoneMenuInfo::update](STONE_MENU_UPDATE_FRONTIER.md) are canonical exact.
