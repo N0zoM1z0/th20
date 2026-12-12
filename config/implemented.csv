@@ -3124,3 +3124,6 @@ th20::Enemy::read_float
 th20::Motion::vector_38_x
 th20::native_new_game_state
 th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator()
+th20::EnemyAnimationScriptView::script_index
+th20::EnemyMarkedCountView::marked_enemy_count
+th20::Enemy::read_integer

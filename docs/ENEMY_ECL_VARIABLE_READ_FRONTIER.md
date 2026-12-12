@@ -60,4 +60,25 @@ Evidence for the locked Japanese 1.00a Steamless target is under
 `scripts/repo-python scripts/verify-enemy-variable-read-extents.py` for the
 conversion constant and visible-count EH. The two changed owner headers
 required only their captured closure: 716 existing units across 199 providers.
-The ten new physical units passed separately. The integer sibling remains open.
+The ten new physical units passed separately.
+
+## Integer reader and the remaining exit
+
+[`src/EnemyReadInteger.cpp`](../src/EnemyReadInteger.cpp) preserves all
+111 active cases and the original `0x154` frame. MSVC's floating-point
+exception mode emits the three native `WAIT` instructions after conditional
+x87-to-integer conversions (`-9874`, `-9911`, `-9910`). The signed animation
+script-index accessor at `0x00498950` and 219-byte marked-Enemy count at
+`0x00499210` are canonical exact. The marked count tests state word `+0x354`
+bit 28 and shares the visible count's complete EH extent.
+
+The maintained reader emits 4,152 body bytes. It lacks the unreachable
+five-byte jump after the `-9892` global read, which also changes the switch
+alignment and displacements. The private `EnemyReadIntegerExitProbe.cpp`
+matches all 4,668 bytes and 324 relocations with an extra `break` after the
+`return`; that exit is not kept in maintained source. Moving an explicit
+`default: break` to the same location makes the jump reachable from the
+selector and does not match the native table. The same experiment on Dialogue
+opcode 18 also matched its size but pointed unused table entries at the jump.
+See `maintained-integer-shape.log` and `integer-dead-exit-replay.log` in the
+private reader directory. The integer body has no exact credit.

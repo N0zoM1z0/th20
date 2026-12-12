@@ -3126,3 +3126,6 @@ th20::Enemy::read_float,0x004995D0,function
 th20::Motion::vector_38_x,0x0049BE00,function
 th20::native_new_game_state,0x0049C000,function
 th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator(),0x0048BE20,function
+th20::EnemyAnimationScriptView::script_index,0x00498950,function
+th20::EnemyMarkedCountView::marked_enemy_count,0x00499210,function
+th20::Enemy::read_integer,0x0049ABC0,function

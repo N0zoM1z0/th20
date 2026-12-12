@@ -2577,3 +2577,5 @@ address,name,size,status,match_percent,unit,evidence
 0x0049BE00,th20::Motion::vector_38_x,17,matching,100.00,motion_read_vector_38_x,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x0049C000,th20::native_new_game_state,10,matching,100.00,enemy_read_native_game_state,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x0048BE20,th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator(),47,matching,100.00,enemy_controller_reward_handle_predicate,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x00498950,th20::EnemyAnimationScriptView::script_index,21,matching,100.00,enemy_animation_signed_script_index,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x00499210,th20::EnemyMarkedCountView::marked_enemy_count,219,matching,100.00,enemy_controller_marked_enemy_count,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md

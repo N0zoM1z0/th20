@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the float reader's conversion constant and its visible-count EH."""
+"""Verify the Enemy reader constant and the two list counts' folded EH."""
 import importlib.util
 import struct
 from pathlib import Path
@@ -10,11 +10,13 @@ spec = importlib.util.spec_from_file_location('coff', ROOT / 'scripts/compare-co
 coff = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(coff)
 
-COUNT = '?visible_enemy_count@EnemyController@th20@@QAEHXZ'
-READ = '?read_float@Enemy@th20@@UAEMH@Z'
+VISIBLE_COUNT = '?visible_enemy_count@EnemyController@th20@@QAEHXZ'
+MARKED_COUNT = '?marked_enemy_count@EnemyMarkedCountView@th20@@QAEHXZ'
+FLOAT_READ = '?read_float@Enemy@th20@@UAEMH@Z'
+INTEGER_READ = '?read_integer@Enemy@th20@@UAEHH@Z'
 
 
-def verify_extents(image, object_path):
+def verify_extents(image, object_path, count_owner=VISIBLE_COUNT):
     raw = Path(object_path).read_bytes()
     machine, nsec, _, symoff, nsyms, optional, _ = struct.unpack_from('<HHIIIHH', raw)
     assert (machine, optional) == (0x14c, 0)
@@ -49,18 +51,22 @@ def verify_extents(image, object_path):
         assert highlow == coff.pe_highlow_offsets(image, target, size), name
         assert body == coff.pe_bytes_at(image, target, size), (name, hex(target))
 
-    # The two doubles are the native MSVC high-bit correction for unsigned casts.
-    cast_bias = '__xmm@41f00000000000000000000000000000'
-    contribution(cast_bias, 0x56cdd0, 16, {}, 0)
-    assert coff.pe_bytes_at(image, 0x56cdd0, 16) == struct.pack('<dd', 0.0, 4294967296.0)
-    assert not any(name.endswith('$' + READ) or name.startswith('__unwindfunclet$' + READ + '$')
+    reader = FLOAT_READ if count_owner == VISIBLE_COUNT else INTEGER_READ
+    assert reader in named
+    if reader == FLOAT_READ:
+        # MSVC uses this double pair to correct the high bit of unsigned casts.
+        cast_bias = '__xmm@41f00000000000000000000000000000'
+        contribution(cast_bias, 0x56cdd0, 16, {}, 0)
+        assert coff.pe_bytes_at(image, 0x56cdd0, 16) == struct.pack('<dd', 0.0, 4294967296.0)
+        print('Enemy float reader: exact 16-byte conversion constant.')
+    assert not any(name.endswith('$' + reader) or name.startswith('__unwindfunclet$' + reader + '$')
                    for name in named)
 
-    # The original handler, unwind table and iterator stack home are identified
-    # by the registration in EnemyController::visible_enemy_count.
-    cleanup = f'__unwindfunclet${COUNT}$0'
-    handler = f'__ehhandler${COUNT}'
-    table, info = f'__unwindtable${COUNT}', f'__ehfuncinfo${COUNT}'
+    # Both native list counts register the same handler and use the same
+    # iterator stack home, despite their distinct count predicates.
+    cleanup = f'__unwindfunclet${count_owner}$0'
+    handler = f'__ehhandler${count_owner}'
+    table, info = f'__unwindtable${count_owner}', f'__ehfuncinfo${count_owner}'
     assert named[handler] == (13, named[cleanup][1]) and named[info] == (8, named[table][1])
     contribution(cleanup, 0x568380, 52, {
         '??1?$IntrusiveIterator@UEnemy@th20@@@th20@@QAE@XZ': 0x411b00,
@@ -69,11 +75,14 @@ def verify_extents(image, object_path):
         info: 0x5a9e38,
     }, 5)
     contribution(table, 0x5a9e30, 44, {cleanup: 0x568380, table: 0x5a9e30}, 2)
-    print('Enemy variable reader: exact 16-byte conversion constant; no disjoint reader EH.')
-    print('Enemy visible count: exact 52 EH text bytes and 44 metadata bytes, seven relocations.')
+    print(f'{count_owner.split("@")[0][1:]}: exact 52 EH text bytes and 44 metadata bytes, seven relocations.')
 
 
 if __name__ == '__main__':
-    unit = load_manifest('match-units.toml')['units']['enemy_read_float_5102']
-    verify_build_receipt(unit)
-    verify_extents(coff.verified_target(), ROOT / unit['object'])
+    units = load_manifest('match-units.toml')['units']
+    image = coff.verified_target()
+    for key, count_owner in (('enemy_read_float_5102', VISIBLE_COUNT),
+                             ('enemy_controller_marked_enemy_count', MARKED_COUNT)):
+        unit = units[key]
+        verify_build_receipt(unit)
+        verify_extents(image, ROOT / unit['object'], count_owner)

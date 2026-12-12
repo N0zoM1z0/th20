@@ -32,10 +32,11 @@ whole-game build. Use the commit prefix requested for the new session.
 
 [`Enemy::read_float`](ENEMY_ECL_VARIABLE_READ_FRONTIER.md) at `0x004995D0`
 matches all 5,612 contribution bytes, including its 127-entry table and 344
-relocations. The new helpers include the visible-Enemy count and its complete
-disjoint EH. `Enemy::read_integer` at `0x0049ABC0` is the next related target;
-its 4,157-byte body uses different default routes and integer conversions.
-Private candidate and native traces are in `.analysis/gpt62-enemy-frame/`.
+relocations. The two changed headers were verified across 716 affected units. `Enemy::read_integer` at `0x0049ABC0` has maintained
+source and two exact helpers; both list counts share one verified EH extent.
+The integer dispatcher still lacks the dead five-byte jump after `-9892`.
+An explicit `default: break` made that jump reachable and is not a match.
+Private replay and native traces are in `.analysis/gpt62-enemy-frame/`.
 
 ## Dialogue VM source and exact text tasks
 
