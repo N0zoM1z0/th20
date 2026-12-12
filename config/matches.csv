@@ -2579,3 +2579,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0048BE20,th20::EnemyController::first_reward_target::{lambda(EnemyHandle)#1}::operator(),47,matching,100.00,enemy_controller_reward_handle_predicate,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x00498950,th20::EnemyAnimationScriptView::script_index,21,matching,100.00,enemy_animation_signed_script_index,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x00499210,th20::EnemyMarkedCountView::marked_enemy_count,219,matching,100.00,enemy_controller_marked_enemy_count,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x004C25A0,th20::ItemInf::update_main,4757,matching,100.00,item_main_update_4757,docs/ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md

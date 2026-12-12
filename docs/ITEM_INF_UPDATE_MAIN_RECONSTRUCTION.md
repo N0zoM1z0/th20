@@ -1,86 +1,50 @@
-# TH20 `ItemInf::update_main()` reconstruction
+# Item frame update
 
-## Current result
+[`ItemInf::update_main`](../src/ItemInfUpdateMain.cpp) at `0x004C25A0` is
+byte-exact: 4,757 body bytes and a 4,820-byte contribution including alignment
+and the 15-entry reward table at `0x004C3838`. The locked MSVC x86 build
+matches all 289 relocations and all 1,125 body instructions. The iterator's
+unwind contribution matches separately: 55 text bytes at `0x00569A40` and
+44 metadata bytes at `0x005AAC4C`, with seven relocations. The seven emitted
+float constants match the original read-only data.
 
-`src/ItemInfUpdateMain.cpp` now contains a natural C++ reconstruction of the
-large ItemInf frame-update routine at `0x004C25A0`. It is tracked as
-`th20::ItemInf::update_main` and marked `reconstructed`, not `matching`.
-No original-byte, canonical-replay, or authored-origin credit is claimed.
+## Recovered control flow
 
-The native body spans 4,757 bytes through the return at `0x004C3834`. Its
-15-entry reward dispatch table begins at `0x004C3838`; the three-byte alignment
-interval plus table makes the contribution 4,820 bytes. Independent linear
-decoding finds 1,125 body instructions, including three unconditional jumps
-omitted by Ghidra: `0x004C26D5 → 0x004C304A`, `0x004C283F → 0x004C2A33`,
-and `0x004C3585 → 0x004C36F0`. The update iterates the active list backed by
-the 1,536-item pool and makes 231 direct calls to 57 distinct entries.
+Advance the active-list observer in the `for` increment and finish its
+lifetime before speed recovery and the attraction-flag clear. A delayed
+state-1 item with a positive countdown always skips the rest of the frame,
+regardless of whether that decrement triggers `spawn_effect`. State 1 and
+state 4 re-read the player's state and position before the bomb and dialogue
+gate. The native vertical threshold uses an ordered greater-than test; it
+must not be rewritten as the complement of a less-than-or-equal test.
 
-## Reconstructed behavior
+The state chain and nested pickup branch reproduce the original unreachable
+jumps at `0x004C26D5`, `0x004C283F`, and `0x004C3585` without explicit dead
+branches. State-1 and state-2 off-screen retirement are separate call sites.
+The pickup path bypasses animation updates and retires the item directly.
 
-- Publishes the owning ItemInf view index, clears `special_count` and
-  `processed`, and iterates the active intrusive list.
-- Handles the delayed-activation state (5) and delayed-effect state (1),
-  including the exact transition when the countdown reaches zero.
-- Advances ballistic falling items (state 2), applies frame-clock gravity,
-  changes them back to state 1 on the upward-to-downward transition, and
-  retires items outside the native screen bounds.
-- Implements forced attraction and the state-4 attraction path, including the
-  bomb/dialogue gate, speed scaling, gravity, velocity clamping, and the
-  player-chase state (3).
-- Uses the native player collision radius and the separate ItemInf attraction
-  center/radius; updates the ordinary proximity-attraction state only for
-  eligible item states.
-- Updates both animation handles only when `animation_draw_enabled` permits
-  it, forwards the Item position to its attachment handle, increments the
-  Item timer, and increments `processed`.
-- Dispatches the `type - 1` reward switch to the native helper targets. In
-  particular, case 0 calls `0x004C4B90` (`item_award_reward_type_0`), case 2
-  calls `0x004C4DA0` (`item_award_reward_type_2`), and case 7 calls
-  `0x004C47C0` (`item_award_life_reward`). Cases 1 and 14 share the type-1
-  helper. Cases 3-6 update the four PlayerRecord progress channels; cases
-  8-12 route through WeaponStoneInfo and the corresponding record channels.
-  Case 13 takes the native default path. Successful pickups request effect
-  `0x25` at the Item's x coordinate and retire the Item.
-- Restores the ItemInf speed scale toward one, clears the attraction flag, and
-  returns one after the list is exhausted.
+Two original computations have no downstream consumer in this routine. The
+state-1 gravity path calls `Timer::at_least(32)` at `0x004C293A` without acting
+on the result. An empty conditional reproduces the call and the following
+register allocation; a discarded expression adds a NOP or changes that
+allocation. In the collision path, two default `Vector3` constructions at
+`0x004C306B` and `0x004C3073` precede four native writes of the live item
+position plus or minus half an extent of zero. The later distance tests use
+the item position, not those stack vectors. The maintained source preserves
+those observed computations rather than replacing them with padding.
 
-## Native boundary and open exactness
+## Reward table and verification
 
-The native inventory places the return at `0x004C3834`, followed by the
-alignment bytes and the 15-entry table. The local MSVC `/Od` probe currently
-produces a 4,840-byte COFF contribution (4,780 bytes before its 60-byte table),
-20 bytes larger than the native 4,820-byte extent. Its stack frame is also
-smaller because the source intentionally does not reproduce two unconsumed
-local Vector3 bounds and a call to `Timer::at_least(0x20)` whose result is
-ignored. Those native operations remain unresolved at the original-source
-level; they are not added as inert statements merely to shape object bytes.
+The original selector is `item.type - 1`. Types 2 and 15 share the 453-byte
+reward helper at `0x004C4960`; types 8, 1 and 3 dispatch to `0x004C47C0`,
+`0x004C4B90` and `0x004C4DA0`, respectively. Types 9 and 13 share one stone
+reward, while type 14 uses the default path. Keep the physical case order
+and the live PlayerRecord lookups inside the reward blocks.
 
-The candidate is therefore a semantic reconstruction, not an exact replay.
-It is not admitted to `match-units.toml`, and no cold replay is run for this
-function. The 57-callee audit cross-checks the source against the current
-function inventory; the reward dispatch correction is based on the actual
-native direct-call addresses rather than inferred reward names.
-
-## Targeted validation
-
-- `scripts/compile-probe.sh src/ItemInfUpdateMain.cpp ... /Od /Ob0 /GS ...`
-  succeeds and emits an i386 COFF object.
-- `scripts/validate-tracking.py --skip-target-bytes` passes after adding the
-  source-presence and symbol-map entries.
-- No full cold replay is claimed or run for this nonexact candidate.
-
-## Next work
-
-`.analysis/gpt62-item-update/` contains the fresh locked-compiler and attested
-native baseline. The maintained object still emits 4,840 bytes, with a `0x1A8`
-frame versus native `0x1C4` and 227 calls versus 231. The private
-`ItemLoopCandidate.cpp` moves list advancement into the `for` increment,
-ends the iterator lifetime before speed recovery, and uses an early
-`continue` for state zero. This reproduces the native entry branches, rather
-than approaching the code layout by adding jumps.
-
-Next, recover the state-5/state-1 `else if` structure and move the state-1
-attraction block to its native position before the state-2 test. The dead
-state-5 jump targets the common collision test, not the loop increment.
-The unexplained Timer query is at `0x004C293A`; the two default Vector3
-constructors are at `0x004C306B` and `0x004C3073` inside the collision path.
+Run `scripts/repo-python scripts/compare-coff-function.py --unit item_main_update_4757`
+and `scripts/repo-python scripts/verify-item-update-extents.py` after building
+this provider. Evidence is under `.analysis/gpt62-item-update/`, including
+`native.tsv`, `canonical-replay.log` and `owned-positive.log`. The only
+production source change is `src/ItemInfUpdateMain.cpp`; no shared-header
+closure or whole-graph cold replay was needed. The type-1 and type-0 reward
+helpers remain separate reconstruction targets.

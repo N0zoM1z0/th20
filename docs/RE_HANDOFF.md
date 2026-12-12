@@ -28,7 +28,16 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Enemy ECL float reader
+## Current checkpoint — Item frame update
+
+[`ItemInf::update_main`](ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md) at
+`0x004C25A0` is exact: 4,757 body bytes, 4,820 bytes with the reward table,
+and 289 relocations. Its iterator EH and float constants pass the owned-extent
+replay. Only `src/ItemInfUpdateMain.cpp` changed; no shared-header replay was
+needed. The remaining type-1 and type-0 reward helpers are documented in
+[the reward frontier](ITEM_REWARD_HELPERS_RECONSTRUCTION.md).
+
+## Enemy ECL variable readers
 
 [`Enemy::read_float`](ENEMY_ECL_VARIABLE_READ_FRONTIER.md) at `0x004995D0`
 matches all 5,612 contribution bytes, including its 127-entry table and 344
@@ -37,11 +46,6 @@ source and two exact helpers; both list counts share one verified EH extent.
 The integer dispatcher still lacks the dead five-byte jump after `-9892`.
 An explicit `default: break` made that jump reachable and is not a match.
 Private replay and native traces are in `.analysis/gpt62-enemy-frame/`.
-
-The next large open body is [`ItemInf::update_main`](ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md)
-at `0x004C25A0` (4,757 bytes). Its private loop probe restores the native
-iterator entry branches. Continue with the state-5/state-1 `else if` chain
-and the physical placement of the state-1 attraction block.
 
 ## Dialogue VM source and exact text tasks
 

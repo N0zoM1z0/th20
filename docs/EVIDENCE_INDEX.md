@@ -1955,6 +1955,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Function-chain allocation, release and source ownership](FUNCTION_CHAIN_ALLOCATION_EXACT_RECONSTRUCTION.md)
 - [Hit controller lifecycle reconstruction](HIT_CONTROLLER_LIFECYCLE_RECONSTRUCTION.md)
 - [Item main-function evidence](ITEM_MAIN_RECONSTRUCTION.md)
+- [Exact Item frame update](ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md) — complete state chain, reward jump table and iterator EH.
 - [Actual Item pool, lifetime and reward protocol](ITEM_OWNER_RECONSTRUCTION.md)
 - [Complete Item update investigation](ITEM_UPDATE_RECONSTRUCTION.md)
 - [Player construction and SHT consumer reconstruction](PLAYER_SHT_RECONSTRUCTION.md)
