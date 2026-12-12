@@ -76,8 +76,9 @@ at `0x004E2260` is canonical exact. The 8,686-byte
 [StoneMenuInfo dispatcher](STONE_MENU_UPDATE_FRONTIER.md) at `0x005167B0`
 is also canonical exact, as is its [3,704-byte draw method](STONE_MENU_DRAW_RECONSTRUCTION.md)
 at `0x005189C0`. The [9,433-byte Dialogue VM](DIALOGUE_EXECUTE_FRAME_FRONTIER.md)
-at `0x004B0720` is the next large dispatcher. Its text task and unwind
-boundaries are established; the compiled draft remains nonexact.
+at `0x004B0720` is the next large dispatcher. The private body, jump table
+and unwind data match; natural-source integration and the normal/live text
+callbacks remain open.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 

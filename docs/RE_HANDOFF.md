@@ -39,11 +39,12 @@ Their installed products and receipts are re-attested. The 8,686-byte
 Bullet, Animation and Pause dispatchers remain exact.
 
 Next: [Dialogue::execute_frame](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) at
-`0x004B0720`. The first private MSVC build emits 9,298 of the original
-9,433 body bytes, with the native `0x3D8` frame, physical case order and
-275 call sites. Use `.analysis/gpt62-dialogue-vm/draft-shape.log` to
-reconcile the stage portrait loads, the two selection loops and the PMR
-string scopes. No Dialogue dispatcher exact credit yet.
+`0x004B0720`. The private candidate now matches the entire 9,584-byte
+contribution, 387 relocations, script table and separately owned EH.
+See `.analysis/gpt62-dialogue-vm/private-body-replay.log` and
+`private-eh-replay.log`. Before integration, reconcile the unreachable
+case-18 exit and finish the four normal/live text callbacks, each one
+byte too long in the private build. No Dialogue dispatcher exact credit yet.
 
 [PauseInf::update_menu](PAUSE_MENU_RECONSTRUCTION.md) is canonical exact:
 10,889 body bytes, 10,992 compared bytes, and 544 relocations.

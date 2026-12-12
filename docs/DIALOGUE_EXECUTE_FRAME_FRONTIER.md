@@ -55,9 +55,18 @@ handler at `0x00569984` occupy 126 bytes. FuncInfo at `0x005AAB0C` plus the
 unwind map at `0x005AAB30` occupy another 100 bytes. They have ten HIGHLOW
 sites between them and must be compared separately from the VM body.
 
-Evidence and private natural-source drafts are under
-`.analysis/gpt62-dialogue-vm/`, including `case-extents.log`, `eh.tsv`,
-`task-operators.tsv` and `completion-operators.log`. The dispatcher has
-no accepted source or exact credit yet. Next, compare the private build's
-case order, register homes and PMR lifetimes before exposing public ABI
-changes.
+The current private build replays all 9,584 code/table bytes with 387
+relocations. It also matches the 226 EH bytes with 21 relocations, the
+eight-byte portrait script table `{66, 77}` at `0x005AFD00`, and the clear
+string. Re-reading the selected portrait from the script in states 7 and 8
+and using two-word indexed stage animation references restored the native
+code shape. In the ruby paths, a `const char*` separator called the CRT
+`strchr` directly; the native mutable-pointer overload goes through
+`0x004A1070` on both searches.
+
+Evidence and the source are under `.analysis/gpt62-dialogue-vm/`, including
+`private-body-replay.log`, `private-eh-replay.log`, `task-operators.tsv`
+and `completion-operators.log`. The private candidate has an explicit
+second case-18 exit to reproduce the unreachable jump. Reconcile that
+exit before promotion. The four normal/live text task operators still
+emit one extra byte; they are separate from the matched parent body.
