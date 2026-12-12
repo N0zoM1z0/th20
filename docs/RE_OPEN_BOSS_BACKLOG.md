@@ -63,18 +63,10 @@ canonically accepted.
 
 ## B. Very large native dispatcher Bosses still NONEXACT
 
-- **Bullet extended command** `0x0047DCF0`, **12,140B**. The natural-C++ source
-  in `src/BulletRunExtendedCommands.cpp` now represents all **34/34 primary
-  command IDs** (31 gameplay handlers plus three shared no-op entries); the
-  12,140B parent remains NONEXACT. Commands 4/9/13/18/24/27 cover the nested
-  subtype/style switches, Bullet pattern fire, angle/speed transition, Enemy
-  creation and both Laser lifetimes. The next frontier is whole-parent
-  ABI/SEH/stack/codegen convergence and the separate 41,967B Enemy ECL dispatcher.
-  Preserve original branch/table boundaries; see the
-  [34/34 primary source frontier](BULLET_12140_PARTIAL_CPP_DISPATCHER_FRONTIER.md),
-  [complex branch closure](BULLET_12140_PRIMARY_OPCODE_34_OF_34_RESTORED.md),
-  [command-9 call proof](BULLET_12140_COMMAND9_STYLE_ANIMATION_FRONTIER.md), and
-  [original command coverage verifier](../scripts/verify-bullet-command-call-coverage.py).
+[Bullet extended commands](BULLET_12140_STRICT_EXACT.md) at `0x0047DCF0`
+are now closed: 12,140 authored bytes, all three switch tables and all
+owned EH clear strict replay. The next large dispatcher is Enemy ECL.
+
 - **Enemy ECL opcode dispatcher** at 0x0048C010, **41,967B**. CORE/RECON-1196–1199/1210–1215/1245–1269
   maintain the partial natural-C++ root entry and wire the complete 400–448 movement
   family, nine Pattern cases, 21 bounds/health/controller/state cases, five controller

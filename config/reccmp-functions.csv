@@ -3036,3 +3036,4 @@ th20::HelpInf::spawn_entry,0x004BFC20,function
 th20::HelpInf::finished,0x004E6770,function
 th20::HelpInf::set_image_x,0x004E6B10,function
 th20::HelpInf::update,0x004BF0A0,function
+th20::Bullet::run_extended_commands,0x0047DCF0,function

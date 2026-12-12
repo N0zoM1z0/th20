@@ -28,6 +28,20 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
+## Current checkpoint — Bullet command interpreter closed
+
+[Bullet::run_extended_commands](BULLET_12140_STRICT_EXACT.md) is now canonical
+exact at `0x0047DCF0`: 12,140 body bytes, all 12,352 contiguous contribution
+bytes and 301 relocations in the locked ordinary COFF object. The focused
+link uses that same object and verifies all 132 owned EH bytes. Replay scope:
+one new canonical unit; no full cold replay. Earlier Bullet-only work and
+the separate Factory blocker below describe the prior LTCG diagnostic,
+not the current acceptance state.
+
+The next large open dispatcher is the 41,967-byte Enemy ECL opcode parent at
+`0x0048C010`. Start with its maintained root and original dispatch bounds;
+keep the partial case-body evidence separate from whole-parent exactness.
+
 ## Completed focus — Animation::update VM Boss
 
 `Animation::update` at `0x0042B5D0` is now EXACT and the native-type
@@ -51,8 +65,8 @@ native XMM1 reloads; the native 49+31 switch CFG and 123 call roles pass.
 Do not repeat the VM migration staging. Its retained staged objects and
 receipts are under `.analysis/native-vm-migration-staging/validated/`, and
 the pre-install backup is under `.analysis/native-vm-migration-install-backup/`.
-The current focus is th20::Bullet::run_extended_commands() at 0x0047DCF0
-(12,140 native bytes), in src/BulletRunExtendedCommands.cpp. All 34 native
+The earlier focused work targeted th20::Bullet::run_extended_commands() at
+0x0047DCF0 (12,140 native bytes), in src/BulletRunExtendedCommands.cpp. All 34 native
 opcode values and both nested dispatchers are represented by natural C++.
 The pinned MSVC 19.44 full-context LTCG candidate has a complete local
 relocation-replayed match against the original parent:

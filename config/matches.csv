@@ -2487,3 +2487,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004E6770,th20::HelpInf::finished,20,matching,100.00,help_finished,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004E6B10,th20::HelpInf::set_image_x,29,matching,100.00,help_set_image_x,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BF0A0,th20::HelpInf::update,2072,matching,100.00,help_state_update,"GPTWEB/HELP-STATE; native input queries, original image format and switch case destinations, complete compiled contribution"
+0x0047DCF0,th20::Bullet::run_extended_commands,12140,matching,100.00,bullet_run_extended_commands,"docs/BULLET_12140_STRICT_EXACT.md; complete ordinary COFF replay with all dispatch tables and separate 132-byte EH proof"

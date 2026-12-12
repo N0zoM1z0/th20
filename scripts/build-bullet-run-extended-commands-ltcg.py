@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build only the Bullet extended-command parent and its C++14 sequencing TU.
+"""Link the ordinary COFF Bullet command interpreter with its focused dependencies.
 
-This is a targeted compiler/codegen diagnostic, not a full game replay.  The
-parent is C++20; BulletRunExtendedCommandsCxx14.cpp must remain C++14 so MSVC
-LTCG imports the legacy assignment sequencing into the parent.
+LTCG is still used for the neighboring draw and Laser rectangle diagnostics,
+not to generate the command interpreter.
 """
 from __future__ import annotations
 
@@ -17,9 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "bullet-run-extended-commands-ltcg"
+PARENT = ROOT / "build" / "gpt62-bullet-exact" / "BulletRunExtendedCommands.obj"
 SOURCES = {
-    "helper": ROOT / "src/BulletRunExtendedCommandsCxx14.cpp",
-    "parent": ROOT / "src/BulletRunExtendedCommands.cpp",
     "reflection": ROOT / "src/BulletReflection.cpp",
     "bullet_draw": ROOT / "src/BulletDrawGroup.cpp",
     "bullet_draw_helper": ROOT / "src/BulletDrawRotationCxx14.cpp",
@@ -33,11 +31,10 @@ SOURCES = {
     "sound_loading": ROOT / "src/SoundLoading.cpp",
 }
 
-# LTCG must see the same live callers/callees and COMDAT owners as the focused
-# native parent. Compiling only the six focused TUs is targeted; omitting
-# these already-built dependency objects from the link changes C2/LTCG's
-# inlining, register allocation, and even the parent body length.
+# Keep the actual native call/data owners in the focused link. The draw and
+# rectangle diagnostics still rely on their complete LTCG context.
 DEPENDENCIES = [
+    PARENT,
     ROOT / "build/core1052-canonical/GlyphMaskComposite2245.obj",
     ROOT / "build/core1114-canonical/GameFileExists157.obj",
     ROOT / "build/core141-canonical/BulletStyle.obj",
@@ -254,20 +251,18 @@ def main() -> int:
     dependencies = select_dependencies(probe, lock)
 
     profiles = {
-        "helper": ["/std:c++14", "/Od", "/Ob1", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHs-c-"],
-        "parent": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
+        "legacy_inline": ["/std:c++14", "/Od", "/Ob1", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHs-c-"],
         "reflection": ["/std:c++20", "/Od", "/Ob0", "/GL", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "native_floats": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "native_game_globals": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "bullet_style_data": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
         "sound_loading": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
-        "role_analysis": ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"],
     }
-    profiles["bullet_draw"] = [flag for flag in profiles["parent"] if flag != "/sdl"] + ["/sdl-"]
-    profiles["bullet_draw_helper"] = profiles["helper"]
-    profiles["laser_rectangle_helper"] = profiles["helper"]
-    profiles["laser_line_rectangle"] = profiles["parent"]
-    profiles["laser_infinite_rectangle"] = profiles["parent"]
+    profiles["bullet_draw"] = [flag for flag in profiles["reflection"] if flag != "/sdl"] + ["/sdl-"]
+    profiles["bullet_draw_helper"] = profiles["legacy_inline"]
+    profiles["laser_rectangle_helper"] = profiles["legacy_inline"]
+    profiles["laser_line_rectangle"] = profiles["reflection"]
+    profiles["laser_infinite_rectangle"] = profiles["reflection"]
     profiles["polygon_widths"] = profiles["native_floats"]
     objects = {}
     commands = {}
@@ -289,29 +284,14 @@ def main() -> int:
             commands[key] = cmd
             print(f"compiled {source.name}: {obj.stat().st_size} bytes")
 
-        # Keep a conventional COFF view of the same parent for relocation-role
-        # analysis. It is deliberately not a link input: the actual candidate
-        # still comes from the full-context LTCG build below.
-        analysis_obj = OUT / "BulletRunExtendedCommands-analysis.obj"
-        analysis_pdb = OUT / "BulletRunExtendedCommands-analysis.pdb"
-        analysis_cmd = ["wine", str(cl), "/nologo", "/c", "/showIncludes", *profiles["role_analysis"],
-                        "/I" + probe.wine_path(ROOT / "src"),
-                        probe.wine_path(SOURCES["parent"]),
-                        "/Fo" + probe.wine_path(analysis_obj),
-                        "/Fd" + probe.wine_path(analysis_pdb)]
-        analysis_log = OUT / "BulletRunExtendedCommands-analysis.compile.log"
-        result = subprocess.run(analysis_cmd, cwd=ROOT, env=env, text=True,
-                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
-        analysis_log.write_text(result.stdout)
-        if result.returncode != 0 or not analysis_obj.exists() or analysis_obj.stat().st_size == 0:
-            raise RuntimeError(f"role-analysis compile failed; see {analysis_log}")
-        headers["role_analysis"] = capture_headers(probe, result.stdout)
-        commands["role_analysis"] = analysis_cmd
-        print(f"compiled non-LTCG role-analysis parent: {analysis_obj.stat().st_size} bytes")
-
         dll = OUT / "BulletRunExtendedCommands-ltcg.dll"
         map_file = OUT / "BulletRunExtendedCommands-ltcg.map"
-        link_inputs = [objects[k] for k in ("parent", "helper", "reflection", "native_floats", "native_game_globals", "sound_loading", "bullet_style_data", "laser_line_rectangle", "laser_infinite_rectangle", "laser_rectangle_helper", "polygon_widths", "bullet_draw", "bullet_draw_helper")] + [ROOT / d["path"] for d in dependencies] + runtime_libraries
+        parent, *other_dependencies = (ROOT / d["path"] for d in dependencies)
+        link_inputs = [parent, *[objects[k] for k in (
+            "reflection", "native_floats", "native_game_globals", "sound_loading",
+            "bullet_style_data", "laser_line_rectangle", "laser_infinite_rectangle",
+            "laser_rectangle_helper", "polygon_widths", "bullet_draw", "bullet_draw_helper",
+        )], *other_dependencies, *runtime_libraries]
         link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/EXPORT:?draw_group@BulletController@th20@@QAEHH@Z", "/EXPORT:?draw_groups@BulletController@th20@@QAEHXZ", "/EXPORT:?count_rectangle_hits@LaserLineInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/EXPORT:?count_rectangle_hits@LaserInfiniteInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"
         result = subprocess.run(link_cmd, cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
@@ -325,17 +305,12 @@ def main() -> int:
             raise RuntimeError("focused header changed during compilation")
         receipt = {
             "compiler": "MSVC 19.44 / 14.44.35207",
-            "helper_language_mode": "C++14",
-            "parent_language_mode": "C++20",
             "ltcg": True,
             "sources": sources,
             "headers": headers,
             "objects": {k: {"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for k, v in objects.items()},
             "dependencies": dependencies,
             "runtime_libraries": [{"path": str(v.relative_to(ROOT)), "bytes": v.stat().st_size, "sha256": sha256(v)} for v in runtime_libraries],
-            "role_analysis_object": {"path": str(analysis_obj.relative_to(ROOT)),
-                                     "bytes": analysis_obj.stat().st_size,
-                                     "sha256": sha256(analysis_obj)},
             "dll": {"path": str(dll.relative_to(ROOT)), "bytes": dll.stat().st_size, "sha256": sha256(dll)},
             "map": str(map_file.relative_to(ROOT)),
             "map_sha256": sha256(map_file),

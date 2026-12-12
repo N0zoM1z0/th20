@@ -23,11 +23,6 @@ COFF = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
 spec.loader.exec_module(COFF)
 
-OBJECT = ROOT / "build/bullet-run-extended-commands-ltcg/BulletRunExtendedCommands-analysis.obj"
-SYMBOL = "?run_extended_commands@Bullet@th20@@QAEXXZ"
-BODY_SIZE = 12140
-CONTRIBUTION_SIZE = 12324
-
 ALIASES = {
     # These methods share the same original 16-byte getter bodies.
     "?get@?$_Ptr_base@UEtamaArgInf@@@std@@IBEPAUEtamaArgInf@@XZ": 0x0040C300,
@@ -39,10 +34,6 @@ ALIASES = {
     "?at@BulletExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z": 0x0047C680,
     "__allshl": 0x005432F0,
     "__security_check_cookie": 0x005429EE,
-    # Each explicit screen-extent specialization performs one commands.at(4)
-    # access. These are diagnostic COFF call roles, not native function aliases.
-    "??$set_default_screen_extent_cxx14@$0A@$1?native_screen_rect_inner_width_384_56cda4@th20@@3MB@th20@@YIXAAUBulletExtendedCommands@0@@Z": 0x0047C680,
-    "??$set_default_screen_extent_cxx14@$03$1?native_screen_height_448_56d7c0@th20@@3MB@th20@@YIXAAUBulletExtendedCommands@0@@Z": 0x0047C680,
     # MSVC's shared_ptr local initialization is the native four-byte
     # zero-initialization helper; std::move is the identity-reference leaf.
     "?__autoclassinit2@?$shared_ptr@UEtamaArgInf@@@std@@QAEXI@Z": 0x0040C080,
@@ -54,9 +45,12 @@ ALIASES = {
 
 
 def main() -> None:
-    code, relocations = COFF.object_function(OBJECT, SYMBOL, CONTRIBUTION_SIZE)
     with (ROOT / "config/match-units.toml").open("rb") as stream:
         units = tomllib.load(stream)["units"]
+    parent = units["bullet_run_extended_commands"]
+    code, relocations = COFF.object_function(
+        ROOT / parent["object"], parent["symbol"], parent["compare_size"],
+    )
     symbol_targets: dict[str, set[int]] = collections.defaultdict(set)
     for unit in units.values():
         symbol_targets[unit["symbol"]].add(int(unit["target_address"]))
@@ -76,9 +70,9 @@ def main() -> None:
             unknown[name] += 1
 
     image = COFF.verified_target()
-    original = COFF.pe_bytes_at(image, 0x0047DCF0, BODY_SIZE)
+    original = COFF.pe_bytes_at(image, parent["target_address"], parent["size"])
     original_calls = collections.Counter()
-    for instruction in Cs(CS_ARCH_X86, CS_MODE_32).disasm(original, 0x0047DCF0):
+    for instruction in Cs(CS_ARCH_X86, CS_MODE_32).disasm(original, parent["target_address"]):
         if instruction.mnemonic == "call" and instruction.size == 5 and instruction.bytes[0] == 0xE8:
             displacement = struct.unpack_from("<i", instruction.bytes, 1)[0]
             original_calls[(instruction.address + 5 + displacement) & 0xFFFFFFFF] += 1

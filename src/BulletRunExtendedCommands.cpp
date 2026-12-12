@@ -1,8 +1,4 @@
-// Natural-C++ reconstruction of the original 12,140-byte Bullet
-// command interpreter. All 34 native opcode values and both nested
-// dispatchers are represented. The pinned MSVC 19.44 full-context LTCG
-// candidate matches the complete parent after relocation replay;
-// canonical Factory acceptance remains pending worker registration.
+// Bullet command interpreter: 34 primary opcodes and two nested dispatchers.
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationCallback.hpp"
@@ -16,6 +12,7 @@
 #include "BulletAimSelector.hpp"
 #include "BulletStyle.hpp"
 #include "Player.hpp"
+#include "PlayfieldExtents.hpp"
 #include "GameRandom.hpp"
 #include "LaserParameters.hpp"
 #include "MotionMath.hpp"
@@ -183,8 +180,6 @@ constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
 constexpr std::uint32_t laser_type0_flag_bit_0 = 0x1u;
 }
 
-extern const float native_screen_rect_inner_width_384_56cda4;
-extern const float native_screen_height_448_56d7c0;
 extern const float native_selector_min;
 extern const float native_990;
 extern const float native_minus_990;
@@ -382,11 +377,11 @@ void Bullet::run_extended_commands() {
             } else {
                 {
                     BulletExtendedCommands& default_commands = commands;
-                    set_default_screen_extent_cxx14<&Vector3::x, &native_screen_rect_inner_width_384_56cda4>(default_commands);
+                    default_commands.at(command_slot::boundary_reflection).vector_18.x = playfield::width;
                 }
                 {
                     BulletExtendedCommands& default_commands = commands;
-                    set_default_screen_extent_cxx14<&Vector3::y, &native_screen_height_448_56d7c0>(default_commands);
+                    default_commands.at(command_slot::boundary_reflection).vector_18.y = playfield::height;
                 }
             }
             commands.at(command_slot::boundary_reflection).word_34 = command->operand_10_word;

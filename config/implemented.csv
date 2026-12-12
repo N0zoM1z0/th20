@@ -3034,3 +3034,4 @@ th20::HelpInf::spawn_entry
 th20::HelpInf::finished
 th20::HelpInf::set_image_x
 th20::HelpInf::update
+th20::Bullet::run_extended_commands

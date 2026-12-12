@@ -1445,7 +1445,7 @@ def verify_compile_inputs(receipt: dict) -> None:
     from project import attest_compiler, load_manifest, source_tree_paths, verify_build_receipt
 
     groups = receipt["headers"]
-    if set(groups) != set(receipt["sources"]) | {"role_analysis"}:
+    if set(groups) != set(receipt["sources"]):
         raise ValueError("missing focused compile header groups")
     for group in groups.values():
         for name, digest in group.items():
@@ -1475,7 +1475,7 @@ def main() -> int:
     receipt = json.loads(RECEIPT.read_text())
     inputs = [*receipt["sources"].values(), *receipt["objects"].values(),
               *receipt["dependencies"], *receipt["runtime_libraries"],
-              receipt["role_analysis_object"], receipt["dll"],
+              receipt["dll"],
               {"path": receipt["map"], "sha256": receipt["map_sha256"]}]
     for artifact in inputs:
         path = ROOT / artifact["path"]
@@ -1563,6 +1563,9 @@ def main() -> int:
         )
         raise ValueError(f"{len(differences)} bytes differ after relocation replay: {preview}")
 
+    units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
+    verify_linked_coff_contribution(native_image, candidate_image, map_symbols, receipt,
+                                    units["bullet_run_extended_commands"], "Bullet command interpreter")
     verify_eh_contribution(
         native_image, candidate_image, eh_address, functions, unit_targets, map_symbols, aliases,
     )
@@ -1585,7 +1588,7 @@ def main() -> int:
     print(f"full body: {BODY_SIZE}/{BODY_SIZE} bytes exact after relocation replay")
     print(f"complete contiguous text contribution: {extent}/{extent} bytes (body + switch tables)")
     print("PASS: complete linked parent body and owned switch tables match after native relocation replay")
-    print("DIAGNOSTIC ONLY: canonical factory acceptance remains a separate gate")
+    print("Focused link diagnostics are separate from ordinary COFF ledger acceptance.")
     return 0
 
 

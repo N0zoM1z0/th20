@@ -1,4 +1,6 @@
 // Original shared .rdata float globals referenced by independent game systems.
+#include "PlayfieldExtents.hpp"
+
 namespace th20 {
 extern const float native_one = 1.0f;
 // Original spread and spawn-position constants used by BulletEmitter.
@@ -31,8 +33,8 @@ extern const float native_cull_screen_height_56cda8 = 480.0f;
 extern const float native_cull_screen_width_56cdac = 640.0f;
 extern const float native_eight_56d7bc = 8.0f;
 extern const float native_screen_height_128_56cd98 = 128.0f;
-extern const float native_screen_rect_inner_width_384_56cda4 = 384.0f;
-extern const float native_screen_height_448_56d7c0 = 448.0f;
+extern const float native_screen_rect_inner_width_384_56cda4 = playfield::width;
+extern const float native_screen_height_448_56d7c0 = playfield::height;
 extern const float native_viewport_near_56f280 = 30.0f;
 extern const float native_viewport_far_571e9c = 8000.0f;
 // Native Bullet/ECL selector boundaries recovered from original PE operands.
