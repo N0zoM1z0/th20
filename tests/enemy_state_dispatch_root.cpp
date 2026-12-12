@@ -956,17 +956,19 @@ int main() {
 
         dispatch_integer_read_calls = 0;
         dispatch_integer_read_value = 1;
-        enemy.state.field_2dc = 0x11223344u;
+        enemy.state.damage_callback = reinterpret_cast<EnemyState::DamageCallback>(
+            &EnemyState::clear_bullets_in_animation_rectangle);
         set_packet(625, {static_cast<std::uint32_t>(-101)}, 0x1u);
         assert(enemy.state.execute_opcode() == 0);
-        assert(dispatch_integer_read_calls == 1 && enemy.state.field_2dc == 0);
+        assert(dispatch_integer_read_calls == 1 && enemy.state.damage_callback == nullptr);
 
         dispatch_integer_read_calls = 0;
         dispatch_integer_read_value = 2;
-        enemy.state.field_2e4 = 0x55667788u;
+        enemy.state.collision_callback = reinterpret_cast<EnemyState::CollisionCallback>(
+            &EnemyState::clear_all_bullets_for_enemy_clear);
         set_packet(626, {static_cast<std::uint32_t>(-101)}, 0x1u);
         assert(enemy.state.execute_opcode() == 0);
-        assert(dispatch_integer_read_calls == 1 && enemy.state.field_2e4 == 0);
+        assert(dispatch_integer_read_calls == 1 && enemy.state.collision_callback == nullptr);
         dispatch_integer_read_hook = nullptr;
     }
 

@@ -1,5 +1,6 @@
 #pragma once
 #include "DamageRegion.hpp"
+#include "EnemyHandle.hpp"
 #include "TaskInfo.hpp"
 #include "Context.hpp"
 #include "Session.hpp"
@@ -27,6 +28,8 @@ public:
     DamageRegion* allocate();
     void detach(DamageRegion* region);
     std::int32_t update();
+    int query_damage(const Vector3& position, const Vector2* bounds, float angle, float radius,
+                     int* secondary_damage, Vector3* impact, int preview, EnemyHandle target);
     static std::int32_t update_callback(void* owner);
     DamageHandle create_rectangle(const Vector3&,float,float,float,std::int32_t,std::int32_t);
     DamageHandle create_circle(const Vector3&,float,float,std::int32_t,std::int32_t);

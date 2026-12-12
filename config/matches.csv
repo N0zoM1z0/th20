@@ -1830,7 +1830,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004A3AC0,th20::EnemyState::~EnemyState,65,matching,100.00,enemy_state_dtor,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004A3CE0,th20::EclManager::~EclManager,83,matching,100.00,ecl_manager_dtor,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004A3D40,th20::EclLoader::~EclLoader,49,matching,100.00,ecl_loader_dtor,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x004A3F80,th20::EnemyHealth::apply,123,matching,100.00,enemy_health_apply,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x004A3F80,th20::EnemyHealth::operator-=,123,matching,100.00,enemy_health_apply,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004A7310,th20::EnemyHealth::reset,65,matching,100.00,enemy_health_reset,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004A7360,th20::EnemyPattern::reset,108,matching,100.00,enemy_pattern_reset,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004A73D0,th20::Motion::clear,27,matching,100.00,motion_clear,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -2601,3 +2601,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00511570,StageClearGameView::hide_clear_status,26,matching,100.00,stage_clear_hide_status,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md#opcode-21-stageclear
 0x00511590,StageClearGameView::begin_stage_clear,45,matching,100.00,stage_clear_begin,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md#opcode-21-stageclear
 0x005115C0,th20::create_stage_clear,115,matching,100.00,stage_clear_create,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md#opcode-21-stageclear
+0x004A5DF0,th20::EnemyState::update_damage,4673,matching,100.00,enemy_damage_frame,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AA400,th20::Enemy::check_timed_phase,573,matching,100.00,enemy_check_timed_phase,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB320,th20::Card::flag_3_value,23,matching,100.00,card_enemy_damage_flag_3,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB340,th20::Card::reduces_enemy_damage,62,matching,100.00,card_reduces_enemy_damage,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB9D0,th20::Card::request_phase_timeout,29,matching,100.00,card_request_phase_timeout,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB5B0,th20::FrontInf::set_phase_time,81,matching,100.00,front_set_phase_time,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AAF50,th20::PlayerRecord::enemy_damage_bonus,73,matching,100.00,player_record_enemy_damage_bonus,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AA000,th20::PlayerFeedback::extend_enemy_hit_feedback,75,matching,100.00,player_feedback_extend_enemy_hit,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md

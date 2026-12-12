@@ -31,7 +31,7 @@ struct EnemyHealth {
     void set_scaled_enabled(std::uint32_t value);
     void set_initial(std::uint32_t value);
     void set_phase(std::uint32_t value);
-    std::int32_t apply(std::int32_t amount);
+    std::int32_t operator-=(std::int32_t amount);
     void record(std::int32_t amount);
     int positive() const;
     std::uint32_t forced_end() const;

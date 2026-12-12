@@ -66,8 +66,8 @@ const EnemyUpdateCallback enemy_clear_callbacks[] = {
     &EnemyState::clear_bullets_in_animation_rectangle,
     &EnemyState::clear_all_bullets_for_enemy_clear,
 };
-// Opcodes 625 and 626 index overlapping word views of this zero span.
-const std::uint32_t enemy_callback_options[7]{};
+// Opcodes 625 and 626 index overlapping views of this native null-callback span.
+const EnemyState::CollisionCallback enemy_callback_options[7]{};
 const char enemy_midboss_death_script[] = "MBossDead";
 const char enemy_boss_death_script[] = "BossDead";
 const char enemy_boss_timeout_script[] = "BossEscapeSpell";
@@ -1006,10 +1006,10 @@ int EnemyState::execute_opcode() {
         field_2d8 = 1;
         break;
     case 625:
-        field_2dc = enemy_callback_options[integer_argument(0)];
+        damage_callback = reinterpret_cast<EnemyState::DamageCallback>(enemy_callback_options[integer_argument(0)]);
         break;
     case 626:
-        field_2e4 = (enemy_callback_options + 1)[integer_argument(0)];
+        collision_callback = (enemy_callback_options + 1)[integer_argument(0)];
         break;
     case 629:
         (this->*enemy_clear_callbacks[integer_argument(0)])();

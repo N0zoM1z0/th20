@@ -30,6 +30,7 @@ struct EnemyPattern {
     void emit_items(const Vector3& origin);
     std::int32_t base_kind_value() const;
     void clear_counts();
+    void on_secondary_damage();
 };
 
 // The native value record has trivial construction from an existing

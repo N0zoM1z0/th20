@@ -110,9 +110,13 @@ struct EnemyState {
     std::pmr::vector<EnemyPhase> phases;
     EnemyStateFlags flags;
     EnemyMeshOwner* mesh;
-    std::uint32_t field_2d8, field_2dc;
+    using DamageCallback = int (EnemyState::*)(int);
+    using CollisionCallback = void (EnemyState::*)();
+    std::uint32_t field_2d8;
+    DamageCallback damage_callback;
     int (EnemyState::*update_callback)();
-    std::uint32_t field_2e4, field_2e8;
+    CollisionCallback collision_callback;
+    std::uint32_t field_2e8;
     Context* context;
 
     EnemyState();
@@ -121,6 +125,7 @@ struct EnemyState {
     // Actual 4A8260 whole tick is retained as a private nonexact candidate.
     int tick();
     int advance_scripts();
+    int update_damage();
     // Native callback-table targets used by Enemy ECL opcode 629.
     int clear_bullets_in_animation_rectangle();
     int clear_all_bullets_for_enemy_clear();
@@ -169,7 +174,9 @@ static_assert(offsetof(EnemyQueuedRecord, vector_34) == 0x34);
 static_assert(offsetof(EnemyQueuedRecord, vector_40) == 0x40);
 static_assert(sizeof(EnemyState) == 752);
 static_assert(sizeof(decltype(EnemyState::update_callback)) == 4);
+static_assert(offsetof(EnemyState, damage_callback) == 0x2dc);
 static_assert(offsetof(EnemyState, update_callback) == 0x2e0);
+static_assert(offsetof(EnemyState, collision_callback) == 0x2e4);
 static_assert(offsetof(EnemyState, entity) == 8);
 static_assert(offsetof(EnemyState, animations) == 0xc);
 static_assert(offsetof(EnemyState, field_38) == 0x38);

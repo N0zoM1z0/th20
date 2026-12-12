@@ -168,6 +168,7 @@ struct PlayerRecord {
     void set_field_40(std::int32_t value);
     void set_field_48(std::int32_t value);
     void set_field_ac(std::int32_t value);
+    std::int32_t enemy_damage_bonus();
     void set_field_5c(std::int32_t value);
     void set_field_64(std::int32_t value);
     void set_field_68(std::int32_t value);

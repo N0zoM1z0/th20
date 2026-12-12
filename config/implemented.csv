@@ -166,7 +166,7 @@ th20::EnemyMovement::EnemyMovement
 th20::Vector2Interpolation::Interpolation
 th20::EnemyHealth::EnemyHealth
 th20::EnemyHealth::reset
-th20::EnemyHealth::apply
+th20::EnemyHealth::operator-=
 th20::EnemyHealth::record
 th20::EnemyHealth::positive
 th20::EnemyHealth::forced_end
@@ -3147,3 +3147,13 @@ StageClearRecordView::phase_7c
 StageClearGameView::hide_clear_status
 StageClearGameView::begin_stage_clear
 th20::create_stage_clear
+th20::EnemyState::update_damage
+th20::Enemy::check_life_phase
+th20::Enemy::check_timed_phase
+th20::Card::flag_3_value
+th20::Card::reduces_enemy_damage
+th20::Card::request_phase_timeout
+th20::FrontInf::set_phase_time
+th20::PlayerRecord::enemy_damage_bonus
+th20::PlayerFeedback::extend_enemy_hit_feedback
+th20::PlayerFeedback::remaining_after

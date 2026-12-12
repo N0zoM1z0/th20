@@ -78,6 +78,8 @@ struct PlayerFeedback : Timer {
     void update();
     void operator+=(std::int32_t amount);
     void record_hit(std::int32_t value);
+    void extend_enemy_hit_feedback(std::int32_t amount, std::int32_t limit);
+    std::int32_t remaining_after(std::int32_t amount) const;
     void draw();
     std::int32_t combo_active();
     std::int32_t count_value();

@@ -59,6 +59,8 @@ struct Enemy : EclManager {
     void initialize(std::int32_t index, const char* name);
     int tick();
     int apply_spawn(const EnemySpawn& parameters);
+    const char* check_life_phase();
+    const char* check_timed_phase();
     // Complete defeat protocol; native resource/record interfaces remain separate.
     std::int32_t defeat();
     bool damage_marked();

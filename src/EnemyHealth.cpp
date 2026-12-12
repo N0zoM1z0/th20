@@ -14,7 +14,7 @@ void EnemyHealth::reset() {
     damage = 0;
 }
 
-std::int32_t EnemyHealth::apply(std::int32_t amount) {
+std::int32_t EnemyHealth::operator-=(std::int32_t amount) {
     damage += static_cast<std::uint32_t>(amount);
     if (flags.bits & 1u) {
         scaled_health -= static_cast<std::uint32_t>(amount);

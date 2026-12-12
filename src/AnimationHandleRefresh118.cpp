@@ -4,6 +4,7 @@
 // Local derived views add NO storage or synthetic member fields.
 #include "Animation.hpp"
 #include "NativeAnimationLegacyFileView.hpp"
+#include "NativeAnimationHandleRefreshView.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "Identifier32.hpp"
@@ -12,13 +13,6 @@ namespace th20 {
 AnimationFile* NativeAnimationLegacyFileView::previous_file_437470() {
     return current_animation_pool->file_by_index(base.field_18);
 }
-struct NativeAnimationHandleRefreshView {
-    AnimationHandle handle;
-    void rebind_animation_44bcd0(std::int32_t script);
-};
-#if defined(_M_IX86)
-static_assert(sizeof(NativeAnimationHandleRefreshView)==4);
-#endif
 void NativeAnimationHandleRefreshView::rebind_animation_44bcd0(std::int32_t script) {
     Animation* previous=current_animation_pool->resolve_handle(handle.value);
     if (previous!=nullptr) {
