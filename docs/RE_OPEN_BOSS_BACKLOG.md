@@ -61,156 +61,20 @@ canonically accepted.
 | **Enemy mesh lifetime** `0x004A4190`, **1,649B** | `src/EnemyMesh.cpp` has reconstructed behavior but is not whole strict exact. [Original work](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md). |
 | **Window D3D9 reset-state Boss** 0x0041A2C0, **1,954B/507-i386** | Maintained source is 1,911B/499-i386 with all 43 game E8 roles and 47 PE data-target roles in order, but the original GS-cookie/stack lifetime remains unmatched; NONEXACT. [Full source frontier](WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md). |
 
-## B. Very large native dispatcher Bosses still NONEXACT
+## B. Large dispatcher and state-machine work
 
-[Bullet extended commands](BULLET_12140_STRICT_EXACT.md) at `0x0047DCF0`
-are now closed: 12,140 authored bytes, all three switch tables and all
-owned EH clear strict replay. The next large dispatcher is Enemy ECL.
+The [Enemy ECL dispatcher](ENEMY_41967_DISPATCH_STRICT_EXACT.md),
+[Bullet extended commands](BULLET_12140_STRICT_EXACT.md) and
+[Animation VM update](ANIMATION_UPDATE_VM_RECONSTRUCTION.md) are closed.
+The former Enemy inline-case and host studies remain linked from the
+[dispatcher checkpoints](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md).
+The [626-byte dialogue command and 156-byte allocator](FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md)
+are separate open callees.
 
-- **Enemy ECL opcode dispatcher** at 0x0048C010, **41,967B**. CORE/RECON-1196–1199/1210–1215/1245–1269
-  maintain the partial natural-C++ root entry and wire the complete 400–448 movement
-  family, nine Pattern cases, 21 bounds/health/controller/state cases, five controller
-  selection/clear cases, six timer/mode/runtime-time cases, five Card/health cases,
-  front sound/gauge/title cases 516/519/527/534/548, laser reset 539,
-  membership 549, fog 551, controller setters 553/554, animation/sound Boss
-  555, bit flag 552, selected-position Boss 324, script-control cases
-  800/801/802, reserved selector 569, global-owner opcodes
-  524/575, StageResource selection/callback opcodes 622–626/631, four indexed parameter-copy cases and the
-  independently maintained opcode fragments. The focused root host now executes
-  the production 549/551/553/554/555 helpers, with real controller setter
-  leaves, Context-retarget/operand-failure tests and full BulletController
-  owner-image checks. It also executes 800/801/802 script-control paths with
-  real EclManager reset/select, EnemyPhase filtering and VM XY destination
-  checks; selector/call maps for 324/549/551/553/554/555/800/801/802 are checked.
-  The 328B `SoundInf::enqueue` dependency
-  is now whole strict exact (all 15 relocations). CORE/RECON-1245 also fixes
-  the shared scalar allocator's unconditional destroy_at call for trivial
-  intrusive nodes; 130/130 affected units pass across 17 source-scoped objects.
-  The 1,457B shared shot-command branch 609/610/611/612 is now also executed
-  by the root host using the real writable-shot COW selector and PMR vector;
-  all four explicit/cursor and base/extended variants plus partial-write
-  exception behavior are covered. The native 29-E8 map and 26-call COFF
-  helper order are checked (CORE/RECON-1246).
-  The four large Laser cases 702/703/711/713 are now also executed in the
-  root host using real parameter lifetimes, writable-shot COW and late Context
-  selection; the factory remains a capture-only test boundary. Their 2,699B /
-  607-head / 62-E8 native maps and 47 ordered COFF relocations are checked
-  (CORE/RECON-1247).
-  The 572B opcode-614 queue-copy branch is now also executed in the root
-  host with the real PMR forward_list and exact 119B typed record assignment.
-  Full record/shared metadata ownership, self-copy, both growth paths and
-  second-operand exception-before-mutation are covered; the original
-  572B/129-head/19-E8 case and ordered COFF calls are verified. The assignment
-  leaf replays 1/1 exact (CORE/RECON-1249).
-  The 175B opcode-616 paired radial cancellation branch is now executed in
-  the root host with the real 320B BulletController and 288B LaserController
-  cancel_near Bosses. Tests cover live Enemy position aliasing during Bullet
-  traversal, Context retargeting before the Laser phase, Bullet/Laser state
-  filters, virtual circle-cancel arguments and radius exception-before-effects.
-  Bullet::cancel and concrete Laser::cancel_circle remain explicit leaf test
-  boundaries; the 47-unit COFF / 111-source ASan/UBSan root verifier passes
-  (CORE/RECON-1254).
-  The 627/628 pair each restore a separate 182B capped radial-cancellation
-  branch and now execute the complete 401B BulletController::cancel_near_limited
-  Boss plus 288B LaserController::cancel_near Boss. The native 99,999 limit,
-  effects/mode arguments, live Context/position retargeting, Bullet state/field
-  filters, effect-bit reset and radius exception-before-side-effects are
-  checked under ASan/UBSan; both 7-E8 maps are pinned (CORE/RECON-1255).
-  Opcode 632's 252B borrowed script-pointer branch now executes the production
-  helper with both integer indexes before real writable metadata COW, PMR
-  command-vector growth and the borrowed EclInstruction+0x1C payload pointer.
-  Shared-owner preservation, old command data and second-index exception
-  before COW/growth are tested; its 10-E8 map and ordered COFF relocations are
-  checked (CORE/RECON-1256).
-  The 622–626/631 StageResource cluster is now routed through the production
-  root helper. Opcode 622 calls the whole 133B `StageResourceOwner::select_record`
-  leaf, which strictly replays all 132 ordinary bytes plus its Timer assignment
-  relocation; its variable-stride records, negative sentinel and miss-preserving
-  Timer/offset behavior are host-tested. Opcode 623 captures the Context
-  EnemyController before the operand and calls the real bit-0 setter. 624/631
-  install the two original Bullet callback targets; 625/626 read the separate
-  overlapping zero-table views. The six native case blocks total 337B/64
-  instruction heads/9 ordered E8 calls. StageResource subsystem ownership is
-  established but original source origin remains unknown (CORE/RECON-1269).
-  The 653B `EnemyState::spawn_from_opcode()` Boss at `0x00496FB0` is now
-  whole-function strict exact: all 577 ordinary bytes and 19 original
-  relocation destinations match. Both float-default call sites preserve the
-  native outgoing stack-slot/load order through an identity C++ cast; no asm
-  or padding is used. Source origin remains unknown (CORE/RECON-1263).
-  Opcode 629 now dispatches through its original three-entry member callback
-  table to two complete natural-C++ EnemyState callback Bosses. The 758B
-  rotated-animation rectangle body and 291B all-active-Bullet reset body now
-  strictly replay all 59 original relocations and all 813 ordinary bytes; the
-  rectangle's separate 10B INT3 alignment tail is not source credit. Real
-  AnimationHandle resolution, geometry, Bullet intrusive traversal, Timer,
-  color, field and Player setters remain exercised; original 6.0f/10.0f
-  globals, callback table and all 51 E8 call sites are pinned (CORE/RECON-1262).
-  Opcode 630 now awards score through the real Session owner and enqueues the
-  popup through Context+0x1C and the strict-exact 255B ItemRewardPopupQueue
-  Boss. Native 109B/24-instruction/5-E8 case, -1 marker, live Enemy position,
-  Context retarget and operand exception are tested (CORE/RECON-1261).
-  The 39B Bullet::set_timer_4d8 wrapper is independently strict exact, with
-  all 35 non-relocation bytes and its single Timer::operator=(float) REL32
-  checked against the original PE (CORE/RECON-1260).
-  The 203B opcode-617 Player-relative angle branch is now executed in the
-  root host with real Player construction, Context::player and
-  Player::position_ref leaves, existing atan2 and float-destination writeback.
-  Two independent live Player lookups preserve Context retargeting between VM
-  operands; direct atan2(0,0)==0 behavior and second-operand exception
-  preservation pass under ASan/UBSan. Context/DamageQueryProtocol affected
-  replay passes 17/17. The shared 17B +4 getter is not double-credited
-  (CORE/RECON-1253).
-  The 243B opcode-618 shared queued-polar case is now executed in the root
-  host using the real ensure-only shared_shot, pair extraction, Vector3
-  constructor and polar leaf. Argument order, XY-only publication, shared
-  metadata ownership and second-float exception-before-growth pass the native
-  branch verifier and ASan/UBSan root host (CORE/RECON-1252).
-  The 250B opcode-620 shared queued-vector case is now executed in the root
-  host with the real ensure-only shared_shot selector and std::pair access.
-  The -990.0f threshold, COMISS/JBE NaN path, shared metadata ownership and
-  second-operand exception order are tested; the 48-unit COFF/root-host
-  verifier passes (CORE/RECON-1251).
-  The 148B opcode-619 writable metadata radial-offset branch is now executed
-  through the production helper and real writable_shot COW selector. Ordered
-  pair extraction, float operand 1 after COW, radial field_00 writeback and
-  exception-after-clone/before-store are checked against the original
-  148B/35-instruction/7-E8 case.
-  The 163B opcode-633 queued-record decrement is also executed through the
-  production helper. Its six-call native map, writable-shot COW, pair
-  extraction, wrapping uint32 decrement, signed high-bit clamp and
-  selector-exception-before-COW are checked under ASan/UBSan. The 48-unit
-  locked-profile COFF / 112-source root verifier passes for both cases.
-  The 346B opcode-621 mesh lifecycle is now also executed in the root host
-  with real allocator templates and EnemyMeshOwner release; zero/negative/
-  positive radius and operand-exception order are covered. RenderMesh
-  ctor/dtor and allocator startup remain host fixtures. The int32 view cast
-  binds the existing exact 213B MeshResourceAccess specialization. EnemyMesh
-  7/7, MeshInterfaces 10/10 and MeshResourceAccess 8/8 affected replays pass
-  (CORE/RECON-1248).
-  The 196B opcode-712 rectangle-cancel branch is now executed in the root
-  host through its production helper and the real 707B rectangle-cancel Boss.
-  Rotated geometry, states 1/2, state/field gates, the second 384x448 viewport
-  filter and second-float exception order are covered. Opcode 518 also uses
-  the real 242B BulletController cancel-all and 19B active-list methods. The
-  456B AnimationPoolOwner resolver and 662B Bullet::cancel remain host
-  boundaries. BulletRectangleCancellation 1/1, RectangleCollisions 12/12,
-  BulletCollisionHandle 2/2, AnimationGeometry 6/6 and BulletCancellation
-  2/2 affected exact replays pass (CORE/RECON-1250).
-  The 626B FrontInf command parent is
-  still 622/626 and the 156B Dialogue allocator remains NONEXACT.
-  The [native selector audit](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md) recovered
-  the last three missing routes (613, 615 and 1001) and rejected the
-  apparent low-opcode aliases. The root is still NONEXACT; reintegrate the
-  split source families into the original inline switch order and compare
-  the complete 41,967-byte body, owned tables, stack and EH.
-- **Animation VM update** `0x0042B5D0`, **39,470B**. The complete 161-opcode
-  semantic C++ body is now source-present in `src/AnimationUpdate39470.cpp`;
-  the typed `AnmInstruction` header/variable-operand model preserves all 505
-  original call targets. Current 39,764B COFF candidate remains NONEXACT
-  (19/505 E8 offsets coincide, first fourteen consecutive sites aligned; aggregate
-  E8 offset distance 53,958; no exact parent credit). Continue converging the whole-body instruction, relocation
-  and stack layout, not just the leaves.
-  [Native VM report](ANIMATION_UPDATE_VM_RECONSTRUCTION.md).
+The next source-open Boss is the 10,889-byte Front result-state routine
+at `0x004E2260`. Start from the [owner and call evidence](ORIGIN_FRONT_RESULT_STATE_REVIEW.md)
+and reconcile the 19- and 6-entry dispatch tables before writing the
+state-machine body.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 

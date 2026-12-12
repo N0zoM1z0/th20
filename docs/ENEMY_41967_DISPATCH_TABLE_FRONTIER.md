@@ -1,4 +1,7 @@
-# Enemy ECL opcode root: native selector range and final missing routes
+# Enemy ECL opcode root: reconstruction checkpoints
+
+The dispatcher is now [canonical exact](ENEMY_41967_DISPATCH_STRICT_EXACT.md).
+The notes below record the earlier native evidence and incremental source work.
 
 The 41,967-byte `EnemyState::execute_opcode` at `0x0048C010` is an authored
 game body. The independently exact 25-byte virtual wrapper at `0x004969E0`

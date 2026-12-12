@@ -109,11 +109,9 @@ int EnemyState::execute_opcode() {
     case 342:
         flags.word_08 &= ~4u;
         break;
-    case 343: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_08 = ((value & 1u) << 3) | (flags.word_08 & ~8u);
+    case 343:
+        flags.fields_08.bit_3 = static_cast<std::uint32_t>(integer_argument(0));
         break;
-    }
     // Native switch case 1 is the scalar field setter: opcode 302 consumes
     // integer argument zero and stores it in EnemyState::field_1c.
     case 302: {
@@ -2156,8 +2154,7 @@ int EnemyState::execute_opcode() {
             controller->add_record(handle, player_index);
         }
         flags.word_04 |= 0x40000000u;
-        const auto selection = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_08 = (selection & 3u) | (flags.word_08 & ~3u);
+        flags.fields_08.stone_player_index = static_cast<std::uint32_t>(integer_argument(0));
         break;
     }
     // Native opcode 1002 reads its operand before loading the current

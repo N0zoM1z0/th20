@@ -28,40 +28,18 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Bullet command interpreter closed
+## Current checkpoint — Enemy dispatcher closed
 
-[Bullet::run_extended_commands](BULLET_12140_STRICT_EXACT.md) is now canonical
-exact at `0x0047DCF0`: 12,140 body bytes, all 12,352 contiguous contribution
-bytes and 301 relocations in the locked ordinary COFF object. The focused
-link uses that same object and verifies all 132 owned EH bytes. Replay scope:
-one new canonical unit; no full cold replay. Earlier Bullet-only work and
-the separate Factory blocker below describe the prior LTCG diagnostic,
-not the current acceptance state.
+[EnemyState::execute_opcode](ENEMY_41967_DISPATCH_STRICT_EXACT.md) is canonical
+exact at `0x0048C010`. The same object matches its primary and secondary
+tables, callback and string data, and complete EH contribution. Both queued
+pair accessors also replay as library units. The `EnemyState.hpp` closure
+passed 266 strict comparisons in 67 providers, with the
+[Bullet interpreter](BULLET_12140_STRICT_EXACT.md) still exact.
 
-The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
-at `0x0048C010`. All cases are inline and in native physical order.
-The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
-bytes match. The 43,464-byte contribution now has the native instruction
-layout, primary table and all 1,644 relocation fields. The separate
-callback and string span matches all 237 bytes. The native frame and
-complete 178-byte EH contribution now match; 244 relocated body bytes
-still differ.
-
-Opcode 600 now has the native value-initialization sequence. Its already
-exact constructor and queued-record constructor still match. The
-`BulletValues.hpp` closure passed 550 strict units across 184 objects;
-the Bullet interpreter retains complete body and EH evidence.
-Both orbit groups borrow the immutable zero pair. The `Vector2.hpp`
-closure passed 1,989 strict units in 590 providers; the existing Bullet
-and Animation interpreters remain exact. The Laser result guards and
-random-heading mode-7 branch are present. The distinct health and flag
-stores are restored; their header closure passed 271 strict units in 67
-providers. The latest root-only pass recovers opcode 1001's handle
-conversion and the remaining call boundaries. The two queued-pair
-accessors replay exactly from the root object as library units. The
-latest checkpoint restores the 427 conversion temporary and the 512
-controller captures. Next: reconcile the remaining body encodings
-without disturbing the verified frame and layout.
+Next: the source-open 10,889-byte Front result-state routine at
+`0x004E2260`. Begin with the [result-state owner evidence](ORIGIN_FRONT_RESULT_STATE_REVIEW.md)
+and reconcile its two dispatch tables before changing the owner layout.
 
 ## Completed focus — Animation::update VM Boss
 

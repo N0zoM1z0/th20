@@ -2506,3 +2506,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0049CAA0,th20::Motion::set_motion_x,26,matching,100.00,motion_set_motion_x,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; native Enemy orbit caller and complete canonical replay"
 0x0049CAC0,th20::Motion::set_motion_y,26,matching,100.00,motion_set_motion_y,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; native Enemy orbit caller and complete canonical replay"
 0x00498F50,th20::EnemyState::health_ref,19,matching,100.00,enemy_state_health_ref,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; whole native health reference used by opcode 527"
+0x0048C010,th20::EnemyState::execute_opcode,41967,matching,100.00,enemy_state_execute_opcode,"docs/ENEMY_41967_DISPATCH_STRICT_EXACT.md; strict body and tables with separate read-only and EH replay"
