@@ -65,7 +65,10 @@ struct EnemyStateFlags {
     };
     union {
         std::uint32_t word_04;
-        struct { std::uint32_t low:3, spawn_mirrored:1, middle:6, viewport_relative:1, upper:21; } fields_04;
+        struct {
+            std::uint32_t low:3, spawn_mirrored:1, middle:6, viewport_relative:1,
+                bit_11:1, bit_12:1, bits_13_14:2, bit_15:1, upper:16;
+        } fields_04;
     };
     union {
         std::uint32_t word_08;

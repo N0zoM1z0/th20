@@ -1116,7 +1116,8 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 511: {
-        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
+        const auto new_health = static_cast<std::uint32_t>(integer_argument(0));
+        health = new_health;
         health.set_initial(health.get_health());
         health.set_phase(health.get_health());
         if ((flags.word_04 >> 7) & 1u)
@@ -1125,7 +1126,7 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 566:
-        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
+        health = integer_argument(0);
         health.set_scaled_health(health.get_health());
         break;
     case 512: {
@@ -1667,11 +1668,9 @@ int EnemyState::execute_opcode() {
         receiver->set_flag_8(value);
         break;
     }
-    case 538: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_04 = (flags.word_04 & ~0x800u) | ((value & 1u) << 11);
+    case 538:
+        flags.fields_04.bit_11 = static_cast<std::uint32_t>(integer_argument(0));
         break;
-    }
     case 702: {
         LaserType0Parameters laser;
         const auto selector = integer_argument(0);
@@ -1950,8 +1949,7 @@ int EnemyState::execute_opcode() {
         context->laser_controller()->reset_all_lasers();
         break;
     case 540: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_04 = (flags.word_04 & ~0x1000u) | ((value & 1u) << 12);
+        flags.fields_04.bit_12 = static_cast<std::uint32_t>(integer_argument(0));
         field_54 = integer_argument(1);
         field_58 = field_28;
         flags.word_04 &= ~0x2000u;
@@ -2022,11 +2020,9 @@ int EnemyState::execute_opcode() {
         process_stage_resource->set_fog(first, second, value);
         break;
     }
-    case 543: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_04 = (flags.word_04 & ~0x8000u) | ((value & 1u) << 15);
+    case 543:
+        flags.fields_04.bit_15 = static_cast<std::uint32_t>(integer_argument(0));
         break;
-    }
     case 544:
         field_30 = integer_argument(0);
         break;

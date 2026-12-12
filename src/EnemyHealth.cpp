@@ -43,6 +43,10 @@ std::uint32_t EnemyHealth::forced_end() const {
 
 namespace th20 {
 void EnemyHealth::set_health(std::uint32_t value) { health = value; }
+std::uint32_t EnemyHealth::operator=(std::uint32_t value) {
+    health = value;
+    return value;
+}
 std::uint32_t EnemyHealth::get_health() const { return health; }
 void EnemyHealth::set_scaled_health(std::uint32_t value) { scaled_health = value * 7u; }
 void EnemyHealth::set_scaled_enabled(std::uint32_t value) { flags.fields.scaled = value; }

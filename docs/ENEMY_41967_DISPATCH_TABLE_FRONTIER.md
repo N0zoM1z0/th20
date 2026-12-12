@@ -735,3 +735,18 @@ The animation, pattern and flag cases 555, 509 and 557 also regain their
 native extents. Only the root was rebuilt. It now emits 43,452 bytes, and
 the primary offsets and frame still differ. Evidence:
 `.analysis/gpt62-enemy-dispatch/vector2-zero-stage/local-*.log`.
+
+## Health assignment and flag fields
+
+Opcodes 511 and 566 assign the health word through the value-returning
+assignment operator. Its 24-byte body matches the folded PackedColor
+assignment at `0x0045D650`; spawn initialization still uses the distinct
+void setter at `0x004117A0`. The flag writes in 538, 540 and 543 use their
+one-bit fields rather than manual masks.
+
+All five case bodies agree after resolving call and exit operands and
+allowing for frame displacement differences. The two-header closure
+passed 271 strict units in 67 providers, including the exact Enemy spawn
+and Bullet interpreter; Bullet's EH emission is unchanged. The root now
+spans 43,440 bytes. Evidence:
+`.analysis/gpt62-enemy-dispatch/health-store-stage/`.

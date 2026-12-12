@@ -41,7 +41,7 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
-bytes match. The 43,452-byte contribution, frame and primary pointers
+bytes match. The 43,440-byte contribution, frame and primary pointers
 remain nonexact. The entry switches on the signed packet word; 309–312
 fall through to the shared spawn body.
 
@@ -51,10 +51,11 @@ exact constructor and queued-record constructor still match. The
 the Bullet interpreter retains complete body and EH evidence.
 Both orbit groups borrow the immutable zero pair. The `Vector2.hpp`
 closure passed 1,989 strict units in 590 providers; the existing Bullet
-and Animation interpreters remain exact. The latest root-only checkpoint
-restores the 703/713 factory result guards, the random-heading mode-7
-branch, and the card and script address forms. Next: restore the distinct
-health and flag stores, then work on stack homes and primary offsets.
+and Animation interpreters remain exact. The Laser result guards and
+random-heading mode-7 branch are present. The distinct health and flag
+stores are restored; their header closure passed 271 strict units in 67
+providers. Next: reconcile the stack homes, the opcode 1001 handle copy
+and the remaining call-boundary bytes before comparing the primary table.
 
 ## Completed focus — Animation::update VM Boss
 

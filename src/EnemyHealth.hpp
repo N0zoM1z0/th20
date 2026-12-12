@@ -25,6 +25,7 @@ struct EnemyHealth {
     std::int32_t initial_health_value();
     std::int32_t phase_health_value();
     void set_health(std::uint32_t value);
+    std::uint32_t operator=(std::uint32_t value);
     std::uint32_t get_health() const;
     void set_scaled_health(std::uint32_t value);
     void set_scaled_enabled(std::uint32_t value);
