@@ -41,15 +41,17 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
-bytes match. The current 43,524-byte contribution, case pointers and
-0x1300 frame are still nonexact. The entry switches directly on the
+bytes match. The current 43,448-byte contribution, case pointers and
+0x12E8 frame are still nonexact. The entry switches directly on the
 signed packet word, and 309–312 fall through to the shared spawn body.
 
 Opcode 600 now has the native value-initialization sequence. Its already
 exact constructor and queued-record constructor still match. The
 `BulletValues.hpp` closure passed 550 strict units across 184 objects;
 the Bullet interpreter retains complete body and EH evidence.
-Next: the three position-curve cases, then the orbit zero-tangent borrow.
+The three position-curve cases now match outside stack and relocation
+operands; only the root was rebuilt. Next: state/time call operands,
+borrowed packet word addressing and the orbit zero-tangent object.
 
 ## Completed focus — Animation::update VM Boss
 

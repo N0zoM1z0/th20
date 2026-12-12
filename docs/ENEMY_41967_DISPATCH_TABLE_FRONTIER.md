@@ -643,4 +643,16 @@ The Bullet command interpreter still matches its complete contribution;
 all 132 separately owned EH bytes and relocations are unchanged. The
 Enemy root is now 43,524 bytes and its frame is `0x1300`. Evidence:
 `.analysis/gpt62-enemy-dispatch/value-abi-stage/`.
-Next: remove the extra endpoint copies in the three position-curve cases.
+## Position-curve endpoints
+
+The three position-curve cases construct a named endpoint from their
+conditional position reads, then pass it by reference. This removes
+79 excess code bytes while keeping all 79 ordered calls. Their complete
+784-, 814- and 663-byte bodies now match after allowing for stack and
+call/exit operands and resolving the zero-vector and threshold loads by
+role. The 43,448-byte root uses a `0x12E8` frame, 16 bytes above native.
+Only the root was rebuilt. Evidence:
+`.analysis/gpt62-enemy-dispatch/case-gap-stage/curve-proof.log`.
+
+Next: restore the native call operands in the nearby state and time paths
+and the borrowed packet word addresses.

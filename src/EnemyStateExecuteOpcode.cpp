@@ -427,9 +427,10 @@ int EnemyState::execute_opcode() {
         curve.set_tangent_end(enemy_position_zero_tangent);
         curve.set_mode(integer_argument(1));
         curve.set_start(motion.position_ref());
-        const float end_y = y > missing_motion_endpoint ? y : motion.position_y();
-        const float end_x = x > missing_motion_endpoint ? x : motion.position_x();
-        curve.set_end(Vector3(end_x, end_y, 0.0f));
+        const Vector3 endpoint(
+            x > missing_motion_endpoint ? x : motion.position_x(),
+            y > missing_motion_endpoint ? y : motion.position_y(), 0.0f);
+        curve.set_end(endpoint);
         curve.reset_timer();
         motion.select_linear();
         break;
@@ -461,9 +462,10 @@ int EnemyState::execute_opcode() {
         curve.set_axis_mode(0, integer_argument(1));
         curve.set_axis_mode(1, integer_argument(2));
         curve.set_start(motion.position_ref());
-        const float end_y = y > missing_motion_endpoint ? y : motion.position_y();
-        const float end_x = x > missing_motion_endpoint ? x : motion.position_x();
-        curve.set_end(Vector3(end_x, end_y, 0.0f));
+        const Vector3 endpoint(
+            x > missing_motion_endpoint ? x : motion.position_x(),
+            y > missing_motion_endpoint ? y : motion.position_y(), 0.0f);
+        curve.set_end(endpoint);
         curve.reset_timer();
         motion.select_linear();
         break;
@@ -489,9 +491,10 @@ int EnemyState::execute_opcode() {
         curve.set_tangent_end(end_tangent);
         curve.set_mode(8);
         curve.set_start(motion.position_ref());
-        const float end_y = y > missing_motion_endpoint ? y : motion.position_y();
-        const float end_x = x > missing_motion_endpoint ? x : motion.position_x();
-        curve.set_end(Vector3(end_x, end_y, 0.0f));
+        const Vector3 endpoint(
+            x > missing_motion_endpoint ? x : motion.position_x(),
+            y > missing_motion_endpoint ? y : motion.position_y(), 0.0f);
+        curve.set_end(endpoint);
         curve.reset_timer();
         motion.select_linear();
         break;
