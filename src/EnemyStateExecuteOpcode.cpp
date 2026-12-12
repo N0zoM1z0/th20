@@ -169,6 +169,73 @@ int EnemyState::execute_opcode() {
         return execute_enemy_selected_position_opcode(*this);
     case 341: case 342: case 343:
         return execute_enemy_animation_flags_opcode(*this, opcode);
+    case 421: case 423: {
+        const auto slot = static_cast<std::uint32_t>(opcode == 421 ? field_44 : 1);
+        if (movements.size() <= slot)
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& speed = movements[slot].scalar_d8;
+        auto& orbit = movements[slot].vector_104;
+        auto& ellipse = movements[slot].vector_144;
+
+        constexpr double missing_endpoint = -999999.0;
+        const float angular_speed = float_argument(2);
+        const float radius = float_argument(3);
+        const float radial_speed = float_argument(4);
+        const float rotation = float_argument(5);
+        const float axis_ratio = float_argument(6);
+        const Vector2 speed_end(0.0f, angular_speed > missing_endpoint ? angular_speed : motion.speed());
+        const Vector2 speed_start(0.0f, motion.speed());
+        const float radial_speed_end = radial_speed > missing_endpoint ? radial_speed : motion.value_24;
+        const float radius_end = radius > missing_endpoint ? radius : motion.value_20;
+        const Vector2 orbit_end(radius_end, radial_speed_end);
+        const Vector2 orbit_start(motion.value_20, motion.value_24);
+        const float ratio_end = axis_ratio > missing_endpoint ? axis_ratio : motion.value_2c;
+        const float rotation_end = rotation > missing_endpoint ? rotation : static_cast<float>(motion.angle_28);
+        const Vector2 ellipse_end(rotation_end, ratio_end);
+        const Vector2 ellipse_start(static_cast<float>(motion.angle_28), motion.value_2c);
+
+        const int duration = integer_argument(0);
+        const int mode = integer_argument(1);
+        if (duration <= 0) {
+            speed.stop();
+            orbit.stop();
+            ellipse.stop();
+            return 0;
+        }
+
+        speed.set_duration(duration);
+        speed.set_tangent_start(0.0f);
+        speed.set_tangent_end(0.0f);
+        speed.set_mode(mode);
+        speed.set_start(speed_start.y);
+        speed.set_end(speed_end.y);
+        speed.reset_timer();
+
+        const Vector2 zero_tangent;
+        orbit.set_duration(duration);
+        orbit.set_tangent_start(zero_tangent);
+        orbit.set_tangent_end(zero_tangent);
+        orbit.set_mode(mode);
+        orbit.set_start(orbit_start);
+        orbit.set_end(orbit_end);
+        orbit.reset_timer();
+
+        ellipse.set_duration(duration);
+        ellipse.set_tangent_start(zero_tangent);
+        ellipse.set_tangent_end(zero_tangent);
+        ellipse.set_mode(mode);
+        ellipse.set_start(ellipse_start);
+        ellipse.set_end(ellipse_end);
+        ellipse.reset_timer();
+
+        motion.set_motion_vector(motion.position_ref());
+        motion.select_orbit();
+        motion.select_elliptic();
+        motion.update_position();
+        combine_movements();
+        return 0;
+    }
     case 412: case 413: {
         const auto slot = static_cast<std::uint32_t>(opcode == 412 ? field_44 : 1);
         if (movements.size() <= slot)

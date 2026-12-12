@@ -3037,3 +3037,6 @@ th20::HelpInf::finished,0x004E6770,function
 th20::HelpInf::set_image_x,0x004E6B10,function
 th20::HelpInf::update,0x004BF0A0,function
 th20::Bullet::run_extended_commands,0x0047DCF0,function
+th20::Interpolation<Vector2>::set_tangent_start,0x0049C920,function
+th20::Interpolation<Vector2>::set_tangent_end,0x0049C3F0,function
+th20::Interpolation<Vector2>::reset_timer,0x0049CB90,function

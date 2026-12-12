@@ -2488,3 +2488,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004E6B10,th20::HelpInf::set_image_x,29,matching,100.00,help_set_image_x,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BF0A0,th20::HelpInf::update,2072,matching,100.00,help_state_update,"GPTWEB/HELP-STATE; native input queries, original image format and switch case destinations, complete compiled contribution"
 0x0047DCF0,th20::Bullet::run_extended_commands,12140,matching,100.00,bullet_run_extended_commands,"docs/BULLET_12140_STRICT_EXACT.md; complete ordinary COFF replay with all dispatch tables and separate 132-byte EH proof"
+0x0049C920,th20::Interpolation<Vector2>::set_tangent_start,30,matching,100.00,vector2_interpolation_set_tangent_start,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete MSVC COFF replay and two native elliptic movement call sites"
+0x0049C3F0,th20::Interpolation<Vector2>::set_tangent_end,30,matching,100.00,vector2_interpolation_set_tangent_end,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete MSVC COFF replay and two native elliptic movement call sites"
+0x0049CB90,th20::Interpolation<Vector2>::reset_timer,25,matching,100.00,vector2_interpolation_reset_timer,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete MSVC COFF replay and two native elliptic movement call sites"

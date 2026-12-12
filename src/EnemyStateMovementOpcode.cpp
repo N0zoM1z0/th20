@@ -235,42 +235,25 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         state.combine_movements();
         break;
     }
-    case 409: case 411: case 421: case 423: {
-        auto& record = movement(state, opcode == 409 || opcode == 421 ? state.field_44 : 1);
+    case 409: case 411: {
+        auto& record = movement(state, opcode == 409 ? state.field_44 : 1);
         auto& motion = record.motion;
         const float speed = state.float_argument(2);
         const float x = state.float_argument(3);
         const float y = state.float_argument(4);
-        float second_angle = 0, second_speed = 0;
-        if (opcode == 421 || opcode == 423) {
-            second_angle = state.float_argument(5);
-            second_speed = state.float_argument(6);
-        }
         const float end_speed = missing < speed ? speed : motion.value_18;
         const Vector2 to(missing < x ? x : motion.value_20, missing < y ? y : motion.value_24);
         const Vector2 from(motion.value_20, motion.value_24);
-        Vector2 from_second, to_second;
-        if (opcode == 421 || opcode == 423) {
-            to_second.x = missing < second_angle ? second_angle : static_cast<float>(motion.angle_28);
-            to_second.y = missing < second_speed ? second_speed : motion.value_2c;
-            from_second = {static_cast<float>(motion.angle_28), motion.value_2c};
-        }
         const int duration = state.integer_argument(0);
         const int mode = state.integer_argument(1);
         if (duration < 1) {
             record.scalar_d8.stop();
             record.vector_104.stop();
-            if (opcode == 421 || opcode == 423) record.vector_144.stop();
             break;
         }
         configure(record.scalar_d8, duration, mode, motion.value_18, end_speed);
         configure(record.vector_104, duration, mode, from, to);
-        if (opcode == 421 || opcode == 423) {
-            configure(record.vector_144, duration, mode, from_second, to_second);
-            motion.set_motion_vector(motion.position_ref());
-        }
         motion.select_orbit();
-        if (opcode == 421 || opcode == 423) motion.select_elliptic();
         motion.update_position();
         state.combine_movements();
         break;

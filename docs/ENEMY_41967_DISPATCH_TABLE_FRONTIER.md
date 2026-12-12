@@ -58,6 +58,33 @@ is now 4,316 bytes. The complete native frame and the duplicate mode-7
 endpoint branches still differ; neither the parent nor this inline range
 is exact. No configured exact unit was affected.
 
-Continue with the large 421/423 elliptic movement branch, which the current
-helper combines with 409/411 even though the PE has two distinct bodies.
-Then converge the original case order, table shape, stack and EH.
+## Inline elliptic movement cases 421 and 423
+
+The separate 1,489-byte body at `0x0048F9C0` now lives in the root, not in
+the 409/411 orbit helper. It builds separate start/end pairs for angular
+speed, orbit radius/radial speed, and ellipse orientation/axis ratio.
+Missing operands use the native double threshold at `0x0056FF88`.
+Both integer operands are still read before any duration test. Nonpositive
+duration stops all three curves. Otherwise, the three interpolation
+setups leave their current values alone and reset their timers.
+
+The two Vector2 tangent setters (30 bytes each) and reset (25 bytes) are
+now canonical exact from a fresh `Interpolation.cpp` object. The native
+case calls each method on both the +0x104 and +0x144 receivers; the reset
+relocation independently targets the accepted integer Timer assignment.
+The new root and remaining movement helper compile. The root holds 50
+of the branch's 59 ordered native call roles; the other roles are eight
+Motion getter calls and the position refresh wrapper. The root uses local
+zero tangents in place of the native read-only pair at `0x0056FEAC`.
+There is no inline-range exact credit. Only the three new interpolation
+units needed canonical replay.
+
+The missing Motion methods have a private ordinary-COFF proof under
+`.analysis/gpt62-enemy-dispatch/motion-stage/`. The four getters, mode-4
+predicate and 57-byte position refresh match; the ellipse-angle getter's
+`noexcept` boundary supplies the native EH frame, 5-byte INT3 tail, and
+shared flags-5 handler and FuncInfo. The position refresh is not
+`Motion::update_position`: it copies position to velocity first in mode
+4 and then calls that existing method. Install these declarations together
+after replaying the actual `Motion.hpp` include closure, then bind the
+remaining calls in 421/423 and the adjacent orbit branch.

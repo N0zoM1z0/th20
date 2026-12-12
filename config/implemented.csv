@@ -3035,3 +3035,6 @@ th20::HelpInf::finished
 th20::HelpInf::set_image_x
 th20::HelpInf::update
 th20::Bullet::run_extended_commands
+th20::Interpolation<Vector2>::set_tangent_start
+th20::Interpolation<Vector2>::set_tangent_end
+th20::Interpolation<Vector2>::reset_timer
