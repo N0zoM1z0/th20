@@ -681,12 +681,10 @@ int EnemyState::execute_opcode() {
         const float radial_speed = float_argument(4);
         const Vector2 speed_end(0.0f, angular_speed > missing_motion_endpoint ? angular_speed : motion.speed());
         const Vector2 speed_start(0.0f, motion.speed());
-        const float radial_speed_end = radial_speed > missing_motion_endpoint ? radial_speed : motion.radial_speed();
-        const float radius_end = radius > missing_motion_endpoint ? radius : motion.orbit_radius();
-        const Vector2 orbit_end(radius_end, radial_speed_end);
-        const float radial_speed_start = motion.radial_speed();
-        const float radius_start = motion.orbit_radius();
-        const Vector2 orbit_start(radius_start, radial_speed_start);
+        const Vector2 orbit_end(
+            radius > missing_motion_endpoint ? radius : motion.orbit_radius(),
+            radial_speed > missing_motion_endpoint ? radial_speed : motion.radial_speed());
+        const Vector2 orbit_start(motion.orbit_radius(), motion.radial_speed());
 
         const int duration = integer_argument(0);
         const int mode = integer_argument(1);
@@ -780,18 +778,14 @@ int EnemyState::execute_opcode() {
         const float axis_ratio = float_argument(6);
         const Vector2 speed_end(0.0f, angular_speed > missing_motion_endpoint ? angular_speed : motion.speed());
         const Vector2 speed_start(0.0f, motion.speed());
-        const float radial_speed_end = radial_speed > missing_motion_endpoint ? radial_speed : motion.radial_speed();
-        const float radius_end = radius > missing_motion_endpoint ? radius : motion.orbit_radius();
-        const Vector2 orbit_end(radius_end, radial_speed_end);
-        const float radial_speed_start = motion.radial_speed();
-        const float radius_start = motion.orbit_radius();
-        const Vector2 orbit_start(radius_start, radial_speed_start);
-        const float ratio_end = axis_ratio > missing_motion_endpoint ? axis_ratio : motion.ellipse_ratio();
-        const float rotation_end = rotation > missing_motion_endpoint ? rotation : motion.ellipse_angle();
-        const Vector2 ellipse_end(rotation_end, ratio_end);
-        const float ratio_start = motion.ellipse_ratio();
-        const float rotation_start = motion.ellipse_angle();
-        const Vector2 ellipse_start(rotation_start, ratio_start);
+        const Vector2 orbit_end(
+            radius > missing_motion_endpoint ? radius : motion.orbit_radius(),
+            radial_speed > missing_motion_endpoint ? radial_speed : motion.radial_speed());
+        const Vector2 orbit_start(motion.orbit_radius(), motion.radial_speed());
+        const Vector2 ellipse_end(
+            rotation > missing_motion_endpoint ? rotation : motion.ellipse_angle(),
+            axis_ratio > missing_motion_endpoint ? axis_ratio : motion.ellipse_ratio());
+        const Vector2 ellipse_start(motion.ellipse_angle(), motion.ellipse_ratio());
 
         const int duration = integer_argument(0);
         const int mode = integer_argument(1);

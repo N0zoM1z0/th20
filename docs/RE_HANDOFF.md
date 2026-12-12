@@ -41,14 +41,16 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
-bytes match; the frame and the complete 43,560-byte contribution are
-still nonexact. The prologue now switches directly on the signed
-instruction word, and 309–312 fall through to the shared spawn body.
+bytes match. The contribution has the native length (43,464 bytes) and
+table starts, but the case pointers, code and frame remain nonexact.
+The entry switches directly on the signed packet word, and 309–312
+fall through to the shared spawn body.
 
-Only the root was rebuilt in the layout checkpoint. Next, reduce the
-largest remaining case gaps: 421/423 (+84 bytes), 600 (−62 bytes), and
-409/411 (+47 bytes). See the dispatcher frontier for the current
-comparison evidence and unresolved stack homes.
+The orbit endpoint change rebuilt only the root. The unchanged
+interpolation provider was rebuilt after an isolated zero-object probe
+failed. Next: recover 600's value initialization and the native zero
+tangent borrow in 409/411 and 421/423. See the frontier for evidence and
+remaining stack homes.
 
 ## Completed focus — Animation::update VM Boss
 

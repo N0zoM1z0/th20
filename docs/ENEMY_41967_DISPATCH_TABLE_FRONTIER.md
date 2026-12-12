@@ -612,6 +612,23 @@ five cleanup funclets use different stack displacements. The frame
 allocates `0x1320` instead of `0x12D8`. No canonical unit consumes the
 changed root. Evidence: `.analysis/gpt62-enemy-dispatch/physical-layout-stage/`.
 
-The largest remaining case-size differences are 421/423 (+84 bytes),
-600 (−62 bytes), and 409/411 (+47 bytes). Compare those case bodies and
-their related providers before trying to reconcile the full frame.
+## Orbit constructor operands and table starts
+
+Passing the end selections directly to the Vector2 constructors removes
+redundant scalar copies. The pinned compiler preserves the native
+fallback-call order in 409/411 and 421/423, shrinking those cases by
+32 and 64 bytes. The contribution now has the native length of 43,464
+bytes, and the primary and all secondary table starts agree. The
+individual case offsets, EH cleanup displacements and 0x1308 frame
+still differ.
+
+The orbit cases still construct a local Vector2 instead of borrowing the
+zero pair at `0x0056FEAC`. A typed `std::bit_cast` probe was rejected by
+MSVC 19.44 as a `constinit` initializer (C2127); no shared header was changed.
+The unchanged position-interpolation provider was rebuilt and all three
+units passed. Evidence: `.analysis/gpt62-enemy-dispatch/orbit-frame-stage/`.
+
+Opcode 600 is now the largest size difference (−62 bytes). Its native
+path zeroes ten words before constructing ShotParameters, while the
+current user-provided constructor suppresses that caller-side zeroing.
+Probe the defaulted-constructor form before changing shared inputs.
