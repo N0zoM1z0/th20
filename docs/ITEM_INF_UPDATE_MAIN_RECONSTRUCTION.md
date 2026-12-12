@@ -9,12 +9,11 @@ No original-byte, canonical-replay, or authored-origin credit is claimed.
 
 The native body spans 4,757 bytes through the return at `0x004C3834`. Its
 15-entry reward dispatch table begins at `0x004C3838`; the three-byte alignment
-interval plus table makes the native code/alignment/table extent 4,820 bytes.
-Ghidra reports 4,742 instruction addresses for the body; the independent
-inventory notes 1,125 decoded instructions versus 1,122 attested Ghidra heads,
-with three unconditional branch heads omitted from the decompiler listing.
-The update iterates the active list backed by the 1,536-item pool and has 57
-distinct direct callees.
+interval plus table makes the contribution 4,820 bytes. Independent linear
+decoding finds 1,125 body instructions, including three unconditional jumps
+omitted by Ghidra: `0x004C26D5 → 0x004C304A`, `0x004C283F → 0x004C2A33`,
+and `0x004C3585 → 0x004C36F0`. The update iterates the active list backed by
+the 1,536-item pool and makes 231 direct calls to 57 distinct entries.
 
 ## Reconstructed behavior
 
@@ -72,7 +71,16 @@ native direct-call addresses rather than inferred reward names.
 
 ## Next work
 
-Continue expanding the Item update boundary through its remaining semantic
-owners and tackle the adjacent WeaponStone progress-mesh update boss. The
-unconsumed native locals, exact 20-byte code-layout delta, and whole-function
-replay remain open rather than being hidden with padding or assembly.
+`.analysis/gpt62-item-update/` contains the fresh locked-compiler and attested
+native baseline. The maintained object still emits 4,840 bytes, with a `0x1A8`
+frame versus native `0x1C4` and 227 calls versus 231. The private
+`ItemLoopCandidate.cpp` moves list advancement into the `for` increment,
+ends the iterator lifetime before speed recovery, and uses an early
+`continue` for state zero. This reproduces the native entry branches, rather
+than approaching the code layout by adding jumps.
+
+Next, recover the state-5/state-1 `else if` structure and move the state-1
+attraction block to its native position before the state-2 test. The dead
+state-5 jump targets the common collision test, not the loop increment.
+The unexplained Timer query is at `0x004C293A`; the two default Vector3
+constructors are at `0x004C306B` and `0x004C3073` inside the collision path.

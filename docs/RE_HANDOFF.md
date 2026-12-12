@@ -38,6 +38,11 @@ The integer dispatcher still lacks the dead five-byte jump after `-9892`.
 An explicit `default: break` made that jump reachable and is not a match.
 Private replay and native traces are in `.analysis/gpt62-enemy-frame/`.
 
+The next large open body is [`ItemInf::update_main`](ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md)
+at `0x004C25A0` (4,757 bytes). Its private loop probe restores the native
+iterator entry branches. Continue with the state-5/state-1 `else if` chain
+and the physical placement of the state-1 attraction block.
+
 ## Dialogue VM source and exact text tasks
 
 [Dialogue::execute_frame](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) at `0x004B0720`
