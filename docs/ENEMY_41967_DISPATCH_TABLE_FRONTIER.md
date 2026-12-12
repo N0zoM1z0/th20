@@ -669,3 +669,20 @@ exit; 550 still differs in register allocation. Opcode 1001 is closer at
 missing. The root is 43,444 bytes with a `0x12E0` frame.
 Only the root was rebuilt. Evidence:
 `.analysis/gpt62-enemy-dispatch/case-gap-stage/state-proof.log`.
+
+## Laser creation cleanup
+
+Ending each parameter object's scope before the switch break removes
+one unreachable 19-byte destructor sequence per case. Opcodes 702 and
+711 now have their native 682- and 619-byte extents. The other two
+cases remain 39 bytes short each: 703 and 713 initialize a result
+pointer to null, then guard a write of the factory return value
+through it. The script operand still goes directly to the parameter
+handle at `+0x48` or `+0x28`; it does not fill that pointer. No nonnull
+assignment or counterpart with a live result pointer was found among
+the direct factory callers, so the source does not invent one.
+
+All 62 ordered call roles and the 76 EH metadata bytes still agree.
+The 43,368-byte root retains the `0x12E0` frame. Only the root was
+rebuilt. Evidence: `.analysis/gpt62-enemy-dispatch/case-gap-stage/laser-proof.log`
+and `laser-factory-callers.log` in the same directory.

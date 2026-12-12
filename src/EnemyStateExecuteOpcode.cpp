@@ -1691,8 +1691,8 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(0, &laser);
-        break;
     }
+        break;
     case 703: {
         LaserType1Parameters laser;
         const auto selector = integer_argument(0);
@@ -1726,8 +1726,8 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(1, &laser);
-        break;
     }
+        break;
     case 713: {
         LaserType3Parameters laser;
         const auto selector = integer_argument(0);
@@ -1750,8 +1750,8 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(3, &laser);
-        break;
     }
+        break;
     case 711: {
         LaserType2Parameters laser;
         const auto selector = integer_argument(0);
@@ -1777,8 +1777,8 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(2, &laser);
-        break;
     }
+        break;
     case 710: {
     erase_next_laser:
         auto* controller = context->laser_controller();
