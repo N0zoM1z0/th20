@@ -78,6 +78,7 @@ struct Session {
     void clear_flag3();
     void capture_load_time();
     std::int32_t clamped_continue_count();
+    std::int32_t select_ending();
     std::int32_t result_counter();
     void set_result_counter(std::int32_t value);
     std::uint32_t flag3_value() const;

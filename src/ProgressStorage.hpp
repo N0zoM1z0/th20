@@ -21,7 +21,8 @@ static_assert(offsetof(ProgressFileHeader, decoded_size)==0x28);
 struct ProgressMetadata {
     ProgressRecordHeader header;
     char name[10];
-    std::uint8_t field_16[32]{};
+    // Ending completion bits, indexed by the selected message script.
+    std::array<char, 32> ending_seen{};
     // Tracks heard in game; the music room indexes it through std::array.
     std::array<std::uint8_t, 32> music_heard{};
     std::uint8_t field_56[2]{}, field_58[8]{};
@@ -62,7 +63,7 @@ struct ProgressSnapshot {
 
 static_assert(sizeof(ProgressMetadata)==0x1f8);
 static_assert(offsetof(ProgressMetadata, name)==0xc);
-static_assert(offsetof(ProgressMetadata, field_16)==0x16);
+static_assert(offsetof(ProgressMetadata, ending_seen)==0x16);
 static_assert(offsetof(ProgressMetadata, field_60)==0x60);
 static_assert(offsetof(ProgressMetadata, trophies)==0x68);
 static_assert(offsetof(ProgressMetadata, choices)==0x128);

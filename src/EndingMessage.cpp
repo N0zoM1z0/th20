@@ -246,7 +246,7 @@ int EndingMsgInf::execute_frame() {
                     }
                 }
                 cursor = reinterpret_cast<const EndingInstruction*>(
-                    resource[0].script_offset + reinterpret_cast<std::uintptr_t>(resource));
+                    resource->entries[0].script_offset + reinterpret_cast<std::uintptr_t>(resource));
                 age = 0;
                 script_time = 0;
                 wait = 0;

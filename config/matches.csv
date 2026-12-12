@@ -2640,3 +2640,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004A0EF0,th20::EndingMsgInf::fast_forward_allowed,22,matching,100.00,ending_message_fast_forward_allowed,docs/ENDING_SCENE_LIFETIME.md
 0x004A0FF0,th20::EndingMsgInf::allow_fast_forward,26,matching,100.00,ending_message_allow_fast_forward,docs/ENDING_SCENE_LIFETIME.md
 0x004A1010,th20::create_ending,88,matching,100.00,ending_create,docs/ENDING_SCENE_LIFETIME.md
+0x004A0600,EndingInf::initialize,876,matching,100.00,ending_initialize_scene,docs/ENDING_SCENE_LIFETIME.md
+0x004A0DF0,th20::ProgressSaveManager::ending_seen,157,matching,100.00,progress_ending_seen,docs/ENDING_SCENE_LIFETIME.md
+0x004BD4E0,th20::Session::select_ending,115,matching,100.00,session_select_ending,docs/ENDING_SCENE_LIFETIME.md

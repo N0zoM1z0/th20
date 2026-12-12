@@ -3195,3 +3195,6 @@ th20::EndingMsgInf::waiting_for_file,0x004A0ED0,FUNCTION
 th20::EndingMsgInf::fast_forward_allowed,0x004A0EF0,FUNCTION
 th20::EndingMsgInf::allow_fast_forward,0x004A0FF0,FUNCTION
 th20::create_ending,0x004A1010,FUNCTION
+EndingInf::initialize,0x004A0600,FUNCTION
+th20::ProgressSaveManager::ending_seen,0x004A0DF0,FUNCTION
+th20::Session::select_ending,0x004BD4E0,FUNCTION

@@ -21,8 +21,10 @@ struct EndingInstruction {
 };
 
 struct EndingResource {
-    std::uint32_t field_00;
-    std::uint32_t script_offset;
+    struct Entry {
+        std::uint32_t field_00;
+        std::uint32_t script_offset;
+    } entries[1];
 };
 
 struct EndingCommandFlags {
@@ -73,6 +75,7 @@ public:
     void enable() override;
     std::int32_t initialize();
     std::int32_t update();
+    std::int32_t draw();
     std::uint32_t skip_locked();
     std::uint32_t fast_forward_locked();
     std::uint32_t loading();

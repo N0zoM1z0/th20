@@ -24,6 +24,7 @@ public:
     ProgressProfile* fallback_profile();
     ProgressMetadata& metadata();
     std::int32_t verify_metadata();
+    std::int32_t ending_seen(std::uint32_t index);
     // Verifies the metadata, then reports whether any saved record exists.
     std::int32_t has_saved_metadata();
     // True when any of the eight configuration choices is available.

@@ -1,14 +1,19 @@
 # TH20 reconstruction handoff
 
-Continue the [Ending owner](ENDING_SCENE_LIFETIME.md) at scene initialization
-`0x004A0600`. The exact factory, constructors and update are in place. The
-remaining initialization work includes the progress-byte array at metadata
-+`0x16` and the Session ending selector at `0x004BD4E0`. The Enemy path still
-has open [mesh deformation at `0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation).
+Take the source-open `EffectPyramidInf` draw at `0x00461B80` (4,238 bytes).
+The original factory, constructor and virtual slots identify its `0x1B4`-byte
+owner. The constructor and draw PE traces in `.analysis/gpt62-effect-pyramid/`
+identify two 12-point banks and three handle banks; decompile the draw and
+its update/event neighbors before reconstructing that layout. The [Enemy mesh
+at `0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation)
+still has an unexplained radius-dependent byte store.
 
 ## Latest verified checkpoints
 
-- The [Ending lifetimes and outer frame](ENDING_SCENE_LIFETIME.md) are exact.
+- [Ending scene initialization](ENDING_SCENE_LIFETIME.md#scene-initialization),
+  Session selection and the progress query match. The scoped replay covers the
+  new provider and the actual header consumers.
+- `58e9a032`: The [Ending lifetimes and outer frame](ENDING_SCENE_LIFETIME.md) are exact.
   Ending, its dispatcher and their Graphics caller passed 36 comparisons
   across three providers, with separate RTTI, EH and resource-data checks.
 - `5e64bccb`: The [Ending dispatcher](ENDING_MESSAGE_DISPATCH.md) and related worker,

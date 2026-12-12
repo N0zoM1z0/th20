@@ -3193,3 +3193,6 @@ th20::EndingMsgInf::waiting_for_file
 th20::EndingMsgInf::fast_forward_allowed
 th20::EndingMsgInf::allow_fast_forward
 th20::create_ending
+EndingInf::initialize
+th20::ProgressSaveManager::ending_seen
+th20::Session::select_ending
