@@ -86,5 +86,29 @@ in `canonical-primary.log` and `closure/`. The affected-only replay passed
 preserves all eight rows and 156 filename bindings (`stage-table-retained.log`).
 `task-operators.tsv` and `completion-operators.log` trace the native erasure
 and invocation paths used to bind relocation roles. `maintained-root-shape.log`
-and `private-body-replay.log` show the difference at the case-18 exit. The
-opcode-21 StageClear factory at `0x005115C0` still needs an implementation.
+and `private-body-replay.log` show the difference at the case-18 exit.
+
+## Opcode 21: StageClear factory and update
+
+The private StageClear candidate matches the 115-byte factory at `0x005115C0`
+and the 763-byte update at `0x00510B60` (788 bytes with its six-entry table
+and alignment, 53 relocations). The factory releases the old object through
+`release_scene_task_4217c0`, allocates a 152-byte `StageClearInf`, and uses
+`release_object<TaskInfo>` if initialization fails. Initialization loads
+`fronttr.anm` in slot 5 and registers update/draw at priorities 45 and 86.
+
+Update falls through from state 1 into states 2 and 4, checks the live input
+at age 120 and closes automatically at 300. Its bonus uses separate, mutating
+PlayerRecord clamps: first levels in field order `84, 88, 90, 8C`, then phases
+`74, 78, 80, 7C`. The signed bonus is rounded toward zero to a multiple of
+ten before being passed to `Session::add_score`. State 6 retires at age 10
+and calls `0x004BC570` only when the GameController is present.
+
+The `noexcept` constructor recovers the allocation thunk without a cleanup
+registration. The constructor and destructor each use the folded 29-byte
+handler at `0x00567600` and 36-byte FuncInfo at `0x005A91B8`; both match, as
+do the vtable slots. The draw candidate is 964 of 1,006 bytes. The first
+native `Vector3(224, 200, 0)` construction at `0x00510EF3` has no recovered
+read of its stack home. Its purpose and the remaining draw layout are open.
+Use `.analysis/gpt62-dialogue-vm/stage-clear/{StageClearCandidate.cpp,private-replay.log,frame.tsv}`.
+StageClear remains private; no StageClear unit was credited.

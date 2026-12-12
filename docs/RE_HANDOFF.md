@@ -38,9 +38,16 @@ The affected-header replay passed 337 units across 86 providers; installed
 products also preserve Enemy, Bullet, Animation, Pause and both Stone menus.
 
 The dispatcher itself still lacks the five-byte unreachable jump at the end
-of case 18. The matching two-`break` probe remains private. Resolve the
-native exit and the opcode-21 StageClear factory at `0x005115C0` before
-closing the dispatcher. Evidence: `.analysis/gpt62-dialogue-vm/`.
+of case 18. The matching two-`break` probe remains private. Opcode 21's
+StageClear factory and update now match privately, including the constructor
+and destructor's shared EH; draw is still open. Evidence:
+`.analysis/gpt62-dialogue-vm/stage-clear/`.
+
+The next large target is [`Enemy::read_float`](ENEMY_ECL_VARIABLE_READ_FRONTIER.md)
+at `0x004995D0` (5,102 bytes), with `Enemy::read_integer` as its related
+4,157-byte sibling. Both owners and full jump tables are now confirmed. Start
+with the live RNG cases in physical order, then compare the shared readers
+without folding their distinct float and integer results.
 
 [StoneMenuInfo::draw and stock counts](STONE_MENU_DRAW_RECONSTRUCTION.md)
 and [StoneMenuInfo::update](STONE_MENU_UPDATE_FRONTIER.md) are canonical exact.
