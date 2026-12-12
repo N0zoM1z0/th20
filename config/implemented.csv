@@ -3157,3 +3157,6 @@ th20::FrontInf::set_phase_time
 th20::PlayerRecord::enemy_damage_bonus
 th20::PlayerFeedback::extend_enemy_hit_feedback
 th20::PlayerFeedback::remaining_after
+th20::HitCtrlInf::query_damage
+th20::apply_shot_hit
+th20::apply_single_damage

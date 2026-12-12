@@ -2609,3 +2609,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004AB5B0,th20::FrontInf::set_phase_time,81,matching,100.00,front_set_phase_time,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AAF50,th20::PlayerRecord::enemy_damage_bonus,73,matching,100.00,player_record_enemy_damage_bonus,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AA000,th20::PlayerFeedback::extend_enemy_hit_feedback,75,matching,100.00,player_feedback_extend_enemy_hit,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004C0480,th20::HitCtrlInf::query_damage,1707,matching,100.00,hit_ctrl_query_damage,docs/HIT_CTRL_DAMAGE_QUERY.md
+0x004BFCD0,th20::apply_shot_hit,131,matching,100.00,hit_ctrl_apply_shot_hit,docs/HIT_CTRL_DAMAGE_QUERY.md
+0x004BFD60,th20::apply_single_damage,126,matching,100.00,hit_ctrl_apply_single_damage,docs/HIT_CTRL_DAMAGE_QUERY.md

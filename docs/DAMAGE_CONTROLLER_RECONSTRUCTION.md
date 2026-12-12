@@ -1,7 +1,9 @@
 # Damage controller and whole query evidence
 
 Batch counts and open-work statements describe the checkpoint documented here.
-For present acceptance and remaining work, read the [current handoff](RE_HANDOFF.md).
+The [whole HitCtrl query and both shot callbacks](HIT_CTRL_DAMAGE_QUERY.md)
+now match. For present acceptance and remaining work, read the
+[current handoff](RE_HANDOFF.md).
 
 ## CORE/EXACT-103 — Actual damage-query consumers
 

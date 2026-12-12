@@ -1,15 +1,18 @@
 # TH20 reconstruction handoff
 
-Continue the Enemy damage path with the 1,707-byte HitCtrl query at
-`0x004C0480`. The [native query review](DAMAGE_CONTROLLER_RECONSTRUCTION.md#whole-query-boundary-and-dependencies)
-identifies its group replacement, target deduplication, post-retirement reads,
-and iterator cleanup. Its four callers in the exact damage frame already bind
-one typed `HitCtrlInf::query_damage` interface. Then wire the outer State tick
-at `0x004A8260`, which calls the damage frame before `update_mesh`.
+Continue the Enemy damage path with the outer State tick at `0x004A8260`.
+It calls the now-exact damage frame before `update_mesh`. The PE decodes to
+1,258 body bytes and a 1,280-byte contribution including the five-entry facing
+table. The earlier candidate lacked the NOP after the Pattern timer call;
+try separating that work from subsequent Timer maintenance, as in the exact
+damage frame. Native call and table notes are under `.analysis/gpt62-enemy-damage/`.
 
 ## Latest verified checkpoints
 
-- The [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) is exact over all
+- The [HitCtrl damage query](HIT_CTRL_DAMAGE_QUERY.md) and both PlayerShot
+  callbacks are exact. All three units replay from one new provider; the owned
+  table and EH match separately. No caller was rebuilt.
+- `2f5dfa28`: The [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) is exact over all
   4,673 bytes; the timed phase helper and related Card, HUD and feedback leaves
   also match. Life phase selection has source but not exact credit. The typed
   callback fields changed the include closure, so this checkpoint replayed only
@@ -73,6 +76,7 @@ See [build and matching](BUILD_MATCHING.md) for commands and scope rules.
 
 Canonical object paths are in `config/match-units.toml`. Keep their receipts,
 active private probes and native traces. This workspace already lacked 82
-older manifest object/receipt pairs before handoff cleanup; the latest Enemy damage, Item, Dialogue and StageClear products are present. If a
-missing provider is needed, rebuild that provider with its manifest profile.
+older manifest object/receipt pairs before handoff cleanup. The latest Enemy,
+HitCtrl, Item, Dialogue and StageClear products are present. If a missing
+provider is needed, rebuild that provider with its manifest profile.
 Do not cold-replay the whole graph just to repopulate the cache.

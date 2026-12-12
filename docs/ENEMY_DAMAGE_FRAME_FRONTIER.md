@@ -41,9 +41,8 @@ on `EnemyHealth`. No manual padding is included in the function.
 - The timed phase `0x004AA400` is exact over 573 bytes. Its HUD and Card leaves
   match independently. The life phase `0x004AA250` has maintained source, but
   its skipped-record counter has no downstream reader and remains unmatched.
-- The 1,707-byte HitCtrl query at `0x004C0480` still needs maintained source.
-  Its three four-entry group arrays, original post-retirement reads and
-  iterator lifetime are the next work. See the [whole query evidence](DAMAGE_CONTROLLER_RECONSTRUCTION.md#whole-query-boundary-and-dependencies).
+- The [HitCtrl query](HIT_CTRL_DAMAGE_QUERY.md) and both callback bridges are
+  now exact. The next open caller is the outer State tick at `0x004A8260`.
 
 Run `scripts/repo-python scripts/compare-coff-function.py --unit enemy_damage_frame`
 for the complete body. The locked build emits no unwind contribution for this

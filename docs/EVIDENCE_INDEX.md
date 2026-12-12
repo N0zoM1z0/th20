@@ -1918,7 +1918,8 @@ Compiler scores labelled "current" in historical entries below mean
 - [Whole Enemy movement update and its actual owners](EXACT_ENEMY_UPDATE_RECONSTRUCTION.md)
 - [Whole Enemy variable destinations and Controller data](EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md)
 - [EXACT-064: actual shot allocation and shared-control protocol](EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md)
-- [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) — exact 4,673-byte damage frame and timed phase, typed callbacks and remaining HitCtrl query.
+- [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) — exact 4,673-byte damage frame and timed phase, and typed callbacks.
+- [HitCtrl damage query](HIT_CTRL_DAMAGE_QUERY.md) — exact grouped damage query, PlayerShot bridges, callback table and iterator EH.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
 - [Gameplay and ECL implementation review](REFERENCE_GAMEPLAY_ECL_REVIEW.md)
