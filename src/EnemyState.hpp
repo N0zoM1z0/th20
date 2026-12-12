@@ -113,6 +113,8 @@ struct EnemyState {
     int clear_bullets_in_animation_rectangle();
     int clear_all_bullets_for_enemy_clear();
     void combine_movements();
+    EnemyHandle identifier_value() const;
+    bool is_spawn_mirrored() const;
     bool flag_04_bit_30();
     bool flag_00_bit_0();
     bool flag_00_bit_5();

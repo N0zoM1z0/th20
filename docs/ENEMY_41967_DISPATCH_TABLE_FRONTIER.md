@@ -26,8 +26,8 @@ original inline switch.
 A locked MSVC x86 probe of the root confirms the manager call and unsigned
 range guard, all four ordered controller call roles for 613, all seven for
 615, and the four implemented external call roles for 1001. The native
-26-byte handle-by-value getter at `0x00498F70` is still represented by
-a typed local copy at its call site. The 1,847-byte Stone record initializer
+26-byte handle-by-value getter at `0x00498F70` was initially represented by
+a local copy and is now exact (see below). The 1,847-byte Stone record initializer
 is still a separate source-open dependency. The first split-root build was a
 2,832-byte COFF contribution, not a candidate for exact credit yet; it
 does not reproduce the inline body, owned tables or stack/EH shape.
@@ -111,6 +111,34 @@ movement bodies. The complete root is 8,176 COFF bytes and remains
 nonexact. Two root/helper providers were compiled; no canonical unit
 was affected.
 
-Next, reintegrate the 1,286-byte 405/407/429/431 angle/speed interpolation
-body at `0x0048E376`, with attention to its clock-pointer reads and two
-native Motion heading calls.
+## Inline linear heading cases 404–407, 428–431 and 440–443
+
+Four native bodies totaling 2,986 bytes now live in the root, including the
+1,286-byte angle/speed branch at `0x0048E376`. The speed-only and positional
+movement cases remain separate. For the duration-based branches, operand
+zero is read once to decide whether to stop, then again at the actual
+`begin` call. Mode 7 uses a signed angle delta and a zero fallback rather
+than the ordinary reflected absolute target and current heading. The root
+samples the actual heading through `Motion::angle_ref()` and `Angle`'s
+float conversion. Both addresses are folded with unrelated types; the
+live Motion receiver rules out the DirectInput and clock interpretations.
+
+The locked MSVC build preserves all 11, 28, 9 and 20 direct calls in the
+four branches. The two associated EnemyState members are canonical exact:
+the 50-byte mirror predicate extracts bit 3 at +0x2CC and returns a bool,
+and the 26-byte identifier getter returns the four-byte EnemyHandle
+through the hidden result slot. The latter restores the fifth call in
+opcode 1001. No new byte credit was assigned to the folded Motion/Angle
+heads.
+
+The public `EnemyState.hpp` edit replays 259 prior units in 65 serial
+objects. Bullet's rebuilt emitted code, data and relocations remain
+identical apart from object metadata. The two new members have their
+own strict comparison and add 76 authored bytes. Private proof:
+`.analysis/gpt62-enemy-dispatch/state-value-stage/`. The 11,084-byte
+split root remains nonexact.
+
+Next: the position interpolation cases 401/403/436/437, 434/435/438/439
+and 425/426. Their EnemyMotionInterpolation layout shares folded setter
+heads with ANM VectorInterpolation, but the field names differ at the same
+offsets. Recover that ownership before binding their calls.

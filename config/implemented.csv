@@ -3044,3 +3044,5 @@ th20::Motion::ellipse_ratio
 th20::Motion::ellipse_angle
 th20::Motion::is_wave
 th20::Motion::update_position_from_state
+th20::EnemyState::identifier_value
+th20::EnemyState::is_spawn_mirrored

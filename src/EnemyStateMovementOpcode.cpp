@@ -5,20 +5,14 @@
 #include "EnemyController.hpp"
 #include "Player.hpp"
 #include "EclRuntime.hpp"
-#include "MotionMath.hpp"
-#include "ScalarMath.hpp"
 #include "Angle.hpp"
 
 namespace th20 {
 namespace {
 constexpr float missing = -999999.0f;
-constexpr float pi = 3.1415927410125732f;
 EnemyMovement& movement(EnemyState& state, std::uint32_t index) {
     if (state.movements.size() <= index) state.movements.resize(index + 1);
     return state.movements[index];
-}
-float reflected(float value) {
-    return normalize_angle(-normalize_angle(value - pi / 2.0f) + pi / 2.0f);
 }
 } // namespace
 
@@ -106,73 +100,6 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         position.start = motion.position_ref();
         position.end = {missing < x ? x : motion.position_x(), missing < y ? y : motion.position_y(), 0};
         position.timer = 0;
-        motion.select_linear();
-        break;
-    }
-    case 404: case 406: case 428: case 430: {
-        auto& motion = movement(state, opcode == 404 || opcode == 428 ? state.field_44 : 1).motion;
-        float angle = state.float_argument(0);
-        const float speed = state.float_argument(1);
-        if (missing < angle) {
-            if ((state.flags.word_04 & 8u) && (opcode == 404 || opcode == 406)) angle = reflected(angle);
-            motion.set_angle(angle);
-        }
-        if (missing < speed) motion.set_speed(speed);
-        motion.select_linear();
-        break;
-    }
-    case 405: case 407: case 429: case 431: {
-        auto& record = movement(state, opcode == 405 || opcode == 429 ? state.field_44 : 1);
-        auto& motion = record.motion;
-        const float angle = state.float_argument(2);
-        const float speed = state.float_argument(3);
-        Vector2 target;
-        if (state.integer_argument(0) < 1) {
-            record.scalar_ac.stop();
-            record.scalar_d8.stop();
-            break;
-        }
-        const int mode = state.integer_argument(1);
-        if (mode == 7) {
-            target.x = missing < angle ? ((state.flags.word_04 & 8u) && (opcode == 405 || opcode == 407) ? -angle : angle) : 0;
-            target.y = missing < speed ? speed : 0;
-        } else {
-            target.x = missing < angle ? ((state.flags.word_04 & 8u) && (opcode == 405 || opcode == 407) ? reflected(angle) : angle) : static_cast<float>(motion.angle_1c);
-            target.y = missing < speed ? speed : motion.value_18;
-        }
-        Vector2 from(static_cast<float>(motion.angle_1c), motion.value_18);
-        if (pi <= scalar_math::absolute(from.x - target.x)) {
-            if (target.x <= from.x) target.x = pi * 2.0f + target.x;
-            else from.x = pi * 2.0f + from.x;
-        }
-        const int duration = state.integer_argument(0);
-        record.scalar_ac.begin(duration, mode, from.x, target.x);
-        record.scalar_d8.begin(duration, mode, from.y, target.y);
-        motion.select_linear();
-        break;
-    }
-    case 440: case 442: {
-        auto& motion = movement(state, opcode == 440 ? state.field_44 : 1).motion;
-        float angle = state.float_argument(0);
-        if (state.flags.word_04 & 8u) angle = reflected(angle);
-        motion.set_angle(angle);
-        motion.select_linear();
-        break;
-    }
-    case 441: case 443: {
-        auto& record = movement(state, opcode == 441 ? state.field_44 : 1);
-        auto& motion = record.motion;
-        const float angle = state.float_argument(2);
-        if (state.integer_argument(0) < 1) {
-            record.scalar_ac.stop();
-            break;
-        }
-        const int mode = state.integer_argument(1);
-        float target;
-        if (mode == 7) target = missing < angle ? (state.flags.word_04 & 8u ? -angle : angle) : 0;
-        else target = missing < angle ? (state.flags.word_04 & 8u ? reflected(angle) : angle) : static_cast<float>(motion.angle_1c);
-        target = angle_difference(target, motion.angle_1c) + static_cast<float>(motion.angle_1c);
-        record.scalar_ac.begin(state.integer_argument(0), mode, static_cast<float>(motion.angle_1c), target);
         motion.select_linear();
         break;
     }

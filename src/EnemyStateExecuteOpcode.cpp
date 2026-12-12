@@ -7,6 +7,7 @@
 #include "GameController.hpp"
 #include "Player.hpp"
 #include "Angle.hpp"
+#include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 #include "Context.hpp"
 #include "EnemyController.hpp"
@@ -173,6 +174,121 @@ int EnemyState::execute_opcode() {
         return execute_enemy_selected_position_opcode(*this);
     case 341: case 342: case 343:
         return execute_enemy_animation_flags_opcode(*this, opcode);
+    case 404: case 406: case 428: case 430: {
+        const auto slot = static_cast<std::uint32_t>(
+            instruction.opcode == 404 || instruction.opcode == 428 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        float angle = float_argument(0);
+        const float speed = float_argument(1);
+        if (angle > missing_motion_endpoint) {
+            if (is_spawn_mirrored() && (instruction.opcode == 404 || instruction.opcode == 406)) {
+                angle = normalize_angle(-normalize_angle(angle - native_pi_56e0f0 / native_two)
+                    + native_pi_56e0f0 / native_two);
+            }
+            motion.set_angle(angle);
+        }
+        if (speed > missing_motion_endpoint)
+            motion.set_speed(speed);
+        motion.select_linear();
+        return 0;
+    }
+    case 405: case 407: case 429: case 431: {
+        const auto slot = static_cast<std::uint32_t>(
+            instruction.opcode == 405 || instruction.opcode == 429 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& heading = movements[slot].scalar_ac;
+        auto& speed = movements[slot].scalar_d8;
+        const float target_angle = float_argument(2);
+        const float target_speed = float_argument(3);
+        Vector2 target;
+        if (integer_argument(0) <= 0) {
+            heading.stop();
+            speed.stop();
+            return 0;
+        }
+
+        const int mode = integer_argument(1);
+        if (mode != 7) {
+            target.x = target_angle > missing_motion_endpoint
+                ? (is_spawn_mirrored() && (instruction.opcode == 405 || instruction.opcode == 407)
+                    ? normalize_angle(-normalize_angle(target_angle - native_pi_56e0f0 / native_two)
+                        + native_pi_56e0f0 / native_two)
+                    : target_angle)
+                : static_cast<float>(motion.angle_ref());
+            target.y = target_speed > missing_motion_endpoint ? target_speed : motion.speed();
+        } else {
+            target.x = target_angle > missing_motion_endpoint
+                ? (is_spawn_mirrored() && (instruction.opcode == 405 || instruction.opcode == 407)
+                    ? -target_angle : target_angle)
+                : 0.0f;
+            target.y = target_speed > missing_motion_endpoint ? target_speed : 0.0f;
+        }
+
+        const float current_speed = motion.speed();
+        Vector2 start(static_cast<float>(motion.angle_ref()), current_speed);
+        if (scalar_math::absolute(start.x - target.x) >= native_pi_56e0f0) {
+            if (target.x > start.x)
+                start.x = native_pi_56e0f0 * native_two + start.x;
+            else
+                target.x = native_pi_56e0f0 * native_two + target.x;
+        }
+
+        const int duration = integer_argument(0);
+        heading.begin(duration, mode, start.x, target.x);
+        speed.begin(duration, mode, start.y, target.y);
+        motion.select_linear();
+        return 0;
+    }
+    case 440: case 442: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 440 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        float angle = float_argument(0);
+        if (is_spawn_mirrored()) {
+            angle = normalize_angle(-normalize_angle(angle - native_pi_56e0f0 / native_two)
+                + native_pi_56e0f0 / native_two);
+        }
+        motion.set_angle(angle);
+        motion.select_linear();
+        return 0;
+    }
+    case 441: case 443: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 441 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& heading = movements[slot].scalar_ac;
+        float angle = float_argument(2);
+        if (integer_argument(0) <= 0) {
+            heading.stop();
+            return 0;
+        }
+
+        const int mode = integer_argument(1);
+        if (mode != 7) {
+            angle = angle > missing_motion_endpoint
+                ? (is_spawn_mirrored() && (instruction.opcode == 441 || instruction.opcode == 443)
+                    ? normalize_angle(-normalize_angle(angle - native_pi_56e0f0 / native_two)
+                        + native_pi_56e0f0 / native_two)
+                    : angle)
+                : static_cast<float>(motion.angle_ref());
+        } else {
+            angle = angle > missing_motion_endpoint
+                ? (is_spawn_mirrored() && (instruction.opcode == 441 || instruction.opcode == 443)
+                    ? -angle : angle)
+                : 0.0f;
+        }
+        const float start = static_cast<float>(motion.angle_ref());
+        angle = angle_difference(angle, start) + start;
+        heading.begin(integer_argument(0), mode, start, angle);
+        motion.select_linear();
+        return 0;
+    }
     case 408: case 410: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 408 ? field_44 : 1);
         if (slot >= movements.size())
@@ -416,7 +532,7 @@ int EnemyState::execute_opcode() {
     case 1001: {
         auto* controller = stone_enemy_controller();
         const auto player_index = integer_argument(0);
-        const EnemyHandle handle = identifier;
+        const EnemyHandle handle = identifier_value();
         controller->add_record(static_cast<std::int32_t>(handle.value), player_index);
         flags.word_04 |= 0x40000000u;
         const auto selection = static_cast<std::uint32_t>(integer_argument(0));

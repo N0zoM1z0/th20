@@ -2497,3 +2497,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00498A10,th20::Motion::ellipse_angle,64,matching,100.00,motion_ellipse_angle,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete ordinary COFF relocation replay and independent Motion receiver evidence"
 0x00458F70,th20::Motion::is_wave,46,matching,100.00,motion_is_wave,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete ordinary COFF relocation replay and independent Motion receiver evidence"
 0x00453E00,th20::Motion::update_position_from_state,57,matching,100.00,motion_update_position_from_state,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete ordinary COFF relocation replay and independent Motion receiver evidence"
+0x00498F70,th20::EnemyState::identifier_value,26,matching,100.00,enemy_state_identifier_value,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete ordinary COFF replay with independently identified EnemyState caller"
+0x0049C010,th20::EnemyState::is_spawn_mirrored,50,matching,100.00,enemy_state_is_spawn_mirrored,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; complete ordinary COFF replay with independently identified EnemyState caller"
