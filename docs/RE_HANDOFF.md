@@ -54,8 +54,9 @@ closure passed 1,989 strict units in 590 providers; the existing Bullet
 and Animation interpreters remain exact. The Laser result guards and
 random-heading mode-7 branch are present. The distinct health and flag
 stores are restored; their header closure passed 271 strict units in 67
-providers. Next: reconcile the stack homes, the opcode 1001 handle copy
-and the remaining call-boundary bytes before comparing the primary table.
+providers. The final root-only pass recovers the operand slot shared by
+320 and 630. Next: reconcile the remaining stack homes, the opcode 1001
+handle copy and the call-boundary bytes before comparing the primary table.
 
 ## Completed focus — Animation::update VM Boss
 

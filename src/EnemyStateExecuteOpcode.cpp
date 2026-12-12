@@ -68,6 +68,7 @@ int EnemyState::execute_opcode() {
     // runtime. The original packet, including any trailing payload, remains
     // borrowed; no instruction or operand copy is introduced here.
     const auto& instruction = *entity->current_instruction();
+    std::int32_t first_operand;
     switch (instruction.opcode) {
     // The selected slot suppresses the otherwise shared spawn path.
     case 309: case 310: case 311: case 312: {
@@ -112,11 +113,11 @@ int EnemyState::execute_opcode() {
         field_264 = integer_argument(0);
         break;
     case 630: {
-        const auto amount = integer_argument(0);
-        session.add_score(static_cast<std::uint32_t>(amount));
+        first_operand = integer_argument(0);
+        session.add_score(static_cast<std::uint32_t>(first_operand));
         auto* queue = context->item_reward_popup_queue();
         auto& position = position_ref();
-        queue->enqueue(&position, amount, 0xffffffffu);
+        queue->enqueue(&position, first_operand, 0xffffffffu);
         break;
     }
     // Native case 2 is the complete animation-link creation operation.
@@ -124,10 +125,10 @@ int EnemyState::execute_opcode() {
         spawn_animation();
         break;
     case 320: {
-        const auto index = integer_argument(0);
-        animations[index].offset.x = float_argument(1);
-        animations[index].offset.y = float_argument(2);
-        animations[index].offset.z = 0.0f;
+        first_operand = integer_argument(0);
+        animations[first_operand].offset.x = float_argument(1);
+        animations[first_operand].offset.y = float_argument(2);
+        animations[first_operand].offset.z = 0.0f;
         break;
     }
     // Native switch case 0x0d funnels this complete animation-setter family

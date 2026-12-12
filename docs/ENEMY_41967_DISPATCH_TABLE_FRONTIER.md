@@ -750,3 +750,9 @@ passed 271 strict units in 67 providers, including the exact Enemy spawn
 and Bullet interpreter; Bullet's EH emission is unchanged. The root now
 spans 43,440 bytes. Evidence:
 `.analysis/gpt62-enemy-dispatch/health-store-stage/`.
+
+The 320 link-offset and 630 score-popup paths use the same native operand
+slot at `EBP-0x48C`. The root now shares that local; the two case extents,
+store order and call roles are unchanged. The compiler places the shared
+slot at `EBP-0x498`, and the register differences remain. Only the root
+was rebuilt. Evidence: `shared-live-proof.log` in the same directory.
