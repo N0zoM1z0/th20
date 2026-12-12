@@ -552,7 +552,8 @@ int EnemyState::execute_opcode() {
         }
 
         const float current_speed = motion.speed();
-        Vector2 start(static_cast<float>(motion.angle_ref()), current_speed);
+        const float current_angle = motion.angle_ref();
+        Vector2 start(current_angle, current_speed);
         if (scalar_math::absolute(start.x - target.x) >= native_pi_56e0f0) {
             if (target.x > start.x)
                 start.x = native_pi_56e0f0 * native_two + start.x;
@@ -841,7 +842,7 @@ int EnemyState::execute_opcode() {
         float angle;
         if (position_ref().x < bounds_178.x - bounds_178.width / native_four) {
             angle = script_random.radians() / native_three;
-        } else if (bounds_178.width / native_four + bounds_178.x < position_ref().x) {
+        } else if (position_ref().x > bounds_178.width / native_four + bounds_178.x) {
             angle = normalize_angle(script_random.radians() / native_three + native_pi_56e0f0);
         } else if (position_ref().x < context->player()->position_ref().x) {
             angle = script_random.radians() / native_four;
@@ -855,14 +856,13 @@ int EnemyState::execute_opcode() {
 
         if (position_ref().y < bounds_178.y - bounds_178.height / native_four)
             angle = scalar_math::absolute(angle);
-        else if (bounds_178.height / native_four + bounds_178.y < position_ref().y)
+        else if (position_ref().y > bounds_178.height / native_four + bounds_178.y)
             angle = -scalar_math::absolute(angle);
         if (scalar_math::absolute(native_pi_56e0f0 / native_two + angle) < 0.05f) {
-            constexpr float negative_pi = -3.1415927410125732f;
-            if (angle < negative_pi / native_two)
-                angle = negative_pi / native_two - 0.05f;
+            if (angle < native_negative_pi_56e0f8 / native_two)
+                angle = native_negative_pi_56e0f8 / native_two - 0.05f;
             else
-                angle = negative_pi / native_two + 0.05f;
+                angle = native_negative_pi_56e0f8 / native_two + 0.05f;
         } else if (static_cast<double>(scalar_math::absolute(angle - native_pi_56e0f0 / native_two)) < 0.05) {
             if (angle < native_pi_56e0f0 / native_two)
                 angle = native_pi_56e0f0 / native_two - 0.05f;
@@ -897,16 +897,16 @@ int EnemyState::execute_opcode() {
         if (movements.size() <= 0u)
             movements.resize(1);
         auto& motion = movements[0].motion;
-        auto* target = context->enemy_controller()->selected(0);
-        motion.set_position(target->position_ref());
+        const auto& position = context->enemy_controller()->selected(0)->position_ref();
+        motion.set_position(position);
         break;
     }
     case 415: {
         if (movements.size() <= 1)
             movements.resize(2);
         auto& motion = movements[1].motion;
-        auto* target = context->enemy_controller()->selected(0);
-        motion.set_position(target->position_ref());
+        const auto& position = context->enemy_controller()->selected(0)->position_ref();
+        motion.set_position(position);
         break;
     }
     case 432: {
@@ -914,8 +914,9 @@ int EnemyState::execute_opcode() {
             movements.resize(1);
         auto& motion = movements[0].motion;
         auto* controller = context->enemy_controller();
-        auto* target = controller->find(integer_argument(0));
-        motion.set_position(target->position_ref());
+        const auto identifier = integer_argument(0);
+        const auto& position = controller->find(identifier)->position_ref();
+        motion.set_position(position);
         break;
     }
     case 433: {
@@ -923,8 +924,9 @@ int EnemyState::execute_opcode() {
             movements.resize(2);
         auto& motion = movements[1].motion;
         auto* controller = context->enemy_controller();
-        auto* target = controller->find(integer_argument(0));
-        motion.set_position(target->position_ref());
+        const auto identifier = integer_argument(0);
+        const auto& position = controller->find(identifier)->position_ref();
+        motion.set_position(position);
         break;
     }
     case 504:
@@ -1496,7 +1498,8 @@ int EnemyState::execute_opcode() {
         timer_a8 = 0;
         break;
     case 514: {
-        const char* phase_name = reinterpret_cast<const char*>(&instruction) + 0x20;
+        const char* phase_name = reinterpret_cast<const char*>(
+            &reinterpret_cast<const std::int32_t*>(&instruction + 1)[4]);
         if (session.field_70_is_two() && ((flags.word_04 >> 7) & 1u)) {
             if (field_270 == 0) {
                 if (session.clamped_field_1f4() == 7 &&
@@ -1550,7 +1553,8 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 521: {
-        const char* timeout_name = reinterpret_cast<const char*>(&instruction) + 0x18;
+        const char* timeout_name = reinterpret_cast<const char*>(
+            &reinterpret_cast<const std::int32_t*>(&instruction + 1)[2]);
         auto* receiver = entity;
         const auto index = integer_argument(0);
         receiver->configure_timeout(static_cast<std::uint32_t>(index), timeout_name);

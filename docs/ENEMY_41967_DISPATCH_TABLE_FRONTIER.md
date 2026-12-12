@@ -686,3 +686,20 @@ All 62 ordered call roles and the 76 EH metadata bytes still agree.
 The 43,368-byte root retains the `0x12E0` frame. Only the root was
 rebuilt. Evidence: `.analysis/gpt62-enemy-dispatch/case-gap-stage/laser-proof.log`
 and `laser-factory-callers.log` in the same directory.
+
+## Heading, target position and phase names
+
+The heading/speed start vector now samples both motion values before
+pushing either constructor argument. The four fixed target-position
+cases keep the selected position reference, not an intermediate Enemy
+pointer. The phase and timeout names use the same post-header word
+addressing as the other inline packet strings. These seven groups now
+have their native extents and retain all 85 direct call roles.
+
+Opcode 412/413 now calls the position getter before evaluating the right
+bounds and borrows the shared negative pi. The remaining 38-byte gap is
+the native mode-7 branch whose two arms both write `{angle, 0.0f}`.
+The 43,388-byte root now allocates the native `0x12D8` frame, but the
+individual stack homes and primary entries still differ. Only the root
+was rebuilt. Evidence:
+`.analysis/gpt62-enemy-dispatch/case-gap-stage/heading-target-*.log`.
