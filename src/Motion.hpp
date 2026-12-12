@@ -51,11 +51,16 @@ struct Motion {
     void set_angle(float value) noexcept;
     void set_speed(float value);
     float speed() const;
+    float orbit_radius() const;
+    float radial_speed() const;
+    float ellipse_ratio() const;
+    float ellipse_angle() const noexcept;
     void select_linear();
     void select_orbit();
     void select_elliptic();
     int is_orbit() const;
     int is_elliptic() const;
+    int is_wave() const;
     void set_parameter_20(float value);
     void set_parameter_24(float value);
     void set_frozen(std::uint32_t value);
@@ -66,6 +71,7 @@ struct Motion {
     void snap_position();
     void update_velocity();
     void update_position();
+    void update_position_from_state();
     void update();
     int outside_bounds(float x, float y, float width, float height) const;
 };

@@ -231,7 +231,7 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         }
         motion.select_orbit();
         if (opcode == 420 || opcode == 422) motion.select_elliptic();
-        motion.update_position();
+        motion.update_position_from_state();
         state.combine_movements();
         break;
     }
@@ -254,7 +254,7 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         configure(record.scalar_d8, duration, mode, motion.value_18, end_speed);
         configure(record.vector_104, duration, mode, from, to);
         motion.select_orbit();
-        motion.update_position();
+        motion.update_position_from_state();
         state.combine_movements();
         break;
     }
@@ -279,8 +279,7 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         const float y = state.float_argument(1);
         if (missing < x) motion.vector_38.x = x;
         if (missing < y) motion.vector_38.y = y;
-        if (motion.flags.fields.mode == 4) motion.velocity = motion.position;
-        motion.update_position();
+        motion.update_position_from_state();
         state.combine_movements();
         break;
     }

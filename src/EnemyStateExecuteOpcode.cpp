@@ -186,14 +186,18 @@ int EnemyState::execute_opcode() {
         const float axis_ratio = float_argument(6);
         const Vector2 speed_end(0.0f, angular_speed > missing_endpoint ? angular_speed : motion.speed());
         const Vector2 speed_start(0.0f, motion.speed());
-        const float radial_speed_end = radial_speed > missing_endpoint ? radial_speed : motion.value_24;
-        const float radius_end = radius > missing_endpoint ? radius : motion.value_20;
+        const float radial_speed_end = radial_speed > missing_endpoint ? radial_speed : motion.radial_speed();
+        const float radius_end = radius > missing_endpoint ? radius : motion.orbit_radius();
         const Vector2 orbit_end(radius_end, radial_speed_end);
-        const Vector2 orbit_start(motion.value_20, motion.value_24);
-        const float ratio_end = axis_ratio > missing_endpoint ? axis_ratio : motion.value_2c;
-        const float rotation_end = rotation > missing_endpoint ? rotation : static_cast<float>(motion.angle_28);
+        const float radial_speed_start = motion.radial_speed();
+        const float radius_start = motion.orbit_radius();
+        const Vector2 orbit_start(radius_start, radial_speed_start);
+        const float ratio_end = axis_ratio > missing_endpoint ? axis_ratio : motion.ellipse_ratio();
+        const float rotation_end = rotation > missing_endpoint ? rotation : motion.ellipse_angle();
         const Vector2 ellipse_end(rotation_end, ratio_end);
-        const Vector2 ellipse_start(static_cast<float>(motion.angle_28), motion.value_2c);
+        const float ratio_start = motion.ellipse_ratio();
+        const float rotation_start = motion.ellipse_angle();
+        const Vector2 ellipse_start(rotation_start, ratio_start);
 
         const int duration = integer_argument(0);
         const int mode = integer_argument(1);
@@ -232,7 +236,7 @@ int EnemyState::execute_opcode() {
         motion.set_motion_vector(motion.position_ref());
         motion.select_orbit();
         motion.select_elliptic();
-        motion.update_position();
+        motion.update_position_from_state();
         combine_movements();
         return 0;
     }

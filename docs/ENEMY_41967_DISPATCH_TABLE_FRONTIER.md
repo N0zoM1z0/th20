@@ -72,19 +72,28 @@ The two Vector2 tangent setters (30 bytes each) and reset (25 bytes) are
 now canonical exact from a fresh `Interpolation.cpp` object. The native
 case calls each method on both the +0x104 and +0x144 receivers; the reset
 relocation independently targets the accepted integer Timer assignment.
-The new root and remaining movement helper compile. The root holds 50
-of the branch's 59 ordered native call roles; the other roles are eight
-Motion getter calls and the position refresh wrapper. The root uses local
-zero tangents in place of the native read-only pair at `0x0056FEAC`.
-There is no inline-range exact credit. Only the three new interpolation
-units needed canonical replay.
+The root now emits all 59 ordered original calls. It still constructs a
+local zero vector instead of borrowing the read-only pair at `0x0056FEAC`;
+the original stack layout and whole-case code shape are not established.
 
-The missing Motion methods have a private ordinary-COFF proof under
-`.analysis/gpt62-enemy-dispatch/motion-stage/`. The four getters, mode-4
-predicate and 57-byte position refresh match; the ellipse-angle getter's
-`noexcept` boundary supplies the native EH frame, 5-byte INT3 tail, and
-shared flags-5 handler and FuncInfo. The position refresh is not
-`Motion::update_position`: it copies position to velocity first in mode
-4 and then calls that existing method. Install these declarations together
-after replaying the actual `Motion.hpp` include closure, then bind the
-remaining calls in 421/423 and the adjacent orbit branch.
+The four Motion getters, mode-4 predicate and position refresh are
+canonical exact, adding 218 authored bytes. The ellipse-angle getter's
+`noexcept` boundary supplies the native EH frame and five INT3 bytes.
+The same actual object matches the folded 29-byte flags-5 handler and
+36-byte FuncInfo without new credit for either. The 57-byte position
+refresh first copies position into velocity in mode 4, then calls the
+existing `Motion::update_position`. Its five Enemy ECL call sites now use
+that method instead of bypassing the wrapper.
+
+The public `Motion.hpp` change replays 674 prior units in 192 serial
+compiler objects, selected from captured includes plus the local include
+paths of providers without receipts. The fresh staged objects and receipts
+were installed unchanged. Bullet, Animation VM and Player state frame
+also retain identical emitted code, data and relocation records apart
+from object debug and compiler checksum metadata. Private proof:
+`.analysis/gpt62-enemy-dispatch/motion-stage/`. No full cold replay was run.
+
+Continue with 409/411: the original 1,026-byte circular interpolation has
+39 ordered calls, two curve stops and no ellipse setup. The matching
+Motion and Vector2 interpolation methods identified here are already
+available to reintegrate that body.
