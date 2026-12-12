@@ -33,6 +33,7 @@ public:
     int animation_frozen() const;
     std::uint32_t draw_suppressed() const;
     std::int32_t update_node_enabled() const;
+    std::int32_t elapsed_frames() const;
     std::uint8_t flag_6_set() const;
     std::uint32_t flag_19_set() const;
     std::int32_t primary_enemies_empty();

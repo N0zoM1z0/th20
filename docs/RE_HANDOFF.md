@@ -28,18 +28,17 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Enemy dispatcher closed
+## Current checkpoint — Pause menu owner and entry
 
-[EnemyState::execute_opcode](ENEMY_41967_DISPATCH_STRICT_EXACT.md) is canonical
-exact at `0x0048C010`. The same object matches its primary and secondary
-tables, callback and string data, and complete EH contribution. Both queued
-pair accessors also replay as library units. The `EnemyState.hpp` closure
-passed 266 strict comparisons in 67 providers, with the
-[Bullet interpreter](BULLET_12140_STRICT_EXACT.md) still exact.
+The 10,889-byte state machine at `0x004E2260` belongs to
+[PauseInf](PAUSE_MENU_RECONSTRUCTION.md). Its caller, outer table, and two
+state transitions are now exact; the large body remains source-open.
+Both of its tables and all four unreachable jumps are mapped. Recover
+the inline entry paths for substates 0–5 first, keeping modes 2–5 on the
+shared entry. Continue with the inner cursor switch in substate 6.
 
-Next: the source-open 10,889-byte Front result-state routine at
-`0x004E2260`. Begin with the [result-state owner evidence](ORIGIN_FRONT_RESULT_STATE_REVIEW.md)
-and reconcile its two dispatch tables before changing the owner layout.
+The [Enemy ECL dispatcher](ENEMY_41967_DISPATCH_STRICT_EXACT.md) is closed,
+including its tables, callback and string data, and complete EH.
 
 ## Completed focus — Animation::update VM Boss
 

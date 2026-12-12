@@ -203,6 +203,7 @@ not current facts when newer canonical units supersede them.
 - [String lifetime, character traits and allocation support](ORIGIN_STL_STRING_LIFETIME_REVIEW.md) — native union lifetimes, aligned allocation and typed exception paths.
 - [Title, Session and Trophy state boundaries](ORIGIN_TITLE_TROPHY_STATE_REVIEW.md) — render dispatch, input and animation state, locked profile queries and trophy storage.
 - [Front result, display state and progress boundaries](ORIGIN_FRONT_RESULT_STATE_REVIEW.md) — result cursor and draw paths, live display receivers, sound timing and progress updates.
+- [PauseInf menu reconstruction](PAUSE_MENU_RECONSTRUCTION.md) — exact outer update and transition methods, owner layout, and the large dispatcher's two tables.
 - [Trophy award deque and result cursor storage](ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md) — PMR deque map/iterator boundaries, Trophy resource callers and four-byte vector append.
 - [Cursor stack, Title exclusions and menu state](ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md) — standard-allocator deque, pointer-copy cleanup and the Title vector peer.
 - [MSVC formatting output in the Shot loader](ORIGIN_STL_FORMAT_OUTPUT_REVIEW.md) — argument packing, RTTI-bound count and output buffers, pointer copy and unwind.

@@ -3053,3 +3053,7 @@ th20::Motion::set_ellipse_angle
 th20::Motion::set_motion_x
 th20::Motion::set_motion_y
 th20::EnemyState::health_ref
+th20::PauseInf::update
+th20::GameController::elapsed_frames
+th20::PauseInf::change_substate
+th20::PauseInf::change_mode

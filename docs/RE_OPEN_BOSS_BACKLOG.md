@@ -71,10 +71,10 @@ The former Enemy inline-case and host studies remain linked from the
 The [626-byte dialogue command and 156-byte allocator](FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md)
 are separate open callees.
 
-The next source-open Boss is the 10,889-byte Front result-state routine
-at `0x004E2260`. Start from the [owner and call evidence](ORIGIN_FRONT_RESULT_STATE_REVIEW.md)
-and reconcile the 19- and 6-entry dispatch tables before writing the
-state-machine body.
+The next source-open Boss is the 10,889-byte
+[PauseInf menu dispatcher](PAUSE_MENU_RECONSTRUCTION.md) at `0x004E2260`.
+Its outer caller and transition methods are exact, and its 19- and
+6-entry tables are mapped. Reconstruct substates 0–5 first.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 

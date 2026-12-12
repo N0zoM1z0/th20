@@ -3055,3 +3055,8 @@ th20::Motion::set_ellipse_angle,0x0049C410,function
 th20::Motion::set_motion_x,0x0049CAA0,function
 th20::Motion::set_motion_y,0x0049CAC0,function
 th20::EnemyState::health_ref,0x00498F50,function
+th20::PauseInf::update,0x004E20D0,function
+th20::PauseInf::update_menu,0x004E2260,function
+th20::GameController::elapsed_frames,0x004E66B0,function
+th20::PauseInf::change_substate,0x004E69A0,function
+th20::PauseInf::change_mode,0x004E6A90,function
