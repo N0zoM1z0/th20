@@ -2086,8 +2086,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004BFA00,th20::Cursor::move,198,matching,100.00,cursor_move,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004C6160,th20::AsciiInf::set_field_1a1c8,25,matching,100.00,ascii_set_field_1a1c8,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004C6180,th20::AsciiInf::set_field_1a1e4,25,matching,100.00,ascii_set_field_1a1e4,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x004E2000,th20::Cursor::forward,25,matching,100.00,cursor_forward,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x004E2020,th20::Cursor::back,27,matching,100.00,cursor_back,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x004E2000,th20::Cursor::operator+=,25,matching,100.00,cursor_forward,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x004E2020,th20::Cursor::operator-=,27,matching,100.00,cursor_back,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004E6A20,th20::AsciiInf::set_shadow,25,matching,100.00,ascii_set_shadow,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0051D790,th20::Cursor::exclude(int32_t),116,matching,100.00,cursor_exclude_signed,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0051D810,th20::Cursor::exclude(uint32_t),122,matching,100.00,cursor_exclude_unsigned,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
@@ -2515,3 +2515,10 @@ address,name,size,status,match_percent,unit,evidence
 0x004E6900,th20::pause_child_event5,22,matching,100.00,pause_child_event5,docs/PAUSE_MENU_RECONSTRUCTION.md; sends event 5 to a returned child handle
 0x004644F0,th20::pause_child_event6,22,matching,100.00,pause_child_event6,docs/PAUSE_MENU_RECONSTRUCTION.md; sends event 6 to a returned child handle
 0x004A0F90,th20::pause_menu_event3,22,matching,100.00,pause_menu_event3,docs/PAUSE_MENU_RECONSTRUCTION.md; uses the distinct descendant-event bridge
+0x004E2260,th20::PauseInf::update_menu,10889,matching,100.00,pause_update_menu,"docs/PAUSE_MENU_RECONSTRUCTION.md; Complete 10,992-byte contribution with two tables and 544 relocations."
+0x004E1FD0,th20::Cursor::less_than,44,matching,100.00,cursor_less_than,"docs/PAUSE_MENU_RECONSTRUCTION.md; Signed comparison of the current cursor selection for the name grid."
+0x004B5AE0,th20::FrontInf::snapshot_score,119,matching,100.00,pause_front_snapshot_score,"docs/PAUSE_MENU_RECONSTRUCTION.md; Stores the live score and updates the Session high score using the native narrowed comparison."
+0x004B87F0,th20::FrontInf::resume_animation,26,matching,100.00,pause_front_resume_animation,"docs/PAUSE_MENU_RECONSTRUCTION.md; Restores animation flag zero through handle +0x118."
+0x004E66D0,th20::Session::result_counter,17,matching,100.00,pause_result_counter,"docs/PAUSE_MENU_RECONSTRUCTION.md; Reads the signed Session counter at +0x78."
+0x004E66F0,th20::Graphics::surface_animation_file,20,matching,100.00,pause_surface_animation_file,"docs/PAUSE_MENU_RECONSTRUCTION.md; Returns the Graphics animation file at +0xB40."
+0x004E6940,th20::Session::set_result_counter,22,matching,100.00,pause_set_result_counter,"docs/PAUSE_MENU_RECONSTRUCTION.md; Writes the Session counter at +0x78."

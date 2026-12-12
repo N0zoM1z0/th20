@@ -2623,8 +2623,8 @@ th20::Cursor::prev
 th20::Cursor::move
 th20::AsciiInf::set_field_1a1c8
 th20::AsciiInf::set_field_1a1e4
-th20::Cursor::forward
-th20::Cursor::back
+th20::Cursor::operator+=
+th20::Cursor::operator-=
 th20::AsciiInf::set_shadow
 th20::Cursor::exclude(int32_t)
 th20::Cursor::exclude(uint32_t)
@@ -3061,3 +3061,10 @@ th20::PauseInf::finish_result
 th20::pause_child_event5
 th20::pause_child_event6
 th20::pause_menu_event3
+th20::PauseInf::update_menu
+th20::Cursor::less_than
+th20::FrontInf::snapshot_score
+th20::FrontInf::resume_animation
+th20::Session::result_counter
+th20::Graphics::surface_animation_file
+th20::Session::set_result_counter

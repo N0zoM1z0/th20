@@ -24,6 +24,7 @@ public:
     std::int32_t draw();
     void change_state(std::int32_t value);
     void apply_volume();
+    void set_field_9c(std::int32_t value);
 };
 extern OptionTaskInf* current_option;
 OptionTaskInf* create_option_task(const Vector3* position);
@@ -35,6 +36,7 @@ static_assert(offsetof(OptionTaskInf, timer) == 0x60);
 static_assert(offsetof(OptionTaskInf, position) == 0x70);
 static_assert(offsetof(OptionTaskInf, shake_timer) == 0x7c);
 static_assert(offsetof(OptionTaskInf, flash_timer) == 0x8c);
+static_assert(offsetof(OptionTaskInf, field_9c) == 0x9c);
 static_assert(offsetof(OptionTaskInf, state) == 0xa0);
 #endif
 }

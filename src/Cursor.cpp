@@ -58,8 +58,9 @@ std::int32_t Cursor::move(std::int32_t delta) {
 }
 void Cursor::next(std::int32_t) { move(1); }
 void Cursor::prev(std::int32_t) { move(-1); }
-std::int32_t Cursor::forward(std::int32_t steps) { return move(steps); }
-std::int32_t Cursor::back(std::int32_t steps) { return move(-steps); }
+std::int32_t Cursor::operator+=(std::int32_t steps) { return move(steps); }
+std::int32_t Cursor::operator-=(std::int32_t steps) { return move(-steps); }
+std::int32_t Cursor::less_than(std::int32_t value) const { return current < value; }
 void Cursor::exclude(std::int32_t value) {
     if (is_excluded(value)) return;
     excluded.push_back(value);

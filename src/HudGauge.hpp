@@ -102,6 +102,8 @@ public:
     std::int32_t initialize();
     std::int32_t load_stage_resources();
     void advance_frame();
+    void snapshot_score();
+    void resume_animation();
     void reset_transition();
     AnimationFile* front_animation_file();
     void ensure_boss_profile_marker();

@@ -66,6 +66,7 @@ struct Graphics : NativeGraphicsModeAction {
     AnimationHandle create_grid_strip(std::int32_t rows,std::int32_t script);
     AnimationHandle create_surface_strip(std::int32_t rows,std::int32_t script);
     std::int32_t uses_preloaded_music() const;
+    AnimationFile* surface_animation_file();
     std::int32_t play_front_dialogue_voice_4d9b50(std::int32_t selector,
                                                    std::int32_t voice_id);
     graphics_api::Device* get_device();

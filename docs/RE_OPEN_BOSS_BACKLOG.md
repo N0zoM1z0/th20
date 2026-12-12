@@ -72,8 +72,9 @@ The [626-byte dialogue command and 156-byte allocator](FRONT_INF_DIALOGUE_COMMAN
 are separate open callees.
 
 The 10,889-byte [PauseInf menu dispatcher](PAUSE_MENU_RECONSTRUCTION.md)
-at `0x004E2260` has a zero-difference private candidate. Install the typed
-interfaces and replay the affected providers before crediting the root.
+at `0x004E2260` is canonical exact. The next source-open update is the
+8,686-byte [StoneMenuInfo dispatcher](STONE_MENU_UPDATE_FRONTIER.md) at
+`0x005167B0`.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 

@@ -56,14 +56,19 @@ switch and branch structure; do not trim the gaps. The prologue is a
 plain `/GS` frame without an EH registration, so the cookie check also
 belongs to the body comparison.
 
-## Full candidate and remaining integration
+## Strict replay and source choices
 
-The private `menu-draft/PauseInfMenuCandidate.cpp` now matches the complete
-10,992-byte contribution under locked MSVC `/Od /Ob0 /GS /Gy /EHsc`.
-The comparison checks all 2,542 instruction heads, 254 direct branch
-destinations, and 544 relocation fields, including both tables. Keep the
-candidate separate from the canonical ledger until it builds from maintained
-headers and the affected provider closure has replayed.
+`src/PauseInfMenu.cpp` is canonical exact as `pause_update_menu` under
+locked MSVC `/Od /Ob0 /GS /Gy /EHsc`. It matches 10,889 body bytes and
+all 10,992 contribution bytes, including both tables, after 544 relocations.
+The control-flow check aligns all 2,542 instruction heads and 254 direct
+branch destinations. The comparator checks the string payloads; the three
+generated float sections match the native words for 32, 52 and 76.
+
+```sh
+nice -n 15 scripts/repo-python scripts/build.py --unit pause_update_menu
+scripts/repo-python scripts/compare-coff-function.py --unit pause_update_menu
+```
 
 State 16 needs the SDK's actual `D3DXVECTOR3` local. The project vector
 emits the same 54-byte constructor but leaves `this` at `EBP-0x88` and
@@ -90,8 +95,15 @@ the actual Pause copy, not the Title copy. Cursor grid navigation uses
 the in-place operators; their emission avoids the extra receiver capture
 from ordinary named calls.
 
-The draft, header overlay, negative probes and `pre-integration-replay.log`
-are under `.analysis/gpt62-front-result/menu-draft/`. Move the independently
-checked declarations onto their current owners, then build the root and
-replay only their captured include closures. Do not install the unused
-`AnimationHandle.hpp` declarations from older probes.
+The root, cursor, and accessors passed 26 strict comparisons across three
+providers. The shared-header closure passed a further 1,110 comparisons in
+305 providers. Installed products re-attest the Enemy dispatcher, Bullet
+interpreter and Animation VM; the Enemy and Bullet disjoint data and EH
+contributions remain exact. Evidence is in
+`.analysis/gpt62-front-result/integration/`.
+
+The progress calls in the result exit read and increment the stone inventory,
+not the Session's continue count: `0x004BD610` reads metadata at `+0x168`,
+`0x004BCF60` saturates the selected count at nine, and `0x004BDDC0` appends
+the reward flag and marks the checked metadata array at `+0xE8`. These
+callees still need their own source and lock-cleanup comparisons.

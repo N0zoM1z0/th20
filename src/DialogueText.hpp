@@ -28,6 +28,7 @@ namespace th20 {
 
 // Complete nonvirtual message owner. Cursor owns its three containers.
 struct Dialogue {
+    void resume_animation();
     std::int32_t state;
     Timer timer_04, timer_14, timer_24;
     std::array<AnimationHandle, 4> portraits, portrait_overlays;

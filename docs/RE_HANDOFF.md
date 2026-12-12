@@ -28,20 +28,17 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Pause menu candidate ready for integration
+## Current checkpoint — Pause menu dispatcher closed
 
-The [PauseInf menu dispatcher](PAUSE_MENU_RECONSTRUCTION.md) at `0x004E2260`
-matches its full 10,992-byte contribution in an isolated MSVC build.
-The candidate is `.analysis/gpt62-front-result/menu-draft/PauseInfMenuCandidate.cpp`;
-`pre-integration-replay.log` shows all 544 relocation fields and zero
-differences. The SDK vector in state 16 restores the native stack layout.
-The maintained result exit and three animation-event callees passed
-eight strict units across their two providers.
+[PauseInf::update_menu](PAUSE_MENU_RECONSTRUCTION.md) is canonical exact:
+10,889 body bytes, 10,992 compared bytes, and 544 relocations. The root,
+accessors, and cursor passed 26 strict comparisons; the installed header
+closure passed 1,110 more across 305 providers. The protected Enemy, Bullet
+and Animation dispatchers remain exact.
 
-Next: integrate the candidate’s typed declarations and fresh canonical
-build. Use the existing handle lookup and event wrappers, so this work
-does not change `AnimationHandle.hpp`. Replay only the actual affected
-providers before adding the root to the exact ledger.
+Next: [StoneMenuInfo's 8,686-byte update](STONE_MENU_UPDATE_FRONTIER.md)
+at `0x005167B0`. Work from its seven-slot table and the age-gated entries
+for states 2 and 1 in that physical order.
 
 The [Enemy ECL dispatcher](ENEMY_41967_DISPATCH_STRICT_EXACT.md) is closed,
 including its tables, callback and string data, and complete EH.

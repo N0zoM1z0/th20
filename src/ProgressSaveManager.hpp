@@ -45,6 +45,9 @@ public:
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 
     std::int32_t configuration_choice_forward(std::int32_t component, std::int32_t player);
+    std::int32_t continue_statistic(std::int32_t shot);
+    void mark_continue_flag(std::int32_t flag);
+    void increment_continue_statistic(std::int32_t shot);
     bool configuration_available(std::int32_t player, std::int32_t choice);
     void set_configuration_choice(std::int32_t component, std::int32_t player, std::int32_t choice);
     void set_used_stones(std::uint32_t choice, std::uint32_t count);

@@ -6,9 +6,12 @@
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
 
+#include <array>
+
 namespace th20 {
 
 class AnimationFile;
+struct ReplayRecord;
 
 class PauseInf : public TaskInfo {
 public:
@@ -16,8 +19,9 @@ public:
     Cursor menu_cursor, name_cursor;
     AnimationHandle menu_animation, secondary_animation;
     std::int32_t mode, previous_mode, substate;
-    std::int32_t name_length, field_e0, field_e4, field_e8, saved_input;
-    TaskInfo* replay_tasks[25];
+    std::int32_t name_length, field_e0, field_e4, field_e8;
+    std::uint32_t saved_loading_flag;
+    std::array<ReplayRecord*, 25> replay_tasks;
     std::byte field_154[0x64];
     char replay_name[9];
     float saved_game_speed;
@@ -32,6 +36,8 @@ public:
     std::int32_t update();
     void update_menu();
     void open_pause_menu();
+    void prepare_name_entry();
+    void finish_pause();
     void finish_result();
     void change_substate(std::int32_t value);
     void change_mode(std::int32_t value);

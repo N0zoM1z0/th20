@@ -42,13 +42,14 @@ struct Cursor {
     std::int32_t minus(std::int32_t value);
     std::int32_t at_most(std::int32_t value);
     std::int32_t at_least(std::int32_t value);
+    std::int32_t less_than(std::int32_t value) const;
     void clear_exclusions();
     // Arithmetic on the current value. Title callers narrow the sum to 16 bits.
     std::int32_t operator+(std::int32_t offset) const;
     std::int32_t operator/(std::int32_t divisor) const;
     std::int32_t operator%(std::int32_t divisor) const;
-    std::int32_t forward(std::int32_t steps);
-    std::int32_t back(std::int32_t steps);
+    std::int32_t operator+=(std::int32_t steps);
+    std::int32_t operator-=(std::int32_t steps);
     // Adds VALUE to the exclusions unless already present, then advances
     // current past excluded values, wrapping to zero.
     void exclude(std::int32_t value);

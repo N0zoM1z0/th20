@@ -2626,8 +2626,8 @@ th20::Cursor::prev,0x004BF040,function
 th20::Cursor::move,0x004BFA00,function
 th20::AsciiInf::set_field_1a1c8,0x004C6160,function
 th20::AsciiInf::set_field_1a1e4,0x004C6180,function
-th20::Cursor::forward,0x004E2000,function
-th20::Cursor::back,0x004E2020,function
+th20::Cursor::operator+=,0x004E2000,function
+th20::Cursor::operator-=,0x004E2020,function
 th20::AsciiInf::set_shadow,0x004E6A20,function
 th20::Cursor::exclude(int32_t),0x0051D790,function
 th20::Cursor::exclude(uint32_t),0x0051D810,function
@@ -3064,3 +3064,9 @@ th20::PauseInf::finish_result,0x004E58A0,function
 th20::pause_child_event5,0x004E6900,function
 th20::pause_child_event6,0x004644F0,function
 th20::pause_menu_event3,0x004A0F90,function
+th20::Cursor::less_than,0x004E1FD0,function
+th20::FrontInf::snapshot_score,0x004B5AE0,function
+th20::FrontInf::resume_animation,0x004B87F0,function
+th20::Session::result_counter,0x004E66D0,function
+th20::Graphics::surface_animation_file,0x004E66F0,function
+th20::Session::set_result_counter,0x004E6940,function

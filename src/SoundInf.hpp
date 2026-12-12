@@ -66,6 +66,9 @@ struct SoundInf {
     std::int32_t load_effect(std::int32_t, const char*);
     std::int32_t load_track_formats(const char*);
     std::int32_t poll();
+    void resume_channels();
+    void queue_resume_music();
+    void seek_music(double seconds);
     void update_streams();
     std::int32_t preload(std::int32_t, const char*);
     std::int32_t load_track(std::int32_t);
