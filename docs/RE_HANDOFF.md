@@ -41,13 +41,14 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
 aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
-Movement interpolation, Laser creation, shot construction/firing and
-phase transitions are back in the root. The latest 418/419 and 420/422
-orbit cases have all 31 native calls in order. Three Motion setters
-are now exact; the shared-header closure passed 688 units in 195
-objects. The 76-byte EH descriptor and unwind map compare equal, but
-the cleanup frame and 20,380-byte root still differ. Next: finish
-the remaining movement routes and remove the split movement helper.
+All 49 movement opcodes are inline, as are Laser creation, shot
+construction/firing and phase transitions. Three Motion setters are
+now exact; the `Motion.hpp` closure passed 688 units in 195 objects.
+The 76-byte EH descriptor and unwind map compare equal, but the cleanup
+frame and 23,004-byte root still differ. The last root-only checkpoint
+affected no exact units. Next: put the remaining split-family routes
+under one switch with a shared zero exit, then recover the native
+case grouping and inlined bodies.
 
 ## Completed focus — Animation::update VM Boss
 

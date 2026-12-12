@@ -18,7 +18,7 @@ NATIVE_SHA256='e6874e1ee7d7def173d3c4af12934573812db26a5572987ec0fa6fafb24a73f0'
 
 HOST_SOURCES=[
     'tests/enemy_state_dispatch_root.cpp',
-    'src/EnemyStateExecuteOpcode.cpp', 'src/EnemyStateResourceOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyStateQueuedShotPropertyOpcode.cpp', 'src/EnemyStateAnimationFlagsClearOpcode.cpp', 'src/EnemyStateScreenOpcode.cpp', 'src/EnemyStateMovementOpcode.cpp',
+    'src/EnemyStateExecuteOpcode.cpp', 'src/EnemyStateResourceOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyStateQueuedShotPropertyOpcode.cpp', 'src/EnemyStateAnimationFlagsClearOpcode.cpp', 'src/EnemyStateScreenOpcode.cpp',
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
@@ -519,7 +519,6 @@ def main() -> None:
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
     script_control=(ROOT/'src/EnemyStateScriptControlOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
-    movement=(ROOT/'src/EnemyStateMovementOpcode.cpp').read_text()
     pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
     control=(ROOT/'src/EnemyStateControlOpcode.cpp').read_text()
     dynamic=(ROOT/'src/EnemyStateDynamicParameterOpcode.cpp').read_text()
@@ -633,7 +632,6 @@ def main() -> None:
     assert 'pair_second_address' not in shared_queued_source
     assert 'x < native_speed_override_threshold' in shared_queued_source
     assert 'entity->current_runtime->current()' in root
-    assert 'execute_enemy_movement_opcode(*this, movement_opcode)' in root
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert 'execute_enemy_control_opcode(*this, opcode)' in root
     assert 'execute_enemy_dynamic_parameter_opcode(*this, opcode)' in root
@@ -775,8 +773,8 @@ def main() -> None:
     membership_source=(ROOT/'src/EnemyStateMembershipOpcode.cpp').read_text()
     assert 'if (opcode != 551)' in fog_source and 'float_argument(4)' in fog_source and 'float_argument(3)' in fog_source
     assert 'if (opcode != 549)' in membership_source and 'integer_argument(1)' in membership_source and 'integer_argument_destination(0)' in membership_source
-    labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',movement)]
-    assert len(labels)==49 and set(labels)==set(range(400,449)),labels
+    movement_labels=[int(x) for x in re.findall(r'\bcase\s+(4[0-4]\d)\s*:',root) if int(x) <= 448]
+    assert sorted(movement_labels) == list(range(400,449)), movement_labels
     for helper in (
         'execute_enemy_card_start_opcode',
         'execute_enemy_script_pointer_opcode','execute_enemy_animation_spawn_opcode',
@@ -820,14 +818,13 @@ def main() -> None:
     dynamic_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',dynamic)]
     assert {529,530,570,571}.issubset(set(dynamic_labels)),dynamic_labels
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,movement,pattern,control,dynamic,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,script_pointer_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,control,dynamic,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,script_pointer_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
     profile=['/nologo','/c','/std:c++20','/Od','/Ob0','/GS','/Gy','/Zl',
              '/arch:SSE2','/fp:precise','/sdl','/EHsc']
     for source,obj in (
-        ('src/EnemyStateMovementOpcode.cpp','build/core209-canonical/EnemyStateMovementOpcode.obj'),
         ('src/EnemyStatePatternOpcode.cpp','build/core210-canonical/EnemyStatePatternOpcode.obj'),
         ('src/EnemyStateControlOpcode.cpp','build/core211-canonical/EnemyStateControlOpcode.obj'),
         ('src/EnemyStateDynamicParameterOpcode.cpp','build/core212-canonical/EnemyStateDynamicParameterOpcode.obj'),

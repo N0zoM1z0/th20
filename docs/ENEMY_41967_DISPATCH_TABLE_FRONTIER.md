@@ -261,7 +261,22 @@ closure passed all 685 prior units plus the three new ones in 195
 serial providers. Bullet command output is unchanged apart from COFF
 metadata. Private proof: `.analysis/gpt62-enemy-dispatch/orbit-setters-stage/`.
 
-The 20,380-byte dispatcher is still nonexact. Next: finish the remaining
-movement cases and remove their split helper. Moving the other split
-routes into one switch will let zero-exit cases share a real `break`
-instead of independently generating return-zero instructions.
+The dispatcher emitted 20,380 COFF bytes at this checkpoint.
+
+## All movement routes inline
+
+All 49 opcodes from 400 through 448 now live in the root. The last
+2,653 native bytes include the offset collapse (427), both speed modes
+(445/447), and four distinct target-position bodies (414/415/432/433).
+The offset collapse borrows the native zero Vector3 for both resets.
+Target selection still resizes and selects the fixed movement slot
+before looking up the target, and the indexed cases capture the
+controller before reading operand zero.
+
+The final movement batch preserves all 84 native direct call roles and
+both scalar field stores. The four fixed-slot growth guards use the
+native `JA`, distinct from the dynamic unsigned `JB` guard. Only the
+dispatcher was rebuilt, with no affected canonical units. The 23,004-byte
+root remains nonexact. Next: give the remaining split families explicit
+labels in one switch. Its zero-exit cases can then use `break` to share the
+native zero-return path rather than each generating an extra instruction.

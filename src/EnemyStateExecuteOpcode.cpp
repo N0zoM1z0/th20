@@ -15,7 +15,6 @@
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "WeaponStoneInfo.hpp"
-#include "EnemyStateMovementOpcode.hpp"
 #include "EnemyStatePatternOpcode.hpp"
 #include "EnemyStateControlOpcode.hpp"
 #include "EnemyStateDynamicParameterOpcode.hpp"
@@ -102,8 +101,6 @@ int EnemyState::execute_opcode() {
     if (static_cast<std::uint32_t>(opcode - 300) > 703u)
         return 0;
 
-    if (execute_enemy_movement_opcode(*this, opcode))
-        return 0;
     if (execute_enemy_pattern_opcode(*this, opcode))
         return 0;
     if (execute_enemy_control_opcode(*this, opcode))
@@ -173,6 +170,53 @@ int EnemyState::execute_opcode() {
         return execute_enemy_selected_position_opcode(*this);
     case 341: case 342: case 343:
         return execute_enemy_animation_flags_opcode(*this, opcode);
+    case 424:
+        flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
+        return 0;
+    case 427: {
+        for (std::int32_t index = 0; index < static_cast<std::int32_t>(movements.size()) - 1; ++index) {
+            // The native loop evaluates the slot-zero access and reacquires
+            // the position after adding each subsequent movement.
+            static_cast<void>(movements[0]);
+            const auto offset = static_cast<Vector3>(movements[index + 1].motion);
+            position_ref() += offset;
+            static_cast<void>(position_ref());
+        }
+        movements.resize(1);
+        movements[0].motion.set_position(enemy_position_zero_tangent);
+        movements[0].motion.set_motion_vector(enemy_position_zero_tangent);
+        movements[0].motion.select_linear();
+        return 0;
+    }
+    case 448:
+        field_44 = integer_argument(0);
+        return 0;
+    case 400: case 402: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 400 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        const float x = float_argument(0);
+        const float y = float_argument(1);
+        if (x > missing_motion_endpoint)
+            motion.set_position_x(x);
+        if (y > missing_motion_endpoint)
+            motion.set_position_y(y);
+        motion.select_linear();
+        combine_movements();
+        return 0;
+    }
+    case 416: case 417: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 416 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        motion.position_ref().x += float_argument(0);
+        motion.position_ref().y += float_argument(1);
+        motion.position_ref().z += float_argument(2);
+        combine_movements();
+        return 0;
+    }
     case 401: case 403: case 436: case 437: {
         const auto slot = static_cast<std::uint32_t>(
             instruction.opcode == 401 || instruction.opcode == 436 ? field_44 : 1);
@@ -380,6 +424,39 @@ int EnemyState::execute_opcode() {
         const float start = static_cast<float>(motion.angle_ref());
         angle = angle_difference(angle, start) + start;
         heading.begin(integer_argument(0), mode, start, angle);
+        motion.select_linear();
+        return 0;
+    }
+    case 444: case 446: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 444 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        const float speed = float_argument(0);
+        if (speed > missing_motion_endpoint)
+            motion.set_speed(speed);
+        motion.select_linear();
+        return 0;
+    }
+    case 445: case 447: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 445 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& speed = movements[slot].scalar_d8;
+
+        float target = float_argument(2);
+        const float start = motion.speed();
+        if (integer_argument(0) <= 0) {
+            speed.stop();
+            return 0;
+        }
+        const int mode = integer_argument(1);
+        if (mode != 7)
+            target = target > missing_motion_endpoint ? target : motion.speed();
+        else
+            target = target > missing_motion_endpoint ? target : 0.0f;
+        speed.begin(integer_argument(0), mode, start, target);
         motion.select_linear();
         return 0;
     }
@@ -635,6 +712,40 @@ int EnemyState::execute_opcode() {
         speed.set_end(end.y);
         speed.reset_timer();
         motion.select_linear();
+        return 0;
+    }
+    case 414: {
+        if (movements.size() <= 0u)
+            movements.resize(1);
+        auto& motion = movements[0].motion;
+        auto* target = context->enemy_controller()->selected(0);
+        motion.set_position(target->position_ref());
+        return 0;
+    }
+    case 415: {
+        if (movements.size() <= 1)
+            movements.resize(2);
+        auto& motion = movements[1].motion;
+        auto* target = context->enemy_controller()->selected(0);
+        motion.set_position(target->position_ref());
+        return 0;
+    }
+    case 432: {
+        if (movements.size() <= 0u)
+            movements.resize(1);
+        auto& motion = movements[0].motion;
+        auto* controller = context->enemy_controller();
+        auto* target = controller->find(integer_argument(0));
+        motion.set_position(target->position_ref());
+        return 0;
+    }
+    case 433: {
+        if (movements.size() <= 1)
+            movements.resize(2);
+        auto& motion = movements[1].motion;
+        auto* controller = context->enemy_controller();
+        auto* target = controller->find(integer_argument(0));
+        motion.set_position(target->position_ref());
         return 0;
     }
     case 344:

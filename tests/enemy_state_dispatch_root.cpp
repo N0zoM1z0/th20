@@ -16,7 +16,6 @@
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "LockRegistry.hpp"
-#include "EnemyStateMovementOpcode.hpp"
 #include "EnemyStatePatternOpcode.hpp"
 #include "EnemyStateControlOpcode.hpp"
 #include "EnemyStateControllerManagementOpcode.hpp"
