@@ -62,10 +62,12 @@ shared zero exit. The Pattern and queued-shot parameter families are
 inline. The Laser mutation cases are now inline too, including 710's
 repeat-until-miss loop. The Bullet/Laser cancellation cases are inline.
 Fog, membership, controller setters and player angle are inline. The
-35,908-byte root, cleanup frame and 167 primary pointers remain nonexact.
-The latest checkpoint rebuilt the root and four directly used providers
-with missing or stale receipts; their 20 strict units passed. Next:
-the resource/callback cases, plus the two early Bullet/score side effects.
+resource/callback cases and 629/630 are inline. 630 now displays the
+amount in white, and the callback table matches after both relocations.
+The 36,340-byte root, cleanup frame and 172 primary pointers remain
+nonexact. Scoped replay passed both callbacks and three strict units in
+the two stale resource/popup providers. Next: inline the 24 remaining
+direct-return routes and separate native cases 341–343.
 
 ## Completed focus — Animation::update VM Boss
 

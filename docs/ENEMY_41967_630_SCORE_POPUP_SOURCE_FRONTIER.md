@@ -1,41 +1,20 @@
 # Enemy ECL opcode 630 — score award and item-reward popup
 
-## Native branch
+Opcode 630 awards the VM's integer amount through `Session::add_score`, then
+looks up the live Context's popup queue and displays **that amount in white**.
+The earlier C++ caller swapped the last two `enqueue` arguments and showed
+the negative marker with the amount as its color.
 
-Opcode **630** is the original **109-byte / 24-instruction / 5-E8** inline
-case at `0x0048C24A..0x0048C2B7`, selector index **148**. The native call
-sequence is pinned by `scripts/verify-enemy-score-popup-opcode-source.py`:
+The native 109-byte case begins at `0x0048C24A` (selector 148). Its calls are
+`integer_argument(0)`, `Session::add_score`, the Context queue accessor,
+`EnemyState::position_ref`, and `ItemRewardPopupQueue::enqueue`. Before the
+last call at `0x0048C2AC`, it pushes `-1`, the amount, then the position
+pointer. The callee at `0x00510710` checks `[ebp+0xC]` for a negative amount
+and loads the color from `[ebp+0x10]`, independently confirming the signature.
 
-1. integer operand 0;
-2. `Session::add_score`;
-3. the Context +0x1C `ItemRewardPopupQueue` accessor;
-4. live `EnemyState::position_ref`;
-5. the original **255-byte** `ItemRewardPopupQueue::enqueue` Boss.
-
-The native branch also pushes `-1` as the popup type/identifier argument.
-Its selector pointer, exact byte extent/hash, all five E8 site/target pairs
-and the negative marker are checked against the locked PE.
-
-## Natural C++ and owner semantics
-
-`execute_enemy_score_popup_opcode` reads integer operand 0, awards the amount
-through the real `Session::add_score`, resolves the queue from the live
-Context's `object_1c` field, takes the current EnemyState position and calls
-the real `ItemRewardPopupQueue::enqueue(&position, -1, uint32_t(amount))`.
-The Session/PlayerRecord score update is kept in `src/SessionScore.cpp`,
-separate from the other query methods in `DamageQueryProtocol.cpp`.
-The queue accessor is a typed Context member; the queue itself remains the
-existing PMR-backed `ItemRewardPopupQueue`, not a copied test popup or string.
-
-The root host executes opcode 630 through the actual Enemy dispatcher. It
-checks score growth, popup digits/color/position and queue publication,
-Context retargeting between the operand read and queue selection, and an
-integer-operand exception before score or popup side effects. The original
-255-byte enqueue Boss is separately strict-exact and is reused without
-claiming duplicate bytes.
-
-The maintained root verifier currently runs **129 focused host source units**
-under ASan/UBSan and compiles **62 locked-profile i386 COFF units**. The
-41,967-byte `EnemyState::execute_opcode` parent remains **NONEXACT**; opcode
-630 is an inline fragment and receives no whole-parent byte credit. No full
-cold replay was run.
+The pinned MSVC case in `src/EnemyStateExecuteOpcode.cpp` emits the same
+109-byte extent, ordered calls and push sequence. The 255-byte enqueue
+method passed strict replay. `scripts/verify-enemy-resource-opcodes-source.py
+--object <dispatcher.obj>` checks the PE and COFF evidence. The fixture now
+expects the digits of 120 and color `0xFFFFFFFF`; the legacy host suite was
+not rerun. The dispatcher remains nonexact.

@@ -18,7 +18,7 @@ NATIVE_SHA256='e6874e1ee7d7def173d3c4af12934573812db26a5572987ec0fa6fafb24a73f0'
 
 HOST_SOURCES=[
     'tests/enemy_state_dispatch_root.cpp',
-    'src/EnemyStateExecuteOpcode.cpp', 'src/EnemyStateResourceOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyStateAnimationFlagsClearOpcode.cpp', 'src/EnemyStateScreenOpcode.cpp',
+    'src/EnemyStateExecuteOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyStateAnimationFlagsClearOpcode.cpp', 'src/EnemyStateScreenOpcode.cpp',
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
@@ -54,7 +54,7 @@ HOST_SOURCES=[
     'src/EnemyMesh.cpp',
     'src/EnemyQueuedRecordAssignment.cpp',
     'src/MeshResourceAccess.cpp',
-    'src/EnemyStateScorePopupOpcode.cpp', 'src/EclManagerSelect.cpp', 'src/EnemyStateAccessor.cpp',
+    'src/EclManagerSelect.cpp', 'src/EnemyStateAccessor.cpp',
     'src/Bullet.cpp', 'src/BulletTimer4D8.cpp', 'src/BulletController.cpp', 'src/BulletValues.cpp',
     'src/BulletCancellation.cpp',
     'src/GeometryMetrics.cpp',
@@ -536,15 +536,11 @@ def main() -> None:
     session_score_source=(ROOT/'src/SessionScore.cpp').read_text()
     animation_packed_color_source=(ROOT/'src/AnimationPackedColor.cpp').read_text()
     assert all(f'    case {opcode}:' in root for opcode in (616,627,628,712))
-    assert 'execute_enemy_bullet_clear_opcode(*this, opcode)' in root
+    assert '    case 629:' in root and '    case 630:' in root
     assert 'Player* Context::player()' in (ROOT/'src/Context.cpp').read_text()
     assert 'Context::player()' not in (ROOT/'src/DamageQueryProtocol.cpp').read_text()
     assert 'static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);' in root
-    score_popup_source=(ROOT/'src/EnemyStateScorePopupOpcode.cpp').read_text()
     context_source=(ROOT/'src/Context.cpp').read_text()
-    assert 'session.add_score' in score_popup_source
-    assert 'item_reward_popup_queue()' in score_popup_source
-    assert 'queue->enqueue(&position, -1, static_cast<std::uint32_t>(amount))' in score_popup_source
     assert 'entry->digits[count]=10;' in popup_queue_source
     assert 'entry->position=*position;' in popup_queue_source
     assert 'entry->speed=native_one;' in popup_queue_source
@@ -630,8 +626,6 @@ def main() -> None:
     assert 'Player alternate_player_fixture;' in root_test_source
     assert 'player_fixture.entity_flags.fields.bit_10 == 1' in root_test_source
     assert 'bool execute_enemy_shot_command_opcode(EnemyState&' not in root_test_source
-    assert 'bool execute_enemy_score_popup_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
-    assert 'bool execute_enemy_bullet_clear_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'src/EnemyStateBulletClearOpcode.cpp' in HOST_SOURCES
     assert all(f'set_packet({opcode},' in root_test_source for opcode in (605,606,607,608))
     assert 'queued_speed_second_float_threw' in root_test_source
@@ -688,7 +682,7 @@ def main() -> None:
     assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
     assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_limited_cancel_source,spawn_source):
+    for source in (root,flags_clear,screen,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_limited_cancel_source,spawn_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -701,7 +695,6 @@ def main() -> None:
         ('src/EnemyStateBulletClearOpcode.cpp','build/gpt-web-enemy-629-canonical/EnemyStateBulletClearOpcode.obj'),
         ('src/EnemySpawning.cpp','build/core178-canonical/EnemySpawning.obj'),
         ('src/EnemyStateSpawnOpcode.cpp','build/core213-canonical/EnemyStateSpawnOpcode.obj'),
-        ('src/EnemyStateScorePopupOpcode.cpp','build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'),
         ('src/ItemRewardPopupQueue.cpp','build/gpt-web-enemy-630-canonical/ItemRewardPopupQueue.obj'),
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
         ('src/PlayerStorage.cpp','build/core208-canonical/PlayerStorage.obj'),
@@ -740,7 +733,6 @@ def main() -> None:
         ('src/SoundInfEnqueue323.cpp','build/gpt-web-sound-canonical/SoundInfEnqueue323.obj'),
         ('src/NativeSoundCommandArrayView.cpp','build/gpt-web-sound-canonical/NativeSoundCommandArrayView.obj'),
         ('src/StoneEnemyRecord.cpp','build/gpt-web-stone-enemy-record-canonical/StoneEnemyRecord.obj'),
-        ('src/EnemyStateResourceOpcode.cpp','build/gpt-web-enemy-resource/EnemyStateResourceOpcode.obj'),
     ):
         subprocess.run([str(ROOT/'scripts/compile-probe.sh'),source,obj,*profile],cwd=ROOT,check=True)
 
@@ -805,11 +797,10 @@ def main() -> None:
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
 
-    score_popup_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-score-popup-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 630: selector 148, 109B / 24 x86 / 5 ordered direct E8 calls' in score_popup_audit.stdout
-    print(score_popup_audit.stdout,end='')
+    subprocess.run(
+        [sys.executable,str(ROOT/'scripts/verify-enemy-resource-opcodes-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
 
     bullet_clear_audit=subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-bullet-clear-opcode-source.py')],
@@ -831,8 +822,7 @@ def main() -> None:
         ['objdump','-dr',str(bullet_clear_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
     bullet_clear_first_marker='<?clear_bullets_in_animation_rectangle@EnemyState@th20@@QAEHXZ>:'
     bullet_clear_second_marker='<?clear_all_bullets_for_enemy_clear@EnemyState@th20@@QAEHXZ>:'
-    bullet_clear_dispatch_marker='<?execute_enemy_bullet_clear_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    for marker in (bullet_clear_first_marker,bullet_clear_second_marker,bullet_clear_dispatch_marker):
+    for marker in (bullet_clear_first_marker,bullet_clear_second_marker):
         assert marker in bullet_clear_dump
     bullet_clear_first=bullet_clear_dump.split(bullet_clear_first_marker,1)[1].split('Disassembly of section',1)[0]
     bullet_clear_first_calls=re.findall(r'DISP32\s+([^\r\n]+)',bullet_clear_first)
@@ -899,9 +889,6 @@ def main() -> None:
     assert len(bullet_clear_second_calls)==len(expected_bullet_clear_second_calls),bullet_clear_second_calls
     for actual,expected in zip(bullet_clear_second_calls,expected_bullet_clear_second_calls):
         assert expected in actual,(actual,expected)
-    bullet_clear_dispatch=bullet_clear_dump.split(bullet_clear_dispatch_marker,1)[1].split('Disassembly of section',1)[0]
-    assert '?integer_argument@EnemyState@th20' in bullet_clear_dispatch
-    assert re.search(r'call\s+\*',bullet_clear_dispatch)
     bullet_timer_object=ROOT/'build/gpt-web-enemy-629-canonical/BulletTimer4D8.obj'
     bullet_timer_dump=subprocess.run(
         ['objdump','-dr',str(bullet_timer_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
@@ -913,24 +900,6 @@ def main() -> None:
     print('PASS natural C++ opcode-629 COFF: 758B/291B whole callback Bosses strictly exact, real AnimationHandle, geometry, intrusive Bullet list, Timer/color setters, exact Timer leaf and indirect member callback table')
     print('PASS natural C++ opcode-spawn 653B Boss: all 577 ordinary bytes and 19 relocations strictly exact; both native float stack-slot/load sequences preserved')
     print('PASS natural C++ Enemy queued-shot opcodes 605-608: shared speed/count writes, COW metadata field_38/sound/alternate_sound stores and operand exception order')
-
-    score_popup_object=ROOT/'build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'
-    score_popup_dump=subprocess.run(
-        ['objdump','-dr',str(score_popup_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    score_popup_marker='<?execute_enemy_score_popup_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert score_popup_marker in score_popup_dump
-    score_popup_function=score_popup_dump.split(score_popup_marker,1)[1].split('Disassembly of section',1)[0]
-    score_popup_calls=re.findall(r'DISP32\s+([^\r\n]+)',score_popup_function)
-    expected_score_popup_calls=[
-        '?integer_argument@EnemyState@th20',
-        '?add_score@Session@th20',
-        '?item_reward_popup_queue@Context@th20',
-        '?position_ref@EnemyState@th20',
-        '?enqueue@ItemRewardPopupQueue@th20',
-    ]
-    assert len(score_popup_calls)==5,score_popup_calls
-    for actual,expected in zip(score_popup_calls,expected_score_popup_calls):
-        assert expected in actual,(actual,expected)
 
     context_object=ROOT/'build/core163-canonical/Context.obj'
     context_dump=subprocess.run(
@@ -1024,13 +993,10 @@ def main() -> None:
     accessor_hex=''.join(accessor_words)
     assert bytes.fromhex(accessor_hex) == pe.get_data(0x004989F0-image_base,19)
 
-    resource_source=(ROOT/'src/EnemyStateResourceOpcode.cpp').read_text(encoding='utf-8')
     root_source=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text(encoding='utf-8')
     stage_header=(ROOT/'src/StageResource.hpp').read_text(encoding='utf-8')
     stage_source=(ROOT/'src/StageResourceRecordSelection.cpp').read_text(encoding='utf-8')
-    for opcode in ('case 622:', 'case 623:', 'case 624:', 'case 631:', 'case 625:', 'case 626:'):
-        assert opcode in resource_source, opcode
-    assert 'execute_enemy_resource_opcode(*this, opcode)' in root_source
+    assert all(f'    case {op}:' in root_source for op in (622,623,624,625,626,631))
     assert 'instructions) == 0x3330' in stage_header
     assert 'instruction_offset) == 0x010' in stage_header
     assert 'timer) == 0x000' in stage_header
@@ -1039,8 +1005,6 @@ def main() -> None:
     assert 'sizeof(StageResourceOwner) == 0x336c' in stage_header
     assert 'current->arguments[0]' in stage_source and 'current->size' in stage_source
     assert 'script_state.timer' in stage_source and 'script_state.instruction_offset' in stage_source
-    assert 'callback_table_tail[index]' in resource_source
-    assert 'callback_table_tail[index + 1]' in resource_source
 
     host=ROOT/'build/core209-enemy-dispatch-root-test'
     command=['g++-13','-std=c++20','-O1','-Wall','-Wextra','-Werror','-Wno-class-memaccess',

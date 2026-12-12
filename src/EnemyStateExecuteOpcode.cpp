@@ -29,9 +29,7 @@
 #include "DiagnosticAllocator.hpp"
 #include "RenderMesh.hpp"
 #include "Session.hpp"
-#include "EnemyStateScorePopupOpcode.hpp"
-#include "EnemyStateBulletClearOpcode.hpp"
-#include "EnemyStateResourceOpcode.hpp"
+#include "ItemRewardPopupQueue.hpp"
 #include <iterator>
 
 namespace th20 {
@@ -45,6 +43,15 @@ extern const Vector3 enemy_position_zero_tangent;
 
 namespace {
 constexpr double missing_motion_endpoint = -999999.0;
+
+using EnemyUpdateCallback = int (EnemyState::*)();
+const EnemyUpdateCallback enemy_clear_callbacks[] = {
+    nullptr,
+    &EnemyState::clear_bullets_in_animation_rectangle,
+    &EnemyState::clear_all_bullets_for_enemy_clear,
+};
+// Opcodes 625 and 626 index overlapping word views of this zero span.
+const std::uint32_t enemy_callback_options[7]{};
 }
 
 #if defined(_M_IX86) || defined(__i386__)
@@ -1808,14 +1815,41 @@ int EnemyState::execute_opcode() {
                 17, 17, 0, static_cast<std::int32_t>(field_2e8));
         }
         break;
-    case 622: case 623: case 624: case 625: case 626: case 631:
-        execute_enemy_resource_opcode(*this, opcode);
+    case 622: {
+        const auto identifier = integer_argument(0);
+        process_stage_resource->select_record(identifier);
+        break;
+    }
+    case 623: {
+        auto* owner = context->enemy_controller();
+        const auto flags = static_cast<std::uint32_t>(integer_argument(0));
+        owner->set_field_84_bit_0(flags);
+        break;
+    }
+    case 630: {
+        const auto amount = integer_argument(0);
+        session.add_score(static_cast<std::uint32_t>(amount));
+        auto* queue = context->item_reward_popup_queue();
+        auto& position = position_ref();
+        queue->enqueue(&position, amount, 0xffffffffu);
+        break;
+    }
+    case 624:
+        update_callback = enemy_clear_callbacks[integer_argument(0)];
+        field_2d8 = 0;
+        break;
+    case 631:
+        update_callback = enemy_clear_callbacks[integer_argument(0)];
+        field_2d8 = 1;
+        break;
+    case 625:
+        field_2dc = enemy_callback_options[integer_argument(0)];
+        break;
+    case 626:
+        field_2e4 = (enemy_callback_options + 1)[integer_argument(0)];
         break;
     case 629:
-        execute_enemy_bullet_clear_opcode(*this, opcode);
-        break;
-    case 630:
-        execute_enemy_score_popup_opcode(*this, opcode);
+        (this->*enemy_clear_callbacks[integer_argument(0)])();
         break;
     case 632: {
         const auto selector = integer_argument(0);

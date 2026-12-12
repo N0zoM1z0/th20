@@ -25,9 +25,6 @@
 #include "Session.hpp"
 #include "GameController.hpp"
 #include "Player.hpp"
-#include "EnemyStateScorePopupOpcode.hpp"
-#include "EnemyStateBulletClearOpcode.hpp"
-#include "EnemyStateResourceOpcode.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include <array>
 #include <cassert>
@@ -3017,8 +3014,7 @@ int main() {
 
     // Native opcode 630 first awards the integer amount to the real process
     // Session, then re-reads Context +0x1C as the reward-number queue, reads
-    // the live Enemy position and enqueues the negative-marker glyph (-1)
-    // with the original integer value as color.
+    // the live Enemy position and enqueues the amount in white (-1).
     {
         ItemRewardPopupQueue original_score_queue{};
         ItemRewardPopupQueue retargeted_score_queue{};
@@ -3056,10 +3052,11 @@ int main() {
         assert(original_score_queue.entries[0].active == 0);
         assert(retargeted_score_queue.current == 1);
         const auto& score_popup_630 = retargeted_score_queue.entries[0];
-        assert(score_popup_630.active == 1 && score_popup_630.digit_count == 1);
-        assert(score_popup_630.digits[0] == 10);
-        assert(score_popup_630.color == 120);
-        assert(score_popup_630.clock_value == 1.0f);
+        assert(score_popup_630.active == 1 && score_popup_630.length == 3);
+        assert(score_popup_630.digits[0] == 0 && score_popup_630.digits[1] == 2 &&
+               score_popup_630.digits[2] == 1);
+        assert(score_popup_630.color == 0xffffffffu);
+        assert(score_popup_630.speed == 1.0f);
         assert(score_popup_630.position.x == 13.0f &&
                score_popup_630.position.y == 24.0f &&
                score_popup_630.position.z == 35.0f);

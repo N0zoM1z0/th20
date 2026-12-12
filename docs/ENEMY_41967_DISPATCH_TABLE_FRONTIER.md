@@ -499,4 +499,23 @@ The directly used EffectParameters, FogValue, StageResourceFog and
 ScalarMath providers passed 20 strict units after receipt rebuilds.
 The root has 167 primary destinations and eight helper routes.
 Evidence: `.analysis/gpt62-enemy-dispatch/live-owner-stage/`.
-Next: the resource/callback family and the early 629/630 cases.
+## Inline resource, callback and popup cases
+
+All eight cases reproduce their native lengths (492 bytes), fifteen
+direct calls and the indirect 629 callback. The three callback users
+share one member-pointer table, and 625/626 read its adjacent zero span
+through the two original addresses, four bytes apart. The complete
+40-byte table and zero span match after mapping the two pointers to the
+independently exact callbacks. The next literal starts at the native
+boundary. Both callback units and the directly used resource and popup
+providers passed scoped strict replay.
+
+Opcode 630 now displays the amount in white, not the negative marker
+with the amount as color. The native enqueue call pushes `-1`, amount,
+then position. The callee's signed amount check at `[ebp+0xC]` and
+color read at `[ebp+0x10]` confirm the order. The pinned caller emits
+the same sequence. Evidence: `.analysis/gpt62-enemy-dispatch/resource-stage/`.
+
+The root has 172 primary destinations. The only remaining coalesced
+destinations are 341–343; 24 routes still delegate to direct-return
+helpers which the earlier helper count did not include.

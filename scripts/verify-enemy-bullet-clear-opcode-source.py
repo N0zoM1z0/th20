@@ -190,9 +190,7 @@ def main() -> None:
     source = (ROOT / "src/EnemyStateBulletClearOpcode.cpp").read_text(encoding="utf8")
     first = source[source.index("int EnemyState::clear_bullets_in_animation_rectangle"):
                    source.index("int EnemyState::clear_all_bullets_for_enemy_clear")]
-    second = source[source.index("int EnemyState::clear_all_bullets_for_enemy_clear"):
-                    source.index("bool execute_enemy_bullet_clear_opcode")]
-    dispatch = source[source.index("bool execute_enemy_bullet_clear_opcode"):]
+    second = source[source.index("int EnemyState::clear_all_bullets_for_enemy_clear"):]
     first_order = [
         "animations[0].handle.resolve()",
         "scale_x_value()",
@@ -256,24 +254,9 @@ def main() -> None:
     assert "animations[" not in second
     assert "geometry::rectangle_circle" not in second
 
-    dispatch_order = [
-        "if (opcode != 629)",
-        "using Callback = int (EnemyState::*)();",
-        "&EnemyState::clear_bullets_in_animation_rectangle",
-        "&EnemyState::clear_all_bullets_for_enemy_clear",
-        "state.integer_argument(0)",
-        "(state.*callbacks[index])()",
-    ]
-    cursor = 0
-    for token in dispatch_order:
-        position = dispatch.index(token, cursor)
-        cursor = position + len(token)
-
     header = (ROOT / "src/EnemyState.hpp").read_text(encoding="utf8")
-    root = (ROOT / "src/EnemyStateExecuteOpcode.cpp").read_text(encoding="utf8")
     assert "int clear_bullets_in_animation_rectangle();" in header
     assert "int clear_all_bullets_for_enemy_clear();" in header
-    assert "execute_enemy_bullet_clear_opcode(*this, opcode)" in root
     assert "offsetof(EnemyState, update_callback) == 0x2e0" in header
 
     tests = (ROOT / "tests/enemy_state_dispatch_root.cpp").read_text(encoding="utf8")

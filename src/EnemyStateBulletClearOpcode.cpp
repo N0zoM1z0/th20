@@ -1,4 +1,3 @@
-#include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyState.hpp"
 #include "Animation.hpp"
 #include "Bullet.hpp"
@@ -65,21 +64,6 @@ int EnemyState::clear_all_bullets_for_enemy_clear() {
     Player* const target_player = player(0);
     target_player->set_field_20ec(native_one);
     return 0;
-}
-
-bool execute_enemy_bullet_clear_opcode(EnemyState& state, std::int32_t opcode) {
-    if (opcode != 629)
-        return false;
-
-    using Callback = int (EnemyState::*)();
-    static const Callback callbacks[] = {
-        nullptr,
-        &EnemyState::clear_bullets_in_animation_rectangle,
-        &EnemyState::clear_all_bullets_for_enemy_clear,
-    };
-    const std::int32_t index = state.integer_argument(0);
-    (state.*callbacks[index])();
-    return true;
 }
 
 } // namespace th20
