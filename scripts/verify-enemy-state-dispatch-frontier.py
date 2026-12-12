@@ -22,7 +22,7 @@ HOST_SOURCES=[
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
-    'src/EnemyStatePatternOpcode.cpp', 'src/EnemyStateControlOpcode.cpp', 'src/EnemyStateDynamicParameterOpcode.cpp',
+    'src/EnemyStatePatternOpcode.cpp', 'src/EnemyStateControlOpcode.cpp',
     'src/EnemyStateControllerManagementOpcode.cpp', 'src/EnemyStateTimeOpcode.cpp', 'src/EnemyStateCardOpcode.cpp', 'src/EnemyStateFrontendOpcode.cpp',
     'src/EnemySpawning.cpp', 'src/Card.cpp', 'src/AnimationHandle.cpp', 'src/AnimationParameters.cpp', 'src/AnimationPackedColor.cpp', 'src/EclSelection.cpp', 'src/Session.cpp', 'src/SessionScore.cpp', 'src/ItemRewardPopupQueue.cpp',
     'src/EnemyControllerConstruction.cpp', 'src/EnemyInitialization.cpp', 'src/EnemyData.cpp', 'src/StoneEnemyRecord.cpp',
@@ -521,7 +521,6 @@ def main() -> None:
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
     pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
     control=(ROOT/'src/EnemyStateControlOpcode.cpp').read_text()
-    dynamic=(ROOT/'src/EnemyStateDynamicParameterOpcode.cpp').read_text()
     management=(ROOT/'src/EnemyStateControllerManagementOpcode.cpp').read_text()
     time_source=(ROOT/'src/EnemyStateTimeOpcode.cpp').read_text()
     card_source=(ROOT/'src/EnemyStateCardOpcode.cpp').read_text()
@@ -634,7 +633,7 @@ def main() -> None:
     assert '*entity->current_instruction()' in root
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert 'execute_enemy_control_opcode(*this, opcode)' in root
-    assert 'execute_enemy_dynamic_parameter_opcode(*this, opcode)' in root
+    assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
     assert 'execute_enemy_controller_management_opcode(*this, opcode, controller_result)' in root
     assert 'execute_enemy_script_control_opcode(*this, instruction, opcode)' in root
     assert 'case 800:' in script_control and 'case 801:' in script_control and 'case 802:' in script_control
@@ -815,10 +814,8 @@ def main() -> None:
     assert set(card_labels)=={523,536,537,561,562},card_labels
     time_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',time_source)]
     assert set(time_labels)=={538,539,540,541,542,574},time_labels
-    dynamic_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',dynamic)]
-    assert {529,530,570,571}.issubset(set(dynamic_labels)),dynamic_labels
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,control,dynamic,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,script_pointer_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,control,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,script_pointer_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -827,7 +824,6 @@ def main() -> None:
     for source,obj in (
         ('src/EnemyStatePatternOpcode.cpp','build/core210-canonical/EnemyStatePatternOpcode.obj'),
         ('src/EnemyStateControlOpcode.cpp','build/core211-canonical/EnemyStateControlOpcode.obj'),
-        ('src/EnemyStateDynamicParameterOpcode.cpp','build/core212-canonical/EnemyStateDynamicParameterOpcode.obj'),
         ('src/EnemyStateControllerManagementOpcode.cpp','build/core213-canonical/EnemyStateControllerManagementOpcode.obj'),
         ('src/EnemyStateTimeOpcode.cpp','build/core214-canonical/EnemyStateTimeOpcode.obj'),
         ('src/EnemyStateCardOpcode.cpp','build/core215-canonical/EnemyStateCardOpcode.obj'),

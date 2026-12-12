@@ -6,6 +6,8 @@ adjusts the Enemy receiver by `0x88` and calls the dispatcher from
 `0x004969F0`. The body ends with the return at `0x004963FE`. Its primary
 pointer table begins at `0x00496400` and runs for 174 four-byte HIGHLOW
 entries; the 704 selector bytes immediately follow it at `0x004966B8`.
+Four secondary tables follow the selector, ending at `0x004969D8`.
+The native contribution through those tables spans 43,464 bytes.
 
 The native entry calls `EclManager::current_instruction` at `0x00499310`,
 sign-extends the opcode word at packet offset four, subtracts 300 and
@@ -325,5 +327,20 @@ Session mode paths. The Card receiver is captured before operands 2 and
 
 The root emits all 13 direct calls in order. The existing 1,896-byte
 `Card::start_spell` remains exact. Only the root was rebuilt; its current
-24,148-byte COFF contribution is nonexact. Next: restore the four dynamic
-scalar cases 529/530/570/571 and their original secondary switch tables.
+24,148-byte COFF contribution was nonexact.
+
+## Inline dynamic scalar selectors: 529/530/570/571
+
+All four cases now select the input directly in the root. Their unsigned
+guards send negative indices and those beyond the table to the last
+operand. All 48 native calls and the typed stores agree in order: an
+operand read precedes its operand-zero destination lookup.
+
+The four secondary tables are contiguous after the primary selector at
+`0x00496978`, `0x00496988`, `0x00496998` and `0x004969B8`. All 96
+table bytes compare equal by resolving 24 COFF entries to native code
+heads independently identified by operand index and accessor role.
+The 25,492-byte root still has 101 primary targets instead of 174.
+Only the root was rebuilt, with no affected exact units. Private proof:
+`.analysis/gpt62-enemy-dispatch/card-dynamic-stage/`. Next: inline the
+388-byte animation and sound case 555 at `0x0048C3F4`.

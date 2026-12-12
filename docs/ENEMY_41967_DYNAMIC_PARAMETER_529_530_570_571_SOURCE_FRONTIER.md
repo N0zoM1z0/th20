@@ -1,10 +1,10 @@
 # CORE/RECON-1199 — indexed ECL parameter copy cases 529 / 530 / 570 / 571
 
-The partial natural-C++ `EnemyState::execute_opcode()` root now routes four
-indexed parameter-copy cases through `src/EnemyStateDynamicParameterOpcode.cpp`.
-They use the actual `EnemyState`/`Enemy`/`EclRuntime` source and destination
-forwarding methods; no fake register file, copied packet, or synthetic helper
-boundary is introduced.
+The four indexed parameter-copy cases now live in
+`src/EnemyStateExecuteOpcode.cpp`, using the existing `EnemyState`/`Enemy`/
+`EclRuntime` source and destination accessors. All 24 secondary dispatch
+pointers compare equal after binding both sides' case heads by operand
+index. See the [dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-dynamic-scalar-selectors-529530570571).
 
 These are inline cases, not standalone native functions. The original 41,967B
 parent remains incomplete and NONEXACT, with no parent byte credit or new
@@ -48,14 +48,8 @@ forwarding boundary to the real `Enemy::integer_destination` /
 
 ## Focused verification
 
-```bash
-scripts/repo-python scripts/verify-enemy-state-dispatch-frontier.py
-```
-
-The ASan/UBSan host test supplies live ECL packets with operand 0 marked as a
-reference and mapped to the actual `EnemyCounters::field_00` integer and
-`field_10` float destinations. It exercises all four selector values for 529
-and 530, and all eight selector values for 570 and 571, verifying that each
-branch writes the correct selected source value. The same verifier checks the
-original four CFG/E8 maps and compiles the dynamic-parameter source as locked
-MSVC-compatible i386 COFF.
+The pinned dispatcher object retains all 48 ordered calls, the four
+unsigned selection guards, and the typed stores. The current focused
+proof is `.analysis/gpt62-enemy-dispatch/card-dynamic-stage/check-dynamic-tables.py`.
+The older host test exercised all in-range selectors through live ECL
+reference packets; it is not the native comparison.

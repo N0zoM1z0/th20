@@ -17,7 +17,6 @@
 #include "WeaponStoneInfo.hpp"
 #include "EnemyStatePatternOpcode.hpp"
 #include "EnemyStateControlOpcode.hpp"
-#include "EnemyStateDynamicParameterOpcode.hpp"
 #include "EnemyStateControllerManagementOpcode.hpp"
 #include "EnemyStateTimeOpcode.hpp"
 #include "EnemyStateCardOpcode.hpp"
@@ -1145,8 +1144,143 @@ int EnemyState::execute_opcode() {
     case 523: case 536: case 537: case 561: case 562:
         execute_enemy_card_opcode(*this, opcode);
         break;
-    case 529: case 530: case 570: case 571:
-        execute_enemy_dynamic_parameter_opcode(*this, opcode);
+    // field_50 selects the operand, but out-of-range selectors use the
+    // last operand. Each arm resolves its destination after reading the value.
+    case 529:
+        switch (field_50) {
+        case 0: {
+            const auto value = integer_argument(1);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = integer_argument(2);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = integer_argument(3);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 3: default: {
+            const auto value = integer_argument(4);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
+    case 530:
+        switch (field_50) {
+        case 0: {
+            const auto value = float_argument(1);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = float_argument(2);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = float_argument(3);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 3: default: {
+            const auto value = float_argument(4);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
+    case 570:
+        switch (field_50) {
+        case 0: {
+            const auto value = integer_argument(1);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = integer_argument(2);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = integer_argument(3);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 3: {
+            const auto value = integer_argument(4);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 4: {
+            const auto value = integer_argument(5);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 5: {
+            const auto value = integer_argument(6);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 6: {
+            const auto value = integer_argument(7);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 7: default: {
+            const auto value = integer_argument(8);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
+    case 571:
+        switch (field_50) {
+        case 0: {
+            const auto value = float_argument(1);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = float_argument(2);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = float_argument(3);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 3: {
+            const auto value = float_argument(4);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 4: {
+            const auto value = float_argument(5);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 5: {
+            const auto value = float_argument(6);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 6: {
+            const auto value = float_argument(7);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 7: default: {
+            const auto value = float_argument(8);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        }
         break;
     case 538: case 539: case 540: case 541: case 542: case 574:
         execute_enemy_time_opcode(*this, opcode);

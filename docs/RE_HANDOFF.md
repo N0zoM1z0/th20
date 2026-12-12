@@ -46,10 +46,11 @@ selector with the native active/default partition and shared zero exit.
 The exact Motion setter checkpoint passed 688 units in 195 objects.
 The 76-byte EH descriptor and unwind map still match after the switch
 integration. Opcode 614 is inline with its unsigned iterator counts, and the five
-card-start opcodes also share their native inline path. The 24,148-byte
-root, cleanup frame and 98-pointer case table remain nonexact. The last
-root-only checkpoint affected no exact units. Next: dynamic scalar
-cases 529/530/570/571, including their secondary switch tables.
+card-start opcodes also share their native inline path. The four
+dynamic scalar cases are inline as well; their 96 secondary-table bytes
+match after 24 relocations. The 25,492-byte root, cleanup frame and 101
+primary pointers remain nonexact. Next: the 388-byte animation and sound
+case 555 at `0x0048C3F4`.
 
 ## Completed focus — Animation::update VM Boss
 
