@@ -1,6 +1,9 @@
 # CORE/RECON-1148 — natural-C++ source for Enemy ECL opcodes 600 and 601
 
-The maintained source now contains `execute_enemy_shot_fire_opcode(EnemyState&, opcode)` in `src/EnemyStateShotFireOpcode.cpp` for two substantial original primary cases inside the **41,967-byte** `EnemyState::execute_opcode()` Boss.
+Opcode 600 now lives in `src/EnemyStateExecuteOpcode.cpp`; opcode 601
+remains in `src/EnemyStateShotFireOpcode.cpp`. See
+[the dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-shot-reset-and-command-construction-600-and-609612)
+for the inline reset and its unwind state.
 
 ## Original native case evidence
 

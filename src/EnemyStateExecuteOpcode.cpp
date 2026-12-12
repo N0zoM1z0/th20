@@ -42,7 +42,6 @@
 #include "EnemyStatePlayerAngleOpcode.hpp"
 #include "EnemyStateBulletLaserCancelOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
-#include "EnemyStateShotCommandOpcode.hpp"
 #include "EnemyStateQueuedShotPropertyOpcode.hpp"
 #include "EnemyStateShotFireOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
@@ -654,6 +653,54 @@ int EnemyState::execute_opcode() {
         receiver->set_entity_flag_10(value);
         return 0;
     }
+    case 600: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        record->parameters = ShotParameters{};
+        *metadata = ShotMetadata{};
+
+        record->vector_34.x = 0.0f;
+        record->vector_34.y = 0.0f;
+        // The reset leaves vector_34.z at +0x3C untouched.
+        record->vector_40.x = 0.0f;
+        record->vector_40.y = 0.0f;
+        record->vector_40.z = 0.0f;
+        record->field_30 = 0;
+        return 0;
+    }
+    case 609: case 610: case 611: case 612: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        std::uint32_t operand = instruction.opcode == 611 || instruction.opcode == 612 ? 1u : 2u;
+        const std::uint32_t command_index = instruction.opcode == 611 || instruction.opcode == 612
+            ? record->field_30
+            : static_cast<std::uint32_t>(integer_argument(1));
+        if (metadata->commands.size() < command_index + 1u)
+            metadata->commands.resize(command_index + 1u);
+
+        // Each successful operand read is stored before the next can throw.
+        metadata->commands[command_index].flags = static_cast<std::uint32_t>(integer_argument(operand++));
+        metadata->commands[command_index].opcode = static_cast<std::uint32_t>(integer_argument(operand++));
+        metadata->commands[command_index].operand_10 = integer_argument(operand++);
+        metadata->commands[command_index].operand_14 = integer_argument(operand++);
+        if (instruction.opcode == 610 || instruction.opcode == 612) {
+            metadata->commands[command_index].operand_18 = integer_argument(operand++);
+            metadata->commands[command_index].operand_1c = integer_argument(operand++);
+        }
+        metadata->commands[command_index].operand_00 = float_argument(static_cast<std::int32_t>(operand++));
+        metadata->commands[command_index].operand_04 = float_argument(static_cast<std::int32_t>(operand++));
+        if (instruction.opcode == 610 || instruction.opcode == 612) {
+            metadata->commands[command_index].operand_08 = float_argument(static_cast<std::int32_t>(operand++));
+            metadata->commands[command_index].operand_0c = float_argument(static_cast<std::int32_t>(operand++));
+        }
+
+        // The cursor is owned by the queued record, not its shared metadata.
+        if (instruction.opcode == 611 || instruction.opcode == 612)
+            ++record->field_30;
+        else
+            record->field_30 = command_index + 1u;
+        return 0;
+    }
     case 702: {
         LaserType0Parameters laser;
         const auto selector = integer_argument(0);
@@ -855,8 +902,6 @@ int EnemyState::execute_opcode() {
     if (execute_enemy_bullet_clear_opcode(*this, opcode))
         return 0;
     if (execute_enemy_shared_queued_parameters_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_shot_command_opcode(*this, opcode))
         return 0;
     if (execute_enemy_queued_parameters_opcode(*this, opcode))
         return 0;

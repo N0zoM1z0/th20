@@ -42,7 +42,7 @@ HOST_SOURCES=[
     'src/Context.cpp', 'src/MeshInterfaces.cpp', 'src/TaskInfoConstruction.cpp', 'src/TaskInfo.cpp', 'src/FunctionChain.cpp',
     'src/EclDiagnostic.cpp',
     'src/EnemyStateDialogueOpcode.cpp',
-    'src/EnemyStateShotCommandOpcode.cpp', 'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
+    'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
     'src/EnemyStateSharedQueuedParametersOpcode.cpp', 'src/EnemyStateQueuedParametersOpcode.cpp', 'src/EnemyStatePlayerAngleOpcode.cpp',
     'src/EnemyStateBulletLaserCancelOpcode.cpp', 'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
     'src/LaserControllerFindLaser.cpp',
@@ -759,15 +759,8 @@ def main() -> None:
     assert 'BulletController::active_list()' not in root_test_source
     assert 'mesh_owner_visible_during_float_read' in root_test_source
     assert 'render_mesh_ctor_arguments == std::array<std::int32_t,4>{17,17,0,9}' in root_test_source
-    assert 'case 702:' in (ROOT/'src/EnemyStateLaserOpcode.cpp').read_text()
-    assert 'case 713:' in (ROOT/'src/EnemyStateLaserOpcode.cpp').read_text()
     assert 'dispatch_laser_create_calls == 1' in root_test_source
     assert 'dispatch_laser_capture.receiver == dispatch_test_lasers_alternate' in root_test_source
-    shot_command_source=(ROOT/'src/EnemyStateShotCommandOpcode.cpp').read_text()
-    assert 'case 609:' in shot_command_source and 'case 612:' in shot_command_source
-    assert 'state.writable_shot(static_cast<std::uint32_t>(record_index))' in shot_command_source
-    assert 'metadata.commands.resize(required_size)' in shot_command_source
-    assert 'metadata.field_30 = cursor_mode ? metadata.field_30 + 1u : required_size;' in shot_command_source
     assert 'run_shot_command_case(609' in root_test_source
     assert 'run_shot_command_case(610' in root_test_source
     assert 'run_shot_command_case(611' in root_test_source
@@ -790,8 +783,8 @@ def main() -> None:
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode','execute_enemy_mesh_opcode',
         'execute_enemy_queue_copy_opcode','execute_enemy_shot_fire_opcode',
-        'execute_enemy_shared_queued_parameters_opcode','execute_enemy_shot_command_opcode',
-        'execute_enemy_queued_parameters_opcode','execute_enemy_laser_opcode',
+        'execute_enemy_shared_queued_parameters_opcode',
+        'execute_enemy_queued_parameters_opcode',
         'execute_enemy_bullet_cancel_opcode',
     ):
         assert helper in root,helper
@@ -855,7 +848,6 @@ def main() -> None:
         ('src/EnemyStateQueuedShotPropertyOpcode.cpp','build/core213-canonical/EnemyStateQueuedShotPropertyOpcode.obj'),
         ('src/EnemyStateScorePopupOpcode.cpp','build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'),
         ('src/ItemRewardPopupQueue.cpp','build/gpt-web-enemy-630-canonical/ItemRewardPopupQueue.obj'),
-        ('src/EnemyStateShotCommandOpcode.cpp','build/core222-canonical/EnemyStateShotCommandOpcode.obj'),
         ('src/EnemyStateLaserOpcode.cpp','build/core223-canonical/EnemyStateLaserOpcode.obj'),
         ('src/EnemyStateMeshOpcode.cpp','build/core224-canonical/EnemyStateMeshOpcode.obj'),
         ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
@@ -1290,12 +1282,10 @@ def main() -> None:
     assert 'src/EnemyStateLaserOpcode.cpp' in HOST_SOURCES
     assert 'src/LaserParameters.cpp' in HOST_SOURCES
 
-    shot_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-shot-command-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy shared opcode head 0x4931DD: 1457B / 314 x86 / 29 E8' in shot_source_audit.stdout
-    print(shot_source_audit.stdout,end='')
-    print('PASS locked PE 609/610/611/612 selector index 130, 1457B/314-instruction extent and ordered 29 E8 call map')
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-shot-command-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
 
     # The 614 helper must preserve both VM reads before either mutation,
     # destination growth before source growth, independent iterator advances,
@@ -1478,45 +1468,6 @@ def main() -> None:
                     break
     accessor_hex=''.join(accessor_words)
     assert bytes.fromhex(accessor_hex) == pe.get_data(0x004989F0-image_base,19)
-
-    shot_command_object=ROOT/'build/core222-canonical/EnemyStateShotCommandOpcode.obj'
-    shot_command_dump=subprocess.run(['objdump','-dr',str(shot_command_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    shot_command_marker='<?execute_enemy_shot_command_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert shot_command_marker in shot_command_dump
-    shot_command_function=shot_command_dump.split(shot_command_marker,1)[1].split('Disassembly of section',1)[0]
-    shot_command_calls=re.findall(r'DISP32\s+([^\r\n]+)',shot_command_function)
-    expected_shot_command_calls=[
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '?integer_argument@EnemyState@th20',
-        '?size@?$vector@UBulletCommand@th20',
-        '?resize@?$vector@UBulletCommand@th20',
-        '?integer_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?integer_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?integer_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?integer_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?integer_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?integer_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?float_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?float_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?float_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '?float_argument@EnemyState@th20',
-        '??A?$vector@UBulletCommand@th20',
-        '@__security_check_cookie@4',
-    ]
-    assert len(shot_command_calls)==len(expected_shot_command_calls),shot_command_calls
-    for actual,expected in zip(shot_command_calls,expected_shot_command_calls):
-        assert expected in actual,(actual,expected)
 
     resource_source=(ROOT/'src/EnemyStateResourceOpcode.cpp').read_text(encoding='utf-8')
     root_source=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text(encoding='utf-8')

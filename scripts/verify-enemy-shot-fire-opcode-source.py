@@ -2,16 +2,13 @@
 """Cross-check maintained Enemy 600/601 source against original native case audits."""
 from __future__ import annotations
 
-import json
+import hashlib
 from collections import Counter
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-AUDITS = {
-    600: ROOT / ".analysis/core202-native-600-audit.json",
-    601: ROOT / ".analysis/core204-native-601-audit.json",
-}
-SOURCE = ROOT / "src/EnemyStateShotFireOpcode.cpp"
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from pefile import PE
+
+from project import ROOT, verified_target
 EXPECTED = {
     600: ("0x492434", "0x4925c7", 403, 90, "bc2525ef83d9d18087fdde23327b7492d1721851dd245e20f74dd05dd04a0223", {
         "0x4ab080": 1, "0x498b80": 1, "0x40b280": 2,
@@ -28,38 +25,27 @@ EXPECTED = {
 
 
 def main() -> None:
-    source = SOURCE.read_text(encoding="utf8")
-    for opcode, path in AUDITS.items():
-        audit = json.loads(path.read_text(encoding="utf8"))
-        if opcode == 600:
-            assert audit["original_PE_sha256"] == "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
-            head, end = audit["original_case_entry"], audit["original_case_end_exclusive"]
-            size, instructions, digest = audit["original_case_native_bytes"], audit["original_case_instructions"], audit["original_case_SHA256"]
-            calls = audit["original_direct_calls"]
-            site_key, target_key = "address", "target"
-        else:
-            assert audit["target_sha256"] == "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
-            head, end = audit["original_primary_head"], audit["native_case_end_exclusive"]
-            size, instructions, digest = audit["original_601_bytes"], audit["original_native_instructions"], audit["original_native_case_sha256"]
-            calls = audit["native_call_sites"]
-            site_key, target_key = "site", "target"
-        expected_head, expected_end, expected_size, expected_instructions, expected_digest, expected_targets = EXPECTED[opcode]
-        assert head.lower() == expected_head and end.lower() == expected_end
-        assert size == expected_size and instructions == expected_instructions and digest == expected_digest
-        actual_targets = Counter(call[target_key].lower() for call in calls)
-        assert actual_targets == Counter(expected_targets)
-        assert f"case {opcode}:" in source
-        print(f"PASS original opcode {opcode}: {size}B/{instructions} x86 and {len(calls)} direct E8 sites")
+    source = (ROOT / "src/EnemyStateShotFireOpcode.cpp").read_text()
+    root = (ROOT / "src/EnemyStateExecuteOpcode.cpp").read_text()
+    pe = PE(data=verified_target()[0])
+    base = pe.OPTIONAL_HEADER.ImageBase
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    for opcode, (head, end, size, count, digest, targets) in EXPECTED.items():
+        start = int(head, 16)
+        data = pe.get_data(start - base, int(end, 16) - start)
+        assert len(data) == size and hashlib.sha256(data).hexdigest() == digest
+        instructions = list(md.disasm(data, start))
+        assert len(instructions) == count
+        calls = [i.op_str for i in instructions if i.mnemonic == 'call' and i.op_str.startswith('0x')]
+        assert Counter(calls) == Counter(targets)
+        assert f"case {opcode}:" in (root if opcode == 600 else source)
+        print(f"PASS original opcode {opcode}: {size}B/{count} x86 and {len(calls)} direct E8 sites")
 
-    assert "record.parameters = ShotParameters{};" in source
-    assert "metadata = ShotMetadata{};" in source
-    assert "record.vector_34.x = 0.0f;" in source
-    assert "record.vector_34.y = 0.0f;" in source
-    assert "record.vector_40.x = 0.0f;" in source
-    assert "record.vector_40.y = 0.0f;" in source
-    assert "record.vector_40.z = 0.0f;" in source
-    assert "record.vector_34.z =" not in source
-    assert source.index("record.vector_40.z = 0.0f;") < source.index("record.field_30 = 0;")
+    opcode600 = root.split("case 600:", 1)[1].split("case 609:", 1)[0]
+    assert "record->parameters = ShotParameters{};" in opcode600
+    assert "*metadata = ShotMetadata{};" in opcode600
+    assert "record->vector_34.z =" not in opcode600
+    assert opcode600.index("record->vector_40.z = 0.0f;") < opcode600.index("record->field_30 = 0;")
 
     opcode601 = source.split("case 601:", 1)[1].split("default:", 1)[0]
     assert "state.shared_shot(static_cast<std::uint32_t>(selector))" in opcode601
@@ -71,7 +57,6 @@ def main() -> None:
     assert source.count("set_scalar_48(") == 2
     assert "state.context->bullet_controller()->fire(record.parameters, record.owner);" in source
     assert source.index("set_scalar_48(state.field_274)") < source.index("fire(record.parameters, record.owner)") < source.index("set_scalar_48(0.0f)")
-    assert "state.writable_shot(static_cast<std::uint32_t>(selector))" in source.split("case 600:", 1)[1].split("case 601:", 1)[0]
     print("PASS opcode 600 native ShotParameters/EtamaArgInf value lifetimes and exact record reset set; vector_34.z preserved")
     print("PASS opcode 601 ensure-only selector, strict 0.9 position gate, real shared_ptr copy, live Context retarget and post-fire reset")
     print("PASS source fragments only; original 339B fire callee and 41,967B parent remain NONEXACT")

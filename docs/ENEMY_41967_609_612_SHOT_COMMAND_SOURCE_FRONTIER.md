@@ -1,6 +1,12 @@
 # CORE/RECON-1145 — natural-C++ source for the shared Enemy ECL opcodes 609–612
 
-The maintained source now contains `execute_enemy_shot_command_opcode(EnemyState&, opcode)` in `src/EnemyStateShotCommandOpcode.cpp` for the four original opcodes 609, 610, 611 and 612. All four map to the same original primary case head `0x004931DD`; this is one inline case family inside the **41,967-byte** `EnemyState::execute_opcode()` Boss, not four separate functions or a complete parent definition.
+All four opcodes share the native case head `0x004931DD`. The original
+helper checkpoint below has since been inlined in
+`src/EnemyStateExecuteOpcode.cpp`. The locked PE reads and writes the
+cursor through the first pair element (`EnemyQueuedRecord::field_30`),
+not through the shared metadata. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-shot-reset-and-command-construction-600-and-609612)
+for the current evidence.
 
 ## Immutable original case evidence
 
@@ -25,12 +31,12 @@ The independent CORE187 audit records all 29 original site/target pairs and the 
 | ---: | --- | ---: | ---: |
 | 609 | `integer_argument(1)` | 4 | 2 |
 | 610 | `integer_argument(1)` | 6 | 4 |
-| 611 | Current `ShotMetadata::field_30` cursor | 4 | 2 |
-| 612 | Current `ShotMetadata::field_30` cursor | 6 | 4 |
+| 611 | Current `EnemyQueuedRecord::field_30` cursor | 4 | 2 |
+| 612 | Current `EnemyQueuedRecord::field_30` cursor | 6 | 4 |
 
 The handler first evaluates integer operand 0 and selects the writable queued metadata pair. It then chooses the explicit command index or the current metadata cursor, checks the actual PMR vector size against unsigned `index + 1`, and resizes only when required. It writes the command in the original order: flags `+0x24`, opcode `+0x20`, integer payloads `+0x10/+0x14` and optionally `+0x18/+0x1C`, then float payloads `+0/+4` and optionally `+8/+0xC`.
 
-The source deliberately does **not** cache a `BulletCommand&`. It spells out ten possible `metadata.commands[command_index]` stores individually, so each VM argument is evaluated before its corresponding element access/store. This retains the native per-field partial-write behavior: if a later VM argument throws, earlier field writes and any successful vector resize remain visible. The metadata cursor is committed last: explicit-index mode stores `index+1`; cursor mode increments the prior cursor by one. The original unsigned arithmetic and unbounded script index behavior are not replaced with invented validation.
+The source deliberately does **not** cache a `BulletCommand&`. It spells out ten possible `metadata.commands[command_index]` stores individually, so each VM argument is evaluated before its corresponding element access/store. This retains the native per-field partial-write behavior: if a later VM argument throws, earlier field writes and any successful vector resize remain visible. The record cursor is committed last: explicit-index mode stores `index+1`; cursor mode increments the prior cursor by one. The original unsigned arithmetic and unbounded script index behavior are not replaced with invented validation.
 
 ## Scoped verification and exactness boundary
 
@@ -61,7 +67,7 @@ The tests check the real forward-list selector, unique/shared owner behavior,
 resize, exact integer-before-float operand read sequence, explicit-index versus
 cursor commit, and both base and extended layouts. A second-float exception in
 610 verifies that the resize and prior field writes survive while the final
-cursor write does not occur.
+record cursor write does not occur.
 
 The focused root verifier now re-decodes the original locked PE branch on every
 run: all four opcodes share selector index **130** and head 0x004931DD;

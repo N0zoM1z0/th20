@@ -50,7 +50,6 @@
 #include "EnemyStateSharedQueuedParametersOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
 #include "EnemyStateBulletLaserCancelOpcode.hpp"
-#include "EnemyStateShotCommandOpcode.hpp"
 #include "EnemyStateShotFireOpcode.hpp"
 #include "EnemyStateQueuedShotPropertyOpcode.hpp"
 #include <array>
@@ -1141,7 +1140,8 @@ int main() {
             command.operand_0c = 800.0f + static_cast<float>(i);
             command.script = "preserved command";
         }
-        original_metadata->field_30 = cursor_before;
+        selected_record.field_30 = cursor_before;
+        original_metadata->field_30 = 0x12345678u;
         std::shared_ptr<ShotMetadata> shared_owner;
         if (expect_cow) shared_owner = selected_record.owner;
 
@@ -1217,7 +1217,7 @@ int main() {
             assert(selected_record.owner != shared_owner);
             assert(selected_record.owner.use_count() == 1);
             assert(shared_owner.use_count() == 1);
-            assert(shared_owner->field_30 == cursor_before);
+            assert(shared_owner->field_30 == 0x12345678u);
             assert(shared_owner->commands.size() == initial_size);
         } else {
             assert(selected_record.owner.get() == original_metadata);
@@ -1254,7 +1254,8 @@ int main() {
             assert(command.script && std::strcmp(command.script, "preserved command") == 0);
         else
             assert(command.script == nullptr);
-        assert(metadata->field_30 == (expect_cursor_mode ? cursor_before + 1u : command_index + 1u));
+        assert(selected_record.field_30 == (expect_cursor_mode ? cursor_before + 1u : command_index + 1u));
+        assert(metadata->field_30 == 0x12345678u);
         assert(metadata->field_24 == 0 && metadata->field_28 == 0 &&
                metadata->field_2c == 0 && metadata->field_34 == 0);
     };
@@ -1265,12 +1266,13 @@ int main() {
     run_shot_command_case(612, 1, 1, 3, true, true, false);
 
     // An exception in the second float read preserves the resize and every
-    // earlier field write but does not commit the metadata command cursor.
+    // earlier field write but does not commit the queued record cursor.
     enemy.state.queued.clear();
     auto& partial_record = enemy.state.queued.emplace_front();
     partial_record.owner = std::make_shared<ShotMetadata>();
     partial_record.owner->commands.resize(2);
-    partial_record.owner->field_30 = 17;
+    partial_record.field_30 = 17;
+    partial_record.owner->field_30 = 0x12345678u;
     dispatch_integer_read_calls = 0;
     dispatch_integer_read_scripted_values = {};
     dispatch_integer_read_scripted = true;
@@ -1312,7 +1314,8 @@ int main() {
     assert(partial_record.owner->commands[4].operand_14 == 0x77778888);
     assert(bits(partial_record.owner->commands[4].operand_00) == bits(-0.0f));
     assert(partial_record.owner->commands[4].operand_04 == 0.0f);
-    assert(partial_record.owner->field_30 == 17);
+    assert(partial_record.field_30 == 17);
+    assert(partial_record.owner->field_30 == 0x12345678u);
 
     // Native opcode 614 copies a complete EnemyQueuedRecord through the
     // production forward_list helper and the real 119B copy-assignment leaf.

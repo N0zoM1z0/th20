@@ -182,5 +182,29 @@ The scoped check is `scripts/verify-enemy-laser-opcode-source.py --object
 build/gpt62-enemy-dispatch/EnemyStateExecuteOpcode.obj`. It reads the PE
 directly and rejects the old split root. Only the root and Laser helper
 were rebuilt; no configured exact unit consumes the changed inputs.
-Next: restore opcode 600 at `0x00492434` to recover the missing unwind
-state, then continue into the shared 609–612 command construction body.
+## Inline shot reset and command construction: 600 and 609–612
+
+Opcode 600 restores the first native unwind action. It resets the
+queued parameters with `ShotParameters{}`, move-assigns and destroys a
+fresh `ShotMetadata`, and then resets the record's cursor and position
+fields without touching `vector_34.z`. The root emits all ten original
+direct calls. Its complete 76-byte FuncInfo and unwind map compare
+equal after independently resolving all six HIGHLOW fields. The frame
+handler and five cleanup funclets still use different stack slots.
+
+The shared 1,457-byte body for 609–612 emits its 29 ordered direct
+calls, including ten separate command accesses. The cursor is
+`EnemyQueuedRecord+0x30`, not metadata +0x30: the native index load at
+`0x004932C8` dereferences the first pair element and the final commit at
+`0x00493770` or `0x00493786` uses that same record. The second pair
+element only supplies the command vector. Cursor mode and both payload
+tests reread the borrowed opcode as the original does, and the record
+cursor is committed after all writes that can throw.
+
+The pinned root is now 18,092 COFF bytes. Only the root and the remaining
+601 helper were compiled; no configured exact unit was affected.
+`verify-enemy-shot-command-opcode-source.py --object` checks the two native
+extents and their emitted call order against the locked PE. Private
+unwind evidence is in `.analysis/gpt62-enemy-dispatch/shot-inline-eh.log`.
+Next: integrate opcode 601's live owner/copy protocol and bind its
+unmatched 339-byte Bullet fire dependency.
