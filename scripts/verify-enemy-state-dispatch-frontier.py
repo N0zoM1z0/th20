@@ -18,7 +18,7 @@ NATIVE_SHA256='e6874e1ee7d7def173d3c4af12934573812db26a5572987ec0fa6fafb24a73f0'
 
 HOST_SOURCES=[
     'tests/enemy_state_dispatch_root.cpp',
-    'src/EnemyStateExecuteOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyAnimationLinkClearFlag.cpp', 'src/AnimationChildren.cpp', 'src/EnemyStateScreenOpcode.cpp',
+    'src/EnemyStateExecuteOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyAnimationLinkClearFlag.cpp', 'src/AnimationChildren.cpp',
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
@@ -39,7 +39,6 @@ HOST_SOURCES=[
     'src/DebugMemoryResource.cpp', 'src/LockRegistry.cpp', 'src/Worker.cpp',
     'src/Context.cpp', 'src/MeshInterfaces.cpp', 'src/TaskInfoConstruction.cpp', 'src/TaskInfo.cpp', 'src/FunctionChain.cpp',
     'src/EclDiagnostic.cpp',
-    'src/EnemyStateDialogueOpcode.cpp',
     'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
     'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
     'src/LaserControllerFindLaser.cpp',
@@ -513,7 +512,6 @@ def main() -> None:
 
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
-    screen=(ROOT/'src/EnemyStateScreenOpcode.cpp').read_text()
     bullet_clear_source=(ROOT/'src/EnemyStateBulletClearOpcode.cpp').read_text()
     bullet_timer_source=(ROOT/'src/BulletTimer4D8.cpp').read_text()
     native_float_globals_source=(ROOT/'src/NativeFloatGlobals.cpp').read_text()
@@ -553,9 +551,7 @@ def main() -> None:
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
     assert 'return source->select(this, name);' in ecl_manager_select
     assert all(f'    case {opcode}:' in root for opcode in (341,342,343,502,503))
-    assert 'case 517:' in root and 'execute_enemy_screen_effect_spawn_opcode(*this)' in root
-    assert 'integer_argument(2)' in screen and 'integer_argument(1)' in screen and 'integer_argument(0)' in screen
-    assert 'screen_factory_4250f0(1, first, second, third, 0, 0, 0)' in screen
+    assert '    case 517:' in root and '    case 518:' in root
     defeat_case = root[root.index('case 560:'):root.index('case 569:')]
     assert 'if (entity->defeat())\n            return 1;' in defeat_case
     case524=root[root.index('case 524:'):root.index('case 575:')]
@@ -674,14 +670,13 @@ def main() -> None:
     assert all(f'    case {op}:' in root for op in (320,322,323,324,344))
     assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,screen,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_limited_cancel_source,spawn_source):
+    for source in (root,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_limited_cancel_source,spawn_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
     profile=['/nologo','/c','/std:c++20','/Od','/Ob0','/GS','/Gy','/Zl',
              '/arch:SSE2','/fp:precise','/sdl','/EHsc']
     for source,obj in (
-        ('src/EnemyStateScreenOpcode.cpp','build/core218-canonical/EnemyStateScreenOpcode.obj'),
         ('src/EnemyStateExecuteOpcode.cpp','build/core209-canonical/EnemyStateExecuteOpcode.obj'),
         ('src/EnemyStateBulletClearOpcode.cpp','build/gpt-web-enemy-629-canonical/EnemyStateBulletClearOpcode.obj'),
         ('src/EnemySpawning.cpp','build/core178-canonical/EnemySpawning.obj'),
@@ -720,7 +715,6 @@ def main() -> None:
         ('src/FrontDialogueRelease97.cpp','build/gpt-web-dialogue-canonical/FrontDialogueRelease97.obj'),
         ('src/FrontDialogueFieldViews.cpp','build/gpt-web-dialogue-canonical/FrontDialogueFieldViews.obj'),
         ('src/FrontDialogueAllocate156.cpp','build/gpt-web-dialogue-canonical/FrontDialogueAllocate156.obj'),
-        ('src/EnemyStateDialogueOpcode.cpp','build/gpt-web-dialogue-canonical/EnemyStateDialogueOpcode.obj'),
         ('src/SoundInfEnqueue323.cpp','build/gpt-web-sound-canonical/SoundInfEnqueue323.obj'),
         ('src/NativeSoundCommandArrayView.cpp','build/gpt-web-sound-canonical/NativeSoundCommandArrayView.obj'),
         ('src/StoneEnemyRecord.cpp','build/gpt-web-stone-enemy-record-canonical/StoneEnemyRecord.obj'),

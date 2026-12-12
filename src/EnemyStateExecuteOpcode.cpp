@@ -1,7 +1,7 @@
-// Semantic reconstruction of the 41,967-byte EnemyState opcode interpreter.
-// The split helper calls are not the native inline switch layout.
+// Reconstruction of the 41,967-byte EnemyState opcode interpreter.
+// Case bodies are inline; their physical layout and frame are still nonexact.
 #include "EnemyState.hpp"
-#include "EnemyStateScreenOpcode.hpp"
+#include "NativeScreenEffect.hpp"
 #include "AnimationHandleSetFlag0Recursive.hpp"
 #include "Enemy.hpp"
 #include "GameController.hpp"
@@ -18,7 +18,6 @@
 #include "PlayerRecord.hpp"
 #include "ClockScalar.hpp"
 #include "HudGauge.hpp"
-#include "EnemyStateDialogueOpcode.hpp"
 #include "AnimationFile.hpp"
 #include "Card.hpp"
 #include "CollisionGeometry.hpp"
@@ -922,10 +921,23 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
-    case 517:
-        return execute_enemy_screen_effect_spawn_opcode(*this);
-    case 518:
-        return execute_enemy_dialogue_opcode(*this);
+    case 517: {
+        const auto third = static_cast<std::uint32_t>(integer_argument(2));
+        const auto second = static_cast<std::uint32_t>(integer_argument(1));
+        const auto first = static_cast<std::uint32_t>(integer_argument(0));
+        screen_factory_4250f0(1, first, second, third, 0, 0, 0);
+        break;
+    }
+    case 518: {
+        const auto command = integer_argument(0);
+        current_front->set_dialogue_command_4b9740(command);
+        auto* bullets = context->bullet_controller();
+        bullets->cancel_all(0);
+        auto* lasers = context->laser_controller();
+        lasers->cancel_all(0, 0);
+        context->enemy_controller()->clear();
+        break;
+    }
     case 613:
         context->bullet_controller()->cancel_all(0);
         context->laser_controller()->cancel_all(1, 0);

@@ -1,4 +1,3 @@
-#include "EnemyStateDialogueOpcode.hpp"
 #include "LaserParameters.hpp"
 #include "LaserBeamInf.hpp"
 #include "RenderMesh.hpp"

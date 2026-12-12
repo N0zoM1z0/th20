@@ -44,7 +44,8 @@ at `0x00428C90` is also now a complete 328/328 strict-exact C++ reconstruction
 with all 15 native relocation anchors. The original authored spelling/provenance
 remains unproven; no parent completion is inferred from these dependencies.
 
-The opcode-518 dispatcher fragment is wired through
-`src/EnemyStateDialogueOpcode.cpp`, then performs the original Bullet, Laser
-and Enemy controller cleanup. The 41,967-byte `EnemyState::execute_opcode`
-root remains NONEXACT.
+Opcode 518 now calls the dialogue setter directly from
+`src/EnemyStateExecuteOpcode.cpp`. After the setter returns, the native
+case reloads the Enemy's Context separately for Bullet, Laser and Enemy
+cleanup. It does not use the global controller accessors for player zero.
+The dispatcher and this dialogue setter are still nonexact.

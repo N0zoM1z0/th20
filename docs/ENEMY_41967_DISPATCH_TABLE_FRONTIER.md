@@ -581,4 +581,18 @@ native lengths and differ only in scratch registers outside those operands.
 Only the root was rebuilt. The exact Enemy position getter, controller
 lookup and vector subscript all re-attested. Evidence:
 `.analysis/gpt62-enemy-dispatch/link-position-stage/`.
-The screen/dialogue pair 517/518 are the last two split case bodies.
+## Final two split case bodies
+
+517 and 518 are now inline, ending the use of split helpers for native
+case bodies. Screen creation reads 2/1/0 before its exact factory call.
+After the dialogue setter, 518 reloads the current Enemy Context for
+each of the Bullet, Laser and Enemy cleanups rather than looking up
+global controllers by player zero.
+
+The two cases preserve 12 ordered calls. The pinned 99-byte 517 path
+has the native length; 518 is one byte short because it omits the NOP
+after the dialogue setter. Four configured units across the three
+directly used providers with missing receipts passed strict replay.
+Evidence: `.analysis/gpt62-enemy-dispatch/final-wrapper-stage/`.
+Next: restore native physical case order and reconcile frame, EH and
+relocations across the full dispatcher contribution.

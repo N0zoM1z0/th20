@@ -1,8 +1,7 @@
 # Enemy ECL opcode 517 — ScreenInf creation fragment
 
-Native jump-table case `0x43` (opcode 517) is restored as a small natural-C++
-fragment in `src/EnemyStateScreenOpcode.cpp` and is wired through
-`EnemyState::execute_opcode()`.
+Native jump-table case `0x43` (opcode 517) now lives in
+`src/EnemyStateExecuteOpcode.cpp` and uses the exact ScreenInf factory.
 
 ## Original case and operand order
 
@@ -14,8 +13,7 @@ fragment in `src/EnemyStateScreenOpcode.cpp` and is wired through
 - Return: the factory result is discarded and the opcode returns zero
 
 The source uses three explicit locals so the native reverse operand-read order
-is not hidden inside function-argument evaluation. The helper calls the actual
-ScreenInf factory rather than constructing a stand-in owner.
+is not hidden inside function-argument evaluation. The pinned case keeps the same 99-byte extent and the native argument order.
 
 ## Existing callee reuse
 
@@ -27,10 +25,6 @@ a separately accepted native function.
 
 ## Focused verification
 
-`scripts/verify-enemy-state-dispatch-frontier.py` checks the locked PE selector
-byte, jump-table pointer, 99-byte block boundary, all 25 instruction heads and
-the ordered four-call map. Its ASan/UBSan root fixture dispatches opcode 517
-with three distinct operands and verifies the factory receives mode 1, the
-three operands in source order, and zero for the remaining factory arguments.
-The helper and dispatcher are compiled as i386 COFF under the locked MSVC
-profile. The parent dispatcher remains partial and NONEXACT.
+`scripts/verify-enemy-live-owner-opcodes-source.py --object <dispatcher.obj>`
+checks both the native branch and pinned caller, including the seven
+arguments and caller stack cleanup. The dispatcher remains nonexact.

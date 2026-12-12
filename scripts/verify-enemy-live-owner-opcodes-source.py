@@ -24,6 +24,10 @@ CASES = {
            0x499350, 0x4AA980, 0x499350, 0x4AA980), (2, 0, 1, 0, 1)),
     344: (25, 0x496051, 112, 23, 'd745dda78e461e22cf35d91f49ac6345af7fc4e7c36abd05aa5dbecd55bccfca',
           (0x412730, 0x4AB080, 0x498A80, 0x4AA9E0), (1, 0)),
+    517: (67, 0x493F8E, 99, 25, '941d85a68d8f8fae3de73cb47354b98aff0faac1c52601f3495b04edf8348666',
+          (0x4AB080, 0x4AB080, 0x4AB080, 0x4250F0), (2, 1, 0, 0, 0, 0, 1)),
+    518: (68, 0x493FF1, 142, 31, 'a43172bb01d11e0bba06566c2faefb7d89e45a7695ebb3a648060721a5458ce4',
+          (0x4AB080, 0x4B9740, 0x40C300, 0x47CB90, 0x41CA90, 0x4C9490, 0x412730, 0x4A4A20), (0, 0, 0, 0)),
     549: (95, 0x495D7F, 95, 20, '94b89a73ee263e02923ec465dfaada31723c147463a95e99b68fe07b02e77b87',
           (0x412730, 0x4AB080, 0x49BF00, 0x4AA9E0), (1, 0)),
     551: (97, 0x495C1F, 257, 58, '9d0a1a47670fbca33a9ba4ec3a3f90e8178448d6048d078e97a4feba569234d0',
@@ -56,6 +60,12 @@ ROLES = {
     0x498A80: '?find@EnemyController@th20',
     0x47A2C0: '?position_ref@Enemy@th20',
     0x499350: '?position_ref@EnemyState@th20',
+    0x4250F0: '?screen_factory_4250f0@th20',
+    0x4B9740: '?set_dialogue_command_4b9740@FrontInf@th20',
+    0x47CB90: '?cancel_all@BulletController@th20',
+    0x41CA90: '?laser_controller@Context@th20',
+    0x4C9490: '?cancel_all@LaserController@th20',
+    0x4A4A20: '?clear@EnemyController@th20',
 }
 
 
@@ -89,6 +99,8 @@ def check_body(opcode, body, operands, exit_pc):
     elif opcode == 323:
         for call, offset in zip(calls, (0x258, 0x254)):
             assert re.match(rf'dword ptr \[e(?:ax|cx|dx) \+ {offset:#x}\], eax', body[call+2].op_str)
+    elif opcode == 517:
+        assert body[calls[-1]+1].op_str == 'esp, 0x1c'
     elif opcode == 549:
         assert body[calls[2]+1].mnemonic == 'movzx' and body[calls[2]+1].op_str.endswith(', al')
         assert body[-2].mnemonic == 'mov' and body[-2].op_str.startswith('dword ptr [eax], ')
@@ -142,6 +154,8 @@ def main():
         check_body(op, body, operands, 0x4963DF)
         if op == 551:
             assert body[-4].op_str == 'ecx, dword ptr [0x5c069c]'
+        elif op == 518:
+            assert any(i.op_str == 'ecx, dword ptr [0x5c06a4]' for i in body)
         print(f'PASS original opcode {op}: {size}B / {count} x86 / {len(targets)} E8')
         if args.object:
             lo = heads[code[selector+op-300]]
@@ -150,9 +164,10 @@ def main():
             calls = [rel[i.address+1]['symbol'] for i in emitted if i.mnemonic == 'call']
             assert len(calls) == len(targets) and all(s.startswith(ROLES[a]) for s, a in zip(calls, targets)), (op, calls)
             check_body(op, emitted, operands, zero)
-            if op == 551:
-                owner = rel[emitted[-4].address+2]
-                assert owner['type'] == 'DIR32' and owner['symbol'].startswith('?process_stage_resource@th20')
+            if op in (551, 518):
+                data = [q['symbol'] for q in fields if lo <= q['offset'] < hi and q['type'] == 'DIR32']
+                prefix = '?process_stage_resource@th20' if op == 551 else '?current_front@th20'
+                assert len(data) == 1 and data[0].startswith(prefix)
             print(f'PASS dispatcher {op}: {hi-lo}B with native call and operand order')
 
 
