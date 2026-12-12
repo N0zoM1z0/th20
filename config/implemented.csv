@@ -3057,3 +3057,7 @@ th20::PauseInf::update
 th20::GameController::elapsed_frames
 th20::PauseInf::change_substate
 th20::PauseInf::change_mode
+th20::PauseInf::finish_result
+th20::pause_child_event5
+th20::pause_child_event6
+th20::pause_menu_event3

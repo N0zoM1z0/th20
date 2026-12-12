@@ -2511,3 +2511,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004E66B0,th20::GameController::elapsed_frames,22,matching,100.00,game_controller_elapsed_frames,docs/PAUSE_MENU_RECONSTRUCTION.md; complete frame-timer conversion
 0x004E69A0,th20::PauseInf::change_substate,39,matching,100.00,pause_change_substate,docs/PAUSE_MENU_RECONSTRUCTION.md; complete substate transition
 0x004E6A90,th20::PauseInf::change_mode,94,matching,100.00,pause_change_mode,docs/PAUSE_MENU_RECONSTRUCTION.md; complete mode transition
+0x004E58A0,th20::PauseInf::finish_result,77,matching,100.00,pause_finish_result,docs/PAUSE_MENU_RECONSTRUCTION.md; complete result exit and six relocations
+0x004E6900,th20::pause_child_event5,22,matching,100.00,pause_child_event5,docs/PAUSE_MENU_RECONSTRUCTION.md; sends event 5 to a returned child handle
+0x004644F0,th20::pause_child_event6,22,matching,100.00,pause_child_event6,docs/PAUSE_MENU_RECONSTRUCTION.md; sends event 6 to a returned child handle
+0x004A0F90,th20::pause_menu_event3,22,matching,100.00,pause_menu_event3,docs/PAUSE_MENU_RECONSTRUCTION.md; uses the distinct descendant-event bridge

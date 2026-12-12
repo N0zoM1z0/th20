@@ -28,14 +28,20 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Pause menu owner and entry
+## Current checkpoint — Pause menu candidate ready for integration
 
-The 10,889-byte state machine at `0x004E2260` belongs to
-[PauseInf](PAUSE_MENU_RECONSTRUCTION.md). Its caller, outer table, and two
-state transitions are now exact; the large body remains source-open.
-Both of its tables and all four unreachable jumps are mapped. Recover
-the inline entry paths for substates 0–5 first, keeping modes 2–5 on the
-shared entry. Continue with the inner cursor switch in substate 6.
+The [PauseInf menu dispatcher](PAUSE_MENU_RECONSTRUCTION.md) at `0x004E2260`
+matches its full 10,992-byte contribution in an isolated MSVC build.
+The candidate is `.analysis/gpt62-front-result/menu-draft/PauseInfMenuCandidate.cpp`;
+`pre-integration-replay.log` shows all 544 relocation fields and zero
+differences. The SDK vector in state 16 restores the native stack layout.
+The maintained result exit and three animation-event callees passed
+eight strict units across their two providers.
+
+Next: integrate the candidate’s typed declarations and fresh canonical
+build. Use the existing handle lookup and event wrappers, so this work
+does not change `AnimationHandle.hpp`. Replay only the actual affected
+providers before adding the root to the exact ledger.
 
 The [Enemy ECL dispatcher](ENEMY_41967_DISPATCH_STRICT_EXACT.md) is closed,
 including its tables, callback and string data, and complete EH.

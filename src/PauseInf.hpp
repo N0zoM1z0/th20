@@ -32,6 +32,7 @@ public:
     std::int32_t update();
     void update_menu();
     void open_pause_menu();
+    void finish_result();
     void change_substate(std::int32_t value);
     void change_mode(std::int32_t value);
 };

@@ -3060,3 +3060,7 @@ th20::PauseInf::update_menu,0x004E2260,function
 th20::GameController::elapsed_frames,0x004E66B0,function
 th20::PauseInf::change_substate,0x004E69A0,function
 th20::PauseInf::change_mode,0x004E6A90,function
+th20::PauseInf::finish_result,0x004E58A0,function
+th20::pause_child_event5,0x004E6900,function
+th20::pause_child_event6,0x004644F0,function
+th20::pause_menu_event3,0x004A0F90,function

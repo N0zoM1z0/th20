@@ -21,16 +21,19 @@ and clears the main cursor exclusions.
 
 `src/PauseInfUpdate.cpp` compares against the locked Steamless PE with
 MSVC 19.44 x86. `pause_update` matches 379 body bytes plus one alignment
-byte and four switch entries (396 bytes, 28 relocations). The 39-byte
-substate change, 94-byte mode change and 22-byte GameController timer
-accessor also match their complete bodies. Menu dispatch and menu entry
-are distinct callees (`0x004E2260`, `0x004E5D60`); their implementations
-are not covered by this replay. The `GameController.hpp` include closure
-passed 112 strict units in 33 providers. The Enemy dispatcher’s separate
-read-only and EH contributions still match.
+byte and four switch entries (396 bytes, 28 relocations). The 39-byte substate change, 94-byte mode change, 22-byte GameController
+timer accessor, and 77-byte result exit also match their complete bodies.
+The result exit calls the Session clock capture, cancels the two original
+handles, then restores the saved clock scalar. The three animation-event
+bridges in `src/PauseAnimationEvents.cpp` each match all 22 bytes. Events
+5 and 6 go to the pool interrupt; event 3 uses the descendant VM pass.
+The wrappers take the handle address in ECX, including the temporary child
+handles returned by the existing lookup. This leaves `AnimationHandle.hpp`
+and its wider replay closure unchanged.
 
 ```sh
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/PauseInfUpdate.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
+  --source src/PauseInfUpdate.cpp --source src/PauseAnimationEvents.cpp
 ```
 
 ## Large menu contribution
@@ -53,20 +56,42 @@ switch and branch structure; do not trim the gaps. The prologue is a
 plain `/GS` frame without an EH registration, so the cookie check also
 belongs to the body comparison.
 
-Start source recovery with states 0–5 (`0x004E22A5`–`0x004E2865`,
-1,473 bytes and 55 calls). Preserve restart-dependent exclusions and
-continue-count checks. State 0 sends event 5 directly to three returned
-child-handle temporaries (`0x79`, `0x7F`, `0x8A`, all ordinal zero).
-States 2–5 branch to a common case exit after the timer and flag-clear
-checks. The normal (`0x93`) animation arm precedes the practice/nonzero
-session (`0x94`) arm physically, despite Ghidra presenting it second.
-Both use the same live `front_file` member and re-read the main cursor
-before the shared narrow event calculation.
+## Full candidate and remaining integration
+
+The private `menu-draft/PauseInfMenuCandidate.cpp` now matches the complete
+10,992-byte contribution under locked MSVC `/Od /Ob0 /GS /Gy /EHsc`.
+The comparison checks all 2,542 instruction heads, 254 direct branch
+destinations, and 544 relocation fields, including both tables. Keep the
+candidate separate from the canonical ledger until it builds from maintained
+headers and the affected provider closure has replayed.
+
+State 16 needs the SDK's actual `D3DXVECTOR3` local. The project vector
+emits the same 54-byte constructor but leaves `this` at `EBP-0x88` and
+the vector near the bottom of the frame. The SDK vector belongs at
+`EBP-0x90`; it puts `this` at the native `EBP-0x94` and removes all 738
+remaining displacement differences. The existing option factory accepts
+the corresponding three-float view without changing its provider. The
+`/Ob1` probe instead inlined five replay-slot array lookups; `/Ob0`
+preserves their native calls.
+
+Two cross-case paths share the already-initialized result and resume
+blocks rather than calling extracted helpers. The replay filename buffers
+are narrow 64-byte arrays, and the 25 pointers are indexed through
+`std::array`. The global at `0x005C60FC` and replay slots refer to the
+same replay task type: both factories allocate through `0x00507100`,
+and the destructor compares and clears that global. Reuse the
+`ReplayRecord` and `load_replay` interfaces; the save and session-capture
+methods return an integer status.
 
 The 122-byte exclusion at `0x004E1AB0` matches the unsigned
-`Cursor::exclude` at `0x0051D810` outside the three call fields. Only the
-first containment call differs: `0x004E1C30` uses its own 104-byte
-algorithm instance, which matches `0x00469FC0` after rebasing all four
-calls. The outer relocation must still resolve to the actual Pause copy,
-not the Title copy. Private listings, the full table map and ordered
-call sites are in `.analysis/gpt62-front-result/`.
+`Cursor::exclude` at `0x0051D810` outside the three call fields. The first
+containment call uses the Pause copy at `0x004E1C30`. Bind root callers to
+the actual Pause copy, not the Title copy. Cursor grid navigation uses
+the in-place operators; their emission avoids the extra receiver capture
+from ordinary named calls.
+
+The draft, header overlay, negative probes and `pre-integration-replay.log`
+are under `.analysis/gpt62-front-result/menu-draft/`. Move the independently
+checked declarations onto their current owners, then build the root and
+replay only their captured include closures. Do not install the unused
+`AnimationHandle.hpp` declarations from older probes.

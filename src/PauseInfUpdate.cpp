@@ -1,8 +1,10 @@
 #include "PauseInf.hpp"
 
+#include "ClockScalar.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
+#include "NativeCardFinishViews.hpp"
 #include "Session.hpp"
 
 namespace th20 {
@@ -55,6 +57,13 @@ void PauseInf::change_mode(std::int32_t value) {
     substate_timer = 0;
     mode_timer = 0;
     menu_cursor.clear_exclusions();
+}
+
+void PauseInf::finish_result() {
+    session.capture_load_time();
+    cancel_animation_handle(secondary_animation);
+    cancel_animation_handle(menu_animation);
+    default_timer_clock.set(saved_game_speed);
 }
 
 std::int32_t GameController::elapsed_frames() const {
