@@ -1,6 +1,8 @@
 # CORE/RECON-1158 — Enemy shared Card Spell Start opcode family
 
-The maintained source now contains `execute_enemy_card_start_opcode(EnemyState&, const EclInstruction&, opcode)` in `src/EnemyStateCardStartOpcode.cpp` for original Enemy opcodes **522, 528, 531, 532 and 533**. These five values share one original primary branch in the 41,967-byte Enemy dispatcher.
+These five opcodes now share one inline body in `src/EnemyStateExecuteOpcode.cpp`.
+See the [dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-card-start-522528531532533)
+for the integrated check.
 
 ## Original native branch
 
@@ -33,6 +35,8 @@ The 17B/16B getter identities are shared code-body aliases, not additional byte 
 
 ## Remaining large dependency and parent boundary
 
-The caller now has natural-C++ source and the owner/leaf paths are exact. The called `Card::start_spell` body at `0x00487C30` remains a separate **1,896B NONEXACT** Boss: the current source candidate is still short of the original and has unresolved callable/PMR lifetime contributions. No exactness is inferred for that callee or for the 41,967B Enemy parent.
-
-`src/EnemyStateCardStartOpcode.cpp` compiles as i386 COFF. The focused verifier extracts the full 552B branch directly from the locked PE, checks all 114 instruction heads and 13 E8 site/target pairs, checks the natural-C++ operand/owner order, and byte-compares the typed getter/setter leaves. Only the affected Context, Session, EnemyHealth, Timer, FunctionChain and Identifier32 source providers were cold-built; no full cold replay was performed.
+The separate [1,896-byte Card::start_spell](CARD_START1896_STRICT_EXACT.md)
+is canonical exact. The 41,967-byte Enemy parent remains nonexact.
+`scripts/verify-enemy-card-start-opcode-source.py --object` checks the
+114 native instructions and compares the 13 ordered native call roles
+to the pinned dispatcher object.

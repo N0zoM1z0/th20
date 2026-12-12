@@ -777,7 +777,6 @@ def main() -> None:
     movement_labels=[int(x) for x in re.findall(r'\bcase\s+(4[0-4]\d)\s*:',root) if int(x) <= 448]
     assert sorted(movement_labels) == list(range(400,449)), movement_labels
     for helper in (
-        'execute_enemy_card_start_opcode',
         'execute_enemy_script_pointer_opcode','execute_enemy_animation_spawn_opcode',
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode','execute_enemy_mesh_opcode',
@@ -914,6 +913,11 @@ def main() -> None:
 
     subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-queue-copy-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
+
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-card-start-opcode-source.py'),
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
 

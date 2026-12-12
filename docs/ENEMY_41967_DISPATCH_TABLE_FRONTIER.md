@@ -311,6 +311,19 @@ compiler-emitted iterator initializations and two dereferences. The
 unsigned `std::advance` still omits two forwarding calls in the 126-byte
 native helper; the dispatcher case itself is not exact either.
 
-The 23,372-byte root retains the one-selector topology. Only that provider
-was rebuilt; no canonical unit was affected. Next: the shared
-522/528/531/532/533 card-start case at `0x00494170`.
+The 23,372-byte root retained the one-selector topology. Only that provider
+was rebuilt; no canonical unit was affected.
+
+## Inline card start: 522/528/531/532/533
+
+The five entry values still share one selector destination, now for the
+inline 552-byte card-start case. The decoder zeros its 128-byte local,
+reads signed payload bytes, and rereads the raw length word for each loop
+condition. Operand zero precedes the opcode reread and the three separate
+Session mode paths. The Card receiver is captured before operands 2 and
+1, followed by the native health and timer updates.
+
+The root emits all 13 direct calls in order. The existing 1,896-byte
+`Card::start_spell` remains exact. Only the root was rebuilt; its current
+24,148-byte COFF contribution is nonexact. Next: restore the four dynamic
+scalar cases 529/530/570/571 and their original secondary switch tables.

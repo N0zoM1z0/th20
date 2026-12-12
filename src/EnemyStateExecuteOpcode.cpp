@@ -24,7 +24,7 @@
 #include "EnemyStateFrontendOpcode.hpp"
 #include "EnemyStateDialogueOpcode.hpp"
 #include "EnemyStateAnimationSpawnOpcode.hpp"
-#include "EnemyStateCardStartOpcode.hpp"
+#include "Card.hpp"
 #include "EnemyStateControllerSetterOpcode.hpp"
 #include "EnemyStateScriptControlOpcode.hpp"
 #include "EnemyStateFogOpcode.hpp"
@@ -1105,9 +1105,43 @@ int EnemyState::execute_opcode() {
         execute_enemy_controller_management_opcode(*this, opcode, result);
         return result;
     }
-    case 522: case 528: case 531: case 532: case 533:
-        execute_enemy_card_start_opcode(*this, instruction, opcode);
+    case 522: case 528: case 531: case 532: case 533: {
+        char decoded[128]{};
+        const auto* input = reinterpret_cast<const char*>(&instruction) + 0x20;
+        const auto& length = *reinterpret_cast<const std::int32_t*>(
+            reinterpret_cast<const char*>(&instruction) + 0x1c);
+        std::uint8_t key = 0x77;
+        std::uint8_t step = 7;
+        for (std::int32_t i = 0; i < length; ++i) {
+            decoded[i] = static_cast<char>(*input ^ key);
+            ++input;
+            key += step;
+            step += 0x10u;
+        }
+
+        auto index = static_cast<std::uint32_t>(integer_argument(0));
+        switch (instruction.opcode) {
+        case 531:
+            index += static_cast<std::uint32_t>(session.mode());
+            break;
+        case 532:
+            index = index + static_cast<std::uint32_t>(session.mode()) - 1u;
+            break;
+        case 533:
+            index = index + static_cast<std::uint32_t>(session.mode()) - 2u;
+            break;
+        }
+
+        // Operand reads can retarget Context, so keep the selected Card.
+        auto* receiver = context->card();
+        const auto arg_3 = integer_argument(2);
+        const auto duration = integer_argument(1);
+        receiver->start_spell(static_cast<std::int32_t>(index), decoded, duration, arg_3);
+        health.set_scaled_enabled(1);
+        health.set_scaled_health(health.get_health());
+        timer_a8 = 0;
         break;
+    }
     case 523: case 536: case 537: case 561: case 562:
         execute_enemy_card_opcode(*this, opcode);
         break;
