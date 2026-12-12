@@ -29,7 +29,7 @@ const std::uint32_t gauge_colors[9] = {
 }
 
 // An unavailable input view reports no matching button bits.
-#define STONE_NO_INPUT(query, player_index, mask) \
+#define STONE_INPUT_BITS(query, player_index, mask) \
     (!((((player_index) & 1) == 1) || !process_input_views[player_index]) \
         ? process_input_views[player_index]->query(mask) : 0)
 
@@ -65,19 +65,19 @@ std::int32_t StoneMenuInfo::update() {
     case 3:
     category_input:
         { category.snapshot(); }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x10)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x10)) {
             category = category.selected(4) ? 0 : 1;
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x20)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x20)) {
             category = category.selected(1) ? 0 : 4;
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x40)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x40)) {
             category = category.selected(3) ? 0 : 2;
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x80)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x80)) {
             category = category.selected(2) ? 0 : 3;
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x106)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x106)) {
             if (category.selected(0)) {
                 { close(); }
                 break;
@@ -98,7 +98,7 @@ std::int32_t StoneMenuInfo::update() {
             }
             age = 0;
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x80001)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x80001)) {
             if (category.current_value() == 0) {
                 process_sound.request_effect(7, 0);
                 state = 5;
@@ -145,10 +145,10 @@ std::int32_t StoneMenuInfo::update() {
         break;
     case 4:
         selection.snapshot();
-        if (STONE_NO_INPUT(repeated_or_pressed, 0, 0x10)) {
+        if (STONE_INPUT_BITS(repeated_or_pressed, 0, 0x10)) {
             selection.prev();
         }
-        if (STONE_NO_INPUT(repeated_or_pressed, 0, 0x20)) {
+        if (STONE_INPUT_BITS(repeated_or_pressed, 0, 0x20)) {
             selection.next();
         }
         if (selection.changed()) {
@@ -168,7 +168,7 @@ std::int32_t StoneMenuInfo::update() {
                     stone_configuration_colors[player_record(0)->field_0c_value()]);
             }
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x80001)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x80001)) {
             int available = progress_save_manager_5c6108->continue_statistic(selection.current_value()) -
                             progress_save_manager_5c6108->used_stone_count(selection.current_value());
             if (session.mode() == 4 && category.selected(1) &&
@@ -182,7 +182,7 @@ std::int32_t StoneMenuInfo::update() {
                 process_sound.request_effect(16, 0);
             }
         }
-        if (STONE_NO_INPUT(pressed_bits, 0, 0x106)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, 0x106)) {
             {
                 process_sound.request_effect(9, 0);
                 selection = saved_selection;
@@ -320,6 +320,6 @@ std::int32_t stone_menu_update_callback(StoneMenuInfo* menu) {
     return menu->update();
 }
 
-#undef STONE_NO_INPUT
+#undef STONE_INPUT_BITS
 
 } // namespace th20

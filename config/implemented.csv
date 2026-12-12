@@ -3076,3 +3076,13 @@ th20::AnimationHandle::render_position
 th20::AnimationHandle::script_position
 th20::PlayerRecord::clamped_field_54
 th20::PlayerRecord::stone_gauge_limit
+th20::StoneMenuInfo::draw
+th20::stone_menu_draw_callback
+"th20::Vector3::Vector3(float,float)"
+th20::Cursor::operator!=
+th20::AsciiInf::clear_text_queue
+th20::AnimationHandle::world_position
+th20::ProgressSaveManager::continue_statistic
+th20::ProgressSaveManager::used_stone_count
+th20::ProgressMetadata::stone_count
+th20::ProgressMetadata::used_stone_count

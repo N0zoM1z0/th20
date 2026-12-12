@@ -28,21 +28,22 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — StoneMenu update closed
+## Current checkpoint — StoneMenu draw and stock counts closed
 
-[`StoneMenuInfo::update`](STONE_MENU_UPDATE_FRONTIER.md) at `0x005167B0`
-is canonical exact: 8,686 body bytes, 8,716 compared bytes and 435
-relocations. The 36-byte gauge palette was checked separately. Four units
-passed on the two new providers, and the affected-header replay passed
-a further 2,096 units on 633 providers. The staged closure was installed
-and its receipts re-attested. The protected Enemy, Bullet, Animation and
-Pause dispatchers remain exact.
+[StoneMenuInfo::draw and the paired stock queries](STONE_MENU_DRAW_RECONSTRUCTION.md)
+are canonical exact, including the 3,704-byte draw body, 116-byte read-only
+array and the queries' shared EH. The affected-header replay passed 2,373
+units across 695 providers in addition to the six primary comparisons.
+Their installed products and receipts are re-attested. The 8,686-byte
+[StoneMenu update](STONE_MENU_UPDATE_FRONTIER.md) and the protected Enemy,
+Bullet, Animation and Pause dispatchers remain exact.
 
-Next: the 3,704-byte draw method at `0x005189C0`. Its private first build
-in `.analysis/gpt62-stone-menu-update/draw/` emits 3,699 bytes. Preserve
-native operand evaluation in the name-row expressions and the separate
-palette at `0x00574EEC`. The paired progress queries match privately,
-including shared lock-guard EH; they are not yet configured.
+Next: [Dialogue::execute_frame](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) at
+`0x004B0720`. The first private MSVC build emits 9,298 of the original
+9,433 body bytes, with the native `0x3D8` frame, physical case order and
+275 call sites. Use `.analysis/gpt62-dialogue-vm/draft-shape.log` to
+reconcile the stage portrait loads, the two selection loops and the PMR
+string scopes. No Dialogue dispatcher exact credit yet.
 
 [PauseInf::update_menu](PAUSE_MENU_RECONSTRUCTION.md) is canonical exact:
 10,889 body bytes, 10,992 compared bytes, and 544 relocations.

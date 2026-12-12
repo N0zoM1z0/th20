@@ -34,6 +34,10 @@ void AsciiInf::compact_text_queue() {
     line_count = retained;
 }
 
+void AsciiInf::clear_text_queue() {
+    line_count = 0;
+}
+
 std::int32_t AsciiInf::update_text_queue() {
     compact_text_queue();
     // The original also calls an unidentified folded empty member here.

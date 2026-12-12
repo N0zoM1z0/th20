@@ -10,6 +10,8 @@ Vector3::Vector3() noexcept : x(0.0f), y(0.0f), z(0.0f) {}
 
 Vector3::Vector3(float x, float y, float z) : x(x), y(y), z(z) {}
 
+Vector3::Vector3(float x, float y) : Vector3(x, y, 0.0f) {}
+
 Vector3 Vector3::operator+(const Vector3& other) const {
     return Vector3(x + other.x, y + other.y, z + other.z);
 }

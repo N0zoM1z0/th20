@@ -79,6 +79,7 @@ public:
     ~StoneMenuInfo() override;
     void enable() override;
     std::int32_t update();
+    std::int32_t draw();
     void transition(std::int32_t mode);
     AnimationFile* animation_file();
     bool visible_nonzero();

@@ -32,6 +32,7 @@ struct AnimationHandle {
     // Both views use the resident animation when the handle cannot resolve.
     const Vector3& render_position();
     const Vector3& script_position();
+    Vector3& world_position(Vector3& output);
     // Interrupts with EVENT + 7 (0x0051C6B0).
     void interrupt_plus_7(std::int32_t event);
     // Genuine distinct original 35B bridge to the 261B child-event/VM pass.

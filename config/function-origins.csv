@@ -1277,7 +1277,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044CB40,authored,AnimationHandle,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x2C vector through resolve_or_resident_44cf10.
 0x0044CB60,authored,Animation,authored,high,"CORE/ORIGIN-507; docs/ANIMATION_FRAME_5527_EXACT_ORIGIN_AUDIT.md; native Animation VM 0x0042B5D0 original E8 callers, independent game owner state, old strict compiler unit, full 17-root PE verification"
 0x0044CB80,authored,Animation,authored,high,"CORE/RECON-965; docs/ANIMATION_RAW_WORLD_POSITION236_STRICT_EXACT.md; original native 236B/77-i386 game-owned recursive Animation position with actual parent flag and Vector3 ops, eight true E8 including self recursion, one HIGHLOW cookie and all 236 strict original bytes"
-0x0044CC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044CC70,authored,AnimationHandle,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Uses the live or resident Animation to fill and return the caller-owned position.
 0x0044CCA0,authored,AnimationParameters,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 17-byte animation_scale_ref body; typed native call and complete retained caller at 0x0049C6C1 (animation_interpolate_scale).
 0x0044CCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0044CCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3618,8 +3618,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BD590,unknown,Pause,review,pending,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x004BD5A0,authored,Item,authored,high,CORE/RECON-1143; docs/ITEM_REWARD_POPUP_QUEUE_EXACT.md Whole native 26B indexed Context reward-queue lookup. Uses Session::context and the shared +0x1c accessor head at 0x00421810 (Player::animation_file_ref alias); all three original relocation fields match.
 0x004BD5C0,authored,PlayerTable,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004BA0C7; complete 73-byte player_table_clamped_field_1f8 body.
-0x004BD610,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; ProgressSaveManager selects and reads the current progress counter under its original lock; complete 151-byte body; original call at 0x004E4F70 in 0x004E4D50; handler 0x0056808D.
-0x004BD6B0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; progress record reads its original indexed counter at +0x168; complete 40-byte body; original call at 0x004BD672 in 0x004BD610.
+0x004BD610,authored,ProgressSaveManager,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; ProgressSaveManager selects and reads the current progress counter under its original lock; complete 151-byte body; original call at 0x004E4F70 in 0x004E4D50; handler 0x0056808D.; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Locks slot 20 and verifies metadata before reading the stone stock; shared handler and unwind map replayed.
+0x004BD6B0,authored,ProgressMetadata,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; progress record reads its original indexed counter at +0x168; complete 40-byte body; original call at 0x004BD672 in 0x004BD610.; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Unchecked indexed read of the original 9-word array at +0x168.
 0x004BD6E0,authored,Session,authored,high,GPTWEB/SESSION-LOAD-CLOCK; independent GameController loading call and original WindowState clock owner; complete locked compiler replay
 0x004BD710,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained game_frame_stage_flag3 agrees over the complete 26-byte body; original call at 0x004BA61F in 0x004BA4A0.
 0x004BD730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5101,7 +5101,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005159E0,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; PMR string conversion constructs the range with the selected allocator; complete 180-byte body; original call at 0x00515A73 in 0x005159E0; handler 0x00568CFD.
 0x00515AA0,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 106-byte original typed vptr store in stream/facet lifetime; .?AV?$ctype@D@std@@ vptr 0x00574CEC at 0x00515ADE; EH 0x0056AC0D.
 0x00515B10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00515B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00515B50,authored,Vector3,authored,high,"ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; The four draw-label positions use the two-coordinate constructor, which supplies zero Z."
 0x00515B90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; StoneMenuInf constructor writes vptr 0x00574D78 at 0x00515BA2; complete 336-byte body.
 0x00515CE0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stream sentry base binds the actual stream buffer and calls its lock slot; complete 73-byte body; original call at 0x00515E6F in 0x00515E40.
 0x00515D30,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ctype_base lifetime constructs its facet base and installs the original vptr; complete 37-byte body; original call at 0x00515ACD in 0x00515AA0.
@@ -5124,7 +5124,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00516300,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base destruction restores the original vptr and calls the runtime destructor; complete 74-byte body; original call at 0x00516023 in 0x00516010; handler 0x00567600.
 0x00516350,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; input sentry destruction retires its stream-buffer lock; complete 20-byte body; original call at 0x005154D8 in 0x00515300.
 0x00516370,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; output sentry destruction performs optional unit-buffer sync and then unlocks the original buffer; complete 66-byte body; original call at 0x0051B822 in 0x0051B730.
-0x005163C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005163C0,authored,Cursor,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Compares the current cursor value with the requested index and returns an integer Boolean.
 0x005163F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00516420,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stream Boolean conversion reports whether the original fail mask is clear; complete 48-byte body; original call at 0x00519C41 in 0x00519960.
 0x00516450,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; stream sentry Boolean conversion reads the original construction result; complete 18-byte body; original call at 0x00515352 in 0x00515300.
@@ -5146,11 +5146,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00516750,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574D28; 46-byte wrapper calls 0x00516300 and optionally sized delete(56).
 0x00516780,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x005160F6; 46-byte wrapper calls 0x004F5600 and optionally sized delete(8).
 0x005167B0,authored,StoneMenuInfo,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 8686-byte body; receiver 0x005BA830 loaded at 0x00516D0D, call 0x00516D12 to th20::SoundInf::request_effect at 0x00426D70; table 0x005189A0 (7 slots).; docs/STONE_MENU_UPDATE_FRONTIER.md; Complete 8716-byte contribution, all 435 relocations, and a separate 36-byte gauge palette."
-0x005189C0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3704-byte body; receiver 0x005C0698 loaded at 0x00518A19, call 0x00518A1F to th20::AsciiInf::set_alignment at 0x004B8620."
+0x005189C0,authored,StoneMenuInfo,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3704-byte body; receiver 0x005C0698 loaded at 0x00518A19, call 0x00518A1F to th20::AsciiInf::set_alignment at 0x004B8620.; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Complete 3704-byte draw contribution with 232 relocations and a separate 116-byte palette and digit-view array."
 0x00519840,authored,StoneMenuInfo,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; StoneMenuInfo close: cancels and retires the menu handles at +0xC4..+0xE4 and clears +0x14 and +0x210F4; complete 132-byte body."
 0x005198D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00519960,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1836-byte body; 'initialize StoneMenuInf' at original operand 0x00519993, call 0x00519998 to 0x0040C6B0; EH 0x0056ACBB."
-0x0051A090,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051A090,authored,AsciiInf,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Resets the line count at +0x1A1BC after the category overview.
 0x0051A0B0,authored,StoneMenuInfo,authored,high,GPT61/RECON-STONE-MENU-TRANSITION-01; docs/STONE_MENU_TRANSITION_EXACT.md
 0x0051A690,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; string substring helper clamps requested length to the original remaining length; complete 45-byte body; original call at 0x0051A6DD in 0x0051A6C0.
 0x0051A6C0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; PMR string erase bounds the count and moves the suffix over the removed span; complete 125-byte body; original call at 0x0051B645 in 0x0051B5E0.
@@ -5185,7 +5185,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B400,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 80-byte do_toupper range; .?AV?$ctype@D@std@@ slot 5 at 0x00574D00.
 0x0051B450,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 17-byte do_widen character; .?AV?$ctype@D@std@@ slot 8 at 0x00574D0C.
 0x0051B470,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 55-byte do_widen span; .?AV?$ctype@D@std@@ slot 7 at 0x00574D08.
-0x0051B4B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B4B0,authored,StoneMenuInfo,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Registered by the StoneMenu initializer; forwards the unchanged receiver.
 0x0051B4C0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf eback reads the original input base indirectly; complete 19-byte body; original call at 0x0051BE70 in 0x0051BDC0.
 0x0051B4E0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; streambuf egptr adds the original available count to its current get pointer; complete 29-byte body; original call at 0x0051CDA1 in 0x0051CD70.
 0x0051B500,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; PMR string end constructs a native iterator from data plus original size; complete 81-byte body; original call at 0x00519A88 in 0x00519960.
@@ -5203,8 +5203,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051B8E0,authored,PlayerRecord,authored,high,"ghidra-12.1.3-initial-inventory; docs/STONE_MENU_UPDATE_FRONTIER.md; Clamps +0x54 to [1, 100] in place before the gauge computes the crop."
 0x0051B920,authored,PlayerRecord,authored,high,"CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md Clamps PlayerRecord +0x50 to the native inclusive [100,500] range. All 60 non-relocation bytes match; native std::clamp call is preserved."
 0x0051B960,authored,ItemLifecycleProtocol,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 10-byte stone_menu_global body; typed native call and complete retained caller at 0x004B6106 (front_enable_enable).
-0x0051B970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051BA10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051B970,authored,ProgressSaveManager,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Locks slot 20 and verifies metadata before reading the used stock; shared handler and unwind map replayed.
+0x0051BA10,authored,ProgressMetadata,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Checked indexed read of the original 9-word array at +0x18C.
 0x0051BA40,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained stone_menu_choice agrees over the complete 29-byte body; original call at 0x0051A184 in 0x0051A0B0.
 0x0051BA60,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base getloc copies the original locale; complete 31-byte body; original call at 0x0051CE8F in 0x0051CE60.
 0x0051BA80,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; ios_base good tests for zero original state; complete 45-byte body; original call at 0x0051AC6C in 0x0051AC30.

@@ -3078,3 +3078,13 @@ th20::AnimationHandle::render_position,0x0044CAE0,function
 th20::AnimationHandle::script_position,0x0044CB40,function
 th20::PlayerRecord::clamped_field_54,0x0051B8E0,function
 th20::PlayerRecord::stone_gauge_limit,0x0051B890,function
+th20::StoneMenuInfo::draw,0x005189C0,function
+th20::stone_menu_draw_callback,0x0051B4B0,function
+"th20::Vector3::Vector3(float,float)",0x00515B50,function
+th20::Cursor::operator!=,0x005163C0,function
+th20::AsciiInf::clear_text_queue,0x0051A090,function
+th20::AnimationHandle::world_position,0x0044CC70,function
+th20::ProgressSaveManager::continue_statistic,0x004BD610,function
+th20::ProgressSaveManager::used_stone_count,0x0051B970,function
+th20::ProgressMetadata::stone_count,0x004BD6B0,function
+th20::ProgressMetadata::used_stone_count,0x0051BA10,function

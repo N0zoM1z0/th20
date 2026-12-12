@@ -16,6 +16,10 @@ std::int32_t Cursor::selected(std::int32_t index) const {
     return current == index;
 }
 
+std::int32_t Cursor::operator!=(std::int32_t index) const {
+    return current != index;
+}
+
 void Cursor::set_count(std::int32_t value) {
     count = value;
 }

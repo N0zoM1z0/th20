@@ -17,6 +17,7 @@ struct Vector3 {
     float& operator[](int index);
     Vector3() noexcept;
     Vector3(float x, float y, float z);
+    Vector3(float x, float y);
 
     // Constant initialization without changing the two native runtime constructors.
     static constexpr Vector3 zero() noexcept { return Vector3(ZeroInit{}); }

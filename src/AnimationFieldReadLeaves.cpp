@@ -28,4 +28,9 @@ const Vector3& AnimationHandle::render_position() {
 const Vector3& AnimationHandle::script_position() {
     return resolve_or_resident_44cf10()->position_ref();
 }
+
+Vector3& AnimationHandle::world_position(Vector3& output) {
+    Animation* animation = resolve_or_resident_44cf10();
+    return animation->position(output);
+}
 }
