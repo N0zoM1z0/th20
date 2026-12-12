@@ -50,6 +50,7 @@
 namespace th20 {
 
 extern const float native_two, native_three, native_four, native_pi_56e0f0;
+extern const Vector3 enemy_position_zero_tangent;
 
 namespace {
 constexpr double missing_motion_endpoint = -999999.0;
@@ -174,6 +175,101 @@ int EnemyState::execute_opcode() {
         return execute_enemy_selected_position_opcode(*this);
     case 341: case 342: case 343:
         return execute_enemy_animation_flags_opcode(*this, opcode);
+    case 401: case 403: case 436: case 437: {
+        const auto slot = static_cast<std::uint32_t>(
+            instruction.opcode == 401 || instruction.opcode == 436 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& curve = movements[slot].position;
+        float x = float_argument(2);
+        float y = float_argument(3);
+        if (integer_argument(0) <= 0) {
+            curve.stop();
+            return 0;
+        }
+
+        if (instruction.opcode == 436 || instruction.opcode == 437) {
+            if (!is_spawn_mirrored())
+                x = motion.position_x() + x;
+            else
+                x = motion.position_x() - x;
+            y = motion.position_y() + y;
+        }
+        curve.set_duration(integer_argument(0));
+        curve.set_tangent_start(enemy_position_zero_tangent);
+        curve.set_tangent_end(enemy_position_zero_tangent);
+        curve.set_mode(integer_argument(1));
+        curve.set_start(motion.position_ref());
+        const float end_y = y > missing_motion_endpoint ? y : motion.position_y();
+        const float end_x = x > missing_motion_endpoint ? x : motion.position_x();
+        curve.set_end(Vector3(end_x, end_y, 0.0f));
+        curve.reset_timer();
+        motion.select_linear();
+        return 0;
+    }
+    case 434: case 435: case 438: case 439: {
+        const auto slot = static_cast<std::uint32_t>(
+            instruction.opcode == 434 || instruction.opcode == 438 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& curve = movements[slot].position;
+        float x = float_argument(3);
+        float y = float_argument(4);
+        if (integer_argument(0) <= 0) {
+            curve.stop();
+            return 0;
+        }
+
+        if (instruction.opcode == 438 || instruction.opcode == 439) {
+            if (!is_spawn_mirrored())
+                x = motion.position_x() + x;
+            else
+                x = motion.position_x() - x;
+            y = motion.position_y() + y;
+        }
+        curve.set_duration(integer_argument(0));
+        curve.set_tangent_start(enemy_position_zero_tangent);
+        curve.set_tangent_end(enemy_position_zero_tangent);
+        curve.set_axis_mode(0, integer_argument(1));
+        curve.set_axis_mode(1, integer_argument(2));
+        curve.set_start(motion.position_ref());
+        const float end_y = y > missing_motion_endpoint ? y : motion.position_y();
+        const float end_x = x > missing_motion_endpoint ? x : motion.position_x();
+        curve.set_end(Vector3(end_x, end_y, 0.0f));
+        curve.reset_timer();
+        motion.select_linear();
+        return 0;
+    }
+    case 425: case 426: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 425 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& curve = movements[slot].position;
+        const float x = float_argument(3);
+        const float y = float_argument(4);
+        Vector3 start_tangent, end_tangent;
+        start_tangent.x = float_argument(1);
+        start_tangent.y = float_argument(2);
+        start_tangent.z = 0.0f;
+        end_tangent.x = float_argument(5);
+        end_tangent.y = float_argument(6);
+        end_tangent.z = 0.0f;
+
+        curve.set_duration(integer_argument(0));
+        curve.set_tangent_start(start_tangent);
+        curve.set_tangent_end(end_tangent);
+        curve.set_mode(8);
+        curve.set_start(motion.position_ref());
+        const float end_y = y > missing_motion_endpoint ? y : motion.position_y();
+        const float end_x = x > missing_motion_endpoint ? x : motion.position_x();
+        curve.set_end(Vector3(end_x, end_y, 0.0f));
+        curve.reset_timer();
+        motion.select_linear();
+        return 0;
+    }
     case 404: case 406: case 428: case 430: {
         const auto slot = static_cast<std::uint32_t>(
             instruction.opcode == 404 || instruction.opcode == 428 ? field_44 : 1);

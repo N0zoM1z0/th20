@@ -3046,3 +3046,6 @@ th20::Motion::is_wave
 th20::Motion::update_position_from_state
 th20::EnemyState::identifier_value
 th20::EnemyState::is_spawn_mirrored
+th20::EnemyMotionInterpolation::set_tangent_end
+th20::EnemyMotionInterpolation::set_mode
+th20::EnemyMotionInterpolation::set_axis_mode

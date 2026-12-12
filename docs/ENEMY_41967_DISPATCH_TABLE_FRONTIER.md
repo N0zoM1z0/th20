@@ -138,7 +138,28 @@ own strict comparison and add 76 authored bytes. Private proof:
 `.analysis/gpt62-enemy-dispatch/state-value-stage/`. The 11,084-byte
 split root remains nonexact.
 
-Next: the position interpolation cases 401/403/436/437, 434/435/438/439
-and 425/426. Their EnemyMotionInterpolation layout shares folded setter
-heads with ANM VectorInterpolation, but the field names differ at the same
-offsets. Recover that ownership before binding their calls.
+## Inline position interpolation cases 401/403/436/437, 434/435/438/439 and 425/426
+
+These three native bodies total 2,261 bytes. They now configure the
+actual `EnemyMotionInterpolation` instance in the root. The first
+family sets one shared mode, the second writes the X and Y modes
+separately, and 425/426 supplies real tangent vectors and mode 8 without
+inserting a duration guard. Relative X/Y arithmetic precedes the ordered
+Y-then-X fallback against the native double sentinel. Both zero-tangent
+paths borrow the same file-backed 12-byte object at `0x0056FEA0`.
+
+The ordinary COFF root has all 26, 28 and 25 direct calls in native
+order. The Enemy curve's start, end and tangent-start setters write
+at +0x0C, +0x18 and +0x24. These fold with the ANM curve's end,
+tangent-start and tangent-end respectively, not with the same-named
+ANM methods. Five folded setters/restarts match individually, with
+no duplicate coverage. The distinct end-tangent, shared-mode and
+axis-mode members add 122 exact bytes. The shared `EnemyMovement.hpp`
+closure passes all 267 prior units in 67 objects. Bullet's separate
+emitted code, data and relocations are unchanged beyond object metadata.
+Private proof: `.analysis/gpt62-enemy-dispatch/position-curve-stage/`.
+
+The current 13,432-byte split root is not an exact dispatcher. Next:
+move the 2,699 native bytes of the four Laser construction cases into
+the parent, keeping their separate parameter lifetimes, pair access and
+late handle reads.

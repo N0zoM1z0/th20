@@ -3048,3 +3048,6 @@ th20::Motion::is_wave,0x00458F70,function
 th20::Motion::update_position_from_state,0x00453E00,function
 th20::EnemyState::identifier_value,0x00498F70,function
 th20::EnemyState::is_spawn_mirrored,0x0049C010,function
+th20::EnemyMotionInterpolation::set_tangent_end,0x0049C3C0,function
+th20::EnemyMotionInterpolation::set_mode,0x0049CA40,function
+th20::EnemyMotionInterpolation::set_axis_mode,0x0049CA70,function

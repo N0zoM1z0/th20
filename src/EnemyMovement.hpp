@@ -26,6 +26,14 @@ struct EnemyMotionInterpolation {
     // and use the shared mode even when the low flags bit selects axis modes.
     Vector3 sample();
     void stop();
+    void set_duration(std::int32_t value);
+    void set_start(const Vector3& value);
+    void set_end(const Vector3& value);
+    void set_tangent_start(const Vector3& value);
+    void set_tangent_end(const Vector3& value);
+    std::int32_t set_mode(std::int32_t value);
+    std::int32_t set_axis_mode(std::int32_t axis, std::int32_t value);
+    void reset_timer();
     std::int32_t duration_value() const;
     float factor() const;
     // Axis indices are the native signed 0, 1 and 2 coordinate indices.

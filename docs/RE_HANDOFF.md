@@ -41,13 +41,13 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
 aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
-The circular, elliptic and linear heading movement bodies are back in
-the root with their ordered native calls. The 405/407/429/431 checkpoint
-also closes the Enemy mirror predicate and handle getter (76 exact bytes);
-the `EnemyState.hpp` include closure passed 259 prior units in 65 objects.
-The dispatcher remains nonexact. Next: restore the 401/434/425 position
-interpolation bodies using the actual Enemy curve layout, including its
-folded Vector3 setters and per-axis mode calls.
+The circular, elliptic, linear heading and 401/434/425 position
+interpolation bodies are back in the root with their ordered native calls.
+The mirror predicate, handle getter and three distinct Enemy curve
+setters are exact. Affected replays passed 259 units in 65 objects for
+`EnemyState.hpp` and 267 in 67 for `EnemyMovement.hpp`. Next: move the
+702/703/713/711 Laser constructors and cleanup paths into the root.
+The whole dispatcher is still nonexact.
 
 ## Completed focus — Animation::update VM Boss
 

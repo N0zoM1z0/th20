@@ -1884,6 +1884,36 @@ relocations = [
   { offset = 0x53, type = "REL32", symbol = "??0EnemyHandle@th20@@QAE@XZ", target = 0x00425CC0 },
 ]
 
+[units.enemy_position_tangent_end]
+source = "src/EnemyPositionInterpolation.cpp"
+object = "build/gpt62-enemy-dispatch/EnemyPositionInterpolation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyMotionInterpolation::set_tangent_end"]
+symbol = "?set_tangent_end@EnemyMotionInterpolation@th20@@QAEXABUVector3@2@@Z"
+target_address = 0x0049C3C0
+size = 38
+relocations = []
+
+[units.enemy_position_shared_mode]
+source = "src/EnemyPositionInterpolation.cpp"
+object = "build/gpt62-enemy-dispatch/EnemyPositionInterpolation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyMotionInterpolation::set_mode"]
+symbol = "?set_mode@EnemyMotionInterpolation@th20@@QAEHH@Z"
+target_address = 0x0049CA40
+size = 40
+relocations = []
+
+[units.enemy_position_axis_mode]
+source = "src/EnemyPositionInterpolation.cpp"
+object = "build/gpt62-enemy-dispatch/EnemyPositionInterpolation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyMotionInterpolation::set_axis_mode"]
+symbol = "?set_axis_mode@EnemyMotionInterpolation@th20@@QAEHHH@Z"
+target_address = 0x0049CA70
+size = 44
+relocations = []
+
 [units.enemy_motion_interpolation_construct]
 source = "src/EnemyMovement.cpp"
 object = "build/gpt61-player-state-canonical/EnemyMovement.obj"
