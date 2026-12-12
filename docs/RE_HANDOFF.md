@@ -34,8 +34,8 @@ whole-game build. Use the commit prefix requested for the new session.
 `0x004C25A0` is exact: 4,757 body bytes, 4,820 bytes with the reward table,
 and 289 relocations. Its iterator EH and float constants pass the owned-extent
 replay. Only `src/ItemInfUpdateMain.cpp` changed; no shared-header replay was
-needed. The remaining type-1 and type-0 reward helpers are documented in
-[the reward frontier](ITEM_REWARD_HELPERS_RECONSTRUCTION.md).
+needed. All four [Item reward helpers](ITEM_REWARD_HELPERS_RECONSTRUCTION.md)
+are exact; only their shared source provider was rebuilt.
 
 ## Enemy ECL variable readers
 

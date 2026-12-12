@@ -46,5 +46,5 @@ and `scripts/repo-python scripts/verify-item-update-extents.py` after building
 this provider. Evidence is under `.analysis/gpt62-item-update/`, including
 `native.tsv`, `canonical-replay.log` and `owned-positive.log`. The only
 production source change is `src/ItemInfUpdateMain.cpp`; no shared-header
-closure or whole-graph cold replay was needed. The type-1 and type-0 reward
-helpers remain separate reconstruction targets.
+closure or whole-graph cold replay was needed. The [four reward helpers](ITEM_REWARD_HELPERS_RECONSTRUCTION.md)
+also match their separate native extents.

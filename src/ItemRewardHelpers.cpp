@@ -33,10 +33,8 @@ void __fastcall item_award_reward_type_1(Item* item) {
         if (popup_amount<=0) popup_amount=10;
         item_reward_popup_queue(0)->enqueue(&item->position,popup_amount,0xffffff00u);
     } else {
-        const std::int32_t nine_tenths_left=(base_amount*9)/10;
-        const std::int32_t nine_tenths_right=(base_amount*9)/10;
-        const std::int32_t distance=static_cast<std::int32_t>(item_y-player(0)->motion_parameter_10_value());
-        popup_amount=nine_tenths_left-(nine_tenths_right*distance)/450;
+        popup_amount = (base_amount * 9) / 10 -
+            (((base_amount * 9) / 10) * static_cast<std::int32_t>(item_y - player(0)->motion_parameter_10_value())) / 450;
         popup_amount-=popup_amount%10;
         if (popup_amount<=0) popup_amount=10;
         item_reward_popup_queue(0)->enqueue(&item->position,popup_amount,0xffffffffu);
@@ -53,24 +51,23 @@ void __fastcall item_award_reward_type_0(Item* item) {
             amount-=amount%10;
             if (amount<=0) amount=10;
         } else {
-            const auto first=player_record(0)->clamped_field_40();
-            const auto second=player_record(0)->clamped_field_40();
-            const auto distance=static_cast<std::int32_t>(player_y)-
-                static_cast<std::int32_t>(player(0)->motion_parameter_10_value());
-            amount=(first*9)/10-(((second*9)/10)*distance)/450;
+            amount = (player_record(0)->clamped_field_40() * 9) / 10 -
+                (((player_record(0)->clamped_field_40() * 9) / 10) *
+                    (static_cast<std::int32_t>(player_y) - static_cast<std::int32_t>(player(0)->motion_parameter_10_value()))) / 450;
             amount-=amount%10;
             if (amount<=0) amount=10;
         }
         item_reward_popup_queue(0)->enqueue(&item->position,amount,0xffffffffu);
     } else {
         amount=100;
-        if (player_record(0)->add_field_30_and_check(1)) {
+        const auto threshold_crossed = player_record(0)->add_field_30_and_check(1);
+        if (threshold_crossed != 0) {
             player(0)->rebuild_option_animations(-1);
             item_reward_popup_queue(0)->enqueue(&item->position,-1,0xffffff40u);
             process_sound.request_effect_at(13,item->position.x);
         }
     }
-    session.add_score(static_cast<std::uint32_t>(amount));
+    { session.add_score(static_cast<std::uint32_t>(amount)); }
 }
 void __fastcall item_award_reward_type_2(Item* item) {
     std::int32_t amount;

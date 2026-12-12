@@ -68885,3 +68885,75 @@ relocations = [
   { offset = 0x12CC, type = "DIR32", symbol = "$LN5", target = 0x004C354C },
   { offset = 0x12D0, type = "DIR32", symbol = "$LN44", target = 0x004C3245 },
 ]
+
+# Exact normal and capped-life Item rewards.
+
+[units.item_award_reward_type_1]
+source = "src/ItemRewardHelpers.cpp"
+object = "build/gpt61-player-state-canonical/ItemRewardHelpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::item_award_reward_type_1"]
+symbol = "?item_award_reward_type_1@th20@@YIXPAUItem@1@@Z"
+target_address = 0x004C4960
+size = 453
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x18, type = "REL32", symbol = "?clamped_field_40@PlayerRecord@th20@@QAEHXZ", target = 0x004C4B30 },
+  { offset = 0x26, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x30, type = "REL32", symbol = "?clamped_field_44@PlayerRecord@th20@@QAEHXZ", target = 0x004B82C0 },
+  { offset = 0x39, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x43, type = "REL32", symbol = "?clamped_field_40@PlayerRecord@th20@@QAEHXZ", target = 0x004C4B30 },
+  { offset = 0x4D, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x57, type = "REL32", symbol = "?clamped_field_48@PlayerRecord@th20@@QAEHXZ", target = 0x004B8300 },
+  { offset = 0x7A, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x84, type = "REL32", symbol = "?motion_parameter_10_value@Player@th20@@QBEMXZ", target = 0x004B8050 },
+  { offset = 0xCB, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
+  { offset = 0xEC, type = "REL32", symbol = "?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z", target = 0x00510710 },
+  { offset = 0x115, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x11F, type = "REL32", symbol = "?motion_parameter_10_value@Player@th20@@QBEMXZ", target = 0x004B8050 },
+  { offset = 0x169, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
+  { offset = 0x187, type = "REL32", symbol = "?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z", target = 0x00510710 },
+  { offset = 0x18F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1A3, type = "REL32", symbol = "?add_score@PlayerRecord@th20@@QAEX_K@Z", target = 0x004E14B0 },
+  { offset = 0x1AA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1BA, type = "REL32", symbol = "?add_field_3c_clamped@PlayerRecord@th20@@QAEXH@Z", target = 0x004C46A0 },
+]
+
+[units.item_award_reward_type_0]
+source = "src/ItemRewardHelpers.cpp"
+object = "build/gpt61-player-state-canonical/ItemRewardHelpers.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::item_award_reward_type_0"]
+symbol = "?item_award_reward_type_0@th20@@YIXPAUItem@1@@Z"
+target_address = 0x004C4B90
+size = 523
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x19, type = "REL32", symbol = "?position_ref@Player@th20@@QAEAAUVector3@2@XZ", target = 0x00460850 },
+  { offset = 0x2A, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x34, type = "REL32", symbol = "?clamped_option_units@PlayerRecord@th20@@QAEHXZ", target = 0x004993B0 },
+  { offset = 0x3D, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x47, type = "REL32", symbol = "?clamped_option_cap@PlayerRecord@th20@@QAEHXZ", target = 0x004B8210 },
+  { offset = 0x56, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x60, type = "REL32", symbol = "?motion_parameter_10_value@Player@th20@@QBEMXZ", target = 0x004B8050 },
+  { offset = 0x81, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x8B, type = "REL32", symbol = "?clamped_field_40@PlayerRecord@th20@@QAEHXZ", target = 0x004C4B30 },
+  { offset = 0xBA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xC4, type = "REL32", symbol = "?clamped_field_40@PlayerRecord@th20@@QAEHXZ", target = 0x004C4B30 },
+  { offset = 0xD8, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xE2, type = "REL32", symbol = "?clamped_field_40@PlayerRecord@th20@@QAEHXZ", target = 0x004C4B30 },
+  { offset = 0xFB, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x105, type = "REL32", symbol = "?motion_parameter_10_value@Player@th20@@QBEMXZ", target = 0x004B8050 },
+  { offset = 0x14C, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
+  { offset = 0x16A, type = "REL32", symbol = "?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z", target = 0x00510710 },
+  { offset = 0x17E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x18E, type = "REL32", symbol = "?add_field_30_and_check@PlayerRecord@th20@@QAEHH@Z", target = 0x004E1410 },
+  { offset = 0x19E, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1AE, type = "REL32", symbol = "?rebuild_option_animations@Player@th20@@QAEXH@Z", target = 0x004FACA0 },
+  { offset = 0x1B5, type = "REL32", symbol = "?item_reward_popup_queue@th20@@YAPAVItemRewardPopupQueue@1@H@Z", target = 0x004BD5A0 },
+  { offset = 0x1D3, type = "REL32", symbol = "?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z", target = 0x00510710 },
+  { offset = 0x1EB, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x1F0, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
+  { offset = 0x1FA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x1FF, type = "REL32", symbol = "?add_score@Session@th20@@QAEXI@Z", target = 0x00488550 },
+]
