@@ -32,6 +32,21 @@
 #include "ItemResourceOwners.hpp"
 #include <iterator>
 
+namespace std {
+// The native MSVC STL keeps these two forwarding calls inside rvalue get.
+template <>
+__declspec(noinline) constexpr th20::EnemyQueuedRecord*&&
+forward<th20::EnemyQueuedRecord*>(th20::EnemyQueuedRecord*& value) noexcept {
+    return static_cast<th20::EnemyQueuedRecord*&&>(value);
+}
+
+template <>
+__declspec(noinline) constexpr EtamaArgInf*&&
+forward<EtamaArgInf*>(EtamaArgInf*& value) noexcept {
+    return static_cast<EtamaArgInf*&&>(value);
+}
+}
+
 namespace th20 {
 
 extern const float native_one, native_two, native_three, native_four, native_pi_56e0f0;

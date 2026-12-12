@@ -2563,8 +2563,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0048B0A0,16,0x0048B0AF,__ExceptionPtrDestroy,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0048B0B0,16,0x0048B0BF,__ExceptionPtrDestroy,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0048B0C0,149,0x0048B154,FUN_0048b0c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0048B160,20,0x0048B173,FUN_0048b160,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
-0x0048B180,17,0x0048B190,FUN_0048b180,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
+0x0048B160,20,0x0048B173,FUN_0048b160,"std::get<1>(pair<EnemyQueuedRecord*, EtamaArgInf*>&&)",STL,reconstructed,100.00,__cdecl,??$get@$00PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@$$QAU?$pair@PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@0@@Z,false,src/EnemyStateExecuteOpcode.cpp,docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md,library,Complete rvalue metadata accessor with legacy forwarding call.
+0x0048B180,17,0x0048B190,FUN_0048b180,"std::get<0>(pair<EnemyQueuedRecord*, EtamaArgInf*>&&)",STL,reconstructed,100.00,__cdecl,??$get@$0A@PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@std@@YA$$QAPAUEnemyQueuedRecord@th20@@$$QAU?$pair@PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@0@@Z,false,src/EnemyStateExecuteOpcode.cpp,docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md,library,Complete rvalue record accessor with legacy forwarding call.
 0x0048B1A0,17,0x0048B1B0,_Dest_val<>,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0048B1C0,19,0x0048B1D2,FUN_0048b1c0,,,unclassified,0.00,,,false,,Ghidra 12.1.3 auto-analysis candidate; boundary unreviewed,,
 0x0048B1E0,17,0x0048B1F0,FUN_0048b1e0,stl_allocator_construct_0048b1e0,StlAllocatorConstruction,excluded,0.00,,,false,,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x00489565 in 0x00489530; element width 0x4.,,

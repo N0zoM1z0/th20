@@ -6478,6 +6478,31 @@ relocations = [
   { offset = 0x11, type = "REL32", symbol = "?execute_opcode@EnemyState@th20@@QAEHXZ", target = 0x0048C010 },
 ]
 
+# Library accessors used by EnemyState's structured bindings; no authored credit.
+[units.enemy_queued_pair_get_metadata_library]
+source = "src/EnemyStateExecuteOpcode.cpp"
+object = "build/gpt62-enemy-dispatch/EnemyStateExecuteOpcode.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::get<1>(pair<EnemyQueuedRecord*, EtamaArgInf*>&&)"]
+symbol = "??$get@$00PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@$$QAU?$pair@PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@0@@Z"
+target_address = 0x0048B160
+size = 20
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??$forward@PAUEtamaArgInf@@@std@@YA$$QAPAUEtamaArgInf@@AAPAU1@@Z", target = 0x0040B280 },
+]
+
+[units.enemy_queued_pair_get_record_library]
+source = "src/EnemyStateExecuteOpcode.cpp"
+object = "build/gpt62-enemy-dispatch/EnemyStateExecuteOpcode.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::get<0>(pair<EnemyQueuedRecord*, EtamaArgInf*>&&)"]
+symbol = "??$get@$0A@PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@std@@YA$$QAPAUEnemyQueuedRecord@th20@@$$QAU?$pair@PAUEnemyQueuedRecord@th20@@PAUEtamaArgInf@@@0@@Z"
+target_address = 0x0048B180
+size = 17
+relocations = [
+  { offset = 0x8, type = "REL32", symbol = "??$forward@PAUEnemyQueuedRecord@th20@@@std@@YA$$QAPAUEnemyQueuedRecord@th20@@AAPAU12@@Z", target = 0x0040B280 },
+]
+
 [units.enemy_integer_argument]
 source = "src/EnemyScript.cpp"
 object = "build/gpt61-player-state-canonical/EnemyScript.obj"

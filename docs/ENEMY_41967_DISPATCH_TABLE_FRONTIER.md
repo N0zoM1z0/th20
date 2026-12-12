@@ -449,9 +449,9 @@ apart from stack displacements, relocation fields and the branches to
 the common exit. In 620, it compares the X lane reloaded after the Y write;
 the native unordered branch still sets Z to 1.0.
 
-The two selector leaves remain exact at 305 and 396 bytes. The emitted
-`std::get` bodies still omit the native forwarding calls; their callers
-have the correct pair accesses but this is not a strict root match.
+The two selector leaves remain exact at 305 and 396 bytes. At this
+checkpoint the emitted `std::get` bodies still omitted the native
+forwarding calls; see the later library replay below.
 Evidence: `.analysis/gpt62-enemy-dispatch/shared-queue-stage/`.
 ## Inline Laser lookup and mutation cases
 
@@ -786,3 +786,16 @@ All 13 dispatcher references to the span resolve to the corresponding
 native cells. The 43,464-byte code-and-table layout is unchanged.
 Only the root was rebuilt. Evidence:
 `.analysis/gpt62-enemy-dispatch/call-boundary-stage/live-owned-data-proof.log`.
+
+## Queued pair library replay and dispatcher relocations
+
+The two rvalue `std::get` accessors now retain the original non-inlined
+forwarding calls. Their complete 17- and 20-byte bodies pass canonical
+replay. Both forwarders and the pair move emit the existing eight-byte
+folded body at `0x0040B280`. This is library support, not new game-byte
+credit. Only the dispatcher provider was rebuilt.
+
+All 1,644 relocation fields now agree after independent replay over the
+43,464-byte contribution. There are 3,335 remaining byte differences,
+3,090 in frame displacements; the separate EH cleanup code still differs.
+Evidence: `.analysis/gpt62-enemy-dispatch/call-boundary-stage/live-all-anchors.log`.
