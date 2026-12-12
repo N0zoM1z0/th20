@@ -23,7 +23,6 @@ HOST_SOURCES=[
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
     'src/EnemyStatePatternOpcode.cpp',
-    'src/EnemyStateTimeOpcode.cpp', 'src/EnemyStateCardOpcode.cpp',
     'src/EnemySpawning.cpp', 'src/Card.cpp', 'src/AnimationHandle.cpp', 'src/AnimationParameters.cpp', 'src/AnimationPackedColor.cpp', 'src/EclSelection.cpp', 'src/Session.cpp', 'src/SessionScore.cpp', 'src/ItemRewardPopupQueue.cpp',
     'src/EnemyControllerConstruction.cpp', 'src/EnemyInitialization.cpp', 'src/EnemyData.cpp', 'src/StoneEnemyRecord.cpp',
     'src/EnemyState.cpp', 'src/EnemyMovement.cpp', 'src/Enemy.cpp', 'src/PlayerRecord.cpp',
@@ -519,8 +518,6 @@ def main() -> None:
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
     pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
-    time_source=(ROOT/'src/EnemyStateTimeOpcode.cpp').read_text()
-    card_source=(ROOT/'src/EnemyStateCardOpcode.cpp').read_text()
     flags_clear=(ROOT/'src/EnemyStateAnimationFlagsClearOpcode.cpp').read_text()
     screen=(ROOT/'src/EnemyStateScreenOpcode.cpp').read_text()
     player_angle_source=(ROOT/'src/EnemyStatePlayerAngleOpcode.cpp').read_text()
@@ -612,8 +609,6 @@ def main() -> None:
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
     assert 'return source->select(this, name);' in ecl_manager_select
-    assert 'execute_enemy_time_opcode(*this, opcode)' in root
-    assert 'execute_enemy_card_opcode(*this, opcode)' in root
     assert 'case 503:' in root and 'execute_enemy_animation_flags_clear_opcode(*this)' in root
     assert '& 0x3fffu' in flags_clear and 'state.flags.word_00 &= ~bits' in flags_clear
     assert '(state.flags.word_00 & 0x20u) == 0' in flags_clear
@@ -761,13 +756,9 @@ def main() -> None:
     assert selected_position_source.count('enemy->position_ref()')==2
     assert selected_position_source.count('state.position_ref()')==2
     assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
-    assert 'state.context->laser_controller()->reset_all_lasers()' in time_source
-    card_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',card_source)]
-    assert set(card_labels)=={523,536,537,561,562},card_labels
-    time_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',time_source)]
-    assert set(time_labels)=={538,539,540,541,542,574},time_labels
+    assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,time_source,card_source,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -775,8 +766,6 @@ def main() -> None:
              '/arch:SSE2','/fp:precise','/sdl','/EHsc']
     for source,obj in (
         ('src/EnemyStatePatternOpcode.cpp','build/core210-canonical/EnemyStatePatternOpcode.obj'),
-        ('src/EnemyStateTimeOpcode.cpp','build/core214-canonical/EnemyStateTimeOpcode.obj'),
-        ('src/EnemyStateCardOpcode.cpp','build/core215-canonical/EnemyStateCardOpcode.obj'),
         ('src/EnemyStateAnimationFlagsClearOpcode.cpp','build/core217-canonical/EnemyStateAnimationFlagsClearOpcode.obj'),
         ('src/EnemyStateScreenOpcode.cpp','build/core218-canonical/EnemyStateScreenOpcode.obj'),
         ('src/EnemyStateExecuteOpcode.cpp','build/core209-canonical/EnemyStateExecuteOpcode.obj'),

@@ -17,8 +17,7 @@
 #include "WeaponStoneInfo.hpp"
 #include "EnemyStatePatternOpcode.hpp"
 #include "PlayerRecord.hpp"
-#include "EnemyStateTimeOpcode.hpp"
-#include "EnemyStateCardOpcode.hpp"
+#include "ClockScalar.hpp"
 #include "HudGauge.hpp"
 #include "EnemyStateDialogueOpcode.hpp"
 #include "AnimationFile.hpp"
@@ -44,7 +43,7 @@
 
 namespace th20 {
 
-extern const float native_two, native_three, native_four, native_pi_56e0f0;
+extern const float native_one, native_two, native_three, native_four, native_pi_56e0f0;
 extern const float native_progress_mesh_alpha_fade_span_02_56fbf8;
 extern const float native_negative_pi_56e0f8, native_screen_half_2_56c8d0;
 extern const float native_screen_top_16_56cd90, native_zero_56e0e8;
@@ -1306,9 +1305,28 @@ int EnemyState::execute_opcode() {
         timer_a8 = 0;
         break;
     }
-    case 523: case 536: case 537: case 561: case 562:
-        execute_enemy_card_opcode(*this, opcode);
+    case 562: {
+        auto* receiver = &health;
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        receiver->set_scaled_enabled(value);
         break;
+    }
+    case 523:
+        context->card()->finish_spell();
+        health.set_scaled_enabled(0);
+        break;
+    case 536:
+        context->card()->request_flag_3();
+        break;
+    case 537:
+        context->card()->request_flag_4();
+        break;
+    case 561: {
+        auto* receiver = context->card();
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        receiver->set_flag_8(value);
+        break;
+    }
     // field_50 selects the operand, but out-of-range selectors use the
     // last operand. Each arm resolves its destination after reading the value.
     case 529:
@@ -1447,9 +1465,39 @@ int EnemyState::execute_opcode() {
         }
         }
         break;
-    case 538: case 539: case 540: case 541: case 542: case 574:
-        execute_enemy_time_opcode(*this, opcode);
+    case 538: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_04 = (flags.word_04 & ~0x800u) | ((value & 1u) << 11);
         break;
+    }
+    case 539:
+        context->laser_controller()->reset_all_lasers();
+        break;
+    case 540: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_04 = (flags.word_04 & ~0x1000u) | ((value & 1u) << 12);
+        field_54 = integer_argument(1);
+        field_58 = field_28;
+        flags.word_04 &= ~0x2000u;
+        flags.word_00 &= ~1u;
+        break;
+    }
+    case 541:
+        default_timer_clock.set(float_argument(0));
+        break;
+    case 542: {
+        const auto first = integer_argument(0);
+        const auto second = integer_argument(1);
+        const auto third = integer_argument(2);
+        const auto fourth = integer_argument(3);
+        auto* receiver = entity;
+        const float amount = session.mode() == 0 ? static_cast<float>(first)
+            : session.mode() == 1 ? static_cast<float>(second)
+            : session.mode() == 2 ? static_cast<float>(third)
+            : static_cast<float>(fourth);
+        receiver->subtract_time(amount);
+        break;
+    }
     case 549:
         execute_enemy_membership_opcode(*this, opcode);
         break;
@@ -1615,6 +1663,10 @@ int EnemyState::execute_opcode() {
     case 560:
         if (entity->defeat())
             return 1;
+        break;
+    case 574:
+        if (((flags.word_08 >> 6) & 1u) == 0)
+            entity->subtract_time(native_one);
         break;
     // Reserved 569 uses the same exit as an unassigned opcode.
     case 569:

@@ -56,9 +56,10 @@ passed. The queued parameter group is now inline too, with 34 ordered
 calls and native field stores. The 21 control/state cases are inline
 as well. Controller and frontend cases now use the native shared -1 exit
 where needed. The 19-byte health reference used by 527 is exact, and the
-`EnemyState.hpp` closure passed 262 units in 66 providers. The 30,332-byte
-root, cleanup frame and 134 primary pointers remain nonexact. Next:
-the time and Card state paths, starting with opcode 542.
+`EnemyState.hpp` closure passed 262 units in 66 providers. The time and
+Card state cases are inline, with 574 restored as a fallthrough into the
+shared zero exit. The 31,204-byte root, cleanup frame and 143 primary
+pointers remain nonexact. Next: the remaining EnemyPattern block.
 
 ## Completed focus — Animation::update VM Boss
 

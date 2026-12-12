@@ -1,9 +1,7 @@
 # CORE/RECON-1202 — Card spell and scaled-health opcode callers
 
-Five original Enemy inline cases now route through
-`src/EnemyStateCardOpcode.cpp`:
-
-`523, 536, 537, 561, 562`.
+The five Card and health cases now live in `src/EnemyStateExecuteOpcode.cpp`.
+See [the dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-time-and-card-state-cases).
 
 They are bounded caller branches in the incomplete 41,967B Enemy root, not
 standalone native functions. The parent remains NONEXACT and receives no new
@@ -24,7 +22,7 @@ calls in original order.
 | 561 | `0x00494441` | 66 | 14 | `0x00411700`, `0x004AB080`, `0x0049CA10` |
 | 562 | `0x00494398` | 49 | 11 | `0x004AB080`, `0x0049C360` |
 
-Combined scope: **235 native bytes, 52 x86 heads and 11 direct E8 calls**.
+Combined scope: **235 native bytes, 52 x86 heads and 12 direct E8 calls**.
 
 ## Restored caller behavior
 

@@ -17,8 +17,6 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "LockRegistry.hpp"
 #include "EnemyStatePatternOpcode.hpp"
-#include "EnemyStateTimeOpcode.hpp"
-#include "EnemyStateCardOpcode.hpp"
 #include "HudGauge.hpp"
 #include "SoundInf.hpp"
 #include "SecureCrt.hpp"

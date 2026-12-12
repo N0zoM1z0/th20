@@ -416,5 +416,17 @@ The `EnemyState.hpp` closure passed 261 prior units plus the getter in
 66 providers. The 30,332-byte root has 134 primary destinations and is
 not yet exact. Private proof: `.analysis/gpt62-enemy-dispatch/control-stage/gauge-health/`.
 
-Next: restore the time and Card state paths, including the 268-byte ranked
-timer subtraction in opcode 542.
+## Inline time and Card state cases
+
+The eleven cases cover 859 native bytes and preserve all 28 direct call
+roles. Opcode 542 reads its four operands in order, saves the Enemy
+receiver, and calls the Session mode selector independently on each
+conditional path. Opcode 574 uses the native 1.0 value and again falls
+through from its final NOP into the shared zero exit, rather than
+introducing an extra jump. The Card finish and health-scale paths
+retain their distinct owner updates.
+
+The 31,204-byte root has 143 primary destinations. Only the root was
+rebuilt, and no canonical unit was affected. Evidence:
+`.analysis/gpt62-enemy-dispatch/time-card-stage/`.
+Next: the remaining EnemyPattern cases, still grouped under a split route.

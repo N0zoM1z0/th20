@@ -1,9 +1,8 @@
 # CORE/RECON-1201 — Enemy timer, mode flags and runtime-time opcodes
 
-The partial Enemy opcode root now routes five more original cases through
-`src/EnemyStateTimeOpcode.cpp`:
-
-`538, 540, 541, 542, 574`.
+The five timer and mode cases now live in `src/EnemyStateExecuteOpcode.cpp`.
+The pinned dispatcher also restores 574's fallthrough into the shared
+zero return. See [the dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-time-and-card-state-cases).
 
 They are bounded inline branches of the 41,967B `EnemyState::execute_opcode`
 parent, not standalone functions. The parent remains incomplete/NONEXACT and
