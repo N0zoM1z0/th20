@@ -41,17 +41,17 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. The pinned root now reproduces all 704 primary selector
 bytes and all 174 destination groups, but the primary pointers still
-target a different body layout. The 39,352-byte COFF contribution and
+target a different body layout. The 41,308-byte COFF contribution and
 cleanup frame remain nonexact. The four secondary tables have matching
 operands; the [dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 records the remaining frame, code and relocation work.
 
-The latest step recovered 502/503's fourteen bitfield writes and separated
-341–343. The `EnemyState.hpp` closure passed 262 strict units in 66 objects;
-one directly used stale Animation handle provider also passed. The
-canonical Bullet command object's code, data and relocations were unchanged.
-Next: the remaining animation creation wrappers, starting at 316, 306 and
-313. Rebuild only that root and any directly affected providers.
+The 502/503 bitfield change passed the `EnemyState.hpp` closure (262 units
+in 66 objects); the canonical Bullet command emission was unchanged.
+The four animation creation cases are now inline and reacquire the
+vector entry after spawn. The exact 303 owner and the two directly used
+stale Animation providers passed scoped replay. Fifteen wrapper routes
+remain. Next: the effect creation cases, starting with 338 and 315.
 
 ## Completed focus — Animation::update VM Boss
 

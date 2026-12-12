@@ -60,14 +60,10 @@ static_assert(offsetof(ShotParameters, speed_step) == 0x20);
 static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
 
-int execute_enemy_animation_secondary_opcode(EnemyState& state);
-int execute_enemy_animation_state_opcode(EnemyState& state);
 int execute_enemy_animation_effect_flag2_opcode(EnemyState& state);
 int execute_enemy_animation_effect_spawn_opcode(EnemyState& state);
 int execute_enemy_animation_effect_flag2_handle_opcode(EnemyState& state);
 int execute_enemy_animation_effect_rotate_opcode(EnemyState& state);
-int execute_enemy_animation_spawn_mapped(EnemyState& state);
-int execute_enemy_animation_spawn_primary_from_field(EnemyState& state);
 int execute_enemy_animation_link_offset_opcode(EnemyState& state);
 int execute_enemy_animation_link_parent_opcode(EnemyState& state);
 int execute_enemy_animation_state_selectors_opcode(EnemyState& state);
@@ -116,12 +112,98 @@ int EnemyState::execute_opcode() {
     // Native case 2 is the complete animation-link creation operation.
     case 303:
         return spawn_animation();
-    // Native case 3 (306) creates the secondary animation and publishes its
-    // state only for link zero; case 7 (313) uses field_28 + 5 as its script.
-    case 306:
-        return execute_enemy_animation_secondary_opcode(*this);
-    case 313:
-        return execute_enemy_animation_state_opcode(*this);
+    case 306: {
+        const auto index = integer_argument(0);
+        const auto script = integer_argument(1);
+        if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
+            animations.resize(static_cast<std::uint32_t>(index) + 1u);
+        animations[index].handle.retire();
+        auto* owner = context->enemy_controller();
+        const auto file_index = field_1c;
+        auto* file = owner->animation_file(file_index);
+        const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_34) + 7u);
+        animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        auto* animation = animations[index].handle.resolve();
+        if (index == 0) {
+            vector_170.x = animation->height();
+            vector_170.y = animation->width();
+        }
+        if (flags.fields_00.bit_5)
+            animations[index].clear_flag0_recursively();
+        if (index == 0) {
+            flags.word_04 |= 0x10u;
+            field_28 = script;
+            field_2c = 0;
+            field_24 = script;
+            field_20 = field_1c;
+        }
+        break;
+    }
+    case 318: {
+        animations[0].handle.retire();
+        auto* owner = context->enemy_controller();
+        const auto file_index = field_1c;
+        auto* file = owner->animation_file(file_index);
+        const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_34) + 7u);
+        const auto script = field_28;
+        animations[0].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        field_2c = 0;
+        field_24 = field_28;
+        field_20 = field_1c;
+        flags.word_04 &= ~0x10u;
+        break;
+    }
+    case 313: {
+        const auto index = integer_argument(0);
+        if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
+            animations.resize(static_cast<std::uint32_t>(index) + 1u);
+        animations[index].handle.retire();
+        auto* owner = context->enemy_controller();
+        const auto file_index = field_1c;
+        auto* file = owner->animation_file(file_index);
+        const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_34) + 7u);
+        const auto script = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_28) + 5u);
+        animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        auto* animation = animations[index].handle.resolve();
+        if (index == 0) {
+            vector_170.x = animation->height();
+            vector_170.y = animation->width();
+        }
+        if (flags.fields_00.bit_5)
+            animations[index].clear_flag0_recursively();
+        break;
+    }
+    case 316: {
+        const auto index = integer_argument(0);
+        const auto selector = integer_argument(1);
+        if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
+            animations.resize(static_cast<std::uint32_t>(index) + 1u);
+        animations[index].handle.retire();
+        if (selector >= 0) {
+            auto* owner = context->enemy_controller();
+            const auto file_index = field_1c;
+            auto* file = owner->animation_file(file_index);
+            const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_34) + 7u);
+            const auto script = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_28) +
+                static_cast<std::uint32_t>(selector) + 5u);
+            animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        } else {
+            auto* owner = context->enemy_controller();
+            const auto file_index = field_1c;
+            auto* file = owner->animation_file(file_index);
+            const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_34) + 7u);
+            const auto script = field_28;
+            animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        }
+        auto* animation = animations[index].handle.resolve();
+        if (index == 0) {
+            vector_170.x = animation->height();
+            vector_170.y = animation->width();
+        }
+        if (flags.fields_00.bit_5)
+            animations[index].clear_flag0_recursively();
+        break;
+    }
     // EffectInfo-published animation handles: 307/315 use flag-2 positioned
     // spawn, 314 uses positioned flag-zero spawn, and 308 uses null position.
     case 307:
@@ -132,10 +214,6 @@ int EnemyState::execute_opcode() {
         return execute_enemy_animation_effect_spawn_opcode(*this);
     case 315:
         return execute_enemy_animation_effect_rotate_opcode(*this);
-    // The field_28-based animation selector has distinct negative and
-    // nonnegative branches.
-    case 316:
-        return execute_enemy_animation_spawn_mapped(*this);
     case 317: {
         const std::int32_t index = integer_argument(0);
         auto& link = animations[index];
@@ -143,8 +221,6 @@ int EnemyState::execute_opcode() {
         link.handle.interrupt(event);
         break;
     }
-    case 318:
-        return execute_enemy_animation_spawn_primary_from_field(*this);
     case 320:
         return execute_enemy_animation_link_offset_opcode(*this);
     case 322:

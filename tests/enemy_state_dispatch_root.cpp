@@ -637,14 +637,10 @@ std::int32_t FrontInf::dialogue_ready() {
     ++front_dialogue_ready_calls;
     return front_dialogue_ready ? 1 : 0;
 }
-int execute_enemy_animation_secondary_opcode(EnemyState&) { return 0; }
-int execute_enemy_animation_state_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_effect_flag2_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_effect_spawn_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_effect_flag2_handle_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_effect_rotate_opcode(EnemyState&) { return 0; }
-int execute_enemy_animation_spawn_mapped(EnemyState&) { return 0; }
-int execute_enemy_animation_spawn_primary_from_field(EnemyState&) { return 0; }
 int execute_enemy_animation_link_offset_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_link_parent_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_state_selectors_opcode(EnemyState&) { return 0; }

@@ -537,7 +537,21 @@ refreshing its stale receipt. The Bullet command object's code, data and
 relocations did not change. Evidence:
 `.analysis/gpt62-enemy-dispatch/animation-flags-stage/`.
 
-There are nineteen direct-return wrapper routes left. The largest are
-316 (698 bytes), 306 (572 bytes) and 313 (474 bytes). They reacquire
-animation vector entries after spawning instead of holding the old
-entry reference across the call.
+## Inline animation creation and link publication
+
+The 316, 306, 313 and 318 cases now reacquire the animation vector entry
+after spawning instead of caching it across the call. Both signed arms
+of 316 have their own file selection, spawn and link publication. Opcode
+306 resolves the new handle and checks the flag-zero gate before setting
+the secondary identity on link zero.
+
+The pinned root preserves 57 ordered calls and the state store order in
+2,036 native bytes. With stack and relocation operands compared by role,
+the remaining encoding differences in these cases are three missing NOPs
+after the retire call (306/313/318) and the relative displacements shifted
+by them. The callable 303 owner still matches all 398 bytes; the two stale
+Animation providers passed 40 existing units. Evidence:
+`.analysis/gpt62-enemy-dispatch/animation-create-stage/`.
+
+Fifteen helper routes remain. Next: the effect creation cases, starting
+with 338 and 315.
