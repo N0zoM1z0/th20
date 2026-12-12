@@ -1,10 +1,8 @@
 # CORE/RECON-1203 — Sound and dialogue-gate opcode callers
 
-Two original inline cases now route through
-`src/EnemyStateFrontendOpcode.cpp`: opcodes **516** and **519**. They are
-bounded caller fragments in the incomplete 41,967B Enemy root, not standalone
-native functions; the parent remains NONEXACT and receives no exact-byte
-credit or new match unit.
+Opcodes **516** and **519** now live directly in
+`src/EnemyStateExecuteOpcode.cpp`. In the pinned build, 519 shares the
+native -1 epilogue path with 520. The dispatcher remains nonexact.
 
 ## Original native CFGs
 

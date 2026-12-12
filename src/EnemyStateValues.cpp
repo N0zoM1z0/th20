@@ -2,6 +2,10 @@
 
 namespace th20 {
 
+EnemyHealth& EnemyState::health_ref() {
+    return health;
+}
+
 EnemyHandle EnemyState::identifier_value() const {
     return identifier;
 }

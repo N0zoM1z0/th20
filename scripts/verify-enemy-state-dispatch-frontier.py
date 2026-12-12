@@ -23,7 +23,7 @@ HOST_SOURCES=[
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
     'src/EnemyStatePatternOpcode.cpp',
-    'src/EnemyStateControllerManagementOpcode.cpp', 'src/EnemyStateTimeOpcode.cpp', 'src/EnemyStateCardOpcode.cpp', 'src/EnemyStateFrontendOpcode.cpp',
+    'src/EnemyStateTimeOpcode.cpp', 'src/EnemyStateCardOpcode.cpp',
     'src/EnemySpawning.cpp', 'src/Card.cpp', 'src/AnimationHandle.cpp', 'src/AnimationParameters.cpp', 'src/AnimationPackedColor.cpp', 'src/EclSelection.cpp', 'src/Session.cpp', 'src/SessionScore.cpp', 'src/ItemRewardPopupQueue.cpp',
     'src/EnemyControllerConstruction.cpp', 'src/EnemyInitialization.cpp', 'src/EnemyData.cpp', 'src/StoneEnemyRecord.cpp',
     'src/EnemyState.cpp', 'src/EnemyMovement.cpp', 'src/Enemy.cpp', 'src/PlayerRecord.cpp',
@@ -519,10 +519,8 @@ def main() -> None:
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
     pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
-    management=(ROOT/'src/EnemyStateControllerManagementOpcode.cpp').read_text()
     time_source=(ROOT/'src/EnemyStateTimeOpcode.cpp').read_text()
     card_source=(ROOT/'src/EnemyStateCardOpcode.cpp').read_text()
-    frontend_source=(ROOT/'src/EnemyStateFrontendOpcode.cpp').read_text()
     flags_clear=(ROOT/'src/EnemyStateAnimationFlagsClearOpcode.cpp').read_text()
     screen=(ROOT/'src/EnemyStateScreenOpcode.cpp').read_text()
     player_angle_source=(ROOT/'src/EnemyStatePlayerAngleOpcode.cpp').read_text()
@@ -613,11 +611,9 @@ def main() -> None:
     assert '*entity->current_instruction()' in root
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
-    assert 'execute_enemy_controller_management_opcode(*this, opcode, result)' in root
     assert 'return source->select(this, name);' in ecl_manager_select
     assert 'execute_enemy_time_opcode(*this, opcode)' in root
     assert 'execute_enemy_card_opcode(*this, opcode)' in root
-    assert 'execute_enemy_frontend_opcode(*this, opcode, result)' in root
     assert 'case 503:' in root and 'execute_enemy_animation_flags_clear_opcode(*this)' in root
     assert '& 0x3fffu' in flags_clear and 'state.flags.word_00 &= ~bits' in flags_clear
     assert '(state.flags.word_00 & 0x20u) == 0' in flags_clear
@@ -752,17 +748,12 @@ def main() -> None:
     assert 'state.pattern.drop(origin, bomb_mark)' in pattern
     control_labels=(500,501,504,505,511,512,513,515,526,535,543,544,546,547,552,557,558,559,563,564,566)
     assert all(f'    case {opcode}:' in root for opcode in control_labels)
-    management_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',management)]
-    assert set(management_labels)=={520,525,545,565,573},management_labels
-    assert 'result = -1;' in management
-    frontend_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',frontend_source)]
-    assert set(frontend_labels)=={516,519,527,534,548},frontend_labels
-    assert 'result = -1;' in frontend_source
-    case527=frontend_source[frontend_source.index('case 527:'):frontend_source.index('case 534:')]
-    assert case527.index('float_argument(1)') < case527.index('integer_argument(2)') < case527.index('state.health.field_04') < case527.index('integer_argument(0)') < case527.index('state.field_270') < case527.index('set_boss_gauge')
-    case534=frontend_source[frontend_source.index('case 534:'):frontend_source.index('case 548:')]
-    assert case534.index('integer_argument(0)') < case534.index('set_field_180')
-    assert 'case 548:' in frontend_source and 'current_front->show_stage_title()' in frontend_source
+    assert all(f'    case {opcode}:' in root for opcode in (516,519,520,525,527,534,545,548,565,573))
+    case527 = root[root.index('case 527:'):root.index('case 534:')]
+    operands = ('float_argument(1)', 'integer_argument(2)', 'health_ref().initial_health_value()',
+                'integer_argument(0)', 'field_270', 'set_boss_gauge')
+    positions = [case527.index(name) for name in operands]
+    assert positions == sorted(positions)
     assert 'case 569:\n    default:\n        break;' in root
     assert all(f'    case {opcode}:' not in root for opcode in (17, 21, 25, 45, 260))
     selected_position_source=root[root.index('int execute_enemy_selected_position_opcode'):root.index('int EnemyState::execute_opcode')]
@@ -776,7 +767,7 @@ def main() -> None:
     time_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',time_source)]
     assert set(time_labels)=={538,539,540,541,542,574},time_labels
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,management,time_source,card_source,frontend_source,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,time_source,card_source,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -784,10 +775,8 @@ def main() -> None:
              '/arch:SSE2','/fp:precise','/sdl','/EHsc']
     for source,obj in (
         ('src/EnemyStatePatternOpcode.cpp','build/core210-canonical/EnemyStatePatternOpcode.obj'),
-        ('src/EnemyStateControllerManagementOpcode.cpp','build/core213-canonical/EnemyStateControllerManagementOpcode.obj'),
         ('src/EnemyStateTimeOpcode.cpp','build/core214-canonical/EnemyStateTimeOpcode.obj'),
         ('src/EnemyStateCardOpcode.cpp','build/core215-canonical/EnemyStateCardOpcode.obj'),
-        ('src/EnemyStateFrontendOpcode.cpp','build/core216-canonical/EnemyStateFrontendOpcode.obj'),
         ('src/EnemyStateAnimationFlagsClearOpcode.cpp','build/core217-canonical/EnemyStateAnimationFlagsClearOpcode.obj'),
         ('src/EnemyStateScreenOpcode.cpp','build/core218-canonical/EnemyStateScreenOpcode.obj'),
         ('src/EnemyStateExecuteOpcode.cpp','build/core209-canonical/EnemyStateExecuteOpcode.obj'),

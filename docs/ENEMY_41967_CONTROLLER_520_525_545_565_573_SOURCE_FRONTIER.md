@@ -1,7 +1,7 @@
 # CORE/RECON-1200 — EnemyController selection and clear opcode callers
 
-The partial 41,967B EnemyState opcode root now routes five original inline
-cases through `src/EnemyStateControllerManagementOpcode.cpp`:
+The five controller cases now live directly in
+`src/EnemyStateExecuteOpcode.cpp`:
 
 `520, 525, 545, 565, 573`.
 
@@ -25,7 +25,7 @@ selector, pointer, extent, final instruction boundary and ordered E8 targets.
 | 565 | `0x00491F0A` | 30 | 7 | `0x00412730`, `0x004A4C20` |
 | 573 | `0x00491F28` | 30 | 7 | `0x00412730`, `0x004A4E30` |
 
-Combined scope: **289 native bytes, 65 x86 heads and 17 direct E8 calls**.
+Combined scope: **289 native bytes, 65 x86 heads and 15 direct E8 calls**.
 
 ## Restored caller semantics and reused large leaves
 

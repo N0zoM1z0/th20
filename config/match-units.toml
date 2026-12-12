@@ -15596,6 +15596,16 @@ relocations = [
   { offset = 518, type = "REL32", symbol = "@__security_check_cookie@4", target = 5515758 },
 ]
 
+[units.enemy_state_health_ref]
+source = "src/EnemyStateValues.cpp"
+object = "build/gpt62-enemy-dispatch/EnemyStateValues.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyState::health_ref"]
+symbol = "?health_ref@EnemyState@th20@@QAEAAUEnemyHealth@2@XZ"
+target_address = 0x00498F50
+size = 19
+relocations = []
+
 [units.enemy_state_identifier_value]
 source = "src/EnemyStateValues.cpp"
 object = "build/gpt62-enemy-dispatch/EnemyStateValues.obj"

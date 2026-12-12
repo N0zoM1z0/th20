@@ -399,4 +399,22 @@ The pinned build preserves all 52 ordered calls and the original
 non-stack store offsets. The primary table now has 126 destinations.
 Only the 29,760-byte root was rebuilt; no exact provider was affected.
 Evidence: `.analysis/gpt62-enemy-dispatch/control-stage/`.
-Next: the controller selection and clear family 520/525/545/565/573.
+
+## Inline controller and frontend calls
+
+The controller and frontend groups now have ten native paths in the root.
+The 640 native bytes retain all 29 calls, including three independent
+selected-slot lookups in 520 and two live frontend reads in 519. Both
+conditions return -1 directly to the common epilogue without loading
+a helper result from the stack.
+
+Opcode 527 now obtains the health reference at `0x00498F50` before
+calling the folded signed initial-health getter at `0x0040FF90`. It still
+reads the gauge marker after forming the fraction. The distinct
+19-byte reference getter at EnemyState+0x18C is canonical exact.
+The `EnemyState.hpp` closure passed 261 prior units plus the getter in
+66 providers. The 30,332-byte root has 134 primary destinations and is
+not yet exact. Private proof: `.analysis/gpt62-enemy-dispatch/control-stage/gauge-health/`.
+
+Next: restore the time and Card state paths, including the 268-byte ranked
+timer subtraction in opcode 542.

@@ -17,10 +17,9 @@
 #include "WeaponStoneInfo.hpp"
 #include "EnemyStatePatternOpcode.hpp"
 #include "PlayerRecord.hpp"
-#include "EnemyStateControllerManagementOpcode.hpp"
 #include "EnemyStateTimeOpcode.hpp"
 #include "EnemyStateCardOpcode.hpp"
-#include "EnemyStateFrontendOpcode.hpp"
+#include "HudGauge.hpp"
 #include "EnemyStateDialogueOpcode.hpp"
 #include "AnimationFile.hpp"
 #include "Card.hpp"
@@ -1222,16 +1221,54 @@ int EnemyState::execute_opcode() {
     case 572:
         execute_enemy_pattern_opcode(*this, opcode);
         break;
-    case 516: case 519: case 527: case 534: case 548: {
-        std::int32_t result = 0;
-        execute_enemy_frontend_opcode(*this, opcode, result);
-        return result;
+    case 516: {
+        const float x = position_ref().x;
+        const auto id = integer_argument(0);
+        process_sound.request_effect_at(id, x);
+        break;
     }
-    case 520: case 525: case 545: case 565: case 573: {
-        std::int32_t result = 0;
-        execute_enemy_controller_management_opcode(*this, opcode, result);
-        return result;
+    case 519:
+        if (current_front->has_dialogue() && !current_front->dialogue_ready())
+            return -1;
+        break;
+    case 527: {
+        const float numerator = float_argument(1);
+        const auto value = integer_argument(2);
+        const float fraction = numerator / static_cast<float>(health_ref().initial_health_value());
+        const auto marker = integer_argument(0);
+        const auto boss = field_270;
+        current_front->set_boss_gauge(boss, marker, fraction, value);
+        break;
     }
+    case 534: {
+        const auto value = integer_argument(0);
+        current_front->set_field_180(value);
+        break;
+    }
+    case 548:
+        current_front->show_stage_title();
+        break;
+    case 520:
+        if (context->enemy_controller()->selected(0) ||
+            context->enemy_controller()->selected(1) ||
+            context->enemy_controller()->selected(2))
+            return -1;
+        break;
+    case 525:
+        context->enemy_controller()->clear();
+        break;
+    case 545: {
+        auto* receiver = context->enemy_controller();
+        const auto value = integer_argument(0);
+        receiver->clear_matching(value);
+        break;
+    }
+    case 565:
+        context->enemy_controller()->clear_variant_565();
+        break;
+    case 573:
+        context->enemy_controller()->clear_variant_573();
+        break;
     case 522: case 528: case 531: case 532: case 533: {
         char decoded[128]{};
         const auto* input = reinterpret_cast<const char*>(&instruction) + 0x20;

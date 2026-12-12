@@ -54,9 +54,11 @@ was found. Script cases 632 and 800–802 are now inline with all 35
 ordered calls. Their missing 40-byte selection receipt was rebuilt and
 passed. The queued parameter group is now inline too, with 34 ordered
 calls and native field stores. The 21 control/state cases are inline
-as well, including both selection paths in 512. The 29,760-byte root,
-cleanup frame and 126 primary pointers remain nonexact. Next: controller
-selection and clear cases 520/525/545/565/573.
+as well. Controller and frontend cases now use the native shared -1 exit
+where needed. The 19-byte health reference used by 527 is exact, and the
+`EnemyState.hpp` closure passed 262 units in 66 providers. The 30,332-byte
+root, cleanup frame and 134 primary pointers remain nonexact. Next:
+the time and Card state paths, starting with opcode 542.
 
 ## Completed focus — Animation::update VM Boss
 

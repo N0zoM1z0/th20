@@ -124,6 +124,7 @@ struct EnemyState {
     int update_movements();
     void update_mesh();
     Vector3& position_ref();
+    EnemyHealth& health_ref();
     // Partial natural-C++ entry for the 41,967B 0x48C010 opcode boss.
     // Movement 400-448 and independently reconstructed opcode families are
     // wired; the remaining inline switch cases are still an open frontier.

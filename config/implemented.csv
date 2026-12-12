@@ -3052,3 +3052,4 @@ th20::EnemyMotionInterpolation::set_axis_mode
 th20::Motion::set_ellipse_angle
 th20::Motion::set_motion_x
 th20::Motion::set_motion_y
+th20::EnemyState::health_ref
