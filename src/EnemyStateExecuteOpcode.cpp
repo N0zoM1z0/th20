@@ -154,13 +154,16 @@ int EnemyState::execute_opcode() {
 
         if (field_254 >= 0) {
             const float distance = geometry::squared_distance_xy(vector_6c, position_ref());
-            const float direction = native_progress_mesh_alpha_fade_span_02_56fbf8 *
-                    native_progress_mesh_alpha_fade_span_02_56fbf8 > distance
-                ? native_negative_pi_56e0f8 / native_screen_half_2_56c8d0
-                : geometry::direction_xy(vector_6c, position_ref());
+            float direction;
+            if (native_progress_mesh_alpha_fade_span_02_56fbf8 *
+                    native_progress_mesh_alpha_fade_span_02_56fbf8 > distance)
+                direction = native_negative_pi_56e0f8 / native_screen_half_2_56c8d0;
+            else
+                direction = geometry::direction_xy(vector_6c, position_ref());
 
             auto* owner = context->enemy_controller();
-            auto* file = owner->animation_file(field_258);
+            const auto file_index = field_258;
+            auto* file = owner->animation_file(file_index);
             auto& position = position_ref();
             const auto script = field_254;
             (void)file->spawn(nullptr, script, position, direction, 3, nullptr);
@@ -870,8 +873,15 @@ int EnemyState::execute_opcode() {
         }
 
         const int mode = integer_argument(1);
-        end.x = angle;
-        end.y = 0.0f;
+        // The native random-heading case retains separate mode paths even
+        // though both use the same heading and zero speed endpoint.
+        if (mode != 7) {
+            end.x = angle;
+            end.y = 0.0f;
+        } else {
+            end.x = angle;
+            end.y = 0.0f;
+        }
         const Vector2 start(angle, float_argument(2));
         heading.set_duration(integer_argument(0));
         heading.set_mode(mode);
@@ -1006,11 +1016,9 @@ int EnemyState::execute_opcode() {
             field_284 = 0;
         }
         break;
-    case 557: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_00 = (flags.word_00 & ~0x1000u) | ((value & 1u) << 12);
+    case 557:
+        flags.fields_00.bit_12 = static_cast<std::uint32_t>(integer_argument(0));
         break;
-    }
     case 558:
         field_38 = float_argument(0);
         break;
@@ -1087,15 +1095,14 @@ int EnemyState::execute_opcode() {
         receiver.set_radii(x, y);
         break;
     }
-    case 509: {
-        if (session.field_70_is_two())
-            break;
-        auto& receiver = pattern;
-        const bool bomb_mark = entity->bomb_drop_disabled();
-        const auto& origin = position_ref();
-        receiver.drop(origin, bomb_mark);
+    case 509:
+        if (!session.field_70_is_two()) {
+            auto& receiver = pattern;
+            const bool bomb_mark = entity->bomb_drop_disabled();
+            const auto& origin = position_ref();
+            receiver.drop(origin, bomb_mark);
+        }
         break;
-    }
     case 556: {
         auto& receiver = pattern;
         const bool bomb_mark = entity->bomb_drop_disabled();
@@ -1607,15 +1614,14 @@ int EnemyState::execute_opcode() {
         break;
     case 522: case 528: case 531: case 532: case 533: {
         char decoded[128]{};
-        const auto* input = reinterpret_cast<const char*>(&instruction) + 0x20;
-        const auto& length = *reinterpret_cast<const std::int32_t*>(
-            reinterpret_cast<const char*>(&instruction) + 0x1c);
+        const auto* input = reinterpret_cast<const char*>(
+            &reinterpret_cast<const std::int32_t*>(&instruction + 1)[4]);
         std::uint8_t key = 0x77;
         std::uint8_t step = 7;
-        for (std::int32_t i = 0; i < length; ++i) {
+        for (std::int32_t i = 0; i < reinterpret_cast<const std::int32_t*>(&instruction + 1)[3]; ++i) {
             decoded[i] = static_cast<char>(*input ^ key);
             ++input;
-            key += step;
+            key = static_cast<std::uint8_t>(key + step);
             step += 0x10u;
         }
 
@@ -1698,6 +1704,8 @@ int EnemyState::execute_opcode() {
         break;
     case 703: {
         LaserType1Parameters laser;
+        // The native case leaves the optional factory result destination unset.
+        std::int32_t* handle_destination = nullptr;
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
 
@@ -1728,11 +1736,14 @@ int EnemyState::execute_opcode() {
         laser.handle = static_cast<std::uint32_t>(integer_argument(1));
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
-        (void)context->laser_controller()->create_laser(1, &laser);
+        const auto created_handle = context->laser_controller()->create_laser(1, &laser);
+        if (handle_destination)
+            *handle_destination = created_handle;
     }
         break;
     case 713: {
         LaserType3Parameters laser;
+        std::int32_t* handle_destination = nullptr;
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
 
@@ -1752,7 +1763,9 @@ int EnemyState::execute_opcode() {
         laser.handle = static_cast<std::uint32_t>(integer_argument(1));
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
-        (void)context->laser_controller()->create_laser(3, &laser);
+        const auto created_handle = context->laser_controller()->create_laser(3, &laser);
+        if (handle_destination)
+            *handle_destination = created_handle;
     }
         break;
     case 711: {
@@ -2042,8 +2055,7 @@ int EnemyState::execute_opcode() {
             if (slot == field_270 || !target)
                 continue;
             if (target->state_value().phases[phase_index].life >= 0) {
-                const auto* script = target->state_value().phases[phase_index].script;
-                if (script) {
+                if (static_cast<const char*>(target->state_value().phases[phase_index].script)) {
                     target->terminate_async();
                     target->reset();
                     target->select(target->state_value().phases[phase_index].script);

@@ -719,3 +719,19 @@ closure passed 1,989 strict units in 590 providers. The Bullet and
 Animation interpreter contributions remain exact. The root is 43,352 bytes
 with a `0x12C8` frame. Evidence:
 `.analysis/gpt62-enemy-dispatch/vector2-zero-stage/`.
+
+## Guarded results and remaining branch scopes
+
+Opcodes 703 and 713 keep the native factory result guard. The destination
+starts null, separately from the handle read from the script. All four
+Laser creation cases now match their native extents and instruction bytes
+outside the frame, resolved relocations and shared exit. The guard check
+also rejects the earlier object that discarded the result.
+
+The random-heading case retains the duplicated mode-7 endpoint writes.
+Card start reads its length directly from packet word three on each test;
+802 tests the phase script array address before restarting an Enemy.
+The animation, pattern and flag cases 555, 509 and 557 also regain their
+native extents. Only the root was rebuilt. It now emits 43,452 bytes, and
+the primary offsets and frame still differ. Evidence:
+`.analysis/gpt62-enemy-dispatch/vector2-zero-stage/local-*.log`.
