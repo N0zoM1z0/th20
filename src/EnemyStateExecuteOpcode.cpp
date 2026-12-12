@@ -15,7 +15,6 @@
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "WeaponStoneInfo.hpp"
-#include "EnemyStatePatternOpcode.hpp"
 #include "PlayerRecord.hpp"
 #include "ClockScalar.hpp"
 #include "HudGauge.hpp"
@@ -1216,9 +1215,50 @@ int EnemyState::execute_opcode() {
     case 544:
         field_30 = integer_argument(0);
         break;
-    case 506: case 507: case 508: case 509: case 510: case 556: case 567: case 568:
+    case 506:
+        pattern.clear_counts();
+        break;
+    case 507: {
+        const auto kind = static_cast<std::uint32_t>(integer_argument(0));
+        pattern.set_count(kind, static_cast<std::uint32_t>(integer_argument(1)));
+        break;
+    }
     case 572:
-        execute_enemy_pattern_opcode(*this, opcode);
+        pattern.set_bomb_kind(integer_argument(0));
+        break;
+    case 567: {
+        const auto kind = static_cast<std::uint32_t>(integer_argument(0));
+        pattern.set_extra_count(kind, static_cast<std::uint32_t>(integer_argument(1)));
+        break;
+    }
+    case 568:
+        pattern.set_duration(static_cast<std::uint32_t>(integer_argument(0)));
+        break;
+    case 508: {
+        auto& receiver = pattern;
+        const float y = float_argument(1);
+        const float x = float_argument(0);
+        receiver.set_radii(x, y);
+        break;
+    }
+    case 509: {
+        if (session.field_70_is_two())
+            break;
+        auto& receiver = pattern;
+        const bool bomb_mark = entity->bomb_drop_disabled();
+        const auto& origin = position_ref();
+        receiver.drop(origin, bomb_mark);
+        break;
+    }
+    case 556: {
+        auto& receiver = pattern;
+        const bool bomb_mark = entity->bomb_drop_disabled();
+        const auto& origin = position_ref();
+        receiver.drop(origin, bomb_mark);
+        break;
+    }
+    case 510:
+        pattern.set_base_kind(integer_argument(0));
         break;
     case 516: {
         const float x = position_ref().x;

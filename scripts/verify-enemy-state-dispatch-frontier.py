@@ -22,7 +22,6 @@ HOST_SOURCES=[
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
-    'src/EnemyStatePatternOpcode.cpp',
     'src/EnemySpawning.cpp', 'src/Card.cpp', 'src/AnimationHandle.cpp', 'src/AnimationParameters.cpp', 'src/AnimationPackedColor.cpp', 'src/EclSelection.cpp', 'src/Session.cpp', 'src/SessionScore.cpp', 'src/ItemRewardPopupQueue.cpp',
     'src/EnemyControllerConstruction.cpp', 'src/EnemyInitialization.cpp', 'src/EnemyData.cpp', 'src/StoneEnemyRecord.cpp',
     'src/EnemyState.cpp', 'src/EnemyMovement.cpp', 'src/Enemy.cpp', 'src/PlayerRecord.cpp',
@@ -517,7 +516,6 @@ def main() -> None:
 
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
-    pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
     flags_clear=(ROOT/'src/EnemyStateAnimationFlagsClearOpcode.cpp').read_text()
     screen=(ROOT/'src/EnemyStateScreenOpcode.cpp').read_text()
     player_angle_source=(ROOT/'src/EnemyStatePlayerAngleOpcode.cpp').read_text()
@@ -606,7 +604,6 @@ def main() -> None:
     assert 'pair_second_address' not in shared_queued_source
     assert 'x < native_speed_override_threshold' in shared_queued_source
     assert '*entity->current_instruction()' in root
-    assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
     assert 'return source->select(this, name);' in ecl_manager_select
     assert 'case 503:' in root and 'execute_enemy_animation_flags_clear_opcode(*this)' in root
@@ -737,10 +734,7 @@ def main() -> None:
         'execute_enemy_bullet_cancel_opcode',
     ):
         assert helper in root,helper
-    pattern_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',pattern)]
-    assert set(pattern_labels)=={506,507,508,509,510,556,567,568,572},pattern_labels
-    assert 'session.field_70_is_two()' in pattern
-    assert 'state.pattern.drop(origin, bomb_mark)' in pattern
+    assert all(f'    case {op}:' in root for op in (506,507,508,509,510,556,567,568,572))
     control_labels=(500,501,504,505,511,512,513,515,526,535,543,544,546,547,552,557,558,559,563,564,566)
     assert all(f'    case {opcode}:' in root for opcode in control_labels)
     assert all(f'    case {opcode}:' in root for opcode in (516,519,520,525,527,534,545,548,565,573))
@@ -758,14 +752,13 @@ def main() -> None:
     assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
     assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
     profile=['/nologo','/c','/std:c++20','/Od','/Ob0','/GS','/Gy','/Zl',
              '/arch:SSE2','/fp:precise','/sdl','/EHsc']
     for source,obj in (
-        ('src/EnemyStatePatternOpcode.cpp','build/core210-canonical/EnemyStatePatternOpcode.obj'),
         ('src/EnemyStateAnimationFlagsClearOpcode.cpp','build/core217-canonical/EnemyStateAnimationFlagsClearOpcode.obj'),
         ('src/EnemyStateScreenOpcode.cpp','build/core218-canonical/EnemyStateScreenOpcode.obj'),
         ('src/EnemyStateExecuteOpcode.cpp','build/core209-canonical/EnemyStateExecuteOpcode.obj'),

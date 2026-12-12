@@ -429,4 +429,15 @@ retain their distinct owner updates.
 The 31,204-byte root has 143 primary destinations. Only the root was
 rebuilt, and no canonical unit was affected. Evidence:
 `.analysis/gpt62-enemy-dispatch/time-card-stage/`.
-Next: the remaining EnemyPattern cases, still grouped under a split route.
+## Inline Pattern cases
+
+The 621-byte Pattern family is inline. In particular, 507 and 567 have
+separate raw and extra-count calls, 508 reads Y before X, and 509's
+two-player gate no longer shares the body of unconditional drop 556.
+The pinned root preserves all 23 native calls and the tested operand
+order. Only the root was rebuilt; no exact unit was affected.
+
+The 31,824-byte root has 151 primary destinations, with 34 opcodes
+still routed through split helpers. Next: the shared and writable
+queued-shot parameter families, including the separate 618 and 620
+polar/vector operations.

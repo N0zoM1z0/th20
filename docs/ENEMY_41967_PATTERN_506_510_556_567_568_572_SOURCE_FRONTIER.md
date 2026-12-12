@@ -1,9 +1,9 @@
 # CORE/RECON-1197 — EnemyPattern opcode cluster 506–510 / 556 / 567–568 / 572
 
-The original 41,967B `EnemyState::execute_opcode()` at `0x0048C010` contains
-nine independently routed EnemyPattern cases. They are now maintained as
-natural C++ in `src/EnemyStatePatternOpcode.cpp` and called from the partial
-whole-root entry `src/EnemyStateExecuteOpcode.cpp`.
+The nine EnemyPattern cases now live directly in
+`src/EnemyStateExecuteOpcode.cpp`. The gated and unconditional drop paths
+remain separate as in the native function. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-pattern-cases).
 
 This is an inline-case source fragment, not a separate original native
 function. The 41,967B root remains incomplete and NONEXACT; no function match
