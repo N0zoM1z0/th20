@@ -1,6 +1,10 @@
 # CORE204: full native Enemy opcode 601 and real Bullet scalar owner
 
-**Current maintained production source update (CORE/RECON-1148):** the opcode 601 case now has natural-C++ source in `src/EnemyStateShotFireOpcode.cpp`, using the exact ensure-only `shared_shot` selector, the 0.9 position branch, three live Context BulletController lookups, the real `shared_ptr` by-value copy, and the final post-fire scalar reset. The original 339B `BulletController::fire` body and 41,967B parent remain NONEXACT. See [the 600/601 source frontier](ENEMY_41967_600_601_SHOT_FIRE_SOURCE_FRONTIER.md).
+Opcode 601 now lives in `src/EnemyStateExecuteOpcode.cpp` and emits all
+16 native call roles. The 339-byte
+[`BulletController::fire`](BULLET_FIRE_EXACT_RECONSTRUCTION.md) callee is
+exact; the dispatcher is not. The report below records the earlier source
+draft and host-fixture checkpoint.
 
 
 This checkpoint extends **the same complete 41,967-byte original Enemy

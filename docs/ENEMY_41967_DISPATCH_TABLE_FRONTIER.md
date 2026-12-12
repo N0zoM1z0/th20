@@ -206,5 +206,19 @@ The pinned root is now 18,092 COFF bytes. Only the root and the remaining
 `verify-enemy-shot-command-opcode-source.py --object` checks the two native
 extents and their emitted call order against the locked PE. Private
 unwind evidence is in `.analysis/gpt62-enemy-dispatch/shot-inline-eh.log`.
-Next: integrate opcode 601's live owner/copy protocol and bind its
-unmatched 339-byte Bullet fire dependency.
+## Inline shot firing: 601
+
+The 593-byte firing case now uses the native `motion_110.position_ref()`
+fallback instead of the EnemyState wrapper, then resolves the live
+Context's Bullet controller three times around the by-value metadata
+copy and firing call. All 16 direct call roles are present, including
+the second pair getter and the existing exact 339-byte
+`BulletController::fire`. Its canonical comparison still passes.
+The emitted 37-byte `shared_ptr<EtamaArgInf>` copy also matches with both
+relocations resolved, using the native base initialization and reference
+count/copy bodies. It is library code, not new authored credit.
+
+The root now emits 18,656 COFF bytes. Only that provider was rebuilt;
+there were no affected canonical units. Next: inline the 736-byte
+phase transition case 514 at `0x00493B74`, checking the repeated
+session predicates and configuration calls against the original paths.

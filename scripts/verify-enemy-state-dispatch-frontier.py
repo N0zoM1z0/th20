@@ -782,8 +782,7 @@ def main() -> None:
         'execute_enemy_script_pointer_opcode','execute_enemy_animation_spawn_opcode',
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode','execute_enemy_mesh_opcode',
-        'execute_enemy_queue_copy_opcode','execute_enemy_shot_fire_opcode',
-        'execute_enemy_shared_queued_parameters_opcode',
+        'execute_enemy_queue_copy_opcode','execute_enemy_shared_queued_parameters_opcode',
         'execute_enemy_queued_parameters_opcode',
         'execute_enemy_bullet_cancel_opcode',
     ):

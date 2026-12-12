@@ -50,7 +50,6 @@
 #include "EnemyStateSharedQueuedParametersOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
 #include "EnemyStateBulletLaserCancelOpcode.hpp"
-#include "EnemyStateShotFireOpcode.hpp"
 #include "EnemyStateQueuedShotPropertyOpcode.hpp"
 #include <array>
 #include <cassert>
@@ -666,7 +665,6 @@ std::int32_t FrontInf::dialogue_ready() {
 }
 bool execute_enemy_phase_opcode(EnemyState&, const EclInstruction&, std::int32_t) { return false; }
 bool execute_enemy_card_start_opcode(EnemyState&, const EclInstruction&, std::int32_t) { return false; }
-bool execute_enemy_shot_fire_opcode(EnemyState&, std::int32_t) { return false; }
 int execute_enemy_animation_secondary_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_state_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_effect_flag2_opcode(EnemyState&) { return 0; }

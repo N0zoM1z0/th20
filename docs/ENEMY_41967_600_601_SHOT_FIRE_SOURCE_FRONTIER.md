@@ -1,9 +1,8 @@
 # CORE/RECON-1148 — natural-C++ source for Enemy ECL opcodes 600 and 601
 
-Opcode 600 now lives in `src/EnemyStateExecuteOpcode.cpp`; opcode 601
-remains in `src/EnemyStateShotFireOpcode.cpp`. See
+Both opcodes now live in `src/EnemyStateExecuteOpcode.cpp`. See
 [the dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-shot-reset-and-command-construction-600-and-609612)
-for the inline reset and its unwind state.
+for the inline bodies, the unwind action and the firing copy evidence.
 
 ## Original native case evidence
 
@@ -28,10 +27,10 @@ The branch uses the real ensure-only `EnemyState::shared_shot()` selector, so an
 
 It then queries the live `Context::bullet_controller()` and sets scalar `field_48` to `state.field_274`, queries the Context again and calls the actual typed `BulletController::fire(record.parameters, record.owner)` with a real by-value `shared_ptr` copy, then queries the Context a third time and resets scalar `field_48` to zero. The controller is intentionally not cached: if firing retargets the Context, the final reset affects the new live controller. If firing throws, the final reset is not reached.
 
-The 339B original `BulletController::fire` callee remains NONEXACT as a native function body; this opcode source calls the existing typed C++ method rather than claiming its implementation is byte-exact.
+The 339-byte `BulletController::fire` callee is [canonical exact](BULLET_FIRE_EXACT_RECONSTRUCTION.md).
 
 ## Scoped verification and exactness boundary
 
-`src/EnemyStateShotFireOpcode.cpp` compiles as i386 COFF under the pinned MSVC profile. `scripts/verify-enemy-shot-fire-opcode-source.py` checks the two immutable native branch ranges, byte/instruction counts, branch SHA-256 values, direct-call target multisets, exact reset fields, preserved `vector_34.z`, strict 0.9 comparison, three live Context lookups, real shared_ptr-by-value fire call, and final scalar reset order.
+The dispatcher compiles as i386 COFF under the pinned MSVC profile. `scripts/verify-enemy-shot-fire-opcode-source.py` checks the two immutable native branch ranges, byte/instruction counts, branch SHA-256 values, direct-call target multisets, exact reset fields, preserved `vector_34.z`, strict 0.9 comparison, three live Context lookups, real shared_ptr-by-value fire call, and final scalar reset order.
 
 These are inline source fragments, not separate native functions. No `config/functions.csv` mapping or parent byte credit is added. The 41,967B Enemy root now has a partial C++ entry (CORE/RECON-1196); remaining inline cases and whole-root equivalence are still NONEXACT. No full cold replay was performed.

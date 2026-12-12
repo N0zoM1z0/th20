@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Enemy shot reset and command cases in the PE and optional root object."""
+"""Check Enemy shot reset, fire and command cases against the locked PE."""
 import argparse
 import re
 import struct
@@ -21,6 +21,14 @@ PAIR = [INTEGER, (0x498B80, '?writable_shot@EnemyState@th20'),
         (0x48B160, '??$get@$00PAUEnemyQueuedRecord')]
 RESET = [*PAIR, (0x47BD20, '??0ShotParameters@th20'), (0x47BB90, '??0EtamaArgInf@@'),
          (0x48BB00, '??4EtamaArgInf@@'), (0x47C450, '??1EtamaArgInf@@')]
+BULLET_CONTROLLER = (0x40C300, '?bullet_controller@Context@th20')
+SET_SCALAR = (0x49C740, '?set_scalar_48@BulletController@th20')
+VECTOR_ADD = (0x429570, '??HVector3@th20')
+FIRE = [INTEGER, (0x498D10, '?shared_shot@EnemyState@th20'), *PAIR[2:],
+        VECTOR_ADD, (0x40BDA0, '?position_ref@Motion@th20'), VECTOR_ADD,
+        BULLET_CONTROLLER, SET_SCALAR, BULLET_CONTROLLER,
+        (0x47B850, '??0?$shared_ptr@UEtamaArgInf@@@std@@QAE@ABV01@@Z'),
+        (0x481780, '?fire@BulletController@th20'), BULLET_CONTROLLER, SET_SCALAR]
 COMMAND = [*PAIR, INTEGER, (0x486600, '?size@?$vector@UBulletCommand@th20'),
            (0x4862F0, '?resize@?$vector@UBulletCommand@th20'),
            *([INTEGER, INDEX] * 6), *([FLOAT, INDEX] * 4)]
@@ -44,6 +52,7 @@ def main() -> None:
 
     for opcodes, start, end, count, roles in (
         ((600,), 0x492434, 0x4925C7, 90, RESET),
+        ((601,), 0x492803, 0x492A54, 136, FIRE),
         ((609, 610, 611, 612), 0x4931DD, 0x49378E, 314, COMMAND),
     ):
         for opcode in opcodes:

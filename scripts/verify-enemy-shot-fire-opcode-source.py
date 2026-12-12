@@ -25,7 +25,6 @@ EXPECTED = {
 
 
 def main() -> None:
-    source = (ROOT / "src/EnemyStateShotFireOpcode.cpp").read_text()
     root = (ROOT / "src/EnemyStateExecuteOpcode.cpp").read_text()
     pe = PE(data=verified_target()[0])
     base = pe.OPTIONAL_HEADER.ImageBase
@@ -38,28 +37,23 @@ def main() -> None:
         assert len(instructions) == count
         calls = [i.op_str for i in instructions if i.mnemonic == 'call' and i.op_str.startswith('0x')]
         assert Counter(calls) == Counter(targets)
-        assert f"case {opcode}:" in (root if opcode == 600 else source)
+        assert f"case {opcode}:" in root
         print(f"PASS original opcode {opcode}: {size}B/{count} x86 and {len(calls)} direct E8 sites")
 
-    opcode600 = root.split("case 600:", 1)[1].split("case 609:", 1)[0]
+    opcode600 = root.split("case 600:", 1)[1].split("case 601:", 1)[0]
     assert "record->parameters = ShotParameters{};" in opcode600
     assert "*metadata = ShotMetadata{};" in opcode600
     assert "record->vector_34.z =" not in opcode600
     assert opcode600.index("record->vector_40.z = 0.0f;") < opcode600.index("record->field_30 = 0;")
 
-    opcode601 = source.split("case 601:", 1)[1].split("default:", 1)[0]
-    assert "state.shared_shot(static_cast<std::uint32_t>(selector))" in opcode601
-    assert "writable_shot" not in opcode601
-    assert "record.vector_40.z > 0.9f" in opcode601
-    assert "record.parameters.position = record.vector_40 + record.vector_34;" in source
-    assert "record.parameters.position = state.position_ref() + record.vector_34;" in source
-    assert source.count("state.context->bullet_controller()") == 3
-    assert source.count("set_scalar_48(") == 2
-    assert "state.context->bullet_controller()->fire(record.parameters, record.owner);" in source
-    assert source.index("set_scalar_48(state.field_274)") < source.index("fire(record.parameters, record.owner)") < source.index("set_scalar_48(0.0f)")
+    opcode601 = root.split("case 601:", 1)[1].split("case 609:", 1)[0]
+    assert "shared_shot(" in opcode601 and "writable_shot(" not in opcode601
+    assert "record->vector_40.z > 0.9f" in opcode601
+    assert "record->parameters.position = motion_110.position_ref() + record->vector_34;" in opcode601
+    assert opcode601.count("context->bullet_controller()") == 3
+    assert opcode601.index("set_scalar_48(field_274)") < opcode601.index("fire(record->parameters, record->owner)") < opcode601.index("set_scalar_48(0.0f)")
     print("PASS opcode 600 native ShotParameters/EtamaArgInf value lifetimes and exact record reset set; vector_34.z preserved")
     print("PASS opcode 601 ensure-only selector, strict 0.9 position gate, real shared_ptr copy, live Context retarget and post-fire reset")
-    print("PASS source fragments only; original 339B fire callee and 41,967B parent remain NONEXACT")
 
 
 if __name__ == "__main__":

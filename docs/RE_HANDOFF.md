@@ -41,13 +41,13 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
 aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
-Movement interpolation, Laser creation and shot construction are back
-in the root. Opcode 600 restores unwind state 0, and 609–612 now use the
-queued record's cursor rather than the metadata field. The 76-byte EH
-descriptor and unwind map compare equal; cleanup frame offsets and
-the 18,092-byte root still differ. No exact provider was affected by
-the last two checkpoints. Next: integrate 601 and bind its 339-byte
-Bullet fire dependency.
+Movement interpolation, Laser creation and shot construction/firing are
+back in the root. Opcode 600 restores unwind state 0, and 609–612 now use
+the queued record's cursor rather than the metadata field. The 76-byte EH
+descriptor and unwind map compare equal; cleanup frame offsets and the
+18,656-byte root still differ. The last root-only checkpoint had no
+affected exact units. Next: the 736-byte phase transition case 514 at
+`0x00493B74`.
 
 ## Completed focus — Animation::update VM Boss
 

@@ -43,7 +43,6 @@
 #include "EnemyStateBulletLaserCancelOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateQueuedShotPropertyOpcode.hpp"
-#include "EnemyStateShotFireOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
 
 namespace th20 {
@@ -668,6 +667,22 @@ int EnemyState::execute_opcode() {
         record->field_30 = 0;
         return 0;
     }
+    case 601: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        if (record->vector_40.z > 0.9f) {
+            record->parameters.position = record->vector_40 + record->vector_34;
+            record->parameters.position.z = 0.0f;
+        } else {
+            record->parameters.position = motion_110.position_ref() + record->vector_34;
+        }
+
+        // The third lookup observes any Context change made during firing.
+        context->bullet_controller()->set_scalar_48(field_274);
+        context->bullet_controller()->fire(record->parameters, record->owner);
+        context->bullet_controller()->set_scalar_48(0.0f);
+        return 0;
+    }
     case 609: case 610: case 611: case 612: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -890,8 +905,6 @@ int EnemyState::execute_opcode() {
     if (execute_enemy_mesh_opcode(*this, opcode))
         return 0;
     if (execute_enemy_queue_copy_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_shot_fire_opcode(*this, opcode))
         return 0;
     if (execute_enemy_queued_shot_property_opcode(*this, opcode))
         return 0;
