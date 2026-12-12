@@ -1,6 +1,5 @@
-// Partial natural-C++ source for the original 41,967-byte EnemyState opcode
-// dispatcher at 0x0048C010. The opcode families below have independently
-// reconstructed source fragments; the remaining inline cases are still open.
+// Semantic reconstruction of the 41,967-byte EnemyState opcode interpreter.
+// The split helper calls are not the native inline switch layout.
 #include "EnemyState.hpp"
 #include "EnemyStateScreenOpcode.hpp"
 #include "AnimationHandleSetFlag0Recursive.hpp"
@@ -10,6 +9,9 @@
 #include "Context.hpp"
 #include "EnemyController.hpp"
 #include "EclRuntime.hpp"
+#include "Bullet.hpp"
+#include "LaserParameters.hpp"
+#include "WeaponStoneInfo.hpp"
 #include "EnemyStateMovementOpcode.hpp"
 #include "EnemyStatePatternOpcode.hpp"
 #include "EnemyStateControlOpcode.hpp"
@@ -66,8 +68,7 @@ int execute_enemy_animation_flags_add_opcode(EnemyState& state);
 int execute_enemy_animation_flags_clear_opcode(EnemyState& state);
 void TH20_FASTCALL set_enemy_state_flag_04_bit_9(Enemy* enemy);
 
-// Native selector entry 17 / opcode 324 shares this operation with the
-// lower-numbered 17/21/25/45/260 aliases: find by identifier, then publish XY.
+// Opcode 324 finds the selected Enemy by identifier, then publishes XY.
 int execute_enemy_selected_position_opcode(EnemyState& state) {
     auto* controller = state.context->enemy_controller();
     const std::int32_t identifier = state.integer_argument(2);
@@ -88,35 +89,12 @@ int EnemyState::execute_opcode() {
     // EclRuntime::tick enters this virtual owner only with a live current
     // runtime. The original packet, including any trailing payload, remains
     // borrowed; no instruction or operand copy is introduced here.
-    const auto& instruction = *entity->current_runtime->current();
+    const auto& instruction = *entity->current_instruction();
     const auto opcode = static_cast<std::int32_t>(instruction.opcode);
+    if (static_cast<std::uint32_t>(opcode - 300) > 703u)
+        return 0;
 
-    // The 400-448 family is a contiguous 49-opcode movement boss. It remains
-    // one natural C++ switch because the native root shares movement records,
-    // interpolation lifetimes and combine_movements boundaries throughout.
-    std::int32_t movement_opcode = opcode;
-    switch (opcode) {
-    // These low-numbered and 400-series aliases share native switch bodies.
-    case 57: case 61: movement_opcode = 402; break;
-    case 13: case 56: movement_opcode = 403; break;
-    case 53: case 108: case 180: movement_opcode = 430; break;
-    case 49: case 77: movement_opcode = 411; break;
-    case 65: movement_opcode = 414; break;
-    case 69: case 236: movement_opcode = 415; break;
-    case 89: movement_opcode = 419; break;
-    case 133: movement_opcode = 410; break;
-    case 76: case 93: case 120: movement_opcode = 426; break;
-    case 97: movement_opcode = 432; break;
-    case 101: case 149: movement_opcode = 433; break;
-    case 153: movement_opcode = 435; break;
-    case 157: case 212: movement_opcode = 442; break;
-    case 105: movement_opcode = 443; break;
-    case 109: case 113: movement_opcode = 446; break;
-    case 117: movement_opcode = 447; break;
-    case 121: case 125: case 204: movement_opcode = 448; break;
-    default: break;
-    }
-    if (execute_enemy_movement_opcode(*this, movement_opcode))
+    if (execute_enemy_movement_opcode(*this, opcode))
         return 0;
     if (execute_enemy_pattern_opcode(*this, opcode))
         return 0;
@@ -164,19 +142,18 @@ int EnemyState::execute_opcode() {
         return execute_enemy_animation_effect_spawn_opcode(*this);
     case 315:
         return execute_enemy_animation_effect_rotate_opcode(*this);
-    // Native case 10 aliases five opcodes to the field_28-based animation
-    // selector; its negative and nonnegative selector branches differ.
-    case 48: case 173: case 177: case 201: case 316:
+    // The field_28-based animation selector has distinct negative and
+    // nonnegative branches.
+    case 316:
         return execute_enemy_animation_spawn_mapped(*this);
-    // Native case 11 interrupts the selected link; case 12 replaces link zero.
-    case 181: case 193: case 317: {
+    case 317: {
         const std::int32_t index = integer_argument(0);
         auto& link = animations[index];
         const std::int32_t event = integer_argument(1);
         link.handle.interrupt(event);
         return 0;
     }
-    case 41: case 318:
+    case 318:
         return execute_enemy_animation_spawn_primary_from_field(*this);
     case 320:
         return execute_enemy_animation_link_offset_opcode(*this);
@@ -184,11 +161,11 @@ int EnemyState::execute_opcode() {
         return execute_enemy_animation_link_parent_opcode(*this);
     case 323:
         return execute_enemy_animation_state_selectors_opcode(*this);
-    case 17: case 21: case 25: case 45: case 260: case 324:
+    case 324:
         return execute_enemy_selected_position_opcode(*this);
     case 341: case 342: case 343:
         return execute_enemy_animation_flags_opcode(*this, opcode);
-    case 44: case 73: case 344:
+    case 344:
         return execute_enemy_has_selected_identifier_opcode(*this);
     case 334:
         return execute_enemy_effect_position_request_opcode(*this);
@@ -198,7 +175,7 @@ int EnemyState::execute_opcode() {
         return execute_enemy_effect_spawn_and_update_opcode(*this);
     case 340:
         return execute_enemy_set_found_flag_bit_9_opcode(*this);
-    case 88: case 502:
+    case 502:
         return execute_enemy_animation_flags_add_opcode(*this);
     case 503:
         return execute_enemy_animation_flags_clear_opcode(*this);
@@ -206,6 +183,30 @@ int EnemyState::execute_opcode() {
         return execute_enemy_screen_effect_spawn_opcode(*this);
     case 518:
         return execute_enemy_dialogue_opcode(*this);
+    case 613:
+        context->bullet_controller()->cancel_all(0);
+        context->laser_controller()->cancel_all(1, 0);
+        return 0;
+    case 615: {
+        const float radius = float_argument(0);
+        auto* bullets = context->bullet_controller();
+        auto& bullet_center = position_ref();
+        bullets->cancel_near(bullet_center, radius, 0);
+        auto* lasers = context->laser_controller();
+        auto& laser_center = position_ref();
+        lasers->cancel_near(laser_center, radius, 0, 1);
+        return 0;
+    }
+    case 1001: {
+        auto* controller = stone_enemy_controller();
+        const auto player_index = integer_argument(0);
+        const EnemyHandle handle = identifier;
+        controller->add_record(static_cast<std::int32_t>(handle.value), player_index);
+        flags.word_04 |= 0x40000000u;
+        const auto selection = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_08 = (flags.word_08 & ~3u) | (selection & 3u);
+        return 0;
+    }
     // Native case 74 / opcode 524 reads its operand before loading the
     // published GameController owner, then preserves the full signed value
     // in field_280 and clears field_284 after the GameInf setter returns.
@@ -331,8 +332,6 @@ int EnemyState::execute_opcode() {
     if (opcode == 560 && entity->defeat())
         return 1;
 
-    // This is a deliberately incomplete source frontier, not a claim that
-    // unknown native cases are no-ops. Unrecovered inline families are next.
     return 0;
 }
 

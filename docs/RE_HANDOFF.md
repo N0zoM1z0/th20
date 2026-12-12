@@ -38,9 +38,12 @@ one new canonical unit; no full cold replay. Earlier Bullet-only work and
 the separate Factory blocker below describe the prior LTCG diagnostic,
 not the current acceptance state.
 
-The next large open dispatcher is the 41,967-byte Enemy ECL opcode parent at
-`0x0048C010`. Start with its maintained root and original dispatch bounds;
-keep the partial case-body evidence separate from whole-parent exactness.
+The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
+at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
+aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
+The root compiles but remains nonexact: the next work is to recover its
+single inline switch, case order, stack and EH. No exact unit changed in
+this route checkpoint.
 
 ## Completed focus — Animation::update VM Boss
 

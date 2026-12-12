@@ -197,9 +197,12 @@ owned EH clear strict replay. The next large dispatcher is Enemy ECL.
   BulletCollisionHandle 2/2, AnimationGeometry 6/6 and BulletCancellation
   2/2 affected exact replays pass (CORE/RECON-1250).
   The 626B FrontInf command parent is
-  still 622/626 and the 156B Dialogue allocator remains NONEXACT. The root remains
-  incomplete/NONEXACT; continue restoring the other inline case families and converge
-  the complete original 41,967B body, stack, calls and switch data.
+  still 622/626 and the 156B Dialogue allocator remains NONEXACT.
+  The [native selector audit](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md) recovered
+  the last three missing routes (613, 615 and 1001) and rejected the
+  apparent low-opcode aliases. The root is still NONEXACT; reintegrate the
+  split source families into the original inline switch order and compare
+  the complete 41,967-byte body, owned tables, stack and EH.
 - **Animation VM update** `0x0042B5D0`, **39,470B**. The complete 161-opcode
   semantic C++ body is now source-present in `src/AnimationUpdate39470.cpp`;
   the typed `AnmInstruction` header/variable-operand model preserves all 505
