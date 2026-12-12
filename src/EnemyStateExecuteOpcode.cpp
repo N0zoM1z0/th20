@@ -184,16 +184,17 @@ int EnemyState::execute_opcode() {
         const float x = float_argument(2);
         Vector3 position(x, y, 0.0f);
         position += position_ref();
-
-        auto* effects = context->effect_info();
-        auto* controller = context->enemy_controller();
-        const auto file_index = integer_argument(0);
-        auto* file = controller->animation_file(file_index);
-        const float rotation = float_argument(4);
-        const auto script = integer_argument(1);
-        const auto handle = file->spawn_flag2_position(
-            nullptr, script, position, rotation, -1, nullptr).value;
-        effects->publish_handle(handle);
+        {
+            auto* effects = context->effect_info();
+            auto* controller = context->enemy_controller();
+            const auto file_index = integer_argument(0);
+            auto* file = controller->animation_file(file_index);
+            const float rotation = float_argument(4);
+            const auto script = integer_argument(1);
+            const auto handle = file->spawn_flag2_position(
+                nullptr, script, position, rotation, -1, nullptr).value;
+            effects->publish_handle(handle);
+        }
         break;
     }
     case 307: {
@@ -226,7 +227,9 @@ int EnemyState::execute_opcode() {
         auto* file = controller->animation_file(file_index);
         const auto script = integer_argument(1);
         const AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
-        context->effect_info()->publish_handle(handle.value);
+        {
+            context->effect_info()->publish_handle(handle.value);
+        }
         break;
     }
     case 339: {
@@ -235,7 +238,11 @@ int EnemyState::execute_opcode() {
         auto* file = controller->animation_file(file_index);
         const auto script = integer_argument(1);
         AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
-        context->effect_info()->publish_handle(handle.value);
+        {
+            auto* effects = context->effect_info();
+            const auto value = handle.value;
+            effects->publish_handle(value);
+        }
         auto* animation = handle.resolve();
         for (std::int32_t iteration = 0; iteration < integer_argument(2); ++iteration)
             animation->update();
@@ -243,12 +250,14 @@ int EnemyState::execute_opcode() {
     }
     case 315: {
         AnimationHandle handle;
-        auto* controller = context->enemy_controller();
-        const auto file_index = integer_argument(0);
-        auto* file = controller->animation_file(file_index);
-        auto& position = position_ref();
-        const auto script = integer_argument(1);
-        handle = file->spawn_flag2_position(nullptr, script, position, 0.0f, -1, nullptr);
+        {
+            auto* controller = context->enemy_controller();
+            const auto file_index = integer_argument(0);
+            auto* file = controller->animation_file(file_index);
+            auto& position = position_ref();
+            const auto script = integer_argument(1);
+            handle = file->spawn_flag2_position(nullptr, script, position, 0.0f, -1, nullptr);
+        }
         if (auto* animation = handle.resolve()) {
             animation->set_position(position_ref());
             animation->set_rotation(float_argument(2));
@@ -266,9 +275,11 @@ int EnemyState::execute_opcode() {
     case 306: {
         const auto index = integer_argument(0);
         const auto script = integer_argument(1);
-        if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
-            animations.resize(static_cast<std::uint32_t>(index) + 1u);
-        animations[index].handle.retire();
+        {
+            if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
+                animations.resize(static_cast<std::uint32_t>(index) + 1u);
+            animations[index].handle.retire();
+        }
         auto* owner = context->enemy_controller();
         const auto file_index = field_1c;
         auto* file = owner->animation_file(file_index);
@@ -291,7 +302,9 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 318: {
-        animations[0].handle.retire();
+        {
+            animations[0].handle.retire();
+        }
         auto* owner = context->enemy_controller();
         const auto file_index = field_1c;
         auto* file = owner->animation_file(file_index);
@@ -306,9 +319,11 @@ int EnemyState::execute_opcode() {
     }
     case 313: {
         const auto index = integer_argument(0);
-        if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
-            animations.resize(static_cast<std::uint32_t>(index) + 1u);
-        animations[index].handle.retire();
+        {
+            if (animations.size() < static_cast<std::uint32_t>(index) + 1u)
+                animations.resize(static_cast<std::uint32_t>(index) + 1u);
+            animations[index].handle.retire();
+        }
         auto* owner = context->enemy_controller();
         const auto file_index = field_1c;
         auto* file = owner->animation_file(file_index);
@@ -1592,8 +1607,10 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 518: {
-        const auto command = integer_argument(0);
-        current_front->set_dialogue_command_4b9740(command);
+        {
+            const auto command = integer_argument(0);
+            current_front->set_dialogue_command_4b9740(command);
+        }
         auto* bullets = context->bullet_controller();
         bullets->cancel_all(0);
         auto* lasers = context->laser_controller();
@@ -2107,10 +2124,13 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 1001: {
-        auto* controller = stone_enemy_controller();
-        const auto player_index = integer_argument(0);
-        const auto handle = static_cast<std::int32_t>(identifier_value().value);
-        controller->add_record(handle, player_index);
+        {
+            auto* controller = stone_enemy_controller();
+            const auto player_index = integer_argument(0);
+            const auto raw_handle = identifier_value().value;
+            const auto handle = static_cast<std::int32_t>(raw_handle);
+            controller->add_record(handle, player_index);
+        }
         flags.word_04 |= 0x40000000u;
         const auto selection = static_cast<std::uint32_t>(integer_argument(0));
         flags.word_08 = (selection & 3u) | (flags.word_08 & ~3u);

@@ -756,3 +756,21 @@ slot at `EBP-0x48C`. The root now shares that local; the two case extents,
 store order and call roles are unchanged. The compiler places the shared
 slot at `EBP-0x498`, and the register differences remain. Only the root
 was rebuilt. Evidence: `shared-live-proof.log` in the same directory.
+
+## Complete dispatcher layout
+
+Separate retirement, animation publication and dialogue scopes recover
+the remaining native call boundaries. Opcode 1001 also materializes
+the returned unsigned handle before converting it for the Stone record
+call; the two values and a separate creation scope recover its 186-byte
+case.
+
+The full 43,464-byte contribution now has the native layout: all 8,896
+instruction heads, 1,264 direct-call relocation sites and 582 direct
+branch destinations agree. The 696-byte primary table matches after
+174 same-section relocations. All 380 COFF DIR32 sites coincide with the
+PE HIGHLOW sites. The earlier object fails this check. These are layout
+and site comparisons: unresolved external targets, register and frame
+operands, and owned EH code still prevent exact acceptance.
+Only the root was rebuilt. Evidence:
+`.analysis/gpt62-enemy-dispatch/call-boundary-stage/live-layout-proof.log`.

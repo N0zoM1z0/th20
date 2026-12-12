@@ -41,9 +41,10 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
-bytes match. The 43,440-byte contribution, frame and primary pointers
-remain nonexact. The entry switches on the signed packet word; 309–312
-fall through to the shared spawn body.
+bytes match. The 43,464-byte contribution now has the native instruction
+layout and primary table. All direct branch destinations and relocation
+sites agree; stack and register operands, external anchors and EH code
+still prevent exact acceptance.
 
 Opcode 600 now has the native value-initialization sequence. Its already
 exact constructor and queued-record constructor still match. The
@@ -54,9 +55,10 @@ closure passed 1,989 strict units in 590 providers; the existing Bullet
 and Animation interpreters remain exact. The Laser result guards and
 random-heading mode-7 branch are present. The distinct health and flag
 stores are restored; their header closure passed 271 strict units in 67
-providers. The final root-only pass recovers the operand slot shared by
-320 and 630. Next: reconcile the remaining stack homes, the opcode 1001
-handle copy and the call-boundary bytes before comparing the primary table.
+providers. The latest root-only pass recovers opcode 1001's handle
+conversion and the remaining call boundaries. Next: preserve that layout
+while matching the frame and cleanup homes, then finish the independent
+external relocation map.
 
 ## Completed focus — Animation::update VM Boss
 
