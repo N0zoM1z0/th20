@@ -90,7 +90,7 @@ def main() -> None:
             code, fields = coff.object_function(args.object, symbol, size)
         rel = {q['offset']: q for q in fields}
         entry = list(md.disasm(code[:0x100], 0))
-        j = next(i for i, x in enumerate(entry) if x.mnemonic == 'jmp' and 'eax*4' in x.op_str)
+        j = next(i for i, x in enumerate(entry) if x.mnemonic == 'jmp' and '*4' in x.op_str)
         pointers = rel[entry[j].address + 3]['section_delta']
         selector = rel[entry[j - 1].address + 3]['section_delta']
         ends = [rel[a]['section_delta'] for a in range(pointers, selector, 4)]

@@ -594,5 +594,24 @@ has the native length; 518 is one byte short because it omits the NOP
 after the dialogue setter. Four configured units across the three
 directly used providers with missing receipts passed strict replay.
 Evidence: `.analysis/gpt62-enemy-dispatch/final-wrapper-stage/`.
-Next: restore native physical case order and reconcile frame, EH and
-relocations across the full dispatcher contribution.
+## Native physical order and dispatcher entry
+
+All 174 primary heads are now in native physical order. The first case
+group, 309–312, tests the selected Enemy slot and falls through to the
+shared spawn call on a miss. The spawn and animation-create calls discard
+their results, just as the native caller does. Switching directly on
+the packet's signed opcode removes an extra stack copy. The first case
+now starts at the native relative offset `0xA4`.
+
+The pinned contribution is 43,560 bytes versus 43,464 native. Eighteen
+primary pointers now have the correct relative offset, and 124 of the
+173 active destinations have native lengths. All 704 selector bytes and
+all 96 secondary-table bytes still match. The complete 76-byte EH
+metadata still matches after its six relocations, but the handler and
+five cleanup funclets use different stack displacements. The frame
+allocates `0x1320` instead of `0x12D8`. No canonical unit consumes the
+changed root. Evidence: `.analysis/gpt62-enemy-dispatch/physical-layout-stage/`.
+
+The largest remaining case-size differences are 421/423 (+84 bytes),
+600 (−62 bytes), and 409/411 (+47 bytes). Compare those case bodies and
+their related providers before trying to reconcile the full frame.

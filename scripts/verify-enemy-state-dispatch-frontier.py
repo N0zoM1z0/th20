@@ -524,7 +524,7 @@ def main() -> None:
     assert all(f'case {opcode}:' in root for opcode in (*range(602, 609), 618, 620))
     assert 'case 300: case 301: case 304: case 305: case 321:' in root
     assert 'case 309: case 310: case 311: case 312:' in root
-    assert '!context->enemy_controller()->selected(0)' in root
+    assert '[[fallthrough]];' in root
     assert 'auto& active = context->bullet_controller()->active_list();' in bullet_clear_source
     assert bullet_clear_source.count('auto* const link = iterator.get();') == 2
     assert 'Player* const target_player = player(0);' in bullet_clear_source
@@ -552,16 +552,19 @@ def main() -> None:
     assert 'return source->select(this, name);' in ecl_manager_select
     assert all(f'    case {opcode}:' in root for opcode in (341,342,343,502,503))
     assert '    case 517:' in root and '    case 518:' in root
-    defeat_case = root[root.index('case 560:'):root.index('case 569:')]
+    def case_source(opcode):
+        return root.split(f'\n    case {opcode}:', 1)[1].split('\n    case ', 1)[0]
+
+    defeat_case = case_source(560)
     assert 'if (entity->defeat())\n            return 1;' in defeat_case
-    case524=root[root.index('case 524:'):root.index('case 575:')]
+    case524=case_source(524)
     assert case524.index('integer_argument(0)') < case524.index('current_game_controller->set_field_34')
     assert case524.index('current_game_controller->set_field_34') < case524.index('field_280 = value') < case524.index('field_284 = 0')
-    case575=root[root.index('case 575:'):root.index('default:',root.index('case 575:'))]
+    case575=case_source(575)
     assert case575.index('player(0)') < case575.index('integer_argument(0)') < case575.index('set_entity_flag_10')
-    case1002=root[root.index('case 1002:'):root.index('case 1003:')]
+    case1002=case_source(1002)
     assert case1002.index('integer_argument(0)') < case1002.index('context->enemy_controller()') < case1002.index('field_e0 = value')
-    case1003=root[root.index('case 1003:'):root.index('// Native opcode 550')]
+    case1003=case_source(1003)
     assert 'field_278 = integer_argument(0);' in case1003
     dispatch_test_source=(ROOT/'tests/enemy_state_dispatch_root.cpp').read_text()
     assert 'set_packet(1002,' in dispatch_test_source and 'set_packet(1003,' in dispatch_test_source
@@ -660,7 +663,7 @@ def main() -> None:
     control_labels=(500,501,504,505,511,512,513,515,526,535,543,544,546,547,552,557,558,559,563,564,566)
     assert all(f'    case {opcode}:' in root for opcode in control_labels)
     assert all(f'    case {opcode}:' in root for opcode in (516,519,520,525,527,534,545,548,565,573))
-    case527 = root[root.index('case 527:'):root.index('case 534:')]
+    case527 = case_source(527)
     operands = ('float_argument(1)', 'integer_argument(2)', 'health_ref().initial_health_value()',
                 'integer_argument(0)', 'field_270', 'set_boss_gauge')
     positions = [case527.index(name) for name in operands]

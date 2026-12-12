@@ -122,7 +122,7 @@ def main():
             code, fields = coff.object_function(args.object, symbol, size)
         relocations = {q['offset']: q for q in fields}
         entry = list(md.disasm(code[:0x100], 0))
-        j = next(i for i, ins in enumerate(entry) if ins.mnemonic == 'jmp' and 'eax*4' in ins.op_str)
+        j = next(i for i, ins in enumerate(entry) if ins.mnemonic == 'jmp' and '*4' in ins.op_str)
         table = relocations[entry[j].address + 3]['section_delta']
         selector = relocations[entry[j-1].address + 3]['section_delta']
         ends = [relocations[a]['section_delta'] for a in range(table, selector, 4)]

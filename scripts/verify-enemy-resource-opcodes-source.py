@@ -117,7 +117,7 @@ def main():
             code, fields = coff.object_function(args.object, symbol, size)
         rel = {q['offset']: q for q in fields}
         entry = list(md.disasm(code[:0x100], 0))
-        j = next(i for i, ins in enumerate(entry) if ins.mnemonic == 'jmp' and 'eax*4' in ins.op_str)
+        j = next(i for i, ins in enumerate(entry) if ins.mnemonic == 'jmp' and '*4' in ins.op_str)
         table = rel[entry[j].address+3]['section_delta']
         got_selector = rel[entry[j-1].address+3]['section_delta']
         heads = [rel[q]['section_delta'] for q in range(table, got_selector, 4)]

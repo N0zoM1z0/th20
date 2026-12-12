@@ -67,21 +67,197 @@ int EnemyState::execute_opcode() {
     // runtime. The original packet, including any trailing payload, remains
     // borrowed; no instruction or operand copy is introduced here.
     const auto& instruction = *entity->current_instruction();
-    const auto opcode = static_cast<std::int32_t>(instruction.opcode);
-
-    // Native switch case 0 dispatches the five direct spawn opcodes through
-    // the recovered 653-byte EnemyState::spawn_from_opcode leaf.
-    switch (opcode) {
+    switch (instruction.opcode) {
+    // The selected slot suppresses the otherwise shared spawn path.
+    case 309: case 310: case 311: case 312: {
+        auto* controller = context->enemy_controller();
+        if (controller->selected(0))
+            break;
+        [[fallthrough]];
+    }
     case 300: case 301: case 304: case 305: case 321:
-        return spawn_from_opcode();
-    // Native case 6 gates the same spawn leaf on the selected Enemy slot.
-    case 309: case 310: case 311: case 312:
-        if (!context->enemy_controller()->selected(0))
-            return spawn_from_opcode();
+        spawn_from_opcode();
         break;
+    case 341:
+        flags.word_08 |= 4u;
+        break;
+    case 342:
+        flags.word_08 &= ~4u;
+        break;
+    case 343: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_08 = ((value & 1u) << 3) | (flags.word_08 & ~8u);
+        break;
+    }
+    // Native switch case 1 is the scalar field setter: opcode 302 consumes
+    // integer argument zero and stores it in EnemyState::field_1c.
+    case 302: {
+        field_1c = integer_argument(0);
+        break;
+    }
+    case 424:
+        flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
+        break;
+    case 623: {
+        auto* owner = context->enemy_controller();
+        const auto flags = static_cast<std::uint32_t>(integer_argument(0));
+        owner->set_field_84_bit_0(flags);
+        break;
+    }
+    case 546:
+        field_34 = integer_argument(0);
+        break;
+    case 547:
+        field_264 = integer_argument(0);
+        break;
+    case 630: {
+        const auto amount = integer_argument(0);
+        session.add_score(static_cast<std::uint32_t>(amount));
+        auto* queue = context->item_reward_popup_queue();
+        auto& position = position_ref();
+        queue->enqueue(&position, amount, 0xffffffffu);
+        break;
+    }
     // Native case 2 is the complete animation-link creation operation.
     case 303:
-        return spawn_animation();
+        spawn_animation();
+        break;
+    case 320: {
+        const auto index = integer_argument(0);
+        animations[index].offset.x = float_argument(1);
+        animations[index].offset.y = float_argument(2);
+        animations[index].offset.z = 0.0f;
+        break;
+    }
+    // Native switch case 0x0d funnels this complete animation-setter family
+    // through EnemyState::change_animation (the original 0x00496B90 owner).
+    case 319: case 325: case 326: case 327: case 328: case 329: case 330:
+    case 331: case 332: case 333: case 335: case 336: case 337:
+        change_animation();
+        break;
+    // Defeat may request a same-tick script exit instead of advancing.
+    case 560:
+        if (entity->defeat())
+            return 1;
+        break;
+    case 323:
+        field_258 = integer_argument(0);
+        field_254 = integer_argument(1);
+        break;
+    case 555: {
+        if (field_250 >= 0) {
+            const float x = motion_110.position_x();
+            const auto sound = field_250;
+            process_sound.request_effect_at(sound, x);
+        }
+
+        if (field_254 >= 0) {
+            const float distance = geometry::squared_distance_xy(vector_6c, position_ref());
+            const float direction = native_progress_mesh_alpha_fade_span_02_56fbf8 *
+                    native_progress_mesh_alpha_fade_span_02_56fbf8 > distance
+                ? native_negative_pi_56e0f8 / native_screen_half_2_56c8d0
+                : geometry::direction_xy(vector_6c, position_ref());
+
+            auto* owner = context->enemy_controller();
+            auto* file = owner->animation_file(field_258);
+            auto& position = position_ref();
+            const auto script = field_254;
+            (void)file->spawn(nullptr, script, position, direction, 3, nullptr);
+        }
+        break;
+    }
+    case 322: {
+        const auto parent = integer_argument(1);
+        animations[integer_argument(0)].parent = parent;
+        break;
+    }
+    case 548:
+        current_front->show_stage_title();
+        break;
+    case 338: {
+        const float y = float_argument(3);
+        const float x = float_argument(2);
+        Vector3 position(x, y, 0.0f);
+        position += position_ref();
+
+        auto* effects = context->effect_info();
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        const float rotation = float_argument(4);
+        const auto script = integer_argument(1);
+        const auto handle = file->spawn_flag2_position(
+            nullptr, script, position, rotation, -1, nullptr).value;
+        effects->publish_handle(handle);
+        break;
+    }
+    case 307: {
+        auto* effects = context->effect_info();
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        auto& position = position_ref();
+        const auto script = integer_argument(1);
+        const auto handle = file->spawn_flag2_position(
+            nullptr, script, position, 0.0f, -1, nullptr).value;
+        effects->publish_handle(handle);
+        break;
+    }
+    case 314: {
+        auto* effects = context->effect_info();
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        auto& position = position_ref();
+        const auto script = integer_argument(1);
+        const auto handle = file->spawn(
+            nullptr, script, position, 0.0f, -1, nullptr).value;
+        effects->publish_handle(handle);
+        break;
+    }
+    case 308: {
+        const auto file_index = integer_argument(0);
+        auto* controller = context->enemy_controller();
+        auto* file = controller->animation_file(file_index);
+        const auto script = integer_argument(1);
+        const AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        context->effect_info()->publish_handle(handle.value);
+        break;
+    }
+    case 339: {
+        const auto file_index = integer_argument(0);
+        auto* controller = context->enemy_controller();
+        auto* file = controller->animation_file(file_index);
+        const auto script = integer_argument(1);
+        AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        context->effect_info()->publish_handle(handle.value);
+        auto* animation = handle.resolve();
+        for (std::int32_t iteration = 0; iteration < integer_argument(2); ++iteration)
+            animation->update();
+        break;
+    }
+    case 315: {
+        AnimationHandle handle;
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        auto& position = position_ref();
+        const auto script = integer_argument(1);
+        handle = file->spawn_flag2_position(nullptr, script, position, 0.0f, -1, nullptr);
+        if (auto* animation = handle.resolve()) {
+            animation->set_position(position_ref());
+            animation->set_rotation(float_argument(2));
+        }
+        context->effect_info()->publish_handle(handle.value);
+        break;
+    }
+    case 334: {
+        auto* effects = context->effect_info();
+        auto& position = position_ref();
+        const auto kind = integer_argument(0);
+        effects->spawn_effect_at_position(kind, position, nullptr);
+        break;
+    }
     case 306: {
         const auto index = integer_argument(0);
         const auto script = integer_argument(1);
@@ -174,90 +350,6 @@ int EnemyState::execute_opcode() {
             animations[index].clear_flag0_recursively();
         break;
     }
-    case 338: {
-        const float y = float_argument(3);
-        const float x = float_argument(2);
-        Vector3 position(x, y, 0.0f);
-        position += position_ref();
-
-        auto* effects = context->effect_info();
-        auto* controller = context->enemy_controller();
-        const auto file_index = integer_argument(0);
-        auto* file = controller->animation_file(file_index);
-        const float rotation = float_argument(4);
-        const auto script = integer_argument(1);
-        const auto handle = file->spawn_flag2_position(
-            nullptr, script, position, rotation, -1, nullptr).value;
-        effects->publish_handle(handle);
-        break;
-    }
-    case 307: {
-        auto* effects = context->effect_info();
-        auto* controller = context->enemy_controller();
-        const auto file_index = integer_argument(0);
-        auto* file = controller->animation_file(file_index);
-        auto& position = position_ref();
-        const auto script = integer_argument(1);
-        const auto handle = file->spawn_flag2_position(
-            nullptr, script, position, 0.0f, -1, nullptr).value;
-        effects->publish_handle(handle);
-        break;
-    }
-    case 314: {
-        auto* effects = context->effect_info();
-        auto* controller = context->enemy_controller();
-        const auto file_index = integer_argument(0);
-        auto* file = controller->animation_file(file_index);
-        auto& position = position_ref();
-        const auto script = integer_argument(1);
-        const auto handle = file->spawn(
-            nullptr, script, position, 0.0f, -1, nullptr).value;
-        effects->publish_handle(handle);
-        break;
-    }
-    case 308: {
-        const auto file_index = integer_argument(0);
-        auto* controller = context->enemy_controller();
-        auto* file = controller->animation_file(file_index);
-        const auto script = integer_argument(1);
-        const AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
-        context->effect_info()->publish_handle(handle.value);
-        break;
-    }
-    case 339: {
-        const auto file_index = integer_argument(0);
-        auto* controller = context->enemy_controller();
-        auto* file = controller->animation_file(file_index);
-        const auto script = integer_argument(1);
-        AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
-        context->effect_info()->publish_handle(handle.value);
-        auto* animation = handle.resolve();
-        for (std::int32_t iteration = 0; iteration < integer_argument(2); ++iteration)
-            animation->update();
-        break;
-    }
-    case 315: {
-        AnimationHandle handle;
-        auto* controller = context->enemy_controller();
-        const auto file_index = integer_argument(0);
-        auto* file = controller->animation_file(file_index);
-        auto& position = position_ref();
-        const auto script = integer_argument(1);
-        handle = file->spawn_flag2_position(nullptr, script, position, 0.0f, -1, nullptr);
-        if (auto* animation = handle.resolve()) {
-            animation->set_position(position_ref());
-            animation->set_rotation(float_argument(2));
-        }
-        context->effect_info()->publish_handle(handle.value);
-        break;
-    }
-    case 334: {
-        auto* effects = context->effect_info();
-        auto& position = position_ref();
-        const auto kind = integer_argument(0);
-        effects->spawn_effect_at_position(kind, position, nullptr);
-        break;
-    }
     case 317: {
         const std::int32_t index = integer_argument(0);
         auto& link = animations[index];
@@ -265,36 +357,6 @@ int EnemyState::execute_opcode() {
         link.handle.interrupt(event);
         break;
     }
-    case 320: {
-        const auto index = integer_argument(0);
-        animations[index].offset.x = float_argument(1);
-        animations[index].offset.y = float_argument(2);
-        animations[index].offset.z = 0.0f;
-        break;
-    }
-    case 323:
-        field_258 = integer_argument(0);
-        field_254 = integer_argument(1);
-        break;
-    case 322: {
-        const auto parent = integer_argument(1);
-        animations[integer_argument(0)].parent = parent;
-        break;
-    }
-    case 341:
-        flags.word_08 |= 4u;
-        break;
-    case 342:
-        flags.word_08 &= ~4u;
-        break;
-    case 343: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_08 = ((value & 1u) << 3) | (flags.word_08 & ~8u);
-        break;
-    }
-    case 424:
-        flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
-        break;
     case 427: {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(movements.size()) - 1; ++index) {
             // The native loop evaluates the slot-zero access and reacquires
@@ -870,13 +932,99 @@ int EnemyState::execute_opcode() {
         motion.set_position(target->position_ref());
         break;
     }
-    case 340: {
-        auto* controller = context->enemy_controller();
-        const auto identifier = integer_argument(0);
-        if (auto* found = controller->find(identifier))
-            set_enemy_state_flag_04_bit_9(found);
+    case 504:
+        flags.word_04 |= 2u;
+        bounds_178.x = float_argument(0);
+        bounds_178.y = float_argument(1);
+        bounds_178.width = float_argument(2);
+        bounds_178.height = float_argument(3);
+        break;
+    case 505:
+        flags.word_04 &= ~2u;
+        break;
+    case 526:
+        field_274 = float_argument(0);
+        field_274 *= field_274;
+        break;
+    case 527: {
+        const float numerator = float_argument(1);
+        const auto value = integer_argument(2);
+        const float fraction = numerator / static_cast<float>(health_ref().initial_health_value());
+        const auto marker = integer_argument(0);
+        const auto boss = field_270;
+        current_front->set_boss_gauge(boss, marker, fraction, value);
         break;
     }
+    case 624:
+        update_callback = enemy_clear_callbacks[integer_argument(0)];
+        field_2d8 = 0;
+        break;
+    case 631:
+        update_callback = enemy_clear_callbacks[integer_argument(0)];
+        field_2d8 = 1;
+        break;
+    case 625:
+        field_2dc = enemy_callback_options[integer_argument(0)];
+        break;
+    case 626:
+        field_2e4 = (enemy_callback_options + 1)[integer_argument(0)];
+        break;
+    case 629:
+        (this->*enemy_clear_callbacks[integer_argument(0)])();
+        break;
+    case 500:
+        bounds_5c.x = float_argument(0);
+        bounds_5c.y = float_argument(1);
+        if (field_284 == 0) {
+            field_284 = 1;
+            auto* record = context->player_record();
+            const auto delta = field_284;
+            record->add_field_dc(delta);
+        }
+        break;
+    case 501:
+        bounds_64.x = float_argument(0);
+        bounds_64.y = float_argument(1);
+        break;
+    case 563:
+        if (field_284 == 0) {
+            field_284 = integer_argument(0);
+            if (field_284 > 0) {
+                auto* record = context->player_record();
+                const auto delta = field_284;
+                record->add_field_dc(delta);
+            }
+        } else if (field_284 == 1) {
+            field_284 = integer_argument(0);
+            auto* record = context->player_record();
+            const auto delta = static_cast<std::int32_t>(
+                static_cast<std::uint32_t>(field_284) - 1u);
+            record->add_field_dc(delta);
+        }
+        break;
+    case 564: {
+        if (field_284 == 0)
+            break;
+        const auto phase = session.clamped_field_1fc();
+        if (field_280 != phase)
+            break;
+        auto* record = context->player_record();
+        const auto delta = field_284;
+        record->add_field_e0(delta);
+        field_284 = 0;
+        break;
+    }
+    case 557: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_00 = (flags.word_00 & ~0x1000u) | ((value & 1u) << 12);
+        break;
+    }
+    case 558:
+        field_38 = float_argument(0);
+        break;
+    case 559:
+        field_4c = float_argument(0);
+        break;
     case 502: {
         const auto bits = static_cast<std::uint32_t>(integer_argument(0));
         flags.fields_00.bit_0 |= (bits & 1u) ? 1u : 0u;
@@ -921,127 +1069,243 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
-    case 517: {
-        const auto third = static_cast<std::uint32_t>(integer_argument(2));
-        const auto second = static_cast<std::uint32_t>(integer_argument(1));
-        const auto first = static_cast<std::uint32_t>(integer_argument(0));
-        screen_factory_4250f0(1, first, second, third, 0, 0, 0);
+    case 506:
+        pattern.clear_counts();
+        break;
+    case 507: {
+        const auto kind = static_cast<std::uint32_t>(integer_argument(0));
+        pattern.set_count(kind, static_cast<std::uint32_t>(integer_argument(1)));
         break;
     }
-    case 518: {
-        const auto command = integer_argument(0);
-        current_front->set_dialogue_command_4b9740(command);
-        auto* bullets = context->bullet_controller();
-        bullets->cancel_all(0);
-        auto* lasers = context->laser_controller();
-        lasers->cancel_all(0, 0);
-        context->enemy_controller()->clear();
+    case 572:
+        pattern.set_bomb_kind(integer_argument(0));
+        break;
+    case 567: {
+        const auto kind = static_cast<std::uint32_t>(integer_argument(0));
+        pattern.set_extra_count(kind, static_cast<std::uint32_t>(integer_argument(1)));
         break;
     }
-    case 613:
-        context->bullet_controller()->cancel_all(0);
-        context->laser_controller()->cancel_all(1, 0);
+    case 568:
+        pattern.set_duration(static_cast<std::uint32_t>(integer_argument(0)));
         break;
-    case 615: {
-        const float radius = float_argument(0);
-        auto* bullets = context->bullet_controller();
-        auto& bullet_center = position_ref();
-        bullets->cancel_near(bullet_center, radius, 0);
-        auto* lasers = context->laser_controller();
-        auto& laser_center = position_ref();
-        lasers->cancel_near(laser_center, radius, 0, 1);
+    case 508: {
+        auto& receiver = pattern;
+        const float y = float_argument(1);
+        const float x = float_argument(0);
+        receiver.set_radii(x, y);
         break;
     }
-    case 1001: {
-        auto* controller = stone_enemy_controller();
-        const auto player_index = integer_argument(0);
-        const EnemyHandle handle = identifier_value();
-        controller->add_record(static_cast<std::int32_t>(handle.value), player_index);
-        flags.word_04 |= 0x40000000u;
-        const auto selection = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_08 = (flags.word_08 & ~3u) | (selection & 3u);
+    case 509: {
+        if (session.field_70_is_two())
+            break;
+        auto& receiver = pattern;
+        const bool bomb_mark = entity->bomb_drop_disabled();
+        const auto& origin = position_ref();
+        receiver.drop(origin, bomb_mark);
         break;
     }
-    // Native case 74 / opcode 524 reads its operand before loading the
-    // published GameController owner, then preserves the full signed value
-    // in field_280 and clears field_284 after the GameInf setter returns.
-    case 524: {
-        const auto value = integer_argument(0);
-        current_game_controller->set_field_34(static_cast<std::uint32_t>(value));
-        field_280 = value;
-        field_284 = 0;
+    case 556: {
+        auto& receiver = pattern;
+        const bool bomb_mark = entity->bomb_drop_disabled();
+        const auto& origin = position_ref();
+        receiver.drop(origin, bomb_mark);
         break;
     }
-    // Native case 120 / opcode 575 captures Player zero before reading the
-    // operand, then invokes the bit-10 setter on that saved receiver. The
-    // setter consumes the complete 32-bit word.
-    case 575: {
-        Player* receiver = player(0);
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        receiver->set_entity_flag_10(value);
+    case 510:
+        pattern.set_base_kind(integer_argument(0));
+        break;
+    case 511: {
+        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
+        health.set_initial(health.get_health());
+        health.set_phase(health.get_health());
+        if ((flags.word_04 >> 7) & 1u)
+            flags.word_04 |= 0x4000u;
+        health.set_scaled_health(health.get_health());
         break;
     }
-    case 514: {
-        const char* phase_name = reinterpret_cast<const char*>(&instruction) + 0x20;
-        if (session.field_70_is_two() && ((flags.word_04 >> 7) & 1u)) {
-            if (field_270 == 0) {
-                if (session.clamped_field_1f4() == 7 &&
-                    session.clamped_field_1fc() < 41) {
-                    auto* receiver = entity;
-                    const auto time = integer_argument(2);
-                    const auto index = integer_argument(0);
-                    receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "MBossDead");
-                } else {
-                    auto* receiver = entity;
-                    const auto time = integer_argument(2);
-                    const auto index = integer_argument(0);
-                    receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "BossDead");
-                }
-
-                auto* receiver = entity;
-                const auto timeout_index = integer_argument(0);
-                receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
-                                            "BossEscapeSpell");
-            } else {
-                if (session.clamped_field_1f4() == 7 &&
-                    session.clamped_field_1fc() < 41) {
-                    auto* receiver = entity;
-                    const auto time = integer_argument(2);
-                    const auto index = integer_argument(0);
-                    receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "MBossBDead");
-                } else {
-                    auto* receiver = entity;
-                    const auto time = integer_argument(2);
-                    const auto index = integer_argument(0);
-                    receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "BossDead");
-                }
-
-                auto* receiver = entity;
-                const auto timeout_index = integer_argument(0);
-                receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
-                                            "BossEscapeSpell");
+    case 566:
+        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
+        health.set_scaled_health(health.get_health());
+        break;
+    case 512: {
+        const auto index = integer_argument(0);
+        auto* controller = context->enemy_controller();
+        controller->set_field_84_bit_0(0);
+        if (index < 0) {
+            if ((flags.word_04 >> 7) & 1u) {
+                controller = context->enemy_controller();
+                const auto previous = field_270;
+                controller->set_selected(static_cast<std::uint32_t>(previous), nullptr);
             }
+            flags.word_04 &= ~0x80u;
         } else {
-            const auto life = integer_argument(1);
-            auto* receiver = entity;
-            const auto time = integer_argument(2);
-            const auto index = integer_argument(0);
-            receiver->configure_phase(static_cast<std::uint32_t>(index), life,
-                                      time, phase_name);
+            flags.word_04 |= 0x80u;
+            controller = context->enemy_controller();
+            auto* enemy = entity;
+            controller->set_selected(static_cast<std::uint32_t>(index), enemy);
+            field_270 = index;
         }
         break;
     }
-    case 521: {
-        const char* timeout_name = reinterpret_cast<const char*>(&instruction) + 0x18;
-        auto* receiver = entity;
-        const auto index = integer_argument(0);
-        receiver->configure_timeout(static_cast<std::uint32_t>(index), timeout_name);
+    case 515:
+        timer_288 = integer_argument(0);
+        break;
+    case 535:
+        timer_298 = integer_argument(0);
+        break;
+    case 525:
+        context->enemy_controller()->clear();
+        break;
+    case 545: {
+        auto* receiver = context->enemy_controller();
+        const auto value = integer_argument(0);
+        receiver->clear_matching(value);
         break;
     }
+    case 565:
+        context->enemy_controller()->clear_variant_565();
+        break;
+    case 573:
+        context->enemy_controller()->clear_variant_573();
+        break;
+    // field_50 selects the operand, but out-of-range selectors use the
+    // last operand. Each arm resolves its destination after reading the value.
+    case 529:
+        switch (field_50) {
+        case 0: {
+            const auto value = integer_argument(1);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = integer_argument(2);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = integer_argument(3);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 3: default: {
+            const auto value = integer_argument(4);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
+    case 530:
+        switch (field_50) {
+        case 0: {
+            const auto value = float_argument(1);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = float_argument(2);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = float_argument(3);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 3: default: {
+            const auto value = float_argument(4);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
+    case 570:
+        switch (field_50) {
+        case 0: {
+            const auto value = integer_argument(1);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = integer_argument(2);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = integer_argument(3);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 3: {
+            const auto value = integer_argument(4);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 4: {
+            const auto value = integer_argument(5);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 5: {
+            const auto value = integer_argument(6);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 6: {
+            const auto value = integer_argument(7);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        case 7: default: {
+            const auto value = integer_argument(8);
+            *integer_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
+    case 571:
+        switch (field_50) {
+        case 0: {
+            const auto value = float_argument(1);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 1: {
+            const auto value = float_argument(2);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 2: {
+            const auto value = float_argument(3);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 3: {
+            const auto value = float_argument(4);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 4: {
+            const auto value = float_argument(5);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 5: {
+            const auto value = float_argument(6);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 6: {
+            const auto value = float_argument(7);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        case 7: default: {
+            const auto value = float_argument(8);
+            *float_argument_destination(0) = value;
+            break;
+        }
+        }
+        break;
     case 600: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -1196,6 +1460,219 @@ int EnemyState::execute_opcode() {
             ++record->field_30;
         else
             record->field_30 = command_index + 1u;
+        break;
+    }
+    case 633: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        record->field_30 -= 1u;
+        if (static_cast<std::int32_t>(record->field_30) < 0)
+            record->field_30 = 0;
+        break;
+    }
+    case 632: {
+        const auto selector = integer_argument(0);
+        const auto index = static_cast<std::uint32_t>(integer_argument(1));
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        if (metadata->commands.size() < index + 1u)
+            metadata->commands.resize(index + 1u);
+        metadata->commands[index].script = reinterpret_cast<const char*>(&instruction) + 0x1c;
+        break;
+    }
+    case 700: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        record->parameters.position.x = float_argument(1);
+        record->parameters.position.y = float_argument(2);
+        record->parameters.position.z = float_argument(3);
+        metadata->field_14 = float_argument(4);
+        break;
+    }
+    case 701: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        metadata->field_24 = static_cast<std::uint32_t>(integer_argument(1));
+        metadata->field_28 = static_cast<std::uint32_t>(integer_argument(2));
+        metadata->field_2c = static_cast<std::uint32_t>(integer_argument(3));
+        metadata->field_30 = static_cast<std::uint32_t>(integer_argument(4));
+        metadata->field_34 = static_cast<std::uint32_t>(integer_argument(5));
+        break;
+    }
+    case 513:
+        timer_a8 = 0;
+        break;
+    case 514: {
+        const char* phase_name = reinterpret_cast<const char*>(&instruction) + 0x20;
+        if (session.field_70_is_two() && ((flags.word_04 >> 7) & 1u)) {
+            if (field_270 == 0) {
+                if (session.clamped_field_1f4() == 7 &&
+                    session.clamped_field_1fc() < 41) {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "MBossDead");
+                } else {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "BossDead");
+                }
+
+                auto* receiver = entity;
+                const auto timeout_index = integer_argument(0);
+                receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
+                                            "BossEscapeSpell");
+            } else {
+                if (session.clamped_field_1f4() == 7 &&
+                    session.clamped_field_1fc() < 41) {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "MBossBDead");
+                } else {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "BossDead");
+                }
+
+                auto* receiver = entity;
+                const auto timeout_index = integer_argument(0);
+                receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
+                                            "BossEscapeSpell");
+            }
+        } else {
+            const auto life = integer_argument(1);
+            auto* receiver = entity;
+            const auto time = integer_argument(2);
+            const auto index = integer_argument(0);
+            receiver->configure_phase(static_cast<std::uint32_t>(index), life,
+                                      time, phase_name);
+        }
+        break;
+    }
+    case 521: {
+        const char* timeout_name = reinterpret_cast<const char*>(&instruction) + 0x18;
+        auto* receiver = entity;
+        const auto index = integer_argument(0);
+        receiver->configure_timeout(static_cast<std::uint32_t>(index), timeout_name);
+        break;
+    }
+    // Native opcode 550 resolves the inline subroutine name at instruction
+    // +0x14 through the Enemy's actual EclLoader and caches the sorted-table
+    // index for the later defeat/spawn application. This is a raw name field,
+    // not a VM integer operand.
+    case 550: {
+        field_27c = entity->loader_value()->subroutine_index(
+            reinterpret_cast<const char*>(&instruction) + 0x14);
+        break;
+    }
+    case 613:
+        context->bullet_controller()->cancel_all(0);
+        context->laser_controller()->cancel_all(1, 0);
+        break;
+    case 516: {
+        const float x = position_ref().x;
+        const auto id = integer_argument(0);
+        process_sound.request_effect_at(id, x);
+        break;
+    }
+    case 517: {
+        const auto third = static_cast<std::uint32_t>(integer_argument(2));
+        const auto second = static_cast<std::uint32_t>(integer_argument(1));
+        const auto first = static_cast<std::uint32_t>(integer_argument(0));
+        screen_factory_4250f0(1, first, second, third, 0, 0, 0);
+        break;
+    }
+    case 518: {
+        const auto command = integer_argument(0);
+        current_front->set_dialogue_command_4b9740(command);
+        auto* bullets = context->bullet_controller();
+        bullets->cancel_all(0);
+        auto* lasers = context->laser_controller();
+        lasers->cancel_all(0, 0);
+        context->enemy_controller()->clear();
+        break;
+    }
+    case 519:
+        if (current_front->has_dialogue() && !current_front->dialogue_ready())
+            return -1;
+        break;
+    case 520:
+        if (context->enemy_controller()->selected(0) ||
+            context->enemy_controller()->selected(1) ||
+            context->enemy_controller()->selected(2))
+            return -1;
+        break;
+    case 552:
+        flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
+        break;
+    case 522: case 528: case 531: case 532: case 533: {
+        char decoded[128]{};
+        const auto* input = reinterpret_cast<const char*>(&instruction) + 0x20;
+        const auto& length = *reinterpret_cast<const std::int32_t*>(
+            reinterpret_cast<const char*>(&instruction) + 0x1c);
+        std::uint8_t key = 0x77;
+        std::uint8_t step = 7;
+        for (std::int32_t i = 0; i < length; ++i) {
+            decoded[i] = static_cast<char>(*input ^ key);
+            ++input;
+            key += step;
+            step += 0x10u;
+        }
+
+        auto index = static_cast<std::uint32_t>(integer_argument(0));
+        switch (instruction.opcode) {
+        case 531:
+            index += static_cast<std::uint32_t>(session.mode());
+            break;
+        case 532:
+            index = index + static_cast<std::uint32_t>(session.mode()) - 1u;
+            break;
+        case 533:
+            index = index + static_cast<std::uint32_t>(session.mode()) - 2u;
+            break;
+        }
+
+        // Operand reads can retarget Context, so keep the selected Card.
+        auto* receiver = context->card();
+        const auto arg_3 = integer_argument(2);
+        const auto duration = integer_argument(1);
+        receiver->start_spell(static_cast<std::int32_t>(index), decoded, duration, arg_3);
+        health.set_scaled_enabled(1);
+        health.set_scaled_health(health.get_health());
+        timer_a8 = 0;
+        break;
+    }
+    case 562: {
+        auto* receiver = &health;
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        receiver->set_scaled_enabled(value);
+        break;
+    }
+    case 523:
+        context->card()->finish_spell();
+        health.set_scaled_enabled(0);
+        break;
+    case 536:
+        context->card()->request_flag_3();
+        break;
+    case 537:
+        context->card()->request_flag_4();
+        break;
+    case 561: {
+        auto* receiver = context->card();
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        receiver->set_flag_8(value);
+        break;
+    }
+    case 538: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_04 = (flags.word_04 & ~0x800u) | ((value & 1u) << 11);
         break;
     }
     case 702: {
@@ -1390,6 +1867,16 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
+    case 615: {
+        const float radius = float_argument(0);
+        auto* bullets = context->bullet_controller();
+        auto& bullet_center = position_ref();
+        bullets->cancel_near(bullet_center, radius, 0);
+        auto* lasers = context->laser_controller();
+        auto& laser_center = position_ref();
+        lasers->cancel_near(laser_center, radius, 0, 1);
+        break;
+    }
     case 712: {
         Vector3 dimensions;
         dimensions.x = float_argument(0);
@@ -1431,464 +1918,28 @@ int EnemyState::execute_opcode() {
         lasers->cancel_near(laser_center, radius, 0, 1);
         break;
     }
-    // Native switch case 1 is the scalar field setter: opcode 302 consumes
-    // integer argument zero and stores it in EnemyState::field_1c.
-    case 302: {
-        field_1c = integer_argument(0);
-        break;
-    }
-
-    // Native opcode 1002 reads its operand before loading the current
-    // Context's EnemyController, then stores the complete word at +0xE0.
-    case 1002: {
+    // Native case 120 / opcode 575 captures Player zero before reading the
+    // operand, then invokes the bit-10 setter on that saved receiver. The
+    // setter consumes the complete 32-bit word.
+    case 575: {
+        Player* receiver = player(0);
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        context->enemy_controller()->field_e0 = value;
+        receiver->set_entity_flag_10(value);
         break;
     }
-
-    // Native opcode 1003 writes the full signed operand to EnemyState+0x278.
-    case 1003: {
-        field_278 = integer_argument(0);
-        break;
-    }
-
-    // Native opcode 550 resolves the inline subroutine name at instruction
-    // +0x14 through the Enemy's actual EclLoader and caches the sorted-table
-    // index for the later defeat/spawn application. This is a raw name field,
-    // not a VM integer operand.
-    case 550: {
-        field_27c = entity->loader_value()->subroutine_index(
-            reinterpret_cast<const char*>(&instruction) + 0x14);
-        break;
-    }
-
-    // Native switch case 0x0d funnels this complete animation-setter family
-    // through EnemyState::change_animation (the original 0x00496B90 owner).
-    case 319: case 325: case 326: case 327: case 328: case 329: case 330:
-    case 331: case 332: case 333: case 335: case 336: case 337:
-        change_animation();
-        break;
-
-    // These native cases still use separate source bodies.
-    case 546:
-        field_34 = integer_argument(0);
-        break;
-    case 547:
-        field_264 = integer_argument(0);
-        break;
-    case 504:
-        flags.word_04 |= 2u;
-        bounds_178.x = float_argument(0);
-        bounds_178.y = float_argument(1);
-        bounds_178.width = float_argument(2);
-        bounds_178.height = float_argument(3);
-        break;
-    case 505:
-        flags.word_04 &= ~2u;
-        break;
-    case 526:
-        field_274 = float_argument(0);
-        field_274 *= field_274;
-        break;
-    case 500:
-        bounds_5c.x = float_argument(0);
-        bounds_5c.y = float_argument(1);
-        if (field_284 == 0) {
-            field_284 = 1;
-            auto* record = context->player_record();
-            const auto delta = field_284;
-            record->add_field_dc(delta);
-        }
-        break;
-    case 501:
-        bounds_64.x = float_argument(0);
-        bounds_64.y = float_argument(1);
-        break;
-    case 563:
-        if (field_284 == 0) {
-            field_284 = integer_argument(0);
-            if (field_284 > 0) {
-                auto* record = context->player_record();
-                const auto delta = field_284;
-                record->add_field_dc(delta);
-            }
-        } else if (field_284 == 1) {
-            field_284 = integer_argument(0);
-            auto* record = context->player_record();
-            const auto delta = static_cast<std::int32_t>(
-                static_cast<std::uint32_t>(field_284) - 1u);
-            record->add_field_dc(delta);
-        }
-        break;
-    case 564: {
-        if (field_284 == 0)
-            break;
-        const auto phase = session.clamped_field_1fc();
-        if (field_280 != phase)
-            break;
-        auto* record = context->player_record();
-        const auto delta = field_284;
-        record->add_field_e0(delta);
+    // Native case 74 / opcode 524 reads its operand before loading the
+    // published GameController owner, then preserves the full signed value
+    // in field_280 and clears field_284 after the GameInf setter returns.
+    case 524: {
+        const auto value = integer_argument(0);
+        current_game_controller->set_field_34(static_cast<std::uint32_t>(value));
+        field_280 = value;
         field_284 = 0;
-        break;
-    }
-    case 557: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_00 = (flags.word_00 & ~0x1000u) | ((value & 1u) << 12);
-        break;
-    }
-    case 558:
-        field_38 = float_argument(0);
-        break;
-    case 559:
-        field_4c = float_argument(0);
-        break;
-    case 511: {
-        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
-        health.set_initial(health.get_health());
-        health.set_phase(health.get_health());
-        if ((flags.word_04 >> 7) & 1u)
-            flags.word_04 |= 0x4000u;
-        health.set_scaled_health(health.get_health());
-        break;
-    }
-    case 566:
-        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
-        health.set_scaled_health(health.get_health());
-        break;
-    case 512: {
-        const auto index = integer_argument(0);
-        auto* controller = context->enemy_controller();
-        controller->set_field_84_bit_0(0);
-        if (index < 0) {
-            if ((flags.word_04 >> 7) & 1u) {
-                controller = context->enemy_controller();
-                const auto previous = field_270;
-                controller->set_selected(static_cast<std::uint32_t>(previous), nullptr);
-            }
-            flags.word_04 &= ~0x80u;
-        } else {
-            flags.word_04 |= 0x80u;
-            controller = context->enemy_controller();
-            auto* enemy = entity;
-            controller->set_selected(static_cast<std::uint32_t>(index), enemy);
-            field_270 = index;
-        }
-        break;
-    }
-    case 515:
-        timer_288 = integer_argument(0);
-        break;
-    case 535:
-        timer_298 = integer_argument(0);
-        break;
-    case 513:
-        timer_a8 = 0;
-        break;
-    case 552:
-        flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
-        break;
-    case 543: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_04 = (flags.word_04 & ~0x8000u) | ((value & 1u) << 15);
-        break;
-    }
-    case 544:
-        field_30 = integer_argument(0);
-        break;
-    case 506:
-        pattern.clear_counts();
-        break;
-    case 507: {
-        const auto kind = static_cast<std::uint32_t>(integer_argument(0));
-        pattern.set_count(kind, static_cast<std::uint32_t>(integer_argument(1)));
-        break;
-    }
-    case 572:
-        pattern.set_bomb_kind(integer_argument(0));
-        break;
-    case 567: {
-        const auto kind = static_cast<std::uint32_t>(integer_argument(0));
-        pattern.set_extra_count(kind, static_cast<std::uint32_t>(integer_argument(1)));
-        break;
-    }
-    case 568:
-        pattern.set_duration(static_cast<std::uint32_t>(integer_argument(0)));
-        break;
-    case 508: {
-        auto& receiver = pattern;
-        const float y = float_argument(1);
-        const float x = float_argument(0);
-        receiver.set_radii(x, y);
-        break;
-    }
-    case 509: {
-        if (session.field_70_is_two())
-            break;
-        auto& receiver = pattern;
-        const bool bomb_mark = entity->bomb_drop_disabled();
-        const auto& origin = position_ref();
-        receiver.drop(origin, bomb_mark);
-        break;
-    }
-    case 556: {
-        auto& receiver = pattern;
-        const bool bomb_mark = entity->bomb_drop_disabled();
-        const auto& origin = position_ref();
-        receiver.drop(origin, bomb_mark);
-        break;
-    }
-    case 510:
-        pattern.set_base_kind(integer_argument(0));
-        break;
-    case 516: {
-        const float x = position_ref().x;
-        const auto id = integer_argument(0);
-        process_sound.request_effect_at(id, x);
-        break;
-    }
-    case 519:
-        if (current_front->has_dialogue() && !current_front->dialogue_ready())
-            return -1;
-        break;
-    case 527: {
-        const float numerator = float_argument(1);
-        const auto value = integer_argument(2);
-        const float fraction = numerator / static_cast<float>(health_ref().initial_health_value());
-        const auto marker = integer_argument(0);
-        const auto boss = field_270;
-        current_front->set_boss_gauge(boss, marker, fraction, value);
         break;
     }
     case 534: {
         const auto value = integer_argument(0);
         current_front->set_field_180(value);
-        break;
-    }
-    case 548:
-        current_front->show_stage_title();
-        break;
-    case 520:
-        if (context->enemy_controller()->selected(0) ||
-            context->enemy_controller()->selected(1) ||
-            context->enemy_controller()->selected(2))
-            return -1;
-        break;
-    case 525:
-        context->enemy_controller()->clear();
-        break;
-    case 545: {
-        auto* receiver = context->enemy_controller();
-        const auto value = integer_argument(0);
-        receiver->clear_matching(value);
-        break;
-    }
-    case 565:
-        context->enemy_controller()->clear_variant_565();
-        break;
-    case 573:
-        context->enemy_controller()->clear_variant_573();
-        break;
-    case 522: case 528: case 531: case 532: case 533: {
-        char decoded[128]{};
-        const auto* input = reinterpret_cast<const char*>(&instruction) + 0x20;
-        const auto& length = *reinterpret_cast<const std::int32_t*>(
-            reinterpret_cast<const char*>(&instruction) + 0x1c);
-        std::uint8_t key = 0x77;
-        std::uint8_t step = 7;
-        for (std::int32_t i = 0; i < length; ++i) {
-            decoded[i] = static_cast<char>(*input ^ key);
-            ++input;
-            key += step;
-            step += 0x10u;
-        }
-
-        auto index = static_cast<std::uint32_t>(integer_argument(0));
-        switch (instruction.opcode) {
-        case 531:
-            index += static_cast<std::uint32_t>(session.mode());
-            break;
-        case 532:
-            index = index + static_cast<std::uint32_t>(session.mode()) - 1u;
-            break;
-        case 533:
-            index = index + static_cast<std::uint32_t>(session.mode()) - 2u;
-            break;
-        }
-
-        // Operand reads can retarget Context, so keep the selected Card.
-        auto* receiver = context->card();
-        const auto arg_3 = integer_argument(2);
-        const auto duration = integer_argument(1);
-        receiver->start_spell(static_cast<std::int32_t>(index), decoded, duration, arg_3);
-        health.set_scaled_enabled(1);
-        health.set_scaled_health(health.get_health());
-        timer_a8 = 0;
-        break;
-    }
-    case 562: {
-        auto* receiver = &health;
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        receiver->set_scaled_enabled(value);
-        break;
-    }
-    case 523:
-        context->card()->finish_spell();
-        health.set_scaled_enabled(0);
-        break;
-    case 536:
-        context->card()->request_flag_3();
-        break;
-    case 537:
-        context->card()->request_flag_4();
-        break;
-    case 561: {
-        auto* receiver = context->card();
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        receiver->set_flag_8(value);
-        break;
-    }
-    // field_50 selects the operand, but out-of-range selectors use the
-    // last operand. Each arm resolves its destination after reading the value.
-    case 529:
-        switch (field_50) {
-        case 0: {
-            const auto value = integer_argument(1);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 1: {
-            const auto value = integer_argument(2);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 2: {
-            const auto value = integer_argument(3);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 3: default: {
-            const auto value = integer_argument(4);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        }
-        break;
-    case 530:
-        switch (field_50) {
-        case 0: {
-            const auto value = float_argument(1);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 1: {
-            const auto value = float_argument(2);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 2: {
-            const auto value = float_argument(3);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 3: default: {
-            const auto value = float_argument(4);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        }
-        break;
-    case 570:
-        switch (field_50) {
-        case 0: {
-            const auto value = integer_argument(1);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 1: {
-            const auto value = integer_argument(2);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 2: {
-            const auto value = integer_argument(3);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 3: {
-            const auto value = integer_argument(4);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 4: {
-            const auto value = integer_argument(5);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 5: {
-            const auto value = integer_argument(6);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 6: {
-            const auto value = integer_argument(7);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        case 7: default: {
-            const auto value = integer_argument(8);
-            *integer_argument_destination(0) = value;
-            break;
-        }
-        }
-        break;
-    case 571:
-        switch (field_50) {
-        case 0: {
-            const auto value = float_argument(1);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 1: {
-            const auto value = float_argument(2);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 2: {
-            const auto value = float_argument(3);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 3: {
-            const auto value = float_argument(4);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 4: {
-            const auto value = float_argument(5);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 5: {
-            const auto value = float_argument(6);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 6: {
-            const auto value = float_argument(7);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        case 7: default: {
-            const auto value = float_argument(8);
-            *float_argument_destination(0) = value;
-            break;
-        }
-        }
-        break;
-    case 538: {
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_04 = (flags.word_04 & ~0x800u) | ((value & 1u) << 11);
         break;
     }
     case 539:
@@ -1932,55 +1983,6 @@ int EnemyState::execute_opcode() {
         receiver->subtract_time(amount);
         break;
     }
-    case 555: {
-        if (field_250 >= 0) {
-            const float x = motion_110.position_x();
-            const auto sound = field_250;
-            process_sound.request_effect_at(sound, x);
-        }
-
-        if (field_254 >= 0) {
-            const float distance = geometry::squared_distance_xy(vector_6c, position_ref());
-            const float direction = native_progress_mesh_alpha_fade_span_02_56fbf8 *
-                    native_progress_mesh_alpha_fade_span_02_56fbf8 > distance
-                ? native_negative_pi_56e0f8 / native_screen_half_2_56c8d0
-                : geometry::direction_xy(vector_6c, position_ref());
-
-            auto* owner = context->enemy_controller();
-            auto* file = owner->animation_file(field_258);
-            auto& position = position_ref();
-            const auto script = field_254;
-            (void)file->spawn(nullptr, script, position, direction, 3, nullptr);
-        }
-        break;
-    }
-    case 633: {
-        const auto selector = integer_argument(0);
-        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
-        record->field_30 -= 1u;
-        if (static_cast<std::int32_t>(record->field_30) < 0)
-            record->field_30 = 0;
-        break;
-    }
-    case 700: {
-        const auto selector = integer_argument(0);
-        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
-        record->parameters.position.x = float_argument(1);
-        record->parameters.position.y = float_argument(2);
-        record->parameters.position.z = float_argument(3);
-        metadata->field_14 = float_argument(4);
-        break;
-    }
-    case 701: {
-        const auto selector = integer_argument(0);
-        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
-        metadata->field_24 = static_cast<std::uint32_t>(integer_argument(1));
-        metadata->field_28 = static_cast<std::uint32_t>(integer_argument(2));
-        metadata->field_2c = static_cast<std::uint32_t>(integer_argument(3));
-        metadata->field_30 = static_cast<std::uint32_t>(integer_argument(4));
-        metadata->field_34 = static_cast<std::uint32_t>(integer_argument(5));
-        break;
-    }
     case 621:
         process_allocator->release_object(mesh);
         mesh = nullptr;
@@ -2004,44 +2006,32 @@ int EnemyState::execute_opcode() {
         process_stage_resource->select_record(identifier);
         break;
     }
-    case 623: {
+    case 551: {
+        PackedColor color;
+        const auto first = integer_argument(0);
+        const auto second = integer_argument(1);
+        color = static_cast<std::uint32_t>(integer_argument(2));
+        const float far_distance = float_argument(4);
+        const float near_distance = float_argument(3);
+        FogValue value(near_distance, far_distance,
+            static_cast<float>(color.channels.blue), static_cast<float>(color.channels.green),
+            static_cast<float>(color.channels.red), static_cast<float>(color.channels.alpha));
+        process_stage_resource->set_fog(first, second, value);
+        break;
+    }
+    case 543: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_04 = (flags.word_04 & ~0x8000u) | ((value & 1u) << 15);
+        break;
+    }
+    case 544:
+        field_30 = integer_argument(0);
+        break;
+    case 549: {
         auto* owner = context->enemy_controller();
-        const auto flags = static_cast<std::uint32_t>(integer_argument(0));
-        owner->set_field_84_bit_0(flags);
-        break;
-    }
-    case 630: {
-        const auto amount = integer_argument(0);
-        session.add_score(static_cast<std::uint32_t>(amount));
-        auto* queue = context->item_reward_popup_queue();
-        auto& position = position_ref();
-        queue->enqueue(&position, amount, 0xffffffffu);
-        break;
-    }
-    case 624:
-        update_callback = enemy_clear_callbacks[integer_argument(0)];
-        field_2d8 = 0;
-        break;
-    case 631:
-        update_callback = enemy_clear_callbacks[integer_argument(0)];
-        field_2d8 = 1;
-        break;
-    case 625:
-        field_2dc = enemy_callback_options[integer_argument(0)];
-        break;
-    case 626:
-        field_2e4 = (enemy_callback_options + 1)[integer_argument(0)];
-        break;
-    case 629:
-        (this->*enemy_clear_callbacks[integer_argument(0)])();
-        break;
-    case 632: {
-        const auto selector = integer_argument(0);
-        const auto index = static_cast<std::uint32_t>(integer_argument(1));
-        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
-        if (metadata->commands.size() < index + 1u)
-            metadata->commands.resize(index + 1u);
-        metadata->commands[index].script = reinterpret_cast<const char*>(&instruction) + 0x1c;
+        const auto identifier = static_cast<std::uint32_t>(integer_argument(1));
+        const std::int32_t found = owner->has_identifier(identifier);
+        *integer_argument_destination(0) = found;
         break;
     }
     case 801: {
@@ -2084,31 +2074,6 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
-    // Defeat may request a same-tick script exit instead of advancing.
-    case 560:
-        if (entity->defeat())
-            return 1;
-        break;
-    case 551: {
-        PackedColor color;
-        const auto first = integer_argument(0);
-        const auto second = integer_argument(1);
-        color = static_cast<std::uint32_t>(integer_argument(2));
-        const float far_distance = float_argument(4);
-        const float near_distance = float_argument(3);
-        FogValue value(near_distance, far_distance,
-            static_cast<float>(color.channels.blue), static_cast<float>(color.channels.green),
-            static_cast<float>(color.channels.red), static_cast<float>(color.channels.alpha));
-        process_stage_resource->set_fog(first, second, value);
-        break;
-    }
-    case 549: {
-        auto* owner = context->enemy_controller();
-        const auto identifier = static_cast<std::uint32_t>(integer_argument(1));
-        const std::int32_t found = owner->has_identifier(identifier);
-        *integer_argument_destination(0) = found;
-        break;
-    }
     case 344: {
         auto* controller = context->enemy_controller();
         const auto identifier = integer_argument(1);
@@ -2132,6 +2097,35 @@ int EnemyState::execute_opcode() {
         const float y = float_argument(1);
         const float x = float_argument(0);
         owner->set_vector_4c(x, y);
+        break;
+    }
+    case 340: {
+        auto* controller = context->enemy_controller();
+        const auto identifier = integer_argument(0);
+        if (auto* found = controller->find(identifier))
+            set_enemy_state_flag_04_bit_9(found);
+        break;
+    }
+    case 1001: {
+        auto* controller = stone_enemy_controller();
+        const auto player_index = integer_argument(0);
+        const EnemyHandle handle = identifier_value();
+        controller->add_record(static_cast<std::int32_t>(handle.value), player_index);
+        flags.word_04 |= 0x40000000u;
+        const auto selection = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_08 = (flags.word_08 & ~3u) | (selection & 3u);
+        break;
+    }
+    // Native opcode 1002 reads its operand before loading the current
+    // Context's EnemyController, then stores the complete word at +0xE0.
+    case 1002: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        context->enemy_controller()->field_e0 = value;
+        break;
+    }
+    // Native opcode 1003 writes the full signed operand to EnemyState+0x278.
+    case 1003: {
+        field_278 = integer_argument(0);
         break;
     }
     case 574:
