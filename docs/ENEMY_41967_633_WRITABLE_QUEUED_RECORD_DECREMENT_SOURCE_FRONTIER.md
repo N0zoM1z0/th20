@@ -2,12 +2,9 @@
 
 ## Status and boundary
 
-Opcode 633 is represented by natural C++ in src/EnemyStateQueuedParametersOpcode.cpp,
-linked through the maintained EnemyState::execute_opcode root host, and covered
-by native PE, locked-profile i386 COFF and ASan/UBSan checks. It is an inline
-case fragment in the original 41,967-byte EnemyState::execute_opcode body at
-0x0048C010, not a standalone native function or independently replayable unit.
-The parent remains **NONEXACT** and receives no whole-parent byte credit.
+Opcode 633 now lives in `src/EnemyStateExecuteOpcode.cpp`. The focused
+PE/COFF check verifies its native calls and field stores. The 41,967-byte
+dispatcher remains nonexact.
 
 Checkpoint subject: gpt-web: restore Enemy opcode 633 queued counter decrement.
 
@@ -50,7 +47,7 @@ The source expresses that without signed-overflow undefined behavior:
 
 ~~~cpp
 record->field_30 -= 1u;
-if ((record->field_30 & 0x80000000u) != 0) {
+if (static_cast<std::int32_t>(record->field_30) < 0) {
     record->field_30 = 0;
 }
 ~~~

@@ -52,8 +52,10 @@ match after 24 relocations. Cases 555 and 621 are inline; the directly
 used mesh/spawn provider passed 8/8 strict units after a stale receipt
 was found. Script cases 632 and 800–802 are now inline with all 35
 ordered calls. Their missing 40-byte selection receipt was rebuilt and
-passed. The 26,996-byte root, cleanup frame and 103 primary pointers
-remain nonexact. Next: queued Laser parameter cases 700/701.
+passed. The queued parameter group is now inline too, with 34 ordered
+calls and native field stores. The 27,852-byte root, cleanup frame and 106
+primary pointers remain nonexact. Next: the control/state family, starting
+with opcode 512 at `0x00491D39`.
 
 ## Completed focus — Animation::update VM Boss
 

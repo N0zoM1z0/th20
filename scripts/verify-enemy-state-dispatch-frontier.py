@@ -43,7 +43,7 @@ HOST_SOURCES=[
     'src/EclDiagnostic.cpp',
     'src/EnemyStateDialogueOpcode.cpp',
     'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
-    'src/EnemyStateSharedQueuedParametersOpcode.cpp', 'src/EnemyStateQueuedParametersOpcode.cpp', 'src/EnemyStatePlayerAngleOpcode.cpp',
+    'src/EnemyStateSharedQueuedParametersOpcode.cpp', 'src/EnemyStatePlayerAngleOpcode.cpp',
     'src/EnemyStateBulletLaserCancelOpcode.cpp', 'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
     'src/LaserControllerFindLaser.cpp',
     'src/LaserCommandMethods.cpp',
@@ -583,13 +583,7 @@ def main() -> None:
     assert 'Player* Context::player()' in (ROOT/'src/Context.cpp').read_text()
     assert 'Context::player()' not in (ROOT/'src/DamageQueryProtocol.cpp').read_text()
     shared_queued_source=(ROOT/'src/EnemyStateSharedQueuedParametersOpcode.cpp').read_text()
-    queued_parameters_source=(ROOT/'src/EnemyStateQueuedParametersOpcode.cpp').read_text()
-    case619_source=queued_parameters_source[queued_parameters_source.index('case 619:'):queued_parameters_source.index('case 700:')]
-    case619_order=('integer_argument(0)','writable_shot','std::get<0>(std::move(selected))',
-                   'std::get<1>(std::move(selected))','float_argument(1)')
-    assert [case619_source.index(token) for token in case619_order] == sorted(case619_source.index(token) for token in case619_order)
-    assert '(void)record;' in case619_source
-    assert 'metadata->field_00 = state.float_argument(1);' in case619_source
+    assert 'static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);' in root
     score_popup_source=(ROOT/'src/EnemyStateScorePopupOpcode.cpp').read_text()
     context_source=(ROOT/'src/Context.cpp').read_text()
     assert 'session.add_score' in score_popup_source
@@ -604,14 +598,6 @@ def main() -> None:
     assert 'void Animation::set_packed_color(std::uint32_t color)' in animation_packed_color_source
     assert 'Context::item_reward_popup_queue()' in context_source
     assert 'static_cast<ItemRewardPopupQueue*>(object_1c)' in context_source
-    case633_source=queued_parameters_source[queued_parameters_source.index('case 633:'):queued_parameters_source.index('case 700:')]
-    case633_order=('integer_argument(0)','writable_shot','std::get<0>(std::move(selected))',
-                   'std::get<1>(std::move(selected))','record->field_30 -= 1u;',
-                   'record->field_30 & 0x80000000u')
-    assert [case633_source.index(token) for token in case633_order] == sorted(case633_source.index(token) for token in case633_order)
-    assert 'record->field_30 = 0;' in case633_source
-    assert 'std::bit_cast' not in case633_source
-    assert 'static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);' in queued_parameters_source
     assert 'case 618:' in shared_queued_source
     assert 'state.float_argument(1)' in shared_queued_source
     assert 'state.float_argument(2)' in shared_queued_source
@@ -713,8 +699,6 @@ def main() -> None:
     assert 'bool execute_enemy_score_popup_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'bool execute_enemy_bullet_clear_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'src/EnemyStateBulletClearOpcode.cpp' in HOST_SOURCES
-    assert 'bool execute_enemy_queued_parameters_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
-    assert 'src/EnemyStateQueuedParametersOpcode.cpp' in HOST_SOURCES
     assert 'bool execute_enemy_queued_shot_property_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'src/EnemyStateQueuedShotPropertyOpcode.cpp' in HOST_SOURCES
     assert all(f'set_packet({opcode},' in root_test_source for opcode in (605,606,607,608))
@@ -761,7 +745,6 @@ def main() -> None:
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode',
         'execute_enemy_shared_queued_parameters_opcode',
-        'execute_enemy_queued_parameters_opcode',
         'execute_enemy_bullet_cancel_opcode',
     ):
         assert helper in root,helper
@@ -796,7 +779,7 @@ def main() -> None:
     time_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',time_source)]
     assert set(time_labels)=={538,539,540,541,542,574},time_labels
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,control,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,control,management,time_source,card_source,frontend_source,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -822,7 +805,6 @@ def main() -> None:
         ('src/EnemyStateLaserOpcode.cpp','build/core223-canonical/EnemyStateLaserOpcode.obj'),
         ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
         ('src/EnemyStateSharedQueuedParametersOpcode.cpp','build/gpt-web-enemy-620-canonical/EnemyStateSharedQueuedParametersOpcode.obj'),
-        ('src/EnemyStateQueuedParametersOpcode.cpp','build/gpt-web-enemy-619-canonical/EnemyStateQueuedParametersOpcode.obj'),
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
         ('src/PlayerStorage.cpp','build/core208-canonical/PlayerStorage.obj'),
         ('src/PlayerAccessors.cpp','build/gpt-web-enemy-629-canonical/PlayerAccessors.obj'),
@@ -1012,25 +994,10 @@ def main() -> None:
     assert 'pair_first_address' not in shared_queued_dump and 'pair_second_address' not in shared_queued_dump
     print('PASS natural C++ opcode-618/620 COFF: ordered shared_shot/std::get, Vector3/polar, COMISS/JBE and direct XY/XYZ stores')
 
-    queued_parameters_object=ROOT/'build/gpt-web-enemy-619-canonical/EnemyStateQueuedParametersOpcode.obj'
-    queued_parameters_dump=subprocess.run(
-        ['objdump','-dr',str(queued_parameters_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    queued_parameters_marker='<?execute_enemy_queued_parameters_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert queued_parameters_marker in queued_parameters_dump
-    queued_parameters_function=queued_parameters_dump.split(queued_parameters_marker,1)[1]
-    queued_parameters_calls=re.findall(r'DISP32\s+([^\r\n]+)',queued_parameters_function)
-    expected_opcode619_calls=[
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '??$get@$0A@PAUEnemyQueuedRecord',
-        '??$get@$00PAUEnemyQueuedRecord',
-        '?float_argument@EnemyState@th20',
-    ]
-    assert len(queued_parameters_calls) >= len(expected_opcode619_calls),queued_parameters_calls
-    for actual,expected in zip(queued_parameters_calls,expected_opcode619_calls):
-        assert expected in actual,(actual,expected)
-    assert re.search(r'fstps\s+\(%ecx\)',queued_parameters_function)
-    print('PASS natural C++ opcode-619 COFF: integer selector, writable-shot COW, ordered pair get<0>/get<1>, float operand and metadata offset-zero store')
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-queued-parameters-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
     queued_shot_property_object=ROOT/'build/core213-canonical/EnemyStateQueuedShotPropertyOpcode.obj'
     queued_shot_property_dump=subprocess.run(
         ['objdump','-dr',str(queued_shot_property_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
@@ -1062,18 +1029,6 @@ def main() -> None:
     ):
         assert expected_store in queued_shot_property_function,expected_store
     print('PASS natural C++ Enemy 605-608 COFF: shared/writable selector split, both std::pair members, all seven ordered VM reads and exact float/16-/32-bit field stores')
-    expected_opcode633_calls=[
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '??$get@$0A@PAUEnemyQueuedRecord',
-        '??$get@$00PAUEnemyQueuedRecord',
-    ]
-    assert len(queued_parameters_calls) >= 9,queued_parameters_calls
-    for actual,expected in zip(queued_parameters_calls[5:9],expected_opcode633_calls):
-        assert expected in actual,(actual,expected)
-    assert '??$bit_cast' not in queued_parameters_function
-    assert re.search(r'and\s+\$0x80000000',queued_parameters_function)
-    print('PASS natural C++ opcode-633 COFF: writable-shot COW, ordered pair extraction, uint32 wrap and signed high-bit clamp')
 
     score_popup_audit=subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-score-popup-opcode-source.py')],

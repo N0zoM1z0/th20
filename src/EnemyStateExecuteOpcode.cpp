@@ -34,7 +34,6 @@
 #include "DiagnosticAllocator.hpp"
 #include "RenderMesh.hpp"
 #include "Session.hpp"
-#include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
 #include "EnemyStateSharedQueuedParametersOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
@@ -55,6 +54,10 @@ extern const Vector3 enemy_position_zero_tangent;
 namespace {
 constexpr double missing_motion_endpoint = -999999.0;
 }
+
+#if defined(_M_IX86) || defined(__i386__)
+static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);
+#endif
 
 int execute_enemy_animation_secondary_opcode(EnemyState& state);
 int execute_enemy_animation_state_opcode(EnemyState& state);
@@ -1332,9 +1335,39 @@ int EnemyState::execute_opcode() {
     case 617:
         execute_enemy_player_angle_opcode(*this, opcode);
         break;
-    case 619: case 633: case 700: case 701:
-        execute_enemy_queued_parameters_opcode(*this, opcode);
+    case 619: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        metadata->radial_spawn_offset = float_argument(1);
         break;
+    }
+    case 633: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        record->field_30 -= 1u;
+        if (static_cast<std::int32_t>(record->field_30) < 0)
+            record->field_30 = 0;
+        break;
+    }
+    case 700: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        record->parameters.position.x = float_argument(1);
+        record->parameters.position.y = float_argument(2);
+        record->parameters.position.z = float_argument(3);
+        metadata->field_14 = float_argument(4);
+        break;
+    }
+    case 701: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        metadata->field_24 = static_cast<std::uint32_t>(integer_argument(1));
+        metadata->field_28 = static_cast<std::uint32_t>(integer_argument(2));
+        metadata->field_2c = static_cast<std::uint32_t>(integer_argument(3));
+        metadata->field_30 = static_cast<std::uint32_t>(integer_argument(4));
+        metadata->field_34 = static_cast<std::uint32_t>(integer_argument(5));
+        break;
+    }
     case 621:
         process_allocator->release_object(mesh);
         mesh = nullptr;

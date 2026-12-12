@@ -373,5 +373,17 @@ phase life and name checks, and looks up the phase again after reset.
 
 The dispatcher now has 103 primary targets and emits 26,996 COFF bytes.
 `EclManagerSelect.cpp` had no receipt, so its single exact unit was rebuilt
-and verified at 40/40 bytes. The parent remains nonexact. Next: inline
-the queued Laser parameter cases 700 and 701.
+and verified at 40/40 bytes. The parent remains nonexact.
+
+## Inline writable queued parameters: 619, 633, 700 and 701
+
+These four bodies preserve all 34 ordered calls and the original stores.
+619 updates the metadata radial offset. 633 decrements the record's
+unsigned command cursor, then clamps it via the native signed compare.
+700 writes the three Laser parameters in the queued record and the width
+in metadata; 701 writes five metadata words. The metadata +0x30
+duration field is distinct from the record +0x30 command cursor.
+
+The 27,852-byte dispatcher has 106 primary targets. Only the root was
+rebuilt, with no affected exact units. Next: the Enemy control/state
+family, starting with the 295-byte opcode 512 at `0x00491D39`.

@@ -35,7 +35,6 @@
 #include "EnemyStateFogOpcode.hpp"
 #include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
-#include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
