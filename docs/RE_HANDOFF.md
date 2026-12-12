@@ -58,9 +58,11 @@ products also preserve Enemy, Bullet, Animation, Pause and both Stone menus.
 
 The dispatcher itself still lacks the five-byte unreachable jump at the end
 of case 18. The matching two-`break` probe remains private. Opcode 21's
-StageClear factory and update now match privately, including the constructor
-and destructor's shared EH; draw is still open. Evidence:
-`.analysis/gpt62-dialogue-vm/stage-clear/`.
+[StageClear](DIALOGUE_EXECUTE_FRAME_FRONTIER.md#opcode-21-stageclear) factory,
+update, draw and lifetime now match, including owned RTTI and EH. The
+StageClear and Dialogue providers passed 40 scoped comparisons. The
+conditional state-6 transition still calls the separate, source-open
+GameController method at `0x004BC570`.
 
 [StoneMenuInfo::draw and stock counts](STONE_MENU_DRAW_RECONSTRUCTION.md)
 and [StoneMenuInfo::update](STONE_MENU_UPDATE_FRONTIER.md) are canonical exact.

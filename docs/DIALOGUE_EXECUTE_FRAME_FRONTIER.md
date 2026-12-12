@@ -90,12 +90,14 @@ and `private-body-replay.log` show the difference at the case-18 exit.
 
 ## Opcode 21: StageClear factory and update
 
-The private StageClear candidate matches the 115-byte factory at `0x005115C0`
-and the 763-byte update at `0x00510B60` (788 bytes with its six-entry table
-and alignment, 53 relocations). The factory releases the old object through
-`release_scene_task_4217c0`, allocates a 152-byte `StageClearInf`, and uses
-`release_object<TaskInfo>` if initialization fails. Initialization loads
-`fronttr.anm` in slot 5 and registers update/draw at priorities 45 and 86.
+[`src/StageClear.cpp`](../src/StageClear.cpp) matches the 115-byte factory
+at `0x005115C0`, the 763-byte update at `0x00510B60` (788 bytes including
+its six-entry table and alignment; 53 relocations), and the 1,006-byte
+draw at `0x00510E80` (78 relocations). The factory releases the old object
+through `release_scene_task_4217c0`, allocates a 152-byte `StageClearInf`,
+and uses `release_object<TaskInfo>` if initialization fails. Initialization
+loads `fronttr.anm` in slot 5 and registers update and draw at priorities
+45 and 86.
 
 Update falls through from state 1 into states 2 and 4, checks the live input
 at age 120 and closes automatically at 300. Its bonus uses separate, mutating
@@ -104,11 +106,25 @@ PlayerRecord clamps: first levels in field order `84, 88, 90, 8C`, then phases
 ten before being passed to `Session::add_score`. State 6 retires at age 10
 and calls `0x004BC570` only when the GameController is present.
 
-The `noexcept` constructor recovers the allocation thunk without a cleanup
-registration. The constructor and destructor each use the folded 29-byte
-handler at `0x00567600` and 36-byte FuncInfo at `0x005A91B8`; both match, as
-do the vtable slots. The draw candidate is 964 of 1,006 bytes. The first
-native `Vector3(224, 200, 0)` construction at `0x00510EF3` has no recovered
-read of its stack home. Its purpose and the remaining draw layout are open.
-Use `.analysis/gpt62-dialogue-vm/stage-clear/{StageClearCandidate.cpp,private-replay.log,frame.tsv}`.
-StageClear remains private; no StageClear unit was credited.
+Draw constructs a heading position at `0x00510EF3` before resetting the
+text style. The subsequent heading render constructs its own position;
+there is no intervening read of the first stack home. Draw reads the high
+color byte directly, groups the three text-style writes in one scope, and
+keeps separate branches for clearing and setting the panel subtree flag.
+The final if/else accounts for the unreachable jump at `0x0051124A`.
+
+The `noexcept` constructor gives the allocation thunk its native shape.
+The constructor and destructor share the 29-byte handler at `0x00567600`
+and 36-byte FuncInfo at `0x005A91B8`. The class's global namespace
+preserves the native RTTI type name. Run
+`scripts/repo-python scripts/verify-stage-clear-extents.py` for the EH,
+vtable, owned RTTI, label bank, float literals and zero-filled scene slot.
+The scalar deleting destructor matches without authored credit; existing
+folds such as the enable method are not counted twice.
+
+Only the StageClear and Dialogue providers were rebuilt. Canonical replay
+passed all 40 affected units, including the 20 existing Dialogue units.
+The maintained VM's opcode-21 factory relocation now names the real
+owner; the unrelated case-18 exit is unchanged. Native traces, the scope
+and negative extent controls are in
+`.analysis/gpt62-dialogue-vm/stage-clear/`.

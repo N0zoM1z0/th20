@@ -23,6 +23,8 @@
 #include <cstdlib>
 #include <cstring>
 
+class StageClearInf;
+
 namespace th20 {
 
 extern InputButtonState* process_input_views[4];
@@ -32,7 +34,6 @@ std::int32_t player_dialogue_scripts[2] = {66, 77};
 extern const float native_one, native_two, native_six_56f00c;
 extern float native_texture_scale_5b8818;
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
-class StageClearInf;
 StageClearInf* create_stage_clear(std::int32_t index);
 
 namespace dialogue_frame {
