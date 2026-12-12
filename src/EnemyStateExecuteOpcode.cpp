@@ -32,11 +32,9 @@
 #include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
-#include "EnemyStateSharedQueuedParametersOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
 #include "EnemyStateBulletLaserCancelOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
-#include "EnemyStateQueuedShotPropertyOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
 #include <iterator>
 
@@ -46,6 +44,7 @@ extern const float native_one, native_two, native_three, native_four, native_pi_
 extern const float native_progress_mesh_alpha_fade_span_02_56fbf8;
 extern const float native_negative_pi_56e0f8, native_screen_half_2_56c8d0;
 extern const float native_screen_top_16_56cd90, native_zero_56e0e8;
+extern const float native_speed_override_threshold;
 extern const Vector3 enemy_position_zero_tangent;
 
 namespace {
@@ -54,6 +53,8 @@ constexpr double missing_motion_endpoint = -999999.0;
 
 #if defined(_M_IX86) || defined(__i386__)
 static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);
+static_assert(offsetof(ShotParameters, speed_step) == 0x20);
+static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
 
 int execute_enemy_animation_secondary_opcode(EnemyState& state);
@@ -901,6 +902,82 @@ int EnemyState::execute_opcode() {
         context->bullet_controller()->set_scalar_48(0.0f);
         break;
     }
+    case 602: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        record->parameters.type = static_cast<std::uint32_t>(integer_argument(1));
+        record->parameters.color = static_cast<std::uint32_t>(integer_argument(2));
+        break;
+    }
+    case 603: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        record->vector_34.x = float_argument(1);
+        record->vector_34.y = float_argument(2);
+        break;
+    }
+    case 618: {
+        const auto selector = integer_argument(0);
+        const float direction = float_argument(1);
+        const float length = float_argument(2);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        Vector3 offset;
+        polar(offset, direction, length);
+        record->vector_34.x = offset.x;
+        record->vector_34.y = offset.y;
+        break;
+    }
+    case 619: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        metadata->radial_spawn_offset = float_argument(1);
+        break;
+    }
+    case 620: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        record->vector_40.x = float_argument(1);
+        record->vector_40.y = float_argument(2);
+        if (record->vector_40.x < native_speed_override_threshold)
+            record->vector_40.z = 0.0f;
+        else
+            record->vector_40.z = native_one;
+        break;
+    }
+    case 604: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        record->parameters.angle = normalize_angle(float_argument(1));
+        record->parameters.angle_step = normalize_angle(float_argument(2));
+        break;
+    }
+    case 605: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        record->parameters.speed = float_argument(1);
+        record->parameters.speed_step = float_argument(2);
+        break;
+    }
+    case 606: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
+        record->parameters.count = static_cast<std::int16_t>(integer_argument(1));
+        record->parameters.rows = static_cast<std::int16_t>(integer_argument(2));
+        break;
+    }
+    case 607: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        metadata->spread_pattern = static_cast<std::int16_t>(integer_argument(1));
+        break;
+    }
+    case 608: {
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        metadata->sound = integer_argument(1);
+        metadata->alternate_sound = integer_argument(2);
+        break;
+    }
     case 609: case 610: case 611: case 612: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -1569,24 +1646,12 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
-    case 602: case 603: case 604: case 618: case 620:
-        execute_enemy_shared_queued_parameters_opcode(*this, opcode);
-        break;
-    case 605: case 606: case 607: case 608:
-        execute_enemy_queued_shot_property_opcode(*this, opcode);
-        break;
     case 616: case 627: case 628:
         execute_enemy_bullet_laser_cancel_opcode(*this, opcode);
         break;
     case 617:
         execute_enemy_player_angle_opcode(*this, opcode);
         break;
-    case 619: {
-        const auto selector = integer_argument(0);
-        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
-        metadata->radial_spawn_offset = float_argument(1);
-        break;
-    }
     case 633: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));

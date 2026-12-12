@@ -437,7 +437,21 @@ two-player gate no longer shares the body of unconditional drop 556.
 The pinned root preserves all 23 native calls and the tested operand
 order. Only the root was rebuilt; no exact unit was affected.
 
-The 31,824-byte root has 151 primary destinations, with 34 opcodes
-still routed through split helpers. Next: the shared and writable
-queued-shot parameter families, including the separate 618 and 620
-polar/vector operations.
+## Inline queued-shot parameter and property cases
+
+The nine newly inline cases at `0x00492A54`–`0x004931DD` preserve all
+75 call roles and the native field widths. Opcodes 602–606, 618 and 620
+use the shared selector; 607/608 obtain writable metadata before reading
+their value operands. The adjacent writable case 619 has also been
+placed back between 618 and 620. The pinned compiler emits matching
+lengths and instruction bytes across the full 1,929-byte interval,
+apart from stack displacements, relocation fields and the branches to
+the common exit. In 620, it compares the X lane reloaded after the Y write;
+the native unordered branch still sets Z to 1.0.
+
+The two selector leaves remain exact at 305 and 396 bytes. The emitted
+`std::get` bodies still omit the native forwarding calls; their callers
+have the correct pair accesses but this is not a strict root match.
+Evidence: `.analysis/gpt62-enemy-dispatch/shared-queue-stage/`.
+Next: inline the Laser lookup and mutation group, the largest remaining
+family still delegated to helpers.

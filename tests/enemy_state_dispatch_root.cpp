@@ -33,10 +33,8 @@
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
 #include "ItemRewardPopupQueue.hpp"
-#include "EnemyStateSharedQueuedParametersOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
 #include "EnemyStateBulletLaserCancelOpcode.hpp"
-#include "EnemyStateQueuedShotPropertyOpcode.hpp"
 #include <array>
 #include <cassert>
 #include <cstdint>
@@ -2380,12 +2378,12 @@ int main() {
     metadata_owner_606.reset();
 
     // Native opcode 607 uses writable_shot and stores only the low 16 bits in
-    // ShotMetadata::field_38. Its pair-second receiver is the COW metadata,
+    // ShotMetadata::spread_pattern. Its pair-second receiver is the COW metadata,
     // not EnemyQueuedRecord::vector_34; field_3a must survive unchanged.
     enemy.state.queued.clear();
     auto& queued_record_607 = enemy.state.queued.emplace_front();
     auto metadata_owner_607 = std::make_shared<ShotMetadata>();
-    metadata_owner_607->field_38 = 0x1234;
+    metadata_owner_607->spread_pattern = 0x1234;
     metadata_owner_607->field_3a = 0x5678;
     queued_record_607.owner = metadata_owner_607;
     auto* const metadata_pointer_607 = metadata_owner_607.get();
@@ -2401,16 +2399,16 @@ int main() {
     dispatch_integer_read_scripted = false;
     assert(dispatch_integer_read_calls == 1 && dispatch_integer_read_indices[0] == -105);
     assert(queued_record_607.owner.get() != metadata_pointer_607);
-    assert(queued_record_607.owner->field_38 == static_cast<std::int16_t>(0xabcd));
+    assert(queued_record_607.owner->spread_pattern == static_cast<std::int16_t>(0xabcd));
     assert(queued_record_607.owner->field_3a == 0x5678);
-    assert(metadata_owner_607->field_38 == 0x1234 && metadata_owner_607->field_3a == 0x5678);
+    assert(metadata_owner_607->spread_pattern == 0x1234 && metadata_owner_607->field_3a == 0x5678);
     assert(metadata_owner_607.use_count() == 1 && queued_record_607.owner.use_count() == 1);
 
     // A first-operand exception is deliberately after writable_shot: the COW
-    // clone is visible even though field_38 receives no new value.
+    // clone is visible even though spread_pattern receives no new value.
     auto metadata_owner_607_second = queued_record_607.owner;
     const auto* const metadata_pointer_607_before_throw = metadata_owner_607_second.get();
-    queued_record_607.owner->field_38 = 0x2468;
+    queued_record_607.owner->spread_pattern = 0x2468;
     dispatch_integer_read_calls = 0;
     dispatch_integer_read_indices = {};
     dispatch_integer_read_scripted_values = {};
@@ -2428,9 +2426,9 @@ int main() {
     assert(queued_field38_integer_threw && dispatch_integer_read_calls == 1);
     assert(dispatch_integer_read_indices[0] == -105);
     assert(queued_record_607.owner.get() != metadata_pointer_607_before_throw);
-    assert(queued_record_607.owner->field_38 == 0x2468);
-    assert(metadata_owner_607_second->field_38 == 0x2468);
-    assert(metadata_owner_607->field_38 == 0x1234 && metadata_owner_607->field_3a == 0x5678);
+    assert(queued_record_607.owner->spread_pattern == 0x2468);
+    assert(metadata_owner_607_second->spread_pattern == 0x2468);
+    assert(metadata_owner_607->spread_pattern == 0x1234 && metadata_owner_607->field_3a == 0x5678);
     enemy.state.queued.clear();
     metadata_owner_607.reset();
     metadata_owner_607_second.reset();

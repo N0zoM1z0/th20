@@ -18,7 +18,7 @@ NATIVE_SHA256='e6874e1ee7d7def173d3c4af12934573812db26a5572987ec0fa6fafb24a73f0'
 
 HOST_SOURCES=[
     'tests/enemy_state_dispatch_root.cpp',
-    'src/EnemyStateExecuteOpcode.cpp', 'src/EnemyStateResourceOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyStateQueuedShotPropertyOpcode.cpp', 'src/EnemyStateAnimationFlagsClearOpcode.cpp', 'src/EnemyStateScreenOpcode.cpp',
+    'src/EnemyStateExecuteOpcode.cpp', 'src/EnemyStateResourceOpcode.cpp', 'src/StageResourceRecordSelection.cpp', 'src/EnemyStateSpawnOpcode.cpp', 'src/EnemyStateAnimationFlagsClearOpcode.cpp', 'src/EnemyStateScreenOpcode.cpp',
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
@@ -41,7 +41,7 @@ HOST_SOURCES=[
     'src/EclDiagnostic.cpp',
     'src/EnemyStateDialogueOpcode.cpp',
     'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
-    'src/EnemyStateSharedQueuedParametersOpcode.cpp', 'src/EnemyStatePlayerAngleOpcode.cpp',
+    'src/EnemyStatePlayerAngleOpcode.cpp',
     'src/EnemyStateBulletLaserCancelOpcode.cpp', 'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
     'src/LaserControllerFindLaser.cpp',
     'src/LaserCommandMethods.cpp',
@@ -524,31 +524,12 @@ def main() -> None:
     bullet_timer_source=(ROOT/'src/BulletTimer4D8.cpp').read_text()
     native_float_globals_source=(ROOT/'src/NativeFloatGlobals.cpp').read_text()
     spawn_source=(ROOT/'src/EnemyStateSpawnOpcode.cpp').read_text()
-    queued_shot_property_source=(ROOT/'src/EnemyStateQueuedShotPropertyOpcode.cpp').read_text()
     assert 'static_cast<float>(reinterpret_cast<EclOperand*>' in spawn_source
     assert spawn_source.count('float_argument_value(')==2
     assert 'parameters.variables = counters;' in spawn_source
     assert 'parameters.field_50 = enemy.identifier_value();' in spawn_source
     assert 'controller.create(' in spawn_source
-    assert 'execute_enemy_queued_shot_property_opcode(*this, opcode)' in root
-    assert all(f'case {opcode}:' in queued_shot_property_source for opcode in (605,606,607,608))
-    case605=queued_shot_property_source[queued_shot_property_source.index('case 605:'):queued_shot_property_source.index('case 606:')]
-    assert case605.index('integer_argument(0)') < case605.index('shared_shot') < case605.index('float_argument(1)') < case605.index('float_argument(2)')
-    assert 'record->parameters.speed = state.float_argument(1);' in case605
-    assert 'record->parameters.speed_step = state.float_argument(2);' in case605
-    case606=queued_shot_property_source[queued_shot_property_source.index('case 606:'):queued_shot_property_source.index('case 607:')]
-    assert case606.index('integer_argument(0)') < case606.index('shared_shot') < case606.index('integer_argument(1)') < case606.index('integer_argument(2)')
-    assert 'static_cast<std::int16_t>' in case606 and 'parameters.count' in case606 and 'parameters.rows' in case606
-    case607=queued_shot_property_source[queued_shot_property_source.index('case 607:'):queued_shot_property_source.index('case 608:')]
-    assert case607.index('integer_argument(0)') < case607.index('writable_shot') < case607.index('std::get<1>') < case607.index('integer_argument(1)')
-    assert 'metadata->field_38 = static_cast<std::int16_t>' in case607
-    case608=queued_shot_property_source[queued_shot_property_source.index('case 608:'):queued_shot_property_source.index('default:')]
-    assert case608.index('integer_argument(0)') < case608.index('writable_shot') < case608.index('std::get<1>') < case608.index('integer_argument(1)') < case608.index('integer_argument(2)')
-    assert 'metadata->sound = state.integer_argument(1);' in case608
-    assert 'metadata->alternate_sound = state.integer_argument(2);' in case608
-    assert 'static_assert(offsetof(ShotMetadata, field_38) == 0x38);' in queued_shot_property_source
-    assert 'static_assert(offsetof(ShotMetadata, sound) == 0x3c);' in queued_shot_property_source
-    assert 'static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);' in queued_shot_property_source
+    assert all(f'case {opcode}:' in root for opcode in (*range(602, 609), 618, 620))
     assert 'case 300: case 301: case 304: case 305: case 321:' in root
     assert 'case 309: case 310: case 311: case 312:' in root
     assert '!context->enemy_controller()->selected(0)' in root
@@ -574,7 +555,6 @@ def main() -> None:
     assert 'state.float_argument_destination(0)' in player_angle_source
     assert 'Player* Context::player()' in (ROOT/'src/Context.cpp').read_text()
     assert 'Context::player()' not in (ROOT/'src/DamageQueryProtocol.cpp').read_text()
-    shared_queued_source=(ROOT/'src/EnemyStateSharedQueuedParametersOpcode.cpp').read_text()
     assert 'static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);' in root
     score_popup_source=(ROOT/'src/EnemyStateScorePopupOpcode.cpp').read_text()
     context_source=(ROOT/'src/Context.cpp').read_text()
@@ -590,19 +570,6 @@ def main() -> None:
     assert 'void Animation::set_packed_color(std::uint32_t color)' in animation_packed_color_source
     assert 'Context::item_reward_popup_queue()' in context_source
     assert 'static_cast<ItemRewardPopupQueue*>(object_1c)' in context_source
-    assert 'case 618:' in shared_queued_source
-    assert 'state.float_argument(1)' in shared_queued_source
-    assert 'state.float_argument(2)' in shared_queued_source
-    assert 'polar(offset, direction, length)' in shared_queued_source
-    assert 'record->vector_34.x = offset.x' in shared_queued_source
-    assert 'record->vector_34.y = offset.y' in shared_queued_source
-    assert 'case 620:' in shared_queued_source
-    assert 'polar(offset, direction, length);' in shared_queued_source
-    assert 'std::get<0>(std::move(selected))' in shared_queued_source
-    assert 'std::get<1>(std::move(selected))' in shared_queued_source
-    assert 'pair_first_address' not in shared_queued_source
-    assert 'pair_second_address' not in shared_queued_source
-    assert 'x < native_speed_override_threshold' in shared_queued_source
     assert '*entity->current_instruction()' in root
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
     assert 'return source->select(this, name);' in ecl_manager_select
@@ -681,18 +648,15 @@ def main() -> None:
     assert 'Player alternate_player_fixture;' in root_test_source
     assert 'player_fixture.entity_flags.fields.bit_10 == 1' in root_test_source
     assert 'bool execute_enemy_shot_command_opcode(EnemyState&' not in root_test_source
-    assert 'bool execute_enemy_shared_queued_parameters_opcode(EnemyState&' not in root_test_source
     assert 'bool execute_enemy_score_popup_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'bool execute_enemy_bullet_clear_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'src/EnemyStateBulletClearOpcode.cpp' in HOST_SOURCES
-    assert 'bool execute_enemy_queued_shot_property_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
-    assert 'src/EnemyStateQueuedShotPropertyOpcode.cpp' in HOST_SOURCES
     assert all(f'set_packet({opcode},' in root_test_source for opcode in (605,606,607,608))
     assert 'queued_speed_second_float_threw' in root_test_source
     assert 'queued_sound_second_integer_threw' in root_test_source
     assert 'find_laser(0x55667788) == &find_laser_second' in root_test_source
     assert 'find_laser(0x11223344) == &find_laser_first' in root_test_source
-    assert 'queued_record_607.owner->field_38' in root_test_source
+    assert 'queued_record_607.owner->spread_pattern' in root_test_source
     assert 'queued_record_608.owner->sound == 333' in root_test_source
     assert 'queued_count_second_integer_threw' in root_test_source
     assert 'queued_field38_integer_threw' in root_test_source
@@ -730,7 +694,6 @@ def main() -> None:
     for helper in (
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode',
-        'execute_enemy_shared_queued_parameters_opcode',
         'execute_enemy_bullet_cancel_opcode',
     ):
         assert helper in root,helper
@@ -752,7 +715,7 @@ def main() -> None:
     assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
     assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -766,12 +729,10 @@ def main() -> None:
         ('src/EnemyStateBulletClearOpcode.cpp','build/gpt-web-enemy-629-canonical/EnemyStateBulletClearOpcode.obj'),
         ('src/EnemySpawning.cpp','build/core178-canonical/EnemySpawning.obj'),
         ('src/EnemyStateSpawnOpcode.cpp','build/core213-canonical/EnemyStateSpawnOpcode.obj'),
-        ('src/EnemyStateQueuedShotPropertyOpcode.cpp','build/core213-canonical/EnemyStateQueuedShotPropertyOpcode.obj'),
         ('src/EnemyStateScorePopupOpcode.cpp','build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'),
         ('src/ItemRewardPopupQueue.cpp','build/gpt-web-enemy-630-canonical/ItemRewardPopupQueue.obj'),
         ('src/EnemyStateLaserOpcode.cpp','build/core223-canonical/EnemyStateLaserOpcode.obj'),
         ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
-        ('src/EnemyStateSharedQueuedParametersOpcode.cpp','build/gpt-web-enemy-620-canonical/EnemyStateSharedQueuedParametersOpcode.obj'),
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
         ('src/PlayerStorage.cpp','build/core208-canonical/PlayerStorage.obj'),
         ('src/PlayerAccessors.cpp','build/gpt-web-enemy-629-canonical/PlayerAccessors.obj'),
@@ -864,19 +825,6 @@ def main() -> None:
     assert 'PASS original Enemy opcode 617: selector 135, 203B / 41 x86 / 8 ordered E8 calls' in player_angle_source_audit.stdout
     print(player_angle_source_audit.stdout,end='')
 
-    shared_polar_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-shared-queued-polar-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 618: selector 136, 243B / 55 x86 / 10 ordered direct E8 calls' in shared_polar_source_audit.stdout
-    print(shared_polar_source_audit.stdout,end='')
-
-    shared_queued_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-shared-queued-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 620: 250B / 57 x86 / 8 ordered direct E8 calls' in shared_queued_source_audit.stdout
-    assert 'PASS COMISS/JBE unordered NaN behavior' in shared_queued_source_audit.stdout
-    print(shared_queued_source_audit.stdout,end='')
-
     bullet_laser_cancel_object=ROOT/'build/gpt-web-enemy-627-628-canonical/EnemyStateBulletLaserCancelOpcode.obj'
     bullet_laser_cancel_dump=subprocess.run(
         ['objdump','-dr',str(bullet_laser_cancel_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
@@ -936,66 +884,10 @@ def main() -> None:
     subprocess.run([sys.executable,str(ROOT/'scripts/verify-enemy-laser-lookup-opcode-source.py')],cwd=ROOT,check=True)
     subprocess.run([sys.executable,str(ROOT/'scripts/verify-enemy-laser-mutation-opcodes-source.py')],cwd=ROOT,check=True)
 
-    shared_queued_object=ROOT/'build/gpt-web-enemy-620-canonical/EnemyStateSharedQueuedParametersOpcode.obj'
-    shared_queued_dump=subprocess.run(
-        ['objdump','-dr',str(shared_queued_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    shared_queued_marker='<?execute_enemy_shared_queued_parameters_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert shared_queued_marker in shared_queued_dump
-    shared_queued_function=shared_queued_dump.split(shared_queued_marker,1)[1]
-    shared_queued_calls=re.findall(r'DISP32\s+([^\r\n]+)',shared_queued_function)
-    get0_indices=[i for i,call in enumerate(shared_queued_calls) if '??$get@$0A@PAUEnemyQueuedRecord' in call]
-    polar_get0_index=next(i for i in get0_indices if 'float_argument@EnemyState@th20' in shared_queued_calls[i-3] and 'float_argument@EnemyState@th20' in shared_queued_calls[i-2] and 'shared_shot@EnemyState@th20' in shared_queued_calls[i-1])
-    assert 'integer_argument@EnemyState@th20' in shared_queued_calls[polar_get0_index-4]
-    assert '??$get@$00PAUEnemyQueuedRecord' in shared_queued_calls[polar_get0_index+1]
-    assert '??0Vector3@th20@@QAE@XZ' in shared_queued_calls[polar_get0_index+2]
-    assert 'polar@th20@@YAXAAUVector3@1@MM@Z' in shared_queued_calls[polar_get0_index+3]
-    get0_index=next(i for i in get0_indices if 'integer_argument@EnemyState@th20' in shared_queued_calls[i-2] and 'shared_shot@EnemyState@th20' in shared_queued_calls[i-1])
-    assert '??$get@$00PAUEnemyQueuedRecord' in shared_queued_calls[get0_index+1]
-    assert 'float_argument@EnemyState@th20' in shared_queued_calls[get0_index+2]
-    assert 'float_argument@EnemyState@th20' in shared_queued_calls[get0_index+3]
-    assert 'comiss' in shared_queued_function and 'jbe' in shared_queued_function
-    assert '?native_speed_override_threshold@th20@@3MB' in shared_queued_function
-    assert '?native_one@th20@@3MB' in shared_queued_function
-    assert '0x34(' in shared_queued_function and '0x38(' in shared_queued_function
-    assert '0x40(' in shared_queued_function and '0x44(' in shared_queued_function and '0x48(' in shared_queued_function
-    assert 'pair_first_address' not in shared_queued_dump and 'pair_second_address' not in shared_queued_dump
-    print('PASS natural C++ opcode-618/620 COFF: ordered shared_shot/std::get, Vector3/polar, COMISS/JBE and direct XY/XYZ stores')
-
     subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-queued-parameters-opcode-source.py'),
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
-    queued_shot_property_object=ROOT/'build/core213-canonical/EnemyStateQueuedShotPropertyOpcode.obj'
-    queued_shot_property_dump=subprocess.run(
-        ['objdump','-dr',str(queued_shot_property_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    queued_shot_property_marker='<?execute_enemy_queued_shot_property_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert queued_shot_property_marker in queued_shot_property_dump
-    queued_shot_property_function=queued_shot_property_dump.split(queued_shot_property_marker,1)[1].split('Disassembly of section',1)[0]
-    queued_shot_property_calls=re.findall(r'DISP32\s+([^\r\n]+)',queued_shot_property_function)
-    expected_queued_shot_property_calls=[
-        '?integer_argument@EnemyState@th20', '?shared_shot@EnemyState@th20',
-        '??$get@$0A@PAUEnemyQueuedRecord', '??$get@$00PAUEnemyQueuedRecord',
-        '?float_argument@EnemyState@th20', '?float_argument@EnemyState@th20',
-        '?integer_argument@EnemyState@th20', '?shared_shot@EnemyState@th20',
-        '??$get@$0A@PAUEnemyQueuedRecord', '??$get@$00PAUEnemyQueuedRecord',
-        '?integer_argument@EnemyState@th20', '?integer_argument@EnemyState@th20',
-        '?integer_argument@EnemyState@th20', '?writable_shot@EnemyState@th20',
-        '??$get@$0A@PAUEnemyQueuedRecord', '??$get@$00PAUEnemyQueuedRecord',
-        '?integer_argument@EnemyState@th20', '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20', '??$get@$0A@PAUEnemyQueuedRecord',
-        '??$get@$00PAUEnemyQueuedRecord', '?integer_argument@EnemyState@th20',
-        '?integer_argument@EnemyState@th20', '@__security_check_cookie@4',
-    ]
-    assert len(queued_shot_property_calls)==len(expected_queued_shot_property_calls),(queued_shot_property_calls,expected_queued_shot_property_calls)
-    for actual,expected in zip(queued_shot_property_calls,expected_queued_shot_property_calls):
-        assert expected in actual,(actual,expected)
-    for expected_store in (
-        'fstps  0x24(', 'fstps  0x28(', 'mov    %ax,0x2c(',
-        'mov    %ax,0x2e(', 'mov    %ax,0x38(', 'mov    %eax,0x3c(',
-        'mov    %eax,0x40(',
-    ):
-        assert expected_store in queued_shot_property_function,expected_store
-    print('PASS natural C++ Enemy 605-608 COFF: shared/writable selector split, both std::pair members, all seven ordered VM reads and exact float/16-/32-bit field stores')
 
     score_popup_audit=subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-score-popup-opcode-source.py')],
@@ -1313,8 +1205,8 @@ def main() -> None:
     print('PASS natural C++ 800/801 COFF helper retains all thirteen ordered Context/VM/Enemy/EclManager calls')
     print('PASS native Enemy opcode 800/801/802 selector, instruction and 25-call natural-source order')
     print('PASS production Enemy queue-copy opcode 614 helper and exact EnemyQueuedRecord assignment linked into ASan/UBSan root host')
-    print('PASS production Enemy shared queued polar opcode 618 helper linked into ASan/UBSan root host with argument-order and vector-lane preservation tests')
-    print('PASS production Enemy shared queued-parameter opcode 620 helper linked into ASan/UBSan root host with ensure-only shared metadata and native NaN threshold semantics')
+    print('PASS inline Enemy shared queued polar opcode 618 in ASan/UBSan root host with argument-order and vector-lane preservation tests')
+    print('PASS inline Enemy shared queued-parameter opcode 620 in ASan/UBSan root host with ensure-only shared metadata and native NaN threshold semantics')
     print('PASS production Enemy opcode 616 helper and real Bullet/Laser cancellation Bosses linked into ASan/UBSan root host with live Context/position retargeting')
     print('PASS production Enemy bullet rectangle cancel opcode 712 helper linked into ASan/UBSan root host with real AnimationHandle/rotation and 707B BulletController cancellation boss')
     print('PASS production 242B BulletController::cancel_all and 19B active_list linked into ASan/UBSan root host; opcode 518 cancels a live active Bullet through the real iterator traversal')

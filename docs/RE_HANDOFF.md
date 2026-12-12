@@ -58,9 +58,11 @@ as well. Controller and frontend cases now use the native shared -1 exit
 where needed. The 19-byte health reference used by 527 is exact, and the
 `EnemyState.hpp` closure passed 262 units in 66 providers. The time and
 Card state cases are inline, with 574 restored as a fallthrough into the
-shared zero exit. The nine Pattern cases are also inline. The 31,824-byte
-root, cleanup frame and 151 primary pointers remain nonexact. Next:
-the queued-shot parameter and property families.
+shared zero exit. The Pattern and queued-shot parameter families are
+inline. The 33,580-byte root, cleanup frame and 158 primary pointers
+remain nonexact. The last batch rebuilt only the root and re-attested
+the two unchanged selector objects. Next: the eight Laser lookup and
+mutation cases still delegated to helpers.
 
 ## Completed focus — Animation::update VM Boss
 

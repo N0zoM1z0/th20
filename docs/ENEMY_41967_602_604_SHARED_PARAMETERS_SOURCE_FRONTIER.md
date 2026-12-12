@@ -1,6 +1,6 @@
 # CORE/RECON-1147 — natural-C++ source for Enemy ECL opcodes 602, 603 and 604
 
-The maintained source now contains `execute_enemy_shared_queued_parameters_opcode(EnemyState&, opcode)` in `src/EnemyStateSharedQueuedParametersOpcode.cpp` for original opcodes 602, 603 and 604. These are three inline regions inside the **41,967-byte** `EnemyState::execute_opcode()` Boss, not standalone original native functions.
+Opcodes 602, 603 and 604 now live directly in `src/EnemyStateExecuteOpcode.cpp`, using the shared queued-shot selector and writing each parameter before reading the next operand.
 
 ## Original native case evidence
 
@@ -24,6 +24,6 @@ The selected queue entry, actual shared owner, PMR list and surrounding state ar
 
 ## Scoped verification and exactness boundary
 
-`src/EnemyStateSharedQueuedParametersOpcode.cpp` compiles as i386 COFF under the pinned MSVC profile. `scripts/verify-enemy-shared-queued-parameters-opcode-source.py` checks the original branch addresses, byte/instruction counts, native SHA-256 values, direct-call target multisets, use of `shared_shot` (and absence of `writable_shot`), and every field/normalization write. The compiled object calls the actual typed `EnemyState::shared_shot`, integer/float accessors and `normalize_angle` methods.
+`scripts/verify-enemy-queued-parameters-opcode-source.py --object <dispatcher.obj>` checks both the locked PE and the pinned dispatcher object for ordered call roles and field stores.
 
 No `config/functions.csv` function mapping or parent byte credit is added: these are inline opcode case fragments. The 41,967B Enemy dispatcher now has a partial C++ root entry (CORE/RECON-1196); remaining inline cases and whole-root equivalence remain NONEXACT, with no canonical whole-parent unit. No full cold replay was performed.

@@ -2,12 +2,9 @@
 
 ## Status and boundary
 
-Opcode 618 is restored as natural C++ in
-`src/EnemyStateSharedQueuedParametersOpcode.cpp`, routed through the existing
-partial `EnemyState::execute_opcode` dispatcher and executed by the maintained
-ASan/UBSan root host. It is an inline case inside the original **41,967-byte**
-parent at `0x0048C010`, not a standalone native function. No separate match
-unit or parent-byte credit is claimed; the parent remains **NONEXACT**.
+Opcode 618 now lives in `src/EnemyStateExecuteOpcode.cpp`. It reads both floats
+before selecting the record, then writes only the X and Y lanes at
+`+0x34/+0x38`. The parent remains nonexact.
 
 ## Locked native case
 
@@ -63,14 +60,9 @@ just a test of the final numeric result.
 
 ## Focused verification
 
-The dedicated `scripts/verify-enemy-shared-queued-polar-opcode-source.py`
-checks the locked PE fingerprint, selector, 243-byte branch hash, 55 decoded
-instructions, all ten ordered E8 sites/targets, the final `+0x34/+0x38` stores,
-and the natural source operation order.
-
-The maintained
-`scripts/verify-enemy-state-dispatch-frontier.py` also checks the production
-helper's locked-profile COFF relocation order:
+`scripts/verify-enemy-queued-parameters-opcode-source.py --object <dispatcher.obj>`
+checks the locked PE and pinned MSVC object, including the VM operand order,
+both pair accessors and the two XY stores:
 
 `integer_argument → float_argument → float_argument → shared_shot → get<0> → get<1> → Vector3() → polar`
 

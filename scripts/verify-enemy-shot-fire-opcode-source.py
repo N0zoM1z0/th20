@@ -46,7 +46,7 @@ def main() -> None:
     assert "record->vector_34.z =" not in opcode600
     assert opcode600.index("record->vector_40.z = 0.0f;") < opcode600.index("record->field_30 = 0;")
 
-    opcode601 = root.split("case 601:", 1)[1].split("case 609:", 1)[0]
+    opcode601 = root.split("case 601:", 1)[1].split("\n    case ", 1)[0]
     assert "shared_shot(" in opcode601 and "writable_shot(" not in opcode601
     assert "record->vector_40.z > 0.9f" in opcode601
     assert "record->parameters.position = motion_110.position_ref() + record->vector_34;" in opcode601

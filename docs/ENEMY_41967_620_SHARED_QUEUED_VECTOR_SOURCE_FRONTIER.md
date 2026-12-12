@@ -2,13 +2,9 @@
 
 ## Status and boundary
 
-Opcode 620 is now represented by natural C++ in
-`src/EnemyStateSharedQueuedParametersOpcode.cpp`, linked into the maintained
-`EnemyState::execute_opcode` root host, and covered by focused native and
-COFF checks. This is an inline case fragment in the original 41,967-byte
-`EnemyState::execute_opcode` body at `0x0048C010`; it is **not** a standalone
-native function or an independently replayable function unit. The 41,967-byte
-parent remains **NONEXACT** and receives no byte-extent credit from this case.
+Opcode 620 now lives in `src/EnemyStateExecuteOpcode.cpp`. The pinned object
+reloads the X lane after storing Y, as the native case does. The dispatcher
+remains nonexact.
 
 ## Locked native case
 
@@ -62,7 +58,7 @@ The compare at `0x00492E15` is `COMISS XMM0, [EDX+0x40]`, followed at
 `0x00492E19` by `JBE 0x00492E2D`. `COMISS` sets CF and ZF for an unordered
 comparison; `JBE` therefore takes the one-valued path for NaN as well as for
 X greater than or equal to `-990.0f`. The natural C++ condition
-`if (x < native_speed_override_threshold) ... else ...` preserves this
+`if (record->vector_40.x < native_speed_override_threshold) ... else ...` preserves this
 behavior. A superficially equivalent `x >= threshold` conditional would not:
 C++ ordered comparisons return false for NaN, while the native unordered path
 writes one.
@@ -83,19 +79,9 @@ The root test covers:
 - The real queued record retains the same `ShotMetadata` owner and its
   `shared_ptr` use count remains unchanged across all cases.
 
-The maintained focused verifier passes:
-
-```sh
-scripts/repo-python scripts/verify-enemy-shared-queued-opcode-source.py
-scripts/repo-python scripts/verify-enemy-state-dispatch-frontier.py
-```
-
-The root verifier compiles 36 locked-profile i386 COFF source units and runs
-the root host under ASan/UBSan. The opcode-620 COFF check verifies ordered
-`integer_argument` / `shared_shot` / `std::get<0>` / `std::get<1>` / float
-operand relocations, the `COMISS/JBE` threshold path, and direct X/Y/Z stores.
-The native case verifier independently checks the locked PE selector, extent,
-SHA-256, all eight original direct call sites/targets and the two data values.
+`scripts/verify-enemy-queued-parameters-opcode-source.py --object <dispatcher.obj>`
+checks ordered calls, the `COMISS/JBE` threshold path, X/Y/Z stores and the
+two constant relocations against the native case.
 
 No full cold replay was run. No standalone unit, strict exact-byte claim, or
 whole-parent exactness claim is made by this fragment.

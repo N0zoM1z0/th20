@@ -1,11 +1,8 @@
 # Enemy opcodes 605–608 — queued-shot property writes
 
-**CORE/RECON-1264.** Four adjacent inline cases in the original 41,967-byte
-`EnemyState::execute_opcode()` root now have natural C++ source in
-`src/EnemyStateQueuedShotPropertyOpcode.cpp`, are routed by the production
-root, and execute under the maintained ASan/UBSan root host. The original
-root remains **NONEXACT**; these inline cases receive no standalone function
-or whole-parent byte credit.
+The four cases now live directly in `src/EnemyStateExecuteOpcode.cpp`.
+The pinned object preserves the shared/writable selector split and the native
+store widths. See the [dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-queued-shot-parameter-and-property-cases).
 
 ## Native PE evidence
 
@@ -40,7 +37,7 @@ store offsets. The individual case-body SHA-256 values are:
   `ShotParameters::count` and `rows` (record offsets `+0x2C/+0x2E`).
 - **607:** read integer selector 0, call `writable_shot` before reading operand
   1, extract pair-second `ShotMetadata*`, narrow operand 1 to 16-bit, and write
-  `ShotMetadata::field_38` at metadata offset `+0x38`.
+  `ShotMetadata::spread_pattern` at metadata offset `+0x38`.
 - **608:** same writable selector and pair-second metadata receiver; read
   integer operands 1 and 2 in order and write `ShotMetadata::sound` and
   `alternate_sound` at offsets `+0x3C/+0x40`.
