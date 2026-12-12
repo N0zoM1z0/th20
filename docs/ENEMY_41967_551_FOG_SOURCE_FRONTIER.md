@@ -1,6 +1,6 @@
 # CORE/RECON-1154 — natural-C++ Enemy opcode 551 and Stage/Fog owner boundary
 
-The maintained source now contains `execute_enemy_fog_opcode(EnemyState&, opcode)` in `src/EnemyStateFogOpcode.cpp`. It restores original opcode 551 as a natural-C++ inline case fragment inside the **41,967-byte** `EnemyState::execute_opcode()` root and, importantly, replaces the previous opaque `0x005C069C` receiver with a typed partial production owner.
+Opcode 551 now lives in `src/EnemyStateExecuteOpcode.cpp`. The pinned root reads the packed color through its byte lanes and takes the typed `process_stage_resource` owner only after constructing the `FogValue`.
 
 ## Original Enemy opcode 551
 
@@ -43,7 +43,7 @@ The five real `Interpolation<FogValue>` leaf methods are also present in the exi
 
 ## Scoped verification and exactness boundary
 
-`src/StageResourceFog.cpp` and `src/EnemyStateFogOpcode.cpp` compile as i386 COFF under the pinned MSVC profile. `scripts/verify-enemy-fog-opcode-source.py` extracts the original 551 bytes directly from the locked PE, verifies all nine original E8 site/target pairs, checks VM order and packed channel order, validates all partial owner offsets, and compares all eight owner/interpolation method bodies against original PE bytes with only the four-byte COFF E8 displacement fields masked. The call targets are checked independently.
+`scripts/verify-enemy-live-owner-opcodes-source.py --object <dispatcher.obj>` checks the locked PE and pinned caller, including native operand order and call roles.
 
 All eight restored owner/interpolation functions now have `matching` function rows and canonical match units. The three `StageResourceFog.cpp` methods replay **3/3 exact** in one fresh object. The five FogValue interpolation leaves were added to the existing `Interpolation.cpp` source provider; after its required header refresh, all **64/64 Interpolation units** replay exact in one fresh object. The pre-existing `BulletStyle.cpp` profile collision was resolved by moving the 17B accessor into `src/BulletStyleAccessor.cpp`; the two BulletStyle source providers replay **2/2 and 1/1 exact**.
 

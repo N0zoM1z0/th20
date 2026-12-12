@@ -1,6 +1,6 @@
 # CORE/RECON-1156 — natural-C++ Enemy opcode 549 intrusive membership query
 
-The maintained source now contains `execute_enemy_membership_opcode(EnemyState&, opcode)` in `src/EnemyStateMembershipOpcode.cpp` for original opcode 549. This is an inline case fragment inside the **41,967-byte** Enemy ECL dispatcher, not a standalone original function.
+Opcode 549 now lives in `src/EnemyStateExecuteOpcode.cpp`. The list lookup completes before the VM destination is resolved, and the result is zero-extended to a full 32-bit store.
 
 ## Original native branch
 
@@ -25,7 +25,7 @@ The order matters: operand evaluation may retarget Context, but the native predi
 
 ## Scoped verification and exactness boundary
 
-`src/EnemyStateMembershipOpcode.cpp` compiles as i386 COFF under the pinned MSVC profile. `scripts/verify-enemy-membership-opcode-source.py` extracts the original 95B branch directly from the locked PE, checks all 20 instruction heads and four direct-call sites/targets, validates the source order, and confirms the compiled object references the real Context getter, EnemyState VM accessors and accepted 244B membership method. The complete 36B EnemyState→Enemy→EclRuntime integer reader and late destination chains are now `matching`, as are their float and supplied-value siblings; see [the 12-function argument forwarding boundary](ENEMY_ARGUMENT_FORWARDING_BOUNDARY.md).
+`scripts/verify-enemy-live-owner-opcodes-source.py --object <dispatcher.obj>` checks the locked PE and pinned caller, including native operand order and call roles. See [the 12-function argument forwarding boundary](ENEMY_ARGUMENT_FORWARDING_BOUNDARY.md) for the operand and destination accessors.
 
 This is a source fragment, not a standalone original function. No parent byte credit is added. The 41,967B Enemy root now has a partial C++ entry (CORE/RECON-1196); remaining inline cases and whole-root equivalence are still NONEXACT. No full cold replay was performed.
 

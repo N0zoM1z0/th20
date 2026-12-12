@@ -41,7 +41,6 @@ HOST_SOURCES=[
     'src/EclDiagnostic.cpp',
     'src/EnemyStateDialogueOpcode.cpp',
     'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
-    'src/EnemyStatePlayerAngleOpcode.cpp',
     'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
     'src/LaserControllerFindLaser.cpp',
     'src/LaserCommandMethods.cpp',
@@ -55,8 +54,6 @@ HOST_SOURCES=[
     'src/EnemyMesh.cpp',
     'src/EnemyQueuedRecordAssignment.cpp',
     'src/MeshResourceAccess.cpp',
-    'src/EnemyStateFogOpcode.cpp',
-    'src/EnemyStateMembershipOpcode.cpp', 'src/EnemyStateControllerSetterOpcode.cpp',
     'src/EnemyStateScorePopupOpcode.cpp', 'src/EclManagerSelect.cpp', 'src/EnemyStateAccessor.cpp',
     'src/Bullet.cpp', 'src/BulletTimer4D8.cpp', 'src/BulletController.cpp', 'src/BulletValues.cpp',
     'src/BulletCancellation.cpp',
@@ -518,7 +515,6 @@ def main() -> None:
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
     flags_clear=(ROOT/'src/EnemyStateAnimationFlagsClearOpcode.cpp').read_text()
     screen=(ROOT/'src/EnemyStateScreenOpcode.cpp').read_text()
-    player_angle_source=(ROOT/'src/EnemyStatePlayerAngleOpcode.cpp').read_text()
     bullet_clear_source=(ROOT/'src/EnemyStateBulletClearOpcode.cpp').read_text()
     bullet_timer_source=(ROOT/'src/BulletTimer4D8.cpp').read_text()
     native_float_globals_source=(ROOT/'src/NativeFloatGlobals.cpp').read_text()
@@ -541,10 +537,6 @@ def main() -> None:
     animation_packed_color_source=(ROOT/'src/AnimationPackedColor.cpp').read_text()
     assert all(f'    case {opcode}:' in root for opcode in (616,627,628,712))
     assert 'execute_enemy_bullet_clear_opcode(*this, opcode)' in root
-    assert 'execute_enemy_player_angle_opcode(*this, opcode)' in root
-    assert player_angle_source.count('state.context->player()->position_ref()') == 2
-    assert 'scalar_math::arctangent(delta_y, delta_x)' in player_angle_source
-    assert 'state.float_argument_destination(0)' in player_angle_source
     assert 'Player* Context::player()' in (ROOT/'src/Context.cpp').read_text()
     assert 'Context::player()' not in (ROOT/'src/DamageQueryProtocol.cpp').read_text()
     assert 'static_assert(offsetof(EnemyQueuedRecord, field_30) == 0x30);' in root
@@ -592,9 +584,7 @@ def main() -> None:
     assert 'receiver->set_entity_flag_10(value)' in root
     assert 'return 1;' in root
     assert 'return 0;' in root
-    assert 'execute_enemy_fog_opcode(*this, opcode)' in root
-    assert 'execute_enemy_membership_opcode(*this, opcode)' in root
-    setter_source=(ROOT/'src/EnemyStateControllerSetterOpcode.cpp').read_text()
+    assert all(f'    case {op}:' in root for op in (549,551,553,554,617))
     root_test_source=(ROOT/'tests/enemy_state_dispatch_root.cpp').read_text()
     assert 'execute_enemy_controller_setter_opcode(EnemyState&' not in root_test_source
     assert 'void BulletController::set_vector_4c' not in root_test_source
@@ -673,14 +663,6 @@ def main() -> None:
     assert 'run_shot_command_case(611' in root_test_source
     assert 'run_shot_command_case(612' in root_test_source
     assert 'shot_command_threw' in root_test_source
-    case553=setter_source[setter_source.index('case 553:'):setter_source.index('case 554:')]
-    assert case553.index('state.context->enemy_controller()') < case553.index('integer_argument(0)') < case553.index('set_field_88')
-    case554=setter_source[setter_source.index('case 554:'):setter_source.index('default:')]
-    assert case554.index('state.context->bullet_controller()') < case554.index('float_argument(1)') < case554.index('float_argument(0)') < case554.index('set_vector_4c')
-    fog_source=(ROOT/'src/EnemyStateFogOpcode.cpp').read_text()
-    membership_source=(ROOT/'src/EnemyStateMembershipOpcode.cpp').read_text()
-    assert 'if (opcode != 551)' in fog_source and 'float_argument(4)' in fog_source and 'float_argument(3)' in fog_source
-    assert 'if (opcode != 549)' in membership_source and 'integer_argument(1)' in membership_source and 'integer_argument_destination(0)' in membership_source
     movement_labels=[int(x) for x in re.findall(r'\bcase\s+(4[0-4]\d)\s*:',root) if int(x) <= 448]
     assert sorted(movement_labels) == list(range(400,449)), movement_labels
     for helper in (
@@ -716,7 +698,6 @@ def main() -> None:
         ('src/EnemyStateAnimationFlagsClearOpcode.cpp','build/core217-canonical/EnemyStateAnimationFlagsClearOpcode.obj'),
         ('src/EnemyStateScreenOpcode.cpp','build/core218-canonical/EnemyStateScreenOpcode.obj'),
         ('src/EnemyStateExecuteOpcode.cpp','build/core209-canonical/EnemyStateExecuteOpcode.obj'),
-        ('src/EnemyStateControllerSetterOpcode.cpp','build/core213-canonical/EnemyStateControllerSetterOpcode.obj'),
         ('src/EnemyStateBulletClearOpcode.cpp','build/gpt-web-enemy-629-canonical/EnemyStateBulletClearOpcode.obj'),
         ('src/EnemySpawning.cpp','build/core178-canonical/EnemySpawning.obj'),
         ('src/EnemyStateSpawnOpcode.cpp','build/core213-canonical/EnemyStateSpawnOpcode.obj'),
@@ -725,7 +706,6 @@ def main() -> None:
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
         ('src/PlayerStorage.cpp','build/core208-canonical/PlayerStorage.obj'),
         ('src/PlayerAccessors.cpp','build/gpt-web-enemy-629-canonical/PlayerAccessors.obj'),
-        ('src/EnemyStatePlayerAngleOpcode.cpp','build/gpt-web-enemy-617-canonical/EnemyStatePlayerAngleOpcode.obj'),
         ('src/BulletLimitedCancellation.cpp','build/gpt-web-enemy-627-628-canonical/BulletLimitedCancellation.obj'),
         ('src/BulletSpatialCancellation.cpp','build/gpt-web-enemy-616-canonical/BulletSpatialCancellation.obj'),
         ('src/BulletDistance.cpp','build/gpt-web-enemy-616-canonical/BulletDistance.obj'),
@@ -798,32 +778,11 @@ def main() -> None:
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
 
-    player_angle_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-player-angle-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 617: selector 135, 203B / 41 x86 / 8 ordered E8 calls' in player_angle_source_audit.stdout
-    print(player_angle_source_audit.stdout,end='')
+    subprocess.run(
+        [sys.executable,str(ROOT/'scripts/verify-enemy-live-owner-opcodes-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
 
-    player_angle_object=ROOT/'build/gpt-web-enemy-617-canonical/EnemyStatePlayerAngleOpcode.obj'
-    player_angle_dump=subprocess.run(
-        ['objdump','-dr',str(player_angle_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    player_angle_marker='<?execute_enemy_player_angle_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert player_angle_marker in player_angle_dump
-    player_angle_function=player_angle_dump.split(player_angle_marker,1)[1].split('Disassembly of section',1)[0]
-    player_angle_calls=re.findall(r'DISP32\s+([^\r\n]+)',player_angle_function)
-    expected_player_angle_calls=[
-        '?player@Context@th20@@QAEPAVPlayer@2@XZ',
-        '?position_ref@Player@th20@@QAEAAUVector3@2@XZ',
-        '?float_argument@EnemyState@th20@@QAEMH@Z',
-        '?player@Context@th20@@QAEPAVPlayer@2@XZ',
-        '?position_ref@Player@th20@@QAEAAUVector3@2@XZ',
-        '?float_argument@EnemyState@th20@@QAEMH@Z',
-        '?arctangent@scalar_math@th20@@YAMMM@Z',
-        '?float_argument_destination@EnemyState@th20@@QAEPAMH@Z',
-    ]
-    assert len(player_angle_calls)==len(expected_player_angle_calls),(player_angle_calls,expected_player_angle_calls)
-    for actual,expected in zip(player_angle_calls,expected_player_angle_calls):
-        assert expected in actual,(actual,expected)
     context_object=ROOT/'build/core163-canonical/Context.obj'
     context_dump=subprocess.run(['objdump','-dr',str(context_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
     context_player_marker='<?player@Context@th20@@QAEPAVPlayer@2@XZ>:'
@@ -1082,26 +1041,6 @@ def main() -> None:
     assert 'script_state.timer' in stage_source and 'script_state.instruction_offset' in stage_source
     assert 'callback_table_tail[index]' in resource_source
     assert 'callback_table_tail[index + 1]' in resource_source
-
-    setter_object=ROOT/'build/core213-canonical/EnemyStateControllerSetterOpcode.obj'
-    setter_dump=subprocess.run(['objdump','-dr',str(setter_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    setter_marker='<?execute_enemy_controller_setter_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert setter_marker in setter_dump
-    setter_function=setter_dump.split(setter_marker,1)[1].split('Disassembly of section',1)[0]
-    setter_calls=re.findall(r'DISP32\s+([^\r\n]+)',setter_function)
-    expected_setter_calls=[
-        '?enemy_controller@Context@th20',
-        '?integer_argument@EnemyState@th20',
-        '?set_field_88@EnemyController@th20',
-        '?bullet_controller@Context@th20',
-        '?float_argument@EnemyState@th20',
-        '?float_argument@EnemyState@th20',
-        '?set_vector_4c@BulletController@th20',
-    ]
-    assert len(setter_calls)==len(expected_setter_calls),setter_calls
-    for actual,expected in zip(setter_calls,expected_setter_calls):
-        assert expected in actual,(actual,expected)
 
     host=ROOT/'build/core209-enemy-dispatch-root-test'
     command=['g++-13','-std=c++20','-O1','-Wall','-Wextra','-Werror','-Wno-class-memaccess',

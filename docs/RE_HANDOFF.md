@@ -61,11 +61,11 @@ Card state cases are inline, with 574 restored as a fallthrough into the
 shared zero exit. The Pattern and queued-shot parameter families are
 inline. The Laser mutation cases are now inline too, including 710's
 repeat-until-miss loop. The Bullet/Laser cancellation cases are inline.
-The 35,276-byte root, cleanup frame and 166 primary pointers remain
-nonexact. The latest checkpoint rebuilt only the root and the four
-directly called cancellation providers with missing receipts; all four
-strict units passed. Next: fog 551 and the remaining angle/controller
-setter cases.
+Fog, membership, controller setters and player angle are inline. The
+35,908-byte root, cleanup frame and 167 primary pointers remain nonexact.
+The latest checkpoint rebuilt the root and four directly used providers
+with missing or stale receipts; their 20 strict units passed. Next:
+the resource/callback cases, plus the two early Bullet/score side effects.
 
 ## Completed focus — Animation::update VM Boss
 

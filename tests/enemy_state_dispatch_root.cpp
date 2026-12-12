@@ -25,14 +25,10 @@
 #include "Session.hpp"
 #include "GameController.hpp"
 #include "Player.hpp"
-#include "EnemyStateControllerSetterOpcode.hpp"
-#include "EnemyStateFogOpcode.hpp"
-#include "EnemyStateMembershipOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
 #include "ItemRewardPopupQueue.hpp"
-#include "EnemyStatePlayerAngleOpcode.hpp"
 #include <array>
 #include <cassert>
 #include <cstdint>

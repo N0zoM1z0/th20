@@ -2,12 +2,7 @@
 
 ## Status and boundary
 
-Opcode 617 is restored as natural C++ in
-`src/EnemyStatePlayerAngleOpcode.cpp`, routed through the maintained partial
-`EnemyState::execute_opcode` root and executed by its ASan/UBSan test host.
-It is an inline case in the original **41,967-byte** parent at `0x0048C010`,
-not a standalone native function. The parent remains **NONEXACT**; no parent
-byte credit or synthetic standalone match is claimed.
+Opcode 617 now lives in `src/EnemyStateExecuteOpcode.cpp`. The pinned build retains each Player position reference in ESI across its operand read and reloads the Context for Y.
 
 ## Locked native branch
 
@@ -85,11 +80,7 @@ the prior destination value remains unchanged.
 
 ## Focused verification
 
-`scripts/verify-enemy-player-angle-opcode-source.py` checks the locked PE
-fingerprint, selector index, 203-byte branch hash, all 41 decoded instructions,
-all eight ordered E8 call sites/targets, the common epilogue jump, and the
-natural source order. The maintained dispatcher verifier checks the locked
-COFF relocation sequence:
+`scripts/verify-enemy-live-owner-opcodes-source.py --object <dispatcher.obj>` checks the locked PE and pinned caller, including native operand order and call roles. Its ordered calls are:
 
 `Context::player → Player::position_ref → float_argument(1) → Context::player → Player::position_ref → float_argument(2) → arctangent → float_argument_destination(0)`
 

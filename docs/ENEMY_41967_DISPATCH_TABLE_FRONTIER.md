@@ -484,4 +484,19 @@ strict replay after their missing receipts were rebuilt.
 
 The root has 166 primary destinations and 13 remaining helper routes.
 Evidence: `.analysis/gpt62-enemy-dispatch/cancellation-stage/`.
-Next: fog 551 and the remaining 617 angle and controller setter cases.
+## Inline fog, membership, controller and player angle
+
+The five paths preserve 28 ordered calls over 727 native bytes. In 551,
+reading the packed color's byte lanes reproduces the native four
+zero-extended conversions instead of shifting a 32-bit copy. In 617,
+the two subtraction expressions retain the native Player position
+reference in ESI across each VM read and load the component afterward.
+553 and 617 reproduce the case bytes apart from frame and call/exit operands.
+554 keeps the operand order but still uses a short exit jump because the
+intervening case layout is incomplete.
+
+The directly used EffectParameters, FogValue, StageResourceFog and
+ScalarMath providers passed 20 strict units after receipt rebuilds.
+The root has 167 primary destinations and eight helper routes.
+Evidence: `.analysis/gpt62-enemy-dispatch/live-owner-stage/`.
+Next: the resource/callback family and the early 629/630 cases.

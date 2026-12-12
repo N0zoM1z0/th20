@@ -23,14 +23,13 @@
 #include "Card.hpp"
 #include "CollisionGeometry.hpp"
 #include "SoundInf.hpp"
-#include "EnemyStateControllerSetterOpcode.hpp"
-#include "EnemyStateFogOpcode.hpp"
-#include "EnemyStateMembershipOpcode.hpp"
+#include "EffectParameters.hpp"
+#include "FogValue.hpp"
+#include "StageResource.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
-#include "EnemyStatePlayerAngleOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
 #include <iterator>
@@ -1713,9 +1712,22 @@ int EnemyState::execute_opcode() {
         flags.word_00 &= ~1u;
         break;
     }
+    case 553: {
+        auto* owner = context->enemy_controller();
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        owner->set_field_88(value);
+        break;
+    }
     case 541:
         default_timer_clock.set(float_argument(0));
         break;
+    case 617: {
+        const float delta_x = context->player()->position_ref().x - float_argument(1);
+        const float delta_y = context->player()->position_ref().y - float_argument(2);
+        const float angle = scalar_math::arctangent(delta_y, delta_x);
+        *float_argument_destination(0) = angle;
+        break;
+    }
     case 542: {
         const auto first = integer_argument(0);
         const auto second = integer_argument(1);
@@ -1729,15 +1741,6 @@ int EnemyState::execute_opcode() {
         receiver->subtract_time(amount);
         break;
     }
-    case 549:
-        execute_enemy_membership_opcode(*this, opcode);
-        break;
-    case 551:
-        execute_enemy_fog_opcode(*this, opcode);
-        break;
-    case 553: case 554:
-        execute_enemy_controller_setter_opcode(*this, opcode);
-        break;
     case 555: {
         if (field_250 >= 0) {
             const float x = motion_110.position_x();
@@ -1760,9 +1763,6 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
-    case 617:
-        execute_enemy_player_angle_opcode(*this, opcode);
-        break;
     case 633: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -1871,6 +1871,33 @@ int EnemyState::execute_opcode() {
         if (entity->defeat())
             return 1;
         break;
+    case 551: {
+        PackedColor color;
+        const auto first = integer_argument(0);
+        const auto second = integer_argument(1);
+        color = static_cast<std::uint32_t>(integer_argument(2));
+        const float far_distance = float_argument(4);
+        const float near_distance = float_argument(3);
+        FogValue value(near_distance, far_distance,
+            static_cast<float>(color.channels.blue), static_cast<float>(color.channels.green),
+            static_cast<float>(color.channels.red), static_cast<float>(color.channels.alpha));
+        process_stage_resource->set_fog(first, second, value);
+        break;
+    }
+    case 549: {
+        auto* owner = context->enemy_controller();
+        const auto identifier = static_cast<std::uint32_t>(integer_argument(1));
+        const std::int32_t found = owner->has_identifier(identifier);
+        *integer_argument_destination(0) = found;
+        break;
+    }
+    case 554: {
+        auto* owner = context->bullet_controller();
+        const float y = float_argument(1);
+        const float x = float_argument(0);
+        owner->set_vector_4c(x, y);
+        break;
+    }
     case 574:
         if (((flags.word_08 >> 6) & 1u) == 0)
             entity->subtract_time(native_one);

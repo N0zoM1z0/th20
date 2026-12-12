@@ -1,6 +1,6 @@
 # CORE/RECON-1153/1214 — natural-C++ source and maintained root-host integration for Enemy ECL opcodes 553 and 554
 
-The maintained source now contains `execute_enemy_controller_setter_opcode(EnemyState&, opcode)` in `src/EnemyStateControllerSetterOpcode.cpp` for two original inline Enemy ECL case branches.
+Both setters now live in `src/EnemyStateExecuteOpcode.cpp`. Their live controller captures precede VM operand evaluation; 554 reads Y before X.
 
 ## Original native evidence
 
@@ -9,7 +9,7 @@ The maintained source now contains `execute_enemy_controller_setter_opcode(Enemy
 | 553 | `0x00495860..0x004958A2` | 66 | 14 | 3 |
 | 554 | `0x004961D5..0x0049623F` | 106 | 22 | 4 |
 
-The exact original bytes and call sites are re-extracted from the locked Japanese TH20 1.00a Steamless PE by `scripts/verify-enemy-controller-setter-opcodes.py`.
+`scripts/verify-enemy-live-owner-opcodes-source.py --object <dispatcher.obj>` checks the locked PE and pinned caller, including native operand order and call roles.
 
 ## Restored call order
 
