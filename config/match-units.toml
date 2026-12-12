@@ -67660,3 +67660,414 @@ relocations = [
   { offset = 0xD, type = "REL32", symbol = "?resolve_or_resident_44cf10@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CF10 },
   { offset = 0x1C, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
 ]
+
+# Dialogue VM text tasks, completion callbacks, and directly called helpers.
+
+[units.dialogue_frame_clear_keep_color_64]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, true>::operator()"]
+symbol = "??R?$ClearText@$0GE@$0BC@$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFCF0
+size = 110
+relocations = [
+  { offset = 0x2D, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x3E, type = "REL32", symbol = "??$?0V<lambda_1>@?4???R?$ClearText@$0GE@$0BC@$00@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?4???R?$ClearText@$0GE@$0BC@$00@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004ACC40 },
+  { offset = 0x5D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x63, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_zero_color_58]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, false>::operator()"]
+symbol = "??R?$ClearText@$0FI@$0L@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFD60
+size = 82
+relocations = [
+  { offset = 0x13, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x24, type = "REL32", symbol = "??$?0V<lambda_1>@?6???R?$ClearText@$0FI@$0L@$0A@@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?6???R?$ClearText@$0FI@$0L@$0A@@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004ACCB0 },
+  { offset = 0x41, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x47, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_zero_color_5c]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, false>::operator()"]
+symbol = "??R?$ClearText@$0FM@$0L@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFDC0
+size = 82
+relocations = [
+  { offset = 0x13, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x24, type = "REL32", symbol = "??$?0V<lambda_1>@?6???R?$ClearText@$0FM@$0L@$0A@@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?6???R?$ClearText@$0FM@$0L@$0A@@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004ACD20 },
+  { offset = 0x41, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x47, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_zero_color_60]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, false>::operator()"]
+symbol = "??R?$ClearText@$0GA@$0BC@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFE20
+size = 82
+relocations = [
+  { offset = 0x13, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x24, type = "REL32", symbol = "??$?0V<lambda_1>@?6???R?$ClearText@$0GA@$0BC@$0A@@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?6???R?$ClearText@$0GA@$0BC@$0A@@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004ACD90 },
+  { offset = 0x41, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x47, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_zero_color_64]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, false>::operator()"]
+symbol = "??R?$ClearText@$0GE@$0BC@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFE80
+size = 82
+relocations = [
+  { offset = 0x13, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x24, type = "REL32", symbol = "??$?0V<lambda_1>@?6???R?$ClearText@$0GE@$0BC@$0A@@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?6???R?$ClearText@$0GE@$0BC@$0A@@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004ACE00 },
+  { offset = 0x41, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x47, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_cancel_live_primary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, false>::operator()"]
+symbol = "??R?$NotifyTextReady@$0FI@$0A@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFF10
+size = 25
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?cancel_animation_handle_mode2@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486310 },
+]
+
+[units.dialogue_frame_cancel_live_secondary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, false>::operator()"]
+symbol = "??R?$NotifyTextReady@$0FM@$0A@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFF30
+size = 25
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?cancel_animation_handle_mode2@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00486310 },
+]
+
+[units.dialogue_frame_notify_ruby_primary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_60, true>::operator()"]
+symbol = "??R?$NotifyTextReady@$0GA@$00$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFF50
+size = 25
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?play_text_ready_event@dialogue_frame@th20@@YIXAAUAnimationHandle@2@@Z", target = 0x004B8560 },
+]
+
+[units.dialogue_frame_notify_copy_primary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, true>::operator()"]
+symbol = "??R?$NotifyTextReady@$0FI@$00$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFF70
+size = 25
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?play_text_ready_event@dialogue_frame@th20@@YIXAAUAnimationHandle@2@@Z", target = 0x004B8560 },
+]
+
+[units.dialogue_frame_notify_ruby_secondary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_64, true>::operator()"]
+symbol = "??R?$NotifyTextReady@$0GE@$00$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFF90
+size = 25
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?play_text_ready_event@dialogue_frame@th20@@YIXAAUAnimationHandle@2@@Z", target = 0x004B8560 },
+]
+
+[units.dialogue_frame_notify_and_reset]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, true, true>::operator()"]
+symbol = "??R?$NotifyTextReady@$0FM@$00$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFFB0
+size = 54
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?play_text_ready_event@dialogue_frame@th20@@YIXAAUAnimationHandle@2@@Z", target = 0x004B8560 },
+]
+
+[units.dialogue_frame_write_live_primary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::WriteLiveText<&Dialogue::handle_58>::operator()"]
+symbol = "??R?$WriteLiveText@$0FI@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004AFFF0
+size = 182
+relocations = [
+  { offset = 0x1A, type = "REL32", symbol = "?decode@dialogue_text@th20@@YAPBDPBD@Z", target = 0x004B7C90 },
+  { offset = 0x7F, type = "REL32", symbol = "??0?$NotifyTextReady@$0FI@$0A@$0A@@dialogue_frame@th20@@QAE@PAUDialogue@2@@Z", target = 0x004142A0 },
+  { offset = 0x87, type = "REL32", symbol = "??$?0U?$NotifyTextReady@$0FI@$0A@$0A@@dialogue_frame@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAU?$NotifyTextReady@$0FI@$0A@$0A@@dialogue_frame@th20@@@Z", target = 0x004ACBD0 },
+  { offset = 0xA4, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xAA, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_write_live_secondary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::WriteLiveText<&Dialogue::handle_5c>::operator()"]
+symbol = "??R?$WriteLiveText@$0FM@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B00B0
+size = 182
+relocations = [
+  { offset = 0x1A, type = "REL32", symbol = "?decode@dialogue_text@th20@@YAPBDPBD@Z", target = 0x004B7C90 },
+  { offset = 0x7F, type = "REL32", symbol = "??0?$NotifyTextReady@$0FM@$0A@$0A@@dialogue_frame@th20@@QAE@PAUDialogue@2@@Z", target = 0x004142A0 },
+  { offset = 0x87, type = "REL32", symbol = "??$?0U?$NotifyTextReady@$0FM@$0A@$0A@@dialogue_frame@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAU?$NotifyTextReady@$0FM@$0A@$0A@@dialogue_frame@th20@@@Z", target = 0x004ACE70 },
+  { offset = 0xA4, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xAA, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_write_ruby_primary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::WriteRubyText<&Dialogue::handle_60, false>::operator()"]
+symbol = "??R?$WriteRubyText@$0GA@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B0170
+size = 284
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??R?$WriteRubyText@$0GA@$0A@@dialogue_frame@th20@@QBEXXZ", target = 0x005698FD },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x31, type = "DIR32", symbol = "__real@3f000000", target = 0x0056E0EC },
+  { offset = 0x3B, type = "REL32", symbol = "?set_next_text_outline_scale@th20@@YAXM@Z", target = 0x00416CF0 },
+  { offset = 0x49, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x81, type = "REL32", symbol = "??0?$NotifyTextReady@$0GA@$00$0A@@dialogue_frame@th20@@QAE@PAUDialogue@2@@Z", target = 0x004142A0 },
+  { offset = 0x89, type = "REL32", symbol = "??$?0U?$NotifyTextReady@$0GA@$00$0A@@dialogue_frame@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAU?$NotifyTextReady@$0GA@$00$0A@@dialogue_frame@th20@@@Z", target = 0x004ACEE0 },
+  { offset = 0xAA, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB0, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+  { offset = 0xBA, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0xBF, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0xC8, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0xEE, type = "REL32", symbol = "?set_position@AnimationHandle@th20@@QAEXABUVector3@2@@Z", target = 0x004502C0 },
+  { offset = 0xFD, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x114, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.dialogue_frame_write_copy_primary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_58, false>::operator()"]
+symbol = "??R?$WriteTextCopy@$0FI@$0A@@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B0290
+size = 195
+relocations = [
+  { offset = 0xF, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x19, type = "REL32", symbol = "?set_next_text_outline_scale@th20@@YAXM@Z", target = 0x00416CF0 },
+  { offset = 0x27, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x89, type = "REL32", symbol = "??0?$NotifyTextReady@$0FI@$00$0A@@dialogue_frame@th20@@QAE@PAUDialogue@2@@Z", target = 0x004142A0 },
+  { offset = 0x91, type = "REL32", symbol = "??$?0U?$NotifyTextReady@$0FI@$00$0A@@dialogue_frame@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAU?$NotifyTextReady@$0FI@$00$0A@@dialogue_frame@th20@@@Z", target = 0x004ACF50 },
+  { offset = 0xB1, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB7, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_write_ruby_secondary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::WriteRubyText<&Dialogue::handle_64, true>::operator()"]
+symbol = "??R?$WriteRubyText@$0GE@$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B0360
+size = 284
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??R?$WriteRubyText@$0GE@$00@dialogue_frame@th20@@QBEXXZ", target = 0x005698FD },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x31, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x3B, type = "REL32", symbol = "?set_next_text_outline_scale@th20@@YAXM@Z", target = 0x00416CF0 },
+  { offset = 0x49, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x81, type = "REL32", symbol = "??0?$NotifyTextReady@$0GE@$00$0A@@dialogue_frame@th20@@QAE@PAUDialogue@2@@Z", target = 0x004142A0 },
+  { offset = 0x89, type = "REL32", symbol = "??$?0U?$NotifyTextReady@$0GE@$00$0A@@dialogue_frame@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAU?$NotifyTextReady@$0GE@$00$0A@@dialogue_frame@th20@@@Z", target = 0x004ACFC0 },
+  { offset = 0xAA, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB0, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+  { offset = 0xBA, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0xBF, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0xC8, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0xEE, type = "REL32", symbol = "?set_position@AnimationHandle@th20@@QAEXABUVector3@2@@Z", target = 0x004502C0 },
+  { offset = 0xFD, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x114, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.dialogue_frame_write_copy_secondary]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_5c, true>::operator()"]
+symbol = "??R?$WriteTextCopy@$0FM@$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B0480
+size = 195
+relocations = [
+  { offset = 0xF, type = "DIR32", symbol = "__real@3f19999a", target = 0x00570AB0 },
+  { offset = 0x19, type = "REL32", symbol = "?set_next_text_outline_scale@th20@@YAXM@Z", target = 0x00416CF0 },
+  { offset = 0x27, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x89, type = "REL32", symbol = "??0?$NotifyTextReady@$0FM@$00$00@dialogue_frame@th20@@QAE@PAUDialogue@2@@Z", target = 0x004142A0 },
+  { offset = 0x91, type = "REL32", symbol = "??$?0U?$NotifyTextReady@$0FM@$00$00@dialogue_frame@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAU?$NotifyTextReady@$0FM@$00$00@dialogue_frame@th20@@@Z", target = 0x004AD030 },
+  { offset = 0xB1, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB7, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_keep_color_58]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, true>::operator()"]
+symbol = "??R?$ClearText@$0FI@$0L@$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B0550
+size = 110
+relocations = [
+  { offset = 0x2D, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x3E, type = "REL32", symbol = "??$?0V<lambda_1>@?4???R?$ClearText@$0FI@$0L@$00@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?4???R?$ClearText@$0FI@$0L@$00@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004AD0A0 },
+  { offset = 0x5D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x63, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_keep_color_5c]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, true>::operator()"]
+symbol = "??R?$ClearText@$0FM@$0L@$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B05C0
+size = 110
+relocations = [
+  { offset = 0x2D, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x3E, type = "REL32", symbol = "??$?0V<lambda_1>@?4???R?$ClearText@$0FM@$0L@$00@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?4???R?$ClearText@$0FM@$0L@$00@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004AD110 },
+  { offset = 0x5D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x63, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_clear_keep_color_60]
+source = "src/DialogueExecuteFrame.cpp"
+object = "build/gpt62-dialogue-vm/DialogueExecuteFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, true>::operator()"]
+symbol = "??R?$ClearText@$0GA@$0BC@$00@dialogue_frame@th20@@QBEXXZ"
+target_address = 0x004B0630
+size = 110
+relocations = [
+  { offset = 0x2D, type = "DIR32", symbol = "?text_clear_spaces@dialogue_frame@th20@@3QBDB", target = 0x00570738 },
+  { offset = 0x3E, type = "REL32", symbol = "??$?0V<lambda_1>@?4???R?$ClearText@$0GA@$0BC@$00@dialogue_frame@th20@@QBEXXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?4???R?$ClearText@$0GA@$0BC@$00@dialogue_frame@th20@@QBEXXZ@@Z", target = 0x004AD180 },
+  { offset = 0x5D, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x63, type = "REL32", symbol = "?draw_formatted_text_44ac20@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044AC20 },
+]
+
+[units.dialogue_frame_replay_held_frame_count]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputButtonState::replay_held_frame_count"]
+symbol = "?replay_held_frame_count@InputButtonState@th20@@QBEII@Z"
+target_address = 0x004B5B60
+size = 79
+relocations = [
+  { offset = 0x18, type = "REL32", symbol = "?replay_current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004973A0 },
+  { offset = 0x34, type = "REL32", symbol = "??A?$array@I$0CA@@std@@QBEABII@Z", target = 0x00414580 },
+]
+
+[units.dialogue_frame_retire_box]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Dialogue::retire_box"]
+symbol = "?retire_box@Dialogue@th20@@QAEXXZ"
+target_address = 0x004B7DB0
+size = 23
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+]
+
+[units.dialogue_frame_text_ready_event]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::dialogue_frame::play_text_ready_event"]
+symbol = "?play_text_ready_event@dialogue_frame@th20@@YIXAAUAnimationHandle@2@@Z"
+target_address = 0x004B8560
+size = 22
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?update_descendants_event_44f0d0@AnimationHandle@th20@@QAEXH@Z", target = 0x0044F0D0 },
+]
+
+[units.dialogue_frame_size_box]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Dialogue::size_box"]
+symbol = "?size_box@Dialogue@th20@@QAEXMH@Z"
+target_address = 0x004B8DC0
+size = 105
+relocations = [
+  { offset = 0x23, type = "REL32", symbol = "?find_child@AnimationHandle@th20@@QAEPAVAnimation@2@HH@Z", target = 0x0044C670 },
+  { offset = 0x39, type = "DIR32", symbol = "__real@41800000", target = 0x0056CD90 },
+  { offset = 0x46, type = "REL32", symbol = "?variables@Animation@th20@@QAEAAUAnmVariables@2@XZ", target = 0x0045D0C0 },
+]
+
+[units.dialogue_frame_rebuild_box]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Dialogue::rebuild_box"]
+symbol = "?rebuild_box@Dialogue@th20@@QAEXMMMH@Z"
+target_address = 0x004B8E70
+size = 233
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x17, type = "REL32", symbol = "?retire_box@Dialogue@th20@@QAEXXZ", target = 0x004B7DB0 },
+  { offset = 0x3E, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x45, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x4A, type = "REL32", symbol = "?front_animation_file@FrontInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x004B8250 },
+  { offset = 0x6D, type = "DIR32", symbol = "$SG85349", target = 0x00570638 },
+  { offset = 0x79, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0x9F, type = "REL32", symbol = "?find_child@AnimationHandle@th20@@QAEPAVAnimation@2@HH@Z", target = 0x0044C670 },
+  { offset = 0xB0, type = "REL32", symbol = "?variables@Animation@th20@@QAEAAUAnmVariables@2@XZ", target = 0x0045D0C0 },
+  { offset = 0xDF, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.dialogue_frame_spawn_marker]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::spawn_dialogue_marker"]
+symbol = "?spawn_dialogue_marker@FrontInf@th20@@QAEXXZ"
+target_address = 0x004B9050
+size = 58
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?front_animation_file@FrontInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x004B8250 },
+  { offset = 0x1B, type = "DIR32", symbol = "$SG85355", target = 0x00570638 },
+  { offset = 0x27, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+]
+
+[units.dialogue_frame_mark_complete]
+source = "src/DialogueFrameAccess.cpp"
+object = "build/gpt62-dialogue-vm/DialogueFrameAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::GameController::mark_dialogue_complete"]
+symbol = "?mark_dialogue_complete@GameController@th20@@QAEXXZ"
+target_address = 0x004B99C0
+size = 35
+relocations = [
+]

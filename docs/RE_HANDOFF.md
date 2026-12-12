@@ -28,23 +28,22 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — StoneMenu draw and stock counts closed
+## Current checkpoint — Dialogue VM source and exact text tasks
 
-[StoneMenuInfo::draw and the paired stock queries](STONE_MENU_DRAW_RECONSTRUCTION.md)
-are canonical exact, including the 3,704-byte draw body, 116-byte read-only
-array and the queries' shared EH. The affected-header replay passed 2,373
-units across 695 providers in addition to the six primary comparisons.
-Their installed products and receipts are re-attested. The 8,686-byte
-[StoneMenu update](STONE_MENU_UPDATE_FRONTIER.md) and the protected Enemy,
-Bullet, Animation and Pause dispatchers remain exact.
+[Dialogue::execute_frame](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) at `0x004B0720`
+has maintained source. Its fourteen text tasks, six nonempty completions,
+and seven directly called helpers are canonical exact. The complete VM and
+ruby EH, portrait script table and clear string pass the owned-extent check.
+The affected-header replay passed 337 units across 86 providers; installed
+products also preserve Enemy, Bullet, Animation, Pause and both Stone menus.
 
-Next: [Dialogue::execute_frame](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) at
-`0x004B0720`. The private candidate now matches the entire 9,584-byte
-contribution, 387 relocations, script table and separately owned EH.
-See `.analysis/gpt62-dialogue-vm/private-body-replay.log` and
-`private-eh-replay.log`. Before integration, reconcile the unreachable
-case-18 exit and finish the four normal/live text callbacks, each one
-byte too long in the private build. No Dialogue dispatcher exact credit yet.
+The dispatcher itself still lacks the five-byte unreachable jump at the end
+of case 18. The matching two-`break` probe remains private. Resolve the
+native exit and the opcode-21 StageClear factory at `0x005115C0` before
+closing the dispatcher. Evidence: `.analysis/gpt62-dialogue-vm/`.
+
+[StoneMenuInfo::draw and stock counts](STONE_MENU_DRAW_RECONSTRUCTION.md)
+and [StoneMenuInfo::update](STONE_MENU_UPDATE_FRONTIER.md) are canonical exact.
 
 [PauseInf::update_menu](PAUSE_MENU_RECONSTRUCTION.md) is canonical exact:
 10,889 body bytes, 10,992 compared bytes, and 544 relocations.

@@ -9,7 +9,8 @@ struct StageSpellBackground {
     std::int32_t file, script, flag9;
 };
 struct StageAnimationReference {
-    std::int32_t file, script;
+    enum Word { File, Script };
+    std::int32_t words[2];
 };
 struct StageScriptSet {
     StageSpellBackground spell[2];

@@ -3086,3 +3086,31 @@ th20::ProgressSaveManager::continue_statistic
 th20::ProgressSaveManager::used_stone_count
 th20::ProgressMetadata::stone_count
 th20::ProgressMetadata::used_stone_count
+"th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, true>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, false>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, false>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, false>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, false>::operator()"
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, false>::operator()"
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, false>::operator()"
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_60, true>::operator()"
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, true>::operator()"
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_64, true>::operator()"
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, true, true>::operator()"
+th20::dialogue_frame::WriteLiveText<&Dialogue::handle_58>::operator()
+th20::dialogue_frame::WriteLiveText<&Dialogue::handle_5c>::operator()
+"th20::dialogue_frame::WriteRubyText<&Dialogue::handle_60, false>::operator()"
+"th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_58, false>::operator()"
+"th20::dialogue_frame::WriteRubyText<&Dialogue::handle_64, true>::operator()"
+"th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_5c, true>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, true>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, true>::operator()"
+"th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, true>::operator()"
+th20::InputButtonState::replay_held_frame_count
+th20::Dialogue::retire_box
+th20::dialogue_frame::play_text_ready_event
+th20::Dialogue::size_box
+th20::Dialogue::rebuild_box
+th20::FrontInf::spawn_dialogue_marker
+th20::GameController::mark_dialogue_complete
+th20::Dialogue::execute_frame

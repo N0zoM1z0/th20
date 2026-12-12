@@ -2540,3 +2540,30 @@ address,name,size,status,match_percent,unit,evidence
 0x0051B970,th20::ProgressSaveManager::used_stone_count,151,matching,100.00,stone_progresssavemanager_used_stone_count,docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Locks slot 20 and verifies metadata before reading the used stock; shared handler and unwind map replayed.
 0x004BD6B0,th20::ProgressMetadata::stone_count,40,matching,100.00,stone_progressmetadata_stone_count,docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Unchecked indexed read of the original 9-word array at +0x168.
 0x0051BA10,th20::ProgressMetadata::used_stone_count,40,matching,100.00,stone_progressmetadata_used_stone_count,docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Checked indexed read of the original 9-word array at +0x18C.
+0x004AFCF0,"th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, true>::operator()",110,matching,100.00,dialogue_frame_clear_keep_color_64,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFD60,"th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, false>::operator()",82,matching,100.00,dialogue_frame_clear_zero_color_58,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFDC0,"th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, false>::operator()",82,matching,100.00,dialogue_frame_clear_zero_color_5c,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFE20,"th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, false>::operator()",82,matching,100.00,dialogue_frame_clear_zero_color_60,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFE80,"th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, false>::operator()",82,matching,100.00,dialogue_frame_clear_zero_color_64,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFF10,"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, false>::operator()",25,matching,100.00,dialogue_frame_cancel_live_primary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFF30,"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, false>::operator()",25,matching,100.00,dialogue_frame_cancel_live_secondary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFF50,"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_60, true>::operator()",25,matching,100.00,dialogue_frame_notify_ruby_primary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFF70,"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, true>::operator()",25,matching,100.00,dialogue_frame_notify_copy_primary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFF90,"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_64, true>::operator()",25,matching,100.00,dialogue_frame_notify_ruby_secondary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFFB0,"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, true, true>::operator()",54,matching,100.00,dialogue_frame_notify_and_reset,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004AFFF0,th20::dialogue_frame::WriteLiveText<&Dialogue::handle_58>::operator(),182,matching,100.00,dialogue_frame_write_live_primary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B00B0,th20::dialogue_frame::WriteLiveText<&Dialogue::handle_5c>::operator(),182,matching,100.00,dialogue_frame_write_live_secondary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0170,"th20::dialogue_frame::WriteRubyText<&Dialogue::handle_60, false>::operator()",284,matching,100.00,dialogue_frame_write_ruby_primary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0290,"th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_58, false>::operator()",195,matching,100.00,dialogue_frame_write_copy_primary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0360,"th20::dialogue_frame::WriteRubyText<&Dialogue::handle_64, true>::operator()",284,matching,100.00,dialogue_frame_write_ruby_secondary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0480,"th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_5c, true>::operator()",195,matching,100.00,dialogue_frame_write_copy_secondary,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0550,"th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, true>::operator()",110,matching,100.00,dialogue_frame_clear_keep_color_58,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B05C0,"th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, true>::operator()",110,matching,100.00,dialogue_frame_clear_keep_color_5c,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0630,"th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, true>::operator()",110,matching,100.00,dialogue_frame_clear_keep_color_60,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B5B60,th20::InputButtonState::replay_held_frame_count,79,matching,100.00,dialogue_frame_replay_held_frame_count,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B7DB0,th20::Dialogue::retire_box,23,matching,100.00,dialogue_frame_retire_box,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B8560,th20::dialogue_frame::play_text_ready_event,22,matching,100.00,dialogue_frame_text_ready_event,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B8DC0,th20::Dialogue::size_box,105,matching,100.00,dialogue_frame_size_box,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B8E70,th20::Dialogue::rebuild_box,233,matching,100.00,dialogue_frame_rebuild_box,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B9050,th20::FrontInf::spawn_dialogue_marker,58,matching,100.00,dialogue_frame_spawn_marker,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B99C0,th20::GameController::mark_dialogue_complete,35,matching,100.00,dialogue_frame_mark_complete,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md

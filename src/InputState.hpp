@@ -27,6 +27,7 @@ struct InputButtonState {
     std::uint32_t replay_pressed_bits(std::uint32_t mask) const;
     // Physical button index must be in 0..31; the receiver must be valid.
     std::uint32_t held_frame_count(std::uint32_t index) const;
+    std::uint32_t replay_held_frame_count(std::uint32_t index) const;
     std::uint32_t pressed_bits(std::uint32_t mask) const;
     int repeated_or_pressed(std::uint32_t mask) const;
 };

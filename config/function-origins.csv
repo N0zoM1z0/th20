@@ -3356,7 +3356,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B0630,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570978, invoke bridge 0x004AEB30; complete 110-byte body."
 0x004B06A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0057062C; 49-byte wrapper calls 0x004AFAA0 and optionally sized delete(728).
 0x004B06E0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x004AE9F8; 49-byte wrapper calls 0x004AFC00 and optionally sized delete(320).
-0x004B0720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B0720,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B2C90,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B4450,authored,Dialogue,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B4490,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md
@@ -3369,7 +3369,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B5920,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 64-byte body; 'front.anm' at original operand 0x004B5923, call 0x004B5930 to 0x0044EE50."
 0x004B5960,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B5AE0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 119-byte body; receiver 0x005BA568 loaded at 0x004B5AEA, call 0x004B5AEF to th20::Session::current_score at 0x004B8290."
-0x004B5B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B5B60,authored,InputButtonState,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B5BB0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B6220,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 568-byte body; receiver 0x005BA568 loaded at 0x004B6229, call 0x004B622E to th20::Session::flag0_value at 0x00474E00."
 0x004B6460,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained dialogue_text_is_lead agrees over the complete 62-byte body; original call at 0x004B7D11 in 0x004B7C90.
@@ -3495,7 +3495,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B7D60,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B7D70,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B7D80,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque empty tests the original size field; complete 46-byte body; original call at 0x004C5D9A in 0x004C5D90.
-0x004B7DB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B7DB0,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B7DD0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md
 0x004B7E20,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d8 clamp 0..7; std::clamp<int> call at +0x2A to 0x00471170.
 0x004B7E70,authored,PlayerRecord,authored,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md Complete native 73B field_d0 clamp 0..10; std::clamp<int> call at +0x2A to 0x00471170.
@@ -3530,7 +3530,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8450,game-user,GameController,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained front_frame_flag16_value agrees over the complete 26-byte body; original call at 0x004B2F1A in 0x004B2C90.
 0x004B8470,authored,Enemy,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 46-byte front_frame_hud_flag0_clear body; typed native call and complete retained caller at 0x004B405C (front_frame_update).
 0x004B84A0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; standard-allocator deque pop_back destroys the original last element then decrements size; complete 185-byte body; original call at 0x004C5FFA in 0x004C5FF0; handler 0x005699B0.
-0x004B8560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8560,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B8580,authored,Animation,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 22B __fastcall Animation interrupt-mode-5 forwarder. Calls the real Animation::interrupt member with event 5; all 18 non-relocation bytes identical and the sole original REL32 target is preserved.
 0x004B85A0,authored,Animation,authored,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 29B Animation event-offset wrapper. Adds 7 to the supplied event and forwards through the real Animation::interrupt member at 0x004388F0; all 25 non-relocation bytes identical and the sole original REL32 target is preserved.
 0x004B85C0,authored,FrontAnimation,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 22-byte front_frame_interrupt_animation_mode4 body; typed native call and complete retained caller at 0x004B30FF (front_frame_update).
@@ -3549,16 +3549,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B8B30,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; Front result owner recursively clears animation flags on its indexed and fixed handles; complete 185-byte body; original call at 0x004E5BA2 in 0x004E59E0.
 0x004B8BF0,authored,FrontInf,authored,high,"CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md Complete native 412B FrontInf seven-animation progress updater for the +0x50 pointer array. Initializes the shared 28px offset, positions all seven markers, interrupts the active prefix with mode 2, applies the indexed 0/1/2 script frame through the +7 wrapper, assigns mode 3 to remaining filled slots and mode 5 to empty slots. All 348 non-relocation bytes identical and all 16 original relocations solved to their native targets."
 0x004B8D90,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_draw_set_scale agrees over the complete 45-byte body; original call at 0x004F89B5 in 0x004F8840.
-0x004B8DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B8DC0,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B8E30,authored,AnimationFile,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 57-byte front_enable_spawn_flag4 body; typed native call and complete retained caller at 0x004B5CB6 (front_enable_enable).
-0x004B8E70,authored,FrontInfCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 233-byte body; receiver 0x005C06A4 loaded at 0x004B8EB3, call site 0x004B8EB9, th20::FrontInf::front_animation_file."
+0x004B8E70,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B8F60,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-PROFILE-MARKER-01; docs/FRONT_PROFILE_MARKER_EXACT.md
-0x004B9050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B9050,authored,FrontInf,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B9090,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B90E0,authored,CardSpell,authored,high,"CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md; full six-case bonus number UI, real 10-digit handles/2-result slots, signed score thresholds and repeated live ANM spawn, original Card602 true parents; whole source 1552B strictly relocated exact including original 7-case pointer table; GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md"
 0x004B96F0,authored,FrontInf,authored,high,"CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; Genuine native opcode548 and independent Graphics/Session/FrontInf owner/storage, complete pinned MSVC whole-body replay and short-circuit exercise: Complete 75-byte real FrontInf title animation method. If process_graphics.field_b0c_value()!=8 and !session.flag5_value(), calls real FrontInf::message_file at native +0x170 via AnimationFile::spawn(nullptr,0,-1,nullptr) with native hidden four-byte return temporary. Five independently mapped Graphics/Session globals, two getters and accepted ANM spawn. Tested 112 genuine owner short circuit/spawn/error scenarios; 199 affected strict units exact, Enemy whole root remains unaccepted."
 0x004B9740,authored,FrontInf,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 626-byte body; game/front.cpp:1199 MsgInf at 0x004B9975 to 0x004AE930.
-0x004B99C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B99C0,authored,GameController,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004B99F0,authored,Graphics,authored,high,GPT61/EXACT-GAME-CREATION-01; docs/GAME_CREATION_EXACT.md
 0x004B9AA0,authored,DiagnosticAllocator,authored,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004B9B10,authored,GameController,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; game.cpp:594 GameInf at caller 0x004BEC81.

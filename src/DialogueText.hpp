@@ -54,6 +54,9 @@ struct Dialogue {
     std::int32_t execute_frame();
     std::int32_t update();
     void follow_box(Animation* animation);
+    void retire_box();
+    void size_box(float width, std::int32_t style);
+    void rebuild_box(float x, float y, float width, std::int32_t style);
 };
 
 #if defined(_M_IX86)

@@ -55,18 +55,36 @@ handler at `0x00569984` occupy 126 bytes. FuncInfo at `0x005AAB0C` plus the
 unwind map at `0x005AAB30` occupy another 100 bytes. They have ten HIGHLOW
 sites between them and must be compared separately from the VM body.
 
-The current private build replays all 9,584 code/table bytes with 387
-relocations. It also matches the 226 EH bytes with 21 relocations, the
-eight-byte portrait script table `{66, 77}` at `0x005AFD00`, and the clear
-string. Re-reading the selected portrait from the script in states 7 and 8
-and using two-word indexed stage animation references restored the native
-code shape. In the ruby paths, a `const char*` separator called the CRT
-`strchr` directly; the native mutable-pointer overload goes through
-`0x004A1070` on both searches.
+## Maintained source and strict comparisons
 
-Evidence and the source are under `.analysis/gpt62-dialogue-vm/`, including
-`private-body-replay.log`, `private-eh-replay.log`, `task-operators.tsv`
-and `completion-operators.log`. The private candidate has an explicit
-second case-18 exit to reproduce the unreachable jump. Reconcile that
-exit before promotion. The four normal/live text task operators still
-emit one extra byte; they are separate from the matched parent body.
+[`DialogueFrameTasks.hpp`](../src/DialogueFrameTasks.hpp) and
+[`DialogueFrameAccess.cpp`](../src/DialogueFrameAccess.cpp) provide 27 exact
+bodies (2,824 bytes): fourteen text operators, six nonempty completions,
+and seven directly called helpers. The normal and live text operators
+compute the selected color's offset from the `Dialogue` base; indexed access
+through the array member alone emitted an extra byte and changed register
+allocation. The replay-held query uses a conditional result, preserving the
+native shared return slot. The two ruby operators share the same 52-byte EH
+text extent at `0x005698F0` and 44-byte unwind map and FuncInfo at `0x005AABF4`.
+
+The maintained [`execute_frame`](../src/DialogueExecuteFrame.cpp) has one
+case-18 `break`. It emits 9,428 body bytes, five short of the original, and
+has no exact credit. A private second `break` reproduced the dead jump at
+`0x004B1528` and matched all 9,584 contribution bytes and 387 relocations;
+it was not retained. The maintained build does match the full 226-byte
+EH contribution, the writable portrait scripts `{66, 77}` at `0x005AFD00`,
+and the shared clear string. Re-reading the selected portrait in states 7
+and 8 and keeping the stage animation references as indexed pairs reproduce
+the original load order. The mutable `std::strchr` overload goes through
+`0x004A1070` on both ruby separator searches.
+
+Run `scripts/repo-python scripts/verify-dialogue-frame-owned-extents.py`
+for both EH contributions and the two data objects. The locked MSVC build
+and canonical comparisons are recorded under `.analysis/gpt62-dialogue-vm/`
+in `canonical-primary.log` and `closure/`. The affected-only replay passed
+337 existing units across 86 providers. The changed stage-row declaration
+preserves all eight rows and 156 filename bindings (`stage-table-retained.log`).
+`task-operators.tsv` and `completion-operators.log` trace the native erasure
+and invocation paths used to bind relocation roles. `maintained-root-shape.log`
+and `private-body-replay.log` show the difference at the case-18 exit. The
+opcode-21 StageClear factory at `0x005115C0` still needs an implementation.

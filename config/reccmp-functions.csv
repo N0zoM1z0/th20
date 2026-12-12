@@ -3088,3 +3088,31 @@ th20::ProgressSaveManager::continue_statistic,0x004BD610,function
 th20::ProgressSaveManager::used_stone_count,0x0051B970,function
 th20::ProgressMetadata::stone_count,0x004BD6B0,function
 th20::ProgressMetadata::used_stone_count,0x0051BA10,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, true>::operator()",0x004AFCF0,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, false>::operator()",0x004AFD60,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, false>::operator()",0x004AFDC0,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, false>::operator()",0x004AFE20,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_64, 18, false>::operator()",0x004AFE80,function
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, false>::operator()",0x004AFF10,function
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, false>::operator()",0x004AFF30,function
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_60, true>::operator()",0x004AFF50,function
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_58, true>::operator()",0x004AFF70,function
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_64, true>::operator()",0x004AFF90,function
+"th20::dialogue_frame::NotifyTextReady<&Dialogue::handle_5c, true, true>::operator()",0x004AFFB0,function
+th20::dialogue_frame::WriteLiveText<&Dialogue::handle_58>::operator(),0x004AFFF0,function
+th20::dialogue_frame::WriteLiveText<&Dialogue::handle_5c>::operator(),0x004B00B0,function
+"th20::dialogue_frame::WriteRubyText<&Dialogue::handle_60, false>::operator()",0x004B0170,function
+"th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_58, false>::operator()",0x004B0290,function
+"th20::dialogue_frame::WriteRubyText<&Dialogue::handle_64, true>::operator()",0x004B0360,function
+"th20::dialogue_frame::WriteTextCopy<&Dialogue::handle_5c, true>::operator()",0x004B0480,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_58, 11, true>::operator()",0x004B0550,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_5c, 11, true>::operator()",0x004B05C0,function
+"th20::dialogue_frame::ClearText<&Dialogue::handle_60, 18, true>::operator()",0x004B0630,function
+th20::Dialogue::execute_frame,0x004B0720,function
+th20::InputButtonState::replay_held_frame_count,0x004B5B60,function
+th20::Dialogue::retire_box,0x004B7DB0,function
+th20::dialogue_frame::play_text_ready_event,0x004B8560,function
+th20::Dialogue::size_box,0x004B8DC0,function
+th20::Dialogue::rebuild_box,0x004B8E70,function
+th20::FrontInf::spawn_dialogue_marker,0x004B9050,function
+th20::GameController::mark_dialogue_complete,0x004B99C0,function
