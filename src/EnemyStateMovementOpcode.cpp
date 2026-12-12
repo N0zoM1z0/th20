@@ -20,17 +20,6 @@ EnemyMovement& movement(EnemyState& state, std::uint32_t index) {
 float reflected(float value) {
     return normalize_angle(-normalize_angle(value - pi / 2.0f) + pi / 2.0f);
 }
-template<class T> void configure(Interpolation<T>& value, std::int32_t duration,
-    std::int32_t mode, const T& from, const T& to) {
-    value.set_duration(duration);
-    value.tangent_start = {};
-    value.tangent_end = {};
-    value.set_mode(mode);
-    value.set_start(from);
-    value.set_end(to);
-    value.timer = 0;
-}
-
 } // namespace
 
 bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
@@ -209,51 +198,23 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         motion.select_linear();
         break;
     }
-    case 408: case 410: case 420: case 422: {
-        auto& motion = movement(state, opcode == 408 || opcode == 420 ? state.field_44 : 1).motion;
+    case 420: case 422: {
+        auto& motion = movement(state, opcode == 420 ? state.field_44 : 1).motion;
         const float angle = state.float_argument(0);
         const float speed = state.float_argument(1);
-        const float x = state.float_argument(2);
-        const float y = state.float_argument(3);
-        float second_angle = 0, second_speed = 0;
-        if (opcode == 420 || opcode == 422) {
-            second_angle = state.float_argument(4);
-            second_speed = state.float_argument(5);
-        }
+        const float radius = state.float_argument(2);
+        const float radial_speed = state.float_argument(3);
+        const float rotation = state.float_argument(4);
+        const float axis_ratio = state.float_argument(5);
         if (!motion.is_orbit()) motion.set_motion_vector(motion.position_ref());
         if (missing < angle) motion.set_angle(angle);
         if (missing < speed) motion.set_speed(speed);
-        if (missing < x) motion.set_parameter_20(x);
-        if (missing < y) motion.set_parameter_24(y);
-        if (opcode == 420 || opcode == 422) {
-            if (missing < second_angle) motion.angle_28 = normalize_angle(second_angle);
-            if (missing < second_speed) motion.value_2c = second_speed;
-        }
+        if (missing < radius) motion.set_parameter_20(radius);
+        if (missing < radial_speed) motion.set_parameter_24(radial_speed);
+        if (missing < rotation) motion.angle_28 = normalize_angle(rotation);
+        if (missing < axis_ratio) motion.value_2c = axis_ratio;
         motion.select_orbit();
-        if (opcode == 420 || opcode == 422) motion.select_elliptic();
-        motion.update_position_from_state();
-        state.combine_movements();
-        break;
-    }
-    case 409: case 411: {
-        auto& record = movement(state, opcode == 409 ? state.field_44 : 1);
-        auto& motion = record.motion;
-        const float speed = state.float_argument(2);
-        const float x = state.float_argument(3);
-        const float y = state.float_argument(4);
-        const float end_speed = missing < speed ? speed : motion.value_18;
-        const Vector2 to(missing < x ? x : motion.value_20, missing < y ? y : motion.value_24);
-        const Vector2 from(motion.value_20, motion.value_24);
-        const int duration = state.integer_argument(0);
-        const int mode = state.integer_argument(1);
-        if (duration < 1) {
-            record.scalar_d8.stop();
-            record.vector_104.stop();
-            break;
-        }
-        configure(record.scalar_d8, duration, mode, motion.value_18, end_speed);
-        configure(record.vector_104, duration, mode, from, to);
-        motion.select_orbit();
+        motion.select_elliptic();
         motion.update_position_from_state();
         state.combine_movements();
         break;

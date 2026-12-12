@@ -41,12 +41,13 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
 aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
-The 1,671-byte 412/413 and 1,489-byte 421/423 movement branches are back
-in the root with all 44 and 59 native call roles, respectively. The three
-Vector2 interpolation methods and six Motion members are canonical exact.
-The shared `Motion.hpp` replay passed all 674 prior units in 192 providers.
-Next, reintegrate the distinct 1,026-byte 409/411 circular interpolation
-body using those same owners. The dispatcher remains nonexact.
+The 412/413, 421/423, 408/410 and 409/411 movement bodies are back in the
+root with their ordered native call roles. Three Vector2 interpolation
+methods and six Motion members are canonical exact; the shared
+`Motion.hpp` replay passed 674 prior units in 192 providers. The later
+circular movement checkpoint compiled two providers with zero canonical
+replay. Next: the 1,286-byte 405/407/429/431 angle/speed branch. The
+dispatcher remains nonexact.
 
 ## Completed focus — Animation::update VM Boss
 

@@ -93,7 +93,24 @@ also retain identical emitted code, data and relocation records apart
 from object debug and compiler checksum metadata. Private proof:
 `.analysis/gpt62-enemy-dispatch/motion-stage/`. No full cold replay was run.
 
-Continue with 409/411: the original 1,026-byte circular interpolation has
-39 ordered calls, two curve stops and no ellipse setup. The matching
-Motion and Vector2 interpolation methods identified here are already
-available to reintegrate that body.
+## Inline circular movement cases 408–411
+
+The 493-byte immediate update at `0x0048F023` and the 1,026-byte
+interpolation body at `0x0048F210` now occupy separate cases in the root.
+408/410 preserve the orbit center if already orbiting and use four
+ordered operand reads and the double missing-value threshold. 409/411
+prepare the current/target pairs before reading duration and mode;
+nonpositive duration stops only the speed and orbit curves.
+
+The pinned compiler output preserves all 17 and 39 ordered native calls
+in these cases. As in 421/423, the interpolation body has one additional
+local Vector2 constructor in place of the native read-only zero pair.
+The growth guard now compares the unsigned slot against size in the
+native operand order and branches on `JB` in all four reintegrated
+movement bodies. The complete root is 8,176 COFF bytes and remains
+nonexact. Two root/helper providers were compiled; no canonical unit
+was affected.
+
+Next, reintegrate the 1,286-byte 405/407/429/431 angle/speed interpolation
+body at `0x0048E376`, with attention to its clock-pointer reads and two
+native Motion heading calls.
