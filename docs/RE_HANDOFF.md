@@ -59,10 +59,11 @@ where needed. The 19-byte health reference used by 527 is exact, and the
 `EnemyState.hpp` closure passed 262 units in 66 providers. The time and
 Card state cases are inline, with 574 restored as a fallthrough into the
 shared zero exit. The Pattern and queued-shot parameter families are
-inline. The 33,580-byte root, cleanup frame and 158 primary pointers
-remain nonexact. The last batch rebuilt only the root and re-attested
-the two unchanged selector objects. Next: the eight Laser lookup and
-mutation cases still delegated to helpers.
+inline. The Laser mutation cases are now inline too, including 710's
+repeat-until-miss loop. The 34,588-byte root, cleanup frame and 164
+primary pointers remain nonexact. The root and one stale Laser
+method object were rebuilt; all eight units in that object passed.
+Next: the Bullet/Laser cancellation family.
 
 ## Completed focus — Animation::update VM Boss
 

@@ -453,5 +453,21 @@ The two selector leaves remain exact at 305 and 396 bytes. The emitted
 `std::get` bodies still omit the native forwarding calls; their callers
 have the correct pair accesses but this is not a strict root match.
 Evidence: `.analysis/gpt62-enemy-dispatch/shared-queue-stage/`.
-Next: inline the Laser lookup and mutation group, the largest remaining
-family still delegated to helpers.
+## Inline Laser lookup and mutation cases
+
+Opcode 710 is a loop, not a single erase. The short backward branch at
+`0x00494FCC` repeats the Context lookup and VM handle read after each
+virtual erase and handle clear; a null lookup exits. The first inline
+attempt kept the old single-erase behavior and was two bytes short.
+An explicit loop with an early break recovered the behavior but
+inverted the native guard. The label at the lookup preserves the native
+test and backward jump without a second conditional branch.
+
+All eight cases (1,036 native bytes) now emit the native instruction
+bytes except for stack displacements, REL32 targets and jumps to the
+common exit. Opcode 714 captures vtable slot `+0x0C` before evaluating
+operand 1. The 230-byte lookup re-attested, and all eight units in
+`src/LaserCommandMethods.cpp` passed after a stale receipt was rebuilt.
+The root has 164 primary destinations and 17 helper routes. Evidence:
+`.analysis/gpt62-enemy-dispatch/laser-mutation-stage/`.
+Next: the Bullet/Laser cancellation regions, starting at 712 and 616.

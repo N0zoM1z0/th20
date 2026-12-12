@@ -47,7 +47,7 @@ HOST_SOURCES=[
     'src/LaserCommandMethods.cpp',
     'src/LaserBeamConstructor.cpp',
     'src/BulletDistance.cpp', 'src/LaserCancelNear.cpp', 'src/LaserBase.cpp', 'src/LaserCancelCircleDefault.cpp',
-    'src/EnemyStateLaserOpcode.cpp', 'src/LaserParameters.cpp',
+    'src/LaserParameters.cpp',
     'src/EnemyStateBulletCancelOpcode.cpp', 'src/BulletRectangleCancellation.cpp',
     'src/RectangleCollisions.cpp', 'src/BulletCollisionHandle.cpp', 'src/CollisionGeometry.cpp',
     'src/AnimationGeometry.cpp',
@@ -731,7 +731,6 @@ def main() -> None:
         ('src/EnemyStateSpawnOpcode.cpp','build/core213-canonical/EnemyStateSpawnOpcode.obj'),
         ('src/EnemyStateScorePopupOpcode.cpp','build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'),
         ('src/ItemRewardPopupQueue.cpp','build/gpt-web-enemy-630-canonical/ItemRewardPopupQueue.obj'),
-        ('src/EnemyStateLaserOpcode.cpp','build/core223-canonical/EnemyStateLaserOpcode.obj'),
         ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
         ('src/PlayerStorage.cpp','build/core208-canonical/PlayerStorage.obj'),
@@ -881,8 +880,8 @@ def main() -> None:
     assert '0x614' in position_ref_function
     print('PASS natural C++ opcode-617 COFF: two Context::player/Player::position_ref reads, ordered VM operands, atan2 and destination writeback')
     subprocess.run([sys.executable,str(ROOT/'scripts/verify-laser-controller-find-laser-source.py')],cwd=ROOT,check=True)
-    subprocess.run([sys.executable,str(ROOT/'scripts/verify-enemy-laser-lookup-opcode-source.py')],cwd=ROOT,check=True)
-    subprocess.run([sys.executable,str(ROOT/'scripts/verify-enemy-laser-mutation-opcodes-source.py')],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,str(ROOT/'scripts/verify-enemy-laser-mutation-opcodes-source.py'),
+                    '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],cwd=ROOT,check=True)
 
     subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-queued-parameters-opcode-source.py'),
@@ -1046,7 +1045,6 @@ def main() -> None:
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-laser-opcode-source.py'),
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
-    assert 'src/EnemyStateLaserOpcode.cpp' in HOST_SOURCES
     assert 'src/LaserParameters.cpp' in HOST_SOURCES
 
     subprocess.run(
@@ -1213,7 +1211,7 @@ def main() -> None:
     print('PASS production Enemy mesh opcode 621 helper linked into ASan/UBSan root host with real EnemyMeshOwner allocation/release and conditional RenderMesh allocation')
     print('PASS production Enemy Laser 702/703/711/713 helper linked into ASan/UBSan root host with real parameter temporaries and capture-only factory boundary')
     print('PASS production Enemy Laser position opcode 704 helper linked into ASan/UBSan root host with live Context capture, Laser lookup, float operand order and exception-before-vcall behavior')
-    print('PASS production Enemy Laser mutation opcodes 705-710/714 helper linked into ASan/UBSan root host with native parameter stores, erase-before-handle-clear and captured slot-0x0C flag vcall')
+    print('PASS inline Enemy Laser mutation cases in the root host with native parameter stores, repeated 710 erase and captured slot-0x0C flag vcall')
     print('PASS production Enemy shot-command 609/610/611/612 helper linked into ASan/UBSan root host with real writable-shot selector and PMR vector')
     print('PASS natural C++ shot-command COFF helper preserves 25 ordered semantic relocations and ten distinct PMR vector element accesses')
     print('PASS Enemy::state_value natural C++ alias strictly matches the shared original 19B +0x88 getter without duplicate byte credit')

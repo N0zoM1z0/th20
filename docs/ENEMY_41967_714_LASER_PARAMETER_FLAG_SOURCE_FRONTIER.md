@@ -1,10 +1,8 @@
 # Enemy ECL opcode 714 — virtual Laser parameter flag
 
-**CORE/RECON-1268.** Enemy opcode 714 is now a natural C++ inline source
-fragment in `src/EnemyStateLaserOpcode.cpp`, wired into the production
-`EnemyState::execute_opcode()` dispatcher and exercised by the maintained
-ASan/UBSan root host. The 41,967-byte parent remains **NONEXACT**; this work
-claims only the recovered case and its actual virtual leaves.
+Opcode 714 lives in `src/EnemyStateExecuteOpcode.cpp`. The pinned dispatcher
+captures the flag setter before evaluating the flag operand, as the native
+virtual call does.
 
 ## Locked original branch
 
@@ -55,20 +53,17 @@ The implementation in `src/LaserCommandMethods.cpp` is ordinary C++:
 
 ```cpp
 void LaserBeamInf::set_parameter_flag(std::uint32_t value) {
-    parameters.flags = (value & 1u) | (parameters.flags & ~1u);
+    parameters.flag_fields.bit_0 = value;
 }
 ```
 
-The locked MSVC COFF body is **39/42 bytes matching**. The three differing
-bytes are register-allocation choices in the OR destination and final store;
-the complete body, field offset and bit-mask behavior are reconstructed, but
-this override is deliberately classified as `reconstructed`, not strict
-exact. No assembly or padding is used. The base no-op's folded physical body
-also receives no duplicate Laser exact credit.
+Assigning the real bitfield instead of spelling out the mask and OR
+reproduces the full 42-byte body. See [the exact leaf](LASER_BASE_DISPATCH_EXACT.md)
+and the `laser_beam_set_parameter_flag` match unit.
 
 ## Root behavior and compiler ordering
 
-The production helper preserves the native sequence:
+The inline case preserves the native sequence:
 
 - capture the current Context's LaserController;
 - read integer operand 0 and resolve the handle through the real intrusive
@@ -86,12 +81,8 @@ operand 1 and that an operand-1 exception leaves the flags untouched.
 
 The independent verifier
 [`verify-enemy-laser-mutation-opcodes-source.py`](../scripts/verify-enemy-laser-mutation-opcodes-source.py)
-pins the PE identity, selector and pointer table, full branch hash/instruction
-extent, four E8 targets, indirect call site, all four vtable slot targets,
-base/Beam leaf hashes, 24 ordered COFF relocations and both virtual calls. The
-maintained root suite runs the real production helper under ASan/UBSan. The
-six separate 705–710 setter leaves still replay **172/172 bytes in 6/6 strict
-units**; the Beam flag override is kept outside that exact set.
+checks the PE selector and vtable targets, the ordered calls, and capture
+of the slot before operand 1 in the pinned COFF case.
 
 See also the [705–710 mutation frontier](ENEMY_41967_705_710_LASER_MUTATIONS_SOURCE_FRONTIER.md)
 and [six-setter exactness frontier](LASER_MUTATION_SETTER_LEAVES_EXACT.md).

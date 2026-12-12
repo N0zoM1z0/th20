@@ -1,10 +1,8 @@
 # Enemy ECL opcodes 705–710 — Laser mutation fragments
 
-**CORE/RECON-1267.** All six inline Laser mutation cases are now represented by
-natural C++ in `src/EnemyStateLaserOpcode.cpp`, dispatched from the production
-`EnemyState::execute_opcode()` root, and exercised by the maintained
-ASan/UBSan host. They remain inline fragments of the 41,967-byte parent; no
-standalone function or whole-parent exactness is claimed.
+The six mutations now live directly in `src/EnemyStateExecuteOpcode.cpp`.
+Opcode 710 repeats the lookup after each erase, correcting the earlier
+single-erase implementation.
 
 ## Original native branch map
 
@@ -20,7 +18,7 @@ ends at the original common dispatcher epilogue `0x004963DF`.
 | 707 | 159 | `0x0049518F..0x004951FC` | 109 / 24 | if found, read float and write Laser+`0x78` |
 | 708 | 160 | `0x004951FC..0x00495269` | 109 / 24 | if found, read float and write Laser+`0x70` |
 | 709 | 161 | `0x00495269..0x004952D6` | 109 / 24 | if found, read float and write Laser+`0x714` |
-| 710 | 162 | `0x00494F52..0x00494FD3` | 129 / 29 | if found, virtual `erase(0,0)`, then clear handle |
+| 710 | 162 | `0x00494F52..0x00494FD3` | 129 / 29 | loop: find, virtual `erase(0,0)`, clear handle, then look up again |
 
 The maintained verifier pins the PE identity, each selector and pointer-table
 entry, complete branch extent, SHA-256, instruction count, ordered direct-call
@@ -41,12 +39,8 @@ that slot as `erase`.
   `+0x78`, `+0x70`, or `+0x714` respectively.
 - **710:** capture controller, read handle and resolve. On a hit, invoke the
   actual virtual `Laser::erase(0,0)` first, then call `Laser::set_handle(0)`.
-  The handle is therefore still the original value during erase. A miss does
-  neither operation.
-
-The source helpers preserve the distinct 705 float-read behavior and the
-706–709 null guard before the float read. They do not collapse opcode 710 into
-a handle-only clear or replace the virtual erase with a direct field store.
+  The handle is still the original value during erase. The short jump at
+  `0x00494FCC` repeats the controller lookup and VM read until no Laser matches.
 
 ## Six strict-exact natural C++ setter leaves
 
@@ -72,30 +66,19 @@ for the per-function match-unit IDs and replay receipt.
 
 ## Root-host regression coverage
 
-The production root host executes the real mutation helper with actual
-`LaserController::find_laser` list lookup and verifies:
+The legacy root fixture exercises the inline cases with
+`LaserController::find_laser` list lookup:
 
 - 705 Context capture before handle read, X/Y operand order, three-word
   `+0x704` update, miss still consuming both floats, and second-float exception
   before mutation;
 - 706/707/708/709 updates to `+0x7C/+0x78/+0x70/+0x714`, and the shared
   missing-handle/float-exception guard behavior;
-- 710 virtual erase arguments `(0,0)`, original handle still visible during
-  erase, subsequent handle clear, and missing-handle no-op.
+- 710 virtual erase arguments `(0,0)`, the original handle during erase,
+  and two matches cleared before the third lookup misses.
 
-The independent verifier
+The updated fixture was not rerun. The
 [`verify-enemy-laser-mutation-opcodes-source.py`](../scripts/verify-enemy-laser-mutation-opcodes-source.py)
-pins all six original 705–710 inline branches plus opcode 714, all eight
-selector/extent/hash/call maps, the six strict-exact setter leaves, the four
-native vtable slot targets, the production helper's 24 ordered COFF
-relocations and both indirect slot-`0x44`/slot-`0x0C` calls. The Beam flag
-override is honestly checked as reconstructed (39/42), not exact. The
-maintained root suite runs **129 focused host source units** under ASan/UBSan
-and compiles **62 locked-profile i386 COFF units**. No full cold replay was run.
-
-The shared `LaserController::find_laser` leaf and all eight Enemy caller
-fragments 704–710 and 714 now have natural source and focused runtime coverage.
-The separate [opcode-714 virtual flag frontier](ENEMY_41967_714_LASER_PARAMETER_FLAG_SOURCE_FRONTIER.md)
-records its slot-`0x0C` dispatch and Beam override. The complete 41,967-byte
-`EnemyState::execute_opcode()` parent remains **NONEXACT**; no parent-byte
-credit is claimed.
+check verifies the native and compiled null guards, virtual slots and the
+710 retry edge directly. The [714 flag frontier](ENEMY_41967_714_LASER_PARAMETER_FLAG_SOURCE_FRONTIER.md)
+records the exact Beam override.

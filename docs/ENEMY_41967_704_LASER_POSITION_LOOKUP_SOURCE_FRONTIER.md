@@ -33,9 +33,8 @@ still consumes both float operands but skips the setter.
 
 ## Natural C++ and root-host behavior
 
-`src/EnemyStateLaserOpcode.cpp::execute_enemy_laser_lookup_opcode` is a
-separate production helper, called directly from
-`EnemyState::execute_opcode`. It captures `state.context->laser_controller()`,
+The case is inline in `src/EnemyStateExecuteOpcode.cpp`. It captures
+`context->laser_controller()`,
 reads `integer_argument(0)`, calls `find_laser`, constructs `Vector3`, reads
 `float_argument(1)` then `float_argument(2)`, and invokes the actual virtual
 `Laser::set_position` only when lookup succeeds. The Vector3 constructor
@@ -54,12 +53,9 @@ checks:
 - a throwing second float occurs after lookup but before the setter;
 - the active intrusive lists are cleaned up after the scenarios.
 
-The independent verifier
-[`scripts/verify-enemy-laser-lookup-opcode-source.py`](../scripts/verify-enemy-laser-lookup-opcode-source.py)
-pins the locked PE identity, selector, branch extent/hash, six E8 targets,
-conditional vcall and ordered natural-C++ COFF relocations. The maintained
-root verifier runs **129 focused host source units** under ASan/UBSan and
-compiles **62 locked-profile i386 COFF units**; no full cold replay is used.
+[`verify-enemy-laser-mutation-opcodes-source.py`](../scripts/verify-enemy-laser-mutation-opcodes-source.py)
+checks the locked PE and the pinned dispatcher object, including the null
+test after both float reads and the slot-zero virtual call on a hit.
 
 Opcode 704 and sibling Laser caller fragments 705–710 and 714 now all have
 natural C++ source and focused root coverage. The six small setter leaves

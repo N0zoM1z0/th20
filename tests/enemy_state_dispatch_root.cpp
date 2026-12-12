@@ -27,7 +27,6 @@
 #include "Player.hpp"
 #include "EnemyStateControllerSetterOpcode.hpp"
 #include "EnemyStateFogOpcode.hpp"
-#include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
@@ -1913,22 +1912,27 @@ int main() {
     dispatch_test_lasers->active.remove(&laser_706.link);
     assert(dispatch_test_lasers->active.front() == nullptr);
 
-    // Opcode 710 performs the virtual erase(0,0) first, then clears handle.
+    // Opcode 710 erases each matching Laser, clearing its handle after
+    // the virtual call, then repeats the lookup until it misses.
     DispatchTestLaser laser_710;
-    laser_710.handle = 0x71012345u;
+    DispatchTestLaser peer_710;
+    laser_710.handle = peer_710.handle = 0x71012345u;
     laser_710.link.initialize(&laser_710);
+    peer_710.link.initialize(&peer_710);
     dispatch_test_lasers->active.append(&laser_710.link);
+    dispatch_test_lasers->active.append(&peer_710.link);
     dispatch_integer_read_calls = 0;
     dispatch_integer_read_value = 0x71012345;
     dispatch_integer_read_hook = &observe_integer_read;
     set_packet(710, {static_cast<std::uint32_t>(-101),0,0,0,0,0,0,0}, 1);
     assert(enemy.state.execute_opcode() == 0);
     dispatch_integer_read_hook = nullptr;
-    assert(dispatch_integer_read_calls == 1 && dispatch_integer_read_index == -101);
-    assert(laser_710.erase_calls == 1 && laser_710.erase_mode == 0 &&
-           laser_710.erase_argument == 0);
-    assert(laser_710.handle_during_erase == 0x71012345u);
-    assert(laser_710.handle == 0);
+    assert(dispatch_integer_read_calls == 3 && dispatch_integer_read_index == -101);
+    for (const auto* laser : {&laser_710, &peer_710}) {
+        assert(laser->erase_calls == 1 && laser->erase_mode == 0 && laser->erase_argument == 0);
+        assert(laser->handle_during_erase == 0x71012345u);
+        assert(laser->handle == 0);
+    }
 
     dispatch_integer_read_calls = 0;
     dispatch_integer_read_value = static_cast<std::int32_t>(0xdeadbeefu);
@@ -1936,9 +1940,10 @@ int main() {
     set_packet(710, {static_cast<std::uint32_t>(-101),0,0,0,0,0,0,0}, 1);
     assert(enemy.state.execute_opcode() == 0);
     dispatch_integer_read_hook = nullptr;
-    assert(dispatch_integer_read_calls == 1 && laser_710.erase_calls == 1);
-    assert(laser_710.handle == 0);
+    assert(dispatch_integer_read_calls == 1 && laser_710.erase_calls == 1 && peer_710.erase_calls == 1);
+    assert(laser_710.handle == 0 && peer_710.handle == 0);
     dispatch_test_lasers->active.remove(&laser_710.link);
+    dispatch_test_lasers->active.remove(&peer_710.link);
     assert(dispatch_test_lasers->active.front() == nullptr);
 
     // Native opcode 714 captures the LaserController, reads handle operand 0,

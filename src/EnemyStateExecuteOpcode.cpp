@@ -25,7 +25,6 @@
 #include "SoundInf.hpp"
 #include "EnemyStateControllerSetterOpcode.hpp"
 #include "EnemyStateFogOpcode.hpp"
-#include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateBulletCancelOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -1127,6 +1126,82 @@ int EnemyState::execute_opcode() {
         (void)context->laser_controller()->create_laser(2, &laser);
         break;
     }
+    case 710: {
+    erase_next_laser:
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        auto* laser = controller->find_laser(handle);
+        if (laser != nullptr) {
+            (void)laser->erase(0, 0);
+            laser->set_handle(0);
+            // Reload the controller and operand until the lookup misses.
+            goto erase_next_laser;
+        }
+        break;
+    }
+    case 704: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        auto* laser = controller->find_laser(handle);
+        Vector3 position;
+        position.x = float_argument(1);
+        position.y = float_argument(2);
+        if (laser != nullptr) {
+            position.z = 0.0f;
+            laser->set_position(position);
+        }
+        break;
+    }
+    case 705: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        auto* laser = controller->find_laser(handle);
+        Vector3 value;
+        value.x = float_argument(1);
+        value.y = float_argument(2);
+        if (laser != nullptr) {
+            value.z = 0.0f;
+            laser->set_parameter_vector_704(value);
+        }
+        break;
+    }
+    case 706: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        if (auto* laser = controller->find_laser(handle))
+            laser->set_field_7c(float_argument(1));
+        break;
+    }
+    case 707: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        if (auto* laser = controller->find_laser(handle))
+            laser->set_speed(float_argument(1));
+        break;
+    }
+    case 708: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        if (auto* laser = controller->find_laser(handle))
+            laser->set_angle(float_argument(1));
+        break;
+    }
+    case 709: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        if (auto* laser = controller->find_laser(handle))
+            laser->set_parameter_field_714(float_argument(1));
+        break;
+    }
+    case 714: {
+        auto* controller = context->laser_controller();
+        const auto handle = integer_argument(0);
+        if (auto* laser = controller->find_laser(handle)) {
+            // Capture the virtual call slot before reading operand 1.
+            laser->set_parameter_flag(static_cast<std::uint32_t>(integer_argument(1)));
+        }
+        break;
+    }
     // Native switch case 1 is the scalar field setter: opcode 302 consumes
     // integer argument zero and stores it in EnemyState::field_1c.
     case 302: {
@@ -1715,12 +1790,6 @@ int EnemyState::execute_opcode() {
         metadata->commands[index].script = reinterpret_cast<const char*>(&instruction) + 0x1c;
         break;
     }
-    case 704:
-        execute_enemy_laser_lookup_opcode(*this, opcode);
-        break;
-    case 705: case 706: case 707: case 708: case 709: case 710: case 714:
-        execute_enemy_laser_mutation_opcode(*this, opcode);
-        break;
     case 712:
         execute_enemy_bullet_cancel_opcode(*this, opcode);
         break;
