@@ -1,6 +1,8 @@
 # CORE/RECON-1151 — natural-C++ source for Enemy ECL opcode 621 mesh owner lifecycle
 
-The maintained source now contains `execute_enemy_mesh_opcode(EnemyState&, opcode)` in `src/EnemyStateMeshOpcode.cpp` for original opcode 621. This is an inline case region inside the **41,967-byte** `EnemyState::execute_opcode()` Boss, not a standalone original function.
+Opcode 621 now lives in `src/EnemyStateExecuteOpcode.cpp`, where it
+reloads the mesh owner after each VM operand. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-visual-and-sound-cases-555-and-621).
 
 ## Original native case proof
 
@@ -25,7 +27,9 @@ The implementation reuses the already exact 97B `DiagnosticAllocator::release_ob
 
 ## Scoped verification and exactness boundary
 
-`src/EnemyStateMeshOpcode.cpp` compiles as i386 COFF under the pinned MSVC profile. The focused original-PE verifier checks the entire 346B branch, 70 instruction heads, all seven E8 destinations, both original diagnostic labels, both original float constants, and the C++ source mutation/call order.
+The focused verifier checks the 346-byte native branch, both diagnostic
+labels and both float constants. With the pinned dispatcher object it
+checks all seven COFF calls in order.
 
 This is a source fragment, not a separate native function. No `config/functions.csv` mapping or parent byte credit is added. The 41,967B Enemy root now has a partial C++ entry (CORE/RECON-1196); remaining inline cases and whole-root equivalence are still NONEXACT. No full cold replay was performed.
 

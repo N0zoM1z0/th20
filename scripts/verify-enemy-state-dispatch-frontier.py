@@ -54,10 +54,10 @@ HOST_SOURCES=[
     'src/RectangleCollisions.cpp', 'src/BulletCollisionHandle.cpp', 'src/CollisionGeometry.cpp',
     'src/AnimationGeometry.cpp',
     'src/Matrix4.cpp', 'src/AnmVariables.cpp',
-    'src/EnemyStateMeshOpcode.cpp', 'src/EnemyMesh.cpp',
+    'src/EnemyMesh.cpp',
     'src/EnemyQueuedRecordAssignment.cpp',
     'src/MeshResourceAccess.cpp',
-    'src/EnemyStateAnimationSpawnOpcode.cpp', 'src/EnemyStateFogOpcode.cpp',
+    'src/EnemyStateFogOpcode.cpp',
     'src/EnemyStateMembershipOpcode.cpp', 'src/EnemyStateControllerSetterOpcode.cpp',
     'src/EnemyStateScriptControlOpcode.cpp', 'src/EnemyStateScriptPointerOpcode.cpp', 'src/EnemyStateScorePopupOpcode.cpp', 'src/EclManagerSelect.cpp', 'src/EnemyStateAccessor.cpp',
     'src/Bullet.cpp', 'src/BulletTimer4D8.cpp', 'src/BulletController.cpp', 'src/BulletValues.cpp',
@@ -674,7 +674,6 @@ def main() -> None:
     assert 'receiver->set_entity_flag_10(value)' in root
     assert 'return 1;' in root
     assert 'return 0;' in root
-    assert 'execute_enemy_animation_spawn_opcode(*this, opcode)' in root
     assert 'execute_enemy_fog_opcode(*this, opcode)' in root
     assert 'execute_enemy_membership_opcode(*this, opcode)' in root
     setter_source=(ROOT/'src/EnemyStateControllerSetterOpcode.cpp').read_text()
@@ -747,7 +746,6 @@ def main() -> None:
     assert 'queued_record_618.vector_34.z == 33.0f' in root_test_source
     assert 'queued_polar_second_float_threw' in root_test_source
     assert 'bool execute_enemy_laser_opcode(EnemyState&' not in root_test_source
-    assert 'bool execute_enemy_mesh_opcode(EnemyState&' not in root_test_source
     assert 'execute_enemy_bullet_cancel_opcode' not in root_test_source
     assert 'animation_pool_resolve_calls == 1' in root_test_source
     assert 'dispatch_test_bullets->cancel_counter == cancel_counter_before_712 + 2' in root_test_source
@@ -768,7 +766,6 @@ def main() -> None:
     assert case553.index('state.context->enemy_controller()') < case553.index('integer_argument(0)') < case553.index('set_field_88')
     case554=setter_source[setter_source.index('case 554:'):setter_source.index('default:')]
     assert case554.index('state.context->bullet_controller()') < case554.index('float_argument(1)') < case554.index('float_argument(0)') < case554.index('set_vector_4c')
-    assert 'if (opcode != 555)' in (ROOT/'src/EnemyStateAnimationSpawnOpcode.cpp').read_text()
     fog_source=(ROOT/'src/EnemyStateFogOpcode.cpp').read_text()
     membership_source=(ROOT/'src/EnemyStateMembershipOpcode.cpp').read_text()
     assert 'if (opcode != 551)' in fog_source and 'float_argument(4)' in fog_source and 'float_argument(3)' in fog_source
@@ -776,9 +773,9 @@ def main() -> None:
     movement_labels=[int(x) for x in re.findall(r'\bcase\s+(4[0-4]\d)\s*:',root) if int(x) <= 448]
     assert sorted(movement_labels) == list(range(400,449)), movement_labels
     for helper in (
-        'execute_enemy_script_pointer_opcode','execute_enemy_animation_spawn_opcode',
+        'execute_enemy_script_pointer_opcode',
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
-        'execute_enemy_membership_opcode','execute_enemy_mesh_opcode',
+        'execute_enemy_membership_opcode',
         'execute_enemy_shared_queued_parameters_opcode',
         'execute_enemy_queued_parameters_opcode',
         'execute_enemy_bullet_cancel_opcode',
@@ -841,7 +838,6 @@ def main() -> None:
         ('src/EnemyStateScorePopupOpcode.cpp','build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'),
         ('src/ItemRewardPopupQueue.cpp','build/gpt-web-enemy-630-canonical/ItemRewardPopupQueue.obj'),
         ('src/EnemyStateLaserOpcode.cpp','build/core223-canonical/EnemyStateLaserOpcode.obj'),
-        ('src/EnemyStateMeshOpcode.cpp','build/core224-canonical/EnemyStateMeshOpcode.obj'),
         ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
         ('src/EnemyStateSharedQueuedParametersOpcode.cpp','build/gpt-web-enemy-620-canonical/EnemyStateSharedQueuedParametersOpcode.obj'),
         ('src/EnemyStateQueuedParametersOpcode.cpp','build/gpt-web-enemy-619-canonical/EnemyStateQueuedParametersOpcode.obj'),
@@ -1264,11 +1260,14 @@ def main() -> None:
     assert re.search(r'mov\s+%esi,0x28\(%eax\)',script_pointer_function)
     print('PASS natural C++ opcode-632 COFF: two integer reads before writable COW, PMR size/resize/index, borrowed +0x1C pointer store')
 
-    mesh_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-mesh-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 621: 346B / 70 x86 / 7 E8' in mesh_source_audit.stdout
-    print(mesh_source_audit.stdout,end='')
+    for effect in ('mesh', 'animation-spawn'):
+        subprocess.run(
+            [str(ROOT/'scripts/repo-python'),str(ROOT/f'scripts/verify-enemy-{effect}-opcode-source.py'),
+             '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+            cwd=ROOT,check=True)
+    assert 'src/EnemyMesh.cpp' in HOST_SOURCES
+    assert 'animation_spawn_flags == 0u' in root_test_source
+    assert 'src/MeshResourceAccess.cpp' in HOST_SOURCES
 
     subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-laser-opcode-source.py'),
@@ -1314,34 +1313,6 @@ def main() -> None:
     assert 'src/BulletCollisionHandle.cpp' in HOST_SOURCES
     assert 'src/AnimationGeometry.cpp' in HOST_SOURCES
     print('PASS natural C++ Enemy opcode 712 COFF helper preserves all nine ordered Vector3/VM/animation/Context/position/707B cancel relocations')
-
-    # The 621 helper must retain native owner release, owner allocation,
-    # float-before-integer reads, both Angle stores and conditional RenderMesh
-    # allocation in the natural C++ COFF object.
-    mesh_object=ROOT/'build/core224-canonical/EnemyStateMeshOpcode.obj'
-    mesh_dump=subprocess.run(['objdump','-dr',str(mesh_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    mesh_marker='<?execute_enemy_mesh_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert mesh_marker in mesh_dump
-    mesh_function=mesh_dump.split(mesh_marker,1)[1].split('Disassembly of section',1)[0]
-    mesh_calls=re.findall(r'DISP32\s+([^\r\n]+)',mesh_function)
-    expected_mesh_calls=[
-        '??$release_object@UEnemyMeshOwner@th20',
-        '??$allocate_object@UEnemyMeshOwner@th20',
-        '?float_argument@EnemyState@th20',
-        '?integer_argument@EnemyState@th20',
-        '??4Angle@th20',
-        '??4Angle@th20',
-        '??$allocate_object@VRenderMesh@th20@@HHHH@DiagnosticAllocator@th20',
-    ]
-    assert len(mesh_calls)==len(expected_mesh_calls),mesh_calls
-    for actual,expected in zip(mesh_calls,expected_mesh_calls):
-        assert expected in actual,(actual,expected)
-    assert 'src/EnemyStateMeshOpcode.cpp' in HOST_SOURCES
-    assert 'src/EnemyMesh.cpp' in HOST_SOURCES
-    assert 'animation_spawn_flags == 0u' in root_test_source
-    assert 'src/MeshResourceAccess.cpp' in HOST_SOURCES
-    print('PASS natural C++ Enemy mesh 621 COFF helper preserves all seven ordered allocator/operand/Angle/RenderMesh relocations')
 
     # The native 324 case calls each selected/fallback position getter twice,
     # with a destination lookup after each component. Verify the natural C++

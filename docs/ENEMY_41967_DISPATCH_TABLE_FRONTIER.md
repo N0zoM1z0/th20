@@ -342,5 +342,22 @@ table bytes compare equal by resolving 24 COFF entries to native code
 heads independently identified by operand index and accessor role.
 The 25,492-byte root still has 101 primary targets instead of 174.
 Only the root was rebuilt, with no affected exact units. Private proof:
-`.analysis/gpt62-enemy-dispatch/card-dynamic-stage/`. Next: inline the
-388-byte animation and sound case 555 at `0x0048C3F4`.
+`.analysis/gpt62-enemy-dispatch/card-dynamic-stage/`.
+
+## Inline visual and sound cases: 555 and 621
+
+Opcode 555 now keeps its independent sound and animation gates in the
+root. The three position reads and five data references follow the native
+order. The branch preserves the strict squared-distance comparison and
+the `-pi/2` fallback before the layer-three spawn. All ten calls agree.
+
+Opcode 621 now releases and publishes the mesh owner directly in the
+root. It reloads that owner after reading each VM operand, rather than
+caching the old reference. The seven ordered calls, diagnostic strings,
+radius constants and post-operand stores agree with the native case.
+
+The nonexact root now emits 26,176 COFF bytes. Both cases use the exact
+`MeshResourceAccess.cpp` provider. Its receipt still recorded an older
+`Animation.hpp`, so the eight canonical units in that one provider were
+rebuilt and replayed. Next: the script restart and position family
+800/801/802, starting with the 315-byte phase restart at `0x00495E86`.

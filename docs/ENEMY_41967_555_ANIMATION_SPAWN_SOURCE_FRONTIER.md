@@ -1,6 +1,8 @@
 # CORE/RECON-1152 — natural-C++ source for Enemy ECL opcode 555 sound and animation spawn
 
-The maintained source now contains `execute_enemy_animation_spawn_opcode(EnemyState&, opcode)` in `src/EnemyStateAnimationSpawnOpcode.cpp` for original opcode 555. This is one inline case region inside the **41,967-byte** `EnemyState::execute_opcode()` Boss, not a standalone original native function.
+Opcode 555 now lives in `src/EnemyStateExecuteOpcode.cpp`. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-visual-and-sound-cases-555-and-621)
+for the integrated check.
 
 ## Original native branch proof
 
@@ -19,7 +21,9 @@ The source deliberately preserves the three separate position reads and only eva
 
 ## Scoped verification and exactness boundary
 
-`src/EnemyStateAnimationSpawnOpcode.cpp` compiles as i386 COFF under the pinned MSVC profile. The focused verifier checks the original 388B branch directly from the locked PE, all 81 instruction heads, all ten direct E8 site/target pairs, the three PE float constants and the ordered natural-C++ call path. The focused i386 object also retains the real data references to `0x0056FBF8`, `0x0056E0F8` and `0x0056C8D0`. It reuses the existing whole-exact `EnemyController::animation_file` and `AnimationFile::spawn` methods.
+The focused verifier checks all 81 original instruction heads, ten native
+E8 pairs and three float constants, plus the dispatcher's ordered call
+roles when given its pinned COFF object. The focused i386 object also retains the real data references to `0x0056FBF8`, `0x0056E0F8` and `0x0056C8D0`. It reuses the existing whole-exact `EnemyController::animation_file` and `AnimationFile::spawn` methods.
 
 This is an inline source fragment, not a separate native function. No `config/functions.csv` mapping or parent byte credit is added. The 41,967B Enemy root now has a partial C++ entry (CORE/RECON-1196); remaining inline cases and whole-root equivalence are still NONEXACT. No full cold replay was performed.
 

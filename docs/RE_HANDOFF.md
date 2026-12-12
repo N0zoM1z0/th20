@@ -48,9 +48,10 @@ The 76-byte EH descriptor and unwind map still match after the switch
 integration. Opcode 614 is inline with its unsigned iterator counts, and the five
 card-start opcodes also share their native inline path. The four
 dynamic scalar cases are inline as well; their 96 secondary-table bytes
-match after 24 relocations. The 25,492-byte root, cleanup frame and 101
-primary pointers remain nonexact. Next: the 388-byte animation and sound
-case 555 at `0x0048C3F4`.
+match after 24 relocations. Cases 555 and 621 are inline; the directly
+used mesh/spawn provider passed 8/8 strict units after a stale receipt
+was found. The 26,176-byte root, cleanup frame and 101 primary pointers
+remain nonexact. Next: the script restart and position family 800/801/802.
 
 ## Completed focus — Animation::update VM Boss
 

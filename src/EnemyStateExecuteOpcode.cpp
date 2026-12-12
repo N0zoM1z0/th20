@@ -22,15 +22,18 @@
 #include "EnemyStateCardOpcode.hpp"
 #include "EnemyStateFrontendOpcode.hpp"
 #include "EnemyStateDialogueOpcode.hpp"
-#include "EnemyStateAnimationSpawnOpcode.hpp"
+#include "AnimationFile.hpp"
 #include "Card.hpp"
+#include "CollisionGeometry.hpp"
+#include "SoundInf.hpp"
 #include "EnemyStateControllerSetterOpcode.hpp"
 #include "EnemyStateScriptControlOpcode.hpp"
 #include "EnemyStateFogOpcode.hpp"
 #include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateBulletCancelOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
-#include "EnemyStateMeshOpcode.hpp"
+#include "DiagnosticAllocator.hpp"
+#include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScriptPointerOpcode.hpp"
@@ -46,6 +49,9 @@
 namespace th20 {
 
 extern const float native_two, native_three, native_four, native_pi_56e0f0;
+extern const float native_progress_mesh_alpha_fade_span_02_56fbf8;
+extern const float native_negative_pi_56e0f8, native_screen_half_2_56c8d0;
+extern const float native_screen_top_16_56cd90, native_zero_56e0e8;
 extern const Vector3 enemy_position_zero_tangent;
 
 namespace {
@@ -1294,9 +1300,28 @@ int EnemyState::execute_opcode() {
     case 553: case 554:
         execute_enemy_controller_setter_opcode(*this, opcode);
         break;
-    case 555:
-        execute_enemy_animation_spawn_opcode(*this, opcode);
+    case 555: {
+        if (field_250 >= 0) {
+            const float x = motion_110.position_x();
+            const auto sound = field_250;
+            process_sound.request_effect_at(sound, x);
+        }
+
+        if (field_254 >= 0) {
+            const float distance = geometry::squared_distance_xy(vector_6c, position_ref());
+            const float direction = native_progress_mesh_alpha_fade_span_02_56fbf8 *
+                    native_progress_mesh_alpha_fade_span_02_56fbf8 > distance
+                ? native_negative_pi_56e0f8 / native_screen_half_2_56c8d0
+                : geometry::direction_xy(vector_6c, position_ref());
+
+            auto* owner = context->enemy_controller();
+            auto* file = owner->animation_file(field_258);
+            auto& position = position_ref();
+            const auto script = field_254;
+            (void)file->spawn(nullptr, script, position, direction, 3, nullptr);
+        }
         break;
+    }
     case 602: case 603: case 604: case 618: case 620:
         execute_enemy_shared_queued_parameters_opcode(*this, opcode);
         break;
@@ -1313,7 +1338,22 @@ int EnemyState::execute_opcode() {
         execute_enemy_queued_parameters_opcode(*this, opcode);
         break;
     case 621:
-        execute_enemy_mesh_opcode(*this, opcode);
+        process_allocator->release_object(mesh);
+        mesh = nullptr;
+        mesh = process_allocator->allocate_object<EnemyMeshOwner>(
+            "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ecl.cpp:2387 EnemyDataInf::BossRenderInf");
+
+        mesh->mesh = nullptr;
+        mesh->radius = float_argument(0);
+        mesh->current_radius = native_screen_top_16_56cd90;
+        mesh->color = static_cast<std::uint32_t>(integer_argument(1));
+        mesh->phase_x = 0.0f;
+        mesh->phase_y = 0.0f;
+        if (mesh->radius > native_zero_56e0e8) {
+            mesh->mesh = process_allocator->allocate_object<RenderMesh>(
+                "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ecl.cpp:2395 RenderMeshInf",
+                17, 17, 0, static_cast<std::int32_t>(field_2e8));
+        }
         break;
     case 622: case 623: case 624: case 625: case 626: case 631:
         execute_enemy_resource_opcode(*this, opcode);

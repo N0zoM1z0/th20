@@ -1,92 +1,63 @@
 #!/usr/bin/env python3
-"""Verify Enemy opcode 555 source against the immutable original PE branch."""
-from __future__ import annotations
-
+"""Check the inline Enemy sound and animation case against the locked PE."""
+import argparse
 import hashlib
+import re
 import struct
+import subprocess
 from pathlib import Path
 
-import pefile
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
+from pefile import PE
 
-ROOT = Path(__file__).resolve().parents[1]
-PE_PATH = ROOT / "resources/th20.exe"
-SOURCE = ROOT / "src/EnemyStateAnimationSpawnOpcode.cpp"
-BASE = 0x00400000
-START = 0x0048C3F4
-SIZE = 388
-EXPECTED_SHA256 = "5ab9c44d05b183785798d82102af4643c853bca652d0766f463c2548686016cd"
-EXPECTED_CALLS = {
-    0x0048C40F: 0x004292E0,
-    0x0048C446: 0x00426EB0,
-    0x0048C465: 0x00499350,
-    0x0048C475: 0x004560D0,
-    0x0048C4BC: 0x00499350,
-    0x0048C4CC: 0x0047A2E0,
-    0x0048C4E6: 0x00412730,
-    0x0048C510: 0x004AAE10,
-    0x0048C521: 0x00499350,
-    0x0048C56D: 0x004790E0,
-}
+from project import verified_target
+
+START = 0x48C3F4
+POSITION = '?position_ref@EnemyState@th20'
+CALLS = (
+    (0x48C40F, 0x4292E0, '?position_x@Motion@th20'),
+    (0x48C446, 0x426EB0, '?request_effect_at@SoundInf@th20'),
+    (0x48C465, 0x499350, POSITION),
+    (0x48C475, 0x4560D0, '?squared_distance_xy@geometry@th20'),
+    (0x48C4BC, 0x499350, POSITION),
+    (0x48C4CC, 0x47A2E0, '?direction_xy@geometry@th20'),
+    (0x48C4E6, 0x412730, '?enemy_controller@Context@th20'),
+    (0x48C510, 0x4AAE10, '?animation_file@EnemyController@th20'),
+    (0x48C521, 0x499350, POSITION),
+    (0x48C56D, 0x4790E0, '?spawn@AnimationFile@th20'),
+)
 
 
 def main() -> None:
-    pe_bytes = PE_PATH.read_bytes()
-    assert hashlib.sha256(pe_bytes).hexdigest() == (
-        "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
-    )
-    pe = pefile.PE(data=pe_bytes, fast_load=True)
-    raw = pe.get_data(START - BASE, SIZE)
-    assert len(raw) == SIZE
-    assert hashlib.sha256(raw).hexdigest() == EXPECTED_SHA256
-    instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(raw, START))
-    assert len(instructions) == 81
-    calls = {insn.address: int(insn.op_str, 16)
-             for insn in instructions
-             if insn.mnemonic == "call" and insn.op_str.startswith("0x")}
-    assert calls == EXPECTED_CALLS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--object', type=Path, help='also check the pinned MSVC dispatcher object')
+    args = parser.parse_args()
+    pe = PE(data=verified_target()[0])
+    base = pe.OPTIONAL_HEADER.ImageBase
+    selector = pe.get_data(0x4966B8 - base + 555 - 300, 1)[0]
+    assert struct.unpack('<I', pe.get_data(0x496400 - base + 4 * selector, 4)) == (START,)
+    raw = pe.get_data(START - base, 388)
+    assert hashlib.sha256(raw).hexdigest() == '5ab9c44d05b183785798d82102af4643c853bca652d0766f463c2548686016cd'
+    decoded = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(raw, START))
+    assert len(decoded) == 81 and decoded[-1].address + decoded[-1].size == 0x48C578
+    assert decoded[-1].mnemonic == 'jmp' and decoded[-1].op_str == '0x4963df'
+    assert [(i.address, int(i.op_str, 16)) for i in decoded if i.mnemonic == 'call'] == [
+        (site, target) for site, target, _ in CALLS]
+    for address, value in ((0x56FBF8, 0.2), (0x56E0F8, -3.1415927410125732), (0x56C8D0, 2.0)):
+        assert pe.get_data(address - base, 4) == struct.pack('<f', value)
+    print('PASS original Enemy opcode 555: 388B / 81 x86 / 10 E8, branch hash and float inputs')
 
-    def float_at(address: int) -> float:
-        return struct.unpack("<f", pe.get_data(address - BASE, 4))[0]
-
-    assert float_at(0x0056FBF8) == struct.unpack("<f", struct.pack("<f", 0.2))[0]
-    assert float_at(0x0056E0F8) == -3.1415927410125732
-    assert float_at(0x0056C8D0) == 2.0
-
-    source = SOURCE.read_text(encoding="utf8")
-    required = (
-        "if (state.field_250 >= 0)",
-        "state.motion_110.position_x()",
-        "process_sound.request_effect_at(sound, x);",
-        "if (state.field_254 >= 0)",
-        "geometry::squared_distance_xy(\n            state.vector_6c, state.position_ref())",
-        "native_progress_mesh_alpha_fade_span_02_56fbf8 *\n                native_progress_mesh_alpha_fade_span_02_56fbf8 > distance",
-        "native_negative_pi_56e0f8 / native_screen_half_2_56c8d0",
-        "geometry::direction_xy(state.vector_6c, state.position_ref())",
-        "state.context->enemy_controller()",
-        "owner->animation_file(state.field_258)",
-        "file->spawn(nullptr, script, position, direction, 3, nullptr)",
-    )
-    for item in required:
-        assert item in source, item
-    order = [
-        "state.motion_110.position_x()",
-        "process_sound.request_effect_at(sound, x);",
-        "geometry::squared_distance_xy(",
-        "geometry::direction_xy(",
-        "state.context->enemy_controller()",
-        "owner->animation_file(state.field_258)",
-        "auto& position = state.position_ref();",
-        "file->spawn(nullptr, script, position, direction, 3, nullptr)",
-    ]
-    positions = [source.index(item) for item in order]
-    assert positions == sorted(positions)
-
-    print("PASS original Enemy opcode 555: 388B / 81 x86 / 10 E8, exact PE bytes and call targets")
-    print("PASS original 0.2f, -pi and 2.0f constants at their immutable PE addresses")
-    print("PASS natural-C++ sound gate, squared-distance threshold, direction fallback, live EnemyController/AnimationFile selection and layer-3 spawn")
-    print("PASS original 41,967B Enemy parent remains NONEXACT")
+    if args.object:
+        dump = subprocess.check_output(['objdump', '-drw', str(args.object)], text=True)
+        marker = '00000000 <?execute_opcode@EnemyState@th20@@QAEHXZ>:'
+        assert marker in dump, f'{args.object}: no dispatcher body'
+        body = dump.split(marker, 1)[1].split('Disassembly of section', 1)[0]
+        calls = re.findall(r'DISP32\s+(\S+)', body)
+        hits = [i for i in range(len(calls) - len(CALLS) + 1)
+                if all(calls[i + j].startswith(prefix) for j, (_, _, prefix) in enumerate(CALLS))]
+        assert len(hits) == 1, hits
+        print('PASS dispatcher 555: all 10 ordered COFF call roles')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
