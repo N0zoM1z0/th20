@@ -1598,9 +1598,9 @@ relocations = [
 ]
 
 [units.shot_parameters_construct]
-source = "src/BulletValues.cpp"
-object = "build/core141-canonical/BulletValues.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+source = "src/EnemyState.cpp"
+object = "build/gpt61-player-state-canonical/EnemyState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl"]
 functions = ["th20::ShotParameters::ShotParameters"]
 symbol = "??0ShotParameters@th20@@QAE@XZ"
 target_address = 0x0047BD20

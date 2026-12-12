@@ -4,10 +4,9 @@ namespace th20 {
 
 EnemyAnimationLink::EnemyAnimationLink() : handle(), offset(), parent(-1) {}
 
-// Default-initialize the shared_ptr. Value-initializing its defaulted native
-// constructor adds an outer zeroing pass absent from the original value.
-EnemyQueuedRecord::EnemyQueuedRecord() : parameters(), field_30(0),
-    vector_34(), vector_40() {}
+// Default-initialize the owner and parameters. The native record constructor
+// calls their constructors without the zeroing pass of value initialization.
+EnemyQueuedRecord::EnemyQueuedRecord() : field_30(0), vector_34(), vector_40() {}
 
 EnemyBounds::EnemyBounds() : x(0.0f), y(0.0f), width(0.0f), height(0.0f) {}
 

@@ -24,17 +24,17 @@ struct ExtendedCommand {
 };
 
 struct ShotParameters {
-    std::uint32_t type;
-    std::uint32_t color;
+    std::uint32_t type = 0;
+    std::uint32_t color = 0;
     Vector3 position;
-    float angle;
-    float angle_step;
-    float speed;
-    float speed_step;
-    std::int16_t count;
-    std::int16_t rows;
+    float angle = 0.0f;
+    float angle_step = 0.0f;
+    float speed = 0.0f;
+    float speed_step = 0.0f;
+    std::int16_t count = 0;
+    std::int16_t rows = 0;
 
-    ShotParameters();
+    ShotParameters() = default;
 };
 
 // ECL command operands. The eight payload words are opcode-dependent bit

@@ -628,7 +628,19 @@ MSVC 19.44 as a `constinit` initializer (C2127); no shared header was changed.
 The unchanged position-interpolation provider was rebuilt and all three
 units passed. Evidence: `.analysis/gpt62-enemy-dispatch/orbit-frame-stage/`.
 
-Opcode 600 is now the largest size difference (−62 bytes). Its native
-path zeroes ten words before constructing ShotParameters, while the
-current user-provided constructor suppresses that caller-side zeroing.
-Probe the defaulted-constructor form before changing shared inputs.
+## Opcode 600 value initialization
+
+Defaulting the ShotParameters constructor in its declaration, with
+member defaults, preserves the native 106-byte constructor and restores
+the ten caller-side zero stores in opcode 600. The queued-record constructor
+default-initializes its member, as the native 66-byte owner does, without
+an extra zeroing pass. Its COFF object now provides the constructor for
+the canonical comparison.
+
+The 403-byte case matches apart from frame, call and exit operands.
+The `BulletValues.hpp` closure passed 550 strict units in 184 objects.
+The Bullet command interpreter still matches its complete contribution;
+all 132 separately owned EH bytes and relocations are unchanged. The
+Enemy root is now 43,524 bytes and its frame is `0x1300`. Evidence:
+`.analysis/gpt62-enemy-dispatch/value-abi-stage/`.
+Next: remove the extra endpoint copies in the three position-curve cases.
