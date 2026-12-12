@@ -6,6 +6,8 @@
 #include "Enemy.hpp"
 #include "GameController.hpp"
 #include "Player.hpp"
+#include "Angle.hpp"
+#include "ScalarMath.hpp"
 #include "Context.hpp"
 #include "EnemyController.hpp"
 #include "EclRuntime.hpp"
@@ -45,6 +47,8 @@
 #include "EnemyStateResourceOpcode.hpp"
 
 namespace th20 {
+
+extern const float native_two, native_three, native_four, native_pi_56e0f0;
 
 int execute_enemy_animation_secondary_opcode(EnemyState& state);
 int execute_enemy_animation_state_opcode(EnemyState& state);
@@ -165,6 +169,70 @@ int EnemyState::execute_opcode() {
         return execute_enemy_selected_position_opcode(*this);
     case 341: case 342: case 343:
         return execute_enemy_animation_flags_opcode(*this, opcode);
+    case 412: case 413: {
+        const auto slot = static_cast<std::uint32_t>(opcode == 412 ? field_44 : 1);
+        if (movements.size() <= slot)
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        auto& heading = movements[slot].scalar_ac;
+        auto& speed = movements[slot].scalar_d8;
+
+        Vector2 end;
+        float angle;
+        if (position_ref().x < bounds_178.x - bounds_178.width / native_four) {
+            angle = script_random.radians() / native_three;
+        } else if (bounds_178.width / native_four + bounds_178.x < position_ref().x) {
+            angle = normalize_angle(script_random.radians() / native_three + native_pi_56e0f0);
+        } else if (position_ref().x < context->player()->position_ref().x) {
+            angle = script_random.radians() / native_four;
+            if (script_random.next_word() % 3 == 0)
+                angle += native_pi_56e0f0;
+        } else {
+            angle = script_random.radians() / native_four;
+            if (script_random.next_word() % 3 != 0)
+                angle += native_pi_56e0f0;
+        }
+
+        if (position_ref().y < bounds_178.y - bounds_178.height / native_four)
+            angle = scalar_math::absolute(angle);
+        else if (bounds_178.height / native_four + bounds_178.y < position_ref().y)
+            angle = -scalar_math::absolute(angle);
+        if (scalar_math::absolute(native_pi_56e0f0 / native_two + angle) < 0.05f) {
+            constexpr float negative_pi = -3.1415927410125732f;
+            if (angle < negative_pi / native_two)
+                angle = negative_pi / native_two - 0.05f;
+            else
+                angle = negative_pi / native_two + 0.05f;
+        } else if (static_cast<double>(scalar_math::absolute(angle - native_pi_56e0f0 / native_two)) < 0.05) {
+            if (angle < native_pi_56e0f0 / native_two)
+                angle = native_pi_56e0f0 / native_two - 0.05f;
+            else
+                angle = native_pi_56e0f0 / native_two + 0.05f;
+        }
+
+        const int mode = integer_argument(1);
+        end.x = angle;
+        end.y = 0.0f;
+        const Vector2 start(angle, float_argument(2));
+        heading.set_duration(integer_argument(0));
+        heading.set_mode(mode);
+        heading.set_tangent_start(0.0f);
+        heading.set_tangent_end(0.0f);
+        heading.set_start(start.x);
+        heading.set_end(end.x);
+        heading.reset_timer();
+
+        speed.set_duration(integer_argument(0));
+        // The native second mode write still targets the heading curve.
+        heading.set_mode(mode);
+        speed.set_tangent_start(0.0f);
+        speed.set_tangent_end(0.0f);
+        speed.set_start(start.y);
+        speed.set_end(end.y);
+        speed.reset_timer();
+        motion.select_linear();
+        return 0;
+    }
     case 344:
         return execute_enemy_has_selected_identifier_opcode(*this);
     case 334:

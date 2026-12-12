@@ -28,7 +28,7 @@ range guard, all four ordered controller call roles for 613, all seven for
 615, and the four implemented external call roles for 1001. The native
 26-byte handle-by-value getter at `0x00498F70` is still represented by
 a typed local copy at its call site. The 1,847-byte Stone record initializer
-is still a separate source-open dependency. The current split root is a
+is still a separate source-open dependency. The first split-root build was a
 2,832-byte COFF contribution, not a candidate for exact credit yet; it
 does not reproduce the inline body, owned tables or stack/EH shape.
 
@@ -39,7 +39,25 @@ Only the root was compiled; there are no configured exact consumers of a
 changed shared input. The historical portable host no longer builds against
 the current native headers and is not a checkpoint gate.
 
-Next, replace the split dispatcher with one natural switch, keeping the
-original case-body order and shared exits. Reintegrate the large movement,
-queued-shot and Laser families one at a time and compare the actual table
-shape, individual case code generation and stack/EH contributions.
+## Inline movement cases 412 and 413
+
+The 1,671-byte shared branch at `0x0048FF91` now lives in the root instead of
+the movement helper. It keeps three independent movement-vector accesses,
+uses the real Player position accessor, and passes the two components of
+native start/end vectors to the heading and speed interpolation setters.
+The two duration reads stay distinct. The second mode write still targets
+heading and leaves the speed curve's mode unchanged.
+
+Both changed providers compile with the pinned ordinary MSVC profile. The
+root emits all 44 original ordered direct call roles for this branch.
+The previously unbound size call at `0x0049CB60` is independently
+identified by its receiver at EnemyState+0x158 and element stride 0x184;
+the emitted `vector<EnemyMovement>::size` is 41/41 bytes with no relocations.
+It is support code, not additional game credit. The parent contribution
+is now 4,316 bytes. The complete native frame and the duplicate mode-7
+endpoint branches still differ; neither the parent nor this inline range
+is exact. No configured exact unit was affected.
+
+Continue with the large 421/423 elliptic movement branch, which the current
+helper combines with 409/411 even though the PE has two distinct bodies.
+Then converge the original case order, table shape, stack and EH.

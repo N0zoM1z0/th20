@@ -275,43 +275,6 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         state.combine_movements();
         break;
     }
-    case 412: case 413: {
-        auto& record = movement(state, opcode == 412 ? state.field_44 : 1);
-        auto& motion = record.motion;
-        float angle;
-        if (state.position_ref().x < state.bounds_178.x - state.bounds_178.width / 4.0f) {
-            angle = script_random.radians() / 3.0f;
-        } else if (state.bounds_178.width / 4.0f + state.bounds_178.x < state.position_ref().x) {
-            angle = normalize_angle(script_random.radians() / 3.0f + pi);
-        } else if (state.position_ref().x < state.context->player()->position.x) {
-            angle = script_random.radians() / 4.0f;
-            if (script_random.next_word() % 3u == 0) angle = angle + pi;
-        } else {
-            angle = script_random.radians() / 4.0f;
-            if (script_random.next_word() % 3u != 0) angle = angle + pi;
-        }
-        if (state.position_ref().y < state.bounds_178.y - state.bounds_178.height / 4.0f) angle = scalar_math::absolute(angle);
-        else if (state.bounds_178.height / 4.0f + state.bounds_178.y < state.position_ref().y) angle = -scalar_math::absolute(angle);
-        if (scalar_math::absolute(pi / 2.0f + angle) < 0.05f) {
-            angle = -pi / 2.0f <= angle ? -pi / 2.0f + 0.05f : -pi / 2.0f - 0.05f;
-        } else if (static_cast<double>(scalar_math::absolute(angle - pi / 2.0f)) < 0.05) {
-            angle = pi / 2.0f <= angle ? pi / 2.0f + 0.05f : pi / 2.0f - 0.05f;
-        }
-        const int mode = state.integer_argument(1);
-        const float speed = state.float_argument(2);
-        const int duration = state.integer_argument(0);
-        configure(record.scalar_ac, duration, mode, angle, angle);
-        record.scalar_d8.set_duration(state.integer_argument(0));
-        // The second native mode call still addresses the angular interpolator.
-        record.scalar_ac.set_mode(mode);
-        record.scalar_d8.tangent_start = 0;
-        record.scalar_d8.tangent_end = 0;
-        record.scalar_d8.set_start(speed);
-        record.scalar_d8.set_end(0);
-        record.scalar_d8.timer = 0;
-        motion.select_linear();
-        break;
-    }
     case 414: case 415: case 432: case 433: {
         auto& motion = movement(state, opcode == 414 || opcode == 432 ? 0 : 1).motion;
         auto* controller = state.context->enemy_controller();

@@ -41,9 +41,10 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
 aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
-The root compiles but remains nonexact: the next work is to recover its
-single inline switch, case order, stack and EH. No exact unit changed in
-this route checkpoint.
+The 1,671-byte 412/413 movement branch is back in the root with all 44
+native call roles. Continue with the separate 421/423 elliptic movement
+body, then converge the switch, stack and EH. The root is not exact; no
+configured exact unit changed in these route and movement checkpoints.
 
 ## Completed focus — Animation::update VM Boss
 
