@@ -637,10 +637,6 @@ std::int32_t FrontInf::dialogue_ready() {
     ++front_dialogue_ready_calls;
     return front_dialogue_ready ? 1 : 0;
 }
-int execute_enemy_animation_link_offset_opcode(EnemyState&) { return 0; }
-int execute_enemy_animation_link_parent_opcode(EnemyState&) { return 0; }
-int execute_enemy_animation_state_selectors_opcode(EnemyState&) { return 0; }
-int execute_enemy_has_selected_identifier_opcode(EnemyState&) { return 0; }
 Animation* AnimationPoolOwner::resolve_handle(std::uint32_t handle) {
     ++animation_pool_resolve_calls;
     animation_pool_resolve_last_handle = handle;

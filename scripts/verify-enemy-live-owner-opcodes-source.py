@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check inline Enemy fog, membership, controller setters and player angle."""
+"""Check inline Enemy fog, membership, controller and live position cases."""
 import argparse
 import hashlib
 import importlib.util
@@ -13,6 +13,17 @@ from pefile import PE
 from project import verified_target
 
 CASES = {
+    320: (14, 0x48C2C8, 195, 40, '77b18c62d8985466fa617599a2131d8594e975c5206e4a6b95d8a04f7bc1dc18',
+          (0x4AB080, 0x4AAFB0, 0x48BCE0, 0x4AAFB0, 0x48BCE0, 0x48BCE0), (0, 1, 2)),
+    322: (15, 0x48C578, 73, 16, '16cccd026109d8d156e944b5d24f8c5c226da11da35a43528b2802339489c8d9',
+          (0x4AB080, 0x4AB080, 0x48BCE0), (1, 0)),
+    323: (16, 0x48C3BD, 55, 11, '7335583fa406160bcab5642beb57647f29b9ee186d8eb1a920522b63622e9143',
+          (0x4AB080, 0x4AB080), (0, 1)),
+    324: (17, 0x4960C1, 276, 53, 'e6f47339bcd51d0e79eee86cf3040af132dfc390128055edb3602f574fbad9ce',
+          (0x412730, 0x4AB080, 0x498A80, 0x47A2C0, 0x4AA980, 0x47A2C0, 0x4AA980,
+           0x499350, 0x4AA980, 0x499350, 0x4AA980), (2, 0, 1, 0, 1)),
+    344: (25, 0x496051, 112, 23, 'd745dda78e461e22cf35d91f49ac6345af7fc4e7c36abd05aa5dbecd55bccfca',
+          (0x412730, 0x4AB080, 0x498A80, 0x4AA9E0), (1, 0)),
     549: (95, 0x495D7F, 95, 20, '94b89a73ee263e02923ec465dfaada31723c147463a95e99b68fe07b02e77b87',
           (0x412730, 0x4AB080, 0x49BF00, 0x4AA9E0), (1, 0)),
     551: (97, 0x495C1F, 257, 58, '9d0a1a47670fbca33a9ba4ec3a3f90e8178448d6048d078e97a4feba569234d0',
@@ -41,15 +52,44 @@ ROLES = {
     0x40FF90: '?player@Context@th20',
     0x460850: '?position_ref@Player@th20',
     0x459280: '?arctangent@scalar_math@th20',
+    0x48BCE0: '??A?$vector@UEnemyAnimationLink@th20',
+    0x498A80: '?find@EnemyController@th20',
+    0x47A2C0: '?position_ref@Enemy@th20',
+    0x499350: '?position_ref@EnemyState@th20',
 }
 
 
 def check_body(opcode, body, operands, exit_pc):
     assert body[-1].mnemonic == 'jmp' and int(body[-1].op_str, 16) == exit_pc
-    assert [x for x in body if x.mnemonic.startswith('j')] == body[-1:]
+    branches = [i for i, x in enumerate(body) if x.mnemonic.startswith('j')]
     assert tuple(int(x.op_str) for x in body if x.mnemonic == 'push' and x.op_str.isdecimal()) == operands
     calls = [i for i, x in enumerate(body) if x.mnemonic == 'call']
-    if opcode == 549:
+    if opcode in (324, 344):
+        cond, join, _ = (body[i] for i in branches)
+        assert cond.mnemonic == 'je' and join.mnemonic == 'jmp'
+        if opcode == 324:
+            assert calls[2] < branches[0] < calls[3] < calls[6] < branches[1] < calls[7]
+            assert int(cond.op_str, 16) == body[branches[1]+1].address
+            assert int(join.op_str, 16) == body[-1].address
+            for c in calls[4::2]:
+                assert body[c+2].op_str.startswith('dword ptr [eax], xmm0')
+        else:
+            assert body[branches[0]-1].op_str == 'eax, eax'
+            assert body[branches[0]+1].op_str.endswith('], 1')
+            assert int(cond.op_str, 16) == body[branches[1]+1].address
+            assert body[branches[1]+1].op_str.endswith('], 0')
+            assert int(join.op_str, 16) == body[branches[1]+2].address
+    else:
+        assert branches == [len(body)-1]
+    if opcode == 320:
+        for call, offset in zip((calls[2], calls[4], calls[5]), ('4', '8', '0xc')):
+            assert body[call+2].op_str.startswith(f'dword ptr [eax + {offset}],')
+    elif opcode == 322:
+        assert body[calls[-1]+2].op_str.startswith('dword ptr [eax + 0x10],')
+    elif opcode == 323:
+        for call, offset in zip(calls, (0x258, 0x254)):
+            assert re.match(rf'dword ptr \[e(?:ax|cx|dx) \+ {offset:#x}\], eax', body[call+2].op_str)
+    elif opcode == 549:
         assert body[calls[2]+1].mnemonic == 'movzx' and body[calls[2]+1].op_str.endswith(', al')
         assert body[-2].mnemonic == 'mov' and body[-2].op_str.startswith('dword ptr [eax], ')
     elif opcode == 551:

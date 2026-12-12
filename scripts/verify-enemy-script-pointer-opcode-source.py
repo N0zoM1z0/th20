@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check inline Enemy script pointers, positions and restarts against the PE."""
 import argparse
+import importlib.util
 import re
 import struct
-import subprocess
 from pathlib import Path
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
@@ -42,13 +42,22 @@ def main() -> None:
     pe = PE(data=verified_target()[0])
     base = pe.OPTIONAL_HEADER.ImageBase
     md = Cs(CS_ARCH_X86, CS_MODE_32)
-    calls = None
     if args.object:
-        dump = subprocess.check_output(['objdump', '-drw', str(args.object)], text=True)
-        marker = '00000000 <?execute_opcode@EnemyState@th20@@QAEHXZ>:'
-        assert marker in dump, f'{args.object}: no dispatcher body'
-        body = dump.split(marker, 1)[1].split('Disassembly of section', 1)[0]
-        calls = re.findall(r'DISP32\s+(\S+)', body)
+        spec = importlib.util.spec_from_file_location('coff', Path(__file__).with_name('compare-coff-function.py'))
+        coff = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(coff)
+        symbol = '?execute_opcode@EnemyState@th20@@QAEHXZ'
+        try:
+            code, fields = coff.object_function(args.object, symbol, 41967)
+        except ValueError as exc:
+            size = int(re.search(r'complete COFF contribution is (\d+) bytes', str(exc))[1])
+            code, fields = coff.object_function(args.object, symbol, size)
+        rel = {q['offset']: q for q in fields}
+        entry = list(md.disasm(code[:0x100], 0))
+        j = next(i for i, ins in enumerate(entry) if ins.mnemonic == 'jmp' and 'eax*4' in ins.op_str)
+        table = rel[entry[j].address+3]['section_delta']
+        selector_table = rel[entry[j-1].address+3]['section_delta']
+        destinations = [rel[i]['section_delta'] for i in range(table, selector_table, 4)]
     for opcode, start, end, heads, roles in CASES:
         selector = pe.get_data(0x4966B8 - base + opcode - 300, 1)[0]
         assert struct.unpack('<I', pe.get_data(0x496400 - base + 4 * selector, 4)) == (start,)
@@ -57,11 +66,13 @@ def main() -> None:
         assert instructions[-1].mnemonic == 'jmp' and instructions[-1].op_str == '0x4963df'
         assert [int(i.op_str, 16) for i in instructions if i.mnemonic == 'call'] == [a for a, _ in roles]
         print(f'PASS original opcode {opcode}: {end - start}B / {heads} x86 / {len(roles)} direct E8')
-        if calls is not None:
-            hits = [i for i in range(len(calls) - len(roles) + 1)
-                    if all(calls[i + j].startswith(prefix) for j, (_, prefix) in enumerate(roles))]
-            assert len(hits) == 1, (opcode, hits)
-            print(f'PASS dispatcher {opcode}: {len(roles)} ordered COFF call roles')
+        if args.object:
+            lo = destinations[code[selector_table+opcode-300]]
+            hi = min(pc for pc in [*destinations, table] if pc > lo)
+            emitted = list(md.disasm(code[lo:hi], lo))
+            calls = [rel[i.address+1]['symbol'] for i in emitted if i.mnemonic == 'call']
+            assert len(calls) == len(roles) and all(s.startswith(p) for s, (_, p) in zip(calls, roles)), (opcode, calls)
+            print(f'PASS dispatcher {opcode}: {len(roles)} ordered COFF call roles at its primary destination')
 
 
 if __name__ == '__main__':

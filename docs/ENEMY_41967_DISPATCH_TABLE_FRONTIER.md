@@ -568,4 +568,17 @@ Animation update still re-attests; ItemLifecycleAccess, EffectInfoSpawnPosition
 and Vector3 passed 26 existing strict units after receipt rebuilds.
 Evidence: `.analysis/gpt62-enemy-dispatch/effect-stage/`.
 
-Seven direct-return routes remain: 320/322/323/324/344 and 517/518.
+## Inline animation link and selected-Enemy paths
+
+The five cases preserve 26 ordered calls over 711 native bytes.
+320 re-indexes the animation vector for each X/Y/Z write rather than
+holding a link across a VM operand read. 324 obtains each component
+before resolving its output destination, in both the found and fallback
+arms. The 73-byte parent write and 276-byte position query agree after
+masking stack and call/exit operands; the other three retain their
+native lengths and differ only in scratch registers outside those operands.
+
+Only the root was rebuilt. The exact Enemy position getter, controller
+lookup and vector subscript all re-attested. Evidence:
+`.analysis/gpt62-enemy-dispatch/link-position-stage/`.
+The screen/dialogue pair 517/518 are the last two split case bodies.

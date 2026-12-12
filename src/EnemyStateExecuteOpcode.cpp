@@ -61,29 +61,7 @@ static_assert(offsetof(ShotParameters, speed_step) == 0x20);
 static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
 
-int execute_enemy_animation_link_offset_opcode(EnemyState& state);
-int execute_enemy_animation_link_parent_opcode(EnemyState& state);
-int execute_enemy_animation_state_selectors_opcode(EnemyState& state);
-int execute_enemy_selected_position_opcode(EnemyState& state);
-int execute_enemy_has_selected_identifier_opcode(EnemyState& state);
 void TH20_FASTCALL set_enemy_state_flag_04_bit_9(Enemy* enemy);
-
-// Opcode 324 finds the selected Enemy by identifier, then publishes XY.
-int execute_enemy_selected_position_opcode(EnemyState& state) {
-    auto* controller = state.context->enemy_controller();
-    const std::int32_t identifier = state.integer_argument(2);
-    Enemy* enemy = controller->find(identifier);
-    if (enemy) {
-        // Native 324 independently re-reads the selected Enemy position for
-        // each component, resolving each output destination only afterward.
-        *state.float_argument_destination(0) = enemy->position_ref().x;
-        *state.float_argument_destination(1) = enemy->position_ref().y;
-    } else {
-        *state.float_argument_destination(0) = state.position_ref().x;
-        *state.float_argument_destination(1) = state.position_ref().y;
-    }
-    return 0;
-}
 
 int EnemyState::execute_opcode() {
     // EclRuntime::tick enters this virtual owner only with a live current
@@ -288,14 +266,22 @@ int EnemyState::execute_opcode() {
         link.handle.interrupt(event);
         break;
     }
-    case 320:
-        return execute_enemy_animation_link_offset_opcode(*this);
-    case 322:
-        return execute_enemy_animation_link_parent_opcode(*this);
+    case 320: {
+        const auto index = integer_argument(0);
+        animations[index].offset.x = float_argument(1);
+        animations[index].offset.y = float_argument(2);
+        animations[index].offset.z = 0.0f;
+        break;
+    }
     case 323:
-        return execute_enemy_animation_state_selectors_opcode(*this);
-    case 324:
-        return execute_enemy_selected_position_opcode(*this);
+        field_258 = integer_argument(0);
+        field_254 = integer_argument(1);
+        break;
+    case 322: {
+        const auto parent = integer_argument(1);
+        animations[integer_argument(0)].parent = parent;
+        break;
+    }
     case 341:
         flags.word_08 |= 4u;
         break;
@@ -885,8 +871,6 @@ int EnemyState::execute_opcode() {
         motion.set_position(target->position_ref());
         break;
     }
-    case 344:
-        return execute_enemy_has_selected_identifier_opcode(*this);
     case 340: {
         auto* controller = context->enemy_controller();
         const auto identifier = integer_argument(0);
@@ -2111,6 +2095,24 @@ int EnemyState::execute_opcode() {
         const auto identifier = static_cast<std::uint32_t>(integer_argument(1));
         const std::int32_t found = owner->has_identifier(identifier);
         *integer_argument_destination(0) = found;
+        break;
+    }
+    case 344: {
+        auto* controller = context->enemy_controller();
+        const auto identifier = integer_argument(1);
+        *integer_argument_destination(0) = controller->find(identifier) ? 1 : 0;
+        break;
+    }
+    case 324: {
+        auto* controller = context->enemy_controller();
+        const auto identifier = integer_argument(2);
+        if (auto* enemy = controller->find(identifier)) {
+            *float_argument_destination(0) = enemy->position_ref().x;
+            *float_argument_destination(1) = enemy->position_ref().y;
+        } else {
+            *float_argument_destination(0) = position_ref().x;
+            *float_argument_destination(1) = position_ref().y;
+        }
         break;
     }
     case 554: {

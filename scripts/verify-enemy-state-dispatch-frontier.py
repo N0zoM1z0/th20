@@ -671,11 +671,7 @@ def main() -> None:
     assert positions == sorted(positions)
     assert 'case 569:\n    default:\n        break;' in root
     assert all(f'    case {opcode}:' not in root for opcode in (17, 21, 25, 45, 260))
-    selected_position_source=root[root.index('int execute_enemy_selected_position_opcode'):root.index('int EnemyState::execute_opcode')]
-    assert selected_position_source.index('state.context->enemy_controller()') < selected_position_source.index('integer_argument(2)') < selected_position_source.index('controller->find(identifier)')
-    assert selected_position_source.count('enemy->position_ref()')==2
-    assert selected_position_source.count('state.position_ref()')==2
-    assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
+    assert all(f'    case {op}:' in root for op in (320,322,323,324,344))
     assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
     for source in (root,screen,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_limited_cancel_source,spawn_source):
@@ -942,33 +938,6 @@ def main() -> None:
     assert 'src/RectangleCollisions.cpp' in HOST_SOURCES
     assert 'src/BulletCollisionHandle.cpp' in HOST_SOURCES
     assert 'src/AnimationGeometry.cpp' in HOST_SOURCES
-
-    # The native 324 case calls each selected/fallback position getter twice,
-    # with a destination lookup after each component. Verify the natural C++
-    # object retains the same eleven ordered calls instead of caching a Vector3.
-    root_object=ROOT/'build/core209-canonical/EnemyStateExecuteOpcode.obj'
-    object_dump=subprocess.run(['objdump','-dr',str(root_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    marker='<?execute_enemy_selected_position_opcode@th20@@YAHAAUEnemyState@1@@Z>:'
-    assert marker in object_dump
-    object_function=object_dump.split(marker,1)[1].split('Disassembly of section',1)[0]
-    object_calls=re.findall(r'DISP32\s+([^\r\n]+)',object_function)
-    expected_object_calls=[
-        '?enemy_controller@Context@th20',
-        '?integer_argument@EnemyState@th20',
-        '?find@EnemyController@th20',
-        '?position_ref@Enemy@th20',
-        '?float_argument_destination@EnemyState@th20',
-        '?position_ref@Enemy@th20',
-        '?float_argument_destination@EnemyState@th20',
-        '?position_ref@EnemyState@th20',
-        '?float_argument_destination@EnemyState@th20',
-        '?position_ref@EnemyState@th20',
-        '?float_argument_destination@EnemyState@th20',
-    ]
-    assert len(object_calls)==len(expected_object_calls),object_calls
-    for actual,expected in zip(object_calls,expected_object_calls):
-        assert expected in actual,(actual,expected)
 
     # Enemy::state_value is the second natural owner view of the same
     # relocation-free +0x88 getter already strictly represented by

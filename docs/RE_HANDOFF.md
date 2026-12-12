@@ -41,17 +41,15 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. The pinned root now reproduces all 704 primary selector
 bytes and all 174 destination groups, but the primary pointers still
-target a different body layout. The 42,784-byte COFF contribution and
+target a different body layout. The 43,404-byte COFF contribution and
 cleanup frame remain nonexact. The four secondary tables have matching
 operands; the [dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 records the remaining frame, code and relocation work.
 
-The eight effect paths are now inline. 308 and 339 read the file operand
-before loading the live EnemyController, and 339 re-reads its loop bound
-on every test. Three directly used providers with stale or missing receipts
-passed 26 strict units, and the exact Animation update re-attested.
-Seven wrapper routes remain. Next: inline the link and selected-Enemy
-paths, and the screen/dialogue pair.
+Effect, animation-link and selected-Enemy paths are inline. The newest
+batch rebuilt only the root and re-attested the three directly used
+providers. The screen/dialogue pair 517/518 are the last two helpers
+standing in for native inline bodies.
 
 ## Completed focus — Animation::update VM Boss
 
