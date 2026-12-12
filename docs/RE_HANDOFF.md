@@ -44,10 +44,11 @@ aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
 All 49 movement opcodes are inline, and the root now has one 704-byte
 selector with the native active/default partition and shared zero exit.
 The exact Motion setter checkpoint passed 688 units in 195 objects.
-The 76-byte EH descriptor and unwind map still match, but the 22,848-byte
-root, cleanup frame and 98-pointer case table do not. The last root-only
-checkpoint affected no exact units. Next: inline the 572-byte queued-copy
-case 614 at `0x004925C7`.
+The 76-byte EH descriptor and unwind map still match after the switch
+integration. Opcode 614 is inline with its unsigned iterator counts and
+19 ordered calls. The 23,372-byte root, cleanup frame and 98-pointer case
+table remain nonexact. The last root-only checkpoint affected no exact
+units. Next: the 552-byte shared card-start case at `0x00494170`.
 
 ## Completed focus — Animation::update VM Boss
 

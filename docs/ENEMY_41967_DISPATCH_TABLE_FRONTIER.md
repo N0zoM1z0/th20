@@ -297,5 +297,20 @@ No affected exact unit required replay. The table, stack homes, cleanup
 code and remaining split bodies still prevent whole-parent exactness.
 
 Private proof: `.analysis/gpt62-enemy-dispatch/single-switch-stage/`.
-Next: recover the 572-byte queued-copy case 614 and replace its split
-route with the native ordered list-growth and record-assignment paths.
+## Inline queued-shot record copy: 614
+
+The 572-byte case now lives in the root. It reads both indices before
+touching the list, grows the destination before the source, saves the
+advanced destination iterator, then reuses the cursor to find the source.
+The native template traverses an **unsigned** count (`CMP/JBE`), not the
+signed count used by the old helper.
+
+The pinned root emits all 19 direct roles in order, including the two
+compiler-emitted iterator initializations and two dereferences. The
+119-byte record assignment remains canonical exact. The pinned STL's
+unsigned `std::advance` still omits two forwarding calls in the 126-byte
+native helper; the dispatcher case itself is not exact either.
+
+The 23,372-byte root retains the one-selector topology. Only that provider
+was rebuilt; no canonical unit was affected. Next: the shared
+522/528/531/532/533 card-start case at `0x00494170`.

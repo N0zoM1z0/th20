@@ -55,7 +55,7 @@ HOST_SOURCES=[
     'src/AnimationGeometry.cpp',
     'src/Matrix4.cpp', 'src/AnmVariables.cpp',
     'src/EnemyStateMeshOpcode.cpp', 'src/EnemyMesh.cpp',
-    'src/EnemyStateQueueCopyOpcode.cpp', 'src/EnemyQueuedRecordAssignment.cpp',
+    'src/EnemyQueuedRecordAssignment.cpp',
     'src/MeshResourceAccess.cpp',
     'src/EnemyStateAnimationSpawnOpcode.cpp', 'src/EnemyStateFogOpcode.cpp',
     'src/EnemyStateMembershipOpcode.cpp', 'src/EnemyStateControllerSetterOpcode.cpp',
@@ -781,7 +781,7 @@ def main() -> None:
         'execute_enemy_script_pointer_opcode','execute_enemy_animation_spawn_opcode',
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode','execute_enemy_mesh_opcode',
-        'execute_enemy_queue_copy_opcode','execute_enemy_shared_queued_parameters_opcode',
+        'execute_enemy_shared_queued_parameters_opcode',
         'execute_enemy_queued_parameters_opcode',
         'execute_enemy_bullet_cancel_opcode',
     ):
@@ -848,7 +848,6 @@ def main() -> None:
         ('src/EnemyStateLaserOpcode.cpp','build/core223-canonical/EnemyStateLaserOpcode.obj'),
         ('src/EnemyStateMeshOpcode.cpp','build/core224-canonical/EnemyStateMeshOpcode.obj'),
         ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
-        ('src/EnemyStateQueueCopyOpcode.cpp','build/core225-canonical/EnemyStateQueueCopyOpcode.obj'),
         ('src/EnemyStateSharedQueuedParametersOpcode.cpp','build/gpt-web-enemy-620-canonical/EnemyStateSharedQueuedParametersOpcode.obj'),
         ('src/EnemyStateQueuedParametersOpcode.cpp','build/gpt-web-enemy-619-canonical/EnemyStateQueuedParametersOpcode.obj'),
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
@@ -913,11 +912,10 @@ def main() -> None:
     assert 'enemy_state_spawn_from_opcode: exact (653/653 bytes)' in spawn_boss_replay.stdout
     print(spawn_boss_replay.stdout,end='')
 
-    queue_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-queue-copy-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original opcode 614: 572B / 129 x86 / 19 direct E8' in queue_source_audit.stdout
-    print(queue_source_audit.stdout,end='')
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-queue-copy-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
 
     bullet_cancel_source_audit=subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-bullet-cancel-opcode-source.py')],
@@ -1288,47 +1286,6 @@ def main() -> None:
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-phase-opcode-source.py'),
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
-
-    # The 614 helper must preserve both VM reads before either mutation,
-    # destination growth before source growth, independent iterator advances,
-    # and the final typed EnemyQueuedRecord assignment.
-    queue_object=ROOT/'build/core225-canonical/EnemyStateQueueCopyOpcode.obj'
-    queue_dump=subprocess.run(['objdump','-dr',str(queue_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    queue_marker='<?execute_enemy_queue_copy_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert queue_marker in queue_dump
-    queue_function=queue_dump.split(queue_marker,1)[1].split('Disassembly of section',1)[0]
-    queue_calls=re.findall(r'DISP32\s+([^\r\n]+)',queue_function)
-    assert len(queue_calls)==24,queue_calls
-    semantic_queue_calls=[
-        '?integer_argument@EnemyState@th20',
-        '?integer_argument@EnemyState@th20',
-        '?end@?$forward_list@UEnemyQueuedRecord@th20',
-        '?begin@?$forward_list@UEnemyQueuedRecord@th20',
-        '??$distance@',
-        '?resize@?$forward_list@UEnemyQueuedRecord@th20',
-        '?end@?$forward_list@UEnemyQueuedRecord@th20',
-        '?begin@?$forward_list@UEnemyQueuedRecord@th20',
-        '??$distance@',
-        '?resize@?$forward_list@UEnemyQueuedRecord@th20',
-        '?begin@?$forward_list@UEnemyQueuedRecord@th20',
-        '??$advance@',
-        '?begin@?$forward_list@UEnemyQueuedRecord@th20',
-        '??$advance@',
-        '??D?$_Flist_iterator',
-        '??D?$_Flist_iterator',
-        '??4EnemyQueuedRecord@th20',
-        '@__security_check_cookie@4',
-    ]
-    # Ignore only the compiler's explicit local-iterator zero-init helpers.
-    semantic=[call for call in queue_calls if '__autoclassinit2@?$_Flist_iterator' not in call]
-    assert len(semantic)==len(semantic_queue_calls),(semantic,queue_calls)
-    for actual,expected in zip(semantic,semantic_queue_calls):
-        assert expected in actual,(actual,expected)
-    assert 'src/EnemyStateQueueCopyOpcode.cpp' in HOST_SOURCES
-    assert 'src/EnemyQueuedRecordAssignment.cpp' in HOST_SOURCES
-    assert 'bool execute_enemy_queue_copy_opcode(EnemyState&' not in root_test_source
-    print('PASS natural C++ Enemy queue-copy 614 COFF helper preserves both operand reads, destination/source resize order, independent advances and typed record assignment')
 
     bullet_cancel_object=ROOT/'build/core226-canonical/EnemyStateBulletCancelOpcode.obj'
     bullet_cancel_dump=subprocess.run(['objdump','-dr',str(bullet_cancel_object)],cwd=ROOT,

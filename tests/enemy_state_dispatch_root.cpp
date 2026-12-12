@@ -38,7 +38,6 @@
 #include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
 #include "EnemyStateMeshOpcode.hpp"
-#include "EnemyStateQueueCopyOpcode.hpp"
 #include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScriptPointerOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"

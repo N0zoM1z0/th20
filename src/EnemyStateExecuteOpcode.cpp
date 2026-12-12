@@ -33,7 +33,6 @@
 #include "EnemyStateMembershipOpcode.hpp"
 #include "EnemyStateMeshOpcode.hpp"
 #include "Session.hpp"
-#include "EnemyStateQueueCopyOpcode.hpp"
 #include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScriptPointerOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
@@ -43,6 +42,7 @@
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateQueuedShotPropertyOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
+#include <iterator>
 
 namespace th20 {
 
@@ -866,6 +866,22 @@ int EnemyState::execute_opcode() {
         record->field_30 = 0;
         break;
     }
+    case 614: {
+        const auto destination_index = static_cast<std::uint32_t>(integer_argument(0));
+        const auto source_index = static_cast<std::uint32_t>(integer_argument(1));
+        if (static_cast<std::uint32_t>(std::distance(queued.begin(), queued.end())) < destination_index + 1u)
+            queued.resize(destination_index + 1u);
+        if (static_cast<std::uint32_t>(std::distance(queued.begin(), queued.end())) < source_index + 1u)
+            queued.resize(source_index + 1u);
+
+        auto cursor = queued.begin();
+        std::advance(cursor, destination_index);
+        const auto destination = cursor;
+        cursor = queued.begin();
+        std::advance(cursor, source_index);
+        *destination = *cursor;
+        break;
+    }
     case 601: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
@@ -1118,9 +1134,6 @@ int EnemyState::execute_opcode() {
         break;
     case 605: case 606: case 607: case 608:
         execute_enemy_queued_shot_property_opcode(*this, opcode);
-        break;
-    case 614:
-        execute_enemy_queue_copy_opcode(*this, opcode);
         break;
     case 616: case 627: case 628:
         execute_enemy_bullet_laser_cancel_opcode(*this, opcode);
