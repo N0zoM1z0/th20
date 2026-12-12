@@ -799,3 +799,23 @@ All 1,644 relocation fields now agree after independent replay over the
 43,464-byte contribution. There are 3,335 remaining byte differences,
 3,090 in frame displacements; the separate EH cleanup code still differs.
 Evidence: `.analysis/gpt62-enemy-dispatch/call-boundary-stage/live-all-anchors.log`.
+
+## Native frame and complete EH
+
+Opcode 427 keeps the movement conversion implicit in the addition
+expression, as one sequence with the slot-zero lookup and position
+reacquisition. Naming the returned `Vector3` placed it above `this`;
+the implicit conversion instead gives it the native temporary slot.
+Opcode 512 uses a separate controller capture for the reset and each
+selection path. Reusing one local had collapsed three native temporary
+slots and shifted the frame below the selection case.
+
+Together these changes match the complete `0x12D8` frame and every
+stack displacement without moving any instruction or relocation.
+All 178 owned EH bytes, including the five alignment bytes, agree
+after 15 relocations. The earlier object fails the complete EH check.
+There are 244 differing bytes in the relocated dispatcher body.
+Only the root provider and its two library units were rebuilt or
+replayed. Evidence:
+`.analysis/gpt62-enemy-dispatch/frame-reconcile-stage/live-frame-proof.log`
+and `live-eh-proof.log` in the same directory.

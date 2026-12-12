@@ -43,8 +43,9 @@ at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
 bytes match. The 43,464-byte contribution now has the native instruction
 layout, primary table and all 1,644 relocation fields. The separate
-callback and string span matches all 237 bytes. Stack and register
-operands and EH code still prevent exact acceptance.
+callback and string span matches all 237 bytes. The native frame and
+complete 178-byte EH contribution now match; 244 relocated body bytes
+still differ.
 
 Opcode 600 now has the native value-initialization sequence. Its already
 exact constructor and queued-record constructor still match. The
@@ -57,8 +58,10 @@ random-heading mode-7 branch are present. The distinct health and flag
 stores are restored; their header closure passed 271 strict units in 67
 providers. The latest root-only pass recovers opcode 1001's handle
 conversion and the remaining call boundaries. The two queued-pair
-accessors replay exactly from the root object as library units. Next:
-preserve the verified layout while matching the frame and cleanup homes.
+accessors replay exactly from the root object as library units. The
+latest checkpoint restores the 427 conversion temporary and the 512
+controller captures. Next: reconcile the remaining body encodings
+without disturbing the verified frame and layout.
 
 ## Completed focus — Animation::update VM Boss
 

@@ -402,10 +402,9 @@ int EnemyState::execute_opcode() {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(movements.size()) - 1; ++index) {
             // The native loop evaluates the slot-zero access and reacquires
             // the position after adding each subsequent movement.
-            static_cast<void>(movements[0]);
-            const auto offset = static_cast<Vector3>(movements[index + 1].motion);
-            position_ref() += offset;
-            static_cast<void>(position_ref());
+            (static_cast<void>(movements[0]),
+                position_ref() += movements[index + 1].motion,
+                static_cast<void>(position_ref()));
         }
         movements.resize(1);
         movements[0].motion.set_position(enemy_position_zero_tangent);
@@ -1170,18 +1169,20 @@ int EnemyState::execute_opcode() {
         break;
     case 512: {
         const auto index = integer_argument(0);
-        auto* controller = context->enemy_controller();
-        controller->set_field_84_bit_0(0);
+        {
+            auto* controller = context->enemy_controller();
+            controller->set_field_84_bit_0(0);
+        }
         if (index < 0) {
             if ((flags.word_04 >> 7) & 1u) {
-                controller = context->enemy_controller();
+                auto* controller = context->enemy_controller();
                 const auto previous = field_270;
                 controller->set_selected(static_cast<std::uint32_t>(previous), nullptr);
             }
             flags.word_04 &= ~0x80u;
         } else {
             flags.word_04 |= 0x80u;
-            controller = context->enemy_controller();
+            auto* controller = context->enemy_controller();
             auto* enemy = entity;
             controller->set_selected(static_cast<std::uint32_t>(index), enemy);
             field_270 = index;
