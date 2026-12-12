@@ -30,6 +30,7 @@
 #include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "ItemRewardPopupQueue.hpp"
+#include "ItemResourceOwners.hpp"
 #include <iterator>
 
 namespace th20 {
@@ -60,19 +61,11 @@ static_assert(offsetof(ShotParameters, speed_step) == 0x20);
 static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
 
-int execute_enemy_animation_effect_flag2_opcode(EnemyState& state);
-int execute_enemy_animation_effect_spawn_opcode(EnemyState& state);
-int execute_enemy_animation_effect_flag2_handle_opcode(EnemyState& state);
-int execute_enemy_animation_effect_rotate_opcode(EnemyState& state);
 int execute_enemy_animation_link_offset_opcode(EnemyState& state);
 int execute_enemy_animation_link_parent_opcode(EnemyState& state);
 int execute_enemy_animation_state_selectors_opcode(EnemyState& state);
 int execute_enemy_selected_position_opcode(EnemyState& state);
 int execute_enemy_has_selected_identifier_opcode(EnemyState& state);
-int execute_enemy_effect_position_request_opcode(EnemyState& state);
-int execute_enemy_effect_position_spawn_opcode(EnemyState& state);
-int execute_enemy_effect_spawn_and_update_opcode(EnemyState& state);
-int execute_enemy_set_found_flag_bit_9_opcode(EnemyState& state);
 void TH20_FASTCALL set_enemy_state_flag_04_bit_9(Enemy* enemy);
 
 // Opcode 324 finds the selected Enemy by identifier, then publishes XY.
@@ -204,16 +197,90 @@ int EnemyState::execute_opcode() {
             animations[index].clear_flag0_recursively();
         break;
     }
-    // EffectInfo-published animation handles: 307/315 use flag-2 positioned
-    // spawn, 314 uses positioned flag-zero spawn, and 308 uses null position.
-    case 307:
-        return execute_enemy_animation_effect_flag2_opcode(*this);
-    case 308:
-        return execute_enemy_animation_effect_flag2_handle_opcode(*this);
-    case 314:
-        return execute_enemy_animation_effect_spawn_opcode(*this);
-    case 315:
-        return execute_enemy_animation_effect_rotate_opcode(*this);
+    case 338: {
+        const float y = float_argument(3);
+        const float x = float_argument(2);
+        Vector3 position(x, y, 0.0f);
+        position += position_ref();
+
+        auto* effects = context->effect_info();
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        const float rotation = float_argument(4);
+        const auto script = integer_argument(1);
+        const auto handle = file->spawn_flag2_position(
+            nullptr, script, position, rotation, -1, nullptr).value;
+        effects->publish_handle(handle);
+        break;
+    }
+    case 307: {
+        auto* effects = context->effect_info();
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        auto& position = position_ref();
+        const auto script = integer_argument(1);
+        const auto handle = file->spawn_flag2_position(
+            nullptr, script, position, 0.0f, -1, nullptr).value;
+        effects->publish_handle(handle);
+        break;
+    }
+    case 314: {
+        auto* effects = context->effect_info();
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        auto& position = position_ref();
+        const auto script = integer_argument(1);
+        const auto handle = file->spawn(
+            nullptr, script, position, 0.0f, -1, nullptr).value;
+        effects->publish_handle(handle);
+        break;
+    }
+    case 308: {
+        const auto file_index = integer_argument(0);
+        auto* controller = context->enemy_controller();
+        auto* file = controller->animation_file(file_index);
+        const auto script = integer_argument(1);
+        const AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        context->effect_info()->publish_handle(handle.value);
+        break;
+    }
+    case 339: {
+        const auto file_index = integer_argument(0);
+        auto* controller = context->enemy_controller();
+        auto* file = controller->animation_file(file_index);
+        const auto script = integer_argument(1);
+        AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        context->effect_info()->publish_handle(handle.value);
+        auto* animation = handle.resolve();
+        for (std::int32_t iteration = 0; iteration < integer_argument(2); ++iteration)
+            animation->update();
+        break;
+    }
+    case 315: {
+        AnimationHandle handle;
+        auto* controller = context->enemy_controller();
+        const auto file_index = integer_argument(0);
+        auto* file = controller->animation_file(file_index);
+        auto& position = position_ref();
+        const auto script = integer_argument(1);
+        handle = file->spawn_flag2_position(nullptr, script, position, 0.0f, -1, nullptr);
+        if (auto* animation = handle.resolve()) {
+            animation->set_position(position_ref());
+            animation->set_rotation(float_argument(2));
+        }
+        context->effect_info()->publish_handle(handle.value);
+        break;
+    }
+    case 334: {
+        auto* effects = context->effect_info();
+        auto& position = position_ref();
+        const auto kind = integer_argument(0);
+        effects->spawn_effect_at_position(kind, position, nullptr);
+        break;
+    }
     case 317: {
         const std::int32_t index = integer_argument(0);
         auto& link = animations[index];
@@ -820,14 +887,13 @@ int EnemyState::execute_opcode() {
     }
     case 344:
         return execute_enemy_has_selected_identifier_opcode(*this);
-    case 334:
-        return execute_enemy_effect_position_request_opcode(*this);
-    case 338:
-        return execute_enemy_effect_position_spawn_opcode(*this);
-    case 339:
-        return execute_enemy_effect_spawn_and_update_opcode(*this);
-    case 340:
-        return execute_enemy_set_found_flag_bit_9_opcode(*this);
+    case 340: {
+        auto* controller = context->enemy_controller();
+        const auto identifier = integer_argument(0);
+        if (auto* found = controller->find(identifier))
+            set_enemy_state_flag_04_bit_9(found);
+        break;
+    }
     case 502: {
         const auto bits = static_cast<std::uint32_t>(integer_argument(0));
         flags.fields_00.bit_0 |= (bits & 1u) ? 1u : 0u;

@@ -553,5 +553,19 @@ by them. The callable 303 owner still matches all 398 bytes; the two stale
 Animation providers passed 40 existing units. Evidence:
 `.analysis/gpt62-enemy-dispatch/animation-create-stage/`.
 
-Fifteen helper routes remain. Next: the effect creation cases, starting
-with 338 and 315.
+## Inline effect creation and publication
+
+The effect group preserves 68 ordered calls across 1,650 native bytes.
+In 308/339, the file-index VM read precedes the Context lookup; in
+307/314/338, the EffectInfo recipient is captured before the file and
+spawn calls. The 339 loop re-reads operand 2 on every test. Opcode 315
+reads rotation only on a live handle and publishes to the current
+EffectInfo after mutation.
+
+After aligning call roles and stack operands, the decoded instruction and
+branch checks find only five missing statement-boundary NOPs. The 39,470-byte
+Animation update still re-attests; ItemLifecycleAccess, EffectInfoSpawnPosition
+and Vector3 passed 26 existing strict units after receipt rebuilds.
+Evidence: `.analysis/gpt62-enemy-dispatch/effect-stage/`.
+
+Seven direct-return routes remain: 320/322/323/324/344 and 517/518.
