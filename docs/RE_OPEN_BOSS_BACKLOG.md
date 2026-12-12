@@ -17,7 +17,7 @@ contribution](GAME_LOADING_EXACT.md) have canonical exact proof. Front frame,
 drawing and enable are also accepted. The 5,993-byte Animation main Draw
 dispatcher at `0x00443880` is now canonical exact under pinned MSVC `/Od /Ob1`;
 its 6,316-byte contribution and all 235 relocations are accepted. It is no
-longer an open Boss. See
+longer open.
 [Ascii queue/score roots](ASCII_SCORE_QUEUE_EXACT.md) are accepted;
 the [deeper SDK copy-chain frontier](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md)
 remains private and nonexact.
@@ -76,9 +76,17 @@ at `0x004E2260` is canonical exact. The 8,686-byte
 [StoneMenuInfo dispatcher](STONE_MENU_UPDATE_FRONTIER.md) at `0x005167B0`
 is also canonical exact, as is its [3,704-byte draw method](STONE_MENU_DRAW_RECONSTRUCTION.md)
 at `0x005189C0`. The [9,433-byte Dialogue VM](DIALOGUE_EXECUTE_FRAME_FRONTIER.md)
-at `0x004B0720` is the next large dispatcher. The private body, jump table
-and unwind data match; natural-source integration and the normal/live text
-callbacks remain open.
+at `0x004B0720` has maintained source and 27 exact tasks, completions and
+helpers. Its root is five bytes short: the private two-`break` case-18 probe
+matches, but is not maintained source. Opcode 21's StageClear factory,
+update and draw are exact; the separate `0x004BC570` transition is open.
+
+The [4,673-byte Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) at
+`0x004A5DF0` is the next source-open focus. The frame and two phase methods
+have attested receiver and extent evidence. The [Enemy ECL readers](ENEMY_ECL_VARIABLE_READ_FRONTIER.md)
+are separate: `read_float` is exact, while `read_integer` lacks a five-byte
+unreachable jump after operand `-9892`. The [Item frame and reward paths](ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md)
+are exact.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 

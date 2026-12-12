@@ -88,7 +88,7 @@ preserves all eight rows and 156 filename bindings (`stage-table-retained.log`).
 and invocation paths used to bind relocation roles. `maintained-root-shape.log`
 and `private-body-replay.log` show the difference at the case-18 exit.
 
-## Opcode 21: StageClear factory and update
+## Opcode 21: StageClear
 
 [`src/StageClear.cpp`](../src/StageClear.cpp) matches the 115-byte factory
 at `0x005115C0`, the 763-byte update at `0x00510B60` (788 bytes including

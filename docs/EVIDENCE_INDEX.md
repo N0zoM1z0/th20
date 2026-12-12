@@ -1886,7 +1886,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy rank destinations and script-time control](ENEMY_RANK_CONTROL_RECONSTRUCTION.md) — actual instruction-destination forwarding, selected Runtime time, eleven further private paths and five whole strict dependencies.
 - [FrontInf owner and Enemy HUD callers](FRONT_OWNER_RECONSTRUCTION.md) — complete typed HUD owner, construction/publication, boss markers, full EH and three further private root paths.
 - [Dialogue ownership, retirement and follow-box](DIALOGUE_OWNER_RECONSTRUCTION.md) — real Dialogue/Laser owners, complete constructor/destructor, live callback, full-width ready state and independently verified 387-byte follow-box with native WindowState scale and handle child lookup.
-- [Dialogue VM dispatch and deferred text](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) — dispatch, exact task callbacks, owned EH and the StageClear factory.
+- [Dialogue VM dispatch and deferred text](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) — dispatcher exit frontier, exact task callbacks and owned EH, plus exact StageClear factory, update, draw and lifetime.
 - [Enemy ECL variable readers](ENEMY_ECL_VARIABLE_READ_FRONTIER.md) — receiver slots, complete float and integer jump tables, and the initial random cases.
 - [Enemy drop protocol and dispatcher callers](ENEMY_DROP_PROTOCOL_RECONSTRUCTION.md) — complete Item-backed drop/scatter source, seven strict dependencies, nine private caller paths and the remaining scatter emission difference.
 - [Enemy health, boss slots and state parameters](ENEMY_HEALTH_BOSS_STATE_RECONSTRUCTION.md) — actual checked identifier publication, exception write order, eighteen private state paths and three complete dependencies.
@@ -1918,6 +1918,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Whole Enemy movement update and its actual owners](EXACT_ENEMY_UPDATE_RECONSTRUCTION.md)
 - [Whole Enemy variable destinations and Controller data](EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md)
 - [EXACT-064: actual shot allocation and shared-control protocol](EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md)
+- [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) — native receiver and extent, two Enemy phase transitions, and the damage and collision callbacks.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
 - [Gameplay and ECL implementation review](REFERENCE_GAMEPLAY_ECL_REVIEW.md)

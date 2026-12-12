@@ -204,9 +204,12 @@ scripts/repo-python scripts/prune-generated-artifacts.py --keep build/open-quest
 scripts/repo-python scripts/prune-generated-artifacts.py --keep build/open-question --apply
 ```
 
-Review the selection before applying. Keep source drafts and native evidence;
-noncanonical objects can normally be rebuilt. Do not remove the entire build
-or analysis tree. Preserve supplied game files, projects and game-specific Wine
+Review the selection before applying. The script stops if a manifest object or
+receipt is missing. On a partial cache, do not rebuild the graph just to prune
+it: remove only reviewed staging products whose canonical object and receipt
+are both present, and hash-check the retained files. Keep source drafts and
+native evidence; noncanonical objects can normally be rebuilt. Do not remove
+the entire build or analysis tree. Preserve supplied game files, projects and game-specific Wine
 state. Reuse Factory's pinned tools as described in [shared tools](SHARED_TOOLS.md).
 
 Documentation and cleanup with unchanged native inputs have zero affected exact
