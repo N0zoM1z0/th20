@@ -2841,7 +2841,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049EA70,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 14-byte std::invoke, original _Do_call call at 0x004A0C6E."
 0x0049EA80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0049EAE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0049EB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049EB40,compiler,EndingMessage,exclude,high,"docs/ENDING_MESSAGE_DISPATCH.md; Closure construction copies the PMR text, coordinate captures, and the Animation pointer."
 0x0049EB90,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 5 elements at stride 0x4, iterator 0x0040BC20."
 0x0049EBE0,compiler,EnemyData,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 16 elements at stride 0x4, iterator 0x0040BC20."
 0x0049EC30,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; EndingInf constructor writes vptr 0x00570244 at 0x0049EC61; complete 146-byte body.
@@ -2858,12 +2858,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049F390,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0049EA48; 49-byte wrapper calls 0x0049F0B0 and optionally sized delete(240).
 0x0049F3D0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 4107-byte body; 'bgm/th20_15' at original operand 0x004A003D, call 0x004A004C to 0x0054FD10; table 0x004A03DC (18 slots), table 0x004A0424 (4 slots); EH 0x005695BB."
 0x004A0440,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 326-byte body; receiver 0x005C4D40 loaded at 0x004A0477, call site 0x004A047C, th20::Graphics::request_scene."
-0x004A0590,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0590,authored,EndingMessage,authored,high,docs/ENDING_MESSAGE_DISPATCH.md; Advances the outer Timer only after a nonterminal interpreter step.
 0x004A05D0,authored,AsciiInf,authored,high,GPT61/EXACT-GAME-START-01; docs/GAME_STAGE_START_EXACT.md
 0x004A0600,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 876-byte body; game/ending.cpp:128 EndingMsgInf at 0x004A093B to 0x0049E980.
-0x004A0970,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0970,authored,EndingMessage,authored,high,docs/ENDING_MESSAGE_DISPATCH.md; Forwards the pending file operation through the EndingInf message member.
 0x004A0990,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 110-byte body; receiver 0x005C0698 loaded at 0x004A09ED, call 0x004A09F3 to th20::AsciiInf::clear_loading_animation at 0x004A05D0."
-0x004A0A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0A00,authored,EndingMessage,authored,high,"docs/ENDING_MESSAGE_DISPATCH.md; Worker entry uses the current ending scene, not the copied Worker argument."
 0x004A0A20,authored,InputState,authored,high,"REF-019; Physical input frame producer REF-006 establishes current word and thirty-two held counters; independent Ending VM and frame consumers gate the actual counter member on current bits. Original member thiscall, full uint32 result, RET4 and array-index anchor independently established. Valid receiver and indices 0..31; original OS polling and enclosing input controller remain unresolved. Bespoke input methods are distinct from their shared STL array-index callee."
 0x004A0A70,authored,ItemRewardPopupQueue,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00570248; complete 34-byte body.
 0x004A0AA0,authored,AsciiInf,authored,high,GPT61/EXACT-ASCII-TRANSITION-01; docs/ASCII_TRANSITION_ANIMATION_EXACT.md
@@ -2885,17 +2885,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A0DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0DE0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; update registration 0x004A061C, callback 0x004A0DE0, member 0x004A0440."
 0x004A0DF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0E90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0E90,authored,EndingMessage,authored,high,docs/ENDING_MESSAGE_DISPATCH.md; Returns the original first ending flag as a full word.
 0x004A0EB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0ED0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A0EF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0F10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004A0F30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A0F10,authored,EndingMessage,authored,high,docs/ENDING_MESSAGE_DISPATCH.md; Returns the original third ending flag as a full word.
+0x004A0F30,authored,EndingMessage,authored,high,docs/ENDING_MESSAGE_DISPATCH.md; Reads the requested resource before releasing and replacing the old buffer.
 0x004A0F90,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation wrapper forwards event 3 on the original receiver; complete 22-byte body; original call at 0x0049F4C2 in 0x0049F3D0.
 0x004A0FB0,authored,Graphics,authored,high,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md
 0x004A0FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004A1010,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/ending.cpp:170 EndingInf at 0x004A1014 to 0x0049E930.
-0x004A1070,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A1070,library,EndingMessage,exclude,high,docs/ENDING_MESSAGE_DISPATCH.md; Mutable C++ overload forwards both arguments to the CRT char search.
 0x004A1090,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; pair piecewise construction forwards the original tuple elements; complete 55-byte body; original call at 0x004A16A3 in 0x004A1630.
 0x004A10D0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; forward-list compressed pair initializes the default PMR resource and head value; complete 43-byte body; original call at 0x004A2D66 in 0x004A2D30.
 0x004A1100,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; ECL cache pair constructor binds the data pointer and constructs the PMR name; complete 70-byte body; original call at 0x004A7694 in 0x004A74D0.

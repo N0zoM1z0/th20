@@ -2615,3 +2615,14 @@ address,name,size,status,match_percent,unit,evidence
 0x004A8260,th20::EnemyState::tick,1258,matching,100.00,enemy_state_tick,docs/ENEMY_STATE_TICK.md
 0x004A5320,th20::EnemyPattern::advance,35,matching,100.00,enemy_pattern_advance,docs/ENEMY_STATE_TICK.md
 0x004AA250,th20::Enemy::check_life_phase,427,matching,100.00,enemy_check_life_phase,docs/ENEMY_STATE_TICK.md
+0x0049F3D0,th20::EndingMsgInf::execute_frame,4107,matching,100.00,ending_execute_frame,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0590,th20::EndingMsgInf::tick,53,matching,100.00,ending_message_tick,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0990,th20::EndingMsgInf::load_pending_file,110,matching,100.00,ending_load_animation,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0970,th20::EndingInf::load_next,22,matching,100.00,ending_load_next,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0A00,th20::ending_load_worker,18,matching,100.00,ending_load_worker,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0E90,th20::EndingInf::skip_locked,20,matching,100.00,ending_skip_locked,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0F10,th20::EndingInf::loading,23,matching,100.00,ending_loading,docs/ENDING_MESSAGE_DISPATCH.md
+0x004A0F30,th20::EndingInf::read_script,95,matching,100.00,ending_read_script,docs/ENDING_MESSAGE_DISPATCH.md
+0x0049F1E0,th20::EndingTextReady<true>::operator(),22,matching,100.00,ending_text_ready,docs/ENDING_MESSAGE_DISPATCH.md
+0x0049F200,th20::EndingRubyText::operator(),149,matching,100.00,ending_ruby_text_task,docs/ENDING_MESSAGE_DISPATCH.md
+0x0049F2A0,th20::EndingText::operator(),140,matching,100.00,ending_plain_text_task,docs/ENDING_MESSAGE_DISPATCH.md

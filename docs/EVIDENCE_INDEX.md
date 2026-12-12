@@ -1921,6 +1921,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) — exact 4,673-byte damage frame and timed phase, and typed callbacks.
 - [HitCtrl damage query](HIT_CTRL_DAMAGE_QUERY.md) — exact grouped damage query, PlayerShot bridges, callback table and iterator EH.
 - [Enemy State tick and life phase](ENEMY_STATE_TICK.md) — exact outer tick, facing table, Pattern clock and life-phase threshold.
+- [Ending message dispatcher](ENDING_MESSAGE_DISPATCH.md) — exact script, both dispatch tables, resource paths, text jobs and Worker handoff.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
 - [Gameplay and ECL implementation review](REFERENCE_GAMEPLAY_ECL_REVIEW.md)

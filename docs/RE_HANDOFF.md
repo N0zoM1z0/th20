@@ -1,15 +1,17 @@
 # TH20 reconstruction handoff
 
-The next open contribution on the Enemy State path is [mesh deformation at
-`0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation).
-The complete frame and damage path are exact. Compare the whole mesh body,
-including the radius-dependent conversion before the grid loop; the older
-source does not account for that interval. For a larger source-open owner,
-`0x0049F3D0` is the 4,107-byte resource and BGM dispatch with two tables and EH.
+Continue the [Ending owner](ENDING_MESSAGE_DISPATCH.md) from its exact script
+interpreter. The next substantial bodies are scene initialization at
+`0x004A0600` and the message constructor at `0x0049ECD0`, including their
+registration, resource ownership and animation setup. The Enemy path still
+has open [mesh deformation at `0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation).
 
 ## Latest verified checkpoints
 
-- The [Enemy State tick and life phase](ENEMY_STATE_TICK.md) are exact,
+- The [Ending dispatcher](ENDING_MESSAGE_DISPATCH.md) and related worker,
+  resource and text callbacks are exact. One new provider passed 17 complete
+  comparisons; both tables, EH and message path data matched.
+- `3586e5b8`: The [Enemy State tick and life phase](ENEMY_STATE_TICK.md) are exact,
   including the facing table and the folded Health threshold setter. The
   affected header closure and new provider passed 325 comparisons from 77
   objects.
