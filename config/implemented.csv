@@ -3068,3 +3068,11 @@ th20::FrontInf::resume_animation
 th20::Session::result_counter
 th20::Graphics::surface_animation_file
 th20::Session::set_result_counter
+th20::StoneMenuInfo::update
+th20::stone_menu_update_callback
+th20::Animation::set_rgb
+th20::AnimationHandle::interrupt_event4
+th20::AnimationHandle::render_position
+th20::AnimationHandle::script_position
+th20::PlayerRecord::clamped_field_54
+th20::PlayerRecord::stone_gauge_limit

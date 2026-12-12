@@ -109,6 +109,8 @@ struct PlayerRecord {
     std::int32_t clamped_field_44();
     std::int32_t clamped_field_4c();
     std::int32_t clamped_field_50();
+    std::int32_t clamped_field_54();
+    std::int32_t stone_gauge_limit();
     void add_field_4c_clamped(std::int32_t amount);
     std::int32_t clamped_field_48();
     std::int32_t clamped_field_b8();

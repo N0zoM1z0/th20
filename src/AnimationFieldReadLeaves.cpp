@@ -20,4 +20,12 @@ std::uint8_t NativeAnimationReadView::color_alpha_44c650() const {
 Vector3& NativeAnimationReadView::vector_484_44cb00() {
     return base.vector_484;
 }
+
+const Vector3& AnimationHandle::render_position() {
+    return reinterpret_cast<NativeAnimationReadView*>(resolve_or_resident_44cf10())->vector_484_44cb00();
+}
+
+const Vector3& AnimationHandle::script_position() {
+    return resolve_or_resident_44cf10()->position_ref();
+}
 }

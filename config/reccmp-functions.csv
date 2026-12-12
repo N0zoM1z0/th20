@@ -3070,3 +3070,11 @@ th20::FrontInf::resume_animation,0x004B87F0,function
 th20::Session::result_counter,0x004E66D0,function
 th20::Graphics::surface_animation_file,0x004E66F0,function
 th20::Session::set_result_counter,0x004E6940,function
+th20::StoneMenuInfo::update,0x005167B0,function
+th20::stone_menu_update_callback,0x0051B1D0,function
+th20::Animation::set_rgb,0x00450430,function
+th20::AnimationHandle::interrupt_event4,0x0051C6D0,function
+th20::AnimationHandle::render_position,0x0044CAE0,function
+th20::AnimationHandle::script_position,0x0044CB40,function
+th20::PlayerRecord::clamped_field_54,0x0051B8E0,function
+th20::PlayerRecord::stone_gauge_limit,0x0051B890,function

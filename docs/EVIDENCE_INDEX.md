@@ -78,7 +78,7 @@ not current facts when newer canonical units supersede them.
 - [Front drawing and signed numeric text](FRONT_DRAW_EXACT.md) — both complete draw members, feedback display, saved clock decoding, genuine Ascii buffers, signed numeric overloads and full charconv/EH support evidence.
 - [Front callback and resource enable protocol](FRONT_ENABLE_EXACT.md) — complete callback activation, seven/seven/two animation creation, viewport flags, live profile/progress paths, marker gate and handle cleanup.
 - [StoneMenu transition and configuration protocol](STONE_MENU_TRANSITION_EXACT.md) — complete three-mode transition and guarded configuration protocol, scalar handle layout, checked nine-slot inventory, one canonical shared event-four owner and complete Cursor exclusion query.
-- [StoneMenu update boundary](STONE_MENU_UPDATE_FRONTIER.md) — registered receiver, seven state entries, and the native startup paths of the 8,686-byte update.
+- [StoneMenu update reconstruction](STONE_MENU_UPDATE_FRONTIER.md) — 8,686-byte body, seven-slot dispatch, gauge data, and the 13-byte registration bridge.
 - [Front boss-profile marker](FRONT_PROFILE_MARKER_EXACT.md) — complete signed marker selection and handle spawn, four indexed stage script/marker groups and unchanged complete stage data.
 - [Ascii submission and grouped-score formatting](ASCII_SCORE_QUEUE_EXACT.md) — complete queue/shadow/character methods, grouped formatter, signed SDK conversion tables and EH support; the deeper C++17/20 copy chain remains open.
 - [Front displayed-score advance and publication](FRONT_SCORE_ADVANCE_EXACT.md) — complete mixed-width score progression, mutating continue snapshot, original bit-3 set/check sequence and typed result-HUD ownership.

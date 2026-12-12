@@ -2522,3 +2522,11 @@ address,name,size,status,match_percent,unit,evidence
 0x004E66D0,th20::Session::result_counter,17,matching,100.00,pause_result_counter,"docs/PAUSE_MENU_RECONSTRUCTION.md; Reads the signed Session counter at +0x78."
 0x004E66F0,th20::Graphics::surface_animation_file,20,matching,100.00,pause_surface_animation_file,"docs/PAUSE_MENU_RECONSTRUCTION.md; Returns the Graphics animation file at +0xB40."
 0x004E6940,th20::Session::set_result_counter,22,matching,100.00,pause_set_result_counter,"docs/PAUSE_MENU_RECONSTRUCTION.md; Writes the Session counter at +0x78."
+0x005167B0,th20::StoneMenuInfo::update,8686,matching,100.00,stone_menu_update_8686,"docs/STONE_MENU_UPDATE_FRONTIER.md; Complete 8716-byte contribution, all 435 relocations, and a separate 36-byte gauge palette."
+0x0051B1D0,th20::stone_menu_update_callback,13,matching,100.00,stone_menu_update_callback,docs/STONE_MENU_UPDATE_FRONTIER.md; Registered at 0x00519A17 with the unchanged StoneMenuInfo pointer.
+0x00450430,th20::Animation::set_rgb,48,matching,100.00,stone_menu_gauge_rgb,docs/STONE_MENU_UPDATE_FRONTIER.md; Updates the RGB lanes at +0x490 without changing alpha; StoneMenu state 7.
+0x0051C6D0,th20::AnimationHandle::interrupt_event4,22,matching,100.00,stone_menu_event4,docs/STONE_MENU_UPDATE_FRONTIER.md; Sends event 4 to the gauge at StoneMenuInfo+0xE0.
+0x0044CAE0,th20::AnimationHandle::render_position,26,matching,100.00,animation_handle_render_position,docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x484 vector through resolve_or_resident_44cf10.
+0x0044CB40,th20::AnimationHandle::script_position,26,matching,100.00,animation_handle_script_position,docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x2C vector through resolve_or_resident_44cf10.
+0x0051B8E0,th20::PlayerRecord::clamped_field_54,64,matching,100.00,player_record_clamped_field_54,"docs/STONE_MENU_UPDATE_FRONTIER.md; Clamps +0x54 to [1, 100] in place before the gauge computes the crop."
+0x0051B890,th20::PlayerRecord::stone_gauge_limit,16,matching,100.00,player_record_stone_gauge_limit,docs/STONE_MENU_UPDATE_FRONTIER.md; Native member returns the gauge denominator 5000.

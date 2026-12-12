@@ -18,6 +18,7 @@ struct StoneEnemyController {
     StoneEnemyController();
     ~StoneEnemyController();
     std::uint8_t byte_b0_value();
+    std::int32_t dominant_stone_class();
 };
 extern StoneEnemyController* process_stone_enemies;
 StoneEnemyController* stone_enemy_controller();

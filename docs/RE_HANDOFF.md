@@ -28,17 +28,24 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 credit. Source presence, origin and exactness are separate. There is no playable
 whole-game build. Use the commit prefix requested for the new session.
 
-## Current checkpoint — Pause menu dispatcher closed
+## Current checkpoint — StoneMenu update closed
+
+[`StoneMenuInfo::update`](STONE_MENU_UPDATE_FRONTIER.md) at `0x005167B0`
+is canonical exact: 8,686 body bytes, 8,716 compared bytes and 435
+relocations. The 36-byte gauge palette was checked separately. Four units
+passed on the two new providers, and the affected-header replay passed
+a further 2,096 units on 633 providers. The staged closure was installed
+and its receipts re-attested. The protected Enemy, Bullet, Animation and
+Pause dispatchers remain exact.
+
+Next: the 3,704-byte draw method at `0x005189C0`. Its private first build
+in `.analysis/gpt62-stone-menu-update/draw/` emits 3,699 bytes. Preserve
+native operand evaluation in the name-row expressions and the separate
+palette at `0x00574EEC`. The paired progress queries match privately,
+including shared lock-guard EH; they are not yet configured.
 
 [PauseInf::update_menu](PAUSE_MENU_RECONSTRUCTION.md) is canonical exact:
-10,889 body bytes, 10,992 compared bytes, and 544 relocations. The root,
-accessors, and cursor passed 26 strict comparisons; the installed header
-closure passed 1,110 more across 305 providers. The protected Enemy, Bullet
-and Animation dispatchers remain exact.
-
-Next: [StoneMenuInfo's 8,686-byte update](STONE_MENU_UPDATE_FRONTIER.md)
-at `0x005167B0`. Work from its seven-slot table and the age-gated entries
-for states 2 and 1 in that physical order.
+10,889 body bytes, 10,992 compared bytes, and 544 relocations.
 
 The [Enemy ECL dispatcher](ENEMY_41967_DISPATCH_STRICT_EXACT.md) is closed,
 including its tables, callback and string data, and complete EH.

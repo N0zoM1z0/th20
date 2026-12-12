@@ -28,6 +28,10 @@ struct AnimationHandle {
     void set_position_forward(const Vector3& position);
     Animation* find_child(std::int32_t identifier, std::int32_t ordinal);
     void interrupt(std::int32_t event);
+    void interrupt_event4();
+    // Both views use the resident animation when the handle cannot resolve.
+    const Vector3& render_position();
+    const Vector3& script_position();
     // Interrupts with EVENT + 7 (0x0051C6B0).
     void interrupt_plus_7(std::int32_t event);
     // Genuine distinct original 35B bridge to the 261B child-event/VM pass.

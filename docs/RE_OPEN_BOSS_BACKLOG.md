@@ -72,9 +72,10 @@ The [626-byte dialogue command and 156-byte allocator](FRONT_INF_DIALOGUE_COMMAN
 are separate open callees.
 
 The 10,889-byte [PauseInf menu dispatcher](PAUSE_MENU_RECONSTRUCTION.md)
-at `0x004E2260` is canonical exact. The next source-open update is the
-8,686-byte [StoneMenuInfo dispatcher](STONE_MENU_UPDATE_FRONTIER.md) at
-`0x005167B0`.
+at `0x004E2260` is canonical exact. The 8,686-byte
+[StoneMenuInfo dispatcher](STONE_MENU_UPDATE_FRONTIER.md) at `0x005167B0`
+is also canonical exact. The related 3,704-byte draw method at `0x005189C0`
+has a private first build and remains open.
 
 ## C. Smaller outstanding ABI and ownership frontiers
 

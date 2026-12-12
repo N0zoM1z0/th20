@@ -309,6 +309,8 @@ public:
     void interpolate_scale_range(std::int32_t duration, std::int32_t mode,
                                  const Vector2& from, const Vector2& to);
     void set_packed_color(std::uint32_t color);
+    void set_rgb(std::uint32_t color);
+    void crop_sprite(float x, float y, float width, float height);
     void set_secondary_color(std::uint32_t color);
     void set_color(std::uint8_t red, std::uint8_t green, std::uint8_t blue);
     void interpolate_color(std::int32_t duration, std::int32_t mode, const Color3& color);
