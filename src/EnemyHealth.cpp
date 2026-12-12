@@ -52,4 +52,5 @@ void EnemyHealth::set_scaled_health(std::uint32_t value) { scaled_health = value
 void EnemyHealth::set_scaled_enabled(std::uint32_t value) { flags.fields.scaled = value; }
 void EnemyHealth::set_initial(std::uint32_t value) { field_04 = value; }
 void EnemyHealth::set_phase(std::uint32_t value) { phase_health = value; }
+void EnemyHealth::set_threshold(std::uint32_t value) { threshold = value; }
 }

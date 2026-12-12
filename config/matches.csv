@@ -2612,3 +2612,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004C0480,th20::HitCtrlInf::query_damage,1707,matching,100.00,hit_ctrl_query_damage,docs/HIT_CTRL_DAMAGE_QUERY.md
 0x004BFCD0,th20::apply_shot_hit,131,matching,100.00,hit_ctrl_apply_shot_hit,docs/HIT_CTRL_DAMAGE_QUERY.md
 0x004BFD60,th20::apply_single_damage,126,matching,100.00,hit_ctrl_apply_single_damage,docs/HIT_CTRL_DAMAGE_QUERY.md
+0x004A8260,th20::EnemyState::tick,1258,matching,100.00,enemy_state_tick,docs/ENEMY_STATE_TICK.md
+0x004A5320,th20::EnemyPattern::advance,35,matching,100.00,enemy_pattern_advance,docs/ENEMY_STATE_TICK.md
+0x004AA250,th20::Enemy::check_life_phase,427,matching,100.00,enemy_check_life_phase,docs/ENEMY_STATE_TICK.md

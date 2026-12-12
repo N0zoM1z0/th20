@@ -3160,3 +3160,5 @@ th20::PlayerFeedback::remaining_after
 th20::HitCtrlInf::query_damage
 th20::apply_shot_hit
 th20::apply_single_damage
+th20::EnemyState::tick
+th20::EnemyPattern::advance

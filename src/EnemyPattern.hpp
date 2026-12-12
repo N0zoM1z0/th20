@@ -31,6 +31,7 @@ struct EnemyPattern {
     std::int32_t base_kind_value() const;
     void clear_counts();
     void on_secondary_damage();
+    void advance();
 };
 
 // The native value record has trivial construction from an existing

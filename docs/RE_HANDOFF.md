@@ -1,21 +1,24 @@
 # TH20 reconstruction handoff
 
-Continue the Enemy damage path with the outer State tick at `0x004A8260`.
-It calls the now-exact damage frame before `update_mesh`. The PE decodes to
-1,258 body bytes and a 1,280-byte contribution including the five-entry facing
-table. The earlier candidate lacked the NOP after the Pattern timer call;
-try separating that work from subsequent Timer maintenance, as in the exact
-damage frame. Native call and table notes are under `.analysis/gpt62-enemy-damage/`.
+The next open contribution on the Enemy State path is [mesh deformation at
+`0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation).
+The complete frame and damage path are exact. Compare the whole mesh body,
+including the radius-dependent conversion before the grid loop; the older
+source does not account for that interval. For a larger source-open owner,
+`0x0049F3D0` is the 4,107-byte resource and BGM dispatch with two tables and EH.
 
 ## Latest verified checkpoints
 
-- The [HitCtrl damage query](HIT_CTRL_DAMAGE_QUERY.md) and both PlayerShot
+- The [Enemy State tick and life phase](ENEMY_STATE_TICK.md) are exact,
+  including the facing table and the folded Health threshold setter. The
+  affected header closure and new provider passed 325 comparisons from 77
+  objects.
+- `dc66c5fe`: The [HitCtrl damage query](HIT_CTRL_DAMAGE_QUERY.md) and both PlayerShot
   callbacks are exact. All three units replay from one new provider; the owned
   table and EH match separately. No caller was rebuilt.
 - `2f5dfa28`: The [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md) is exact over all
   4,673 bytes; the timed phase helper and related Card, HUD and feedback leaves
-  also match. Life phase selection has source but not exact credit. The typed
-  callback fields changed the include closure, so this checkpoint replayed only
+  also match. The typed callback fields changed the include closure, so this checkpoint replayed only
   the affected 256 object profiles (1,172 comparisons), including the ECL
   dispatcher and its separately verified tables and unwind data.
 - `92c28241`: [StageClear](DIALOGUE_EXECUTE_FRAME_FRONTIER.md#opcode-21-stageclear)

@@ -36,13 +36,12 @@ application and the flash timer in one block, separate from phase-script
 selection. The health application itself uses the native subtraction assignment
 on `EnemyHealth`. No manual padding is included in the function.
 
-## Remaining work
+## Connected exact units
 
-- The timed phase `0x004AA400` is exact over 573 bytes. Its HUD and Card leaves
-  match independently. The life phase `0x004AA250` has maintained source, but
-  its skipped-record counter has no downstream reader and remains unmatched.
-- The [HitCtrl query](HIT_CTRL_DAMAGE_QUERY.md) and both callback bridges are
-  now exact. The next open caller is the outer State tick at `0x004A8260`.
+The timed phase `0x004AA400` is exact over 573 bytes, with its HUD and Card
+leaves matched separately. The [life phase and outer State tick](ENEMY_STATE_TICK.md)
+now match as well. The [HitCtrl query](HIT_CTRL_DAMAGE_QUERY.md) and both
+callback bridges have separate whole-function and owned-data comparisons.
 
 Run `scripts/repo-python scripts/compare-coff-function.py --unit enemy_damage_frame`
 for the complete body. The locked build emits no unwind contribution for this

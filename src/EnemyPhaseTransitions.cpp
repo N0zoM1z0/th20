@@ -41,13 +41,15 @@ const char* Enemy::check_timed_phase() {
 const char* Enemy::check_life_phase() {
     {
         state.health.set_phase(state.health.get_health());
-        state.health.set_initial(0);
+        state.health.set_threshold(0);
     }
+    // Each consumed record still advances the original traversal count.
+    [[maybe_unused]] int consumed = 0;
     for (auto& phase : state.phases) {
         if (phase.life >= 0) {
             {
                 state.health.set_phase(state.health.get_health() - phase.life);
-                state.health.set_initial(phase.life);
+                state.health.set_threshold(phase.life);
             }
             if (static_cast<std::int32_t>(state.health.get_health()) <= phase.life) {
                 if (state.field_284 != 0 && state.field_280 == session.clamped_field_1fc()) {
@@ -62,6 +64,7 @@ const char* Enemy::check_life_phase() {
             }
             break;
         }
+        ++consumed;
     }
     return nullptr;
 }

@@ -122,7 +122,6 @@ struct EnemyState {
     EnemyState();
     ~EnemyState();
     int initialize();
-    // Actual 4A8260 whole tick is retained as a private nonexact candidate.
     int tick();
     int advance_scripts();
     int update_damage();
