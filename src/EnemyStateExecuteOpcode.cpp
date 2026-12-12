@@ -654,6 +654,122 @@ int EnemyState::execute_opcode() {
         receiver->set_entity_flag_10(value);
         return 0;
     }
+    case 702: {
+        LaserType0Parameters laser;
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+
+        laser.commands = metadata->commands;
+        if (record->vector_40.z > 0.9f) {
+            laser.position = record->vector_40 + record->vector_34;
+            laser.position.z = 0.0f;
+        } else {
+            laser.position = position_ref() + record->vector_34;
+        }
+        laser.type = record->parameters.type;
+        laser.color = record->parameters.color;
+        laser.angle = normalize_angle(record->parameters.angle);
+        laser.speed = record->parameters.speed;
+        laser.initial_length = record->parameters.position.x;
+        laser.length = record->parameters.position.y;
+        laser.length_limit = record->parameters.position.z;
+        laser.width = metadata->field_14;
+        laser.flags = metadata->field_34;
+        laser.flags |= 1u;
+        laser.initial_sound = metadata->sound;
+        laser.motion_sound = metadata->alternate_sound;
+        laser.radial_offset = metadata->radial_spawn_offset;
+        laser.view_index = static_cast<std::int32_t>(field_2e8);
+
+        (void)context->laser_controller()->create_laser(0, &laser);
+        return 0;
+    }
+    case 703: {
+        LaserType1Parameters laser;
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+
+        laser.commands = metadata->commands;
+        if (record->vector_40.z > 0.9f) {
+            laser.position = record->vector_40 + record->vector_34;
+            laser.position.z = 0.0f;
+        } else {
+            laser.position = position_ref() + record->vector_34;
+        }
+        laser.type = record->parameters.type;
+        laser.color = record->parameters.color;
+        laser.angle = normalize_angle(record->parameters.angle);
+        laser.growth_speed = record->parameters.speed;
+        laser.length = record->parameters.position.x;
+        laser.length_limit = record->parameters.position.y;
+        laser.width = metadata->field_14;
+        laser.delay = static_cast<std::int32_t>(metadata->field_24);
+        laser.grow_time = static_cast<std::int32_t>(metadata->field_28);
+        laser.sustain_time = static_cast<std::int32_t>(metadata->field_2c);
+        laser.shrink_time = static_cast<std::int32_t>(metadata->field_30);
+        laser.flags = metadata->field_34;
+        laser.flags |= 2u;
+        laser.sound = metadata->sound;
+        laser.alternate_sound = metadata->alternate_sound;
+        laser.radial_offset = metadata->radial_spawn_offset;
+        // Read the handle before loading the current LaserController.
+        laser.handle = static_cast<std::uint32_t>(integer_argument(1));
+        laser.view_index = static_cast<std::int32_t>(field_2e8);
+
+        (void)context->laser_controller()->create_laser(1, &laser);
+        return 0;
+    }
+    case 713: {
+        LaserType3Parameters laser;
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+
+        laser.commands = metadata->commands;
+        if (record->vector_40.z > 0.9f) {
+            laser.position = record->vector_40 + record->vector_34;
+            laser.position.z = 0.0f;
+        } else {
+            laser.position = position_ref() + record->vector_34;
+        }
+        laser.field_2c = record->parameters.color;
+        laser.angle = normalize_angle(record->parameters.angle);
+        laser.field_34 = metadata->field_24;
+        laser.field_24 = metadata->field_14;
+        laser.field_20 = record->parameters.position.z;
+        laser.field_30 = metadata->radial_spawn_offset;
+        laser.handle = static_cast<std::uint32_t>(integer_argument(1));
+        laser.view_index = static_cast<std::int32_t>(field_2e8);
+
+        (void)context->laser_controller()->create_laser(3, &laser);
+        return 0;
+    }
+    case 711: {
+        LaserType2Parameters laser;
+        const auto selector = integer_argument(0);
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+
+        laser.commands = metadata->commands;
+        if (record->vector_40.z > 0.9f) {
+            laser.position = record->vector_40 + record->vector_34;
+            laser.position.z = 0.0f;
+        } else {
+            laser.position = position_ref() + record->vector_34;
+        }
+        laser.type = record->parameters.type;
+        laser.color = record->parameters.color;
+        laser.angle = normalize_angle(record->parameters.angle);
+        laser.speed = record->parameters.speed;
+        laser.width = metadata->field_14;
+        laser.count = metadata->field_24;
+        laser.flags.word |= 1u;
+        laser.sound = metadata->sound;
+        laser.motion_sound = metadata->alternate_sound;
+        laser.radial_offset = metadata->radial_spawn_offset;
+        laser.view_index = static_cast<std::int32_t>(field_2e8);
+
+        (void)context->laser_controller()->create_laser(2, &laser);
+        return 0;
+    }
     // Native opcode 569 selects the shared epilogue directly (jump-table
     // index 173 at 0x004963DF); it performs no operand or owner access.
     case 569:
@@ -747,8 +863,6 @@ int EnemyState::execute_opcode() {
     if (execute_enemy_laser_lookup_opcode(*this, opcode))
         return 0;
     if (execute_enemy_laser_mutation_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_laser_opcode(*this, opcode))
         return 0;
     if (execute_enemy_bullet_cancel_opcode(*this, opcode))
         return 0;

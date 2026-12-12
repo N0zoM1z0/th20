@@ -159,7 +159,28 @@ closure passes all 267 prior units in 67 objects. Bullet's separate
 emitted code, data and relocations are unchanged beyond object metadata.
 Private proof: `.analysis/gpt62-enemy-dispatch/position-curve-stage/`.
 
-The current 13,432-byte split root is not an exact dispatcher. Next:
-move the 2,699 native bytes of the four Laser construction cases into
-the parent, keeping their separate parameter lifetimes, pair access and
-late handle reads.
+## Inline Laser creation cases 702, 703, 713 and 711
+
+The four Laser creation bodies (2,699 native bytes) now live in the
+dispatcher in native order. Structured bindings over `writable_shot`
+restore both pairs of move/get calls; the pinned build emits all 62
+direct call roles in order. The four paths use the native 0.9f position
+gate, and types 1 and 3 evaluate the handle before reading the current
+Context. The native post-factory result stores on those two paths test
+locals initialized to null and never reassigned. They do not write a
+VM destination in this executable.
+
+The native unwind map at `0x005AA728` starts with the opcode-600
+`ShotMetadata` destructor, then the Laser types 0, 1, 3 and 2. The
+16,312-byte rebuilt root has the four Laser funclets in that order,
+but not the earlier metadata state or the native frame and tables.
+The pinned STL also inlines the internal forwarding call in both pair
+getters (8/11 bytes instead of the native 17/20). Their receiver and
+outer call order are known; their bodies are not exact.
+
+The scoped check is `scripts/verify-enemy-laser-opcode-source.py --object
+build/gpt62-enemy-dispatch/EnemyStateExecuteOpcode.obj`. It reads the PE
+directly and rejects the old split root. Only the root and Laser helper
+were rebuilt; no configured exact unit consumes the changed inputs.
+Next: restore opcode 600 at `0x00492434` to recover the missing unwind
+state, then continue into the shared 609–612 command construction body.

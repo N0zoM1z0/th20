@@ -1,5 +1,11 @@
 # CORE/RECON-1143/1144 — natural-C++ source fragments for Enemy ECL Laser opcodes 702, 703, 711 and 713
 
+The four creation cases below have since moved to
+`EnemyState::execute_opcode`. See
+[the dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-laser-creation-cases-702-703-713-and-711)
+for current source and verification. The following records the earlier
+helper checkpoint.
+
 The maintained source now contains `execute_enemy_laser_opcode(EnemyState&, opcode)` in `src/EnemyStateLaserOpcode.cpp` for four original large Enemy ECL Laser branches. This helper is a source-organization fragment for eventual integration into `EnemyState::execute_opcode()`; it is **not** claimed to be a separate original native function, and it does not define or replace the 41,967-byte parent.
 
 ## Original native branch proof

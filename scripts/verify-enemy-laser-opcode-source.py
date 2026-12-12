@@ -1,66 +1,88 @@
 #!/usr/bin/env python3
-"""Check maintained Enemy Laser opcode fragments against original CFG evidence."""
-from __future__ import annotations
-
-import json
+"""Check the four inline Laser creation cases against the locked PE."""
+import argparse
+import re
+import struct
+import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-AUDIT = ROOT / ".analysis/core716-enemy-41967-Laser-opcode-native-case-CFG.json"
-SOURCE = ROOT / "src/EnemyStateLaserOpcode.cpp"
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from pefile import PE
 
-EXPECTED = {
-    702: ("0x4944c7", 153, 15, "0x4944cd", "0x47c130", "0x494766", "0x47c4b0"),
-    703: ("0x494771", 176, 16, "0x494777", "0x47c030", "0x494a79", "0x47c490"),
-    711: ("0x494ce7", 141, 15, "0x494ced", "0x48b650", "0x494f47", "0x48b8b0"),
-    713: ("0x494a84", 137, 16, "0x494a8a", "0x48b5b0", "0x494cdc", "0x48b890"),
-}
+from project import ROOT, verified_target
+
+# Native hot-case order, with the body end at the next native case head.
+CASES = (
+    (702, 0, 0x4944C7, 0x494771, 153, 0x47C130, 0x47C4B0),
+    (703, 1, 0x494771, 0x494A84, 176, 0x47C030, 0x47C490),
+    (713, 3, 0x494A84, 0x494CE7, 137, 0x48B5B0, 0x48B890),
+    (711, 2, 0x494CE7, 0x494F52, 141, 0x48B650, 0x48B8B0),
+)
+
+# Each entry independently names the ABI role and the native owner.
+COMMON = (
+    (0x4AB080, '?integer_argument@EnemyState@th20'),
+    (0x498B80, '?writable_shot@EnemyState@th20'),
+    (0x40B280, '??$<move>@AAU?$pair@PAUEnemyQueuedRecord'),
+    (0x48B180, '??$get@$0A@PAUEnemyQueuedRecord'),
+    (0x40B280, '??$<move>@AAU?$pair@PAUEnemyQueuedRecord'),
+    (0x48B160, '??$get@$00PAUEnemyQueuedRecord'),
+    (0x47C570, '??4?$vector@UBulletCommand@th20'),
+    (0x429570, '??HVector3@th20'),
+    (0x499350, '?position_ref@EnemyState@th20'),
+    (0x429570, '??HVector3@th20'),
+    (0x438540, '?normalize_angle@th20'),
+)
 
 
 def main() -> None:
-    audit = json.loads(AUDIT.read_text(encoding="utf8"))
-    assert audit["original_PE_SHA256"] == (
-        "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
-    )
-    assert audit["all_174_original_switch_pointer_pe_HIGHLOW_verified"] is True
-    entries = {entry["opcode"]: entry for entry in audit[
-        "original_laser_opcodes_typed_and_independently_native_verified"
-    ]}
-    source = SOURCE.read_text(encoding="utf8")
-    for opcode, expected in EXPECTED.items():
-        entry = entries[opcode]
-        head, instructions, calls, ctor_site, ctor_target, dtor_site, dtor_target = expected
-        assert entry["original_case_entry"].lower() == head
-        assert entry["actual_reachable_original_instructions"] == instructions
-        assert entry["actual_direct_E8"] == calls
-        assert entry["original_ctor_E8_site"].lower() == ctor_site
-        assert entry["physical_verified_laser_constructor"].lower() == ctor_target
-        assert entry["original_dtor_E8_site"].lower() == dtor_site
-        assert entry["physical_verified_laser_destructor"].lower() == dtor_target
-        assert f"case {opcode}:" in source
-        factory_type = {702: 0, 703: 1, 711: 2, 713: 3}[opcode]
-        assert f"create_laser({factory_type}, &laser)" in source
-        print(f"PASS original opcode {opcode}: {instructions} CFG heads, {calls} E8, ctor/dtor pair; natural C++ factory path")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--object', type=Path, help='also check the pinned MSVC dispatcher object')
+    args = parser.parse_args()
+    pe = PE(data=verified_target()[0])
+    base = pe.OPTIONAL_HEADER.ImageBase
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    source = (ROOT / 'src/EnemyStateExecuteOpcode.cpp').read_text()
+    actual_calls = None
+    if args.object:
+        dump = subprocess.check_output(['objdump', '-drw', str(args.object)], text=True)
+        marker = '00000000 <?execute_opcode@EnemyState@th20@@QAEHXZ>:'
+        assert marker in dump, f'{args.object}: no dispatcher body'
+        body = dump.split(marker, 1)[1].split('Disassembly of section', 1)[0]
+        actual_calls = re.findall(r'DISP32\s+(\S+)', body)
 
-    for required in (
-        "state.writable_shot(",
-        "laser.commands = metadata.commands;",
-        "state.context->laser_controller()->create_laser(",
-        "LaserType0Parameters", "LaserType1Parameters",
-        "LaserType2Parameters", "LaserType3Parameters",
-        "laser.count = metadata.field_24;",
-        "laser.flags.word = 1u;",
-        "laser.field_2c = record.parameters.color;",
-        "laser.field_34 = metadata.field_24;",
-        "laser.field_24 = metadata.field_14;",
-        "laser.field_20 = record.parameters.position.z;",
-        "laser.field_30 = metadata.field_00;",
-        "laser.handle = static_cast<std::uint32_t>(state.integer_argument(1))",
-    ):
-        assert required in source, required
-    print("PASS shared queued-shot COW, PMR command copy, typed parameter lifetimes and Context Laser factory")
-    print("PASS original parent boundary remains inline-fragment only; no fake standalone native mapping")
+    previous_case_end = 0
+    for opcode, laser_type, start, end, heads, ctor, dtor in CASES:
+        selector = pe.get_data(0x4966B8 - base + opcode - 300, 1)[0]
+        pointer = pe.get_data(0x496400 - base + selector * 4, 4)
+        assert struct.unpack('<I', pointer) == (start,)
+        insns = list(md.disasm(pe.get_data(start - base, end - start), start))
+        assert len(insns) == heads and insns[-1].address + insns[-1].size == end
+        assert insns[-1].mnemonic == 'jmp' and int(insns[-1].op_str, 16) == 0x4963DF
+        native_calls = [int(i.op_str, 16) for i in insns if i.mnemonic == 'call']
+        roles = [(ctor, f'??0LaserType{laser_type}Parameters@th20'), *COMMON]
+        if laser_type in (1, 3):
+            roles.append(COMMON[0])
+        roles += [(0x41CA90, '?laser_controller@Context@th20'),
+                  (0x4D47F0, '?create_laser@LaserController@th20'),
+                  (dtor, f'??1LaserType{laser_type}Parameters@th20')]
+        assert native_calls == [address for address, _ in roles], opcode
+        assert [i.op_str for i in insns if i.mnemonic == 'comiss'] == ['xmm0, dword ptr [0x56fc00]']
+        assert pe.get_data(0x56FC00 - base, 4) == struct.pack('<f', 0.9)
+        case = source.split(f'case {opcode}: {{', 1)[1].split('\n    case ', 1)[0]
+        assert f'create_laser({laser_type}, &laser)' in case
+        print(f'PASS original opcode {opcode}: {heads} CFG heads, {len(roles)} E8, {end - start} bytes')
+        if actual_calls is not None:
+            candidates = [i for i, symbol in enumerate(actual_calls) if symbol.startswith(roles[0][1])]
+            assert len(candidates) == 1, (opcode, candidates)
+            start_index, = candidates
+            assert start_index >= previous_case_end, opcode
+            previous_case_end = start_index + len(roles)
+            emitted = actual_calls[start_index:previous_case_end]
+            names = [symbol for _, symbol in roles]
+            assert len(emitted) == len(names) and all(a.startswith(b) for a, b in zip(emitted, names)), (opcode, emitted)
+            print(f'PASS dispatcher opcode {opcode}: {len(roles)} ordered COFF call roles')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

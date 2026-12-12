@@ -676,7 +676,6 @@ def main() -> None:
     assert 'receiver->set_entity_flag_10(value)' in root
     assert 'return 1;' in root
     assert 'return 0;' in root
-    assert 'if (execute_enemy_laser_opcode(*this, opcode))' in root
     assert 'execute_enemy_animation_spawn_opcode(*this, opcode)' in root
     assert 'execute_enemy_fog_opcode(*this, opcode)' in root
     assert 'execute_enemy_membership_opcode(*this, opcode)' in root
@@ -1284,17 +1283,12 @@ def main() -> None:
     assert 'PASS original Enemy opcode 621: 346B / 70 x86 / 7 E8' in mesh_source_audit.stdout
     print(mesh_source_audit.stdout,end='')
 
-    laser_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-laser-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    laser_case_counts=((702,682,153,15),(703,787,176,16),(711,619,141,15),(713,611,137,16))
-    for opcode,byte_count,heads,calls in laser_case_counts:
-        assert f'PASS original opcode {opcode}: {heads} CFG heads, {calls} E8' in laser_source_audit.stdout
-    assert sum(row[1] for row in laser_case_counts)==2699
-    assert sum(row[2] for row in laser_case_counts)==607
-    assert sum(row[3] for row in laser_case_counts)==62
-    print(laser_source_audit.stdout,end='')
-    print('PASS native Laser case family totals: 2699B / 607 instruction heads / 62 E8 calls')
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-laser-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
+    assert 'src/EnemyStateLaserOpcode.cpp' in HOST_SOURCES
+    assert 'src/LaserParameters.cpp' in HOST_SOURCES
 
     shot_source_audit=subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-shot-command-opcode-source.py')],
@@ -1399,72 +1393,6 @@ def main() -> None:
     assert 'animation_spawn_flags == 0u' in root_test_source
     assert 'src/MeshResourceAccess.cpp' in HOST_SOURCES
     print('PASS natural C++ Enemy mesh 621 COFF helper preserves all seven ordered allocator/operand/Angle/RenderMesh relocations')
-
-    # Verify the full natural-C++ Laser helper call sequence, including each
-    # real parameter constructor/destructor, writable-shot COW selection,
-    # PMR command copy, late handle reads, Context lookup and factory handoff.
-    laser_object=ROOT/'build/core223-canonical/EnemyStateLaserOpcode.obj'
-    laser_dump=subprocess.run(['objdump','-dr',str(laser_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    laser_marker='00000000 <?execute_enemy_laser_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert laser_marker in laser_dump
-    laser_function=laser_dump.split(laser_marker,1)[1].split('Disassembly of section',1)[0]
-    laser_calls=re.findall(r'DISP32\s+([^\r\n]+)',laser_function)
-    expected_laser_calls=[
-        '??0LaserType0Parameters@th20',
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '??4?$vector@UBulletCommand@th20',
-        '??HVector3@th20',
-        '?position_ref@EnemyState@th20',
-        '??HVector3@th20',
-        '?normalize_angle@th20',
-        '?laser_controller@Context@th20',
-        '?create_laser@LaserController@th20',
-        '??1LaserType0Parameters@th20',
-        '??0LaserType1Parameters@th20',
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '??4?$vector@UBulletCommand@th20',
-        '??HVector3@th20',
-        '?position_ref@EnemyState@th20',
-        '??HVector3@th20',
-        '?normalize_angle@th20',
-        '?integer_argument@EnemyState@th20',
-        '?laser_controller@Context@th20',
-        '?create_laser@LaserController@th20',
-        '??1LaserType1Parameters@th20',
-        '??0LaserType2Parameters@th20',
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '??4?$vector@UBulletCommand@th20',
-        '??HVector3@th20',
-        '?position_ref@EnemyState@th20',
-        '??HVector3@th20',
-        '?normalize_angle@th20',
-        '?laser_controller@Context@th20',
-        '?create_laser@LaserController@th20',
-        '??1LaserType2Parameters@th20',
-        '??0LaserType3Parameters@th20',
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '??4?$vector@UBulletCommand@th20',
-        '??HVector3@th20',
-        '?position_ref@EnemyState@th20',
-        '??HVector3@th20',
-        '?normalize_angle@th20',
-        '?integer_argument@EnemyState@th20',
-        '?laser_controller@Context@th20',
-        '?create_laser@LaserController@th20',
-        '??1LaserType3Parameters@th20',
-        '@__security_check_cookie@4',
-    ]
-    assert len(laser_calls)==len(expected_laser_calls),laser_calls
-    for actual,expected in zip(laser_calls,expected_laser_calls):
-        assert expected in actual,(actual,expected)
-    assert 'src/EnemyStateLaserOpcode.cpp' in HOST_SOURCES
-    assert 'src/LaserParameters.cpp' in HOST_SOURCES
-    print('PASS natural C++ Laser 702/703/711/713 COFF helper preserves all 47 ordered constructor/selector/vector/position/normalize/Context/factory relocations')
 
     # The native 324 case calls each selected/fallback position getter twice,
     # with a destination lookup after each component. Verify the natural C++
