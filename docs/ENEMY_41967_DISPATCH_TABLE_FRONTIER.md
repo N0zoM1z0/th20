@@ -276,7 +276,26 @@ controller before reading operand zero.
 The final movement batch preserves all 84 native direct call roles and
 both scalar field stores. The four fixed-slot growth guards use the
 native `JA`, distinct from the dynamic unsigned `JB` guard. Only the
-dispatcher was rebuilt, with no affected canonical units. The 23,004-byte
-root remains nonexact. Next: give the remaining split families explicit
-labels in one switch. Its zero-exit cases can then use `break` to share the
-native zero-return path rather than each generating an extra instruction.
+dispatcher was rebuilt, with no affected canonical units. That checkpoint
+emitted 23,004 COFF bytes.
+
+## One primary switch and a shared zero exit
+
+The root now selects all 224 active opcodes in a single switch. The emitted
+range check subtracts 300 and tests the unsigned bound 703; the resulting
+704-byte selector distinguishes all active and default opcodes exactly as
+the PE does. All 105 former pre- and post-switch helper routes select their
+assigned helper through that table. Opcode 569 and all other default
+values take the same exit as the ordinary movement cases. In particular,
+418/419 and 420/422 now end in `CALL/NOP/JMP` rather than zeroing EAX locally.
+
+The 22,848-byte COFF contribution has 98 destinations, not the native 174:
+16 current destinations still merge separate native groups. The 76-byte
+FuncInfo and unwind map still compare equal with all six relocations
+resolved by destructor role, even though some COFF cleanup labels changed.
+No affected exact unit required replay. The table, stack homes, cleanup
+code and remaining split bodies still prevent whole-parent exactness.
+
+Private proof: `.analysis/gpt62-enemy-dispatch/single-switch-stage/`.
+Next: recover the 572-byte queued-copy case 614 and replace its split
+route with the native ordered list-growth and record-assignment paths.

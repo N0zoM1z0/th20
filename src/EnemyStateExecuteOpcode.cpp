@@ -98,25 +98,6 @@ int EnemyState::execute_opcode() {
     // borrowed; no instruction or operand copy is introduced here.
     const auto& instruction = *entity->current_instruction();
     const auto opcode = static_cast<std::int32_t>(instruction.opcode);
-    if (static_cast<std::uint32_t>(opcode - 300) > 703u)
-        return 0;
-
-    if (execute_enemy_pattern_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_control_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_dynamic_parameter_opcode(*this, opcode))
-        return 0;
-    std::int32_t controller_result = 0;
-    if (execute_enemy_controller_management_opcode(*this, opcode, controller_result))
-        return controller_result;
-    if (execute_enemy_time_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_card_opcode(*this, opcode))
-        return 0;
-    std::int32_t frontend_result = 0;
-    if (execute_enemy_frontend_opcode(*this, opcode, frontend_result))
-        return frontend_result;
 
     // Native switch case 0 dispatches the five direct spawn opcodes through
     // the recovered 653-byte EnemyState::spawn_from_opcode leaf.
@@ -127,7 +108,7 @@ int EnemyState::execute_opcode() {
     case 309: case 310: case 311: case 312:
         if (!context->enemy_controller()->selected(0))
             return spawn_from_opcode();
-        return 0;
+        break;
     // Native case 2 is the complete animation-link creation operation.
     case 303:
         return spawn_animation();
@@ -156,7 +137,7 @@ int EnemyState::execute_opcode() {
         auto& link = animations[index];
         const std::int32_t event = integer_argument(1);
         link.handle.interrupt(event);
-        return 0;
+        break;
     }
     case 318:
         return execute_enemy_animation_spawn_primary_from_field(*this);
@@ -172,7 +153,7 @@ int EnemyState::execute_opcode() {
         return execute_enemy_animation_flags_opcode(*this, opcode);
     case 424:
         flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
-        return 0;
+        break;
     case 427: {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(movements.size()) - 1; ++index) {
             // The native loop evaluates the slot-zero access and reacquires
@@ -186,11 +167,11 @@ int EnemyState::execute_opcode() {
         movements[0].motion.set_position(enemy_position_zero_tangent);
         movements[0].motion.set_motion_vector(enemy_position_zero_tangent);
         movements[0].motion.select_linear();
-        return 0;
+        break;
     }
     case 448:
         field_44 = integer_argument(0);
-        return 0;
+        break;
     case 400: case 402: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 400 ? field_44 : 1);
         if (slot >= movements.size())
@@ -204,7 +185,7 @@ int EnemyState::execute_opcode() {
             motion.set_position_y(y);
         motion.select_linear();
         combine_movements();
-        return 0;
+        break;
     }
     case 416: case 417: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 416 ? field_44 : 1);
@@ -215,7 +196,7 @@ int EnemyState::execute_opcode() {
         motion.position_ref().y += float_argument(1);
         motion.position_ref().z += float_argument(2);
         combine_movements();
-        return 0;
+        break;
     }
     case 401: case 403: case 436: case 437: {
         const auto slot = static_cast<std::uint32_t>(
@@ -228,7 +209,7 @@ int EnemyState::execute_opcode() {
         float y = float_argument(3);
         if (integer_argument(0) <= 0) {
             curve.stop();
-            return 0;
+            break;
         }
 
         if (instruction.opcode == 436 || instruction.opcode == 437) {
@@ -248,7 +229,7 @@ int EnemyState::execute_opcode() {
         curve.set_end(Vector3(end_x, end_y, 0.0f));
         curve.reset_timer();
         motion.select_linear();
-        return 0;
+        break;
     }
     case 434: case 435: case 438: case 439: {
         const auto slot = static_cast<std::uint32_t>(
@@ -261,7 +242,7 @@ int EnemyState::execute_opcode() {
         float y = float_argument(4);
         if (integer_argument(0) <= 0) {
             curve.stop();
-            return 0;
+            break;
         }
 
         if (instruction.opcode == 438 || instruction.opcode == 439) {
@@ -282,7 +263,7 @@ int EnemyState::execute_opcode() {
         curve.set_end(Vector3(end_x, end_y, 0.0f));
         curve.reset_timer();
         motion.select_linear();
-        return 0;
+        break;
     }
     case 425: case 426: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 425 ? field_44 : 1);
@@ -310,7 +291,7 @@ int EnemyState::execute_opcode() {
         curve.set_end(Vector3(end_x, end_y, 0.0f));
         curve.reset_timer();
         motion.select_linear();
-        return 0;
+        break;
     }
     case 404: case 406: case 428: case 430: {
         const auto slot = static_cast<std::uint32_t>(
@@ -330,7 +311,7 @@ int EnemyState::execute_opcode() {
         if (speed > missing_motion_endpoint)
             motion.set_speed(speed);
         motion.select_linear();
-        return 0;
+        break;
     }
     case 405: case 407: case 429: case 431: {
         const auto slot = static_cast<std::uint32_t>(
@@ -346,7 +327,7 @@ int EnemyState::execute_opcode() {
         if (integer_argument(0) <= 0) {
             heading.stop();
             speed.stop();
-            return 0;
+            break;
         }
 
         const int mode = integer_argument(1);
@@ -379,7 +360,7 @@ int EnemyState::execute_opcode() {
         heading.begin(duration, mode, start.x, target.x);
         speed.begin(duration, mode, start.y, target.y);
         motion.select_linear();
-        return 0;
+        break;
     }
     case 440: case 442: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 440 ? field_44 : 1);
@@ -393,7 +374,7 @@ int EnemyState::execute_opcode() {
         }
         motion.set_angle(angle);
         motion.select_linear();
-        return 0;
+        break;
     }
     case 441: case 443: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 441 ? field_44 : 1);
@@ -404,7 +385,7 @@ int EnemyState::execute_opcode() {
         float angle = float_argument(2);
         if (integer_argument(0) <= 0) {
             heading.stop();
-            return 0;
+            break;
         }
 
         const int mode = integer_argument(1);
@@ -425,7 +406,7 @@ int EnemyState::execute_opcode() {
         angle = angle_difference(angle, start) + start;
         heading.begin(integer_argument(0), mode, start, angle);
         motion.select_linear();
-        return 0;
+        break;
     }
     case 444: case 446: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 444 ? field_44 : 1);
@@ -436,7 +417,7 @@ int EnemyState::execute_opcode() {
         if (speed > missing_motion_endpoint)
             motion.set_speed(speed);
         motion.select_linear();
-        return 0;
+        break;
     }
     case 445: case 447: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 445 ? field_44 : 1);
@@ -449,7 +430,7 @@ int EnemyState::execute_opcode() {
         const float start = motion.speed();
         if (integer_argument(0) <= 0) {
             speed.stop();
-            return 0;
+            break;
         }
         const int mode = integer_argument(1);
         if (mode != 7)
@@ -458,7 +439,7 @@ int EnemyState::execute_opcode() {
             target = target > missing_motion_endpoint ? target : 0.0f;
         speed.begin(integer_argument(0), mode, start, target);
         motion.select_linear();
-        return 0;
+        break;
     }
     case 408: case 410: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 408 ? field_44 : 1);
@@ -482,7 +463,7 @@ int EnemyState::execute_opcode() {
         motion.select_orbit();
         motion.update_position_from_state();
         combine_movements();
-        return 0;
+        break;
     }
     case 409: case 411: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 409 ? field_44 : 1);
@@ -509,7 +490,7 @@ int EnemyState::execute_opcode() {
         if (duration <= 0) {
             speed.stop();
             orbit.stop();
-            return 0;
+            break;
         }
 
         speed.set_duration(duration);
@@ -532,7 +513,7 @@ int EnemyState::execute_opcode() {
         motion.select_orbit();
         motion.update_position_from_state();
         combine_movements();
-        return 0;
+        break;
     }
     case 418: case 419: {
         const auto slot = instruction.opcode == 418 ? 0u : 1u;
@@ -547,7 +528,7 @@ int EnemyState::execute_opcode() {
             motion.set_motion_y(y);
         motion.update_position_from_state();
         combine_movements();
-        return 0;
+        break;
     }
     case 420: case 422: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 420 ? field_44 : 1);
@@ -578,7 +559,7 @@ int EnemyState::execute_opcode() {
         motion.select_elliptic();
         motion.update_position_from_state();
         combine_movements();
-        return 0;
+        break;
     }
     case 421: case 423: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 421 ? field_44 : 1);
@@ -615,7 +596,7 @@ int EnemyState::execute_opcode() {
             speed.stop();
             orbit.stop();
             ellipse.stop();
-            return 0;
+            break;
         }
 
         speed.set_duration(duration);
@@ -648,7 +629,7 @@ int EnemyState::execute_opcode() {
         motion.select_elliptic();
         motion.update_position_from_state();
         combine_movements();
-        return 0;
+        break;
     }
     case 412: case 413: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 412 ? field_44 : 1);
@@ -712,7 +693,7 @@ int EnemyState::execute_opcode() {
         speed.set_end(end.y);
         speed.reset_timer();
         motion.select_linear();
-        return 0;
+        break;
     }
     case 414: {
         if (movements.size() <= 0u)
@@ -720,7 +701,7 @@ int EnemyState::execute_opcode() {
         auto& motion = movements[0].motion;
         auto* target = context->enemy_controller()->selected(0);
         motion.set_position(target->position_ref());
-        return 0;
+        break;
     }
     case 415: {
         if (movements.size() <= 1)
@@ -728,7 +709,7 @@ int EnemyState::execute_opcode() {
         auto& motion = movements[1].motion;
         auto* target = context->enemy_controller()->selected(0);
         motion.set_position(target->position_ref());
-        return 0;
+        break;
     }
     case 432: {
         if (movements.size() <= 0u)
@@ -737,7 +718,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         auto* target = controller->find(integer_argument(0));
         motion.set_position(target->position_ref());
-        return 0;
+        break;
     }
     case 433: {
         if (movements.size() <= 1)
@@ -746,7 +727,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         auto* target = controller->find(integer_argument(0));
         motion.set_position(target->position_ref());
-        return 0;
+        break;
     }
     case 344:
         return execute_enemy_has_selected_identifier_opcode(*this);
@@ -769,7 +750,7 @@ int EnemyState::execute_opcode() {
     case 613:
         context->bullet_controller()->cancel_all(0);
         context->laser_controller()->cancel_all(1, 0);
-        return 0;
+        break;
     case 615: {
         const float radius = float_argument(0);
         auto* bullets = context->bullet_controller();
@@ -778,7 +759,7 @@ int EnemyState::execute_opcode() {
         auto* lasers = context->laser_controller();
         auto& laser_center = position_ref();
         lasers->cancel_near(laser_center, radius, 0, 1);
-        return 0;
+        break;
     }
     case 1001: {
         auto* controller = stone_enemy_controller();
@@ -788,7 +769,7 @@ int EnemyState::execute_opcode() {
         flags.word_04 |= 0x40000000u;
         const auto selection = static_cast<std::uint32_t>(integer_argument(0));
         flags.word_08 = (flags.word_08 & ~3u) | (selection & 3u);
-        return 0;
+        break;
     }
     // Native case 74 / opcode 524 reads its operand before loading the
     // published GameController owner, then preserves the full signed value
@@ -798,7 +779,7 @@ int EnemyState::execute_opcode() {
         current_game_controller->set_field_34(static_cast<std::uint32_t>(value));
         field_280 = value;
         field_284 = 0;
-        return 0;
+        break;
     }
     // Native case 120 / opcode 575 captures Player zero before reading the
     // operand, then invokes the bit-10 setter on that saved receiver. The
@@ -807,7 +788,7 @@ int EnemyState::execute_opcode() {
         Player* receiver = player(0);
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         receiver->set_entity_flag_10(value);
-        return 0;
+        break;
     }
     case 514: {
         const char* phase_name = reinterpret_cast<const char*>(&instruction) + 0x20;
@@ -861,14 +842,14 @@ int EnemyState::execute_opcode() {
             receiver->configure_phase(static_cast<std::uint32_t>(index), life,
                                       time, phase_name);
         }
-        return 0;
+        break;
     }
     case 521: {
         const char* timeout_name = reinterpret_cast<const char*>(&instruction) + 0x18;
         auto* receiver = entity;
         const auto index = integer_argument(0);
         receiver->configure_timeout(static_cast<std::uint32_t>(index), timeout_name);
-        return 0;
+        break;
     }
     case 600: {
         const auto selector = integer_argument(0);
@@ -883,7 +864,7 @@ int EnemyState::execute_opcode() {
         record->vector_40.y = 0.0f;
         record->vector_40.z = 0.0f;
         record->field_30 = 0;
-        return 0;
+        break;
     }
     case 601: {
         const auto selector = integer_argument(0);
@@ -899,7 +880,7 @@ int EnemyState::execute_opcode() {
         context->bullet_controller()->set_scalar_48(field_274);
         context->bullet_controller()->fire(record->parameters, record->owner);
         context->bullet_controller()->set_scalar_48(0.0f);
-        return 0;
+        break;
     }
     case 609: case 610: case 611: case 612: {
         const auto selector = integer_argument(0);
@@ -932,7 +913,7 @@ int EnemyState::execute_opcode() {
             ++record->field_30;
         else
             record->field_30 = command_index + 1u;
-        return 0;
+        break;
     }
     case 702: {
         LaserType0Parameters laser;
@@ -962,7 +943,7 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(0, &laser);
-        return 0;
+        break;
     }
     case 703: {
         LaserType1Parameters laser;
@@ -997,7 +978,7 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(1, &laser);
-        return 0;
+        break;
     }
     case 713: {
         LaserType3Parameters laser;
@@ -1021,7 +1002,7 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(3, &laser);
-        return 0;
+        break;
     }
     case 711: {
         LaserType2Parameters laser;
@@ -1048,106 +1029,145 @@ int EnemyState::execute_opcode() {
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
         (void)context->laser_controller()->create_laser(2, &laser);
-        return 0;
-    }
-    // Native opcode 569 selects the shared epilogue directly (jump-table
-    // index 173 at 0x004963DF); it performs no operand or owner access.
-    case 569:
-        return 0;
-    default:
         break;
     }
-
     // Native switch case 1 is the scalar field setter: opcode 302 consumes
     // integer argument zero and stores it in EnemyState::field_1c.
-    if (opcode == 302) {
+    case 302: {
         field_1c = integer_argument(0);
-        return 0;
+        break;
     }
 
     // Native opcode 1002 reads its operand before loading the current
     // Context's EnemyController, then stores the complete word at +0xE0.
-    if (opcode == 1002) {
+    case 1002: {
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         context->enemy_controller()->field_e0 = value;
-        return 0;
+        break;
     }
 
     // Native opcode 1003 writes the full signed operand to EnemyState+0x278.
-    if (opcode == 1003) {
+    case 1003: {
         field_278 = integer_argument(0);
-        return 0;
+        break;
     }
 
     // Native opcode 550 resolves the inline subroutine name at instruction
     // +0x14 through the Enemy's actual EclLoader and caches the sorted-table
     // index for the later defeat/spawn application. This is a raw name field,
     // not a VM integer operand.
-    if (opcode == 550) {
+    case 550: {
         field_27c = entity->loader_value()->subroutine_index(
             reinterpret_cast<const char*>(&instruction) + 0x14);
-        return 0;
+        break;
     }
 
     // Native switch case 0x0d funnels this complete animation-setter family
     // through EnemyState::change_animation (the original 0x00496B90 owner).
-    switch (opcode) {
     case 319: case 325: case 326: case 327: case 328: case 329: case 330:
     case 331: case 332: case 333: case 335: case 336: case 337:
         change_animation();
-        return 0;
+        break;
+
+    // These native cases still use separate source bodies.
+    case 500: case 501: case 504: case 505: case 511: case 512: case 513: case 515:
+    case 526: case 535: case 543: case 544: case 546: case 547: case 552: case 557:
+    case 558: case 559: case 563: case 564: case 566:
+        execute_enemy_control_opcode(*this, opcode);
+        break;
+    case 506: case 507: case 508: case 509: case 510: case 556: case 567: case 568:
+    case 572:
+        execute_enemy_pattern_opcode(*this, opcode);
+        break;
+    case 516: case 519: case 527: case 534: case 548: {
+        std::int32_t result = 0;
+        execute_enemy_frontend_opcode(*this, opcode, result);
+        return result;
+    }
+    case 520: case 525: case 545: case 565: case 573: {
+        std::int32_t result = 0;
+        execute_enemy_controller_management_opcode(*this, opcode, result);
+        return result;
+    }
+    case 522: case 528: case 531: case 532: case 533:
+        execute_enemy_card_start_opcode(*this, instruction, opcode);
+        break;
+    case 523: case 536: case 537: case 561: case 562:
+        execute_enemy_card_opcode(*this, opcode);
+        break;
+    case 529: case 530: case 570: case 571:
+        execute_enemy_dynamic_parameter_opcode(*this, opcode);
+        break;
+    case 538: case 539: case 540: case 541: case 542: case 574:
+        execute_enemy_time_opcode(*this, opcode);
+        break;
+    case 549:
+        execute_enemy_membership_opcode(*this, opcode);
+        break;
+    case 551:
+        execute_enemy_fog_opcode(*this, opcode);
+        break;
+    case 553: case 554:
+        execute_enemy_controller_setter_opcode(*this, opcode);
+        break;
+    case 555:
+        execute_enemy_animation_spawn_opcode(*this, opcode);
+        break;
+    case 602: case 603: case 604: case 618: case 620:
+        execute_enemy_shared_queued_parameters_opcode(*this, opcode);
+        break;
+    case 605: case 606: case 607: case 608:
+        execute_enemy_queued_shot_property_opcode(*this, opcode);
+        break;
+    case 614:
+        execute_enemy_queue_copy_opcode(*this, opcode);
+        break;
+    case 616: case 627: case 628:
+        execute_enemy_bullet_laser_cancel_opcode(*this, opcode);
+        break;
+    case 617:
+        execute_enemy_player_angle_opcode(*this, opcode);
+        break;
+    case 619: case 633: case 700: case 701:
+        execute_enemy_queued_parameters_opcode(*this, opcode);
+        break;
+    case 621:
+        execute_enemy_mesh_opcode(*this, opcode);
+        break;
+    case 622: case 623: case 624: case 625: case 626: case 631:
+        execute_enemy_resource_opcode(*this, opcode);
+        break;
+    case 629:
+        execute_enemy_bullet_clear_opcode(*this, opcode);
+        break;
+    case 630:
+        execute_enemy_score_popup_opcode(*this, opcode);
+        break;
+    case 632:
+        execute_enemy_script_pointer_opcode(*this, instruction, opcode);
+        break;
+    case 704:
+        execute_enemy_laser_lookup_opcode(*this, opcode);
+        break;
+    case 705: case 706: case 707: case 708: case 709: case 710: case 714:
+        execute_enemy_laser_mutation_opcode(*this, opcode);
+        break;
+    case 712:
+        execute_enemy_bullet_cancel_opcode(*this, opcode);
+        break;
+    case 800: case 801: case 802:
+        execute_enemy_script_control_opcode(*this, instruction, opcode);
+        break;
+    // Defeat may request a same-tick script exit instead of advancing.
+    case 560:
+        if (entity->defeat())
+            return 1;
+        break;
+    // Reserved 569 uses the same exit as an unassigned opcode.
+    case 569:
     default:
         break;
     }
-
-    // Independently reconstructed inline case families. Each helper returns
-    // false without reading operands when the opcode is outside its family.
-    if (execute_enemy_card_start_opcode(*this, instruction, opcode))
-        return 0;
-    if (execute_enemy_script_pointer_opcode(*this, instruction, opcode))
-        return 0;
-    if (execute_enemy_score_popup_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_animation_spawn_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_controller_setter_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_script_control_opcode(*this, instruction, opcode))
-        return 0;
-    if (execute_enemy_fog_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_membership_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_mesh_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_queue_copy_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_queued_shot_property_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_player_angle_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_bullet_laser_cancel_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_bullet_clear_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_shared_queued_parameters_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_queued_parameters_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_laser_lookup_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_laser_mutation_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_bullet_cancel_opcode(*this, opcode))
-        return 0;
-    if (execute_enemy_resource_opcode(*this, opcode))
-        return 0;
-
-    // Native opcode 560 is special: defeat requests a same-tick script exit
-    // (return 1 to EclRuntime::tick), not the ordinary instruction advance.
-    if (opcode == 560 && entity->defeat())
-        return 1;
-
     return 0;
 }
 

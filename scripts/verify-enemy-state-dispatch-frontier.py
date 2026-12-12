@@ -631,7 +631,7 @@ def main() -> None:
     assert 'pair_first_address' not in shared_queued_source
     assert 'pair_second_address' not in shared_queued_source
     assert 'x < native_speed_override_threshold' in shared_queued_source
-    assert 'entity->current_runtime->current()' in root
+    assert '*entity->current_instruction()' in root
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert 'execute_enemy_control_opcode(*this, opcode)' in root
     assert 'execute_enemy_dynamic_parameter_opcode(*this, opcode)' in root
@@ -655,15 +655,16 @@ def main() -> None:
     assert 'case 517:' in root and 'execute_enemy_screen_effect_spawn_opcode(*this)' in root
     assert 'integer_argument(2)' in screen and 'integer_argument(1)' in screen and 'integer_argument(0)' in screen
     assert 'screen_factory_4250f0(1, first, second, third, 0, 0, 0)' in screen
-    assert 'if (opcode == 560 && entity->defeat())' in root
+    defeat_case = root[root.index('case 560:'):root.index('case 569:')]
+    assert 'if (entity->defeat())\n            return 1;' in defeat_case
     case524=root[root.index('case 524:'):root.index('case 575:')]
     assert case524.index('integer_argument(0)') < case524.index('current_game_controller->set_field_34')
     assert case524.index('current_game_controller->set_field_34') < case524.index('field_280 = value') < case524.index('field_284 = 0')
     case575=root[root.index('case 575:'):root.index('default:',root.index('case 575:'))]
     assert case575.index('player(0)') < case575.index('integer_argument(0)') < case575.index('set_entity_flag_10')
-    case1002=root[root.index('if (opcode == 1002)'):root.index('if (opcode == 1003)')]
+    case1002=root[root.index('case 1002:'):root.index('case 1003:')]
     assert case1002.index('integer_argument(0)') < case1002.index('context->enemy_controller()') < case1002.index('field_e0 = value')
-    case1003=root[root.index('if (opcode == 1003)'):root.index('// Native opcode 550')]
+    case1003=root[root.index('case 1003:'):root.index('// Native opcode 550')]
     assert 'field_278 = integer_argument(0);' in case1003
     dispatch_test_source=(ROOT/'tests/enemy_state_dispatch_root.cpp').read_text()
     assert 'set_packet(1002,' in dispatch_test_source and 'set_packet(1003,' in dispatch_test_source
@@ -802,7 +803,7 @@ def main() -> None:
     case534=frontend_source[frontend_source.index('case 534:'):frontend_source.index('case 548:')]
     assert case534.index('integer_argument(0)') < case534.index('set_field_180')
     assert 'case 548:' in frontend_source and 'current_front->show_stage_title()' in frontend_source
-    assert 'case 569:' in root and 'return 0;' in root[root.index('case 569:'):root.index('default:',root.index('case 569:'))]
+    assert 'case 569:\n    default:\n        break;' in root
     assert 'case 17: case 21: case 25: case 45: case 260: case 324:' in root
     selected_position_source=root[root.index('int execute_enemy_selected_position_opcode'):root.index('int EnemyState::execute_opcode')]
     assert selected_position_source.index('state.context->enemy_controller()') < selected_position_source.index('integer_argument(2)') < selected_position_source.index('controller->find(identifier)')
