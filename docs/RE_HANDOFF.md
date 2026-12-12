@@ -41,9 +41,9 @@ not the current acceptance state.
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
 at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
-bytes match. The root now allocates the native 0x12D8 frame, but the stack homes,
-case pointers and 43,388-byte contribution remain nonexact. The entry switches directly on the
-signed packet word, and 309–312 fall through to the shared spawn body.
+bytes match. The 43,352-byte contribution, frame and primary pointers
+remain nonexact. The entry switches on the signed packet word; 309–312
+fall through to the shared spawn body.
 
 Opcode 600 now has the native value-initialization sequence. Its already
 exact constructor and queued-record constructor still match. The
@@ -51,9 +51,11 @@ exact constructor and queued-record constructor still match. The
 the Bullet interpreter retains complete body and EH evidence.
 All four Laser creation cases now emit one normal destructor path.
 703/713 still lack the native guarded, null-initialized factory result
-pointer. The heading, target-position and phase-name groups now have
-native lengths. Only the root was rebuilt. Next: recover the orbit
-zero-tangent borrow without changing the runtime Vector2 constructors.
+pointer. Both orbit groups now borrow the immutable zero pair. The
+`Vector2.hpp` closure passed 1,989 strict units in 590 providers; the
+existing Bullet and Animation interpreters remain exact. Next: restore
+the verified Laser result and mode-7 branches, then resolve the stack
+homes and remaining case offsets.
 
 ## Completed focus — Animation::update VM Boss
 

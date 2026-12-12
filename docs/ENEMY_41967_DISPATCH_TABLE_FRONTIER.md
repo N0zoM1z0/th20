@@ -703,3 +703,19 @@ The 43,388-byte root now allocates the native `0x12D8` frame, but the
 individual stack homes and primary entries still differ. Only the root
 was rebuilt. Evidence:
 `.analysis/gpt62-enemy-dispatch/case-gap-stage/heading-target-*.log`.
+
+## Shared orbit zero tangent
+
+The two orbit interpolation groups borrow the same immutable `Vector2`
+at `0x0056FEAC`, rather than constructing a local pair. The owner emits
+the pair immediately after the existing zero `Vector3`, in one
+20-byte read-only span with no CRT initializer. The new constant factory
+does not replace either runtime `Vector2` constructor.
+
+The 1,026- and 1,489-byte cases match after checking all six pointer
+operands, the internal branches, and the direct call roles, with frame
+slots and the shared exit still differing. The `Vector2.hpp` include
+closure passed 1,989 strict units in 590 providers. The Bullet and
+Animation interpreter contributions remain exact. The root is 43,352 bytes
+with a `0x12C8` frame. Evidence:
+`.analysis/gpt62-enemy-dispatch/vector2-zero-stage/`.

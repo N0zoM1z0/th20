@@ -40,6 +40,7 @@ extern const float native_negative_pi_56e0f8, native_screen_half_2_56c8d0;
 extern const float native_screen_top_16_56cd90, native_zero_56e0e8;
 extern const float native_speed_override_threshold;
 extern const Vector3 enemy_position_zero_tangent;
+extern const Vector2 enemy_orbit_zero_tangent;
 
 namespace {
 constexpr double missing_motion_endpoint = -999999.0;
@@ -704,10 +705,9 @@ int EnemyState::execute_opcode() {
         speed.set_end(speed_end.y);
         speed.reset_timer();
 
-        const Vector2 zero_tangent;
         orbit.set_duration(duration);
-        orbit.set_tangent_start(zero_tangent);
-        orbit.set_tangent_end(zero_tangent);
+        orbit.set_tangent_start(enemy_orbit_zero_tangent);
+        orbit.set_tangent_end(enemy_orbit_zero_tangent);
         orbit.set_mode(mode);
         orbit.set_start(orbit_start);
         orbit.set_end(orbit_end);
@@ -806,18 +806,17 @@ int EnemyState::execute_opcode() {
         speed.set_end(speed_end.y);
         speed.reset_timer();
 
-        const Vector2 zero_tangent;
         orbit.set_duration(duration);
-        orbit.set_tangent_start(zero_tangent);
-        orbit.set_tangent_end(zero_tangent);
+        orbit.set_tangent_start(enemy_orbit_zero_tangent);
+        orbit.set_tangent_end(enemy_orbit_zero_tangent);
         orbit.set_mode(mode);
         orbit.set_start(orbit_start);
         orbit.set_end(orbit_end);
         orbit.reset_timer();
 
         ellipse.set_duration(duration);
-        ellipse.set_tangent_start(zero_tangent);
-        ellipse.set_tangent_end(zero_tangent);
+        ellipse.set_tangent_start(enemy_orbit_zero_tangent);
+        ellipse.set_tangent_end(enemy_orbit_zero_tangent);
         ellipse.set_mode(mode);
         ellipse.set_start(ellipse_start);
         ellipse.set_end(ellipse_end);

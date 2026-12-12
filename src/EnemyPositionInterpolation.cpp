@@ -3,6 +3,7 @@
 namespace th20 {
 
 extern constinit const Vector3 enemy_position_zero_tangent = Vector3::zero();
+extern constinit const Vector2 enemy_orbit_zero_tangent = Vector2::zero();
 
 void EnemyMotionInterpolation::set_duration(std::int32_t value) {
     duration = value;
