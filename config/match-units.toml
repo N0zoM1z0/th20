@@ -6701,6 +6701,42 @@ relocations = [
   { offset = 0x2D, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
 ]
 
+[units.motion_set_ellipse_angle]
+source = "src/MotionOrbitAccess.cpp"
+object = "build/gpt62-enemy-dispatch/MotionOrbitAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Motion::set_ellipse_angle"]
+symbol = "?set_ellipse_angle@Motion@th20@@QAEXM@Z"
+target_address = 0x0049C410
+size = 86
+compare_size = 91
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?set_ellipse_angle@Motion@th20@@QAEXM@Z", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x32, type = "REL32", symbol = "?normalize_angle@th20@@YAMM@Z", target = 0x00438540 },
+  { offset = 0x40, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+]
+
+[units.motion_set_motion_x]
+source = "src/MotionOrbitAccess.cpp"
+object = "build/gpt62-enemy-dispatch/MotionOrbitAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Motion::set_motion_x"]
+symbol = "?set_motion_x@Motion@th20@@QAEXM@Z"
+target_address = 0x0049CAA0
+size = 26
+relocations = []
+
+[units.motion_set_motion_y]
+source = "src/MotionOrbitAccess.cpp"
+object = "build/gpt62-enemy-dispatch/MotionOrbitAccess.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Motion::set_motion_y"]
+symbol = "?set_motion_y@Motion@th20@@QAEXM@Z"
+target_address = 0x0049CAC0
+size = 26
+relocations = []
+
 [units.motion_is_wave]
 source = "src/MotionOrbitAccess.cpp"
 object = "build/gpt62-enemy-dispatch/MotionOrbitAccess.obj"

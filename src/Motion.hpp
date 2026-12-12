@@ -55,6 +55,8 @@ struct Motion {
     float radial_speed() const;
     float ellipse_ratio() const;
     float ellipse_angle() const noexcept;
+    void set_ellipse_angle(float value) noexcept;
+    void set_ellipse_ratio(float value);
     void select_linear();
     void select_orbit();
     void select_elliptic();
@@ -66,6 +68,8 @@ struct Motion {
     void set_frozen(std::uint32_t value);
     void clear();
     Vector3& motion_vector();
+    void set_motion_x(float value);
+    void set_motion_y(float value);
     void set_motion_z(float value);
     void set_motion_vector(const Vector3& value);
     void snap_position();

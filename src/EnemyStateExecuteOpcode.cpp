@@ -457,6 +457,52 @@ int EnemyState::execute_opcode() {
         combine_movements();
         return 0;
     }
+    case 418: case 419: {
+        const auto slot = instruction.opcode == 418 ? 0u : 1u;
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        const float x = float_argument(0);
+        const float y = float_argument(1);
+        if (x > missing_motion_endpoint)
+            motion.set_motion_x(x);
+        if (y > missing_motion_endpoint)
+            motion.set_motion_y(y);
+        motion.update_position_from_state();
+        combine_movements();
+        return 0;
+    }
+    case 420: case 422: {
+        const auto slot = static_cast<std::uint32_t>(instruction.opcode == 420 ? field_44 : 1);
+        if (slot >= movements.size())
+            movements.resize(slot + 1);
+        auto& motion = movements[slot].motion;
+        const float angle = float_argument(0);
+        const float speed = float_argument(1);
+        const float radius = float_argument(2);
+        const float radial_speed = float_argument(3);
+        const float rotation = float_argument(4);
+        const float axis_ratio = float_argument(5);
+        if (!motion.is_orbit())
+            motion.set_motion_vector(motion.position_ref());
+        if (angle > missing_motion_endpoint)
+            motion.set_angle(angle);
+        if (speed > missing_motion_endpoint)
+            motion.set_speed(speed);
+        if (radius > missing_motion_endpoint)
+            motion.set_parameter_20(radius);
+        if (radial_speed > missing_motion_endpoint)
+            motion.set_parameter_24(radial_speed);
+        if (rotation > missing_motion_endpoint)
+            motion.set_ellipse_angle(rotation);
+        if (axis_ratio > missing_motion_endpoint)
+            motion.set_ellipse_ratio(axis_ratio);
+        motion.select_orbit();
+        motion.select_elliptic();
+        motion.update_position_from_state();
+        combine_movements();
+        return 0;
+    }
     case 421: case 423: {
         const auto slot = static_cast<std::uint32_t>(instruction.opcode == 421 ? field_44 : 1);
         if (slot >= movements.size())

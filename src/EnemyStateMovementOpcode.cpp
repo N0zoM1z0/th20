@@ -50,27 +50,6 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         motion.select_linear();
         break;
     }
-    case 420: case 422: {
-        auto& motion = movement(state, opcode == 420 ? state.field_44 : 1).motion;
-        const float angle = state.float_argument(0);
-        const float speed = state.float_argument(1);
-        const float radius = state.float_argument(2);
-        const float radial_speed = state.float_argument(3);
-        const float rotation = state.float_argument(4);
-        const float axis_ratio = state.float_argument(5);
-        if (!motion.is_orbit()) motion.set_motion_vector(motion.position_ref());
-        if (missing < angle) motion.set_angle(angle);
-        if (missing < speed) motion.set_speed(speed);
-        if (missing < radius) motion.set_parameter_20(radius);
-        if (missing < radial_speed) motion.set_parameter_24(radial_speed);
-        if (missing < rotation) motion.angle_28 = normalize_angle(rotation);
-        if (missing < axis_ratio) motion.value_2c = axis_ratio;
-        motion.select_orbit();
-        motion.select_elliptic();
-        motion.update_position_from_state();
-        state.combine_movements();
-        break;
-    }
     case 414: case 415: case 432: case 433: {
         auto& motion = movement(state, opcode == 414 || opcode == 432 ? 0 : 1).motion;
         auto* controller = state.context->enemy_controller();
@@ -83,16 +62,6 @@ bool execute_enemy_movement_opcode(EnemyState& state, std::int32_t opcode) {
         motion.position_ref().x += state.float_argument(0);
         motion.position_ref().y += state.float_argument(1);
         motion.position_ref().z += state.float_argument(2);
-        state.combine_movements();
-        break;
-    }
-    case 418: case 419: {
-        auto& motion = movement(state, opcode == 418 ? 0 : 1).motion;
-        const float x = state.float_argument(0);
-        const float y = state.float_argument(1);
-        if (missing < x) motion.vector_38.x = x;
-        if (missing < y) motion.vector_38.y = y;
-        motion.update_position_from_state();
         state.combine_movements();
         break;
     }

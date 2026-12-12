@@ -3051,3 +3051,6 @@ th20::EnemyState::is_spawn_mirrored,0x0049C010,function
 th20::EnemyMotionInterpolation::set_tangent_end,0x0049C3C0,function
 th20::EnemyMotionInterpolation::set_mode,0x0049CA40,function
 th20::EnemyMotionInterpolation::set_axis_mode,0x0049CA70,function
+th20::Motion::set_ellipse_angle,0x0049C410,function
+th20::Motion::set_motion_x,0x0049CAA0,function
+th20::Motion::set_motion_y,0x0049CAC0,function

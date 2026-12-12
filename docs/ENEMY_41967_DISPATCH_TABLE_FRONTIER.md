@@ -234,5 +234,34 @@ receivers in the special paths agree with the native order.
 `verify-enemy-phase-opcode-source.py --object` confirms 25 and 2
 ordered call roles in the 19,432-byte root and rejects the old split
 object. The existing phase and Session callees are already exact.
-Only the root was rebuilt, with no affected canonical units. Next:
-the 630-byte orbit setup shared by 420/422 at `0x0048F74A`.
+Only the root was rebuilt, with no affected canonical units.
+
+## Inline orbit motion: 418/419 and 420/422
+
+The 312-byte center update and the 630-byte elliptic setup are now
+separate inline bodies in the root. The center case uses fixed slots
+0/1 and the typed setters for the motion vector's X and Y lanes. The
+elliptic case reads six operands, retains the center only in circular
+mode, and calls the real ellipse angle and ratio setters before the
+two mode writes and position refresh.
+
+Both cases emit every native direct call in order (9 and 22). Their
+eight widened sentinel comparisons use the native `COMISD/JBE` sequence
+and `-999999.0` data. Their instruction counts agree (63 and 131), but
+the stack homes and zero-return exit differ: the C++ case emits its
+own `xor eax,eax`, while the native case jumps to the shared zero path.
+
+The three distinct Motion setters add 138 exact authored bytes. The
+angle setter compares 91 bytes including five INT3 alignment bytes;
+the emitted 29-byte folded noexcept handler and 36-byte FuncInfo also
+match without new credit. The ratio setter writes +0x2C and matches the
+already credited DamageRegion setter at `0x00470B20`, with the live
+Motion receiver disambiguated by the opcode. The shared `Motion.hpp`
+closure passed all 685 prior units plus the three new ones in 195
+serial providers. Bullet command output is unchanged apart from COFF
+metadata. Private proof: `.analysis/gpt62-enemy-dispatch/orbit-setters-stage/`.
+
+The 20,380-byte dispatcher is still nonexact. Next: finish the remaining
+movement cases and remove their split helper. Moving the other split
+routes into one switch will let zero-exit cases share a real `break`
+instead of independently generating return-zero instructions.

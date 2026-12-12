@@ -2502,3 +2502,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0049C3C0,th20::EnemyMotionInterpolation::set_tangent_end,38,matching,100.00,enemy_position_tangent_end,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; ordinary COFF replay bound to the original Enemy position curve"
 0x0049CA40,th20::EnemyMotionInterpolation::set_mode,40,matching,100.00,enemy_position_shared_mode,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; ordinary COFF replay bound to the original Enemy position curve"
 0x0049CA70,th20::EnemyMotionInterpolation::set_axis_mode,44,matching,100.00,enemy_position_axis_mode,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; ordinary COFF replay bound to the original Enemy position curve"
+0x0049C410,th20::Motion::set_ellipse_angle,86,matching,100.00,motion_set_ellipse_angle,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; native Enemy orbit caller and complete canonical replay"
+0x0049CAA0,th20::Motion::set_motion_x,26,matching,100.00,motion_set_motion_x,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; native Enemy orbit caller and complete canonical replay"
+0x0049CAC0,th20::Motion::set_motion_y,26,matching,100.00,motion_set_motion_y,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; native Enemy orbit caller and complete canonical replay"
