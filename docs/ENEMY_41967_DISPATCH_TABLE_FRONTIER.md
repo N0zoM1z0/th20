@@ -218,7 +218,21 @@ The emitted 37-byte `shared_ptr<EtamaArgInf>` copy also matches with both
 relocations resolved, using the native base initialization and reference
 count/copy bodies. It is library code, not new authored credit.
 
-The root now emits 18,656 COFF bytes. Only that provider was rebuilt;
-there were no affected canonical units. Next: inline the 736-byte
-phase transition case 514 at `0x00493B74`, checking the repeated
-session predicates and configuration calls against the original paths.
+This root-only change emitted 18,656 COFF bytes and affected no
+canonical units.
+
+## Inline phase and timeout cases: 514 and 521
+
+The 736-byte phase transition now preserves both special-phase paths
+in the root, including repeated Session clamp calls and independently
+captured Enemy receivers. In the normal path, operand 1 is read before
+capturing the receiver; operands 2 and 0 follow. Both normal phase and
+timeout paths borrow their names directly from the packet at +0x20
+and +0x18. The six constant-string references and five Session
+receivers in the special paths agree with the native order.
+
+`verify-enemy-phase-opcode-source.py --object` confirms 25 and 2
+ordered call roles in the 19,432-byte root and rejects the old split
+object. The existing phase and Session callees are already exact.
+Only the root was rebuilt, with no affected canonical units. Next:
+the 630-byte orbit setup shared by 420/422 at `0x0048F74A`.

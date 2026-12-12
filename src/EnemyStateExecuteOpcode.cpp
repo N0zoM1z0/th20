@@ -33,7 +33,7 @@
 #include "EnemyStateBulletCancelOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
 #include "EnemyStateMeshOpcode.hpp"
-#include "EnemyStatePhaseOpcode.hpp"
+#include "Session.hpp"
 #include "EnemyStateQueueCopyOpcode.hpp"
 #include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScriptPointerOpcode.hpp"
@@ -652,6 +652,67 @@ int EnemyState::execute_opcode() {
         receiver->set_entity_flag_10(value);
         return 0;
     }
+    case 514: {
+        const char* phase_name = reinterpret_cast<const char*>(&instruction) + 0x20;
+        if (session.field_70_is_two() && ((flags.word_04 >> 7) & 1u)) {
+            if (field_270 == 0) {
+                if (session.clamped_field_1f4() == 7 &&
+                    session.clamped_field_1fc() < 41) {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "MBossDead");
+                } else {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "BossDead");
+                }
+
+                auto* receiver = entity;
+                const auto timeout_index = integer_argument(0);
+                receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
+                                            "BossEscapeSpell");
+            } else {
+                if (session.clamped_field_1f4() == 7 &&
+                    session.clamped_field_1fc() < 41) {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "MBossBDead");
+                } else {
+                    auto* receiver = entity;
+                    const auto time = integer_argument(2);
+                    const auto index = integer_argument(0);
+                    receiver->configure_phase(static_cast<std::uint32_t>(index),
+                                              0, time, "BossDead");
+                }
+
+                auto* receiver = entity;
+                const auto timeout_index = integer_argument(0);
+                receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
+                                            "BossEscapeSpell");
+            }
+        } else {
+            const auto life = integer_argument(1);
+            auto* receiver = entity;
+            const auto time = integer_argument(2);
+            const auto index = integer_argument(0);
+            receiver->configure_phase(static_cast<std::uint32_t>(index), life,
+                                      time, phase_name);
+        }
+        return 0;
+    }
+    case 521: {
+        const char* timeout_name = reinterpret_cast<const char*>(&instruction) + 0x18;
+        auto* receiver = entity;
+        const auto index = integer_argument(0);
+        receiver->configure_timeout(static_cast<std::uint32_t>(index), timeout_name);
+        return 0;
+    }
     case 600: {
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -884,8 +945,6 @@ int EnemyState::execute_opcode() {
 
     // Independently reconstructed inline case families. Each helper returns
     // false without reading operands when the opcode is outside its family.
-    if (execute_enemy_phase_opcode(*this, instruction, opcode))
-        return 0;
     if (execute_enemy_card_start_opcode(*this, instruction, opcode))
         return 0;
     if (execute_enemy_script_pointer_opcode(*this, instruction, opcode))

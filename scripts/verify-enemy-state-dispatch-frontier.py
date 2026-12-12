@@ -778,7 +778,7 @@ def main() -> None:
     labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',movement)]
     assert len(labels)==49 and set(labels)==set(range(400,449)),labels
     for helper in (
-        'execute_enemy_phase_opcode','execute_enemy_card_start_opcode',
+        'execute_enemy_card_start_opcode',
         'execute_enemy_script_pointer_opcode','execute_enemy_animation_spawn_opcode',
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode','execute_enemy_mesh_opcode',
@@ -1283,6 +1283,11 @@ def main() -> None:
 
     subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-shot-command-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
+
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-phase-opcode-source.py'),
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
 

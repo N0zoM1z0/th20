@@ -39,7 +39,6 @@
 #include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
 #include "EnemyStateMeshOpcode.hpp"
-#include "EnemyStatePhaseOpcode.hpp"
 #include "EnemyStateQueueCopyOpcode.hpp"
 #include "EnemyStateQueuedParametersOpcode.hpp"
 #include "EnemyStateScriptPointerOpcode.hpp"
@@ -663,7 +662,6 @@ std::int32_t FrontInf::dialogue_ready() {
     ++front_dialogue_ready_calls;
     return front_dialogue_ready ? 1 : 0;
 }
-bool execute_enemy_phase_opcode(EnemyState&, const EclInstruction&, std::int32_t) { return false; }
 bool execute_enemy_card_start_opcode(EnemyState&, const EclInstruction&, std::int32_t) { return false; }
 int execute_enemy_animation_secondary_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_state_opcode(EnemyState&) { return 0; }

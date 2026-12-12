@@ -1,6 +1,8 @@
 # CORE/RECON-1155 — natural-C++ Enemy phase opcodes 514 and 521
 
-The maintained source now contains `execute_enemy_phase_opcode(EnemyState&, const EclInstruction&, opcode)` in `src/EnemyStatePhaseOpcode.cpp` for original opcodes 514 and 521. These are inline branches of the **41,967-byte** Enemy ECL dispatcher, not separate original native functions.
+Both opcodes now live in `src/EnemyStateExecuteOpcode.cpp`. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-phase-and-timeout-cases-514-and-521)
+for the integrated check.
 
 ## Original primary case CFGs
 
@@ -36,6 +38,8 @@ Opcode 521 loads and caches `Enemy*` before reading integer operand 0, then pass
 
 The existing `Enemy::configure_phase` (**301B**) and `Enemy::configure_timeout` (**154B**) producers remain whole-exact. The three Session helpers used by opcode 514 are now also registered matching after focused exact replay: `field_70_is_two` (**42B**), `clamped_field_1f4` (**25B**) and `clamped_field_1fc` (**25B**). The EnemyState→Enemy→EclRuntime integer reader chain is now also fully matching (two 36B wrappers); see [the complete argument forwarding boundary](ENEMY_ARGUMENT_FORWARDING_BOUNDARY.md). The targeted source replays rebuilt only `EnemyInitialization.cpp` (10/10 units), `Session.cpp` (25/25 units), and `EnemyScript.cpp` (10/10 units).
 
-`scripts/verify-enemy-phase-opcode-source.py` extracts both primary CFGs directly from the locked PE, verifies their hashes, instruction counts and E8 targets, checks all four original phase strings, validates the repeated C++ call/operand counts, and compares the compiled helper's 27 direct-call relocations with the combined original call multiset.
+`scripts/verify-enemy-phase-opcode-source.py --object` extracts the two
+case extents from the locked PE and checks all 27 original direct calls
+against the compiled dispatcher's ordered relocation roles.
 
 No full 41,967B dispatcher source or exactness claim is made. No full cold replay was performed.
