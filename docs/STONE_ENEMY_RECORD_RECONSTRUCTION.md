@@ -84,9 +84,33 @@ Origin is kept separate from exactness:
   game-specific record initializer call. The maintained method spelling is
   descriptive, not claimed as original debug metadata.
 
-The large `StoneEnemyRecord::initialize` function at `0x00512FB0` is 1,847
-bytes and still contains substantial UI/resource logic: a borrowed EnemyHandle,
-text/image creation, four player-specific branches, five level variants and
-callback publication. Its complete natural-C++ body, resource lifetime and
-controller retirement remain the next Boss frontier. No whole-function exact
-credit is claimed for it or for the 41,967-byte Enemy dispatcher.
+## Initializer inputs and callback ABI
+
+`StoneEnemyRecord::initialize` at `0x00512FB0` has a 1,847-byte body and
+owns two switch tables at `0x005136E8` and `0x005136FC` with five and four
+entries. It resets the record timer, spawns the `enemy` animation from
+file 2 at script `player_index + 0x13F`, and uses effect 11 at the resolved
+Enemy position. The position helper at `0x004AADB0` deliberately resolves
+the handle twice on a hit; a miss borrows the zero vector at `0x0057038C`.
+The animation receives the record pointer at `Animation+0x5C8`; its entry
+callback uses that pointer to refresh its position.
+
+The initializer copies the parent's 48-byte counter block if the handle
+resolves. It independently reads and clamps the four player-zero level
+words at `+0x74`, `+0x78`, `+0x7C`, and `+0x80` before selecting one. The
+four-by-five `StoneAttackLevel_*` table starts at `0x005B09E8`. A separate
+sequence counter at `PlayerRecord+0x94` controls the pattern base kind;
+the lookup clamps it before taking the remainder by three.
+
+The callback stored at `Enemy+0x3F8` is **`std::function<int(Enemy*)>`**,
+not the current `void(Enemy*)` field type. The native vtable at `0x005742B4`
+points to RTTI for `_Func_impl_no_alloc<lambda_2, int, EnemyInf*>`. Its
+`_Do_call` slot forwards the Enemy argument through `0x00511910` to the
+384-byte payload at `0x00511F00`, which accesses the captured record's
+selection at `+0x2C`. The folded copy assignment at `0x00414540` is also
+used by `std::function<void()>` and does not identify the signature.
+Reconstruct the callback protocol before changing the shared `Enemy` field.
+
+The listing, leaf evidence and RTTI chase are retained under
+`.analysis/gpt62-enemy-dispatch/stone-init-stage/`. No new native source or
+exact credit is part of this investigation.
