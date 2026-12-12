@@ -42,9 +42,9 @@ The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967
 at `0x0048C010`. All cases are inline and in native physical order.
 The 704 selector bytes, 96 secondary-table bytes and 76 EH metadata
 bytes match. The 43,464-byte contribution now has the native instruction
-layout and primary table. All direct branch destinations and relocation
-sites agree; stack and register operands, external anchors and EH code
-still prevent exact acceptance.
+layout and primary table. The separate callback and string span matches
+all 237 bytes. Stack and register operands, remaining external anchors
+and EH code still prevent exact acceptance.
 
 Opcode 600 now has the native value-initialization sequence. Its already
 exact constructor and queued-record constructor still match. The

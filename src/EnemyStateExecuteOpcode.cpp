@@ -53,6 +53,14 @@ const EnemyUpdateCallback enemy_clear_callbacks[] = {
 };
 // Opcodes 625 and 626 index overlapping word views of this zero span.
 const std::uint32_t enemy_callback_options[7]{};
+const char enemy_midboss_death_script[] = "MBossDead";
+const char enemy_boss_death_script[] = "BossDead";
+const char enemy_boss_timeout_script[] = "BossEscapeSpell";
+const char enemy_midboss_b_death_script[] = "MBossBDead";
+alignas(4) const char enemy_boss_mesh_diagnostic[] =
+    "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ecl.cpp:2387 EnemyDataInf::BossRenderInf";
+alignas(4) const char enemy_render_mesh_diagnostic[] =
+    "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ecl.cpp:2395 RenderMeshInf";
 }
 
 #if defined(_M_IX86) || defined(__i386__)
@@ -1531,19 +1539,19 @@ int EnemyState::execute_opcode() {
                     const auto time = integer_argument(2);
                     const auto index = integer_argument(0);
                     receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "MBossDead");
+                                              0, time, enemy_midboss_death_script);
                 } else {
                     auto* receiver = entity;
                     const auto time = integer_argument(2);
                     const auto index = integer_argument(0);
                     receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "BossDead");
+                                              0, time, enemy_boss_death_script);
                 }
 
                 auto* receiver = entity;
                 const auto timeout_index = integer_argument(0);
                 receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
-                                            "BossEscapeSpell");
+                                            enemy_boss_timeout_script);
             } else {
                 if (session.clamped_field_1f4() == 7 &&
                     session.clamped_field_1fc() < 41) {
@@ -1551,19 +1559,19 @@ int EnemyState::execute_opcode() {
                     const auto time = integer_argument(2);
                     const auto index = integer_argument(0);
                     receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "MBossBDead");
+                                              0, time, enemy_midboss_b_death_script);
                 } else {
                     auto* receiver = entity;
                     const auto time = integer_argument(2);
                     const auto index = integer_argument(0);
                     receiver->configure_phase(static_cast<std::uint32_t>(index),
-                                              0, time, "BossDead");
+                                              0, time, enemy_boss_death_script);
                 }
 
                 auto* receiver = entity;
                 const auto timeout_index = integer_argument(0);
                 receiver->configure_timeout(static_cast<std::uint32_t>(timeout_index),
-                                            "BossEscapeSpell");
+                                            enemy_boss_timeout_script);
             }
         } else {
             const auto life = integer_argument(1);
@@ -2006,7 +2014,7 @@ int EnemyState::execute_opcode() {
         process_allocator->release_object(mesh);
         mesh = nullptr;
         mesh = process_allocator->allocate_object<EnemyMeshOwner>(
-            "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ecl.cpp:2387 EnemyDataInf::BossRenderInf");
+            enemy_boss_mesh_diagnostic);
 
         mesh->mesh = nullptr;
         mesh->radius = float_argument(0);
@@ -2016,7 +2024,7 @@ int EnemyState::execute_opcode() {
         mesh->phase_y = 0.0f;
         if (mesh->radius > native_zero_56e0e8) {
             mesh->mesh = process_allocator->allocate_object<RenderMesh>(
-                "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ecl.cpp:2395 RenderMeshInf",
+                enemy_render_mesh_diagnostic,
                 17, 17, 0, static_cast<std::int32_t>(field_2e8));
         }
         break;

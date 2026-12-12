@@ -774,3 +774,15 @@ and site comparisons: unresolved external targets, register and frame
 operands, and owned EH code still prevent exact acceptance.
 Only the root was rebuilt. Evidence:
 `.analysis/gpt62-enemy-dispatch/call-boundary-stage/live-layout-proof.log`.
+
+## Callback and string data
+
+The phase paths now share their default death and timeout strings.
+Naming all four phase strings preserves their order after the callback
+table; four-byte alignment of the two mesh diagnostics preserves the
+native boundary between the two sets of strings. The complete 237-byte
+read-only span at `0x0056FE8C` matches after two callback relocations.
+All 13 dispatcher references to the span resolve to the corresponding
+native cells. The 43,464-byte code-and-table layout is unchanged.
+Only the root was rebuilt. Evidence:
+`.analysis/gpt62-enemy-dispatch/call-boundary-stage/live-owned-data-proof.log`.
