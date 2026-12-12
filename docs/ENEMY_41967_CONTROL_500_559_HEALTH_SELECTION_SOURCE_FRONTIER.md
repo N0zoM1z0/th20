@@ -1,9 +1,10 @@
 # CORE/RECON-1198/1199 — Enemy bounds, health, controller and state opcode cases
 
-The partial natural-C++ `EnemyState::execute_opcode()` root now routes 20 more
-original inline cases through `src/EnemyStateControlOpcode.cpp`:
-
-`500, 501, 504, 505, 511, 512, 513, 515, 526, 535, 543, 544, 546, 547, 557, 558, 559, 563, 564, 566`.
+The bounds, health, selection and state cases now live directly in
+`src/EnemyStateExecuteOpcode.cpp`. The 20 original cases below are joined
+by the distinct opcode 552 bit-3 write. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-control-and-health-cases)
+for the current 21-case comparison.
 
 They are not standalone native functions. The original 41,967B parent remains
 incomplete and NONEXACT, with no parent byte credit or new function match unit.

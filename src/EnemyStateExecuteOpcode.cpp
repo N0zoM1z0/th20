@@ -16,7 +16,7 @@
 #include "LaserParameters.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "EnemyStatePatternOpcode.hpp"
-#include "EnemyStateControlOpcode.hpp"
+#include "PlayerRecord.hpp"
 #include "EnemyStateControllerManagementOpcode.hpp"
 #include "EnemyStateTimeOpcode.hpp"
 #include "EnemyStateCardOpcode.hpp"
@@ -1092,10 +1092,131 @@ int EnemyState::execute_opcode() {
         break;
 
     // These native cases still use separate source bodies.
-    case 500: case 501: case 504: case 505: case 511: case 512: case 513: case 515:
-    case 526: case 535: case 543: case 544: case 546: case 547: case 552: case 557:
-    case 558: case 559: case 563: case 564: case 566:
-        execute_enemy_control_opcode(*this, opcode);
+    case 546:
+        field_34 = integer_argument(0);
+        break;
+    case 547:
+        field_264 = integer_argument(0);
+        break;
+    case 504:
+        flags.word_04 |= 2u;
+        bounds_178.x = float_argument(0);
+        bounds_178.y = float_argument(1);
+        bounds_178.width = float_argument(2);
+        bounds_178.height = float_argument(3);
+        break;
+    case 505:
+        flags.word_04 &= ~2u;
+        break;
+    case 526:
+        field_274 = float_argument(0);
+        field_274 *= field_274;
+        break;
+    case 500:
+        bounds_5c.x = float_argument(0);
+        bounds_5c.y = float_argument(1);
+        if (field_284 == 0) {
+            field_284 = 1;
+            auto* record = context->player_record();
+            const auto delta = field_284;
+            record->add_field_dc(delta);
+        }
+        break;
+    case 501:
+        bounds_64.x = float_argument(0);
+        bounds_64.y = float_argument(1);
+        break;
+    case 563:
+        if (field_284 == 0) {
+            field_284 = integer_argument(0);
+            if (field_284 > 0) {
+                auto* record = context->player_record();
+                const auto delta = field_284;
+                record->add_field_dc(delta);
+            }
+        } else if (field_284 == 1) {
+            field_284 = integer_argument(0);
+            auto* record = context->player_record();
+            const auto delta = static_cast<std::int32_t>(
+                static_cast<std::uint32_t>(field_284) - 1u);
+            record->add_field_dc(delta);
+        }
+        break;
+    case 564: {
+        if (field_284 == 0)
+            break;
+        const auto phase = session.clamped_field_1fc();
+        if (field_280 != phase)
+            break;
+        auto* record = context->player_record();
+        const auto delta = field_284;
+        record->add_field_e0(delta);
+        field_284 = 0;
+        break;
+    }
+    case 557: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_00 = (flags.word_00 & ~0x1000u) | ((value & 1u) << 12);
+        break;
+    }
+    case 558:
+        field_38 = float_argument(0);
+        break;
+    case 559:
+        field_4c = float_argument(0);
+        break;
+    case 511: {
+        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
+        health.set_initial(health.get_health());
+        health.set_phase(health.get_health());
+        if ((flags.word_04 >> 7) & 1u)
+            flags.word_04 |= 0x4000u;
+        health.set_scaled_health(health.get_health());
+        break;
+    }
+    case 566:
+        health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
+        health.set_scaled_health(health.get_health());
+        break;
+    case 512: {
+        const auto index = integer_argument(0);
+        auto* controller = context->enemy_controller();
+        controller->set_field_84_bit_0(0);
+        if (index < 0) {
+            if ((flags.word_04 >> 7) & 1u) {
+                controller = context->enemy_controller();
+                const auto previous = field_270;
+                controller->set_selected(static_cast<std::uint32_t>(previous), nullptr);
+            }
+            flags.word_04 &= ~0x80u;
+        } else {
+            flags.word_04 |= 0x80u;
+            controller = context->enemy_controller();
+            auto* enemy = entity;
+            controller->set_selected(static_cast<std::uint32_t>(index), enemy);
+            field_270 = index;
+        }
+        break;
+    }
+    case 515:
+        timer_288 = integer_argument(0);
+        break;
+    case 535:
+        timer_298 = integer_argument(0);
+        break;
+    case 513:
+        timer_a8 = 0;
+        break;
+    case 552:
+        flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
+        break;
+    case 543: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_04 = (flags.word_04 & ~0x8000u) | ((value & 1u) << 15);
+        break;
+    }
+    case 544:
+        field_30 = integer_argument(0);
         break;
     case 506: case 507: case 508: case 509: case 510: case 556: case 567: case 568:
     case 572:

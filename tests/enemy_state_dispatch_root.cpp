@@ -17,7 +17,6 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "LockRegistry.hpp"
 #include "EnemyStatePatternOpcode.hpp"
-#include "EnemyStateControlOpcode.hpp"
 #include "EnemyStateControllerManagementOpcode.hpp"
 #include "EnemyStateTimeOpcode.hpp"
 #include "EnemyStateCardOpcode.hpp"

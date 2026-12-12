@@ -53,9 +53,10 @@ used mesh/spawn provider passed 8/8 strict units after a stale receipt
 was found. Script cases 632 and 800–802 are now inline with all 35
 ordered calls. Their missing 40-byte selection receipt was rebuilt and
 passed. The queued parameter group is now inline too, with 34 ordered
-calls and native field stores. The 27,852-byte root, cleanup frame and 106
-primary pointers remain nonexact. Next: the control/state family, starting
-with opcode 512 at `0x00491D39`.
+calls and native field stores. The 21 control/state cases are inline
+as well, including both selection paths in 512. The 29,760-byte root,
+cleanup frame and 126 primary pointers remain nonexact. Next: controller
+selection and clear cases 520/525/545/565/573.
 
 ## Completed focus — Animation::update VM Boss
 

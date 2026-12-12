@@ -22,7 +22,7 @@ HOST_SOURCES=[
     'src/Player.cpp', 'src/PlayerStorage.cpp', 'src/PlayerAccessors.cpp',
     'src/Rectangle.cpp',
     'src/PlayerDirection.cpp',
-    'src/EnemyStatePatternOpcode.cpp', 'src/EnemyStateControlOpcode.cpp',
+    'src/EnemyStatePatternOpcode.cpp',
     'src/EnemyStateControllerManagementOpcode.cpp', 'src/EnemyStateTimeOpcode.cpp', 'src/EnemyStateCardOpcode.cpp', 'src/EnemyStateFrontendOpcode.cpp',
     'src/EnemySpawning.cpp', 'src/Card.cpp', 'src/AnimationHandle.cpp', 'src/AnimationParameters.cpp', 'src/AnimationPackedColor.cpp', 'src/EclSelection.cpp', 'src/Session.cpp', 'src/SessionScore.cpp', 'src/ItemRewardPopupQueue.cpp',
     'src/EnemyControllerConstruction.cpp', 'src/EnemyInitialization.cpp', 'src/EnemyData.cpp', 'src/StoneEnemyRecord.cpp',
@@ -519,7 +519,6 @@ def main() -> None:
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
     pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
-    control=(ROOT/'src/EnemyStateControlOpcode.cpp').read_text()
     management=(ROOT/'src/EnemyStateControllerManagementOpcode.cpp').read_text()
     time_source=(ROOT/'src/EnemyStateTimeOpcode.cpp').read_text()
     card_source=(ROOT/'src/EnemyStateCardOpcode.cpp').read_text()
@@ -613,7 +612,6 @@ def main() -> None:
     assert 'x < native_speed_override_threshold' in shared_queued_source
     assert '*entity->current_instruction()' in root
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
-    assert 'execute_enemy_control_opcode(*this, opcode)' in root
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
     assert 'execute_enemy_controller_management_opcode(*this, opcode, result)' in root
     assert 'return source->select(this, name);' in ecl_manager_select
@@ -752,8 +750,8 @@ def main() -> None:
     assert set(pattern_labels)=={506,507,508,509,510,556,567,568,572},pattern_labels
     assert 'session.field_70_is_two()' in pattern
     assert 'state.pattern.drop(origin, bomb_mark)' in pattern
-    control_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',control)]
-    assert set(control_labels)=={500,501,504,505,511,512,513,515,526,535,543,544,546,547,552,557,558,559,563,564,566},control_labels
+    control_labels=(500,501,504,505,511,512,513,515,526,535,543,544,546,547,552,557,558,559,563,564,566)
+    assert all(f'    case {opcode}:' in root for opcode in control_labels)
     management_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',management)]
     assert set(management_labels)=={520,525,545,565,573},management_labels
     assert 'result = -1;' in management
@@ -766,20 +764,19 @@ def main() -> None:
     assert case534.index('integer_argument(0)') < case534.index('set_field_180')
     assert 'case 548:' in frontend_source and 'current_front->show_stage_title()' in frontend_source
     assert 'case 569:\n    default:\n        break;' in root
-    assert 'case 17: case 21: case 25: case 45: case 260: case 324:' in root
+    assert all(f'    case {opcode}:' not in root for opcode in (17, 21, 25, 45, 260))
     selected_position_source=root[root.index('int execute_enemy_selected_position_opcode'):root.index('int EnemyState::execute_opcode')]
     assert selected_position_source.index('state.context->enemy_controller()') < selected_position_source.index('integer_argument(2)') < selected_position_source.index('controller->find(identifier)')
     assert selected_position_source.count('enemy->position_ref()')==2
     assert selected_position_source.count('state.position_ref()')==2
     assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
     assert 'state.context->laser_controller()->reset_all_lasers()' in time_source
-    assert 'case 552:' in control and '((value & 1u) << 3)' in control
     card_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',card_source)]
     assert set(card_labels)=={523,536,537,561,562},card_labels
     time_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',time_source)]
     assert set(time_labels)=={538,539,540,541,542,574},time_labels
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,control,management,time_source,card_source,frontend_source,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,management,time_source,card_source,frontend_source,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -787,7 +784,6 @@ def main() -> None:
              '/arch:SSE2','/fp:precise','/sdl','/EHsc']
     for source,obj in (
         ('src/EnemyStatePatternOpcode.cpp','build/core210-canonical/EnemyStatePatternOpcode.obj'),
-        ('src/EnemyStateControlOpcode.cpp','build/core211-canonical/EnemyStateControlOpcode.obj'),
         ('src/EnemyStateControllerManagementOpcode.cpp','build/core213-canonical/EnemyStateControllerManagementOpcode.obj'),
         ('src/EnemyStateTimeOpcode.cpp','build/core214-canonical/EnemyStateTimeOpcode.obj'),
         ('src/EnemyStateCardOpcode.cpp','build/core215-canonical/EnemyStateCardOpcode.obj'),

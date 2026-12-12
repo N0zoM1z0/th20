@@ -385,5 +385,18 @@ in metadata; 701 writes five metadata words. The metadata +0x30
 duration field is distinct from the record +0x30 command cursor.
 
 The 27,852-byte dispatcher has 106 primary targets. Only the root was
-rebuilt, with no affected exact units. Next: the Enemy control/state
-family, starting with the 295-byte opcode 512 at `0x00491D39`.
+rebuilt, with no affected exact units.
+
+## Inline control and health cases
+
+All 21 bounds, health, selection and state cases now live in the root.
+The 1,824 native bytes include opcode 512's negative-index deselection
+and positive-index publication paths. Each path re-fetches Context
+after the initial controller bit clear. In 564 the Session clamp
+runs before the pending phase is compared and the live record is updated.
+
+The pinned build preserves all 52 ordered calls and the original
+non-stack store offsets. The primary table now has 126 destinations.
+Only the 29,760-byte root was rebuilt; no exact provider was affected.
+Evidence: `.analysis/gpt62-enemy-dispatch/control-stage/`.
+Next: the controller selection and clear family 520/525/545/565/573.
