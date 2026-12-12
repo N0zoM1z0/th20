@@ -1,0 +1,63 @@
+# Dialogue VM dispatch and deferred text ownership
+
+The 9,433-byte routine at `0x004B0720` is `Dialogue::execute_frame`.
+The [maintained `Dialogue::update`](../src/FrontFrameSupport.cpp) calls it
+with the original receiver and advances a different timer only when it
+returns zero. This dispatcher reads the little-endian 16-bit timestamp,
+unsigned opcode, and unsigned payload size from the four-byte script header.
+An opcode above 36 uses the same advance block as default slots 3 and 30.
+Opcode 11 can leave the command pending and jump directly to text placement;
+opcode 36 advances the command and returns without placing text.
+
+The complete contribution is 9,584 bytes: the body ends after the return
+at `0x004B2BF8`, followed by `0F 1F 00` and 37 relocated pointers at
+`0x004B2BFC`. `FrontInf::update` starts at `0x004B2C90`. The body has
+2,104 instruction heads, 275 calls and 75 HIGHLOW sites; the table adds
+37 HIGHLOW sites. The physical case order begins `0, 26, 15, 16, 28, 17,
+18, 1`. The single unreachable jump at `0x004B1528` belongs to the body.
+
+The text cases submit by-value 40-byte `std::function<void()>` objects to
+`AsciiInf`'s queue at `0x00470180`, not directly to a `Worker`. Opcodes 15
+and 16 capture `Dialogue*` and the resolved animation pointer; their tasks
+read and decode the live script when invoked. Opcode 17 owns a PMR string
+in each of its four distinct callables. The normal payload is 36 bytes;
+the ruby payload is 44 bytes with horizontal position, spacing and the
+resolved animation after the string. This is why the temporary in opcode
+17 survives the shared decoder buffer being overwritten. Do not merge
+first-line and second-line temporaries or the four clear-task sites.
+
+Tracing each erased callable constructor through its vtable's invoke slot
+identified these task and completion bodies:
+
+| Opcode/path | Task operator | Completion operator |
+| --- | --- | --- |
+| 15 | `0x004AFFF0` | `0x004AFF10` |
+| 16 | `0x004B00B0` | `0x004AFF30` |
+| 17 first ruby / first text | `0x004B0170` / `0x004B0290` | `0x004AFF50` / `0x004AFF70` |
+| 17 second ruby / second text | `0x004B0360` / `0x004B0480` | `0x004AFF90` / `0x004AFFB0` |
+| 18, handles `58/5C/60/64` | `0x004B0550` / `0x004B05C0` / `0x004B0630` / `0x004AFCF0` | folded empty `0x0040E5E0` |
+| 6, handles `58/5C/60/64` | `0x004AFD60` / `0x004AFDC0` / `0x004AFE20` / `0x004AFE80` | folded empty `0x0040E5E0` |
+
+The ordinary opcode-17 text task queues the exact variadic renderer
+`0x0044AC20`; only its second-line completion clears both line counters.
+Ruby tasks also take recursive lock slot 9 around the handle position
+write. Opcode 18 retires the box before submission and then delivers
+immediate event 3 to the four text handles. Opcode 6 submits first,
+cancels the four handles, then retires the box. Both use the same
+69-space string at `0x00570738`. The box-width helper at `0x004B8DC0`
+uses `RET 8`: it does not read the second argument, but the original caller
+still computes and passes the style on both text paths.
+
+Opcode 17 explains all eight unwind states. Funclets at `0x00569930`
+through `0x0056997E` destroy either a PMR string or the string-owning
+callable. The original funclets, five alignment bytes and registration
+handler at `0x00569984` occupy 126 bytes. FuncInfo at `0x005AAB0C` plus the
+unwind map at `0x005AAB30` occupy another 100 bytes. They have ten HIGHLOW
+sites between them and must be compared separately from the VM body.
+
+Evidence and private natural-source drafts are under
+`.analysis/gpt62-dialogue-vm/`, including `case-extents.log`, `eh.tsv`,
+`task-operators.tsv` and `completion-operators.log`. The dispatcher has
+no accepted source or exact credit yet. Next, compare the private build's
+case order, register homes and PMR lifetimes before exposing public ABI
+changes.
