@@ -25,14 +25,12 @@
 #include "SoundInf.hpp"
 #include "EnemyStateControllerSetterOpcode.hpp"
 #include "EnemyStateFogOpcode.hpp"
-#include "EnemyStateBulletCancelOpcode.hpp"
 #include "EnemyStateMembershipOpcode.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
-#include "EnemyStateBulletLaserCancelOpcode.hpp"
 #include "EnemyStateBulletClearOpcode.hpp"
 #include "EnemyStateResourceOpcode.hpp"
 #include <iterator>
@@ -1202,6 +1200,47 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
+    case 712: {
+        Vector3 dimensions;
+        dimensions.x = float_argument(0);
+        dimensions.y = float_argument(1);
+        auto* animation = animations[0].handle.resolve();
+        auto* bullets = context->bullet_controller();
+        const float direction = animation->rotation_z_value();
+        auto& center = position_ref();
+        (void)bullets->cancel_in_rectangle(center, dimensions, direction, 1, 0);
+        break;
+    }
+    case 616: {
+        const float radius = float_argument(0);
+        auto* bullets = context->bullet_controller();
+        auto& bullet_center = position_ref();
+        bullets->cancel_near(bullet_center, radius, 0);
+        auto* lasers = context->laser_controller();
+        auto& laser_center = position_ref();
+        lasers->cancel_near(laser_center, radius, 0, 1);
+        break;
+    }
+    case 627: {
+        const float radius = float_argument(0);
+        auto* bullets = context->bullet_controller();
+        auto& bullet_center = position_ref();
+        bullets->cancel_near_limited(bullet_center, radius, 0, 99999, 0);
+        auto* lasers = context->laser_controller();
+        auto& laser_center = position_ref();
+        lasers->cancel_near(laser_center, radius, 0, 1);
+        break;
+    }
+    case 628: {
+        const float radius = float_argument(0);
+        auto* bullets = context->bullet_controller();
+        auto& bullet_center = position_ref();
+        bullets->cancel_near_limited(bullet_center, radius, 0, 99999, 0);
+        auto* lasers = context->laser_controller();
+        auto& laser_center = position_ref();
+        lasers->cancel_near(laser_center, radius, 0, 1);
+        break;
+    }
     // Native switch case 1 is the scalar field setter: opcode 302 consumes
     // integer argument zero and stores it in EnemyState::field_1c.
     case 302: {
@@ -1721,9 +1760,6 @@ int EnemyState::execute_opcode() {
         }
         break;
     }
-    case 616: case 627: case 628:
-        execute_enemy_bullet_laser_cancel_opcode(*this, opcode);
-        break;
     case 617:
         execute_enemy_player_angle_opcode(*this, opcode);
         break;
@@ -1790,9 +1826,6 @@ int EnemyState::execute_opcode() {
         metadata->commands[index].script = reinterpret_cast<const char*>(&instruction) + 0x1c;
         break;
     }
-    case 712:
-        execute_enemy_bullet_cancel_opcode(*this, opcode);
-        break;
     case 801: {
         auto* controller = context->enemy_controller();
         const auto identifier = integer_argument(2);

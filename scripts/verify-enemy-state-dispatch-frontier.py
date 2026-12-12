@@ -42,13 +42,13 @@ HOST_SOURCES=[
     'src/EnemyStateDialogueOpcode.cpp',
     'src/EnemyQueuedSelection.cpp', 'src/ShotMetadata.cpp',
     'src/EnemyStatePlayerAngleOpcode.cpp',
-    'src/EnemyStateBulletLaserCancelOpcode.cpp', 'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
+    'src/EnemyStateBulletClearOpcode.cpp', 'src/BulletSpatialCancellation.cpp', 'src/BulletLimitedCancellation.cpp',
     'src/LaserControllerFindLaser.cpp',
     'src/LaserCommandMethods.cpp',
     'src/LaserBeamConstructor.cpp',
     'src/BulletDistance.cpp', 'src/LaserCancelNear.cpp', 'src/LaserBase.cpp', 'src/LaserCancelCircleDefault.cpp',
     'src/LaserParameters.cpp',
-    'src/EnemyStateBulletCancelOpcode.cpp', 'src/BulletRectangleCancellation.cpp',
+    'src/BulletRectangleCancellation.cpp',
     'src/RectangleCollisions.cpp', 'src/BulletCollisionHandle.cpp', 'src/CollisionGeometry.cpp',
     'src/AnimationGeometry.cpp',
     'src/Matrix4.cpp', 'src/AnmVariables.cpp',
@@ -519,7 +519,6 @@ def main() -> None:
     flags_clear=(ROOT/'src/EnemyStateAnimationFlagsClearOpcode.cpp').read_text()
     screen=(ROOT/'src/EnemyStateScreenOpcode.cpp').read_text()
     player_angle_source=(ROOT/'src/EnemyStatePlayerAngleOpcode.cpp').read_text()
-    bullet_laser_cancel_source=(ROOT/'src/EnemyStateBulletLaserCancelOpcode.cpp').read_text()
     bullet_clear_source=(ROOT/'src/EnemyStateBulletClearOpcode.cpp').read_text()
     bullet_timer_source=(ROOT/'src/BulletTimer4D8.cpp').read_text()
     native_float_globals_source=(ROOT/'src/NativeFloatGlobals.cpp').read_text()
@@ -540,15 +539,8 @@ def main() -> None:
     popup_queue_source=(ROOT/'src/ItemRewardPopupQueue.cpp').read_text()
     session_score_source=(ROOT/'src/SessionScore.cpp').read_text()
     animation_packed_color_source=(ROOT/'src/AnimationPackedColor.cpp').read_text()
-    assert 'execute_enemy_bullet_laser_cancel_opcode(*this, opcode)' in root
+    assert all(f'    case {opcode}:' in root for opcode in (616,627,628,712))
     assert 'execute_enemy_bullet_clear_opcode(*this, opcode)' in root
-    assert 'state.float_argument(0)' in bullet_laser_cancel_source
-    assert 'state.context->bullet_controller()' in bullet_laser_cancel_source
-    assert 'state.context->laser_controller()' in bullet_laser_cancel_source
-    assert 'bullets->cancel_near(bullet_center, radius, 0)' in bullet_laser_cancel_source
-    assert 'const bool limited = opcode == 627 || opcode == 628;' in bullet_laser_cancel_source
-    assert 'bullets->cancel_near_limited(bullet_center, radius, 0, 0x1869f, 0)' in bullet_laser_cancel_source
-    assert 'lasers->cancel_near(laser_center, radius, 0, 1)' in bullet_laser_cancel_source
     assert 'execute_enemy_player_angle_opcode(*this, opcode)' in root
     assert player_angle_source.count('state.context->player()->position_ref()') == 2
     assert 'scalar_math::arctangent(delta_y, delta_x)' in player_angle_source
@@ -694,7 +686,6 @@ def main() -> None:
     for helper in (
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode',
-        'execute_enemy_bullet_cancel_opcode',
     ):
         assert helper in root,helper
     assert all(f'    case {op}:' in root for op in (506,507,508,509,510,556,567,568,572))
@@ -715,7 +706,7 @@ def main() -> None:
     assert selected_position_source.index('float_argument_destination(0)') < selected_position_source.index('float_argument_destination(1)')
     assert all(f'    case {opcode}:' in root for opcode in (523,536,537,538,539,540,541,542,561,562,574))
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source):
+    for source in (root,flags_clear,screen,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_limited_cancel_source,spawn_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -731,12 +722,10 @@ def main() -> None:
         ('src/EnemyStateSpawnOpcode.cpp','build/core213-canonical/EnemyStateSpawnOpcode.obj'),
         ('src/EnemyStateScorePopupOpcode.cpp','build/gpt-web-enemy-630-canonical/EnemyStateScorePopupOpcode.obj'),
         ('src/ItemRewardPopupQueue.cpp','build/gpt-web-enemy-630-canonical/ItemRewardPopupQueue.obj'),
-        ('src/EnemyStateBulletCancelOpcode.cpp','build/core226-canonical/EnemyStateBulletCancelOpcode.obj'),
         ('src/Player.cpp','build/core208-canonical/Player.obj'),
         ('src/PlayerStorage.cpp','build/core208-canonical/PlayerStorage.obj'),
         ('src/PlayerAccessors.cpp','build/gpt-web-enemy-629-canonical/PlayerAccessors.obj'),
         ('src/EnemyStatePlayerAngleOpcode.cpp','build/gpt-web-enemy-617-canonical/EnemyStatePlayerAngleOpcode.obj'),
-        ('src/EnemyStateBulletLaserCancelOpcode.cpp','build/gpt-web-enemy-627-628-canonical/EnemyStateBulletLaserCancelOpcode.obj'),
         ('src/BulletLimitedCancellation.cpp','build/gpt-web-enemy-627-628-canonical/BulletLimitedCancellation.obj'),
         ('src/BulletSpatialCancellation.cpp','build/gpt-web-enemy-616-canonical/BulletSpatialCancellation.obj'),
         ('src/BulletDistance.cpp','build/gpt-web-enemy-616-canonical/BulletDistance.obj'),
@@ -804,47 +793,16 @@ def main() -> None:
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
 
-    bullet_cancel_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-bullet-cancel-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 712: selector 164, 196B / 42 x86 / 9 ordered E8' in bullet_cancel_source_audit.stdout
-    print(bullet_cancel_source_audit.stdout,end='')
-
-    bullet_laser_cancel_source_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-bullet-laser-cancel-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original Enemy opcode 616: selector 134, 175B / 37 x86 / 7 ordered E8 calls' in bullet_laser_cancel_source_audit.stdout
-    assert 'PASS original Enemy opcode 627: selector 145, 182B / 39 x86 / 7 ordered E8 calls' in bullet_laser_cancel_source_audit.stdout
-    assert 'PASS original Enemy opcode 628: selector 146, 182B / 39 x86 / 7 ordered E8 calls' in bullet_laser_cancel_source_audit.stdout
-    print(bullet_laser_cancel_source_audit.stdout,end='')
+    subprocess.run(
+        [sys.executable,str(ROOT/'scripts/verify-enemy-bullet-laser-cancel-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
 
     player_angle_source_audit=subprocess.run(
         [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-player-angle-opcode-source.py')],
         cwd=ROOT,check=True,text=True,capture_output=True)
     assert 'PASS original Enemy opcode 617: selector 135, 203B / 41 x86 / 8 ordered E8 calls' in player_angle_source_audit.stdout
     print(player_angle_source_audit.stdout,end='')
-
-    bullet_laser_cancel_object=ROOT/'build/gpt-web-enemy-627-628-canonical/EnemyStateBulletLaserCancelOpcode.obj'
-    bullet_laser_cancel_dump=subprocess.run(
-        ['objdump','-dr',str(bullet_laser_cancel_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    bullet_laser_cancel_marker='<?execute_enemy_bullet_laser_cancel_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert bullet_laser_cancel_marker in bullet_laser_cancel_dump
-    bullet_laser_cancel_function=bullet_laser_cancel_dump.split(bullet_laser_cancel_marker,1)[1].split('Disassembly of section',1)[0]
-    bullet_laser_cancel_calls=re.findall(r'DISP32\s+([^\r\n]+)',bullet_laser_cancel_function)
-    expected_bullet_laser_cancel_calls=[
-        '?float_argument@EnemyState@th20@@QAEMH@Z',
-        '?bullet_controller@Context@th20@@QAEPAUBulletController@2@XZ',
-        '?position_ref@EnemyState@th20@@QAEAAUVector3@2@XZ',
-        '?cancel_near_limited@BulletController@th20@@QAEHABUVector3@2@MHHI@Z',
-        '?cancel_near@BulletController@th20@@QAEHABUVector3@2@MH@Z',
-        '?laser_controller@Context@th20@@QAEPAVLaserController@2@XZ',
-        '?position_ref@EnemyState@th20@@QAEAAUVector3@2@XZ',
-        '?cancel_near@LaserController@th20@@QAEHABUVector3@2@MHH@Z',
-    ]
-    assert len(bullet_laser_cancel_calls)==len(expected_bullet_laser_cancel_calls),(bullet_laser_cancel_calls,expected_bullet_laser_cancel_calls)
-    for actual,expected in zip(bullet_laser_cancel_calls,expected_bullet_laser_cancel_calls):
-        assert expected in actual,(actual,expected)
-    print('PASS natural C++ opcode-616/627/628 COFF: radius, live Bullet Context/position, capped/uncapped Bullet Boss, then independent Laser Context/position/Boss')
 
     player_angle_object=ROOT/'build/gpt-web-enemy-617-canonical/EnemyStatePlayerAngleOpcode.obj'
     player_angle_dump=subprocess.run(
@@ -1057,33 +1015,10 @@ def main() -> None:
          '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
         cwd=ROOT,check=True)
 
-    bullet_cancel_object=ROOT/'build/core226-canonical/EnemyStateBulletCancelOpcode.obj'
-    bullet_cancel_dump=subprocess.run(['objdump','-dr',str(bullet_cancel_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    bullet_cancel_marker='<?execute_enemy_bullet_cancel_opcode@th20@@YA_NAAUEnemyState@1@H@Z>:'
-    assert bullet_cancel_marker in bullet_cancel_dump
-    bullet_cancel_function=bullet_cancel_dump.split(bullet_cancel_marker,1)[1].split('Disassembly of section',1)[0]
-    bullet_cancel_calls=re.findall(r'DISP32\s+([^\r\n]+)',bullet_cancel_function)
-    expected_bullet_cancel_calls=[
-        '??0Vector3@th20',
-        '?float_argument@EnemyState@th20',
-        '?float_argument@EnemyState@th20',
-        '??A?$vector@UEnemyAnimationLink@th20',
-        '?resolve@AnimationHandle@th20',
-        '?bullet_controller@Context@th20',
-        '?rotation_z_value@Animation@th20',
-        '?position_ref@EnemyState@th20',
-        '?cancel_in_rectangle@BulletController@th20',
-        '@__security_check_cookie@4',
-    ]
-    assert len(bullet_cancel_calls)==len(expected_bullet_cancel_calls),bullet_cancel_calls
-    for actual,expected in zip(bullet_cancel_calls,expected_bullet_cancel_calls):
-        assert expected in actual,(actual,expected)
     assert 'src/BulletRectangleCancellation.cpp' in HOST_SOURCES
     assert 'src/RectangleCollisions.cpp' in HOST_SOURCES
     assert 'src/BulletCollisionHandle.cpp' in HOST_SOURCES
     assert 'src/AnimationGeometry.cpp' in HOST_SOURCES
-    print('PASS natural C++ Enemy opcode 712 COFF helper preserves all nine ordered Vector3/VM/animation/Context/position/707B cancel relocations')
 
     # The native 324 case calls each selected/fallback position getter twice,
     # with a destination lookup after each component. Verify the natural C++
@@ -1206,7 +1141,7 @@ def main() -> None:
     print('PASS inline Enemy shared queued polar opcode 618 in ASan/UBSan root host with argument-order and vector-lane preservation tests')
     print('PASS inline Enemy shared queued-parameter opcode 620 in ASan/UBSan root host with ensure-only shared metadata and native NaN threshold semantics')
     print('PASS production Enemy opcode 616 helper and real Bullet/Laser cancellation Bosses linked into ASan/UBSan root host with live Context/position retargeting')
-    print('PASS production Enemy bullet rectangle cancel opcode 712 helper linked into ASan/UBSan root host with real AnimationHandle/rotation and 707B BulletController cancellation boss')
+    print('PASS inline Enemy bullet rectangle cancel opcode 712 in ASan/UBSan root host with real AnimationHandle/rotation and 707B BulletController cancellation boss')
     print('PASS production 242B BulletController::cancel_all and 19B active_list linked into ASan/UBSan root host; opcode 518 cancels a live active Bullet through the real iterator traversal')
     print('PASS production Enemy mesh opcode 621 helper linked into ASan/UBSan root host with real EnemyMeshOwner allocation/release and conditional RenderMesh allocation')
     print('PASS production Enemy Laser 702/703/711/713 helper linked into ASan/UBSan root host with real parameter temporaries and capture-only factory boundary')

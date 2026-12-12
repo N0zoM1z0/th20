@@ -470,4 +470,18 @@ operand 1. The 230-byte lookup re-attested, and all eight units in
 `src/LaserCommandMethods.cpp` passed after a stale receipt was rebuilt.
 The root has 164 primary destinations and 17 helper routes. Evidence:
 `.analysis/gpt62-enemy-dispatch/laser-mutation-stage/`.
-Next: the Bullet/Laser cancellation regions, starting at 712 and 616.
+## Inline Bullet/Laser cancellation
+
+The rectangle case 712 and radial cases 616/627/628 occupy 735 bytes.
+The compiler now emits their native lengths, 30 ordered calls and
+distinct primary entries. In each radial case, capturing the position
+reference before packing the call arguments matches the native order;
+the Laser side still reloads both Context and position after Bullet
+cancellation. The 627/628 cap is 99,999. Beyond frame and branch/call
+operands, the residual byte differences here are scratch register
+choices. The four directly called cancellation methods passed scoped
+strict replay after their missing receipts were rebuilt.
+
+The root has 166 primary destinations and 13 remaining helper routes.
+Evidence: `.analysis/gpt62-enemy-dispatch/cancellation-stage/`.
+Next: fog 551 and the remaining 617 angle and controller setter cases.

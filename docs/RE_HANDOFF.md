@@ -60,10 +60,12 @@ where needed. The 19-byte health reference used by 527 is exact, and the
 Card state cases are inline, with 574 restored as a fallthrough into the
 shared zero exit. The Pattern and queued-shot parameter families are
 inline. The Laser mutation cases are now inline too, including 710's
-repeat-until-miss loop. The 34,588-byte root, cleanup frame and 164
-primary pointers remain nonexact. The root and one stale Laser
-method object were rebuilt; all eight units in that object passed.
-Next: the Bullet/Laser cancellation family.
+repeat-until-miss loop. The Bullet/Laser cancellation cases are inline.
+The 35,276-byte root, cleanup frame and 166 primary pointers remain
+nonexact. The latest checkpoint rebuilt only the root and the four
+directly called cancellation providers with missing receipts; all four
+strict units passed. Next: fog 551 and the remaining angle/controller
+setter cases.
 
 ## Completed focus — Animation::update VM Boss
 

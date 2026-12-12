@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-Opcode 616 is restored as natural C++ in `src/EnemyStateBulletLaserCancelOpcode.cpp`, routed through the maintained partial `EnemyState::execute_opcode` root and executed by its ASan/UBSan root host. It composes the existing Bullet and Laser cancellation Bosses rather than duplicating their traversals. This is an inline case in the original **41,967-byte** parent at `0x0048C010`, not a standalone native function. The parent remains **NONEXACT**, with no parent byte credit.
+Opcodes 616, 627 and 628 now live directly in `src/EnemyStateExecuteOpcode.cpp`. They retain distinct case entries and call the existing Bullet and Laser cancellation methods.
 
 ## Locked native branch
 
@@ -47,7 +47,7 @@ The controller owners and Context getters are production types and methods. No f
 
 ## Focused verification
 
-`scripts/verify-enemy-bullet-laser-cancel-opcode-source.py` checks the locked PE fingerprint, selector, branch extent and SHA-256, all 37 decoded instructions, seven ordered E8 call sites/targets and the common epilogue jump. It also checks natural source ordering and the Context/position accessors.
+`scripts/verify-enemy-bullet-laser-cancel-opcode-source.py --object <dispatcher.obj>` checks the locked PE and pinned dispatcher, including distinct entries, ordered live receiver calls, and the mode/effect operands.
 
 The maintained dispatcher verifier checks the locked-profile COFF relocation order:
 

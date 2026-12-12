@@ -33,7 +33,6 @@
 #include "EnemyStateResourceOpcode.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
-#include "EnemyStateBulletLaserCancelOpcode.hpp"
 #include <array>
 #include <cassert>
 #include <cstdint>

@@ -1,10 +1,8 @@
 # CORE/RECON-1250 — Enemy ECL opcode 712 rectangle bullet cancellation
 
-The maintained source now contains
-`execute_enemy_bullet_cancel_opcode(EnemyState&, opcode)` in
-`src/EnemyStateBulletCancelOpcode.cpp` for original opcode 712. This is an
-inline case fragment in the **41,967-byte** `EnemyState::execute_opcode()`
-Boss, not a standalone original native function.
+Opcode 712 now lives directly in `src/EnemyStateExecuteOpcode.cpp`. The
+pinned root emits all nine ordered calls, including animation link lookup
+before controller capture, and reproduces the 196-byte case length.
 
 ## Original native case proof
 
