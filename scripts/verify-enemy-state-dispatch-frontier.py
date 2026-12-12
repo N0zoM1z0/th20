@@ -59,7 +59,7 @@ HOST_SOURCES=[
     'src/MeshResourceAccess.cpp',
     'src/EnemyStateFogOpcode.cpp',
     'src/EnemyStateMembershipOpcode.cpp', 'src/EnemyStateControllerSetterOpcode.cpp',
-    'src/EnemyStateScriptControlOpcode.cpp', 'src/EnemyStateScriptPointerOpcode.cpp', 'src/EnemyStateScorePopupOpcode.cpp', 'src/EclManagerSelect.cpp', 'src/EnemyStateAccessor.cpp',
+    'src/EnemyStateScorePopupOpcode.cpp', 'src/EclManagerSelect.cpp', 'src/EnemyStateAccessor.cpp',
     'src/Bullet.cpp', 'src/BulletTimer4D8.cpp', 'src/BulletController.cpp', 'src/BulletValues.cpp',
     'src/BulletCancellation.cpp',
     'src/GeometryMetrics.cpp',
@@ -517,7 +517,6 @@ def main() -> None:
     print('PASS original Enemy opcode 632: selector 150, 252B / 62 x86 / 10 ordered direct E8 calls')
 
     root=(ROOT/'src/EnemyStateExecuteOpcode.cpp').read_text()
-    script_control=(ROOT/'src/EnemyStateScriptControlOpcode.cpp').read_text()
     ecl_manager_select=(ROOT/'src/EclManagerSelect.cpp').read_text()
     pattern=(ROOT/'src/EnemyStatePatternOpcode.cpp').read_text()
     control=(ROOT/'src/EnemyStateControlOpcode.cpp').read_text()
@@ -591,7 +590,6 @@ def main() -> None:
     assert [case619_source.index(token) for token in case619_order] == sorted(case619_source.index(token) for token in case619_order)
     assert '(void)record;' in case619_source
     assert 'metadata->field_00 = state.float_argument(1);' in case619_source
-    script_pointer_source=(ROOT/'src/EnemyStateScriptPointerOpcode.cpp').read_text()
     score_popup_source=(ROOT/'src/EnemyStateScorePopupOpcode.cpp').read_text()
     context_source=(ROOT/'src/Context.cpp').read_text()
     assert 'session.add_score' in score_popup_source
@@ -606,9 +604,6 @@ def main() -> None:
     assert 'void Animation::set_packed_color(std::uint32_t color)' in animation_packed_color_source
     assert 'Context::item_reward_popup_queue()' in context_source
     assert 'static_cast<ItemRewardPopupQueue*>(object_1c)' in context_source
-    assert script_pointer_source.index('integer_argument(0)') < script_pointer_source.index('integer_argument(1)') < script_pointer_source.index('writable_shot(') < script_pointer_source.index('metadata.commands.size()') < script_pointer_source.index('metadata.commands.resize(required_size)') < script_pointer_source.index('metadata.commands[index].script')
-    assert 'reinterpret_cast<const char*>(&instruction) + 0x1c' in script_pointer_source
-    assert 'std::string' not in script_pointer_source
     case633_source=queued_parameters_source[queued_parameters_source.index('case 633:'):queued_parameters_source.index('case 700:')]
     case633_order=('integer_argument(0)','writable_shot','std::get<0>(std::move(selected))',
                    'std::get<1>(std::move(selected))','record->field_30 -= 1u;',
@@ -634,19 +629,11 @@ def main() -> None:
     assert 'execute_enemy_pattern_opcode(*this, opcode)' in root
     assert 'execute_enemy_control_opcode(*this, opcode)' in root
     assert all(f'    case {opcode}:' in root for opcode in (529, 530, 570, 571))
-    assert 'execute_enemy_controller_management_opcode(*this, opcode, controller_result)' in root
-    assert 'execute_enemy_script_control_opcode(*this, instruction, opcode)' in root
-    assert 'case 800:' in script_control and 'case 801:' in script_control and 'case 802:' in script_control
-    assert 'target->terminate_async()' in script_control
-    assert 'target->reset()' in script_control and 'target->select(script_name)' in script_control
-    assert 'reinterpret_cast<const char*>(&instruction) + 0x18' in script_control
-    assert 'target->position_ref().x' in script_control and 'target->position_ref().y' in script_control
-    assert 'target->state_value().phases' in script_control
-    assert 'target->terminate_async()' in script_control and 'target->select(target->state_value().phases' in script_control
+    assert 'execute_enemy_controller_management_opcode(*this, opcode, result)' in root
     assert 'return source->select(this, name);' in ecl_manager_select
     assert 'execute_enemy_time_opcode(*this, opcode)' in root
     assert 'execute_enemy_card_opcode(*this, opcode)' in root
-    assert 'execute_enemy_frontend_opcode(*this, opcode, frontend_result)' in root
+    assert 'execute_enemy_frontend_opcode(*this, opcode, result)' in root
     assert 'case 503:' in root and 'execute_enemy_animation_flags_clear_opcode(*this)' in root
     assert '& 0x3fffu' in flags_clear and 'state.flags.word_00 &= ~bits' in flags_clear
     assert '(state.flags.word_00 & 0x20u) == 0' in flags_clear
@@ -723,10 +710,8 @@ def main() -> None:
     assert 'player_fixture.entity_flags.fields.bit_10 == 1' in root_test_source
     assert 'bool execute_enemy_shot_command_opcode(EnemyState&' not in root_test_source
     assert 'bool execute_enemy_shared_queued_parameters_opcode(EnemyState&' not in root_test_source
-    assert 'bool execute_enemy_script_pointer_opcode(EnemyState&, const EclInstruction&, std::int32_t) { return false; }' not in root_test_source
     assert 'bool execute_enemy_score_popup_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'bool execute_enemy_bullet_clear_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
-    assert 'src/EnemyStateScriptPointerOpcode.cpp' in HOST_SOURCES
     assert 'src/EnemyStateBulletClearOpcode.cpp' in HOST_SOURCES
     assert 'bool execute_enemy_queued_parameters_opcode(EnemyState&, std::int32_t) { return false; }' not in root_test_source
     assert 'src/EnemyStateQueuedParametersOpcode.cpp' in HOST_SOURCES
@@ -773,7 +758,6 @@ def main() -> None:
     movement_labels=[int(x) for x in re.findall(r'\bcase\s+(4[0-4]\d)\s*:',root) if int(x) <= 448]
     assert sorted(movement_labels) == list(range(400,449)), movement_labels
     for helper in (
-        'execute_enemy_script_pointer_opcode',
         'execute_enemy_controller_setter_opcode','execute_enemy_fog_opcode',
         'execute_enemy_membership_opcode',
         'execute_enemy_shared_queued_parameters_opcode',
@@ -812,7 +796,7 @@ def main() -> None:
     time_labels=[int(x) for x in re.findall(r'\bcase\s+(\d+)\s*:',time_source)]
     assert set(time_labels)=={538,539,540,541,542,574},time_labels
     bullet_limited_cancel_source=(ROOT/'src/BulletLimitedCancellation.cpp').read_text()
-    for source in (root,pattern,control,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,script_pointer_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
+    for source in (root,pattern,control,management,time_source,card_source,frontend_source,flags_clear,screen,queued_parameters_source,score_popup_source,context_source,popup_queue_source,session_score_source,animation_packed_color_source,bullet_clear_source,bullet_timer_source,native_float_globals_source,bullet_laser_cancel_source,bullet_limited_cancel_source,spawn_source,queued_shot_property_source):
         for forbidden in ('__asm','__declspec(naked)','_emit','__nop'):
             assert forbidden not in source
 
@@ -829,8 +813,6 @@ def main() -> None:
         ('src/EnemyStateScreenOpcode.cpp','build/core218-canonical/EnemyStateScreenOpcode.obj'),
         ('src/EnemyStateExecuteOpcode.cpp','build/core209-canonical/EnemyStateExecuteOpcode.obj'),
         ('src/EnemyStateControllerSetterOpcode.cpp','build/core213-canonical/EnemyStateControllerSetterOpcode.obj'),
-        ('src/EnemyStateScriptControlOpcode.cpp','build/core220-canonical/EnemyStateScriptControlOpcode.obj'),
-        ('src/EnemyStateScriptPointerOpcode.cpp','build/gpt-web-enemy-632-canonical/EnemyStateScriptPointerOpcode.obj'),
         ('src/EnemyStateBulletClearOpcode.cpp','build/gpt-web-enemy-629-canonical/EnemyStateBulletClearOpcode.obj'),
         ('src/EnemySpawning.cpp','build/core178-canonical/EnemySpawning.obj'),
         ('src/EnemyStateSpawnOpcode.cpp','build/core213-canonical/EnemyStateSpawnOpcode.obj'),
@@ -1232,33 +1214,10 @@ def main() -> None:
     assert '<?enqueue@ItemRewardPopupQueue@th20@@QAEXPBUVector3@2@HI@Z>:' in popup_dump
     print('PASS natural C++ opcode-630 COFF: integer, Session::add_score, Context +0x1C queue, live position and real 255B enqueue')
 
-    script_pointer_audit=subprocess.run(
-        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-script-pointer-opcode-source.py')],
-        cwd=ROOT,check=True,text=True,capture_output=True)
-    assert 'PASS original opcode 632: 252B / 62 x86 / 10 direct E8' in script_pointer_audit.stdout
-    print(script_pointer_audit.stdout,end='')
-
-    script_pointer_object=ROOT/'build/gpt-web-enemy-632-canonical/EnemyStateScriptPointerOpcode.obj'
-    script_pointer_dump=subprocess.run(
-        ['objdump','-dr',str(script_pointer_object)],cwd=ROOT,check=True,text=True,capture_output=True).stdout
-    script_pointer_marker='<?execute_enemy_script_pointer_opcode@th20@@YA_NAAUEnemyState@1@ABUEclInstruction@1@H@Z>:'
-    assert script_pointer_marker in script_pointer_dump
-    script_pointer_function=script_pointer_dump.split(script_pointer_marker,1)[1].split('Disassembly of section',1)[0]
-    script_pointer_calls=re.findall(r'DISP32\s+([^\r\n]+)',script_pointer_function)
-    expected_script_pointer_calls=[
-        '?integer_argument@EnemyState@th20',
-        '?integer_argument@EnemyState@th20',
-        '?writable_shot@EnemyState@th20',
-        '?size@?$vector@UBulletCommand',
-        '?resize@?$vector@UBulletCommand',
-        '??A?$vector@UBulletCommand',
-    ]
-    assert len(script_pointer_calls)==7,script_pointer_calls
-    for actual,expected in zip(script_pointer_calls,expected_script_pointer_calls):
-        assert expected in actual,(actual,expected)
-    assert 'add    $0x1c,%esi' in script_pointer_function
-    assert re.search(r'mov\s+%esi,0x28\(%eax\)',script_pointer_function)
-    print('PASS natural C++ opcode-632 COFF: two integer reads before writable COW, PMR size/resize/index, borrowed +0x1C pointer store')
+    subprocess.run(
+        [str(ROOT/'scripts/repo-python'),str(ROOT/'scripts/verify-enemy-script-pointer-opcode-source.py'),
+         '--object','build/core209-canonical/EnemyStateExecuteOpcode.obj'],
+        cwd=ROOT,check=True)
 
     for effect in ('mesh', 'animation-spawn'):
         subprocess.run(
@@ -1339,46 +1298,6 @@ def main() -> None:
     ]
     assert len(object_calls)==len(expected_object_calls),object_calls
     for actual,expected in zip(object_calls,expected_object_calls):
-        assert expected in actual,(actual,expected)
-
-    # Both controller-setter cases must retain the native call order in the
-    # compiled natural-C++ helper, not merely in its source spelling.
-    script_control_object=ROOT/'build/core220-canonical/EnemyStateScriptControlOpcode.obj'
-    script_control_dump=subprocess.run(['objdump','-dr',str(script_control_object)],cwd=ROOT,
-        check=True,text=True,capture_output=True).stdout
-    script_control_marker='<?execute_enemy_script_control_opcode@th20@@YA_NAAUEnemyState@1@ABUEclInstruction@1@H@Z>:'
-    assert script_control_marker in script_control_dump
-    script_control_function=script_control_dump.split(script_control_marker,1)[1].split('Disassembly of section',1)[0]
-    script_control_calls=re.findall(r'DISP32\s+([^\r\n]+)',script_control_function)
-    expected_script_control_calls=[
-        '?enemy_controller@Context@th20',
-        '?integer_argument@EnemyState@th20',
-        '?find@EnemyController@th20',
-        '?terminate_async@EclManager@th20',
-        '?reset@EclManager@th20',
-        '?select@EclManager@th20',
-        '?enemy_controller@Context@th20',
-        '?integer_argument@EnemyState@th20',
-        '?find@EnemyController@th20',
-        '?position_ref@Enemy@th20',
-        '?float_argument_destination@EnemyState@th20',
-        '?position_ref@Enemy@th20',
-        '?float_argument_destination@EnemyState@th20',
-        '?integer_argument@EnemyState@th20',
-        '?enemy_controller@Context@th20',
-        '?selected@EnemyController@th20',
-        '?state_value@Enemy@th20',
-        '??A?$vector@UEnemyPhase@th20',
-        '?state_value@Enemy@th20',
-        '??A?$vector@UEnemyPhase@th20',
-        '?terminate_async@EclManager@th20',
-        '?reset@EclManager@th20',
-        '?state_value@Enemy@th20',
-        '??A?$vector@UEnemyPhase@th20',
-        '?select@EclManager@th20',
-    ]
-    assert len(script_control_calls)==len(expected_script_control_calls),script_control_calls
-    for actual,expected in zip(script_control_calls,expected_script_control_calls):
         assert expected in actual,(actual,expected)
 
     # Enemy::state_value is the second natural owner view of the same

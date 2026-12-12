@@ -359,5 +359,19 @@ radius constants and post-operand stores agree with the native case.
 The nonexact root now emits 26,176 COFF bytes. Both cases use the exact
 `MeshResourceAccess.cpp` provider. Its receipt still recorded an older
 `Animation.hpp`, so the eight canonical units in that one provider were
-rebuilt and replayed. Next: the script restart and position family
-800/801/802, starting with the 315-byte phase restart at `0x00495E86`.
+rebuilt and replayed.
+
+## Inline script pointers and restarts: 632 and 800–802
+
+The four bodies now emit all 35 original direct call roles in order.
+632 reads both indices before the writable-shot selector and stores a
+pointer into the original packet, not a copy. 800 computes its borrowed
+name before the null gate, then terminates and resets before selecting.
+801 keeps two independent position reads, each before its destination
+lookup. 802 re-fetches the selected Enemy each iteration, retains the
+phase life and name checks, and looks up the phase again after reset.
+
+The dispatcher now has 103 primary targets and emits 26,996 COFF bytes.
+`EclManagerSelect.cpp` had no receipt, so its single exact unit was rebuilt
+and verified at 40/40 bytes. The parent remains nonexact. Next: inline
+the queued Laser parameter cases 700 and 701.

@@ -50,8 +50,10 @@ card-start opcodes also share their native inline path. The four
 dynamic scalar cases are inline as well; their 96 secondary-table bytes
 match after 24 relocations. Cases 555 and 621 are inline; the directly
 used mesh/spawn provider passed 8/8 strict units after a stale receipt
-was found. The 26,176-byte root, cleanup frame and 101 primary pointers
-remain nonexact. Next: the script restart and position family 800/801/802.
+was found. Script cases 632 and 800–802 are now inline with all 35
+ordered calls. Their missing 40-byte selection receipt was rebuilt and
+passed. The 26,996-byte root, cleanup frame and 103 primary pointers
+remain nonexact. Next: queued Laser parameter cases 700/701.
 
 ## Completed focus — Animation::update VM Boss
 

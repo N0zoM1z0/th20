@@ -2,9 +2,8 @@
 
 ## Status and boundary
 
-Opcode 632 is represented by natural C++ in src/EnemyStateScriptPointerOpcode.cpp,
-routed through the maintained EnemyState::execute_opcode root and executed
-by the ASan/UBSan root host. Its original inline case is **252 bytes / 62 x86
+Opcode 632 now lives in `src/EnemyStateExecuteOpcode.cpp`.
+Its original inline case is **252 bytes / 62 x86
 instructions / 10 direct E8 calls**, at 0x00493831..0x0049392D, selector
 index **150**, SHA-256
 45cdbd018eea322e53dcffa4af1834acceeb26b2f9ba2aa72d6a17d41535f277.
@@ -36,14 +35,14 @@ all 62 decoded instructions and all ten ordered direct calls.
 ## Natural C++ semantics
 
 Both integer operands are read before writable_shot() is called. The
-returned pair is extracted with std::get<0> / std::get<1>. The selected
+structured binding emits both native pair accesses. The selected
 ShotMetadata::commands vector is grown to index + 1 only when necessary,
 then the selected BulletCommand::script field is assigned the borrowed
 address reinterpret_cast<const char*>(&instruction) + 0x1c.
 
 The pointer is the original fourth trailing ECL payload word. It is not a
 copied string, does not allocate, and does not advance or rewrite the
-metadata command cursor. The COW selector is real: when metadata is shared,
+queued record's command cursor. The COW selector is real: when metadata is shared,
 the selected record receives a cloned metadata owner before vector growth.
 
 ## Root-host regression coverage

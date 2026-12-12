@@ -1,9 +1,9 @@
 # CORE/RECON-1215 — natural-C++ Enemy ECL script-control opcodes 800/801/802
 
-The maintained partial EnemyState::execute_opcode() root now routes original
-Enemy ECL opcodes **800, 801 and 802** through
-src/EnemyStateScriptControlOpcode.cpp. They remain three inline regions of
-the original **41,967-byte** dispatcher, not standalone original functions.
+Opcodes **800, 801 and 802** now live directly in
+`src/EnemyStateExecuteOpcode.cpp`. The focused PE/COFF check verifies their
+25 ordered call roles in the dispatcher. See the
+[dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md#inline-script-pointers-and-restarts-632-and-800802).
 
 ## Original native branch evidence
 

@@ -27,7 +27,6 @@
 #include "CollisionGeometry.hpp"
 #include "SoundInf.hpp"
 #include "EnemyStateControllerSetterOpcode.hpp"
-#include "EnemyStateScriptControlOpcode.hpp"
 #include "EnemyStateFogOpcode.hpp"
 #include "EnemyStateLaserOpcode.hpp"
 #include "EnemyStateBulletCancelOpcode.hpp"
@@ -36,7 +35,6 @@
 #include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "EnemyStateQueuedParametersOpcode.hpp"
-#include "EnemyStateScriptPointerOpcode.hpp"
 #include "EnemyStateScorePopupOpcode.hpp"
 #include "EnemyStateSharedQueuedParametersOpcode.hpp"
 #include "EnemyStatePlayerAngleOpcode.hpp"
@@ -1364,9 +1362,15 @@ int EnemyState::execute_opcode() {
     case 630:
         execute_enemy_score_popup_opcode(*this, opcode);
         break;
-    case 632:
-        execute_enemy_script_pointer_opcode(*this, instruction, opcode);
+    case 632: {
+        const auto selector = integer_argument(0);
+        const auto index = static_cast<std::uint32_t>(integer_argument(1));
+        auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
+        if (metadata->commands.size() < index + 1u)
+            metadata->commands.resize(index + 1u);
+        metadata->commands[index].script = reinterpret_cast<const char*>(&instruction) + 0x1c;
         break;
+    }
     case 704:
         execute_enemy_laser_lookup_opcode(*this, opcode);
         break;
@@ -1376,9 +1380,46 @@ int EnemyState::execute_opcode() {
     case 712:
         execute_enemy_bullet_cancel_opcode(*this, opcode);
         break;
-    case 800: case 801: case 802:
-        execute_enemy_script_control_opcode(*this, instruction, opcode);
+    case 801: {
+        auto* controller = context->enemy_controller();
+        const auto identifier = integer_argument(2);
+        auto* target = controller->find(static_cast<std::uint32_t>(identifier));
+        const auto x = target->position_ref().x;
+        *float_argument_destination(0) = x;
+        const auto y = target->position_ref().y;
+        *float_argument_destination(1) = y;
         break;
+    }
+    case 802: {
+        const auto phase_index = static_cast<std::uint32_t>(integer_argument(0));
+        for (std::int32_t slot = 0; slot < 3; ++slot) {
+            auto* controller = context->enemy_controller();
+            auto* target = controller->selected(static_cast<std::uint32_t>(slot));
+            if (slot == field_270 || !target)
+                continue;
+            if (target->state_value().phases[phase_index].life >= 0) {
+                const auto* script = target->state_value().phases[phase_index].script;
+                if (script) {
+                    target->terminate_async();
+                    target->reset();
+                    target->select(target->state_value().phases[phase_index].script);
+                }
+            }
+        }
+        break;
+    }
+    case 800: {
+        auto* controller = context->enemy_controller();
+        const auto identifier = integer_argument(0);
+        auto* target = controller->find(static_cast<std::uint32_t>(identifier));
+        const auto* script = reinterpret_cast<const char*>(&instruction) + 0x18;
+        if (target) {
+            target->terminate_async();
+            target->reset();
+            target->select(script);
+        }
+        break;
+    }
     // Defeat may request a same-tick script exit instead of advancing.
     case 560:
         if (entity->defeat())

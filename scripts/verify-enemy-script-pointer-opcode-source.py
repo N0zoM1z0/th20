@@ -1,58 +1,68 @@
 #!/usr/bin/env python3
-"""Cross-check maintained Enemy opcode 632 source against original native audit."""
-from __future__ import annotations
-
-import json
-from collections import Counter
+"""Check inline Enemy script pointers, positions and restarts against the PE."""
+import argparse
+import re
+import struct
+import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-AUDIT = ROOT / ".analysis/core208-native-632-audit.json"
-SOURCE = ROOT / "src/EnemyStateScriptPointerOpcode.cpp"
-EXPECTED_TARGETS = {
-    "0x4ab080": 2,
-    "0x498b80": 1,
-    "0x40b280": 2,
-    "0x48b180": 1,
-    "0x48b160": 1,
-    "0x486600": 1,
-    "0x4862f0": 1,
-    "0x47c6c0": 1,
-}
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from pefile import PE
+
+from project import verified_target
+
+INTEGER = (0x4AB080, '?integer_argument@EnemyState@th20')
+CONTROLLER = (0x412730, '?enemy_controller@Context@th20')
+FIND = (0x498A80, '?find@EnemyController@th20')
+POSITION = (0x47A2C0, '?position_ref@Enemy@th20')
+DESTINATION = (0x4AA980, '?float_argument_destination@EnemyState@th20')
+TERMINATE = (0x4973C0, '?terminate_async@EclManager@th20')
+RESET = (0x4972C0, '?reset@EclManager@th20')
+SELECT = (0x540200, '?select@EclManager@th20')
+PHASE = ((0x4989F0, '?state_value@Enemy@th20'), (0x48BD40, '??A?$vector@UEnemyPhase@th20'))
+MOVE_PAIR = (0x40B280, '??$<move>@AAU?$pair@PAUEnemyQueuedRecord')
+POINTER = (INTEGER, INTEGER, (0x498B80, '?writable_shot@EnemyState@th20'),
+           MOVE_PAIR, (0x48B180, '??$get@$0A@PAUEnemyQueuedRecord'),
+           MOVE_PAIR, (0x48B160, '??$get@$00PAUEnemyQueuedRecord'),
+           (0x486600, '?size@?$vector@UBulletCommand'),
+           (0x4862F0, '?resize@?$vector@UBulletCommand'), (0x47C6C0, '??A?$vector@UBulletCommand'))
+CASES = (
+    (632, 0x493831, 0x49392D, 62, POINTER),
+    (801, 0x495DDE, 0x495E86, 32, (CONTROLLER, INTEGER, FIND, POSITION, DESTINATION, POSITION, DESTINATION)),
+    (802, 0x495E86, 0x495FC1, 66, (INTEGER, CONTROLLER, (0x485660, '?selected@EnemyController@th20'),
+                                  *PHASE, *PHASE, TERMINATE, RESET, *PHASE, SELECT)),
+    (800, 0x495FC1, 0x496051, 30, (CONTROLLER, INTEGER, FIND, TERMINATE, RESET, SELECT)),
+)
 
 
 def main() -> None:
-    audit = json.loads(AUDIT.read_text(encoding="utf8"))
-    assert audit["target_sha256"] == (
-        "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
-    )
-    assert audit["native_opcode"] == 632
-    assert audit["native_case_head"] == "0x493831"
-    assert audit["native_case_end_exclusive"] == "0x49392d"
-    assert audit["original_case_bytes"] == 252
-    assert audit["original_case_instruction_count"] == 62
-    assert audit["native_case_sha256"] == (
-        "45cdbd018eea322e53dcffa4af1834acceeb26b2f9ba2aa72d6a17d41535f277"
-    )
-    calls = audit["native_direct_calls"]
-    assert len(calls) == 10
-    actual = Counter(call["original_target"].lower() for call in calls)
-    assert actual == Counter(EXPECTED_TARGETS)
-
-    source = SOURCE.read_text(encoding="utf8")
-    assert "opcode != 632" in source
-    assert source.index("state.integer_argument(0)") < source.index("state.integer_argument(1)")
-    assert source.index("state.integer_argument(1)") < source.index("state.writable_shot(")
-    assert source.index("state.writable_shot(") < source.index("metadata.commands.size()")
-    assert source.index("metadata.commands.resize(required_size)") < source.index("metadata.commands[index].script")
-    assert "reinterpret_cast<const char*>(&instruction) + 0x1c" in source
-    assert "float_argument" not in source
-    assert "metadata.field_30" not in source
-    print("PASS original opcode 632: 252B / 62 x86 / 10 direct E8 and branch SHA-256")
-    print("PASS original target multiset: two integer reads, COW selector, pair extraction, vector size/resize and 44B command access")
-    print("PASS natural-C++ source stores the borrowed EclInstruction+0x1C packet pointer after both indexes and vector growth")
-    print("PASS no string allocation/copy, no extra float operand, no metadata cursor update; parent remains NONEXACT")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--object', type=Path, help='also check the pinned MSVC dispatcher object')
+    args = parser.parse_args()
+    pe = PE(data=verified_target()[0])
+    base = pe.OPTIONAL_HEADER.ImageBase
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    calls = None
+    if args.object:
+        dump = subprocess.check_output(['objdump', '-drw', str(args.object)], text=True)
+        marker = '00000000 <?execute_opcode@EnemyState@th20@@QAEHXZ>:'
+        assert marker in dump, f'{args.object}: no dispatcher body'
+        body = dump.split(marker, 1)[1].split('Disassembly of section', 1)[0]
+        calls = re.findall(r'DISP32\s+(\S+)', body)
+    for opcode, start, end, heads, roles in CASES:
+        selector = pe.get_data(0x4966B8 - base + opcode - 300, 1)[0]
+        assert struct.unpack('<I', pe.get_data(0x496400 - base + 4 * selector, 4)) == (start,)
+        instructions = list(md.disasm(pe.get_data(start - base, end - start), start))
+        assert len(instructions) == heads and instructions[-1].address + instructions[-1].size == end
+        assert instructions[-1].mnemonic == 'jmp' and instructions[-1].op_str == '0x4963df'
+        assert [int(i.op_str, 16) for i in instructions if i.mnemonic == 'call'] == [a for a, _ in roles]
+        print(f'PASS original opcode {opcode}: {end - start}B / {heads} x86 / {len(roles)} direct E8')
+        if calls is not None:
+            hits = [i for i in range(len(calls) - len(roles) + 1)
+                    if all(calls[i + j].startswith(prefix) for j, (_, prefix) in enumerate(roles))]
+            assert len(hits) == 1, (opcode, hits)
+            print(f'PASS dispatcher {opcode}: {len(roles)} ordered COFF call roles')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
