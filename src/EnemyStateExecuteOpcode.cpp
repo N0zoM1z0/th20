@@ -72,14 +72,11 @@ int execute_enemy_animation_link_offset_opcode(EnemyState& state);
 int execute_enemy_animation_link_parent_opcode(EnemyState& state);
 int execute_enemy_animation_state_selectors_opcode(EnemyState& state);
 int execute_enemy_selected_position_opcode(EnemyState& state);
-int execute_enemy_animation_flags_opcode(EnemyState& state, std::int32_t opcode);
 int execute_enemy_has_selected_identifier_opcode(EnemyState& state);
 int execute_enemy_effect_position_request_opcode(EnemyState& state);
 int execute_enemy_effect_position_spawn_opcode(EnemyState& state);
 int execute_enemy_effect_spawn_and_update_opcode(EnemyState& state);
 int execute_enemy_set_found_flag_bit_9_opcode(EnemyState& state);
-int execute_enemy_animation_flags_add_opcode(EnemyState& state);
-int execute_enemy_animation_flags_clear_opcode(EnemyState& state);
 void TH20_FASTCALL set_enemy_state_flag_04_bit_9(Enemy* enemy);
 
 // Opcode 324 finds the selected Enemy by identifier, then publishes XY.
@@ -156,8 +153,17 @@ int EnemyState::execute_opcode() {
         return execute_enemy_animation_state_selectors_opcode(*this);
     case 324:
         return execute_enemy_selected_position_opcode(*this);
-    case 341: case 342: case 343:
-        return execute_enemy_animation_flags_opcode(*this, opcode);
+    case 341:
+        flags.word_08 |= 4u;
+        break;
+    case 342:
+        flags.word_08 &= ~4u;
+        break;
+    case 343: {
+        const auto value = static_cast<std::uint32_t>(integer_argument(0));
+        flags.word_08 = ((value & 1u) << 3) | (flags.word_08 & ~8u);
+        break;
+    }
     case 424:
         flags.fields_04.spawn_mirrored = static_cast<std::uint32_t>(integer_argument(0));
         break;
@@ -746,10 +752,50 @@ int EnemyState::execute_opcode() {
         return execute_enemy_effect_spawn_and_update_opcode(*this);
     case 340:
         return execute_enemy_set_found_flag_bit_9_opcode(*this);
-    case 502:
-        return execute_enemy_animation_flags_add_opcode(*this);
-    case 503:
-        return execute_enemy_animation_flags_clear_opcode(*this);
+    case 502: {
+        const auto bits = static_cast<std::uint32_t>(integer_argument(0));
+        flags.fields_00.bit_0 |= (bits & 1u) ? 1u : 0u;
+        flags.fields_00.bit_1 |= (bits & 2u) ? 1u : 0u;
+        flags.fields_00.bit_2 |= (bits & 4u) ? 1u : 0u;
+        flags.fields_00.bit_3 |= (bits & 8u) ? 1u : 0u;
+        flags.fields_00.bit_4 |= (bits & 0x10u) ? 1u : 0u;
+        flags.fields_00.bit_5 |= (bits & 0x20u) ? 1u : 0u;
+        flags.fields_00.bit_6 |= (bits & 0x40u) ? 1u : 0u;
+        flags.fields_00.bit_7 |= (bits & 0x80u) ? 1u : 0u;
+        flags.fields_00.bit_8 |= (bits & 0x100u) ? 1u : 0u;
+        flags.fields_00.bit_9 |= (bits & 0x200u) ? 1u : 0u;
+        flags.fields_00.bit_10 |= (bits & 0x400u) ? 1u : 0u;
+        flags.fields_00.bit_11 |= (bits & 0x800u) ? 1u : 0u;
+        flags.fields_00.bit_12 |= (bits & 0x1000u) ? 1u : 0u;
+        flags.fields_00.bit_13 |= (bits & 0x2000u) ? 1u : 0u;
+        if (flags.fields_00.bit_5) {
+            for (auto& link : animations)
+                link.clear_flag0_recursively();
+        }
+        break;
+    }
+    case 503: {
+        const auto bits = static_cast<std::uint32_t>(integer_argument(0));
+        flags.fields_00.bit_0 &= (bits & 1u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_1 &= (bits & 2u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_2 &= (bits & 4u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_3 &= (bits & 8u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_4 &= (bits & 0x10u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_5 &= (bits & 0x20u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_6 &= (bits & 0x40u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_7 &= (bits & 0x80u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_8 &= (bits & 0x100u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_9 &= (bits & 0x200u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_10 &= (bits & 0x400u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_11 &= (bits & 0x800u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_12 &= (bits & 0x1000u) == 0 ? 1u : 0u;
+        flags.fields_00.bit_13 &= (bits & 0x2000u) == 0 ? 1u : 0u;
+        if (!flags.fields_00.bit_5) {
+            for (auto& link : animations)
+                set_animation_handle_flag0_recursively(&link.handle);
+        }
+        break;
+    }
     case 517:
         return execute_enemy_screen_effect_spawn_opcode(*this);
     case 518:

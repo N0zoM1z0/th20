@@ -39,35 +39,19 @@ the separate Factory blocker below describe the prior LTCG diagnostic,
 not the current acceptance state.
 
 The active large function is the [41,967-byte Enemy ECL opcode root](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
-at `0x0048C010`. Its unsigned selector guard rejects the old low-opcode
-aliases, and the last uncovered routes (613, 615 and 1001) are now wired.
-All 49 movement opcodes are inline, and the root now has one 704-byte
-selector with the native active/default partition and shared zero exit.
-The exact Motion setter checkpoint passed 688 units in 195 objects.
-The 76-byte EH descriptor and unwind map still match after the switch
-integration. Opcode 614 is inline with its unsigned iterator counts, and the five
-card-start opcodes also share their native inline path. The four
-dynamic scalar cases are inline as well; their 96 secondary-table bytes
-match after 24 relocations. Cases 555 and 621 are inline; the directly
-used mesh/spawn provider passed 8/8 strict units after a stale receipt
-was found. Script cases 632 and 800–802 are now inline with all 35
-ordered calls. Their missing 40-byte selection receipt was rebuilt and
-passed. The queued parameter group is now inline too, with 34 ordered
-calls and native field stores. The 21 control/state cases are inline
-as well. Controller and frontend cases now use the native shared -1 exit
-where needed. The 19-byte health reference used by 527 is exact, and the
-`EnemyState.hpp` closure passed 262 units in 66 providers. The time and
-Card state cases are inline, with 574 restored as a fallthrough into the
-shared zero exit. The Pattern and queued-shot parameter families are
-inline. The Laser mutation cases are now inline too, including 710's
-repeat-until-miss loop. The Bullet/Laser cancellation cases are inline.
-Fog, membership, controller setters and player angle are inline. The
-resource/callback cases and 629/630 are inline. 630 now displays the
-amount in white, and the callback table matches after both relocations.
-The 36,340-byte root, cleanup frame and 172 primary pointers remain
-nonexact. Scoped replay passed both callbacks and three strict units in
-the two stale resource/popup providers. Next: inline the 24 remaining
-direct-return routes and separate native cases 341–343.
+at `0x0048C010`. The pinned root now reproduces all 704 primary selector
+bytes and all 174 destination groups, but the primary pointers still
+target a different body layout. The 39,352-byte COFF contribution and
+cleanup frame remain nonexact. The four secondary tables have matching
+operands; the [dispatcher frontier](ENEMY_41967_DISPATCH_TABLE_FRONTIER.md)
+records the remaining frame, code and relocation work.
+
+The latest step recovered 502/503's fourteen bitfield writes and separated
+341–343. The `EnemyState.hpp` closure passed 262 strict units in 66 objects;
+one directly used stale Animation handle provider also passed. The
+canonical Bullet command object's code, data and relocations were unchanged.
+Next: the remaining animation creation wrappers, starting at 316, 306 and
+313. Rebuild only that root and any directly affected providers.
 
 ## Completed focus — Animation::update VM Boss
 

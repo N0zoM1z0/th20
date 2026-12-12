@@ -516,6 +516,28 @@ then position. The callee's signed amount check at `[ebp+0xC]` and
 color read at `[ebp+0x10]` confirm the order. The pinned caller emits
 the same sequence. Evidence: `.analysis/gpt62-enemy-dispatch/resource-stage/`.
 
-The root has 172 primary destinations. The only remaining coalesced
-destinations are 341–343; 24 routes still delegate to direct-return
-helpers which the earlier helper count did not include.
+## Native primary selector and animation flag bodies
+
+Splitting 341–343 gives **704/704 identical primary selector bytes** and
+all 174 native destination groups. The emitted pointers still target
+different offsets because the body layout is incomplete.
+
+Opcodes 502 and 503 update fourteen individual bitfields at EnemyState
+`+0x2C8`, then test bit five and traverse the current animation links. A
+whole-word mask preserves the final value but misses almost all of the
+native code. With the bitfields, both 1,472-byte cases match outside the
+stack displacements, call relocations and common-exit jumps. In 503,
+spelling the zero condition directly (`(bits & mask) == 0 ? 1u : 0u`)
+recovers the native predicate and arm order; testing nonzero and swapping
+the values changed 42 other bytes.
+
+The `EnemyState.hpp` closure passed 262 strict units in 66 objects, and
+`set_animation_handle_flag0_recursively` passed its 50-byte replay after
+refreshing its stale receipt. The Bullet command object's code, data and
+relocations did not change. Evidence:
+`.analysis/gpt62-enemy-dispatch/animation-flags-stage/`.
+
+There are nineteen direct-return wrapper routes left. The largest are
+316 (698 bytes), 306 (572 bytes) and 313 (474 bytes). They reacquire
+animation vector entries after spawning instead of holding the old
+entry reference across the call.

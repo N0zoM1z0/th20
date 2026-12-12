@@ -96,26 +96,6 @@ int execute_enemy_animation_state_selectors_opcode(EnemyState& state) {
     return 0;
 }
 
-// Native cases 22/23/24 toggle the three low bits of EnemyState word_08.
-int execute_enemy_animation_flags_opcode(EnemyState& state, std::int32_t opcode) {
-    switch (opcode) {
-    case 341:
-        state.flags.word_08 |= 4u;
-        break;
-    case 342:
-        state.flags.word_08 &= ~4u;
-        break;
-    case 343: {
-        const std::uint32_t value = static_cast<std::uint32_t>(state.integer_argument(0));
-        state.flags.word_08 = (state.flags.word_08 & ~8u) | ((value & 1u) << 3);
-        break;
-    }
-    default:
-        return 0;
-    }
-    return 0;
-}
-
 // Native case 25 aliases opcodes 44/73/344 and writes whether the identifier
 // resolves to a live Enemy into integer destination zero.
 int execute_enemy_has_selected_identifier_opcode(EnemyState& state) {
@@ -125,23 +105,5 @@ int execute_enemy_has_selected_identifier_opcode(EnemyState& state) {
     *state.integer_argument_destination(0) = static_cast<std::int32_t>(exists);
     return 0;
 }
-
-} // namespace th20
-
-namespace th20 {
-
-// Native case 52 / opcode 502 ORs the supplied low 14 flag bits. When bit 5
-// is active, all current animation links recursively clear Animation flag 0.
-int execute_enemy_animation_flags_add_opcode(EnemyState& state) {
-    const std::uint32_t bits = static_cast<std::uint32_t>(state.integer_argument(0)) & 0x3fffu;
-    state.flags.word_00 |= bits;
-    if ((state.flags.word_00 >> 5) & 1u) {
-        for (auto& link : state.animations)
-            link.clear_flag0_recursively();
-    }
-    return 0;
-}
-
-
 
 } // namespace th20

@@ -134,7 +134,6 @@ std::int32_t front_boss_gauge_boss = -1;
 std::int32_t front_boss_gauge_marker = -1;
 float front_boss_gauge_fraction = 0.0f;
 std::int32_t front_boss_gauge_value = 0;
-std::int32_t animation_flags_add_calls = 0;
 std::int32_t animation_flag0_set_calls = 0;
 std::array<std::uint32_t,8> animation_flag0_set_handles{};
 std::int32_t screen_factory_calls = 0;
@@ -649,13 +648,11 @@ int execute_enemy_animation_spawn_primary_from_field(EnemyState&) { return 0; }
 int execute_enemy_animation_link_offset_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_link_parent_opcode(EnemyState&) { return 0; }
 int execute_enemy_animation_state_selectors_opcode(EnemyState&) { return 0; }
-int execute_enemy_animation_flags_opcode(EnemyState&, std::int32_t) { return 0; }
 int execute_enemy_has_selected_identifier_opcode(EnemyState&) { return 0; }
 int execute_enemy_effect_position_request_opcode(EnemyState&) { return 0; }
 int execute_enemy_effect_position_spawn_opcode(EnemyState&) { return 0; }
 int execute_enemy_effect_spawn_and_update_opcode(EnemyState&) { return 0; }
 int execute_enemy_set_found_flag_bit_9_opcode(EnemyState&) { return 0; }
-int execute_enemy_animation_flags_add_opcode(EnemyState&) { ++animation_flags_add_calls; return 0; }
 Animation* AnimationPoolOwner::resolve_handle(std::uint32_t handle) {
     ++animation_pool_resolve_calls;
     animation_pool_resolve_last_handle = handle;
@@ -3809,12 +3806,13 @@ int main() {
     set_packet(559, {bits(-1.5f),0,0,0,0,0,0,0});
     assert(enemy.state.execute_opcode() == 0 && enemy.state.field_4c == -1.5f);
 
-    // The 88/502 aliases still enter the separate native OR-flag helper.
-    animation_flags_add_calls = 0;
-    set_packet(502, {0x00000020u,0,0,0,0,0,0,0});
-    assert(enemy.state.execute_opcode() == 0 && animation_flags_add_calls == 1);
-    set_packet(88, {0x00000020u,0,0,0,0,0,0,0});
-    assert(enemy.state.execute_opcode() == 0 && animation_flags_add_calls == 2);
+    // Opcode 502 sets selected low bits but leaves high bits and low aliases alone.
+    enemy.state.animations.clear();
+    enemy.state.flags.word_00 = 0x00001000u;
+    set_packet(502, {0x80004020u,0,0,0,0,0,0,0});
+    assert(enemy.state.execute_opcode() == 0 && enemy.state.flags.word_00 == 0x00001020u);
+    set_packet(88, {1,0,0,0,0,0,0,0});
+    assert(enemy.state.execute_opcode() == 0 && enemy.state.flags.word_00 == 0x00001020u);
 
     // Opcode 503 clears only the low fourteen bits. It restores flag zero
     // on every current handle only when bit five is inactive afterward.
