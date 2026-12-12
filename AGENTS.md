@@ -41,6 +41,8 @@ actual exactness, target identity, natural-source and state-isolation rules.
 - Keep handoff focused on current work, evidence references, blockers and the
   next useful action. Generate progress from canonical ledgers; avoid manual
   duplicate counts, recurring full reports and unrelated documentation chores.
+  Before committing a checkpoint, run `scripts/repo-python scripts/final-check.py`
+  and include any regenerated SVG change. Public CI runs the same check.
 - Preserve dirty/untracked work, targets, useful evidence, game-specific Wine
   prefixes and analyzer projects. Exactness still requires a complete strict
   comparison; knowledge and successful commands alone confer no exact credit.
@@ -152,7 +154,7 @@ stable checkpoints before handoff.
 ## Validation focus
 
 Validate changed native units with locked-compiler builds and complete canonical
-replay; check tracking/progress only when their inputs change. Public CI covers
+replay; check tracking when its inputs change. Public CI covers
 the exact oracle and control plane when those tools change. The historical
 portable semantic suite is retired; do not restore allocation-failure, null
 robustness, exception or sanitizer matrices as checkpoint gates. Use a temporary

@@ -60,8 +60,8 @@ wrappers serialize their operations.
 8. Record an exact result only after the canonical replay has zero differences
    over its complete extent. Update mapping, origins, source presence and
    match ledgers separately; do not infer one from another.
-9. Record the evidence and affected replay scope, regenerate progress when its
-   inputs change, inspect the public diff and commit a stable checkpoint.
+9. Record the evidence and affected replay scope, run the [final check](PROGRESS.md)
+   to regenerate progress, inspect the public diff and commit a stable checkpoint.
 
 Replay every affected unit after a shared header, profile, translation-unit,
 layout or relocation-anchor change. Profiles are per source/unit, not a global
@@ -219,5 +219,5 @@ checkout. It checks syntax, ledgers, build configuration, source profiles,
 private artifacts and synthetic exact-oracle cases. Tool changes need relevant
 positive/negative cases and a bounded real smoke. Run the broader suite only
 when explicitly requested or when demonstrated impact cannot be narrowed;
-state that reason first. Reports, progress generation, native replay and
-reference-review suites are scoped to the work being validated.
+state that reason first. CI regenerates progress through the local final check.
+Native replay and reference-review suites are scoped to the work being validated.

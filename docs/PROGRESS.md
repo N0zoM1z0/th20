@@ -15,7 +15,15 @@ For a Markdown snapshot and SVG generated from those same totals, run
 `scripts/repo-python scripts/progress.py`. The Markdown snapshot is written to
 `.analysis/progress/PROGRESS.md`; the SVG is written to
 [`resources/progress.svg`](../resources/progress.svg) and displayed in the README.
-Regenerate the SVG when publishing updated ledger totals.
+CI regenerates both outputs through the same final check used before a local
+checkpoint:
+
+```bash
+scripts/repo-python scripts/final-check.py
+```
+
+Include any change to `resources/progress.svg` in the checkpoint. CI writes to
+its own checkout and does not commit or push the result.
 
 Inspect which local builds need refreshing with
 `scripts/repo-python scripts/replay-exact-units.py --list-stale-sources`.

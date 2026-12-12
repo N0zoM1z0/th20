@@ -47,14 +47,13 @@ def main():
     for command in (
         [sys.executable, 'scripts/validate-tracking.py', '--skip-target-bytes'],
         [sys.executable, 'scripts/build.py', '--check'],
-        ['git', 'diff', '--check'],
-        ['git', 'diff', '--cached', '--check'],
+        [sys.executable, 'scripts/final-check.py'],
     ):
         subprocess.run(command, cwd=ROOT, check=True)
     if options.full:
         subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
                         '-p', 'test_exact_oracle.py'], cwd=ROOT, check=True)
-    print('Basic CI passed: public-tree syntax, ledgers, build configuration and diff checks.')
+    print('Basic CI passed: syntax, ledgers, build configuration, progress generation and diffs.')
     return 0
 
 
