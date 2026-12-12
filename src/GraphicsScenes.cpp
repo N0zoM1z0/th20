@@ -7,6 +7,7 @@
 #include "AnimationRendererStorage.hpp"
 #include "ArchiveOwner.hpp"
 #include "DiagnosticAllocator.hpp"
+#include "EndingMessage.hpp"
 #include "GameController.hpp"
 #include "GameControllerCreation.hpp"
 #include "GameControllerRelease.hpp"
@@ -39,7 +40,6 @@ extern std::int32_t native_stage_entry_mode_5c6128;
 
 void release_scene_task_4217c0(void* task);
 void create_stage_scene_52cfe0();
-void create_ending_scene_4a1010();
 TaskInfo* create_title_scene_4d85c0();
 
 extern InputInf* process_input_inf;
@@ -209,7 +209,7 @@ std::int32_t Graphics::update_scene_4da540() {
             case 7:
                 destroy_game_controller_4bd3d0(current_game_controller);
             }
-            create_ending_scene_4a1010();
+            create_ending();
             break;
         case 3:
         release_and_quit:

@@ -31,6 +31,5 @@ text and 44 metadata bytes. The writable 23-entry message path table and all
 attested traces, role bindings and verification logs are under
 `.analysis/gpt62-ending-dispatch/`.
 
-The message constructor at `0x0049ECD0` and scene initialization at
-`0x004A0600` are the next open parts of this owner. The current dispatcher
-proof does not provide a runnable Ending scene by itself.
+The [message constructor and outer frame](ENDING_SCENE_LIFETIME.md) now also
+match. Scene initialization at `0x004A0600` remains open.

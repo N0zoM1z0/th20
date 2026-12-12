@@ -83,7 +83,7 @@ struct EndingRubyText {
 #define ENDING_TEXT_QUEUE reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)
 
 int EndingMsgInf::execute_frame() {
-    if ((command_flags >> 2) & 1u) return 0;
+    if ((command_flags.bits >> 2) & 1u) return 0;
     while (static_cast<int>(script_time) >= cursor->time) {
         switch (cursor->opcode) {
         default:
@@ -162,7 +162,7 @@ int EndingMsgInf::execute_frame() {
             current_ascii->create_transition_animation(480.0f, 392.0f);
             static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(
                 ENDING_ARGUMENT(std::int32_t, 0) + 15);
-            command_flags |= 4u;
+            command_flags.bits |= 4u;
             pending_filename = &reinterpret_cast<const char*>(cursor->arguments)[4];
             pending_file_index = ENDING_ARGUMENT(std::int32_t, 0);
             worker.start(ending_load_worker, static_cast<void*>(this));
@@ -211,7 +211,7 @@ int EndingMsgInf::execute_frame() {
             break;
         case 11:
             process_graphics.fade_music(3.0f);
-            command_flags &= ~1u;
+            command_flags.bits &= ~1u;
             break;
         case 12: {
             if (!ENDING_TASK->loading()) {
@@ -251,7 +251,7 @@ int EndingMsgInf::execute_frame() {
                 script_time = 0;
                 wait = 0;
                 text_style = 0xffffff;
-                command_flags |= 2u;
+                command_flags.bits |= 2u;
             } else {
                 return -1;
             }
@@ -303,12 +303,16 @@ void EndingText::operator()() const {
         std::function<void()>(EndingTextReady<false>(animation)), contents);
 }
 
+} // namespace th20
+
+using namespace th20;
+
 std::uint32_t EndingInf::skip_locked() {
-    return ending_flags & 1u;
+    return ending_flags.bits & 1u;
 }
 
 std::uint32_t EndingInf::loading() {
-    return (ending_flags >> 2) & 1u;
+    return (ending_flags.bits >> 2) & 1u;
 }
 
 EndingResource* EndingInf::read_script(const char* path) {
@@ -321,18 +325,22 @@ EndingResource* EndingInf::read_script(const char* path) {
     return script_resource;
 }
 
+namespace th20 {
 int EndingMsgInf::load_pending_file() {
     files[pending_file_index] = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->
         find_or_load_file_44eb30(pending_file_index + 15, pending_filename);
-    command_flags &= ~4u;
+    command_flags.bits &= ~4u;
     current_ascii->clear_loading_animation();
     return 0;
 }
+
+} // namespace th20
 
 int EndingInf::load_next() {
     return message->load_pending_file();
 }
 
+namespace th20 {
 int __cdecl ending_load_worker(void*) {
     ENDING_TASK->load_next();
     return 0;

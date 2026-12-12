@@ -25,14 +25,19 @@ struct EndingResource {
     std::uint32_t script_offset;
 };
 
-struct EndingMsgInf {
+struct EndingCommandFlags {
+    std::uint32_t bits;
+};
+
+class EndingMsgInf {
+public:
     std::int32_t ending_index;
     Timer age, script_time, wait;
     std::array<AnimationHandle, 5> lines, ruby_lines;
     const EndingInstruction* cursor;
     Vector3 positions[2];
     const char* pending_filename;
-    std::uint32_t command_flags;
+    EndingCommandFlags command_flags;
     std::int32_t line_index;
     std::uint32_t text_style, text_color;
     std::array<AnimationFile*, 4> files;
@@ -42,27 +47,41 @@ struct EndingMsgInf {
 
     EndingMsgInf(const EndingInstruction* first_command, std::int32_t index);
     ~EndingMsgInf();
+    void allow_fast_forward();
+    std::uint32_t waiting_for_file();
+    std::uint32_t fast_forward_allowed();
     std::int32_t execute_frame();
     std::int32_t tick();
     std::int32_t load_pending_file();
 };
 
-// The scheduler owner publishes a separate message interpreter at +0x18.
-struct EndingInf : TaskInfo {
+} // namespace th20
+
+// The scheduler owner has a global RTTI name and publishes a separate message
+// interpreter at +0x18.
+class EndingInf : public th20::TaskInfo {
+public:
     std::uint32_t field_10;
-    EndingResource* script_resource;
-    EndingMsgInf* message;
+    th20::EndingResource* script_resource;
+    th20::EndingMsgInf* message;
     std::int32_t ending_index;
-    std::uint32_t ending_flags;
-    std::uint32_t field_24;
+    th20::EndingCommandFlags ending_flags;
+    std::int32_t elapsed_frames;
 
     EndingInf() noexcept;
     ~EndingInf() override;
+    void enable() override;
+    std::int32_t initialize();
+    std::int32_t update();
     std::uint32_t skip_locked();
+    std::uint32_t fast_forward_locked();
     std::uint32_t loading();
-    EndingResource* read_script(const char* path);
+    th20::EndingResource* read_script(const char* path);
     std::int32_t load_next();
 };
+
+namespace th20 {
+EndingInf* create_ending();
 
 static_assert(offsetof(EndingInstruction, arguments) == 4);
 #if defined(_M_IX86)

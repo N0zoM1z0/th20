@@ -38286,7 +38286,7 @@ relocations = [
   { offset = 0x4BD, type = "REL32", symbol = "?create_game_controller@th20@@YAPAVGameController@1@H@Z", target = 0x004BEC70 },
   { offset = 0x4DC, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0x4E2, type = "REL32", symbol = "?destroy_game_controller_4bd3d0@th20@@YAXPAVGameController@1@@Z", target = 0x004BD3D0 },
-  { offset = 0x4EA, type = "REL32", symbol = "?create_ending_scene_4a1010@th20@@YAXXZ", target = 0x004A1010 },
+  { offset = 0x4EA, type = "REL32", symbol = "?create_ending@th20@@YAPAVEndingInf@@XZ", target = 0x004A1010 },
   { offset = 0x4F5, type = "REL32", symbol = "?release_scenes_4dd730@Graphics@th20@@QAEXXZ", target = 0x004DD730 },
   { offset = 0x50C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0x519, type = "REL32", symbol = "?release_scenes_4dd730@Graphics@th20@@QAEXXZ", target = 0x004DD730 },
@@ -69930,7 +69930,7 @@ relocations = [
   { offset = 0x1FB, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@QBD@Z", target = 0x46A830 },
   { offset = 0x22B, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$04@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x414580 },
   { offset = 0x232, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x44CED0 },
-  { offset = 0x24E, type = "REL32", symbol = "??0EndingRubyText@?A0x193176d0@th20@@QAE@PAUEndingMsgInf@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@ABH2PAVAnimation@2@@Z", target = 0x49EB40 },
+  { offset = 0x24E, type = "REL32", symbol = "??0EndingRubyText@?A0x193176d0@th20@@QAE@PAVEndingMsgInf@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@ABH2PAVAnimation@2@@Z", target = 0x49EB40 },
   { offset = 0x272, type = "REL32", symbol = "??$?0UEndingRubyText@?A0x193176d0@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUEndingRubyText@?A0x193176d0@th20@@@Z", target = 0x49E370 },
   { offset = 0x278, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x5C0698 },
   { offset = 0x27D, type = "REL32", symbol = "?enqueue_470180@NativeCardAsciiTaskQueueView@th20@@QAEXV?$function@$$A6AXXZ@std@@@Z", target = 0x470180 },
@@ -69938,7 +69938,7 @@ relocations = [
   { offset = 0x299, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x449240 },
   { offset = 0x2CB, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$04@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x414580 },
   { offset = 0x2D2, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x44CED0 },
-  { offset = 0x2E6, type = "REL32", symbol = "??0EndingText@?A0x193176d0@th20@@QAE@PAUEndingMsgInf@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@2@@Z", target = 0x486B70 },
+  { offset = 0x2E6, type = "REL32", symbol = "??0EndingText@?A0x193176d0@th20@@QAE@PAVEndingMsgInf@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PAVAnimation@2@@Z", target = 0x486B70 },
   { offset = 0x30A, type = "REL32", symbol = "??$?0UEndingText@?A0x193176d0@th20@@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAUEndingText@?A0x193176d0@th20@@@Z", target = 0x49E430 },
   { offset = 0x310, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x5C0698 },
   { offset = 0x315, type = "REL32", symbol = "?enqueue_470180@NativeCardAsciiTaskQueueView@th20@@QAEXV?$function@$$A6AXXZ@std@@@Z", target = 0x470180 },
@@ -69960,7 +69960,7 @@ relocations = [
   { offset = 0x4A2, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x426D70 },
   { offset = 0x4AF, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0x4BB, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0x4C0, type = "REL32", symbol = "?skip_locked@EndingInf@th20@@QAEIXZ", target = 0x4A0E90 },
+  { offset = 0x4C0, type = "REL32", symbol = "?skip_locked@EndingInf@@QAEIXZ", target = 0x4A0E90 },
   { offset = 0x4DA, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x5B889C },
   { offset = 0x4EB, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x5B889C },
   { offset = 0x501, type = "REL32", symbol = "?current_bits@InputButtonState@th20@@QBEII@Z", target = 0x4495A0 },
@@ -69981,7 +69981,7 @@ relocations = [
   { offset = 0x656, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0x669, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x5BA518 },
   { offset = 0x678, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0x67D, type = "REL32", symbol = "?skip_locked@EndingInf@th20@@QAEIXZ", target = 0x4A0E90 },
+  { offset = 0x67D, type = "REL32", symbol = "?skip_locked@EndingInf@@QAEIXZ", target = 0x4A0E90 },
   { offset = 0x697, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x5B889C },
   { offset = 0x6A8, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x5B889C },
   { offset = 0x6BE, type = "REL32", symbol = "?current_bits@InputButtonState@th20@@QBEII@Z", target = 0x4495A0 },
@@ -70041,7 +70041,7 @@ relocations = [
   { offset = 0xCE8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x5C4D40 },
   { offset = 0xCED, type = "REL32", symbol = "?fade_music@Graphics@th20@@QAEXM@Z", target = 0x4D99D0 },
   { offset = 0xD07, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xD0C, type = "REL32", symbol = "?loading@EndingInf@th20@@QAEIXZ", target = 0x4A0F10 },
+  { offset = 0xD0C, type = "REL32", symbol = "?loading@EndingInf@@QAEIXZ", target = 0x4A0F10 },
   { offset = 0xD1F, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAUTrophyInf@1@H@Z", target = 0x52F900 },
   { offset = 0xD55, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$04@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x414580 },
   { offset = 0xD5C, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x44FCD0 },
@@ -70052,22 +70052,22 @@ relocations = [
   { offset = 0xDD4, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x44FCD0 },
   { offset = 0xDF5, type = "DIR32", symbol = "?ending_message_paths@th20@@3PAPBDA", target = 0x5AFCA0 },
   { offset = 0xDFC, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xE01, type = "REL32", symbol = "?read_script@EndingInf@th20@@QAEPAUEndingResource@2@PBD@Z", target = 0x4A0F30 },
+  { offset = 0xE01, type = "REL32", symbol = "?read_script@EndingInf@@QAEPAUEndingResource@th20@@PBD@Z", target = 0x4A0F30 },
   { offset = 0xE1C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x5BA568 },
   { offset = 0xE21, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x4640A0 },
   { offset = 0xE3D, type = "DIR32", symbol = "$LN100", target = 0x4A0424 },
   { offset = 0xE4B, type = "DIR32", symbol = "?ending_message_paths@th20@@3PAPBDA", target = 0x5AFCA0 },
   { offset = 0xE52, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xE57, type = "REL32", symbol = "?read_script@EndingInf@th20@@QAEPAUEndingResource@2@PBD@Z", target = 0x4A0F30 },
+  { offset = 0xE57, type = "REL32", symbol = "?read_script@EndingInf@@QAEPAUEndingResource@th20@@PBD@Z", target = 0x4A0F30 },
   { offset = 0xE7B, type = "DIR32", symbol = "?ending_message_paths@th20@@3PAPBDA", target = 0x5AFCA0 },
   { offset = 0xE82, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xE87, type = "REL32", symbol = "?read_script@EndingInf@th20@@QAEPAUEndingResource@2@PBD@Z", target = 0x4A0F30 },
+  { offset = 0xE87, type = "REL32", symbol = "?read_script@EndingInf@@QAEPAUEndingResource@th20@@PBD@Z", target = 0x4A0F30 },
   { offset = 0xEA8, type = "DIR32", symbol = "?ending_message_paths@th20@@3PAPBDA", target = 0x5AFCA0 },
   { offset = 0xEAF, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xEB4, type = "REL32", symbol = "?read_script@EndingInf@th20@@QAEPAUEndingResource@2@PBD@Z", target = 0x4A0F30 },
+  { offset = 0xEB4, type = "REL32", symbol = "?read_script@EndingInf@@QAEPAUEndingResource@th20@@PBD@Z", target = 0x4A0F30 },
   { offset = 0xED5, type = "DIR32", symbol = "?ending_message_paths@th20@@3PAPBDA", target = 0x5AFCA0 },
   { offset = 0xEDC, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xEE1, type = "REL32", symbol = "?read_script@EndingInf@th20@@QAEPAUEndingResource@2@PBD@Z", target = 0x4A0F30 },
+  { offset = 0xEE1, type = "REL32", symbol = "?read_script@EndingInf@@QAEPAUEndingResource@th20@@PBD@Z", target = 0x4A0F30 },
   { offset = 0xF17, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0xF24, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0xF31, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
@@ -70132,8 +70132,8 @@ relocations = [
 source = "src/EndingMessage.cpp"
 object = "build/gpt62-ending-dispatch/EndingMessage.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
-functions = ["th20::EndingInf::load_next"]
-symbol = "?load_next@EndingInf@th20@@QAEHXZ"
+functions = ["EndingInf::load_next"]
+symbol = "?load_next@EndingInf@@QAEHXZ"
 target_address = 0x004A0970
 size = 22
 relocations = [
@@ -70150,15 +70150,15 @@ target_address = 0x004A0A00
 size = 18
 relocations = [
   { offset = 0x5, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
-  { offset = 0xA, type = "REL32", symbol = "?load_next@EndingInf@th20@@QAEHXZ", target = 0x4A0970 },
+  { offset = 0xA, type = "REL32", symbol = "?load_next@EndingInf@@QAEHXZ", target = 0x4A0970 },
 ]
 
 [units.ending_skip_locked]
 source = "src/EndingMessage.cpp"
 object = "build/gpt62-ending-dispatch/EndingMessage.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
-functions = ["th20::EndingInf::skip_locked"]
-symbol = "?skip_locked@EndingInf@th20@@QAEIXZ"
+functions = ["EndingInf::skip_locked"]
+symbol = "?skip_locked@EndingInf@@QAEIXZ"
 target_address = 0x004A0E90
 size = 20
 relocations = []
@@ -70167,8 +70167,8 @@ relocations = []
 source = "src/EndingMessage.cpp"
 object = "build/gpt62-ending-dispatch/EndingMessage.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
-functions = ["th20::EndingInf::loading"]
-symbol = "?loading@EndingInf@th20@@QAEIXZ"
+functions = ["EndingInf::loading"]
+symbol = "?loading@EndingInf@@QAEIXZ"
 target_address = 0x004A0F10
 size = 23
 relocations = []
@@ -70177,8 +70177,8 @@ relocations = []
 source = "src/EndingMessage.cpp"
 object = "build/gpt62-ending-dispatch/EndingMessage.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
-functions = ["th20::EndingInf::read_script"]
-symbol = "?read_script@EndingInf@th20@@QAEPAUEndingResource@2@PBD@Z"
+functions = ["EndingInf::read_script"]
+symbol = "?read_script@EndingInf@@QAEPAUEndingResource@th20@@PBD@Z"
 target_address = 0x004A0F30
 size = 95
 relocations = [
@@ -70237,7 +70237,7 @@ source = "src/EndingMessage.cpp"
 object = "build/gpt62-ending-dispatch/EndingMessage.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
 functions = ["th20::EndingRubyText::EndingRubyText"]
-symbol = "??0EndingRubyText@?A0x193176d0@th20@@QAE@PAUEndingMsgInf@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@ABH2PAVAnimation@2@@Z"
+symbol = "??0EndingRubyText@?A0x193176d0@th20@@QAE@PAVEndingMsgInf@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@ABH2PAVAnimation@2@@Z"
 target_address = 0x0049EB40
 size = 78
 relocations = [
@@ -70319,3 +70319,262 @@ relocations = [
   { offset = 0x3A, type = "REL32", symbol = "??$forward@UEndingText@?A0x193176d0@th20@@@std@@YA$$QAUEndingText@?A0x193176d0@th20@@AAU123@@Z", target = 0x40B280 },
   { offset = 0x46, type = "REL32", symbol = "??$_Reset@UEndingText@?A0x193176d0@th20@@@?$_Func_class@X$$V@std@@IAEX$$QAUEndingText@?A0x193176d0@th20@@@Z", target = 0x49E870 },
 ]
+
+[units.allocate_ending]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EndingInf>"]
+symbol = "??$allocate_object@VEndingInf@@$$V@DiagnosticAllocator@th20@@QAEPAVEndingInf@@PBD@Z"
+target_address = 0x0049E930
+size = 67
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x22, type = "REL32", symbol = "?__autoclassinit2@EndingInf@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x2A, type = "REL32", symbol = "??0EndingInf@@QAE@XZ", target = 0x0049EC30 },
+]
+
+[units.allocate_ending_message]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EndingMsgInf>"]
+symbol = "??$allocate_object@VEndingMsgInf@th20@@PBUEndingInstruction@2@H@DiagnosticAllocator@th20@@QAEPAVEndingMsgInf@1@PBDPBUEndingInstruction@1@H@Z"
+target_address = 0x0049E980
+size = 177
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEndingMsgInf@th20@@PBUEndingInstruction@2@H@DiagnosticAllocator@th20@@QAEPAVEndingMsgInf@1@PBDPBUEndingInstruction@1@H@Z", target = 0x00569537 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@EndingMsgInf@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@H@std@@YA$$QAHAAH@Z", target = 0x0040B280 },
+  { offset = 0x68, type = "REL32", symbol = "??$forward@PBUEndingInstruction@th20@@@std@@YA$$QAPBUEndingInstruction@th20@@AAPBU12@@Z", target = 0x0040B280 },
+  { offset = 0x80, type = "REL32", symbol = "??0EndingMsgInf@th20@@QAE@PBUEndingInstruction@1@H@Z", target = 0x0049ECD0 },
+]
+
+[units.ending_release_message]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::DiagnosticAllocator::release_object<EndingMsgInf>"]
+symbol = "??$release_object@VEndingMsgInf@th20@@@DiagnosticAllocator@th20@@QAEXPAVEndingMsgInf@1@@Z"
+target_address = 0x0049E8C0
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VEndingMsgInf@th20@@@std@@YAXQAVEndingMsgInf@th20@@@Z", target = 0x0049EA40 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.ending_construct]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EndingInf::EndingInf"]
+symbol = "??0EndingInf@@QAE@XZ"
+target_address = 0x0049EC30
+size = 146
+compare_size = 151
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0EndingInf@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0TaskInfo@th20@@QAE@XZ", target = 0x0041FD20 },
+  { offset = 0x33, type = "DIR32", symbol = "??_7EndingInf@@6B@", target = 0x00570244 },
+  { offset = 0x74, type = "DIR32", symbol = "$SG185792", target = 0x00570250 },
+  { offset = 0x79, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+]
+
+[units.ending_destruct]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EndingInf::~EndingInf"]
+symbol = "??1EndingInf@@UAE@XZ"
+target_address = 0x0049EF90
+size = 278
+compare_size = 283
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1EndingInf@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7EndingInf@@6B@", target = 0x00570244 },
+  { offset = 0x30, type = "DIR32", symbol = "$SG185807", target = 0x005702AC },
+  { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x4A, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x57, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x5C, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x69, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x6E, type = "REL32", symbol = "??$release_object@VEndingMsgInf@th20@@@DiagnosticAllocator@th20@@QAEXPAVEndingMsgInf@1@@Z", target = 0x0049E8C0 },
+  { offset = 0x8A, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x8F, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0x97, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x9C, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0xA4, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xA9, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0xB1, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xB6, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0xCD, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xD2, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0xEC, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x005C49E8 },
+  { offset = 0xF6, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x005BA518 },
+  { offset = 0x102, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.ending_message_construct]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::EndingMsgInf::EndingMsgInf"]
+symbol = "??0EndingMsgInf@th20@@QAE@PBUEndingInstruction@1@H@Z"
+target_address = 0x0049ECD0
+size = 696
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0EndingMsgInf@th20@@QAE@PBUEndingInstruction@1@H@Z", target = 0x00569573 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x38, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x43, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x4E, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x59, type = "REL32", symbol = "??0?$array@UAnimationHandle@th20@@$04@std@@QAE@XZ", target = 0x0049EB90 },
+  { offset = 0x64, type = "REL32", symbol = "??0?$array@UAnimationHandle@th20@@$04@std@@QAE@XZ", target = 0x0049EB90 },
+  { offset = 0x69, type = "DIR32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x79, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+  { offset = 0xD7, type = "REL32", symbol = "??0?$array@UAnimationHandle@th20@@$0BA@@std@@QAE@XZ", target = 0x0049EBE0 },
+  { offset = 0xE5, type = "REL32", symbol = "??0Worker@th20@@QAE@XZ", target = 0x0040B780 },
+  { offset = 0x111, type = "REL32", symbol = "?_Unchecked_begin@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x11C, type = "REL32", symbol = "?_Unchecked_end@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x004A0DA0 },
+  { offset = 0x142, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x147, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00470670 },
+  { offset = 0x15A, type = "DIR32", symbol = "$SG185737", target = 0x0056FE1C },
+  { offset = 0x166, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+  { offset = 0x175, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x184, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x193, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x1D1, type = "REL32", symbol = "?_Unchecked_begin@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x1DC, type = "REL32", symbol = "?_Unchecked_end@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x004A0DA0 },
+  { offset = 0x202, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0x207, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00470670 },
+  { offset = 0x21A, type = "DIR32", symbol = "$SG185738", target = 0x0056FE1C },
+  { offset = 0x226, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+  { offset = 0x235, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x244, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x253, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+]
+
+[units.ending_message_destruct]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::EndingMsgInf::~EndingMsgInf"]
+symbol = "??1EndingMsgInf@th20@@QAE@XZ"
+target_address = 0x0049F0B0
+size = 219
+compare_size = 224
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1EndingMsgInf@th20@@QAE@XZ", target = 0x00567660 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x32, type = "REL32", symbol = "?close_and_join@Worker@th20@@QAEXXZ", target = 0x0040BCF0 },
+  { offset = 0x44, type = "REL32", symbol = "?_Unchecked_begin@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x4F, type = "REL32", symbol = "?_Unchecked_end@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x004A0DA0 },
+  { offset = 0x73, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x87, type = "REL32", symbol = "?_Unchecked_begin@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x92, type = "REL32", symbol = "?_Unchecked_end@?$array@UAnimationHandle@th20@@$04@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x004A0DA0 },
+  { offset = 0xB6, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0xC7, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x0040B980 },
+]
+
+[units.ending_create]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::create_ending"]
+symbol = "?create_ending@th20@@YAPAVEndingInf@@XZ"
+target_address = 0x004A1010
+size = 88
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG185825", target = 0x005702C0 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VEndingInf@@$$V@DiagnosticAllocator@th20@@QAEPAVEndingInf@@PBD@Z", target = 0x0049E930 },
+  { offset = 0x25, type = "REL32", symbol = "?initialize@EndingInf@@QAEHXZ", target = 0x004A0600 },
+  { offset = 0x42, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x47, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.ending_task_update]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EndingInf::update"]
+symbol = "?update@EndingInf@@QAEHXZ"
+target_address = 0x004A0440
+size = 326
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?tick@EndingMsgInf@th20@@QAEHXZ", target = 0x004A0590 },
+  { offset = 0x38, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x3D, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
+  { offset = 0x72, type = "REL32", symbol = "?waiting_for_file@EndingMsgInf@th20@@QAEIXZ", target = 0x004A0ED0 },
+  { offset = 0x82, type = "REL32", symbol = "?fast_forward_locked@EndingInf@@QAEIXZ", target = 0x004A0EB0 },
+  { offset = 0x95, type = "REL32", symbol = "?fast_forward_allowed@EndingMsgInf@th20@@QAEIXZ", target = 0x004A0EF0 },
+  { offset = 0xAE, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0xBE, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0xCE, type = "REL32", symbol = "?current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004495A0 },
+  { offset = 0xF1, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x101, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x10E, type = "REL32", symbol = "?held_frame_count@InputButtonState@th20@@QBEII@Z", target = 0x004A0A20 },
+]
+
+[units.ending_update_callback]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::ending_update_callback"]
+symbol = "?ending_update_callback@th20@@YAHPAX@Z"
+target_address = 0x004A0DE0
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update@EndingInf@@QAEHXZ", target = 0x004A0440 },
+]
+
+[units.ending_fast_forward_locked]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EndingInf::fast_forward_locked"]
+symbol = "?fast_forward_locked@EndingInf@@QAEIXZ"
+target_address = 0x004A0EB0
+size = 22
+relocations = []
+
+[units.ending_message_waiting_for_file]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::EndingMsgInf::waiting_for_file"]
+symbol = "?waiting_for_file@EndingMsgInf@th20@@QAEIXZ"
+target_address = 0x004A0ED0
+size = 23
+relocations = []
+
+[units.ending_message_fast_forward_allowed]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::EndingMsgInf::fast_forward_allowed"]
+symbol = "?fast_forward_allowed@EndingMsgInf@th20@@QAEIXZ"
+target_address = 0x004A0EF0
+size = 22
+relocations = []
+
+[units.ending_message_allow_fast_forward]
+source = "src/EndingMessageLifetime.cpp"
+object = "build/gpt62-ending-dispatch/EndingMessageLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::EndingMsgInf::allow_fast_forward"]
+symbol = "?allow_fast_forward@EndingMsgInf@th20@@QAEXXZ"
+target_address = 0x004A0FF0
+size = 26
+relocations = []

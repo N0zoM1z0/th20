@@ -1,14 +1,17 @@
 # TH20 reconstruction handoff
 
-Continue the [Ending owner](ENDING_MESSAGE_DISPATCH.md) from its exact script
-interpreter. The next substantial bodies are scene initialization at
-`0x004A0600` and the message constructor at `0x0049ECD0`, including their
-registration, resource ownership and animation setup. The Enemy path still
+Continue the [Ending owner](ENDING_SCENE_LIFETIME.md) at scene initialization
+`0x004A0600`. The exact factory, constructors and update are in place. The
+remaining initialization work includes the progress-byte array at metadata
++`0x16` and the Session ending selector at `0x004BD4E0`. The Enemy path still
 has open [mesh deformation at `0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation).
 
 ## Latest verified checkpoints
 
-- The [Ending dispatcher](ENDING_MESSAGE_DISPATCH.md) and related worker,
+- The [Ending lifetimes and outer frame](ENDING_SCENE_LIFETIME.md) are exact.
+  Ending, its dispatcher and their Graphics caller passed 36 comparisons
+  across three providers, with separate RTTI, EH and resource-data checks.
+- `5e64bccb`: The [Ending dispatcher](ENDING_MESSAGE_DISPATCH.md) and related worker,
   resource and text callbacks are exact. One new provider passed 17 complete
   comparisons; both tables, EH and message path data matched.
 - `3586e5b8`: The [Enemy State tick and life phase](ENEMY_STATE_TICK.md) are exact,
