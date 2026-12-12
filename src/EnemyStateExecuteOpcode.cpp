@@ -352,9 +352,7 @@ int EnemyState::execute_opcode() {
     }
     case 317: {
         const std::int32_t index = integer_argument(0);
-        auto& link = animations[index];
-        const std::int32_t event = integer_argument(1);
-        link.handle.interrupt(event);
+        animations[index].handle.interrupt(static_cast<std::int16_t>(integer_argument(1)));
         break;
     }
     case 427: {
@@ -999,18 +997,14 @@ int EnemyState::execute_opcode() {
             record->add_field_dc(delta);
         }
         break;
-    case 564: {
-        if (field_284 == 0)
-            break;
-        const auto phase = session.clamped_field_1fc();
-        if (field_280 != phase)
-            break;
-        auto* record = context->player_record();
-        const auto delta = field_284;
-        record->add_field_e0(delta);
-        field_284 = 0;
+    case 564:
+        if (field_284 != 0 && field_280 == session.clamped_field_1fc()) {
+            auto* record = context->player_record();
+            const auto delta = field_284;
+            record->add_field_e0(delta);
+            field_284 = 0;
+        }
         break;
-    }
     case 557: {
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         flags.word_00 = (flags.word_00 & ~0x1000u) | ((value & 1u) << 12);
@@ -1108,9 +1102,11 @@ int EnemyState::execute_opcode() {
         receiver.drop(origin, bomb_mark);
         break;
     }
-    case 510:
-        pattern.set_base_kind(integer_argument(0));
+    case 510: {
+        const auto kind = integer_argument(0);
+        pattern.set_base_kind(kind);
         break;
+    }
     case 511: {
         health.set_health(static_cast<std::uint32_t>(integer_argument(0)));
         health.set_initial(health.get_health());
@@ -1473,7 +1469,8 @@ int EnemyState::execute_opcode() {
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
         if (metadata->commands.size() < index + 1u)
             metadata->commands.resize(index + 1u);
-        metadata->commands[index].script = reinterpret_cast<const char*>(&instruction) + 0x1c;
+        metadata->commands[index].script = reinterpret_cast<const char*>(
+            &reinterpret_cast<const std::int32_t*>(&instruction + 1)[3]);
         break;
     }
     case 700: {
@@ -1559,13 +1556,10 @@ int EnemyState::execute_opcode() {
         receiver->configure_timeout(static_cast<std::uint32_t>(index), timeout_name);
         break;
     }
-    // Native opcode 550 resolves the inline subroutine name at instruction
-    // +0x14 through the Enemy's actual EclLoader and caches the sorted-table
-    // index for the later defeat/spawn application. This is a raw name field,
-    // not a VM integer operand.
+    // The defeat script name starts at packet word one, after its length.
     case 550: {
-        field_27c = entity->loader_value()->subroutine_index(
-            reinterpret_cast<const char*>(&instruction) + 0x14);
+        field_27c = entity->loader_value()->subroutine_index(reinterpret_cast<const char*>(
+            &reinterpret_cast<const std::int32_t*>(&instruction + 1)[1]));
         break;
     }
     case 613:
@@ -1645,12 +1639,9 @@ int EnemyState::execute_opcode() {
         timer_a8 = 0;
         break;
     }
-    case 562: {
-        auto* receiver = &health;
-        const auto value = static_cast<std::uint32_t>(integer_argument(0));
-        receiver->set_scaled_enabled(value);
+    case 562:
+        health.set_scaled_enabled(static_cast<std::uint32_t>(integer_argument(0)));
         break;
-    }
     case 523:
         context->card()->finish_spell();
         health.set_scaled_enabled(0);
@@ -1973,11 +1964,10 @@ int EnemyState::execute_opcode() {
         const auto third = integer_argument(2);
         const auto fourth = integer_argument(3);
         auto* receiver = entity;
-        const float amount = session.mode() == 0 ? static_cast<float>(first)
+        receiver->subtract_time(session.mode() == 0 ? static_cast<float>(first)
             : session.mode() == 1 ? static_cast<float>(second)
             : session.mode() == 2 ? static_cast<float>(third)
-            : static_cast<float>(fourth);
-        receiver->subtract_time(amount);
+            : static_cast<float>(fourth));
         break;
     }
     case 621:
@@ -2063,7 +2053,8 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         const auto identifier = integer_argument(0);
         auto* target = controller->find(static_cast<std::uint32_t>(identifier));
-        const auto* script = reinterpret_cast<const char*>(&instruction) + 0x18;
+        const auto* script = reinterpret_cast<const char*>(
+            &reinterpret_cast<const std::int32_t*>(&instruction + 1)[2]);
         if (target) {
             target->terminate_async();
             target->reset();
@@ -2106,11 +2097,11 @@ int EnemyState::execute_opcode() {
     case 1001: {
         auto* controller = stone_enemy_controller();
         const auto player_index = integer_argument(0);
-        const EnemyHandle handle = identifier_value();
-        controller->add_record(static_cast<std::int32_t>(handle.value), player_index);
+        const auto handle = static_cast<std::int32_t>(identifier_value().value);
+        controller->add_record(handle, player_index);
         flags.word_04 |= 0x40000000u;
         const auto selection = static_cast<std::uint32_t>(integer_argument(0));
-        flags.word_08 = (flags.word_08 & ~3u) | (selection & 3u);
+        flags.word_08 = (selection & 3u) | (flags.word_08 & ~3u);
         break;
     }
     // Native opcode 1002 reads its operand before loading the current

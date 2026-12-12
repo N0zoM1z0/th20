@@ -654,5 +654,18 @@ role. The 43,448-byte root uses a `0x12E8` frame, 16 bytes above native.
 Only the root was rebuilt. Evidence:
 `.analysis/gpt62-enemy-dispatch/case-gap-stage/curve-proof.log`.
 
-Next: restore the native call operands in the nearby state and time paths
-and the borrowed packet word addresses.
+## State, time and script operands
+
+Opcode 317 sign-extends the second operand from 16 bits. Opcode 564
+short-circuits before reading the live Session phase; 542 passes its
+nested float expression directly, after the four operand reads and
+receiver capture. Opcodes 550, 632 and 800 address their borrowed strings
+as words after the 16-byte packet header.
+
+Eight edited cases recover their native lengths and instruction offsets.
+Seven compare after resolving calls, data, frame slots and the common
+exit; 550 still differs in register allocation. Opcode 1001 is closer at
+172 of 186 bytes, with one handle copy and the post-call NOP still
+missing. The root is 43,444 bytes with a `0x12E0` frame.
+Only the root was rebuilt. Evidence:
+`.analysis/gpt62-enemy-dispatch/case-gap-stage/state-proof.log`.
