@@ -30,9 +30,11 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
                 return;
         }
 
-        process_graphics.play_front_dialogue_voice_4d9b50(selector,
-            *reinterpret_cast<const std::int32_t*>(
-                reinterpret_cast<const std::uint8_t*>(current_stage_definition) + 0x58 + selector * 4));
+        {
+            process_graphics.play_front_dialogue_voice_4d9b50(selector,
+                *reinterpret_cast<const std::int32_t*>(
+                    reinterpret_cast<const std::uint8_t*>(current_stage_definition) + 0x58 + selector * 4));
+        }
         auto* file = reinterpret_cast<NativeFrontInfMessageFileView*>(current_front)
             ->message_file_4b8270();
         file->spawn(nullptr, selector + 1, -1, nullptr);
@@ -58,8 +60,8 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
     }
     dialogue = reinterpret_cast<NativeDialogueFactoryView*>(process_allocator)
         ->allocate_dialogue(front_dialogue_allocator_label_5706f8,
-            message_bytes + *reinterpret_cast<const std::int32_t*>(
-                message_bytes + command * 8 + 4));
+            reinterpret_cast<std::uint8_t*>(*reinterpret_cast<const std::int32_t*>(
+                message_bytes + command * 8 + 4) + reinterpret_cast<std::uintptr_t>(message_bytes)));
     dialogue->state = command;
 }
 

@@ -19,11 +19,17 @@ boss reached by Enemy ECL opcode 518. Its maintained implementation is
   offset from `message_bytes + command*8 + 4`, allocate the new Dialogue and
   publish the command into its first state field.
 
-The current pinned-MSVC candidate is **622/626 bytes**. The 4-byte difference
-remains explicit; there is no parent strict match unit and no exact-byte credit.
-The ordinary C++ implementation preserves the native duplicate pointer clear
-and message-table offset lookup. It uses no assembly, padding or post-return
-bytes. The 156-byte allocator callee now uses a class-specific
+The pinned MSVC candidate matches all 623 emitted bytes after replaying
+all 30 anchored relocations against the native projection. The voice call
+ends in its own scope, and the message-table operand is added to the
+integer buffer address before converting to a script pointer.
+
+The complete native body also executes a three-byte `WAIT/FNINIT` at
+`0x004B9759`, immediately after saving `this`. The current C++ does not
+reset the x87 state there. MSVC rejects `_fpreset` as an intrinsic
+(C4163) and emits a CRT call instead. No exact credit was added. Evidence:
+`.analysis/gpt62-enemy-dispatch/dialogue-owner-stage/live-proof.log`.
+The 156-byte allocator callee uses a class-specific
 `Dialogue::operator new` to preserve the native raw-storage clear before the
 real constructor. A direct `new Dialogue(std::move(script))` lets the compiler
 generate the matching sized-delete unwind path when construction throws. The
