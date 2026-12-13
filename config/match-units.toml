@@ -74413,3 +74413,41 @@ relocations = [
   { offset = 0x5EC, type = "DIR32", symbol = "?native_sixteen@th20@@3MB", target = 0x0056CD90 },
   { offset = 0x618, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.replay_draw_rate_overlay]
+source = "src/ReplayOverlay.cpp"
+object = "build/gptweb-replay-overlay/ReplayOverlay.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReplayRecord::draw_overlay"]
+symbol = "?draw_overlay@ReplayRecord@th20@@QAEHXZ"
+target_address = 0x00508360
+size = 278
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x15, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x4F, type = "DIR32", symbol = "__real@43e10000", target = 0x0057370C },
+  { offset = 0x5D, type = "DIR32", symbol = "__real@43bf8000", target = 0x00573708 },
+  { offset = 0x6A, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x80, type = "DIR32", symbol = "__real@41f00000", target = 0x0056F280 },
+  { offset = 0xA4, type = "DIR32", symbol = "__real@42480000", target = 0x0056EC90 },
+  { offset = 0xC9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xCE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0xDE, type = "DIR32", symbol = "$SG86373", target = 0x005734A8 },
+  { offset = 0xE8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xEE, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
+  { offset = 0xF9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
+  { offset = 0xFE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
+  { offset = 0x10E, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.sound_seek_music]
+source = "src/SoundSeekMusic.cpp"
+object = "build/gptweb-replay-overlay/SoundSeekMusic.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::seek_music"]
+symbol = "?seek_music@SoundInf@th20@@QAEXN@Z"
+target_address = 0x004E68C0
+size = 49
+relocations = [
+  { offset = 0x26, type = "REL32", symbol = "?seek_seconds@StreamingSound@th20@@QAEXN@Z", target = 0x0045BEB0 },
+]

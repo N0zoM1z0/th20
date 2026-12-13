@@ -2747,3 +2747,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00514260,th20::PlayerRecord::spend_stone_charge,75,matching,100.00,player_record_stone_spend_stone_charge,docs/STONE_ENEMY_UPDATE.md
 0x004CBFA0,th20::LaserLineInf::count_rectangle_hits,1772,matching,100.00,laser_line_rectangle_hits,docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md; locked MSVC ordinary COFF and canonical relocation replay
 0x004CB970,th20::LaserInfiniteInf::count_rectangle_hits,1570,matching,100.00,laser_infinite_rectangle_hits,docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md; locked MSVC ordinary COFF and canonical relocation replay
+0x00508360,th20::ReplayRecord::draw_overlay,278,matching,100.00,replay_draw_rate_overlay,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
+0x004E68C0,th20::SoundInf::seek_music,49,matching,100.00,sound_seek_music,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay

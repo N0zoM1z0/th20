@@ -3298,3 +3298,5 @@ th20::PlayerRecord::forced_stone_class
 th20::Interpolation<float>::pending
 th20::PlayerRecord::set_forced_stone_class
 th20::PlayerRecord::spend_stone_charge
+th20::ReplayRecord::draw_overlay
+th20::SoundInf::seek_music

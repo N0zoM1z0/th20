@@ -1925,6 +1925,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Title replay-save update](TITLE_REPLAY_SAVE.md) — exact slot menu and name editor, switch table and replay summary capture.
 - [Replay record writer](REPLAY_RECORD_WRITE.md) — exact serializer, intrusive input queues, typed stream counters and allocation.
 - [Replay reading and initialization](REPLAY_RECORD_READ.md) — playback-slot binding, snapshot layout, mode dispatch and allocator unwind.
+- [Replay rate overlay and music seek](REPLAY_RATE_OVERLAY.md) — complete 278- and 49-byte ordinary COFF bodies, independently bound literals and stream forwarding.
 - [Title replay browser](TITLE_REPLAY_LIST.md) — exact menu and directory scanner, six-entry table and worker callback.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)

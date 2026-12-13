@@ -1725,3 +1725,5 @@ address,name,module,confidence,evidence
 0x00514080,th20::Interpolation<float>::pending,Interpolation,high,docs/STONE_ENEMY_UPDATE.md
 0x00514170,th20::PlayerRecord::set_forced_stone_class,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00514260,th20::PlayerRecord::spend_stone_charge,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
+0x00508360,th20::ReplayRecord::draw_overlay,ReplayRecords,high,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
+0x004E68C0,th20::SoundInf::seek_music,SoundInf,high,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay

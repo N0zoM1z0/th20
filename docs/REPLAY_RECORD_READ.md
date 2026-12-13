@@ -18,7 +18,7 @@ seed and table and resets the active slot's two input cursors. It uses the
 recorded spell index to choose the practice mode. Both install update
 callbacks at priorities 21 and 46 and a draw callback at 91. Mode 2 only reads
 the file. All four callback bridges match; the main playback, recording and
-overlay bodies remain separate.
+update-overlay bodies remain separate. The [rate display and music seek](REPLAY_RATE_OVERLAY.md) now match.
 
 The snapshot constructors establish `Configuration` at summary `+0x20` and
 the replay copy of `PlayerTable` at stage `+0x70`. The three recording allocations
