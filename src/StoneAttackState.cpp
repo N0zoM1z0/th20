@@ -14,7 +14,10 @@ void PlayerRecord::add_stone_green(std::int32_t amount) { field_90 += amount; fi
 void PlayerRecord::add_stone_total(std::int32_t amount) { field_94 += amount; field_94 = std::clamp(field_94, 0, 999999); }
 void PlayerRecord::add_stone_limit(std::int32_t amount) { field_60 += amount; field_60 = std::clamp(field_60, 0, 5000); }
 
-EnemyCounters& Enemy::stone_counters() { return state.counters; }
-EnemyPattern& Enemy::stone_pattern() { return state.pattern; }
-
 } // namespace th20
+
+using namespace th20;
+
+EnemyCounters& EnemyInf::stone_counters() { return state.counters; }
+
+EnemyPattern& EnemyInf::stone_pattern() { return state.pattern; }

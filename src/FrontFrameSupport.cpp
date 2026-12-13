@@ -19,12 +19,20 @@ AnimationFile* FrontInf::front_animation_file() { return front_file; }
 
 std::uint32_t EnemyController::hud_disabled() { return data.field_84.value&1u; }
 std::uint32_t GameController::flag16_value() { return game_flags.bits>>16&1u; }
-bool Enemy::hud_hidden() {
+} // namespace th20
+
+using namespace th20;
+
+bool EnemyInf::hud_hidden() {
     return ((state.flags.word_00>>5&1u)==0 && (state.flags.word_00&1u)==0 &&
             (state.flags.word_00>>4&1u)==0 && !state.timer_288.greater_than(0)) ? 0 : 1;
 }
-std::int32_t Enemy::hud_flag5_clear() { return (state.flags.word_00>>5&1u)==0 ? 1 : 0; }
-std::int32_t Enemy::hud_flag0_clear() { return (state.flags.word_00&1u)==0 ? 1 : 0; }
+
+std::int32_t EnemyInf::hud_flag5_clear() { return (state.flags.word_00>>5&1u)==0 ? 1 : 0; }
+
+std::int32_t EnemyInf::hud_flag0_clear() { return (state.flags.word_00&1u)==0 ? 1 : 0; }
+
+namespace th20 {
 std::int32_t EnemyHealth::initial_health_value() { return static_cast<std::int32_t>(field_04); }
 std::int32_t EnemyHealth::phase_health_value() { return static_cast<std::int32_t>(phase_health); }
 

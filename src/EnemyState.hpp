@@ -19,7 +19,6 @@
 
 namespace th20 {
 
-struct Enemy;
 struct Context;
 struct EnemyMeshOwner;
 

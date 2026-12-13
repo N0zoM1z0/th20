@@ -71,14 +71,28 @@ bool EnemyController::has_identifier(std::uint32_t identifier) {
     }
     return false;
 }
-EnemyHealth* Enemy::health_value() {return &state.health;}
-void EnemyHealth::force_defeat() {flags.bits|=2;}
-bool Enemy::reward_multiplier_enabled() {return (state.flags.word_04>>30)&1;}
-void Enemy::set_damage_marker(std::uint32_t value) {state.flags.fields_08.damage_marked=value;}
-}
+} // namespace th20
+
+using namespace th20;
+
+EnemyHealth* EnemyInf::health_value() {return &state.health;}
 
 namespace th20 {
-std::uint32_t EnemyHandle::get() const {return value;}
+void EnemyHealth::force_defeat() {flags.bits|=2;}
+} // namespace th20
+
+using namespace th20;
+
+bool EnemyInf::reward_multiplier_enabled() {return (state.flags.word_04>>30)&1;}
+
+void EnemyInf::set_damage_marker(std::uint32_t value) {state.flags.fields_08.damage_marked=value;}
+
+namespace th20 {
+}
+
+std::uint32_t EnemyID::get() const {return value;}
+
+namespace th20 {
 void WeaponStoneInfo::record_damage(const Vector3* position,std::int32_t amount,std::int32_t type) {
     auto& value=counter;value.add_reward(position,amount,type);
 }

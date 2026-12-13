@@ -68,10 +68,10 @@ segment initializer.
 
 ## Next native work
 
-- [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)
-  (`0x00512FB0`) matches privately including the defeat callback, both switch
-  tables, script bank and RTTI. See `.analysis/gpt62-large-unclassified/next-owner.md`
-  for the proof and the broader Enemy/EnemyID and `std::function` migration.
+- [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)
+  now match in maintained C++, with native owners and integer callback ABI.
+  The 69-byte append wrapper is source-present without exact credit until
+  its typed call is reconciled with the exact 41,967-byte dispatcher.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.

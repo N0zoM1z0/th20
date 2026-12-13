@@ -418,9 +418,9 @@ address,name,module,confidence,evidence
 0x0048B3D0,th20::EnemyAnimationLink::EnemyAnimationLink,EnemyState,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
 0x0048B500,th20::EnemyQueuedRecord::EnemyQueuedRecord,EnemyState,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
 0x004398D0,th20::EnemyBounds::EnemyBounds,EnemyState,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
-0x004969E0,th20::Enemy::execute_opcode,Enemy,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
-0x004AB0E0,th20::Enemy::integer_argument,Enemy,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
-0x004AB010,th20::Enemy::float_argument,Enemy,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
+0x004969E0,EnemyInf::execute_opcode,Enemy,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
+0x004AB0E0,EnemyInf::integer_argument,Enemy,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
+0x004AB010,EnemyInf::float_argument,Enemy,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
 0x004AB080,th20::EnemyState::integer_argument,EnemyState,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
 0x004AAFB0,th20::EnemyState::float_argument,EnemyState,high,EXACT-058; docs/EXACT_ENEMY_STATE_RECONSTRUCTION.md
 0x004A7DA0,th20::EnemyState::combine_movements,EnemyState,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
@@ -431,7 +431,7 @@ address,name,module,confidence,evidence
 0x0047A500,th20::Motion::select_linear,Motion,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
 0x0047A4C0,th20::Motion::select_orbit,Motion,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
 0x0049C470,th20::Motion::select_elliptic,Motion,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
-0x004A33C0,th20::Enemy::Enemy,Enemy,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
+0x004A33C0,EnemyInf::EnemyInf,Enemy,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
 0x00448D70,th20::AnimationBase::AnimationBase,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
 0x00448B40,th20::Animation::Animation,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
 0x00449370,th20::Animation::~Animation,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
@@ -454,9 +454,9 @@ address,name,module,confidence,evidence
 0x004AB2B0,th20::Motion::is_elliptic,Motion,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x0047A540,th20::Motion::set_parameter_20,Motion,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x0047A520,th20::Motion::set_parameter_24,Motion,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
-0x004AAD90,th20::Enemy::parent,Enemy,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
+0x004AAD90,EnemyInf::parent,Enemy,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x0047A630,th20::scalar_math::absolute,ScalarMath,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
-0x0047A2C0,th20::Enemy::position_ref,Enemy,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
+0x0047A2C0,EnemyInf::position_ref,Enemy,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x0047BB90,EtamaArgInf::EtamaArgInf,ShotMetadata,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
 0x0047C450,EtamaArgInf::~EtamaArgInf,ShotMetadata,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
 0x0047C130,th20::LaserType0Parameters::LaserType0Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
@@ -499,7 +499,7 @@ address,name,module,confidence,evidence
 0x004A8920,th20::EnemyController::create,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00478080,th20::EnemyController::count,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x0045BCF0,th20::EnemyController::capacity,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004A73F0,th20::Enemy::initialize,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004A73F0,EnemyInf::initialize,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AABF0,th20::EnemyController::generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AB140,th20::EnemyController::advance_generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004972C0,th20::EclManager::reset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
@@ -510,10 +510,10 @@ address,name,module,confidence,evidence
 0x00540590,th20::EclManager::set_offset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00540510,th20::EclManager::set_time,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00497360,th20::ScriptStack::reset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00498F90,th20::Enemy::identifier_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004AB040,th20::Enemy::float_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00498F90,EnemyInf::identifier_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004AB040,EnemyInf::float_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AAFE0,th20::EnemyState::float_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004AB110,th20::Enemy::integer_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004AB110,EnemyInf::integer_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AB0B0,th20::EnemyState::integer_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004A3650,th20::EclLoader::EclLoader,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
 0x004A3D40,th20::EclLoader::~EclLoader,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
@@ -549,10 +549,10 @@ address,name,module,confidence,evidence
 0x0048AFA0,th20::DiagnosticAllocator::release_object<EclRuntime>,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x00413B70,th20::DiagnosticAllocator::release_object<IntrusiveLink<EclRuntime>>,EclRuntimeLifetime,high,EXACT-071; CORE/RECON-1245; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md; docs/ECL_RUNTIME_TRIVIAL_DESTROY_AT_REPLAY_CORRECTION.md
 0x004AB070,th20::EclManager::read_float,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
-0x00498600,th20::Enemy::integer_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
-0x00498210,th20::Enemy::float_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
+0x00498600,EnemyInf::integer_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
+0x00498210,EnemyInf::float_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x00485660,th20::EnemyController::selected,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
-0x004AAAC0,th20::EnemyHandle::resolve,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
+0x004AAAC0,EnemyID::resolve,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x004A2FC0,th20::EnemyData::EnemyData,EnemyData,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x0049EBE0,th20::EnemyHandles::EnemyHandles,EnemyData,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x00422E40,th20::Session::Session,Session,high,EXACT-073; docs/EXACT_SESSION_RECONSTRUCTION.md
@@ -606,8 +606,8 @@ address,name,module,confidence,evidence
 0x004992F0,th20::BulletController::count,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x00486530,th20::BulletController::select_context,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x00478E80,th20::bullet_controller,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
-0x004A89C0,th20::Enemy::apply_spawn,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
-0x004A8760,th20::Enemy::tick,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
+0x004A89C0,EnemyInf::apply_spawn,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
+0x004A8760,EnemyInf::tick,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
 0x0045D130,th20::Animation::set_slowdown,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
 0x0053E2B0,th20::EclManager::tick,EnemyScript,high,EXACT-080; docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md
 0x004AB4C0,th20::EnemyState::advance_scripts,EnemyScript,high,EXACT-080; docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md
@@ -755,10 +755,10 @@ address,name,module,confidence,evidence
 0x00506360,th20::PlayerShotController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C0F70,th20::DamageRegion::player_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00498A80,th20::EnemyController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004AABD0,th20::Enemy::health_value,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004AABD0,EnemyInf::health_value,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C1E90,th20::EnemyHealth::force_defeat,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004C1AC0,th20::Enemy::reward_multiplier_enabled,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004C1FC0,th20::Enemy::set_damage_marker,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004C1AC0,EnemyInf::reward_multiplier_enabled,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004C1FC0,EnemyInf::set_damage_marker,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004A9F80,th20::WeaponStoneInfo::record_damage,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C21B0,th20::Item::Item,ItemProtocol,high,CORE/EXACT-104; actual Item owner/lifetime/native protocol; source spelling inferred
 0x004C2490,th20::Item::~Item,ItemProtocol,high,CORE/EXACT-104; actual Item owner/lifetime/native protocol; source spelling inferred
@@ -1176,7 +1176,7 @@ address,name,module,confidence,evidence
 0x004D46E0,th20::LaserCurveInf::proximity,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-WAIT-PROXIMITY-01; docs/LASER_CURVE_WAIT_PROXIMITY_EXACT.md
 0x004CD2D0,th20::LaserCurveInf::cancel_polygon,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-POLYGON-01; docs/LASER_CURVE_POLYGON_CANCELLATION_EXACT.md
 0x0048BCE0,std::pmr::vector<th20::EnemyAnimationLink>::operator[],StdLibrary,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
-0x004D6B80,th20::Enemy::animation,Enemy,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
+0x004D6B80,EnemyInf::animation,Enemy,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004CB510,th20::LaserCurveInf::count_rectangle_hits,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
 0x004C9170,th20::Timer::operator-=,Timer,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x004CDEF0,th20::LaserCurveInf::cancel_segments,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
@@ -1571,8 +1571,8 @@ address,name,module,confidence,evidence
 0x004E6B10,th20::HelpInf::set_image_x,Help,high,"GPTWEB/HELP-LIFETIME; real HelpInf layout, native vtable and EH, original callbacks and resources"
 0x004BF0A0,th20::HelpInf::update,Help,high,"GPTWEB/HELP-STATE; native input queries, original image format and switch case destinations, complete compiled contribution"
 0x004A5DF0,th20::EnemyState::update_damage,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
-0x004AA250,th20::Enemy::check_life_phase,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
-0x004AA400,th20::Enemy::check_timed_phase,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AA250,EnemyInf::check_life_phase,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AA400,EnemyInf::check_timed_phase,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AB320,th20::Card::flag_3_value,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AB340,th20::Card::reduces_enemy_damage,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AB9D0,th20::Card::request_phase_timeout,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
@@ -1715,8 +1715,8 @@ address,name,module,confidence,evidence
 0x005114F0,th20::PlayerRecord::stone_level_red,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00511530,th20::PlayerRecord::stone_level_yellow,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x005120D0,th20::StoneEnemyController::update,StoneEnemyController,high,docs/STONE_ENEMY_UPDATE.md
-0x00512980,th20::StoneEnemyRecord::update,StoneEnemyRecord,high,docs/STONE_ENEMY_UPDATE.md
-0x00512F30,th20::StoneEnemyRecord::retire,StoneEnemyRecord,high,docs/STONE_ENEMY_UPDATE.md
+0x00512980,StoneEnemyInf::update,StoneEnemyRecord,high,docs/STONE_ENEMY_UPDATE.md
+0x00512F30,StoneEnemyInf::retire,StoneEnemyRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00513DE0,th20::PlayerRecord::clamped_field_68,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00513E20,th20::PlayerRecord::clamped_field_70,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00513EA0,th20::PlayerRecord::clamped_field_64,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
@@ -1831,11 +1831,17 @@ address,name,module,confidence,evidence
 0x00466E20,th20::ShortLine3Segment::initialize,ShortLine3Segment,high,docs/EFFECT_SHORT_LINE.md
 0x00513D80,th20::PlayerRecord::stone_attack_variant,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00514130,th20::EnemyPattern::set_stone_count,EnemyPattern,high,docs/STONE_ATTACK_STATE.md
-0x00513D60,th20::Enemy::stone_counters,Enemy,high,docs/STONE_ATTACK_STATE.md
-0x00513D40,th20::Enemy::stone_pattern,Enemy,high,docs/STONE_ATTACK_STATE.md
+0x00513D60,EnemyInf::stone_counters,Enemy,high,docs/STONE_ATTACK_STATE.md
+0x00513D40,EnemyInf::stone_pattern,Enemy,high,docs/STONE_ATTACK_STATE.md
 0x00513B50,th20::PlayerRecord::add_stone_red,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00513A90,th20::PlayerRecord::add_stone_blue,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00513C10,th20::PlayerRecord::add_stone_yellow,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00513AF0,th20::PlayerRecord::add_stone_green,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00513BB0,th20::PlayerRecord::add_stone_total,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00513C70,th20::PlayerRecord::add_stone_limit,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x004A3B10,EnemyInf::~EnemyInf,EnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
+0x004A55D0,th20::EnemyController::forget,EnemyController,high,docs/STONE_ATTACK_INITIALIZE.md
+0x00512FB0,StoneEnemyInf::Start,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
+0x00511F00,StoneEnemyInf::Start::defeat_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
+0x00511ED0,StoneEnemyInf::Start::animation_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
+0x005140B0,EnemyInf::set_defeat_callback,EnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md

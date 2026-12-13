@@ -2,9 +2,11 @@
 #include "NativeFileClearPoolView.hpp"
 #include "DiagnosticAllocator.hpp"
 
-namespace th20 {
+using namespace th20;
 
-EnemyHandle::EnemyHandle(std::uint32_t input) noexcept : value(input) {}
+EnemyID::EnemyID(std::uint32_t input) noexcept : value(input) {}
+
+namespace th20 {
 
 void EnemyController::retire_for_transition() {
     for (std::int32_t index = 0; index < static_cast<std::int32_t>(animation_files.size()); ++index) {

@@ -9,8 +9,9 @@
 #include "WeaponStoneInfo.hpp"
 #include "CollisionGeometry.hpp"
 
-namespace th20 {
-int Enemy::apply_spawn(const EnemySpawn& parameters) {
+using namespace th20;
+
+int EnemyInf::apply_spawn(const EnemySpawn& parameters) {
     spawn_parameters = parameters;
     auto& movements = state.movements;
     movements.resize(1);
@@ -61,7 +62,7 @@ int Enemy::apply_spawn(const EnemySpawn& parameters) {
     return 0;
 }
 
-std::int32_t Enemy::defeat() {
+std::int32_t EnemyInf::defeat() {
     {
         auto& list = children;
         for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
@@ -140,5 +141,4 @@ std::int32_t Enemy::defeat() {
         invoke(this);
     }
     return 1;
-}
 }

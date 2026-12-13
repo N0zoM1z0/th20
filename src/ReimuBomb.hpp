@@ -5,7 +5,6 @@
 
 namespace th20 {
 
-struct Enemy;
 
 // Each original Reimu Bomb object owns 24 independently animated orbs.
 struct ReimuBombOrb {

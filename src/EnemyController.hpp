@@ -63,6 +63,7 @@ struct EnemyController : TaskInfo {
     std::int32_t capacity() const;
     Enemy* create(const char* name, const EnemySpawn& parameters, Enemy* parent);
     void notify_player_death();
+    void forget(Enemy* enemy);
     void add_field_48(std::int32_t amount);
     void set_field_50(std::uint32_t value);
     void clear();

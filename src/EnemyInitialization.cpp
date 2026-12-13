@@ -2,9 +2,9 @@
 #include "Context.hpp"
 #include "SecureCrt.hpp"
 
-namespace th20 {
+using namespace th20;
 
-void Enemy::initialize(std::int32_t index, const char* name) {
+void EnemyInf::initialize(std::int32_t index, const char* name) {
     reset();
     select_context(index);
     state.entity = this;
@@ -20,7 +20,7 @@ void Enemy::initialize(std::int32_t index, const char* name) {
     loader.select(this, name);
 }
 
-void Enemy::configure_phase(std::uint32_t index, std::int32_t life,
+void EnemyInf::configure_phase(std::uint32_t index, std::int32_t life,
                             std::int32_t time, const char* name) {
     if (state.phases.size() < index + 1) state.phases.resize(index + 1);
     state.phases[index].life = life;
@@ -36,11 +36,13 @@ void Enemy::configure_phase(std::uint32_t index, std::int32_t life,
     }
 }
 
-void Enemy::configure_timeout(std::uint32_t index, const char* name) {
+void EnemyInf::configure_timeout(std::uint32_t index, const char* name) {
     if (state.phases.size() < index + 1) state.phases.resize(index + 1);
     if (name) strcpy_s(state.phases.at(index).timeout_script, 64, name);
     else state.phases[index].timeout_script[0] = 0;
 }
+
+namespace th20 {
 
 EclLoader* EnemyController::script_loader() const { return loader; }
 std::uint32_t EnemyController::generation() const { return current_enemy_generation; }

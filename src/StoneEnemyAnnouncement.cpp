@@ -5,9 +5,11 @@
 #include "Session.hpp"
 #include "TextLine.hpp"
 
-namespace th20 {
+using namespace th20;
 
-EnemyHandle& StoneEnemyRecord::enemy_ref() { return enemy_14; }
+EnemyHandle& StoneEnemyInf::enemy_handle_ref() { return enemy_14; }
+
+namespace th20 {
 
 void StoneEnemyController::draw_announcement() {
     if (byte_b0_value() && records.front() && timer_18.less_than(200)) {
@@ -22,7 +24,7 @@ void StoneEnemyController::draw_announcement() {
         }
 
         Vector3 position(224.0f, 160.0f, 0.0f);
-        Vector3 enemy_position = enemy_controller(0)->find(record->enemy_ref().get())->position_ref();
+        Vector3 enemy_position = enemy_controller(0)->find(record->enemy_handle_ref().get())->position_ref();
         position.x = enemy_position.x < -112.0f ? -112.0f :
             enemy_position.x > 112.0f ? 112.0f : enemy_position.x;
         position.x += 224.0f;

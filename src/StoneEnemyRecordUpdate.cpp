@@ -12,12 +12,16 @@ namespace {
 std::uint32_t stone_effect_color[] = {0xffff4040, 0xff4040ff, 0xfff0f040, 0xff40f040};
 }
 
-const Vector3& EnemyHandle::position() {
+} // namespace th20
+
+using namespace th20;
+
+const Vector3& EnemyID::position() {
     static constexpr Vector3 absent_enemy_position = Vector3::zero();
     return resolve() ? resolve()->position_ref() : absent_enemy_position;
 }
 
-std::int32_t StoneEnemyRecord::update() {
+std::int32_t StoneEnemyInf::update() {
     if (!enemy_14.resolve()) return 1;
     if (timer_1c.greater_than(60)) {
         EffectParameters effect;
@@ -32,9 +36,8 @@ std::int32_t StoneEnemyRecord::update() {
     return 0;
 }
 
-void StoneEnemyRecord::retire() {
+void StoneEnemyInf::retire() {
     link.detach();
     handle_18.retire();
     process_allocator->release_object(this);
 }
-} // namespace th20

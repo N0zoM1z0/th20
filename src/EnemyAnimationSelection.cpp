@@ -1,9 +1,7 @@
 #include "Enemy.hpp"
 
-namespace th20 {
+using namespace th20;
 
-Animation* Enemy::animation(std::int32_t index) {
+Animation* EnemyInf::animation(std::int32_t index) {
     return state.animations[index].handle.resolve();
 }
-
-} // namespace th20

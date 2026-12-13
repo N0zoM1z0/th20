@@ -1,0 +1,43 @@
+#include "Enemy.hpp"
+#include "EnemyController.hpp"
+#include "Context.hpp"
+#include "DiagnosticAllocator.hpp"
+#include "RenderMesh.hpp"
+
+using namespace th20;
+
+namespace th20 {
+void __fastcall set_enemy_state_flag_04_bit_9(Enemy* enemy);
+
+void EnemyController::forget(Enemy* enemy) {
+    if (field_120 == reinterpret_cast<std::uintptr_t>(&enemy->controller_link)) {
+        field_120 = reinterpret_cast<std::uintptr_t>(enemy->controller_link.next_value());
+    }
+    enemy->controller_link.detach();
+    if (((enemy->state.flags.word_04 >> 18) & 1) == 0) {
+        --field_124;
+    }
+}
+} // namespace th20
+
+EnemyInf::~EnemyInf() {
+    {
+        auto& list = children;
+        for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
+            auto* link = it.get();
+            set_enemy_state_flag_04_bit_9(link->node_value());
+        }
+    }
+    parent_link.detach();
+    context->enemy_controller()->forget(this);
+    if (((state.flags.word_04 >> 18) & 1) == 0) {
+        if ((state.flags.word_04 >> 7) & 1) {
+            context->enemy_controller()->set_selected(state.field_270, nullptr);
+        }
+        for (auto& animation : state.animations) {
+            animation.handle.retire();
+        }
+    }
+    process_allocator->release_object(state.mesh);
+    state.mesh = nullptr;
+}

@@ -2,8 +2,9 @@
 #include "Animation.hpp"
 #include "ClockScalar.hpp"
 
-namespace th20 {
-int Enemy::tick() {
+using namespace th20;
+
+int EnemyInf::tick() {
     if (state.field_3c <= 0.0f) {
         if ((state.flags.word_04 >> 16) & 1u) {
             for (auto& link : state.animations) {
@@ -27,5 +28,4 @@ int Enemy::tick() {
         state.flags.word_04 |= 0x10000u;
         return result;
     }
-}
 }

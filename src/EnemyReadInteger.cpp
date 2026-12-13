@@ -49,7 +49,11 @@ std::int32_t EnemyMarkedCountView::marked_enemy_count() {
 // The native casts of conditional x87 results wait for floating-point exceptions.
 #pragma float_control(push)
 #pragma float_control(except, on)
-std::int32_t Enemy::read_integer(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t EnemyInf::read_integer(std::int32_t index) {
     switch (index) {
     case -10000: return script_random.next() & 0x7fffffffu;
     case -9999: return static_cast<std::int32_t>(script_random.unit());
@@ -178,6 +182,8 @@ std::int32_t Enemy::read_integer(std::int32_t index) {
     }
     return 0;
 }
+
+namespace th20 {
 #pragma float_control(pop)
 
 } // namespace th20

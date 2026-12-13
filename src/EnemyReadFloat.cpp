@@ -53,7 +53,11 @@ Enemy* EnemyController::first_reward_target() {
     return target->resolve();
 }
 
-float Enemy::read_float(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+float EnemyInf::read_float(std::int32_t index) {
     switch (index) {
     case -10000: return static_cast<float>(script_random.next() & 0x7fffffffu);
     case -9999: return script_random.unit();
@@ -183,5 +187,3 @@ float Enemy::read_float(std::int32_t index) {
     default: return 0.0f;
     }
 }
-
-} // namespace th20

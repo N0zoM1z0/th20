@@ -1,8 +1,8 @@
 #include "EnemyController.hpp"
 #include "Context.hpp"
-namespace th20 {
+using namespace th20;
 
-std::int32_t* Enemy::integer_destination(std::int32_t index) {
+std::int32_t* EnemyInf::integer_destination(std::int32_t index) {
     switch (index) {
     case -9985: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_0);
     case -9984: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
@@ -27,7 +27,7 @@ std::int32_t* Enemy::integer_destination(std::int32_t index) {
     }
 }
 
-float* Enemy::float_destination(std::int32_t index) {
+float* EnemyInf::float_destination(std::int32_t index) {
     switch (index) {
     case -9981: return &state.counters.script_float_0;
     case -9980: return &state.counters.script_float_1;
@@ -57,9 +57,15 @@ float* Enemy::float_destination(std::int32_t index) {
     }
 }
 
+namespace th20 {
+
 Enemy* EnemyController::selected(std::uint32_t index) { return data.handles.at(index).resolve(); }
 
-Enemy* EnemyHandle::resolve() {
+} // namespace th20
+
+using namespace th20;
+
+Enemy* EnemyID::resolve() {
     Enemy* result = nullptr;
     if (enemy_controller(0)) {
         auto* controller = enemy_controller(0);
@@ -68,5 +74,3 @@ Enemy* EnemyHandle::resolve() {
     }
     return result;
 }
-
-} // namespace th20

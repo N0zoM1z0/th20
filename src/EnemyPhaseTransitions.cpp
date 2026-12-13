@@ -8,7 +8,11 @@
 namespace th20 {
 struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
 
-const char* Enemy::check_timed_phase() {
+} // namespace th20
+
+using namespace th20;
+
+const char* EnemyInf::check_timed_phase() {
     for (auto& phase : state.phases) {
         if (phase.life >= 0 && phase.time > 0) {
             if ((state.flags.word_04 >> 7) & 1u) {
@@ -38,7 +42,7 @@ const char* Enemy::check_timed_phase() {
     return nullptr;
 }
 
-const char* Enemy::check_life_phase() {
+const char* EnemyInf::check_life_phase() {
     {
         state.health.set_phase(state.health.get_health());
         state.health.set_threshold(0);
@@ -67,5 +71,4 @@ const char* Enemy::check_life_phase() {
         ++consumed;
     }
     return nullptr;
-}
 }

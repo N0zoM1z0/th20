@@ -15,21 +15,26 @@ extern const char stone_enemy_record_diagnostic_label[];
 // One intrusive record owned by StoneEnemyController::records. Its EnemyHandle,
 // AnimationHandle and Timer are anchored by the original constructor calls;
 // the trailing words are initialized by the allocation path, not this ctor.
-class StoneEnemyRecord {
+} // namespace th20
+
+class StoneEnemyInf {
 public:
-    IntrusiveLink<StoneEnemyRecord> link;
-    EnemyHandle enemy_14;
-    AnimationHandle handle_18;
-    Timer timer_1c;
+    th20::IntrusiveLink<StoneEnemyInf> link;
+    th20::EnemyHandle enemy_14;
+    th20::AnimationHandle handle_18;
+    th20::Timer timer_1c;
     std::int32_t field_2c;
     std::int32_t field_30;
 
-    StoneEnemyRecord();
-    EnemyHandle& enemy_ref();
-    void initialize(std::int32_t enemy_handle, std::int32_t player_index);
+    StoneEnemyInf();
+    th20::EnemyHandle& enemy_handle_ref();
+    void Start(EnemyID origin, std::int32_t color);
     std::int32_t update();
     void retire();
 };
+
+namespace th20 {
+using StoneEnemyRecord = ::StoneEnemyInf;
 
 #if defined(_M_IX86)
 static_assert(sizeof(StoneEnemyRecord) == 0x34);

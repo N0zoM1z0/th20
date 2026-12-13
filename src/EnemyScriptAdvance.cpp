@@ -10,15 +10,21 @@ float* EnemyState::float_argument_destination(std::int32_t index) {
     return owner.float_argument_destination(index);
 }
 
-std::int32_t* Enemy::integer_argument_destination(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t* EnemyInf::integer_argument_destination(std::int32_t index) {
     auto& runtime = *current_runtime;
     return runtime.integer_destination(index);
 }
 
-float* Enemy::float_argument_destination(std::int32_t index) {
+float* EnemyInf::float_argument_destination(std::int32_t index) {
     auto& runtime = *current_runtime;
     return runtime.float_destination(index);
 }
+
+namespace th20 {
 
 int EnemyState::advance_scripts() {
     if ((flags.word_04 >> 26) & 1u) return 0;

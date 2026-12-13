@@ -2131,3 +2131,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Stone line effects](EFFECT_LINE_STONE.md) — native line callback construction, update, initialization and drawing.
 - [Short line effects](EFFECT_SHORT_LINE.md) — exact two native short-line classes and their trajectory/alpha logic.
 - [Stone attack state](STONE_ATTACK_STATE.md) — native pattern accessors and cumulative stone counters.
+- [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md) — complete native boss, closure ABI, script bank, lifetime and direct caller migration.

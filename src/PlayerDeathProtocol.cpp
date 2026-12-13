@@ -8,9 +8,15 @@
 namespace th20 {
 struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
-void Enemy::set_flag08_bit5(std::uint32_t value) {
+} // namespace th20
+
+using namespace th20;
+
+void EnemyInf::set_flag08_bit5(std::uint32_t value) {
     state.flags.fields_08.bit_5 = value;
 }
+
+namespace th20 {
 void EnemyController::notify_player_death() {
     auto& list = enemies;
     auto iterator = list.begin();
