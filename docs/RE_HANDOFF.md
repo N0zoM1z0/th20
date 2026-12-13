@@ -1,13 +1,11 @@
 # TH20 reconstruction handoff
 
-Next: integrate the StoneMenu initializer (`0x00519960`), text catalog, and
-startup lifetime. The complete private comparisons include the factory,
-allocator, RTTI, and stream unwind. The original global `StoneMenuInf` needs
-an owner migration; see `.analysis/gpt62-stone-menu-initialize/next-owner.md`.
-The `Player::initialize` probe at `0x004F9520` also matches, including its
-filename unwind; see `.analysis/gpt62-player-load/direct-proof.log`.
-Practice, dialogue, pause and replay result probes remain private under
-`.analysis/gpt62-dialogue-finish/` and `.analysis/gpt62-replay-result/`.
+Next: integrate the Player loader and lifetime. The private `PlayerInf`
+initializer (`0x004F9520`), factory, constructor and destructor match,
+including the filename unwind and global RTTI. See
+`.analysis/gpt62-player-load/next-owner.md` for the alias migration.
+Practice, dialogue, pause and replay result probes also match and remain
+private under `.analysis/gpt62-dialogue-finish/` and `.analysis/gpt62-replay-result/`.
 
 The replay frame callbacks at `0x00507B70` and `0x00507F80` and their
 result-menu transition also match in private providers. See
@@ -17,7 +15,10 @@ still lacks independent evidence for two data bindings.
 
 ## Latest verified checkpoints
 
-- [Dialogue stage conclusion](DIALOGUE_STAGE_CONCLUSION.md): 11 new exact units
+- [StoneMenu initializer and lifetime](STONE_MENU_INITIALIZATION.md): eight new
+  exact units. All 222 existing comparisons passed across 49 affected objects.
+  The catalog, palettes, draw data, RTTI and unwind matched separately.
+- `7d186364`: [Dialogue stage conclusion](DIALOGUE_STAGE_CONCLUSION.md): 11 new exact units
   from two fresh providers. All 861 scoped comparisons passed across 180
   existing providers; the progress unwind matched separately.
 - [Title player records and achievements](TITLE_RECORDS_AND_ACHIEVEMENTS.md): the

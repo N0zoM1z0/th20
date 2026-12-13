@@ -794,7 +794,7 @@ address,name,module,confidence,evidence
 0x004C42C0,th20::Item::spawn_effect,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x004C4420,th20::Item::activate,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x0049CF60,th20::EffectAnimationHandle::EffectAnimationHandle,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
-0x004E6230,th20::StoneMenuInfo::enable,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
+0x004E6230,StoneMenuInf::enable,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x0041CAD0,th20::Context::effect_info,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x0045D100,th20::EffectInfo::animation_file,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x0051B960,th20::stone_menu_info,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
@@ -1690,7 +1690,7 @@ address,name,module,confidence,evidence
 0x005223E0,th20::TitleInf::update_score_entry,TitleInf,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x00524C10,th20::TitleInf::update_player_data,TitleInf,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052A8A0,th20::TitleInf::update_achievements,TitleInf,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
-0x0052CE80,th20::StoneMenuInfo::set_preview_character,StoneMenuInfo,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x0052CE80,StoneMenuInf::set_preview_character,StoneMenuInfo,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x004BC570,th20::GameController::conclude_dialogue,GameController,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BCE10,th20::Session::commit_elapsed_play_time,Session,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BCEF0,th20::ProgressProfile::add_play_time,ProgressProfile,high,docs/DIALOGUE_STAGE_CONCLUSION.md
@@ -1702,3 +1702,11 @@ address,name,module,confidence,evidence
 0x004BDBD0,th20::FrontInf::mark_stage_finished,FrontInf,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BDDC0,th20::ProgressSaveManager::mark_continue_flag,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BE2D0,th20::ProgressSpell::record_practice_score,ProgressSpell,high,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x00515250,th20::DiagnosticAllocator::allocate_object<StoneMenuInf>,DiagnosticAllocator,high,docs/STONE_MENU_INITIALIZATION.md
+0x00515B90,StoneMenuInf::StoneMenuInf,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
+0x00516170,StoneMenuInf::~StoneMenuInf,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
+0x00519960,StoneMenuInf::initialize,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
+0x0051B6D0,th20::scene_resources::release_stone_menu,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
+0x0051BB90,StoneMenuInf::page,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
+0x0051C7A0,StoneMenuInf::select_context,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
+0x0051CC20,th20::scene_resources::create_stone_menu,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md

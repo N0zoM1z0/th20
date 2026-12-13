@@ -778,7 +778,7 @@ th20::Item::retire
 th20::Item::spawn_effect
 th20::Item::activate
 th20::EffectAnimationHandle::EffectAnimationHandle
-th20::StoneMenuInfo::enable
+StoneMenuInf::enable
 th20::Context::effect_info
 th20::EffectInfo::animation_file
 th20::stone_menu_info
@@ -2308,7 +2308,7 @@ std::_Integer_to_chars<int64_t>
 std::to_chars(int)
 std::to_chars(int64_t)
 th20::FrontInf::ensure_boss_profile_marker
-th20::StoneMenuInfo::transition
+StoneMenuInf::transition
 th20::ProgressSaveManager::update_metadata
 th20::ProgressSaveManager::configuration_choice_forward
 th20::ProgressSaveManager::configuration_available
@@ -2633,8 +2633,8 @@ th20::Session::field_7c_value
 th20::Session::field_80_value
 th20::Session::field_2bc_value
 th20::Session::increment_field_7c
-th20::StoneMenuInfo::visible_nonzero
-th20::StoneMenuInfo::visible_is_3
+StoneMenuInf::visible_nonzero
+StoneMenuInf::visible_is_3
 th20::ProgressSaveManager::has_saved_metadata
 th20::Session::set_field_7c
 th20::Session::set_flag5
@@ -2672,14 +2672,14 @@ th20::spawn_short_line3_effect
 th20::Session::set_player_field_08
 th20::TitleInf::update_difficulty_menu
 th20::Session::set_player_field_0c
-th20::StoneMenuInfo::stone_name
+StoneMenuInf::stone_name
 th20::AsciiInf::reset_style
 th20::AsciiInf::set_blend
 th20::AsciiInf::set_font_width
 th20::AsciiInf::set_field_1a1d8
 th20::AsciiInf::set_rotation
 th20::AsciiInf::set_frames
-th20::StoneMenuInfo::close
+StoneMenuInf::close
 th20::TitleInf::update_background_wave::fade
 th20::ProgressSaveManager::unlock_all
 th20::TitleInf::update_background_wave
@@ -3068,7 +3068,7 @@ th20::FrontInf::resume_animation
 th20::Session::result_counter
 th20::Graphics::surface_animation_file
 th20::Session::set_result_counter
-th20::StoneMenuInfo::update
+StoneMenuInf::update
 th20::stone_menu_update_callback
 th20::Animation::set_rgb
 th20::AnimationHandle::interrupt_event4
@@ -3076,7 +3076,7 @@ th20::AnimationHandle::render_position
 th20::AnimationHandle::script_position
 th20::PlayerRecord::clamped_field_54
 th20::PlayerRecord::stone_gauge_limit
-th20::StoneMenuInfo::draw
+StoneMenuInf::draw
 th20::stone_menu_draw_callback
 "th20::Vector3::Vector3(float,float)"
 th20::Cursor::operator!=
@@ -3267,7 +3267,7 @@ th20::ProgressProfile::insert_current_score
 th20::TitleInf::update_score_entry
 th20::TitleInf::update_player_data
 th20::TitleInf::update_achievements
-th20::StoneMenuInfo::set_preview_character
+StoneMenuInf::set_preview_character
 th20::GameController::conclude_dialogue
 th20::Session::commit_elapsed_play_time
 th20::ProgressProfile::add_play_time
@@ -3279,3 +3279,11 @@ th20::GameController::request_stage_finish
 th20::FrontInf::mark_stage_finished
 th20::ProgressSaveManager::mark_continue_flag
 th20::ProgressSpell::record_practice_score
+th20::DiagnosticAllocator::allocate_object<StoneMenuInf>
+StoneMenuInf::StoneMenuInf
+StoneMenuInf::~StoneMenuInf
+StoneMenuInf::initialize
+th20::scene_resources::release_stone_menu
+StoneMenuInf::page
+StoneMenuInf::select_context
+th20::scene_resources::create_stone_menu

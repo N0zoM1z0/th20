@@ -5,6 +5,7 @@
 #include "Context.hpp"
 #include "Timer.hpp"
 #include "EffectParameters.hpp"
+#include "SceneResources.hpp"
 #include "TaskInfo.hpp"
 #include "Worker.hpp"
 #include <array>
@@ -59,30 +60,35 @@ public:
     // Nonzero once the effect files are loaded (+0x38; folded getter 0x00438520).
     std::uint32_t ready_value();
 };
-class StoneMenuInfo : public TaskInfo {
+} // namespace th20
+
+// Native RTTI names the scene owner in the global namespace.
+class StoneMenuInf : public th20::TaskInfo {
 public:
-    AnimationFile* file;
+    th20::AnimationFile* file;
     std::int32_t visible;
-    Timer age;
-    Cursor category,selection;
+    th20::Timer age;
+    th20::Cursor category, selection;
     std::int32_t saved_selection;
-    AnimationHandle handle_c4, handle_c8, handle_cc, handle_d0, handle_d4;
-    AnimationHandle handle_d8, handle_dc, handle_e0, handle_e4;
-    Vector3 selection_position;
+    th20::AnimationHandle handle_c4, handle_c8, handle_cc, handle_d0, handle_d4;
+    th20::AnimationHandle handle_d8, handle_dc, handle_e0, handle_e4;
+    th20::Vector3 selection_position;
     char names[88][256];
     char descriptions[88][5][256];
     std::int32_t state;
     std::uint8_t field_210f8;
     std::int32_t view_index;
-    Context* context;
-    StoneMenuInfo();
-    ~StoneMenuInfo() override;
+    th20::Context* context;
+    StoneMenuInf();
+    ~StoneMenuInf() override;
+    std::int32_t initialize(std::int32_t view);
+    void select_context(std::int32_t view);
     void enable() override;
     std::int32_t update();
     std::int32_t draw();
     void transition(std::int32_t mode);
     void set_preview_character(std::int32_t character);
-    AnimationFile* animation_file();
+    th20::AnimationFile* animation_file();
     bool visible_nonzero();
     bool visible_is_3();
     // Name of a stone; each stone owns four consecutive name rows.
@@ -92,7 +98,11 @@ public:
     // Releases the menu handles and resets the visible and state words.
     void close();
 };
+
+namespace th20 {
 extern StoneMenuInfo* process_stone_menu;
+std::int32_t __cdecl stone_menu_update_callback(void* owner);
+std::int32_t __cdecl stone_menu_draw_callback(void* owner);
 StoneMenuInfo* stone_menu_info();
 #if defined(_M_IX86)
 static_assert(sizeof(EffectInfo)==0x13044);

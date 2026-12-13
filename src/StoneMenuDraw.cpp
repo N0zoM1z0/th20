@@ -28,7 +28,11 @@ constexpr char stock_not_applicable[] = "\x81\x5b";
 constexpr char stock_unlimited[] = "\x81\x87";
 }
 
-std::int32_t StoneMenuInfo::draw() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t StoneMenuInf::draw() {
     switch (state) {
     case 3:
         if (category.current_value() == 0) {
@@ -206,8 +210,6 @@ std::int32_t StoneMenuInfo::draw() {
     return 1;
 }
 
-std::int32_t stone_menu_draw_callback(StoneMenuInfo* menu) {
-    return menu->draw();
+std::int32_t __cdecl th20::stone_menu_draw_callback(void* owner) {
+    return static_cast<StoneMenuInf*>(owner)->draw();
 }
-
-} // namespace th20

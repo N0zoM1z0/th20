@@ -33,7 +33,11 @@ const std::uint32_t gauge_colors[9] = {
     (!((((player_index) & 1) == 1) || !process_input_views[player_index]) \
         ? process_input_views[player_index]->query(mask) : 0)
 
-std::int32_t StoneMenuInfo::update() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t StoneMenuInf::update() {
     { age++; }
     // The category initializer and its age gate share the state-3 input path.
     switch (state) {
@@ -316,10 +320,8 @@ std::int32_t StoneMenuInfo::update() {
     return 1;
 }
 
-std::int32_t stone_menu_update_callback(StoneMenuInfo* menu) {
-    return menu->update();
-}
-
 #undef STONE_INPUT_BITS
 
-} // namespace th20
+std::int32_t __cdecl th20::stone_menu_update_callback(void* owner) {
+    return static_cast<StoneMenuInf*>(owner)->update();
+}

@@ -5,6 +5,10 @@
 #include "SoundInf.hpp"
 #include <cstring>
 
+void StoneMenuInf::set_preview_character(std::int32_t character) {
+    handle_e4.interrupt_offset_7(character);
+}
+
 namespace th20 {
 extern InputButtonState* process_input_views[4];
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state);
@@ -19,10 +23,6 @@ std::int32_t player_data_key_timeout;
 const int player_data_unlock_keys[12] = {0x2e, 0x26, 0x1e, 0x1f, 0x1f, 0x17, 0x2e, 0x26, 0x1e, 0x22, 0x12, 0x13};
 
 std::int32_t Cursor::previous_value() const { return previous; }
-
-void StoneMenuInfo::set_preview_character(std::int32_t character) {
-    handle_e4.interrupt_offset_7(character);
-}
 
 std::int32_t count_spells_by_kind(std::int32_t kind) {
     std::int32_t count = 0;

@@ -81,6 +81,7 @@ not current facts when newer canonical units supersede them.
 - [StoneMenu transition and configuration protocol](STONE_MENU_TRANSITION_EXACT.md) — complete three-mode transition and guarded configuration protocol, scalar handle layout, checked nine-slot inventory, one canonical shared event-four owner and complete Cursor exclusion query.
 - [StoneMenu update reconstruction](STONE_MENU_UPDATE_FRONTIER.md) — 8,686-byte body, seven-slot dispatch, gauge data, and the 13-byte registration bridge.
 - [StoneMenu draw and stock counts](STONE_MENU_DRAW_RECONSTRUCTION.md) — 3,704-byte body, relocated text data, and the progress queries' shared lock-guard EH.
+- [StoneMenu initialization](STONE_MENU_INITIALIZATION.md) — text catalog and parser, scene slot ownership, factory and global RTTI.
 - [Front boss-profile marker](FRONT_PROFILE_MARKER_EXACT.md) — complete signed marker selection and handle spawn, four indexed stage script/marker groups and unchanged complete stage data.
 - [Ascii submission and grouped-score formatting](ASCII_SCORE_QUEUE_EXACT.md) — complete queue/shadow/character methods, grouped formatter, signed SDK conversion tables and EH support; the deeper C++17/20 copy chain remains open.
 - [Front displayed-score advance and publication](FRONT_SCORE_ADVANCE_EXACT.md) — complete mixed-width score progression, mutating continue snapshot, original bit-3 set/check sequence and typed result-HUD ownership.

@@ -1,10 +1,12 @@
 #pragma once
 
+class StoneMenuInf;
+
 namespace th20 {
 
 class EffectInfo;
 class WeaponStoneInfo;
-class StoneMenuInfo;
+using StoneMenuInfo = ::StoneMenuInf;
 
 namespace scene_resources {
 // Resource lifecycle interfaces shared by scene orchestration and subsystem owners.

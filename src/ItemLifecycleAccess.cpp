@@ -7,9 +7,7 @@ namespace th20 {
 EffectAnimationHandle::EffectAnimationHandle() noexcept {}
 bool EffectAnimationHandle::matches_value(std::uint32_t input) { return handle.value == input; }
 bool EffectAnimationHandle::missing() { return handle.resolve() == nullptr; }
-void StoneMenuInfo::enable() {TaskInfo::enable();}
 StoneMenuInfo* stone_menu_info() {return process_stone_menu;}
-AnimationFile* StoneMenuInfo::animation_file() {return file;}
 EffectInfo* Context::effect_info() {return object_20;}
 AnimationFile* EffectInfo::animation_file(std::int32_t index) {
     auto& loaded=files;
@@ -52,6 +50,9 @@ void Animation::stop() {
     base.flags.bits_02.bit_10=0;
 }
 
-bool StoneMenuInfo::visible_nonzero() { return visible != 0; }
-bool StoneMenuInfo::visible_is_3() { return visible == 3; }
-}
+} // namespace th20
+
+void StoneMenuInf::enable() { TaskInfo::enable(); }
+th20::AnimationFile* StoneMenuInf::animation_file() { return file; }
+bool StoneMenuInf::visible_nonzero() { return visible != 0; }
+bool StoneMenuInf::visible_is_3() { return visible == 3; }

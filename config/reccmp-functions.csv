@@ -779,7 +779,7 @@ th20::Item::retire,0x004C3880,function
 th20::Item::spawn_effect,0x004C42C0,function
 th20::Item::activate,0x004C4420,function
 th20::EffectAnimationHandle::EffectAnimationHandle,0x0049CF60,function
-th20::StoneMenuInfo::enable,0x004E6230,function
+StoneMenuInf::enable,0x004E6230,function
 th20::Context::effect_info,0x0041CAD0,function
 th20::EffectInfo::animation_file,0x0045D100,function
 th20::stone_menu_info,0x0051B960,function
@@ -2311,7 +2311,7 @@ std::_Integer_to_chars<int64_t>,0x004527D0,function
 std::to_chars(int),0x00459210,function
 std::to_chars(int64_t),0x00459240,function
 th20::FrontInf::ensure_boss_profile_marker,0x004B8F60,function
-th20::StoneMenuInfo::transition,0x0051A0B0,function
+StoneMenuInf::transition,0x0051A0B0,function
 th20::ProgressSaveManager::update_metadata,0x004BEB40,function
 th20::ProgressSaveManager::configuration_choice_forward,0x0051BA40,function
 th20::ProgressSaveManager::configuration_available,0x0051BC10,function
@@ -2636,8 +2636,8 @@ th20::Session::field_7c_value,0x0052C2C0,function
 th20::Session::field_80_value,0x0052C2E0,function
 th20::Session::field_2bc_value,0x0052C3E0,function
 th20::Session::increment_field_7c,0x0052C420,function
-th20::StoneMenuInfo::visible_nonzero,0x0052C700,function
-th20::StoneMenuInfo::visible_is_3,0x0052C9C0,function
+StoneMenuInf::visible_nonzero,0x0052C700,function
+StoneMenuInf::visible_is_3,0x0052C9C0,function
 th20::ProgressSaveManager::has_saved_metadata,0x0052C9F0,function
 th20::Session::set_field_7c,0x0052CD80,function
 th20::Session::set_flag5,0x0052CDA0,function
@@ -2675,14 +2675,14 @@ th20::spawn_short_line3_effect,0x00466F80,function
 th20::Session::set_player_field_08,0x0050A3E0,function
 th20::TitleInf::update_difficulty_menu,0x00521BC0,function
 th20::Session::set_player_field_0c,0x0052CF40,function
-th20::StoneMenuInfo::stone_name,0x004DFAD0,function
+StoneMenuInf::stone_name,0x004DFAD0,function
 th20::AsciiInf::reset_style,0x004E67E0,function
 th20::AsciiInf::set_blend,0x004E6920,function
 th20::AsciiInf::set_font_width,0x004E6960,function
 th20::AsciiInf::set_field_1a1d8,0x004E6980,function
 th20::AsciiInf::set_rotation,0x004E69F0,function
 th20::AsciiInf::set_frames,0x004E6AF0,function
-th20::StoneMenuInfo::close,0x00519840,function
+StoneMenuInf::close,0x00519840,function
 th20::TitleInf::update_background_wave::fade,0x0051E100,function
 th20::ProgressSaveManager::unlock_all,0x0051E1C0,function
 th20::TitleInf::update_background_wave,0x0051ED90,function
@@ -3070,7 +3070,7 @@ th20::FrontInf::resume_animation,0x004B87F0,function
 th20::Session::result_counter,0x004E66D0,function
 th20::Graphics::surface_animation_file,0x004E66F0,function
 th20::Session::set_result_counter,0x004E6940,function
-th20::StoneMenuInfo::update,0x005167B0,function
+StoneMenuInf::update,0x005167B0,function
 th20::stone_menu_update_callback,0x0051B1D0,function
 th20::Animation::set_rgb,0x00450430,function
 th20::AnimationHandle::interrupt_event4,0x0051C6D0,function
@@ -3078,7 +3078,7 @@ th20::AnimationHandle::render_position,0x0044CAE0,function
 th20::AnimationHandle::script_position,0x0044CB40,function
 th20::PlayerRecord::clamped_field_54,0x0051B8E0,function
 th20::PlayerRecord::stone_gauge_limit,0x0051B890,function
-th20::StoneMenuInfo::draw,0x005189C0,function
+StoneMenuInf::draw,0x005189C0,function
 th20::stone_menu_draw_callback,0x0051B4B0,function
 "th20::Vector3::Vector3(float,float)",0x00515B50,function
 th20::Cursor::operator!=,0x005163C0,function
@@ -3269,7 +3269,7 @@ th20::ProgressProfile::insert_current_score,0x0050F170,FUNCTION
 th20::TitleInf::update_score_entry,0x005223E0,FUNCTION
 th20::TitleInf::update_player_data,0x00524C10,FUNCTION
 th20::TitleInf::update_achievements,0x0052A8A0,FUNCTION
-th20::StoneMenuInfo::set_preview_character,0x0052CE80,FUNCTION
+StoneMenuInf::set_preview_character,0x0052CE80,FUNCTION
 th20::GameController::conclude_dialogue,0x004BC570,FUNCTION
 th20::Session::commit_elapsed_play_time,0x004BCE10,FUNCTION
 th20::ProgressProfile::add_play_time,0x004BCEF0,FUNCTION
@@ -3281,3 +3281,11 @@ th20::GameController::request_stage_finish,0x004BD980,FUNCTION
 th20::FrontInf::mark_stage_finished,0x004BDBD0,FUNCTION
 th20::ProgressSaveManager::mark_continue_flag,0x004BDDC0,FUNCTION
 th20::ProgressSpell::record_practice_score,0x004BE2D0,FUNCTION
+th20::DiagnosticAllocator::allocate_object<StoneMenuInf>,0x00515250,FUNCTION
+StoneMenuInf::StoneMenuInf,0x00515B90,FUNCTION
+StoneMenuInf::~StoneMenuInf,0x00516170,FUNCTION
+StoneMenuInf::initialize,0x00519960,FUNCTION
+th20::scene_resources::release_stone_menu,0x0051B6D0,FUNCTION
+StoneMenuInf::page,0x0051BB90,FUNCTION
+StoneMenuInf::select_context,0x0051C7A0,FUNCTION
+th20::scene_resources::create_stone_menu,0x0051CC20,FUNCTION
