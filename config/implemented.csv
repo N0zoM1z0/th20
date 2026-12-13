@@ -1290,13 +1290,13 @@ th20::NativePolygonRadiusFields::forward_radius_45ffa0
 th20::configure_polygon_group_45fd10
 th20::NativePolygonMotionGroup::update
 th20::NativePolygonSegmentSlot::update_polygon_dynamics_45f670
-th20::NativePolygonRangeAngleCursor::dereference_45f420
-th20::NativePolygonScalarCursorStorage::step_45f440
-th20::NativePolygonVertexCursorStorage::step_45f460
-th20::NativePolygonRangeScalarIterator::next_45f480
-th20::NativePolygonRangeVertexIterator::next_45f4a0
-th20::NativePolygonScalarRange::begin_45ff00
-th20::NativePolygonVertexRange::end_45ff20
+"std::array<float,62>::iterator::operator*"
+"std::array<float,62>::const_iterator::operator++"
+"std::array<Vector2,61>::const_iterator::operator++"
+"std::array<float,62>::iterator::operator++"
+"std::array<Vector2,61>::iterator::operator++"
+"std::ranges::drop_view<array<float,62>>::end"
+"std::ranges::drop_view<array<Vector2,61>>::end"
 "std::array<float,62>::size"
 "std::array<Vector2,61>::size"
 std::ranges::drop_view<float[62]>::begin
@@ -1334,7 +1334,7 @@ th20::NativePolygonSegmentSlot::NativePolygonSegmentSlot
 "std::array<th20::NativePolygonSegmentSlot,3>::array"
 th20::NativePolygonMotionGroup::NativePolygonMotionGroup(Animation*)
 th20::NativePolygonMotionGroup::scalar_deleting_destructor
-th20::NativeForwardedRefSlot::NativeForwardedRefSlot
+"std::ranges::ref_view<array<float,62>>::ref_view"
 th20::NativeRibbonSegmentArray::end_45eca0
 th20::NativeRibbonGroup::update
 th20::NativeRibbonGroup::draw
@@ -3776,3 +3776,18 @@ th20::Cursor::exclude(uint32_t) (Pause copy)
 th20::RendererGroupArray::RendererGroupArray
 th20::DiagnosticAllocator::allocate_object<EffectPyramidInf>
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect3Inf>
+std::tuple<int>::tuple(int&&)
+std::ranges::drop closure constructor
+std::ranges::drop closure call
+"std::ranges::end(array<float,62>&)"
+"std::views::drop(array<float,62>&,int)"
+"std::ranges::end(array<Vector2,61>&)"
+"std::ranges::end(ref_view<array<float,62>>)"
+"std::ranges::end(ref_view<array<Vector2,61>>)"
+std::views::drop(int&&)
+std::ranges::drop pipe
+std::ranges::drop closure _Call
+"std::array<float,62>::end"
+"std::array<Vector2,61>::end"
+"std::ranges::ref_view<array<float,62>>::end"
+"std::ranges::ref_view<array<Vector2,61>>::end"

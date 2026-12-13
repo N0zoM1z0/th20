@@ -1292,13 +1292,13 @@ th20::NativePolygonRadiusFields::forward_radius_45ffa0,0x0045FFA0,function
 th20::configure_polygon_group_45fd10,0x0045FD10,function
 th20::NativePolygonMotionGroup::update,0x0045F5E0,function
 th20::NativePolygonSegmentSlot::update_polygon_dynamics_45f670,0x0045F670,function
-th20::NativePolygonRangeAngleCursor::dereference_45f420,0x0045F420,function
-th20::NativePolygonScalarCursorStorage::step_45f440,0x0045F440,function
-th20::NativePolygonVertexCursorStorage::step_45f460,0x0045F460,function
-th20::NativePolygonRangeScalarIterator::next_45f480,0x0045F480,function
-th20::NativePolygonRangeVertexIterator::next_45f4a0,0x0045F4A0,function
-th20::NativePolygonScalarRange::begin_45ff00,0x0045FF00,function
-th20::NativePolygonVertexRange::end_45ff20,0x0045FF20,function
+"std::array<float,62>::iterator::operator*",0x0045F420,function
+"std::array<float,62>::const_iterator::operator++",0x0045F440,function
+"std::array<Vector2,61>::const_iterator::operator++",0x0045F460,function
+"std::array<float,62>::iterator::operator++",0x0045F480,function
+"std::array<Vector2,61>::iterator::operator++",0x0045F4A0,function
+"std::ranges::drop_view<array<float,62>>::end",0x0045FF00,function
+"std::ranges::drop_view<array<Vector2,61>>::end",0x0045FF20,function
 "std::array<float,62>::size",0x0045FFE0,function
 "std::array<Vector2,61>::size",0x0045FFF0,function
 std::ranges::drop_view<float[62]>::begin,0x0045FDA0,function
@@ -1336,7 +1336,7 @@ th20::NativePolygonSegmentSlot::NativePolygonSegmentSlot,0x0045F3C0,function
 "std::array<th20::NativePolygonSegmentSlot,3>::array",0x0045F2B0,function
 th20::NativePolygonMotionGroup::NativePolygonMotionGroup(Animation*),0x0045F340,function
 th20::NativePolygonMotionGroup::scalar_deleting_destructor,0x0045F5A0,function
-th20::NativeForwardedRefSlot::NativeForwardedRefSlot,0x0045ECC0,function
+"std::ranges::ref_view<array<float,62>>::ref_view",0x0045ECC0,function
 th20::NativeRibbonSegmentArray::end_45eca0,0x0045ECA0,function
 th20::NativeRibbonGroup::update,0x0045E770,function
 th20::NativeRibbonGroup::draw,0x0045EA20,function
@@ -3778,3 +3778,18 @@ th20::Cursor::exclude(uint32_t) (Pause copy),0x004E1AB0,function
 th20::RendererGroupArray::RendererGroupArray,0x00447C10,function
 th20::DiagnosticAllocator::allocate_object<EffectPyramidInf>,0x00461530,function
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect3Inf>,0x00466890,function
+std::tuple<int>::tuple(int&&),0x0045ECF0,function
+std::ranges::drop closure constructor,0x0045ED60,function
+std::ranges::drop closure call,0x0045ED90,function
+"std::ranges::end(array<float,62>&)",0x0045EE10,function
+"std::views::drop(array<float,62>&,int)",0x0045EE50,function
+"std::ranges::end(array<Vector2,61>&)",0x0045EEB0,function
+"std::ranges::end(ref_view<array<float,62>>)",0x0045EF10,function
+"std::ranges::end(ref_view<array<Vector2,61>>)",0x0045EF90,function
+std::views::drop(int&&),0x0045EFF0,function
+std::ranges::drop pipe,0x0045F010,function
+std::ranges::drop closure _Call,0x0045F050,function
+"std::array<float,62>::end",0x0045FEC0,function
+"std::array<Vector2,61>::end",0x0045FEE0,function
+"std::ranges::ref_view<array<float,62>>::end",0x0045FF40,function
+"std::ranges::ref_view<array<Vector2,61>>::end",0x0045FF70,function

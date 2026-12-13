@@ -2200,3 +2200,18 @@ address,name,module,confidence,evidence
 0x00447C10,th20::RendererGroupArray::RendererGroupArray,RendererGroup,high,docs/RENDERER_CLASSIFICATION_REAL_OWNER.md
 0x00461530,th20::DiagnosticAllocator::allocate_object<EffectPyramidInf>,DiagnosticAllocator,high,docs/EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md
 0x00466890,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect3Inf>,DiagnosticAllocator,high,docs/EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md
+0x0045ECF0,std::tuple<int>::tuple(int&&),StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045ED60,std::ranges::drop closure constructor,StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045ED90,std::ranges::drop closure call,StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045EE10,"std::ranges::end(array<float,62>&)",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045EE50,"std::views::drop(array<float,62>&,int)",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045EEB0,"std::ranges::end(array<Vector2,61>&)",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045EF10,"std::ranges::end(ref_view<array<float,62>>)",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045EF90,"std::ranges::end(ref_view<array<Vector2,61>>)",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045EFF0,std::views::drop(int&&),StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045F010,std::ranges::drop pipe,StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045F050,std::ranges::drop closure _Call,StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045FEC0,"std::array<float,62>::end",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045FEE0,"std::array<Vector2,61>::end",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045FF40,"std::ranges::ref_view<array<float,62>>::end",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
+0x0045FF70,"std::ranges::ref_view<array<Vector2,61>>::end",StlRange,high,docs/POLYGON_REAL_RANGE_CONTRIBUTIONS.md
