@@ -6,6 +6,8 @@
 #include "Session.hpp"
 #include "IntrusiveLink.hpp"
 #include "TaskInfo.hpp"
+#include "Configuration.hpp"
+#include "Rectangle.hpp"
 
 namespace th20 {
 // REF-025: the disk header is an actual 48-byte value. Unknown fields retain
@@ -17,7 +19,7 @@ struct ReplayFileHeader {
     std::uint32_t field_0c, field_10, field_14;
     std::uint8_t byte_18, byte_19;
     std::uint8_t field_1a[2];
-    std::uint32_t header_size, user_size, stage_size, packed_size, unpacked_size;
+    std::uint32_t header_size, summary_size, stage_size, packed_size, unpacked_size;
     ReplayFileHeader();
 };
 static_assert(sizeof(ReplayFileHeader) == 0x30);
@@ -27,23 +29,28 @@ static_assert(offsetof(ReplayFileHeader, packed_size) == 0x28);
 // Replay summary read by the title replay list. Only the fields the list
 // prints are typed; array extents are bounded by the next observed field.
 struct ReplayInfo {
-    char name[10];
-    std::uint8_t flag_0 : 1;
-    // Set for a spell-practice replay; the list prints its spell number.
-    std::uint8_t spell_practice : 1;
-    std::uint8_t flags_unresolved : 6;
-    std::uint8_t unresolved_0b[5];
+    char name[9];
+    char field_09;
+    struct Flags {
+        std::uint8_t practice : 1;
+        std::uint8_t spell_practice : 1;
+        std::uint8_t unresolved : 6;
+        Flags();
+    } flags;
+    std::uint8_t field_0b[1];
     __time64_t timestamp;
     std::uint64_t score;
-    std::uint8_t unresolved_20[0xB0];
+    Configuration configuration;
     float slowdown;
-    std::uint32_t recorded_stage_count;
+    std::int32_t recorded_stage_count;
     std::int32_t character;
-    std::int32_t shot[5];
+    std::int32_t shot[4];
+    std::uint8_t component_states[4];
     std::int32_t difficulty;
     std::int32_t stage;
     std::int32_t continues;
     std::int32_t spell;
+    ReplayInfo();
 };
 static_assert(offsetof(ReplayInfo, timestamp) == 0x10);
 static_assert(offsetof(ReplayInfo, slowdown) == 0xD0);
@@ -54,13 +61,26 @@ static_assert(offsetof(ReplayInfo, stage) == 0xF4);
 static_assert(offsetof(ReplayInfo, score) == 0x18);
 static_assert(offsetof(ReplayInfo, spell) == 0xFC);
 
+// A stage saves a full PlayerTable value, separately constructed from the live table.
+struct ReplayPlayerTable : PlayerTable {
+    using PlayerTable::operator=;
+};
+
 // Per-stage replay state; the player table at its start of stage is at +0x70.
 struct ReplayStageState {
-    std::uint32_t field_00, field_04;
+    std::int32_t stage_number;
+    std::uint32_t random_seed;
     std::int32_t button_count, stream_size;
-    std::uint8_t unresolved_10[0x60];
-    PlayerTable table;
-    std::uint32_t field_298, field_29c;
+    IntPoint position;
+    std::uint32_t field_18;
+    std::uint32_t samples[20];
+    ReplayPlayerTable table;
+    struct Flags {
+        std::uint32_t new_game : 1;
+        std::uint32_t unresolved : 31;
+        Flags();
+    } flags;
+    ReplayStageState();
 };
 static_assert(sizeof(ReplayStageState) == 0x2a0);
 
@@ -86,19 +106,26 @@ static_assert(offsetof(ReplayInputChunk, auxiliary) == 0x34bc0);
 static_assert(offsetof(ReplayInputChunk, link) == 0x3d868);
 
 struct ReplayInputQueue : IntrusiveLink<ReplayInputChunk> {
+    void reset_links();
     IntrusiveLink<ReplayInputChunk>* back();
     void append(IntrusiveLink<ReplayInputChunk>* chunk);
 };
 struct ReplayStageSlot {
-    std::uint8_t unresolved_00[0x10];
+    ReplayButtonSample* buttons;
+    ReplayButtonSample* button_cursor;
+    std::uint8_t* auxiliary;
+    std::uint8_t* auxiliary_cursor;
     ReplayStageState* state;
-    std::uint8_t unresolved_14[0x18];
+    std::int32_t field_14;
+    std::uint8_t unresolved_link[0x14];
+    void reset_cursors();
 };
 static_assert(sizeof(ReplayStageSlot) == 0x2C);
 
 // Replay task and owned disk state. The native RTTI name is ReplayInf.
 struct ReplayRecord : TaskInfo {
-    std::uint32_t field_10, field_14;
+    std::int32_t replay_mode;
+    std::uint32_t field_14;
     ReplayFileHeader* header;
     ReplayInfo* summary;
     std::array<ReplayStageState*, 8> recorded_states;
@@ -106,9 +133,9 @@ struct ReplayRecord : TaskInfo {
     IntrusiveLink<ReplayInputChunk>* active_input;
     std::int32_t chunk_count;
     std::array<ReplayStageSlot, 8> stages;
-    std::uint32_t field_248;
+    std::uint8_t* decoded_data;
     std::uint8_t field_24c;
-    std::uint32_t field_250;
+    std::int32_t field_250;
     FunctionChainNode* extra_node;
     std::int32_t recording_index;
     std::uint32_t replay_flags;
@@ -121,6 +148,12 @@ struct ReplayRecord : TaskInfo {
     // The four characters at +0x267, as a NUL-terminated shared buffer.
     char* version_text();
     const char* source_path();
+    std::int32_t read_file(const char* filename);
+    std::int32_t initialize(std::int32_t mode, const char* filename);
+    std::int32_t play_frame();
+    std::int32_t record_frame();
+    std::int32_t update_overlay();
+    std::int32_t draw_overlay();
     std::int32_t capture_session(std::int32_t stage_code);
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
 };

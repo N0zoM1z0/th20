@@ -124,7 +124,7 @@ std::int32_t TitleInf::update_replay_list() {
                     cursor_24.prev();
                     cursor_24.next();
                     const ReplayInfo* info = replay_records[replay_slot]->info();
-                    if (info->spell_practice == 1) {
+                    if (info->flags.spell_practice == 1) {
                         goto confirm_stage;
                     }
                 }
@@ -178,7 +178,7 @@ std::int32_t TitleInf::update_replay_list() {
                 player_record(0)->set_field_10(info->shot[2]);
                 player_record(0)->set_field_18(info->shot[3]);
                 session.set_mode(info->difficulty);
-                if (info->spell_practice == 1) {
+                if (info->flags.spell_practice == 1) {
                     session.set_field_70(2);
                     session.set_practice_spell(info->spell);
                 } else {

@@ -1,14 +1,20 @@
 # TH20 reconstruction handoff
 
-Continue the replay format with the native file reader at `0x00508B90` and
-its factory at `0x0050A8E0`. The exact [writer](REPLAY_RECORD_WRITE.md)
-now establishes the disk summary, stage state and separate input streams;
-trace how the loader repopulates the playback slots and handles the `USER`
-chunks before binding the read path.
+The next checkpoint is the Title player-data, score-entry and achievement
+updates. All three private probes match their complete switch contributions in
+`.analysis/gpt62-title-player-data/` and `.analysis/gpt62-title-achievements/`.
+The replay frame callbacks at `0x00507B70` and `0x00507F80` and their result-menu
+transition also match in private providers. See
+`.analysis/gpt62-replay-read/next-owner.md` for the open replay lifetime and
+virtual enable entry at `0x00508F70`.
 
 ## Latest verified checkpoints
 
-- [Title replay browser and scanner](TITLE_REPLAY_LIST.md) are exact. Eight affected
+- [Replay reader and initializer](REPLAY_RECORD_READ.md): 17 new exact units.
+  All 1,161 scoped comparisons passed across three new providers and 222
+  affected objects. The reader and allocation unwind matched separately.
+
+- `11d1fe6f`: [Title replay browser and scanner](TITLE_REPLAY_LIST.md) are exact. Eight affected
   providers passed 68 comparisons; the six-entry table and scan unwind also match.
 - `3c39ba6e`: [Replay record writer](REPLAY_RECORD_WRITE.md) and its recording-buffer helpers
   are exact. The two new providers and actual consumers of both changed headers

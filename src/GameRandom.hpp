@@ -23,6 +23,8 @@ struct GameRandom {
     // State-changing operations unconditionally own shared mutex slot 10.
     // next requires a nonzero modulus; next_word takes raw engine bits.
     void seed(std::uint32_t value);
+    std::uint32_t last_value();
+    void clear_field_00();
     std::uint32_t next();
     std::uint16_t next_word();
     std::uint32_t bounded(std::uint32_t count);

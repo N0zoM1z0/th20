@@ -1,0 +1,123 @@
+#include "ReplayRecords.hpp"
+#include "DiagnosticObjectFactories.hpp"
+#include "EclDiagnostic.hpp"
+#include "FunctionChainController.hpp"
+#include "GameController.hpp"
+#include "GameRandom.hpp"
+#include "ProgressRanges.hpp"
+#include "WeaponStoneInfo.hpp"
+
+namespace th20 {
+extern GameRandom script_random;
+std::int32_t native_new_game_state();
+
+std::uint32_t GameRandom::last_value() { return last; }
+void GameRandom::clear_field_00() { field_00 = 0; }
+
+void ReplayInputQueue::reset_links() {
+    previous = nullptr;
+    next = nullptr;
+    owner = nullptr;
+    iterator = nullptr;
+}
+
+void PlayerRecord::set_component_weapon_choice(std::int32_t component, std::int32_t choice) {
+    switch (component) {
+    default:
+    case 0: set_field_1c(choice); break;
+    case 1: set_field_24(choice); break;
+    case 2: set_field_20(choice); break;
+    case 3: set_field_28(choice); break;
+    }
+}
+
+std::int32_t replay_play_frame(void* record) {
+    return static_cast<ReplayRecord*>(record)->play_frame();
+}
+
+std::int32_t replay_record_frame(void* record) {
+    return static_cast<ReplayRecord*>(record)->record_frame();
+}
+
+std::int32_t replay_update_overlay(void* record) {
+    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    return static_cast<ReplayRecord*>(record)->update_overlay();
+}
+
+std::int32_t replay_draw_overlay(void* record) {
+    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    return static_cast<ReplayRecord*>(record)->draw_overlay();
+}
+
+std::int32_t ReplayRecord::initialize(std::int32_t mode, const char* filename) {
+    replay_mode = mode;
+    if (replay_mode == 0) {
+        input_heads[session.clamped_field_1f4()].reset_links();
+        header = process_allocator->allocate_object<ReplayFileHeader>(
+            "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:48 ReplayFileHeaderInf");
+        header->header_size = sizeof(ReplayFileHeader);
+        header->summary_size = sizeof(ReplayInfo);
+        header->stage_size = sizeof(ReplayStageState);
+        summary = process_allocator->allocate_object<ReplayInfo>(
+            "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:54 ReplayDataHeaderInf");
+        recorded_states[session.clamped_field_1f4()] = process_allocator->allocate_object<ReplayStageState>(
+            "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:55 ReplayStageDataHeaderInf");
+        auto* stage = recorded_states[session.clamped_field_1f4()];
+        summary->character = session.primary_profile_kind();
+        for (auto component : ProgressComponents::all) {
+            summary->shot[component] = player_record(0)->component_weapon_choice(component);
+            summary->component_states[component] = player_record(0)->component_state(component);
+        }
+        summary->difficulty = session.mode();
+        summary->flags.practice = session.field_70_nonzero();
+        summary->flags.spell_practice = session.field_70_is_two() ? 1 : 0;
+        summary->spell = session.clamped_field_204();
+        if (current_game_controller) summary->configuration = current_game_controller->configuration;
+        stage->stage_number = static_cast<std::int16_t>(session.clamped_field_1f4());
+        stage->random_seed = script_random.last_value();
+        ecl_diagnostic_hint("RandomSeed %d\n", stage->random_seed);
+        script_random.clear_field_00();
+        stage->flags.new_game = native_new_game_state();
+        if (native_new_game_state()) {
+            stage->position.x = 0;
+            stage->position.y = 0;
+        }
+        stage->table = player_table();
+        for (std::int32_t i = 0; i < 20; ++i) stage->samples[i] = i * 0xdeaddeadu;
+        summary->continues = session.clamped_continue_count();
+        update_node = register_update_disabled(21, replay_record_frame, this);
+        extra_node = register_update_disabled(46, replay_update_overlay, this);
+        draw_node = register_draw_disabled(91, replay_draw_overlay, this);
+        recording_index = session.clamped_field_1f4();
+        field_250 = -1;
+    } else if (replay_mode == 1) {
+        if (read_file(filename) != 0) return -1;
+        current_game_controller->configuration = summary->configuration;
+        auto& playback = stages[session.clamped_field_1f4()];
+        ReplayStageState* stage = playback.state;
+        {
+            playback.reset_cursors();
+            session.set_player_field_08(summary->character);
+        }
+        std::int32_t index = 0;
+        for (auto component : ProgressComponents::all) {
+            player_record(0)->set_component_weapon_choice(component, summary->shot[index++]);
+        }
+        weapon_stone_info(0)->configure_from_record(player_record(0)->field_08_value());
+        session.set_mode(summary->difficulty);
+        script_random.seed(stage->random_seed);
+        ecl_diagnostic_hint("RandomSeed %d\n", stage->random_seed);
+        { script_random.clear_field_00(); }
+        player_table() = stage->table;
+        if (session.clamped_field_204() >= 0) session.set_field_70(2);
+        else session.set_field_70(0);
+        update_node = register_update_disabled(21, replay_play_frame, this);
+        extra_node = register_update_disabled(46, replay_update_overlay, this);
+        draw_node = register_draw_disabled(91, replay_draw_overlay, this);
+        recording_index = -1;
+    } else if (replay_mode == 2 && read_file(filename) != 0) {
+        return -1;
+    }
+    return 0;
+}
+} // namespace th20

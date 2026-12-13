@@ -209,6 +209,7 @@ struct PlayerRecord {
     std::int32_t field_20_value();
     std::int32_t field_28_value();
     std::int32_t component_weapon_choice(std::int32_t component);
+    void set_component_weapon_choice(std::int32_t component, std::int32_t choice);
     std::int32_t field_08_value();
     std::int32_t profile_kind();
     std::int32_t field_18_value();

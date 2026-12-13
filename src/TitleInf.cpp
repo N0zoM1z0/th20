@@ -1328,7 +1328,7 @@ std::int32_t TitleInf::draw_replay_list() {
                 std::tm parts{};
                 localtime_s(&parts, &info->timestamp);
                 if (cursor_108.current_value() == 0) {
-                    if (!info->spell_practice) {
+                    if (!info->flags.spell_practice) {
                         current_ascii->render_format(
                             position, title_replay_formats[0], slot + 1, info->name,
                             parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour,
@@ -1372,7 +1372,7 @@ std::int32_t TitleInf::draw_replay_list() {
             std::tm parts{};
             localtime_s(&parts, &info->timestamp);
             if (cursor_108.current_value() == 0) {
-                if (!info->spell_practice) {
+                if (!info->flags.spell_practice) {
                     current_ascii->render_format(
                         position, title_replay_formats[0], replay_slot + 1, info->name,
                         parts.tm_year % 100, parts.tm_mon + 1, parts.tm_mday, parts.tm_hour, parts.tm_min,
