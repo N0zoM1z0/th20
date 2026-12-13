@@ -21,7 +21,16 @@ void EnemyState::update_mesh() {
         Angle phase_x=mesh->phase_x,phase_y=mesh->phase_y;
         const float strength=8.0f;
         if (mesh->current_radius<mesh->radius)
-            mesh->current_radius=mesh->current_radius+float(default_timer_clock)*2.0f;
+            mesh->current_radius+=float(default_timer_clock)*2.0f;
+        // The original computes this radius-dependent opacity but does not
+        // subsequently consume the byte. Retain the actual FP calculation;
+        // vertex alpha below follows the separate native per-point policy.
+        [[maybe_unused]] std::uint8_t radius_alpha = 255;
+        if (mesh->current_radius < 32.0f) {
+            radius_alpha = 0;
+        } else if (mesh->current_radius < 64.0f) {
+            radius_alpha = static_cast<std::uint8_t>(static_cast<int>((mesh->current_radius - 32.0f) * 255.0f / 32.0f));
+        }
         center=position_ref();
         mesh->mesh->initialize((center.x-radius)-20.0f,(center.y-radius)-20.0f,
                                radius*2.0f+40.0f,radius*2.0f+40.0f);
@@ -31,7 +40,8 @@ void EnemyState::update_mesh() {
         for (std::int32_t column=0;column<mesh->mesh->columns;++column) {
             for (std::int32_t row=0;row<mesh->mesh->rows;++row) {
                 delta=*point-center;
-                float weight=radius*radius-squared_norm_xy(delta);
+                float weight=squared_norm_xy(delta);
+                weight=radius*radius-weight;
                 if (weight>=0.0f) {
                     weight=weight/(radius*radius);
                     vertex->color=mesh->color;
@@ -47,12 +57,22 @@ void EnemyState::update_mesh() {
                 } else vertex->channels.alpha=0;
                 phase_x+=pi/32.0f;
                 phase_y-=pi/64.0f;
-                if (point->x<=0.0f) vertex->position.x=point->x=1.0f;
-                else if (point->x>=float(window_state.scaled_width))
-                    vertex->position.x=point->x=float(window_state.scaled_width)-1.0f;
-                if (point->y<=0.0f) vertex->position.y=point->y=1.0f;
-                else if (point->y>=float(window_state.scaled_height))
-                    vertex->position.y=point->y=float(window_state.scaled_height)-1.0f;
+                if (point->x<=0.0f) {
+                    vertex->position.x=1.0f;
+                    point->x=1.0f;
+                }
+                else if (point->x>=float(window_state.scaled_width)) {
+                    vertex->position.x=float(window_state.scaled_width)-1.0f;
+                    point->x=float(window_state.scaled_width)-1.0f;
+                }
+                if (point->y<=0.0f) {
+                    vertex->position.y=1.0f;
+                    point->y=1.0f;
+                }
+                else if (point->y>=float(window_state.scaled_height)) {
+                    vertex->position.y=float(window_state.scaled_height)-1.0f;
+                    point->y=float(window_state.scaled_height)-1.0f;
+                }
                 render_mesh_uv(*point,vertex->u,vertex->v);
                 ++point;++vertex;
             }

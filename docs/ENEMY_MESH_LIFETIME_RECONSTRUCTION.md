@@ -192,3 +192,31 @@ then strictly replay from existing objects, covering 167,375 disjoint comparison
 bytes. All 326 current product hashes and 278 frozen source hashes remain
 unchanged; cleanup invokes no compiler. Shared archived inputs are referenced by
 SHA, while additional private probe inputs are preserved inline.
+
+
+## Whole deformation exact closure
+
+The maintained deformation now matches the complete 1,649-byte function
+at 0x004A4190 under its existing /fp:strict profile. Radius growth uses the
+compound addition, the squared-distance result is materialized before
+subtracting from the squared radius, and the two clipping destinations
+receive separate stores in the native order. In particular, the far-edge
+clamp evaluates the screen extent twice, and the near-edge clamp writes
+the vertex before the position. These changes preserve the actual floating
+operations and memory-write order rather than imposing a new algorithm.
+
+The native radius-opacity calculation is also restored: the byte starts
+at 255, becomes zero below 32, and between 32 and 64 receives the
+truncated result of (current_radius - 32) * 255 / 32. The independently
+decoded block at 0x004A427C..0x004A42E0 establishes all three stores.
+No later instruction reads this byte, and the reconstruction does not
+invent a consumer or route it into the vertex color. Although its
+original source spelling remains inferred, the calculation itself is
+observed native behavior, including its floating-point operations.
+It is not synthetic byte padding. The previous 1,548-byte candidate
+and its negative-evidence audit are superseded by this full comparison.
+
+All 72 relocation fields bind to existing independently identified
+functions, globals and numeric constants. The exact owner retirement
+units and the EnemyState frame caller are also replayed. No new EH
+contribution belongs to the deformation body.

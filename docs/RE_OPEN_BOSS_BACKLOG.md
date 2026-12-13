@@ -10,7 +10,6 @@ been superseded.
 | Native function | Current frontier |
 | --- | --- |
 | PlayerShot initializer `0x00504E90`, 2,949 bytes | The maintained 2,972-byte contribution including its switch table agrees outside relocation fields. The typed callback prefixes are integrated. Independent bindings for the zero-only callback table and the origin vector remain open. [Initializer evidence](PLAYER_SHOT_INITIALIZATION_FRONTIER.md). |
-| Enemy mesh deformation `0x004A4190`, 1,649 bytes | The root is nonexact; the native 101-byte radius-to-byte calculation stores a local with no identified reader. Do not add inert storage just to reproduce it. Constructor and retirement have separate exact proofs. [Mesh evidence](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md). |
 | Stage early background draw `0x00472D10`, 1,063 bytes | The current candidate has one extra compiler NOP at `+0x203`; the documented 280 native instructions and 61 relocation roles otherwise align. See `src/StageResourceRenderPasses.cpp` and the [boundary ledger](../config/functions.csv). |
 
 ## Related smaller frontiers
@@ -32,6 +31,7 @@ been superseded.
 Do not reopen these on the strength of older frontier descriptions:
 [Enemy integer operand reader](ENEMY_ECL_VARIABLE_READ_FRONTIER.md),
 [Dialogue VM](DIALOGUE_EXECUTE_FRAME_FRONTIER.md),
+[Enemy mesh deformation](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#whole-deformation-exact-closure),
 [Player state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md#complete-ordinary-coff-resolution),
 [Window D3D9 reset-state initializer](WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md#exact-closure),
 [particle-grid update](ANIMATION_PARTICLE_GRID_UPDATE_2884_TYPED_OWNER_SOURCE_FRONTIER.md),
