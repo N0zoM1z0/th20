@@ -2174,3 +2174,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Native File buffer reader](PBG_FILE_READ_BUFFER.md) — complete 248-byte buffer allocation, virtual read/seek and cleanup.
 
 - [Script stack frame entry](SCRIPT_STACK_ENTER_FRAME.md) — native frame reservation and overflow handling.
+
+- [Sound channel resume](SOUND_CHANNEL_RESUME.md) — complete result-menu channel restoration.

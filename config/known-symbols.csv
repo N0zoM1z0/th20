@@ -2083,3 +2083,5 @@ address,name,module,confidence,evidence
 0x0046B6E0,th20::AsciiInf::update_text_queue,AsciiInf,high,docs/ASCII_FRAME_UPDATE_EXACT.md
 0x00538AF0,Pbg::File::read_buffer,PbgFile,high,docs/PBG_FILE_READ_BUFFER.md
 0x005405B0,th20::ScriptStack::enter_frame,ScriptStack,high,docs/SCRIPT_STACK_ENTER_FRAME.md
+0x004E6450,th20::SoundEffectChannel::resume,Sound,high,docs/SOUND_CHANNEL_RESUME.md
+0x004E2080,th20::SoundInf::resume_channels,Sound,high,docs/SOUND_CHANNEL_RESUME.md

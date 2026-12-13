@@ -3658,3 +3658,5 @@ th20::StoneEnemyController::dominant_stone_class,0x00513F70,function
 th20::AsciiInf::update_text_queue,0x0046B6E0,function
 Pbg::File::read_buffer,0x00538AF0,function
 th20::ScriptStack::enter_frame,0x005405B0,function
+th20::SoundEffectChannel::resume,0x004E6450,function
+th20::SoundInf::resume_channels,0x004E2080,function

@@ -12,6 +12,19 @@ void SoundEffectChannel::stop() {
     }
 }
 
+void SoundEffectChannel::resume() {
+    if (buffer && was_playing) {
+        buffer->Play(0, 0, definition->play_flags);
+    }
+}
+
+void SoundInf::resume_channels() {
+    for (std::int32_t index = 0; index < 90; ++index) {
+        auto& channels = effects;
+        channels[index].resume();
+    }
+}
+
 void SoundInf::clear_queued_track() {
     queued_track[0] = '\0';
 }

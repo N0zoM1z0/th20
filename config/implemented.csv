@@ -3656,3 +3656,5 @@ th20::StoneEnemyController::dominant_stone_class
 th20::AsciiInf::update_text_queue
 Pbg::File::read_buffer
 th20::ScriptStack::enter_frame
+th20::SoundEffectChannel::resume
+th20::SoundInf::resume_channels
