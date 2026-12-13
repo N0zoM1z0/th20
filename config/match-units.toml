@@ -84049,3 +84049,16 @@ target_address = 0x0040B120
 size = 16
 relocations = [
 ]
+
+[units.ecl_script_interpolation_ctor]
+source = "src/EclRuntimeTick.cpp"
+object = "build/gpt61-origin-tangent-canonical/EclRuntimeTick.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/Gd", "/sdl"]
+functions = ["th20::EclScriptInterpolation::EclScriptInterpolation"]
+symbol = "??0EclScriptInterpolation@th20@@QAE@XZ"
+target_address = 0x0053B4A0
+size = 44
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??0?$Interpolation@M@th20@@QAE@XZ", target = 0x4479e0 },
+  { offset = 0x20, type = "REL32", symbol = "??0EclScriptPosition@th20@@QAE@XZ", target = 0x414030 },
+]

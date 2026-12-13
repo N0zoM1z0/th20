@@ -34,7 +34,7 @@ struct EclScriptPosition {
 static_assert(sizeof(EclScriptPosition) == 8);
 
 struct EclScriptInterpolation : FloatInterpolation {
-    std::int32_t frame_base;
+    std::int32_t frame_base = 0;
     EclScriptPosition position;
     void set_tangent_start(const float& value);
     void set_tangent_end(const float& value);

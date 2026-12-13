@@ -1,5 +1,22 @@
 # TH20 reconstruction handoff
 
+## Near-complete origin review and ECL checkpoint
+
+Origin/boundary review covers 7,108 of 7,109 provisional physical entries.
+The remaining 8-byte identity at 0x0040B280 has proven SDK aliases and an
+unresolved source-level resource-offset role; see
+[final shared roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
+Do not assign exclusive game ownership solely to make the review metric
+reach 100%. The CRT shared-region inventory has also been corrected.
+
+[ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md)
+now uses the actual member default in production C++. All 425 units in the
+92 affected objects passed, preserving the full ECL tick comparison.
+The local ledger has 3,231 authored exact entries (959,813 bytes) and
+3,768 canonical units. Continue semantic/exact reconstruction with
+independent native witnesses and scoped replay; whole-executable link
+and runtime validation are not established by this checkpoint.
+
 ## Stone enemy update checkpoint
 
 [Stone enemy update](STONE_ENEMY_UPDATE.md) covers the 2,183-byte controller

@@ -2289,3 +2289,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Final proved game folded roles](ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md) — independently matched game and SDK roles, one physical credit.
 
 - [Final shared allocator and capture lifetimes](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md) — real allocator conversion, mechanical captures and remaining ambiguous identity.
+
+- [ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md) — real member initializer, 44-byte constructor, complete header-dependent replay.

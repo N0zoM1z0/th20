@@ -28,10 +28,11 @@ selected initialization, not merely the implicit zero fill. A private
 probe with the actual class and frame_base = 0 emits the complete
 native body, including both independently bound constructor calls.
 The original spelling (in-class default or initializer list) remains
-inferred. The maintained class emits 34 bytes; the header change would
-affect 92 source providers and 423 units. That change and exact credit
-are deferred, with the actual probe preserved. No private source is
-recorded as a maintained canonical provider.
+inferred. At this review checkpoint the maintained class emitted 34 bytes,
+so the header change and exact credit were deferred. The production change
+has since been adopted and the complete affected replay passed; see
+[ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md).
+No private source is recorded as a maintained canonical provider.
 
 Three new support units (80 bytes) pass selected strict replay in their
 three existing providers. The three other decisions are origin-only.
