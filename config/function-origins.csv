@@ -3292,7 +3292,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AE7F0,library,StlCursorDeque,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; allocator proxy helper constructs the original owner record at the supplied address; complete 56-byte body; original call at 0x004AD7A8 in 0x004AD770.
 0x004AE830,authored,DiagnosticAllocator,authored,high,"docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 97-byte release_object body; original call at 0x004B628E, recursive lock slot 1."
 0x004AE8A0,authored,FrontInf,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; front.cpp:402 FrontInf at caller 0x004B909F.
-0x004AE930,authored,Dialogue,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; front.cpp:1199 MsgInf at caller 0x004B9980.
+0x004AE930,authored,Dialogue,authored,high,docs/DIALOGUE_TYPED_ALLOCATION.md; locked MSVC and complete canonical relocation replay
 0x004AE9D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AE9F0,library,CxxUtility,exclude,high,CORE/RECON-1205; std::destroy_at<Dialogue> is a standard-library destruction primitive instantiated for the Dialogue owner; excluded from game-authored byte credit
 0x004AEA00,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 14-byte std::invoke, original _Do_call call at 0x004B6B0E."

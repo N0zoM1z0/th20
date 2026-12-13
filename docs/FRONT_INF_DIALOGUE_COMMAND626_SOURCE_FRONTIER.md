@@ -29,13 +29,10 @@ The complete native body also executes a three-byte `WAIT/FNINIT` at
 reset the x87 state there. MSVC rejects `_fpreset` as an intrinsic
 (C4163) and emits a CRT call instead. No exact credit was added. Evidence:
 `.analysis/gpt62-enemy-dispatch/dialogue-owner-stage/live-proof.log`.
-The 156-byte allocator callee uses a class-specific
-`Dialogue::operator new` to preserve the native raw-storage clear before the
-real constructor. A direct `new Dialogue(std::move(script))` lets the compiler
-generate the matching sized-delete unwind path when construction throws. The
-pinned candidate is 168 bytes against the 156-byte native contribution and
-remains NONEXACT; no bytes are credited until the complete contribution and
-relocation set match.
+The 156-byte allocator callee now matches the shared typed allocation
+template, with native class initialization, out-of-line forwarding and
+constructor-failure cleanup. See [the typed allocation checkpoint](DIALOGUE_TYPED_ALLOCATION.md).
+The 97-byte release likewise uses the shared allocator template.
 
 ## Exact voice dependency
 

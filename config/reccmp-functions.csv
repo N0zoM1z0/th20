@@ -2597,7 +2597,7 @@ th20::Interpolation<FogValue>::set_mode,0x00477840,function
 th20::Interpolation<FogValue>::reset_timer,0x00477860,function
 th20::StageResourceOwner::set_fog,0x0049C5B0,function
 th20::StageResourceOwner::animation_file,0x004AADF0,function
-th20::NativeFrontDialogueReleaseView::release_dialogue,0x004AE830,function
+th20::DiagnosticAllocator::release_object<Dialogue>,0x004AE830,function
 th20::SoundInf::queued_track_name,0x004B8090,function
 th20::FrontInf::message_animation_file,0x004B8270,function
 "th20::DiagnosticAllocator::allocate_object<EffectMenuWindowInf,Animation*>",0x00460F60,function
@@ -3712,3 +3712,4 @@ th20::DiagnosticAllocator::release_object<Animation>,0x00447410,function
 PlayerInf::enter_special_state,0x004FFD20,function
 PlayerInf::shot_controller,0x004FF6B0,function
 th20::Bullet::set_collision_cooldown_to_ten,0x0049C760,function
+th20::DiagnosticAllocator::allocate_object<Dialogue>,0x004AE930,function

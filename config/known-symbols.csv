@@ -2135,3 +2135,4 @@ address,name,module,confidence,evidence
 0x004FFD20,PlayerInf::enter_special_state,Player,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
 0x004FF6B0,PlayerInf::shot_controller,Player,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
 0x0049C760,th20::Bullet::set_collision_cooldown_to_ten,Bullet,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
+0x004AE930,th20::DiagnosticAllocator::allocate_object<Dialogue>,Dialogue,high,docs/DIALOGUE_TYPED_ALLOCATION.md

@@ -27,7 +27,8 @@ const char* decode(const char* input);
 namespace th20 {
 
 // Complete nonvirtual message owner. Cursor owns its three containers.
-struct Dialogue {
+class Dialogue {
+public:
     void resume_animation();
     void clear_replay_dialogue_handles();
     std::int32_t state;
@@ -48,7 +49,6 @@ struct Dialogue {
     float text_width;
     std::int32_t field_138, field_13c;
 
-    static void* operator new(std::size_t size);
     explicit Dialogue(std::uint8_t* input);
     ~Dialogue();
     std::int32_t ready();

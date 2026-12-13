@@ -58,7 +58,7 @@ struct FrontFlags {
 };
 
 class AnimationFile;
-struct Dialogue;
+class Dialogue;
 
 // Complete native FrontInf storage. Resource startup and destruction remain
 // separate protocols; construction retains the as-yet-unloaded front_file.

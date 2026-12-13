@@ -48,13 +48,11 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
     }
 
     if (has_dialogue()) {
-        reinterpret_cast<NativeFrontDialogueReleaseView*>(process_allocator)->
-            release_dialogue(dialogue);
+        process_allocator->release_object(dialogue);
         dialogue = nullptr;
         dialogue = nullptr;
     }
-    dialogue = reinterpret_cast<NativeDialogueFactoryView*>(process_allocator)
-        ->allocate_dialogue(front_dialogue_allocator_label_5706f8,
+    dialogue = process_allocator->allocate_object<Dialogue>(front_dialogue_allocator_label_5706f8,
             reinterpret_cast<std::uint8_t*>(*reinterpret_cast<const std::int32_t*>(
                 message_bytes + command * 8 + 4) + reinterpret_cast<std::uintptr_t>(message_bytes)));
     dialogue->state = command;

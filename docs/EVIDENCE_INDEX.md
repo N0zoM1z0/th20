@@ -2207,3 +2207,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Stage draw tint owner](STAGE_DRAW_TINT_OWNER.md) — typed renderer tint state and preserved full early-pass candidate.
 
 - [Player special-state bridges](PLAYER_SPECIAL_STATE_BRIDGES.md) — native special-state transition, shot controller and bullet cooldown.
+
+- [Dialogue typed allocation](DIALOGUE_TYPED_ALLOCATION.md) — native shared allocator and complete constructor-failure cleanup.
