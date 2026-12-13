@@ -1,16 +1,21 @@
-# 336B Renderer ANM group parser: separate zero and size-output slots
+# 336-byte Renderer ANM group parser: separate zero and size-output slots
+
+The complete parser is now exact as `anm_preload_group` (`12d5ebd9`). The
+entry initialization and reader-written length are separate, and the
+original CP932 diagnostics are bound. The 326-byte candidate below describes
+the earlier slot audit, not the current source.
 
 The native parser at `0x0044EBF0` does **not initialize the resource-size
 output**. Its entry zero store targets `[ebp-0x120]`; the resource reader
-receives `[ebp-0x10C]`. The maintained source now leaves `length` for the
-successful reader to write. The separate native zero store remains unowned.
+receives `[ebp-0x10C]`. The earlier candidate left `length` for the successful
+reader to write but omitted the separate zero store.
 
 The locked Japanese TH20 v1.00a Steamless target has SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The complete original method is **336B/83 instructions**, ending in `ret 0x0C`,
 with body SHA-256
 `0ab86e2cc9985d672ff96e5fe0e9ae4b52b5a02c69b63e87a310344ae21b3a67`.
-Its current candidate is **326B/82 instructions**, SOURCE-PRESENT, NONEXACT.
+The candidate at this checkpoint was 326 bytes and 82 instructions.
 
 ## Native frame ownership
 
@@ -112,7 +117,7 @@ nice -n 15 scripts/repo-python scripts/compile-probe.py \
 scripts/repo-python scripts/verify-animation-file-group336-native.py
 ```
 
-Next work is the native zero word's actual source ownership or compiler context.
+This left the native entry zero word as the remaining question at that checkpoint.
 
 A private class-key control changes the header and Renderer view to public
 `class` definitions with the same field layout. Its complete 326B body and

@@ -1,4 +1,8 @@
-**2026-11-27 current source and Timer ABI update:** The maintained
+The complete 2,884-byte particle-grid update is canonical exact as
+`animation_particle_grid_update_2884` (`7ffd85fb`), including all 99 call
+and 25 data relocations. The smaller and larger candidates below are historical.
+
+**2026-11-27 source and Timer ABI investigation:** The maintained
 `src/AnimationParticleGridUpdate2884.cpp` now uses the original postfix
 `Timer::operator++(int)` call at `0x00423540`, including the dummy-zero stack
 argument. The distinct prefix `operator++()` targets `0x00429400`. The previous
@@ -7,9 +11,9 @@ these overloads; its historical 99/99 call-target claims are not valid proof
 for prefix-increment candidates. The signature-aware checker now verifies the
 exact postfix COFF symbol and all 99 native E8 destinations.
 
-The current focused build is **2,888B/770 i386**, with the native **0x19C
+That focused build was **2,888B/770 i386**, with the native **0x19C
 frame**, **6/99** E8 instruction offsets aligned, and total E8 displacement
-delta **430**. It remains SOURCE-PRESENT/NONEXACT: four bytes and two
+delta **430**. It was still nonexact: four bytes and two
 instructions larger than the 2,884B/768 native body, with remaining local-slot
 and x87/SSE materialization differences. See the [current ESI/polar/Timer ABI
 frontier](ANIMATION_PARTICLE_GRID_UPDATE_2884_ESI_POLAR_LIFETIME_CONVERGENCE.md).

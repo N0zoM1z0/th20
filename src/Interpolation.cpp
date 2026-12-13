@@ -46,6 +46,7 @@ template<class T> void Interpolation<T>::begin(std::int32_t frames,
 }
 
 template<class T> std::int32_t Interpolation<T>::duration_value() const { return duration; }
+template<class T> bool Interpolation<T>::pending() { return timer.less_than(duration); }
 
 template<class T> T& Interpolation<T>::current_value() { return current; }
 

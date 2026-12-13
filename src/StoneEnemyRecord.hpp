@@ -26,6 +26,8 @@ public:
 
     StoneEnemyRecord();
     void initialize(std::int32_t enemy_handle, std::int32_t player_index);
+    std::int32_t update();
+    void retire();
 };
 
 #if defined(_M_IX86)

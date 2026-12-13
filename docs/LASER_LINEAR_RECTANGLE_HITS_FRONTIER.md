@@ -1,12 +1,12 @@
 # Line and Infinite rectangle hit-count frontier
 
-Natural source now covers both remaining sampled rectangle hit-count methods.
-Neither is exact: the pinned C++20 compiler emits two additional float argument
-values around the nested angle-normalization call. The complete candidate
-sizes are 1,808 bytes for Line versus 1,772 native, and 1,606 for Infinite versus
-1,570 native. No exact units or authored exact bytes are added.
+Both maintained methods match in the mixed-language diagnostic link. Later
+[ordinary COFF probes](#ordinary-coff-probes) also match, but are not yet
+published as canonical units. The sizes below describe the early C++20
+`/fp:precise` candidates, which spilled two arguments at the nested
+angle-normalization call.
 
-| Family | Address | Native bytes | Candidate bytes | Source |
+| Family | Address | Native bytes | Early candidate bytes | Source |
 | --- | --- | ---: | ---: | --- |
 | Line | `0x004CBFA0` | 1772 | 1808 | `src/LaserLineRectangleHits.cpp` |
 | Infinite | `0x004CB970` | 1570 | 1606 | `src/LaserInfiniteRectangleHits.cpp` |
@@ -41,30 +41,26 @@ no such multiplier. Both add the +0x78 width term with the existing 16/96/80
 thresholds and original float-to-integer truncation, then accumulate the
 result in LaserController +0x4C.
 
-## Compiler evidence and next action
+## Early compiler experiments
 
 A bounded standalone polar-call control emits 63 bytes under C++14 and 92
 under C++20 with the same compiler and ordinary flags. The C++14 version
 reuses the normalization argument's stack slot for the returned float, matching
 the native call shape. C++20 materializes the length and normalized angle in
 two stack locals, as the full candidates do. C++17 retains the larger full
-candidate. Changing float mode, EH or SDL does not remove this difference.
+candidate. Changing float mode alone, EH or SDL did not remove the spills
+while the division operands were external.
 
 C++14 cannot simply replace the provider profile: the maintained interfaces
 use real PMR types. Forcing `_HAS_CXX17=1` under C++14 fails in the pinned STL
 headers. No compatibility types or substitute layouts were added. The local
 noexcept call control also retains the larger emission. The attempted
 `/Zc:strongEvalOrder-` option is unrecognized by this MSVC and was ignored.
-The original expression and build mode remain unresolved; investigate that
-call boundary before admitting either complete function.
+Those controls did not yet recover the native nested call.
 
 Existing exact Curve and geometry units supply independent helper and
-constant bindings. Raw attested decompilation/listings, source candidates,
-complete instruction differences, compiler controls and fresh public-source
-build receipts remain in `.analysis/gpt61-linear-rectangle/` and
-`build/gpt61-linear-rectangle/`. Only the two new providers were compiled;
-existing exact providers and their receipts are unchanged, so their replay
-scope is zero.
+constant bindings. The early two-provider experiment did not change any
+existing exact provider.
 
 ## Mixed-language LTCG resolution
 
@@ -94,3 +90,19 @@ stage consumers compiled. The earlier 1,808/1,606 byte C++20 probes are
 superseded by this linked result. The linked comparison is a repository
 diagnostic, not a new ordinary-COFF unit or Factory accepted receipt.
 Private evidence: `.analysis/gptweb-linear-hits/`.
+
+## Ordinary COFF probes
+
+C++20 with `/fp:strict` emits the original call when both operands of
+`16.0f / 2.0f` are visible constants in
+`polar(local_step, normalize_angle(angle + direction), 16.0f / 2.0f)`.
+Leaving one operand opaque retains spills; `/fp:precise` folds the division
+and produces a different call shape. This removes the need for the C++14
+helper without changing the shared Laser interfaces.
+
+The Line and Infinite probes match all 1,772 and 1,570 bytes, with 73 and 63
+independently bound relocations respectively. The native `+0x28` virtual slots
+and emitted literal data also agree. Sources and proof logs are under
+`.analysis/gpt62-large-unclassified/`. Next, publish the two ordinary
+providers and use their canonical outputs in the focused Bullet diagnostic;
+the unrelated Bullet draw helper still needs its existing profile.

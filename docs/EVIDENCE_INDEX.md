@@ -14,7 +14,7 @@ not current facts when newer canonical units supersede them.
 
 - [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md): six exact functions (1,081 bytes), the first complete sprite effect class. It also records the braced-list temporary, `__autoclassinit2` and `noexcept` constructor findings, plus the matched ShortLine3 effect and the probes that narrow its open `__autoclassinit2` allocation.
 
-- [Exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md): 584 units that already replayed exactly now carry authored credit (38,981 bytes), after origin review settled their bodies. Review-origin units that also replay exactly (141 at the time; about 130 now) wait on origin review.
+- [Exact ledger owner promotion](EXACT_OWNER_LEDGER_PROMOTION.md): 584 units that already replayed exactly now carry authored credit (38,981 bytes), after origin review settled their bodies. Exactly replaying units with unresolved origins still need origin review.
 
 - [PlayerShot beam-hit reconstruction](PLAYER_SHOT_BEAM_HIT_FRONTIER.md) — canonical 1,652-byte callback and four controls totaling 1,820 bytes; four authored roots add 1,769 bytes and geometry origin remains pending. Motion value conversion, effect publication scope and ordered z stores close all 416 parent instructions and 72 relocations. Independent initializer evidence binds the beam origin. All 1,540 affected units pass in 511 providers, with complete old runtime and eight nonexact contexts preserved.
 
@@ -116,7 +116,7 @@ not current facts when newer canonical units supersede them.
 - [Line and Infinite typed creation](LASER_LINEAR_CREATION_EXACT.md) — joint 92-byte allocations and unchanged 88/87-byte defaulted constructors, shared preclear and complete Controller/clone consumers; corrected compiler origins.
 - [Infinite command dispatcher](LASER_INFINITE_COMMAND_DISPATCH_EXACT.md) — complete 350-byte code and 399-byte contribution, including all switch tables; four opcodes, cursor limit and active-command gate.
 - [Line boundary reflection](LASER_LINE_BOUNDARY_REFLECTION_EXACT.md) — complete 1,717-byte opcode-6 step, 434 heads and 65 independent relocations; four edge tests, suppressed creation, real parameter mutation and command completion.
-- [Line and Infinite rectangle hit-count frontier](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md) — complete native behavior and natural source; both remain 36 bytes larger at a language-mode-sensitive nested call, without exact credit.
+- [Line and Infinite rectangle hit counts](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md#ordinary-coff-probes) — both bodies match in private ordinary COFF with `/fp:strict`; publication remains open.
 - [Line and Infinite segment cancellation](LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md) — complete 972/742-byte splitters, implicit Type0 copy, low-bit transfer and independently located EH code/data.
 - [Line and Infinite shape cancellation](LASER_LINEAR_SHAPE_CANCELLATION_EXACT.md) — six complete polygon/ellipse/star methods, 7,279 bytes and 189 independent relocations; distinct endpoint/effect/full-hit handling and one-time star radius computation.
 - [Base defaults, Line clone and Beam creation](LASER_BASE_DISPATCH_EXACT.md) — Base/Curve/Beam 34-entry dispatch arrays, real Base link detach and derived polar ownership, pointer-returning 56-byte clone, 39-byte Beam retirement, exact unsigned-bit setter and joint 92/122-byte allocation/construction.
@@ -388,14 +388,7 @@ canonical unit graph, and use the live ledgers for totals.
   51B/18-instruction strict exact](ANIMATION_PARTICLE_GRID_EVENT51_AGGREGATE_TIMER_STRICT_EXACT.md),
   one real E8 to a previously exact folded 26B forwarding helper, original
   group Timer constructor and eight dependent exact units preserved.
-- **Original 2,884B particle-grid Update:**
-  [maintained whole-function C++ and real resource owner source frontier](ANIMATION_PARTICLE_GRID_UPDATE_2884_TYPED_OWNER_SOURCE_FRONTIER.md)
-  now connects the strict 26B Session/EffectInfo selector, 38B file lookup,
-  83B spawn and 25B/19B accessors across all 99 original call roles.
-  This **large game Boss remains NONEXACT** at **2,856B/756 i386**
-  after [native ESI/polar/shared-child lifetime convergence](ANIMATION_PARTICLE_GRID_UPDATE_2884_ESI_POLAR_LIFETIME_CONVERGENCE.md):
-  original 99 E8/25 HIGHLOW roles preserved, native 0x19C frame matched,
-  14 original call sites aligned and total E8 displacement reduced to 712.
+- [2,884-byte particle-grid update](ANIMATION_PARTICLE_GRID_UPDATE_2884_TYPED_OWNER_SOURCE_FRONTIER.md) — canonical unit `animation_particle_grid_update_2884`, with 99 call roles and 25 data roles. Earlier ESI, polar and lifetime experiments are retained in the evidence note.
 - **Original input:** [3,490B InputDevice polling native exact](INPUT_DEVICE_POLL_3490_EXACT_RECONSTRUCTION.md)
   includes keyboard, DirectInput, XInput and input-history update,
   preserving the full original native `input_device_poll` source. Older
@@ -875,9 +868,9 @@ checkpoint's `SOURCE-ABSENT` or `NONEXACT` title.
 - [CORE/RECON-996 — independently whole-exact 80B float positive-zero byte predicate](ANIMATION_FLOAT_ZERO_BITS_80_STRICT_EXACT.md). Real 202B `std::fill_n<float>` parent E8, natural 80B MSVC `std::memcmp`, 2 E8 and 1 HIGHLOW exact; probable compiler/library code, zero authored-game credit.
 - [CORE/RECON-966 — full 2,884B Update recoverable read-only Ghidra and 2,953B typed native C++ probe](ANIMATION_PARTICLE_GRID_UPDATE_2884_TEMP_GHIDRA_AND_TYPED_FRONTIER.md). Immutable original PE vtable/99 E8/25 HIGHLOW and 12 INT3, Ghidra missed native function corrected in rolled-back transaction, 13KB full provisional decompilation. Real compiler probe reconstructs four spawns, four color/variable branches, 200-child two-stage update and fourth-channel inversion; **2,953B/764 instructions, 99 REL32/25 DIR32**, but **NONEXACT** against 2,884B/768 original and absolutely no canonical game credit.
 
-## Original 2,884B/768-i386 particle-grid virtual Update Boss — SOURCE ABSENT
+## Historical native boundary of the particle-grid update
 
-- [CORE/RECON-953 — complete original native 2,884B update vtable entry, 99 E8 and 25 HIGHLOW](ANIMATION_PARTICLE_GRID_UPDATE_2884_ORIGINAL_NATIVE_FRONTIER.md). Original-only PE confirms precise ret at 0x45CEA3, 12 genuine INT3, six-entry vtable `0x56EC14` and frozen complete role fingerprints, including two original calls to the already accepted 202B vector normalization. **SOURCE ABSENT/NONEXACT**; no fabricated C++ source, strict unit or original authored-game credit.
+- [CORE/RECON-953 — original 2,884-byte update, 99 E8 and 25 HIGHLOW fields](ANIMATION_PARTICLE_GRID_UPDATE_2884_ORIGINAL_NATIVE_FRONTIER.md): the original-only review located `ret` at `0x0045CEA3`, 12 following INT3 bytes and the six-entry vtable at `0x0056EC14`. The [later source checkpoint](ANIMATION_PARTICLE_GRID_UPDATE_2884_TYPED_OWNER_SOURCE_FRONTIER.md) is exact.
 
 ## Historical 51B particle event nonexact investigation — superseded by whole strict exact
 
@@ -1897,6 +1890,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy clear, selection and return protocol](ENEMY_CLEAR_PROTOCOL_RECONSTRUCTION.md) — four complete authored clear roots, observer mutation/exception order, shared native EH and six integrated caller paths.
 - [Enemy defeat resources and corrected owner fields](ENEMY_DEFEAT_RESOURCE_RECONSTRUCTION.md) — actual normalized Angle, identified EffectInfo file/cursor storage, complete handle publication, and remaining whole defeat owners.
 - [Whole Enemy defeat reconstruction](ENEMY_DEFEAT_RECONSTRUCTION.md) — complete strict caller and independent EH code/data, genuine StoneEnemyController, corrected +38 counter, bounded semantic checks and separate nonexact callee emission.
+- [Stone enemy update](STONE_ENEMY_UPDATE.md) — charge and spawn state machine, record retirement, and the shared PlayerRecord clamps.
 - [Defeat feedback, reward and indexed-script state](ENEMY_DEFEAT_STATE_RECONSTRUCTION.md) — actual Timer-backed Feedback, full reward dispatch/table and channel state, indexed ECL selection, real-owner integration and the remaining Feedback emission gap.
 - [Enemy phase producer reconstruction](ENEMY_PHASE_PRODUCER_INVESTIGATION.md) — complete Enemy-owned configuration/timeout protocol, implicit record defaults and typed STL support; affected-only verification.
 - [ECL buffer registration and instruction resolution](ECL_BUFFER_RECONSTRUCTION.md)
@@ -2101,9 +2095,9 @@ Compiler scores labelled "current" in historical entries below mean
 
 - [Graphics D3D9 resource release 136B whole strict exact](GRAPHICS_D3D_RESOURCE_RELEASE136_STRICT_EXACT.md) — genuine Graphics global +0x19C/+0x1A0/+0x1A4 IUnknown COM Release and nulling, native 35 x86, 13 PE HIGHLOW source relocations with real symbol base/addends, 84 ordinary bytes; 136/136B source-only 1/1 cold replay and +136 game-authored original bytes.
 
-- [Window D3D9 reset-state Boss 1,954B complete compiled source, NONEXACT](WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md) — original 507 instructions, full 1,911B source implements 24 render, eight texture-stage, six sampler D3D9 calls and five Renderer recovery hooks; independent original SHA and 43/43 game E8 +47/47 PE data destination roles, missing native GS/cookie lowering, zero parent game-authored exact bytes.
+- [Window D3D9 reset-state initializer](WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md#exact-closure) — complete 1,954-byte body and 92 relocations; scoped float fog arguments restore the native GS frame.
 
-- [Renderer D3D9 reset five leaf functions, 108B whole native exact](RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md) — unique original 0x0041DB40/60/80/A0/C0, four 21B byte setters and one 24B DWORD setter, genuine large AnimationPoolOwner native offsets, 9/9 instructions per function, zero E8/data relocations; one source-local cold object 5/5 exact, +108 distinct game-authored bytes; 1,954B parent NONEXACT.
+- [Five Renderer D3D9 reset hooks](RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md) — four 21-byte setters and one 24-byte setter match independently of the parent.
 
 - [ASCII text renderer typed unsigned-length source frontier](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md) — CORE/RECON-1182 resolves the original 16B 0x56CDD0 correction table and verifies the 574B natural-C++ candidate against all native call/data roles.
 - [ASCII text conversion controls and call-role validation](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md) — four bounded conversion/strict-FP controls retain the native frontier; a reproduced foreign-callee false pass is fixed with complete symbol-prefix checks. Public native replay scope zero.

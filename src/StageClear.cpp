@@ -128,10 +128,6 @@ struct StageClearRecordView : PlayerRecord {
     std::int32_t level_88() { field_88 = std::clamp(field_88, 0, 999999); return field_88; }
     std::int32_t level_8c() { field_8c = std::clamp(field_8c, 0, 999999); return field_8c; }
     std::int32_t level_90() { field_90 = std::clamp(field_90, 0, 999999); return field_90; }
-    std::int32_t phase_74() { field_74 = std::clamp(field_74, 0, 4); return field_74; }
-    std::int32_t phase_78() { field_78 = std::clamp(field_78, 0, 4); return field_78; }
-    std::int32_t phase_7c() { field_7c = std::clamp(field_7c, 0, 4); return field_7c; }
-    std::int32_t phase_80() { field_80 = std::clamp(field_80, 0, 4); return field_80; }
 };
 
 struct StageClearGameView {
@@ -172,8 +168,8 @@ std::int32_t StageClearInf::update() {
         bonus += player_record(0)->clamped_field_44() *
             (STAGE_CLEAR_RECORD(0)->level_84() + STAGE_CLEAR_RECORD(0)->level_88() +
              STAGE_CLEAR_RECORD(0)->level_90() + STAGE_CLEAR_RECORD(0)->level_8c());
-        bonus += (STAGE_CLEAR_RECORD(0)->phase_74() + STAGE_CLEAR_RECORD(0)->phase_78() +
-                  STAGE_CLEAR_RECORD(0)->phase_80() + STAGE_CLEAR_RECORD(0)->phase_7c()) * 100000;
+        bonus += (player_record(0)->stone_level_red() + player_record(0)->stone_level_blue() +
+                  player_record(0)->stone_level_green() + player_record(0)->stone_level_yellow()) * 100000;
         bonus -= bonus % 10;
         session.add_score(bonus);
         state = 2;

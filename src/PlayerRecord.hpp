@@ -81,6 +81,17 @@ struct PlayerRecord {
     void set_field_2f(std::uint8_t value);
     std::int32_t clamped_field_5c();
     std::int32_t clamped_field_60();
+    std::int32_t clamped_field_64();
+    std::int32_t clamped_field_68();
+    std::int32_t clamped_field_6c();
+    std::int32_t clamped_field_70();
+    std::int32_t stone_level_red();
+    std::int32_t stone_level_blue();
+    std::int32_t stone_level_yellow();
+    std::int32_t stone_level_green();
+    std::int32_t forced_stone_class();
+    void set_forced_stone_class(std::int32_t value);
+    void spend_stone_charge(std::int32_t amount);
     void reset_for_load(std::int32_t index);
     void frame_hook();
     void set_score(std::uint64_t value);

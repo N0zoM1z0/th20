@@ -17536,7 +17536,7 @@ symbol = "??0StoneEnemyController@th20@@QAE@XZ"
 target_address = 5314944
 size = 90
 relocations = [
-  { offset = 11, type = "REL32", symbol = "??0?$IntrusiveList@UStoneEnemyRecord@th20@@@th20@@QAE@XZ", target = 4295248 },
+  { offset = 11, type = "REL32", symbol = "??0?$IntrusiveList@VStoneEnemyRecord@th20@@@th20@@QAE@XZ", target = 4295248 },
   { offset = 22, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 4337040 },
   { offset = 33, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 4337040 },
   { offset = 44, type = "REL32", symbol = "??0?$Interpolation@M@th20@@QAE@XZ", target = 4487648 },
@@ -69063,13 +69063,13 @@ relocations = [
   { offset = 0xCA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0xD4, type = "REL32", symbol = "?level_8c@StageClearRecordView@?A0x272ccd5c@@QAEHXZ", target = 0x00511410 },
   { offset = 0xF8, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
-  { offset = 0x102, type = "REL32", symbol = "?phase_74@StageClearRecordView@?A0x272ccd5c@@QAEHXZ", target = 0x005114F0 },
+  { offset = 0x102, type = "REL32", symbol = "?stone_level_red@PlayerRecord@th20@@QAEHXZ", target = 0x005114F0 },
   { offset = 0x10B, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
-  { offset = 0x115, type = "REL32", symbol = "?phase_78@StageClearRecordView@?A0x272ccd5c@@QAEHXZ", target = 0x00511460 },
+  { offset = 0x115, type = "REL32", symbol = "?stone_level_blue@PlayerRecord@th20@@QAEHXZ", target = 0x00511460 },
   { offset = 0x11E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
-  { offset = 0x128, type = "REL32", symbol = "?phase_80@StageClearRecordView@?A0x272ccd5c@@QAEHXZ", target = 0x005114A0 },
+  { offset = 0x128, type = "REL32", symbol = "?stone_level_green@PlayerRecord@th20@@QAEHXZ", target = 0x005114A0 },
   { offset = 0x131, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
-  { offset = 0x13B, type = "REL32", symbol = "?phase_7c@StageClearRecordView@?A0x272ccd5c@@QAEHXZ", target = 0x00511530 },
+  { offset = 0x13B, type = "REL32", symbol = "?stone_level_yellow@PlayerRecord@th20@@QAEHXZ", target = 0x00511530 },
   { offset = 0x183, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x188, type = "REL32", symbol = "?add_score@Session@th20@@QAEXI@Z", target = 0x00488550 },
   { offset = 0x1A2, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x005BA518 },
@@ -69281,11 +69281,11 @@ relocations = [
 ]
 
 [units.stage_clear_phase_78]
-source = "src/StageClear.cpp"
-object = "build/gpt62-dialogue-vm/StageClear.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["StageClearRecordView::phase_78"]
-symbol = "?phase_78@StageClearRecordView@?A0x272ccd5c@@QAEHXZ"
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::stone_level_blue"]
+symbol = "?stone_level_blue@PlayerRecord@th20@@QAEHXZ"
 target_address = 0x00511460
 size = 64
 relocations = [
@@ -69293,11 +69293,11 @@ relocations = [
 ]
 
 [units.stage_clear_phase_80]
-source = "src/StageClear.cpp"
-object = "build/gpt62-dialogue-vm/StageClear.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["StageClearRecordView::phase_80"]
-symbol = "?phase_80@StageClearRecordView@?A0x272ccd5c@@QAEHXZ"
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::stone_level_green"]
+symbol = "?stone_level_green@PlayerRecord@th20@@QAEHXZ"
 target_address = 0x005114A0
 size = 73
 relocations = [
@@ -69305,11 +69305,11 @@ relocations = [
 ]
 
 [units.stage_clear_phase_74]
-source = "src/StageClear.cpp"
-object = "build/gpt62-dialogue-vm/StageClear.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["StageClearRecordView::phase_74"]
-symbol = "?phase_74@StageClearRecordView@?A0x272ccd5c@@QAEHXZ"
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::stone_level_red"]
+symbol = "?stone_level_red@PlayerRecord@th20@@QAEHXZ"
 target_address = 0x005114F0
 size = 64
 relocations = [
@@ -69317,11 +69317,11 @@ relocations = [
 ]
 
 [units.stage_clear_phase_7c]
-source = "src/StageClear.cpp"
-object = "build/gpt62-dialogue-vm/StageClear.obj"
-profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["StageClearRecordView::phase_7c"]
-symbol = "?phase_7c@StageClearRecordView@?A0x272ccd5c@@QAEHXZ"
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::stone_level_yellow"]
+symbol = "?stone_level_yellow@PlayerRecord@th20@@QAEHXZ"
 target_address = 0x00511530
 size = 64
 relocations = [
@@ -73968,4 +73968,290 @@ relocations = [
   { offset = 0x14, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x19, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
   { offset = 0x1F, type = "DIR32", symbol = "?process_stone_menu@th20@@3PAVStoneMenuInf@@A", target = 0x005C6120 },
+]
+
+[units.player_record_stone_clamped_field_64]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_64"]
+symbol = "?clamped_field_64@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513EA0
+size = 64
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_stone_clamped_field_68]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_68"]
+symbol = "?clamped_field_68@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513DE0
+size = 64
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_stone_clamped_field_6c]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_6c"]
+symbol = "?clamped_field_6c@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513EE0
+size = 64
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_stone_clamped_field_70]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_field_70"]
+symbol = "?clamped_field_70@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513E20
+size = 64
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_stone_forced_stone_class]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::forced_stone_class"]
+symbol = "?forced_stone_class@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513F20
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_stone_set_forced_stone_class]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::set_forced_stone_class"]
+symbol = "?set_forced_stone_class@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00514170
+size = 78
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_record_stone_spend_stone_charge]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::spend_stone_charge"]
+symbol = "?spend_stone_charge@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00514260
+size = 75
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.stone_enemy_controller_update]
+source = "src/StoneEnemyUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneEnemyController::update"]
+symbol = "?update@StoneEnemyController@th20@@QAEXXZ"
+target_address = 0x005120D0
+size = 2183
+compare_size = 2216
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?update@StoneEnemyController@th20@@QAEXXZ", target = 0x0056AA65 },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x30, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x35, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
+  { offset = 0x43, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x59, type = "REL32", symbol = "?set_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE620 },
+  { offset = 0x61, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0x73, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0x7D, type = "REL32", symbol = "?graze_reward_active@EnemyController@th20@@QAE_NXZ", target = 0x0049BE20 },
+  { offset = 0x8C, type = "REL32", symbol = "?byte_b0_value@StoneEnemyController@th20@@QAEEXZ", target = 0x00485A40 },
+  { offset = 0x99, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x9E, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0xBB, type = "REL32", symbol = "??LTimer@th20@@QBEHH@Z", target = 0x00472040 },
+  { offset = 0xC7, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xDD, type = "REL32", symbol = "?add_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x00477F60 },
+  { offset = 0xF7, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x100, type = "REL32", symbol = "?byte_b0_value@StoneEnemyController@th20@@QAEEXZ", target = 0x00485A40 },
+  { offset = 0x112, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x11C, type = "REL32", symbol = "?clamped_field_5c@PlayerRecord@th20@@QAEHXZ", target = 0x00499520 },
+  { offset = 0x125, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x12F, type = "REL32", symbol = "?clamped_field_60@PlayerRecord@th20@@QAEHXZ", target = 0x00513E60 },
+  { offset = 0x13D, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x142, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0x150, type = "DIR32", symbol = "?native_scene_task_5c6114@th20@@3PAXA", target = 0x005C6114 },
+  { offset = 0x15F, type = "REL32", symbol = "??0EnemySpawn@th20@@QAE@XZ", target = 0x0047BB30 },
+  { offset = 0x17E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x188, type = "REL32", symbol = "?forced_stone_class@PlayerRecord@th20@@QAEHXZ", target = 0x00513F20 },
+  { offset = 0x197, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1A1, type = "REL32", symbol = "?forced_stone_class@PlayerRecord@th20@@QAEHXZ", target = 0x00513F20 },
+  { offset = 0x1C3, type = "DIR32", symbol = "$LN40", target = 0x00512958 },
+  { offset = 0x1CA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1D4, type = "REL32", symbol = "?stone_level_red@PlayerRecord@th20@@QAEHXZ", target = 0x005114F0 },
+  { offset = 0x1E0, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1EA, type = "REL32", symbol = "?stone_level_blue@PlayerRecord@th20@@QAEHXZ", target = 0x00511460 },
+  { offset = 0x1F6, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x200, type = "REL32", symbol = "?stone_level_yellow@PlayerRecord@th20@@QAEHXZ", target = 0x00511530 },
+  { offset = 0x20C, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x216, type = "REL32", symbol = "?stone_level_green@PlayerRecord@th20@@QAEHXZ", target = 0x005114A0 },
+  { offset = 0x220, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x236, type = "REL32", symbol = "?set_forced_stone_class@PlayerRecord@th20@@QAEXH@Z", target = 0x00514170 },
+  { offset = 0x243, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x24D, type = "REL32", symbol = "?clamped_field_64@PlayerRecord@th20@@QAEHXZ", target = 0x00513EA0 },
+  { offset = 0x25C, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x266, type = "REL32", symbol = "?clamped_field_64@PlayerRecord@th20@@QAEHXZ", target = 0x00513EA0 },
+  { offset = 0x273, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x27D, type = "REL32", symbol = "?stone_level_red@PlayerRecord@th20@@QAEHXZ", target = 0x005114F0 },
+  { offset = 0x28E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x298, type = "REL32", symbol = "?clamped_field_68@PlayerRecord@th20@@QAEHXZ", target = 0x00513DE0 },
+  { offset = 0x2A7, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2B1, type = "REL32", symbol = "?clamped_field_68@PlayerRecord@th20@@QAEHXZ", target = 0x00513DE0 },
+  { offset = 0x2BE, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2C8, type = "REL32", symbol = "?stone_level_blue@PlayerRecord@th20@@QAEHXZ", target = 0x00511460 },
+  { offset = 0x2D9, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2E3, type = "REL32", symbol = "?clamped_field_6c@PlayerRecord@th20@@QAEHXZ", target = 0x00513EE0 },
+  { offset = 0x2F2, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x2FC, type = "REL32", symbol = "?clamped_field_6c@PlayerRecord@th20@@QAEHXZ", target = 0x00513EE0 },
+  { offset = 0x309, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x313, type = "REL32", symbol = "?stone_level_yellow@PlayerRecord@th20@@QAEHXZ", target = 0x00511530 },
+  { offset = 0x324, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x32E, type = "REL32", symbol = "?clamped_field_70@PlayerRecord@th20@@QAEHXZ", target = 0x00513E20 },
+  { offset = 0x33D, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x347, type = "REL32", symbol = "?clamped_field_70@PlayerRecord@th20@@QAEHXZ", target = 0x00513E20 },
+  { offset = 0x354, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x35E, type = "REL32", symbol = "?stone_level_green@PlayerRecord@th20@@QAEHXZ", target = 0x005114A0 },
+  { offset = 0x36D, type = "DIR32", symbol = "?script_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x372, type = "REL32", symbol = "?signed_unit@GameRandom@th20@@QAEMXZ", target = 0x004298E0 },
+  { offset = 0x388, type = "DIR32", symbol = "__real@43100000", target = 0x00570AD4 },
+  { offset = 0x39A, type = "DIR32", symbol = "__real@42f00000", target = 0x00570AD0 },
+  { offset = 0x3B0, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x3CF, type = "DIR32", symbol = "?stone_health@?A0x7be79f42@th20@@3QAY04$$CBHA", target = 0x00573FF0 },
+  { offset = 0x3E3, type = "REL32", symbol = "?enemy_controller@th20@@YAPAUEnemyController@1@H@Z", target = 0x00478060 },
+  { offset = 0x3F6, type = "DIR32", symbol = "?stone_script@?A0x7be79f42@th20@@3PAPBDA", target = 0x005B09D8 },
+  { offset = 0x414, type = "REL32", symbol = "?create@EnemyController@th20@@QAEPAUEnemy@2@PBDABUEnemySpawn@2@PAU32@@Z", target = 0x004A8920 },
+  { offset = 0x438, type = "DIR32", symbol = "$LN41", target = 0x00512968 },
+  { offset = 0x43F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x455, type = "REL32", symbol = "?set_field_64@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE760 },
+  { offset = 0x45F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x475, type = "REL32", symbol = "?set_field_68@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE670 },
+  { offset = 0x47F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x495, type = "REL32", symbol = "?set_field_6c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE7B0 },
+  { offset = 0x49F, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x4B5, type = "REL32", symbol = "?set_field_70@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE6C0 },
+  { offset = 0x4BD, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x4CD, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x4D7, type = "REL32", symbol = "?clamped_field_60@PlayerRecord@th20@@QAEHXZ", target = 0x00513E60 },
+  { offset = 0x4F7, type = "REL32", symbol = "?spend_stone_charge@PlayerRecord@th20@@QAEXH@Z", target = 0x00514260 },
+  { offset = 0x504, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x524, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x549, type = "REL32", symbol = "?begin@?$Interpolation@M@th20@@QAEXHHABM0@Z", target = 0x00439550 },
+  { offset = 0x581, type = "REL32", symbol = "?begin@?$Interpolation@E@th20@@QAEXHHABE0@Z", target = 0x005141E0 },
+  { offset = 0x5A3, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x5CB, type = "REL32", symbol = "?begin@?$Interpolation@M@th20@@QAEXHHABM0@Z", target = 0x00439550 },
+  { offset = 0x5E9, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x5F8, type = "REL32", symbol = "?begin@?$IntrusiveList@VStoneEnemyRecord@th20@@@th20@@QAE?AV?$IntrusiveIterator@VStoneEnemyRecord@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x60A, type = "REL32", symbol = "?end@?$IntrusiveList@VStoneEnemyRecord@th20@@@th20@@QAEPAV?$IntrusiveIterator@VStoneEnemyRecord@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x61A, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x62A, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x639, type = "REL32", symbol = "?get@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAEPAV?$IntrusiveLink@VStoneEnemyRecord@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x659, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VStoneEnemyRecord@th20@@@th20@@QAEPAVStoneEnemyRecord@2@XZ", target = 0x0040C300 },
+  { offset = 0x660, type = "REL32", symbol = "?update@StoneEnemyRecord@th20@@QAEHXZ", target = 0x00512980 },
+  { offset = 0x66F, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VStoneEnemyRecord@th20@@@th20@@QAEPAVStoneEnemyRecord@2@XZ", target = 0x0040C300 },
+  { offset = 0x676, type = "REL32", symbol = "?retire@StoneEnemyRecord@th20@@QAEXXZ", target = 0x00512F30 },
+  { offset = 0x691, type = "REL32", symbol = "??1?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0x69A, type = "REL32", symbol = "?byte_b0_value@StoneEnemyController@th20@@QAEEXZ", target = 0x00485A40 },
+  { offset = 0x6BE, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+  { offset = 0x6DF, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x6EF, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x6F9, type = "REL32", symbol = "?clamped_field_60@PlayerRecord@th20@@QAEHXZ", target = 0x00513E60 },
+  { offset = 0x713, type = "REL32", symbol = "?evaluate@?$Interpolation@M@th20@@QAEMXZ", target = 0x00511CF0 },
+  { offset = 0x745, type = "REL32", symbol = "?set_field_5c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE620 },
+  { offset = 0x75E, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x769, type = "REL32", symbol = "?sample@?$Interpolation@M@th20@@QAEMXZ", target = 0x0042A110 },
+  { offset = 0x776, type = "REL32", symbol = "?sample@?$Interpolation@E@th20@@QAEEXZ", target = 0x00513710 },
+  { offset = 0x784, type = "REL32", symbol = "?sample@?$Interpolation@M@th20@@QAEMXZ", target = 0x0042A110 },
+  { offset = 0x795, type = "REL32", symbol = "?pending@?$Interpolation@M@th20@@QAE_NXZ", target = 0x00514080 },
+  { offset = 0x7B8, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x7DA, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x7EE, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x7FD, type = "REL32", symbol = "?begin@?$IntrusiveList@VStoneEnemyRecord@th20@@@th20@@QAE?AV?$IntrusiveIterator@VStoneEnemyRecord@th20@@@2@XZ", target = 0x00412280 },
+  { offset = 0x80F, type = "REL32", symbol = "?end@?$IntrusiveList@VStoneEnemyRecord@th20@@@th20@@QAEPAV?$IntrusiveIterator@VStoneEnemyRecord@th20@@@2@XZ", target = 0x00412540 },
+  { offset = 0x81F, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAEAAV12@XZ", target = 0x00411C30 },
+  { offset = 0x82F, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
+  { offset = 0x83E, type = "REL32", symbol = "?get@?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAEPAV?$IntrusiveLink@VStoneEnemyRecord@th20@@@2@XZ", target = 0x0040C300 },
+  { offset = 0x84F, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VStoneEnemyRecord@th20@@@th20@@QAEPAVStoneEnemyRecord@2@XZ", target = 0x0040C300 },
+  { offset = 0x856, type = "REL32", symbol = "?retire@StoneEnemyRecord@th20@@QAEXXZ", target = 0x00512F30 },
+  { offset = 0x868, type = "REL32", symbol = "??1?$IntrusiveIterator@VStoneEnemyRecord@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
+  { offset = 0x87F, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+  { offset = 0x888, type = "DIR32", symbol = "$LN19", target = 0x00512297 },
+  { offset = 0x88C, type = "DIR32", symbol = "$LN21", target = 0x005122AD },
+  { offset = 0x890, type = "DIR32", symbol = "$LN22", target = 0x005122C3 },
+  { offset = 0x894, type = "DIR32", symbol = "$LN23", target = 0x005122D9 },
+  { offset = 0x898, type = "DIR32", symbol = "$LN28", target = 0x0051250C },
+  { offset = 0x89C, type = "DIR32", symbol = "$LN29", target = 0x0051252C },
+  { offset = 0x8A0, type = "DIR32", symbol = "$LN30", target = 0x0051254C },
+  { offset = 0x8A4, type = "DIR32", symbol = "$LN31", target = 0x0051256C },
+]
+
+[units.stone_enemy_record_update]
+source = "src/StoneEnemyRecordUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyRecordUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneEnemyRecord::update"]
+symbol = "?update@StoneEnemyRecord@th20@@QAEHXZ"
+target_address = 0x00512980
+size = 285
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1A, type = "REL32", symbol = "?resolve@EnemyHandle@th20@@QAEPAUEnemy@2@XZ", target = 0x004AAAC0 },
+  { offset = 0x3B, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+  { offset = 0x4E, type = "REL32", symbol = "??0EffectParameters@th20@@QAE@XZ", target = 0x0047BA30 },
+  { offset = 0x5B, type = "DIR32", symbol = "?stone_effect_color@?A0x6f7543c1@th20@@3PAIA", target = 0x005B0A38 },
+  { offset = 0x64, type = "REL32", symbol = "??4PackedColor@th20@@QAEII@Z", target = 0x0045D650 },
+  { offset = 0x69, type = "DIR32", symbol = "?script_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x6E, type = "REL32", symbol = "?next@GameRandom@th20@@QAEIXZ", target = 0x00423EE0 },
+  { offset = 0x85, type = "DIR32", symbol = "?script_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0x8A, type = "REL32", symbol = "?next@GameRandom@th20@@QAEIXZ", target = 0x00423EE0 },
+  { offset = 0xA1, type = "DIR32", symbol = "?script_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
+  { offset = 0xA6, type = "REL32", symbol = "?next@GameRandom@th20@@QAEIXZ", target = 0x00423EE0 },
+  { offset = 0xC3, type = "REL32", symbol = "?position@EnemyHandle@th20@@QAEABUVector3@2@XZ", target = 0x004AADB0 },
+  { offset = 0xDB, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInfo@1@H@Z", target = 0x00437520 },
+  { offset = 0xF5, type = "REL32", symbol = "?spawn_effect@EffectInfo@th20@@QAE?AUAnimationHandle@2@HABUEffectParameters@2@PAVAnimation@2@@Z", target = 0x0049DB70 },
+  { offset = 0x109, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x115, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.stone_enemy_record_retire]
+source = "src/StoneEnemyRecordUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyRecordUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::StoneEnemyRecord::retire"]
+symbol = "?retire@StoneEnemyRecord@th20@@QAEXXZ"
+target_address = 0x00512F30
+size = 46
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?detach@?$IntrusiveLink@VStoneEnemyRecord@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+  { offset = 0x16, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x20, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x25, type = "REL32", symbol = "??$release_object@VStoneEnemyRecord@th20@@@DiagnosticAllocator@th20@@QAEXPAVStoneEnemyRecord@1@@Z", target = 0x00413B70 },
+]
+
+[units.stone_charge_interpolation_pending]
+source = "src/Interpolation.cpp"
+object = "build/gpt61-player-state-canonical/Interpolation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Interpolation<float>::pending"]
+symbol = "?pending@?$Interpolation@M@th20@@QAE_NXZ"
+target_address = 0x00514080
+size = 37
+relocations = [
+  { offset = 0x1D, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
 ]

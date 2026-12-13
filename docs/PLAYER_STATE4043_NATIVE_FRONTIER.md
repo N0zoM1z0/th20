@@ -2,11 +2,10 @@
 
 The native function at `0x004F7430` is the Player state-frame owner. It
 selects seven states and then updates common timers, presentation, shots and
-feedback. The complete maintained C++ source reproduces all 3,256 ordinary
-bytes of its 4,072B contribution, excluding 204 relocation fields. It is
-**not accepted as exact**: complete independent relocation bindings remain
-open. Source presence is recorded for
-[`PlayerStateFrame4043.cpp`](../src/PlayerStateFrame4043.cpp).
+feedback. [`PlayerStateFrame4043.cpp`](../src/PlayerStateFrame4043.cpp) now
+matches the full 4,072-byte contribution, including 204 relocation fields.
+See [the canonical closure](#complete-ordinary-coff-resolution) for the final
+bindings; the earlier experiments below describe how the body converged.
 
 The locked target is Japanese TH20 v1.00a Steamless, SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
@@ -97,7 +96,7 @@ newly inferred member interfaces. C++17 did not change the earlier spill
 candidate. Forcing C++17 library features into C++14 failed to compile and
 was rejected. Reuse the retained controls.
 
-## Independent binding frontier and next work
+## Earlier independent binding frontier
 
 The reviewed interfaces are now in nine maintained headers. Fourteen helper
 definitions match complete native extents; thirteen introduce new physical

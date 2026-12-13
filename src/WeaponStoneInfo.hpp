@@ -6,7 +6,7 @@
 #include "AnimationFile.hpp"
 #include "OverlayCounter.hpp"
 namespace th20 {
-struct StoneEnemyRecord;
+class StoneEnemyRecord;
 struct StoneEnemyController {
     IntrusiveList<StoneEnemyRecord> records;
     Timer timer_18, timer_28;
@@ -15,6 +15,7 @@ struct StoneEnemyController {
     FloatInterpolation scalar_84;
     std::uint8_t byte_b0;
     void add_record(std::int32_t enemy_handle, std::int32_t player_index);
+    void update();
     StoneEnemyController();
     ~StoneEnemyController();
     std::uint8_t byte_b0_value();
