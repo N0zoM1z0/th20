@@ -2189,3 +2189,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Screen task destruction](SCREEN_DESTRUCTION.md) — derived destructor and compiler deleting wrapper.
 
 - [Animation Y properties](ANIMATION_Y_PROPERTIES_EXACT.md) — complete ordinary COFF comparisons for the rotation, scale and forwarding members.
+
+- [Archive catalog lifetime](ARCHIVE_CATALOG_LIFETIME.md) — native array allocation/release, entry and owner destruction, and catalog traversal.

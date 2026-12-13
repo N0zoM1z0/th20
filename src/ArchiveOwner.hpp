@@ -9,7 +9,7 @@ namespace th20 {
 // spellings remain inferred; names use the C heap. A cursor word advance reads
 // its new position even when the caller discards the result: guard is required.
 struct ArchiveEntry {
-    ArchiveEntry():name(nullptr),offset(0),decoded_size(0),field_0c(0) {}
+    ArchiveEntry() noexcept:name(nullptr),offset(0),decoded_size(0),field_0c(0) {}
     ~ArchiveEntry() { if (name) TH20_RELEASE_BYTES_AND_RESET(name); }
     char* name;
     std::int32_t offset,decoded_size,field_0c;
@@ -30,6 +30,7 @@ extern const char* archive_read_mode;
 extern std::uint32_t archive_seek_start;
 struct ArchiveOwner {
     ArchiveOwner():entries(nullptr),count(0),filename(nullptr),stream(nullptr) {}
+    ~ArchiveOwner();
     char* duplicate_name(const char* name);
     bool load_catalog(const char* name);
     void close();

@@ -3687,3 +3687,12 @@ ScreenInf::scalar_deleting_destructor,0x00423620,function
 th20::Animation::set_rotation_y,0x004504F0,function
 th20::Animation::set_rotation_y_forward,0x004504C0,function
 th20::Animation::set_scale_y,0x004777C0,function
+th20::DiagnosticAllocator::release_array<ArchiveEntry>,0x00539AB0,function
+th20::DiagnosticAllocator::release_object<Pbg::File>,0x00539B20,function
+th20::DiagnosticAllocator::allocate_array<ArchiveEntry>,0x00539B90,function
+th20::ArchiveEntry::vector_deleting_destructor,0x00539DB0,function
+th20::ArchiveCatalogCursor::advance_word,0x0053A650,function
+th20::ArchiveCatalogCursor::advance_name,0x0053A680,function
+th20::ArchiveEntry::~ArchiveEntry,0x00539CF0,function
+th20::ArchiveOwner::~ArchiveOwner,0x00539D60,function
+std::destroy_at<Pbg::File>,0x00539CD0,function

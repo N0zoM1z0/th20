@@ -3685,3 +3685,12 @@ ScreenInf::scalar_deleting_destructor
 th20::Animation::set_rotation_y
 th20::Animation::set_rotation_y_forward
 th20::Animation::set_scale_y
+th20::DiagnosticAllocator::release_array<ArchiveEntry>
+th20::DiagnosticAllocator::release_object<Pbg::File>
+th20::DiagnosticAllocator::allocate_array<ArchiveEntry>
+th20::ArchiveEntry::vector_deleting_destructor
+th20::ArchiveCatalogCursor::advance_word
+th20::ArchiveCatalogCursor::advance_name
+th20::ArchiveEntry::~ArchiveEntry
+th20::ArchiveOwner::~ArchiveOwner
+std::destroy_at<Pbg::File>

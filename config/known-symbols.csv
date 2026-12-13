@@ -2109,3 +2109,12 @@ address,name,module,confidence,evidence
 0x0044BD70,th20::AnimationHandle::apply_previous_file_sprite,AnimationHandle,high,docs/ANIMATION_HANDLE_PREVIOUS_FILE_SPRITE.md
 0x004234A0,ScreenInf::~ScreenInf,Screen,high,docs/SCREEN_DESTRUCTION.md
 0x00423620,ScreenInf::scalar_deleting_destructor,Screen,high,docs/SCREEN_DESTRUCTION.md
+0x00539AB0,th20::DiagnosticAllocator::release_array<ArchiveEntry>,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x00539B20,th20::DiagnosticAllocator::release_object<Pbg::File>,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x00539B90,th20::DiagnosticAllocator::allocate_array<ArchiveEntry>,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x00539DB0,th20::ArchiveEntry::vector_deleting_destructor,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x0053A650,th20::ArchiveCatalogCursor::advance_word,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x0053A680,th20::ArchiveCatalogCursor::advance_name,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x00539CF0,th20::ArchiveEntry::~ArchiveEntry,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x00539D60,th20::ArchiveOwner::~ArchiveOwner,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x00539CD0,std::destroy_at<Pbg::File>,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md

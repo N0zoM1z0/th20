@@ -6,6 +6,8 @@
 #include "CaseInsensitiveCrt.hpp"
 
 namespace th20 {
+ArchiveOwner::~ArchiveOwner() { close(); }
+
 char* ArchiveOwner::duplicate_name(const char* name) {
     std::int32_t size=std::strlen(name)+1;
     auto* copy=static_cast<char*>(process_allocator->allocate_bytes(size,"D:\\cygwin\\home\\zun\\prog\\th20\\src\\pack\\_ArcMngr.cpp:422 char"));

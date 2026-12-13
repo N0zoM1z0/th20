@@ -82028,3 +82028,146 @@ relocations = [
   { offset = 0x2bc, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x423540 },
   { offset = 0x2d6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
 ]
+
+[units.archive_release_entries]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::DiagnosticAllocator::release_array<ArchiveEntry>"]
+symbol = "??$release_array@UArchiveEntry@th20@@@DiagnosticAllocator@th20@@QAEXPAUArchiveEntry@1@@Z"
+target_address = 0x00539AB0
+size = 108
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x1e, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x5c0240 },
+  { offset = 0x23, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x40c310 },
+  { offset = 0x2c, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x40b730 },
+  { offset = 0x43, type = "REL32", symbol = "??_EArchiveEntry@th20@@QAEPAXI@Z", target = 0x539db0 },
+  { offset = 0x57, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x40b900 },
+  { offset = 0x62, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.archive_release_file]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::DiagnosticAllocator::release_object<Pbg::File>"]
+symbol = "??$release_object@VFile@Pbg@@@DiagnosticAllocator@th20@@QAEXPAVFile@Pbg@@@Z"
+target_address = 0x00539B20
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VFile@Pbg@@@std@@YAXQAVFile@Pbg@@@Z", target = 0x539cd0 },
+  { offset = 0x2a, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x5c0240 },
+  { offset = 0x2f, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x40c310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x40b730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x5429fc },
+  { offset = 0x4c, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x40b900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.archive_allocate_entries]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::DiagnosticAllocator::allocate_array<ArchiveEntry>"]
+symbol = "??$allocate_array@UArchiveEntry@th20@@@DiagnosticAllocator@th20@@QAEPAUArchiveEntry@1@PBDH@Z"
+target_address = 0x00539B90
+size = 235
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_array@UArchiveEntry@th20@@@DiagnosticAllocator@th20@@QAEPAUArchiveEntry@1@PBDH@Z", target = 0x56828d },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x5c0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x40c310 },
+  { offset = 0x3c, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x40b730 },
+  { offset = 0x6c, type = "REL32", symbol = "??_U@YAPAXI@Z", target = 0x542a01 },
+  { offset = 0x85, type = "DIR32", symbol = "??1ArchiveEntry@th20@@QAE@XZ", target = 0x539cf0 },
+  { offset = 0x8a, type = "DIR32", symbol = "??0ArchiveEntry@th20@@QAE@XZ", target = 0x40de30 },
+  { offset = 0x9c, type = "REL32", symbol = "??_L@YGXPAXIIP6EX0@Z1@Z", target = 0x542eaf },
+  { offset = 0xc9, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x40b900 },
+  { offset = 0xe1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.archive_entry_vector_delete]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ArchiveEntry::vector_deleting_destructor"]
+symbol = "??_EArchiveEntry@th20@@QAEPAXI@Z"
+target_address = 0x00539DB0
+size = 163
+compare_size = 168
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??_EArchiveEntry@th20@@QAEPAXI@Z", target = 0x567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2f, type = "DIR32", symbol = "??1ArchiveEntry@th20@@QAE@XZ", target = 0x539cf0 },
+  { offset = 0x41, type = "REL32", symbol = "??_M@YGXPAXIIP6EX0@Z@Z", target = 0x542f23 },
+  { offset = 0x62, type = "REL32", symbol = "??_V@YAXPAXI@Z", target = 0x54303b },
+  { offset = 0x75, type = "REL32", symbol = "??1ArchiveEntry@th20@@QAE@XZ", target = 0x539cf0 },
+  { offset = 0x88, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x54278d },
+]
+
+[units.archive_catalog_advance_word]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ArchiveCatalogCursor::advance_word"]
+symbol = "?advance_word@ArchiveCatalogCursor@th20@@QAEIXZ"
+target_address = 0x0053A650
+size = 37
+relocations = [
+]
+
+[units.archive_catalog_advance_name]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ArchiveCatalogCursor::advance_name"]
+symbol = "?advance_name@ArchiveCatalogCursor@th20@@QAEPADXZ"
+target_address = 0x0053A680
+size = 103
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "_strlen", target = 0x54fe20 },
+]
+
+[units.archive_entry_destructor]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ArchiveEntry::~ArchiveEntry"]
+symbol = "??1ArchiveEntry@th20@@QAE@XZ"
+target_address = 0x00539CF0
+size = 95
+compare_size = 100
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1ArchiveEntry@th20@@QAE@XZ", target = 0x567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x3e, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x5b8894 },
+  { offset = 0x43, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x41f670 },
+]
+
+[units.archive_owner_destructor]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ArchiveOwner::~ArchiveOwner"]
+symbol = "??1ArchiveOwner@th20@@QAE@XZ"
+target_address = 0x00539D60
+size = 62
+compare_size = 67
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1ArchiveOwner@th20@@QAE@XZ", target = 0x567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2a, type = "REL32", symbol = "?close@ArchiveOwner@th20@@QAEXXZ", target = 0x53a170 },
+]
+
+[units.archive_file_destroy_at]
+source = "src/ArchiveOwner.cpp"
+object = "build/core141-canonical/ArchiveOwner.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["std::destroy_at<Pbg::File>"]
+symbol = "??$destroy_at@VFile@Pbg@@@std@@YAXQAVFile@Pbg@@@Z"
+target_address = 0x00539CD0
+size = 28
+relocations = [
+]
