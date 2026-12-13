@@ -2259,3 +2259,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Glyph queue static lifetime](GLYPH_QUEUE_STATIC_LIFETIME.md) — actual global PMR list and full sentinel/cleanup contributions.
 
 - [Diagnostic log static lifetime](DIAGNOSTIC_LOG_STATIC_LIFETIME.md) — real process log definition and original constructor/exit chain.
+
+- [SDK sample and chrono/guard origins](ORIGIN_SDK_SAMPLE_CHRONO_AND_GUARD_REVIEW.md) — independent SDK source lineage and complete provider controls.
