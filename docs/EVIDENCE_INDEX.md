@@ -2307,3 +2307,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Actual renderer classification owner](RENDERER_CLASSIFICATION_REAL_OWNER.md) — real group lists and render state, typed callbacks and complete compiler array lifetime.
 
 - [Actual renderer spawn owner](RENDERER_SPAWN_REAL_OWNER.md) — typed generation, group enqueue, spawn/child and detachment operations.
+
+- [Effect callback class-key allocation recovery](EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md) — seven complete private allocator bodies and EH contributions; actual native base-class key.
