@@ -16,6 +16,9 @@ namespace th20::trophy_text {
 Message::Message() noexcept : id(0) {}
 
 void store_encoded(std::uint8_t* destination, std::pmr::string line) {
+    // Original loop counts encoded bytes, including the terminator.
+    // The count has no consumer in this release build.
+    [[maybe_unused]] std::uint32_t bytes_written = 0;
     const auto* source = reinterpret_cast<const std::uint8_t*>(&line[0]);
     std::uint8_t key = 0x77;
     std::uint8_t increment = 7;
@@ -23,9 +26,10 @@ void store_encoded(std::uint8_t* destination, std::pmr::string line) {
     do {
         value = *source;
         *destination = *source ^ key;
+        ++bytes_written;
         ++source;
         ++destination;
-        key += increment;
+        key = static_cast<std::uint8_t>(key + increment);
         increment += 0x10;
     } while (value != 0);
 }

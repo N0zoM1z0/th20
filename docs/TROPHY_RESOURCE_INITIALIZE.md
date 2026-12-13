@@ -38,3 +38,14 @@ clears the message pointer. The typed array deletion is byte-identical
 to the already accepted 120-byte physical allocator body at 0x0040D840;
 it is not counted a second time. The trophy notification task's own
 lifetime and callback implementation are separate frontiers.
+
+## Complete text encoder
+
+The native 130-byte encoder at 0x0052F100 now matches. It initializes a
+local byte count and increments it at 0x0052F13B for each encoded byte,
+including the terminator. The count has no later consumer, but is actual
+observed loop bookkeeping, not a synthetic runtime condition. The explicit
+unsigned-byte key addition preserves the original operand order. Both
+PMR string calls bind to existing native members. The complete 1,308-byte
+resource initializer and the array allocation/release contributions retain
+their previous exactness.
