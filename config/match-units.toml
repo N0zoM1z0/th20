@@ -83026,3 +83026,39 @@ relocations = [
   { offset = 0x65e, type = "REL32", symbol = "?update_strips@RenderMesh@th20@@QAEXXZ", target = 0x49ddc0 },
   { offset = 0x669, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
 ]
+
+[units.practice_spell_set_table]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::set_practice_spell"]
+symbol = "?set_practice_spell@PlayerTable@th20@@QAEXH@Z"
+target_address = 0x0050A820
+size = 78
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x471170 },
+]
+
+[units.practice_spell_set_session]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_practice_spell"]
+symbol = "?set_practice_spell@Session@th20@@QAEXH@Z"
+target_address = 0x0050A7F0
+size = 39
+relocations = [
+  { offset = 0x1c, type = "REL32", symbol = "?set_practice_spell@PlayerTable@th20@@QAEXH@Z", target = 0x50a820 },
+]
+
+[units.session_set_field_70]
+source = "src/Session.cpp"
+object = "build/gpt61-player-state-canonical/Session.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_field_70"]
+symbol = "?set_field_70@Session@th20@@QAEXH@Z"
+target_address = 0x0050A4A0
+size = 42
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?set_practice_spell@Session@th20@@QAEXH@Z", target = 0x50a7f0 },
+]

@@ -2195,3 +2195,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Game loading leaves](GAME_LOADING_LEAVES.md) — native delay predicate and flag assignment.
 
 - [EnemyInf allocation](ENEMY_INF_ALLOCATION.md) — native scalar factory from the shared template.
+
+- [Session practice spell](SESSION_PRACTICE_SPELL.md) — native clamped assignment and mode transition.

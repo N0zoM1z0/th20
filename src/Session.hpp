@@ -53,6 +53,7 @@ struct PlayerTable {
     void set_field_1fc(std::int32_t value);
     std::int32_t clamped_field_1fc();
     std::int32_t clamped_field_1f4();
+    void set_practice_spell(std::int32_t spell);
     std::int32_t clamped_field_204();
     std::int32_t clamped_field_208();
 };
