@@ -3241,3 +3241,7 @@ th20::ReplayInputChunk::auxiliary_size
 th20::ReplayInputChunk::buttons_size
 th20::NativeFrameDeviceClockView::replay_slowdown
 th20::ReplayRecord::append_chunk
+th20::TitleInf::scan_replay_files
+th20::load_title_replays
+th20::TitleInf::update_replay_list
+th20::ReplayRecord::source_path

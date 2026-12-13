@@ -5290,11 +5290,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051F220,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title render dispatch selects the original screen from state +0x18; complete 175-byte body; original call at 0x0052C216 in 0x0052C210.
 0x0051F310,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title input samples the original DirectInput keyboard and reacquires on failure; complete 168-byte body; original call at 0x0052521A in 0x00524C10.
 0x0051F3C0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 202-byte body; 'title.anm' at original operand 0x0051F3FB, call 0x0051F408 to 0x0044EE50."
-0x0051F490,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 841-byte body; 'th20_%.2d.rpy' at original operand 0x0051F4F0, call 0x0051F4FB to 0x0041F220; EH 0x0056AF0B."
+0x0051F490,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
 0x0051F7E0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 163-byte body; receiver 0x005C4D40 loaded at 0x0051F873, call site 0x0051F878, th20::Graphics::request_scene."
 0x0051F890,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1165-byte body; 'musiccmt.txt' at original operand 0x0051F8C5, call 0x0051F8CA to 0x00410AA0; EH 0x0056AF60."
 0x0051FD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00574FC0; complete 54-byte body.
-0x0051FD60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051FD60,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
 0x0051FD80,authored,TitleTrophyState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; TitleInf member: calls TitleInf::send_event_2/send_event_3 on its receiver and reads TitleInf +0x394/+0x58E4; original calls at 0x00527F85 and 0x005280A6 in 0x00527F00; complete 291-byte body.
 0x0051FEB0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1543-byte body; receiver 0x005C0698 loaded at 0x00520203, call 0x00520209 to th20::AsciiInf::set_color at 0x00470AD0."
 0x005204C0,authored,TitleTrophyState,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; TitleInf mode-17 help substate: creates the help task (game/help.cpp, 0x004BFC70) and returns to mode 1 when it finishes; dispatched by update_frame 0x0051E3C0; complete 268-byte body."
@@ -5305,7 +5305,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00521BC0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2047-byte body; receiver 0x005BA830 loaded at 0x00522039, call 0x0052203E to th20::SoundInf::request_effect at 0x00426D70; table 0x005223C0 (5 slots)."
 0x005223E0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 2604-byte body; receiver 0x005BA830 loaded at 0x005228EC, call 0x005228F1 to th20::SoundInf::request_effect at 0x00426D70; table 0x00522E0C (4 slots)."
 0x00522E20,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1559-byte body; receiver 0x005C0698 loaded at 0x00522E7A, call 0x00522E80 to th20::AsciiInf::set_alignment at 0x004B8620."
-0x00523440,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3189-byte body; receiver 0x005BA830 loaded at 0x005237AA, call 0x005237AF to th20::SoundInf::request_effect at 0x00426D70; table 0x005240B8 (6 slots)."
+0x00523440,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
 0x005240D0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 2877-byte body; receiver 0x005C0698 loaded at 0x005241A7, call 0x005241AD to th20::AsciiInf::set_color at 0x00470AD0."
 0x00524C10,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3019-byte body; receiver 0x005BA830 loaded at 0x00524EE8, call 0x00524EED to th20::SoundInf::request_effect at 0x00426D70; table 0x005257DC (4 slots)."
 0x005257F0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3502-byte body; receiver 0x005C0698 loaded at 0x00525855, call 0x0052585B to th20::AsciiInf::set_alignment at 0x004B8620."
@@ -5335,7 +5335,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052C2A0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; InputInf returns the original keyboard-device pointer at +0x2E10; complete 20-byte body; original call at 0x0051F33A in 0x0051F310.
 0x0052C2C0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the +0x7C counter used by the title state; complete 17-byte body; original call at 0x0051E492 in 0x0051E3C0.
 0x0052C2E0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the title timer at +0x80; complete 20-byte body; original call at 0x0051E4BF in 0x0051E3C0.
-0x0052C300,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; title selection exposes the selected record subobject at +0x260; complete 19-byte body; original call at 0x00523E01 in 0x00523440.
+0x0052C300,authored,ReplayRecords,authored,high,docs/TITLE_REPLAY_LIST.md
 0x0052C320,authored,TitleTrophyState,authored,high,"docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager copies the saved metadata, accesses the indexed value and marks the metadata updated; complete 184-byte body; original call at 0x0052A0C1 in 0x00529E80; handler 0x005676ED."
 0x0052C3E0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the saved title-state selector at +0x2BC; complete 20-byte body; original call at 0x0051E8A4 in 0x0051E3C0.
 0x0052C400,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; title rendering obtains a 64-bit value from the first embedded record; complete 27-byte body; original call at 0x00524AFB in 0x005240D0.

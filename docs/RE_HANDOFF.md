@@ -8,7 +8,9 @@ chunks before binding the read path.
 
 ## Latest verified checkpoints
 
-- [Replay record writer](REPLAY_RECORD_WRITE.md) and its recording-buffer helpers
+- [Title replay browser and scanner](TITLE_REPLAY_LIST.md) are exact. Eight affected
+  providers passed 68 comparisons; the six-entry table and scan unwind also match.
+- `3c39ba6e`: [Replay record writer](REPLAY_RECORD_WRITE.md) and its recording-buffer helpers
   are exact. The two new providers and actual consumers of both changed headers
   passed 82 comparisons across 15 objects. Writer and allocation unwind also matched.
 - `cf8a612a`: [Title replay-save update](TITLE_REPLAY_SAVE.md) and replay summary capture

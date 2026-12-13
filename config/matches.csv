@@ -2688,3 +2688,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A1A0,th20::ReplayInputChunk::buttons_size,53,matching,100.00,replay_chunk_buttons_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A1E0,th20::NativeFrameDeviceClockView::replay_slowdown,61,matching,100.00,replay_slowdown,docs/REPLAY_RECORD_WRITE.md
 0x0050A2E0,th20::ReplayRecord::append_chunk,94,matching,100.00,replay_append_chunk,docs/REPLAY_RECORD_WRITE.md
+0x0051F490,th20::TitleInf::scan_replay_files,841,matching,100.00,title_scan_replay_files,docs/TITLE_REPLAY_LIST.md
+0x0051FD60,th20::load_title_replays,18,matching,100.00,title_replay_file_worker,docs/TITLE_REPLAY_LIST.md
+0x00523440,th20::TitleInf::update_replay_list,3189,matching,100.00,title_update_replay_list,docs/TITLE_REPLAY_LIST.md
+0x0052C300,th20::ReplayRecord::source_path,19,matching,100.00,replay_source_path,docs/TITLE_REPLAY_LIST.md

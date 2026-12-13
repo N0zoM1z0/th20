@@ -14,7 +14,8 @@ Matched: the small members (`set_mode`, `set_substate`, `spawn_handle`,
 `0x0051F220`), every draw used by `draw_frame`, the background wave, and these update
 substates: main menu, options, help, difficulty, character, stone select, practice
 select, spell select, spell practice, music room, three-option and resume menus.
-The [replay-save update](TITLE_REPLAY_SAVE.md) now also matches in its own provider.
+The [replay-save update](TITLE_REPLAY_SAVE.md) and the [replay browser and scanner](TITLE_REPLAY_LIST.md)
+also match in separate providers.
 
 Pending update substates. Each is declared in `TitleInf.hpp` and bound by address
 in the dispatcher. Blockers are the callees with no declaration yet:
@@ -22,7 +23,6 @@ in the dispatcher. Blockers are the callees with no declaration yet:
 | Address | Substate | Unresolved callees |
 | --- | --- | --- |
 | `0x005223E0` | `update_score_entry` (2,604 bytes) | `0x0052CE80`, `0x004E1FD0`, `0x0050F170` |
-| `0x00523440` | `update_replay_list` (3,189 bytes) | `0x0052C220` (calls the string helper `0x00425A00`), `0x0052C300` |
 | `0x00524C10` | `update_player_data` (3,019 bytes) | `0x0052CE80`, `0x004886B0` |
 | `0x0052A8A0` | `update_achievements` (3,017 bytes) | `0x004A1010`, `0x004DEC30`, `0x004DEC50` |
 

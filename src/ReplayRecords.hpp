@@ -120,6 +120,7 @@ struct ReplayRecord : TaskInfo {
     ReplayStageState* stage(std::int32_t index);
     // The four characters at +0x267, as a NUL-terminated shared buffer.
     char* version_text();
+    const char* source_path();
     std::int32_t capture_session(std::int32_t stage_code);
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
 };

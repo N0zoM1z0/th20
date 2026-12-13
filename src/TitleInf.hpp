@@ -66,7 +66,9 @@ public:
         std::uint32_t restart_music : 1;
         // Set when the title is entered for the first time.
         std::uint32_t first_entry : 1;
-        std::uint32_t unresolved : 30;
+        std::uint32_t replay_selection_closing : 1;
+        std::uint32_t replay_loader_done : 1;
+        std::uint32_t unresolved : 28;
     } title_flags;
     std::int32_t confirmed_selection;
     // Spell-select row saved when a row is confirmed.
@@ -144,9 +146,9 @@ public:
     std::int32_t update_music_room();
     std::int32_t update_spell_practice();
     std::int32_t update_help();
-    // Pending bodies, bound by address in update_frame (see
-    // docs/TITLE_INF_RECONSTRUCTION.md for their blockers).
     std::int32_t update_replay_list();
+    void scan_replay_files();
+    // Pending menu updates, bound by address in update_frame.
     std::int32_t update_player_data();
     std::int32_t update_score_entry();
     std::int32_t update_replay_save();

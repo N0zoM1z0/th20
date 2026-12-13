@@ -3243,3 +3243,7 @@ th20::ReplayInputChunk::auxiliary_size,0x0050A170,FUNCTION
 th20::ReplayInputChunk::buttons_size,0x0050A1A0,FUNCTION
 th20::NativeFrameDeviceClockView::replay_slowdown,0x0050A1E0,FUNCTION
 th20::ReplayRecord::append_chunk,0x0050A2E0,FUNCTION
+th20::TitleInf::scan_replay_files,0x0051F490,FUNCTION
+th20::load_title_replays,0x0051FD60,FUNCTION
+th20::TitleInf::update_replay_list,0x00523440,FUNCTION
+th20::ReplayRecord::source_path,0x0052C300,FUNCTION
