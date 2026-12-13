@@ -2147,3 +2147,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [ECL include resources](ECL_INCLUDE_RESOURCES.md) — ANIM/ECLI parser, renderer filename search and controller slot publication.
 
 - [Green second-variant stone phase routines](STONE_GREEN_SECOND_PHASE.md)
+- [Shared stone weapon behavior](WEAPON_BASE_BEHAVIOR.md) — native phase duration, base virtual members and shooting gates.

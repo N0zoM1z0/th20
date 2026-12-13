@@ -184,6 +184,7 @@ struct PlayerRecord {
     void set_field_a4(std::uint8_t value);
     void set_field_a5(std::uint8_t value);
     void set_field_a8(std::int32_t value);
+    std::int32_t clamped_phase_bonus();
     void set_field_b0(std::uint8_t value);
     void set_field_44(std::int32_t value);
     void set_field_3c(std::int32_t value);

@@ -3487,3 +3487,14 @@ StoneGreenMarisa2Inf::start_phase,0x00532030,function
 StoneGreenMarisa2Inf::update_phase,0x00531E80,function
 StoneGreenMarisa2Inf::phase_position,0x005321A0,function
 StoneGreenMarisa2Inf::start_phase::animation_callback,0x00531D30,function
+th20::PlayerRecord::clamped_phase_bonus,0x005342B0,function
+th20::weapon_phase_duration,0x00534260,function
+th20::weapon_shooting_suppressed,0x00530520,function
+th20::Weapon::reset,0x0052FB80,function
+th20::Weapon::update_passive,0x0052FB60,function
+th20::Weapon::end_phase,0x00532F20,function
+th20::Weapon::shot_script_index,0x00534180,function
+th20::Weapon::phase_active,0x00530500,function
+th20::Weapon::unfocused_shooting,0x005343B0,function
+th20::Weapon::focused_shooting,0x00534320,function
+th20::Weapon::passive_active,0x00530540,function

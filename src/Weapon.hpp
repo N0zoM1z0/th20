@@ -35,10 +35,10 @@ public:
     virtual int cancel_phase();
     virtual const Vector3* phase_position();
     virtual int shot_script_index();
-    virtual bool phase_active();
+    virtual std::uint8_t phase_active();
     virtual bool unfocused_shooting();
     virtual bool focused_shooting();
-    virtual bool passive_active();
+    virtual std::uint8_t passive_active();
     std::int32_t stone_id,field_08,role;
     std::uint32_t field_10;
     Timer timer_14,timer_24;

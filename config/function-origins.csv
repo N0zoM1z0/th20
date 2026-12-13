@@ -5480,8 +5480,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052FA40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; DiagnosticAllocator::allocate_object<StoneBlueReimuInf>, game typed factory; complete 135-byte body; call at 0x005305FE in 0x005305F0; vtable 0x0057588C; original label weaponblue.cpp:39 at 0x005305F3; handler 0x00567F24."
 0x0052FAD0,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBaseInf::constructor, game base constructor initializes both embedded timers; complete 99-byte body; call at 0x0052FB4A in 0x0052FB40; vtable 0x00575810."
 0x0052FB40,game-user,WeaponStoneLifetime,authored,high,"docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; StoneBlueReimuInf::constructor, concrete game constructor; complete 31-byte body; call at 0x0052FA95 in 0x0052FA40; vtable 0x0057588C; original label weaponblue.cpp:39 at 0x005305F3."
-0x0052FB60,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x48 at 0x00575858; complete 18-byte body.
-0x0052FB80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x0 at 0x00575810; complete 51-byte body.
+0x0052FB60,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x48 at 0x00575858; complete 18-byte body.
+0x0052FB80,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x0 at 0x00575810; complete 51-byte body.
 0x0052FBC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0052FBD0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x8 at 0x00575894; complete 174-byte body.
 0x0052FC80,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x28 at 0x005758B4; complete 134-byte body.
@@ -5495,9 +5495,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005301C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x14 at 0x005758A0; complete 384-byte body and four owned switch pointers.
 0x00530350,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00530370,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x18 at 0x005758A4; complete 384-byte body and four owned switch pointers.
-0x00530500,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x68 at 0x00575878; complete 18-byte body.
-0x00530520,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00530540,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x74 at 0x00575884; complete 18-byte body.
+0x00530500,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x68 at 0x00575878; complete 18-byte body.
+0x00530520,authored,weapon_shooting_suppressed,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.
+0x00530540,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x74 at 0x00575884; complete 18-byte body.
 0x00530560,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x74 at 0x00575900; complete 24-byte body.
 0x00530580,unknown,WeaponStone,review,unknown,GPT61/WEAPON-STONE-ACTIVATION-01; docs/WEAPON_STONE_ACTIVATION_FRONTIER.md
 0x005305A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5588,7 +5588,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00532AB0,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x00532AE0,compiler,CxxRuntime,exclude,high,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md
 0x00532B20,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-FRAME-01; docs/WEAPON_STONE_FRAME_EXACT.md
-0x00532F20,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x58 at 0x00575868; complete 20-byte body.
+0x00532F20,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x58 at 0x00575868; complete 20-byte body.
 0x00532F40,authored,WeaponStoneInfo,authored,high,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
 0x00532FB0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-INITIALIZE-01; docs/WEAPON_STONE_INITIALIZATION_EXACT.md
 0x005330A0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-OUTER-FRAME-01; docs/PLAYER_SHOT_CONTROLLER_FRAME.md
@@ -5605,14 +5605,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00534080,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x00534110,authored,Context,authored,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00534130,authored,WeaponStoneOptions,authored,high,CORE/EXACT-326; docs/WEAPON_STONE_OPTION_DISPATCH_EXACT_RECONSTRUCTION.md; full original WeaponStone option virtual flow
-0x00534180,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x64 at 0x00575874; complete 134-byte body.
+0x00534180,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x64 at 0x00575874; complete 134-byte body.
 0x00534210,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
-0x00534260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005342B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00534260,authored,weapon_phase_duration,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.
+0x005342B0,authored,PlayerRecord,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.
 0x00534300,game-user,GameController,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained game_controller_flag6 agrees over the complete 26-byte body; original call at 0x00532B38 in 0x00532B20.
-0x00534320,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x70 at 0x00575880; complete 111-byte body.
+0x00534320,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x70 at 0x00575880; complete 111-byte body.
 0x00534390,authored,PlayerRecord,authored,high,CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md Returns the raw unsigned byte at PlayerRecord +0xA4. All 21 bytes match.
-0x005343B0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x6C at 0x0057587C; complete 111-byte body.
+0x005343B0,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x6C at 0x0057587C; complete 111-byte body.
 0x00534420,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
 0x005344B0,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 22-byte body; original PlayerRecord caller at 0x00534757.
 0x005344D0,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md

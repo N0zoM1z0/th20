@@ -1912,3 +1912,14 @@ address,name,module,confidence,evidence
 0x00531E80,StoneGreenMarisa2Inf::update_phase,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x005321A0,StoneGreenMarisa2Inf::phase_position,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00531D30,StoneGreenMarisa2Inf::start_phase::animation_callback,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x005342B0,th20::PlayerRecord::clamped_phase_bonus,PlayerRecord,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00534260,th20::weapon_phase_duration,weapon_phase_duration,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00530520,th20::weapon_shooting_suppressed,weapon_shooting_suppressed,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x0052FB80,th20::Weapon::reset,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x0052FB60,th20::Weapon::update_passive,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00532F20,th20::Weapon::end_phase,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00534180,th20::Weapon::shot_script_index,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00530500,th20::Weapon::phase_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x005343B0,th20::Weapon::unfocused_shooting,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00534320,th20::Weapon::focused_shooting,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00530540,th20::Weapon::passive_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md

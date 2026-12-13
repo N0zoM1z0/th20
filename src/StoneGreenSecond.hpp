@@ -29,10 +29,10 @@ public:
     int cancel_phase() override;
     const th20::Vector3* phase_position() override;
     int shot_script_index() override;
-    bool phase_active() override;
+    std::uint8_t phase_active() override;
     bool unfocused_shooting() override;
     bool focused_shooting() override;
-    bool passive_active() override;
+    std::uint8_t passive_active() override;
 };
 
 class StoneGreenMarisa2Inf : public th20::Weapon {
@@ -59,10 +59,10 @@ public:
     int cancel_phase() override;
     const th20::Vector3* phase_position() override;
     int shot_script_index() override;
-    bool phase_active() override;
+    std::uint8_t phase_active() override;
     bool unfocused_shooting() override;
     bool focused_shooting() override;
-    bool passive_active() override;
+    std::uint8_t passive_active() override;
 };
 
 #if defined(_M_IX86)

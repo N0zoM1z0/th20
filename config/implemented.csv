@@ -3485,3 +3485,14 @@ StoneGreenMarisa2Inf::start_phase
 StoneGreenMarisa2Inf::update_phase
 StoneGreenMarisa2Inf::phase_position
 StoneGreenMarisa2Inf::start_phase::animation_callback
+th20::PlayerRecord::clamped_phase_bonus
+th20::weapon_phase_duration
+th20::weapon_shooting_suppressed
+th20::Weapon::reset
+th20::Weapon::update_passive
+th20::Weapon::end_phase
+th20::Weapon::shot_script_index
+th20::Weapon::phase_active
+th20::Weapon::unfocused_shooting
+th20::Weapon::focused_shooting
+th20::Weapon::passive_active

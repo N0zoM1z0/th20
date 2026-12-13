@@ -78544,3 +78544,153 @@ relocations = [
   { offset = 0x7C, type = "DIR32", symbol = "?native_one@th20@@3MB", target = 0x0056C8CC },
   { offset = 0x97, type = "REL32", symbol = "?set_scale@Animation@th20@@QAEXMM@Z", target = 0x00470E50 },
 ]
+
+[units.player_phase_bonus]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerRecord::clamped_phase_bonus"]
+symbol = "?clamped_phase_bonus@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x005342B0
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.weapon_phase_duration]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::weapon_phase_duration"]
+symbol = "?weapon_phase_duration@th20@@YAHXZ"
+target_address = 0x00534260
+size = 74
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x11, type = "REL32", symbol = "?clamped_field_54@PlayerRecord@th20@@QAEHXZ", target = 0x0051B8E0 },
+  { offset = 0x29, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x33, type = "REL32", symbol = "?clamped_phase_bonus@PlayerRecord@th20@@QAEHXZ", target = 0x005342B0 },
+]
+
+[units.weapon_shooting_suppressed]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::weapon_shooting_suppressed"]
+symbol = "?weapon_shooting_suppressed@th20@@YAEXZ"
+target_address = 0x00530520
+size = 22
+relocations = [
+  { offset = 0x6, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x10, type = "REL32", symbol = "?beam_suppressed@WeaponStoneInfo@th20@@QBEEXZ", target = 0x00506950 },
+]
+
+[units.weapon_reset]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::reset"]
+symbol = "?reset@Weapon@th20@@UAEXXZ"
+target_address = 0x0052FB80
+size = 51
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x1D, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.weapon_update_passive]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::update_passive"]
+symbol = "?update_passive@Weapon@th20@@UAEXXZ"
+target_address = 0x0052FB60
+size = 18
+relocations = [
+]
+
+[units.weapon_end_phase]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::end_phase"]
+symbol = "?end_phase@Weapon@th20@@UAEHXZ"
+target_address = 0x00532F20
+size = 20
+relocations = [
+]
+
+[units.weapon_shot_script_index]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::shot_script_index"]
+symbol = "?shot_script_index@Weapon@th20@@UAEHXZ"
+target_address = 0x00534180
+size = 134
+relocations = [
+  { offset = 0x31, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x3B, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
+  { offset = 0x4D, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x57, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
+  { offset = 0x6B, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x75, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
+]
+
+[units.weapon_phase_active]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::phase_active"]
+symbol = "?phase_active@Weapon@th20@@UAEEXZ"
+target_address = 0x00530500
+size = 18
+relocations = [
+]
+
+[units.weapon_unfocused_shooting]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::unfocused_shooting"]
+symbol = "?unfocused_shooting@Weapon@th20@@UAE_NXZ"
+target_address = 0x005343B0
+size = 111
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?weapon_shooting_suppressed@th20@@YAEXZ", target = 0x00530520 },
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x26, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x30, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x37, type = "REL32", symbol = "?shot_frame@PlayerShotController@th20@@QBEHXZ", target = 0x00506460 },
+  { offset = 0x42, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x4C, type = "REL32", symbol = "?focused_mode@PlayerInf@@QAE_NXZ", target = 0x004FF5E0 },
+]
+
+[units.weapon_focused_shooting]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::focused_shooting"]
+symbol = "?focused_shooting@Weapon@th20@@UAE_NXZ"
+target_address = 0x00534320
+size = 111
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?weapon_shooting_suppressed@th20@@YAEXZ", target = 0x00530520 },
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x26, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x30, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x37, type = "REL32", symbol = "?shot_frame@PlayerShotController@th20@@QBEHXZ", target = 0x00506460 },
+  { offset = 0x42, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x4C, type = "REL32", symbol = "?focused_mode@PlayerInf@@QAE_NXZ", target = 0x004FF5E0 },
+]
+
+[units.weapon_passive_active]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Weapon::passive_active"]
+symbol = "?passive_active@Weapon@th20@@UAEEXZ"
+target_address = 0x00530540
+size = 18
+relocations = [
+]
