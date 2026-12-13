@@ -97,6 +97,10 @@ and [green second-variant lifetime](STONE_GREEN_SECOND_LIFETIME.md) close
 their factories and remaining slot implementations. The shared option-offset
 switches are source-present without exact credit.
 
+The [green first-variant stone lifetime and phase](STONE_GREEN_FIRST_PHASE.md)
+now match both constructors, factories, phase start/update, option motion
+and shared callbacks. All four green concrete types have maintained factories.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

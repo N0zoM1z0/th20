@@ -1939,3 +1939,17 @@ address,name,module,confidence,evidence
 0x00531BD0,StoneGreenReimu2Inf::passive_active,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_LIFETIME.md
 0x005301C0,StoneGreenReimu2Inf::focused_offset,WeaponStone,high,docs/STONE_GREEN_SECOND_LIFETIME.md
 0x00530370,StoneGreenReimu2Inf::unfocused_offset,WeaponStone,high,docs/STONE_GREEN_SECOND_LIFETIME.md
+0x005322C0,th20::PlayerOption::update_green_first_motion,PlayerOption,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531100,StoneGreenReimuInf::StoneGreenReimuInf,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00532270,StoneGreenMarisaInf::StoneGreenMarisaInf,StoneGreenMarisaInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531070,th20::DiagnosticAllocator::allocate_object<StoneGreenReimuInf>,DiagnosticAllocator,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x005321E0,th20::DiagnosticAllocator::allocate_object<StoneGreenMarisaInf>,DiagnosticAllocator,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531580,th20::create_green_reimu_weapon,create_green_reimu_weapon,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00532310,th20::create_green_marisa_weapon,create_green_marisa_weapon,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531200,StoneGreenReimuInf::reset,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531260,StoneGreenReimuInf::shoot_main,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x005312B0,StoneGreenReimuInf::initialize_focused_option,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x005312D0,StoneGreenReimuInf::update_phase,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531400,StoneGreenReimuInf::initialize_passive,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531460,StoneGreenReimuInf::start_phase,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x00531150,StoneGreenReimuInf::start_phase::animation_callback,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md

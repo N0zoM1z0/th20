@@ -63,6 +63,7 @@ struct PlayerOption {
     std::uint32_t slot_index() const;
     void update_yellow_marisa2_motion();
     void update_yellow_reimu2_motion();
+    void update_green_first_motion();
 #if defined(_M_IX86)
     static_assert(sizeof(decltype(field_11c)) == 4);
     static_assert(sizeof(decltype(field_120)) == 4);

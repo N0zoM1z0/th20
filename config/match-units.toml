@@ -78904,3 +78904,243 @@ relocations = [
   { offset = 0xA, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
   { offset = 0x14, type = "REL32", symbol = "?phase_one@WeaponStoneInfo@th20@@QAE_NXZ", target = 0x004FF840 },
 ]
+
+[units.green_first_option_motion]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::PlayerOption::update_green_first_motion"]
+symbol = "?update_green_first_motion@PlayerOption@th20@@QAEXXZ"
+target_address = 0x005322C0
+size = 80
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x0040FF90 },
+  { offset = 0x3A, type = "REL32", symbol = "??HIntPoint@th20@@QBE?AU01@ABU01@@Z", target = 0x004F58F0 },
+]
+
+[units.green_reimu_construct]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::StoneGreenReimuInf"]
+symbol = "??0StoneGreenReimuInf@@QAE@XZ"
+target_address = 0x00531100
+size = 65
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7StoneGreenReimuInf@@6B@", target = 0x00575BC4 },
+  { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x35, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+]
+
+[units.green_marisa_construct]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenMarisaInf::StoneGreenMarisaInf"]
+symbol = "??0StoneGreenMarisaInf@@QAE@XZ"
+target_address = 0x00532270
+size = 65
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7StoneGreenMarisaInf@@6B@", target = 0x00575E30 },
+  { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x35, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+]
+
+[units.green_reimu_allocate]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StoneGreenReimuInf>"]
+symbol = "??$allocate_object@VStoneGreenReimuInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneGreenReimuInf@@PBD@Z"
+target_address = 0x00531070
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStoneGreenReimuInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneGreenReimuInf@@PBD@Z", target = 0x0056B074 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x56, type = "REL32", symbol = "??0StoneGreenReimuInf@@QAE@XZ", target = 0x00531100 },
+]
+
+[units.green_marisa_allocate]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StoneGreenMarisaInf>"]
+symbol = "??$allocate_object@VStoneGreenMarisaInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneGreenMarisaInf@@PBD@Z"
+target_address = 0x005321E0
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStoneGreenMarisaInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneGreenMarisaInf@@PBD@Z", target = 0x0056B074 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x56, type = "REL32", symbol = "??0StoneGreenMarisaInf@@QAE@XZ", target = 0x00532270 },
+]
+
+[units.green_reimu_create]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::create_green_reimu_weapon"]
+symbol = "?create_green_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+target_address = 0x00531580
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?green_reimu_allocation_label@th20@@3QBDB", target = 0x00575C40 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneGreenReimuInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneGreenReimuInf@@PBD@Z", target = 0x00531070 },
+]
+
+[units.green_marisa_create]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::create_green_marisa_weapon"]
+symbol = "?create_green_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+target_address = 0x00532310
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?green_marisa_allocation_label@th20@@3QBDB", target = 0x00575EA8 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneGreenMarisaInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneGreenMarisaInf@@PBD@Z", target = 0x005321E0 },
+]
+
+[units.green_first_reset]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::reset"]
+symbol = "?reset@StoneGreenReimuInf@@UAEXXZ"
+target_address = 0x00531200
+size = 94
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x2E, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x3B, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+  { offset = 0x48, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x55, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.green_first_shoot_main]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::shoot_main"]
+symbol = "?shoot_main@StoneGreenReimuInf@@UAEXHHH@Z"
+target_address = 0x00531260
+size = 69
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x16, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x3A, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+]
+
+[units.green_first_initialize_focused_option]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::initialize_focused_option"]
+symbol = "?initialize_focused_option@StoneGreenReimuInf@@UAEXPAUPlayerOption@th20@@H@Z"
+target_address = 0x005312B0
+size = 26
+relocations = [
+  { offset = 0x10, type = "DIR32", symbol = "?update_green_first_motion@PlayerOption@th20@@QAEXXZ", target = 0x005322C0 },
+]
+
+[units.green_first_update_phase]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::update_phase"]
+symbol = "?update_phase@StoneGreenReimuInf@@UAEHXZ"
+target_address = 0x005312D0
+size = 297
+relocations = [
+  { offset = 0x19, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x2B, type = "REL32", symbol = "?item_controller@th20@@YAPAVItemInf@1@H@Z", target = 0x00498FD0 },
+  { offset = 0x43, type = "DIR32", symbol = "__real@42800000", target = 0x0056FA28 },
+  { offset = 0x59, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x6B, type = "DIR32", symbol = "__real@400ccccd", target = 0x0056FD34 },
+  { offset = 0x78, type = "DIR32", symbol = "__real@c0490fdb", target = 0x0056E0F8 },
+  { offset = 0x80, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x96, type = "REL32", symbol = "?spawn@ItemInf@th20@@QAEPAUItem@2@HABUVector3@2@IMMHIH@Z", target = 0x004C3C90 },
+  { offset = 0xA2, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0xB6, type = "REL32", symbol = "?clear_flag_4b4_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0xC1, type = "REL32", symbol = "?set_animation_handle_flag0_recursively@th20@@YIXPAUAnimationHandle@1@@Z", target = 0x0044FA30 },
+  { offset = 0xC8, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xD5, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0xDF, type = "REL32", symbol = "?clamped_field_50@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
+  { offset = 0xEC, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0xF4, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x10A, type = "REL32", symbol = "?set_field_4c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE940 },
+  { offset = 0x11E, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+]
+
+[units.green_first_initialize_passive]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::initialize_passive"]
+symbol = "?initialize_passive@StoneGreenReimuInf@@UAEXXZ"
+target_address = 0x00531400
+size = 87
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x16, type = "REL32", symbol = "?field_2f_value@PlayerRecord@th20@@QAEEXZ", target = 0x00464400 },
+  { offset = 0x24, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x34, type = "REL32", symbol = "?set_field_ac@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE440 },
+  { offset = 0x3E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x4E, type = "REL32", symbol = "?set_field_ac@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE440 },
+]
+
+[units.green_first_start_phase]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::start_phase"]
+symbol = "?start_phase@StoneGreenReimuInf@@UAEXXZ"
+target_address = 0x00531460
+size = 236
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x14, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x20, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x32, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x3A, type = "REL32", symbol = "??0EffectParameters@th20@@QAE@XZ", target = 0x0047BA30 },
+  { offset = 0x41, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x4B, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x63, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInfo@1@H@Z", target = 0x00437520 },
+  { offset = 0x7D, type = "REL32", symbol = "?spawn_effect@EffectInfo@th20@@QAE?AUAnimationHandle@2@HABUEffectParameters@2@PAVAnimation@2@@Z", target = 0x0049DB70 },
+  { offset = 0x97, type = "DIR32", symbol = "?native_one@th20@@3MB", target = 0x0056C8CC },
+  { offset = 0xA5, type = "DIR32", symbol = "?front_hide_y_56fb80@th20@@3MB", target = 0x0056FB80 },
+  { offset = 0xB2, type = "REL32", symbol = "?set_scale@AnimationHandle@th20@@QAEXMM@Z", target = 0x004506B0 },
+  { offset = 0xBD, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0xD1, type = "DIR32", symbol = "?<lambda_invoker_cdecl>@<lambda_1>@?1??start_phase@StoneGreenReimuInf@@UAEXXZ@SA@PAVAnimation@th20@@@Z", target = 0x00531050 },
+  { offset = 0xD9, type = "REL32", symbol = "?set_field_5dc@Animation@th20@@QAEXP6AHPAV12@@Z@Z", target = 0x00438A50 },
+  { offset = 0xE4, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.green_first_animation_callback]
+source = "src/StoneGreenFirst.cpp"
+object = "build/gptweb-green-first/StoneGreenFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimuInf::start_phase::animation_callback"]
+symbol = "??R<lambda_1>@?1??start_phase@StoneGreenReimuInf@@UAEXXZ@QBE@PAVAnimation@th20@@@Z"
+target_address = 0x00531150
+size = 137
+relocations = [
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x22, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x2B, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
+  { offset = 0x34, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x41, type = "REL32", symbol = "?phase_timer_ref@StoneGreenReimuInf@@QAEAAUTimer@th20@@XZ", target = 0x004A0DA0 },
+  { offset = 0x48, type = "REL32", symbol = "?fraction@Timer@th20@@QBEMXZ", target = 0x00423BD0 },
+  { offset = 0x58, type = "DIR32", symbol = "?front_hide_y_56fb80@th20@@3MB", target = 0x0056FB80 },
+  { offset = 0x62, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x7D, type = "REL32", symbol = "?set_scale@Animation@th20@@QAEXMM@Z", target = 0x00470E50 },
+]

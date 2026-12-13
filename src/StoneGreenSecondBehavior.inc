@@ -1,7 +1,11 @@
 void GREEN_SECOND_OWNER::shoot_main(int frame, int secondary_frame, int count) {
+#if defined(GREEN_FIRST_VARIANT)
+    player(0)->shot_controller()->fire(frame, secondary_frame, stone_id * 20 + count);
+#else
     if (!active) {
         player(0)->shot_controller()->fire(frame, secondary_frame, stone_id * 20 + count);
     }
+#endif
 }
 void GREEN_SECOND_OWNER::shoot_focused(int frame, int secondary_frame, int count) {
     if (!weapon_shooting_suppressed()) {
@@ -34,11 +38,19 @@ const Vector2* GREEN_SECOND_OWNER::unfocused_offset(int count, int index) {
 }
 
 void GREEN_SECOND_OWNER::initialize_passive() {
+#if defined(GREEN_FIRST_VARIANT)
+    if (player_record(0)->field_2f_value()) {
+        player_record(0)->set_field_ac(20);
+    } else {
+        player_record(0)->set_field_ac(30);
+    }
+#else
     if (player_record(0)->field_2f_value()) {
         player_record(0)->set_field_a8(10);
     } else {
         player_record(0)->set_field_a8(15);
     }
+#endif
 }
 
 int GREEN_SECOND_OWNER::script_variant() { return stone_id; }
@@ -51,6 +63,8 @@ int GREEN_SECOND_OWNER::cancel_phase() {
     phase_animation.clear_flag0_recursively();
     return 0;
 }
+#if !defined(GREEN_FIRST_VARIANT)
 std::uint8_t GREEN_SECOND_OWNER::passive_active() {
     return weapon_stone_info(0)->phase_one();
 }
+#endif

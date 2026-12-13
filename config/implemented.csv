@@ -3512,3 +3512,17 @@ StoneGreenReimu2Inf::cancel_phase
 StoneGreenReimu2Inf::passive_active
 StoneGreenReimu2Inf::focused_offset
 StoneGreenReimu2Inf::unfocused_offset
+th20::PlayerOption::update_green_first_motion
+StoneGreenReimuInf::StoneGreenReimuInf
+StoneGreenMarisaInf::StoneGreenMarisaInf
+th20::DiagnosticAllocator::allocate_object<StoneGreenReimuInf>
+th20::DiagnosticAllocator::allocate_object<StoneGreenMarisaInf>
+th20::create_green_reimu_weapon
+th20::create_green_marisa_weapon
+StoneGreenReimuInf::reset
+StoneGreenReimuInf::shoot_main
+StoneGreenReimuInf::initialize_focused_option
+StoneGreenReimuInf::update_phase
+StoneGreenReimuInf::initialize_passive
+StoneGreenReimuInf::start_phase
+StoneGreenReimuInf::start_phase::animation_callback

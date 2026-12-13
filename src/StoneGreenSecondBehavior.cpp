@@ -21,18 +21,7 @@ void AnimationHandle::set_flag_4b4_recursively() {
 
 using namespace th20;
 
-namespace {
-// The SHT option positions have four groups of 1, 2, 3 and 4
-// two-dimensional offsets per focus state, and one record per stone.
-struct OptionPositionGroups {
-    Vector2 one[1], two[2], three[3], four[4];
-};
-struct StoneOptionPositions {
-    OptionPositionGroups focus_states[2];
-};
-static_assert(sizeof(StoneOptionPositions) == 0xa0);
-
-}
+#include "StoneOptionPositions.hpp"
 
 #define GREEN_SECOND_OWNER StoneGreenReimu2Inf
 #include "StoneGreenSecondBehavior.inc"

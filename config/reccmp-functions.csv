@@ -3514,3 +3514,17 @@ StoneGreenReimu2Inf::cancel_phase,0x00531550,function
 StoneGreenReimu2Inf::passive_active,0x00531BD0,function
 StoneGreenReimu2Inf::focused_offset,0x005301C0,function
 StoneGreenReimu2Inf::unfocused_offset,0x00530370,function
+th20::PlayerOption::update_green_first_motion,0x005322C0,function
+StoneGreenReimuInf::StoneGreenReimuInf,0x00531100,function
+StoneGreenMarisaInf::StoneGreenMarisaInf,0x00532270,function
+th20::DiagnosticAllocator::allocate_object<StoneGreenReimuInf>,0x00531070,function
+th20::DiagnosticAllocator::allocate_object<StoneGreenMarisaInf>,0x005321E0,function
+th20::create_green_reimu_weapon,0x00531580,function
+th20::create_green_marisa_weapon,0x00532310,function
+StoneGreenReimuInf::reset,0x00531200,function
+StoneGreenReimuInf::shoot_main,0x00531260,function
+StoneGreenReimuInf::initialize_focused_option,0x005312B0,function
+StoneGreenReimuInf::update_phase,0x005312D0,function
+StoneGreenReimuInf::initialize_passive,0x00531400,function
+StoneGreenReimuInf::start_phase,0x00531460,function
+StoneGreenReimuInf::start_phase::animation_callback,0x00531150,function
