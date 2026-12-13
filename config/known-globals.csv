@@ -130,3 +130,5 @@ address,name,module,confidence,evidence
 0x005C4D24,th20::current_help,Help,high,GPTWEB/HELP-LIFETIME; native publication and retirement
 0x0056FEA0,th20::enemy_position_zero_tangent,EnemyMovement,high,docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; immutable three-float zero used by both Enemy ECL position tangent setters
 0x005C6124,th20::current_title,TitleInf,high,docs/TITLE_TASK_LIFETIME.md; original constructor publication and destructor reset
+0x005C6858,th20::current_trophy,TrophyInf,high,docs/TROPHY_TASK.md; native constructor publication and destructor clearing
+0x005B0AA8,th20::trophy_unlocked_caption,TrophyInf,high,docs/TROPHY_TASK.md; exact CP932 payload pointer at 0x005757B0

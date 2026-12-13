@@ -3,6 +3,7 @@
 // to count completed records, reproducing the native EBP-8 lifetime.
 // Record counts are genuine two-element 32-bit arrays, and each original
 // record access performs its own lookup. The whole body is C++20 native exact.
+#include "TrophyInf.hpp"
 #include "Card.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "HudGauge.hpp"
@@ -49,7 +50,7 @@ void Card::finish_spell() {
                     ++capture_progress;
                 }
             }
-            if (capture_progress>=113) native_achievement_unlock_52f900(0x28);
+            if (capture_progress>=113) show_ending_trophy(0x28);
         }
         process_sound.request_effect(0x2E,0);
     } else {

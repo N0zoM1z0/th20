@@ -1,3 +1,4 @@
+#include "TrophyInf.hpp"
 #include "TrophyText.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
@@ -32,7 +33,6 @@ void store_encoded(std::uint8_t* destination, std::pmr::string line) {
 
 namespace th20 {
 extern const char trophy_load_failure[];
-extern void* native_trophy_task_5c6858;
 void release_scene_task_4217c0(void* task);
 
 int scene_resources::initialize_trophies() {
@@ -82,7 +82,7 @@ int scene_resources::initialize_trophies() {
     return 0;
 }
 int scene_resources::release_trophies() {
-    release_scene_task_4217c0(native_trophy_task_5c6858);
+    release_scene_task_4217c0(current_trophy);
     static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(20);
     TH20_RELEASE_ARRAY_AND_RESET(trophy_text::messages);
     return 0;

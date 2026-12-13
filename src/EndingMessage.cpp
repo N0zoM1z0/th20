@@ -1,3 +1,4 @@
+#include "TrophyInf.hpp"
 #include "EndingMessage.hpp"
 
 #include "AnimationFile.hpp"
@@ -44,8 +45,6 @@ const char* ending_message_paths[23] = {
 };
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 int __cdecl ending_load_worker(void* argument);
-struct TrophyInf;
-TrophyInf* __cdecl show_ending_trophy(std::int32_t ending_index);
 const char* stage_background_path(const char* name);
 
 namespace {

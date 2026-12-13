@@ -1873,3 +1873,16 @@ address,name,module,confidence,evidence
 0x004AB850,PlayerInf::set_entity_flag5,PlayerInf,high,docs/ENEMY_CONTROLLER_FRAME.md
 0x004A2720,th20::DiagnosticAllocator::release_referenced_object<EnemyInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_FRAME.md
 0x004A5040,th20::EnemyController::update,EnemyController,high,docs/ENEMY_CONTROLLER_FRAME.md
+0x0052DA70,TrophyInf::TrophyInf,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052DC00,TrophyInf::~TrophyInf,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052DF00,TrophyInf::enqueue,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052F800,TrophyInf::set_mode,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052E170,TrophyInf::initialize,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052DF30,TrophyInf::update,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052F740,th20::TrophyQueue::take,TrophyQueue,high,docs/TROPHY_TASK.md
+0x0052F4A0,th20::TrophyQueue::count,TrophyQueue,high,docs/TROPHY_TASK.md
+0x0052F4C0,th20::TrophyQueue::count_forward,TrophyQueue,high,docs/TROPHY_TASK.md
+0x0052F840,th20::ProgressSaveManager::unlock_trophy,ProgressSaveManager,high,docs/TROPHY_TASK.md
+0x0052F900,th20::show_ending_trophy,show_ending_trophy,high,docs/TROPHY_TASK.md
+0x0052D690,th20::DiagnosticAllocator::allocate_object<TrophyInf>,DiagnosticAllocator,high,docs/TROPHY_TASK.md
+0x0052F030,th20::trophy_update_callback,trophy_update_callback,high,docs/TROPHY_TASK.md

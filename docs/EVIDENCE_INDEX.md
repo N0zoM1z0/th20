@@ -9,6 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
+- [Trophy notification task](TROPHY_TASK.md): typed native task, award persistence, deque, initialization and complete 564-byte update.
+
 - [TitleInf members](TITLE_INF_RECONSTRUCTION.md): the title task (`game/title.cpp`), both dispatchers, draw and update states, the typed 0x5978-byte layout, and the MSVC `/Od` findings.
 - [Title records and achievements](TITLE_RECORDS_AND_ACHIEVEMENTS.md): player-data, score-entry and achievement updates, their switch tables, and the shared preview and record helpers.
 

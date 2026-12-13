@@ -21,6 +21,5 @@ struct NativeCardEndFlagView {
 extern NativeCardUiDirtyView* native_card_ui_5c069c;
 extern NativeCardHudView* native_card_hud_5c06a4;
 extern NativeCardPlayView* native_card_play_5c60fc;
-extern void* __cdecl native_achievement_unlock_52f900(std::uint32_t);
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 }

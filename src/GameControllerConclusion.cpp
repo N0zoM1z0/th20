@@ -1,3 +1,4 @@
+#include "TrophyInf.hpp"
 #include "GameController.hpp"
 #include "HudGauge.hpp"
 #include "PauseInf.hpp"
@@ -9,8 +10,6 @@
 
 namespace th20 {
 extern std::int32_t native_starting_mode_5afcfc;
-struct TrophyInf;
-TrophyInf* __cdecl show_ending_trophy(std::int32_t index);
 
 void GameController::request_stage_finish() {
     game_flags.bits |= 0x80;

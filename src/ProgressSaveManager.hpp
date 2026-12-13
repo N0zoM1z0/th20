@@ -43,6 +43,7 @@ public:
     void unlock_all();
     // 1 when trophy ID is unlocked (lock 20).
     std::int32_t trophy_unlocked(std::int32_t id);
+    void unlock_trophy(std::int32_t id);
     std::int32_t configuration_choice(std::int32_t component, std::int32_t player);
 
     std::int32_t configuration_choice_forward(std::int32_t component, std::int32_t player);

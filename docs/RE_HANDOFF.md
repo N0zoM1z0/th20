@@ -32,6 +32,15 @@ three context selection helpers (1,945 authored bytes). The [PlayerInf task
 lifetime](PLAYER_TASK_LIFETIME.md) is now integrated, including the real global
 class, factory, destructor and activation.
 
+The [Trophy notification task](TROPHY_TASK.md) now closes the award factory,
+queue, saved achievement update, task lifetime and 564-byte notification
+update. All 46 scoped units and owned RTTI/EH contributions pass.
+
+The [Front transition retirement](FRONT_TRANSITION_RETIREMENT.md) is exact
+(568 bytes). The [Enemy controller frame](ENEMY_CONTROLLER_FRAME.md)
+is source-present without exact credit; its three genuine helper bodies
+match. The unused native local counter is not fabricated in maintained C++.
+
 The [Trophy resource initializer](TROPHY_RESOURCE_INITIALIZE.md) matches
 1,308 bytes plus the 208-byte array allocator, including both unwind
 regions. The natural encoder is source-present without exact credit.

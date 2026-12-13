@@ -33,3 +33,5 @@ th20::native_curve_path_end_time_571790,0x00571790,data
 th20::native_curve_zero_velocity_571068,0x00571068,data
 th20::current_pause,0x005C60BC,data
 th20::current_title,0x005C6124,data
+th20::current_trophy,0x005C6858,data
+th20::trophy_unlocked_caption,0x005B0AA8,data

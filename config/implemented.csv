@@ -3446,3 +3446,16 @@ th20::Timer::operator/
 PlayerInf::set_entity_flag5
 th20::DiagnosticAllocator::release_referenced_object<EnemyInf>
 th20::EnemyController::update
+TrophyInf::TrophyInf
+TrophyInf::~TrophyInf
+TrophyInf::enqueue
+TrophyInf::set_mode
+TrophyInf::initialize
+TrophyInf::update
+th20::TrophyQueue::take
+th20::TrophyQueue::count
+th20::TrophyQueue::count_forward
+th20::ProgressSaveManager::unlock_trophy
+th20::show_ending_trophy
+th20::DiagnosticAllocator::allocate_object<TrophyInf>
+th20::trophy_update_callback

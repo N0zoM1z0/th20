@@ -28425,7 +28425,7 @@ relocations = [
   { offset = 0x1D0, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x1D5, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
   { offset = 0x1E9, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
-  { offset = 0x213, type = "REL32", symbol = "?native_achievement_unlock_52f900@th20@@YAPAXI@Z", target = 0x0052F900 },
+  { offset = 0x213, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x0052F900 },
   { offset = 0x21F, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x224, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
   { offset = 0x231, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
@@ -70026,7 +70026,7 @@ relocations = [
   { offset = 0xCED, type = "REL32", symbol = "?fade_music@Graphics@th20@@QAEXM@Z", target = 0x4D99D0 },
   { offset = 0xD07, type = "DIR32", symbol = "?native_scene_task_5c49e8@th20@@3PAXA", target = 0x5C49E8 },
   { offset = 0xD0C, type = "REL32", symbol = "?loading@EndingInf@@QAEIXZ", target = 0x4A0F10 },
-  { offset = 0xD1F, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAUTrophyInf@1@H@Z", target = 0x52F900 },
+  { offset = 0xD1F, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x52F900 },
   { offset = 0xD55, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$04@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x414580 },
   { offset = 0xD5C, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x44FCD0 },
   { offset = 0xD77, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$04@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x414580 },
@@ -73436,13 +73436,13 @@ relocations = [
   { offset = 0x1D3, type = "REL32", symbol = "?clamped_continue_count@Session@th20@@QAEHXZ", target = 0x004B7FA0 },
   { offset = 0x1DC, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1E1, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
-  { offset = 0x1EA, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAUTrophyInf@1@H@Z", target = 0x0052F900 },
+  { offset = 0x1EA, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x0052F900 },
   { offset = 0x1F2, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
   { offset = 0x1F9, type = "REL32", symbol = "?clamped_field_208@PlayerTable@th20@@QAEHXZ", target = 0x00499580 },
-  { offset = 0x204, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAUTrophyInf@1@H@Z", target = 0x0052F900 },
+  { offset = 0x204, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x0052F900 },
   { offset = 0x20C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x211, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
-  { offset = 0x21D, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAUTrophyInf@1@H@Z", target = 0x0052F900 },
+  { offset = 0x21D, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x0052F900 },
   { offset = 0x227, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x231, type = "REL32", symbol = "?field_0c_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
   { offset = 0x23E, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
@@ -73507,7 +73507,7 @@ relocations = [
   { offset = 0x48C, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
   { offset = 0x495, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x49F, type = "REL32", symbol = "?field_0c_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
-  { offset = 0x4A9, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAUTrophyInf@1@H@Z", target = 0x0052F900 },
+  { offset = 0x4A9, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x0052F900 },
   { offset = 0x4B3, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x4BD, type = "REL32", symbol = "?field_0c_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
   { offset = 0x4CA, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
@@ -75436,7 +75436,7 @@ symbol = "?release_trophies@scene_resources@th20@@YAHXZ"
 target_address = 0x0052E730
 size = 62
 relocations = [
-  { offset = 0x4, type = "DIR32", symbol = "?native_trophy_task_5c6858@th20@@3PAXA", target = 0x005C6858 },
+  { offset = 0x4, type = "DIR32", symbol = "?current_trophy@th20@@3PAVTrophyInf@@A", target = 0x005C6858 },
   { offset = 0xA, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0x15, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x1A, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
@@ -77789,4 +77789,255 @@ relocations = [
   { offset = 0x47, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
   { offset = 0x52, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0x5D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.trophy_construct]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["TrophyInf::TrophyInf"]
+symbol = "??0TrophyInf@@QAE@XZ"
+target_address = 0x0052DA70
+size = 190
+compare_size = 195
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0TrophyInf@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2A, type = "REL32", symbol = "??0TaskInfo@th20@@QAE@XZ", target = 0x0041FD20 },
+  { offset = 0x33, type = "DIR32", symbol = "??_7TrophyInf@@6B@", target = 0x005756DC },
+  { offset = 0x48, type = "REL32", symbol = "??0TrophyQueue@th20@@QAE@XZ", target = 0x0052D8C0 },
+  { offset = 0x71, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x7C, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x87, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x92, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x97, type = "DIR32", symbol = "$SG181768", target = 0x005756E8 },
+  { offset = 0x9C, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xA8, type = "DIR32", symbol = "?current_trophy@th20@@3PAVTrophyInf@@A", target = 0x005C6858 },
+]
+
+[units.trophy_destruct]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["TrophyInf::~TrophyInf"]
+symbol = "??1TrophyInf@@UAE@XZ"
+target_address = 0x0052DC00
+size = 141
+compare_size = 146
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1TrophyInf@@UAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "DIR32", symbol = "??_7TrophyInf@@6B@", target = 0x005756DC },
+  { offset = 0x30, type = "DIR32", symbol = "$SG181778", target = 0x0057570C },
+  { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x4A, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x57, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
+  { offset = 0x5C, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x004124B0 },
+  { offset = 0x62, type = "DIR32", symbol = "?current_trophy@th20@@3PAVTrophyInf@@A", target = 0x005C6858 },
+  { offset = 0x71, type = "REL32", symbol = "??1TrophyQueue@th20@@QAE@XZ", target = 0x0052DB70 },
+  { offset = 0x79, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x0041FDF0 },
+]
+
+[units.trophy_enqueue]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["TrophyInf::enqueue"]
+symbol = "?enqueue@TrophyInf@@QAEXH@Z"
+target_address = 0x0052DF00
+size = 37
+relocations = [
+  { offset = 0x1A, type = "REL32", symbol = "?enqueue@TrophyQueue@th20@@QAEXH@Z", target = 0x0052EFB0 },
+]
+
+[units.trophy_set_mode]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["TrophyInf::set_mode"]
+symbol = "?set_mode@TrophyInf@@QAEXH@Z"
+target_address = 0x0052F800
+size = 58
+relocations = [
+  { offset = 0x2F, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.trophy_initialize]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["TrophyInf::initialize"]
+symbol = "?initialize@TrophyInf@@QAEHH@Z"
+target_address = 0x0052E170
+size = 157
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "$SG181799", target = 0x00575700 },
+  { offset = 0x12, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x17, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x2E, type = "DIR32", symbol = "?trophy_load_failure@th20@@3QBDB", target = 0x00571F5C },
+  { offset = 0x33, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x38, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x49, type = "DIR32", symbol = "?trophy_update_callback@th20@@YAHPAX@Z", target = 0x0052F030 },
+  { offset = 0x50, type = "REL32", symbol = "?register_update@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004122C0 },
+  { offset = 0x62, type = "DIR32", symbol = "?trophy_draw_callback@th20@@YAHPAX@Z", target = 0x0049DEA0 },
+  { offset = 0x69, type = "REL32", symbol = "?register_draw@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412360 },
+  { offset = 0x87, type = "REL32", symbol = "?enqueue@TrophyQueue@th20@@QAEXH@Z", target = 0x0052EFB0 },
+  { offset = 0x91, type = "REL32", symbol = "?set_mode@TrophyInf@@QAEXH@Z", target = 0x0052F800 },
+]
+
+[units.trophy_update]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["TrophyInf::update"]
+symbol = "?update@TrophyInf@@QAEHXZ"
+target_address = 0x0052DF30
+size = 564
+relocations = [
+  { offset = 0x38, type = "REL32", symbol = "?count_forward@TrophyQueue@th20@@QBEIXZ", target = 0x0052F4C0 },
+  { offset = 0x53, type = "REL32", symbol = "?take@TrophyQueue@th20@@QAEHI@Z", target = 0x0052F740 },
+  { offset = 0x60, type = "REL32", symbol = "?set_mode@TrophyInf@@QAEXH@Z", target = 0x0052F800 },
+  { offset = 0x73, type = "DIR32", symbol = "$SG182180", target = 0x005757C4 },
+  { offset = 0x7F, type = "REL32", symbol = "?spawn_flag4@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHPAPAVAnimation@2@@Z", target = 0x0049E080 },
+  { offset = 0x99, type = "DIR32", symbol = "$SG182181", target = 0x005757C4 },
+  { offset = 0xA5, type = "REL32", symbol = "?spawn_flag4@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHPAPAVAnimation@2@@Z", target = 0x0049E080 },
+  { offset = 0xBF, type = "DIR32", symbol = "$SG182182", target = 0x005757C4 },
+  { offset = 0xCB, type = "REL32", symbol = "?spawn_flag4@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHPAPAVAnimation@2@@Z", target = 0x0049E080 },
+  { offset = 0xE0, type = "DIR32", symbol = "?messages@trophy_text@th20@@3PAUMessage@12@A", target = 0x005C685C },
+  { offset = 0xEA, type = "REL32", symbol = "?decode@trophy_text@th20@@YAPBDPBE@Z", target = 0x0052F060 },
+  { offset = 0xFB, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x107, type = "DIR32", symbol = "$SG182183", target = 0x005757CC },
+  { offset = 0x118, type = "REL32", symbol = "??$?0V<lambda_1>@?6??update@TrophyInf@@QAEHXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_1>@?6??update@TrophyInf@@QAEHXZ@@Z", target = 0x0052D0D0 },
+  { offset = 0x133, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x139, type = "REL32", symbol = "?draw_centered_text_44add0@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044ADD0 },
+  { offset = 0x141, type = "DIR32", symbol = "?trophy_unlocked_caption@th20@@3PBDB", target = 0x005B0AA8 },
+  { offset = 0x14F, type = "REL32", symbol = "?resolve@AnimationHandle@th20@@QAEPAVAnimation@2@XZ", target = 0x0044CED0 },
+  { offset = 0x167, type = "REL32", symbol = "??$?0V<lambda_2>@?6??update@TrophyInf@@QAEHXZ@$0A@@?$function@$$A6AXXZ@std@@QAE@$$QAV<lambda_2>@?6??update@TrophyInf@@QAEHXZ@@Z", target = 0x0052D140 },
+  { offset = 0x182, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x188, type = "REL32", symbol = "?draw_centered_text_44add0@NativeRendererFormattedTextView@th20@@QAA?AUNativeTextDrawResult8@2@PAVAnimation@2@HIHHHV?$function@$$A6AXXZ@std@@PBDZZ", target = 0x0044ADD0 },
+  { offset = 0x194, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x199, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x1B0, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x1C2, type = "REL32", symbol = "?count_forward@TrophyQueue@th20@@QBEIXZ", target = 0x0052F4C0 },
+  { offset = 0x1D0, type = "REL32", symbol = "?set_mode@TrophyInf@@QAEXH@Z", target = 0x0052F800 },
+  { offset = 0x1DD, type = "REL32", symbol = "?set_mode@TrophyInf@@QAEXH@Z", target = 0x0052F800 },
+  { offset = 0x1EB, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x1F6, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x201, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x20A, type = "REL32", symbol = "?release_scene_task_4217c0@th20@@YAXPAX@Z", target = 0x004217C0 },
+  { offset = 0x227, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+]
+
+[units.trophy_queue_take]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::TrophyQueue::take"]
+symbol = "?take@TrophyQueue@th20@@QAEHI@Z"
+target_address = 0x0052F740
+size = 129
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?size@?$deque@HV?$polymorphic_allocator@H@pmr@std@@@std@@QBEIXZ", target = 0x0052F8E0 },
+  { offset = 0x29, type = "REL32", symbol = "??A?$deque@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAEAAHI@Z", target = 0x0052DCE0 },
+  { offset = 0x46, type = "REL32", symbol = "?begin@?$deque@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE?AV?$_Deque_iterator@V?$_Deque_val@U?$_Deque_simple_types@H@std@@@std@@@2@XZ", target = 0x0052EFE0 },
+  { offset = 0x5E, type = "REL32", symbol = "??H?$_Deque_iterator@V?$_Deque_val@U?$_Deque_simple_types@H@std@@@std@@@std@@QBE?AV01@H@Z", target = 0x0052DE60 },
+  { offset = 0x66, type = "REL32", symbol = "??0?$_Deque_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@H@std@@@std@@@std@@QAE@ABV01@@Z", target = 0x0052D910 },
+  { offset = 0x72, type = "REL32", symbol = "?erase@?$deque@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE?AV?$_Deque_iterator@V?$_Deque_val@U?$_Deque_simple_types@H@std@@@std@@@2@V?$_Deque_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@H@std@@@std@@@2@@Z", target = 0x0052F420 },
+]
+
+[units.trophy_queue_count]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::TrophyQueue::count"]
+symbol = "?count@TrophyQueue@th20@@QBEIXZ"
+target_address = 0x0052F4A0
+size = 19
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?size@?$deque@HV?$polymorphic_allocator@H@pmr@std@@@std@@QBEIXZ", target = 0x0052F8E0 },
+]
+
+[units.trophy_queue_count_forward]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::TrophyQueue::count_forward"]
+symbol = "?count_forward@TrophyQueue@th20@@QBEIXZ"
+target_address = 0x0052F4C0
+size = 19
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?count@TrophyQueue@th20@@QBEIXZ", target = 0x0052F4A0 },
+]
+
+[units.progress_unlock_trophy]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::ProgressSaveManager::unlock_trophy"]
+symbol = "?unlock_trophy@ProgressSaveManager@th20@@QAEXH@Z"
+target_address = 0x0052F840
+size = 151
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?unlock_trophy@ProgressSaveManager@th20@@QAEXH@Z", target = 0x005679CD },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x4B, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
+  { offset = 0x5D, type = "REL32", symbol = "?at@?$array@E$0IA@@std@@QAEAAEI@Z", target = 0x0052C1B0 },
+  { offset = 0x68, type = "REL32", symbol = "?update_metadata@ProgressSaveManager@th20@@QAEXXZ", target = 0x004BEB40 },
+  { offset = 0x77, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x8D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.trophy_create]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::show_ending_trophy"]
+symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z"
+target_address = 0x0052F900
+size = 165
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0xF, type = "REL32", symbol = "?trophy_unlocked@ProgressSaveManager@th20@@QAEHH@Z", target = 0x0052CA70 },
+  { offset = 0x24, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x29, type = "REL32", symbol = "?unlock_trophy@ProgressSaveManager@th20@@QAEXH@Z", target = 0x0052F840 },
+  { offset = 0x30, type = "DIR32", symbol = "?current_trophy@th20@@3PAVTrophyInf@@A", target = 0x005C6858 },
+  { offset = 0x3D, type = "DIR32", symbol = "?current_trophy@th20@@3PAVTrophyInf@@A", target = 0x005C6858 },
+  { offset = 0x42, type = "REL32", symbol = "?enqueue@TrophyInf@@QAEXH@Z", target = 0x0052DF00 },
+  { offset = 0x47, type = "DIR32", symbol = "?current_trophy@th20@@3PAVTrophyInf@@A", target = 0x005C6858 },
+  { offset = 0x4E, type = "DIR32", symbol = "$SG181760", target = 0x00575770 },
+  { offset = 0x54, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x59, type = "REL32", symbol = "??$allocate_object@VTrophyInf@@$$V@DiagnosticAllocator@th20@@QAEPAVTrophyInf@@PBD@Z", target = 0x0052D690 },
+  { offset = 0x72, type = "REL32", symbol = "?initialize@TrophyInf@@QAEHH@Z", target = 0x0052E170 },
+  { offset = 0x8F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x94, type = "REL32", symbol = "??$release_object@VTrophyInf@@@DiagnosticAllocator@th20@@QAEXPAVTrophyInf@@@Z", target = 0x0041F7C0 },
+]
+
+[units.trophy_allocate]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::DiagnosticAllocator::allocate_object<TrophyInf>"]
+symbol = "??$allocate_object@VTrophyInf@@$$V@DiagnosticAllocator@th20@@QAEPAVTrophyInf@@PBD@Z"
+target_address = 0x0052D690
+size = 67
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x22, type = "REL32", symbol = "?__autoclassinit2@TrophyInf@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x2A, type = "REL32", symbol = "??0TrophyInf@@QAE@XZ", target = 0x0052DA70 },
+]
+
+[units.trophy_update_callback]
+source = "src/TrophyTask.cpp"
+object = "build/gptweb-trophy-task/TrophyTask.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/source-charset:utf-8", "/execution-charset:.932", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::trophy_update_callback"]
+symbol = "?trophy_update_callback@th20@@YAHPAX@Z"
+target_address = 0x0052F030
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?update@TrophyInf@@QAEHXZ", target = 0x0052DF30 },
 ]

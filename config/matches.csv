@@ -2885,3 +2885,16 @@ address,name,size,status,match_percent,unit,evidence
 0x004A3F00,th20::Timer::operator/,23,matching,100.00,enemy_timer_division,docs/ENEMY_CONTROLLER_FRAME.md; locked MSVC and complete canonical relocation replay
 0x004AB850,PlayerInf::set_entity_flag5,39,matching,100.00,player_set_entity_flag5,docs/ENEMY_CONTROLLER_FRAME.md; locked MSVC and complete canonical relocation replay
 0x004A2720,th20::DiagnosticAllocator::release_referenced_object<EnemyInf>,103,matching,100.00,enemy_release_referenced,docs/ENEMY_CONTROLLER_FRAME.md; locked MSVC and complete canonical relocation replay
+0x0052DA70,TrophyInf::TrophyInf,190,matching,100.00,trophy_construct,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052DC00,TrophyInf::~TrophyInf,141,matching,100.00,trophy_destruct,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052DF00,TrophyInf::enqueue,37,matching,100.00,trophy_enqueue,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F800,TrophyInf::set_mode,58,matching,100.00,trophy_set_mode,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052E170,TrophyInf::initialize,157,matching,100.00,trophy_initialize,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052DF30,TrophyInf::update,564,matching,100.00,trophy_update,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F740,th20::TrophyQueue::take,129,matching,100.00,trophy_queue_take,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F4A0,th20::TrophyQueue::count,19,matching,100.00,trophy_queue_count,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F4C0,th20::TrophyQueue::count_forward,19,matching,100.00,trophy_queue_count_forward,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F840,th20::ProgressSaveManager::unlock_trophy,151,matching,100.00,progress_unlock_trophy,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F900,th20::show_ending_trophy,165,matching,100.00,trophy_create,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052D690,th20::DiagnosticAllocator::allocate_object<TrophyInf>,67,matching,100.00,trophy_allocate,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052F030,th20::trophy_update_callback,13,matching,100.00,trophy_update_callback,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
