@@ -2197,3 +2197,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [EnemyInf allocation](ENEMY_INF_ALLOCATION.md) — native scalar factory from the shared template.
 
 - [Session practice spell](SESSION_PRACTICE_SPELL.md) — native clamped assignment and mode transition.
+
+- [Shared Stone option positions](STONE_OPTION_OFFSET_EXACT.md) — both complete folded position switches.

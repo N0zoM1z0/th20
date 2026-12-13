@@ -33,3 +33,5 @@ exit jumps. Both complete compiled extents are 384 bytes, against the
 These two physical roots are source-present without exact credit.
 
 Independent comparison: .analysis/gptweb-green-close/bind-green.py.
+
+The later [shared option position checkpoint](STONE_OPTION_OFFSET_EXACT.md) closes both complete 400-byte switch contributions, superseding the previous nonexact status.

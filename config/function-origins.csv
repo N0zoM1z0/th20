@@ -5492,9 +5492,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052FF70,authored,StoneGreenReimu2Inf,authored,high,docs/STONE_GREEN_SECOND_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x10 at 0x0057589C; complete 85-byte body.
 0x0052FFD0,authored,StoneBlueReimuInf,authored,high,docs/STONE_BLUE_FIRST_PHASE.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x50 at 0x005758DC; complete 49-byte body.
 0x00530010,authored,PlayerOption,authored,high,docs/STONE_BLUE_OPTION_MOTION.md; original game callback or member and complete native body.
-0x005301C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x14 at 0x005758A0; complete 384-byte body and four owned switch pointers.
+0x005301C0,authored,WeaponStone,authored,high,docs/STONE_OPTION_OFFSET_EXACT.md; locked MSVC and complete canonical relocation replay
 0x00530350,authored,PlayerShotController,authored,high,docs/STONE_BLUE_FIRST_PHASE.md; original game callback or member and complete native body.
-0x00530370,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBlueReimuInf slot +0x18 at 0x005758A4; complete 384-byte body and four owned switch pointers.
+0x00530370,authored,WeaponStone,authored,high,docs/STONE_OPTION_OFFSET_EXACT.md; locked MSVC and complete canonical relocation replay
 0x00530500,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x68 at 0x00575878; complete 18-byte body.
 0x00530520,authored,weapon_shooting_suppressed,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.
 0x00530540,authored,Weapon,authored,high,docs/WEAPON_BASE_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneBaseInf slot +0x74 at 0x00575884; complete 18-byte body.

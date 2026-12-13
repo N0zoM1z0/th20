@@ -119,7 +119,7 @@ The [yellow second-variant behavior](STONE_YELLOW_SECOND_BEHAVIOR.md) and
 [native lifetime](STONE_YELLOW_SECOND_LIFETIME.md) close both remaining
 concrete factories and virtual slots. All sixteen weapon factories are maintained. The [native StoneBaseInf identity](STONE_BASE_NATIVE_IDENTITY.md)
 now closes the original base RTTI and all seventeen base/derived tables.
-The two shared option-position switches remain nonexact.
+The [two shared option-position switches](STONE_OPTION_OFFSET_EXACT.md) now match their complete contributions.
 
 The [native EffectInf identity](EFFECT_NATIVE_OWNER.md), [Front destruction](FRONT_DESTRUCTION.md)
 and [FPS task lifetime](FPS_TASK_LIFETIME.md) close the corresponding native

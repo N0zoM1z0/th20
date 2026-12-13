@@ -83062,3 +83062,57 @@ size = 42
 relocations = [
   { offset = 0x16, type = "REL32", symbol = "?set_practice_spell@Session@th20@@QAEXH@Z", target = 0x50a7f0 },
 ]
+
+[units.stone_option_focused_offset]
+source = "src/StoneGreenSecondBehavior.cpp"
+object = "build/gptweb-green-close/StoneGreenSecondBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimu2Inf::focused_offset"]
+symbol = "?focused_offset@StoneGreenReimu2Inf@@UAEPBUVector2@th20@@HH@Z"
+target_address = 0x005301C0
+size = 384
+compare_size = 400
+relocations = [
+  { offset = 0x24, type = "DIR32", symbol = "$LN10", target = 0x530340 },
+  { offset = 0x2b, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x35, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0x75, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x7f, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0xbb, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0xc5, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0xff, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x109, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0x140, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x14a, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0x180, type = "DIR32", symbol = "$LN5", target = 0x530232 },
+  { offset = 0x184, type = "DIR32", symbol = "$LN6", target = 0x530278 },
+  { offset = 0x188, type = "DIR32", symbol = "$LN7", target = 0x5302bc },
+  { offset = 0x18c, type = "DIR32", symbol = "$LN8", target = 0x5302fd },
+]
+
+[units.stone_option_unfocused_offset]
+source = "src/StoneGreenSecondBehavior.cpp"
+object = "build/gptweb-green-close/StoneGreenSecondBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneGreenReimu2Inf::unfocused_offset"]
+symbol = "?unfocused_offset@StoneGreenReimu2Inf@@UAEPBUVector2@th20@@HH@Z"
+target_address = 0x00530370
+size = 384
+compare_size = 400
+relocations = [
+  { offset = 0x24, type = "DIR32", symbol = "$LN10", target = 0x5304f0 },
+  { offset = 0x2b, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x35, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0x75, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x7f, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0xbb, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0xc5, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0xff, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x109, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0x140, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x460830 },
+  { offset = 0x14a, type = "REL32", symbol = "?shot_data_value@PlayerInf@@QAEPAUPlayerShotData@th20@@XZ", target = 0x506340 },
+  { offset = 0x180, type = "DIR32", symbol = "$LN5", target = 0x5303e2 },
+  { offset = 0x184, type = "DIR32", symbol = "$LN6", target = 0x530428 },
+  { offset = 0x188, type = "DIR32", symbol = "$LN7", target = 0x53046c },
+  { offset = 0x18c, type = "DIR32", symbol = "$LN8", target = 0x5304ad },
+]
