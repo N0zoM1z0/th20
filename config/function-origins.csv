@@ -3367,7 +3367,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B5820,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B58E0,authored,InputButtonState,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004B5900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004B5920,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 64-byte body; 'front.anm' at original operand 0x004B5923, call 0x004B5930 to 0x0044EE50."
+0x004B5920,authored,FrontInf,authored,high,docs/FRONT_ANIMATION_PRELOAD.md; locked MSVC and complete canonical relocation replay
 0x004B5960,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B5AE0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 119-byte body; receiver 0x005BA568 loaded at 0x004B5AEA, call 0x004B5AEF to th20::Session::current_score at 0x004B8290."
 0x004B5B60,authored,InputButtonState,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
@@ -5078,7 +5078,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514170,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x005141C0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x005141FA and complete 25-byte body.
 0x005141E0,authored,Interpolation,authored,medium,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00512650 and complete 87-byte body.
-0x00514240,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 26-byte body; game/stoneenemy.cpp:67 StoneEnemyCtrlInf at 0x00514243 to 0x005117E0.
+0x00514240,authored,StoneEnemyController,authored,high,docs/STONE_CONTROLLER_CREATION.md; locked MSVC and complete canonical relocation replay
 0x00514260,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x005142B0,library,StlStreamExtraction,exclude,high,docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; istringstream construction ties the virtual ios base to the supplied string buffer; complete 224-byte body; original call at 0x00519BF8 in 0x00519960; handler 0x0056AAEC.
 0x00514390,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 53-byte original typed vptr store in stream/facet lifetime; .?AV?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ vptr 0x00574DE0 at 0x005143B8.

@@ -2180,3 +2180,6 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy context selection](ENEMY_CONTEXT_SELECTION.md) — native outer and embedded context bindings.
 
 - [Native Ryu arithmetic helpers](STL_RYU_FORMAT_HELPERS.md) — two complete large library routines and their arithmetic helpers.
+
+- [Stone controller creation](STONE_CONTROLLER_CREATION.md) — exact startup publication and native value initialization.
+- [Initial Front animation load](FRONT_ANIMATION_PRELOAD.md) — complete resource load and readiness protocol.

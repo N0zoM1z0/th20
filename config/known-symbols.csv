@@ -2103,3 +2103,6 @@ address,name,module,confidence,evidence
 0x004FE210,std::__mulShift,StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
 0x004FD950,std::__decimalLength17,StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
 0x004FD8B0,std::__d2d_small_int,StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x00514240,th20::create_task_514240,StoneEnemyController,high,docs/STONE_CONTROLLER_CREATION.md
+0x004B5920,th20::load_front_animation,FrontInf,high,docs/FRONT_ANIMATION_PRELOAD.md
+0x005117E0,th20::DiagnosticAllocator::allocate_object<StoneEnemyController>,DiagnosticAllocator,high,docs/STONE_CONTROLLER_CREATION.md

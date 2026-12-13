@@ -16,11 +16,11 @@ struct StoneEnemyController {
     FloatInterpolation scalar_38;
     Interpolation<std::uint8_t> scalar_64;
     FloatInterpolation scalar_84;
-    std::uint8_t byte_b0;
+    std::uint8_t byte_b0 = 0;
     void add_record(std::int32_t enemy_handle, std::int32_t color);
     void update();
     void draw_announcement();
-    StoneEnemyController();
+    StoneEnemyController() = default;
     ~StoneEnemyController();
     std::uint8_t byte_b0_value();
     std::int32_t dominant_stone_class();

@@ -3678,3 +3678,6 @@ std::__pow5Factor(uint32_t),0x004FE790,function
 std::__mulShift,0x004FE210,function
 std::__decimalLength17,0x004FD950,function
 std::__d2d_small_int,0x004FD8B0,function
+th20::create_task_514240,0x00514240,function
+th20::load_front_animation,0x004B5920,function
+th20::DiagnosticAllocator::allocate_object<StoneEnemyController>,0x005117E0,function

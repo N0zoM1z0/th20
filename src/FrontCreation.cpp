@@ -9,7 +9,7 @@
 
 namespace th20 {
 
-extern std::uint32_t native_front_animation_ready_5c4a18;
+std::uint32_t native_front_animation_ready_5c4a18 = 0;
 extern const char native_front_resource_error_56f610[];
 
 FrontInf* create_front_controller() {
@@ -50,6 +50,16 @@ std::int32_t __cdecl FrontInf::draw_callback(void* owner) {
 }
 std::int32_t __cdecl FrontInf::secondary_draw_callback(void* owner) {
     return static_cast<FrontInf*>(owner)->draw_secondary();
+}
+
+std::int32_t load_front_animation() {
+    if (!static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)
+            ->load_file(5, "front.anm")) {
+        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        return 1;
+    }
+    native_front_animation_ready_5c4a18 = 1;
+    return 0;
 }
 
 } // namespace th20

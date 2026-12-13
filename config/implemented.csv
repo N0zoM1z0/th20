@@ -3676,3 +3676,6 @@ std::__pow5Factor(uint32_t)
 std::__mulShift
 std::__decimalLength17
 std::__d2d_small_int
+th20::create_task_514240
+th20::load_front_animation
+th20::DiagnosticAllocator::allocate_object<StoneEnemyController>

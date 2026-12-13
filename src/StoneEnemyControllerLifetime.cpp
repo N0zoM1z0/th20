@@ -1,8 +1,16 @@
 #include "StoneEnemyRecord.hpp"
 #include "WeaponStoneInfo.hpp"
-#include "DiagnosticAllocator.hpp"
+#include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
+
+StoneEnemyController* process_stone_enemies = nullptr;
+
+void create_task_514240() {
+    process_stone_enemies = process_allocator->allocate_object<StoneEnemyController>(
+        "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\stoneenemy.cpp:67 StoneEnemyCtrlInf");
+}
+
 
 StoneEnemyController::~StoneEnemyController() {
     auto& list = records;

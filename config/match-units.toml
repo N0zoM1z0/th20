@@ -17512,9 +17512,9 @@ relocations = [
 ]
 
 [units.stone_enemy_controller_ctor]
-source = "src/WeaponStoneInfo.cpp"
-object = "build/gpt61-player-state-canonical/WeaponStoneInfo.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+source = "src/StoneEnemyControllerLifetime.cpp"
+object = "build/gpt61-game-final-retirement/Stone.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::StoneEnemyController::StoneEnemyController"]
 symbol = "??0StoneEnemyController@th20@@QAE@XZ"
 target_address = 5314944
@@ -81859,4 +81859,37 @@ size = 155
 relocations = [
   { offset = 0x45, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
   { offset = 0x7f, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+]
+
+[units.stone_enemy_controller_create]
+source = "src/StoneEnemyControllerLifetime.cpp"
+object = "build/gpt61-game-final-retirement/Stone.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_task_514240"]
+symbol = "?create_task_514240@th20@@YAXXZ"
+target_address = 0x00514240
+size = 26
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "$SG81181", target = 0x5741f0 },
+  { offset = 0xa, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x5b8894 },
+  { offset = 0xf, type = "REL32", symbol = "??$allocate_object@UStoneEnemyController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAUStoneEnemyController@1@PBD@Z", target = 0x5117e0 },
+  { offset = 0x14, type = "DIR32", symbol = "?process_stone_enemies@th20@@3PAUStoneEnemyController@1@A", target = 0x5c6118 },
+]
+
+[units.front_load_animation]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::load_front_animation"]
+symbol = "?load_front_animation@th20@@YAHXZ"
+target_address = 0x004B5920
+size = 64
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "$SG170335", target = 0x570674 },
+  { offset = 0xc, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x5c0028 },
+  { offset = 0x11, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x44ee50 },
+  { offset = 0x1a, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x56f610 },
+  { offset = 0x1f, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x5c0678 },
+  { offset = 0x24, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x454150 },
+  { offset = 0x34, type = "DIR32", symbol = "?native_front_animation_ready_5c4a18@th20@@3IA", target = 0x5c4a18 },
 ]
