@@ -2225,3 +2225,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Remaining matched gameplay origins](ORIGIN_GAMEPLAY_REMAINING_MATCHED_REVIEW.md) — original game caller evidence and scoped strict replay.
 
 - [CRT archive owned tails](ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md) — complete library switch and exception contributions.
+
+- [Out-of-line format implementation origins](ORIGIN_STL_FORMAT_OUT_OF_LINE_REVIEW.md) — full floating-format, visitor and SDK dependency contributions.
