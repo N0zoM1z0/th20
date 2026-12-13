@@ -3378,3 +3378,4 @@ th20::PlayerFeedback::~PlayerFeedback,0x004F52D0,function
 PlayerInf::enable,0x004FB420,function
 th20::DiagnosticAllocator::allocate_object<PlayerInf>,0x004F32B0,function
 th20::create_player,0x004FFFF0,function
+th20::Animation::crop_sprite,0x00438F10,function

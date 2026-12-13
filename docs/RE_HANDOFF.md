@@ -52,6 +52,10 @@ The [PauseInf task lifetime](PAUSE_TASK_LIFETIME.md) now matches its
 complete construction, destruction, allocator, factory and callback
 registration. The global class identity and current_pause are integrated.
 
+The [music-room comment parser](TITLE_MUSIC_COMMENTS.md) and
+[animation sprite crop](ANIMATION_SPRITE_CROP.md) now match their
+complete 1,165-byte and 877-byte bodies.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

@@ -2127,3 +2127,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [PauseInf native task lifetime](PAUSE_TASK_LIFETIME.md) — concrete owner, callback registration, factories, RTTI and cleanup.
 - [Music room resource parser](TITLE_MUSIC_COMMENTS.md) — exact PMR parser, worker return ABI and unwind.
 - [PlayerInf native task lifetime](PLAYER_TASK_LIFETIME.md) — exact destructor, activation, factories, native class identity and scoped consumer migration.
+- [Animation sprite crop](ANIMATION_SPRITE_CROP.md) — complete native UV, matrix and rectangle update.

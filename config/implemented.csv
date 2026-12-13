@@ -3376,3 +3376,4 @@ th20::PlayerFeedback::~PlayerFeedback
 PlayerInf::enable
 th20::DiagnosticAllocator::allocate_object<PlayerInf>
 th20::create_player
+th20::Animation::crop_sprite

@@ -76353,3 +76353,19 @@ relocations = [
   { offset = 0x52, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x57, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]
+
+[units.animation_crop_sprite]
+source = "src/AnimationSpriteCrop.cpp"
+object = "build/gptweb-animation-crop/AnimationSpriteCrop.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::crop_sprite"]
+symbol = "?crop_sprite@Animation@th20@@QAEXMMMM@Z"
+target_address = 0x00438F10
+size = 877
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?sprite_data@Animation@th20@@QAEPAUSpriteData@2@H@Z", target = 0x00437CA0 },
+  { offset = 0x1F3, type = "DIR32", symbol = "?identity_matrix@th20@@3UMatrix4@1@B", target = 0x0056E068 },
+  { offset = 0x208, type = "DIR32", symbol = "?identity_matrix@th20@@3UMatrix4@1@B", target = 0x0056E068 },
+  { offset = 0x21A, type = "DIR32", symbol = "?native_256@th20@@3MB", target = 0x0056CDA0 },
+  { offset = 0x249, type = "DIR32", symbol = "?native_256@th20@@3MB", target = 0x0056CDA0 },
+]
