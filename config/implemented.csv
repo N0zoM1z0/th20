@@ -3759,3 +3759,6 @@ EnemyCtrlInf::graze_reward_active::predicate
 std::pmr::vector<uint32_t>::_Simple_reallocation_guard::~_Simple_reallocation_guard
 th20::scene_resources::optional_step
 StoneBaseInf::shoot_main
+th20::ShortLine3Segment::ShortLine3Segment
+th20::EnemyQueuedRecord::~EnemyQueuedRecord
+std::_Func_impl_no_alloc<TextJobTask>::~_Func_impl_no_alloc

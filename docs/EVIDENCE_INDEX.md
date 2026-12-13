@@ -2275,3 +2275,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Typed array aliases and glyph insertion](ORIGIN_TYPED_ARRAY_ALIAS_AND_GLYPH_INSERTION.md) — actual byte-array owner, folded array access, closure and vector insertion origins.
 
 - [Scene defaults and SDK forwarders](ORIGIN_SCENE_DEFAULT_AND_SDK_FORWARDERS.md) — verified original scene default and Stone slots, actual SDK math and stream position.
+
+- [Remaining member wrappers](ORIGIN_RESIDUAL_MEMBER_WRAPPERS_REVIEW.md) — actual arrays, shared ownership, erased callables and frame-base initialization.

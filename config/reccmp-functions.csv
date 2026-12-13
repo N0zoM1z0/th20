@@ -3761,3 +3761,6 @@ EnemyCtrlInf::graze_reward_active::predicate,0x0048BE50,function
 std::pmr::vector<uint32_t>::_Simple_reallocation_guard::~_Simple_reallocation_guard,0x0048B9E0,function
 th20::scene_resources::optional_step,0x004A7700,function
 StoneBaseInf::shoot_main,0x0052FBC0,function
+th20::ShortLine3Segment::ShortLine3Segment,0x004669D0,function
+th20::EnemyQueuedRecord::~EnemyQueuedRecord,0x0048B870,function
+std::_Func_impl_no_alloc<TextJobTask>::~_Func_impl_no_alloc,0x0046AE30,function

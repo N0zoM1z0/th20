@@ -83943,3 +83943,40 @@ target_address = 0x0052FBC0
 size = 13
 relocations = [
 ]
+
+[units.short_line3_segment_ctor]
+source = "src/EffectShortLine3.cpp"
+object = "build/claude-big-canonical/EffectShortLine3.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ShortLine3Segment::ShortLine3Segment"]
+symbol = "??0ShortLine3Segment@th20@@QAE@XZ"
+target_address = 0x004669D0
+size = 37
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??0?$array@UVector2@th20@@$0BO@@std@@QAE@XZ", target = 0x466390 },
+  { offset = 0x19, type = "REL32", symbol = "??0?$array@UPackedColor@th20@@$0BO@@std@@QAE@XZ", target = 0x466340 },
+]
+
+[units.enemy_queued_record_dtor]
+source = "src/EnemyQueuedSelection.cpp"
+object = "build/gpt61-player-state-canonical/EnemyQueuedSelection.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyQueuedRecord::~EnemyQueuedRecord"]
+symbol = "??1EnemyQueuedRecord@th20@@QAE@XZ"
+target_address = 0x0048B870
+size = 20
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x47c300 },
+]
+
+[units.text_job_erased_dtor]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::_Func_impl_no_alloc<TextJobTask>::~_Func_impl_no_alloc"]
+symbol = "??1?$_Func_impl_no_alloc@UTextJobTask@th20@@X$$V@std@@QAE@XZ"
+target_address = 0x0046AE30
+size = 23
+relocations = [
+  { offset = 0xe, type = "REL32", symbol = "??1TextJobTask@th20@@QAE@XZ", target = 0x46ade0 },
+]
