@@ -64,6 +64,7 @@ struct PlayerOption {
     void update_yellow_marisa2_motion();
     void update_yellow_reimu2_motion();
     void update_green_first_motion();
+    void default_option_motion();
     void update_blue_reimu_motion();
     void update_blue_marisa_motion();
     void set_orbit_angle(float angle);

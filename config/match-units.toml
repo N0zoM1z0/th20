@@ -80061,3 +80061,512 @@ size = 38
 relocations = [
   { offset = 0x1C, type = "REL32", symbol = "?at@?$PlayerValues@UPlayerOption@th20@@$09@th20@@QAEAAUPlayerOption@2@H@Z", target = 0x004BA3E0 },
 ]
+
+[units.timer_subtract_fraction]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Timer::subtract(float)"]
+symbol = "?subtract@Timer@th20@@QAEXM@Z"
+target_address = 0x00535770
+size = 40
+relocations = [
+  { offset = 0xF, type = "DIR32", symbol = "__xmm@80000000800000008000000080000000", target = 0x0056D7D0 },
+  { offset = 0x1D, type = "REL32", symbol = "?add@Timer@th20@@QAEXM@Z", target = 0x004530F0 },
+]
+
+[units.timer_subtract_fraction_operator]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Timer::operator-=(float)"]
+symbol = "??ZTimer@th20@@QAEXM@Z"
+target_address = 0x00534FA0
+size = 33
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?subtract@Timer@th20@@QAEXM@Z", target = 0x00535770 },
+]
+
+[units.yellow_reimu_construct]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::StoneYellowReimuInf"]
+symbol = "??0StoneYellowReimuInf@@QAE@XZ"
+target_address = 0x00534EE0
+size = 43
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7StoneYellowReimuInf@@6B@", target = 0x00576368 },
+  { offset = 0x1F, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+]
+
+[units.yellow_marisa_construct]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::StoneYellowMarisaInf"]
+symbol = "??0StoneYellowMarisaInf@@QAE@XZ"
+target_address = 0x00538260
+size = 43
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7StoneYellowMarisaInf@@6B@", target = 0x00576680 },
+  { offset = 0x1F, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+]
+
+[units.yellow_reimu_allocate]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StoneYellowReimuInf>"]
+symbol = "??$allocate_object@VStoneYellowReimuInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowReimuInf@@PBD@Z"
+target_address = 0x00534E50
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStoneYellowReimuInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowReimuInf@@PBD@Z", target = 0x0056B134 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x56, type = "REL32", symbol = "??0StoneYellowReimuInf@@QAE@XZ", target = 0x00534EE0 },
+]
+
+[units.yellow_marisa_allocate]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StoneYellowMarisaInf>"]
+symbol = "??$allocate_object@VStoneYellowMarisaInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowMarisaInf@@PBD@Z"
+target_address = 0x005381D0
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStoneYellowMarisaInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowMarisaInf@@PBD@Z", target = 0x0056B134 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x56, type = "REL32", symbol = "??0StoneYellowMarisaInf@@QAE@XZ", target = 0x00538260 },
+]
+
+[units.yellow_reimu_create]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_yellow_reimu_weapon"]
+symbol = "?create_yellow_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+target_address = 0x005357F0
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?yellow_reimu_allocation_label@th20@@3QBDB", target = 0x005763E0 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneYellowReimuInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowReimuInf@@PBD@Z", target = 0x00534E50 },
+]
+
+[units.yellow_marisa_create]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_yellow_marisa_weapon"]
+symbol = "?create_yellow_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+target_address = 0x005389B0
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?yellow_marisa_allocation_label@th20@@3QBDB", target = 0x005766F8 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneYellowMarisaInf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowMarisaInf@@PBD@Z", target = 0x005381D0 },
+]
+
+[units.yellow_reimu_initialize_focused_option]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::initialize_focused_option"]
+symbol = "?initialize_focused_option@StoneYellowReimuInf@@UAEXPAUPlayerOption@th20@@H@Z"
+target_address = 0x005351D0
+size = 26
+relocations = [
+  { offset = 0x10, type = "DIR32", symbol = "?default_option_motion@PlayerOption@th20@@QAEXXZ", target = 0x0040E5E0 },
+]
+
+[units.yellow_reimu_initialize_unfocused_option]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::initialize_unfocused_option"]
+symbol = "?initialize_unfocused_option@StoneYellowReimuInf@@UAEXPAUPlayerOption@th20@@H@Z"
+target_address = 0x00535350
+size = 26
+relocations = [
+  { offset = 0x10, type = "DIR32", symbol = "?default_option_motion@PlayerOption@th20@@QAEXXZ", target = 0x0040E5E0 },
+]
+
+[units.yellow_reimu_reset]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::reset"]
+symbol = "?reset@StoneYellowReimuInf@@UAEXXZ"
+target_address = 0x005350B0
+size = 127
+relocations = [
+  { offset = 0x19, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x30, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x3D, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x48, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@I@Z", target = 0x004142A0 },
+  { offset = 0x4E, type = "DIR32", symbol = "?yellow_reimu_option_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6960 },
+  { offset = 0x53, type = "REL32", symbol = "?fill@?$array@UAnimationHandle@th20@@$03@std@@QAEXABUAnimationHandle@th20@@@Z", target = 0x005357A0 },
+  { offset = 0x5E, type = "REL32", symbol = "??0DamageHandle@th20@@QAE@I@Z", target = 0x004142A0 },
+  { offset = 0x64, type = "DIR32", symbol = "?yellow_reimu_option_damage@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C6974 },
+  { offset = 0x69, type = "REL32", symbol = "?fill@?$array@UDamageHandle@th20@@$03@std@@QAEXABUDamageHandle@th20@@@Z", target = 0x005357A0 },
+  { offset = 0x71, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x76, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+]
+
+[units.yellow_reimu_activate_main]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::activate_main"]
+symbol = "?activate_main@StoneYellowReimuInf@@UAEXXZ"
+target_address = 0x00535130
+size = 153
+relocations = [
+  { offset = 0xC, type = "DIR32", symbol = "?yellow_reimu_option_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C6960 },
+  { offset = 0x14, type = "REL32", symbol = "?_Unchecked_begin@?$array@UAnimationHandle@th20@@$03@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x1F, type = "REL32", symbol = "?_Unchecked_end@?$array@UAnimationHandle@th20@@$03@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x00421970 },
+  { offset = 0x43, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x4D, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+  { offset = 0x57, type = "DIR32", symbol = "?yellow_reimu_option_damage@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C6974 },
+  { offset = 0x5F, type = "REL32", symbol = "?_Unchecked_begin@?$array@UDamageHandle@th20@@$03@std@@QAEPAUDamageHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x6A, type = "REL32", symbol = "?_Unchecked_end@?$array@UDamageHandle@th20@@$03@std@@QAEPAUDamageHandle@th20@@XZ", target = 0x00421970 },
+  { offset = 0x8E, type = "REL32", symbol = "?retire@DamageHandle@th20@@QAEXXZ", target = 0x004C1F00 },
+]
+
+[units.yellow_reimu_shoot_focused]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::shoot_focused"]
+symbol = "?shoot_focused@StoneYellowReimuInf@@UAEXHHH@Z"
+target_address = 0x005351F0
+size = 98
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?weapon_shooting_suppressed@th20@@YAEXZ", target = 0x00530520 },
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x22, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x4A, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+  { offset = 0x57, type = "REL32", symbol = "?update_options@StoneYellowReimuInf@@QAEXH@Z", target = 0x005353E0 },
+]
+
+[units.yellow_reimu_shoot_unfocused]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::shoot_unfocused"]
+symbol = "?shoot_unfocused@StoneYellowReimuInf@@UAEXHHH@Z"
+target_address = 0x00535370
+size = 98
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?weapon_shooting_suppressed@th20@@YAEXZ", target = 0x00530520 },
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x22, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x4A, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+  { offset = 0x57, type = "REL32", symbol = "?update_options@StoneYellowReimuInf@@QAEXH@Z", target = 0x005353E0 },
+]
+
+[units.yellow_reimu_start_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::start_phase"]
+symbol = "?start_phase@StoneYellowReimuInf@@UAEXXZ"
+target_address = 0x00535680
+size = 180
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x14, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x20, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x2F, type = "REL32", symbol = "??0EffectParameters@th20@@QAE@XZ", target = 0x0047BA30 },
+  { offset = 0x36, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x40, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x56, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x5B, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x63, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInfo@1@H@Z", target = 0x00437520 },
+  { offset = 0x7D, type = "REL32", symbol = "?spawn_effect@EffectInfo@th20@@QAE?AUAnimationHandle@2@HABUEffectParameters@2@PAVAnimation@2@@Z", target = 0x0049DB70 },
+  { offset = 0x84, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x8D, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x92, type = "REL32", symbol = "?bind_owner_450850@NativeBombEffectHandleView@th20@@QAEXPAX@Z", target = 0x00450850 },
+  { offset = 0x97, type = "DIR32", symbol = "?<lambda_invoker_cdecl>@<lambda_1>@?1??start_phase@StoneYellowReimuInf@@UAEXXZ@SA@PAVAnimation@th20@@@Z", target = 0x00534E30 },
+  { offset = 0x9C, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0xA1, type = "REL32", symbol = "?set_entry_callback_forward_44f100@AnimationHandle@th20@@QAEXP6AHPAVAnimation@2@@Z@Z", target = 0x0044F100 },
+  { offset = 0xAC, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.yellow_reimu_update_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::update_phase"]
+symbol = "?update_phase@StoneYellowReimuInf@@UAEHXZ"
+target_address = 0x00535260
+size = 165
+relocations = [
+  { offset = 0x19, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x2E, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x33, type = "REL32", symbol = "?clear_flag_4b4_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0x38, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x3D, type = "REL32", symbol = "?set_animation_handle_flag0_recursively@th20@@YIXPAUAnimationHandle@1@@Z", target = 0x0044FA30 },
+  { offset = 0x44, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x51, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x5B, type = "REL32", symbol = "?clamped_field_50@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
+  { offset = 0x68, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x70, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x86, type = "REL32", symbol = "?set_field_4c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE940 },
+  { offset = 0x9A, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+]
+
+[units.yellow_reimu_end_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::end_phase"]
+symbol = "?end_phase@StoneYellowReimuInf@@UAEHXZ"
+target_address = 0x00534FD0
+size = 220
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x16, type = "REL32", symbol = "?phase_value@WeaponStoneInfo@th20@@QBEHXZ", target = 0x004FF6D0 },
+  { offset = 0x26, type = "REL32", symbol = "?bullet_controller@th20@@YAPAVBulletController@1@H@Z", target = 0x00478E80 },
+  { offset = 0x33, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x3D, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x52, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0x63, type = "REL32", symbol = "?cancel_near_limited@BulletController@th20@@QAEHABUVector3@2@MHHI@Z", target = 0x0047CF60 },
+  { offset = 0x6A, type = "REL32", symbol = "?laser_controller@th20@@YAPAVLaserController@1@H@Z", target = 0x00478EE0 },
+  { offset = 0x77, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x81, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x91, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0xA2, type = "REL32", symbol = "?cancel_near@LaserController@th20@@QAEHABUVector3@2@MHH@Z", target = 0x004CAAD0 },
+  { offset = 0xAB, type = "DIR32", symbol = "__real@43480000", target = 0x0056EC98 },
+  { offset = 0xBB, type = "REL32", symbol = "??ZTimer@th20@@QAEXM@Z", target = 0x00534FA0 },
+  { offset = 0xC7, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0xCC, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0xD4, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+]
+
+[units.yellow_reimu_cancel_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::cancel_phase"]
+symbol = "?cancel_phase@StoneYellowReimuInf@@UAEHXZ"
+target_address = 0x00535740
+size = 33
+relocations = [
+  { offset = 0x8, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0xD, type = "REL32", symbol = "?set_flag_4b4_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x0044F280 },
+  { offset = 0x12, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
+  { offset = 0x17, type = "REL32", symbol = "?clear_flag0_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x00450120 },
+]
+
+[units.yellow_first_initialize_passive]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::initialize_passive"]
+symbol = "?initialize_passive@StoneYellowReimuInf@@UAEXXZ"
+target_address = 0x00535310
+size = 60
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1C, type = "REL32", symbol = "?set_field_b0@PlayerRecord@th20@@QAEXE@Z", target = 0x004BDC40 },
+  { offset = 0x23, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x33, type = "REL32", symbol = "?set_bullet_graze@PlayerRecord@th20@@QAEXH@Z", target = 0x00486430 },
+]
+
+[units.yellow_first_animation_callback]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowReimuInf::start_phase::animation_callback"]
+symbol = "??R<lambda_1>@?1??start_phase@StoneYellowReimuInf@@UAEXXZ@QBE@PAVAnimation@th20@@@Z"
+target_address = 0x00534F10
+size = 141
+relocations = [
+  { offset = 0x1A, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x27, type = "REL32", symbol = "?phase_timer_ref@StoneYellowReimuInf@@QAEAAUTimer@th20@@XZ", target = 0x004A0DA0 },
+  { offset = 0x2E, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x3A, type = "DIR32", symbol = "__real@42c00000", target = 0x0056FE7C },
+  { offset = 0x44, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x59, type = "DIR32", symbol = "__real@41d00000", target = 0x00576430 },
+  { offset = 0x67, type = "REL32", symbol = "?set_scale@Animation@th20@@QAEXMM@Z", target = 0x00470E50 },
+  { offset = 0x6E, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x78, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x81, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
+]
+
+[units.yellow_marisa_reset]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::reset"]
+symbol = "?reset@StoneYellowMarisaInf@@UAEXXZ"
+target_address = 0x00538370
+size = 127
+relocations = [
+  { offset = 0x19, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x30, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x3D, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x48, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@I@Z", target = 0x004142A0 },
+  { offset = 0x4E, type = "DIR32", symbol = "?yellow_marisa_option_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C69CC },
+  { offset = 0x53, type = "REL32", symbol = "?fill@?$array@UAnimationHandle@th20@@$03@std@@QAEXABUAnimationHandle@th20@@@Z", target = 0x005357A0 },
+  { offset = 0x5E, type = "REL32", symbol = "??0DamageHandle@th20@@QAE@I@Z", target = 0x004142A0 },
+  { offset = 0x64, type = "DIR32", symbol = "?yellow_marisa_option_damage@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C69E0 },
+  { offset = 0x69, type = "REL32", symbol = "?fill@?$array@UDamageHandle@th20@@$03@std@@QAEXABUDamageHandle@th20@@@Z", target = 0x005357A0 },
+  { offset = 0x71, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x76, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+]
+
+[units.yellow_marisa_activate_main]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::activate_main"]
+symbol = "?activate_main@StoneYellowMarisaInf@@UAEXXZ"
+target_address = 0x005383F0
+size = 153
+relocations = [
+  { offset = 0xC, type = "DIR32", symbol = "?yellow_marisa_option_animations@th20@@3V?$array@UAnimationHandle@th20@@$03@std@@A", target = 0x005C69CC },
+  { offset = 0x14, type = "REL32", symbol = "?_Unchecked_begin@?$array@UAnimationHandle@th20@@$03@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x1F, type = "REL32", symbol = "?_Unchecked_end@?$array@UAnimationHandle@th20@@$03@std@@QAEPAUAnimationHandle@th20@@XZ", target = 0x00421970 },
+  { offset = 0x43, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x4D, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+  { offset = 0x57, type = "DIR32", symbol = "?yellow_marisa_option_damage@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C69E0 },
+  { offset = 0x5F, type = "REL32", symbol = "?_Unchecked_begin@?$array@UDamageHandle@th20@@$03@std@@QAEPAUDamageHandle@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x6A, type = "REL32", symbol = "?_Unchecked_end@?$array@UDamageHandle@th20@@$03@std@@QAEPAUDamageHandle@th20@@XZ", target = 0x00421970 },
+  { offset = 0x8E, type = "REL32", symbol = "?retire@DamageHandle@th20@@QAEXXZ", target = 0x004C1F00 },
+]
+
+[units.yellow_marisa_shoot_focused]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::shoot_focused"]
+symbol = "?shoot_focused@StoneYellowMarisaInf@@UAEXHHH@Z"
+target_address = 0x00538490
+size = 98
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?weapon_shooting_suppressed@th20@@YAEXZ", target = 0x00530520 },
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x22, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x4A, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+  { offset = 0x57, type = "REL32", symbol = "?update_options@StoneYellowMarisaInf@@QAEXH@Z", target = 0x00538620 },
+]
+
+[units.yellow_marisa_shoot_unfocused]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::shoot_unfocused"]
+symbol = "?shoot_unfocused@StoneYellowMarisaInf@@UAEXHHH@Z"
+target_address = 0x005385B0
+size = 98
+relocations = [
+  { offset = 0xA, type = "REL32", symbol = "?weapon_shooting_suppressed@th20@@YAEXZ", target = 0x00530520 },
+  { offset = 0x18, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x22, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x4A, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+  { offset = 0x57, type = "REL32", symbol = "?update_options@StoneYellowMarisaInf@@QAEXH@Z", target = 0x00538620 },
+]
+
+[units.yellow_marisa_start_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::start_phase"]
+symbol = "?start_phase@StoneYellowMarisaInf@@UAEXXZ"
+target_address = 0x005388C0
+size = 180
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x14, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x20, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x2F, type = "REL32", symbol = "??0EffectParameters@th20@@QAE@XZ", target = 0x0047BA30 },
+  { offset = 0x36, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x40, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x56, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x5B, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x63, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInfo@1@H@Z", target = 0x00437520 },
+  { offset = 0x7D, type = "REL32", symbol = "?spawn_effect@EffectInfo@th20@@QAE?AUAnimationHandle@2@HABUEffectParameters@2@PAVAnimation@2@@Z", target = 0x0049DB70 },
+  { offset = 0x84, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x8D, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x92, type = "REL32", symbol = "?bind_owner_450850@NativeBombEffectHandleView@th20@@QAEXPAX@Z", target = 0x00450850 },
+  { offset = 0x97, type = "DIR32", symbol = "?<lambda_invoker_cdecl>@<lambda_1>@?1??start_phase@StoneYellowMarisaInf@@UAEXXZ@SA@PAVAnimation@th20@@@Z", target = 0x00534E30 },
+  { offset = 0x9C, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0xA1, type = "REL32", symbol = "?set_entry_callback_forward_44f100@AnimationHandle@th20@@QAEXP6AHPAVAnimation@2@@Z@Z", target = 0x0044F100 },
+  { offset = 0xAC, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.yellow_marisa_update_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::update_phase"]
+symbol = "?update_phase@StoneYellowMarisaInf@@UAEHXZ"
+target_address = 0x00538500
+size = 165
+relocations = [
+  { offset = 0x19, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x2E, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x33, type = "REL32", symbol = "?clear_flag_4b4_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0x38, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x3D, type = "REL32", symbol = "?set_animation_handle_flag0_recursively@th20@@YIXPAUAnimationHandle@1@@Z", target = 0x0044FA30 },
+  { offset = 0x44, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x51, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x5B, type = "REL32", symbol = "?clamped_field_50@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
+  { offset = 0x68, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x70, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x86, type = "REL32", symbol = "?set_field_4c@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE940 },
+  { offset = 0x9A, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
+]
+
+[units.yellow_marisa_end_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::end_phase"]
+symbol = "?end_phase@StoneYellowMarisaInf@@UAEHXZ"
+target_address = 0x00538290
+size = 220
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x16, type = "REL32", symbol = "?phase_value@WeaponStoneInfo@th20@@QBEHXZ", target = 0x004FF6D0 },
+  { offset = 0x26, type = "REL32", symbol = "?bullet_controller@th20@@YAPAVBulletController@1@H@Z", target = 0x00478E80 },
+  { offset = 0x33, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x3D, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x52, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0x63, type = "REL32", symbol = "?cancel_near_limited@BulletController@th20@@QAEHABUVector3@2@MHHI@Z", target = 0x0047CF60 },
+  { offset = 0x6A, type = "REL32", symbol = "?laser_controller@th20@@YAPAVLaserController@1@H@Z", target = 0x00478EE0 },
+  { offset = 0x77, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x81, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x91, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
+  { offset = 0xA2, type = "REL32", symbol = "?cancel_near@LaserController@th20@@QAEHABUVector3@2@MHH@Z", target = 0x004CAAD0 },
+  { offset = 0xAB, type = "DIR32", symbol = "__real@43480000", target = 0x0056EC98 },
+  { offset = 0xBB, type = "REL32", symbol = "??ZTimer@th20@@QAEXM@Z", target = 0x00534FA0 },
+  { offset = 0xC7, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0xCC, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0xD4, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+]
+
+[units.yellow_marisa_cancel_phase]
+source = "src/StoneYellowFirst.cpp"
+object = "build/gptweb-yellow-first/YellowFirst.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneYellowMarisaInf::cancel_phase"]
+symbol = "?cancel_phase@StoneYellowMarisaInf@@UAEHXZ"
+target_address = 0x00538980
+size = 33
+relocations = [
+  { offset = 0x8, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0xD, type = "REL32", symbol = "?set_flag_4b4_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x0044F280 },
+  { offset = 0x12, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
+  { offset = 0x17, type = "REL32", symbol = "?clear_flag0_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x00450120 },
+]

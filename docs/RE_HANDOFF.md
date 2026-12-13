@@ -111,6 +111,12 @@ maintained factories, phase updates and option installers. Both
 All four blue concrete types have maintained factories; the shared
 option offset switches and native base RTTI name remain open.
 
+The [red concrete stones](STONE_RED_LIFETIME.md) now have all four factories
+and shared timed phase behavior. The [yellow first-variant option effects](STONE_YELLOW_FIRST_OPTIONS.md)
+and [lifetime/phase routines](STONE_YELLOW_FIRST_LIFETIME.md) now match both
+characters, including the two 659-byte option updates and phase callbacks.
+Yellow second-variant factory and remaining virtual implementation work stays open.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

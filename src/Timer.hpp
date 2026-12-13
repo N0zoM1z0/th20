@@ -44,6 +44,8 @@ struct Timer {
     void operator+=(float amount);
     void operator-=(std::int32_t amount);
     void subtract(std::int32_t amount);
+    void subtract(float amount);
+    void operator-=(float amount);
     void operator++(int);
     void operator++();
     void operator--(int);
