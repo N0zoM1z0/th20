@@ -2080,3 +2080,4 @@ address,name,module,confidence,evidence
 0x004BDCB0,FPSInf::set_time_30,FPSInf,high,docs/FPS_TASK_LIFETIME.md
 0x004BE200,FPSInf::set_time_28,FPSInf,high,docs/FPS_TASK_LIFETIME.md
 0x00486D20,th20::Card::~Card,Card,high,docs/CARD_DESTRUCTION.md
+0x00513F70,th20::StoneEnemyController::dominant_stone_class,StoneEnemyController,high,docs/STONE_ENEMY_DOMINANT_CLASS.md

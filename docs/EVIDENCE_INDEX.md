@@ -2167,3 +2167,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Front destruction](FRONT_DESTRUCTION.md) — native resource retirement, callbacks and immediate stone menu cleanup.
 - [FPS task lifetime and display](FPS_TASK_LIFETIME.md) — native clock owner, factory, draw callback and float text formatting.
 - [Card destruction](CARD_DESTRUCTION.md) — native handle retirement, callbacks and exception cleanup.
+- [Dominant stone class](STONE_ENEMY_DOMINANT_CLASS.md) — active record and four-way charge selection.

@@ -5069,7 +5069,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00513EA0,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x00513EE0,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x00513F20,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
-0x00513F70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00513F70,authored,StoneEnemyController,authored,high,docs/STONE_ENEMY_DOMINANT_CLASS.md; original game callback or member and complete native body.
 0x00514080,authored,Interpolation,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x005140B0,authored,EnemyInf,authored,high,docs/STONE_ATTACK_INITIALIZE.md; original game callback or member and complete native body.
 0x00514110,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00514212 and complete 24-byte body.
