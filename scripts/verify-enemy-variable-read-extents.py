@@ -10,10 +10,10 @@ spec = importlib.util.spec_from_file_location('coff', ROOT / 'scripts/compare-co
 coff = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(coff)
 
-VISIBLE_COUNT = '?visible_enemy_count@EnemyController@th20@@QAEHXZ'
+VISIBLE_COUNT = '?visible_enemy_count@EnemyCtrlInf@@QAEHXZ'
 MARKED_COUNT = '?marked_enemy_count@EnemyMarkedCountView@th20@@QAEHXZ'
-FLOAT_READ = '?read_float@Enemy@th20@@UAEMH@Z'
-INTEGER_READ = '?read_integer@Enemy@th20@@UAEHH@Z'
+FLOAT_READ = '?read_float@EnemyInf@@UAEMH@Z'
+INTEGER_READ = '?read_integer@EnemyInf@@UAEHH@Z'
 
 
 def verify_extents(image, object_path, count_owner=VISIBLE_COUNT):
@@ -69,7 +69,7 @@ def verify_extents(image, object_path, count_owner=VISIBLE_COUNT):
     table, info = f'__unwindtable${count_owner}', f'__ehfuncinfo${count_owner}'
     assert named[handler] == (13, named[cleanup][1]) and named[info] == (8, named[table][1])
     contribution(cleanup, 0x568380, 52, {
-        '??1?$IntrusiveIterator@UEnemy@th20@@@th20@@QAE@XZ': 0x411b00,
+        '??1?$IntrusiveIterator@VEnemyInf@@@th20@@QAE@XZ': 0x411b00,
         '@__security_check_cookie@4': 0x5429ee,
         '___CxxFrameHandler3': 0x544722,
         info: 0x5a9e38,

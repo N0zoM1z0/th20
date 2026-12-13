@@ -167,7 +167,11 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case -9895: return enemy_script_globals[0];
     case -9894: return enemy_script_globals[1];
     case -9893: return enemy_script_globals[2];
-    case -9892: return enemy_script_globals[3];
+    case -9892: {
+        return enemy_script_globals[3];
+    }
+    // The original case retains its redundant switch terminator.
+    break;
     case -9887: return context->enemy_controller()->data.field_30;
     case -9886: return context->enemy_controller()->data.field_34;
     case -9884: return static_cast<std::int32_t>(player(1 - player_index)->position_ref().x);

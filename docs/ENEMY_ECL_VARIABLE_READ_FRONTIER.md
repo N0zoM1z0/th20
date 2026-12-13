@@ -72,13 +72,20 @@ script-index accessor at `0x00498950` and 219-byte marked-Enemy count at
 `0x00499210` are canonical exact. The marked count tests state word `+0x354`
 bit 28 and shares the visible count's complete EH extent.
 
-The maintained reader emits 4,152 body bytes. It lacks the unreachable
-five-byte jump after the `-9892` global read, which also changes the switch
-alignment and displacements. The private `EnemyReadIntegerExitProbe.cpp`
-matches all 4,668 bytes and 324 relocations with an extra `break` after the
-`return`; that exit is not kept in maintained source. Moving an explicit
-`default: break` to the same location makes the jump reachable from the
-selector and does not match the native table. The same experiment on Dialogue
-opcode 18 also matched its size but pointed unused table entries at the jump.
-See `maintained-integer-shape.log` and `integer-dead-exit-replay.log` in the
-private reader directory. The integer body has no exact credit.
+The maintained reader now preserves the native redundant case terminator
+following the return from operand -9892. At 0x0049BAEA the actual return
+branches to 0x0049BBF7; the following jump at 0x0049BAEF instead targets
+the zero-result switch exit at 0x0049BBF5. None of the 127 native table
+entries targets the redundant jump. A scoped case followed by an ordinary
+C++ break reproduces this control flow. The break is unreachable, and its
+precise original source spelling is inferred, not established by debug
+information. It is retained as the observed switch terminator, rather than
+as arbitrary byte padding or a fabricated runtime condition.
+
+The complete locked-compiler 4,157-byte body and its 4,668-byte contribution
+match, including the three original alignment bytes, 127-entry jump table,
+and all 324 independently bound relocations. The earlier 4,152-byte
+candidate omitted the terminator and is superseded. The two existing
+helper bodies and their shared exception region retain their exactness.
+The old private probes remain useful evidence for the rejected explicit
+default and the independently compared case layout.
