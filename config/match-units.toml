@@ -81881,7 +81881,7 @@ source = "src/FrontCreation.cpp"
 object = "build/gpt61-game-load-factories/Front.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::load_front_animation"]
-symbol = "?load_front_animation@th20@@YAHXZ"
+symbol = "?load_front_animation@th20@@YAHPAX@Z"
 target_address = 0x004B5920
 size = 64
 relocations = [
@@ -83115,4 +83115,61 @@ relocations = [
   { offset = 0x184, type = "DIR32", symbol = "$LN6", target = 0x530428 },
   { offset = 0x188, type = "DIR32", symbol = "$LN7", target = 0x53046c },
   { offset = 0x18c, type = "DIR32", symbol = "$LN8", target = 0x5304ad },
+]
+
+[units.front_resource_initialize]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::scene_resources::initialize_hud"]
+symbol = "?initialize_hud@scene_resources@th20@@YAHXZ"
+target_address = 0x004B5900
+size = 17
+relocations = [
+  { offset = 0x6, type = "REL32", symbol = "?load_front_animation@th20@@YAHPAX@Z", target = 0x4b5920 },
+]
+
+[units.front_resource_release]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::scene_resources::release_hud"]
+symbol = "?release_hud@scene_resources@th20@@YAHXZ"
+target_address = 0x004B6560
+size = 30
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?front_resource_worker@th20@@3VWorker@1@A", target = 0x5c4a04 },
+  { offset = 0x9, type = "REL32", symbol = "?close_and_join@Worker@th20@@QAEXXZ", target = 0x40bcf0 },
+  { offset = 0x11, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x5c0028 },
+  { offset = 0x16, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x44c430 },
+]
+
+[units.front_resource_worker_dynamic_init]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::front_resource_worker::dynamic_initializer"]
+symbol = "??__Efront_resource_worker@th20@@YAXXZ"
+target_address = 0x0040A9C0
+size = 40
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "?front_resource_worker@th20@@3VWorker@1@A", target = 0x5c4a04 },
+  { offset = 0xb, type = "REL32", symbol = "?__autoclassinit2@Worker@th20@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x10, type = "DIR32", symbol = "?front_resource_worker@th20@@3VWorker@1@A", target = 0x5c4a04 },
+  { offset = 0x15, type = "REL32", symbol = "??0Worker@th20@@QAE@XZ", target = 0x40b780 },
+  { offset = 0x1a, type = "DIR32", symbol = "??__Ffront_resource_worker@th20@@YAXXZ", target = 0x56b3e0 },
+  { offset = 0x1f, type = "REL32", symbol = "_atexit", target = 0x5429d9 },
+]
+
+[units.front_resource_worker_atexit]
+source = "src/FrontCreation.cpp"
+object = "build/gpt61-game-load-factories/Front.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::front_resource_worker::dynamic_atexit"]
+symbol = "??__Ffront_resource_worker@th20@@YAXXZ"
+target_address = 0x0056B3E0
+size = 16
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?front_resource_worker@th20@@3VWorker@1@A", target = 0x5c4a04 },
+  { offset = 0x9, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x40b980 },
 ]

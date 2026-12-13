@@ -2125,3 +2125,7 @@ address,name,module,confidence,evidence
 0x0050A820,th20::PlayerTable::set_practice_spell,Session,high,docs/SESSION_PRACTICE_SPELL.md
 0x0050A7F0,th20::Session::set_practice_spell,Session,high,docs/SESSION_PRACTICE_SPELL.md
 0x0050A4A0,th20::Session::set_field_70,Session,high,docs/SESSION_PRACTICE_SPELL.md
+0x004B5900,th20::scene_resources::initialize_hud,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
+0x004B6560,th20::scene_resources::release_hud,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
+0x0040A9C0,th20::front_resource_worker::dynamic_initializer,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
+0x0056B3E0,th20::front_resource_worker::dynamic_atexit,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md

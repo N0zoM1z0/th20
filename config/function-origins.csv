@@ -18,7 +18,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00401240,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3D8; complete native 16-byte body.
 0x00401280,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E4; complete native 38669-byte body.
 0x0040A990,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E8; complete native 40-byte body.
-0x0040A9C0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3EC; complete native 40-byte body.
+0x0040A9C0,compiler,FrontInf,exclude,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0040A9F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F0; complete native 29-byte body.
 0x0040AA10,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F4; complete native 43-byte body.
 0x0040AA40,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F8; complete native 1018-byte body.
@@ -3366,7 +3366,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B57D0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B5820,authored,FrontInf,authored,high,GPT61/EXACT-ITEM-FRONT-CREATION-01; docs/ITEM_FRONT_CREATION_EXACT.md
 0x004B58E0,authored,InputButtonState,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
-0x004B5900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B5900,authored,FrontInf,authored,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004B5920,authored,FrontInf,authored,high,docs/FRONT_ANIMATION_PRELOAD.md; locked MSVC and complete canonical relocation replay
 0x004B5960,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-STAGE-LOAD-01; docs/FRONT_STAGE_LOADING_EXACT.md
 0x004B5AE0,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 119-byte body; receiver 0x005BA568 loaded at 0x004B5AEA, call 0x004B5AEF to th20::Session::current_score at 0x004B8290."
@@ -3375,7 +3375,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B6220,authored,FrontInf,authored,high,"docs/FRONT_TRANSITION_RETIREMENT.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 568-byte body; receiver 0x005BA568 loaded at 0x004B6229, call 0x004B622E to th20::Session::flag0_value at 0x00474E00."
 0x004B6460,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained dialogue_text_is_lead agrees over the complete 62-byte body; original call at 0x004B7D11 in 0x004B7C90.
 0x004B64A0,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md
-0x004B6560,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004B6560,authored,FrontInf,authored,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004B6580,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque supplies the actual element address within its indexed block; complete 72-byte body; original call at 0x0052D381 in 0x0052D270.
 0x004B65D0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709B0; complete native 47-byte body.
 0x004B6600,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x005709E8; complete native 47-byte body.
@@ -7097,7 +7097,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0056B3B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011F4; complete native 16-byte body.
 0x0056B3C0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040122A; complete native 16-byte body.
 0x0056B3D0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040A9AA; complete native 16-byte body.
-0x0056B3E0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040A9DA; complete native 16-byte body.
+0x0056B3E0,compiler,FrontInf,exclude,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0056B3F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AA2D; complete native 16-byte body.
 0x0056B400,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AE1F; complete native 35-byte body.
 0x0056B430,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AEAC; complete native 25-byte body.

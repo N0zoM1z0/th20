@@ -2199,3 +2199,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Session practice spell](SESSION_PRACTICE_SPELL.md) — native clamped assignment and mode transition.
 
 - [Shared Stone option positions](STONE_OPTION_OFFSET_EXACT.md) — both complete folded position switches.
+
+- [Shared HUD resource lifetime](FRONT_HUD_RESOURCE_LIFETIME.md) — front loading, native resource worker and shutdown.

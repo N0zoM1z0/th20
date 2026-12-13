@@ -3702,3 +3702,7 @@ th20::DiagnosticAllocator::allocate_object<EnemyInf>,0x004A2910,function
 th20::PlayerTable::set_practice_spell,0x0050A820,function
 th20::Session::set_practice_spell,0x0050A7F0,function
 th20::Session::set_field_70,0x0050A4A0,function
+th20::scene_resources::initialize_hud,0x004B5900,function
+th20::scene_resources::release_hud,0x004B6560,function
+th20::front_resource_worker::dynamic_initializer,0x0040A9C0,function
+th20::front_resource_worker::dynamic_atexit,0x0056B3E0,function

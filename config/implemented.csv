@@ -3700,3 +3700,7 @@ th20::DiagnosticAllocator::allocate_object<EnemyInf>
 th20::PlayerTable::set_practice_spell
 th20::Session::set_practice_spell
 th20::Session::set_field_70
+th20::scene_resources::initialize_hud
+th20::scene_resources::release_hud
+th20::front_resource_worker::dynamic_initializer
+th20::front_resource_worker::dynamic_atexit
