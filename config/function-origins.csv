@@ -1,7 +1,7 @@
 address,origin,subsystem,disposition,confidence,evidence_id
 0x00401000,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3A0; complete native 40-byte body.
 0x00401030,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3A4; complete native 40-byte body.
-0x00401060,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3A8; complete native 40-byte body.
+0x00401060,compiler,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00401090,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3AC; complete native 31-byte body.
 0x004010B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3B0; complete native 28-byte body.
 0x004010D0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3B4; complete native 28-byte body.
@@ -404,7 +404,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004132E0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x004133A8; complete 140-byte glyph_emplace_unused_capacity_140 body.
 0x00413370,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00416347; complete 108-byte glyph_emplace_one_at_back_108 body.
 0x004133E0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x004133D1; complete 488-byte glyph_emplace_reallocate_488 body.
-0x004135D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004135D0,library,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00413620,library,StlProvider,exclude,high,"docs/ORIGIN_STL_ROOTED_LEAF_CLOSURE_REVIEW.md; build/gptweb-origin-next/GlyphTextQueuePump254-forward.obj; ??$_Freenode0@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAU01@@Z; 94 primary bytes, 99 complete bytes; 5 relocation fields; provider-supported.json 0x00413690+0x47. Associated EH code and metadata compared."
 0x00413690,library,StlProvider,exclude,high,"docs/ORIGIN_STL_OUT_OF_LINE_GAME_PROVIDERS_REVIEW.md; build/gptweb-origin-next/GlyphTextQueuePump254-forward.obj; ??$_Freenode@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAU01@@Z; 93 primary bytes, 98 complete bytes; 5 relocation fields; canonical glyph_queue_list_erase_93+0x3D. Associated EH contributions compared."
 0x00413700,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00415045; complete 42-byte glyph_vec_count_size_42 body.
@@ -445,7 +445,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004140C0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00413112; complete 46-byte glyph_queue_func_move_ctor_46 body.
 0x004140F0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0044A5F2; complete 93-byte ascii_function_copy_93 body.
 0x00414150,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x004161B2; complete 23-byte glyph_queue_func_default_ctor_23 body.
-0x00414170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414170,library,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004141A0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00412E21; complete 24-byte glyph_mask_pmr_allocator_ctor_24 body.
 0x004141C0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x004164F2; complete 63-byte glyph_mask_offsets_vector_ctor_63 body.
 0x00414200,authored,GlyphText,authored,high,"CORE/RECON-1047; docs/GLYPH_CANVAS_CONSTRUCTOR124_STRICT_EXACT.md; native 0x124-size custom font bitmap owner construct with real +0x100..+0x120 GDI suffix fields and original 73B heap allocation caller, source whole 124/124"
@@ -458,7 +458,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414350,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0041325F; complete 118-byte glyph_queue_node_guard_dtor_118 body.
 0x004143D0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x004139C7; complete 39-byte glyph_vec_backout_dtor_39 body.
 0x00414400,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0044A621; complete 20-byte ascii_function_dtor_20 body.
-0x00414420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414420,library,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00414440,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00416840; complete 20-byte glyph_mask_offsets_vector_dtor_20 body.
 0x00414460,authored,GlyphText,authored,high,"CORE/RECON-1070; docs/GLYPH_CANVAS_ALLOCATOR_LIFETIME_97_16_49_62_STRICT_EXACT.md; original complete native 62B glyph canvas ownership th20::NativeGlyphCanvasStorage::~NativeGlyphCanvasStorage, exact 67B compiled contribution incl genuine original INT3 alignment when present; source native exact, generic std helper no game code credit"
 0x004144B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -472,7 +472,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004147B0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x00413CC8; 46-byte wrapper calls 0x00414400 and optionally sized delete(40).
 0x004147E0,authored,GlyphText,authored,high,"CORE/RECON-1070; docs/GLYPH_CANVAS_ALLOCATOR_LIFETIME_97_16_49_62_STRICT_EXACT.md; original complete native 49B glyph canvas ownership th20::NativeGlyphCanvasStorage::scalar_deleting_destructor, exact 49B compiled contribution incl genuine original INT3 alignment when present; source native exact, generic std helper no game code credit"
 0x00414820,authored,FontDetection,authored,high,REF-011; Target-local callers and independently typed storage/imports corroborate game-specific native member/callback role; full canonical replay with independently established anchors
-0x00414840,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414840,library,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004148D0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0041303E; complete 47-byte glyph_queue_node_allocator_allocate_47 body.
 0x00414900,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0041346F; complete 84-byte glyph_vec_calculate_growth_84 body.
 0x00414960,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00413589; complete 165-byte glyph_vec_growth_change_array_165 body.
@@ -493,7 +493,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414C80,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00417A9E; complete 188-byte glyph_queue_func_class_swap_188 body.
 0x00414D40,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x0056C8B0; complete native 16-byte body.
 0x00414D50,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/core1037-canonical/CardTextCallback111.obj; ?_Tidy@?$_Func_class@X$$V@std@@IAEXXZ; complete 97-byte contribution; canonical ascii_func_class_dtor_20+0xB; 4 relocation fields.
-0x00414DC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00414DC0,library,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00414E10,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0041444A; complete 153-byte glyph_mask_vector_tidy_153 body.
 0x00414EB0,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x00413254; complete 124-byte glyph_queue_list_transfer_124 body.
 0x00414F30,library,GlyphStl,exclude,high,docs/ORIGIN_GLYPH_STL_STORAGE_REVIEW.md; original glyph storage call at 0x0041666B; complete 26-byte glyph_mask_offsets_vector_begin_26 body.
@@ -7092,7 +7092,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0056B32A,compiler,CrtLowioConsoleWrite,exclude,high,"docs/CRT_LOWIO_CONSOLE_WRITE_ORIGIN_REVIEW.md; Complete SDK console pair and recovered EH handler, 1109B/394 instructions, thirteen REL32/seventeen DIR32 roles, full 36B FuncInfo/256B UTF8 lookup and twenty INT3 reviewed. Buffered UTF8/DBCS state, aggregate input accounting, original LFCR output order, WORD returns and cookie/EH policy retained. Existing extents unchanged; classification only, exact replay scope zero."
 0x0056B360,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040101A; complete native 16-byte body.
 0x0056B370,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040104A; complete native 16-byte body.
-0x0056B380,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040107A; complete native 16-byte body.
+0x0056B380,compiler,GlyphQueue,exclude,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0056B390,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011AA; complete native 16-byte body.
 0x0056B3A0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011DD; complete native 16-byte body.
 0x0056B3B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011F4; complete native 16-byte body.

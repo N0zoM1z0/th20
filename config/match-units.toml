@@ -83677,3 +83677,104 @@ size = 18
 relocations = [
   { offset = 0x9, type = "REL32", symbol = "??0IntegerIterator@th20@@QAE@H@Z", target = 0x4142a0 },
 ]
+
+[units.glyph_task_queue_construct]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::pmr::list<std::function<void()>>::list"]
+symbol = "??0?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@QAE@XZ"
+target_address = 0x00414170
+size = 45
+relocations = [
+  { offset = 0x18, type = "REL32", symbol = "??$?0$$V@?$_Compressed_pair@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@V?$_List_val@U?$_List_simple_types@V?$function@$$A6AXXZ@std@@@std@@@3@$0A@@std@@QAE@U_Zero_then_variadic_args_t@1@@Z", target = 0x412de0 },
+  { offset = 0x21, type = "REL32", symbol = "?_Alloc_sentinel_and_proxy@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@AAEXXZ", target = 0x414840 },
+]
+
+[units.glyph_task_queue_destroy]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::pmr::list<std::function<void()>>::~list"]
+symbol = "??1?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@QAE@XZ"
+target_address = 0x00414420
+size = 20
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "?_Tidy@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@AAEXXZ", target = 0x414dc0 },
+]
+
+[units.glyph_task_queue_alloc_sentinel]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::pmr::list<std::function<void()>>::_Alloc_sentinel_and_proxy"]
+symbol = "?_Alloc_sentinel_and_proxy@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@AAEXXZ"
+target_address = 0x00414840
+size = 140
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2d, type = "REL32", symbol = "??0_Fake_proxy_ptr_impl@std@@QAE@ABU_Fake_allocator@1@ABU_Container_base0@1@@Z", target = 0x40de90 },
+  { offset = 0x35, type = "REL32", symbol = "?_Getal@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@AAEAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@2@XZ", target = 0x40f160 },
+  { offset = 0x42, type = "REL32", symbol = "?allocate@?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@QAEPAU?$_List_node@V?$function@$$A6AXXZ@std@@PAX@3@I@Z", target = 0x414ff0 },
+  { offset = 0x52, type = "REL32", symbol = "??$_Construct_in_place@PAU?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@AAPAU12@@std@@YAXAAPAU?$_List_node@V?$function@$$A6AXXZ@std@@PAX@0@0@Z", target = 0x40cd70 },
+  { offset = 0x65, type = "REL32", symbol = "??$_Construct_in_place@PAU?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@AAPAU12@@std@@YAXAAPAU?$_List_node@V?$function@$$A6AXXZ@std@@PAX@0@0@Z", target = 0x40cd70 },
+  { offset = 0x79, type = "REL32", symbol = "?_Release@_Fake_proxy_ptr_impl@std@@QAEXXZ", target = 0x40e5e0 },
+  { offset = 0x84, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.glyph_task_queue_tidy]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::pmr::list<std::function<void()>>::_Tidy"]
+symbol = "?_Tidy@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@AAEXXZ"
+target_address = 0x00414DC0
+size = 77
+relocations = [
+  { offset = 0xd, type = "REL32", symbol = "?_Getal@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@AAEAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@2@XZ", target = 0x40f160 },
+  { offset = 0x21, type = "REL32", symbol = "?_Orphan_all@_Container_base0@std@@QAEXXZ", target = 0x40e5e0 },
+  { offset = 0x30, type = "REL32", symbol = "??$_Free_non_head@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAU01@@Z", target = 0x4135d0 },
+  { offset = 0x42, type = "REL32", symbol = "??$_Freenode0@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAU01@@Z", target = 0x413620 },
+]
+
+[units.glyph_task_queue_free_non_head]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::pmr::list<std::function<void()>>::_Free_non_head"]
+symbol = "??$_Free_non_head@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAU01@@Z"
+target_address = 0x004135D0
+size = 70
+relocations = [
+  { offset = 0x39, type = "REL32", symbol = "??$_Freenode@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAU01@@Z", target = 0x413690 },
+]
+
+[units.glyph_task_queue_static_init]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::native_glyph_task_queue::dynamic_initializer"]
+symbol = "??__Enative_glyph_task_queue_5b66e0@th20@@YAXXZ"
+target_address = 0x00401060
+size = 40
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "?native_glyph_task_queue_5b66e0@th20@@3V?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@A", target = 0x5b66e0 },
+  { offset = 0xb, type = "REL32", symbol = "?__autoclassinit2@?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x10, type = "DIR32", symbol = "?native_glyph_task_queue_5b66e0@th20@@3V?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@A", target = 0x5b66e0 },
+  { offset = 0x15, type = "REL32", symbol = "??0?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@QAE@XZ", target = 0x414170 },
+  { offset = 0x1a, type = "DIR32", symbol = "??__Fnative_glyph_task_queue_5b66e0@th20@@YAXXZ", target = 0x56b380 },
+  { offset = 0x1f, type = "REL32", symbol = "_atexit", target = 0x5429d9 },
+]
+
+[units.glyph_task_queue_static_exit]
+source = "src/GlyphQueueLifetime.cpp"
+object = "build/gptweb-origin-99/lifetime/GlyphQueueLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::native_glyph_task_queue::dynamic_atexit"]
+symbol = "??__Fnative_glyph_task_queue_5b66e0@th20@@YAXXZ"
+target_address = 0x0056B380
+size = 16
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?native_glyph_task_queue_5b66e0@th20@@3V?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@A", target = 0x5b66e0 },
+  { offset = 0x9, type = "REL32", symbol = "??1?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@QAE@XZ", target = 0x414420 },
+]

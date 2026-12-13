@@ -2162,3 +2162,10 @@ address,name,module,confidence,evidence
 0x0044B7D0,th20::AnimationPool::end,GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
 0x0050AE60,th20::end(ProgressCharacters),GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
 0x0050AE80,th20::end(ProgressProfiles),GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
+0x00414170,std::pmr::list<std::function<void()>>::list,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x00414420,std::pmr::list<std::function<void()>>::~list,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x00414840,std::pmr::list<std::function<void()>>::_Alloc_sentinel_and_proxy,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x00414DC0,std::pmr::list<std::function<void()>>::_Tidy,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x004135D0,std::pmr::list<std::function<void()>>::_Free_non_head,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x00401060,th20::native_glyph_task_queue::dynamic_initializer,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x0056B380,th20::native_glyph_task_queue::dynamic_atexit,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md

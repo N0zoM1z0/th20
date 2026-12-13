@@ -3739,3 +3739,10 @@ th20::AnimationPool::end
 th20::Animation::rotation_y_value
 th20::end(ProgressCharacters)
 th20::end(ProgressProfiles)
+std::pmr::list<std::function<void()>>::list
+std::pmr::list<std::function<void()>>::~list
+std::pmr::list<std::function<void()>>::_Alloc_sentinel_and_proxy
+std::pmr::list<std::function<void()>>::_Tidy
+std::pmr::list<std::function<void()>>::_Free_non_head
+th20::native_glyph_task_queue::dynamic_initializer
+th20::native_glyph_task_queue::dynamic_atexit
