@@ -8,6 +8,7 @@
 #include "NativeRendererPoolRegister.hpp"
 #include "EffectParameters.hpp"
 #include <array>
+#include <string_view>
 struct IDirect3DVertexBuffer9;
 
 namespace th20 {
@@ -83,6 +84,7 @@ public:
     std::int32_t postload_group(AnimationFile*, std::uint32_t, std::int32_t, std::int32_t, struct NativeAnmGroupHeader*);
     AnimationFile* postload_file(AnimationFile*);
     bool files_ready();
+    AnimationFile* find_file(std::string_view filename);
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
     ~AnimationRendererStorage() noexcept;

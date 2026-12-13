@@ -1898,3 +1898,6 @@ address,name,module,confidence,evidence
 0x004A2790,th20::DiagnosticAllocator::release_object<th20::EclLoader>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
 0x004A28C0,th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
 0x00504E90,th20::PlayerShot::initialize,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md
+0x004A5BE0,th20::EclFileLoader::include_resources,EclFileLoader,high,docs/ECL_INCLUDE_RESOURCES.md
+0x004AAEB0,th20::AnimationRendererStorage::find_file,AnimationRendererStorage,high,docs/ECL_INCLUDE_RESOURCES.md
+0x004AB880,EnemyCtrlInf::set_animation_file,EnemyCtrlInf,high,docs/ECL_INCLUDE_RESOURCES.md

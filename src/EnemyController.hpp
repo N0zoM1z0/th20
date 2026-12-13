@@ -48,6 +48,7 @@ public:
     EnemyCtrlInf() noexcept;
     ~EnemyCtrlInf() override;
     th20::AnimationFile* animation_file(std::int32_t index);
+    th20::AnimationFile* set_animation_file(std::uint32_t index, th20::AnimationFile* file);
     // A checked handle slot resolves through player 0.
     std::uint32_t hud_disabled();
     th20::Enemy* selected(std::uint32_t index);

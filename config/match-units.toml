@@ -78235,3 +78235,59 @@ relocations = [
   { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@EnemyCtrlInf@@QAEXI@Z", target = 0x0040C080 },
   { offset = 0x30, type = "REL32", symbol = "??0EnemyCtrlInf@@QAE@XZ", target = 0x004A2E80 },
 ]
+
+[units.ecl_include_resources]
+source = "src/EclIncludeResources.cpp"
+object = "build/gptweb-enemy-resources/EclIncludeResources.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EclFileLoader::include_resources"]
+symbol = "?include_resources@EclFileLoader@th20@@UAEHPAE@Z"
+target_address = 0x004A5BE0
+size = 516
+relocations = [
+  { offset = 0x6C, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
+  { offset = 0x7E, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVAnimationFile@th20@@H@Z", target = 0x004AAE10 },
+  { offset = 0x94, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
+  { offset = 0x9A, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x9F, type = "REL32", symbol = "?find_file@AnimationRendererStorage@th20@@QAEPAVAnimationFile@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x004AAEB0 },
+  { offset = 0xB6, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
+  { offset = 0xCC, type = "REL32", symbol = "?set_animation_file@EnemyCtrlInf@@QAEPAVAnimationFile@th20@@IPAV23@@Z", target = 0x004AB880 },
+  { offset = 0xD5, type = "DIR32", symbol = "$SG116123", target = 0x005704A4 },
+  { offset = 0xDA, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xED, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
+  { offset = 0x101, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x106, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x11C, type = "REL32", symbol = "?set_animation_file@EnemyCtrlInf@@QAEPAVAnimationFile@th20@@IPAV23@@Z", target = 0x004AB880 },
+  { offset = 0x125, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x12A, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x12F, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x143, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },
+  { offset = 0x1E9, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },
+]
+
+[units.renderer_find_file]
+source = "src/EclIncludeResources.cpp"
+object = "build/gptweb-enemy-resources/EclIncludeResources.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AnimationRendererStorage::find_file"]
+symbol = "?find_file@AnimationRendererStorage@th20@@QAEPAVAnimationFile@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z"
+target_address = 0x004AAEB0
+size = 145
+relocations = [
+  { offset = 0x18, type = "REL32", symbol = "?_Unchecked_begin@?$array@PAVAnimationFile@th20@@$0CK@@std@@QAEPAPAVAnimationFile@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x23, type = "REL32", symbol = "?_Unchecked_end@?$array@PAVAnimationFile@th20@@$0CK@@std@@QAEPAPAVAnimationFile@th20@@XZ", target = 0x0041BE70 },
+  { offset = 0x5E, type = "REL32", symbol = "??B?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBE?AV?$basic_string_view@DU?$char_traits@D@std@@@1@XZ", target = 0x004A3E60 },
+  { offset = 0x72, type = "REL32", symbol = "??$?8DU?$char_traits@D@std@@@std@@YA_NV?$basic_string_view@DU?$char_traits@D@std@@@0@0@Z", target = 0x004A1580 },
+]
+
+[units.enemy_set_animation_file]
+source = "src/EclIncludeResources.cpp"
+object = "build/gptweb-enemy-resources/EclIncludeResources.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["EnemyCtrlInf::set_animation_file"]
+symbol = "?set_animation_file@EnemyCtrlInf@@QAEPAVAnimationFile@th20@@IPAV23@@Z"
+target_address = 0x004AB880
+size = 46
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "?at@?$array@PAVAnimationFile@th20@@$07@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x004AA130 },
+]

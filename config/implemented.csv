@@ -3471,3 +3471,6 @@ EnemyCtrlInf::~EnemyCtrlInf
 th20::DiagnosticAllocator::release_object<th20::EclLoader>
 th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>
 th20::PlayerShot::initialize
+th20::EclFileLoader::include_resources
+th20::AnimationRendererStorage::find_file
+EnemyCtrlInf::set_animation_file
