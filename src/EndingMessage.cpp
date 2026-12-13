@@ -31,7 +31,6 @@
 #include <string>
 
 namespace th20 {
-extern void* native_scene_task_5c49e8;
 extern InputButtonState* process_input_views[4];
 extern std::int32_t native_screen_stopped_5ba518;
 
@@ -78,7 +77,7 @@ struct EndingRubyText {
 #define ENDING_INPUT(query, index, value) \
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->query(value) : 0u)
-#define ENDING_TASK static_cast<EndingInf*>(native_scene_task_5c49e8)
+#define ENDING_TASK current_ending
 #define ENDING_TEXT_QUEUE reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)
 
 int EndingMsgInf::execute_frame() {

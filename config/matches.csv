@@ -3132,3 +3132,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004AE930,th20::DiagnosticAllocator::allocate_object<Dialogue>,156,matching,100.00,dialogue_allocate_object,docs/DIALOGUE_TYPED_ALLOCATION.md; locked MSVC and complete canonical relocation replay
 0x004E6530,th20::NativeWindowCaptureRenderer::queue_capture,208,matching,100.00,renderer_queue_capture,docs/WINDOW_CAPTURE_QUEUE_EXACT.md; locked MSVC and complete canonical relocation replay
 0x0052F100,th20::trophy_text::store_encoded,130,matching,100.00,trophy_store_encoded,docs/TROPHY_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
+0x0052C730,EndingInf::finished,23,matching,100.00,ending_finished,docs/ENDING_SCENE_OWNER.md; locked MSVC and complete canonical relocation replay

@@ -1,6 +1,7 @@
 // TitleInf mode, handle-slot and callback members (original game/title.cpp).
 #include "WindowState.hpp"
 #include "TitleInf.hpp"
+#include "EndingMessage.hpp"
 #include "NoticeInf.hpp"
 #include "OptionTaskInf.hpp"
 #include "HelpInf.hpp"
@@ -63,8 +64,6 @@ void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor, std
 // Replay-list row formats: game, empty, user file, empty user file, spell practice.
 extern const char* title_replay_formats[5];
 extern const char* title_menu_labels[];
-// Scene task that owns the screen; 0x0052C730 tests its finished bit (+0x20 bit 3).
-struct NativeTitleSceneTaskView { std::uint32_t finished_52c730(); };
 void release_scene_task_4217c0(void* task);
 extern std::int32_t native_screen_stopped_5ba518;
 extern std::int32_t native_starting_mode_5afcfc;
@@ -83,8 +82,6 @@ extern std::uint8_t title_keyboard_keys[256];
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* keys);
 // Effect that fades the title out when a practice stage starts.
 extern AnimationHandle title_practice_effect;
-// Nonzero while a scene task owns the screen; the title skips its draw.
-extern void* native_scene_task_5c49e8;
 extern const char* shot_names[];
 extern const char* difficulty_names[];
 extern const char* stage_short_names[];
@@ -2050,9 +2047,9 @@ std::int32_t TitleInf::update_main_menu() {
 }
 
 std::int32_t TitleInf::update_frame() {
-    if (native_scene_task_5c49e8 != nullptr) {
-        if (static_cast<NativeTitleSceneTaskView*>(native_scene_task_5c49e8)->finished_52c730()) {
-            release_scene_task_4217c0(native_scene_task_5c49e8);
+    if (current_ending != nullptr) {
+        if (current_ending->finished()) {
+            release_scene_task_4217c0(current_ending);
             process_graphics.preload_stage_music(0, "th20_01");
             process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
         }
@@ -2270,7 +2267,7 @@ std::int32_t TitleInf::update_frame() {
 }
 
 std::int32_t TitleInf::draw_frame() {
-    if (native_scene_task_5c49e8 != nullptr) return 1;
+    if (current_ending != nullptr) return 1;
     switch (mode) {
     case 1:
         draw_main_menu();

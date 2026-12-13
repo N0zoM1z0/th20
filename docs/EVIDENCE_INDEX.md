@@ -2213,3 +2213,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [AnimationHandle visibility owner](ANIMATION_HANDLE_VISIBILITY_OWNER.md) — real handle members across Enemy, HUD, Pause and Stone callers.
 
 - [Window capture queue](WINDOW_CAPTURE_QUEUE_EXACT.md) — complete native first-free-slot command publication.
+
+- [Ending scene owner](ENDING_SCENE_OWNER.md) — typed scene global, completion predicate and real consumers.

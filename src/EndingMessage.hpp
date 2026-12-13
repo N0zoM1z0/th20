@@ -79,11 +79,13 @@ public:
     std::uint32_t skip_locked();
     std::uint32_t fast_forward_locked();
     std::uint32_t loading();
+    std::uint32_t finished();
     th20::EndingResource* read_script(const char* path);
     std::int32_t load_next();
 };
 
 namespace th20 {
+extern EndingInf* current_ending;
 EndingInf* create_ending();
 
 static_assert(offsetof(EndingInstruction, arguments) == 4);

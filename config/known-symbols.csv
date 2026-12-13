@@ -2157,3 +2157,4 @@ address,name,module,confidence,evidence
 0x004FE7E0,std::__pow5bits [0x004FE7E0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
 0x004FD000,std::__d2d [0x004FD000],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
 0x004FDB80,std::__f2d [0x004FDB80],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0052C730,EndingInf::finished,Ending,high,docs/ENDING_SCENE_OWNER.md

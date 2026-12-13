@@ -5346,7 +5346,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052C4F0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks each of the eight original profile indices; complete 331-byte body; original call at 0x005212CC in 0x00521060; handler 0x0056808D.
 0x0052C640,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks both profile groups; complete 184-byte body; original call at 0x00521DB8 in 0x00521BC0; handler 0x0056808D.
 0x0052C700,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; StoneMenu state predicate tests its +0x14 word for nonzero; complete 42-byte body; original call at 0x0052BC87 in 0x0052B8E0.
-0x0052C730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C730,authored,Ending,authored,high,docs/ENDING_SCENE_OWNER.md; locked MSVC and complete canonical relocation replay
 0x0052C750,authored,AnimationPoolOwnerCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 81-byte body; receiver 0x005C0028 loaded at 0x0052C779, call 0x0052C77F to th20::AnimationPoolOwner::resolve_handle at 0x0044CD00."
 0x0052C7B0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager checks both groups of original unlock flags; complete 180-byte body; original call at 0x00529EF1 in 0x00529E80; handler 0x0056808D.
 0x0052C870,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Progress manager probes all eight unlock flags in the selected group; complete 324-byte body; original call at 0x0052C805 in 0x0052C7B0; handler 0x0056808D.

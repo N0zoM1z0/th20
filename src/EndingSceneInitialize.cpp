@@ -10,7 +10,7 @@
 #include "TextLine.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c49e8;
+EndingInf* current_ending = nullptr;
 extern const char* ending_message_paths[23];
 extern const char native_front_resource_error_56f610[];
 const char* stage_background_path(const char* name);
@@ -46,7 +46,7 @@ using namespace th20;
 std::int32_t EndingInf::draw() { return 1; }
 
 std::int32_t EndingInf::initialize() {
-    native_scene_task_5c49e8 = this;
+    current_ending = this;
     update_node = register_update(47, ending_update_callback, this);
     draw_node = register_draw(87, ending_draw_callback, this);
     current_ascii->create_transition_animation(480.0f, 392.0f);

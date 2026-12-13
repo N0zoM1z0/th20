@@ -45,7 +45,6 @@ void EndingMsgInf::allow_fast_forward() { command_flags.bits |= 2u; }
 std::uint32_t EndingMsgInf::waiting_for_file() { return (command_flags.bits >> 2) & 1u; }
 std::uint32_t EndingMsgInf::fast_forward_allowed() { return (command_flags.bits >> 1) & 1u; }
 
-extern void* native_scene_task_5c49e8;
 extern std::int32_t native_screen_stopped_5ba518;
 extern AnimationPoolOwner* current_animation_pool;
 extern InputButtonState* process_input_views[4];
@@ -53,6 +52,8 @@ extern InputButtonState* process_input_views[4];
 } // namespace th20
 
 using namespace th20;
+
+std::uint32_t EndingInf::finished() { return (ending_flags.bits >> 3) & 1u; }
 
 std::uint32_t EndingInf::fast_forward_locked() { return (ending_flags.bits >> 1) & 1u; }
 
@@ -74,7 +75,7 @@ EndingInf::~EndingInf() {
     reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(18);
     TH20_RELEASE_BYTES_AND_RESET(script_resource);
     script_resource = nullptr;
-    native_scene_task_5c49e8 = nullptr;
+    current_ending = nullptr;
     native_screen_stopped_5ba518 = 0;
 }
 
