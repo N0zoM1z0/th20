@@ -40,6 +40,7 @@ struct Cursor {
     void next(std::int32_t unused = 0);
     void prev(std::int32_t unused = 0);
     std::int32_t current_value() const;
+    std::int32_t previous_value() const;
     std::int32_t minus(std::int32_t value);
     std::int32_t at_most(std::int32_t value);
     std::int32_t at_least(std::int32_t value);

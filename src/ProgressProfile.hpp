@@ -33,6 +33,7 @@ struct ProgressProfile {
     PracticeScore practice[7][9];
     ProgressProfile() noexcept;
     void initialize();
+    std::int32_t insert_current_score();
 };
 // Native initialization consumes entries 0..112. The complete original table
 // extent and startup definition remain pending; do not invent its remaining data.

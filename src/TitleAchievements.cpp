@@ -1,0 +1,187 @@
+#include "TitleInf.hpp"
+#include "EffectParameters.hpp"
+#include "EndingMessage.hpp"
+#include "Graphics.hpp"
+#include "InputState.hpp"
+#include "ItemResourceOwners.hpp"
+#include "ParticleEffectInfoLookup26.hpp"
+#include "ProgressSaveManager.hpp"
+#include "SoundInf.hpp"
+#include "TextLine.hpp"
+#include "TrophyText.hpp"
+#include <cstring>
+
+namespace th20 {
+extern InputButtonState* process_input_views[4];
+extern std::int32_t ending_override_index;
+extern std::int32_t native_starting_mode_5afcfc, native_stage_entry_mode_5c6128;
+extern std::int32_t title_saved_character, title_saved_shot;
+extern AnimationHandle title_practice_effect;
+
+std::int32_t achievement_last_selection;
+std::uint8_t achievement_pressed_keys[256];
+std::uint8_t achievement_previous_keys[256];
+std::uint8_t achievement_current_keys[256];
+std::uint32_t achievement_key_progress;
+std::int32_t achievement_key_timeout;
+const int achievement_unlock_keys[8] = {0x1f, 0x16, 0x19, 0x12, 0x13, 0x20, 0x13, 0x15};
+
+#define ACHIEVEMENT_INPUT(query, mask) \
+    (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
+
+std::int32_t TitleInf::update_achievements() {
+    switch (substate) {
+    case 0:
+        if (handle_390 == 0) {
+            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        }
+        set_substate(1);
+        cursor_24.set_count(41);
+        cursor_24.set_wrapping(1);
+        cursor_24 = achievement_last_selection;
+        spawn_handle(0x2f);
+        if (trophy_text::title(cursor_24.current_value())) {
+            trophy_display_frames = 0;
+            selected_trophy = cursor_24.current_value();
+        }
+        break;
+    case 1:
+        cursor_24.snapshot();
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x10)) cursor_24 -= 10;
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x20)) cursor_24 += 10;
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x40)) {
+            if (cursor_24.current_value() % 10 == 0) cursor_24 += 9;
+            else cursor_24.prev();
+        }
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x80)) {
+            if (cursor_24.current_value() % 10 == 9) cursor_24 -= 9;
+            else cursor_24.next();
+        }
+        if (cursor_24.changed()) {
+            process_sound.request_effect(10, 0);
+            if (trophy_text::title(cursor_24.current_value())) {
+                trophy_display_frames = 0;
+                selected_trophy = cursor_24.current_value();
+            }
+        }
+        if (ACHIEVEMENT_INPUT(pressed_bits, 0x80001)) {
+            if (cursor_24.at_most(17)) {
+                if (progress_save_manager_5c6108->trophy_unlocked(cursor_24.current_value())) {
+                    ending_override_index = cursor_24.current_value();
+                    process_sound.request_effect(7, 0);
+                    process_graphics.fade_music(0.5f);
+                    create_ending();
+                    return 1;
+                }
+            } else if (cursor_24.at_most(33)) {
+                if (progress_save_manager_5c6108->trophy_unlocked(cursor_24.current_value())) {
+                    process_sound.request_effect(7, 0);
+                    process_graphics.fade_music(0.5f);
+                    set_substate(2);
+                    break;
+                }
+            }
+        }
+        if (ACHIEVEMENT_INPUT(pressed_bits, 0x106)) {
+            set_substate(3);
+            process_sound.request_effect(9, 0);
+            interrupt_and_clear_handle(0x2f);
+        }
+        if (cursor_24.current_value() == 13) {
+            if (ACHIEVEMENT_INPUT(pressed_bits, 0x8010f)) {
+                achievement_key_progress = 0;
+                achievement_key_timeout = 0;
+            }
+            std::memcpy(achievement_previous_keys, achievement_current_keys, sizeof(achievement_current_keys));
+            auto keyboard_kind = title_sample_keyboard(achievement_current_keys);
+            if (keyboard_kind == 2) {
+                std::memset(achievement_pressed_keys, 0, sizeof(achievement_pressed_keys));
+                achievement_pressed_keys[0x1e] = achievement_current_keys['A'];
+                achievement_pressed_keys[0x30] = achievement_current_keys['B'];
+                achievement_pressed_keys[0x2e] = achievement_current_keys['C'];
+                achievement_pressed_keys[0x20] = achievement_current_keys['D'];
+                achievement_pressed_keys[0x12] = achievement_current_keys['E'];
+                achievement_pressed_keys[0x21] = achievement_current_keys['F'];
+                achievement_pressed_keys[0x22] = achievement_current_keys['G'];
+                achievement_pressed_keys[0x23] = achievement_current_keys['H'];
+                achievement_pressed_keys[0x17] = achievement_current_keys['I'];
+                achievement_pressed_keys[0x24] = achievement_current_keys['J'];
+                achievement_pressed_keys[0x25] = achievement_current_keys['K'];
+                achievement_pressed_keys[0x26] = achievement_current_keys['L'];
+                achievement_pressed_keys[0x32] = achievement_current_keys['M'];
+                achievement_pressed_keys[0x31] = achievement_current_keys['N'];
+                achievement_pressed_keys[0x18] = achievement_current_keys['O'];
+                achievement_pressed_keys[0x19] = achievement_current_keys['P'];
+                achievement_pressed_keys[0x10] = achievement_current_keys['Q'];
+                achievement_pressed_keys[0x13] = achievement_current_keys['R'];
+                achievement_pressed_keys[0x1f] = achievement_current_keys['S'];
+                achievement_pressed_keys[0x14] = achievement_current_keys['T'];
+                achievement_pressed_keys[0x16] = achievement_current_keys['U'];
+                achievement_pressed_keys[0x2f] = achievement_current_keys['V'];
+                achievement_pressed_keys[0x11] = achievement_current_keys['W'];
+                achievement_pressed_keys[0x2d] = achievement_current_keys['X'];
+                achievement_pressed_keys[0x15] = achievement_current_keys['Y'];
+                achievement_pressed_keys[0x2c] = achievement_current_keys['Z'];
+                std::memcpy(achievement_current_keys, achievement_pressed_keys, sizeof(achievement_current_keys));
+                keyboard_kind = 1;
+            }
+            if (keyboard_kind == 1) {
+                for (std::int32_t i = 0; i < 256; ++i) {
+                    achievement_pressed_keys[i] = (achievement_current_keys[i] ^ achievement_previous_keys[i]) & achievement_current_keys[i];
+                }
+                if (achievement_key_progress >= 8u) {
+                    progress_save_manager_5c6108->unlock_all();
+                    process_sound.request_effect(17, 0);
+                    achievement_key_progress = 0;
+                } else if (achievement_pressed_keys[achievement_unlock_keys[achievement_key_progress]] & 0x80) {
+                    ++achievement_key_progress;
+                    achievement_key_timeout = 0;
+                } else {
+                    std::uint8_t edges = 0;
+                    for (std::int32_t i = 0; i < 57; ++i) edges |= achievement_pressed_keys[i];
+                    if (edges & 0x80) achievement_key_progress = 0;
+                }
+            }
+            if (++achievement_key_timeout > 300) {
+                achievement_key_progress = 0;
+                achievement_key_timeout = 0;
+            }
+        }
+        break;
+    case 2:
+        if (!particle_effect_info_for_session_437520(0)->ready_value()) {
+            mode_timer--;
+            return 1;
+        }
+        if (mode_timer.equals(10)) {
+            current_ascii->create_transition_animation(480.0f, 392.0f);
+            title_practice_effect = particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+            title_practice_effect.interrupt_plus_7(0);
+        }
+        if (mode_timer.at_least(40)) {
+            native_stage_entry_mode_5c6128 = 6;
+            title_saved_character = session.primary_profile_kind();
+            title_saved_shot = session.primary_character_index();
+            session.set_player_field_08(cursor_24.minus(18) / 8);
+            session.set_player_field_0c(cursor_24.minus(18) % 8);
+            progress_save_manager_5c6108->set_configuration_choice(0, player_record(0)->field_08_value(), session.primary_character_index());
+            session.set_practice_spell(-1);
+            native_starting_mode_5afcfc = 1;
+            session.set_stage(7);
+            set_mode(2);
+            achievement_last_selection = cursor_24.current_value();
+            process_graphics.set_next_scene_4be250(7);
+        }
+        break;
+    case 3:
+        if (mode_timer.at_least(20)) {
+            achievement_last_selection = cursor_24.current_value();
+            set_mode(10);
+            cursor_24.restore();
+        }
+    }
+    ++trophy_display_frames;
+    return 1;
+}
+#undef ACHIEVEMENT_INPUT
+} // namespace th20

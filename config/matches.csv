@@ -2709,3 +2709,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00509F70,th20::replay_update_overlay,44,matching,100.00,replay_update_overlay_bridge,docs/REPLAY_RECORD_READ.md
 0x0050A000,th20::replay_draw_overlay,44,matching,100.00,replay_draw_overlay_bridge,docs/REPLAY_RECORD_READ.md
 0x0050A870,th20::PlayerRecord::set_component_weapon_choice,95,matching,100.00,replay_set_component_weapon,docs/REPLAY_RECORD_READ.md
+0x004886B0,th20::count_spells_by_kind,70,matching,100.00,count_spells_by_kind,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x0050F170,th20::ProgressProfile::insert_current_score,379,matching,100.00,progress_insert_current_score,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x005223E0,th20::TitleInf::update_score_entry,2604,matching,100.00,title_update_score_entry,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x00524C10,th20::TitleInf::update_player_data,3019,matching,100.00,title_update_player_data,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x0052A8A0,th20::TitleInf::update_achievements,3017,matching,100.00,title_update_achievements,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x0052CE80,th20::StoneMenuInfo::set_preview_character,39,matching,100.00,stone_menu_preview_character,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md

@@ -78,8 +78,8 @@ public:
     std::int32_t entry_spells[5];
     // Player-data view: nonzero shows spell records instead of scores.
     std::int32_t show_spells;
-    std::uint8_t unresolved_58fc[0x4];
-    // Trophy shown in the achievement view.
+    // Age and selected title for the achievement view.
+    std::int32_t trophy_display_frames;
     std::int32_t selected_trophy;
     // Main-menu confirm effects: the shake step and the flash count.
     Timer shake_timer;
@@ -196,6 +196,8 @@ static_assert(offsetof(TitleInf, handle_474) == 0x474);
 static_assert(offsetof(TitleInf, track_count) == 0x47C);
 static_assert(offsetof(TitleInf, track_titles) == 0xC90);
 static_assert(offsetof(TitleInf, scroll_offset) == 0x56D0);
+static_assert(offsetof(TitleInf, trophy_display_frames) == 0x58FC);
+static_assert(offsetof(TitleInf, selected_trophy) == 0x5900);
 static_assert(offsetof(TitleInf, shake_timer) == 0x5904);
 static_assert(offsetof(TitleInf, background_mesh) == 0x5924);
 static_assert(offsetof(TitleInf, wave_alpha) == 0x593C);

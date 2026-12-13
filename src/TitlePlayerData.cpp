@@ -1,0 +1,213 @@
+#include "TitleInf.hpp"
+#include "ItemResourceOwners.hpp"
+#include "InputState.hpp"
+#include "ProgressSaveManager.hpp"
+#include "SoundInf.hpp"
+#include <cstring>
+
+namespace th20 {
+extern InputButtonState* process_input_views[4];
+std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state);
+void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+
+// The player-data key sequence has its own current, previous and pressed banks.
+std::uint8_t player_data_pressed_keys[256];
+std::uint8_t player_data_previous_keys[256];
+std::uint8_t player_data_current_keys[256];
+std::uint32_t player_data_key_progress;
+std::int32_t player_data_key_timeout;
+const int player_data_unlock_keys[12] = {0x2e, 0x26, 0x1e, 0x1f, 0x1f, 0x17, 0x2e, 0x26, 0x1e, 0x22, 0x12, 0x13};
+
+std::int32_t Cursor::previous_value() const { return previous; }
+
+void StoneMenuInfo::set_preview_character(std::int32_t character) {
+    handle_e4.interrupt_offset_7(character);
+}
+
+std::int32_t count_spells_by_kind(std::int32_t kind) {
+    std::int32_t count = 0;
+    for (std::int32_t i = 0; i < 113; ++i) {
+        if (progress_spell_defaults[i] == kind) ++count;
+    }
+    return count;
+}
+
+std::int32_t TitleInf::update_unused() { return 0; }
+
+#define PLAYER_DATA_INPUT(query, mask) \
+    (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
+
+std::int32_t TitleInf::update_player_data() {
+    switch (substate) {
+    case 0:
+        stone_menu_info()->transition(2);
+        stone_menu_info()->set_preview_character(0);
+        show_spells = cursor_24.current_value();
+        if (show_spells == 1) {
+            cursor_108.set_count((count_spells_by_kind(cursor_bc.current_value()) + 9) / 10);
+            cursor_108 = 0;
+            cursor_108.set_wrapping(1);
+        }
+        {
+            cursor_24.set_count(16);
+            cursor_24 = 0;
+            cursor_bc.set_count(5);
+            cursor_bc = 1;
+            cursor_bc.set_wrapping(1);
+            set_substate(1);
+            spawn_handle(0x48);
+            spawn_handle(cursor_bc.current_value() + 0x40);
+            spawn_handle(0x49);
+            spawn_handle(0x4a);
+            spawn_handle(0x4b);
+            spawn_handle(0x4c);
+            spawn_handle(0x45);
+            spawn_handle(0x46);
+            spawn_handle(0x47);
+            spawn_handle(0x27);
+        }
+        [[fallthrough]];
+    case 1:
+        if (mode_timer.greater_than(6)) set_substate(2);
+        break;
+    case 2:
+        {
+            cursor_24.snapshot();
+            cursor_bc.snapshot();
+            cursor_108.snapshot();
+        }
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x10)) {
+            cursor_bc.prev();
+            send_event_2(0x4b);
+        }
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x20)) {
+            cursor_bc.next();
+            send_event_2(0x4c);
+        }
+        if (cursor_bc.changed()) {
+            {
+                process_sound.request_effect(10, 0);
+                interrupt_and_clear_handle(cursor_bc.previous_value() + 0x40);
+                spawn_handle(cursor_bc.current_value() + 0x40);
+            }
+            if (show_spells == 1) {
+                cursor_108 = 0;
+                update_unused();
+            }
+            cursor_108.set_count((count_spells_by_kind(cursor_bc.current_value()) + 9) / 10);
+        }
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x40)) {
+            cursor_24.prev();
+            send_event_2(0x49);
+        }
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x80)) {
+            cursor_24.next();
+            send_event_2(0x4a);
+        }
+        if (cursor_24.changed()) {
+            {
+                process_sound.request_effect(10, 0);
+                stone_menu_info()->set_preview_character(cursor_24 % 8);
+                send_event(0x48, cursor_24 / 2 + 0x25);
+                mode_timer = 0;
+            }
+            if (show_spells == 1) update_unused();
+        }
+        if (show_spells == 1 && PLAYER_DATA_INPUT(pressed_bits, 0x80001)) {
+            cursor_108.next();
+            update_unused();
+            process_sound.request_effect(7, 0);
+        }
+        if (cursor_bc.current_value() == 3 && cursor_24.current_value() == 7) {
+            if (PLAYER_DATA_INPUT(pressed_bits, 0x8010f)) {
+                player_data_key_progress = 0;
+                player_data_key_timeout = 0;
+            }
+            std::memcpy(player_data_previous_keys, player_data_current_keys, sizeof(player_data_current_keys));
+            auto keyboard_kind = title_sample_keyboard(player_data_current_keys);
+            if (keyboard_kind == 2) {
+                std::memset(player_data_pressed_keys, 0, sizeof(player_data_pressed_keys));
+                player_data_pressed_keys[0x1e] = player_data_current_keys['A'];
+                player_data_pressed_keys[0x30] = player_data_current_keys['B'];
+                player_data_pressed_keys[0x2e] = player_data_current_keys['C'];
+                player_data_pressed_keys[0x20] = player_data_current_keys['D'];
+                player_data_pressed_keys[0x12] = player_data_current_keys['E'];
+                player_data_pressed_keys[0x21] = player_data_current_keys['F'];
+                player_data_pressed_keys[0x22] = player_data_current_keys['G'];
+                player_data_pressed_keys[0x23] = player_data_current_keys['H'];
+                player_data_pressed_keys[0x17] = player_data_current_keys['I'];
+                player_data_pressed_keys[0x24] = player_data_current_keys['J'];
+                player_data_pressed_keys[0x25] = player_data_current_keys['K'];
+                player_data_pressed_keys[0x26] = player_data_current_keys['L'];
+                player_data_pressed_keys[0x32] = player_data_current_keys['M'];
+                player_data_pressed_keys[0x31] = player_data_current_keys['N'];
+                player_data_pressed_keys[0x18] = player_data_current_keys['O'];
+                player_data_pressed_keys[0x19] = player_data_current_keys['P'];
+                player_data_pressed_keys[0x10] = player_data_current_keys['Q'];
+                player_data_pressed_keys[0x13] = player_data_current_keys['R'];
+                player_data_pressed_keys[0x1f] = player_data_current_keys['S'];
+                player_data_pressed_keys[0x14] = player_data_current_keys['T'];
+                player_data_pressed_keys[0x16] = player_data_current_keys['U'];
+                player_data_pressed_keys[0x2f] = player_data_current_keys['V'];
+                player_data_pressed_keys[0x11] = player_data_current_keys['W'];
+                player_data_pressed_keys[0x2d] = player_data_current_keys['X'];
+                player_data_pressed_keys[0x15] = player_data_current_keys['Y'];
+                player_data_pressed_keys[0x2c] = player_data_current_keys['Z'];
+                std::memcpy(player_data_current_keys, player_data_pressed_keys, sizeof(player_data_current_keys));
+                keyboard_kind = 1;
+            }
+            if (keyboard_kind == 1) {
+                for (std::int32_t i = 0; i < 256; ++i) {
+                    player_data_pressed_keys[i] = (player_data_current_keys[i] ^ player_data_previous_keys[i]) & player_data_current_keys[i];
+                }
+                if (player_data_key_progress >= 12u) {
+                    progress_save_manager_5c6108->unlock_all();
+                    process_sound.request_effect(17, 0);
+                    player_data_key_progress = 0;
+                } else if (player_data_pressed_keys[player_data_unlock_keys[player_data_key_progress]] & 0x80) {
+                    ++player_data_key_progress;
+                    player_data_key_timeout = 0;
+                } else {
+                    std::uint8_t edges = 0;
+                    for (std::int32_t i = 0; i < 57; ++i) edges |= player_data_pressed_keys[i];
+                    if (edges & 0x80) player_data_key_progress = 0;
+                }
+            }
+            if (++player_data_key_timeout > 300) {
+                player_data_key_progress = 0;
+                player_data_key_timeout = 0;
+            }
+        }
+        if (PLAYER_DATA_INPUT(pressed_bits, 0x106)) {
+            {
+                set_substate(3);
+                process_sound.request_effect(9, 0);
+                interrupt_and_clear_handle(cursor_bc.current_value() + 0x40);
+                interrupt_and_clear_handle(0x49);
+                interrupt_and_clear_handle(0x4a);
+                interrupt_and_clear_handle(0x4b);
+                interrupt_and_clear_handle(0x4c);
+                interrupt_and_clear_handle(0x45);
+                interrupt_and_clear_handle(0x46);
+                interrupt_and_clear_handle(0x47);
+                interrupt_and_clear_handle(0x4d);
+                interrupt_and_clear_handle(0x48);
+            }
+            for (std::int32_t i = 0; i < 10; ++i) {
+                cancel_animation_handle(entry_handles[i]);
+            }
+            break;
+        }
+        break;
+    case 3:
+        if (mode_timer.at_least(6)) {
+            stone_menu_info()->close();
+            interrupt_and_clear_handle(0x27);
+            set_mode(10);
+            cursor_24.restore();
+        }
+    }
+    return 1;
+}
+#undef PLAYER_DATA_INPUT
+} // namespace th20

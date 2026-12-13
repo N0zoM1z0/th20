@@ -14,22 +14,13 @@ Matched: the small members (`set_mode`, `set_substate`, `spawn_handle`,
 `0x0051F220`), every draw used by `draw_frame`, the background wave, and these update
 substates: main menu, options, help, difficulty, character, stone select, practice
 select, spell select, spell practice, music room, three-option and resume menus.
-The [replay-save update](TITLE_REPLAY_SAVE.md) and the [replay browser and scanner](TITLE_REPLAY_LIST.md)
-also match in separate providers.
+The [replay-save update](TITLE_REPLAY_SAVE.md), the [replay browser and scanner](TITLE_REPLAY_LIST.md),
+and the [player-data, score-entry, and achievement updates](TITLE_RECORDS_AND_ACHIEVEMENTS.md)
+match in separate providers.
 
-Pending update substates. Each is declared in `TitleInf.hpp` and bound by address
-in the dispatcher. Blockers are the callees with no declaration yet:
-
-| Address | Substate | Unresolved callees |
-| --- | --- | --- |
-| `0x005223E0` | `update_score_entry` (2,604 bytes) | `0x0052CE80`, `0x004E1FD0`, `0x0050F170` |
-| `0x00524C10` | `update_player_data` (3,019 bytes) | `0x0052CE80`, `0x004886B0` |
-| `0x0052A8A0` | `update_achievements` (3,017 bytes) | `0x004A1010`, `0x004DEC30`, `0x004DEC50` |
-
-Also pending: `load_music_room` (`0x0051F890`, the music-room loader task),
-`create_background_mesh` (`0x0052C030`) and `0x0051F490`. Find leaf owners with
-`scripts/ghidra.py decompile` and the manifest's existing `target =` bindings. Many
-"unknown" leaves are folded bodies already bound under another name.
+Still pending are `load_music_room` (`0x0051F890`, the music-room loader task)
+and `create_background_mesh` (`0x0052C030`). Many of the loader and mesh
+callees fold to bodies already bound under another name.
 
 ## Layout
 
@@ -51,7 +42,7 @@ The task base is `TaskInfo` (16 bytes). Typed members, with the constructor
 | +0x5740 | `std::array<ReplayRecord*, 100>` |
 | +0x58D0 / +0x58D4 | music-restart frames, title flag bitfields |
 | +0x58D8 / +0x58DC / +0x58E4 | confirmed selection, selected row, five entry spells |
-| +0x58F8 / +0x5900 | player-data spell flag, selected trophy |
+| +0x58F8 / +0x58FC / +0x5900 | player-data spell flag, trophy display age, selected trophy |
 | +0x5904 / +0x5914 | shake and confirm-flash Timers |
 | +0x5924..+0x593C | background mesh and wave colors |
 | +0x5960 / +0x5964 / +0x5968 | last stone, last stone-menu page, music `Worker` |
@@ -421,8 +412,7 @@ hold the last shown stone and stone-menu page; the constructor sets both to -1.
   TitleInf's vtable it is `0x0052CF70`, which returns 0x5978, the object size.
   Adding it touches `TaskInfo.hpp` (388 canonical objects). Only two authored
   bodies of this kind are pending, so it waits.
-- `0x0052CE80` calls `0x00464510` with `this` at TitleInf +0xE4, which is +0x28
-  inside the Cursor at +0xBC (inside its selection-history deque). The constructor
-  confirms all four Cursors, so the receiver type is unresolved. `0x00524C10`
-  waits on it; its other callees (`unlock_all`, `StoneMenuInfo::close` and the
-  spell-kind counter `0x004886B0`) are now known or trivial.
+- The [record and achievement pages](TITLE_RECORDS_AND_ACHIEVEMENTS.md) match
+  their local transition code, but some bound callees remain open, including
+  `Graphics::fade_music` (`0x004D99D0`) and `Session::set_practice_spell`
+  (`0x0050A7F0`).

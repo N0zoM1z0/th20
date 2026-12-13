@@ -81,6 +81,7 @@ public:
     std::int32_t update();
     std::int32_t draw();
     void transition(std::int32_t mode);
+    void set_preview_character(std::int32_t character);
     AnimationFile* animation_file();
     bool visible_nonzero();
     bool visible_is_3();

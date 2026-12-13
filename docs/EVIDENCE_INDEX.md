@@ -9,7 +9,8 @@ not current facts when newer canonical units supersede them.
 
 ## Start here: current state and remaining Bosses
 
-- [TitleInf members](TITLE_INF_RECONSTRUCTION.md): the title task (`game/title.cpp`). It covers its exact members, both dispatchers, every draw and twelve update substates, the typed 0x5978-byte layout, the five pending substates with their blockers, and the MSVC /Od findings: scope NOPs, real `goto`s, strict-GS temporaries and jump layouts.
+- [TitleInf members](TITLE_INF_RECONSTRUCTION.md): the title task (`game/title.cpp`), both dispatchers, draw and update states, the typed 0x5978-byte layout, and the MSVC `/Od` findings.
+- [Title records and achievements](TITLE_RECORDS_AND_ACHIEVEMENTS.md): player-data, score-entry and achievement updates, their switch tables, and the shared preview and record helpers.
 
 - [EffectMenuWindowInf](EFFECT_MENU_WINDOW_RECONSTRUCTION.md): six exact functions (1,081 bytes), the first complete sprite effect class. It also records the braced-list temporary, `__autoclassinit2` and `noexcept` constructor findings, plus the matched ShortLine3 effect and the probes that narrow its open `__autoclassinit2` allocation.
 

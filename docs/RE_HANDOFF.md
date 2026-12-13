@@ -1,16 +1,24 @@
 # TH20 reconstruction handoff
 
-The next checkpoint is the Title player-data, score-entry and achievement
-updates. All three private probes match their complete switch contributions in
-`.analysis/gpt62-title-player-data/` and `.analysis/gpt62-title-achievements/`.
-The replay frame callbacks at `0x00507B70` and `0x00507F80` and their result-menu
-transition also match in private providers. See
-`.analysis/gpt62-replay-read/next-owner.md` for the open replay lifetime and
-virtual enable entry at `0x00508F70`.
+Next: integrate the Dialogue conclusion and its result paths. The private
+`0x004BC570` probe matches all 1,836 bytes and 183 relocations. The related
+progress and practice-result providers also passed direct checks, including
+lock unwind and the renderer capture queue. Evidence is in
+`.analysis/gpt62-dialogue-finish/`. Review shared-header consumers before promotion.
+
+The replay frame callbacks at `0x00507B70` and `0x00507F80` and their
+result-menu transition also match in private providers. See
+`.analysis/gpt62-replay-read/next-owner.md` for the open lifetime and virtual
+enable entry at `0x00508F70`. The [PlayerShot initializer](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
+still lacks independent evidence for two data bindings.
 
 ## Latest verified checkpoints
 
-- [Replay reader and initializer](REPLAY_RECORD_READ.md): 17 new exact units.
+- [Title player records and achievements](TITLE_RECORDS_AND_ACHIEVEMENTS.md): the
+  three state machines and three helpers are exact. All 471 affected comparisons
+  passed across 97 objects; the three switch tables and both keyboard sequences match.
+
+- `519552e7`: [Replay reader and initializer](REPLAY_RECORD_READ.md): 17 new exact units.
   All 1,161 scoped comparisons passed across three new providers and 222
   affected objects. The reader and allocation unwind matched separately.
 
