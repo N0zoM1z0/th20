@@ -2157,3 +2157,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Yellow first-variant option effects](STONE_YELLOW_FIRST_OPTIONS.md) — both 659-byte option update routines and primary option accessor.
 - [Yellow first-variant stone lifetime](STONE_YELLOW_FIRST_LIFETIME.md) — factories, phase start/update/exit, callback, Timer subtraction and derived vtables.
 - [Yellow second-variant behavior](STONE_YELLOW_SECOND_BEHAVIOR.md) — phase and option activation, firing, resets and independent handle identities.
+- [Yellow second-variant native lifetime](STONE_YELLOW_SECOND_LIFETIME.md) — both factories, native concrete types and callback provider migration.

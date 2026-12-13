@@ -115,7 +115,9 @@ The [red concrete stones](STONE_RED_LIFETIME.md) now have all four factories
 and shared timed phase behavior. The [yellow first-variant option effects](STONE_YELLOW_FIRST_OPTIONS.md)
 and [lifetime/phase routines](STONE_YELLOW_FIRST_LIFETIME.md) now match both
 characters, including the two 659-byte option updates and phase callbacks.
-Yellow second-variant factory and remaining virtual implementation work stays open.
+The [yellow second-variant behavior](STONE_YELLOW_SECOND_BEHAVIOR.md) and
+[native lifetime](STONE_YELLOW_SECOND_LIFETIME.md) close both remaining
+concrete factories and virtual slots. All sixteen weapon factories are maintained.
 
 ## Next native work
 

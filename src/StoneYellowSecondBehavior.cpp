@@ -18,6 +18,10 @@ std::array<AnimationHandle,4> yellow_marisa2_phase_animations;
 std::array<DamageHandle,4> yellow_marisa2_damage_handles;
 AnimationHandle yellow_marisa2_end_animation;
 
+} // namespace th20
+
+using namespace th20;
+
 #define STONE_WEAPON_OWNER StoneYellowReimu2Inf
 #include "StoneWeaponOptionOffsets.inc"
 #undef STONE_WEAPON_OWNER
@@ -54,5 +58,3 @@ AnimationHandle yellow_marisa2_end_animation;
 #undef YELLOW_SECOND_ANIMATIONS
 #undef YELLOW_SECOND_OWNER
 #undef YELLOW_SECOND_MARISA
-
-}

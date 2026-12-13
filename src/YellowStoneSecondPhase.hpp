@@ -12,7 +12,7 @@
 #include "LaserParameters.hpp"
 #include "ItemResourceOwners.hpp"
 #include "ParticleEffectInfoLookup26.hpp"
-namespace th20 {
+using namespace th20;
 
 int TH20_YELLOW_STONE_OWNER::update_phase() {
     if (timer_14.at_most(0)) {
@@ -47,5 +47,4 @@ int TH20_YELLOW_STONE_OWNER::update_phase() {
     }
     timer_14--;
     return 0;
-}
 }

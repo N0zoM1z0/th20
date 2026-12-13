@@ -3,24 +3,23 @@
 #include "AnimationHandle.hpp"
 #include <array>
 
-namespace th20 {
-class StoneYellowReimu2Inf : public Weapon {
+class StoneYellowReimu2Inf : public th20::Weapon {
 public:
-    Timer shot_timer;
-    Timer cancel_timer;
-    std::int32_t cancel_delay;
-    StoneYellowReimu2Inf() noexcept;
+    th20::Timer shot_timer;
+    th20::Timer cancel_timer;
+    std::int32_t cancel_delay = 0;
+    StoneYellowReimu2Inf() = default;
     void reset() override;
     void shoot_main(int, int, int) override;
     void shoot_focused(int, int, int) override;
     void shoot_unfocused(int, int, int) override;
-    const Vector2* focused_offset(int, int) override;
-    const Vector2* unfocused_offset(int, int) override;
+    const th20::Vector2* focused_offset(int, int) override;
+    const th20::Vector2* unfocused_offset(int, int) override;
     void activate_main() override;
     void activate_focused() override;
     void activate_unfocused() override;
-    void initialize_focused_option(PlayerOption*, int) override;
-    void initialize_unfocused_option(PlayerOption*, int) override;
+    void initialize_focused_option(th20::PlayerOption*, int) override;
+    void initialize_unfocused_option(th20::PlayerOption*, int) override;
     void initialize_passive() override;
     void update_main() override;
     void update_passive() override;
@@ -30,6 +29,8 @@ public:
     int end_phase() override;
     void update_unfocused_options(std::int32_t count);
 };
+namespace th20 {
+using StoneYellowReimu2Inf = ::StoneYellowReimu2Inf;
 extern std::array<AnimationHandle,4> yellow_reimu2_phase_animations;
 struct DamageHandle;
 extern std::array<DamageHandle,4> yellow_reimu2_damage_handles;

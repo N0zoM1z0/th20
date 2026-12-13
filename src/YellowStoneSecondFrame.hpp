@@ -12,7 +12,7 @@
 #include "LaserParameters.hpp"
 #include "ItemResourceOwners.hpp"
 
-namespace th20 {
+using namespace th20;
 void TH20_YELLOW_STONE_OWNER::update_main() {
     if (cancel_timer.greater_than(0)) {
         auto predicate=[this](Vector3& hit_position) {
@@ -43,5 +43,4 @@ void TH20_YELLOW_STONE_OWNER::update_passive() {
         }
     }
     shot_timer++;
-}
 }

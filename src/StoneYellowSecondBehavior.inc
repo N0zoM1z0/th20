@@ -37,13 +37,6 @@ void YELLOW_SECOND_OWNER::activate_main() {
     for (auto& handle : YELLOW_SECOND_DAMAGE) handle.retire();
 }
 void YELLOW_SECOND_OWNER::activate_focused() {
-#if !defined(YELLOW_SECOND_MARISA)
-    for (auto& handle : YELLOW_SECOND_ANIMATIONS) {
-        handle.retire();
-        handle = 0;
-    }
-    for (auto& handle : YELLOW_SECOND_DAMAGE) handle.retire();
-#else
     if (player_record(0)->field_0c_value() != 5 || !weapon_stone_info(0)->phase_one()) {
         for (auto& handle : YELLOW_SECOND_ANIMATIONS) {
             handle.retire();
@@ -51,8 +44,8 @@ void YELLOW_SECOND_OWNER::activate_focused() {
         }
     }
     for (auto& handle : YELLOW_SECOND_DAMAGE) handle.retire();
-#endif
 }
+
 void YELLOW_SECOND_OWNER::activate_unfocused() {
     if (player_record(0)->field_0c_value() != 5 || !weapon_stone_info(0)->phase_one()) {
         for (auto& handle : YELLOW_SECOND_ANIMATIONS) {

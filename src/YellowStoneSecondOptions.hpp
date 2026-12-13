@@ -9,7 +9,7 @@
 #include "Bullet.hpp"
 #include "ItemResourceOwners.hpp"
 #include "ParticleEffectInfoLookup26.hpp"
-namespace th20 {
+using namespace th20;
 void TH20_YELLOW_STONE_OWNER::update_unfocused_options(std::int32_t count) {
     for (std::int32_t index=0;index<count;++index) {
         const Vector3 position=player(0)->option(index)->previous_position_ref();
@@ -30,5 +30,4 @@ void TH20_YELLOW_STONE_OWNER::update_unfocused_options(std::int32_t count) {
         TH20_YELLOW_STONE_ANIMATIONS[index].retire();
         TH20_YELLOW_STONE_DAMAGE_HANDLES[index].retire();
     }
-}
 }
