@@ -267,3 +267,18 @@ at `0x0056C460`, size `0x36E20`; these entries supply no object or translation-u
 boundary for the callback arrays. Thus the embedded metadata does not resolve
 the producer ambiguity. The bounded raw-PE extraction is retained as
 `.analysis/gpt61-shot-group-protocol/pe-debug.py` and `pe-debug.log`.
+
+## Natural callback-array extent controls
+
+Eight independently compiled controls varied the trailing null entry of each of the initializer, update, and hit callback arrays. Four complete read-only contributions match the original at `0x00573178`, with all 57 callback relocations independently bound. The suffix digits in the table denote the presence of an additional trailing null entry in those three arrays, respectively.
+
+| Control | Complete bytes | Auxiliary table | Origin vector |
+|---|---:|---:|---:|
+| `010` | 264 | `0x005731F8` | `0x00573274` |
+| `011` | 268 | `0x005731F8` | `0x00573278` |
+| `110` | 264 | `0x005731FC` | `0x00573274` |
+| `111` | 268 | `0x005731FC` | `0x00573278` |
+
+All four locate the update and hit prefixes at the same native addresses. The following nonzero diagnostic string begins at `0x00573284`, but the intervening zero words alone do not establish object ownership or extent. Matching the complete producer contribution still does not independently select either zero-only symbol. In particular, a consumer's compared relocation field cannot decide the producer layout. Keep the original initializer source and its nonexact status unchanged rather than adding unsupported terminal entries to the production arrays.
+
+Controls, objects, receipts and the independent symbol/extent results are under `.analysis/gptweb-last-origin-exact/shot/` and `build/gptweb-last-origin-exact/shot/` (`readonly-controls.json`).

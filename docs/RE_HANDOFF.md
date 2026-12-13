@@ -12,8 +12,14 @@ reach 100%. The CRT shared-region inventory has also been corrected.
 [ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md)
 now uses the actual member default in production C++. All 425 units in the
 92 affected objects passed, preserving the full ECL tick comparison.
-The local ledger has 3,231 authored exact entries (959,813 bytes) and
-3,768 canonical units. Continue semantic/exact reconstruction with
+The local ledger has 3,233 authored exact entries (960,177 bytes) and
+3,771 canonical units. The screen flash expression and WAV chunk byte
+traversal add 364 authored bytes; see the recent exact checkpoints.
+[Polygon segment array owners](POLYGON_SEGMENT_ARRAY_OWNERS.md)
+replaces borrowed views with real typed arrays and preserves 48/48
+affected units. Four matching PlayerShot read-only contribution controls
+retain ambiguous zero-object addresses; see
+[the initialization frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md). Continue semantic/exact reconstruction with
 independent native witnesses and scoped replay; whole-executable link
 and runtime validation are not established by this checkpoint.
 
