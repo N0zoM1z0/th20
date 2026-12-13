@@ -3400,3 +3400,5 @@ EffectShortLineEffect2Inf::configure
 th20::spawn_short_line2_effect
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>
+th20::EffectShortLineEffect3Inf::configure
+th20::ShortLine3Segment::initialize

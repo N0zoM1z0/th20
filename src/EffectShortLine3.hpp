@@ -17,6 +17,7 @@ class Animation;
 struct ShortLine3Segment {
     std::array<Vector2, 30> points;
     std::array<PackedColor, 30> colors;
+    void initialize(float direction, float step, float length, PackedColor color);
     // Draws COUNT points starting at START around ORIGIN.
     void draw(const Vector3* origin, std::int32_t start, std::int32_t count);
 };

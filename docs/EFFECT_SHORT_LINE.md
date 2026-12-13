@@ -23,3 +23,19 @@ The two natural allocator instances still lack the original SDL
 preclear: 143 bytes compared with the native 156. They are implemented
 without exact credit. The shared base class's full native identity is
 outside this checkpoint.
+
+## ShortLine3 configuration
+
+The separate 429-byte EffectShortLineEffect3Inf::configure at 0x00466C70
+initializes the 32 existing segments, starting at the supplied direction
+and angular step. Each iteration advances the direction by one full turn
+divided by the real array size and negates the angular step. The segment's
+343-byte initializer at 0x00466E20 copies the packed color, builds the
+leading alpha ramp and trailing fade, and generates 30 polar points with
+a progressively decreasing length.
+
+Both complete ordinary C++20 strict-floating-point contributions match
+with 20 and 9 independently bound relocations respectively. The
+std::array size and range-for endpoint helpers also match their complete
+native bodies; they are not counted as additional authored coverage.
+The configure member now closes the existing factory's call to setup.

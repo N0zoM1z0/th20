@@ -2843,3 +2843,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00466690,EffectShortLineEffect2Inf::draw,157,matching,100.00,effect_short_line2_draw,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
 0x00466730,EffectShortLineEffect2Inf::configure,303,matching,100.00,effect_short_line2_configure,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
 0x00466860,th20::spawn_short_line2_effect,47,matching,100.00,effect_short_line2_spawn,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466C70,th20::EffectShortLineEffect3Inf::configure,429,matching,100.00,effect_short_line3_configure,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466E20,th20::ShortLine3Segment::initialize,343,matching,100.00,short_line3_segment_initialize,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay

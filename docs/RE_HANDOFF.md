@@ -62,7 +62,9 @@ allocation instances remain source-present without exact credit.
 
 The [first two short line effects](EFFECT_SHORT_LINE.md) now match
 their complete construction, trajectory update, draw, setup and
-factories, including both derived RTTI regions.
+factories, including both derived RTTI regions. The third short-line
+effect now also has its exact 429-byte configuration and 343-byte
+segment initializer.
 
 ## Next native work
 

@@ -1827,3 +1827,5 @@ address,name,module,confidence,evidence
 0x00466860,th20::spawn_short_line2_effect,spawn_short_line2_effect,high,docs/EFFECT_SHORT_LINE.md
 0x00465CB0,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>,DiagnosticAllocator,high,docs/EFFECT_SHORT_LINE.md
 0x004662A0,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>,DiagnosticAllocator,high,docs/EFFECT_SHORT_LINE.md
+0x00466C70,th20::EffectShortLineEffect3Inf::configure,EffectShortLineEffect3Inf,high,docs/EFFECT_SHORT_LINE.md
+0x00466E20,th20::ShortLine3Segment::initialize,ShortLine3Segment,high,docs/EFFECT_SHORT_LINE.md

@@ -1808,8 +1808,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00466A90,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf slot at 0x0056F210; complete 72-byte body.
 0x00466AE0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf slot at 0x0056F214; complete 304-byte body.
 0x00466C10,authored,SpriteEffect,authored,high,"docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md; ShortLine3 segment draw: 0x00466AE0 calls it for each segment of the +0x08 array; complete 83-byte body."
-0x00466C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466E20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00466C70,authored,EffectShortLineEffect3Inf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.
+0x00466E20,authored,ShortLine3Segment,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.
 0x00466F80,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline3.cpp:83 EffectShortLineEffect3Inf allocation label at 0x0056F228; complete 47-byte body.
 0x00466FB0,authored,PlayerShot,authored,high,GPT61/SHOT-FOLLOW-BEAM-01; docs/PLAYER_SHOT_FOLLOW_BEAM_RECONSTRUCTION.md
 0x00466FD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

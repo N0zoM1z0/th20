@@ -3402,3 +3402,5 @@ EffectShortLineEffect2Inf::configure,0x00466730,function
 th20::spawn_short_line2_effect,0x00466860,function
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>,0x00465CB0,function
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>,0x004662A0,function
+th20::EffectShortLineEffect3Inf::configure,0x00466C70,function
+th20::ShortLine3Segment::initialize,0x00466E20,function

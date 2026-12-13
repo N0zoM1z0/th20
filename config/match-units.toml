@@ -76803,3 +76803,54 @@ relocations = [
   { offset = 0x14, type = "REL32", symbol = "??$allocate_object@VEffectShortLineEffect2Inf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffect2Inf@@PBDPAVAnimation@1@@Z", target = 0x004662A0 },
   { offset = 0x27, type = "REL32", symbol = "?configure@EffectShortLineEffect2Inf@@QAEHABUEffectParameters@th20@@H@Z", target = 0x00466730 },
 ]
+
+[units.effect_short_line3_configure]
+source = "src/EffectShortLine3Setup.cpp"
+object = "build/gptweb-short-line/EffectShortLine3Setup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::EffectShortLineEffect3Inf::configure"]
+symbol = "?configure@EffectShortLineEffect3Inf@th20@@QAEHABUEffectParameters@2@H@Z"
+target_address = 0x00466C70
+size = 429
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1F, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x36, type = "REL32", symbol = "??0Angle@th20@@QAE@M@Z", target = 0x00429210 },
+  { offset = 0x4C, type = "REL32", symbol = "??0Angle@th20@@QAE@M@Z", target = 0x00429210 },
+  { offset = 0x5D, type = "REL32", symbol = "?_Unchecked_begin@?$array@UShortLine3Segment@th20@@$0CA@@std@@QAEPAUShortLine3Segment@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x68, type = "REL32", symbol = "?_Unchecked_end@?$array@UShortLine3Segment@th20@@$0CA@@std@@QAEPAUShortLine3Segment@th20@@XZ", target = 0x00466FD0 },
+  { offset = 0xB4, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0xBF, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0xEF, type = "REL32", symbol = "?initialize@ShortLine3Segment@th20@@QAEXMMMUPackedColor@2@@Z", target = 0x00466E20 },
+  { offset = 0xF8, type = "DIR32", symbol = "__real@40490fdb", target = 0x0056E0F0 },
+  { offset = 0x100, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x110, type = "REL32", symbol = "?size@?$array@UShortLine3Segment@th20@@$0CA@@std@@QBEIXZ", target = 0x00466FF0 },
+  { offset = 0x127, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
+  { offset = 0x148, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x151, type = "DIR32", symbol = "__real@bf800000", target = 0x0056E0F4 },
+  { offset = 0x15E, type = "REL32", symbol = "??XAngle@th20@@QAEAAU01@M@Z", target = 0x00466A20 },
+  { offset = 0x179, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
+  { offset = 0x18C, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
+  { offset = 0x197, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E590 },
+  { offset = 0x1A3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.short_line3_segment_initialize]
+source = "src/EffectShortLine3Setup.cpp"
+object = "build/gptweb-short-line/EffectShortLine3Setup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::ShortLine3Segment::initialize"]
+symbol = "?initialize@ShortLine3Segment@th20@@QAEXMMMUPackedColor@2@@Z"
+target_address = 0x00466E20
+size = 343
+relocations = [
+  { offset = 0x12, type = "DIR32", symbol = "__real@41f00000", target = 0x0056F280 },
+  { offset = 0x38, type = "REL32", symbol = "?_Unchecked_begin@?$array@UPackedColor@th20@@$0BO@@std@@QAEPAUPackedColor@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x43, type = "REL32", symbol = "?_Unchecked_end@?$array@UPackedColor@th20@@$0BO@@std@@QAEPAUPackedColor@th20@@XZ", target = 0x00466FB0 },
+  { offset = 0x67, type = "REL32", symbol = "?get@PackedColor@th20@@QBEIXZ", target = 0x0040C300 },
+  { offset = 0x8A, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0BO@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xC2, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0BO@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xE4, type = "REL32", symbol = "?_Unchecked_begin@?$array@UVector2@th20@@$0BO@@std@@QAEPAUVector2@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0xEF, type = "REL32", symbol = "?_Unchecked_end@?$array@UVector2@th20@@$0BO@@std@@QAEPAUVector2@th20@@XZ", target = 0x0045DCA0 },
+  { offset = 0x12A, type = "REL32", symbol = "?polar2@th20@@YAXAAUVector2@1@MM@Z", target = 0x00439330 },
+]
