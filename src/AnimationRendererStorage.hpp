@@ -87,6 +87,7 @@ public:
     AnimationFile* find_file(std::string_view filename);
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
+    void set_draw_tint(std::uint32_t color);
     ~AnimationRendererStorage() noexcept;
 };
 
@@ -105,6 +106,8 @@ static_assert(offsetof(AnimationRendererStorage, corners) == 0x6000e20);
 static_assert(offsetof(AnimationRendererStorage, textured_vertices) == 0x6000e74);
 static_assert(offsetof(AnimationRendererStorage, colored_vertices) == 0x7c00e80);
 static_assert(offsetof(AnimationRendererStorage, generation) == 0x7d40e88);
+static_assert(offsetof(AnimationRendererStorage, draw_color) == 0x7d40e8c);
+static_assert(offsetof(AnimationRendererStorage, color_override) == 0x7d40e90);
 static_assert(sizeof(AnimationRendererStorage) == 0x7d40e94);
 #endif
 

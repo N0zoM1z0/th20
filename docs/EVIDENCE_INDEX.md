@@ -2203,3 +2203,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Shared HUD resource lifetime](FRONT_HUD_RESOURCE_LIFETIME.md) — front loading, native resource worker and shutdown.
 
 - [Animation scalar release](ANIMATION_SCALAR_RELEASE.md) — native scalar allocator retirement and generated destructor chain.
+
+- [Stage draw tint owner](STAGE_DRAW_TINT_OWNER.md) — typed renderer tint state and preserved full early-pass candidate.

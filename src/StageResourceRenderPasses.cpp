@@ -2,7 +2,7 @@
 #include "Graphics.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "NativeRendererClassificationOwner.hpp"
-#include "NativeRendererTintOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "NativeScreenEffect.hpp"
 
 namespace th20 {
@@ -75,9 +75,9 @@ std::int32_t StageResourceOwner::draw_background_late() {
 
 // The original tint operation enables the same packed color consumed by
 // the quad and mesh drawing paths. reset_draw_cache clears this state.
-void NativeRendererTintOwner::set_draw_tint(std::uint32_t color) {
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x7D40E90) = 1;
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x7D40E8C) = color;
+void AnimationRendererStorage::set_draw_tint(std::uint32_t color) {
+    color_override = 1;
+    draw_color.value = color;
 }
 
 std::int32_t StageResourceOwner::draw_background_early() {
@@ -128,7 +128,7 @@ std::int32_t StageResourceOwner::draw_background_early() {
         }
     }
     if (script_state.overlay_channels.alpha != 0) {
-        static_cast<NativeRendererTintOwner*>(current_animation_pool)->set_draw_tint(script_state.overlay_color);
+        static_cast<AnimationRendererStorage*>(current_animation_pool)->set_draw_tint(script_state.overlay_color);
         script_state.overlay_channels.alpha = 0;
     }
     render_counts.visible_objects = 0;
