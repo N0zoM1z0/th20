@@ -2233,3 +2233,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [CRT forwarding and guarded-call origins](ORIGIN_CRT_SEH_AND_FORWARDERS_REVIEW.md) — complete array lifetime, locale, time and startup contributions.
 
 - [Rooted SDK leaf closure](ORIGIN_STL_ROOTED_LEAF_CLOSURE_REVIEW.md) — typed complete-provider dependency traversal.
+
+- [Typed gameplay leaf origins](ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md) — game call and RTTI-slot evidence for existing strict units.

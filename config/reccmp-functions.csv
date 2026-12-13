@@ -3735,3 +3735,4 @@ std::__pow5bits [0x004FE7E0],0x004FE7E0,function
 std::__d2d [0x004FD000],0x004FD000,function
 std::__f2d [0x004FDB80],0x004FDB80,function
 EndingInf::finished,0x0052C730,function
+th20::advance_stage_resource_primitive,0x00471160,function

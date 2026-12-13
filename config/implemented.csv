@@ -3733,3 +3733,4 @@ std::__pow5bits [0x004FE7E0]
 std::__d2d [0x004FD000]
 std::__f2d [0x004FDB80]
 EndingInf::finished
+th20::advance_stage_resource_primitive
