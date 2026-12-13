@@ -2119,3 +2119,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Player resource initialization](PLAYER_RESOURCE_INITIALIZE.md) — exact 1,620-byte initializer, filename unwind, feedback and context selection.
 - [Replay playback slot lifetime](REPLAY_STAGE_LIFETIME.md) — real intrusive node construction and destruction.
 - [ReplayInf native task lifetime](REPLAY_TASK_LIFETIME.md) — complete construction, retirement, factories, derived RTTI and unwind.
+- [Trophy resource initialization](TROPHY_RESOURCE_INITIALIZE.md) — exact parser, message array allocation, and independent unwind contributions; natural nonexact encoder.

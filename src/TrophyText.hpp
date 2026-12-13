@@ -10,6 +10,7 @@ struct Message {
     std::uint8_t title[256];
     std::uint8_t description[2][3][256];
 
+    Message() noexcept;
     void reset();
 };
 

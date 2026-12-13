@@ -1765,3 +1765,6 @@ address,name,module,confidence,evidence
 0x0050A930,th20::create_replay,create_replay,high,docs/REPLAY_TASK_LIFETIME.md
 0x00507280,th20::ReplayFlagWord::ReplayFlagWord,ReplayFlagWord,high,docs/REPLAY_TASK_LIFETIME.md
 0x00506EA0,th20::DiagnosticAllocator::release_referenced_object<ReplayStageState>,DiagnosticAllocator,high,docs/REPLAY_TASK_LIFETIME.md
+0x0052E210,th20::scene_resources::initialize_trophies,scene_resources,high,docs/TROPHY_RESOURCE_INITIALIZE.md
+0x0052D5C0,th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,DiagnosticAllocator,high,docs/TROPHY_RESOURCE_INITIALIZE.md
+0x0052F100,th20::trophy_text::store_encoded,TrophyInfo,high,docs/TROPHY_RESOURCE_INITIALIZE.md

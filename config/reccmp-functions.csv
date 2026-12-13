@@ -3340,3 +3340,6 @@ th20::load_replay,0x0050A8E0,function
 th20::create_replay,0x0050A930,function
 th20::ReplayFlagWord::ReplayFlagWord,0x00507280,function
 th20::DiagnosticAllocator::release_referenced_object<ReplayStageState>,0x00506EA0,function
+th20::scene_resources::initialize_trophies,0x0052E210,function
+th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,0x0052D5C0,function
+th20::trophy_text::store_encoded,0x0052F100,function

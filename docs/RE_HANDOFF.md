@@ -31,6 +31,10 @@ matches the complete 1,620-byte root, filename unwind, feedback and
 three context selection helpers (1,945 authored bytes). The PlayerInf
 global-owner/lifetime migration remains open.
 
+The [Trophy resource initializer](TROPHY_RESOURCE_INITIALIZE.md) matches
+1,308 bytes plus the 208-byte array allocator, including both unwind
+regions. The natural encoder is source-present without exact credit.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)
@@ -38,7 +42,7 @@ global-owner/lifetime migration remains open.
   tables, script bank and RTTI. See `.analysis/gpt62-large-unclassified/next-owner.md`
   for the proof and the broader Enemy/EnemyID and `std::function` migration.
 - `.analysis/gpt62-player-load/next-owner.md` has the privately matched
-  `PlayerInf` lifetime; its global-owner alias affects shared declarations. `The ReplayInf task lifetime is now integrated.
+  `PlayerInf` lifetime; its global-owner alias affects shared declarations.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.
