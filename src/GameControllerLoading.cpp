@@ -32,7 +32,13 @@
 namespace th20 {
 
 std::int32_t loading_mode();
-std::int32_t delay_before_loading();
+std::int32_t native_new_game_state();
+
+std::int32_t delay_before_loading() { return native_new_game_state() == 0 ? 1 : 0; }
+
+void GameController::set_flag_23(std::uint32_t value) {
+    game_flags.flag23.bit23 = value;
+}
 Player* create_player(std::int32_t index);
 class StageResourceOwner;
 

@@ -3694,3 +3694,5 @@ th20::ArchiveCatalogCursor::advance_name
 th20::ArchiveEntry::~ArchiveEntry
 th20::ArchiveOwner::~ArchiveOwner
 std::destroy_at<Pbg::File>
+th20::delay_before_loading
+th20::GameController::set_flag_23

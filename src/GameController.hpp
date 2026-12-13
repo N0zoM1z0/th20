@@ -7,7 +7,14 @@ namespace th20 {
 // Field-offset names preserve unknown roles. No source-only Services suffix.
 
 // Full aggregate zeroing is distinct from the inherited Task flag word.
-struct GameFlagWord { std::uint32_t bits; };
+union GameFlagWord {
+    std::uint32_t bits;
+    struct {
+        std::uint32_t lower : 23;
+        std::uint32_t bit23 : 1;
+        std::uint32_t upper : 8;
+    } flag23;
+};
 class GameController final : public TaskInfo {
 public:
     Timer frame_timer, secondary_timer;

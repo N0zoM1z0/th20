@@ -2191,3 +2191,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Animation Y properties](ANIMATION_Y_PROPERTIES_EXACT.md) — complete ordinary COFF comparisons for the rotation, scale and forwarding members.
 
 - [Archive catalog lifetime](ARCHIVE_CATALOG_LIFETIME.md) — native array allocation/release, entry and owner destruction, and catalog traversal.
+
+- [Game loading leaves](GAME_LOADING_LEAVES.md) — native delay predicate and flag assignment.

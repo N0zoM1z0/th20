@@ -82906,3 +82906,26 @@ relocations = [
   { offset = 0x2568, type = "DIR32", symbol = "$LN91", target = 0x4b2926 },
   { offset = 0x256c, type = "DIR32", symbol = "$LN92", target = 0x4b2934 },
 ]
+
+[units.game_delay_before_loading]
+source = "src/GameControllerLoading.cpp"
+object = "build/gpt61-game-loading/Loading.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::delay_before_loading"]
+symbol = "?delay_before_loading@th20@@YAHXZ"
+target_address = 0x004BD730
+size = 36
+relocations = [
+  { offset = 0x5, type = "REL32", symbol = "?native_new_game_state@th20@@YAHXZ", target = 0x49c000 },
+]
+
+[units.game_set_flag_23]
+source = "src/GameControllerLoading.cpp"
+object = "build/gpt61-game-loading/Loading.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::GameController::set_flag_23"]
+symbol = "?set_flag_23@GameController@th20@@QAEXI@Z"
+target_address = 0x004BD9B0
+size = 48
+relocations = [
+]

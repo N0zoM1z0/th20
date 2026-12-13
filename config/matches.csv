@@ -3114,3 +3114,5 @@ address,name,size,status,match_percent,unit,evidence
 0x00539D60,th20::ArchiveOwner::~ArchiveOwner,62,matching,100.00,archive_owner_destructor,docs/ARCHIVE_CATALOG_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0049ABC0,EnemyInf::read_integer,4157,matching,100.00,enemy_read_integer,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md; locked MSVC and complete canonical relocation replay
 0x004B0720,th20::Dialogue::execute_frame,9433,matching,100.00,dialogue_execute_frame,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md; locked MSVC and complete canonical relocation replay
+0x004BD730,th20::delay_before_loading,36,matching,100.00,game_delay_before_loading,docs/GAME_LOADING_LEAVES.md; locked MSVC and complete canonical relocation replay
+0x004BD9B0,th20::GameController::set_flag_23,48,matching,100.00,game_set_flag_23,docs/GAME_LOADING_LEAVES.md; locked MSVC and complete canonical relocation replay
