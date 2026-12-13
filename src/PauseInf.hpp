@@ -17,31 +17,35 @@ struct Vector3;
 struct ReplayInfo;
 using ReplayRecord = ::ReplayInf;
 
-class PauseInf : public TaskInfo {
+} // namespace th20
+
+// Native global task owner (RTTI: .?AVPauseInf@@).
+class PauseInf : public th20::TaskInfo {
 public:
-    Timer substate_timer, mode_timer;
-    Cursor menu_cursor, name_cursor;
-    AnimationHandle menu_animation, secondary_animation;
+    th20::Timer substate_timer, mode_timer;
+    th20::Cursor menu_cursor, name_cursor;
+    th20::AnimationHandle menu_animation, secondary_animation;
     std::int32_t mode, previous_mode, substate;
     std::int32_t name_length, field_e0, field_e4, field_e8;
     std::uint32_t saved_loading_flag;
-    std::array<ReplayRecord*, 25> replay_tasks;
-    std::byte field_154[0x64];
+    // The constructor initializes 50 pointer slots; menu operations use the first 25.
+    std::array<th20::ReplayRecord*, 50> replay_tasks;
     char replay_name[9];
     float saved_game_speed;
     double saved_music_time;
     char saved_music_name[256];
-    PauseFlags pause_flags;
-    AnimationFile* front_file;
+    th20::PauseFlags pause_flags;
+    th20::AnimationFile* front_file;
 
     PauseInf();
     ~PauseInf() override;
     void enable() override;
+    std::int32_t initialize();
     std::int32_t update();
     std::int32_t draw();
-    void draw_name_entry(Vector3 position);
+    void draw_name_entry(th20::Vector3 position);
     void draw_replay_list();
-    void draw_replay_line(std::int32_t slot, const Vector3& position, ReplayInfo* info);
+    void draw_replay_line(std::int32_t slot, const th20::Vector3& position, th20::ReplayInfo* info);
     void draw_replay_name();
     void draw_score_ranking();
     void update_menu();
@@ -57,6 +61,13 @@ public:
     void change_substate(std::int32_t value);
     void change_mode(std::int32_t value);
 };
+
+namespace th20 {
+using PauseInf = ::PauseInf;
+extern PauseInf* current_pause;
+PauseInf* create_pause();
+std::int32_t __cdecl pause_draw_callback(void* owner);
+std::int32_t __cdecl pause_update_callback(void* owner);
 
 #if defined(_MSC_VER) && defined(_M_IX86)
 static_assert(offsetof(PauseInf, substate_timer) == 0x10);

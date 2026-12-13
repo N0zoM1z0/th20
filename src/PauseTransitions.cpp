@@ -34,6 +34,10 @@ void Dialogue::resume_animation() {
     handle_6c.set_flag0_recursively();
 }
 
+} // namespace th20
+
+using namespace th20;
+
 void PauseInf::finish_pause() {
     session.capture_load_time();
     current_game_controller->game_flags.bits &= ~0x10u;
@@ -43,10 +47,16 @@ void PauseInf::finish_pause() {
     native_loading_flag_5b8858 = saved_loading_flag;
 }
 
+namespace th20 {
+
 double SoundInf::music_elapsed_seconds() {
     double time = stream->elapsed_seconds();
     return time;
 }
+
+} // namespace th20
+
+using namespace th20;
 
 void PauseInf::open_stage_result() {
     session.commit_elapsed_play_time();
@@ -135,6 +145,8 @@ void PauseInf::open_practice_result() {
 }
 
 std::int32_t PauseInf::hud_hidden_value() { return mode; }
+
+namespace th20 {
 
 std::int32_t NativeWindowCaptureRenderer::queue_sprite_capture(AnimationHandle handle, std::int32_t x,
     std::int32_t y, std::int32_t width, std::int32_t height) {

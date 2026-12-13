@@ -35,6 +35,10 @@ TaskInfo* front_task();
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
 // Keep the cursor dispatch and its shared exits in the owning switch.
+} // namespace th20
+
+using namespace th20;
+
 void PauseInf::update_menu() {
     switch (substate) {
     case 0:
@@ -611,6 +615,8 @@ void PauseInf::update_menu() {
         break;
     }
 }
+
+namespace th20 {
 
 #undef PAUSE_INPUT
 

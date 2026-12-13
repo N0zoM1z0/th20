@@ -8,7 +8,6 @@
 #include "ReplayRecords.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c60bc;
 extern std::int32_t native_starting_mode_5afcfc;
 struct TrophyInf;
 TrophyInf* __cdecl show_ending_trophy(std::int32_t index);
@@ -27,13 +26,13 @@ void ProgressSpell::record_practice_score(std::uint64_t tens) {
 std::int32_t GameController::conclude_dialogue() {
     if (current_game_controller->restart() &&
         (session.clamped_field_1f4() == 7 || !current_replay_record->stage(session.clamped_field_1f4() + 1))) {
-        static_cast<PauseInf*>(native_scene_task_5c60bc)->open_replay_result();
+        current_pause->open_replay_result();
         return 0;
     }
     { player(0)->suspend_option_animations(); }
     if (session.field_70_nonzero()) {
         if (current_game_controller->restart()) {
-            static_cast<PauseInf*>(native_scene_task_5c60bc)->open_replay_result();
+            current_pause->open_replay_result();
         } else {
             if (session.field_70_is_two()) {
                 progress_save_manager_5c6108->primary_profile()->spells[session.clamped_field_204()]
@@ -42,7 +41,7 @@ std::int32_t GameController::conclude_dialogue() {
             if (!current_game_controller->restart() && !session.field_70_is_two()) {
                 progress_save_manager_5c6108->primary_profile()->practice[session.mode()][session.clamped_field_1f4() - 1].field_08 = 1;
             }
-            static_cast<PauseInf*>(native_scene_task_5c60bc)->open_practice_result();
+            current_pause->open_practice_result();
         }
     } else if (session.clamped_field_1f4() == 6) {
         request_stage_finish();

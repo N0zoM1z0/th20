@@ -21,6 +21,10 @@ void ProgressProfile::record_current_practice_score() {
     }
 }
 
+} // namespace th20
+
+using namespace th20;
+
 void PauseInf::prepare_name_entry() {
     if (session.field_70_is_two()) {
         field_e4 = 1;
@@ -55,6 +59,8 @@ void PauseInf::prepare_name_entry() {
         field_e4 = 1;
     }
 }
+
+namespace th20 {
 
 void SoundInf::queue_resume_music() {
     enqueue(7, 0, "UnPause");

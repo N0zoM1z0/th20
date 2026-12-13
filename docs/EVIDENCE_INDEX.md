@@ -2124,3 +2124,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Pause and result drawing](PAUSE_RESULT_DRAW.md) — complete native result dispatch, ranking, replay rows and name-entry keyboard.
 - [Pause result preparation](PAUSE_RESULT_PREPARATION.md) — ranking insertion, practice best score, stage setters and music resume.
 - [Pause result transitions](PAUSE_RESULT_TRANSITIONS.md) — exact entry/exit, dialogue restoration, music time and sprite capture.
+- [PauseInf native task lifetime](PAUSE_TASK_LIFETIME.md) — concrete owner, callback registration, factories, RTTI and cleanup.

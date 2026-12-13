@@ -1,3 +1,4 @@
+#include "PauseInf.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "ClockScalar.hpp"
@@ -22,7 +23,6 @@
 namespace th20 {
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c06a0;
-extern void* native_scene_task_5c60bc;
 extern void* native_scene_task_5c6114;
 void release_scene_task_4217c0(void* task);
 void destroy_stone_enemy_controller();
@@ -61,7 +61,7 @@ GameController::~GameController() {
             release_scene_task_4217c0(native_scene_task_5c60fc);
         release_scene_task_4217c0(process_stage_resource);
         release_scene_task_4217c0(native_scene_task_5c06a0);
-        release_scene_task_4217c0(native_scene_task_5c60bc);
+        release_scene_task_4217c0(current_pause);
         release_scene_task_4217c0(current_front);
         destroy_player(0);
         destroy_bullet_controller(0);

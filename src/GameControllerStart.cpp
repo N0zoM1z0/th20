@@ -1,3 +1,4 @@
+#include "PauseInf.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "StageResource.hpp"
@@ -25,7 +26,6 @@ namespace th20 {
 
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c06a0;
-extern void* native_scene_task_5c60bc;
 TaskInfo* front_task();
 TaskInfo* pause_task_4bd590();
 
@@ -137,7 +137,7 @@ void AsciiInf::clear_loading_animation() {
 }
 TaskInfo* front_task() { return current_front; }
 TaskInfo* pause_task_4bd590() {
-    return static_cast<TaskInfo*>(native_scene_task_5c60bc);
+    return static_cast<TaskInfo*>(current_pause);
 }
 
 } // namespace th20

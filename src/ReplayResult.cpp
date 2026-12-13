@@ -53,6 +53,10 @@ void Dialogue::clear_replay_dialogue_handles() {
     handle_6c.clear_flag0_recursively();
 }
 
+} // namespace th20
+
+using namespace th20;
+
 void PauseInf::open_replay_result() {
     if (current_replay_record->playback_stopped()) return;
     change_mode(1);
@@ -76,11 +80,17 @@ void PauseInf::open_replay_result() {
     current_replay_record->mark_playback_stopped();
 }
 
+namespace th20 {
+
 std::uint32_t AnimationFile::file_index() { return id; }
 
 std::uint32_t Animation::sprite_texture_index() {
     return animation_file()->sprite(base.field_20)->texture_index;
 }
+
+} // namespace th20
+
+using namespace th20;
 
 void PauseInf::build_replay_result_panel() {
     { secondary_animation.retire(); }
@@ -102,4 +112,3 @@ void PauseInf::build_replay_result_panel() {
         current_ascii->text_animation_file()->file_index(), animation->sprite_texture_index(),
         static_cast<IDirect3DSurface9*>(process_graphics.resource_1a0), &destination, &source, 1);
 }
-} // namespace th20

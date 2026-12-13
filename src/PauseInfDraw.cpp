@@ -17,6 +17,10 @@ extern const char* stage_short_names[];
 extern const char* replay_result_difficulty_names[];
 std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t PauseInf::draw() {
     current_ascii->set_shadow(1);
     if (secondary_animation.is_valid()) {
@@ -163,6 +167,8 @@ void PauseInf::draw_score_ranking() {
     }
     current_ascii->set_color(0xffffffffu);
 }
+
+namespace th20 {
 
 std::int32_t __cdecl pause_draw_callback(void* owner) {
     return static_cast<PauseInf*>(owner)->draw();

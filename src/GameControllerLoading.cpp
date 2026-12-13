@@ -1,4 +1,5 @@
 #include "ReplayRecords.hpp"
+#include "PauseInf.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "ProgressSaveManager.hpp"
@@ -37,7 +38,6 @@ class StageResourceOwner;
 
 StageResourceOwner* create_stage_resource(const char* filename, std::int32_t index);
 BulletController* create_bullet_controller(std::int32_t index);
-TaskInfo* create_task_4e6b80();
 void create_task_514240();
 EnemyController* create_enemy_controller(std::int32_t index, const char* filename);
 std::int32_t __cdecl game_update_callback(void* owner);
@@ -192,7 +192,7 @@ std::int32_t GameController::load() {
         if (!create_bullet_controller(0)) goto failed;
         if (!create_item_controller(0)) goto failed;
         if (!create_laser_controller(0)) goto failed;
-        if (!create_task_4e6b80()) goto failed;
+        if (!create_pause()) goto failed;
         if (!create_item_reward_popup_queue(0)) goto failed;
         create_task_514240();
     } else {

@@ -2507,15 +2507,15 @@ address,name,size,status,match_percent,unit,evidence
 0x0049CAC0,th20::Motion::set_motion_y,26,matching,100.00,motion_set_motion_y,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; native Enemy orbit caller and complete canonical replay"
 0x00498F50,th20::EnemyState::health_ref,19,matching,100.00,enemy_state_health_ref,"docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; whole native health reference used by opcode 527"
 0x0048C010,th20::EnemyState::execute_opcode,41967,matching,100.00,enemy_state_execute_opcode,"docs/ENEMY_41967_DISPATCH_STRICT_EXACT.md; strict body and tables with separate read-only and EH replay"
-0x004E20D0,th20::PauseInf::update,379,matching,100.00,pause_update,docs/PAUSE_MENU_RECONSTRUCTION.md; complete body and outer mode table
+0x004E20D0,PauseInf::update,379,matching,100.00,pause_update,docs/PAUSE_MENU_RECONSTRUCTION.md; complete body and outer mode table
 0x004E66B0,th20::GameController::elapsed_frames,22,matching,100.00,game_controller_elapsed_frames,docs/PAUSE_MENU_RECONSTRUCTION.md; complete frame-timer conversion
-0x004E69A0,th20::PauseInf::change_substate,39,matching,100.00,pause_change_substate,docs/PAUSE_MENU_RECONSTRUCTION.md; complete substate transition
-0x004E6A90,th20::PauseInf::change_mode,94,matching,100.00,pause_change_mode,docs/PAUSE_MENU_RECONSTRUCTION.md; complete mode transition
-0x004E58A0,th20::PauseInf::finish_result,77,matching,100.00,pause_finish_result,docs/PAUSE_MENU_RECONSTRUCTION.md; complete result exit and six relocations
+0x004E69A0,PauseInf::change_substate,39,matching,100.00,pause_change_substate,docs/PAUSE_MENU_RECONSTRUCTION.md; complete substate transition
+0x004E6A90,PauseInf::change_mode,94,matching,100.00,pause_change_mode,docs/PAUSE_MENU_RECONSTRUCTION.md; complete mode transition
+0x004E58A0,PauseInf::finish_result,77,matching,100.00,pause_finish_result,docs/PAUSE_MENU_RECONSTRUCTION.md; complete result exit and six relocations
 0x004E6900,th20::pause_child_event5,22,matching,100.00,pause_child_event5,docs/PAUSE_MENU_RECONSTRUCTION.md; sends event 5 to a returned child handle
 0x004644F0,th20::pause_child_event6,22,matching,100.00,pause_child_event6,docs/PAUSE_MENU_RECONSTRUCTION.md; sends event 6 to a returned child handle
 0x004A0F90,th20::pause_menu_event3,22,matching,100.00,pause_menu_event3,docs/PAUSE_MENU_RECONSTRUCTION.md; uses the distinct descendant-event bridge
-0x004E2260,th20::PauseInf::update_menu,10889,matching,100.00,pause_update_menu,"docs/PAUSE_MENU_RECONSTRUCTION.md; Complete 10,992-byte contribution with two tables and 544 relocations."
+0x004E2260,PauseInf::update_menu,10889,matching,100.00,pause_update_menu,"docs/PAUSE_MENU_RECONSTRUCTION.md; Complete 10,992-byte contribution with two tables and 544 relocations."
 0x004E1FD0,th20::Cursor::less_than,44,matching,100.00,cursor_less_than,"docs/PAUSE_MENU_RECONSTRUCTION.md; Signed comparison of the current cursor selection for the name grid."
 0x004B5AE0,th20::FrontInf::snapshot_score,119,matching,100.00,pause_front_snapshot_score,"docs/PAUSE_MENU_RECONSTRUCTION.md; Stores the live score and updates the Session high score using the native narrowed comparison."
 0x004B87F0,th20::FrontInf::resume_animation,26,matching,100.00,pause_front_resume_animation,"docs/PAUSE_MENU_RECONSTRUCTION.md; Restores animation flag zero through handle +0x118."
@@ -2755,8 +2755,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00507F80,ReplayInf::record_frame,606,matching,100.00,replay_record_frame,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
 0x004E6790,ReplayInf::playback_stopped,25,matching,100.00,replay_playback_stopped,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
 0x00509EE0,th20::ReplayInputChunk::append_auxiliary,109,matching,100.00,replay_append_auxiliary,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
-0x004E5F30,th20::PauseInf::open_replay_result,359,matching,100.00,pause_open_replay_result,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
-0x004E60C0,th20::PauseInf::build_replay_result_panel,363,matching,100.00,pause_build_replay_result_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E5F30,PauseInf::open_replay_result,359,matching,100.00,pause_open_replay_result,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E60C0,PauseInf::build_replay_result_panel,363,matching,100.00,pause_build_replay_result_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E60A0,th20::SoundInf::queue_pause_music,29,matching,100.00,sound_queue_pause_music,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E69D0,ReplayInf::mark_playback_stopped,32,matching,100.00,replay_mark_playback_stopped,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E6B30,th20::FrontInf::clear_replay_front_panels,71,matching,100.00,front_clear_replay_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
@@ -2791,23 +2791,29 @@ address,name,size,status,match_percent,unit,evidence
 0x0052D5C0,th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,208,matching,100.00,trophy_message_array_allocate,docs/TROPHY_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x00512AA0,th20::StoneEnemyController::draw_announcement,1164,matching,100.00,stone_enemy_announcement_draw,docs/STONE_ENEMY_ANNOUNCEMENT.md; locked MSVC and complete canonical relocation replay
 0x0052E730,th20::scene_resources::release_trophies,62,matching,100.00,trophy_resource_release,docs/TROPHY_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
-0x004E4D50,th20::PauseInf::draw,718,matching,100.00,pause_draw,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
-0x004E5020,th20::PauseInf::draw_name_entry,535,matching,100.00,pause_draw_name_entry,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
-0x004E5240,th20::PauseInf::draw_replay_list,328,matching,100.00,pause_draw_replay_list,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
-0x004E5390,th20::PauseInf::draw_replay_line,300,matching,100.00,pause_draw_replay_line,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
-0x004E54C0,th20::PauseInf::draw_replay_name,350,matching,100.00,pause_draw_replay_name,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
-0x004E5620,th20::PauseInf::draw_score_ranking,631,matching,100.00,pause_draw_score_ranking,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E4D50,PauseInf::draw,718,matching,100.00,pause_draw,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5020,PauseInf::draw_name_entry,535,matching,100.00,pause_draw_name_entry,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5240,PauseInf::draw_replay_list,328,matching,100.00,pause_draw_replay_list,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5390,PauseInf::draw_replay_line,300,matching,100.00,pause_draw_replay_line,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E54C0,PauseInf::draw_replay_name,350,matching,100.00,pause_draw_replay_name,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5620,PauseInf::draw_score_ranking,631,matching,100.00,pause_draw_score_ranking,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
 0x004E66A0,th20::pause_draw_callback,13,matching,100.00,pause_draw_callback,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
-0x004E6250,th20::PauseInf::prepare_name_entry,512,matching,100.00,pause_prepare_name_entry,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
+0x004E6250,PauseInf::prepare_name_entry,512,matching,100.00,pause_prepare_name_entry,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x004E6A40,th20::Session::set_stage_unclamped,39,matching,100.00,session_set_stage_unclamped,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x004E6A70,th20::PlayerTable::set_stage_unclamped,25,matching,100.00,table_set_stage_unclamped,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x0050F2F0,th20::ProgressProfile::record_current_practice_score,190,matching,100.00,progress_record_practice_score,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x004E64A0,th20::SoundInf::queue_resume_music,29,matching,100.00,sound_queue_resume_music,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x004B8880,th20::Dialogue::resume_animation,185,matching,100.00,dialogue_resume_animation,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
-0x004E58F0,th20::PauseInf::finish_pause,135,matching,100.00,pause_finish_pause,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E58F0,PauseInf::finish_pause,135,matching,100.00,pause_finish_pause,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
 0x004E6710,th20::SoundInf::music_elapsed_seconds,33,matching,100.00,sound_music_elapsed_seconds,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
-0x004E5BD0,th20::PauseInf::open_stage_result,400,matching,100.00,pause_open_stage_result,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
-0x004E5D60,th20::PauseInf::open_pause_menu,440,matching,100.00,pause_open_pause_menu,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
-0x004E59E0,th20::PauseInf::open_practice_result,492,matching,100.00,pause_open_practice_result,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
-0x004B8430,th20::PauseInf::hud_hidden_value,20,matching,100.00,pause_hud_hidden_value,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E5BD0,PauseInf::open_stage_result,400,matching,100.00,pause_open_stage_result,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E5D60,PauseInf::open_pause_menu,440,matching,100.00,pause_open_pause_menu,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E59E0,PauseInf::open_practice_result,492,matching,100.00,pause_open_practice_result,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004B8430,PauseInf::hud_hidden_value,20,matching,100.00,pause_hud_hidden_value,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
 0x004E6600,th20::NativeWindowCaptureRenderer::queue_sprite_capture,149,matching,100.00,renderer_queue_sprite_capture,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E1CE0,PauseInf::PauseInf,428,matching,100.00,pause_construct,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004E1E90,PauseInf::~PauseInf,215,matching,100.00,pause_destruct,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004E1BA0,th20::DiagnosticAllocator::allocate_object<PauseInf>,135,matching,100.00,pause_allocate,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004E5980,PauseInf::initialize,89,matching,100.00,pause_initialize,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004E6B80,th20::create_pause,78,matching,100.00,pause_create,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004E6520,th20::pause_update_callback,13,matching,100.00,pause_update_callback,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay

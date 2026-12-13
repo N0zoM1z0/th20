@@ -162,7 +162,7 @@ std::int32_t FrontInf::draw_secondary() {
 
     if (enemy_controller(0)!=nullptr && field_1c4>=0 &&
         enemy_controller(0)->selected(0)!=nullptr && enemy_controller(0)->hud_disabled()==0 &&
-        has_dialogue()==0 && native_screen_dialogue_transition_5c60bc->hud_hidden_value()==0 &&
+        has_dialogue()==0 && current_pause->hud_hidden_value()==0 &&
         current_game_controller->flag16_value()==0) {
         Vector3 timer_position((*animations_88.slot(0))->position_ref().x+16.0f,
                                (*animations_88.slot(0))->position_ref().y-7.0f,0.0f);

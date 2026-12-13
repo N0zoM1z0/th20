@@ -17,6 +17,10 @@ extern std::uint32_t native_renderer_async_mode_5c5888;
 #define PAUSE_PRESSED(mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->pressed_bits(mask) : 0)
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t PauseInf::update() {
     switch (mode) {
     case 0:
@@ -43,7 +47,13 @@ std::int32_t PauseInf::update() {
     return 1;
 }
 
+namespace th20 {
+
 #undef PAUSE_PRESSED
+
+} // namespace th20
+
+using namespace th20;
 
 void PauseInf::change_substate(std::int32_t value) {
     substate = value;
@@ -65,6 +75,8 @@ void PauseInf::finish_result() {
     cancel_animation_handle(menu_animation);
     default_timer_clock.set(saved_game_speed);
 }
+
+namespace th20 {
 
 std::int32_t GameController::elapsed_frames() const {
     return frame_timer;

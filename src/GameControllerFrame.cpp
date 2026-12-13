@@ -25,7 +25,7 @@ std::int32_t GameController::update() {
         if (game_flags.bits >> 4 & 1u) return 3;
         ++field_10c;
         if (restart() != 0 && field_10c == 120)
-            native_screen_dialogue_transition_5c60bc->open_replay_result();
+            current_pause->open_replay_result();
         if (restart() == 0 && field_10c == 180)
             screen_effect_priority(5,60,0,0,0,0x67);
         if (restart() == 0 && static_cast<std::int32_t>(field_10c) >= 240) {

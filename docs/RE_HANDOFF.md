@@ -47,6 +47,10 @@ The [Pause result preparation](PAUSE_RESULT_PREPARATION.md) and
 entry, resume, practice score and result-preparation bodies. The
 renderer capture queue is source-present, without exact credit.
 
+The [PauseInf task lifetime](PAUSE_TASK_LIFETIME.md) now matches its
+complete construction, destruction, allocator, factory and callback
+registration. The global class identity and current_pause are integrated.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

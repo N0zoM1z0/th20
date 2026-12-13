@@ -8,7 +8,6 @@
 namespace th20 {
 extern InputButtonState process_button_states[4];
 extern InputButtonState* process_input_views[4];
-extern void* native_scene_task_5c60bc;
 // The device-clock getter folds with Motion::vector_38_x in the target.
 float NativeFrameDeviceClockView::estimated_fps() const {
     return estimated_fps_value;
@@ -51,7 +50,7 @@ std::int32_t ReplayInf::play_frame() {
                 process_button_states[0].replay_current = 0;
                 process_button_states[0].replay_pressed = 0;
                 process_button_states[0].replay_released = 0;
-                static_cast<PauseInf*>(native_scene_task_5c60bc)->open_replay_result();
+                current_pause->open_replay_result();
                 recording_index = -1;
                 return 1;
             }
