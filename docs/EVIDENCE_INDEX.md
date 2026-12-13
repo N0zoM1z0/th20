@@ -2261,3 +2261,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Diagnostic log static lifetime](DIAGNOSTIC_LOG_STATIC_LIFETIME.md) — real process log definition and original constructor/exit chain.
 
 - [SDK sample and chrono/guard origins](ORIGIN_SDK_SAMPLE_CHRONO_AND_GUARD_REVIEW.md) — independent SDK source lineage and complete provider controls.
+
+- [Game defaults and member lifetimes](ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md) — original state initialization policy and mechanical special members.
