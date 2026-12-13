@@ -2235,3 +2235,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Rooted SDK leaf closure](ORIGIN_STL_ROOTED_LEAF_CLOSURE_REVIEW.md) — typed complete-provider dependency traversal.
 
 - [Typed gameplay leaf origins](ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md) — game call and RTTI-slot evidence for existing strict units.
+
+- [CRT conversion partitions](ORIGIN_CRT_CONVERSION_PARTITIONS_REVIEW.md) — corrected overlapping floating conversion and wide input dispatch.
