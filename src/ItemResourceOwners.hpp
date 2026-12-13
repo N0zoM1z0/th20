@@ -33,6 +33,10 @@ public:
     Context* context;
     EffectInfo() noexcept;
     ~EffectInfo() override;
+    std::int32_t initialize(std::int32_t index);
+    std::int32_t load_files();
+    void select_context(std::int32_t index);
+    std::int32_t draw();
     void reset_requests();
     void wait_until_ready();
     AnimationFile* animation_file(std::int32_t index);

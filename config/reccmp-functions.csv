@@ -3627,3 +3627,10 @@ th20::create_yellow_2_reimu_weapon,0x00536D50,function
 StoneYellowMarisa2Inf::StoneYellowMarisa2Inf,0x00537130,function
 th20::DiagnosticAllocator::allocate_object<StoneYellowMarisa2Inf>,0x005370A0,function
 th20::create_yellow_2_marisa_weapon,0x005381B0,function
+th20::EffectInfo::load_files,0x0049DA70,function
+th20::EffectInfo::initialize,0x0049D790,function
+th20::EffectInfo::select_context,0x0049E010,function
+th20::effect_update_callback,0x0049DE90,function
+th20::EffectInfo::wait_until_ready,0x004BED20,function
+th20::scene_resources::create_effects,0x0049E0C0,function
+th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,0x0049CC90,function

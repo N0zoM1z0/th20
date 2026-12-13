@@ -2052,3 +2052,10 @@ address,name,module,confidence,evidence
 0x00537130,StoneYellowMarisa2Inf::StoneYellowMarisa2Inf,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_LIFETIME.md
 0x005370A0,th20::DiagnosticAllocator::allocate_object<StoneYellowMarisa2Inf>,DiagnosticAllocator,high,docs/STONE_YELLOW_SECOND_LIFETIME.md
 0x005381B0,th20::create_yellow_2_marisa_weapon,create_yellow_2_marisa_weapon,high,docs/STONE_YELLOW_SECOND_LIFETIME.md
+0x0049DA70,th20::EffectInfo::load_files,EffectInfo,high,docs/EFFECT_TASK_STARTUP.md
+0x0049D790,th20::EffectInfo::initialize,EffectInfo,high,docs/EFFECT_TASK_STARTUP.md
+0x0049E010,th20::EffectInfo::select_context,EffectInfo,high,docs/EFFECT_TASK_STARTUP.md
+0x0049DE90,th20::effect_update_callback,effect_update_callback,high,docs/EFFECT_TASK_STARTUP.md
+0x004BED20,th20::EffectInfo::wait_until_ready,EffectInfo,high,docs/EFFECT_TASK_STARTUP.md
+0x0049E0C0,th20::scene_resources::create_effects,scene_resources,high,docs/EFFECT_TASK_STARTUP.md
+0x0049CC90,th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,DiagnosticAllocator,high,docs/EFFECT_TASK_STARTUP.md

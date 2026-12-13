@@ -46,6 +46,7 @@ struct Context {
     Player* player();
     void set_player(Player* owner);
     EffectInfo* effect_info();
+    void set_effect_info(EffectInfo* value);
     WeaponStoneInfo* weapon_stone_info();
     void set_weapon_stone_info(WeaponStoneInfo* owner);
     ItemRewardPopupQueue* item_reward_popup_queue();

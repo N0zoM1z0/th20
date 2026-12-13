@@ -80923,3 +80923,126 @@ relocations = [
   { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneYellowMarisa2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneYellowMarisa2Inf@@PBD@Z", target = 0x005370A0 },
 ]
+
+[units.effect_load_files]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectInfo::load_files"]
+symbol = "?load_files@EffectInfo@th20@@QAEHXZ"
+target_address = 0x0049DA70
+size = 250
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "$SG173455", target = 0x0056FC80 },
+  { offset = 0x12, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x17, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EE50 },
+  { offset = 0x2D, type = "REL32", symbol = "??A?$array@PAVAnimationFile@th20@@$02@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x3D, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x42, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x47, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x57, type = "DIR32", symbol = "$SG173457", target = 0x0056FFB8 },
+  { offset = 0x5F, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x64, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EE50 },
+  { offset = 0x7A, type = "REL32", symbol = "??A?$array@PAVAnimationFile@th20@@$02@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x8A, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x8F, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x94, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0xA1, type = "DIR32", symbol = "$SG173459", target = 0x0056FFC4 },
+  { offset = 0xA9, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xAE, type = "REL32", symbol = "?load_file@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EE50 },
+  { offset = 0xC4, type = "REL32", symbol = "??A?$array@PAVAnimationFile@th20@@$02@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xD4, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0xD9, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0xDE, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+]
+
+[units.effect_initialize]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectInfo::initialize"]
+symbol = "?initialize@EffectInfo@th20@@QAEHH@Z"
+target_address = 0x0049D790
+size = 183
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?select_context@EffectInfo@th20@@QAEXH@Z", target = 0x0049E010 },
+  { offset = 0x1A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x1F, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x2E, type = "REL32", symbol = "?set_effect_info@Context@th20@@QAEXPAVEffectInfo@2@@Z", target = 0x0041DF30 },
+  { offset = 0x36, type = "REL32", symbol = "?load_files@EffectInfo@th20@@QAEHXZ", target = 0x0049DA70 },
+  { offset = 0x3F, type = "DIR32", symbol = "?effect_update_callback@th20@@YAHPAX@Z", target = 0x0049DE90 },
+  { offset = 0x46, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0x58, type = "DIR32", symbol = "?effect_draw_callback@th20@@YAHPAX@Z", target = 0x0049DEA0 },
+  { offset = 0x5F, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0x70, type = "REL32", symbol = "?enable_callbacks@TaskInfo@th20@@QAEXXZ", target = 0x004216A0 },
+  { offset = 0xA3, type = "REL32", symbol = "??A?$array@UEffectRequest@th20@@$0EAA@@std@@QAEAAUEffectRequest@th20@@I@Z", target = 0x00449490 },
+]
+
+[units.effect_select_context]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectInfo::select_context"]
+symbol = "?select_context@EffectInfo@th20@@QAEXH@Z"
+target_address = 0x0049E010
+size = 54
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.effect_update_callback]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::effect_update_callback"]
+symbol = "?effect_update_callback@th20@@YAHPAX@Z"
+target_address = 0x0049DE90
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?process_queued_effects@EffectInfo@th20@@QAEHXZ", target = 0x0049D4A0 },
+]
+
+[units.effect_wait_until_ready]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EffectInfo::wait_until_ready"]
+symbol = "?wait_until_ready@EffectInfo@th20@@QAEXXZ"
+target_address = 0x004BED20
+size = 34
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "?ready_value@EffectInfo@th20@@QAEIXZ", target = 0x00438520 },
+  { offset = 0x17, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
+]
+
+[units.effect_create]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::scene_resources::create_effects"]
+symbol = "?create_effects@scene_resources@th20@@YAPAVEffectInfo@2@H@Z"
+target_address = 0x0049E0C0
+size = 92
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG173503", target = 0x0056FFEC },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VEffectInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVEffectInfo@1@PBD@Z", target = 0x0049CC90 },
+  { offset = 0x29, type = "REL32", symbol = "?initialize@EffectInfo@th20@@QAEHH@Z", target = 0x0049D790 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4B, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.effect_allocate]
+source = "src/EffectStartup.cpp"
+object = "build/gptweb-effect-start/EffectStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>"]
+symbol = "??$allocate_object@VEffectInfo@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVEffectInfo@1@PBD@Z"
+target_address = 0x0049CC90
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@EffectInfo@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0EffectInfo@th20@@QAE@XZ", target = 0x0049CE80 },
+]
