@@ -4874,7 +4874,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00507000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507100,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; replay.cpp:169 ReplayInf at caller 0x0050A93F.
-0x00507190,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; replay.h:140 ReplayRecDataInf at caller 0x0050A2F4.
+0x00507190,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x00507220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4884,16 +4884,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00507330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507360,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507480,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; replay header constructor writes the original t20r magic and version into its allocated record; retained replay_file_header_construct agrees over the complete 161-byte body; original call at 0x00507045 in 0x00507000.
-0x00507530,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00507530,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x00507560,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; ReplayInf constructor writes vptr 0x005732E4 at 0x00507598; complete 327-byte body.
 0x005076B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00507720,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00507720,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x005077D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507860,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005078B0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; ReplayInf destructor writes vptr 0x005732E4 at 0x005078DB; complete 376-byte body.
 0x00507A30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00507A80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00507AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00507AD0,library,ReplayRecords,exclude,high,docs/REPLAY_RECORD_WRITE.md
 0x00507AF0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005732E4; 49-byte wrapper calls 0x005078B0 and optionally sized delete(864).
 0x00507B30,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x00507228; 49-byte wrapper calls 0x00507A80 and optionally sized delete(252028).
 0x00507B70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 1019-byte callback member; disabled update registration 0x00508A76, callback 0x00509F50, member 0x00507B70."
@@ -4902,16 +4902,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00508310,authored,ReplayRecord,authored,high,docs/TITLE_REPLAY_SAVE.md
 0x00508360,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 278-byte body; receiver 0x005C0698 loaded at 0x00508427, call 0x0050842D to th20::AsciiInf::set_color at 0x00470AD0."
 0x00508480,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1661-byte body; game/replay.cpp:48 ReplayFileHeaderInf at 0x005084DA to 0x00507000; game/replay.cpp:54 ReplayDataHeaderInf at 0x00508517 to 0x00506F80; game/replay.cpp:55 ReplayStageDataHeaderInf at 0x0050852D to 0x00507080.
-0x00508B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00508B00,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x00508B20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00508B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00508B60,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x00508B90,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 981-byte body; game/replay.cpp:708 ReplayFrameDataInf at 0x00508D1C to 0x0041F610; EH 0x0056A7A5.
 0x005091D0,unknown,InputState,review,pending,"REF-025: complete natural canonical contribution, independently observed owner/consumer and library call anchors. Actual typed records with implicit padding, or real InputButtonState array histories/individual Replay scalars; full cold relocation replay and portable state/padding checks pass. Original spelling and authored/compiler/shared origin pending, no authored credit; full SaveManager/Replay/lifetime remains open. See docs/REFERENCE_FUNCTION_REVIEW.md."
-0x00509280,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 2844-byte body; game/replay.cpp:530 void at 0x005095BB to 0x0041F610; game/replay.cpp:585 char at 0x0050994E to 0x0041F610; EH 0x0056A7E5.
+0x00509280,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x00509DA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00509DD0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x8 at 0x005732EC; complete 59-byte body.
 0x00509E10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00509E40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00509E40,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x00509EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00509F50,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x00508A76, callback 0x00509F50, member 0x00507B70."
 0x00509F60,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x00508806, callback 0x00509F60, member 0x00507F80."
@@ -4920,15 +4920,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050A000,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A0A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A110,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0050A1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050A0A0,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A0E0,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A110,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A170,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A1A0,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A1E0,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A220,authored,ReplayRecord,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; ReplayRecord version text: copies the four characters at +0x267 into the static buffer 0x005C6100 and terminates it (range-checked /sdl write); called by the title replay list 0x005240D0 on replay_records entries; complete 87-byte body."
 0x0050A280,authored,WeaponStoneInfo,authored,high,GPT61/WEAPON-STONE-CONFIGURATION-01; docs/WEAPON_STONE_CONFIGURATION_EXACT.md
-0x0050A2E0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 94-byte body; game/replay.h:140 ReplayRecDataInf at 0x0050A2E9 to 0x00507190.
+0x0050A2E0,authored,ReplayRecords,authored,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A3C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A3E0,authored,Session,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; Session forward to the primary context PlayerRecord +0x08; the title substates 0x00521060, 0x00521BC0 and 0x0052A8A0 call it on 0x005BA568; complete 47-byte body."

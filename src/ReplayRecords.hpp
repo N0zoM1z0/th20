@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <ctime>
 #include "Session.hpp"
+#include "IntrusiveLink.hpp"
+#include "TaskInfo.hpp"
 
 namespace th20 {
 // REF-025: the disk header is an actual 48-byte value. Unknown fields retain
@@ -35,7 +37,7 @@ struct ReplayInfo {
     std::uint64_t score;
     std::uint8_t unresolved_20[0xB0];
     float slowdown;
-    std::uint32_t field_d4;
+    std::uint32_t recorded_stage_count;
     std::int32_t character;
     std::int32_t shot[5];
     std::int32_t difficulty;
@@ -54,8 +56,38 @@ static_assert(offsetof(ReplayInfo, spell) == 0xFC);
 
 // Per-stage replay state; the player table at its start of stage is at +0x70.
 struct ReplayStageState {
-    std::uint8_t unresolved_00[0x70];
+    std::uint32_t field_00, field_04;
+    std::int32_t button_count, stream_size;
+    std::uint8_t unresolved_10[0x60];
     PlayerTable table;
+    std::uint32_t field_298, field_29c;
+};
+static_assert(sizeof(ReplayStageState) == 0x2a0);
+
+struct ReplayButtonSample {
+    std::uint16_t first, second, third;
+    ReplayButtonSample();
+};
+class ReplayInputChunk {
+public:
+    std::array<ReplayButtonSample, 36000> buttons;
+    std::array<std::uint8_t, 36000> auxiliary;
+    ReplayButtonSample* button_cursor;
+    std::uint8_t* auxiliary_cursor;
+    IntrusiveLink<ReplayInputChunk> link;
+    ReplayInputChunk();
+    std::int32_t button_count();
+    std::int32_t buttons_size();
+    std::int32_t auxiliary_size();
+    std::int32_t serialized_size();
+    std::int32_t append_buttons(std::uint16_t first, std::uint16_t second, std::uint16_t third);
+};
+static_assert(offsetof(ReplayInputChunk, auxiliary) == 0x34bc0);
+static_assert(offsetof(ReplayInputChunk, link) == 0x3d868);
+
+struct ReplayInputQueue : IntrusiveLink<ReplayInputChunk> {
+    IntrusiveLink<ReplayInputChunk>* back();
+    void append(IntrusiveLink<ReplayInputChunk>* chunk);
 };
 struct ReplayStageSlot {
     std::uint8_t unresolved_00[0x10];
@@ -64,14 +96,24 @@ struct ReplayStageSlot {
 };
 static_assert(sizeof(ReplayStageSlot) == 0x2C);
 
-// A loaded replay; its summary pointer is at +0x1C (folded getter 0x00421810).
-struct ReplayRecord {
-    std::uint8_t unresolved_00[0x1C];
+// Replay task and owned disk state. The native RTTI name is ReplayInf.
+struct ReplayRecord : TaskInfo {
+    std::uint32_t field_10, field_14;
+    ReplayFileHeader* header;
     ReplayInfo* summary;
-    std::uint8_t unresolved_20[0xC8];
+    std::array<ReplayStageState*, 8> recorded_states;
+    ReplayInputQueue input_heads[8];
+    IntrusiveLink<ReplayInputChunk>* active_input;
+    std::int32_t chunk_count;
     std::array<ReplayStageSlot, 8> stages;
-    std::uint8_t unresolved_248[0x18];
-    char field_260[11];
+    std::uint32_t field_248;
+    std::uint8_t field_24c;
+    std::uint32_t field_250;
+    FunctionChainNode* extra_node;
+    std::int32_t recording_index;
+    std::uint32_t replay_flags;
+    char field_260[0x100];
+    IntrusiveLink<ReplayInputChunk>* append_chunk(std::int32_t stage_index);
     ReplayInfo* info() const;
     // State recorded at the start of stage INDEX, or nullptr. Bound by address:
     // NativeCardTimeSaveArchiveView::alternate_record_488770 owns 0x00488770.
@@ -82,7 +124,10 @@ struct ReplayRecord {
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
 };
 extern ReplayRecord* current_replay_record;
+static_assert(sizeof(ReplayRecord)==0x360);
 static_assert(offsetof(ReplayRecord, summary) == 0x1C);
+static_assert(offsetof(ReplayRecord, input_heads) == 0x40);
+static_assert(offsetof(ReplayRecord, replay_flags) == 0x25c);
 // Allocates and loads a replay file; nullptr on failure (game/replay.cpp, 0x0050A8E0).
 ReplayRecord* load_replay(const char* path);
 static_assert(offsetof(ReplayRecord, stages) == 0xE8);

@@ -3227,3 +3227,17 @@ th20::spawn_screen_switch_effect
 EffectScreenSwitchInf::interrupt
 th20::ReplayRecord::capture_session
 th20::TitleInf::update_replay_save
+th20::DiagnosticAllocator::allocate_object<ReplayInputChunk>
+th20::ReplayButtonSample::ReplayButtonSample
+th20::ReplayInputChunk::ReplayInputChunk
+th20::ReplayUserBlock::initialize
+th20::ReplayInputQueue::append
+th20::ReplayRecord::save
+th20::ReplayInputChunk::append_buttons
+th20::ReplayInputChunk::button_count
+th20::ReplayInputQueue::back
+th20::ReplayInputChunk::serialized_size
+th20::ReplayInputChunk::auxiliary_size
+th20::ReplayInputChunk::buttons_size
+th20::NativeFrameDeviceClockView::replay_slowdown
+th20::ReplayRecord::append_chunk

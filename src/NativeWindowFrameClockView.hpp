@@ -17,6 +17,10 @@ struct NativeFrameDeviceClockView {
     double set_time_30(double value);
     double set_time_28(double value);
     NativeFrameTimePair* frame_pipeline_4ac0e0();
+    float replay_slowdown();
+
+    std::uint8_t unresolved_00[0x28];
+    double time_28, time_30;
 };
 extern NativeFrameDeviceClockView* native_frame_device_5c4a00;
 }

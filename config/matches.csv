@@ -2674,3 +2674,17 @@ address,name,size,status,match_percent,unit,evidence
 0x004659A0,EffectScreenSwitchInf::interrupt,743,matching,100.00,screen_switch_interrupt,docs/EFFECT_SCREEN_SWITCH.md
 0x00508310,th20::ReplayRecord::capture_session,80,matching,100.00,replay_capture_session,docs/TITLE_REPLAY_SAVE.md
 0x00526A90,th20::TitleInf::update_replay_save,3394,matching,100.00,title_update_replay_save,docs/TITLE_REPLAY_SAVE.md
+0x00507190,th20::DiagnosticAllocator::allocate_object<ReplayInputChunk>,135,matching,100.00,replay_chunk_allocate,docs/REPLAY_RECORD_WRITE.md
+0x00507530,th20::ReplayButtonSample::ReplayButtonSample,40,matching,100.00,replay_button_sample_construct,docs/REPLAY_RECORD_WRITE.md
+0x00507720,th20::ReplayInputChunk::ReplayInputChunk,169,matching,100.00,replay_input_chunk_construct,docs/REPLAY_RECORD_WRITE.md
+0x00508B00,th20::ReplayUserBlock::initialize,20,matching,100.00,replay_user_initialize,docs/REPLAY_RECORD_WRITE.md
+0x00508B60,th20::ReplayInputQueue::append,39,matching,100.00,replay_input_queue_append,docs/REPLAY_RECORD_WRITE.md
+0x00509280,th20::ReplayRecord::save,2844,matching,100.00,replay_write,docs/REPLAY_RECORD_WRITE.md
+0x00509E40,th20::ReplayInputChunk::append_buttons,149,matching,100.00,replay_chunk_append_buttons,docs/REPLAY_RECORD_WRITE.md
+0x0050A0A0,th20::ReplayInputChunk::button_count,50,matching,100.00,replay_chunk_button_count,docs/REPLAY_RECORD_WRITE.md
+0x0050A0E0,th20::ReplayInputQueue::back,47,matching,100.00,replay_input_queue_back,docs/REPLAY_RECORD_WRITE.md
+0x0050A110,th20::ReplayInputChunk::serialized_size,90,matching,100.00,replay_chunk_serialized_size,docs/REPLAY_RECORD_WRITE.md
+0x0050A170,th20::ReplayInputChunk::auxiliary_size,47,matching,100.00,replay_chunk_auxiliary_size,docs/REPLAY_RECORD_WRITE.md
+0x0050A1A0,th20::ReplayInputChunk::buttons_size,53,matching,100.00,replay_chunk_buttons_size,docs/REPLAY_RECORD_WRITE.md
+0x0050A1E0,th20::NativeFrameDeviceClockView::replay_slowdown,61,matching,100.00,replay_slowdown,docs/REPLAY_RECORD_WRITE.md
+0x0050A2E0,th20::ReplayRecord::append_chunk,94,matching,100.00,replay_append_chunk,docs/REPLAY_RECORD_WRITE.md

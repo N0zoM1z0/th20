@@ -1,14 +1,17 @@
 # TH20 reconstruction handoff
 
-Take `ReplayRecord::save` at `0x00509280` (2,844 bytes), the largest open
-callee of the exact [Title replay-save update](TITLE_REPLAY_SAVE.md). Its
-attested trace is in `.analysis/gpt62-title-526a90/replay-neighbors.c`.
-Establish the writer's record and buffer owners before attempting the full
-function and unwind comparison.
+Continue the replay format with the native file reader at `0x00508B90` and
+its factory at `0x0050A8E0`. The exact [writer](REPLAY_RECORD_WRITE.md)
+now establishes the disk summary, stage state and separate input streams;
+trace how the loader repopulates the playback slots and handles the `USER`
+chunks before binding the read path.
 
 ## Latest verified checkpoints
 
-- [Title replay-save update](TITLE_REPLAY_SAVE.md) and replay summary capture
+- [Replay record writer](REPLAY_RECORD_WRITE.md) and its recording-buffer helpers
+  are exact. The two new providers and actual consumers of both changed headers
+  passed 82 comparisons across 15 objects. Writer and allocation unwind also matched.
+- `cf8a612a`: [Title replay-save update](TITLE_REPLAY_SAVE.md) and replay summary capture
   are exact. Both providers passed all three comparisons, including the
   replay-file header constructor; the switch table and CRT/STL bridges matched.
 - `aecd25a3`: [EffectScreenSwitchInf](EFFECT_SCREEN_SWITCH.md) draw, update, event table,

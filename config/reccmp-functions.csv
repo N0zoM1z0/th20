@@ -3229,3 +3229,17 @@ th20::spawn_screen_switch_effect,0x00465960,FUNCTION
 EffectScreenSwitchInf::interrupt,0x004659A0,FUNCTION
 th20::ReplayRecord::capture_session,0x00508310,FUNCTION
 th20::TitleInf::update_replay_save,0x00526A90,FUNCTION
+th20::DiagnosticAllocator::allocate_object<ReplayInputChunk>,0x00507190,FUNCTION
+th20::ReplayButtonSample::ReplayButtonSample,0x00507530,FUNCTION
+th20::ReplayInputChunk::ReplayInputChunk,0x00507720,FUNCTION
+th20::ReplayUserBlock::initialize,0x00508B00,FUNCTION
+th20::ReplayInputQueue::append,0x00508B60,FUNCTION
+th20::ReplayRecord::save,0x00509280,FUNCTION
+th20::ReplayInputChunk::append_buttons,0x00509E40,FUNCTION
+th20::ReplayInputChunk::button_count,0x0050A0A0,FUNCTION
+th20::ReplayInputQueue::back,0x0050A0E0,FUNCTION
+th20::ReplayInputChunk::serialized_size,0x0050A110,FUNCTION
+th20::ReplayInputChunk::auxiliary_size,0x0050A170,FUNCTION
+th20::ReplayInputChunk::buttons_size,0x0050A1A0,FUNCTION
+th20::NativeFrameDeviceClockView::replay_slowdown,0x0050A1E0,FUNCTION
+th20::ReplayRecord::append_chunk,0x0050A2E0,FUNCTION

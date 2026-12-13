@@ -1926,6 +1926,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) — draw, marker update, initialization, interrupt table and RTTI.
 - [EffectScreenSwitchInf](EFFECT_SCREEN_SWITCH.md) — exact D3D9 draw, panel lifecycle, event table and private-base RTTI.
 - [Title replay-save update](TITLE_REPLAY_SAVE.md) — exact slot menu and name editor, switch table and replay summary capture.
+- [Replay record writer](REPLAY_RECORD_WRITE.md) — exact serializer, intrusive input queues, typed stream counters and allocation.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
 - [Gameplay and ECL implementation review](REFERENCE_GAMEPLAY_ECL_REVIEW.md)
