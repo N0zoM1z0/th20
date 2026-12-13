@@ -1,13 +1,17 @@
 # TH20 reconstruction handoff
 
-Take the 3,394-byte source-open Menu/Title body at `0x00526A90`. Its known
-sound request provides an independent callee anchor. Identify the receiver,
-its callers and any tables before assigning it a source owner. The larger
-Dialogue and integer-reader bodies still have their recorded dead-jump gaps.
+Take `ReplayRecord::save` at `0x00509280` (2,844 bytes), the largest open
+callee of the exact [Title replay-save update](TITLE_REPLAY_SAVE.md). Its
+attested trace is in `.analysis/gpt62-title-526a90/replay-neighbors.c`.
+Establish the writer's record and buffer owners before attempting the full
+function and unwind comparison.
 
 ## Latest verified checkpoints
 
-- [EffectScreenSwitchInf](EFFECT_SCREEN_SWITCH.md) draw, update, event table,
+- [Title replay-save update](TITLE_REPLAY_SAVE.md) and replay summary capture
+  are exact. Both providers passed all three comparisons, including the
+  replay-file header constructor; the switch table and CRT/STL bridges matched.
+- `aecd25a3`: [EffectScreenSwitchInf](EFFECT_SCREEN_SWITCH.md) draw, update, event table,
   allocation and lifetime are exact. One new provider passed eight comparisons;
   the private-base RTTI and unwind contributions match independently.
 - `1f80298d`: [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) draw, update, initializer, and

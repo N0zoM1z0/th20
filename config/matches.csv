@@ -2672,3 +2672,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004657D0,EffectScreenSwitchInf::initialize,400,matching,100.00,screen_switch_initialize,docs/EFFECT_SCREEN_SWITCH.md
 0x00465960,th20::spawn_screen_switch_effect,57,matching,100.00,screen_switch_factory,docs/EFFECT_SCREEN_SWITCH.md
 0x004659A0,EffectScreenSwitchInf::interrupt,743,matching,100.00,screen_switch_interrupt,docs/EFFECT_SCREEN_SWITCH.md
+0x00508310,th20::ReplayRecord::capture_session,80,matching,100.00,replay_capture_session,docs/TITLE_REPLAY_SAVE.md
+0x00526A90,th20::TitleInf::update_replay_save,3394,matching,100.00,title_update_replay_save,docs/TITLE_REPLAY_SAVE.md

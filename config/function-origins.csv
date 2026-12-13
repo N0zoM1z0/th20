@@ -823,7 +823,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425930,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x004259A0,authored,SoundStream,authored,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x004259F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425A00,library,ReplaySaveLibrary,exclude,high,docs/TITLE_REPLAY_SAVE.md
 0x00425AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425B60,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; invokes the allocator placement closure with no value arguments; complete 13-byte body; original call at 0x00425B66 in 0x00425B60; stride 0x10.
 0x00425B70,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; invoke forwards the tuple element into the placement closure; complete 17-byte body; original call at 0x00425255 in 0x00425220; element width 0x10.
@@ -4899,7 +4899,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00507B70,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 1019-byte callback member; disabled update registration 0x00508A76, callback 0x00509F50, member 0x00507B70."
 0x00507F80,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 606-byte body; receiver 0x005BA568 loaded at 0x005081A4, call 0x005081A9 to th20::Session::clamped_field_1f4 at 0x00474D60."
 0x005081E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00508310,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 80-byte body; receiver 0x005BA568 loaded at 0x0050833C, call 0x00508341 to th20::Session::clamped_field_1f4 at 0x00474D60."
+0x00508310,authored,ReplayRecord,authored,high,docs/TITLE_REPLAY_SAVE.md
 0x00508360,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 278-byte body; receiver 0x005C0698 loaded at 0x00508427, call 0x0050842D to th20::AsciiInf::set_color at 0x00470AD0."
 0x00508480,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 1661-byte body; game/replay.cpp:48 ReplayFileHeaderInf at 0x005084DA to 0x00507000; game/replay.cpp:54 ReplayDataHeaderInf at 0x00508517 to 0x00506F80; game/replay.cpp:55 ReplayStageDataHeaderInf at 0x0050852D to 0x00507080.
 0x00508B00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4942,7 +4942,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0050A870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A8E0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 74-byte body; game/replay.cpp:188 ReplayInf at 0x0050A8E4 to 0x00507100.
 0x0050A930,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 95-byte body; game/replay.cpp:169 ReplayInf at 0x0050A934 to 0x00507100.
-0x0050A990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0050A990,library,ReplaySaveLibrary,exclude,high,docs/TITLE_REPLAY_SAVE.md
 0x0050A9B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050A9F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0050AA60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -5310,7 +5310,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00524C10,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3019-byte body; receiver 0x005BA830 loaded at 0x00524EE8, call 0x00524EED to th20::SoundInf::request_effect at 0x00426D70; table 0x005257DC (4 slots)."
 0x005257F0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 3502-byte body; receiver 0x005C0698 loaded at 0x00525855, call 0x0052585B to th20::AsciiInf::set_alignment at 0x004B8620."
 0x005265A0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1229-byte body; receiver 0x005BA830 loaded at 0x0052681A, call 0x0052681F to th20::SoundInf::request_effect at 0x00426D70; table 0x00526A70 (5 slots)."
-0x00526A90,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 3394-byte body; receiver 0x005BA830 loaded at 0x00526D2D, call 0x00526D32 to th20::SoundInf::request_effect at 0x00426D70; table 0x005277D4 (5 slots)."
+0x00526A90,authored,TitleInf,authored,high,docs/TITLE_REPLAY_SAVE.md
 0x005277F0,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1793-byte body; receiver 0x005C0698 loaded at 0x005278B7, call 0x005278BD to th20::AsciiInf::set_color at 0x00470AD0."
 0x00527F00,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1497-byte body; receiver 0x005BA830 loaded at 0x0052808D, call 0x00528092 to th20::SoundInf::request_effect at 0x00426D70; table 0x005284DC (5 slots)."
 0x005284F0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 1355-byte body; receiver 0x005BA830 loaded at 0x0052878B, call 0x00528790 to th20::SoundInf::request_effect at 0x00426D70; table 0x00528A3C (5 slots)."
@@ -5329,7 +5329,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052C1E0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0051F3D4, callback 0x0052C1E0, member 0x0051E3C0."
 0x0052C1F0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title transition releases animation file slot 1; complete 25-byte body; original call at 0x0051F84F in 0x0051F7E0.
 0x0052C210,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title render callback adapter forwards its registered TaskInf receiver; complete 13-byte body; original callback at 0x0051F3E6 in 0x0051F3C0.
-0x0052C220,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0052C220,library,ReplaySaveLibrary,exclude,high,docs/TITLE_REPLAY_SAVE.md
 0x0052C240,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title uses the original handle slot at +0x164 to find an animation child; complete 62-byte body; original call at 0x005212E5 in 0x00521060.
 0x0052C280,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title transition reads the live scene-task +0x618 word; complete 20-byte body; original call at 0x0051F822 in 0x0051F7E0.
 0x0052C2A0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; InputInf returns the original keyboard-device pointer at +0x2E10; complete 20-byte body; original call at 0x0051F33A in 0x0051F310.

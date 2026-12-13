@@ -3225,3 +3225,5 @@ EffectScreenSwitchInf::draw
 EffectScreenSwitchInf::initialize
 th20::spawn_screen_switch_effect
 EffectScreenSwitchInf::interrupt
+th20::ReplayRecord::capture_session
+th20::TitleInf::update_replay_save

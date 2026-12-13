@@ -3227,3 +3227,5 @@ EffectScreenSwitchInf::draw,0x004648E0,FUNCTION
 EffectScreenSwitchInf::initialize,0x004657D0,FUNCTION
 th20::spawn_screen_switch_effect,0x00465960,FUNCTION
 EffectScreenSwitchInf::interrupt,0x004659A0,FUNCTION
+th20::ReplayRecord::capture_session,0x00508310,FUNCTION
+th20::TitleInf::update_replay_save,0x00526A90,FUNCTION

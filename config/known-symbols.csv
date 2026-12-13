@@ -1648,3 +1648,5 @@ address,name,module,confidence,evidence
 0x004657D0,EffectScreenSwitchInf::initialize,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
 0x00465960,th20::spawn_screen_switch_effect,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
 0x004659A0,EffectScreenSwitchInf::interrupt,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x00508310,th20::ReplayRecord::capture_session,ReplayRecord,high,docs/TITLE_REPLAY_SAVE.md
+0x00526A90,th20::TitleInf::update_replay_save,TitleInf,high,docs/TITLE_REPLAY_SAVE.md
