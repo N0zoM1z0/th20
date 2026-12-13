@@ -34,21 +34,24 @@ std::int32_t ReplayInputChunk::serialized_size() {
     return (button_cursor - &buttons[0]) * sizeof(ReplayButtonSample) + (auxiliary_cursor - &auxiliary[0]);
 }
 
-IntrusiveLink<ReplayInputChunk>* ReplayInputQueue::back() {
+template<> IntrusiveLink<ReplayInputChunk>* IntrusiveLink<ReplayInputChunk>::back() {
     IntrusiveLink<ReplayInputChunk>* link = this;
     while (link->next_value()) link = link->next_value();
     return link;
 }
 
-void ReplayInputQueue::append(IntrusiveLink<ReplayInputChunk>* chunk) {
+template<> void IntrusiveLink<ReplayInputChunk>::append(IntrusiveLink<ReplayInputChunk>* chunk) {
     back()->insert_after(chunk);
 }
 
-IntrusiveLink<ReplayInputChunk>* ReplayRecord::append_chunk(std::int32_t stage_index) {
+} // namespace th20
+
+using namespace th20;
+
+IntrusiveLink<ReplayInputChunk>* ReplayInf::append_chunk(std::int32_t stage_index) {
     auto* chunk = process_allocator->allocate_object<ReplayInputChunk>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.h:140 ReplayRecDataInf");
     input_heads[stage_index].append(&chunk->link);
     ++chunk_count;
     return &chunk->link;
 }
-} // namespace th20

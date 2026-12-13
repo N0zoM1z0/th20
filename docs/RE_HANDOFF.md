@@ -22,7 +22,9 @@ the playback terminator's result-menu and panel path and six helper
 bodies (1,113 bytes). The [Replay activation](REPLAY_ACTIVATION.md) now
 matches the 598-byte virtual enable entry, disable and chunk retirement.
 The [Player replay state](PLAYER_REPLAY_STATE.md) members match as well.
-The global ReplayInf RTTI and full task lifetime remain open.
+The [native ReplayInf task lifetime](REPLAY_TASK_LIFETIME.md) now matches
+its constructor, destructor, flag word, allocation and both factories.
+The actual global class, derived RTTI and array lifetime are integrated.
 
 The [Player resource initializer](PLAYER_RESOURCE_INITIALIZE.md) now
 matches the complete 1,620-byte root, filename unwind, feedback and
@@ -36,7 +38,7 @@ global-owner/lifetime migration remains open.
   tables, script bank and RTTI. See `.analysis/gpt62-large-unclassified/next-owner.md`
   for the proof and the broader Enemy/EnemyID and `std::function` migration.
 - `.analysis/gpt62-player-load/next-owner.md` has the privately matched
-  `PlayerInf` lifetime; its global-owner alias affects shared declarations. `.analysis/gpt62-replay-read/next-owner.md` has the remaining replay task lifetime path.
+  `PlayerInf` lifetime; its global-owner alias affects shared declarations. `The ReplayInf task lifetime is now integrated.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.

@@ -19,9 +19,15 @@ void SoundInf::queue_pause_music() {
     enqueue(6, 0, "Pause");
 }
 
-void ReplayRecord::mark_playback_stopped() {
-    replay_flags |= 2u;
+} // namespace th20
+
+using namespace th20;
+
+void ReplayInf::mark_playback_stopped() {
+    replay_flags.bits |= 2u;
 }
+
+namespace th20 {
 
 void FrontInf::clear_replay_front_handle() {
     handle_118.clear_flag0_recursively();

@@ -107,11 +107,10 @@ public:
 static_assert(offsetof(ReplayInputChunk, auxiliary) == 0x34bc0);
 static_assert(offsetof(ReplayInputChunk, link) == 0x3d868);
 
-struct ReplayInputQueue : IntrusiveLink<ReplayInputChunk> {
-    void reset_links();
-    IntrusiveLink<ReplayInputChunk>* back();
-    void append(IntrusiveLink<ReplayInputChunk>* chunk);
-};
+using ReplayInputQueue = IntrusiveLink<ReplayInputChunk>;
+template<> void IntrusiveLink<ReplayInputChunk>::reset_links();
+template<> IntrusiveLink<ReplayInputChunk>* IntrusiveLink<ReplayInputChunk>::back();
+template<> void IntrusiveLink<ReplayInputChunk>::append(IntrusiveLink<ReplayInputChunk>* chunk);
 struct ReplayStageSlot {
     ReplayButtonSample* buttons;
     ReplayButtonSample* button_cursor;
@@ -127,29 +126,41 @@ struct ReplayStageSlot {
 };
 static_assert(sizeof(ReplayStageSlot) == 0x2C);
 
-// Replay task and owned disk state. The native RTTI name is ReplayInf.
-struct ReplayRecord : TaskInfo {
+struct ReplayFlagWord {
+    union {
+        std::uint32_t bits;
+        struct { std::uint32_t finalized:1, stopped:1, remaining:30; } fields;
+    };
+    ReplayFlagWord() noexcept;
+};
+} // namespace th20
+
+// Native global task owner (RTTI: .?AVReplayInf@@).
+class ReplayInf : public th20::TaskInfo {
+public:
+    ReplayInf();
+    ~ReplayInf() override;
     std::int32_t replay_mode;
     std::uint32_t field_14;
-    ReplayFileHeader* header;
-    ReplayInfo* summary;
-    std::array<ReplayStageState*, 8> recorded_states;
-    ReplayInputQueue input_heads[8];
-    IntrusiveLink<ReplayInputChunk>* active_input;
+    th20::ReplayFileHeader* header;
+    th20::ReplayInfo* summary;
+    std::array<th20::ReplayStageState*, 8> recorded_states;
+    th20::ReplayInputQueue input_heads[8];
+    th20::IntrusiveLink<th20::ReplayInputChunk>* active_input;
     std::int32_t chunk_count;
-    std::array<ReplayStageSlot, 8> stages;
+    std::array<th20::ReplayStageSlot, 8> stages;
     std::uint8_t* decoded_data;
     std::uint8_t field_24c;
     std::int32_t field_250;
-    FunctionChainNode* extra_node;
+    th20::FunctionChainNode* extra_node;
     std::int32_t recording_index;
-    std::uint32_t replay_flags;
+    th20::ReplayFlagWord replay_flags;
     char field_260[0x100];
-    IntrusiveLink<ReplayInputChunk>* append_chunk(std::int32_t stage_index);
-    ReplayInfo* info() const;
+    th20::IntrusiveLink<th20::ReplayInputChunk>* append_chunk(std::int32_t stage_index);
+    th20::ReplayInfo* info() const;
     // State recorded at the start of stage INDEX, or nullptr. Bound by address:
     // NativeCardTimeSaveArchiveView::alternate_record_488770 owns 0x00488770.
-    ReplayStageState* stage(std::int32_t index);
+    th20::ReplayStageState* stage(std::int32_t index);
     // The four characters at +0x267, as a NUL-terminated shared buffer.
     char* version_text();
     const char* source_path();
@@ -168,6 +179,8 @@ struct ReplayRecord : TaskInfo {
     std::int32_t capture_session(std::int32_t stage_code);
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
 };
+namespace th20 {
+using ReplayRecord = ::ReplayInf;
 extern ReplayRecord* current_replay_record;
 static_assert(sizeof(ReplayRecord)==0x360);
 static_assert(offsetof(ReplayRecord, summary) == 0x1C);
@@ -175,6 +188,7 @@ static_assert(offsetof(ReplayRecord, input_heads) == 0x40);
 static_assert(offsetof(ReplayRecord, replay_flags) == 0x25c);
 // Allocates and loads a replay file; nullptr on failure (game/replay.cpp, 0x0050A8E0).
 ReplayRecord* load_replay(const char* path);
+ReplayRecord* create_replay(std::int32_t mode, const char* path);
 static_assert(offsetof(ReplayRecord, stages) == 0xE8);
 static_assert(offsetof(ReplayRecord, field_260) == 0x260);
 } // namespace th20

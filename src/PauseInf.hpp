@@ -8,10 +8,12 @@
 
 #include <array>
 
+class ReplayInf;
+
 namespace th20 {
 
 class AnimationFile;
-struct ReplayRecord;
+using ReplayRecord = ::ReplayInf;
 
 class PauseInf : public TaskInfo {
 public:

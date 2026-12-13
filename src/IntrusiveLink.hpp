@@ -14,6 +14,9 @@ public:
     IntrusiveIterator<T>* iterator;
     IntrusiveLink() noexcept;
     explicit IntrusiveLink(T* value);
+    void reset_links();
+    IntrusiveLink* back();
+    void append(IntrusiveLink* added);
     void insert_after(IntrusiveLink* added);
     void insert_before(IntrusiveLink* added);
     IntrusiveLink* next_value();

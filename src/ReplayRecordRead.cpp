@@ -20,7 +20,11 @@ void ReplayStageSlot::reset_cursors() {
     field_14 = -1;
 }
 
-std::int32_t ReplayRecord::read_file(const char* filename) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t ReplayInf::read_file(const char* filename) {
     strcpy_s(field_260, sizeof(field_260), filename);
     std::filesystem::path path(window_state.user_data_directory);
     path /= "replay";
@@ -72,4 +76,3 @@ std::int32_t ReplayRecord::read_file(const char* filename) {
 failed:
     return -1;
 }
-} // namespace th20

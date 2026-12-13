@@ -6,9 +6,12 @@ ReplayFileHeader::ReplayFileHeader()
       field_1a{}, header_size(0), summary_size(0), stage_size(0), packed_size(0),
       unpacked_size(0) {}
 
-std::int32_t ReplayRecord::capture_session(std::int32_t stage_code) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t ReplayInf::capture_session(std::int32_t stage_code) {
     std::time(&summary->timestamp);
     summary->stage = stage_code != 0 ? stage_code + 7 : session.clamped_field_1f4();
     return 0;
 }
-} // namespace th20

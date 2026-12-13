@@ -14,7 +14,7 @@ std::int32_t native_new_game_state();
 std::uint32_t GameRandom::last_value() { return last; }
 void GameRandom::clear_field_00() { field_00 = 0; }
 
-void ReplayInputQueue::reset_links() {
+template<> void IntrusiveLink<ReplayInputChunk>::reset_links() {
     previous = nullptr;
     next = nullptr;
     owner = nullptr;
@@ -49,7 +49,11 @@ std::int32_t replay_draw_overlay(void* record) {
     return static_cast<ReplayRecord*>(record)->draw_overlay();
 }
 
-std::int32_t ReplayRecord::initialize(std::int32_t mode, const char* filename) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
     replay_mode = mode;
     if (replay_mode == 0) {
         input_heads[session.clamped_field_1f4()].reset_links();
@@ -120,4 +124,3 @@ std::int32_t ReplayRecord::initialize(std::int32_t mode, const char* filename) {
     }
     return 0;
 }
-} // namespace th20

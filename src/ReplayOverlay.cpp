@@ -14,7 +14,11 @@ std::int32_t PlayerTable::clamped_field_1f0() {
     return field_1f0;
 }
 
-std::int32_t ReplayRecord::update_overlay() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t ReplayInf::update_overlay() {
     if (!current_game_controller) return 1;
     if (replay_mode == 1) {
         if ((!(((0 & 1) == 1) || !process_input_views[0]) ?
@@ -33,7 +37,7 @@ std::int32_t ReplayRecord::update_overlay() {
 }
 
 
-std::int32_t ReplayRecord::draw_overlay() {
+std::int32_t ReplayInf::draw_overlay() {
     if (!current_game_controller) return 1;
     if (replay_mode == 0) {
         // No playback-rate indicator while recording.
@@ -46,4 +50,3 @@ std::int32_t ReplayRecord::draw_overlay() {
     }
     return 1;
 }
-} // namespace th20

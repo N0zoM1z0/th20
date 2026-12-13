@@ -27,14 +27,18 @@ float NativeFrameDeviceClockView::replay_slowdown() {
     return 100.0f - static_cast<float>(time_28 / time_30) * 100.0f;
 }
 
-std::int32_t ReplayRecord::save(const char* filename, const char* name, std::int32_t, std::int32_t finish_input) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_t, std::int32_t finish_input) {
     std::int32_t first_stage = 0;
     std::int32_t last_stage = 0;
     strcpy_s(summary->name, 9, name);
     for (std::int32_t i = static_cast<std::int32_t>(std::strlen(name)); i < 8; ++i) {
         summary->name[i] = ' ';
     }
-    if (!(replay_flags & 1) && finish_input) {
+    if (!(replay_flags.bits & 1) && finish_input) {
         if (active_input->node_value()->append_buttons(0xffff, 0xffff, 0xffff)) {
             active_input = append_chunk(recording_index);
         }
@@ -45,12 +49,12 @@ std::int32_t ReplayRecord::save(const char* filename, const char* name, std::int
         if (!recorded_states[i]) continue;
         if (!first_stage) first_stage = i;
         last_stage = i;
-        if (!(replay_flags & 1)) recorded_states[i]->stream_size = 0;
+        if (!(replay_flags.bits & 1)) recorded_states[i]->stream_size = 0;
         size += sizeof(ReplayStageState);
         auto* link = input_heads[i].next_value();
         while (link) {
             size += link->node_value()->serialized_size();
-            if (!(replay_flags & 1)) {
+            if (!(replay_flags.bits & 1)) {
                 recorded_states[i]->stream_size += link->node_value()->serialized_size();
                 recorded_states[i]->button_count += link->node_value()->button_count();
             }
@@ -152,7 +156,6 @@ std::int32_t ReplayRecord::save(const char* filename, const char* name, std::int
     write_game_output(user_bytes, out - user_bytes);
     TH20_RELEASE_BYTES_AND_RESET(user_bytes);
     close_game_output();
-    replay_flags |= 1;
+    replay_flags.bits |= 1;
     return 0;
 }
-} // namespace th20

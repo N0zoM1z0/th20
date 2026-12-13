@@ -1,3 +1,4 @@
+#include "ReplayRecords.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "ProgressSaveManager.hpp"
@@ -33,7 +34,7 @@ std::int32_t loading_mode();
 std::int32_t delay_before_loading();
 Player* create_player(std::int32_t index);
 class StageResourceOwner;
-NativeCardPlayView* create_play_task(std::int32_t mode, const char* filename);
+
 StageResourceOwner* create_stage_resource(const char* filename, std::int32_t index);
 BulletController* create_bullet_controller(std::int32_t index);
 TaskInfo* create_task_4e6b80();
@@ -185,7 +186,7 @@ std::int32_t GameController::load() {
         }
     }
     if (!session.flag2_value()) {
-        if (!create_play_task(restart_mode, native_replay_filename_5c4b20)) goto failed;
+        if (!create_replay(restart_mode, native_replay_filename_5c4b20)) goto failed;
         if (!create_stage_resource(background_filename, 0)) goto failed;
         if (!create_front_controller()) goto failed;
         if (!create_bullet_controller(0)) goto failed;

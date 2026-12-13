@@ -2158,7 +2158,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0052CA70,th20::ProgressSaveManager::trophy_unlocked,180,matching,100.00,progress_trophy_unlocked,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
 0x0052F4E0,th20::trophy_text::line,88,matching,100.00,trophy_text_line,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
 0x0052F540,th20::trophy_text::title,70,matching,100.00,trophy_text_title,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
-0x0050A220,th20::ReplayRecord::version_text,87,matching,100.00,replay_record_version_text,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
+0x0050A220,ReplayInf::version_text,87,matching,100.00,replay_record_version_text,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
 0x005240D0,th20::TitleInf::draw_replay_list,2877,matching,100.00,title_draw_replay_list,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
 0x0052C400,th20::PlayerTable::score,27,matching,100.00,player_table_score,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
 0x0051E3C0,th20::TitleInf::update_frame,2412,matching,100.00,title_update_frame,CLAUDE/TITLE-10; fresh locked build and complete canonical relocation replay
@@ -2672,26 +2672,26 @@ address,name,size,status,match_percent,unit,evidence
 0x004657D0,EffectScreenSwitchInf::initialize,400,matching,100.00,screen_switch_initialize,docs/EFFECT_SCREEN_SWITCH.md
 0x00465960,th20::spawn_screen_switch_effect,57,matching,100.00,screen_switch_factory,docs/EFFECT_SCREEN_SWITCH.md
 0x004659A0,EffectScreenSwitchInf::interrupt,743,matching,100.00,screen_switch_interrupt,docs/EFFECT_SCREEN_SWITCH.md
-0x00508310,th20::ReplayRecord::capture_session,80,matching,100.00,replay_capture_session,docs/TITLE_REPLAY_SAVE.md
+0x00508310,ReplayInf::capture_session,80,matching,100.00,replay_capture_session,docs/TITLE_REPLAY_SAVE.md
 0x00526A90,th20::TitleInf::update_replay_save,3394,matching,100.00,title_update_replay_save,docs/TITLE_REPLAY_SAVE.md
 0x00507190,th20::DiagnosticAllocator::allocate_object<ReplayInputChunk>,135,matching,100.00,replay_chunk_allocate,docs/REPLAY_RECORD_WRITE.md
 0x00507530,th20::ReplayButtonSample::ReplayButtonSample,40,matching,100.00,replay_button_sample_construct,docs/REPLAY_RECORD_WRITE.md
 0x00507720,th20::ReplayInputChunk::ReplayInputChunk,169,matching,100.00,replay_input_chunk_construct,docs/REPLAY_RECORD_WRITE.md
 0x00508B00,th20::ReplayUserBlock::initialize,20,matching,100.00,replay_user_initialize,docs/REPLAY_RECORD_WRITE.md
-0x00508B60,th20::ReplayInputQueue::append,39,matching,100.00,replay_input_queue_append,docs/REPLAY_RECORD_WRITE.md
-0x00509280,th20::ReplayRecord::save,2844,matching,100.00,replay_write,docs/REPLAY_RECORD_WRITE.md
+0x00508B60,th20::IntrusiveLink<ReplayInputChunk>::append,39,matching,100.00,replay_input_queue_append,docs/REPLAY_RECORD_WRITE.md
+0x00509280,ReplayInf::save,2844,matching,100.00,replay_write,docs/REPLAY_RECORD_WRITE.md
 0x00509E40,th20::ReplayInputChunk::append_buttons,149,matching,100.00,replay_chunk_append_buttons,docs/REPLAY_RECORD_WRITE.md
 0x0050A0A0,th20::ReplayInputChunk::button_count,50,matching,100.00,replay_chunk_button_count,docs/REPLAY_RECORD_WRITE.md
-0x0050A0E0,th20::ReplayInputQueue::back,47,matching,100.00,replay_input_queue_back,docs/REPLAY_RECORD_WRITE.md
+0x0050A0E0,th20::IntrusiveLink<ReplayInputChunk>::back,47,matching,100.00,replay_input_queue_back,docs/REPLAY_RECORD_WRITE.md
 0x0050A110,th20::ReplayInputChunk::serialized_size,90,matching,100.00,replay_chunk_serialized_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A170,th20::ReplayInputChunk::auxiliary_size,47,matching,100.00,replay_chunk_auxiliary_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A1A0,th20::ReplayInputChunk::buttons_size,53,matching,100.00,replay_chunk_buttons_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A1E0,th20::NativeFrameDeviceClockView::replay_slowdown,61,matching,100.00,replay_slowdown,docs/REPLAY_RECORD_WRITE.md
-0x0050A2E0,th20::ReplayRecord::append_chunk,94,matching,100.00,replay_append_chunk,docs/REPLAY_RECORD_WRITE.md
+0x0050A2E0,ReplayInf::append_chunk,94,matching,100.00,replay_append_chunk,docs/REPLAY_RECORD_WRITE.md
 0x0051F490,th20::TitleInf::scan_replay_files,841,matching,100.00,title_scan_replay_files,docs/TITLE_REPLAY_LIST.md
 0x0051FD60,th20::load_title_replays,18,matching,100.00,title_replay_file_worker,docs/TITLE_REPLAY_LIST.md
 0x00523440,th20::TitleInf::update_replay_list,3189,matching,100.00,title_update_replay_list,docs/TITLE_REPLAY_LIST.md
-0x0052C300,th20::ReplayRecord::source_path,19,matching,100.00,replay_source_path,docs/TITLE_REPLAY_LIST.md
+0x0052C300,ReplayInf::source_path,19,matching,100.00,replay_source_path,docs/TITLE_REPLAY_LIST.md
 0x00506F80,th20::DiagnosticAllocator::allocate_object<ReplayInfo>,122,matching,100.00,replay_info_allocate,docs/REPLAY_RECORD_READ.md
 0x00507000,th20::DiagnosticAllocator::allocate_object<ReplayFileHeader>,119,matching,100.00,replay_file_header_allocate,docs/REPLAY_RECORD_READ.md
 0x00507080,th20::DiagnosticAllocator::allocate_object<ReplayStageState>,122,matching,100.00,replay_stage_state_allocate,docs/REPLAY_RECORD_READ.md
@@ -2700,9 +2700,9 @@ address,name,size,status,match_percent,unit,evidence
 0x005072B0,th20::ReplayPlayerTable::ReplayPlayerTable,23,matching,100.00,replay_table_construct,docs/REPLAY_RECORD_READ.md
 0x00507360,th20::ReplayInfo::ReplayInfo,276,matching,100.00,replay_info_construct,docs/REPLAY_RECORD_READ.md
 0x005077D0,th20::ReplayStageState::ReplayStageState,131,matching,100.00,replay_stage_state_construct,docs/REPLAY_RECORD_READ.md
-0x00508480,th20::ReplayRecord::initialize,1661,matching,100.00,replay_task_initialize,docs/REPLAY_RECORD_READ.md
-0x00508B20,th20::ReplayInputQueue::reset_links,51,matching,100.00,replay_input_queue_reset,docs/REPLAY_RECORD_READ.md
-0x00508B90,th20::ReplayRecord::read_file,981,matching,100.00,replay_read_file,docs/REPLAY_RECORD_READ.md
+0x00508480,ReplayInf::initialize,1661,matching,100.00,replay_task_initialize,docs/REPLAY_RECORD_READ.md
+0x00508B20,th20::IntrusiveLink<ReplayInputChunk>::reset_links,51,matching,100.00,replay_input_queue_reset,docs/REPLAY_RECORD_READ.md
+0x00508B90,ReplayInf::read_file,981,matching,100.00,replay_read_file,docs/REPLAY_RECORD_READ.md
 0x00509E10,th20::ReplayStageSlot::reset_cursors,44,matching,100.00,replay_slot_reset_cursors,docs/REPLAY_RECORD_READ.md
 0x00509F50,th20::replay_play_frame,13,matching,100.00,replay_play_frame_bridge,docs/REPLAY_RECORD_READ.md
 0x00509F60,th20::replay_record_frame,13,matching,100.00,replay_record_frame_bridge,docs/REPLAY_RECORD_READ.md
@@ -2747,18 +2747,18 @@ address,name,size,status,match_percent,unit,evidence
 0x00514260,th20::PlayerRecord::spend_stone_charge,75,matching,100.00,player_record_stone_spend_stone_charge,docs/STONE_ENEMY_UPDATE.md
 0x004CBFA0,th20::LaserLineInf::count_rectangle_hits,1772,matching,100.00,laser_line_rectangle_hits,docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md; locked MSVC ordinary COFF and canonical relocation replay
 0x004CB970,th20::LaserInfiniteInf::count_rectangle_hits,1570,matching,100.00,laser_infinite_rectangle_hits,docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md; locked MSVC ordinary COFF and canonical relocation replay
-0x00508360,th20::ReplayRecord::draw_overlay,278,matching,100.00,replay_draw_rate_overlay,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
+0x00508360,ReplayInf::draw_overlay,278,matching,100.00,replay_draw_rate_overlay,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
 0x004E68C0,th20::SoundInf::seek_music,49,matching,100.00,sound_seek_music,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
-0x005081E0,th20::ReplayRecord::update_overlay,294,matching,100.00,replay_update_overlay,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
+0x005081E0,ReplayInf::update_overlay,294,matching,100.00,replay_update_overlay,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
 0x0050A050,th20::PlayerTable::clamped_field_1f0,73,matching,100.00,player_table_clamped_field_1f0,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
-0x00507B70,th20::ReplayRecord::play_frame,1019,matching,100.00,replay_play_frame,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
-0x00507F80,th20::ReplayRecord::record_frame,606,matching,100.00,replay_record_frame,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
-0x004E6790,th20::ReplayRecord::playback_stopped,25,matching,100.00,replay_playback_stopped,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
+0x00507B70,ReplayInf::play_frame,1019,matching,100.00,replay_play_frame,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
+0x00507F80,ReplayInf::record_frame,606,matching,100.00,replay_record_frame,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
+0x004E6790,ReplayInf::playback_stopped,25,matching,100.00,replay_playback_stopped,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
 0x00509EE0,th20::ReplayInputChunk::append_auxiliary,109,matching,100.00,replay_append_auxiliary,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
 0x004E5F30,th20::PauseInf::open_replay_result,359,matching,100.00,pause_open_replay_result,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E60C0,th20::PauseInf::build_replay_result_panel,363,matching,100.00,pause_build_replay_result_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E60A0,th20::SoundInf::queue_pause_music,29,matching,100.00,sound_queue_pause_music,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
-0x004E69D0,th20::ReplayRecord::mark_playback_stopped,32,matching,100.00,replay_mark_playback_stopped,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E69D0,ReplayInf::mark_playback_stopped,32,matching,100.00,replay_mark_playback_stopped,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E6B30,th20::FrontInf::clear_replay_front_panels,71,matching,100.00,front_clear_replay_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004B8810,th20::FrontInf::clear_replay_front_handle,26,matching,100.00,front_clear_replay_handle,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004B8B30,th20::Dialogue::clear_replay_dialogue_handles,185,matching,100.00,dialogue_clear_replay_handles,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
@@ -2766,11 +2766,11 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A430,th20::Player::restore_replay_position,107,matching,100.00,player_restore_replay_position,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
 0x0050A410,th20::Player::restore_replay_focus,29,matching,100.00,player_restore_replay_focus,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
 0x0050A340,th20::Player::reset_position_history,114,matching,100.00,player_reset_position_history,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
-0x00508F70,th20::ReplayRecord::enable,598,matching,100.00,replay_enable,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
-0x00509DD0,th20::ReplayRecord::disable,59,matching,100.00,replay_disable,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00508F70,ReplayInf::enable,598,matching,100.00,replay_enable,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00509DD0,ReplayInf::disable,59,matching,100.00,replay_disable,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
 0x00509DA0,th20::ReplayStageSlot::begin_playback,44,matching,100.00,replay_stage_begin_playback,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
-0x0050A3C0,th20::ReplayRecord::clear_playback_stopped,32,matching,100.00,replay_clear_playback_stopped,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
-0x00509FA0,th20::ReplayRecord::release_stage_chunks,85,matching,100.00,replay_release_stage_chunks,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x0050A3C0,ReplayInf::clear_playback_stopped,32,matching,100.00,replay_clear_playback_stopped,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00509FA0,ReplayInf::release_stage_chunks,85,matching,100.00,replay_release_stage_chunks,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
 0x00506F10,th20::DiagnosticAllocator::release_object<ReplayInputChunk>,97,matching,100.00,replay_release_input_chunk,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
 0x00507A80,th20::ReplayInputChunk::~ReplayInputChunk,68,matching,100.00,replay_input_chunk_destruct,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
 0x004F9520,th20::Player::initialize,1620,matching,100.00,player_initialize,docs/PLAYER_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
@@ -2780,3 +2780,10 @@ address,name,size,status,match_percent,unit,evidence
 0x004FFE10,th20::PlayerFeedback::select_context,45,matching,100.00,player_feedback_select_context,docs/PLAYER_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x005076B0,th20::ReplayStageSlot::ReplayStageSlot,108,matching,100.00,replay_slot_construct,docs/REPLAY_STAGE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00507A30,th20::ReplayStageSlot::~ReplayStageSlot,65,matching,100.00,replay_slot_destruct,docs/REPLAY_STAGE_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00507560,ReplayInf::ReplayInf,327,matching,100.00,replay_construct,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x005078B0,ReplayInf::~ReplayInf,376,matching,100.00,replay_destruct,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00507100,th20::DiagnosticAllocator::allocate_object<ReplayInf>,135,matching,100.00,replay_allocate,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0050A8E0,th20::load_replay,74,matching,100.00,replay_load,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0050A930,th20::create_replay,95,matching,100.00,replay_create,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00507280,th20::ReplayFlagWord::ReplayFlagWord,40,matching,100.00,replay_flag_construct,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00506EA0,th20::DiagnosticAllocator::release_referenced_object<ReplayStageState>,103,matching,100.00,replay_release_stage_state,docs/REPLAY_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay

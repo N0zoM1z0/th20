@@ -10,7 +10,11 @@ ReplayInputChunk::~ReplayInputChunk() {
     link.detach();
 }
 
-void ReplayRecord::release_stage_chunks(std::int32_t stage_index) {
+} // namespace th20
+
+using namespace th20;
+
+void ReplayInf::release_stage_chunks(std::int32_t stage_index) {
     auto* link = input_heads[stage_index].next_value();
     while (link) {
         auto* next = link->next_value();
@@ -20,17 +24,23 @@ void ReplayRecord::release_stage_chunks(std::int32_t stage_index) {
     }
 }
 
+namespace th20 {
+
 void ReplayStageSlot::begin_playback() {
     button_cursor = buttons;
     auxiliary_cursor = auxiliary;
     field_14 = 0;
 }
 
-void ReplayRecord::clear_playback_stopped() {
-    replay_flags &= ~2u;
+} // namespace th20
+
+using namespace th20;
+
+void ReplayInf::clear_playback_stopped() {
+    replay_flags.bits &= ~2u;
 }
 
-void ReplayRecord::enable() {
+void ReplayInf::enable() {
     if (update_node) update_node->enable();
     if (extra_node) extra_node->enable();
     if (draw_node) draw_node->enable();
@@ -57,8 +67,7 @@ void ReplayRecord::enable() {
     field_250 = 0;
 }
 
-void ReplayRecord::disable() {
+void ReplayInf::disable() {
     if (extra_node) extra_node->disable();
     if (draw_node) draw_node->disable();
 }
-} // namespace th20

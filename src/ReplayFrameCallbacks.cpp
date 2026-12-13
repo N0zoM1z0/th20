@@ -14,7 +14,13 @@ float NativeFrameDeviceClockView::estimated_fps() const {
     return estimated_fps_value;
 }
 
-std::uint32_t ReplayRecord::playback_stopped() { return (replay_flags >> 1) & 1u; }
+} // namespace th20
+
+using namespace th20;
+
+std::uint32_t ReplayInf::playback_stopped() { return (replay_flags.bits >> 1) & 1u; }
+
+namespace th20 {
 
 std::int32_t ReplayInputChunk::append_auxiliary(std::uint8_t amount) {
     *auxiliary_cursor = amount;
@@ -22,7 +28,11 @@ std::int32_t ReplayInputChunk::append_auxiliary(std::uint8_t amount) {
     return auxiliary_cursor - &auxiliary[0] >= 1200 ? 1 : 0;
 }
 
-std::int32_t ReplayRecord::play_frame() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t ReplayInf::play_frame() {
     if (!current_game_controller) return 1;
     if (playback_stopped()) return 1;
     // Native playback checks the slot frame counter before its index guard.
@@ -67,7 +77,7 @@ std::int32_t ReplayRecord::play_frame() {
     return 1;
 }
 
-std::int32_t ReplayRecord::record_frame() {
+std::int32_t ReplayInf::record_frame() {
     if (!current_game_controller) return 1;
     process_button_states[0].replay_previous = process_button_states[0].replay_current;
     process_button_states[0].replay_current = process_button_states[0].current & 0xffffu;
@@ -92,4 +102,3 @@ std::int32_t ReplayRecord::record_frame() {
     ++field_250;
     return 1;
 }
-} // namespace th20

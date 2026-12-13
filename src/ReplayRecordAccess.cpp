@@ -3,17 +3,16 @@
 #include "ReplayRecords.hpp"
 #include <cstring>
 
-namespace th20 {
-
-const char* ReplayRecord::source_path() {
+const char* ReplayInf::source_path() {
     return field_260;
 }
 
-char* ReplayRecord::version_text() {
+char* ReplayInf::version_text() {
     static char text[5];
     std::memcpy(text, &field_260[7], 4);
     text[4] = '\0';
     return text;
 }
 
-} // namespace th20
+th20::ReplayInfo* ReplayInf::info() const { return summary; }
+th20::ReplayStageState* ReplayInf::stage(std::int32_t index) { return stages[index].state; }

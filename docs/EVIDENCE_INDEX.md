@@ -2118,3 +2118,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Replay activation and input chunk lifetime](REPLAY_ACTIVATION.md) — complete activation/deactivation, stage restore and detached chunk retirement.
 - [Player resource initialization](PLAYER_RESOURCE_INITIALIZE.md) — exact 1,620-byte initializer, filename unwind, feedback and context selection.
 - [Replay playback slot lifetime](REPLAY_STAGE_LIFETIME.md) — real intrusive node construction and destruction.
+- [ReplayInf native task lifetime](REPLAY_TASK_LIFETIME.md) — complete construction, retirement, factories, derived RTTI and unwind.
