@@ -3324,3 +3324,8 @@ th20::ReplayRecord::clear_playback_stopped
 th20::ReplayRecord::release_stage_chunks
 th20::DiagnosticAllocator::release_object<ReplayInputChunk>
 th20::ReplayInputChunk::~ReplayInputChunk
+th20::Player::initialize
+th20::PlayerFeedback::initialize
+th20::Player::select_context
+th20::PlayerOption::select_context
+th20::PlayerFeedback::select_context

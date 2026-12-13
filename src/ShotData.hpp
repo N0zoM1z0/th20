@@ -14,7 +14,7 @@ struct PlayerShotData {
     float focused_speed;
     float lateral_speed;
     float diagonal_speed;
-    std::uint32_t header_words_20_24[2];
+    std::uint32_t field_20, field_24;
     std::int32_t damage_caps[121][3];
     // Native variable-sized resource tail; supported by MSVC/GCC as a flexible
     // array extension, with actual allocation extent supplied by resource I/O.

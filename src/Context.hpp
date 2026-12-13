@@ -43,6 +43,7 @@ struct Context {
     ItemInf* item_controller();
     void set_item_controller(ItemInf* owner);
     Player* player();
+    void set_player(Player* owner);
     EffectInfo* effect_info();
     WeaponStoneInfo* weapon_stone_info();
     void set_weapon_stone_info(WeaponStoneInfo* owner);

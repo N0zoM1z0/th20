@@ -3326,3 +3326,8 @@ th20::ReplayRecord::clear_playback_stopped,0x0050A3C0,function
 th20::ReplayRecord::release_stage_chunks,0x00509FA0,function
 th20::DiagnosticAllocator::release_object<ReplayInputChunk>,0x00506F10,function
 th20::ReplayInputChunk::~ReplayInputChunk,0x00507A80,function
+th20::Player::initialize,0x004F9520,function
+th20::PlayerFeedback::initialize,0x004F9470,function
+th20::Player::select_context,0x004FFE40,function
+th20::PlayerOption::select_context,0x004FFE80,function
+th20::PlayerFeedback::select_context,0x004FFE10,function

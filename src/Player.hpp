@@ -63,6 +63,9 @@ public:
     IntPoint& option_previous_fixed(std::int32_t index);
     float option_angle(std::int32_t index);
     Player() noexcept;
+    std::int32_t initialize(std::int32_t view);
+    void select_context(std::int32_t view);
+    void retain_shot_animation_file(AnimationFile* file);
     AnimationFile* animation_file_ref() const;
     std::int32_t draw();
     std::int32_t frame_changed();

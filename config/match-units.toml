@@ -74935,3 +74935,143 @@ relocations = [
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x30, type = "REL32", symbol = "?detach@?$IntrusiveLink@VReplayInputChunk@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
 ]
+
+[units.player_initialize]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::initialize"]
+symbol = "?initialize@Player@th20@@QAEHH@Z"
+target_address = 0x004F9520
+size = 1620
+relocations = [
+  { offset = 0x19, type = "DIR32", symbol = "__ehhandler$?initialize@Player@th20@@QAEHH@Z", target = 0x0056A50D },
+  { offset = 0x2C, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x47, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x4C, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x5B, type = "REL32", symbol = "?set_player@Context@th20@@QAEXPAVPlayer@2@@Z", target = 0x00411570 },
+  { offset = 0x67, type = "REL32", symbol = "?select_context@Player@th20@@QAEXH@Z", target = 0x004FFE40 },
+  { offset = 0x71, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x76, type = "REL32", symbol = "?select_view@AnimationPoolOwner@th20@@QAEXH@Z", target = 0x004776A0 },
+  { offset = 0x81, type = "REL32", symbol = "?__autoclassinit2@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x89, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00447CC0 },
+  { offset = 0x9A, type = "DIR32", symbol = "$SG105464", target = 0x00572BD0 },
+  { offset = 0xB9, type = "REL32", symbol = "??$formatted_size@$$V@std@@YAIU?$basic_format_string@D$$V@0@@Z", target = 0x004F3500 },
+  { offset = 0xC8, type = "REL32", symbol = "?resize@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXID@Z", target = 0x004FFCB0 },
+  { offset = 0xD7, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0xDE, type = "REL32", symbol = "?field_08_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
+  { offset = 0xEB, type = "DIR32", symbol = "$SG105465", target = 0x00572BDC },
+  { offset = 0x11C, type = "REL32", symbol = "?begin@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x004FED00 },
+  { offset = 0x143, type = "REL32", symbol = "??$format_to@V?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@H@std@@YA?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@U?$basic_format_string@DH@0@$$QAH@Z", target = 0x004F3460 },
+  { offset = 0x153, type = "REL32", symbol = "??A?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@QBEAADH@Z", target = 0x004F5770 },
+  { offset = 0x15E, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x172, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x177, type = "REL32", symbol = "?find_or_load_file_44eb30@NativeRendererAnmFindOrLoadView@th20@@QAEPAVAnimationFile@2@HPBD@Z", target = 0x0044EB30 },
+  { offset = 0x19C, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x1A3, type = "REL32", symbol = "?field_08_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
+  { offset = 0x1B0, type = "DIR32", symbol = "$SG105468", target = 0x00572BE8 },
+  { offset = 0x1E1, type = "REL32", symbol = "?begin@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x004FED00 },
+  { offset = 0x208, type = "REL32", symbol = "??$format_to@V?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@H@std@@YA?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@U?$basic_format_string@DH@0@$$QAH@Z", target = 0x004F3460 },
+  { offset = 0x218, type = "REL32", symbol = "??A?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@QBEAADH@Z", target = 0x004F5770 },
+  { offset = 0x223, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x235, type = "REL32", symbol = "?load_shot_data@Player@th20@@QAEHPAPAUPlayerShotData@2@PBD@Z", target = 0x004F9B80 },
+  { offset = 0x23E, type = "DIR32", symbol = "?native_front_resource_error_56f610@th20@@3QBDB", target = 0x0056F610 },
+  { offset = 0x243, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x248, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x261, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x278, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x288, type = "REL32", symbol = "?retain_shot_animation_file@Player@th20@@QAEXPAVAnimationFile@2@@Z", target = 0x0041DF50 },
+  { offset = 0x28F, type = "DIR32", symbol = "?carried_shot_data@th20@@3PAUPlayerShotData@1@A", target = 0x005C60F0 },
+  { offset = 0x29B, type = "DIR32", symbol = "?carried_shot_data@th20@@3PAUPlayerShotData@1@A", target = 0x005C60F0 },
+  { offset = 0x2A7, type = "DIR32", symbol = "?carried_shot_data@th20@@3PAUPlayerShotData@1@A", target = 0x005C60F0 },
+  { offset = 0x2CB, type = "REL32", symbol = "?initialize@PlayerShotController@th20@@QAEXH@Z", target = 0x00504BD0 },
+  { offset = 0x2D5, type = "DIR32", symbol = "?player_state_frame_callback@th20@@YAHPAX@Z", target = 0x004FEDA0 },
+  { offset = 0x2DC, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0x2EE, type = "DIR32", symbol = "?player_draw_callback@th20@@YAHPAX@Z", target = 0x004FEFB0 },
+  { offset = 0x2F5, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0x39C, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H@Z", target = 0x00438380 },
+  { offset = 0x3A5, type = "DIR32", symbol = "__real@43c80000", target = 0x00572660 },
+  { offset = 0x3BB, type = "REL32", symbol = "?set_position_xy@Player@th20@@QAEXMM@Z", target = 0x004FFD80 },
+  { offset = 0x3D1, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x3F4, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x417, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x43A, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
+  { offset = 0x465, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x490, type = "REL32", symbol = "?set_field_34@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE140 },
+  { offset = 0x49E, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
+  { offset = 0x4C8, type = "REL32", symbol = "?set_field_38@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE0F0 },
+  { offset = 0x4D8, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x4E8, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x4F8, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x51D, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x538, type = "REL32", symbol = "?begin@?$PlayerValues@UPlayerOption@th20@@$09@th20@@QAEPAUPlayerOption@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x543, type = "REL32", symbol = "?end@?$PlayerValues@UPlayerOption@th20@@$09@th20@@QAEPAUPlayerOption@2@XZ", target = 0x004FCE60 },
+  { offset = 0x584, type = "REL32", symbol = "?select_context@PlayerOption@th20@@QAEXH@Z", target = 0x004FFE80 },
+  { offset = 0x59B, type = "REL32", symbol = "?begin@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEPAUPlayerOption@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x5A6, type = "REL32", symbol = "?end@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEPAUPlayerOption@2@XZ", target = 0x004FCE80 },
+  { offset = 0x5E7, type = "REL32", symbol = "?select_context@PlayerOption@th20@@QAEXH@Z", target = 0x004FFE80 },
+  { offset = 0x5F2, type = "REL32", symbol = "?clear_entity_flag2@Player@th20@@QAEXXZ", target = 0x004790C0 },
+  { offset = 0x600, type = "REL32", symbol = "?stop@?$Interpolation@M@th20@@QAEXXZ", target = 0x00429970 },
+  { offset = 0x60B, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x630, type = "REL32", symbol = "?initialize@PlayerFeedback@th20@@QAEXH@Z", target = 0x004F9470 },
+  { offset = 0x647, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.player_feedback_initialize]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerFeedback::initialize"]
+symbol = "?initialize@PlayerFeedback@th20@@QAEXH@Z"
+target_address = 0x004F9470
+size = 172
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x30, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x3D, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x49, type = "REL32", symbol = "?select_context@PlayerFeedback@th20@@QAEXH@Z", target = 0x004FFE10 },
+  { offset = 0x4F, type = "REL32", symbol = "?stone_menu_info@th20@@YAPAVStoneMenuInf@@XZ", target = 0x0051B960 },
+  { offset = 0x56, type = "REL32", symbol = "?animation_file@StoneMenuInf@@QAEPAVAnimationFile@th20@@XZ", target = 0x00411700 },
+  { offset = 0x64, type = "DIR32", symbol = "$SG103502", target = 0x0056F02C },
+  { offset = 0x70, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+  { offset = 0x9B, type = "REL32", symbol = "?set_scale@AnimationHandle@th20@@QAEXMM@Z", target = 0x004506B0 },
+]
+
+[units.player_select_context]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Player::select_context"]
+symbol = "?select_context@Player@th20@@QAEXH@Z"
+target_address = 0x004FFE40
+size = 54
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.player_option_select_context]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerOption::select_context"]
+symbol = "?select_context@PlayerOption@th20@@QAEXH@Z"
+target_address = 0x004FFE80
+size = 54
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.player_feedback_select_context]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerFeedback::select_context"]
+symbol = "?select_context@PlayerFeedback@th20@@QAEXH@Z"
+target_address = 0x004FFE10
+size = 45
+relocations = [
+  { offset = 0x18, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x1D, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]

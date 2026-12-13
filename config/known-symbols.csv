@@ -1751,3 +1751,8 @@ address,name,module,confidence,evidence
 0x00509FA0,th20::ReplayRecord::release_stage_chunks,ReplayRecord,high,docs/REPLAY_ACTIVATION.md
 0x00506F10,th20::DiagnosticAllocator::release_object<ReplayInputChunk>,DiagnosticAllocator,high,docs/REPLAY_ACTIVATION.md
 0x00507A80,th20::ReplayInputChunk::~ReplayInputChunk,ReplayInputChunk,high,docs/REPLAY_ACTIVATION.md
+0x004F9520,th20::Player::initialize,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x004F9470,th20::PlayerFeedback::initialize,PlayerFeedback,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x004FFE40,th20::Player::select_context,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x004FFE80,th20::PlayerOption::select_context,PlayerOption,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x004FFE10,th20::PlayerFeedback::select_context,PlayerFeedback,high,docs/PLAYER_RESOURCE_INITIALIZE.md

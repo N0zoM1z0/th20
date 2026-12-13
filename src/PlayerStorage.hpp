@@ -56,6 +56,7 @@ struct PlayerOption {
     std::int32_t player_index;
     Context* context;
     PlayerOption() noexcept;
+    void select_context(std::int32_t view);
     Vector3& previous_position_ref();
     IntPoint& previous_fixed_ref();
     std::uint32_t slot_index() const;
@@ -75,6 +76,8 @@ struct PlayerFeedback : Timer {
     std::int32_t player_index;
     Context* context;
     PlayerFeedback();
+    void initialize(std::int32_t view);
+    void select_context(std::int32_t view);
     void update();
     void operator+=(std::int32_t amount);
     void record_hit(std::int32_t value);

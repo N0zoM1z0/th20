@@ -24,15 +24,19 @@ matches the 598-byte virtual enable entry, disable and chunk retirement.
 The [Player replay state](PLAYER_REPLAY_STATE.md) members match as well.
 The global ReplayInf RTTI and full task lifetime remain open.
 
+The [Player resource initializer](PLAYER_RESOURCE_INITIALIZE.md) now
+matches the complete 1,620-byte root, filename unwind, feedback and
+three context selection helpers (1,945 authored bytes). The PlayerInf
+global-owner/lifetime migration remains open.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)
   (`0x00512FB0`) matches privately including the defeat callback, both switch
   tables, script bank and RTTI. See `.analysis/gpt62-large-unclassified/next-owner.md`
   for the proof and the broader Enemy/EnemyID and `std::function` migration.
-- `.analysis/gpt62-player-load/next-owner.md` has the matched 1,620-byte
-  `PlayerInf` initializer and lifetime; its global-owner alias affects shared
-  declarations. `.analysis/gpt62-replay-read/next-owner.md` has the remaining replay task lifetime path.
+- `.analysis/gpt62-player-load/next-owner.md` has the privately matched
+  `PlayerInf` lifetime; its global-owner alias affects shared declarations. `.analysis/gpt62-replay-read/next-owner.md` has the remaining replay task lifetime path.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.

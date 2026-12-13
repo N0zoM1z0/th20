@@ -2116,3 +2116,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Replay result transition](REPLAY_RESULT_TRANSITION.md) — exact result-menu entry, panel blit, animation visibility and music-pause support.
 - [Player replay state restoration](PLAYER_REPLAY_STATE.md) — fixed coordinates, focus, and all 33 history points.
 - [Replay activation and input chunk lifetime](REPLAY_ACTIVATION.md) — complete activation/deactivation, stage restore and detached chunk retirement.
+- [Player resource initialization](PLAYER_RESOURCE_INITIALIZE.md) — exact 1,620-byte initializer, filename unwind, feedback and context selection.
