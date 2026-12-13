@@ -3,6 +3,7 @@
 // vtable 0x574FBC). Only the members its reconstructed methods use are typed;
 // the remaining storage is kept as unreviewed bytes.
 #include "AnimationHandle.hpp"
+#include "Angle.hpp"
 #include "Cursor.hpp"
 #include "Worker.hpp"
 #include <atomic>
@@ -17,6 +18,13 @@ namespace th20 {
 class RenderMesh;
 
 class AnimationFile;
+
+struct TitleWaveColor {
+    std::int32_t blue, green, red, alpha;
+    TitleWaveColor() : blue(0), green(0), red(0), alpha(0) {}
+    void operator=(std::uint32_t packed);
+};
+static_assert(sizeof(TitleWaveColor) == 16);
 
 class TitleInf : public TaskInfo {
 public:
@@ -86,9 +94,9 @@ public:
     Timer flash_timer;
     // Background mesh and the diagonal wave that moves across it.
     RenderMesh* background_mesh;
-    std::int32_t field_5928;
+    Angle wave_angle;
     float wave_position;
-    std::int32_t wave_blue, wave_green, wave_red, wave_alpha;
+    TitleWaveColor wave_color;
     std::uint8_t unresolved_5940[0x20];
     // Stone-select state: the last shown stone and stone-menu page.
     std::int32_t last_stone;
@@ -157,7 +165,7 @@ public:
     std::int32_t update_unused();
     // Loads the music-room titles and comments on the loader thread.
     std::int32_t load_music_room(void* argument);
-    // Creates the background RenderMesh (game/title.cpp:5302, pending).
+    // Creates the background RenderMesh (game/title.cpp:5302).
     void create_background_mesh();
 
     void set_mode(std::int32_t next);
@@ -200,7 +208,7 @@ static_assert(offsetof(TitleInf, trophy_display_frames) == 0x58FC);
 static_assert(offsetof(TitleInf, selected_trophy) == 0x5900);
 static_assert(offsetof(TitleInf, shake_timer) == 0x5904);
 static_assert(offsetof(TitleInf, background_mesh) == 0x5924);
-static_assert(offsetof(TitleInf, wave_alpha) == 0x593C);
+static_assert(offsetof(TitleInf, wave_color) + offsetof(TitleWaveColor, alpha) == 0x593C);
 static_assert(sizeof(TitleInf) == 0x5978);
 #endif
 

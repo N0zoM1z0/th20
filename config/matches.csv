@@ -2870,3 +2870,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004C38D0,th20::ItemInf::draw,815,matching,100.00,item_draw,docs/ITEM_DRAW_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004C4770,th20::ItemInf::draw_callback,46,matching,100.00,item_draw_callback,docs/ITEM_DRAW_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004C4740,th20::ItemInf::second_draw_callback,46,matching,100.00,item_second_draw_callback,docs/ITEM_DRAW_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
+0x0052C030,th20::TitleInf::create_background_mesh,344,matching,100.00,title_create_background_mesh,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
+0x0051E030,th20::TitleWaveColor::operator=,79,matching,100.00,title_wave_color_assign,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
+0x0051E0E0,th20::TitleInf::create_background_mesh::callback,26,matching,100.00,title_background_mesh_callback,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay

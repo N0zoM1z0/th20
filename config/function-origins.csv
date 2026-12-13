@@ -5278,11 +5278,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051DAA0,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 139 elements at stride 0x4, iterator 0x0040BC20."
 0x0051DB00,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf constructor writes vptr 0x00574FBC at 0x0051DB3A; complete 922-byte body.
 0x0051DEA0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf destructor writes vptr 0x00574FBC at 0x0051DECB; complete 385-byte body.
-0x0051E030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051E030,authored,TitleWaveColor,authored,high,docs/TITLE_BACKGROUND_MESH.md; original game callback or member and complete native body.
 0x0051E080,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor add operator on the current value; the title substates 0x00521BC0 and 0x005265A0 call it on the TitleInf +0x24 Cursor.
 0x0051E0A0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor divide operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
 0x0051E0C0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor modulo operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
-0x0051E0E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051E0E0,authored,TitleInf,authored,high,docs/TITLE_BACKGROUND_MESH.md; original game callback or member and complete native body.
 0x0051E100,authored,TitleTrophyState,authored,high,"docs/TITLE_INF_RECONSTRUCTION.md; captureless lambda operator() called only by the background wave 0x0051ED90 with a stack lambda object; complete 105-byte body."
 0x0051E170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051E180,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x00574FBC; 49-byte wrapper calls 0x0051DEA0 and optionally sized delete(22904).
@@ -5325,7 +5325,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052A8A0,authored,TitleInf,authored,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052B480,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 1116-byte body; receiver 0x005C0698 loaded at 0x0052B4E1, call 0x0052B4E7 to th20::AsciiInf::set_font at 0x00488B00."
 0x0052B8E0,authored,ProgressSaveCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 1842-byte body; receiver 0x005C6108 loaded at 0x0052BFF3, call site 0x0052BFF9, th20::ProgressSaveManager::commit; table 0x0052C014 (5 slots)."
-0x0052C030,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 344-byte body; game/title.cpp:5302 RenderMeshInf at 0x0052C0AE to 0x004712D0; EH 0x0056808D.
+0x0052C030,authored,TitleInf,authored,high,docs/TITLE_BACKGROUND_MESH.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 344-byte body; game/title.cpp:5302 RenderMeshInf at 0x0052C0AE to 0x004712D0; EH 0x0056808D.
 0x0052C190,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title lifetime accesses the embedded member at +0x190; complete 19-byte body; original call at 0x0051DF45 in 0x0051DEA0.
 0x0052C1B0,library,StlArray,exclude,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; std::array bounds checks and indexes the trophy byte array; complete 34-byte body; original call at 0x0052CAD5 in 0x0052CA70.
 0x0052C1E0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; disabled update registration 0x0051F3D4, callback 0x0052C1E0, member 0x0051E3C0."

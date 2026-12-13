@@ -3432,3 +3432,6 @@ th20::spawn_stone_gauge_line_effect,0x00467C20,function
 th20::ItemInf::draw,0x004C38D0,function
 th20::ItemInf::draw_callback,0x004C4770,function
 th20::ItemInf::second_draw_callback,0x004C4740,function
+th20::TitleInf::create_background_mesh,0x0052C030,function
+th20::TitleWaveColor::operator=,0x0051E030,function
+th20::TitleInf::create_background_mesh::callback,0x0051E0E0,function

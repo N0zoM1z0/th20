@@ -811,10 +811,10 @@ void TitleInf::update_background_wave() {
                     vertex->position += offset;
                 }
                 t = -sine + cosine;
-                vertex->channels.red = fade(wave_red, falloff, t);
-                vertex->channels.green = fade(wave_green, falloff, t);
-                vertex->channels.blue = fade(wave_blue, falloff, t);
-                vertex->channels.alpha = wave_alpha;
+                vertex->channels.red = fade(wave_color.red, falloff, t);
+                vertex->channels.green = fade(wave_color.green, falloff, t);
+                vertex->channels.blue = fade(wave_color.blue, falloff, t);
+                vertex->channels.alpha = wave_color.alpha;
                 position++;
                 vertex++;
             }

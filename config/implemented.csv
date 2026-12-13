@@ -3430,3 +3430,6 @@ th20::spawn_stone_gauge_line_effect
 th20::ItemInf::draw
 th20::ItemInf::draw_callback
 th20::ItemInf::second_draw_callback
+th20::TitleInf::create_background_mesh
+th20::TitleWaveColor::operator=
+th20::TitleInf::create_background_mesh::callback

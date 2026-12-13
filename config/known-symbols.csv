@@ -1857,3 +1857,6 @@ address,name,module,confidence,evidence
 0x004C38D0,th20::ItemInf::draw,ItemInf,high,docs/ITEM_DRAW_RECONSTRUCTION.md
 0x004C4770,th20::ItemInf::draw_callback,ItemInf,high,docs/ITEM_DRAW_RECONSTRUCTION.md
 0x004C4740,th20::ItemInf::second_draw_callback,ItemInf,high,docs/ITEM_DRAW_RECONSTRUCTION.md
+0x0052C030,th20::TitleInf::create_background_mesh,TitleInf,high,docs/TITLE_BACKGROUND_MESH.md
+0x0051E030,th20::TitleWaveColor::operator=,TitleWaveColor,high,docs/TITLE_BACKGROUND_MESH.md
+0x0051E0E0,th20::TitleInf::create_background_mesh::callback,TitleInf,high,docs/TITLE_BACKGROUND_MESH.md
