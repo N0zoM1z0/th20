@@ -21,6 +21,12 @@ other byte occurrence is a suffix of the score-ranking format, not the
 standalone format.
 
 Both maintained C++20 providers pass complete scoped ordinary-COFF replay.
-The remaining update overlay at 0x005081E0 uses a separate PlayerTable
-frame-count clamp at 0x0050A050 to resynchronize music after fast-forward;
-that clamp and update still need canonical source.
+The update overlay (0x005081E0, 294 bytes) and the PlayerTable frame-count
+clamp (0x0050A050, 73 bytes) now also match. The update polls live input view
+zero for masks 0x200 and 1; the original channel parity and null guard
+survives even for the constant channel. While fast-forwarding it returns
+callback code 6 on seven of every eight frames. Upon release it seeks the
+music to (clamped frame count - 8) / 60.0 and clears the fast-forward latch.
+The PlayerTable getter clamps its actual stored +0x1F0 counter in place
+to [0, 999999999]. Both use existing independent input, clamp, sound and
+frame-rate anchors. The direct overlay provider is replayed in full.

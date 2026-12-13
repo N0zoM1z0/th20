@@ -74432,7 +74432,7 @@ relocations = [
   { offset = 0xA4, type = "DIR32", symbol = "__real@42480000", target = 0x0056EC90 },
   { offset = 0xC9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0xCE, type = "REL32", symbol = "?set_color@AsciiInf@th20@@QAEXI@Z", target = 0x00470AD0 },
-  { offset = 0xDE, type = "DIR32", symbol = "$SG86373", target = 0x005734A8 },
+  { offset = 0xDE, type = "DIR32", symbol = "$SG185210", target = 0x005734A8 },
   { offset = 0xE8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0xEE, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
   { offset = 0xF9, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
@@ -74450,4 +74450,39 @@ target_address = 0x004E68C0
 size = 49
 relocations = [
   { offset = 0x26, type = "REL32", symbol = "?seek_seconds@StreamingSound@th20@@QAEXN@Z", target = 0x0045BEB0 },
+]
+
+[units.replay_update_overlay]
+source = "src/ReplayOverlay.cpp"
+object = "build/gptweb-replay-overlay/ReplayOverlay.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ReplayRecord::update_overlay"]
+symbol = "?update_overlay@ReplayRecord@th20@@QAEHXZ"
+target_address = 0x005081E0
+size = 294
+relocations = [
+  { offset = 0xB, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x37, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x48, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x58, type = "REL32", symbol = "?current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004495A0 },
+  { offset = 0x7C, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x8D, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
+  { offset = 0x9A, type = "REL32", symbol = "?current_bits@InputButtonState@th20@@QBEII@Z", target = 0x004495A0 },
+  { offset = 0xE6, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0xED, type = "REL32", symbol = "?clamped_field_1f0@PlayerTable@th20@@QAEHXZ", target = 0x0050A050 },
+  { offset = 0xFC, type = "DIR32", symbol = "__real@404e000000000000", target = 0x0056C470 },
+  { offset = 0x109, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x10E, type = "REL32", symbol = "?seek_music@SoundInf@th20@@QAEXN@Z", target = 0x004E68C0 },
+]
+
+[units.player_table_clamped_field_1f0]
+source = "src/ReplayOverlay.cpp"
+object = "build/gptweb-replay-overlay/ReplayOverlay.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::clamped_field_1f0"]
+symbol = "?clamped_field_1f0@PlayerTable@th20@@QAEHXZ"
+target_address = 0x0050A050
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
 ]

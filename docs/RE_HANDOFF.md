@@ -11,7 +11,7 @@ for the log split and `scoped-sources.txt` for the affected providers.
 
 Both [Line and Infinite Laser rectangle counters](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md#ordinary-coff-probes) now pass ordinary canonical COFF replay (2/2 units, 3,342 bytes). The focused Bullet link uses those providers rather than the Laser-only LTCG helper.
 
-The [Replay rate display and music seek](REPLAY_RATE_OVERLAY.md) are newly exact (327 bytes). The update overlay still needs the PlayerTable frame-count clamp at 0x0050A050.
+The [Replay rate display and music seek](REPLAY_RATE_OVERLAY.md) are newly exact (327 bytes). The update overlay and PlayerTable frame-count clamp now match as well (367 bytes).
 
 ## Next native work
 

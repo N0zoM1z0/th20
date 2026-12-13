@@ -3300,3 +3300,5 @@ th20::PlayerRecord::set_forced_stone_class
 th20::PlayerRecord::spend_stone_charge
 th20::ReplayRecord::draw_overlay
 th20::SoundInf::seek_music
+th20::ReplayRecord::update_overlay
+th20::PlayerTable::clamped_field_1f0
