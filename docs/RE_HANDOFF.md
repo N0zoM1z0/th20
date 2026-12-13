@@ -20,6 +20,13 @@ The complete affected header closure now passes all 1,640 units in
 444 objects, including the 373 indirect forward-declaration consumers.
 No pending header-receipt migration remains for this change.
 
+[Actual polygon range contributions](POLYGON_REAL_RANGE_CONTRIBUTIONS.md)
+replaces eight borrowed wrappers with their real SDK instantiations,
+adds fifteen complete library units and passes all 55 units in one
+provider. The final origin entry remains unresolved. See
+[residual compiler controls](RESIDUAL_EXACT_COMPILER_CONTROLS.md)
+before repeating outline, sound, bullet draw or Stone append experiments.
+
 The 2,949-byte PlayerShot initializer still lacks independent zero-object
 bindings; the [extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
 retain the competing layouts. Continue natural C++ work on the remaining
