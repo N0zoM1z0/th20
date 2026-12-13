@@ -38,6 +38,10 @@ regions. The natural encoder is source-present without exact credit.
 The [Wonder Stone announcement draw](STONE_ENEMY_ANNOUNCEMENT.md) now
 matches its full 1,164-byte body and 93 relocations.
 
+The [Pause result draw chain](PAUSE_RESULT_DRAW.md) now matches seven
+complete functions (2,875 bytes), including the main result draw,
+ranking and replay-name keyboard.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

@@ -3345,3 +3345,10 @@ th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,0x0052D5C0
 th20::trophy_text::store_encoded,0x0052F100,function
 th20::StoneEnemyController::draw_announcement,0x00512AA0,function
 th20::scene_resources::release_trophies,0x0052E730,function
+th20::PauseInf::draw,0x004E4D50,function
+th20::PauseInf::draw_name_entry,0x004E5020,function
+th20::PauseInf::draw_replay_list,0x004E5240,function
+th20::PauseInf::draw_replay_line,0x004E5390,function
+th20::PauseInf::draw_replay_name,0x004E54C0,function
+th20::PauseInf::draw_score_ranking,0x004E5620,function
+th20::pause_draw_callback,0x004E66A0,function

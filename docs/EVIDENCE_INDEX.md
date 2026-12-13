@@ -2121,3 +2121,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [ReplayInf native task lifetime](REPLAY_TASK_LIFETIME.md) — complete construction, retirement, factories, derived RTTI and unwind.
 - [Trophy resource initialization](TROPHY_RESOURCE_INITIALIZE.md) — exact parser, message array allocation, and independent unwind contributions; natural nonexact encoder.
 - [Wonder Stone announcement](STONE_ENEMY_ANNOUNCEMENT.md) — exact appearance text, color and four-pass interpolation.
+- [Pause and result drawing](PAUSE_RESULT_DRAW.md) — complete native result dispatch, ranking, replay rows and name-entry keyboard.

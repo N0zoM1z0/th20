@@ -13,6 +13,8 @@ class ReplayInf;
 namespace th20 {
 
 class AnimationFile;
+struct Vector3;
+struct ReplayInfo;
 using ReplayRecord = ::ReplayInf;
 
 class PauseInf : public TaskInfo {
@@ -36,6 +38,12 @@ public:
     ~PauseInf() override;
     void enable() override;
     std::int32_t update();
+    std::int32_t draw();
+    void draw_name_entry(Vector3 position);
+    void draw_replay_list();
+    void draw_replay_line(std::int32_t slot, const Vector3& position, ReplayInfo* info);
+    void draw_replay_name();
+    void draw_score_ranking();
     void update_menu();
     void open_pause_menu();
     void open_practice_result();

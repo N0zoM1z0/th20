@@ -2791,3 +2791,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0052D5C0,th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,208,matching,100.00,trophy_message_array_allocate,docs/TROPHY_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x00512AA0,th20::StoneEnemyController::draw_announcement,1164,matching,100.00,stone_enemy_announcement_draw,docs/STONE_ENEMY_ANNOUNCEMENT.md; locked MSVC and complete canonical relocation replay
 0x0052E730,th20::scene_resources::release_trophies,62,matching,100.00,trophy_resource_release,docs/TROPHY_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
+0x004E4D50,th20::PauseInf::draw,718,matching,100.00,pause_draw,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5020,th20::PauseInf::draw_name_entry,535,matching,100.00,pause_draw_name_entry,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5240,th20::PauseInf::draw_replay_list,328,matching,100.00,pause_draw_replay_list,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5390,th20::PauseInf::draw_replay_line,300,matching,100.00,pause_draw_replay_line,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E54C0,th20::PauseInf::draw_replay_name,350,matching,100.00,pause_draw_replay_name,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E5620,th20::PauseInf::draw_score_ranking,631,matching,100.00,pause_draw_score_ranking,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
+0x004E66A0,th20::pause_draw_callback,13,matching,100.00,pause_draw_callback,docs/PAUSE_RESULT_DRAW.md; locked MSVC and complete canonical relocation replay
