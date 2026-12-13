@@ -3075,3 +3075,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004D94E0,th20::Graphics::fail_load,204,matching,100.00,graphics_fail_load,docs/GRAPHICS_LOAD_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
 0x004D95B0,th20::Graphics::finish_load,204,matching,100.00,graphics_finish_load,docs/GRAPHICS_LOAD_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
 0x004D99D0,th20::Graphics::fade_music,151,matching,100.00,graphics_fade_music,docs/GRAPHICS_LOAD_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004AFAA0,th20::FrontInf::~FrontInf,336,matching,100.00,front_destruct,docs/FRONT_DESTRUCTION.md; locked MSVC and complete canonical relocation replay
+0x005198D0,StoneMenuInf::retire_immediately,132,matching,100.00,stone_menu_retire_immediately,docs/FRONT_DESTRUCTION.md; locked MSVC and complete canonical relocation replay

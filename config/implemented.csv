@@ -3639,3 +3639,5 @@ PlayerInf::set_field_2204
 th20::Graphics::fail_load
 th20::Graphics::finish_load
 th20::Graphics::fade_music
+th20::FrontInf::~FrontInf
+StoneMenuInf::retire_immediately

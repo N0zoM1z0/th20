@@ -2066,3 +2066,5 @@ address,name,module,confidence,evidence
 0x004D94E0,th20::Graphics::fail_load,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
 0x004D95B0,th20::Graphics::finish_load,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
 0x004D99D0,th20::Graphics::fade_music,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
+0x004AFAA0,th20::FrontInf::~FrontInf,FrontInf,high,docs/FRONT_DESTRUCTION.md
+0x005198D0,StoneMenuInf::retire_immediately,StoneMenuInf,high,docs/FRONT_DESTRUCTION.md

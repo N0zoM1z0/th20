@@ -104,6 +104,7 @@ public:
     std::int32_t page();
     // Releases the menu handles and resets the visible and state words.
     void close();
+    void retire_immediately();
 };
 
 namespace th20 {

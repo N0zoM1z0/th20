@@ -3641,3 +3641,5 @@ PlayerInf::set_field_2204,0x004FFD00,function
 th20::Graphics::fail_load,0x004D94E0,function
 th20::Graphics::finish_load,0x004D95B0,function
 th20::Graphics::fade_music,0x004D99D0,function
+th20::FrontInf::~FrontInf,0x004AFAA0,function
+StoneMenuInf::retire_immediately,0x005198D0,function
