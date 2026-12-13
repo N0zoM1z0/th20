@@ -83909,3 +83909,15 @@ target_address = 0x0048BE50
 size = 41
 relocations = [
 ]
+
+[units.script_stack_vector_reallocation_guard_destroy]
+source = "src/ScriptStack.cpp"
+object = "build/core141-canonical/ScriptStack.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["std::pmr::vector<uint32_t>::_Simple_reallocation_guard::~_Simple_reallocation_guard"]
+symbol = "??1_Simple_reallocation_guard@?$vector@IV?$polymorphic_allocator@I@pmr@std@@@std@@QAE@XZ"
+target_address = 0x0048B9E0
+size = 53
+relocations = [
+  { offset = 0x2c, type = "REL32", symbol = "?deallocate@?$polymorphic_allocator@I@pmr@std@@QAEXQAII@Z", target = 0x497fc0 },
+]

@@ -3756,3 +3756,4 @@ th20::process_ecl_cache::dynamic_initializer
 th20::process_ecl_cache::dynamic_atexit
 th20::TextJobTask::TextJobTask(move)
 EnemyCtrlInf::graze_reward_active::predicate
+std::pmr::vector<uint32_t>::_Simple_reallocation_guard::~_Simple_reallocation_guard

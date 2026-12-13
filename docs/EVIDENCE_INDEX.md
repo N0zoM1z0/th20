@@ -2269,3 +2269,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Capture lifetimes and BulletCommand vector origins](ORIGIN_CAPTURE_LIFETIME_AND_BULLET_VECTOR_REVIEW.md) — original lambda RTTI, complete memberwise lifetimes and typed SDK operations.
 
 - [Fixed-array accessors](ORIGIN_FIXED_ARRAY_ACCESSORS_REVIEW.md) — real SDK array dimensions and iterator call roles.
+
+- [Residual member and vector guard lifetimes](ORIGIN_RESIDUAL_MEMBER_AND_GUARD_LIFETIME.md) — original base RTTI, captures and reserve exception graph.

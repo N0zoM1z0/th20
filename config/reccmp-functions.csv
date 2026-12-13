@@ -3758,3 +3758,4 @@ th20::process_ecl_cache::dynamic_initializer,0x0040A990,function
 th20::process_ecl_cache::dynamic_atexit,0x0056B3D0,function
 th20::TextJobTask::TextJobTask(move),0x0046A5A0,function
 EnemyCtrlInf::graze_reward_active::predicate,0x0048BE50,function
+std::pmr::vector<uint32_t>::_Simple_reallocation_guard::~_Simple_reallocation_guard,0x0048B9E0,function
