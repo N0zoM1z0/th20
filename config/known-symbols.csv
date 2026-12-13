@@ -2198,3 +2198,5 @@ address,name,module,confidence,evidence
 0x004E1C30,th20::Cursor::is_excluded (Pause copy),CursorAlgorithm,high,docs/PAUSE_CURSOR_PHYSICAL_COPIES.md
 0x004E1AB0,th20::Cursor::exclude(uint32_t) (Pause copy),CursorAlgorithm,high,docs/PAUSE_CURSOR_PHYSICAL_COPIES.md
 0x00447C10,th20::RendererGroupArray::RendererGroupArray,RendererGroup,high,docs/RENDERER_CLASSIFICATION_REAL_OWNER.md
+0x00461530,th20::DiagnosticAllocator::allocate_object<EffectPyramidInf>,DiagnosticAllocator,high,docs/EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md
+0x00466890,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect3Inf>,DiagnosticAllocator,high,docs/EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md

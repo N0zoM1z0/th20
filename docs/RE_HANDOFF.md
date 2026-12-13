@@ -1,27 +1,32 @@
 # TH20 reconstruction handoff
 
-## Near-complete origin review and ECL checkpoint
+## Current origin and callback checkpoint
 
-Origin/boundary review covers 7,108 of 7,109 provisional physical entries.
-The remaining 8-byte identity at 0x0040B280 has proven SDK aliases and an
-unresolved source-level resource-offset role; see
-[final shared roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
-Do not assign exclusive game ownership solely to make the review metric
-reach 100%. The CRT shared-region inventory has also been corrected.
+Origin/boundary review covers 7,108 of 7,109 physical entries. The
+8-byte identity at 0x0040B280 has extensive proven SDK aliases and an
+unresolved source-level signed resource-offset role. The Windows x86
+PtrToInt/PtrToLong macros do not establish the original out-of-line
+call. See [final shared roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
+Do not force exclusive ownership to reach 100%.
 
-[ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md)
-now uses the actual member default in production C++. All 425 units in the
-92 affected objects passed, preserving the full ECL tick comparison.
-The local ledger has 3,233 authored exact entries (960,177 bytes) and
-3,771 canonical units. The screen flash expression and WAV chunk byte
-traversal add 364 authored bytes; see the recent exact checkpoints.
-[Polygon segment array owners](POLYGON_SEGMENT_ARRAY_OWNERS.md)
-replaces borrowed views with real typed arrays and preserves 48/48
-affected units. Four matching PlayerShot read-only contribution controls
-retain ambiguous zero-object addresses; see
-[the initialization frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md). Continue semantic/exact reconstruction with
-independent native witnesses and scoped replay; whole-executable link
-and runtime validation are not established by this checkpoint.
+[Renderer spawn ownership](RENDERER_SPAWN_REAL_OWNER.md) now uses the
+actual RendererGroup and AnimationRendererStorage, with 157/157 units
+replayed in 35 objects.
+
+[Effect callback class-key recovery](EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md)
+closes all seven 156-byte allocation specializations from the real public
+class base (1,092 authored bytes), with complete exception metadata.
+The 71 complete-type consumers passed all 182 units. The additional
+373 indirect forward-declaration consumers still need their build
+receipts refreshed and strict units replayed. Resume the bounded closure
+using `scripts/repo-python .analysis/gptweb-next-exact/base-class/replay.py N`
+and its affected.json/replay.log; do not re-run completed objects. This
+is a partial header-closure checkpoint, not a claim of whole-graph replay.
+
+The 2,949-byte PlayerShot initializer still lacks independent zero-object
+bindings; the [extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)
+retain the competing layouts. Continue natural C++ work on the remaining
+authored frontiers after the affected header replay.
 
 ## Stone enemy update checkpoint
 

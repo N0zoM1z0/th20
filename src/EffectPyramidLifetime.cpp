@@ -18,6 +18,8 @@ std::int32_t EffectPyramidInf::slot_0c() {
 }
 
 namespace th20 {
+extern template EffectPyramidInf* DiagnosticAllocator::allocate_object<EffectPyramidInf, Animation*>(const char*, Animation*);
+
 std::int32_t __cdecl spawn_pyramid_effect(
     Animation* animation, const EffectParameters* parameters, std::int32_t token) {
     auto* effect = process_allocator->allocate_object<EffectPyramidInf>(

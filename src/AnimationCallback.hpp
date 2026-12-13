@@ -3,7 +3,8 @@
 namespace th20 {
 class Animation;
 // Native SprtFuncBaseInf: vptr followed by its Animation receiver.
-struct AnimationCallback {
+class AnimationCallback {
+public:
     Animation* animation;
     explicit AnimationCallback(Animation* receiver);
     virtual ~AnimationCallback();

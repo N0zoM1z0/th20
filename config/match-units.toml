@@ -8611,7 +8611,7 @@ relocations = [
   { offset = 0x1F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x24, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
   { offset = 0x4F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x54, type = "REL32", symbol = "??$release_object@UAnimationCallback@th20@@@DiagnosticAllocator@th20@@QAEXPAUAnimationCallback@1@@Z", target = 0x0041F7C0 },
+  { offset = 0x54, type = "REL32", symbol = "??$release_object@VAnimationCallback@th20@@@DiagnosticAllocator@th20@@QAEXPAVAnimationCallback@1@@Z", target = 0x0041F7C0 },
   { offset = 0x71, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
   { offset = 0xA0, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
 ]
@@ -15658,7 +15658,7 @@ target_address = 0x00446B60
 size = 57
 relocations = [
   { offset = 12, type = "DIR32", symbol = "??_7AnimationCallback@th20@@6B@", target = 0x0056E1AC },
-  { offset = 43, type = "REL32", symbol = "?set_callback@Animation@th20@@QAEPAUAnimationCallback@2@PAU32@@Z", target = 0x00446BF0 },
+  { offset = 43, type = "REL32", symbol = "?set_callback@Animation@th20@@QAEPAVAnimationCallback@2@PAV32@@Z", target = 0x00446BF0 },
 ]
 
 [units.animation_callback_dtor]
@@ -15691,7 +15691,7 @@ source = "src/AnimationCallback.cpp"
 object = "build/gpt61-player-state-canonical/AnimationCallback.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::Animation::set_callback"]
-symbol = "?set_callback@Animation@th20@@QAEPAUAnimationCallback@2@PAU32@@Z"
+symbol = "?set_callback@Animation@th20@@QAEPAVAnimationCallback@2@PAV32@@Z"
 target_address = 0x00446BF0
 size = 28
 relocations = [
@@ -15751,7 +15751,7 @@ source = "src/AnimationCallback.cpp"
 object = "build/gpt61-player-state-canonical/AnimationCallback.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["std::destroy_at<th20::AnimationCallback>"]
-symbol = "??$destroy_at@UAnimationCallback@th20@@@std@@YAXQAUAnimationCallback@th20@@@Z"
+symbol = "??$destroy_at@VAnimationCallback@th20@@@std@@YAXQAVAnimationCallback@th20@@@Z"
 target_address = 0x0041F880
 size = 27
 relocations = [
@@ -27688,7 +27688,7 @@ target_address = 0x0044C2F0
 size = 308
 relocations = [
  { offset = 0x03A, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
- { offset = 0x03F, type = "REL32", symbol = "??$release_object@UAnimationCallback@th20@@@DiagnosticAllocator@th20@@QAEXPAUAnimationCallback@1@@Z", target = 0x0041F7C0 },
+ { offset = 0x03F, type = "REL32", symbol = "??$release_object@VAnimationCallback@th20@@@DiagnosticAllocator@th20@@QAEXPAVAnimationCallback@1@@Z", target = 0x0041F7C0 },
  { offset = 0x054, type = "REL32", symbol = "?release_geometry_44c5f0@NativeAnimationGeometryReleaseView@th20@@QAEXXZ", target = 0x0044C5F0 },
  { offset = 0x062, type = "REL32", symbol = "?detach@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
  { offset = 0x070, type = "REL32", symbol = "?detach@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
@@ -84174,4 +84174,123 @@ relocations = [
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
   { offset = 0x27, type = "DIR32", symbol = "??0RendererGroup@th20@@QAE@XZ", target = 0x448d40 },
   { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x40bc20 },
+]
+
+[units.effect_allocator_EffectLineStoneInf]
+source = "src/EffectLineStoneAllocation.cpp"
+object = "build/gptweb-effect-class-key/EffectLineStoneAllocation.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectLineStoneInf>"]
+symbol = "??$allocate_object@VEffectLineStoneInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectLineStoneInf@@PBDPAVAnimation@1@@Z"
+target_address = 0x00460040
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectLineStoneInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectLineStoneInf@@PBDPAVAnimation@1@@Z", target = 0x5689d7 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectLineStoneInf@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectLineStoneInf@@QAE@PAVAnimation@th20@@@Z", target = 0x460180 },
+]
+
+[units.effect_allocator_EffectLineStone2Inf]
+source = "src/EffectLineStone2Allocation.cpp"
+object = "build/gptweb-effect-class-key/EffectLineStone2Allocation.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>"]
+symbol = "??$allocate_object@VEffectLineStone2Inf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectLineStone2Inf@@PBDPAVAnimation@1@@Z"
+target_address = 0x00460870
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectLineStone2Inf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectLineStone2Inf@@PBDPAVAnimation@1@@Z", target = 0x568a17 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectLineStone2Inf@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectLineStone2Inf@@QAE@PAVAnimation@th20@@@Z", target = 0x460910 },
+]
+
+[units.effect_allocator_EffectPyramidInf]
+source = "src/EffectPyramidAllocation.cpp"
+object = "build/gptweb-effect-class-key/EffectPyramidAllocation.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectPyramidInf>"]
+symbol = "??$allocate_object@VEffectPyramidInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectPyramidInf@@PBDPAVAnimation@1@@Z"
+target_address = 0x00461530
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectPyramidInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectPyramidInf@@PBDPAVAnimation@1@@Z", target = 0x568a97 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectPyramidInf@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectPyramidInf@@QAE@PAVAnimation@th20@@@Z", target = 0x461730 },
+]
+
+[units.effect_allocator_EffectShortLineEffectInf]
+source = "src/EffectShortLineAllocation.cpp"
+object = "build/gptweb-effect-class-key/EffectShortLineAllocation.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>"]
+symbol = "??$allocate_object@VEffectShortLineEffectInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffectInf@@PBDPAVAnimation@1@@Z"
+target_address = 0x00465CB0
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectShortLineEffectInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffectInf@@PBDPAVAnimation@1@@Z", target = 0x568b47 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectShortLineEffectInf@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectShortLineEffectInf@@QAE@PAVAnimation@th20@@@Z", target = 0x465df0 },
+]
+
+[units.effect_allocator_EffectShortLineEffect2Inf]
+source = "src/EffectShortLineAllocation.cpp"
+object = "build/gptweb-effect-class-key/EffectShortLineAllocation.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>"]
+symbol = "??$allocate_object@VEffectShortLineEffect2Inf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffect2Inf@@PBDPAVAnimation@1@@Z"
+target_address = 0x004662A0
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectShortLineEffect2Inf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffect2Inf@@PBDPAVAnimation@1@@Z", target = 0x568b87 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectShortLineEffect2Inf@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectShortLineEffect2Inf@@QAE@PAVAnimation@th20@@@Z", target = 0x4663e0 },
+]
+
+[units.effect_allocator_EffectShortLineEffect3Inf]
+source = "src/EffectShortLine3Factory156.cpp"
+object = "build/gptweb-effect-class-key/EffectShortLine3Factory156.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect3Inf>"]
+symbol = "??$allocate_object@VEffectShortLineEffect3Inf@th20@@PAVAnimation@2@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffect3Inf@1@PBDPAVAnimation@1@@Z"
+target_address = 0x00466890
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectShortLineEffect3Inf@th20@@PAVAnimation@2@@DiagnosticAllocator@th20@@QAEPAVEffectShortLineEffect3Inf@1@PBDPAVAnimation@1@@Z", target = 0x568bc7 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectShortLineEffect3Inf@th20@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectShortLineEffect3Inf@th20@@QAE@PAVAnimation@1@@Z", target = 0x466990 },
+]
+
+[units.effect_allocator_EffectStoneGaugeLineInf]
+source = "src/EffectStoneGaugeLineAllocation.cpp"
+object = "build/gptweb-effect-class-key/EffectStoneGaugeLineAllocation.obj"
+profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf>"]
+symbol = "??$allocate_object@VEffectStoneGaugeLineInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectStoneGaugeLineInf@@PBDPAVAnimation@1@@Z"
+target_address = 0x00467100
+size = 156
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VEffectStoneGaugeLineInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectStoneGaugeLineInf@@PBDPAVAnimation@1@@Z", target = 0x568c07 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x54275d },
+  { offset = 0x4e, type = "REL32", symbol = "?__autoclassinit2@EffectStoneGaugeLineInf@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x57, type = "REL32", symbol = "??$forward@PAVAnimation@th20@@@std@@YA$$QAPAVAnimation@th20@@AAPAV12@@Z", target = 0x40b280 },
+  { offset = 0x6b, type = "REL32", symbol = "??0EffectStoneGaugeLineInf@@QAE@PAVAnimation@th20@@@Z", target = 0x4672e0 },
 ]

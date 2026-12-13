@@ -20,7 +20,7 @@ struct AnimationChildLinks {
     IntrusiveLink<Animation> nodes[2];
     IntrusiveLink<Animation>& operator[](std::int32_t index);
 };
-struct AnimationCallback;
+class AnimationCallback;
 // Native x86 default __cdecl calls return signed32 and clean 4/8 caller bytes.
 using AnimationEntryCallback = std::int32_t (*)(Animation*);
 using AnimationScriptCallback = std::int32_t (*)(Animation*, std::int32_t);

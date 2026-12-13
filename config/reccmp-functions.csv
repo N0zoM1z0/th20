@@ -3776,3 +3776,5 @@ std::any_of<Cursor exclusions> (Pause copy),0x004E1B30,function
 th20::Cursor::is_excluded (Pause copy),0x004E1C30,function
 th20::Cursor::exclude(uint32_t) (Pause copy),0x004E1AB0,function
 th20::RendererGroupArray::RendererGroupArray,0x00447C10,function
+th20::DiagnosticAllocator::allocate_object<EffectPyramidInf>,0x00461530,function
+th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect3Inf>,0x00466890,function

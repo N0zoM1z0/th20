@@ -34,11 +34,31 @@ independently identify each original cleanup. All 1,092 primary bytes,
 364 EH code bytes, 308 EH data bytes and all respective relocation fields
 compare without difference.
 
-Private evidence: .analysis/gptweb-next-exact/base-class/{verify.py,allocations.json}
-and its receipt-verified C++17/C++20 objects. This supersedes the earlier
-hypothesis that a new direct pointer field must exist in each derived
-effect. A production class-key change also requires changing the forward
-declaration in Animation.hpp; preserve consistent MSVC decorated signatures
-and recheck its captured header consumers before admitting canonical credit.
-The current checkpoint retains the existing maintained code and exact
-ledger until that migration is validated.
+## Maintained class key and canonical closure
+
+The maintained AnimationCallback definition and its Animation.hpp forward
+declaration now both use class. The existing virtual layout is unchanged.
+The actual C++17 allocator instantiations are registered in their dedicated
+providers, including a new EffectPyramidAllocation.cpp; the Pyramid caller
+uses the matching extern template. All seven complete primary bodies and
+their associated EH contributions were rechecked on the maintained objects.
+
+All 71 objects containing the complete callback definition (182 canonical
+units) passed fresh strict replay, including the 39,470-byte Animation VM,
+the callback release/registration methods and the other existing derived
+effects. The independent native callback verifier also passes.
+
+Changing the forward declaration makes a further 373 objects (1,458 units)
+depend on an updated header receipt. Those objects have not been cold
+replayed at this checkpoint. They are not counted among the 182 passes;
+no receipt is rewritten or silently refreshed. The seven newly admitted
+units themselves have current build receipts and full strict comparisons.
+The remaining scoped validation can resume from the private affected
+object list and completion log.
+
+Evidence: .analysis/gptweb-next-exact/base-class/{verify.py,allocations.json,
+verify-maintained.py,maintained-allocations.json,affected.json,replay.py,
+replay.log,remaining-forward-consumers.json}. The earlier private C++17
+and C++20 controls remain under build/gptweb-next-exact/base-class.
+This supersedes the hypothesis that each effect requires an additional
+direct pointer field.
