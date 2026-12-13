@@ -2219,3 +2219,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Remaining CRT/STL archive origins](ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md) — complete installed-library contribution review.
 
 - [Complete MSVC SDK provider origin review](ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md) — typed call graph and whole-function library fingerprints.
+
+- [Complete SDK provider tails and dependencies](ORIGIN_STL_COMPLETE_PROVIDER_TAIL_REVIEW.md) — whole switch contributions and rooted library dependencies.
