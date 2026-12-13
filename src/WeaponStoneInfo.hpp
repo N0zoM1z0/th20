@@ -16,6 +16,7 @@ struct StoneEnemyController {
     std::uint8_t byte_b0;
     void add_record(std::int32_t enemy_handle, std::int32_t player_index);
     void update();
+    void draw_announcement();
     StoneEnemyController();
     ~StoneEnemyController();
     std::uint8_t byte_b0_value();

@@ -3343,3 +3343,4 @@ th20::DiagnosticAllocator::release_referenced_object<ReplayStageState>,0x00506EA
 th20::scene_resources::initialize_trophies,0x0052E210,function
 th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,0x0052D5C0,function
 th20::trophy_text::store_encoded,0x0052F100,function
+th20::StoneEnemyController::draw_announcement,0x00512AA0,function

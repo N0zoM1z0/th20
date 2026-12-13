@@ -35,6 +35,9 @@ The [Trophy resource initializer](TROPHY_RESOURCE_INITIALIZE.md) matches
 1,308 bytes plus the 208-byte array allocator, including both unwind
 regions. The natural encoder is source-present without exact credit.
 
+The [Wonder Stone announcement draw](STONE_ENEMY_ANNOUNCEMENT.md) now
+matches its full 1,164-byte body and 93 relocations.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

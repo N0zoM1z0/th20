@@ -25,6 +25,7 @@ public:
     std::int32_t field_30;
 
     StoneEnemyRecord();
+    EnemyHandle& enemy_ref();
     void initialize(std::int32_t enemy_handle, std::int32_t player_index);
     std::int32_t update();
     void retire();

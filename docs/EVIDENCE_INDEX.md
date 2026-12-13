@@ -2120,3 +2120,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Replay playback slot lifetime](REPLAY_STAGE_LIFETIME.md) — real intrusive node construction and destruction.
 - [ReplayInf native task lifetime](REPLAY_TASK_LIFETIME.md) — complete construction, retirement, factories, derived RTTI and unwind.
 - [Trophy resource initialization](TROPHY_RESOURCE_INITIALIZE.md) — exact parser, message array allocation, and independent unwind contributions; natural nonexact encoder.
+- [Wonder Stone announcement](STONE_ENEMY_ANNOUNCEMENT.md) — exact appearance text, color and four-pass interpolation.
