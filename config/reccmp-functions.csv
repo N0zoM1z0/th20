@@ -3713,3 +3713,24 @@ PlayerInf::enter_special_state,0x004FFD20,function
 PlayerInf::shot_controller,0x004FF6B0,function
 th20::Bullet::set_collision_cooldown_to_ten,0x0049C760,function
 th20::DiagnosticAllocator::allocate_object<Dialogue>,0x004AE930,function
+std::__append_c_digits [0x00469450],0x00469450,function
+std::__append_n_digits [0x004694F0],0x004694F0,function
+std::_To_address [0x00425620],0x00425620,function
+std::_Fill_memset [0x00468380],0x00468380,function
+std::__append_d_digits [0x0046EF80],0x0046EF80,function
+std::__div100 [0x004FDAF0],0x004FDAF0,function
+std::__div10 [0x004FDB20],0x004FDB20,function
+std::__div1e8 [0x004FDB50],0x004FDB50,function
+std::__indexForExponent [0x0046FC70],0x0046FC70,function
+std::__log10Pow2 [0x0046FCA0],0x0046FCA0,function
+std::__lengthForIndex [0x0046FC80],0x0046FC80,function
+std::__log10Pow5 [0x004FE1A0],0x004FE1A0,function
+std::__mulPow5InvDivPow2 [0x004FE1B0],0x004FE1B0,function
+std::__mulPow5divPow2 [0x004FE1E0],0x004FE1E0,function
+std::__multipleOfPowerOf2 [0x004FE730],0x004FE730,function
+std::__multipleOfPowerOf5 [0x004FE760],0x004FE760,function
+std::__multipleOfPowerOf5 [0x0046FF80],0x0046FF80,function
+std::__pow10BitsForIndex [0x0046FFC0],0x0046FFC0,function
+std::__pow5bits [0x004FE7E0],0x004FE7E0,function
+std::__d2d [0x004FD000],0x004FD000,function
+std::__f2d [0x004FDB80],0x004FDB80,function

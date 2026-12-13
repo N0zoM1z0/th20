@@ -811,7 +811,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004253D0,library,StlValueInitialization,exclude,high,"docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; vector resize trims, grows in place, or delegates reallocation; complete 243-byte body; original call at 0x00425480 in 0x004253D0; stride 0x10."
 0x004254D0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; vector resize reallocation sizes storage and guards the new suffix; complete 328-byte body; original call at 0x004255A9 in 0x004254D0; stride 0x10; handler 0x0056814D.
-0x00425620,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425620,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x00425640,library,StlStorageRetirement,exclude,high,docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; uninitialized move loop uses the original typed backout element constructor; complete 200-byte body; original call at 0x004255CA in 0x004254D0; stride 0x10; handler 0x00567D6D.
 0x00425710,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; uninitialized value construction loop releases its completed range; complete 155-byte body; original call at 0x0042576D in 0x00425710; stride 0x10; handler 0x0056818D.
 0x004257B0,library,StlValueInitialization,exclude,high,docs/ORIGIN_STL_VALUE_INITIALIZATION_REVIEW.md; forwards the captured destination and empty tuple to apply; complete 78-byte body; original call at 0x004257F2 in 0x004257B0; stride 0x10.
@@ -1849,7 +1849,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00468180,library,StlStringCapacity,exclude,high,docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string construction checks length and selects inline copy or capacity allocation; complete 276-byte body; original call at 0x0046A806 in 0x0046A780.
 0x004682A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004682E0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list emplacement checks node count and links the prepared node; complete 151-byte body; original call at 0x00470A34 in 0x00470A20.
-0x00468380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00468380,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004683B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00468450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00468470,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 624-byte body; binary32 to_chars with format and precision: specials plus four format arms; original caller at 0x00471111 in 0x004710F0.
@@ -1864,8 +1864,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004690F0,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 598-byte body; uint32 integer to_chars: guarded radix selection and bounded digit output; original caller at 0x004710D6 in 0x004710C0.
 0x00469390,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056F764."
 0x004693F0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_PUBLIC_LIFETIME_REVIEW.md; complete 90-byte std::_Func_class::_Reset_placement body, constructs or publishes vptr 0x0056F780."
-0x00469450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004694F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00469450,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004694F0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x00469640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00469720,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2202-byte body; Ryu fixed precision: original powers-of-ten integer and fraction tables; original caller at 0x00468771 in 0x00468700; original tables 0x0057C5E0, 0x005838A0."
 0x00469FC0,library,CursorAlgorithm,exclude,high,GPT61/EXACT-CURSOR-SELECTION-01; docs/STONE_MENU_TRANSITION_EXACT.md
@@ -1966,20 +1966,20 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046EF00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EF50,library,EclBuffer,exclude,high,CORE/EXACT-127: Complete 25-byte unwrapped contribution strictly replays from the real ECL buffer translation unit with the locked C++17 profile and independently reviewed native callee/metadata anchors. Pinned SDK iterator/vector implementation and complete native receiver/result/argument flow establish library origin. See docs/ECL_BUFFER_REGISTRATION_EXACT_RECONSTRUCTION.md.
 0x0046EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046EF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046EF80,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046F100,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2615-byte body; Ryu scientific precision: original powers-of-ten tables and exponent emission; original caller at 0x00468FAD in 0x00468F40; original tables 0x0057C5E0, 0x005838A0."
 0x0046FB40,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FBD0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FC00,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FC30,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
-0x0046FC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FCA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046FC70,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FC80,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FCA0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FCB0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FCE0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FF30,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
-0x0046FF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FFC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046FF80,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FFC0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FFD0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x00470030,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x00470140,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
@@ -4644,23 +4644,23 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FCEC0,library,StlFormatInteger,exclude,high,"docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 125-byte body; format character decoding dispatch: 1-byte, double-byte, and UTF-8 paths; original call at 0x004EDBED in 0x004EDBD0; handler 0x005679A0."
 0x004FCF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FD000,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2211-byte body; Ryu binary64 decimal interval: complete inverse and direct powers-of-five tables; original caller at 0x004F1DE2 in 0x004F1C10; original tables 0x00579F40, 0x0057B180."
+0x004FD000,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FD8B0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FD950,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
-0x004FDAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FDB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FDB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FDB80,library,StlCharconv,exclude,high,docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 1499-byte body; Ryu binary32 shortest decimal interval from raw mantissa and exponent; original caller at 0x004F1FBC in 0x004F1E70.
+0x004FDAF0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FDB20,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FDB50,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FDB80,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE1A0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FE1B0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FE1E0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE210,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE2C0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
-0x004FE730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE730,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FE760,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE790,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
-0x004FE7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE7E0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE800,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE850,unknown,ScalarMath,review,pending,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x004FE870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

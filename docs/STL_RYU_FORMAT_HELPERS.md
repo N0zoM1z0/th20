@@ -19,3 +19,22 @@ owner, or counting library bytes as authored progress.
 
 The bounded discovery is retained under .analysis/gptweb-format-ryu/.
 Only the PlayerInitialize translation unit needs cold replay.
+
+## Binary32 and binary64 decimal interval engines
+
+The same actual Player format provider now matches the complete 1,499-byte
+`std::__f2d` and 2,211-byte `std::__d2d` bodies. Their powers-of-five
+multiplication and integer divisibility dependencies are separately compared.
+The installed libcpmt archive contains the full readonly contributions
+whose unique original placements establish the inverse/direct powers-of-five
+tables at 0x00579F40 and 0x0057B180. The exact readonly digit-pair table
+and previously established CRT integer helpers bind the digit append routines.
+
+The bottom-up comparison in .analysis/gptweb-ryu-major2/prove.py compares
+complete candidate bodies against the native boundary inventory, using only
+already established callee/data bindings or unique independently located
+readonly payloads. It retains 21 additional physical SDK contributions
+(5,069 bytes), including the two large interval engines and three digit
+append routines. Existing folded addresses do not receive duplicate credit.
+The precision-output parents still have unresolved support calls and remain
+outside this batch. All new units are library origin, not authored game code.

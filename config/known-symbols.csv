@@ -2136,3 +2136,24 @@ address,name,module,confidence,evidence
 0x004FF6B0,PlayerInf::shot_controller,Player,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
 0x0049C760,th20::Bullet::set_collision_cooldown_to_ten,Bullet,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
 0x004AE930,th20::DiagnosticAllocator::allocate_object<Dialogue>,Dialogue,high,docs/DIALOGUE_TYPED_ALLOCATION.md
+0x00469450,std::__append_c_digits [0x00469450],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004694F0,std::__append_n_digits [0x004694F0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x00425620,std::_To_address [0x00425620],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x00468380,std::_Fill_memset [0x00468380],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0046EF80,std::__append_d_digits [0x0046EF80],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FDAF0,std::__div100 [0x004FDAF0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FDB20,std::__div10 [0x004FDB20],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FDB50,std::__div1e8 [0x004FDB50],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0046FC70,std::__indexForExponent [0x0046FC70],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0046FCA0,std::__log10Pow2 [0x0046FCA0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0046FC80,std::__lengthForIndex [0x0046FC80],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FE1A0,std::__log10Pow5 [0x004FE1A0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FE1B0,std::__mulPow5InvDivPow2 [0x004FE1B0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FE1E0,std::__mulPow5divPow2 [0x004FE1E0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FE730,std::__multipleOfPowerOf2 [0x004FE730],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FE760,std::__multipleOfPowerOf5 [0x004FE760],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0046FF80,std::__multipleOfPowerOf5 [0x0046FF80],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x0046FFC0,std::__pow10BitsForIndex [0x0046FFC0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FE7E0,std::__pow5bits [0x004FE7E0],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FD000,std::__d2d [0x004FD000],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
+0x004FDB80,std::__f2d [0x004FDB80],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
