@@ -2229,3 +2229,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Out-of-line format implementation origins](ORIGIN_STL_FORMAT_OUT_OF_LINE_REVIEW.md) — full floating-format, visitor and SDK dependency contributions.
 
 - [Out-of-line game provider dependencies](ORIGIN_STL_OUT_OF_LINE_GAME_PROVIDERS_REVIEW.md) — Worker, Enemy, glyph and Stone SDK origins.
+
+- [CRT forwarding and guarded-call origins](ORIGIN_CRT_SEH_AND_FORWARDERS_REVIEW.md) — complete array lifetime, locale, time and startup contributions.
