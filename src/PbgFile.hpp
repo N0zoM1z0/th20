@@ -28,6 +28,7 @@ public:
     std::uint32_t size() override;
     bool seek(std::int32_t, std::uint32_t) override;
     ~File() override;
+    void* read_buffer(std::uint32_t maximum_size);
     HANDLE handle;
     DWORD access;
 };

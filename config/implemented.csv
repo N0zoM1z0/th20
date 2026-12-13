@@ -3654,3 +3654,4 @@ FPSInf::set_time_28
 th20::Card::~Card
 th20::StoneEnemyController::dominant_stone_class
 th20::AsciiInf::update_text_queue
+Pbg::File::read_buffer

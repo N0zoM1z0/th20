@@ -81546,3 +81546,21 @@ relocations = [
   { offset = 0xCC, type = "REL32", symbol = "?glyph_task_pump_416140@th20@@YAXXZ", target = 0x00416140 },
   { offset = 0xFB, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.pbg_file_read_buffer]
+source = "src/PbgFile.cpp"
+object = "build/core141-canonical/PbgFile.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["Pbg::File::read_buffer"]
+symbol = "?read_buffer@File@Pbg@@QAEPAXI@Z"
+target_address = 0x00538AF0
+size = 248
+relocations = [
+  { offset = 0x3c, type = "DIR32", symbol = "$SG167079", target = 0x576798 },
+  { offset = 0x46, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x5b8894 },
+  { offset = 0x4b, type = "REL32", symbol = "?allocate_bytes@DiagnosticAllocator@th20@@QAEPAXHPBD@Z", target = 0x41f610 },
+  { offset = 0x7c, type = "DIR32", symbol = "?archive_seek_start@th20@@3IA", target = 0x5767d4 },
+  { offset = 0xbf, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x5b8894 },
+  { offset = 0xc4, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x41f670 },
+  { offset = 0xe0, type = "DIR32", symbol = "?archive_seek_start@th20@@3IA", target = 0x5767d4 },
+]

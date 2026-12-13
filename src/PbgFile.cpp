@@ -1,4 +1,5 @@
 #include "PbgFile.hpp"
+#include "ArchiveOwner.hpp"
 #include "WideSecureCrt.hpp"
 #include <cstring>
 
@@ -79,5 +80,25 @@ bool File::seek(std::int32_t offset,std::uint32_t origin) {
     if (handle==INVALID_HANDLE_VALUE) return false;
     SetFilePointer(handle,offset,nullptr,origin);
     return true;
+}
+void* File::read_buffer(std::uint32_t maximum_size) {
+    if (access != GENERIC_READ)
+        return nullptr;
+    std::uint32_t extent = size();
+    if (extent > maximum_size)
+        return nullptr;
+    void* buffer = th20::process_allocator->allocate_bytes(extent,
+        "D:\\cygwin\\home\\zun\\prog\\th20\\src\\pack\\File.cpp:162 void");
+    if (!buffer)
+        return nullptr;
+    std::uint32_t saved_position = position();
+    if (!seek(saved_position, th20::archive_seek_start))
+        return nullptr;
+    if (!read(buffer, extent)) {
+        TH20_RELEASE_BYTES_AND_RESET(buffer);
+        return nullptr;
+    }
+    seek(saved_position, th20::archive_seek_start);
+    return buffer;
 }
 }
