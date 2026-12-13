@@ -17,26 +17,22 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
         const std::int32_t selector = command == -1 ? 1 : 0;
         if (session.field_70_is_two() && current_game_controller->restart() == 0) {
             char queued_voice_path[0x100];
-            strcpy_s(queued_voice_path, 0x100, *reinterpret_cast<const char* const*>(
-                reinterpret_cast<const std::uint8_t*>(current_stage_definition) + 0x0c + selector * 4));
+            strcpy_s(queued_voice_path, 0x100, current_stage_definition->music_paths[selector]);
             char* suffix = queued_voice_path + std::strlen(queued_voice_path);
             suffix[0] = '.';
             suffix[1] = 'w';
             suffix[2] = 'a';
             suffix[3] = 'v';
             suffix[4] = '\0';
-            if (std::strcmp(reinterpret_cast<NativeSoundInfQueuedTrackView*>(&process_sound)
-                    ->queued_track_name_4b8090(), queued_voice_path) == 0)
+            if (std::strcmp(process_sound.queued_track_name(), queued_voice_path) == 0)
                 return;
         }
 
         {
             process_graphics.play_front_dialogue_voice_4d9b50(selector,
-                *reinterpret_cast<const std::int32_t*>(
-                    reinterpret_cast<const std::uint8_t*>(current_stage_definition) + 0x58 + selector * 4));
+                current_stage_definition->voice_ids[selector]);
         }
-        auto* file = reinterpret_cast<NativeFrontInfMessageFileView*>(current_front)
-            ->message_file_4b8270();
+        auto* file = current_front->message_animation_file();
         file->spawn(nullptr, selector + 1, -1, nullptr);
         return;
     }

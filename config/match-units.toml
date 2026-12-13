@@ -34430,8 +34430,8 @@ relocations = [
 source = "src/FrontDialogueFieldViews.cpp"
 object = "build/gpt-web-dialogue-canonical/FrontDialogueFieldViews.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::NativeFrontInfMessageFileView::message_file_4b8270"]
-symbol = "?message_file_4b8270@NativeFrontInfMessageFileView@th20@@QAEPAVAnimationFile@2@XZ"
+functions = ["th20::FrontInf::message_animation_file"]
+symbol = "?message_animation_file@FrontInf@th20@@QAEPAVAnimationFile@2@XZ"
 target_address = 0x004B8270
 size = 20
 relocations = []
@@ -34441,8 +34441,8 @@ relocations = []
 source = "src/FrontDialogueFieldViews.cpp"
 object = "build/gpt-web-dialogue-canonical/FrontDialogueFieldViews.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::NativeSoundInfQueuedTrackView::queued_track_name_4b8090"]
-symbol = "?queued_track_name_4b8090@NativeSoundInfQueuedTrackView@th20@@QAEPADXZ"
+functions = ["th20::SoundInf::queued_track_name"]
+symbol = "?queued_track_name@SoundInf@th20@@QAEPADXZ"
 target_address = 0x004B8090
 size = 19
 relocations = []
@@ -75902,7 +75902,7 @@ relocations = [
   { offset = 0xC2, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xC7, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0xD3, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
-  { offset = 0xD8, type = "REL32", symbol = "?queued_track_name_4b8090@NativeSoundInfQueuedTrackView@th20@@QAEPADXZ", target = 0x004B8090 },
+  { offset = 0xD8, type = "REL32", symbol = "?queued_track_name@SoundInf@th20@@QAEPADXZ", target = 0x004B8090 },
   { offset = 0xED, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
   { offset = 0xF5, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0xFA, type = "REL32", symbol = "?music_elapsed_seconds@SoundInf@th20@@QAENXZ", target = 0x004E6710 },

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "FrontDialogueAllocate156.hpp"
-#include "FrontDialogueFieldViews.hpp"
 #include "FrontDialogueRelease97.hpp"
 #include "GameController.hpp"
 #include "NativeCardFinishViews.hpp"

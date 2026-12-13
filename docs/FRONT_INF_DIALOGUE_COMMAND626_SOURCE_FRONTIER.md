@@ -55,3 +55,7 @@ Opcode 518 now calls the dialogue setter directly from
 case reloads the Enemy's Context separately for Bullet, Laser and Enemy
 cleanup. It does not use the global controller accessors for player zero.
 The dispatcher and this dialogue setter are still nonexact.
+
+## Typed stage and receiver ownership
+
+The command now indexes `StageDefinition::music_paths` and `voice_ids` directly. The native queued-track and message-file getters are real nonvirtual members of `SoundInf` and `FrontInf`, returning their existing typed fields rather than offset-based receiver views. This also removes the receiver casts in Dialogue opcode 19 and the stage-result transition. Both getter bodies retain their independent exact units. The complete command still emits 623 bytes matching the native projection after 30 relocations; the original x87 reset remains the three-byte blocker. The 9,576-byte emitted Dialogue dispatcher contribution and all 387 relocation roles agree with a freshly built pre-change source after the getter symbol migration and translation-unit-local portrait-table name normalization. Its missing native jump remains outside exact coverage. Scoped replay passed all 30 affected exact units in the getter, dispatcher and pause-transition objects, plus the separate Dialogue EH and data extents.

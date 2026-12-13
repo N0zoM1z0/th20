@@ -1,14 +1,14 @@
-#include "FrontDialogueFieldViews.hpp"
-#include <cstdint>
+#include "HudGauge.hpp"
+#include "SoundInf.hpp"
 
 namespace th20 {
 
-char* NativeSoundInfQueuedTrackView::queued_track_name_4b8090() {
-    return reinterpret_cast<char*>(reinterpret_cast<std::uint8_t*>(this) + 0x2444);
+char* SoundInf::queued_track_name() {
+    return queued_track;
 }
 
-AnimationFile* NativeFrontInfMessageFileView::message_file_4b8270() {
-    return *reinterpret_cast<AnimationFile**>(reinterpret_cast<std::uint8_t*>(this) + 0x170);
+AnimationFile* FrontInf::message_animation_file() {
+    return message_file;
 }
 
 } // namespace th20

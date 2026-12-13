@@ -4,7 +4,6 @@
 #include "AnimationFile.hpp"
 #include "DialogueFrameTasks.hpp"
 #include "EnemyController.hpp"
-#include "FrontDialogueFieldViews.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
@@ -361,7 +360,7 @@ std::int32_t Dialogue::execute_frame() {
             break;
         case 19:
             process_graphics.play_front_dialogue_voice_4d9b50(1, current_stage_definition->voice_ids[1]);
-            reinterpret_cast<NativeFrontInfMessageFileView*>(current_front)->message_file_4b8270()->spawn(nullptr, 2, -1, nullptr);
+            current_front->message_animation_file()->spawn(nullptr, 2, -1, nullptr);
             player_table().set_field_1f0(0);
             break;
         case 20: {

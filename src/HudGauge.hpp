@@ -106,6 +106,7 @@ public:
     void resume_animation();
     void reset_transition();
     AnimationFile* front_animation_file();
+    AnimationFile* message_animation_file();
     void ensure_boss_profile_marker();
     void spawn_dialogue_marker();
     void report_spell_result_4b90e0(std::int32_t mode, std::int32_t capture_bonus);

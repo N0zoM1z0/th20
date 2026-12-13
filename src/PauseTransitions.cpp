@@ -3,7 +3,6 @@
 #include "AnimationFile.hpp"
 #include "ClockScalar.hpp"
 #include "DialogueText.hpp"
-#include "FrontDialogueFieldViews.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
@@ -74,7 +73,7 @@ void PauseInf::open_stage_result() {
         front_file = current_front->front_animation_file();
         if (!session.field_70_is_two()) {
             strcpy_s(saved_music_name, 256,
-                reinterpret_cast<NativeSoundInfQueuedTrackView*>(&process_sound)->queued_track_name_4b8090());
+                process_sound.queued_track_name());
             saved_music_time = process_sound.music_elapsed_seconds();
             process_graphics.preload_stage_music(0, "th128_08");
             process_graphics.play_front_dialogue_voice_4d9b50(0, 0);

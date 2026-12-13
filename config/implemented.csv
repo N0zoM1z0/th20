@@ -2595,8 +2595,8 @@ th20::Interpolation<FogValue>::reset_timer
 th20::StageResourceOwner::set_fog
 th20::StageResourceOwner::animation_file
 th20::NativeFrontDialogueReleaseView::release_dialogue
-th20::NativeSoundInfQueuedTrackView::queued_track_name_4b8090
-th20::NativeFrontInfMessageFileView::message_file_4b8270
+th20::SoundInf::queued_track_name
+th20::FrontInf::message_animation_file
 "th20::DiagnosticAllocator::allocate_object<EffectMenuWindowInf,Animation*>"
 th20::EffectMenuWindowInf::EffectMenuWindowInf
 th20::EffectMenuWindowInf::update
