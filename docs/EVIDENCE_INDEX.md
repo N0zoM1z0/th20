@@ -2297,3 +2297,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Actual Card progress-record owner](CARD_PROGRESS_RECORD_OWNER.md) — typed record counters, real array and four complete game callers.
 
 - [Screen flash exact expression](SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md) — natural unsigned conversion and complete callback.
+
+- [WAV chunk traversal](SOUND_WAVE_CHUNK_EXACT.md) — actual byte-header offsets and complete scanner.

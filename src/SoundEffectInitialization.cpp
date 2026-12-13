@@ -54,9 +54,9 @@ using WaveChunkHeader = std::uint32_t;
 
 char* find_wave_chunk(WaveChunkHeader* chunk, const char* tag, std::int32_t* size, std::uint32_t remaining) {
     while (remaining > 0) {
-        *size = chunk[1];
+        *size = *reinterpret_cast<const std::uint32_t*>(&reinterpret_cast<const char*>(chunk)[sizeof(std::uint32_t)]);
         if (std::strncmp(reinterpret_cast<const char*>(chunk), tag, 4) == 0)
-            return reinterpret_cast<char*>(&reinterpret_cast<std::uint64_t*>(chunk)[1]);
+            return &reinterpret_cast<char*>(chunk)[sizeof(std::uint64_t)];
         remaining -= *size + 8;
         chunk = reinterpret_cast<WaveChunkHeader*>(reinterpret_cast<char*>(chunk) + *size + 8);
     }

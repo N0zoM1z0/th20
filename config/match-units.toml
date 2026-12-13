@@ -84090,3 +84090,15 @@ relocations = [
   { offset = 0xe7, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0xfb, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x423540 },
 ]
+
+[units.sound_find_wave_chunk]
+source = "src/SoundEffectInitialization.cpp"
+object = "build/gptweb-sound-factory/SoundEffectInitialization.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::find_wave_chunk"]
+symbol = "?find_wave_chunk@th20@@YAPADPAIPBDPAHI@Z"
+target_address = 0x004283B0
+size = 100
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "_strncmp", target = 0x54fda0 },
+]
