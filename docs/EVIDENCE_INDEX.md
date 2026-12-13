@@ -2168,3 +2168,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [FPS task lifetime and display](FPS_TASK_LIFETIME.md) — native clock owner, factory, draw callback and float text formatting.
 - [Card destruction](CARD_DESTRUCTION.md) — native handle retirement, callbacks and exception cleanup.
 - [Dominant stone class](STONE_ENEMY_DOMINANT_CLASS.md) — active record and four-way charge selection.
+- [Effect script table](EFFECT_SCRIPT_TABLE.md) — full native writable factory bank and unified callback ABI.

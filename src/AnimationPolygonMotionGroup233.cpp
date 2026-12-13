@@ -14,6 +14,7 @@
 #include "Timer.hpp"
 #include "NativePolygonMotionGroup.hpp"
 #include "DiagnosticObjectFactories.hpp"
+#include "EffectParameters.hpp"
 #include <cstddef>
 #include <cstdint>
 #include "NativeAnimationFadeConfig86.hpp"
@@ -114,12 +115,12 @@ extern template NativePolygonMotionGroup* DiagnosticAllocator::allocate_object<
     NativePolygonMotionGroup, Animation*>(const char*, Animation*);
 
 std::int32_t __cdecl configure_polygon_group_45fd10(
-        std::uint32_t handle, const NativePolygonGroupOptions* options,
+        Animation* animation, const EffectParameters* parameters,
         std::int32_t value) {
     NativePolygonMotionGroup* group = process_allocator->allocate_object<
         NativePolygonMotionGroup, Animation*>(
             reinterpret_cast<const char*>(native_polygon_type_marker_56ee68),
-            reinterpret_cast<Animation*>(handle));
-    return group->configure_group_45fb60(*options,value);
+            animation);
+    return group->configure_group_45fb60(*reinterpret_cast<const NativePolygonGroupOptions*>(parameters),value);
 }
 } // namespace th20

@@ -21303,7 +21303,7 @@ symbol = "?spawn_effect@EffectInf@@QAE?AUAnimationHandle@th20@@HABUEffectParamet
 target_address = 0x0049DB70
 size = 227
 relocations = [
-  { offset = 0x10, type = "DIR32", symbol = "?native_effect_scripts@th20@@3QBUEffectScriptSpec@1@B", target = 0x005AFAB8 },
+  { offset = 0x10, type = "DIR32", symbol = "?native_effect_scripts@th20@@3PAUEffectScriptSpec@1@A", target = 0x005AFAA0 },
   { offset = 0x1B, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x23, type = "REL32", symbol = "?clear_animation_handle_value@th20@@YIXAAUAnimationHandle@1@@Z", target = 0x0049DA50 },
   { offset = 0x51, type = "REL32", symbol = "??A?$array@PAVAnimationFile@th20@@$02@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x00414580 },
@@ -21336,7 +21336,7 @@ symbol = "?spawn_effect_variant@EffectInf@@QAE?AUAnimationHandle@th20@@HPBUEffec
 target_address = 0x0049DCF0
 size = 202
 relocations = [
-  { offset = 0x10, type = "DIR32", symbol = "?native_effect_scripts@th20@@3QBUEffectScriptSpec@1@B", target = 0x005AFAB8 },
+  { offset = 0x10, type = "DIR32", symbol = "?native_effect_scripts@th20@@3PAUEffectScriptSpec@1@A", target = 0x005AFAA0 },
   { offset = 0x1B, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x23, type = "REL32", symbol = "?clear_animation_handle_value@th20@@YIXAAUAnimationHandle@1@@Z", target = 0x0049DA50 },
   { offset = 0x51, type = "REL32", symbol = "??A?$array@PAVAnimationFile@th20@@$02@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x00414580 },
@@ -25399,7 +25399,7 @@ source = "src/AnimationPolygonMotionGroup233.cpp"
 object = "build/gpt61-player-state-canonical/AnimationPolygonMotionGroup233.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::configure_polygon_group_45fd10"]
-symbol = "?configure_polygon_group_45fd10@th20@@YAHIPBUNativePolygonGroupOptions@1@H@Z"
+symbol = "?configure_polygon_group_45fd10@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
 target_address = 0x0045FD10
 size = 47
 relocations = [
@@ -26326,7 +26326,7 @@ source = "src/AnimationRibbonConfigWrapper47.cpp"
 object = "build/core920-canonical/AnimationRibbonConfigWrapper47.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::configure_ribbon_group_45ec70"]
-symbol = "?configure_ribbon_group_45ec70@th20@@YAHIPBUNativeRibbonGroupOptions@1@H@Z"
+symbol = "?configure_ribbon_group_45ec70@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
 target_address = 0x0045EC70
 size = 47
 relocations = [
@@ -26652,7 +26652,7 @@ source = "src/AnimationRibbonSoloConfigWrapper47.cpp"
 object = "build/core933-canonical/AnimationRibbonSoloConfigWrapper47.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::configure_ribbon_solo_group_45dc70"]
-symbol = "?configure_ribbon_solo_group_45dc70@th20@@YAHIPBUNativeRibbonSoloGroupOptions@1@H@Z"
+symbol = "?configure_ribbon_solo_group_45dc70@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
 target_address = 0x0045DC70
 size = 47
 relocations = [
@@ -26863,7 +26863,7 @@ source = "src/AnimationRibbonTrailGrayWrapper47.cpp"
 object = "build/core942-canonical/AnimationRibbonTrailGrayWrapper47.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_trail_gray_45e520"]
-symbol = "?create_trail_gray_45e520@th20@@YAHIPBUVector3@1@H@Z"
+symbol = "?create_trail_gray_45e520@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
 target_address = 0x0045E520
 size = 47
 relocations = [
@@ -26878,7 +26878,7 @@ source = "src/AnimationRibbonTrailPinkWrapper49.cpp"
 object = "build/core942-canonical/AnimationRibbonTrailPinkWrapper49.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_trail_pink_45e550"]
-symbol = "?create_trail_pink_45e550@th20@@YAHIPBUVector3@1@H@Z"
+symbol = "?create_trail_pink_45e550@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
 target_address = 0x0045E550
 size = 49
 relocations = [
@@ -27039,7 +27039,7 @@ source = "src/AnimationParticleGridCreate47.cpp"
 object = "build/core949-canonical/AnimationParticleGridCreate47.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_particle_grid_45d000"]
-symbol = "?create_particle_grid_45d000@th20@@YAHIPBUVector3@1@H@Z"
+symbol = "?create_particle_grid_45d000@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
 target_address = 0x0045D000
 size = 47
 relocations = [

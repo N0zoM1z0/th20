@@ -2,6 +2,7 @@
 // 1024 preallocated 72-byte EffectRequest records and copies 56-byte payload.
 // Request+8 is the optional live Animation* (not a strategy number).
 #include "ItemResourceOwners.hpp"
+#include "EffectScriptTable.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "Animation.hpp"
 #include <cstring>
@@ -50,18 +51,6 @@ std::int32_t EffectInf::process_queued_effects() {
 }
 
 namespace th20 {
-// Original +0x005AFAB8 table: native 0x20-byte records with observed
-// signed file/script indices and an optional cdecl effect setup callback.
-// The remaining 24 bytes of each actual record are not yet classified.
-using EffectInitCallback = void (*)(Animation*,const EffectParameters*,std::int32_t);
-struct EffectScriptSpec {
-    std::int16_t file_index;
-    std::int16_t script_index;
-    EffectInitCallback callback;
-    std::uint8_t as_yet_untyped_record_words[24];
-};
-static_assert(sizeof(EffectScriptSpec)==0x20);
-extern const EffectScriptSpec native_effect_scripts[];
 void __fastcall clear_animation_handle_value(AnimationHandle& value);
 
 
@@ -71,7 +60,7 @@ using namespace th20;
 
 AnimationHandle EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
                                          Animation* existing_animation) {
-    const EffectScriptSpec* spec = &native_effect_scripts[kind];
+    const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
     AnimationHandle result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {
@@ -103,7 +92,7 @@ using namespace th20;
 
 AnimationHandle EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
                                                  Animation* existing_animation) {
-    const EffectScriptSpec* spec = &native_effect_scripts[kind];
+    const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
     AnimationHandle result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {

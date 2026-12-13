@@ -38,3 +38,4 @@ th20::trophy_unlocked_caption,0x005B0AA8,data
 th20::shot_init_callbacks,0x00573178,data
 th20::shot_update_callbacks,0x00573200,data
 th20::shot_hit_callbacks,0x00573248,data
+th20::native_effect_scripts,0x005AFAA0,data
