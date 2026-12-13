@@ -3636,3 +3636,6 @@ ReplayInf::begin_stage
 PlayerInf::apply_player_hit
 th20::WeaponStoneInfo::set_phase
 PlayerInf::set_field_2204
+th20::Graphics::fail_load
+th20::Graphics::finish_load
+th20::Graphics::fade_music

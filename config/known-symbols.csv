@@ -2063,3 +2063,6 @@ address,name,module,confidence,evidence
 0x004F86F0,PlayerInf::apply_player_hit,PlayerInf,high,docs/PLAYER_HIT_ENTRY.md
 0x004FFEC0,th20::WeaponStoneInfo::set_phase,WeaponStoneInfo,high,docs/PLAYER_HIT_ENTRY.md
 0x004FFD00,PlayerInf::set_field_2204,PlayerInf,high,docs/PLAYER_HIT_ENTRY.md
+0x004D94E0,th20::Graphics::fail_load,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
+0x004D95B0,th20::Graphics::finish_load,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
+0x004D99D0,th20::Graphics::fade_music,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md

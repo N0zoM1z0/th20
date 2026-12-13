@@ -92,7 +92,7 @@ struct Graphics : NativeGraphicsModeAction {
     void reset_view_selection();
     std::int32_t preload_stage_music(std::int32_t index, const char* filename);
     // Queues a music fade over SECONDS (0x004D99D0).
-    void fade_music(float seconds);
+    std::int32_t fade_music(float seconds);
     void finish_load();
     void request_scene(std::int32_t scene);
     void bail_out_4d9e30();
