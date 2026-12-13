@@ -38,8 +38,8 @@ update. All 46 scoped units and owned RTTI/EH contributions pass.
 
 The [Front transition retirement](FRONT_TRANSITION_RETIREMENT.md) is exact
 (568 bytes). The [Enemy controller frame](ENEMY_CONTROLLER_FRAME.md)
-is source-present without exact credit; its three genuine helper bodies
-match. The unused native local counter is not fabricated in maintained C++.
+now matches its 734-byte update and iterator unwind, preserving the actual
+frame-local visited-enemy tally and its three exact helper bodies.
 
 The [Trophy resource initializer](TROPHY_RESOURCE_INITIALIZE.md) matches
 1,308 bytes plus the 208-byte array allocator, including both unwind
@@ -84,7 +84,7 @@ the allocator remains source-present without exact credit.
 The [Enemy controller startup](ENEMY_CONTROLLER_STARTUP.md) and
 [native lifetime](ENEMY_CONTROLLER_LIFETIME.md) now match the scene
 factory, initializer, callback gates, destructor and allocation.
-The unused-counter frame and unused-parameter reset remain nonexact.
+The unused-parameter reset remains nonexact.
 
 The [PlayerShot initializer and callbacks](PLAYER_SHOT_INITIALIZATION_SOURCE.md)
 are now maintained source. The complete 2,972-byte diagnostic comparison

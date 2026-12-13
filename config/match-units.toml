@@ -81977,3 +81977,54 @@ target_address = 0x004777C0
 size = 47
 relocations = [
 ]
+
+[units.enemy_controller_update]
+source = "src/EnemyControllerFrame.cpp"
+object = "build/gptweb-enemy-controller/EnemyControllerFrame.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["EnemyCtrlInf::update"]
+symbol = "?update@EnemyCtrlInf@@QAEHXZ"
+target_address = 0x004A5040
+size = 734
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?update@EnemyCtrlInf@@QAEHXZ", target = 0x56974d },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x37, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x5c0028 },
+  { offset = 0x3c, type = "REL32", symbol = "?select_view@AnimationPoolOwner@th20@@QAEXH@Z", target = 0x4776a0 },
+  { offset = 0x83, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x461070 },
+  { offset = 0xa0, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x429420 },
+  { offset = 0xb7, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x423590 },
+  { offset = 0xdb, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
+  { offset = 0xf2, type = "REL32", symbol = "??LTimer@th20@@QBEHH@Z", target = 0x472040 },
+  { offset = 0x116, type = "REL32", symbol = "??KTimer@th20@@QBEHH@Z", target = 0x4a3f00 },
+  { offset = 0x127, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x5c06a4 },
+  { offset = 0x12c, type = "REL32", symbol = "?set_phase_time@FrontInf@th20@@QAEXHH@Z", target = 0x4ab5b0 },
+  { offset = 0x143, type = "REL32", symbol = "?__autoclassinit2@?$IntrusiveIterator@VEnemyInf@@@th20@@QAEXI@Z", target = 0x40c080 },
+  { offset = 0x14f, type = "REL32", symbol = "?begin@?$IntrusiveList@VEnemyInf@@@th20@@QAE?AV?$IntrusiveIterator@VEnemyInf@@@2@XZ", target = 0x412280 },
+  { offset = 0x15e, type = "REL32", symbol = "?end@?$IntrusiveList@VEnemyInf@@@th20@@QAEPAV?$IntrusiveIterator@VEnemyInf@@@2@XZ", target = 0x412540 },
+  { offset = 0x16b, type = "REL32", symbol = "?advance@?$IntrusiveIterator@VEnemyInf@@@th20@@QAEAAV12@XZ", target = 0x411c30 },
+  { offset = 0x178, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VEnemyInf@@@th20@@QBE_NPBV12@@Z", target = 0x411bb0 },
+  { offset = 0x18b, type = "REL32", symbol = "?get@?$IntrusiveIterator@VEnemyInf@@@th20@@QAEPAV?$IntrusiveLink@VEnemyInf@@@2@XZ", target = 0x40c300 },
+  { offset = 0x196, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VEnemyInf@@@th20@@QAEAAPAVEnemyInf@@XZ", target = 0x40f160 },
+  { offset = 0x1ae, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VEnemyInf@@@th20@@QAEAAPAVEnemyInf@@XZ", target = 0x40f160 },
+  { offset = 0x1b5, type = "REL32", symbol = "?tick@EnemyInf@@QAEHXZ", target = 0x4a8760 },
+  { offset = 0x1c1, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VEnemyInf@@@th20@@QAEAAPAVEnemyInf@@XZ", target = 0x40f160 },
+  { offset = 0x1ce, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x5b8894 },
+  { offset = 0x1d3, type = "REL32", symbol = "??$release_referenced_object@VEnemyInf@@@DiagnosticAllocator@th20@@QAEXABQAVEnemyInf@@@Z", target = 0x4a2720 },
+  { offset = 0x1de, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VEnemyInf@@@th20@@QAEAAPAVEnemyInf@@XZ", target = 0x40f160 },
+  { offset = 0x212, type = "REL32", symbol = "??1?$IntrusiveIterator@VEnemyInf@@@th20@@QAE@XZ", target = 0x411b00 },
+  { offset = 0x218, type = "REL32", symbol = "?stone_enemy_controller@th20@@YAPAUStoneEnemyController@1@XZ", target = 0x513dd0 },
+  { offset = 0x21f, type = "REL32", symbol = "?update@StoneEnemyController@th20@@QAEXXZ", target = 0x5120d0 },
+  { offset = 0x22e, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
+  { offset = 0x235, type = "REL32", symbol = "?clock_scale_value@PlayerInf@@QBEMXZ", target = 0x4aaa40 },
+  { offset = 0x244, type = "DIR32", symbol = "__real@3f8147ae", target = 0x56e730 },
+  { offset = 0x254, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
+  { offset = 0x261, type = "REL32", symbol = "?set_entity_flag5@PlayerInf@@QAEXI@Z", target = 0x4ab850 },
+  { offset = 0x272, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
+  { offset = 0x27f, type = "REL32", symbol = "?set_entity_flag5@PlayerInf@@QAEXI@Z", target = 0x4ab850 },
+  { offset = 0x28e, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
+  { offset = 0x29a, type = "DIR32", symbol = "__real@3f800000", target = 0x56c8cc },
+  { offset = 0x2a7, type = "REL32", symbol = "?set_clock_scale@PlayerInf@@QAEXM@Z", target = 0x4ab590 },
+  { offset = 0x2bc, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x423540 },
+  { offset = 0x2d6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]

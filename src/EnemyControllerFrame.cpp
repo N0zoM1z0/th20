@@ -23,6 +23,8 @@ using namespace th20;
 
 std::int32_t EnemyCtrlInf::update() {
     current_animation_pool->select_view(player_index);
+    // Original frame-local tally of visited enemies; the release build does not consume it.
+    std::int32_t processed_enemies = 0;
     data.field_9c = 0;
     data.field_a0 = 0;
     if (field_cc > 0) {
@@ -44,6 +46,7 @@ std::int32_t EnemyCtrlInf::update() {
             } else {
                 link->node_access()->state.flags.word_04 &= ~4u;
             }
+            ++processed_enemies;
         }
     }
     { stone_enemy_controller()->update(); }

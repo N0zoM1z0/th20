@@ -8,12 +8,20 @@ enemies clear state bit 2. After the iteration it updates the Stone
 controller, sets Player entity bit 5 from the accumulated clock scale,
 restores that scale to one, and advances the controller timer.
 
-The native 734-byte member increments a local counter at 0x004A5239
-initialized at 0x004A5080, but never reads it outside the increment.
-The maintained natural source does not invent a use for that counter.
-Its 715-byte contribution preserves the observed meaningful operations,
-and is source-present without exact credit. The original signed phase
-count at +0xCC is now represented as signed.
+The 734-byte native member also initializes a frame-local tally at 0x004A5080
+and increments it at 0x004A5239 on both the removal and survivor paths, before
+advancing the iterator. The complete flow establishes that this is a count
+of visited enemies, not a count of survivors or an additional controller
+field. No subsequent instruction reads the tally outside its own increment.
+The maintained C++ retains that actual original loop bookkeeping without
+inventing a later consumer. This is the observed initialization and increment,
+not an extra local introduced to tune unrelated stack slots.
+
+The complete body now matches all 734 bytes and 40 relocations. The
+iterator cleanup text at 0x00569740 (52 bytes) and its unwind table and
+FuncInfo at 0x005AAA04 (44 bytes) also match. The original signed phase
+count at +0xCC remains signed. The older 715-byte source omitted the tally
+and is superseded.
 
 The 23-byte Timer division at 0x004A3F00, 39-byte Player entity flag
 setter at 0x004AB850, and 103-byte referenced enemy release template
