@@ -2247,3 +2247,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Game position and range leaves](ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md) — native game accessors and sentinel protocol.
 
 - [CP932 format codec origins](ORIGIN_STL_CP932_FORMAT_CODEC_REVIEW.md) — native legacy multibyte prefix measurement and codec initialization.
+
+- [Compiler memberwise lifetime contributions](ORIGIN_COMPILER_MEMBERWISE_LIFETIME_REVIEW.md) — actual implicit/defaulted copy, move and destruction bodies.
