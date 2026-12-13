@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <cstddef>
 namespace th20 {
 // The native time pair is exactly two 32-bit words. The 113B parent
 // copies these fields directly; leaf builders use a distinct 8-byte
@@ -18,9 +19,12 @@ struct NativeFrameDeviceClockView {
     double set_time_28(double value);
     NativeFrameTimePair* frame_pipeline_4ac0e0();
     float replay_slowdown();
+    float estimated_fps() const;
 
     std::uint8_t unresolved_00[0x28];
     double time_28, time_30;
+    float estimated_fps_value;
 };
+static_assert(offsetof(NativeFrameDeviceClockView, estimated_fps_value) == 0x38);
 extern NativeFrameDeviceClockView* native_frame_device_5c4a00;
 }

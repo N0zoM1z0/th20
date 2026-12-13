@@ -13,6 +13,10 @@ Both [Line and Infinite Laser rectangle counters](LASER_LINEAR_RECTANGLE_HITS_FR
 
 The [Replay rate display and music seek](REPLAY_RATE_OVERLAY.md) are newly exact (327 bytes). The update overlay and PlayerTable frame-count clamp now match as well (367 bytes).
 
+The [Replay frame callbacks](REPLAY_FRAME_CALLBACKS.md) are now ordinary
+canonical C++: playback (1,019 bytes), recording (606), stop query (25),
+and auxiliary writer (109). The clock getter folds into an existing body.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)
@@ -21,8 +25,7 @@ The [Replay rate display and music seek](REPLAY_RATE_OVERLAY.md) are newly exact
   for the proof and the broader Enemy/EnemyID and `std::function` migration.
 - `.analysis/gpt62-player-load/next-owner.md` has the matched 1,620-byte
   `PlayerInf` initializer and lifetime; its global-owner alias affects shared
-  declarations. `.analysis/gpt62-replay-read/next-owner.md` has the matched
-  replay frame callbacks and the open enable/lifetime path at `0x00508F70`.
+  declarations. `.analysis/gpt62-replay-read/next-owner.md` has the open replay enable/lifetime path at `0x00508F70`.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.

@@ -3302,3 +3302,7 @@ th20::ReplayRecord::draw_overlay
 th20::SoundInf::seek_music
 th20::ReplayRecord::update_overlay
 th20::PlayerTable::clamped_field_1f0
+th20::ReplayRecord::play_frame
+th20::ReplayRecord::record_frame
+th20::ReplayRecord::playback_stopped
+th20::ReplayInputChunk::append_auxiliary

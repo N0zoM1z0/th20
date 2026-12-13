@@ -100,6 +100,7 @@ public:
     std::int32_t buttons_size();
     std::int32_t auxiliary_size();
     std::int32_t serialized_size();
+    std::int32_t append_auxiliary(std::uint8_t amount);
     std::int32_t append_buttons(std::uint16_t first, std::uint16_t second, std::uint16_t third);
 };
 static_assert(offsetof(ReplayInputChunk, auxiliary) == 0x34bc0);
@@ -150,6 +151,7 @@ struct ReplayRecord : TaskInfo {
     const char* source_path();
     std::int32_t read_file(const char* filename);
     std::int32_t initialize(std::int32_t mode, const char* filename);
+    std::uint32_t playback_stopped();
     std::int32_t play_frame();
     std::int32_t record_frame();
     std::int32_t update_overlay();

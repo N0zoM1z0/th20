@@ -1729,3 +1729,7 @@ address,name,module,confidence,evidence
 0x004E68C0,th20::SoundInf::seek_music,SoundInf,high,docs/REPLAY_RATE_OVERLAY.md; locked MSVC and complete canonical relocation replay
 0x005081E0,th20::ReplayRecord::update_overlay,ReplayRecord,high,docs/REPLAY_RATE_OVERLAY.md
 0x0050A050,th20::PlayerTable::clamped_field_1f0,PlayerTable,high,docs/REPLAY_RATE_OVERLAY.md
+0x00507B70,th20::ReplayRecord::play_frame,ReplayRecord,high,docs/REPLAY_FRAME_CALLBACKS.md
+0x00507F80,th20::ReplayRecord::record_frame,ReplayRecord,high,docs/REPLAY_FRAME_CALLBACKS.md
+0x004E6790,th20::ReplayRecord::playback_stopped,ReplayRecord,high,docs/REPLAY_FRAME_CALLBACKS.md
+0x00509EE0,th20::ReplayInputChunk::append_auxiliary,ReplayInputChunk,high,docs/REPLAY_FRAME_CALLBACKS.md

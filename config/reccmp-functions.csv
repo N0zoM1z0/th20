@@ -3304,3 +3304,7 @@ th20::ReplayRecord::draw_overlay,0x00508360,FUNCTION
 th20::SoundInf::seek_music,0x004E68C0,FUNCTION
 th20::ReplayRecord::update_overlay,0x005081E0,function
 th20::PlayerTable::clamped_field_1f0,0x0050A050,function
+th20::ReplayRecord::play_frame,0x00507B70,function
+th20::ReplayRecord::record_frame,0x00507F80,function
+th20::ReplayRecord::playback_stopped,0x004E6790,function
+th20::ReplayInputChunk::append_auxiliary,0x00509EE0,function
