@@ -10,10 +10,10 @@ public:
     th20::AnimationHandle phase_animation;
     th20::Timer phase_timer, secondary_timer;
     th20::Vector3 center;
-    float radius;
+    float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
 
-    StoneGreenReimu2Inf() noexcept;
+    StoneGreenReimu2Inf() = default;
     void reset() override;
     void shoot_main(int, int, int) override;
     void shoot_focused(int, int, int) override;
@@ -21,17 +21,12 @@ public:
     const th20::Vector2* focused_offset(int, int) override;
     const th20::Vector2* unfocused_offset(int, int) override;
     void initialize_passive() override;
-    void update_passive() override;
     int script_variant() override;
     void start_phase() override;
     int update_phase() override;
     int end_phase() override;
     int cancel_phase() override;
     const th20::Vector3* phase_position() override;
-    int shot_script_index() override;
-    std::uint8_t phase_active() override;
-    bool unfocused_shooting() override;
-    bool focused_shooting() override;
     std::uint8_t passive_active() override;
 };
 
@@ -39,11 +34,11 @@ class StoneGreenMarisa2Inf : public th20::Weapon {
 public:
     th20::AnimationHandle phase_animation;
     th20::Timer phase_timer, secondary_timer;
-    float radius;
+    float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
     th20::Vector3 center;
 
-    StoneGreenMarisa2Inf() noexcept;
+    StoneGreenMarisa2Inf() = default;
     void reset() override;
     void shoot_main(int, int, int) override;
     void shoot_focused(int, int, int) override;
@@ -51,17 +46,12 @@ public:
     const th20::Vector2* focused_offset(int, int) override;
     const th20::Vector2* unfocused_offset(int, int) override;
     void initialize_passive() override;
-    void update_passive() override;
     int script_variant() override;
     void start_phase() override;
     int update_phase() override;
     int end_phase() override;
     int cancel_phase() override;
     const th20::Vector3* phase_position() override;
-    int shot_script_index() override;
-    std::uint8_t phase_active() override;
-    bool unfocused_shooting() override;
-    bool focused_shooting() override;
     std::uint8_t passive_active() override;
 };
 

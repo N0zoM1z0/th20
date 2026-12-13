@@ -18,7 +18,7 @@ template<class T> struct Interpolation {
     Timer timer;
     std::int32_t duration, mode;
 
-    Interpolation();
+    Interpolation() noexcept(std::is_same_v<T, float>);
     // Advance positive durations, then sample; zero duration returns an endpoint.
     T sample();
     // Evaluate without advancing or clamping the timer. Only float/byte native

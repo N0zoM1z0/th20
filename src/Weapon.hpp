@@ -43,7 +43,7 @@ public:
     std::uint32_t field_10;
     Timer timer_14,timer_24;
     std::uint8_t active,passive;
-    Weapon() noexcept;
+    Weapon();
     ~Weapon();
     void set_passive(std::uint8_t value);
     void set_role(std::int32_t value);

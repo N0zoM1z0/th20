@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-template<class T> Interpolation<T>::Interpolation()
+template<class T> Interpolation<T>::Interpolation() noexcept(std::is_same_v<T, float>)
     : start(), end(), tangent_start(), tangent_end(), current(),
       timer(), duration(0), mode(0) {}
 

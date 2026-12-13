@@ -61,6 +61,7 @@ struct AnimationHandle {
     void set_flag0_recursively();
     void clear_flag0_recursively();
     void clear_flag_4b4_recursively();
+    void set_flag_4b4_recursively();
 };
 
 static_assert(sizeof(AnimationHandle) == 4);

@@ -1,6 +1,6 @@
 #include "Weapon.hpp"
 namespace th20 {
-Weapon::Weapon() noexcept:stone_id(0),field_08(0),role(0),field_10(1),active(0),passive(0) {}
+Weapon::Weapon():stone_id(0),field_08(0),role(0),field_10(1),active(0),passive(0) {}
 // The original destructor is nonvirtual and only restores the base vptr.
 // Both actual Timer subobjects are trivial to destroy.
 Weapon::~Weapon() {}
