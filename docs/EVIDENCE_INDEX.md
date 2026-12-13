@@ -2150,3 +2150,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Shared stone weapon behavior](WEAPON_BASE_BEHAVIOR.md) — native phase duration, base virtual members and shooting gates.
 - [Green second-variant stone lifetime](STONE_GREEN_SECOND_LIFETIME.md) — native constructors, allocation, factories, shared virtual behavior and both derived vtables.
 - [Green first-variant stone lifetime and phase](STONE_GREEN_FIRST_PHASE.md) — both native factories, option movement and strict-floating-point phase update.
+- [Blue second-variant stone lifetime and phase](STONE_BLUE_SECOND_PHASE.md) — native concrete owners, factory, phase starts and shared update.

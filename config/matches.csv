@@ -1316,7 +1316,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00532970,th20::WeaponStoneInfo::~WeaponStoneInfo,274,matching,100.00,weapon_stone_destructor,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md; fresh locked MSVC build and complete canonical relocation replay
 0x00534DD0,th20::scene_resources::create_weapon_stone,82,matching,100.00,weapon_stone_create,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md; fresh locked MSVC build and complete canonical relocation replay
 0x004C9DB0,th20::LaserController::cancel_in_rectangle,338,matching,100.00,laser_cancel_rectangle,GPT61/LASER-RECTANGLE-01; docs/LASER_RECTANGLE_CANCELLATION_EXACT.md; fresh locked build and complete canonical replay
-0x005307E0,th20::StoneBlueReimu2Inf::update_phase,493,matching,100.00,stone_blue_reimu2_update_phase,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md; fresh locked build and complete canonical replay
+0x005307E0,StoneBlueReimu2Inf::update_phase,493,matching,100.00,stone_blue_reimu2_update_phase,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md; fresh locked build and complete canonical replay
 0x00536280,th20::StoneYellowReimu2Inf::update_phase,726,matching,100.00,stone_yellow_reimu2_phase,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00535C50,th20::StoneYellowReimu2Inf::update_phase::<lambda>::operator(),75,matching,100.00,stone_yellow_reimu2_phase_callback,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00536610,th20::StoneYellowReimu2Inf::update_unfocused_options,513,matching,100.00,stone_yellow_reimu2_unfocused_options,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
@@ -2962,3 +2962,16 @@ address,name,size,status,match_percent,unit,evidence
 0x00531400,StoneGreenReimuInf::initialize_passive,87,matching,100.00,green_first_initialize_passive,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531460,StoneGreenReimuInf::start_phase,236,matching,100.00,green_first_start_phase,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531150,StoneGreenReimuInf::start_phase::animation_callback,137,matching,100.00,green_first_animation_callback,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005306A0,StoneBlueReimu2Inf::StoneBlueReimu2Inf,53,matching,100.00,blue_reimu2_construct,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530B90,StoneBlueMarisa2Inf::StoneBlueMarisa2Inf,53,matching,100.00,blue_marisa2_construct,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530610,th20::DiagnosticAllocator::allocate_object<StoneBlueReimu2Inf>,135,matching,100.00,blue_reimu2_allocate,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530B00,th20::DiagnosticAllocator::allocate_object<StoneBlueMarisa2Inf>,135,matching,100.00,blue_marisa2_allocate,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530AE0,th20::create_blue_2_reimu_weapon,21,matching,100.00,blue_reimu2_create,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530C90,th20::create_blue_2_marisa_weapon,21,matching,100.00,blue_marisa2_create,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530A00,StoneBlueReimu2Inf::start_phase,189,matching,100.00,blue_reimu2_start_phase,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530BD0,StoneBlueMarisa2Inf::start_phase,189,matching,100.00,blue_marisa2_start_phase,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530700,StoneBlueReimu2Inf::reset,78,matching,100.00,blue_second_reset,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530750,StoneBlueReimu2Inf::shoot_main,140,matching,100.00,blue_second_shoot_main,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005309D0,StoneBlueReimu2Inf::initialize_passive,37,matching,100.00,blue_second_initialize_passive,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005306E0,StoneBlueReimu2Inf::end_phase,32,matching,100.00,blue_second_end_phase,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00530AC0,StoneBlueReimu2Inf::cancel_phase,24,matching,100.00,blue_second_cancel_phase,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay

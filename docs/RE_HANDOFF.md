@@ -101,6 +101,10 @@ The [green first-variant stone lifetime and phase](STONE_GREEN_FIRST_PHASE.md)
 now match both constructors, factories, phase start/update, option motion
 and shared callbacks. All four green concrete types have maintained factories.
 
+The [blue second-variant stones](STONE_BLUE_SECOND_PHASE.md) now have
+maintained global owners, factories and phase implementations. Both
+493-byte update copies and the derived vtables match.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

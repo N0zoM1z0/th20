@@ -1953,3 +1953,16 @@ address,name,module,confidence,evidence
 0x00531400,StoneGreenReimuInf::initialize_passive,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x00531460,StoneGreenReimuInf::start_phase,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x00531150,StoneGreenReimuInf::start_phase::animation_callback,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x005306A0,StoneBlueReimu2Inf::StoneBlueReimu2Inf,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530B90,StoneBlueMarisa2Inf::StoneBlueMarisa2Inf,StoneBlueMarisa2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530610,th20::DiagnosticAllocator::allocate_object<StoneBlueReimu2Inf>,DiagnosticAllocator,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530B00,th20::DiagnosticAllocator::allocate_object<StoneBlueMarisa2Inf>,DiagnosticAllocator,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530AE0,th20::create_blue_2_reimu_weapon,create_blue_2_reimu_weapon,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530C90,th20::create_blue_2_marisa_weapon,create_blue_2_marisa_weapon,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530A00,StoneBlueReimu2Inf::start_phase,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530BD0,StoneBlueMarisa2Inf::start_phase,StoneBlueMarisa2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530700,StoneBlueReimu2Inf::reset,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530750,StoneBlueReimu2Inf::shoot_main,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x005309D0,StoneBlueReimu2Inf::initialize_passive,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x005306E0,StoneBlueReimu2Inf::end_phase,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x00530AC0,StoneBlueReimu2Inf::cancel_phase,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md

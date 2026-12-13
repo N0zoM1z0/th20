@@ -47574,8 +47574,8 @@ relocations = [
 source = "src/StoneBlueReimu2Phase.cpp"
 object = "build/gpt61-weapon-concrete/Blue2Phase.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::StoneBlueReimu2Inf::update_phase"]
-symbol = "?update_phase@StoneBlueReimu2Inf@th20@@UAEHXZ"
+functions = ["StoneBlueReimu2Inf::update_phase"]
+symbol = "?update_phase@StoneBlueReimu2Inf@@UAEHXZ"
 target_address = 0x005307E0
 size = 493
 relocations = [
@@ -79143,4 +79143,205 @@ relocations = [
   { offset = 0x58, type = "DIR32", symbol = "?front_hide_y_56fb80@th20@@3MB", target = 0x0056FB80 },
   { offset = 0x62, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
   { offset = 0x7D, type = "REL32", symbol = "?set_scale@Animation@th20@@QAEXMM@Z", target = 0x00470E50 },
+]
+
+[units.blue_reimu2_construct]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::StoneBlueReimu2Inf"]
+symbol = "??0StoneBlueReimu2Inf@@QAE@XZ"
+target_address = 0x005306A0
+size = 53
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7StoneBlueReimu2Inf@@6B@", target = 0x00575958 },
+  { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+]
+
+[units.blue_marisa2_construct]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueMarisa2Inf::StoneBlueMarisa2Inf"]
+symbol = "??0StoneBlueMarisa2Inf@@QAE@XZ"
+target_address = 0x00530B90
+size = 53
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0x14, type = "DIR32", symbol = "??_7StoneBlueMarisa2Inf@@6B@", target = 0x00575A24 },
+  { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+]
+
+[units.blue_reimu2_allocate]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StoneBlueReimu2Inf>"]
+symbol = "??$allocate_object@VStoneBlueReimu2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneBlueReimu2Inf@@PBD@Z"
+target_address = 0x00530610
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStoneBlueReimu2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneBlueReimu2Inf@@PBD@Z", target = 0x0056B034 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x56, type = "REL32", symbol = "??0StoneBlueReimu2Inf@@QAE@XZ", target = 0x005306A0 },
+]
+
+[units.blue_marisa2_allocate]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<StoneBlueMarisa2Inf>"]
+symbol = "??$allocate_object@VStoneBlueMarisa2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneBlueMarisa2Inf@@PBD@Z"
+target_address = 0x00530B00
+size = 135
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??$allocate_object@VStoneBlueMarisa2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneBlueMarisa2Inf@@PBD@Z", target = 0x0056B034 },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2B, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x4B, type = "REL32", symbol = "_memset", target = 0x00544760 },
+  { offset = 0x56, type = "REL32", symbol = "??0StoneBlueMarisa2Inf@@QAE@XZ", target = 0x00530B90 },
+]
+
+[units.blue_reimu2_create]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_blue_2_reimu_weapon"]
+symbol = "?create_blue_2_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+target_address = 0x00530AE0
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?blue_reimu2_allocation_label@th20@@3QBDB", target = 0x005759D0 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneBlueReimu2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneBlueReimu2Inf@@PBD@Z", target = 0x00530610 },
+]
+
+[units.blue_marisa2_create]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_blue_2_marisa_weapon"]
+symbol = "?create_blue_2_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+target_address = 0x00530C90
+size = 21
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?blue_marisa2_allocation_label@th20@@3QBDB", target = 0x00575AA0 },
+  { offset = 0xA, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xF, type = "REL32", symbol = "??$allocate_object@VStoneBlueMarisa2Inf@@$$V@DiagnosticAllocator@th20@@QAEPAVStoneBlueMarisa2Inf@@PBD@Z", target = 0x00530B00 },
+]
+
+[units.blue_reimu2_start_phase]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::start_phase"]
+symbol = "?start_phase@StoneBlueReimu2Inf@@UAEXXZ"
+target_address = 0x00530A00
+size = 189
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x14, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x20, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x32, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x3D, type = "DIR32", symbol = "?native_screen_height_448_56d7c0@th20@@3MB", target = 0x0056D7C0 },
+  { offset = 0x6A, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x72, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x7C, type = "REL32", symbol = "?animation_file_ref@PlayerInf@@QBEPAVAnimationFile@th20@@XZ", target = 0x00421810 },
+  { offset = 0x97, type = "DIR32", symbol = "$SG84740", target = 0x0056FB8C },
+  { offset = 0xA3, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0xB5, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.blue_marisa2_start_phase]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueMarisa2Inf::start_phase"]
+symbol = "?start_phase@StoneBlueMarisa2Inf@@UAEXXZ"
+target_address = 0x00530BD0
+size = 189
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x14, type = "REL32", symbol = "?weapon_phase_duration@th20@@YAHXZ", target = 0x00534260 },
+  { offset = 0x20, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x32, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x3D, type = "DIR32", symbol = "?native_screen_height_448_56d7c0@th20@@3MB", target = 0x0056D7C0 },
+  { offset = 0x6A, type = "REL32", symbol = "??0Vector3@th20@@QAE@MMM@Z", target = 0x00422DD0 },
+  { offset = 0x72, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x7C, type = "REL32", symbol = "?animation_file_ref@PlayerInf@@QBEPAVAnimationFile@th20@@XZ", target = 0x00421810 },
+  { offset = 0x97, type = "DIR32", symbol = "$SG84746", target = 0x0056FB24 },
+  { offset = 0xA3, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0xB5, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.blue_second_reset]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::reset"]
+symbol = "?reset@StoneBlueReimu2Inf@@UAEXXZ"
+target_address = 0x00530700
+size = 78
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x2E, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x3B, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+]
+
+[units.blue_second_shoot_main]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::shoot_main"]
+symbol = "?shoot_main@StoneBlueReimu2Inf@@UAEXHHH@Z"
+target_address = 0x00530750
+size = 140
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x21, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x45, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+  { offset = 0x4F, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x59, type = "REL32", symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ", target = 0x004FF6B0 },
+  { offset = 0x81, type = "REL32", symbol = "?fire@PlayerShotController@th20@@QAEHHHH@Z", target = 0x00504D40 },
+]
+
+[units.blue_second_initialize_passive]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::initialize_passive"]
+symbol = "?initialize_passive@StoneBlueReimu2Inf@@UAEXXZ"
+target_address = 0x005309D0
+size = 37
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
+  { offset = 0x1C, type = "REL32", symbol = "?set_field_a5@PlayerRecord@th20@@QAEXE@Z", target = 0x004BE190 },
+]
+
+[units.blue_second_end_phase]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::end_phase"]
+symbol = "?end_phase@StoneBlueReimu2Inf@@UAEHXZ"
+target_address = 0x005306E0
+size = 32
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
+  { offset = 0x16, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+]
+
+[units.blue_second_cancel_phase]
+source = "src/StoneBlueSecondBehavior.cpp"
+object = "build/gptweb-blue-stones/BlueSecond.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBlueReimu2Inf::cancel_phase"]
+symbol = "?cancel_phase@StoneBlueReimu2Inf@@UAEHXZ"
+target_address = 0x00530AC0
+size = 24
+relocations = [
+  { offset = 0xE, type = "REL32", symbol = "?clear_flag0_recursively@AnimationHandle@th20@@QAEXXZ", target = 0x00450120 },
 ]

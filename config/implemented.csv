@@ -2397,7 +2397,7 @@ th20::scene_resources::create_weapon_stone
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::unwind
 th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>::eh_handler
 th20::LaserController::cancel_in_rectangle
-th20::StoneBlueReimu2Inf::update_phase
+StoneBlueReimu2Inf::update_phase
 th20::StoneYellowReimu2Inf::update_phase
 th20::StoneYellowReimu2Inf::update_phase::<lambda>::operator()
 th20::StoneYellowReimu2Inf::update_unfocused_options
@@ -3526,3 +3526,16 @@ StoneGreenReimuInf::update_phase
 StoneGreenReimuInf::initialize_passive
 StoneGreenReimuInf::start_phase
 StoneGreenReimuInf::start_phase::animation_callback
+StoneBlueReimu2Inf::StoneBlueReimu2Inf
+StoneBlueMarisa2Inf::StoneBlueMarisa2Inf
+th20::DiagnosticAllocator::allocate_object<StoneBlueReimu2Inf>
+th20::DiagnosticAllocator::allocate_object<StoneBlueMarisa2Inf>
+th20::create_blue_2_reimu_weapon
+th20::create_blue_2_marisa_weapon
+StoneBlueReimu2Inf::start_phase
+StoneBlueMarisa2Inf::start_phase
+StoneBlueReimu2Inf::reset
+StoneBlueReimu2Inf::shoot_main
+StoneBlueReimu2Inf::initialize_passive
+StoneBlueReimu2Inf::end_phase
+StoneBlueReimu2Inf::cancel_phase
