@@ -1,8 +1,5 @@
 #pragma once
-// An original AnimationPoolOwner member at byte offset 0x07D40E88 holds a
-// native four-byte generation counter. The intervening owner's storage has
-// not been reconstructed; this is a NON-OWNING view (never instantiated).
-// Original 187B member and 72/75B renderer methods share this one C++ ABI.
+// The renderer storage owns this four-byte generation counter at +0x07D40E88.
 #include "AnimationRuntimeOwner.hpp"
 #include "AnimationHandle.hpp"
 #include <cstdint>
@@ -18,10 +15,4 @@ struct NativeGenerationPool {
     std::uint32_t generation_bits_4493e0(int bits);
 };
 static_assert(sizeof(NativeGenerationPool)==4);
-struct NativeRendererPoolRegister : AnimationPoolOwner {
-    std::uint8_t original_unclassified_prefix[0x07D40E88];
-    NativeGenerationPool generation_7d40e88;
-    AnimationHandle register_44c8f0(Animation* anim);
-};
-static_assert(offsetof(NativeRendererPoolRegister,generation_7d40e88)==0x07D40E88);
-}
+} // namespace th20

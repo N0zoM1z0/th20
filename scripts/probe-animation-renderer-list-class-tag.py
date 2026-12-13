@@ -64,7 +64,7 @@ PROBES={
          'symbol':'?animation_list_update_449870@th20@@YIXPAV?$IntrusiveList@VAnimation@th20@@@1@@Z'},
     511:{'head':0x00449B20,'instructions':153,'ordinary':371,
          'source':'probes/AnimationRendererListUpdate511ClassProbe.cpp',
-         'symbol':'?animation_list_update_secondary_449b20@th20@@YIXPAUNativeSpawnRendererView@1@@Z'},
+         'symbol':'?animation_list_update_secondary_449b20@th20@@YIXPAURendererGroup@1@@Z'},
 }
 
 

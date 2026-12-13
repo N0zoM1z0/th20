@@ -1,12 +1,12 @@
 #include "IntrusiveListAnimation.hpp"
 // CORE/RECON-988: original whole 339B/106-i386 two-list Renderer retirement.
 // Both loops invoke the same genuine whole-exact 308B AnimationPool retire.
-#include "NativeSpawnRendererView.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "Animation.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "IntrusiveLink.hpp"
 namespace th20 {
-void __fastcall retire_all_renderer_44a3a0(NativeSpawnRendererView* renderer) {
+void __fastcall retire_all_renderer_44a3a0(RendererGroup* renderer) {
     {
         IntrusiveList<Animation>* active=&renderer->main;
         IntrusiveIterator<Animation> iter=active->begin();

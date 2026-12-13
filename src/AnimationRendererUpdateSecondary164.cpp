@@ -2,8 +2,7 @@
 // Original 511B Renderer child is now separately WHOLE STRICT EXACT;
 // native list construction emits the real 10B MSVC /sdl preclear.
 #include "LockRegistry.hpp"
-#include "NativeSpawnAnimationPoolView.hpp"
-#include "NativeSpawnRendererView.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "NativeAnimationRendererUpdate.hpp"
 #include "IntrusiveLink.hpp"
 #include "Animation.hpp"
@@ -13,9 +12,8 @@ namespace th20 {
 
 int __fastcall animation_renderer_update_secondary_449a70(AnimationPoolOwner* pool) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(pool)+0xD8)=0;
-    animation_list_update_secondary_449b20(reinterpret_cast<NativeSpawnRendererView*>(
-        reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(pool)+0x6C8)->renderer_index_449490(0)));
+    static_cast<AnimationRendererStorage*>(pool)->field_d8=0;
+    animation_list_update_secondary_449b20(&static_cast<AnimationRendererStorage*>(pool)->renderers[0]);
     return 1;
 }
 }

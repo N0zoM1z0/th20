@@ -1393,14 +1393,14 @@ th20::NativeVectorInterpolationConfigView::configure_45d190
 th20::NativeAnimationInterpolationForwardView::configure_45d150
 th20::NativeParticleSpawnFileView::spawn_45d210
 th20::AnimationFile::spawn(full 7-arg protocol)
-th20::NativeSpawnRendererView::spawn_normal_44b7f0
-th20::NativeSpawnRendererView::spawn_flag2_44b840
-th20::NativeSpawnRendererView::spawn_flag6_44b890
-th20::NativeSpawnRendererView::spawn_flag4_44b8e0
-th20::NativeRendererPoolSelector::renderer_index_449490
-th20::NativeSpawnAnimationPoolView::prefer_alternate_44c8a0
-th20::NativeSpawnAnimationPoolView::choose_renderer_44c8c0
-th20::NativeRendererPoolRegister::register_44c8f0
+th20::RendererGroup::spawn_normal_44b7f0
+th20::RendererGroup::spawn_flag2_44b840
+th20::RendererGroup::spawn_flag6_44b890
+th20::RendererGroup::spawn_flag4_44b8e0
+th20::RendererGroupArray::operator[]
+th20::AnimationRendererStorage::prefer_alternate_44c8a0
+th20::AnimationRendererStorage::choose_renderer_44c8c0
+th20::AnimationRendererStorage::register_44c8f0
 th20::NativeGenerationPool::generation_bits_4493e0
 th20::NativeGenerationPool::operator++(postfix)
 th20::NativeGenerationPool::operator&=

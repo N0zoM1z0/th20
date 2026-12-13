@@ -2305,3 +2305,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Pause cursor physical copies](PAUSE_CURSOR_PHYSICAL_COPIES.md) — same natural implementations, distinct native copy boundaries and typed call edges.
 
 - [Actual renderer classification owner](RENDERER_CLASSIFICATION_REAL_OWNER.md) — real group lists and render state, typed callbacks and complete compiler array lifetime.
+
+- [Actual renderer spawn owner](RENDERER_SPAWN_REAL_OWNER.md) — typed generation, group enqueue, spawn/child and detachment operations.

@@ -675,13 +675,13 @@ address,name,size,status,match_percent,unit,evidence
 0x0045D150,th20::NativeAnimationInterpolationForwardView::configure_45d150,57,matching,100.00,animation_particle_interpolation_forward_57,CORE/RECON-956; docs/ANIMATION_PARTICLE_INTERPOLATION_FORWARD_57_STRICT_EXACT.md
 0x0045D210,th20::NativeParticleSpawnFileView::spawn_45d210,83,matching,100.00,animation_particle_spawn_wrapper_83,CORE/RECON-957; docs/ANIMATION_PARTICLE_SPAWN_WRAPPER_83_STRICT_EXACT.md
 0x00450CB0,th20::AnimationFile::spawn(full 7-arg protocol),922,matching,100.00,animation_file_spawn_922,CORE/RECON-958; docs/ANIMATION_FILE_SPAWN_922_STRICT_EXACT.md
-0x0044B7F0,th20::NativeSpawnRendererView::spawn_normal_44b7f0,72,matching,100.00,animation_spawn_renderer_normal_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
-0x0044B840,th20::NativeSpawnRendererView::spawn_flag2_44b840,72,matching,100.00,animation_spawn_renderer_flag2_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
-0x0044B890,th20::NativeSpawnRendererView::spawn_flag6_44b890,75,matching,100.00,animation_spawn_renderer_flag6_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
-0x0044B8E0,th20::NativeSpawnRendererView::spawn_flag4_44b8e0,75,matching,100.00,animation_spawn_renderer_flag4_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
-0x0044C8A0,th20::NativeSpawnAnimationPoolView::prefer_alternate_44c8a0,20,matching,100.00,animation_spawn_pool_preference_20,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
-0x0044C8C0,th20::NativeSpawnAnimationPoolView::choose_renderer_44c8c0,38,matching,100.00,animation_spawn_pool_selector_38,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
-0x0044C8F0,th20::NativeRendererPoolRegister::register_44c8f0,187,matching,100.00,animation_renderer_handle_register_187,CORE/RECON-961; docs/ANIMATION_RENDERER_HANDLE_REGISTER_187_STRICT_EXACT.md
+0x0044B7F0,th20::RendererGroup::spawn_normal_44b7f0,72,matching,100.00,animation_spawn_renderer_normal_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
+0x0044B840,th20::RendererGroup::spawn_flag2_44b840,72,matching,100.00,animation_spawn_renderer_flag2_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
+0x0044B890,th20::RendererGroup::spawn_flag6_44b890,75,matching,100.00,animation_spawn_renderer_flag6_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
+0x0044B8E0,th20::RendererGroup::spawn_flag4_44b8e0,75,matching,100.00,animation_spawn_renderer_flag4_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
+0x0044C8A0,th20::AnimationRendererStorage::prefer_alternate_44c8a0,20,matching,100.00,animation_spawn_pool_preference_20,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
+0x0044C8C0,th20::AnimationRendererStorage::choose_renderer_44c8c0,38,matching,100.00,animation_spawn_pool_selector_38,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
+0x0044C8F0,th20::AnimationRendererStorage::register_44c8f0,187,matching,100.00,animation_renderer_handle_register_187,CORE/RECON-961; docs/ANIMATION_RENDERER_HANDLE_REGISTER_187_STRICT_EXACT.md
 0x0044CB80,th20::Animation::world_position_for_spawn,236,matching,100.00,animation_raw_world_position_236,"CORE/RECON-965; docs/ANIMATION_RAW_WORLD_POSITION236_STRICT_EXACT.md; whole original 236/236 strict exact using actual Animation member, 200 ordinary bytes + 36 relocation bytes"
 0x0045D0A0,th20::NativeParticleAnimationAccess::age_45d0a0,25,matching,100.00,animation_particle_age_timer_25,CORE/RECON-967; docs/ANIMATION_PARTICLE_ANIMATION_ACCESS_25_19_STRICT_EXACT.md
 0x0045D0E0,th20::NativeParticleAnimationAccess::color_ref_45d0e0,19,matching,100.00,animation_particle_color_ref_19,CORE/RECON-967; docs/ANIMATION_PARTICLE_ANIMATION_ACCESS_25_19_STRICT_EXACT.md

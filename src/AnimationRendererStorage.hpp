@@ -1,7 +1,6 @@
 #pragma once
 #include "IntrusiveListAnimation.hpp"
 #include "Animation.hpp"
-#include "NativeSpawnRendererView.hpp"
 #include "Worker.hpp"
 #include "Matrix4.hpp"
 #include "SpriteVertices.hpp"
@@ -27,6 +26,10 @@ static_assert(sizeof(RendererRecord) == 0x28);
 struct RendererGroup {
     IntrusiveList<Animation> main, secondary, staging;
     RendererGroup();
+    AnimationHandle spawn_normal_44b7f0(Animation* anim);
+    AnimationHandle spawn_flag2_44b840(Animation* anim);
+    AnimationHandle spawn_flag4_44b8e0(Animation* anim);
+    AnimationHandle spawn_flag6_44b890(Animation* anim);
     int classify_primary_44a090(int identifier);
     int classify_secondary_44a210(int identifier);
 };
@@ -92,6 +95,9 @@ public:
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
     void set_draw_tint(std::uint32_t color);
+    int prefer_alternate_44c8a0();
+    RendererGroup* choose_renderer_44c8c0(int view);
+    AnimationHandle register_44c8f0(Animation* anim);
     int select_renderer_group_449e40(int identifier);
     void clear_view_selection_44ee70();
     void reset_layer_marker_4dd820();

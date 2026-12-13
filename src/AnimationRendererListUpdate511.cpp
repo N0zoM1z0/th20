@@ -2,13 +2,13 @@
 // Secondary Renderer animation update, sharing the native deferred-retirement protocol.
 // The source follows the complete native iterator and two-phase release path.
 #include "NativeAnimationRendererUpdate.hpp"
-#include "NativeSpawnRendererView.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "NativeAnimationRetirePoolView.hpp"
 #include "Animation.hpp"
 #include "IntrusiveLink.hpp"
 
 namespace th20 {
-void __fastcall animation_list_update_secondary_449b20(NativeSpawnRendererView* renderer) {
+void __fastcall animation_list_update_secondary_449b20(RendererGroup* renderer) {
     IntrusiveList<Animation> pending{};
     pending.reset(nullptr);
     {

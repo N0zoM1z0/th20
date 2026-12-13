@@ -39,7 +39,7 @@ SECONDARY_CALLS={k+(3 if k>=0x053 else 0):v for k,v in PRIMARY_CALLS.items()}
 SECONDARY_DATA={k+(3 if k>=0x0F5 else 0):v for k,v in PRIMARY_DATA.items()}
 VARIANTS={
  '508':(0x00449870,508,152,'72f3b77118e6fba3230975dc9998241d7251a6cfa01c058a02bdb535b618fc6d',PRIMARY_CALLS,PRIMARY_DATA,'?animation_list_update_449870@th20@@YIXPAU?$IntrusiveList@VAnimation@th20@@@1@@Z'),
- '511':(0x00449B20,511,153,'82610fc6e8e74938e509de8a188f053c31e2e9e08ff4039f498b7046861258d8',SECONDARY_CALLS,SECONDARY_DATA,'?animation_list_update_secondary_449b20@th20@@YIXPAUNativeSpawnRendererView@1@@Z'),
+ '511':(0x00449B20,511,153,'82610fc6e8e74938e509de8a188f053c31e2e9e08ff4039f498b7046861258d8',SECONDARY_CALLS,SECONDARY_DATA,'?animation_list_update_secondary_449b20@th20@@YIXPAURendererGroup@1@@Z'),
 }
 
 def verify(variant,object_name=None,whole_object=None):

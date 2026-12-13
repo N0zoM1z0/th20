@@ -1395,14 +1395,14 @@ th20::NativeVectorInterpolationConfigView::configure_45d190,0x0045D190,function
 th20::NativeAnimationInterpolationForwardView::configure_45d150,0x0045D150,function
 th20::NativeParticleSpawnFileView::spawn_45d210,0x0045D210,function
 th20::AnimationFile::spawn(full 7-arg protocol),0x00450CB0,function
-th20::NativeSpawnRendererView::spawn_normal_44b7f0,0x0044B7F0,function
-th20::NativeSpawnRendererView::spawn_flag2_44b840,0x0044B840,function
-th20::NativeSpawnRendererView::spawn_flag6_44b890,0x0044B890,function
-th20::NativeSpawnRendererView::spawn_flag4_44b8e0,0x0044B8E0,function
-th20::NativeRendererPoolSelector::renderer_index_449490,0x00449490,function
-th20::NativeSpawnAnimationPoolView::prefer_alternate_44c8a0,0x0044C8A0,function
-th20::NativeSpawnAnimationPoolView::choose_renderer_44c8c0,0x0044C8C0,function
-th20::NativeRendererPoolRegister::register_44c8f0,0x0044C8F0,function
+th20::RendererGroup::spawn_normal_44b7f0,0x0044B7F0,function
+th20::RendererGroup::spawn_flag2_44b840,0x0044B840,function
+th20::RendererGroup::spawn_flag6_44b890,0x0044B890,function
+th20::RendererGroup::spawn_flag4_44b8e0,0x0044B8E0,function
+th20::RendererGroupArray::operator[],0x00449490,function
+th20::AnimationRendererStorage::prefer_alternate_44c8a0,0x0044C8A0,function
+th20::AnimationRendererStorage::choose_renderer_44c8c0,0x0044C8C0,function
+th20::AnimationRendererStorage::register_44c8f0,0x0044C8F0,function
 th20::NativeGenerationPool::generation_bits_4493e0,0x004493E0,function
 th20::NativeGenerationPool::operator++(postfix),0x00449570,function
 th20::NativeGenerationPool::operator&=,0x00449690,function
