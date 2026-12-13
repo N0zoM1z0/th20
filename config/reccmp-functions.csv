@@ -1624,9 +1624,9 @@ th20::NativeCardWindowTimeView::current_seconds_41cb10,0x0041CB10,function
 th20::window_frame_clock_dispatch_4193c0,0x004193C0,function
 FPSInf::frame_seconds_4abd50,0x004ABD50,function
 FPSInf::frame_pipeline_4ac0e0,0x004AC0E0,function
-th20::read_frame_pair_4ac170,0x004AC170,function
-th20::frame_time_u64_4ac200,0x004AC200,function
-th20::frame_time_breakdown_4ac270,0x004AC270,function
+std::chrono::system_clock::now,0x004AC170,function
+std::chrono::system_clock::to_time_t,0x004AC200,function
+localtime_s,0x004AC270,function
 th20::NativeWindowFrameScheduleView::active_repeat_41ca50,0x0041CA50,function
 th20::NativeWindowFrameScheduleView::schedule_frame_4193e0,0x004193E0,function
 th20::NativeWindowFrameScheduleView::update_scene_419760,0x00419760,function
@@ -3764,3 +3764,6 @@ StoneBaseInf::shoot_main,0x0052FBC0,function
 th20::ShortLine3Segment::ShortLine3Segment,0x004669D0,function
 th20::EnemyQueuedRecord::~EnemyQueuedRecord,0x0048B870,function
 std::_Func_impl_no_alloc<TextJobTask>::~_Func_impl_no_alloc,0x0046AE30,function
+std::chrono::system_clock::time_point::time_point,0x00447D20,function
+std::chrono::system_clock::duration::duration,0x00446DA0,function
+std::chrono::duration_cast<seconds>(system_clock::duration),0x004ABB20,function

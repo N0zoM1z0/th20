@@ -1,14 +1,6 @@
 #pragma once
 #include <cstdint>
 #include <cstddef>
-namespace th20 {
-// The native time pair is exactly two 32-bit words. The 113B parent
-// copies these fields directly; leaf builders use a distinct 8-byte
-// view for the separately emitted copy-constructor/assignment calls.
-struct NativeFrameTimePair {std::uint32_t low, high;};
-static_assert(sizeof(NativeFrameTimePair)==8);
-} // namespace th20
-
 #include "TaskInfo.hpp"
 #include <chrono>
 #include <ctime>
@@ -23,8 +15,9 @@ public:
     float estimated_fps_value;
     double time_40, time_48;
     std::chrono::steady_clock::time_point start_times[8], sampled_times[8];
-    std::chrono::steady_clock::time_point frame_timestamp;
-    std::uint64_t frame_time;
+    // Wall-clock timestamp for replay/date display; frame timing above uses steady_clock.
+    std::chrono::system_clock::time_point frame_timestamp;
+    std::time_t frame_time;
     std::tm frame_breakdown;
     FPSInf() noexcept;
     ~FPSInf() override;
@@ -37,7 +30,7 @@ public:
     double elapsed_time_slot(std::int32_t index);
     double set_time_30(double value);
     double set_time_28(double value);
-    th20::NativeFrameTimePair* frame_pipeline_4ac0e0();
+    std::chrono::system_clock::time_point* frame_pipeline_4ac0e0();
     float replay_slowdown();
     float estimated_fps() const;
 };

@@ -31291,7 +31291,7 @@ relocations = [
   { offset = 0x167, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0x179, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0x190, type = "DIR32", symbol = "?native_frame_skip_count_5c4f84@th20@@3EA", target = 0x005C4F84 },
-  { offset = 0x1A8, type = "REL32", symbol = "?frame_pipeline_4ac0e0@FPSInf@@QAEPAUNativeFrameTimePair@th20@@XZ", target = 0x004AC0E0 },
+  { offset = 0x1A8, type = "REL32", symbol = "?frame_pipeline_4ac0e0@FPSInf@@QAEPAV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@XZ", target = 0x004AC0E0 },
 ]
 
 # CORE/RECON-1126: original complete 113B Window device timestamp assembly.
@@ -31301,56 +31301,56 @@ source = "src/WindowFramePipeline113.cpp"
 object = "build/core1126-canonical/WindowFramePipeline113.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
 functions = ["FPSInf::frame_pipeline_4ac0e0"]
-symbol = "?frame_pipeline_4ac0e0@FPSInf@@QAEPAUNativeFrameTimePair@th20@@XZ"
+symbol = "?frame_pipeline_4ac0e0@FPSInf@@QAEPAV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@XZ"
 target_address = 0x004AC0E0
 size = 113
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?read_frame_pair_4ac170@th20@@YAPAUNativeFrameTimePair@1@PAU21@@Z", target = 0x004AC170 },
-  { offset = 0x34, type = "REL32", symbol = "?frame_time_u64_4ac200@th20@@YA_KPAUNativeFrameTimePair@1@@Z", target = 0x004AC200 },
-  { offset = 0x5E, type = "REL32", symbol = "?frame_time_breakdown_4ac270@th20@@YAXPAEPA_K@Z", target = 0x004AC270 },
+  { offset = 0xe, type = "REL32", symbol = "?now@system_clock@chrono@std@@SA?AV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@23@XZ", target = 0x4ac170 },
+  { offset = 0x34, type = "REL32", symbol = "?to_time_t@system_clock@chrono@std@@SA_JABV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@23@@Z", target = 0x4ac200 },
+  { offset = 0x5e, type = "REL32", symbol = "_localtime_s", target = 0x4ac270 },
 ]
 
-# CORE/RECON-1128: source-exact original time wrapper with authorship held review.
+# Original system-clock/CRT SDK contribution, typed provider verified.
 [units.frame_time_pair_read_46]
-source = "src/WindowFrameTimeLeaves109.cpp"
-object = "build/core1128-canonical/WindowFrameTimeLeaves109.obj"
+source = "src/WindowFramePipeline113.cpp"
+object = "build/core1126-canonical/WindowFramePipeline113.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::read_frame_pair_4ac170"]
-symbol = "?read_frame_pair_4ac170@th20@@YAPAUNativeFrameTimePair@1@PAU21@@Z"
+functions = ["std::chrono::system_clock::now"]
+symbol = "?now@system_clock@chrono@std@@SA?AV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@23@XZ"
 target_address = 0x004AC170
 size = 46
 relocations = [
-  { offset = 0x7, type = "REL32", symbol = "?native_clock_ticks_541900@th20@@YA_KXZ", target = 0x00541900 },
-  { offset = 0x19, type = "REL32", symbol = "??0NativeFrameClockPairValue@th20@@QAE@ABU01@@Z", target = 0x00446DA0 },
-  { offset = 0x22, type = "REL32", symbol = "??4NativeFrameClockPairValue@th20@@QAEAAU01@ABU01@@Z", target = 0x00447D20 },
+  { offset = 0x7, type = "REL32", symbol = "__Xtime_get_ticks", target = 0x541900 },
+  { offset = 0x19, type = "REL32", symbol = "??$?0_J$0A@@?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@chrono@std@@QAE@AB_J@Z", target = 0x446da0 },
+  { offset = 0x22, type = "REL32", symbol = "??0?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@QAE@ABV?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@12@@Z", target = 0x447d20 },
 ]
 
-# CORE/RECON-1128: source-exact original time wrapper with authorship held review.
+# Original system-clock/CRT SDK contribution, typed provider verified.
 [units.frame_time_u64_convert_42]
-source = "src/WindowFrameTimeLeaves109.cpp"
-object = "build/core1128-canonical/WindowFrameTimeLeaves109.obj"
+source = "src/WindowFramePipeline113.cpp"
+object = "build/core1126-canonical/WindowFramePipeline113.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::frame_time_u64_4ac200"]
-symbol = "?frame_time_u64_4ac200@th20@@YA_KPAUNativeFrameTimePair@1@@Z"
+functions = ["std::chrono::system_clock::to_time_t"]
+symbol = "?to_time_t@system_clock@chrono@std@@SA_JABV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@23@@Z"
 target_address = 0x004AC200
 size = 42
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?native_stamp_input_451620@NativeFrameTimePairBuilder@th20@@QAEPAUNativeFrameTimePair@2@PAU32@@Z", target = 0x00451620 },
-  { offset = 0x18, type = "REL32", symbol = "?native_stamp_convert_4abb20@th20@@YAPAUNativeFrameTimeValue64@1@PAU21@PBUNativeFrameTimePair@1@@Z", target = 0x004ABB20 },
-  { offset = 0x22, type = "REL32", symbol = "?native_timestamp_value_44c090@NativeFrameTimeValue64@th20@@QAE_KXZ", target = 0x0044C090 },
+  { offset = 0xe, type = "REL32", symbol = "?time_since_epoch@?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@QBE?AV?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@XZ", target = 0x451620 },
+  { offset = 0x18, type = "REL32", symbol = "??$duration_cast@V?$duration@_JU?$ratio@$00$00@std@@@chrono@std@@_JU?$ratio@$00$0JIJGIA@@3@$0A@@chrono@std@@YA?AV?$duration@_JU?$ratio@$00$00@std@@@01@ABV?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@01@@Z", target = 0x4abb20 },
+  { offset = 0x22, type = "REL32", symbol = "?count@?$duration@_JU?$ratio@$00$00@std@@@chrono@std@@QBE_JXZ", target = 0x44c090 },
 ]
 
-# CORE/RECON-1128: source-exact original time wrapper with authorship held review.
+# Original system-clock/CRT SDK contribution, typed provider verified.
 [units.frame_time_breakdown_21]
-source = "src/WindowFrameTimeLeaves109.cpp"
-object = "build/core1128-canonical/WindowFrameTimeLeaves109.obj"
+source = "src/WindowFramePipeline113.cpp"
+object = "build/core1126-canonical/WindowFramePipeline113.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::frame_time_breakdown_4ac270"]
-symbol = "?frame_time_breakdown_4ac270@th20@@YAXPAEPA_K@Z"
+functions = ["localtime_s"]
+symbol = "_localtime_s"
 target_address = 0x004AC270
 size = 21
 relocations = [
-  { offset = 0xC, type = "REL32", symbol = "?native_time_breakdown_55139c@th20@@YAXPAEPB_K@Z", target = 0x0055139C },
+  { offset = 0xc, type = "REL32", symbol = "__localtime64_s", target = 0x55139c },
 ]
 
 # CORE/RECON-1129: real game WindowState RepeatCounter entry view 31B exact.
@@ -71903,7 +71903,7 @@ relocations = [
   { offset = 0x75D, type = "REL32", symbol = "_sprintf_s", target = 0x0041F220 },
   { offset = 0x772, type = "DIR32", symbol = "$SG131075", target = 0x00573564 },
   { offset = 0x780, type = "REL32", symbol = "_sprintf_s", target = 0x0041F220 },
-  { offset = 0x7B9, type = "REL32", symbol = "?frame_time_breakdown_4ac270@th20@@YAXPAEPA_K@Z", target = 0x004AC270 },
+  { offset = 0x7B9, type = "REL32", symbol = "_localtime_s", target = 0x004AC270 },
   { offset = 0x7E0, type = "DIR32", symbol = "$SG131076", target = 0x00573570 },
   { offset = 0x7EE, type = "REL32", symbol = "_sprintf_s", target = 0x0041F220 },
   { offset = 0x820, type = "DIR32", symbol = "?player_names@th20@@3PAPBDA", target = 0x005AFF80 },
@@ -81296,8 +81296,8 @@ relocations = [
   { offset = 0xA8, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
   { offset = 0xAD, type = "DIR32", symbol = "??0?$time_point@Usteady_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0DLJKMKAA@@std@@@23@@chrono@std@@QAE@XZ", target = 0x004ABB60 },
   { offset = 0xC0, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
-  { offset = 0xCE, type = "REL32", symbol = "??0?$time_point@Usteady_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0DLJKMKAA@@std@@@23@@chrono@std@@QAE@XZ", target = 0x004ABB60 },
-  { offset = 0xD3, type = "DIR32", symbol = "$SG221212", target = 0x005705B0 },
+  { offset = 0xCE, type = "REL32", symbol = "??0?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@QAE@XZ", target = 0x004ABB60 },
+  { offset = 0xD3, type = "DIR32", symbol = "$SG221206", target = 0x005705B0 },
   { offset = 0xD8, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
   { offset = 0xE3, type = "DIR32", symbol = "?native_frame_device_5c4a00@th20@@3PAVFPSInf@@A", target = 0x005C4A00 },
   { offset = 0xED, type = "REL32", symbol = "?reset_time_slot@FPSInf@@QAEXH@Z", target = 0x00451520 },
@@ -83979,4 +83979,40 @@ target_address = 0x0046AE30
 size = 23
 relocations = [
   { offset = 0xe, type = "REL32", symbol = "??1TextJobTask@th20@@QAE@XZ", target = 0x46ade0 },
+]
+
+[units.system_clock_time_point_ctor]
+source = "src/WindowFramePipeline113.cpp"
+object = "build/core1126-canonical/WindowFramePipeline113.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
+functions = ["std::chrono::system_clock::time_point::time_point"]
+symbol = "??0?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@QAE@ABV?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@12@@Z"
+target_address = 0x00447D20
+size = 32
+relocations = [
+]
+
+[units.system_clock_duration_ctor]
+source = "src/WindowFramePipeline113.cpp"
+object = "build/core1126-canonical/WindowFramePipeline113.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
+functions = ["std::chrono::system_clock::duration::duration"]
+symbol = "??$?0_J$0A@@?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@chrono@std@@QAE@AB_J@Z"
+target_address = 0x00446DA0
+size = 32
+relocations = [
+]
+
+[units.system_clock_duration_cast_seconds]
+source = "src/WindowFramePipeline113.cpp"
+object = "build/core1126-canonical/WindowFramePipeline113.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
+functions = ["std::chrono::duration_cast<seconds>(system_clock::duration)"]
+symbol = "??$duration_cast@V?$duration@_JU?$ratio@$00$00@std@@@chrono@std@@_JU?$ratio@$00$0JIJGIA@@3@$0A@@chrono@std@@YA?AV?$duration@_JU?$ratio@$00$00@std@@@01@ABV?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@01@@Z"
+target_address = 0x004ABB20
+size = 62
+relocations = [
+  { offset = 0x12, type = "REL32", symbol = "?count@?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@chrono@std@@QBE_JXZ", target = 0x44c090 },
+  { offset = 0x20, type = "REL32", symbol = "__alldiv", target = 0x543050 },
+  { offset = 0x32, type = "REL32", symbol = "??$?0_J$0A@@?$duration@_JU?$ratio@$00$00@std@@@chrono@std@@QAE@AB_J@Z", target = 0x446da0 },
 ]

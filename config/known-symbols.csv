@@ -917,9 +917,9 @@ address,name,module,confidence,evidence
 0x004193C0,th20::window_frame_clock_dispatch_4193c0,WindowState,high,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md
 0x004ABD50,FPSInf::frame_seconds_4abd50,WindowState,high,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md
 0x004AC0E0,FPSInf::frame_pipeline_4ac0e0,WindowState,high,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md
-0x004AC170,th20::read_frame_pair_4ac170,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
-0x004AC200,th20::frame_time_u64_4ac200,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
-0x004AC270,th20::frame_time_breakdown_4ac270,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
+0x004AC170,std::chrono::system_clock::now,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
+0x004AC200,std::chrono::system_clock::to_time_t,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
+0x004AC270,localtime_s,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
 0x0041CA50,th20::NativeWindowFrameScheduleView::active_repeat_41ca50,WindowState,high,CORE/RECON-1129; docs/WINDOW_ACTIVE_REPEAT31_STRICT_EXACT.md
 0x004193E0,th20::NativeWindowFrameScheduleView::schedule_frame_4193e0,WindowState,high,CORE/RECON-1130; docs/WINDOW_FRAME_SCHEDULER884_FULL_SOURCE_FRONTIER.md
 0x00419760,th20::NativeWindowFrameScheduleView::update_scene_419760,WindowState,high,CORE/RECON-1131; docs/WINDOW_SNAPSHOT_SCENE574_FULL_SOURCE_FRONTIER.md
@@ -2185,3 +2185,6 @@ address,name,module,confidence,evidence
 0x004669D0,th20::ShortLine3Segment::ShortLine3Segment,MemberLifetime,high,docs/ORIGIN_RESIDUAL_MEMBER_WRAPPERS_REVIEW.md
 0x0048B870,th20::EnemyQueuedRecord::~EnemyQueuedRecord,MemberLifetime,high,docs/ORIGIN_RESIDUAL_MEMBER_WRAPPERS_REVIEW.md
 0x0046AE30,std::_Func_impl_no_alloc<TextJobTask>::~_Func_impl_no_alloc,MemberLifetime,high,docs/ORIGIN_RESIDUAL_MEMBER_WRAPPERS_REVIEW.md
+0x00447D20,std::chrono::system_clock::time_point::time_point,ChronoRuntime,high,docs/ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md
+0x00446DA0,std::chrono::system_clock::duration::duration,ChronoRuntime,high,docs/ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md
+0x004ABB20,std::chrono::duration_cast<seconds>(system_clock::duration),ChronoRuntime,high,docs/ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md

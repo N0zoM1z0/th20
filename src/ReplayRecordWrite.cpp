@@ -12,7 +12,6 @@
 namespace th20 {
 extern const char* player_names[];
 extern const char* difficulty_names[];
-void __cdecl frame_time_breakdown_4ac270(std::uint8_t*, std::uint64_t*);
 
 struct ReplayUserBlock {
     std::uint32_t magic;
@@ -123,8 +122,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     out += sprintf_s(out, 60000, "Version %s\r\n", "1.00c");
     out += sprintf_s(out, 60000, "Name %s\r\n", summary->name);
     std::tm time{};
-    frame_time_breakdown_4ac270(reinterpret_cast<std::uint8_t*>(&time),
-        reinterpret_cast<std::uint64_t*>(&summary->timestamp));
+    localtime_s(&time, &summary->timestamp);
     out += sprintf_s(out, 60000, "Date %.2d/%.2d/%.2d %.2d:%.2d\r\n",
         time.tm_year % 100, time.tm_mon + 1, time.tm_mday, time.tm_hour, time.tm_min);
     out += sprintf_s(out, 60000, "Chara %s\r\n", player_names[summary->character * 9 + summary->shot[0]]);

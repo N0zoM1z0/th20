@@ -9,20 +9,22 @@ def load(name,path):
  s=importlib.util.spec_from_file_location(name,R/path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 cf=load('winleaves_cf','scripts/compare-coff-function.py')
 pe=load('winleaves_pe','scripts/verify-animation-draw-boss-native.py')
-OBJ=R/'build/core1128-canonical/WindowFrameTimeLeaves109.obj'
+OBJ=R/'build/core1126-canonical/WindowFramePipeline113.obj'
+from project import load_manifest
+UNITS=load_manifest('match-units.toml')['units']
 SPECS=[
  ('frame_time_pair_read_46',0x004AC170,46,18,'7129bd713e1005057ae65f87ab760622e2e9dee565e275730786b18ed9c20b0a',
-  '?read_frame_pair_4ac170@th20@@YAPAUNativeFrameTimePair@1@PAU21@@Z',
+  UNITS['frame_time_pair_read_46']['symbol'],
   {0x06:0x00541900,0x18:0x00446DA0,0x21:0x00447D20},
-  {'?native_clock_ticks_541900@':0x00541900,'??0NativeFrameClockPairValue@':0x00446DA0,'??4NativeFrameClockPairValue@':0x00447D20}),
+  {'__Xtime_get_ticks':0x00541900,'??$?0_J$0A@@?$duration@_JU?$ratio@$00$0JIJGIA@@':0x00446DA0,'??0?$time_point@Usystem_clock':0x00447D20}),
  ('frame_time_u64_convert_42',0x004AC200,42,17,'f2807246a258ad6b62875747413f8099ec02ab47b6b2c86ad81666214718c570',
-  '?frame_time_u64_4ac200@th20@@YA_KPAUNativeFrameTimePair@1@@Z',
+  UNITS['frame_time_u64_convert_42']['symbol'],
   {0x0D:0x00451620,0x17:0x004ABB20,0x21:0x0044C090},
-  {'?native_stamp_input_451620@':0x00451620,'?native_stamp_convert_4abb20@':0x004ABB20,'?native_timestamp_value_44c090@':0x0044C090}),
+  {'?time_since_epoch@?$time_point@Usystem_clock':0x00451620,'??$duration_cast@V?$duration@_JU?$ratio@$00$00@std@@':0x004ABB20,'?count@?$duration@_JU?$ratio@$00$00@std@@':0x0044C090}),
  ('frame_time_breakdown_21',0x004AC270,21,10,'d25a69e45b400e7e84fc251062ba62e839abdd04fc7f682d7f6540e1593c5b83',
-  '?frame_time_breakdown_4ac270@th20@@YAXPAEPA_K@Z',
+  UNITS['frame_time_breakdown_21']['symbol'],
   {0x0B:0x0055139C},
-  {'?native_time_breakdown_55139c@':0x0055139C}),
+  {'__localtime64_s':0x0055139C}),
 ]
 def main():
  exe=cf.verified_target();base,sec=pe.parse_sections(exe)
@@ -38,8 +40,7 @@ def main():
   assert native==calls
   assert not any(head<=p<head+n for p in physical_data)
   if n==46:
-   # This NOP is naturally emitted by the real C++ temporary followed
-   # by its assignment, not hand-authored or added as filler.
+   # This NOP is naturally emitted by the actual system_clock time-point constructor.
    assert original[0x26]==0x90
   body,rr=cf.object_function(OBJ,sym,n)
   assert len(rr)==len(calls)
@@ -56,8 +57,7 @@ def main():
   assert result['result']=='exact' and result['matched_bytes']==n
   print(f'PASS {unit}: original whole {n}/{n}B, {count} instructions, all {len(calls)} native E8 physical site/target roles; no HIGHLOW')
  # The complete native 113B game-authored caller holds exactly these three
- # source-exact time wrappers at three physical sites, without duplicate
- # credit for the wrapper originals while origin remains under review.
+ # source-exact SDK time helpers at three physical sites, without authored credit.
  parent=0x004AC0E0
  for offset,target in ((0x0D,0x004AC170),(0x33,0x004AC200),(0x5D,0x004AC270)):
   site=parent+offset;e8=pe.raw_at(exe,base,sec,site,5)
@@ -66,5 +66,5 @@ def main():
   result=cf.compare_unit(unit)
   assert result['result']=='exact' and result['matched_bytes']==n
  print('PASS original 113B pipeline includes all 46B/42B/21B native callees; accepted 113B/437B/32B parents unchanged')
- print('PASS 6/6 affected functions whole-native exact; 109 helper bytes source proven but authorship REVIEW, zero newly credited game-authored bytes')
+ print('PASS 6/6 affected functions whole-native exact; 109 helper bytes classified as SDK library code, no game-authored credit')
 if __name__=='__main__':main()

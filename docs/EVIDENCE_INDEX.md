@@ -2279,3 +2279,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Remaining member wrappers](ORIGIN_RESIDUAL_MEMBER_WRAPPERS_REVIEW.md) — actual arrays, shared ownership, erased callables and frame-base initialization.
 
 - [Game zero-default construction](ORIGIN_GAME_ZERO_DEFAULT_CONSTRUCTION_REVIEW.md) — explicit native initialization and actual default-construction parent witnesses.
+
+- [Actual system-clock pipeline](ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md) — original SDK time types, corrected authored attribution and complete game caller migration.

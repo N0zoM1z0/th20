@@ -12,7 +12,9 @@ The existing exact TH20 implementation retains those differences. The
 review excludes this adapted SDK sample from game-authored credit.
 
 The actual installed chrono provider emits the full 62-byte duration_cast
-from nanoseconds to centiseconds, the 32-byte rep constructor and the
+from 100-nanosecond system_clock ticks to seconds (confirmed by the later
+[typed wall-clock provider review](ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md)),
+the 32-byte rep constructor and the
 nine-byte duration_values zero. The typed duration::zero and native
 frame pipeline establish the original roles. The actual UCRT tanf and
 recursive_mutex definitions emit their full 35/28-byte contributions.
@@ -22,8 +24,8 @@ rooted in the previously reviewed _Global_new parents and native cleanup.
 
 | Address | Primary bytes | Role |
 | --- | ---: | --- |
-| 0x00446DA0 | 32 | chrono duration construction from signed 64-bit rep; native duration_cast and steady_clock roots |
-| 0x004ABB20 | 62 | chrono duration_cast from nanoseconds to centiseconds; actual native count / 10000000 |
+| 0x00446DA0 | 32 | chrono duration construction from signed 64-bit rep; native system_clock and duration_cast roots |
+| 0x004ABB20 | 62 | chrono duration_cast from system_clock ticks to seconds; native count / 10000000 |
 | 0x004AC260 | 9 | chrono duration_values<long long>::zero, called by reviewed duration::zero |
 | 0x00439850 | 35 | x86 UCRT inline tanf overload promotes float to double then narrows the result |
 | 0x00452EE0 | 28 | std::recursive_mutex constructor passes native recursive flag 0x100 to reviewed _Mutex_base |

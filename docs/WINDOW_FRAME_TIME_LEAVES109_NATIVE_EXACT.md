@@ -1,5 +1,7 @@
 # Three Window time-wrapper children: 46B, 42B, 21B source exact
 
+**Superseding provider:** [Actual system_clock pipeline](ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md). The former borrowed time wrappers have been removed; the original native intervals retain strict coverage through the actual SDK. Historical probe names below describe the earlier checkpoint.
+
 Target: Japanese Steamless TH20 v1.00a executable with locked SHA-256
 a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897.
 

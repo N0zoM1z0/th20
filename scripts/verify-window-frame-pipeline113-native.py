@@ -13,9 +13,9 @@ HEAD=0x004AC0E0
 SIZE=113
 SHA='9ad2cf3886f3d23a07838f2577d9298bb21c6c548c69b39fd4fdf448edc22f6e'
 CALLS={0x0D:0x004AC170,0x33:0x004AC200,0x5D:0x004AC270}
-ROLES={'?read_frame_pair_4ac170@':0x004AC170,
-       '?frame_time_u64_4ac200@':0x004AC200,
-       '?frame_time_breakdown_4ac270@':0x004AC270}
+ROLES={'?now@system_clock@chrono@std@@':0x004AC170,
+       '?to_time_t@system_clock@chrono@std@@':0x004AC200,
+       '_localtime_s':0x004AC270}
 def main():
  exe=cf.verified_target()
  base,secs=pe.parse_sections(exe)
@@ -30,7 +30,8 @@ def main():
  assert not any(HEAD<=p<HEAD+SIZE for p in pe.physical_highlow(exe,base,secs))
  assert all(i.mnemonic!='call' or i.address-HEAD in CALLS for i in ins)
  obj=R/'build/core1126-canonical/WindowFramePipeline113.obj'
- sym='?frame_pipeline_4ac0e0@NativeFrameDeviceClockView@th20@@QAEPAUNativeFrameTimePair@2@XZ'
+ from project import load_manifest
+ sym=load_manifest('match-units.toml')['units']['window_frame_pipeline_113']['symbol']
  code,rels=cf.object_function(obj,sym,SIZE)
  assert len(rels)==3 and all(r['type']=='REL32' and r['addend']==0 for r in rels)
  covered={j for r in rels for j in range(r['offset'],r['offset']+4)}
