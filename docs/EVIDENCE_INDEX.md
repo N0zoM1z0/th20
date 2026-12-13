@@ -2161,3 +2161,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Native StoneBaseInf identity](STONE_BASE_NATIVE_IDENTITY.md) — complete base and sixteen derived RTTI/vtables, 18 factory pointers and scoped owner migration.
 - [Effect task startup](EFFECT_TASK_STARTUP.md) — resource loading, context publication, callback registration, readiness and factory.
 - [Replay stage initialization](REPLAY_BEGIN_STAGE.md) — recording snapshots and playback RNG restoration.
+- [Player hit entry](PLAYER_HIT_ENTRY.md) — enemy/card notifications, phase-dependent hit handling and player state publication.

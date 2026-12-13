@@ -4556,7 +4556,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F7430,authored,Player,authored,high,"GPTWEB/PLAYER-STATE-EXACT; complete native state protocol, isolated read-only Vector3 boundary, independently attested call roles and locked compiler replay"
 0x004F8420,authored,Player,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
 0x004F86C0,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
-0x004F86F0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 336-byte body; receiver 0x005BA830 loaded at 0x004F8751, call 0x004F8756 to th20::SoundInf::request_effect at 0x00426D70."
+0x004F86F0,authored,PlayerInf,authored,high,"docs/PLAYER_HIT_ENTRY.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 336-byte body; receiver 0x005BA830 loaded at 0x004F8751, call 0x004F8756 to th20::SoundInf::request_effect at 0x00426D70."
 0x004F8840,authored,PlayerFeedback,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x004F8AF0,authored,Player,authored,high,CORE/EXACT-301; docs/PLAYER_DRAW_EXACT_RECONSTRUCTION.md; unique Player and Renderer draw protocol
 0x004F8B90,authored,Player,authored,high,CORE/EXACT-347; docs/PLAYER_BULLET_GRAZE_FEEDBACK_EXACT_RECONSTRUCTION.md; whole original Player native graze collision feedback called by exact Bullet collision root
@@ -4726,14 +4726,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FFC40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFCB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FFD00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FFD00,authored,PlayerInf,authored,high,docs/PLAYER_HIT_ENTRY.md; original game callback or member and complete native body.
 0x004FFD20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFD50,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FFD80,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004FFE10,authored,PlayerFeedback,authored,high,"docs/PLAYER_RESOURCE_INITIALIZE.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 45-byte body; receiver 0x005BA568 loaded at 0x004FFE27, call 0x004FFE2C to th20::Session::context at 0x0040BBC0."
 0x004FFE40,authored,Player,authored,high,"docs/PLAYER_RESOURCE_INITIALIZE.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004FFE5D, call 0x004FFE62 to th20::Session::context at 0x0040BBC0."
 0x004FFE80,authored,PlayerOption,authored,high,"docs/PLAYER_RESOURCE_INITIALIZE.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004FFE9D, call 0x004FFEA2 to th20::Session::context at 0x0040BBC0."
-0x004FFEC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FFEC0,authored,WeaponStoneInfo,authored,high,docs/PLAYER_HIT_ENTRY.md; original game callback or member and complete native body.
 0x004FFEE0,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004FFF10,authored,Player,authored,high,CORE/EXACT-420; docs/PLAYER_MOVEMENT_MODE_188_EXACT_RECONSTRUCTION.md; original Player frame caller and real movement bitfield and option array game ownership
 0x004FFF60,library,CrtLeafUtilities,exclude,high,docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; SDK signbit(float); complete 51-byte body; original call at 0x004FFF6F to archive entry 0x00551420; tests for nonzero.

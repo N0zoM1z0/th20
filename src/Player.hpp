@@ -84,6 +84,8 @@ public:
     float motion_parameter_08_value() const;
     float motion_parameter_10_value() const;
     void apply_player_hit();
+    void set_invulnerability(std::int32_t frames);
+    void set_field_2204(std::uint32_t value);
     void record_bullet_graze(const th20::Vector3& position, std::uint32_t bullet_color);
     std::int32_t collision_rectangle(const th20::Vector3& bullet_position,
                                     const th20::Vector2& extents, std::int32_t mode);

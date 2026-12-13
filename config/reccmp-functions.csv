@@ -3635,3 +3635,6 @@ th20::EffectInfo::wait_until_ready,0x004BED20,function
 th20::scene_resources::create_effects,0x0049E0C0,function
 th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,0x0049CC90,function
 ReplayInf::begin_stage,0x0050A6B0,function
+PlayerInf::apply_player_hit,0x004F86F0,function
+th20::WeaponStoneInfo::set_phase,0x004FFEC0,function
+PlayerInf::set_field_2204,0x004FFD00,function

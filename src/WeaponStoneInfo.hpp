@@ -84,6 +84,7 @@ public:
     void disable() override;
     bool phase_one();
     std::int32_t phase_value() const;
+    void set_phase(std::int32_t value);
     Weapon* passive_weapon();
     bool main_phase_active();
     bool unfocused_shooting();

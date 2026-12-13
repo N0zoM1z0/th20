@@ -3069,3 +3069,6 @@ address,name,size,status,match_percent,unit,evidence
 0x0049E0C0,th20::scene_resources::create_effects,92,matching,100.00,effect_create,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
 0x0049CC90,th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,73,matching,100.00,effect_allocate,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
 0x0050A6B0,ReplayInf::begin_stage,315,matching,100.00,replay_begin_stage,docs/REPLAY_BEGIN_STAGE.md; locked MSVC and complete canonical relocation replay
+0x004F86F0,PlayerInf::apply_player_hit,336,matching,100.00,player_apply_hit,docs/PLAYER_HIT_ENTRY.md; locked MSVC and complete canonical relocation replay
+0x004FFEC0,th20::WeaponStoneInfo::set_phase,22,matching,100.00,weapon_stone_set_phase,docs/PLAYER_HIT_ENTRY.md; locked MSVC and complete canonical relocation replay
+0x004FFD00,PlayerInf::set_field_2204,25,matching,100.00,player_set_field_2204,docs/PLAYER_HIT_ENTRY.md; locked MSVC and complete canonical relocation replay

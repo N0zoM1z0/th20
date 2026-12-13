@@ -81085,3 +81085,61 @@ relocations = [
   { offset = 0x12D, type = "DIR32", symbol = "?script_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
   { offset = 0x132, type = "REL32", symbol = "?clear_field_00@GameRandom@th20@@QAEXXZ", target = 0x0049DA50 },
 ]
+
+[units.player_apply_hit]
+source = "src/PlayerHit.cpp"
+object = "build/gptweb-player-hit/PlayerHit.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["PlayerInf::apply_player_hit"]
+symbol = "?apply_player_hit@PlayerInf@@QAEXXZ"
+target_address = 0x004F86F0
+size = 336
+relocations = [
+  { offset = 0xC, type = "REL32", symbol = "?enemy_controller@th20@@YAPAVEnemyCtrlInf@@H@Z", target = 0x00478060 },
+  { offset = 0x16, type = "REL32", symbol = "?notify_player_death@EnemyCtrlInf@@QAEXXZ", target = 0x00478190 },
+  { offset = 0x24, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCard@2@XZ", target = 0x00411700 },
+  { offset = 0x2B, type = "REL32", symbol = "?refresh_487bb0@NativeCardCaptureRefreshView@th20@@QAEXXZ", target = 0x00487BB0 },
+  { offset = 0x33, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x3D, type = "REL32", symbol = "?phase_value@WeaponStoneInfo@th20@@QBEHXZ", target = 0x004FF6D0 },
+  { offset = 0x49, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
+  { offset = 0x59, type = "REL32", symbol = "?set_phase@WeaponStoneInfo@th20@@QAEXH@Z", target = 0x004FFEC0 },
+  { offset = 0x62, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x67, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0x71, type = "REL32", symbol = "?set_invulnerability@PlayerInf@@QAEXH@Z", target = 0x00479060 },
+  { offset = 0x8E, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x93, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
+  { offset = 0xA2, type = "REL32", symbol = "?effect_info@Context@th20@@QAEPAVEffectInfo@2@XZ", target = 0x0041CAD0 },
+  { offset = 0xAF, type = "REL32", symbol = "?animation_file@EffectInfo@th20@@QAEPAVAnimationFile@2@H@Z", target = 0x0045D100 },
+  { offset = 0xBA, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0xD5, type = "DIR32", symbol = "$SG210392", target = 0x0056EC84 },
+  { offset = 0xE1, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
+  { offset = 0xF0, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCard@2@XZ", target = 0x00411700 },
+  { offset = 0xF7, type = "REL32", symbol = "?refresh_487bb0@NativeCardCaptureRefreshView@th20@@QAEXXZ", target = 0x00487BB0 },
+  { offset = 0x107, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x111, type = "REL32", symbol = "?set_state_value@PlayerInf@@QAEXH@Z", target = 0x00412DA0 },
+  { offset = 0x121, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x13D, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H0@Z", target = 0x004382B0 },
+  { offset = 0x147, type = "REL32", symbol = "?set_field_2204@PlayerInf@@QAEXI@Z", target = 0x004FFD00 },
+]
+
+[units.weapon_stone_set_phase]
+source = "src/PlayerHit.cpp"
+object = "build/gptweb-player-hit/PlayerHit.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::WeaponStoneInfo::set_phase"]
+symbol = "?set_phase@WeaponStoneInfo@th20@@QAEXH@Z"
+target_address = 0x004FFEC0
+size = 22
+relocations = [
+]
+
+[units.player_set_field_2204]
+source = "src/PlayerHit.cpp"
+object = "build/gptweb-player-hit/PlayerHit.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["PlayerInf::set_field_2204"]
+symbol = "?set_field_2204@PlayerInf@@QAEXI@Z"
+target_address = 0x004FFD00
+size = 25
+relocations = [
+]
