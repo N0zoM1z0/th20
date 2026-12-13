@@ -1937,7 +1937,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046CC80,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CD40,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CD80,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
-0x0046CE00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046CE00,authored,AsciiInf,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.
 0x0046CE90,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CF00,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
 0x0046CFA0,authored,AsciiInf,authored,high,GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md
@@ -3168,21 +3168,21 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004ABA00,library,EnemyPhase,exclude,high,CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete relocation-free pinned STL vector size body; pointer difference divided by136. One complete raw target occurrence. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed.
 0x004ABA30,authored,MeshResource,authored,high,"CORE/EXACT-138: Actual Enemy movement calls preserve position/rotation, select flags8 and publish the returned handle in the movement record. Independent game policy and the complete File/VM callee establish authored forwarding. Complete boundary and existing-object strict replay verified; no new physical bytes or compiler calls. See docs/MESH_RESOURCE_ORIGIN_AUDIT.md."
 0x004ABA70,authored,create_enemy_controller,authored,high,docs/ENEMY_CONTROLLER_STARTUP.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 96-byte body; game/enemy.cpp:420 EnemyCtrlInf at 0x004ABA74 to 0x004A28C0.
-0x004ABAD0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; fps.cpp:61 FPSInf at caller 0x004AC1AF.
+0x004ABAD0,authored,DiagnosticAllocator,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; fps.cpp:61 FPSInf at caller 0x004AC1AF.
 0x004ABB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004ABB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004ABB80,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; FPSInf constructor writes vptr 0x005705A4 at 0x004ABBB1; complete 260-byte body.
-0x004ABC90,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; FPSInf destructor writes vptr 0x005705A4 at 0x004ABCB9; complete 112-byte body.
+0x004ABB80,authored,FPSInf,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; FPSInf constructor writes vptr 0x005705A4 at 0x004ABBB1; complete 260-byte body.
+0x004ABC90,authored,FPSInf,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; FPSInf destructor writes vptr 0x005705A4 at 0x004ABCB9; complete 112-byte body.
 0x004ABD10,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x005705A4; 49-byte wrapper calls 0x004ABC90 and optionally sized delete(264).
 0x004ABD50,authored,WindowState,authored,high,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md; complete source original 437B frame/timing and original E8/HIGHLOW physically anchored; 32B caller whole exact
-0x004ABF30,authored,AsciiInfCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 333-byte body; receiver 0x005C0698 loaded at 0x004ABFD1, call 0x004ABFD7 to th20::AsciiInf::set_color at 0x00470AD0."
-0x004AC080,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 38-byte task registration; draw registration 0x004AC092, callback 0x004AC0B0, member 0x004ABF30."
-0x004AC0B0,authored,FunctionChainCallbacks,authored,high,"docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; draw registration 0x004AC092, callback 0x004AC0B0, member 0x004ABF30."
+0x004ABF30,authored,FPSInf,authored,high,"docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 333-byte body; receiver 0x005C0698 loaded at 0x004ABFD1, call 0x004ABFD7 to th20::AsciiInf::set_color at 0x00470AD0."
+0x004AC080,authored,FPSInf,authored,high,"docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 38-byte task registration; draw registration 0x004AC092, callback 0x004AC0B0, member 0x004ABF30."
+0x004AC0B0,authored,fps_draw_callback,authored,high,"docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_FUNCTION_CHAIN_CALLBACKS_REVIEW.md; complete 13-byte cdecl bridge; draw registration 0x004AC092, callback 0x004AC0B0, member 0x004ABF30."
 0x004AC0C0,authored,Graphics,authored,high,"CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; Genuine native opcode548 and independent Graphics/Session/FrontInf owner/storage, complete pinned MSVC whole-body replay and short-circuit exercise: Whole native 20-byte direct Graphics.field_b0c getter at x86 owner offset+0xB0C; returns exact int32 mode, no relocations. Enemy opcode548 invokes before Session flag5 to short-circuit when equal8. Genuine process Graphics owner independently at 0x005C4D40. All 29 affected providers and 199 complete strict units replay exact; no whole Enemy root credit."
 0x004AC0E0,authored,WindowState,authored,high,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md; real 113B game-authored timestamp pipeline and three native child conversions anchored under exact 437B Device Frame
-0x004AC160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004AC160,authored,PlayerTable,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.
 0x004AC170,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained frame_time_pair_read_46 agrees over the complete 46-byte body; original call at 0x004AC0ED in 0x004AC0E0.
-0x004AC1A0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/fps.cpp:61 FPSInf at 0x004AC1A4 to 0x004ABAD0.
+0x004AC1A0,authored,create_fps_task,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 88-byte body; game/fps.cpp:61 FPSInf at 0x004AC1A4 to 0x004ABAD0.
 0x004AC200,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained frame_time_u64_convert_42 agrees over the complete 42-byte body; original call at 0x004AC113 in 0x004AC0E0.
 0x004AC230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004AC260,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -3646,7 +3646,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BDBF0,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BBE48.
 0x004BDC40,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 25-byte body; original PlayerRecord caller at 0x004BBEAC.
 0x004BDC60,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BB410.
-0x004BDCB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BDCB0,authored,FPSInf,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.
 0x004BDCD0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BDCF0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BDD10,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 78-byte body; original PlayerRecord caller at 0x004BBE7A.
@@ -3665,7 +3665,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004BE190,authored,PlayerRecord,authored,high,docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; complete native 25-byte body; original PlayerRecord caller at 0x004BBE98.
 0x004BE1B0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
 0x004BE1E0,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
-0x004BE200,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004BE200,authored,FPSInf,authored,high,docs/FPS_TASK_LIFETIME.md; original game callback or member and complete native body.
 0x004BE220,authored,Session,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004DD73E; complete 36-byte session_set_flag0 body.
 0x004BE250,authored,Graphics,authored,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004BE270,authored,Session,authored,high,"GPT61/EXACT-GAME-LOAD-STATE-01; docs/GAME_LOADING_STATE_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."

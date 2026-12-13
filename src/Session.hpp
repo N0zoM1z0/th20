@@ -23,6 +23,7 @@ struct PlayerTable {
     std::int32_t field_200, field_204, field_208, field_20c, field_210;
     std::int32_t field_214, field_218, field_21c, field_220;
     PlayerTable() noexcept;
+    bool display_fps() const;
     void reset_for_load();
     void set_mode(std::int32_t value);
     void set_stage(std::int32_t value);

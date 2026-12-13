@@ -121,6 +121,11 @@ concrete factories and virtual slots. All sixteen weapon factories are maintaine
 now closes the original base RTTI and all seventeen base/derived tables.
 The two shared option-position switches remain nonexact.
 
+The [native EffectInf identity](EFFECT_NATIVE_OWNER.md), [Front destruction](FRONT_DESTRUCTION.md)
+and [FPS task lifetime](FPS_TASK_LIFETIME.md) close the corresponding native
+owners and resource/callback paths. The 1,063-byte early stage draw still
+retains its one-byte compiler boundary difference.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

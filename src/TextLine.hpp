@@ -142,6 +142,7 @@ public:
     void render_score(const Vector3& position, std::int64_t score, std::int32_t continues);
     // The native charconv path preserves a signed decimal value.
     void render_number(const Vector3& position, std::int32_t value);
+    void render_number(const Vector3& position, float value, std::string_view suffix, int precision);
     void render_number(const Vector3& position, std::int32_t value, std::string_view suffix);
     void render_number(const Vector3& position, std::string_view prefix, std::int32_t value);
     void render_number(const Vector3& position, std::string_view prefix, std::int32_t value, std::string_view suffix);

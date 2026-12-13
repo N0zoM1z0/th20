@@ -1606,8 +1606,8 @@ th20::NativeCardTimeSaveArchiveView::alternate_record_488770
 th20::NativeCardRawRecordArray::at
 th20::NativeCardWindowTimeView::current_seconds_41cb10
 th20::window_frame_clock_dispatch_4193c0
-th20::NativeFrameDeviceClockView::frame_seconds_4abd50
-th20::NativeFrameDeviceClockView::frame_pipeline_4ac0e0
+FPSInf::frame_seconds_4abd50
+FPSInf::frame_pipeline_4ac0e0
 th20::read_frame_pair_4ac170
 th20::frame_time_u64_4ac200
 th20::frame_time_breakdown_4ac270
@@ -2911,9 +2911,9 @@ th20::AnimationFile::prepare_template
 th20::AnimationRendererStorage::postload_file
 th20::AnimationRendererStorage::files_ready
 th20::AnimationRendererStorage::postload_group
-th20::NativeFrameDeviceClockView::reset_time_slot
-th20::NativeFrameDeviceClockView::sample_time_slot
-th20::NativeFrameDeviceClockView::elapsed_time_slot
+FPSInf::reset_time_slot
+FPSInf::sample_time_slot
+FPSInf::elapsed_time_slot
 th20::AnimationRendererStorage::update_44dfb0
 th20::AnimationRendererStorage::release_vertex_buffer_4dab40
 th20::NativeRendererAnmGroupView::parse_group_44ebf0
@@ -3239,7 +3239,7 @@ th20::IntrusiveLink<ReplayInputChunk>::back
 th20::ReplayInputChunk::serialized_size
 th20::ReplayInputChunk::auxiliary_size
 th20::ReplayInputChunk::buttons_size
-th20::NativeFrameDeviceClockView::replay_slowdown
+FPSInf::replay_slowdown
 ReplayInf::append_chunk
 TitleInf::scan_replay_files
 th20::load_title_replays
@@ -3641,3 +3641,14 @@ th20::Graphics::finish_load
 th20::Graphics::fade_music
 th20::FrontInf::~FrontInf
 StoneMenuInf::retire_immediately
+FPSInf::FPSInf
+FPSInf::~FPSInf
+FPSInf::draw
+FPSInf::initialize
+th20::create_fps_task
+th20::DiagnosticAllocator::allocate_object<FPSInf>
+th20::fps_draw_callback
+th20::PlayerTable::display_fps
+th20::AsciiInf::render_number(float)
+FPSInf::set_time_30
+FPSInf::set_time_28

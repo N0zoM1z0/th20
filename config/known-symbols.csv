@@ -915,8 +915,8 @@ address,name,module,confidence,evidence
 0x00486E30,th20::NativeCardRawRecordArray::at,CardSpell,medium,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
 0x0041CB10,th20::NativeCardWindowTimeView::current_seconds_41cb10,WindowState,high,CORE/RECON-1123; docs/WINDOW_SECONDS_CLOCK346_STRICT_EXACT.md
 0x004193C0,th20::window_frame_clock_dispatch_4193c0,WindowState,high,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md
-0x004ABD50,th20::NativeFrameDeviceClockView::frame_seconds_4abd50,WindowState,high,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md
-0x004AC0E0,th20::NativeFrameDeviceClockView::frame_pipeline_4ac0e0,WindowState,high,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md
+0x004ABD50,FPSInf::frame_seconds_4abd50,WindowState,high,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md
+0x004AC0E0,FPSInf::frame_pipeline_4ac0e0,WindowState,high,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md
 0x004AC170,th20::read_frame_pair_4ac170,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
 0x004AC200,th20::frame_time_u64_4ac200,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
 0x004AC270,th20::frame_time_breakdown_4ac270,WindowState,medium,CORE/RECON-1128; docs/WINDOW_FRAME_TIME_LEAVES109_NATIVE_EXACT.md
@@ -1447,9 +1447,9 @@ address,name,module,confidence,evidence
 0x0044E150,th20::AnimationRendererStorage::postload_file,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044D880,th20::AnimationRendererStorage::files_ready,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044E350,th20::AnimationRendererStorage::postload_group,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
-0x00451520,th20::NativeFrameDeviceClockView::reset_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x004515E0,th20::NativeFrameDeviceClockView::sample_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x0044CF50,th20::NativeFrameDeviceClockView::elapsed_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x00451520,FPSInf::reset_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x004515E0,FPSInf::sample_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x0044CF50,FPSInf::elapsed_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044DFB0,th20::AnimationRendererStorage::update_44dfb0,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x004DAB40,th20::AnimationRendererStorage::release_vertex_buffer_4dab40,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044EBF0,th20::NativeRendererAnmGroupView::parse_group_44ebf0,AnimationFile,high,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"
@@ -1662,7 +1662,7 @@ address,name,module,confidence,evidence
 0x0050A110,th20::ReplayInputChunk::serialized_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A170,th20::ReplayInputChunk::auxiliary_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A1A0,th20::ReplayInputChunk::buttons_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x0050A1E0,th20::NativeFrameDeviceClockView::replay_slowdown,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A1E0,FPSInf::replay_slowdown,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A2E0,ReplayInf::append_chunk,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0051F490,TitleInf::scan_replay_files,TitleInf,high,docs/TITLE_REPLAY_LIST.md
 0x0051FD60,th20::load_title_replays,TitleInf,high,docs/TITLE_REPLAY_LIST.md
@@ -2068,3 +2068,14 @@ address,name,module,confidence,evidence
 0x004D99D0,th20::Graphics::fade_music,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
 0x004AFAA0,th20::FrontInf::~FrontInf,FrontInf,high,docs/FRONT_DESTRUCTION.md
 0x005198D0,StoneMenuInf::retire_immediately,StoneMenuInf,high,docs/FRONT_DESTRUCTION.md
+0x004ABB80,FPSInf::FPSInf,FPSInf,high,docs/FPS_TASK_LIFETIME.md
+0x004ABC90,FPSInf::~FPSInf,FPSInf,high,docs/FPS_TASK_LIFETIME.md
+0x004ABF30,FPSInf::draw,FPSInf,high,docs/FPS_TASK_LIFETIME.md
+0x004AC080,FPSInf::initialize,FPSInf,high,docs/FPS_TASK_LIFETIME.md
+0x004AC1A0,th20::create_fps_task,create_fps_task,high,docs/FPS_TASK_LIFETIME.md
+0x004ABAD0,th20::DiagnosticAllocator::allocate_object<FPSInf>,DiagnosticAllocator,high,docs/FPS_TASK_LIFETIME.md
+0x004AC0B0,th20::fps_draw_callback,fps_draw_callback,high,docs/FPS_TASK_LIFETIME.md
+0x004AC160,th20::PlayerTable::display_fps,PlayerTable,high,docs/FPS_TASK_LIFETIME.md
+0x0046CE00,th20::AsciiInf::render_number(float),AsciiInf,high,docs/FPS_TASK_LIFETIME.md
+0x004BDCB0,FPSInf::set_time_30,FPSInf,high,docs/FPS_TASK_LIFETIME.md
+0x004BE200,FPSInf::set_time_28,FPSInf,high,docs/FPS_TASK_LIFETIME.md

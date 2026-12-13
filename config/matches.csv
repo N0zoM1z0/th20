@@ -795,8 +795,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00488770,th20::NativeCardTimeSaveArchiveView::alternate_record_488770,41,matching,100.00,card_time_alternate_archive_41,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
 0x0041CB10,th20::NativeCardWindowTimeView::current_seconds_41cb10,346,matching,100.00,window_seconds_clock_boss_346,CORE/RECON-1123; docs/WINDOW_SECONDS_CLOCK346_STRICT_EXACT.md; true original 8 E8 19 HIGHLOW and all complete original 346 byte code
 0x004193C0,th20::window_frame_clock_dispatch_4193c0,32,matching,100.00,window_frame_clock_dispatch_32,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md; native complete 2 E8 2 HIGHLOW and 16 ordinary bytes exact
-0x004ABD50,th20::NativeFrameDeviceClockView::frame_seconds_4abd50,437,matching,100.00,window_frame_device_clock_boss_437,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md; 437B exact original with 2 native E8 and 14 HIGHLOW and 373 ordinary bytes
-0x004AC0E0,th20::NativeFrameDeviceClockView::frame_pipeline_4ac0e0,113,matching,100.00,window_frame_pipeline_113,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md; entire original 113B 3 E8 101 ordinary byte exact
+0x004ABD50,FPSInf::frame_seconds_4abd50,437,matching,100.00,window_frame_device_clock_boss_437,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md; 437B exact original with 2 native E8 and 14 HIGHLOW and 373 ordinary bytes
+0x004AC0E0,FPSInf::frame_pipeline_4ac0e0,113,matching,100.00,window_frame_pipeline_113,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md; entire original 113B 3 E8 101 ordinary byte exact
 0x0041CA50,th20::NativeWindowFrameScheduleView::active_repeat_41ca50,31,matching,100.00,window_active_repeat_31,CORE/RECON-1129; docs/WINDOW_ACTIVE_REPEAT31_STRICT_EXACT.md; full 31B original and whole no-relocation source exact
 0x0041BFC0,th20::NativeWindowCaptureRenderer::prepare_frame_41bfc0,88,matching,100.00,window_capture_pending_88,CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md; strict whole original 88B/28-i386 and original unique 439B E8
 0x004199A0,th20::NativeWindowFrameScheduleView::present_no_wait_4199a0,164,matching,100.00,window_present_no_wait_164,CORE/RECON-1133; docs/WINDOW_PRESENT_NO_WAIT164_STRICT_EXACT.md; native whole source 164B 9 E8 8 data physical roles exact
@@ -2363,9 +2363,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00438940,th20::AnimationFile::prepare_template,226,matching,100.00,anm_prepare_template,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044E150,th20::AnimationRendererStorage::postload_file,504,matching,100.00,anm_postload_file,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044D880,th20::AnimationRendererStorage::files_ready,236,matching,100.00,anm_files_ready,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
-0x00451520,th20::NativeFrameDeviceClockView::reset_time_slot,88,matching,100.00,frame_reset_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x004515E0,th20::NativeFrameDeviceClockView::sample_time_slot,54,matching,100.00,frame_sample_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x0044CF50,th20::NativeFrameDeviceClockView::elapsed_time_slot,95,matching,100.00,frame_elapsed_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x00451520,FPSInf::reset_time_slot,88,matching,100.00,frame_reset_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x004515E0,FPSInf::sample_time_slot,54,matching,100.00,frame_sample_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x0044CF50,FPSInf::elapsed_time_slot,95,matching,100.00,frame_elapsed_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044DFB0,th20::AnimationRendererStorage::update_44dfb0,408,matching,100.00,renderer_postload_update,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x004DAB40,th20::AnimationRendererStorage::release_vertex_buffer_4dab40,62,matching,100.00,renderer_release_vertex_buffer,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044EBF0,th20::NativeRendererAnmGroupView::parse_group_44ebf0,336,matching,100.00,anm_preload_group,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"
@@ -2685,7 +2685,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A110,th20::ReplayInputChunk::serialized_size,90,matching,100.00,replay_chunk_serialized_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A170,th20::ReplayInputChunk::auxiliary_size,47,matching,100.00,replay_chunk_auxiliary_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A1A0,th20::ReplayInputChunk::buttons_size,53,matching,100.00,replay_chunk_buttons_size,docs/REPLAY_RECORD_WRITE.md
-0x0050A1E0,th20::NativeFrameDeviceClockView::replay_slowdown,61,matching,100.00,replay_slowdown,docs/REPLAY_RECORD_WRITE.md
+0x0050A1E0,FPSInf::replay_slowdown,61,matching,100.00,replay_slowdown,docs/REPLAY_RECORD_WRITE.md
 0x0050A2E0,ReplayInf::append_chunk,94,matching,100.00,replay_append_chunk,docs/REPLAY_RECORD_WRITE.md
 0x0051F490,TitleInf::scan_replay_files,841,matching,100.00,title_scan_replay_files,docs/TITLE_REPLAY_LIST.md
 0x0051FD60,th20::load_title_replays,18,matching,100.00,title_replay_file_worker,docs/TITLE_REPLAY_LIST.md
@@ -3077,3 +3077,14 @@ address,name,size,status,match_percent,unit,evidence
 0x004D99D0,th20::Graphics::fade_music,151,matching,100.00,graphics_fade_music,docs/GRAPHICS_LOAD_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
 0x004AFAA0,th20::FrontInf::~FrontInf,336,matching,100.00,front_destruct,docs/FRONT_DESTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x005198D0,StoneMenuInf::retire_immediately,132,matching,100.00,stone_menu_retire_immediately,docs/FRONT_DESTRUCTION.md; locked MSVC and complete canonical relocation replay
+0x004ABB80,FPSInf::FPSInf,260,matching,100.00,fps_construct,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004ABC90,FPSInf::~FPSInf,112,matching,100.00,fps_destruct,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004ABF30,FPSInf::draw,333,matching,100.00,fps_draw,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004AC080,FPSInf::initialize,38,matching,100.00,fps_initialize,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004AC1A0,th20::create_fps_task,88,matching,100.00,fps_create,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004ABAD0,th20::DiagnosticAllocator::allocate_object<FPSInf>,73,matching,100.00,fps_allocate,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004AC0B0,th20::fps_draw_callback,13,matching,100.00,fps_draw_callback,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004AC160,th20::PlayerTable::display_fps,13,matching,100.00,player_table_display_fps,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0046CE00,th20::AsciiInf::render_number(float),135,matching,100.00,ascii_render_float,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004BDCB0,FPSInf::set_time_30,29,matching,100.00,fps_set_time_30,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004BE200,FPSInf::set_time_28,29,matching,100.00,fps_set_time_28,docs/FPS_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay

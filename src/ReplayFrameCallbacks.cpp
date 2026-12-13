@@ -9,13 +9,14 @@ namespace th20 {
 extern InputButtonState process_button_states[4];
 extern InputButtonState* process_input_views[4];
 // The device-clock getter folds with Motion::vector_38_x in the target.
-float NativeFrameDeviceClockView::estimated_fps() const {
-    return estimated_fps_value;
-}
-
 } // namespace th20
 
 using namespace th20;
+
+float FPSInf::estimated_fps() const {
+    return estimated_fps_value;
+}
+
 
 std::uint32_t ReplayInf::playback_stopped() { return (replay_flags.bits >> 1) & 1u; }
 

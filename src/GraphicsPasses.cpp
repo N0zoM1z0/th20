@@ -1,3 +1,4 @@
+#include "NativeWindowFrameClockView.hpp"
 #include "GraphicsPasses.hpp"
 
 #include <Windows.h>
@@ -39,7 +40,6 @@ struct NativeSurfaceSprite : Animation {
 std::uint32_t __fastcall animation_draw_enabled(Animation* animation);
 
 // Startup factories in other subsystems; their results are owned elsewhere.
-void* create_task_4ac1a0();
 class InputInf;
 InputInf* create_input_422b00();
 
@@ -158,7 +158,7 @@ std::int32_t __cdecl graphics_startup_4dd600(void*) {
     progress_random.seed(process_graphics.startup_seed);
     native_random_5ba4e0.seed(process_graphics.startup_seed >> 1);
     native_random_5ba4fc.seed(process_graphics.startup_seed / 3);
-    create_task_4ac1a0();
+    create_fps_task();
     create_input_422b00();
     static_cast<AnimationRendererStorage*>(current_animation_pool)->load_resources_44d020();
     process_graphics.surface_sprite_0 = process_allocator->allocate_object<Animation>(

@@ -1,3 +1,4 @@
+#include "NativeWindowFrameClockView.hpp"
 // Scene transitions of the Graphics owner (original game/mother.cpp).
 #include <mutex>
 
@@ -44,7 +45,6 @@ TaskInfo* create_title_scene_4d85c0();
 extern InputInf* process_input_inf;
 
 // Non-owning views of per-frame members still under review.
-extern void* native_scene_task_5c4a00;
 
 // Non-owning PlayerTable view for the remaining table-selection member.
 struct NativeScenePlayerTable : PlayerTable {
@@ -272,7 +272,7 @@ std::int32_t shutdown_graphics_4dd490(Graphics*) {
         process_graphics.dynamic_buffer = nullptr;
     }
     process_graphics.release_scenes_4dd730();
-    release_scene_task_4217c0(native_scene_task_5c4a00);
+    release_scene_task_4217c0(native_frame_device_5c4a00);
     release_scene_task_4217c0(process_input_inf);
     ecl_diagnostic_hint("VertexBuffer delete\n");
     static_cast<AnimationRendererStorage*>(current_animation_pool)->release_vertex_buffer_4dab40();

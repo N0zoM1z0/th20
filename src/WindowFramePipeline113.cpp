@@ -9,7 +9,11 @@ namespace th20 {
 NativeFrameTimePair* __cdecl read_frame_pair_4ac170(NativeFrameTimePair* temp);
 std::uint64_t __cdecl frame_time_u64_4ac200(NativeFrameTimePair* pair);
 void __cdecl frame_time_breakdown_4ac270(std::uint8_t* out, std::uint64_t* value);
-NativeFrameTimePair* NativeFrameDeviceClockView::frame_pipeline_4ac0e0() {
+} // namespace th20
+
+using namespace th20;
+
+NativeFrameTimePair* FPSInf::frame_pipeline_4ac0e0() {
     NativeFrameTimePair local;
     *reinterpret_cast<NativeFrameTimePair*>(reinterpret_cast<std::uint8_t*>(this)+0xD0) =
         *read_frame_pair_4ac170(&local);
@@ -20,5 +24,4 @@ NativeFrameTimePair* NativeFrameDeviceClockView::frame_pipeline_4ac0e0() {
         reinterpret_cast<std::uint8_t*>(this)+0xE0,
         reinterpret_cast<std::uint64_t*>(reinterpret_cast<std::uint8_t*>(this)+0xD8));
     return reinterpret_cast<NativeFrameTimePair*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-}
 }

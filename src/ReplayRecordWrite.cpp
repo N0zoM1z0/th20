@@ -23,13 +23,14 @@ struct ReplayUserBlock {
 
 void ReplayUserBlock::initialize() { magic = 0x52455355; }
 
-float NativeFrameDeviceClockView::replay_slowdown() {
-    return 100.0f - static_cast<float>(time_28 / time_30) * 100.0f;
-}
-
 } // namespace th20
 
 using namespace th20;
+
+float FPSInf::replay_slowdown() {
+    return 100.0f - static_cast<float>(time_28 / time_30) * 100.0f;
+}
+
 
 std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_t, std::int32_t finish_input) {
     std::int32_t first_stage = 0;

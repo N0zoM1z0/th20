@@ -1622,8 +1622,8 @@ th20::NativeCardTimeSaveArchiveView::alternate_record_488770,0x00488770,function
 th20::NativeCardRawRecordArray::at,0x00486E30,function
 th20::NativeCardWindowTimeView::current_seconds_41cb10,0x0041CB10,function
 th20::window_frame_clock_dispatch_4193c0,0x004193C0,function
-th20::NativeFrameDeviceClockView::frame_seconds_4abd50,0x004ABD50,function
-th20::NativeFrameDeviceClockView::frame_pipeline_4ac0e0,0x004AC0E0,function
+FPSInf::frame_seconds_4abd50,0x004ABD50,function
+FPSInf::frame_pipeline_4ac0e0,0x004AC0E0,function
 th20::read_frame_pair_4ac170,0x004AC170,function
 th20::frame_time_u64_4ac200,0x004AC200,function
 th20::frame_time_breakdown_4ac270,0x004AC270,function
@@ -2914,9 +2914,9 @@ th20::AnimationFile::prepare_template,0x00438940,function
 th20::AnimationRendererStorage::postload_file,0x0044E150,function
 th20::AnimationRendererStorage::files_ready,0x0044D880,function
 th20::AnimationRendererStorage::postload_group,0x0044E350,function
-th20::NativeFrameDeviceClockView::reset_time_slot,0x00451520,function
-th20::NativeFrameDeviceClockView::sample_time_slot,0x004515E0,function
-th20::NativeFrameDeviceClockView::elapsed_time_slot,0x0044CF50,function
+FPSInf::reset_time_slot,0x00451520,function
+FPSInf::sample_time_slot,0x004515E0,function
+FPSInf::elapsed_time_slot,0x0044CF50,function
 th20::AnimationRendererStorage::update_44dfb0,0x0044DFB0,function
 th20::AnimationRendererStorage::release_vertex_buffer_4dab40,0x004DAB40,function
 th20::LoadingInf::LoadingInf,0x004D7EF0,function
@@ -3241,7 +3241,7 @@ th20::IntrusiveLink<ReplayInputChunk>::back,0x0050A0E0,FUNCTION
 th20::ReplayInputChunk::serialized_size,0x0050A110,FUNCTION
 th20::ReplayInputChunk::auxiliary_size,0x0050A170,FUNCTION
 th20::ReplayInputChunk::buttons_size,0x0050A1A0,FUNCTION
-th20::NativeFrameDeviceClockView::replay_slowdown,0x0050A1E0,FUNCTION
+FPSInf::replay_slowdown,0x0050A1E0,FUNCTION
 ReplayInf::append_chunk,0x0050A2E0,FUNCTION
 TitleInf::scan_replay_files,0x0051F490,FUNCTION
 th20::load_title_replays,0x0051FD60,FUNCTION
@@ -3643,3 +3643,14 @@ th20::Graphics::finish_load,0x004D95B0,function
 th20::Graphics::fade_music,0x004D99D0,function
 th20::FrontInf::~FrontInf,0x004AFAA0,function
 StoneMenuInf::retire_immediately,0x005198D0,function
+FPSInf::FPSInf,0x004ABB80,function
+FPSInf::~FPSInf,0x004ABC90,function
+FPSInf::draw,0x004ABF30,function
+FPSInf::initialize,0x004AC080,function
+th20::create_fps_task,0x004AC1A0,function
+th20::DiagnosticAllocator::allocate_object<FPSInf>,0x004ABAD0,function
+th20::fps_draw_callback,0x004AC0B0,function
+th20::PlayerTable::display_fps,0x004AC160,function
+th20::AsciiInf::render_number(float),0x0046CE00,function
+FPSInf::set_time_30,0x004BDCB0,function
+FPSInf::set_time_28,0x004BE200,function

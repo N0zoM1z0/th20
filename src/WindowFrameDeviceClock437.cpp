@@ -26,7 +26,11 @@ extern const float native_frame_maximum_fps_570618;
 extern const float native_frame_minimum_fps_570614;
 extern std::uint8_t native_frame_skip_count_5c4f84;
 
-std::int32_t NativeFrameDeviceClockView::frame_seconds_4abd50() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t FPSInf::frame_seconds_4abd50() {
     const double time=native_card_window_time_5b6758.current_seconds_41cb10();
     if (time < reinterpret_cast<NativeFrameMetrics*>(reinterpret_cast<std::uint8_t*>(this)+0x18)->last_timestamp) reinterpret_cast<NativeFrameMetrics*>(reinterpret_cast<std::uint8_t*>(this)+0x18)->last_timestamp=time;
     if (time-reinterpret_cast<NativeFrameMetrics*>(reinterpret_cast<std::uint8_t*>(this)+0x18)->last_timestamp >= native_frame_min_window_56c468) {
@@ -53,5 +57,4 @@ std::int32_t NativeFrameDeviceClockView::frame_seconds_4abd50() {
     reinterpret_cast<NativeFrameMetrics*>(reinterpret_cast<std::uint8_t*>(this)+0x18)->sample_count+=static_cast<std::uint32_t>(native_frame_skip_count_5c4f84)+1u;
     this->frame_pipeline_4ac0e0();
     return 1;
-}
 }
