@@ -2287,3 +2287,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Proved game roles of folded entries](ORIGIN_PROVEN_GAME_FOLDED_ROLES_REVIEW.md) — separate actual game and SDK witnesses, one physical credit.
 
 - [Final proved game folded roles](ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md) — independently matched game and SDK roles, one physical credit.
+
+- [Final shared allocator and capture lifetimes](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md) — real allocator conversion, mechanical captures and remaining ambiguous identity.

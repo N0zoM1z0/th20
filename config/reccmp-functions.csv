@@ -3769,3 +3769,4 @@ std::chrono::system_clock::duration::duration,0x00446DA0,function
 std::chrono::duration_cast<seconds>(system_clock::duration),0x004ABB20,function
 th20::InputDevice::button_state,0x00421970,function
 StoneEnemyInf::enemy_handle_ref,0x004A0DA0,function
+DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator,0x0040B120,function

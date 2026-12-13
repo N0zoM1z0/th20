@@ -3767,3 +3767,4 @@ std::chrono::system_clock::duration::duration
 std::chrono::duration_cast<seconds>(system_clock::duration)
 th20::InputDevice::button_state
 StoneEnemyInf::enemy_handle_ref
+DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator
