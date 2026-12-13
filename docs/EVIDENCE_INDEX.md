@@ -2245,3 +2245,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [SDK math, queue and thread origins](ORIGIN_STL_MATH_QUEUE_THREAD_REVIEW.md) — typed header math and actual container/thread providers.
 
 - [Game position and range leaves](ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md) — native game accessors and sentinel protocol.
+
+- [CP932 format codec origins](ORIGIN_STL_CP932_FORMAT_CODEC_REVIEW.md) — native legacy multibyte prefix measurement and codec initialization.
