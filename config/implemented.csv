@@ -3769,3 +3769,4 @@ th20::InputDevice::button_state
 StoneEnemyInf::enemy_handle_ref
 DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator
 th20::EclScriptInterpolation::EclScriptInterpolation
+"std::array<ReplayInf*,100>::_Unchecked_end"

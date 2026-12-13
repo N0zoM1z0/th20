@@ -84062,3 +84062,14 @@ relocations = [
   { offset = 0xb, type = "REL32", symbol = "??0?$Interpolation@M@th20@@QAE@XZ", target = 0x4479e0 },
   { offset = 0x20, type = "REL32", symbol = "??0EclScriptPosition@th20@@QAE@XZ", target = 0x414030 },
 ]
+
+[units.title_replay_array_unchecked_end]
+source = "src/TitleLifetime.cpp"
+object = "build/gptweb-title-owner/TitleLifetimeUtility.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["std::array<ReplayInf*,100>::_Unchecked_end"]
+symbol = "?_Unchecked_end@?$array@PAVReplayInf@@$0GE@@std@@QAEPAPAVReplayInf@@XZ"
+target_address = 0x0052C190
+size = 19
+relocations = [
+]

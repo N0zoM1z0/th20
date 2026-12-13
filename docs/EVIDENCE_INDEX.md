@@ -2291,3 +2291,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Final shared allocator and capture lifetimes](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md) — real allocator conversion, mechanical captures and remaining ambiguous identity.
 
 - [ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md) — real member initializer, 44-byte constructor, complete header-dependent replay.
+
+- [Title replay array end correction](TITLE_REPLAY_ARRAY_ORIGIN_CORRECTION.md) — actual SDK end accessor and original destructor call.

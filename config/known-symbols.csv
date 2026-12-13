@@ -2193,3 +2193,4 @@ address,name,module,confidence,evidence
 0x0040E5E0,th20::Animation::update_layer,Animation,high,docs/ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md
 0x0040B120,DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator,DebugAllocator,high,docs/ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md
 0x0053B4A0,th20::EclScriptInterpolation::EclScriptInterpolation,EclRuntime,high,docs/ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md
+0x0052C190,"std::array<ReplayInf*,100>::_Unchecked_end",StlArray,high,docs/TITLE_REPLAY_ARRAY_ORIGIN_CORRECTION.md
