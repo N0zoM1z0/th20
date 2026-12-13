@@ -30,6 +30,8 @@ public:
     std::int32_t prepare_stage_frame();
     void set_flag_23(std::uint32_t value);
     void mark_dialogue_complete();
+    std::int32_t conclude_dialogue();
+    void request_stage_finish();
     int update_suppressed() const;
     int animation_frozen() const;
     std::uint32_t draw_suppressed() const;

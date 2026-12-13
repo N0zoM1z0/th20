@@ -3268,3 +3268,14 @@ th20::TitleInf::update_score_entry
 th20::TitleInf::update_player_data
 th20::TitleInf::update_achievements
 th20::StoneMenuInfo::set_preview_character
+th20::GameController::conclude_dialogue
+th20::Session::commit_elapsed_play_time
+th20::ProgressProfile::add_play_time
+th20::ProgressMetadata::add_play_time
+th20::ProgressSaveManager::increment_continue_statistic
+th20::ProgressMetadata::increment_stone
+th20::ProgressSaveManager::continue_flag
+th20::GameController::request_stage_finish
+th20::FrontInf::mark_stage_finished
+th20::ProgressSaveManager::mark_continue_flag
+th20::ProgressSpell::record_practice_score

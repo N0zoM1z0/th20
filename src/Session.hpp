@@ -77,6 +77,7 @@ struct Session {
     bool field_70_nonzero();
     void clear_flag3();
     void capture_load_time();
+    void commit_elapsed_play_time();
     std::int32_t clamped_continue_count();
     std::int32_t select_ending();
     std::int32_t result_counter();

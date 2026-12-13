@@ -36,6 +36,8 @@ public:
     std::int32_t update();
     void update_menu();
     void open_pause_menu();
+    void open_practice_result();
+    void open_replay_result();
     void prepare_name_entry();
     void finish_pause();
     void finish_result();

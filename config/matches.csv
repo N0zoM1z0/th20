@@ -2715,3 +2715,14 @@ address,name,size,status,match_percent,unit,evidence
 0x00524C10,th20::TitleInf::update_player_data,3019,matching,100.00,title_update_player_data,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052A8A0,th20::TitleInf::update_achievements,3017,matching,100.00,title_update_achievements,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052CE80,th20::StoneMenuInfo::set_preview_character,39,matching,100.00,stone_menu_preview_character,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x004BC570,th20::GameController::conclude_dialogue,1836,matching,100.00,game_controller_conclude_dialogue,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BCE10,th20::Session::commit_elapsed_play_time,223,matching,100.00,session_commit_elapsed_play_time,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BCEF0,th20::ProgressProfile::add_play_time,49,matching,100.00,progress_profile_add_play_time,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BCF30,th20::ProgressMetadata::add_play_time,46,matching,100.00,progress_metadata_add_play_time,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BCF60,th20::ProgressSaveManager::increment_continue_statistic,145,matching,100.00,progress_increment_continue_statistic,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BD000,th20::ProgressMetadata::increment_stone,83,matching,100.00,progress_metadata_increment_stone,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BD780,th20::ProgressSaveManager::continue_flag,159,matching,100.00,progress_continue_flag,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BD980,th20::GameController::request_stage_finish,48,matching,100.00,game_controller_request_stage_finish,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BDBD0,th20::FrontInf::mark_stage_finished,32,matching,100.00,front_mark_stage_finished,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BDDC0,th20::ProgressSaveManager::mark_continue_flag,208,matching,100.00,progress_mark_continue_flag,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BE2D0,th20::ProgressSpell::record_practice_score,106,matching,100.00,progress_spell_record_practice_score,docs/DIALOGUE_STAGE_CONCLUSION.md

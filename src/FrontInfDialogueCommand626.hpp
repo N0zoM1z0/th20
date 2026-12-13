@@ -7,14 +7,9 @@
 #include "NativeCardFinishViews.hpp"
 #include "HudGauge.hpp"
 #include "StageDefinition.hpp"
-#include "NativeCardFinishViews.hpp"
 #include <cstdint>
 
 namespace th20 {
-
-struct NativeGameControllerDialogueTransitionView {
-    void finish_dialogue_4bc570();
-};
 
 struct NativeScreenDialogueTransitionView {
     void finish_dialogue_4e5bd0();

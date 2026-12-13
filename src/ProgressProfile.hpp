@@ -10,17 +10,16 @@ struct ProgressSpell {
     char name[192];
     std::int32_t captures[2]{}, attempts[2]{};
     std::uint32_t identifier=0, default_value=0;
-    std::int64_t field_d8=0;
+    std::uint64_t field_d8=0;
+    void record_practice_score(std::uint64_t tens);
     // Increments attempts[kind], saturating at 99999.
     void increment_attempt(std::int32_t kind);
 };
 struct ProgressStatistics {
     // Unsigned: the title player-data view divides it with __aulldiv.
     std::uint64_t play_time=0;
-    // Indexed through std::array::operator[] by the player-data view (0x005257F0).
-    std::array<std::uint32_t, 7> first{};
-    // Indexed through std::array::operator[] by the title (0x0052C440).
-    std::array<std::uint32_t, 7> second{};
+    // Stage-clear counts by mode, including and excluding continued runs.
+    std::array<std::int32_t, 7> first{}, second{};
     std::uint32_t field_40=0, field_44=0;
 };
 struct ProgressProfile {
@@ -34,6 +33,7 @@ struct ProgressProfile {
     ProgressProfile() noexcept;
     void initialize();
     std::int32_t insert_current_score();
+    void add_play_time(std::uint64_t hundredths);
 };
 // Native initialization consumes entries 0..112. The complete original table
 // extent and startup definition remain pending; do not invent its remaining data.

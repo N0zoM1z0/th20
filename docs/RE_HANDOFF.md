@@ -1,10 +1,13 @@
 # TH20 reconstruction handoff
 
-Next: integrate the Dialogue conclusion and its result paths. The private
-`0x004BC570` probe matches all 1,836 bytes and 183 relocations. The related
-progress and practice-result providers also passed direct checks, including
-lock unwind and the renderer capture queue. Evidence is in
-`.analysis/gpt62-dialogue-finish/`. Review shared-header consumers before promotion.
+Next: integrate the StoneMenu initializer (`0x00519960`), text catalog, and
+startup lifetime. The complete private comparisons include the factory,
+allocator, RTTI, and stream unwind. The original global `StoneMenuInf` needs
+an owner migration; see `.analysis/gpt62-stone-menu-initialize/next-owner.md`.
+The `Player::initialize` probe at `0x004F9520` also matches, including its
+filename unwind; see `.analysis/gpt62-player-load/direct-proof.log`.
+Practice, dialogue, pause and replay result probes remain private under
+`.analysis/gpt62-dialogue-finish/` and `.analysis/gpt62-replay-result/`.
 
 The replay frame callbacks at `0x00507B70` and `0x00507F80` and their
 result-menu transition also match in private providers. See
@@ -14,6 +17,9 @@ still lacks independent evidence for two data bindings.
 
 ## Latest verified checkpoints
 
+- [Dialogue stage conclusion](DIALOGUE_STAGE_CONCLUSION.md): 11 new exact units
+  from two fresh providers. All 861 scoped comparisons passed across 180
+  existing providers; the progress unwind matched separately.
 - [Title player records and achievements](TITLE_RECORDS_AND_ACHIEVEMENTS.md): the
   three state machines and three helpers are exact. All 471 affected comparisons
   passed across 97 objects; the three switch tables and both keyboard sequences match.
@@ -61,8 +67,7 @@ still lacks independent evidence for two data bindings.
 - `92c28241`: [StageClear](DIALOGUE_EXECUTE_FRAME_FRONTIER.md#opcode-21-stageclear)
   factory, update, draw, lifetime and helpers are exact. The two changed
   providers passed 40 comparisons; the owned EH, RTTI, labels and scene slot
-  were checked separately. Its GameController transition at `0x004BC570`
-  is still source-open.
+  were checked separately. The conclusion checkpoint links its GameController call.
 - `92e2ce49`, `958602ea`: [Item frame update](ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md)
   and [all four reward helpers](ITEM_REWARD_HELPERS_RECONSTRUCTION.md) are
   exact. The update covers 4,820 bytes including the reward table, with

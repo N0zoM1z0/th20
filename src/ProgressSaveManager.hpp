@@ -49,6 +49,7 @@ public:
     std::int32_t continue_statistic(std::int32_t shot);
     std::int32_t used_stone_count(std::int32_t shot);
     void mark_continue_flag(std::int32_t flag);
+    std::int32_t continue_flag(std::uint32_t flag);
     void increment_continue_statistic(std::int32_t shot);
     bool configuration_available(std::int32_t player, std::int32_t choice);
     void set_configuration_choice(std::int32_t component, std::int32_t player, std::int32_t choice);

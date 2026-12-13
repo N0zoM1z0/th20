@@ -3270,3 +3270,14 @@ th20::TitleInf::update_score_entry,0x005223E0,FUNCTION
 th20::TitleInf::update_player_data,0x00524C10,FUNCTION
 th20::TitleInf::update_achievements,0x0052A8A0,FUNCTION
 th20::StoneMenuInfo::set_preview_character,0x0052CE80,FUNCTION
+th20::GameController::conclude_dialogue,0x004BC570,FUNCTION
+th20::Session::commit_elapsed_play_time,0x004BCE10,FUNCTION
+th20::ProgressProfile::add_play_time,0x004BCEF0,FUNCTION
+th20::ProgressMetadata::add_play_time,0x004BCF30,FUNCTION
+th20::ProgressSaveManager::increment_continue_statistic,0x004BCF60,FUNCTION
+th20::ProgressMetadata::increment_stone,0x004BD000,FUNCTION
+th20::ProgressSaveManager::continue_flag,0x004BD780,FUNCTION
+th20::GameController::request_stage_finish,0x004BD980,FUNCTION
+th20::FrontInf::mark_stage_finished,0x004BDBD0,FUNCTION
+th20::ProgressSaveManager::mark_continue_flag,0x004BDDC0,FUNCTION
+th20::ProgressSpell::record_practice_score,0x004BE2D0,FUNCTION

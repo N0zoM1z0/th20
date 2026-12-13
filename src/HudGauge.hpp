@@ -124,6 +124,7 @@ public:
     std::int32_t dialogue_ready();
     void set_dialogue_command_4b9740(std::int32_t command);
     void show_stage_title();
+    void mark_stage_finished();
     Dialogue* dialogue_value();
     void set_field_180(std::int32_t value);
     void set_boss_gauge(std::int32_t boss, std::int32_t marker, float fraction,

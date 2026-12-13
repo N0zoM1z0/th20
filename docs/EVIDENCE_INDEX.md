@@ -1888,6 +1888,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [FrontInf owner and Enemy HUD callers](FRONT_OWNER_RECONSTRUCTION.md) — complete typed HUD owner, construction/publication, boss markers, full EH and three further private root paths.
 - [Dialogue ownership, retirement and follow-box](DIALOGUE_OWNER_RECONSTRUCTION.md) — real Dialogue/Laser owners, complete constructor/destructor, live callback, full-width ready state and independently verified 387-byte follow-box with native WindowState scale and handle child lookup.
 - [Dialogue VM dispatch and deferred text](DIALOGUE_EXECUTE_FRAME_FRONTIER.md) — dispatcher exit frontier, exact task callbacks and owned EH, plus exact StageClear factory, update, draw and lifetime.
+- [Dialogue stage conclusion](DIALOGUE_STAGE_CONCLUSION.md) — replay/practice and stage-end routing, progress counters and locked metadata updates.
 - [Enemy ECL variable readers](ENEMY_ECL_VARIABLE_READ_FRONTIER.md) — receiver slots, complete float and integer jump tables, and the initial random cases.
 - [Enemy drop protocol and dispatcher callers](ENEMY_DROP_PROTOCOL_RECONSTRUCTION.md) — complete Item-backed drop/scatter source, seven strict dependencies, nine private caller paths and the remaining scatter emission difference.
 - [Enemy health, boss slots and state parameters](ENEMY_HEALTH_BOSS_STATE_RECONSTRUCTION.md) — actual checked identifier publication, exception write order, eighteen private state paths and three complete dependencies.

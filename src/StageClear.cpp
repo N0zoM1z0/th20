@@ -198,8 +198,7 @@ std::int32_t StageClearInf::update() {
     case 6:
         if (age.equals(10)) {
             if (current_game_controller) {
-                reinterpret_cast<NativeGameControllerDialogueTransitionView*>(
-                    current_game_controller)->finish_dialogue_4bc570();
+                current_game_controller->conclude_dialogue();
             }
             release_scene_task_4217c0(this);
             return 1;
