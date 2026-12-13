@@ -2263,3 +2263,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [SDK sample and chrono/guard origins](ORIGIN_SDK_SAMPLE_CHRONO_AND_GUARD_REVIEW.md) — independent SDK source lineage and complete provider controls.
 
 - [Game defaults and member lifetimes](ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md) — original state initialization policy and mechanical special members.
+
+- [ECL cache static lifetime](ECL_CACHE_STATIC_LIFETIME.md) — actual global PMR file cache construction and retirement.

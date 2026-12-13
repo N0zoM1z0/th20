@@ -3751,3 +3751,8 @@ th20::native_glyph_task_queue::dynamic_atexit,0x0056B380,function
 th20::DiagnosticLog::DiagnosticLog,0x00452DD0,function
 th20::DiagnosticLog::~DiagnosticLog,0x00452F00,function
 th20::diagnostic_log::dynamic_atexit,0x0056B3C0,function
+std::pmr::list<EclCachedFile>::list,0x004A2DB0,function
+std::pmr::list<EclCachedFile>::~list,0x004A3800,function
+std::pmr::list<EclCachedFile>::_Tidy,0x004A9A40,function
+th20::process_ecl_cache::dynamic_initializer,0x0040A990,function
+th20::process_ecl_cache::dynamic_atexit,0x0056B3D0,function

@@ -17,7 +17,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00401210,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3DC; complete native 40-byte body.
 0x00401240,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3D8; complete native 16-byte body.
 0x00401280,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E4; complete native 38669-byte body.
-0x0040A990,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3E8; complete native 40-byte body.
+0x0040A990,compiler,EclCache,exclude,high,docs/ECL_CACHE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0040A9C0,compiler,FrontInf,exclude,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0040A9F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F0; complete native 29-byte body.
 0x0040AA10,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; .CRT$XCU slot 0x0056C3F4; complete native 43-byte body.
@@ -2979,7 +2979,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A2C50,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR name construction transfers storage only when resources compare equal; complete 224-byte body; original call at 0x004A1539 in 0x004A14D0; handler 0x005696ED.
 0x004A2D30,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; EnemyQueuedRecord forward-list constructor initializes its PMR pair and empty proxy hook; complete 87-byte body; original call at 0x004A31AE in 0x004A3060; handler 0x00567750.
 0x004A2D90,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt61-player-state-canonical/Enemy.obj; ??0?$function@$$A6AHPAVEnemyInf@@@Z@std@@QAE@$$T@Z; complete 25-byte contribution; canonical enemy_ctor+0xA2; 1 relocation fields.
-0x004A2DB0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; PMR cache list initializes compressed-pair and sentinel storage; complete 45-byte body; original call at 0x0040A9A4 in 0x0040A990.
+0x004A2DB0,library,EclCache,exclude,high,docs/ECL_CACHE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004A2DE0,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple tail construction copies the original word after building its empty base; complete 38-byte body; original call at 0x004A14BF in 0x004A14A0.
 0x004A2E10,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; tuple construction copies its base and the second original word; complete 40-byte body; original call at 0x004A156F in 0x004A1550.
 0x004A2E40,game-user,EnemyScriptLifetimes,authored,high,docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; typed game allocator constructs ECL file loader with its original vtable; complete 57-byte body; original call at 0x004A289F in 0x004A2870; retained ecl_file_loader_ctor.
@@ -2998,7 +2998,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A3730,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; cache emplace guard destroys an unlinked pair and retires its allocation; complete 118-byte body; original call at 0x004A198F in 0x004A1910; handler 0x00567750.
 0x004A37B0,library,PmrVectorCapacity,exclude,high,docs/ORIGIN_PMR_VECTOR_CAPACITY_REVIEW.md; complete 39-byte body; PMR string backout guard destroys the constructed range at stride 0x1C; original call at 0x004A37CB in 0x004A37B0.
 0x004A37E0,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt61-player-state-canonical/EnemyState.obj; ??1?$forward_list@UEnemyQueuedRecord@th20@@V?$polymorphic_allocator@UEnemyQueuedRecord@th20@@@pmr@std@@@std@@QAE@XZ; complete 20-byte contribution; canonical enemy_state_dtor+0x1F; 1 relocation fields.
-0x004A3800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A3800,library,EclCache,exclude,high,docs/ECL_CACHE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004A3820,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt61-player-state-canonical/EnemyState.obj; ??1?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAE@XZ; complete 20-byte contribution; canonical enemy_state_dtor+0x38; 1 relocation fields.
 0x004A3840,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt61-player-state-canonical/EnemyState.obj; ??1?$vector@UEnemyMovement@th20@@V?$polymorphic_allocator@UEnemyMovement@th20@@@pmr@std@@@std@@QAE@XZ; complete 20-byte contribution; canonical enemy_state_dtor+0x2D; 1 relocation fields.
 0x004A3860,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt61-player-state-canonical/EnemyState.obj; ??1?$vector@UEnemyPhase@th20@@V?$polymorphic_allocator@UEnemyPhase@th20@@@pmr@std@@@std@@QAE@XZ; complete 20-byte contribution; canonical enemy_state_dtor+0x11; 1 relocation fields.
@@ -3065,7 +3065,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A98B0,library,StlStorageRetirement,exclude,high,"docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; destroys old range and frees storage, then installs the new pointer triple; complete 172-byte body; original call at 0x004A219E in 0x004A2080; stride 0x88."
 0x004A9960,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt61-player-state-canonical/EclFileLoader.obj; ?_Change_array@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@V?$polymorphic_allocator@V?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@pmr@2@@std@@AAEXQAV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@2@II@Z; complete 166-byte contribution; unique complete SDK body and independently established reference roles; 4 relocation fields.
 0x004A9A10,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/gpt62-stone-menu-initialize/StoneMenuInitialize.obj; ?_Equal@?$basic_string_view@DU?$char_traits@D@std@@@std@@QBE_NV12@@Z; complete 42-byte contribution; 0x004A1580+0xF (??$?8DU?$char_traits@D@std@@@std@@YA_NV?$basic_string_view@DU?$char_traits@D@std@@@0@0@Z); 1 relocation fields.
-0x004A9A40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004A9A40,library,EclCache,exclude,high,docs/ECL_CACHE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004A9A90,library,StlStorageRetirement,exclude,high,"docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; destroys old range and frees storage, then zeros the three vector pointers; complete 158-byte body; original call at 0x004A9B0A in 0x004A9A90; stride 0x14."
 0x004A9B30,library,StlStorageRetirement,exclude,high,"docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; destroys old range and frees storage, then zeros the three vector pointers; complete 158-byte body; original call at 0x004A9BAA in 0x004A9B30; stride 0x184."
 0x004A9BD0,library,StlStorageRetirement,exclude,high,"docs/ORIGIN_STL_STORAGE_RETIREMENT_REVIEW.md; destroys old range and frees storage, then zeros the three vector pointers; complete 158-byte body; original call at 0x004A9C4A in 0x004A9BD0; stride 0x88."
@@ -7097,7 +7097,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0056B3A0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011DD; complete native 16-byte body.
 0x0056B3B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011F4; complete native 16-byte body.
 0x0056B3C0,compiler,DiagnosticLog,exclude,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
-0x0056B3D0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040A9AA; complete native 16-byte body.
+0x0056B3D0,compiler,EclCache,exclude,high,docs/ECL_CACHE_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0056B3E0,compiler,FrontInf,exclude,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0056B3F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AA2D; complete native 16-byte body.
 0x0056B400,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AE1F; complete native 35-byte body.

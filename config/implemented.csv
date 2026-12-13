@@ -3749,3 +3749,8 @@ th20::native_glyph_task_queue::dynamic_atexit
 th20::DiagnosticLog::DiagnosticLog
 th20::DiagnosticLog::~DiagnosticLog
 th20::diagnostic_log::dynamic_atexit
+std::pmr::list<EclCachedFile>::list
+std::pmr::list<EclCachedFile>::~list
+std::pmr::list<EclCachedFile>::_Tidy
+th20::process_ecl_cache::dynamic_initializer
+th20::process_ecl_cache::dynamic_atexit
