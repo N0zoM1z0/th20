@@ -2221,3 +2221,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Complete MSVC SDK provider origin review](ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md) — typed call graph and whole-function library fingerprints.
 
 - [Complete SDK provider tails and dependencies](ORIGIN_STL_COMPLETE_PROVIDER_TAIL_REVIEW.md) — whole switch contributions and rooted library dependencies.
+
+- [Remaining matched gameplay origins](ORIGIN_GAMEPLAY_REMAINING_MATCHED_REVIEW.md) — original game caller evidence and scoped strict replay.
