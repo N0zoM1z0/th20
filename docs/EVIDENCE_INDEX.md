@@ -2249,3 +2249,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [CP932 format codec origins](ORIGIN_STL_CP932_FORMAT_CODEC_REVIEW.md) — native legacy multibyte prefix measurement and codec initialization.
 
 - [Compiler memberwise lifetime contributions](ORIGIN_COMPILER_MEMBERWISE_LIFETIME_REVIEW.md) — actual implicit/defaulted copy, move and destruction bodies.
+
+- [Game lambda invokers](ORIGIN_COMPILER_GAME_LAMBDA_INVOKERS_REVIEW.md) — complete native compiler callback conversion contributions.
