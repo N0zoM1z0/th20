@@ -700,9 +700,9 @@ address,name,size,status,match_percent,unit,evidence
 0x00449A70,th20::animation_renderer_update_secondary_449a70,164,matching,100.00,animation_renderer_update_secondary_164,CORE/RECON-979; docs/ANIMATION_RENDERER_UPDATE_SECONDARY164_STRICT_EXACT.md
 0x00449D20,th20::NativeRendererRandomPulse::random_byte_449d20,92,matching,100.00,animation_renderer_random_pulse_92,CORE/RECON-980; docs/ANIMATION_RENDERER_RANDOM_PULSE92_STRICT_EXACT.md
 0x00449D80,th20::clear_texture_surface_449d80,188,matching,100.00,animation_texture_surface_clear_188,CORE/RECON-981; docs/ANIMATION_TEXTURE_SURFACE_CLEAR188_STRICT_EXACT.md
-0x0044A090,th20::NativeRendererClassificationView::classify_primary_44a090,382,matching,100.00,animation_renderer_classify_primary_382,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
-0x0044A210,th20::NativeRendererClassificationView::classify_secondary_44a210,394,matching,100.00,animation_renderer_classify_secondary_394,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
-0x00449E40,th20::NativeRendererClassificationOwner::select_renderer_group_449e40,347,matching,100.00,animation_renderer_classification_dispatch_347,CORE/RECON-983; docs/ANIMATION_RENDERER_CLASSIFY_DISPATCH347_STRICT_EXACT.md
+0x0044A090,th20::RendererGroup::classify_primary_44a090,382,matching,100.00,animation_renderer_classify_primary_382,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
+0x0044A210,th20::RendererGroup::classify_secondary_44a210,394,matching,100.00,animation_renderer_classify_secondary_394,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
+0x00449E40,th20::AnimationRendererStorage::select_renderer_group_449e40,347,matching,100.00,animation_renderer_classification_dispatch_347,CORE/RECON-983; docs/ANIMATION_RENDERER_CLASSIFY_DISPATCH347_STRICT_EXACT.md
 0x00449FA0,th20::apply_renderer_staging_449fa0,230,matching,100.00,animation_renderer_staging_apply_230,CORE/RECON-984; docs/ANIMATION_RENDERER_STAGING_APPLY230_STRICT_EXACT.md
 0x0044F3D0,th20::AnimationPoolOwner::select_draw_layer,806,matching,100.00,animation_renderer_classification_action_806,CORE/RECON-985; docs/ANIMATION_RENDERER_CLASSIFY_ACTION806_STRICT_EXACT.md
 0x0044F720,th20::NativeGraphicsModeAction::set_mode_44f720,280,matching,100.00,animation_graphics_viewport_switch_280,CORE/RECON-986; docs/ANIMATION_GRAPHICS_VIEWPORT_SWITCH280_STRICT_EXACT.md
@@ -992,7 +992,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004DC120,th20::Graphics::text_detection_disabled,26,matching,100.00,graphics_text_detection_disabled,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md
 0x004DAB80,th20::WindowState::reset_delay_value,20,matching,100.00,window_reset_delay_value,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md
 0x004D9E70,th20::WindowState::add_reset_delay,34,matching,100.00,window_add_reset_delay,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md
-0x0044EE70,th20::NativeRendererClassificationOwner::clear_view_selection_44ee70,24,matching,100.00,animation_pool_clear_view_selection_44ee70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x0044EE70,th20::AnimationRendererStorage::clear_view_selection_44ee70,24,matching,100.00,animation_pool_clear_view_selection_44ee70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
 0x004508C0,th20::update_secondary_renderers_4508c0,13,matching,100.00,animation_pool_update_secondary_renderers_4508c0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
 0x004508D0,th20::draw_renderer_group_0_4508d0,15,matching,100.00,animation_pool_draw_renderer_group_0_4508d0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
 0x004508E0,th20::draw_renderer_group_1_4508e0,15,matching,100.00,animation_pool_draw_renderer_group_1_4508e0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
@@ -1053,7 +1053,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004D9EA0,th20::load_version_data,187,matching,100.00,graphics_load_version_data,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004DBCE0,th20::Graphics::apply_render_offset,132,matching,100.00,graphics_apply_render_offset,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004DD600,th20::graphics_startup_4dd600,300,matching,100.00,graphics_startup_4dd600,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD820,th20::NativeRendererClassificationOwner::reset_layer_marker_4dd820,21,matching,100.00,animation_pool_reset_layer_marker_4dd820,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DD820,th20::AnimationRendererStorage::reset_layer_marker_4dd820,21,matching,100.00,animation_pool_reset_layer_marker_4dd820,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004DC8B0,th20::graphics_draw_world_4dc8b0,2307,matching,100.00,graphics_draw_world_4dc8b0,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004D9120,th20::graphics_draw_scene_4d9120,238,matching,100.00,graphics_draw_scene_4d9120,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004D8E90,th20::graphics_draw_overlay_4d8e90,225,matching,100.00,graphics_draw_overlay_4d8e90,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md

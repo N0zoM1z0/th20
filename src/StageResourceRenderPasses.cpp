@@ -1,7 +1,6 @@
 #include "StageResource.hpp"
 #include "Graphics.hpp"
 #include "AnimationRuntimeOwner.hpp"
-#include "NativeRendererClassificationOwner.hpp"
 #include "AnimationRendererStorage.hpp"
 #include "NativeScreenEffect.hpp"
 
@@ -27,9 +26,9 @@ std::int32_t StageResourceOwner::draw_background_late() {
         graphics_disable_fog(&process_graphics);
         graphics_disable_depth_writes(&process_graphics);
         process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-        static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->select_renderer_group_449e40(0x27);
+        static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x27);
         process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        static_cast<NativeRendererClassificationOwner*>(current_animation_pool)->select_renderer_group_449e40(0x28);
+        static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x28);
         process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
         process_graphics.set_render_state_4d9db0(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
         process_graphics.set_render_state_4d9db0(D3DRS_FOGSTART,

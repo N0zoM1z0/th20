@@ -1430,9 +1430,9 @@ th20::animation_renderer_update_if_running_450880
 th20::animation_renderer_update_secondary_449a70
 th20::NativeRendererRandomPulse::random_byte_449d20
 th20::clear_texture_surface_449d80
-th20::NativeRendererClassificationView::classify_primary_44a090
-th20::NativeRendererClassificationView::classify_secondary_44a210
-th20::NativeRendererClassificationOwner::select_renderer_group_449e40
+th20::RendererGroup::classify_primary_44a090
+th20::RendererGroup::classify_secondary_44a210
+th20::AnimationRendererStorage::select_renderer_group_449e40
 th20::apply_renderer_staging_449fa0
 th20::AnimationPoolOwner::select_draw_layer
 th20::NativeGraphicsModeAction::set_mode_44f720
@@ -1910,7 +1910,7 @@ th20::Graphics::vsync_disabled
 th20::Graphics::text_detection_disabled
 th20::WindowState::reset_delay_value
 th20::WindowState::add_reset_delay
-th20::NativeRendererClassificationOwner::clear_view_selection_44ee70
+th20::AnimationRendererStorage::clear_view_selection_44ee70
 th20::update_secondary_renderers_4508c0
 th20::draw_renderer_group_0_4508d0
 th20::draw_renderer_group_1_4508e0
@@ -1971,7 +1971,7 @@ th20::register_graphics_chain
 th20::load_version_data
 th20::Graphics::apply_render_offset
 th20::graphics_startup_4dd600
-th20::NativeRendererClassificationOwner::reset_layer_marker_4dd820
+th20::AnimationRendererStorage::reset_layer_marker_4dd820
 th20::graphics_draw_world_4dc8b0
 th20::graphics_draw_scene_4d9120
 th20::graphics_draw_overlay_4d8e90
@@ -3773,3 +3773,4 @@ th20::EclScriptInterpolation::EclScriptInterpolation
 std::any_of<Cursor exclusions> (Pause copy)
 th20::Cursor::is_excluded (Pause copy)
 th20::Cursor::exclude(uint32_t) (Pause copy)
+th20::RendererGroupArray::RendererGroupArray

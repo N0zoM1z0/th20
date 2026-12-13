@@ -4,30 +4,25 @@
 // both now WHOLE STRICT EXACT; original code heads remain independent.
 #include "AnimationRuntimeOwner.hpp"
 #include "NativeSpawnAnimationPoolView.hpp"
-#include "NativeRendererClassificationView.hpp"
-#include "NativeRendererClassificationOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "LockRegistry.hpp"
 #include <mutex>
 #include <cstdint>
 namespace th20 {
-int NativeRendererClassificationOwner::select_renderer_group_449e40(int identifier) {
+int AnimationRendererStorage::select_renderer_group_449e40(int identifier) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     for(int view=0;view<1;++view) {
-        auto* first=reinterpret_cast<NativeRendererClassificationView*>(
-            reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view));
+        auto* first=&renderers[view];
         int count=first->classify_primary_44a090(identifier);
         if(count!=0) {
             select_draw_layer(identifier,view);
-            apply_renderer_staging_449fa0(reinterpret_cast<NativeRendererClassificationView*>(
-                reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view)));
+            apply_renderer_staging_449fa0(&renderers[view]);
         }
-        auto* second=reinterpret_cast<NativeRendererClassificationView*>(
-            reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view));
+        auto* second=&renderers[view];
         count=second->classify_secondary_44a210(identifier);
         if(count!=0) {
             select_draw_layer(identifier,view);
-            apply_renderer_staging_449fa0(reinterpret_cast<NativeRendererClassificationView*>(
-                reinterpret_cast<NativeRendererPoolSelector*>(reinterpret_cast<std::uint8_t*>(this)+0x6C8)->renderer_index_449490(view)));
+            apply_renderer_staging_449fa0(&renderers[view]);
         }
     }
     return 1;

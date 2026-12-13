@@ -1,7 +1,7 @@
 #pragma once
 #include "IntrusiveListAnimation.hpp"
 #include "Animation.hpp"
-#include "NativeRendererClassificationView.hpp"
+#include "NativeSpawnRendererView.hpp"
 #include "Worker.hpp"
 #include "Matrix4.hpp"
 #include "SpriteVertices.hpp"
@@ -27,12 +27,16 @@ static_assert(sizeof(RendererRecord) == 0x28);
 struct RendererGroup {
     IntrusiveList<Animation> main, secondary, staging;
     RendererGroup();
+    int classify_primary_44a090(int identifier);
+    int classify_secondary_44a210(int identifier);
 };
 
 struct RendererGroupArray {
     RendererGroup records[1];
     RendererGroupArray() noexcept;
+    RendererGroup& operator[](std::size_t index);
 };
+void __fastcall apply_renderer_staging_449fa0(RendererGroup* renderer);
 
 // Owning storage: all three fixed arrays have native element types and
 // independently observed counts. Unknown scalar fields retain their offsets.
@@ -88,6 +92,9 @@ public:
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
     void set_draw_tint(std::uint32_t color);
+    int select_renderer_group_449e40(int identifier);
+    void clear_view_selection_44ee70();
+    void reset_layer_marker_4dd820();
     ~AnimationRendererStorage() noexcept;
 };
 

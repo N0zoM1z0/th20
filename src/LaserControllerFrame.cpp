@@ -1,7 +1,7 @@
 #include "LaserParameters.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "NativeRendererClassificationOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 
 namespace th20 {
 

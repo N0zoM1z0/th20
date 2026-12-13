@@ -4,11 +4,11 @@
 // the actual original native receiver/argument evaluation order; no fake NOP.
 #include "Animation.hpp"
 #include "NativeSpawnRendererView.hpp"
-#include "NativeRendererClassificationView.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
-int NativeRendererClassificationView::classify_primary_44a090(int identifier) {
+int RendererGroup::classify_primary_44a090(int identifier) {
     int found=0;
     staging.reset(nullptr);
     {
@@ -31,7 +31,7 @@ int NativeRendererClassificationView::classify_primary_44a090(int identifier) {
     }
     return found;
 }
-int NativeRendererClassificationView::classify_secondary_44a210(int identifier) {
+int RendererGroup::classify_secondary_44a210(int identifier) {
     int found=0;
     staging.reset(nullptr);
     {

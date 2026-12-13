@@ -2303,3 +2303,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Polygon segment array owners](POLYGON_SEGMENT_ARRAY_OWNERS.md) — actual Vector2/PackedColor/float arrays, real group array accessors and constructors; 48/48 affected exact units preserved, typed outline remains nonexact.
 
 - [Pause cursor physical copies](PAUSE_CURSOR_PHYSICAL_COPIES.md) — same natural implementations, distinct native copy boundaries and typed call edges.
+
+- [Actual renderer classification owner](RENDERER_CLASSIFICATION_REAL_OWNER.md) — real group lists and render state, typed callbacks and complete compiler array lifetime.

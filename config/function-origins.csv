@@ -1151,7 +1151,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00447AC0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00448EAF and complete 97-byte body.
 0x00447B30,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00448E69 and complete 97-byte body.
 0x00447BA0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00448EA1 and complete 97-byte body.
-0x00447C10,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 1 elements at stride 0x48, iterator 0x0040BC20."
+0x00447C10,compiler,RendererGroup,exclude,high,docs/RENDERER_CLASSIFICATION_REAL_OWNER.md; locked MSVC and complete canonical relocation replay
 0x00447C60,compiler,AnimationPool,exclude,high,docs/ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md; Mechanical fixed array lifetime invokes the actual compiler EH vector constructor for 65536 PooledAnimation elements; actual native renderer_owner_construct reference 0x447f27; full scoped strict comparison.
 0x00447CC0,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; empty PMR string initializes compressed-pair and inline storage; complete 87-byte body; original call at 0x00447CF6 in 0x00447CC0; handler 0x00567750.
 0x00447D20,library,ChronoRuntime,exclude,high,docs/ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md; locked MSVC and complete canonical relocation replay

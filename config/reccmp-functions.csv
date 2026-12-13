@@ -1432,9 +1432,9 @@ th20::animation_renderer_update_if_running_450880,0x00450880,function
 th20::animation_renderer_update_secondary_449a70,0x00449A70,function
 th20::NativeRendererRandomPulse::random_byte_449d20,0x00449D20,function
 th20::clear_texture_surface_449d80,0x00449D80,function
-th20::NativeRendererClassificationView::classify_primary_44a090,0x0044A090,function
-th20::NativeRendererClassificationView::classify_secondary_44a210,0x0044A210,function
-th20::NativeRendererClassificationOwner::select_renderer_group_449e40,0x00449E40,function
+th20::RendererGroup::classify_primary_44a090,0x0044A090,function
+th20::RendererGroup::classify_secondary_44a210,0x0044A210,function
+th20::AnimationRendererStorage::select_renderer_group_449e40,0x00449E40,function
 th20::apply_renderer_staging_449fa0,0x00449FA0,function
 th20::AnimationPoolOwner::select_draw_layer,0x0044F3D0,function
 th20::NativeGraphicsModeAction::set_mode_44f720,0x0044F720,function
@@ -1913,7 +1913,7 @@ th20::Graphics::vsync_disabled,0x004DC160,function
 th20::Graphics::text_detection_disabled,0x004DC120,function
 th20::WindowState::reset_delay_value,0x004DAB80,function
 th20::WindowState::add_reset_delay,0x004D9E70,function
-th20::NativeRendererClassificationOwner::clear_view_selection_44ee70,0x0044EE70,function
+th20::AnimationRendererStorage::clear_view_selection_44ee70,0x0044EE70,function
 th20::update_secondary_renderers_4508c0,0x004508C0,function
 th20::draw_renderer_group_0_4508d0,0x004508D0,function
 th20::draw_renderer_group_1_4508e0,0x004508E0,function
@@ -1974,7 +1974,7 @@ th20::register_graphics_chain,0x004DE1F0,function
 th20::load_version_data,0x004D9EA0,function
 th20::Graphics::apply_render_offset,0x004DBCE0,function
 th20::graphics_startup_4dd600,0x004DD600,function
-th20::NativeRendererClassificationOwner::reset_layer_marker_4dd820,0x004DD820,function
+th20::AnimationRendererStorage::reset_layer_marker_4dd820,0x004DD820,function
 th20::graphics_draw_world_4dc8b0,0x004DC8B0,function
 th20::graphics_draw_scene_4d9120,0x004D9120,function
 th20::graphics_draw_overlay_4d8e90,0x004D8E90,function
@@ -3775,3 +3775,4 @@ th20::EclScriptInterpolation::EclScriptInterpolation,0x0053B4A0,function
 std::any_of<Cursor exclusions> (Pause copy),0x004E1B30,function
 th20::Cursor::is_excluded (Pause copy),0x004E1C30,function
 th20::Cursor::exclude(uint32_t) (Pause copy),0x004E1AB0,function
+th20::RendererGroupArray::RendererGroupArray,0x00447C10,function
