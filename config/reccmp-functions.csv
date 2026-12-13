@@ -879,7 +879,7 @@ th20::AnimationFile::store_sprite,0x004506F0,function
 th20::select_texture_format,0x0044CFB0,function
 std::pmr::string::_Tidy_deallocate,0x0044B740,function
 std::pmr::string::_Mypair::~_Compressed_pair,0x004491C0,function
-std::_Container_base0::_Orphan_all,0x0040E5E0,function
+th20::Animation::update_layer,0x0040E5E0,function
 std::_String_val<char>::_Large_mode_engaged,0x0040F180,function
 std::pmr::string::_Deallocate_for_capacity,0x0044B380,function
 std::_String_val<char>::_Bxty::_Switch_to_buf,0x0040F6A0,function
@@ -3767,3 +3767,5 @@ std::_Func_impl_no_alloc<TextJobTask>::~_Func_impl_no_alloc,0x0046AE30,function
 std::chrono::system_clock::time_point::time_point,0x00447D20,function
 std::chrono::system_clock::duration::duration,0x00446DA0,function
 std::chrono::duration_cast<seconds>(system_clock::duration),0x004ABB20,function
+th20::InputDevice::button_state,0x00421970,function
+StoneEnemyInf::enemy_handle_ref,0x004A0DA0,function

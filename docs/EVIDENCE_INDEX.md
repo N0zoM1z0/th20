@@ -2285,3 +2285,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Remaining CRT transcendental regions](ORIGIN_CRT_REMAINING_TRIG_DISPATCH_REGIONS.md) — complete original archive sections, dispatch table and shared return boundaries.
 
 - [Proved game roles of folded entries](ORIGIN_PROVEN_GAME_FOLDED_ROLES_REVIEW.md) — separate actual game and SDK witnesses, one physical credit.
+
+- [Final proved game folded roles](ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md) — independently matched game and SDK roles, one physical credit.

@@ -16468,11 +16468,11 @@ relocations = [
 ]
 
 [units.stl_empty_receiver]
-source = "src/Animation.cpp"
-object = "build/gpt61-player-state-canonical/Animation.obj"
+source = "src/AnimationParameters.cpp"
+object = "build/gpt61-player-state-canonical/AnimationParameters.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["std::_Container_base0::_Orphan_all"]
-symbol = "?_Orphan_all@_Container_base0@std@@QAEXXZ"
+functions = ["th20::Animation::update_layer"]
+symbol = "?update_layer@Animation@th20@@QAEXXZ"
 target_address = 4253152
 size = 11
 relocations = [
@@ -84015,4 +84015,26 @@ relocations = [
   { offset = 0x12, type = "REL32", symbol = "?count@?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@chrono@std@@QBE_JXZ", target = 0x44c090 },
   { offset = 0x20, type = "REL32", symbol = "__alldiv", target = 0x543050 },
   { offset = 0x32, type = "REL32", symbol = "??$?0_J$0A@@?$duration@_JU?$ratio@$00$00@std@@@chrono@std@@QAE@AB_J@Z", target = 0x446da0 },
+]
+
+[units.input_device_button_state]
+source = "src/InputFrame.cpp"
+object = "build/gptweb-input-frame/InputFrame.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::InputDevice::button_state"]
+symbol = "?button_state@InputDevice@th20@@QAEPAUInputButtonState@2@XZ"
+target_address = 0x00421970
+size = 17
+relocations = [
+]
+
+[units.stone_enemy_handle_ref]
+source = "src/StoneEnemyAnnouncement.cpp"
+object = "build/gptweb-stone-draw/StoneEnemyAnnouncement.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneEnemyInf::enemy_handle_ref"]
+symbol = "?enemy_handle_ref@StoneEnemyInf@@QAEAAVEnemyID@@XZ"
+target_address = 0x004A0DA0
+size = 17
+relocations = [
 ]
