@@ -312,7 +312,7 @@ int EnemyState::execute_opcode() {
             vector_170.y = animation->width();
         }
         if (flags.fields_00.bit_5)
-            animations[index].clear_flag0_recursively();
+            animations[index].handle.clear_flag0_recursively();
         if (index == 0) {
             flags.word_04 |= 0x10u;
             field_28 = script;
@@ -357,7 +357,7 @@ int EnemyState::execute_opcode() {
             vector_170.y = animation->width();
         }
         if (flags.fields_00.bit_5)
-            animations[index].clear_flag0_recursively();
+            animations[index].handle.clear_flag0_recursively();
         break;
     }
     case 316: {
@@ -388,7 +388,7 @@ int EnemyState::execute_opcode() {
             vector_170.y = animation->width();
         }
         if (flags.fields_00.bit_5)
-            animations[index].clear_flag0_recursively();
+            animations[index].handle.clear_flag0_recursively();
         break;
     }
     case 317: {
@@ -1079,7 +1079,7 @@ int EnemyState::execute_opcode() {
         flags.fields_00.bit_13 |= (bits & 0x2000u) ? 1u : 0u;
         if (flags.fields_00.bit_5) {
             for (auto& link : animations)
-                link.clear_flag0_recursively();
+                link.handle.clear_flag0_recursively();
         }
         break;
     }
@@ -1101,7 +1101,7 @@ int EnemyState::execute_opcode() {
         flags.fields_00.bit_13 &= (bits & 0x2000u) == 0 ? 1u : 0u;
         if (!flags.fields_00.bit_5) {
             for (auto& link : animations)
-                set_animation_handle_flag0_recursively(&link.handle);
+                link.handle.set_flag0_recursively();
         }
         break;
     }

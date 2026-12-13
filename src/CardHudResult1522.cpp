@@ -5,7 +5,6 @@
 // comparisons are necessary even when alternate inequalities are equivalent.
 #include "NativeCardFinishViews.hpp"
 #include "HudGauge.hpp"
-#include "NativeCardGlyphView.hpp"
 #include "AnimationFile.hpp"
 #include "TextLine.hpp"
 #include "AnimationHandle.hpp"
@@ -30,9 +29,9 @@ void FrontInf::report_spell_result_4b90e0(std::int32_t mode,
             if(remaining/divisor!=0) visible=1;
             handles_94[i].apply_previous_file_sprite(remaining/divisor+0xEF);
             if (!visible) {
-                reinterpret_cast<NativeCardGlyphView*>(&handles_94[i])->hide_leading_450120();
+                handles_94[i].clear_flag0_recursively();
             } else {
-                reinterpret_cast<NativeCardGlyphView*>(&handles_94[i])->show_digit_44fa30();
+                handles_94[i].set_flag0_recursively();
             }
             remaining%=divisor;
             divisor/=10;

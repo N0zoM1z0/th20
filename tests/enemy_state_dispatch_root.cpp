@@ -645,9 +645,9 @@ void AnimationPoolOwner::retire_handle(std::uint32_t) {}
 void AnimationPoolOwner::interrupt_handle(std::uint32_t, std::int32_t) {}
 int EnemyState::spawn_animation() { return 0; }
 void EnemyState::change_animation() {}
-void TH20_FASTCALL set_animation_handle_flag0_recursively(AnimationHandle* handle) {
+void AnimationHandle::set_flag0_recursively() {
     if (animation_flag0_set_calls < static_cast<std::int32_t>(animation_flag0_set_handles.size()))
-        animation_flag0_set_handles[animation_flag0_set_calls] = handle->value;
+        animation_flag0_set_handles[animation_flag0_set_calls] = value;
     ++animation_flag0_set_calls;
 }
 }

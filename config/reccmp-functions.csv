@@ -1810,7 +1810,7 @@ th20::NativeCardTickCallback::operator(),0x00486E50,function
 th20::AnimationHandle::update_descendants_event4,0x00488920,function
 th20::IntrusiveList<T>::prepend,0x0044A6B0,function
 th20::EnemyState::execute_opcode,0x0048C010,function
-th20::EnemyAnimationLink::clear_flag0_recursively,0x00450120,function
+th20::AnimationHandle::clear_flag0_recursively,0x00450120,function
 th20::EnemyState::spawn_animation,0x00496A00,function
 th20::AnimationFile::spawn_flag2_position,0x0049CBB0,function
 th20::set_enemy_state_flag_04_bit_9,0x00497240,function
@@ -2584,7 +2584,7 @@ th20::PlayerTable::add_field_208_clamped,0x004FEB00,function
 EffectInf::spawn_script,0x004FB820,function
 EnemyCtrlInf::notify_player_death,0x00478190,function
 PlayerInf::enter_death_state,0x004F8420,function
-th20::set_animation_handle_flag0_recursively,0x0044FA30,function
+th20::AnimationHandle::set_flag0_recursively,0x0044FA30,function
 th20::Timer::add_unscaled,0x00454110,function
 th20::Animation::clear_flag_02,0x00472A10,function
 th20::StageResourceOwner::draw_objects_for_layer,0x00474880,function

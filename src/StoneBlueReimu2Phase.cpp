@@ -21,7 +21,7 @@ int StoneBlueReimu2Inf::update_phase() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {
-        set_animation_handle_flag0_recursively(&phase_animation);
+        phase_animation.set_flag0_recursively();
         player_record(0)->set_field_4c(
             (player_record(0)->clamped_field_50() * static_cast<std::int32_t>(timer_14)) /
             weapon_phase_duration());
@@ -44,7 +44,7 @@ int StoneBlueMarisa2Inf::update_phase() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {
-        set_animation_handle_flag0_recursively(&phase_animation);
+        phase_animation.set_flag0_recursively();
         player_record(0)->set_field_4c(
             (player_record(0)->clamped_field_50() * static_cast<std::int32_t>(timer_14)) /
             weapon_phase_duration());

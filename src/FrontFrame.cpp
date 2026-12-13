@@ -1,5 +1,4 @@
 #include "HudGauge.hpp"
-#include "NativeCardGlyphView.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "Session.hpp"
@@ -276,7 +275,7 @@ std::int32_t FrontInf::update() {
             if (enemy->position_ref().x<front_left_edge_56fa6c || enemy->position_ref().x>popup_half_width_56e050)
                 animation->set_alpha(0);
         } else {
-            reinterpret_cast<NativeCardGlyphView*>(&handle_90)->hide_leading_450120();
+            handle_90.clear_flag0_recursively();
         }
     }
     timer_140++;

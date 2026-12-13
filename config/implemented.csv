@@ -1793,7 +1793,7 @@ th20::NativeCardTickCallback::operator()
 th20::AnimationHandle::update_descendants_event4
 th20::IntrusiveList<T>::prepend
 th20::EnemyState::execute_opcode
-th20::EnemyAnimationLink::clear_flag0_recursively
+th20::AnimationHandle::clear_flag0_recursively
 th20::EnemyState::spawn_animation
 th20::AnimationFile::spawn_flag2_position
 th20::set_enemy_state_flag_04_bit_9
@@ -2581,7 +2581,7 @@ th20::PlayerTable::add_field_208_clamped
 EffectInf::spawn_script
 EnemyCtrlInf::notify_player_death
 PlayerInf::enter_death_state
-th20::set_animation_handle_flag0_recursively
+th20::AnimationHandle::set_flag0_recursively
 th20::Timer::add_unscaled
 th20::Animation::clear_flag_02
 th20::StageResourceOwner::draw_objects_for_layer

@@ -27,9 +27,6 @@ struct EnemyAnimationLink {
     Vector3 offset;
     std::int32_t parent;
     EnemyAnimationLink();
-    // Native 0x00450120 resolves the leading handle word and clears
-    // Animation flag bit zero recursively when the pooled handle is live.
-    void clear_flag0_recursively();
 };
 
 // The queued record owns the real shared metadata value through shared_ptr.

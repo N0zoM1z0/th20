@@ -76,7 +76,7 @@ int YELLOW_FIRST_OWNER::update_phase() {
         return 1;
     } else {
         YELLOW_FIRST_PHASE_ANIMATION.clear_flag_4b4_recursively();
-        set_animation_handle_flag0_recursively(&YELLOW_FIRST_PHASE_ANIMATION);
+        YELLOW_FIRST_PHASE_ANIMATION.set_flag0_recursively();
         player_record(0)->set_field_4c(
             (player_record(0)->clamped_field_50() * static_cast<int>(timer_14)) /
             weapon_phase_duration());

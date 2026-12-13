@@ -241,7 +241,7 @@ std::int32_t StageClearInf::draw() {
         panel_handle.clear_flag0_recursively();
         return 1;
     } else {
-        set_animation_handle_flag0_recursively(&panel_handle);
+        panel_handle.set_flag0_recursively();
     }
     return 1;
 }

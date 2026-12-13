@@ -55,10 +55,7 @@ struct AnimationHandle {
     float scale_y();
     void set_packed_color(std::uint32_t color);
     void update_descendants_event4();
-    // Set or clear Animation flag bit 0 on the resolved Animation and its
-    // children. The bodies are owned by set_animation_handle_flag0_recursively
-    // (0x0044FA30) and EnemyAnimationLink::clear_flag0_recursively (0x00450120);
-    // callers that use a temporary handle bind these declarations by address.
+    // Resolve the handle and set or clear flag zero on its Animation subtree.
     void set_flag0_recursively();
     void clear_flag0_recursively();
     void clear_flag_4b4_recursively();

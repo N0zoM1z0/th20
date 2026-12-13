@@ -26,7 +26,7 @@ void FrontInf::snapshot_score() {
 }
 
 void FrontInf::resume_animation() {
-    set_animation_handle_flag0_recursively(&handle_118);
+    handle_118.set_flag0_recursively();
 }
 
 void OptionTaskInf::set_field_9c(std::int32_t value) {

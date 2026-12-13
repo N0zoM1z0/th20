@@ -37,7 +37,7 @@ int EnemyState::spawn_animation() {
         }
 
         if ((flags.word_00 >> 5) & 1u)
-            animations[index].clear_flag0_recursively();
+            animations[index].handle.clear_flag0_recursively();
     }
     return 0;
 }

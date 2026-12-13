@@ -487,7 +487,7 @@ void PauseInf::update_menu() {
                 menu_cursor = 1;
             } else {
                 change_substate(6);
-                set_animation_handle_flag0_recursively(&menu_animation);
+                menu_animation.set_flag0_recursively();
                 if (session.field_70_nonzero()) {
                     menu_cursor.exclude(0u);
                     menu_cursor.exclude(3u);
@@ -505,7 +505,7 @@ void PauseInf::update_menu() {
         if (current_help && current_help->finished()) {
             release_scene_task_4217c0(current_help);
             change_substate(6);
-            set_animation_handle_flag0_recursively(&menu_animation);
+            menu_animation.set_flag0_recursively();
         }
         break;
     case 16:
@@ -520,7 +520,7 @@ void PauseInf::update_menu() {
         }
         if (substate_timer.greater_than(20) && !current_option) {
             change_substate(6);
-            set_animation_handle_flag0_recursively(&menu_animation);
+            menu_animation.set_flag0_recursively();
         }
         break;
     case 18:

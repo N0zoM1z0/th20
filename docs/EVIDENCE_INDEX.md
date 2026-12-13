@@ -2209,3 +2209,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Player special-state bridges](PLAYER_SPECIAL_STATE_BRIDGES.md) — native special-state transition, shot controller and bullet cooldown.
 
 - [Dialogue typed allocation](DIALOGUE_TYPED_ALLOCATION.md) — native shared allocator and complete constructor-failure cleanup.
+
+- [AnimationHandle visibility owner](ANIMATION_HANDLE_VISIBILITY_OWNER.md) — real handle members across Enemy, HUD, Pause and Stone callers.
