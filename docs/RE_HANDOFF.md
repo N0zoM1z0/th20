@@ -66,6 +66,12 @@ factories, including both derived RTTI regions. The third short-line
 effect now also has its exact 429-byte configuration and 343-byte
 segment initializer.
 
+The [Stone gauge line effect](EFFECT_STONE_GAUGE_LINE.md) adds the native
+993-byte vtable update omitted by automated inventory, 645-byte configuration,
+draw, factory and three math/timer leaves. Its constructor and allocator
+remain source-present without exact credit. Scoped replay passes 58 units
+across seven objects.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

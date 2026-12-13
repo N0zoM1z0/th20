@@ -1845,3 +1845,12 @@ address,name,module,confidence,evidence
 0x00511F00,StoneEnemyInf::Start::defeat_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
 0x00511ED0,StoneEnemyInf::Start::animation_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
 0x005140B0,EnemyInf::set_defeat_callback,EnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
+0x00467100,th20::DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf>,DiagnosticAllocator,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,SpriteEffect,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x00467430,EffectStoneGaugeLineInf::update,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x00467820,EffectStoneGaugeLineInf::draw,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x00467380,th20::Timer::fraction_scaled,Timer,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x004673B0,th20::Vector2::operator/,Vector2,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x004678C0,th20::normalize_to_length_xy,normalize_to_length_xy,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x00467990,EffectStoneGaugeLineInf::configure,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x00467C20,th20::spawn_stone_gauge_line_effect,spawn_stone_gauge_line_effect,high,docs/EFFECT_STONE_GAUGE_LINE.md

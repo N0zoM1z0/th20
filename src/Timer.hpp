@@ -29,6 +29,7 @@ struct Timer {
     std::int32_t every(std::int32_t divisor) const;
     operator std::int32_t() const;
     float fraction() const;
+    float fraction_scaled(float divisor) const;
     // Unchecked native clock lookup; the established source slot is mode 0.
     float step() const;
     void operator=(std::int32_t value);

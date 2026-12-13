@@ -2860,3 +2860,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00511F00,StoneEnemyInf::Start::defeat_callback,384,matching,100.00,stone_attack_defeat_callback,docs/STONE_ATTACK_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x00511ED0,StoneEnemyInf::Start::animation_callback,45,matching,100.00,stone_attack_animation_callback,docs/STONE_ATTACK_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x005140B0,EnemyInf::set_defeat_callback,96,matching,100.00,enemy_set_defeat_callback,docs/STONE_ATTACK_INITIALIZE.md; locked MSVC and complete canonical relocation replay
+0x00467430,EffectStoneGaugeLineInf::update,993,matching,100.00,effect_stone_gauge_line_update,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x00467820,EffectStoneGaugeLineInf::draw,146,matching,100.00,effect_stone_gauge_line_draw,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x00467380,th20::Timer::fraction_scaled,36,matching,100.00,timer_fraction_scaled,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x004673B0,th20::Vector2::operator/,61,matching,100.00,vector2_divide,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x004678C0,th20::normalize_to_length_xy,197,matching,100.00,normalize_to_length_xy,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x00467990,EffectStoneGaugeLineInf::configure,645,matching,100.00,effect_stone_gauge_line_configure,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x00467C20,th20::spawn_stone_gauge_line_effect,47,matching,100.00,effect_stone_gauge_line_spawn,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay

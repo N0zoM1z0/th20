@@ -3420,3 +3420,12 @@ StoneEnemyInf::Start,0x00512FB0,function
 StoneEnemyInf::Start::defeat_callback,0x00511F00,function
 StoneEnemyInf::Start::animation_callback,0x00511ED0,function
 EnemyInf::set_defeat_callback,0x005140B0,function
+th20::DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf>,0x00467100,function
+EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,0x004672E0,function
+EffectStoneGaugeLineInf::update,0x00467430,function
+EffectStoneGaugeLineInf::draw,0x00467820,function
+th20::Timer::fraction_scaled,0x00467380,function
+th20::Vector2::operator/,0x004673B0,function
+th20::normalize_to_length_xy,0x004678C0,function
+EffectStoneGaugeLineInf::configure,0x00467990,function
+th20::spawn_stone_gauge_line_effect,0x00467C20,function

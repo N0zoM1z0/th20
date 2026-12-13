@@ -3418,3 +3418,12 @@ StoneEnemyInf::Start
 StoneEnemyInf::Start::defeat_callback
 StoneEnemyInf::Start::animation_callback
 EnemyInf::set_defeat_callback
+th20::DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf>
+EffectStoneGaugeLineInf::EffectStoneGaugeLineInf
+EffectStoneGaugeLineInf::update
+EffectStoneGaugeLineInf::draw
+th20::Timer::fraction_scaled
+th20::Vector2::operator/
+th20::normalize_to_length_xy
+EffectStoneGaugeLineInf::configure
+th20::spawn_stone_gauge_line_effect

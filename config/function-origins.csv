@@ -1822,13 +1822,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004671A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004672E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf vptr 0x0056F288 written at 0x004672F6; complete 146-byte body.
-0x00467380,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004673B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00467380,authored,Timer,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.
+0x004673B0,authored,Vector2,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.
 0x004673F0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F288; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(412).
-0x00467820,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf slot at 0x0056F290; complete 146-byte body.
-0x004678C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00467990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00467C20,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effstonegaugeline.cpp:130 EffectStoneGaugeLineInf allocation label at 0x0056F2A0; complete 47-byte body.
+0x00467430,authored,EffectStoneGaugeLineInf,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.; docs/EFFECT_STONE_GAUGE_LINE.md; native vtable slot at 0x0056F28C and complete 993-byte body.
+0x00467820,authored,EffectStoneGaugeLineInf,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf slot at 0x0056F290; complete 146-byte body.
+0x004678C0,authored,normalize_to_length_xy,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.
+0x00467990,authored,EffectStoneGaugeLineInf,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.
+0x00467C20,authored,spawn_stone_gauge_line_effect,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effstonegaugeline.cpp:130 EffectStoneGaugeLineInf allocation label at 0x0056F2A0; complete 47-byte body.
 0x00467C50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467C90,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; empty-allocator compressed pair initializes the AsciiInf callback-list value; complete 33-byte body; original call at 0x0046A8C7 in 0x0046A8B0.

@@ -77199,3 +77199,172 @@ relocations = [
   { offset = 0x3B, type = "REL32", symbol = "??4?$function@$$A6AHPAVEnemyInf@@@Z@std@@QAEAAV01@ABV01@@Z", target = 0x00414540 },
   { offset = 0x4A, type = "REL32", symbol = "??1?$function@$$A6AHPAVEnemyInf@@@Z@std@@QAE@XZ", target = 0x00414400 },
 ]
+
+[units.effect_stone_gauge_line_update]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["EffectStoneGaugeLineInf::update"]
+symbol = "?update@EffectStoneGaugeLineInf@@UAEHXZ"
+target_address = 0x00467430
+size = 993
+relocations = [
+  { offset = 0x1D, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x40, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
+  { offset = 0x59, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
+  { offset = 0x7F, type = "REL32", symbol = "?end@?$array@UVector2@th20@@$0BO@@std@@QAE?AV?$_Array_iterator@UVector2@th20@@$0BO@@2@XZ", target = 0x00467C50 },
+  { offset = 0x9C, type = "REL32", symbol = "?begin@?$array@UVector2@th20@@$0BO@@std@@QAE?AV?$_Array_iterator@UVector2@th20@@$0BO@@2@XZ", target = 0x0045FD80 },
+  { offset = 0xB7, type = "REL32", symbol = "??$shift_right@V?$_Array_iterator@UVector2@th20@@$0BO@@std@@@std@@YA?AV?$_Array_iterator@UVector2@th20@@$0BO@@0@V10@V10@H@Z", target = 0x00467230 },
+  { offset = 0xD0, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0xEC, type = "DIR32", symbol = "__real@41f00000", target = 0x0056F280 },
+  { offset = 0x100, type = "REL32", symbol = "??KVector2@th20@@QBE?AU01@M@Z", target = 0x004673B0 },
+  { offset = 0x116, type = "REL32", symbol = "??YVector2@th20@@QAE?AU01@ABU01@@Z", target = 0x00439960 },
+  { offset = 0x141, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x149, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
+  { offset = 0x15E, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
+  { offset = 0x17A, type = "DIR32", symbol = "__real@40c00000", target = 0x0056F00C },
+  { offset = 0x187, type = "REL32", symbol = "?fraction_scaled@Timer@th20@@QBEMM@Z", target = 0x00467380 },
+  { offset = 0x1A4, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
+  { offset = 0x1CB, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
+  { offset = 0x1E0, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x1F3, type = "DIR32", symbol = "__real@40c00000", target = 0x0056F00C },
+  { offset = 0x202, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x233, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x23C, type = "REL32", symbol = "?sine@scalar_math@th20@@YAMM@Z", target = 0x00439820 },
+  { offset = 0x25C, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x266, type = "REL32", symbol = "?scale_value@WindowState@th20@@QAEMXZ", target = 0x00438290 },
+  { offset = 0x276, type = "DIR32", symbol = "__real@3f000000", target = 0x0056E0EC },
+  { offset = 0x292, type = "REL32", symbol = "?normalize_to_length_xy@th20@@YAXAAUVector2@1@ABU21@M@Z", target = 0x004678C0 },
+  { offset = 0x2AB, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
+  { offset = 0x2BA, type = "DIR32", symbol = "__real@40490fdb", target = 0x0056E0F0 },
+  { offset = 0x2C2, type = "DIR32", symbol = "__real@41700000", target = 0x0056F2FC },
+  { offset = 0x2D6, type = "REL32", symbol = "??YAngle@th20@@QAEAAU01@M@Z", target = 0x004530C0 },
+  { offset = 0x2F6, type = "REL32", symbol = "??HVector2@th20@@QBE?AU01@ABU01@@Z", target = 0x00429640 },
+  { offset = 0x314, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0BO@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x326, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x330, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x338, type = "DIR32", symbol = "__real@c3280000", target = 0x0056F300 },
+  { offset = 0x344, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x34E, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x35A, type = "DIR32", symbol = "__real@43a00000", target = 0x0056F10C },
+  { offset = 0x36F, type = "REL32", symbol = "?_Unchecked_begin@?$array@UPackedColor@th20@@$0BO@@std@@QAEPAUPackedColor@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x37A, type = "REL32", symbol = "?_Unchecked_end@?$array@UPackedColor@th20@@$0BO@@std@@QAEPAUPackedColor@th20@@XZ", target = 0x00466FB0 },
+  { offset = 0x3CA, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+  { offset = 0x3D6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.effect_stone_gauge_line_draw]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["EffectStoneGaugeLineInf::draw"]
+symbol = "?draw@EffectStoneGaugeLineInf@@UAEHXZ"
+target_address = 0x00467820
+size = 146
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x21, type = "REL32", symbol = "?bind_native_texture_state@AnimationQuadSubmitOwner@th20@@QAEXPAVAnimation@2@@Z", target = 0x00445BC0 },
+  { offset = 0x29, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+  { offset = 0x3E, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
+  { offset = 0x54, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0BO@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x62, type = "REL32", symbol = "?data@?$array@UVector2@th20@@$0BO@@std@@QAEPAUVector2@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x79, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x7E, type = "REL32", symbol = "?draw_vertex_line_43d1a0@AnimationDrawDetailedOwner@th20@@QAEHHPBUVector2@2@0PBI@Z", target = 0x0043D1A0 },
+  { offset = 0x8A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.timer_fraction_scaled]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::Timer::fraction_scaled"]
+symbol = "?fraction_scaled@Timer@th20@@QBEMM@Z"
+target_address = 0x00467380
+size = 36
+relocations = [
+]
+
+[units.vector2_divide]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::Vector2::operator/"]
+symbol = "??KVector2@th20@@QBE?AU01@M@Z"
+target_address = 0x004673B0
+size = 61
+relocations = [
+  { offset = 0x30, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+]
+
+[units.normalize_to_length_xy]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::normalize_to_length_xy"]
+symbol = "?normalize_to_length_xy@th20@@YAXAAUVector2@1@ABU21@M@Z"
+target_address = 0x004678C0
+size = 197
+relocations = [
+  { offset = 0x2F, type = "REL32", symbol = "?square_root@scalar_math@th20@@YAMM@Z", target = 0x00446B30 },
+  { offset = 0x45, type = "REL32", symbol = "?absolute@geometry@th20@@YAMM@Z", target = 0x00445680 },
+  { offset = 0x53, type = "DIR32", symbol = "__real@3c23d70a", target = 0x0056E1A0 },
+  { offset = 0x70, type = "REL32", symbol = "??DVector2@th20@@QBE?AU01@M@Z", target = 0x004293C0 },
+  { offset = 0x96, type = "REL32", symbol = "??KVector2@th20@@QBE?AU01@M@Z", target = 0x004673B0 },
+  { offset = 0xB0, type = "REL32", symbol = "??DVector2@th20@@QBE?AU01@M@Z", target = 0x004293C0 },
+]
+
+[units.effect_stone_gauge_line_configure]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["EffectStoneGaugeLineInf::configure"]
+symbol = "?configure@EffectStoneGaugeLineInf@@QAEHABUEffectParameters@th20@@H@Z"
+target_address = 0x00467990
+size = 645
+relocations = [
+  { offset = 0x24, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0BO@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x3E, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0BO@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x62, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+  { offset = 0x72, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0x8E, type = "REL32", symbol = "?_Unchecked_begin@?$array@UPackedColor@th20@@$0BO@@std@@QAEPAUPackedColor@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x99, type = "REL32", symbol = "?_Unchecked_end@?$array@UPackedColor@th20@@$0BO@@std@@QAEPAUPackedColor@th20@@XZ", target = 0x00466FB0 },
+  { offset = 0xF7, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x103, type = "REL32", symbol = "?fill@?$array@UVector2@th20@@$0BO@@std@@QAEXABUVector2@th20@@@Z", target = 0x00467C70 },
+  { offset = 0x119, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
+  { offset = 0x11F, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x124, type = "REL32", symbol = "?scale_value@WindowState@th20@@QAEMXZ", target = 0x00438290 },
+  { offset = 0x13C, type = "DIR32", symbol = "__real@3f000000", target = 0x0056E0EC },
+  { offset = 0x146, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x14B, type = "REL32", symbol = "?scale_value@WindowState@th20@@QAEMXZ", target = 0x00438290 },
+  { offset = 0x163, type = "DIR32", symbol = "__real@3f000000", target = 0x0056E0EC },
+  { offset = 0x186, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x1B4, type = "REL32", symbol = "??0Vector2@th20@@QAE@MM@Z", target = 0x00429250 },
+  { offset = 0x1DB, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
+  { offset = 0x1F7, type = "REL32", symbol = "?interpolate_channel_438c60@NativeAnimationFadeConfig86@th20@@QAEXHHEE@Z", target = 0x00438C60 },
+  { offset = 0x20A, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
+  { offset = 0x21D, type = "REL32", symbol = "?set_scale_mode@Animation@th20@@QAEXE@Z", target = 0x004614E0 },
+  { offset = 0x230, type = "REL32", symbol = "?set_flag_byte_01@Animation@th20@@QAEXI@Z", target = 0x0045DD40 },
+  { offset = 0x235, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
+  { offset = 0x23A, type = "REL32", symbol = "?unit@GameRandom@th20@@QAEMXZ", target = 0x00429830 },
+  { offset = 0x24A, type = "DIR32", symbol = "__real@41800000", target = 0x0056CD90 },
+  { offset = 0x252, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x262, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
+  { offset = 0x267, type = "REL32", symbol = "?radians@GameRandom@th20@@QAEMXZ", target = 0x004297D0 },
+  { offset = 0x279, type = "REL32", symbol = "??4Angle@th20@@QAEAAU01@M@Z", target = 0x00452F20 },
+]
+
+[units.effect_stone_gauge_line_spawn]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::spawn_stone_gauge_line_effect"]
+symbol = "?spawn_stone_gauge_line_effect@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
+target_address = 0x00467C20
+size = 47
+relocations = [
+  { offset = 0x9, type = "DIR32", symbol = "$SG101113", target = 0x0056F2A0 },
+  { offset = 0xF, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x14, type = "REL32", symbol = "??$allocate_object@VEffectStoneGaugeLineInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectStoneGaugeLineInf@@PBDPAVAnimation@1@@Z", target = 0x00467100 },
+  { offset = 0x27, type = "REL32", symbol = "?configure@EffectStoneGaugeLineInf@@QAEHABUEffectParameters@th20@@H@Z", target = 0x00467990 },
+]
