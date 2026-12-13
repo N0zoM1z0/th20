@@ -982,7 +982,7 @@ address,name,module,confidence,evidence
 0x00425090,th20::screen_effect_default_425090,Screen,high,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
 0x004250F0,th20::screen_factory_4250f0,Screen,high,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
 0x004233B0,ScreenInf::ScreenInf,Screen,high,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
-0x00422D40,th20::NativeScreenFactoryAllocatorView::allocate_screen_422d40,Screen,high,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
+0x00422D40,th20::DiagnosticAllocator::allocate_object<ScreenInf>,Screen,high,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
 0x00425070,th20::screen_shutdown_425070,Screen,high,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
 0x004244C0,th20::screen_update_envelope_4244c0,Screen,high,"GPTWEB/SCREEN-ENVELOPE; original ScreenInf mode-0 callback registration at 0x00423DCC and independent Timer, RNG and Graphics owners; complete locked compiler replay"
 0x004249F0,th20::screen_update_shake_4249f0,Screen,high,CORE/RECON-1139; docs/SCREEN_SHAKE_UPDATE_1040_SOURCE_RECONSTRUCTION.md

@@ -34,3 +34,15 @@ The affected-only comparison covers 108 units in 25 sources, including the
 screen update/draw callbacks. The first command completed 106 comparisons
 before its time limit; the two remaining constructor-provider destructor units
 passed against that freshly rebuilt object.
+
+## Native scalar allocation owner
+
+The 67-byte allocation function at 0x00422D40 now comes directly from
+the shared DiagnosticAllocator::allocate_object<ScreenInf> template.
+The nonthrowing native class constructor allows MSVC to generate the
+31-byte automatic class-initialization helper folded at 0x0040C080,
+followed by the real ScreenInf constructor. Both helper and complete
+factory comparison agree with the original. The 81-byte screen factory
+calls the actual typed allocator. The former screen-specific allocator
+and constructor receiver views are removed; the separate dialogue
+allocation still uses its existing memory-clear boundary.

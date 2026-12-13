@@ -32530,7 +32530,7 @@ size = 81
 relocations = [
   { offset = 0x5, type = "DIR32", symbol = "?native_screen_diagnostic_56d768@th20@@3QBDB", target = 0x0056D768 },
   { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x10, type = "REL32", symbol = "?allocate_screen_422d40@NativeScreenFactoryAllocatorView@th20@@QAEPAVScreenInf@@PBD@Z", target = 0x00422D40 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@VScreenInf@@$$V@DiagnosticAllocator@th20@@QAEPAVScreenInf@@PBD@Z", target = 0x00422D40 },
   { offset = 0x46, type = "REL32", symbol = "?initialize_423bf0@ScreenInf@@QAEXHIIIIH@Z", target = 0x00423BF0 },
 ]
 
@@ -32559,14 +32559,14 @@ relocations = [
 source = "src/ScreenAllocate67.cpp"
 object = "build/gptweb-screen-boss-canonical/ScreenAllocate67.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeScreenFactoryAllocatorView::allocate_screen_422d40"]
-symbol = "?allocate_screen_422d40@NativeScreenFactoryAllocatorView@th20@@QAEPAVScreenInf@@PBD@Z"
+functions = ["th20::DiagnosticAllocator::allocate_object<ScreenInf>"]
+symbol = "??$allocate_object@VScreenInf@@$$V@DiagnosticAllocator@th20@@QAEPAVScreenInf@@PBD@Z"
 target_address = 0x00422D40
 size = 67
 relocations = [
   { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
-  { offset = 0x22, type = "REL32", symbol = "?clear_40c080@NativeScreenMemoryView@th20@@QAEXI@Z", target = 0x0040C080 },
-  { offset = 0x2A, type = "REL32", symbol = "?construct_4233b0@NativeScreenInfConstructorView@th20@@QAEPAVScreenInf@@XZ", target = 0x004233B0 },
+  { offset = 0x22, type = "REL32", symbol = "?__autoclassinit2@ScreenInf@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x2A, type = "REL32", symbol = "??0ScreenInf@@QAE@XZ", target = 0x004233B0 },
 ]
 
 # CORE/RECON-1126: complete ScreenInf lifecycle native boundary.
