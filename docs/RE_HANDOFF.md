@@ -117,7 +117,9 @@ and [lifetime/phase routines](STONE_YELLOW_FIRST_LIFETIME.md) now match both
 characters, including the two 659-byte option updates and phase callbacks.
 The [yellow second-variant behavior](STONE_YELLOW_SECOND_BEHAVIOR.md) and
 [native lifetime](STONE_YELLOW_SECOND_LIFETIME.md) close both remaining
-concrete factories and virtual slots. All sixteen weapon factories are maintained.
+concrete factories and virtual slots. All sixteen weapon factories are maintained. The [native StoneBaseInf identity](STONE_BASE_NATIVE_IDENTITY.md)
+now closes the original base RTTI and all seventeen base/derived tables.
+The two shared option-position switches remain nonexact.
 
 ## Next native work
 

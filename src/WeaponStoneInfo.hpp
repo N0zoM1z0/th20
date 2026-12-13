@@ -7,6 +7,7 @@
 #include "OverlayCounter.hpp"
 class StoneEnemyInf;
 class EnemyID;
+class StoneBaseInf;
 namespace th20 {
 using StoneEnemyRecord = ::StoneEnemyInf;
 struct StoneEnemyController {
@@ -31,7 +32,7 @@ static_assert(sizeof(StoneEnemyController)==0xb4);
 static_assert(offsetof(StoneEnemyController,byte_b0)==0xb0);
 #endif
 struct Context;
-class Weapon;
+using Weapon = ::StoneBaseInf;
 struct PlayerOption;
 class RenderMesh;
 class WeaponStoneInfo : public TaskInfo {

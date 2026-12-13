@@ -1739,7 +1739,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00485AE0,th20::GameController::draw_suppressed,26,matching,100.00,game_controller_draw_suppressed,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004863F0,th20::NativeFileClearPoolView::retire_file_animations,55,matching,100.00,animation_file_retirement,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00486530,th20::BulletController::select_context,54,matching,100.00,bullet_select_context,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x004865B0,th20::Weapon::set_passive,22,matching,100.00,weapon_set_passive,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x004865B0,StoneBaseInf::set_passive,22,matching,100.00,weapon_set_passive,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00486A80,th20::DiagnosticAllocator::allocate_object<Card>,73,matching,100.00,card_allocate,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00486AF0,th20::NativeCardTextPayload::NativeCardTextPayload(move),64,matching,100.00,card_text_payload_move_64,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00486B70,th20::NativeCardTextPayload::NativeCardTextPayload,56,matching,100.00,card_text_payload_ctor_56,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -2018,8 +2018,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0051C8B0,th20::PlayerRecord::set_starting_configuration,95,matching,100.00,stone_menu_set_player,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x0051D9B0,th20::TitleFlags::TitleFlags,66,matching,100.00,title_flags_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x0052CA30,th20::PracticeScore::available,55,matching,100.00,practice_score_available,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x0052FAD0,th20::Weapon::Weapon,99,matching,100.00,weapon_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x00532740,th20::DiagnosticAllocator::release_object<Weapon>,97,matching,100.00,weapon_release_object,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x0052FAD0,StoneBaseInf::StoneBaseInf,99,matching,100.00,weapon_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x00532740,th20::DiagnosticAllocator::release_object<StoneBaseInf>,97,matching,100.00,weapon_release_object,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x005327B0,th20::DiagnosticAllocator::allocate_object<WeaponStoneInfo>,135,matching,100.00,weapon_stone_allocate,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00532880,th20::WeaponStoneInfo::WeaponStoneInfo,208,matching,100.00,weapon_stone_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00533700,th20::WeaponStoneInfo::disable,20,matching,100.00,weapon_stone_disable,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -2926,14 +2926,14 @@ address,name,size,status,match_percent,unit,evidence
 0x005342B0,th20::PlayerRecord::clamped_phase_bonus,73,matching,100.00,player_phase_bonus,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00534260,th20::weapon_phase_duration,74,matching,100.00,weapon_phase_duration,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00530520,th20::weapon_shooting_suppressed,22,matching,100.00,weapon_shooting_suppressed,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x0052FB80,th20::Weapon::reset,51,matching,100.00,weapon_reset,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x0052FB60,th20::Weapon::update_passive,18,matching,100.00,weapon_update_passive,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x00532F20,th20::Weapon::end_phase,20,matching,100.00,weapon_end_phase,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x00534180,th20::Weapon::shot_script_index,134,matching,100.00,weapon_shot_script_index,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x00530500,th20::Weapon::phase_active,18,matching,100.00,weapon_phase_active,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x005343B0,th20::Weapon::unfocused_shooting,111,matching,100.00,weapon_unfocused_shooting,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x00534320,th20::Weapon::focused_shooting,111,matching,100.00,weapon_focused_shooting,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x00530540,th20::Weapon::passive_active,18,matching,100.00,weapon_passive_active,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x0052FB80,StoneBaseInf::reset,51,matching,100.00,weapon_reset,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x0052FB60,StoneBaseInf::update_passive,18,matching,100.00,weapon_update_passive,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00532F20,StoneBaseInf::end_phase,20,matching,100.00,weapon_end_phase,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00534180,StoneBaseInf::shot_script_index,134,matching,100.00,weapon_shot_script_index,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00530500,StoneBaseInf::phase_active,18,matching,100.00,weapon_phase_active,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x005343B0,StoneBaseInf::unfocused_shooting,111,matching,100.00,weapon_unfocused_shooting,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00534320,StoneBaseInf::focused_shooting,111,matching,100.00,weapon_focused_shooting,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00530540,StoneBaseInf::passive_active,18,matching,100.00,weapon_passive_active,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x0044F280,th20::AnimationHandle::set_flag_4b4_recursively,50,matching,100.00,animation_handle_set_flag_4b4,docs/STONE_GREEN_SECOND_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00531650,StoneGreenReimu2Inf::StoneGreenReimu2Inf,98,matching,100.00,green_reimu2_construct,docs/STONE_GREEN_SECOND_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00531CC0,StoneGreenMarisa2Inf::StoneGreenMarisa2Inf,101,matching,100.00,green_marisa2_construct,docs/STONE_GREEN_SECOND_LIFETIME.md; locked MSVC and complete canonical relocation replay

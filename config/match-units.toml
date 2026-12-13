@@ -14173,8 +14173,8 @@ relocations = [
   { offset = 78, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 88, type = "REL32", symbol = "?field_2f_value@PlayerRecord@th20@@QAEEXZ", target = 0x00464400 },
   { offset = 136, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
-  { offset = 146, type = "REL32", symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVWeapon@2@XZ", target = 0x004859D0 },
-  { offset = 159, type = "REL32", symbol = "?set_passive@Weapon@th20@@QAEXE@Z", target = 0x004865B0 },
+  { offset = 146, type = "REL32", symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVStoneBaseInf@@XZ", target = 0x004859D0 },
+  { offset = 159, type = "REL32", symbol = "?set_passive@StoneBaseInf@@QAEXE@Z", target = 0x004865B0 },
   { offset = 165, type = "DIR32", symbol = "?script_random@th20@@3UGameRandom@1@A", target = 0x005BA4A8 },
   { offset = 170, type = "REL32", symbol = "?signed_unit@GameRandom@th20@@QAEMXZ", target = 0x004298E0 },
   { offset = 186, type = "DIR32", symbol = "__real@41800000", target = 0x0056CD90 },
@@ -14240,7 +14240,7 @@ source = "src/WeaponStoneInfo.cpp"
 object = "build/gpt61-player-state-canonical/WeaponStoneInfo.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::WeaponStoneInfo::passive_weapon"]
-symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVWeapon@2@XZ"
+symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVStoneBaseInf@@XZ"
 target_address = 0x004859D0
 size = 17
 relocations = [
@@ -14261,12 +14261,12 @@ relocations = [
 source = "src/Weapon.cpp"
 object = "build/core141-canonical/Weapon.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::Weapon"]
-symbol = "??0Weapon@th20@@QAE@XZ"
+functions = ["StoneBaseInf::StoneBaseInf"]
+symbol = "??0StoneBaseInf@@QAE@XZ"
 target_address = 0x0052FAD0
 size = 99
 relocations = [
-  { offset = 12, type = "DIR32", symbol = "??_7Weapon@th20@@6B@", target = 0x00575810 },
+  { offset = 12, type = "DIR32", symbol = "??_7StoneBaseInf@@6B@", target = 0x00575810 },
   { offset = 63, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 74, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
 ]
@@ -14275,20 +14275,20 @@ relocations = [
 source = "src/Weapon.cpp"
 object = "build/core141-canonical/Weapon.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::~Weapon"]
-symbol = "??1Weapon@th20@@QAE@XZ"
+functions = ["StoneBaseInf::~StoneBaseInf"]
+symbol = "??1StoneBaseInf@@QAE@XZ"
 target_address = 0x00532950
 size = 20
 relocations = [
-  { offset = 12, type = "DIR32", symbol = "??_7Weapon@th20@@6B@", target = 0x00575810 },
+  { offset = 12, type = "DIR32", symbol = "??_7StoneBaseInf@@6B@", target = 0x00575810 },
 ]
 
 [units.weapon_set_passive]
 source = "src/Weapon.cpp"
 object = "build/core141-canonical/Weapon.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::set_passive"]
-symbol = "?set_passive@Weapon@th20@@QAEXE@Z"
+functions = ["StoneBaseInf::set_passive"]
+symbol = "?set_passive@StoneBaseInf@@QAEXE@Z"
 target_address = 0x004865B0
 size = 22
 relocations = [
@@ -20637,8 +20637,8 @@ relocations = [
   { offset = 0x514, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x51E, type = "REL32", symbol = "?bullet_graze_count@PlayerRecord@th20@@QAEHXZ", target = 0x00485920 },
   { offset = 0x53B, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x00464230 },
-  { offset = 0x545, type = "REL32", symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVWeapon@2@XZ", target = 0x004859D0 },
-  { offset = 0x558, type = "REL32", symbol = "?set_passive@Weapon@th20@@QAEXE@Z", target = 0x004865B0 },
+  { offset = 0x545, type = "REL32", symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVStoneBaseInf@@XZ", target = 0x004859D0 },
+  { offset = 0x558, type = "REL32", symbol = "?set_passive@StoneBaseInf@@QAEXE@Z", target = 0x004865B0 },
   { offset = 0x560, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x56A, type = "REL32", symbol = "?field_2f_value@PlayerRecord@th20@@QAEEXZ", target = 0x00464400 },
   { offset = 0x578, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
@@ -33563,7 +33563,7 @@ relocations = [
   { offset = 0x67, type = "REL32", symbol = "?field_a4_value@PlayerRecord@th20@@QAEEXZ", target = 0x00534390 },
   { offset = 0x75, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x7F, type = "REL32", symbol = "?clamped_field_4c@PlayerRecord@th20@@QAEHXZ", target = 0x0051B8A0 },
-  { offset = 0xA9, type = "REL32", symbol = "?set_passive@Weapon@th20@@QAEXE@Z", target = 0x004865B0 },
+  { offset = 0xA9, type = "REL32", symbol = "?set_passive@StoneBaseInf@@QAEXE@Z", target = 0x004865B0 },
   { offset = 0xB1, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0xBB, type = "REL32", symbol = "?clamped_field_4c@PlayerRecord@th20@@QAEHXZ", target = 0x0051B8A0 },
   { offset = 0xC4, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
@@ -46985,12 +46985,12 @@ relocations = [
 source = "src/WeaponStoneConfiguration.cpp"
 object = "build/gpt61-weapon-stone-configuration/Configuration.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::scalar_deleting_destructor"]
-symbol = "??_GWeapon@th20@@QAEPAXI@Z"
+functions = ["StoneBaseInf::scalar_deleting_destructor"]
+symbol = "??_GStoneBaseInf@@QAEPAXI@Z"
 target_address = 0x00532AB0
 size = 46
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??1Weapon@th20@@QAE@XZ", target = 0x00532950 },
+  { offset = 0xB, type = "REL32", symbol = "??1StoneBaseInf@@QAE@XZ", target = 0x00532950 },
   { offset = 0x1E, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x0054278D },
 ]
 
@@ -46998,25 +46998,25 @@ relocations = [
 source = "src/WeaponStoneConfiguration.cpp"
 object = "build/gpt61-weapon-stone-configuration/Configuration.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["std::destroy_at<th20::Weapon>"]
-symbol = "??$destroy_at@VWeapon@th20@@@std@@YAXQAVWeapon@th20@@@Z"
+functions = ["std::destroy_at<StoneBaseInf>"]
+symbol = "??$destroy_at@VStoneBaseInf@@@std@@YAXQAVStoneBaseInf@@@Z"
 target_address = 0x00532840
 size = 16
 relocations = [
-  { offset = 0x9, type = "REL32", symbol = "??_GWeapon@th20@@QAEPAXI@Z", target = 0x00532AB0 },
+  { offset = 0x9, type = "REL32", symbol = "??_GStoneBaseInf@@QAEPAXI@Z", target = 0x00532AB0 },
 ]
 
 [units.weapon_release_object]
 source = "src/WeaponStoneConfiguration.cpp"
 object = "build/gpt61-weapon-stone-configuration/Configuration.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::DiagnosticAllocator::release_object<Weapon>"]
-symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z"
+functions = ["th20::DiagnosticAllocator::release_object<StoneBaseInf>"]
+symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z"
 target_address = 0x00532740
 size = 97
 relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VWeapon@th20@@@std@@YAXQAVWeapon@th20@@@Z", target = 0x00532840 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VStoneBaseInf@@@std@@YAXQAVStoneBaseInf@@@Z", target = 0x00532840 },
   { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
   { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
   { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
@@ -47056,12 +47056,12 @@ target_address = 0x00534420
 size = 131
 relocations = [
   { offset = 0x12, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x17, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x17, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x28, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x3A, type = "REL32", symbol = "?set_field_0c@PlayerRecord@th20@@QAEXH@Z", target = 0x00412DC0 },
-  { offset = 0x48, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVWeapon@1@XZA", target = 0x005B0AB0 },
-  { offset = 0x63, type = "REL32", symbol = "?set_role@Weapon@th20@@QAEXH@Z", target = 0x00412DC0 },
-  { offset = 0x78, type = "REL32", symbol = "?set_stone_id@Weapon@th20@@QAEXH@Z", target = 0x00411570 },
+  { offset = 0x48, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVStoneBaseInf@@XZA", target = 0x005B0AB0 },
+  { offset = 0x63, type = "REL32", symbol = "?set_role@StoneBaseInf@@QAEXH@Z", target = 0x00412DC0 },
+  { offset = 0x78, type = "REL32", symbol = "?set_stone_id@StoneBaseInf@@QAEXH@Z", target = 0x00411570 },
 ]
 
 [units.weapon_stone_configure_unfocused]
@@ -47074,7 +47074,7 @@ target_address = 0x005347D0
 size = 211
 relocations = [
   { offset = 0x12, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x17, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x17, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x28, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x38, type = "REL32", symbol = "?set_field_2e@PlayerRecord@th20@@QAEXE@Z", target = 0x005348B0 },
   { offset = 0x46, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
@@ -47083,9 +47083,9 @@ relocations = [
   { offset = 0x70, type = "REL32", symbol = "?set_field_2e@PlayerRecord@th20@@QAEXE@Z", target = 0x005348B0 },
   { offset = 0x78, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x8A, type = "REL32", symbol = "?set_field_14@PlayerRecord@th20@@QAEXH@Z", target = 0x0041DE50 },
-  { offset = 0x98, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVWeapon@1@XZA", target = 0x005B0AB0 },
-  { offset = 0xB3, type = "REL32", symbol = "?set_role@Weapon@th20@@QAEXH@Z", target = 0x00412DC0 },
-  { offset = 0xC8, type = "REL32", symbol = "?set_stone_id@Weapon@th20@@QAEXH@Z", target = 0x00411570 },
+  { offset = 0x98, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVStoneBaseInf@@XZA", target = 0x005B0AB0 },
+  { offset = 0xB3, type = "REL32", symbol = "?set_role@StoneBaseInf@@QAEXH@Z", target = 0x00412DC0 },
+  { offset = 0xC8, type = "REL32", symbol = "?set_stone_id@StoneBaseInf@@QAEXH@Z", target = 0x00411570 },
 ]
 
 [units.weapon_stone_configure_focused]
@@ -47098,7 +47098,7 @@ target_address = 0x005344D0
 size = 211
 relocations = [
   { offset = 0x12, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x17, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x17, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x28, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x38, type = "REL32", symbol = "?set_field_2d@PlayerRecord@th20@@QAEXE@Z", target = 0x005345B0 },
   { offset = 0x46, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
@@ -47107,9 +47107,9 @@ relocations = [
   { offset = 0x70, type = "REL32", symbol = "?set_field_2d@PlayerRecord@th20@@QAEXE@Z", target = 0x005345B0 },
   { offset = 0x78, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x8A, type = "REL32", symbol = "?set_field_10@PlayerRecord@th20@@QAEXH@Z", target = 0x00412DA0 },
-  { offset = 0x98, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVWeapon@1@XZA", target = 0x005B0AB0 },
-  { offset = 0xB3, type = "REL32", symbol = "?set_role@Weapon@th20@@QAEXH@Z", target = 0x00412DC0 },
-  { offset = 0xC8, type = "REL32", symbol = "?set_stone_id@Weapon@th20@@QAEXH@Z", target = 0x00411570 },
+  { offset = 0x98, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVStoneBaseInf@@XZA", target = 0x005B0AB0 },
+  { offset = 0xB3, type = "REL32", symbol = "?set_role@StoneBaseInf@@QAEXH@Z", target = 0x00412DC0 },
+  { offset = 0xC8, type = "REL32", symbol = "?set_stone_id@StoneBaseInf@@QAEXH@Z", target = 0x00411570 },
 ]
 
 [units.weapon_stone_configure_passive]
@@ -47122,7 +47122,7 @@ target_address = 0x00534600
 size = 211
 relocations = [
   { offset = 0x12, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x17, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x17, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x28, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x38, type = "REL32", symbol = "?set_field_2f@PlayerRecord@th20@@QAEXE@Z", target = 0x005346E0 },
   { offset = 0x46, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
@@ -47131,9 +47131,9 @@ relocations = [
   { offset = 0x70, type = "REL32", symbol = "?set_field_2f@PlayerRecord@th20@@QAEXE@Z", target = 0x005346E0 },
   { offset = 0x78, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x8A, type = "REL32", symbol = "?set_field_18@PlayerRecord@th20@@QAEXH@Z", target = 0x0041DE90 },
-  { offset = 0x98, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVWeapon@1@XZA", target = 0x005B0AB0 },
-  { offset = 0xB3, type = "REL32", symbol = "?set_role@Weapon@th20@@QAEXH@Z", target = 0x00412DC0 },
-  { offset = 0xC8, type = "REL32", symbol = "?set_stone_id@Weapon@th20@@QAEXH@Z", target = 0x00411570 },
+  { offset = 0x98, type = "DIR32", symbol = "?weapon_factories@th20@@3PAY08P6APAVStoneBaseInf@@XZA", target = 0x005B0AB0 },
+  { offset = 0xB3, type = "REL32", symbol = "?set_role@StoneBaseInf@@QAEXH@Z", target = 0x00412DC0 },
+  { offset = 0xC8, type = "REL32", symbol = "?set_stone_id@StoneBaseInf@@QAEXH@Z", target = 0x00411570 },
 ]
 
 [units.weapon_stone_configure_from_record]
@@ -47453,13 +47453,13 @@ relocations = [
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x2B, type = "DIR32", symbol = "??_7WeaponStoneInfo@th20@@6B@", target = 0x00576228 },
   { offset = 0x38, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x3D, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x3D, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x54, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x59, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x59, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x70, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x75, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x75, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0x8C, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x91, type = "REL32", symbol = "??$release_object@VWeapon@th20@@@DiagnosticAllocator@th20@@QAEXPAVWeapon@1@@Z", target = 0x00532740 },
+  { offset = 0x91, type = "REL32", symbol = "??$release_object@VStoneBaseInf@@@DiagnosticAllocator@th20@@QAEXPAVStoneBaseInf@@@Z", target = 0x00532740 },
   { offset = 0xA8, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0xAD, type = "REL32", symbol = "??$release_object@VRenderMesh@th20@@@DiagnosticAllocator@th20@@QAEXPAVRenderMesh@1@@Z", target = 0x004A2800 },
   { offset = 0xBC, type = "DIR32", symbol = "$SG81411", target = 0x0057625C },
@@ -69411,8 +69411,8 @@ relocations = [
   { offset = 0x71E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x464080 },
   { offset = 0x728, type = "REL32", symbol = "?enemy_damage_bonus@PlayerRecord@th20@@QAEHXZ", target = 0x4AAF50 },
   { offset = 0x741, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInfo@1@H@Z", target = 0x464230 },
-  { offset = 0x74B, type = "REL32", symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVWeapon@2@XZ", target = 0x4859D0 },
-  { offset = 0x75E, type = "REL32", symbol = "?set_passive@Weapon@th20@@QAEXE@Z", target = 0x4865B0 },
+  { offset = 0x74B, type = "REL32", symbol = "?passive_weapon@WeaponStoneInfo@th20@@QAEPAVStoneBaseInf@@XZ", target = 0x4859D0 },
+  { offset = 0x75E, type = "REL32", symbol = "?set_passive@StoneBaseInf@@QAEXE@Z", target = 0x4865B0 },
   { offset = 0x7BA, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40FF90 },
   { offset = 0x7C1, type = "REL32", symbol = "?state_value@PlayerInf@@QBEHXZ", target = 0x411700 },
   { offset = 0x7D4, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40FF90 },
@@ -78589,8 +78589,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::reset"]
-symbol = "?reset@Weapon@th20@@UAEXXZ"
+functions = ["StoneBaseInf::reset"]
+symbol = "?reset@StoneBaseInf@@UAEXXZ"
 target_address = 0x0052FB80
 size = 51
 relocations = [
@@ -78602,8 +78602,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::update_passive"]
-symbol = "?update_passive@Weapon@th20@@UAEXXZ"
+functions = ["StoneBaseInf::update_passive"]
+symbol = "?update_passive@StoneBaseInf@@UAEXXZ"
 target_address = 0x0052FB60
 size = 18
 relocations = [
@@ -78613,8 +78613,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::end_phase"]
-symbol = "?end_phase@Weapon@th20@@UAEHXZ"
+functions = ["StoneBaseInf::end_phase"]
+symbol = "?end_phase@StoneBaseInf@@UAEHXZ"
 target_address = 0x00532F20
 size = 20
 relocations = [
@@ -78624,8 +78624,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::shot_script_index"]
-symbol = "?shot_script_index@Weapon@th20@@UAEHXZ"
+functions = ["StoneBaseInf::shot_script_index"]
+symbol = "?shot_script_index@StoneBaseInf@@UAEHXZ"
 target_address = 0x00534180
 size = 134
 relocations = [
@@ -78641,8 +78641,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::phase_active"]
-symbol = "?phase_active@Weapon@th20@@UAEEXZ"
+functions = ["StoneBaseInf::phase_active"]
+symbol = "?phase_active@StoneBaseInf@@UAEEXZ"
 target_address = 0x00530500
 size = 18
 relocations = [
@@ -78652,8 +78652,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::unfocused_shooting"]
-symbol = "?unfocused_shooting@Weapon@th20@@UAE_NXZ"
+functions = ["StoneBaseInf::unfocused_shooting"]
+symbol = "?unfocused_shooting@StoneBaseInf@@UAE_NXZ"
 target_address = 0x005343B0
 size = 111
 relocations = [
@@ -78670,8 +78670,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::focused_shooting"]
-symbol = "?focused_shooting@Weapon@th20@@UAE_NXZ"
+functions = ["StoneBaseInf::focused_shooting"]
+symbol = "?focused_shooting@StoneBaseInf@@UAE_NXZ"
 target_address = 0x00534320
 size = 111
 relocations = [
@@ -78688,8 +78688,8 @@ relocations = [
 source = "src/WeaponBehavior.cpp"
 object = "build/gptweb-green-close/WeaponBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Weapon::passive_active"]
-symbol = "?passive_active@Weapon@th20@@UAEEXZ"
+functions = ["StoneBaseInf::passive_active"]
+symbol = "?passive_active@StoneBaseInf@@UAEEXZ"
 target_address = 0x00530540
 size = 18
 relocations = [
@@ -78718,7 +78718,7 @@ symbol = "??0StoneGreenReimu2Inf@@QAE@XZ"
 target_address = 0x00531650
 size = 98
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneGreenReimu2Inf@@6B@", target = 0x00575C90 },
   { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -78736,7 +78736,7 @@ symbol = "??0StoneGreenMarisa2Inf@@QAE@XZ"
 target_address = 0x00531CC0
 size = 101
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneGreenMarisa2Inf@@6B@", target = 0x00575D60 },
   { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -78782,7 +78782,7 @@ source = "src/StoneGreenSecondBehavior.cpp"
 object = "build/gptweb-green-close/StoneGreenSecondBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_green_2_reimu_weapon"]
-symbol = "?create_green_2_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_green_2_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00531BF0
 size = 21
 relocations = [
@@ -78796,7 +78796,7 @@ source = "src/StoneGreenSecondBehavior.cpp"
 object = "build/gptweb-green-close/StoneGreenSecondBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_green_2_marisa_weapon"]
-symbol = "?create_green_2_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_green_2_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x005321C0
 size = 21
 relocations = [
@@ -78876,7 +78876,7 @@ target_address = 0x005311E0
 size = 30
 relocations = [
   { offset = 0xE, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0x16, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+  { offset = 0x16, type = "REL32", symbol = "?end_phase@StoneBaseInf@@UAEHXZ", target = 0x00532F20 },
 ]
 
 [units.green_second_cancel_phase]
@@ -78927,7 +78927,7 @@ symbol = "??0StoneGreenReimuInf@@QAE@XZ"
 target_address = 0x00531100
 size = 65
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneGreenReimuInf@@6B@", target = 0x00575BC4 },
   { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -78943,7 +78943,7 @@ symbol = "??0StoneGreenMarisaInf@@QAE@XZ"
 target_address = 0x00532270
 size = 65
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneGreenMarisaInf@@6B@", target = 0x00575E30 },
   { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -78987,7 +78987,7 @@ source = "src/StoneGreenFirst.cpp"
 object = "build/gptweb-green-first/StoneGreenFirst.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_green_reimu_weapon"]
-symbol = "?create_green_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_green_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00531580
 size = 21
 relocations = [
@@ -79001,7 +79001,7 @@ source = "src/StoneGreenFirst.cpp"
 object = "build/gptweb-green-first/StoneGreenFirst.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_green_marisa_weapon"]
-symbol = "?create_green_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_green_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00532310
 size = 21
 relocations = [
@@ -79154,7 +79154,7 @@ symbol = "??0StoneBlueReimu2Inf@@QAE@XZ"
 target_address = 0x005306A0
 size = 53
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneBlueReimu2Inf@@6B@", target = 0x00575958 },
   { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
 ]
@@ -79168,7 +79168,7 @@ symbol = "??0StoneBlueMarisa2Inf@@QAE@XZ"
 target_address = 0x00530B90
 size = 53
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneBlueMarisa2Inf@@6B@", target = 0x00575A24 },
   { offset = 0x1F, type = "REL32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
 ]
@@ -79210,7 +79210,7 @@ source = "src/StoneBlueSecondBehavior.cpp"
 object = "build/gptweb-blue-stones/BlueSecond.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_blue_2_reimu_weapon"]
-symbol = "?create_blue_2_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_blue_2_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00530AE0
 size = 21
 relocations = [
@@ -79224,7 +79224,7 @@ source = "src/StoneBlueSecondBehavior.cpp"
 object = "build/gptweb-blue-stones/BlueSecond.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_blue_2_marisa_weapon"]
-symbol = "?create_blue_2_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_blue_2_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00530C90
 size = 21
 relocations = [
@@ -79331,7 +79331,7 @@ target_address = 0x005306E0
 size = 32
 relocations = [
   { offset = 0xE, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUAnimationHandle@1@@Z", target = 0x00479040 },
-  { offset = 0x16, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+  { offset = 0x16, type = "REL32", symbol = "?end_phase@StoneBaseInf@@UAEHXZ", target = 0x00532F20 },
 ]
 
 [units.blue_second_cancel_phase]
@@ -79469,7 +79469,7 @@ symbol = "??0StoneBlueReimuInf@@QAE@XZ"
 target_address = 0x0052FB40
 size = 31
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneBlueReimuInf@@6B@", target = 0x0057588C },
 ]
 
@@ -79482,7 +79482,7 @@ symbol = "??0StoneBlueMarisaInf@@QAE@XZ"
 target_address = 0x00530D40
 size = 31
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneBlueMarisaInf@@6B@", target = 0x00575AF4 },
 ]
 
@@ -79523,7 +79523,7 @@ source = "src/StoneBlueFirst.cpp"
 object = "build/gptweb-blue-stones/BlueFirst.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_blue_reimu_weapon"]
-symbol = "?create_blue_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_blue_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x005305F0
 size = 21
 relocations = [
@@ -79537,7 +79537,7 @@ source = "src/StoneBlueFirst.cpp"
 object = "build/gptweb-blue-stones/BlueFirst.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_blue_marisa_weapon"]
-symbol = "?create_blue_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_blue_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00531030
 size = 21
 relocations = [
@@ -79720,7 +79720,7 @@ symbol = "??0StoneRedReimuInf@@QAE@XZ"
 target_address = 0x005323C0
 size = 31
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneRedReimuInf@@6B@", target = 0x00575EFC },
 ]
 
@@ -79745,7 +79745,7 @@ source = "src/StoneRed.cpp"
 object = "build/gptweb-red-stones/StoneRed.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_red_reimu_weapon"]
-symbol = "?create_red_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_red_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00532460
 size = 21
 relocations = [
@@ -79791,7 +79791,7 @@ symbol = "??0StoneRedReimu2Inf@@QAE@XZ"
 target_address = 0x00532510
 size = 31
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneRedReimu2Inf@@6B@", target = 0x00575FC4 },
 ]
 
@@ -79816,7 +79816,7 @@ source = "src/StoneRed.cpp"
 object = "build/gptweb-red-stones/StoneRed.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_red_2_reimu_weapon"]
-symbol = "?create_red_2_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_red_2_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00532560
 size = 21
 relocations = [
@@ -79847,7 +79847,7 @@ symbol = "??0StoneRedMarisa2Inf@@QAE@XZ"
 target_address = 0x00532610
 size = 31
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneRedMarisa2Inf@@6B@", target = 0x00576090 },
 ]
 
@@ -79872,7 +79872,7 @@ source = "src/StoneRed.cpp"
 object = "build/gptweb-red-stones/StoneRed.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_red_2_marisa_weapon"]
-symbol = "?create_red_2_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_red_2_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00532630
 size = 21
 relocations = [
@@ -79890,7 +79890,7 @@ symbol = "??0StoneRedMarisaInf@@QAE@XZ"
 target_address = 0x005326E0
 size = 31
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneRedMarisaInf@@6B@", target = 0x0057615C },
 ]
 
@@ -79915,7 +79915,7 @@ source = "src/StoneRed.cpp"
 object = "build/gptweb-red-stones/StoneRed.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
 functions = ["th20::create_red_marisa_weapon"]
-symbol = "?create_red_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_red_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00532700
 size = 21
 relocations = [
@@ -80096,7 +80096,7 @@ symbol = "??0StoneYellowReimuInf@@QAE@XZ"
 target_address = 0x00534EE0
 size = 43
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneYellowReimuInf@@6B@", target = 0x00576368 },
   { offset = 0x1F, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
 ]
@@ -80110,7 +80110,7 @@ symbol = "??0StoneYellowMarisaInf@@QAE@XZ"
 target_address = 0x00538260
 size = 43
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneYellowMarisaInf@@6B@", target = 0x00576680 },
   { offset = 0x1F, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
 ]
@@ -80152,7 +80152,7 @@ source = "src/StoneYellowFirst.cpp"
 object = "build/gptweb-yellow-first/YellowFirst.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_yellow_reimu_weapon"]
-symbol = "?create_yellow_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_yellow_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x005357F0
 size = 21
 relocations = [
@@ -80166,7 +80166,7 @@ source = "src/StoneYellowFirst.cpp"
 object = "build/gptweb-yellow-first/YellowFirst.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_yellow_marisa_weapon"]
-symbol = "?create_yellow_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_yellow_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x005389B0
 size = 21
 relocations = [
@@ -80349,7 +80349,7 @@ relocations = [
   { offset = 0xBB, type = "REL32", symbol = "??ZTimer@th20@@QAEXM@Z", target = 0x00534FA0 },
   { offset = 0xC7, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6970 },
   { offset = 0xCC, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0xD4, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+  { offset = 0xD4, type = "REL32", symbol = "?end_phase@StoneBaseInf@@UAEHXZ", target = 0x00532F20 },
 ]
 
 [units.yellow_reimu_cancel_phase]
@@ -80553,7 +80553,7 @@ relocations = [
   { offset = 0xBB, type = "REL32", symbol = "??ZTimer@th20@@QAEXM@Z", target = 0x00534FA0 },
   { offset = 0xC7, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69DC },
   { offset = 0xCC, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0xD4, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+  { offset = 0xD4, type = "REL32", symbol = "?end_phase@StoneBaseInf@@UAEHXZ", target = 0x00532F20 },
 ]
 
 [units.yellow_marisa_cancel_phase]
@@ -80712,7 +80712,7 @@ relocations = [
   { offset = 0x53, type = "DIR32", symbol = "$SG84923", target = 0x0056FB8C },
   { offset = 0x5F, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
   { offset = 0x67, type = "DIR32", symbol = "?yellow_reimu2_end_animation@th20@@3UAnimationHandle@1@A", target = 0x005C6994 },
-  { offset = 0x6F, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+  { offset = 0x6F, type = "REL32", symbol = "?end_phase@StoneBaseInf@@UAEHXZ", target = 0x00532F20 },
 ]
 
 [units.yellow_marisa2_reset]
@@ -80831,7 +80831,7 @@ relocations = [
   { offset = 0x53, type = "DIR32", symbol = "$SG85025", target = 0x0056FB24 },
   { offset = 0x5F, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHABUVector3@2@MHPAPAVAnimation@2@@Z", target = 0x004790E0 },
   { offset = 0x67, type = "DIR32", symbol = "?yellow_marisa2_end_animation@th20@@3UAnimationHandle@1@A", target = 0x005C69B8 },
-  { offset = 0x6F, type = "REL32", symbol = "?end_phase@Weapon@th20@@UAEHXZ", target = 0x00532F20 },
+  { offset = 0x6F, type = "REL32", symbol = "?end_phase@StoneBaseInf@@UAEHXZ", target = 0x00532F20 },
 ]
 
 [units.yellow_reimu2_construct]
@@ -80843,7 +80843,7 @@ symbol = "??0StoneYellowReimu2Inf@@QAE@XZ"
 target_address = 0x00535C10
 size = 63
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneYellowReimu2Inf@@6B@", target = 0x00576438 },
   { offset = 0x1F, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -80870,7 +80870,7 @@ source = "src/StoneYellowSecondLifetime.cpp"
 object = "build/gptweb-yellow-second/Lifetime.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_yellow_2_reimu_weapon"]
-symbol = "?create_yellow_2_reimu_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_yellow_2_reimu_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x00536D50
 size = 21
 relocations = [
@@ -80888,7 +80888,7 @@ symbol = "??0StoneYellowMarisa2Inf@@QAE@XZ"
 target_address = 0x00537130
 size = 63
 relocations = [
-  { offset = 0xB, type = "REL32", symbol = "??0Weapon@th20@@QAE@XZ", target = 0x0052FAD0 },
+  { offset = 0xB, type = "REL32", symbol = "??0StoneBaseInf@@QAE@XZ", target = 0x0052FAD0 },
   { offset = 0x14, type = "DIR32", symbol = "??_7StoneYellowMarisa2Inf@@6B@", target = 0x00576558 },
   { offset = 0x1F, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x2A, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
@@ -80915,7 +80915,7 @@ source = "src/StoneYellowSecondLifetime.cpp"
 object = "build/gptweb-yellow-second/Lifetime.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::create_yellow_2_marisa_weapon"]
-symbol = "?create_yellow_2_marisa_weapon@th20@@YAPAVWeapon@1@XZ"
+symbol = "?create_yellow_2_marisa_weapon@th20@@YAPAVStoneBaseInf@@XZ"
 target_address = 0x005381B0
 size = 21
 relocations = [

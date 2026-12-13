@@ -21,37 +21,41 @@ std::uint8_t weapon_shooting_suppressed() {
     return weapon_stone_info(0)->beam_suppressed();
 }
 
-void Weapon::reset() {
+} // namespace th20
+
+using namespace th20;
+
+void StoneBaseInf::reset() {
     timer_14 = 0;
     timer_24 = 0;
     active = 0;
     passive = 0;
 }
-void Weapon::initialize_main() {}
-void Weapon::shoot_main(int, int, int) {}
-void Weapon::shoot_focused(int, int, int) {}
-void Weapon::shoot_unfocused(int, int, int) {}
-const Vector2* Weapon::focused_offset(int, int) { return nullptr; }
-const Vector2* Weapon::unfocused_offset(int, int) { return nullptr; }
-void Weapon::activate_main() {}
-void Weapon::activate_focused() {}
-void Weapon::activate_unfocused() {}
-void Weapon::initialize_focused_option(PlayerOption*, int) {}
-void Weapon::initialize_unfocused_option(PlayerOption*, int) {}
-void Weapon::update_focused_option(PlayerOption*, int) {}
-void Weapon::update_unfocused_option(PlayerOption*, int) {}
-void Weapon::initialize_passive() {}
-void Weapon::update_main() {}
-void Weapon::update_focused() {}
-void Weapon::update_unfocused() {}
-void Weapon::update_passive() { passive = 0; }
-int Weapon::script_variant() { return 0; }
-void Weapon::start_phase() {}
-int Weapon::update_phase() { return 0; }
-int Weapon::end_phase() { active = 0; return 0; }
-int Weapon::cancel_phase() { return 0; }
-const Vector3* Weapon::phase_position() { return nullptr; }
-int Weapon::shot_script_index() {
+void StoneBaseInf::initialize_main() {}
+void StoneBaseInf::shoot_main(int, int, int) {}
+void StoneBaseInf::shoot_focused(int, int, int) {}
+void StoneBaseInf::shoot_unfocused(int, int, int) {}
+const Vector2* StoneBaseInf::focused_offset(int, int) { return nullptr; }
+const Vector2* StoneBaseInf::unfocused_offset(int, int) { return nullptr; }
+void StoneBaseInf::activate_main() {}
+void StoneBaseInf::activate_focused() {}
+void StoneBaseInf::activate_unfocused() {}
+void StoneBaseInf::initialize_focused_option(PlayerOption*, int) {}
+void StoneBaseInf::initialize_unfocused_option(PlayerOption*, int) {}
+void StoneBaseInf::update_focused_option(PlayerOption*, int) {}
+void StoneBaseInf::update_unfocused_option(PlayerOption*, int) {}
+void StoneBaseInf::initialize_passive() {}
+void StoneBaseInf::update_main() {}
+void StoneBaseInf::update_focused() {}
+void StoneBaseInf::update_unfocused() {}
+void StoneBaseInf::update_passive() { passive = 0; }
+int StoneBaseInf::script_variant() { return 0; }
+void StoneBaseInf::start_phase() {}
+int StoneBaseInf::update_phase() { return 0; }
+int StoneBaseInf::end_phase() { active = 0; return 0; }
+int StoneBaseInf::cancel_phase() { return 0; }
+const Vector3* StoneBaseInf::phase_position() { return nullptr; }
+int StoneBaseInf::shot_script_index() {
     switch (role) {
     case 0: return stone_id * 20 + player_record(0)->available_option_count();
     case 1: return stone_id * 20 + player_record(0)->available_option_count() + 5;
@@ -59,15 +63,13 @@ int Weapon::shot_script_index() {
     default: return 0;
     }
 }
-std::uint8_t Weapon::phase_active() { return active; }
-bool Weapon::unfocused_shooting() {
+std::uint8_t StoneBaseInf::phase_active() { return active; }
+bool StoneBaseInf::unfocused_shooting() {
     return !weapon_shooting_suppressed() && player(0) &&
         player(0)->shot_controller()->shot_frame() >= 0 && !player(0)->focused_mode();
 }
-bool Weapon::focused_shooting() {
+bool StoneBaseInf::focused_shooting() {
     return !weapon_shooting_suppressed() && player(0) &&
         player(0)->shot_controller()->shot_frame() >= 0 && player(0)->focused_mode();
 }
-std::uint8_t Weapon::passive_active() { return passive; }
-
-} // namespace th20
+std::uint8_t StoneBaseInf::passive_active() { return passive; }

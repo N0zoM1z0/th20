@@ -26,8 +26,12 @@ std::int32_t PlayerRecord::component_weapon_choice(std::int32_t component) {
     }
 }
 
-void Weapon::set_role(std::int32_t value) { role = value; }
-void Weapon::set_stone_id(std::int32_t value) { stone_id = value; }
+} // namespace th20
+
+void StoneBaseInf::set_role(std::int32_t value) { role = value; }
+void StoneBaseInf::set_stone_id(std::int32_t value) { stone_id = value; }
+
+namespace th20 {
 
 void WeaponStoneInfo::configure_from_record(std::int32_t kind) {
     configure_main_weapon(kind, player_record(0)->field_1c_value());

@@ -781,9 +781,9 @@ address,name,module,confidence,evidence
 0x00464400,th20::PlayerRecord::field_2f_value,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x004859D0,th20::WeaponStoneInfo::passive_weapon,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x0044FA10,th20::Animation::set_packed_color,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
-0x0052FAD0,th20::Weapon::Weapon,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
-0x00532950,th20::Weapon::~Weapon,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
-0x004865B0,th20::Weapon::set_passive,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
+0x0052FAD0,StoneBaseInf::StoneBaseInf,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
+0x00532950,StoneBaseInf::~StoneBaseInf,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
+0x004865B0,StoneBaseInf::set_passive,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x00438380,th20::AnimationFile::bind_animation,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x00427360,th20::SoundInf::preload,SoundLoadingProtocol,high,CORE/EXACT-111; complete native storage/call/resource protocol; original names inferred
 0x00426890,th20::SoundInf::load_track,SoundLoadingProtocol,high,CORE/EXACT-111; complete native storage/call/resource protocol; original names inferred
@@ -1915,14 +1915,14 @@ address,name,module,confidence,evidence
 0x005342B0,th20::PlayerRecord::clamped_phase_bonus,PlayerRecord,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00534260,th20::weapon_phase_duration,weapon_phase_duration,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00530520,th20::weapon_shooting_suppressed,weapon_shooting_suppressed,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x0052FB80,th20::Weapon::reset,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x0052FB60,th20::Weapon::update_passive,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x00532F20,th20::Weapon::end_phase,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x00534180,th20::Weapon::shot_script_index,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x00530500,th20::Weapon::phase_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x005343B0,th20::Weapon::unfocused_shooting,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x00534320,th20::Weapon::focused_shooting,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x00530540,th20::Weapon::passive_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x0052FB80,StoneBaseInf::reset,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x0052FB60,StoneBaseInf::update_passive,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00532F20,StoneBaseInf::end_phase,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00534180,StoneBaseInf::shot_script_index,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00530500,StoneBaseInf::phase_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x005343B0,StoneBaseInf::unfocused_shooting,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00534320,StoneBaseInf::focused_shooting,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x00530540,StoneBaseInf::passive_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x0044F280,th20::AnimationHandle::set_flag_4b4_recursively,AnimationHandle,high,docs/STONE_GREEN_SECOND_LIFETIME.md
 0x00531650,StoneGreenReimu2Inf::StoneGreenReimu2Inf,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_LIFETIME.md
 0x00531CC0,StoneGreenMarisa2Inf::StoneGreenMarisa2Inf,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_LIFETIME.md

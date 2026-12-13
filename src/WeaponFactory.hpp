@@ -1,7 +1,8 @@
 #pragma once
 
+class StoneBaseInf;
 namespace th20 {
-class Weapon;
+using Weapon = ::StoneBaseInf;
 using WeaponFactory = Weapon* (__cdecl*)();
 Weapon* __cdecl create_red_reimu_weapon();
 Weapon* __cdecl create_red_2_reimu_weapon();
