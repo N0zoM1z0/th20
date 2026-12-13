@@ -83620,3 +83620,60 @@ target_address = 0x0052C730
 size = 23
 relocations = [
 ]
+
+[units.bullet_position_ref]
+source = "src/Bullet.cpp"
+object = "build/gpt61-player-state-canonical/Bullet.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl"]
+functions = ["th20::Bullet::position_ref"]
+symbol = "?position_ref@Bullet@th20@@QAEAAUVector3@2@XZ"
+target_address = 0x00499370
+size = 17
+relocations = [
+]
+
+[units.animation_pool_end]
+source = "src/AnimationRendererConstruction.cpp"
+object = "build/gptweb-pool-lifetime/AnimationRendererConstruction.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AnimationPool::end"]
+symbol = "?end@AnimationPool@th20@@QAEPAUPooledAnimation@2@XZ"
+target_address = 0x0044B7D0
+size = 19
+relocations = [
+]
+
+[units.animation_rotation_y_value]
+source = "src/AnimationObjectDrawLeaves.cpp"
+object = "build/gpt61-shot-growing-beam/Animation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::rotation_y_value"]
+symbol = "?rotation_y_value@Animation@th20@@QBEMXZ"
+target_address = 0x00474D40
+size = 17
+relocations = [
+]
+
+[units.progress_characters_end]
+source = "src/ProgressFileWrite.cpp"
+object = "build/core164-canonical/ProgressFileWrite.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::end(ProgressCharacters)"]
+symbol = "?end@th20@@YA?AUIntegerIterator@1@W4ProgressCharacters@1@@Z"
+target_address = 0x0050AE60
+size = 18
+relocations = [
+  { offset = 0x9, type = "REL32", symbol = "??0IntegerIterator@th20@@QAE@H@Z", target = 0x4142a0 },
+]
+
+[units.progress_profiles_end]
+source = "src/ProgressFileWrite.cpp"
+object = "build/core164-canonical/ProgressFileWrite.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::end(ProgressProfiles)"]
+symbol = "?end@th20@@YA?AUIntegerIterator@1@W4ProgressProfiles@1@@Z"
+target_address = 0x0050AE80
+size = 18
+relocations = [
+  { offset = 0x9, type = "REL32", symbol = "??0IntegerIterator@th20@@QAE@H@Z", target = 0x4142a0 },
+]

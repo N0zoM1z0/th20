@@ -3736,3 +3736,8 @@ std::__d2d [0x004FD000],0x004FD000,function
 std::__f2d [0x004FDB80],0x004FDB80,function
 EndingInf::finished,0x0052C730,function
 th20::advance_stage_resource_primitive,0x00471160,function
+th20::Bullet::position_ref,0x00499370,function
+th20::AnimationPool::end,0x0044B7D0,function
+th20::Animation::rotation_y_value,0x00474D40,function
+th20::end(ProgressCharacters),0x0050AE60,function
+th20::end(ProgressProfiles),0x0050AE80,function

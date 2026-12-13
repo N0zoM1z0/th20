@@ -2243,3 +2243,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Game operations and DirectX identity](ORIGIN_GAME_OPERATIONS_AND_D3DX_IDENTITY_REVIEW.md) — actual SDK matrix definition and native game callback evidence.
 
 - [SDK math, queue and thread origins](ORIGIN_STL_MATH_QUEUE_THREAD_REVIEW.md) — typed header math and actual container/thread providers.
+
+- [Game position and range leaves](ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md) — native game accessors and sentinel protocol.

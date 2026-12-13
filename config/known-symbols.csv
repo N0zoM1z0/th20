@@ -2158,3 +2158,7 @@ address,name,module,confidence,evidence
 0x004FD000,std::__d2d [0x004FD000],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
 0x004FDB80,std::__f2d [0x004FDB80],StlCharconv,high,docs/STL_RYU_FORMAT_HELPERS.md
 0x0052C730,EndingInf::finished,Ending,high,docs/ENDING_SCENE_OWNER.md
+0x00499370,th20::Bullet::position_ref,GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
+0x0044B7D0,th20::AnimationPool::end,GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
+0x0050AE60,th20::end(ProgressCharacters),GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
+0x0050AE80,th20::end(ProgressProfiles),GameState,high,docs/ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md
