@@ -196,7 +196,7 @@ std::int32_t GameController::load() {
         if (!create_item_reward_popup_queue(0)) goto failed;
         create_task_514240();
     } else {
-        native_card_play_5c60fc->begin_stage();
+        current_replay_record->begin_stage();
         current_front->load_stage_resources();
         if (!create_stage_resource(background_filename, 0)) goto failed;
     }

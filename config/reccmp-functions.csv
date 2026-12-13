@@ -3634,3 +3634,4 @@ th20::effect_update_callback,0x0049DE90,function
 th20::EffectInfo::wait_until_ready,0x004BED20,function
 th20::scene_resources::create_effects,0x0049E0C0,function
 th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,0x0049CC90,function
+ReplayInf::begin_stage,0x0050A6B0,function

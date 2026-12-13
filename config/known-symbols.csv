@@ -2059,3 +2059,4 @@ address,name,module,confidence,evidence
 0x004BED20,th20::EffectInfo::wait_until_ready,EffectInfo,high,docs/EFFECT_TASK_STARTUP.md
 0x0049E0C0,th20::scene_resources::create_effects,scene_resources,high,docs/EFFECT_TASK_STARTUP.md
 0x0049CC90,th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,DiagnosticAllocator,high,docs/EFFECT_TASK_STARTUP.md
+0x0050A6B0,ReplayInf::begin_stage,ReplayInf,high,docs/REPLAY_BEGIN_STAGE.md

@@ -3632,3 +3632,4 @@ th20::effect_update_callback
 th20::EffectInfo::wait_until_ready
 th20::scene_resources::create_effects
 th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>
+ReplayInf::begin_stage

@@ -170,6 +170,7 @@ public:
     void disable() override;
     void release_stage_chunks(std::int32_t stage_index);
     void clear_playback_stopped();
+    void begin_stage();
     std::uint32_t playback_stopped();
     void mark_playback_stopped();
     std::int32_t play_frame();
