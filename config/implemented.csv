@@ -3217,3 +3217,11 @@ th20::PlayerRecord::component_state
 th20::WeaponStoneInfo::unfocused_shooting
 th20::PlayerRecord::field_2e_value
 th20::Animation::set_flag_4b0_bit1
+th20::DiagnosticAllocator::allocate_object<EffectScreenSwitchInf>
+EffectScreenSwitchInf::EffectScreenSwitchInf
+EffectScreenSwitchInf::~EffectScreenSwitchInf
+EffectScreenSwitchInf::update
+EffectScreenSwitchInf::draw
+EffectScreenSwitchInf::initialize
+th20::spawn_screen_switch_effect
+EffectScreenSwitchInf::interrupt

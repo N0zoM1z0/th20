@@ -1924,6 +1924,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Ending message dispatcher](ENDING_MESSAGE_DISPATCH.md) — exact script, both dispatch tables, resource paths, text jobs and Worker handoff.
 - [Ending scene lifetime](ENDING_SCENE_LIFETIME.md) — exact message and task lifetime, frame manager, factory, RTTI and unwind.
 - [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) — draw, marker update, initialization, interrupt table and RTTI.
+- [EffectScreenSwitchInf](EFFECT_SCREEN_SWITCH.md) — exact D3D9 draw, panel lifecycle, event table and private-base RTTI.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
 - [Gameplay and ECL implementation review](REFERENCE_GAMEPLAY_ECL_REVIEW.md)

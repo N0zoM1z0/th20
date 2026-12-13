@@ -2664,3 +2664,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00464480,th20::WeaponStoneInfo::unfocused_shooting,68,matching,100.00,weapon_stone_unfocused_shooting,docs/EFFECT_PYRAMID_DRAW.md
 0x004644D0,th20::PlayerRecord::field_2e_value,18,matching,100.00,player_record_field_2e_value,docs/EFFECT_PYRAMID_DRAW.md
 0x00464550,th20::Animation::set_flag_4b0_bit1,44,matching,100.00,animation_set_flag_4b0_bit1,docs/EFFECT_PYRAMID_DRAW.md
+0x00464640,th20::DiagnosticAllocator::allocate_object<EffectScreenSwitchInf>,156,matching,100.00,screen_switch_allocate,docs/EFFECT_SCREEN_SWITCH.md
+0x004646E0,EffectScreenSwitchInf::EffectScreenSwitchInf,175,matching,100.00,screen_switch_construct,docs/EFFECT_SCREEN_SWITCH.md
+0x00464790,EffectScreenSwitchInf::~EffectScreenSwitchInf,100,matching,100.00,screen_switch_destruct,docs/EFFECT_SCREEN_SWITCH.md
+0x00464840,EffectScreenSwitchInf::update,159,matching,100.00,screen_switch_update,docs/EFFECT_SCREEN_SWITCH.md
+0x004648E0,EffectScreenSwitchInf::draw,3816,matching,100.00,screen_switch_draw,docs/EFFECT_SCREEN_SWITCH.md
+0x004657D0,EffectScreenSwitchInf::initialize,400,matching,100.00,screen_switch_initialize,docs/EFFECT_SCREEN_SWITCH.md
+0x00465960,th20::spawn_screen_switch_effect,57,matching,100.00,screen_switch_factory,docs/EFFECT_SCREEN_SWITCH.md
+0x004659A0,EffectScreenSwitchInf::interrupt,743,matching,100.00,screen_switch_interrupt,docs/EFFECT_SCREEN_SWITCH.md

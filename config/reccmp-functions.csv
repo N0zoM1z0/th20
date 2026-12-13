@@ -3219,3 +3219,11 @@ th20::PlayerRecord::component_state,0x00464420,FUNCTION
 th20::WeaponStoneInfo::unfocused_shooting,0x00464480,FUNCTION
 th20::PlayerRecord::field_2e_value,0x004644D0,FUNCTION
 th20::Animation::set_flag_4b0_bit1,0x00464550,FUNCTION
+th20::DiagnosticAllocator::allocate_object<EffectScreenSwitchInf>,0x00464640,FUNCTION
+EffectScreenSwitchInf::EffectScreenSwitchInf,0x004646E0,FUNCTION
+EffectScreenSwitchInf::~EffectScreenSwitchInf,0x00464790,FUNCTION
+EffectScreenSwitchInf::update,0x00464840,FUNCTION
+EffectScreenSwitchInf::draw,0x004648E0,FUNCTION
+EffectScreenSwitchInf::initialize,0x004657D0,FUNCTION
+th20::spawn_screen_switch_effect,0x00465960,FUNCTION
+EffectScreenSwitchInf::interrupt,0x004659A0,FUNCTION

@@ -1640,3 +1640,11 @@ address,name,module,confidence,evidence
 0x00464480,th20::WeaponStoneInfo::unfocused_shooting,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
 0x004644D0,th20::PlayerRecord::field_2e_value,Player,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464550,th20::Animation::set_flag_4b0_bit1,Animation,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00464640,th20::DiagnosticAllocator::allocate_object<EffectScreenSwitchInf>,DiagnosticAllocator,high,docs/EFFECT_SCREEN_SWITCH.md
+0x004646E0,EffectScreenSwitchInf::EffectScreenSwitchInf,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x00464790,EffectScreenSwitchInf::~EffectScreenSwitchInf,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x00464840,EffectScreenSwitchInf::update,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x004648E0,EffectScreenSwitchInf::draw,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x004657D0,EffectScreenSwitchInf::initialize,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x00465960,th20::spawn_screen_switch_effect,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
+0x004659A0,EffectScreenSwitchInf::interrupt,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md

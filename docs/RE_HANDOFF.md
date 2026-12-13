@@ -1,13 +1,16 @@
 # TH20 reconstruction handoff
 
-Take `EffectScreenSwitchInf::draw` at `0x004648E0` (3,816 bytes). The PE traces
-in `.analysis/gpt62-effect-screen-switch/` establish its five embedded
-Animation instances and first render-state sequence. Recover both draw
-branches and their D3D9 call sites before editing the owner.
+Take the 3,394-byte source-open Menu/Title body at `0x00526A90`. Its known
+sound request provides an independent callee anchor. Identify the receiver,
+its callers and any tables before assigning it a source owner. The larger
+Dialogue and integer-reader bodies still have their recorded dead-jump gaps.
 
 ## Latest verified checkpoints
 
-- [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) draw, update, initializer, and
+- [EffectScreenSwitchInf](EFFECT_SCREEN_SWITCH.md) draw, update, event table,
+  allocation and lifetime are exact. One new provider passed eight comparisons;
+  the private-base RTTI and unwind contributions match independently.
+- `1f80298d`: [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) draw, update, initializer, and
   interrupt dispatcher are exact. The 668 affected providers passed all 2,277
   comparisons; the array EH, derived RTTI, vtable, and deletion paths also
   match. The allocation instantiation still lacks its native `/sdl` preclear.
