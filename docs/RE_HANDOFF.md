@@ -105,6 +105,12 @@ The [blue second-variant stones](STONE_BLUE_SECOND_PHASE.md) now have
 maintained global owners, factories and phase implementations. Both
 493-byte update copies and the derived vtables match.
 
+The [blue first-variant stones](STONE_BLUE_FIRST_PHASE.md) now have
+maintained factories, phase updates and option installers. Both
+[421-byte option orbit updates](STONE_BLUE_OPTION_MOTION.md) match.
+All four blue concrete types have maintained factories; the shared
+option offset switches and native base RTTI name remain open.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

@@ -2152,3 +2152,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Green first-variant stone lifetime and phase](STONE_GREEN_FIRST_PHASE.md) — both native factories, option movement and strict-floating-point phase update.
 - [Blue second-variant stone lifetime and phase](STONE_BLUE_SECOND_PHASE.md) — native concrete owners, factory, phase starts and shared update.
 - [Blue stone option motion](STONE_BLUE_OPTION_MOTION.md) — both 421-byte orbit updates and angle setter.
+- [Blue first-variant stone lifetime and phase](STONE_BLUE_FIRST_PHASE.md) — both factories, phase update, option installers and derived vtables.

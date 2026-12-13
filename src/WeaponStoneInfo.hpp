@@ -78,6 +78,7 @@ public:
     std::int32_t retire_for_transition();
     std::int32_t reset_for_stage();
     void clear_field_78();
+    void set_field_78();
     void enable() override;
     void disable() override;
     bool phase_one();

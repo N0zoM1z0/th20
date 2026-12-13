@@ -265,6 +265,7 @@ struct PlayerShotController {
     void set_flag0(std::uint32_t flag);
     PlayerShot* find(std::int32_t identifier);
     std::uint32_t flag0_value() const;
+    std::uint32_t emitted_shot_this_frame() const;
     // Native callers pass three stack words. The final word is ignored.
     void set_group_count(std::int32_t group,std::uint32_t count,std::uint32_t);
 };
