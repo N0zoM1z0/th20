@@ -2277,3 +2277,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Scene defaults and SDK forwarders](ORIGIN_SCENE_DEFAULT_AND_SDK_FORWARDERS.md) — verified original scene default and Stone slots, actual SDK math and stream position.
 
 - [Remaining member wrappers](ORIGIN_RESIDUAL_MEMBER_WRAPPERS_REVIEW.md) — actual arrays, shared ownership, erased callables and frame-base initialization.
+
+- [Game zero-default construction](ORIGIN_GAME_ZERO_DEFAULT_CONSTRUCTION_REVIEW.md) — explicit native initialization and actual default-construction parent witnesses.
