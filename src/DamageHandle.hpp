@@ -2,6 +2,7 @@
 #include <cstdint>
 namespace th20 {
 class DamageRegion;
+struct Vector3;
 struct DamageHandle {
     std::uint32_t value;
     DamageHandle();
@@ -12,6 +13,7 @@ struct DamageHandle {
     DamageHandle enable_damage_flag4();
     DamageRegion* resolve();
     void retire();
+    void set_position(const Vector3& position);
 };
 static_assert(sizeof(DamageHandle)==4);
 }

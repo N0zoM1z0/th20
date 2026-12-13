@@ -2001,3 +2001,6 @@ address,name,module,confidence,evidence
 0x005326E0,StoneRedMarisaInf::StoneRedMarisaInf,StoneRedMarisaInf,high,docs/STONE_RED_LIFETIME.md
 0x00532650,th20::DiagnosticAllocator::allocate_object<StoneRedMarisaInf>,DiagnosticAllocator,high,docs/STONE_RED_LIFETIME.md
 0x00532700,th20::create_red_marisa_weapon,create_red_marisa_weapon,high,docs/STONE_RED_LIFETIME.md
+0x005353E0,StoneYellowReimuInf::update_options,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_OPTIONS.md
+0x00538620,StoneYellowMarisaInf::update_options,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_OPTIONS.md
+0x005357C0,PlayerInf::option,PlayerInf,high,docs/STONE_YELLOW_FIRST_OPTIONS.md

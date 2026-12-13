@@ -66,6 +66,7 @@ public:
     std::int32_t damage_value() const;
     float width_value() const;
     void set_value_a0(std::int32_t value);
+    void set_value_9c(std::int32_t value);
     void set_value_b4(std::int32_t value);
     void set_value_90(std::int32_t value);
     void enable_flag4();

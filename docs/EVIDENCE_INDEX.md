@@ -2154,3 +2154,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Blue stone option motion](STONE_BLUE_OPTION_MOTION.md) — both 421-byte orbit updates and angle setter.
 - [Blue first-variant stone lifetime and phase](STONE_BLUE_FIRST_PHASE.md) — both factories, phase update, option installers and derived vtables.
 - [Red stone concrete weapons](STONE_RED_LIFETIME.md) — all four factories, passive behavior, shared timed phases and derived vtables.
+- [Yellow first-variant option effects](STONE_YELLOW_FIRST_OPTIONS.md) — both 659-byte option update routines and primary option accessor.

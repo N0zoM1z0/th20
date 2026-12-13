@@ -3574,3 +3574,6 @@ th20::create_red_2_marisa_weapon
 StoneRedMarisaInf::StoneRedMarisaInf
 th20::DiagnosticAllocator::allocate_object<StoneRedMarisaInf>
 th20::create_red_marisa_weapon
+StoneYellowReimuInf::update_options
+StoneYellowMarisaInf::update_options
+PlayerInf::option
