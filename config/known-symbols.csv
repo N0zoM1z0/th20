@@ -1966,3 +1966,6 @@ address,name,module,confidence,evidence
 0x005309D0,StoneBlueReimu2Inf::initialize_passive,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
 0x005306E0,StoneBlueReimu2Inf::end_phase,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
 0x00530AC0,StoneBlueReimu2Inf::cancel_phase,StoneBlueReimu2Inf,high,docs/STONE_BLUE_SECOND_PHASE.md
+0x005305C0,th20::PlayerOption::set_orbit_angle,PlayerOption,high,docs/STONE_BLUE_OPTION_MOTION.md
+0x00530010,th20::PlayerOption::update_blue_reimu_motion,PlayerOption,high,docs/STONE_BLUE_OPTION_MOTION.md
+0x00530E80,th20::PlayerOption::update_blue_marisa_motion,PlayerOption,high,docs/STONE_BLUE_OPTION_MOTION.md

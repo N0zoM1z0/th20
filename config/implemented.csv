@@ -3539,3 +3539,6 @@ StoneBlueReimu2Inf::shoot_main
 StoneBlueReimu2Inf::initialize_passive
 StoneBlueReimu2Inf::end_phase
 StoneBlueReimu2Inf::cancel_phase
+th20::PlayerOption::set_orbit_angle
+th20::PlayerOption::update_blue_reimu_motion
+th20::PlayerOption::update_blue_marisa_motion

@@ -64,6 +64,9 @@ struct PlayerOption {
     void update_yellow_marisa2_motion();
     void update_yellow_reimu2_motion();
     void update_green_first_motion();
+    void update_blue_reimu_motion();
+    void update_blue_marisa_motion();
+    void set_orbit_angle(float angle);
 #if defined(_M_IX86)
     static_assert(sizeof(decltype(field_11c)) == 4);
     static_assert(sizeof(decltype(field_120)) == 4);

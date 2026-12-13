@@ -2975,3 +2975,6 @@ address,name,size,status,match_percent,unit,evidence
 0x005309D0,StoneBlueReimu2Inf::initialize_passive,37,matching,100.00,blue_second_initialize_passive,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x005306E0,StoneBlueReimu2Inf::end_phase,32,matching,100.00,blue_second_end_phase,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00530AC0,StoneBlueReimu2Inf::cancel_phase,24,matching,100.00,blue_second_cancel_phase,docs/STONE_BLUE_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005305C0,th20::PlayerOption::set_orbit_angle,39,matching,100.00,player_option_blue_orbit_angle,docs/STONE_BLUE_OPTION_MOTION.md; locked MSVC and complete canonical relocation replay
+0x00530010,th20::PlayerOption::update_blue_reimu_motion,421,matching,100.00,player_option_blue_reimu_motion,docs/STONE_BLUE_OPTION_MOTION.md; locked MSVC and complete canonical relocation replay
+0x00530E80,th20::PlayerOption::update_blue_marisa_motion,421,matching,100.00,player_option_blue_marisa_motion,docs/STONE_BLUE_OPTION_MOTION.md; locked MSVC and complete canonical relocation replay
