@@ -2251,3 +2251,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Compiler memberwise lifetime contributions](ORIGIN_COMPILER_MEMBERWISE_LIFETIME_REVIEW.md) — actual implicit/defaulted copy, move and destruction bodies.
 
 - [Game lambda invokers](ORIGIN_COMPILER_GAME_LAMBDA_INVOKERS_REVIEW.md) — complete native compiler callback conversion contributions.
+
+- [Game allocator and initialization policy](ORIGIN_GAME_ALLOCATOR_AND_VALUE_POLICY_REVIEW.md) — actual project allocator and game-specific state defaults.
