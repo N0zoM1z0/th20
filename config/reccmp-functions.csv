@@ -3331,3 +3331,5 @@ th20::PlayerFeedback::initialize,0x004F9470,function
 th20::Player::select_context,0x004FFE40,function
 th20::PlayerOption::select_context,0x004FFE80,function
 th20::PlayerFeedback::select_context,0x004FFE10,function
+th20::ReplayStageSlot::ReplayStageSlot,0x005076B0,function
+th20::ReplayStageSlot::~ReplayStageSlot,0x00507A30,function

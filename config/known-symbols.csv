@@ -1756,3 +1756,5 @@ address,name,module,confidence,evidence
 0x004FFE40,th20::Player::select_context,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004FFE80,th20::PlayerOption::select_context,PlayerOption,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004FFE10,th20::PlayerFeedback::select_context,PlayerFeedback,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x005076B0,th20::ReplayStageSlot::ReplayStageSlot,ReplayStageSlot,high,docs/REPLAY_STAGE_LIFETIME.md
+0x00507A30,th20::ReplayStageSlot::~ReplayStageSlot,ReplayStageSlot,high,docs/REPLAY_STAGE_LIFETIME.md

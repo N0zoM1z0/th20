@@ -2117,3 +2117,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Player replay state restoration](PLAYER_REPLAY_STATE.md) — fixed coordinates, focus, and all 33 history points.
 - [Replay activation and input chunk lifetime](REPLAY_ACTIVATION.md) — complete activation/deactivation, stage restore and detached chunk retirement.
 - [Player resource initialization](PLAYER_RESOURCE_INITIALIZE.md) — exact 1,620-byte initializer, filename unwind, feedback and context selection.
+- [Replay playback slot lifetime](REPLAY_STAGE_LIFETIME.md) — real intrusive node construction and destruction.

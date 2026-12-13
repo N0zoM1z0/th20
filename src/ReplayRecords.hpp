@@ -119,7 +119,9 @@ struct ReplayStageSlot {
     std::uint8_t* auxiliary_cursor;
     ReplayStageState* state;
     std::int32_t field_14;
-    std::uint8_t unresolved_link[0x14];
+    IntrusiveLink<ReplayStageSlot> link;
+    ReplayStageSlot();
+    ~ReplayStageSlot();
     void reset_cursors();
     void begin_playback();
 };

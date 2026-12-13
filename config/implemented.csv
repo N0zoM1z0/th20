@@ -3329,3 +3329,5 @@ th20::PlayerFeedback::initialize
 th20::Player::select_context
 th20::PlayerOption::select_context
 th20::PlayerFeedback::select_context
+th20::ReplayStageSlot::ReplayStageSlot
+th20::ReplayStageSlot::~ReplayStageSlot

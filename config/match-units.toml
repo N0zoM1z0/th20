@@ -75075,3 +75075,32 @@ relocations = [
   { offset = 0x18, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1D, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
 ]
+
+[units.replay_slot_construct]
+source = "src/ReplayStageLifetime.cpp"
+object = "build/gptweb-replay-owner/ReplayStageLifetime.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayStageSlot::ReplayStageSlot"]
+symbol = "??0ReplayStageSlot@th20@@QAE@XZ"
+target_address = 0x005076B0
+size = 108
+compare_size = 108
+relocations = [
+  { offset = 0x4B, type = "REL32", symbol = "??0?$IntrusiveLink@UReplayStageSlot@th20@@@th20@@QAE@XZ", target = 0x00418A10 },
+  { offset = 0x60, type = "REL32", symbol = "?initialize@?$IntrusiveLink@UReplayStageSlot@th20@@@th20@@QAEXPAUReplayStageSlot@2@@Z", target = 0x0044A670 },
+]
+
+[units.replay_slot_destruct]
+source = "src/ReplayStageLifetime.cpp"
+object = "build/gptweb-replay-owner/ReplayStageLifetime.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayStageSlot::~ReplayStageSlot"]
+symbol = "??1ReplayStageSlot@th20@@QAE@XZ"
+target_address = 0x00507A30
+size = 65
+compare_size = 70
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1ReplayStageSlot@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x2D, type = "REL32", symbol = "?detach@?$IntrusiveLink@UReplayStageSlot@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+]

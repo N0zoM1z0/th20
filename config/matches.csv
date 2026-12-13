@@ -2778,3 +2778,5 @@ address,name,size,status,match_percent,unit,evidence
 0x004FFE40,th20::Player::select_context,54,matching,100.00,player_select_context,docs/PLAYER_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x004FFE80,th20::PlayerOption::select_context,54,matching,100.00,player_option_select_context,docs/PLAYER_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
 0x004FFE10,th20::PlayerFeedback::select_context,45,matching,100.00,player_feedback_select_context,docs/PLAYER_RESOURCE_INITIALIZE.md; locked MSVC and complete canonical relocation replay
+0x005076B0,th20::ReplayStageSlot::ReplayStageSlot,108,matching,100.00,replay_slot_construct,docs/REPLAY_STAGE_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00507A30,th20::ReplayStageSlot::~ReplayStageSlot,65,matching,100.00,replay_slot_destruct,docs/REPLAY_STAGE_LIFETIME.md; locked MSVC and complete canonical relocation replay
