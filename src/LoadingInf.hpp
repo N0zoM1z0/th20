@@ -27,6 +27,8 @@ public:
     std::int32_t initialize();
     std::int32_t update();
     std::int32_t draw();
+    std::int32_t elapsed_frames();
+    void release_signal_file();
 };
 
 extern LoadingInf* current_loading;

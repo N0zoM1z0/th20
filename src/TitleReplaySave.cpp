@@ -17,6 +17,10 @@ void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 #define TITLE_REPLAY_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t TitleInf::update_replay_save() {
     switch (substate) {
     case 0:
@@ -155,6 +159,8 @@ std::int32_t TitleInf::update_replay_save() {
     }
     return 1;
 }
+
+namespace th20 {
 
 #undef TITLE_REPLAY_INPUT
 } // namespace th20

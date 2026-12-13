@@ -10,6 +10,7 @@
 #include "ReplayRecords.hpp"
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
+#include "TitleFlags.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -26,24 +27,32 @@ struct TitleWaveColor {
 };
 static_assert(sizeof(TitleWaveColor) == 16);
 
-class TitleInf : public TaskInfo {
+// Two independently constructed four-word values, with roles still open.
+struct TitleQuadWords {
+    std::int32_t first, second, third, fourth;
+    TitleQuadWords() : first(0), second(0), third(0), fourth(0) {}
+};
+
+} // namespace th20
+
+class TitleInf : public th20::TaskInfo {
 public:
-    AnimationFile* animation_file;
-    AnimationFile* animation_file_v;
+    th20::AnimationFile* animation_file;
+    th20::AnimationFile* animation_file_v;
     std::int32_t mode;
     std::int32_t previous_mode;
     std::int32_t substate;
     // Four menu cursors, constructed in order by Cursor::Cursor (0x004AEF00).
-    Cursor cursor_24, cursor_70, cursor_bc, cursor_108;
-    Timer mode_timer;
-    std::array<AnimationHandle, 139> handles;
-    AnimationHandle handle_390;
-    std::array<AnimationHandle, 16> entry_handles;
+    th20::Cursor cursor_24, cursor_70, cursor_bc, cursor_108;
+    th20::Timer mode_timer;
+    std::array<th20::AnimationHandle, 139> handles;
+    th20::AnimationHandle handle_390;
+    std::array<th20::AnimationHandle, 16> entry_handles;
     // Music room: the track-title and comment-line animations.
-    std::array<AnimationHandle, 32> track_handles;
-    std::array<AnimationHandle, 8> comment_handles;
+    std::array<th20::AnimationHandle, 32> track_handles;
+    std::array<th20::AnimationHandle, 8> comment_handles;
     // Main-menu demo animation spawned after 120 idle frames.
-    AnimationHandle handle_474;
+    th20::AnimationHandle handle_474;
     // Set by the music-room loader task when the track list is ready.
     std::atomic<bool> music_loaded;
     std::uint8_t unresolved_479[0x3];
@@ -63,21 +72,14 @@ public:
     std::int32_t replay_name_length;
     // Set once the score-entry name is confirmed.
     std::int32_t name_entered;
-    Cursor name_cursor;
+    th20::Cursor name_cursor;
     std::int32_t field_5734;
     std::int32_t replay_slot;
     std::int32_t field_573c;
-    std::array<ReplayRecord*, 100> replay_records;
+    std::array<th20::ReplayRecord*, 100> replay_records;
     // Frames since the title music restart was armed, and the title state flags.
     std::int32_t music_restart_frames;
-    struct {
-        std::uint32_t restart_music : 1;
-        // Set when the title is entered for the first time.
-        std::uint32_t first_entry : 1;
-        std::uint32_t replay_selection_closing : 1;
-        std::uint32_t replay_loader_done : 1;
-        std::uint32_t unresolved : 28;
-    } title_flags;
+    th20::TitleFlags title_flags;
     std::int32_t confirmed_selection;
     // Spell-select row saved when a row is confirmed.
     std::int32_t selected_row;
@@ -90,22 +92,24 @@ public:
     std::int32_t trophy_display_frames;
     std::int32_t selected_trophy;
     // Main-menu confirm effects: the shake step and the flash count.
-    Timer shake_timer;
-    Timer flash_timer;
+    th20::Timer shake_timer;
+    th20::Timer flash_timer;
     // Background mesh and the diagonal wave that moves across it.
-    RenderMesh* background_mesh;
-    Angle wave_angle;
+    th20::RenderMesh* background_mesh;
+    th20::Angle wave_angle;
     float wave_position;
-    TitleWaveColor wave_color;
-    std::uint8_t unresolved_5940[0x20];
+    th20::TitleWaveColor wave_color;
+    th20::TitleQuadWords unresolved_5940, unresolved_5950;
     // Stone-select state: the last shown stone and stone-menu page.
     std::int32_t last_stone;
     std::int32_t last_stone_page;
-    // Runs the music-room loader (0x0051F890).
-    Worker music_loader;
+    // Shared title startup and music-room loader.
+    th20::Worker music_loader;
 
+    TitleInf();
     ~TitleInf() override;
     void enable() override;
+    virtual std::int32_t object_size();
     std::int32_t update_frame();
     std::int32_t draw_frame();
     // Registers the callbacks and loads title.anm and title_v.anm.
@@ -165,7 +169,7 @@ public:
     std::int32_t update_unused();
     // Loads the music-room titles and comments on the loader thread.
     std::int32_t load_music_room(void* argument);
-    // Creates the background RenderMesh (game/title.cpp:5302).
+    // Creates the background th20::RenderMesh (game/title.cpp:5302).
     void create_background_mesh();
 
     void set_mode(std::int32_t next);
@@ -178,9 +182,14 @@ public:
     void send_event_3(std::int32_t slot);
     void send_event(std::int32_t slot, std::int32_t event);
     std::int32_t handle_alive(std::int32_t slot);
-    AnimationHandle find_child(std::int32_t slot, std::int32_t identifier);
+    th20::AnimationHandle find_child(std::int32_t slot, std::int32_t identifier);
     void release_title_file();
 };
+
+namespace th20 {
+using TitleInf = ::TitleInf;
+extern TitleInf* current_title;
+TitleInf* create_title();
 
 #if defined(_M_IX86)
 static_assert(offsetof(TitleInf, animation_file) == 0x10);

@@ -4,7 +4,6 @@
 #include "LockRegistry.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c6124;
 extern std::int32_t native_screen_draw_extent_x_5b87f8;
 extern std::int32_t native_screen_draw_extent_y_5b87fc;
 
@@ -14,6 +13,10 @@ void TitleWaveColor::operator=(std::uint32_t packed) {
     green = (packed & 0xff00u) >> 8;
     blue = packed & 0xffu;
 }
+
+} // namespace th20
+
+using namespace th20;
 
 void TitleInf::create_background_mesh() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
@@ -28,10 +31,9 @@ void TitleInf::create_background_mesh() {
         static_cast<float>(native_screen_draw_extent_y_5b87fc));
     wave_angle = 0.0f;
     background_mesh->set_update_callback([](Animation*) {
-        static_cast<TitleInf*>(native_scene_task_5c6124)->update_background_wave();
+        current_title->update_background_wave();
         return 0;
     });
     wave_color = 0xffd0d0d0u;
     wave_position = -3000.0f;
 }
-} // namespace th20

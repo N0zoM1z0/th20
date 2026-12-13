@@ -5260,7 +5260,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051D040,library,StlStreamExtraction,exclude,high,"docs/ORIGIN_STL_STREAM_EXTRACTION_REVIEW.md; base streambuf xsputn copies available output then falls back to original overflow; complete 295-byte body; original RTTI slot 0x00574DC4, associated lifetime at 0x00515900."
 0x0051D170,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D190,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0051D230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0051D230,authored,Worker,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.
 0x0051D2E0,library,StlTitleVector,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector spare-capacity append constructs the original value and advances its finish pointer; complete 140-byte body; original call at 0x0051D3A8 in 0x0051D370.
 0x0051D370,library,StlTitleVector,exclude,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector append selects spare-capacity or growth construction; complete 108-byte body; original call at 0x0052CBDE in 0x0052CBD0.
 0x0051D3E0,library,StlTitleVector,exclude,high,"docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title vector growth constructs the selected slot, moves the original spans and retains the rollback; complete 488-byte body; original call at 0x0051D3D1 in 0x0051D370; handler 0x0056A05D."
@@ -5270,14 +5270,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051D810,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title cursor copies the excluded index and advances past blocked selections; complete 122-byte body; original call at 0x0052120B in 0x00521060.
 0x0051D890,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; allocator traits construct the appended element; complete 31-byte body; original call at 0x0051D332 in 0x0051D2E0; element width 0x4.
 0x0051D8B0,library,StlAllocatorConstruction,exclude,high,docs/ORIGIN_STL_ALLOCATOR_CONSTRUCTION_REVIEW.md; PMR construct uses the checked apply/placement chain; complete 78-byte body; original call at 0x0051D8A7 in 0x0051D890; element width 0x4.
-0x0051D900,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; title.cpp:219 TitleInf at caller 0x0052CFFB.
+0x0051D900,authored,DiagnosticAllocator,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 135-byte allocate_object body; title.cpp:219 TitleInf at caller 0x0052CFFB.
 0x0051D990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0051D9B0,authored,CursorMenuState,authored,high,docs/ORIGIN_CURSOR_DEQUE_VECTOR_REVIEW.md; Title flag initialization clears the four original low bits; complete 66-byte body; original call at 0x0051DD65 in 0x0051DB00.
 0x0051DA00,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 8 elements at stride 0x4, iterator 0x0040BC20."
 0x0051DA50,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 32 elements at stride 0x4, iterator 0x0040BC20."
 0x0051DAA0,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 139 elements at stride 0x4, iterator 0x0040BC20."
-0x0051DB00,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf constructor writes vptr 0x00574FBC at 0x0051DB3A; complete 922-byte body.
-0x0051DEA0,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf destructor writes vptr 0x00574FBC at 0x0051DECB; complete 385-byte body.
+0x0051DB00,authored,TitleInf,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf constructor writes vptr 0x00574FBC at 0x0051DB3A; complete 922-byte body.
+0x0051DEA0,authored,TitleInf,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; TitleInf destructor writes vptr 0x00574FBC at 0x0051DECB; complete 385-byte body.
 0x0051E030,authored,TitleWaveColor,authored,high,docs/TITLE_BACKGROUND_MESH.md; original game callback or member and complete native body.
 0x0051E080,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor add operator on the current value; the title substates 0x00521BC0 and 0x005265A0 call it on the TitleInf +0x24 Cursor.
 0x0051E0A0,authored,CursorMenuState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; Cursor divide operator on the current value; the title substates 0x00524C10 and 0x005257F0 call it on the TitleInf +0x24 Cursor.
@@ -5293,7 +5293,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051F310,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title input samples the original DirectInput keyboard and reacquires on failure; complete 168-byte body; original call at 0x0052521A in 0x00524C10.
 0x0051F3C0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 202-byte body; 'title.anm' at original operand 0x0051F3FB, call 0x0051F408 to 0x0044EE50."
 0x0051F490,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
-0x0051F7E0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 163-byte body; receiver 0x005C4D40 loaded at 0x0051F873, call site 0x0051F878, th20::Graphics::request_scene."
+0x0051F7E0,authored,title_load_thread,authored,high,"docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 163-byte body; receiver 0x005C4D40 loaded at 0x0051F873, call site 0x0051F878, th20::Graphics::request_scene."
 0x0051F890,authored,TitleInf,authored,high,"docs/TITLE_MUSIC_COMMENTS.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1165-byte body; 'musiccmt.txt' at original operand 0x0051F8C5, call 0x0051F8CA to 0x00410AA0; EH 0x0056AF60."
 0x0051FD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00574FC0; complete 54-byte body.
 0x0051FD60,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
@@ -5333,7 +5333,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052C210,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title render callback adapter forwards its registered TaskInf receiver; complete 13-byte body; original callback at 0x0051F3E6 in 0x0051F3C0.
 0x0052C220,library,ReplaySaveLibrary,exclude,high,docs/TITLE_REPLAY_SAVE.md
 0x0052C240,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title uses the original handle slot at +0x164 to find an animation child; complete 62-byte body; original call at 0x005212E5 in 0x00521060.
-0x0052C280,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title transition reads the live scene-task +0x618 word; complete 20-byte body; original call at 0x0051F822 in 0x0051F7E0.
+0x0052C280,authored,LoadingInf,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title transition reads the live scene-task +0x618 word; complete 20-byte body; original call at 0x0051F822 in 0x0051F7E0.
 0x0052C2A0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; InputInf returns the original keyboard-device pointer at +0x2E10; complete 20-byte body; original call at 0x0051F33A in 0x0051F310.
 0x0052C2C0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the +0x7C counter used by the title state; complete 17-byte body; original call at 0x0051E492 in 0x0051E3C0.
 0x0052C2E0,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session reads the title timer at +0x80; complete 20-byte body; original call at 0x0051E4BF in 0x0051E3C0.
@@ -5373,9 +5373,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0052CED0,authored,TitleTrophyState,authored,high,"docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title rotates the old mode, installs the new mode and resets its timer; complete 61-byte body; original call at 0x0051E833 in 0x0051E3C0."
 0x0052CF10,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session updates title flag bit 6 without disturbing neighboring bits; complete 39-byte body; original call at 0x0051E4B5 in 0x0051E3C0.
 0x0052CF40,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Session forwards the original title argument through its first embedded context record; complete 47-byte body; original call at 0x0051EA53 in 0x0051E3C0.
-0x0052CF70,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0xC at 0x00574FC8; complete 16-byte body.
+0x0052CF70,authored,TitleInf,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0xC at 0x00574FC8; complete 16-byte body.
 0x0052CF80,authored,TitleTrophyState,authored,high,docs/ORIGIN_TITLE_TROPHY_STATE_REVIEW.md; Title spawns through its animation file and stores the returned handle at +0x164; complete 83-byte body; original call at 0x0051EAA5 in 0x0051E3C0.
-0x0052CFE0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 90-byte body; game/title.cpp:219 TitleInf at 0x0052CFF0 to 0x0051D900.
+0x0052CFE0,authored,create_title,authored,high,docs/TITLE_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 90-byte body; game/title.cpp:219 TitleInf at 0x0052CFF0 to 0x0051D900.
 0x0052D040,library,PmrTrophyDeque,exclude,high,docs/ORIGIN_TROPHY_DEQUE_STORAGE_REVIEW.md; deque compressed-pair construction initializes the PMR allocator and value; complete 43-byte body; original call at 0x0052DA37 in 0x0052DA20.
 0x0052D070,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757D8."
 0x0052D0A0,library,StdFunction,exclude,high,"docs/ORIGIN_STD_FUNCTION_SUPPORT_REVIEW.md; complete native 45-byte std::_Func_impl_no_alloc::constructor, installs vptr 0x005757F4."

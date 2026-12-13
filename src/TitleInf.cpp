@@ -120,6 +120,10 @@ float absolute_forward(float value);
 #define TITLE_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t TitleInf::load() {
     update_node = register_update_disabled(11, title_update_callback, this);
     draw_node = register_draw_disabled(89, title_draw_callback, this);
@@ -1873,10 +1877,10 @@ std::int32_t TitleInf::update_main_menu() {
             session.set_field_70(0);
         }
         set_substate(1);
-        if (title_flags.first_entry) {
+        if (title_flags.initial_menu) {
             spawn_handle(0);
             spawn_handle(0x1F);
-            title_flags.first_entry = 0;
+            title_flags.initial_menu = 0;
         } else {
             if (!handle_alive(0)) {
                 spawn_handle(0);
@@ -2083,7 +2087,7 @@ std::int32_t TitleInf::update_frame() {
             session.set_field_7c(0);
         }
     }
-    if (title_flags.restart_music) {
+    if (title_flags.music_pending) {
         music_restart_frames++;
         if ((native_stage_entry_mode_5c6128 == 1 && music_restart_frames >= 30) ||
             native_stage_entry_mode_5c6128 != 1) {
@@ -2091,7 +2095,7 @@ std::int32_t TitleInf::update_frame() {
             process_sound.clear_queued_track();
             process_graphics.preload_stage_music(0, "th20_01");
             process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
-            title_flags.restart_music = 0;
+            title_flags.music_pending = 0;
             music_restart_frames = 0;
         }
     }
@@ -2123,17 +2127,17 @@ std::int32_t TitleInf::update_frame() {
             goto score_entry;
         }
         if (!session.flag5_value()) {
-            title_flags.restart_music = 1;
+            title_flags.music_pending = 1;
             music_restart_frames = 0;
         } else {
-            title_flags.restart_music = 0;
+            title_flags.music_pending = 0;
             session.set_mode(session.field_2bc_value());
         }
         session.set_flag5(0);
         if (native_stage_entry_mode_5c6128 == 0)
-            title_flags.first_entry = 1;
+            title_flags.initial_menu = 1;
         else
-            title_flags.first_entry = 0;
+            title_flags.initial_menu = 0;
         if (native_stage_entry_mode_5c6128 == 0) {
             set_mode(1);
             native_stage_entry_mode_5c6128 = 1;
@@ -2300,6 +2304,8 @@ std::int32_t TitleInf::draw_frame() {
     return 1;
 }
 
+namespace th20 {
+
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state) {
     std::memset(state, 0, 0x100);
     if (window_state.active) {
@@ -2313,6 +2319,10 @@ std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state) {
     }
     return 0;
 }
+
+} // namespace th20
+
+using namespace th20;
 
 void TitleInf::enable() {
     process_input_inf->initialize_devices();
@@ -2380,6 +2390,8 @@ AnimationHandle TitleInf::find_child(std::int32_t slot, std::int32_t identifier)
 void TitleInf::release_title_file() {
     static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(1);
 }
+
+namespace th20 {
 
 std::int32_t __cdecl title_update_callback(void* title) {
     return static_cast<TitleInf*>(title)->update_frame();

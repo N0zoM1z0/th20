@@ -2065,21 +2065,21 @@ address,name,size,status,match_percent,unit,evidence
 0x00461140,th20::EffectMenuWindowInf::draw,462,matching,100.00,effect_menu_window_draw,CLAUDE/EFFECT-MENU-01; docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004613A0,th20::spawn_menu_window_effect,47,matching,100.00,effect_menu_window_spawn,CLAUDE/EFFECT-MENU-01; docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004613D0,th20::EffectMenuWindowInf::interrupt,208,matching,100.00,effect_menu_window_interrupt,CLAUDE/EFFECT-MENU-01; docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0051FD20,th20::TitleInf::enable,54,matching,100.00,title_enable,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051FD20,TitleInf::enable,54,matching,100.00,title_enable,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C1E0,th20::title_update_callback,13,matching,100.00,title_update_callback,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052C1F0,th20::TitleInf::release_title_file,25,matching,100.00,title_release_file,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C1F0,TitleInf::release_title_file,25,matching,100.00,title_release_file,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C210,th20::title_draw_callback,13,matching,100.00,title_draw_callback,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052C240,th20::TitleInf::find_child,62,matching,100.00,title_find_child,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052C750,th20::TitleInf::handle_alive,81,matching,100.00,title_handle_alive,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CBF0,th20::TitleInf::send_event_2,61,matching,100.00,title_send_event_2,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CC30,th20::TitleInf::interrupt_and_clear_handle,95,matching,100.00,title_interrupt_and_clear_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CC90,th20::TitleInf::send_event_3,61,matching,100.00,title_send_event_3,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CCD0,th20::TitleInf::interrupt_handle,63,matching,100.00,title_interrupt_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CD10,th20::TitleInf::send_event,63,matching,100.00,title_send_event,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CDF0,th20::TitleInf::retire_handle,59,matching,100.00,title_retire_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CE50,th20::TitleInf::set_substate,39,matching,100.00,title_set_substate,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CED0,th20::TitleInf::set_mode,61,matching,100.00,title_set_mode,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CF80,th20::TitleInf::spawn_handle,83,matching,100.00,title_spawn_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C240,TitleInf::find_child,62,matching,100.00,title_find_child,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052C750,TitleInf::handle_alive,81,matching,100.00,title_handle_alive,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CBF0,TitleInf::send_event_2,61,matching,100.00,title_send_event_2,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CC30,TitleInf::interrupt_and_clear_handle,95,matching,100.00,title_interrupt_and_clear_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CC90,TitleInf::send_event_3,61,matching,100.00,title_send_event_3,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CCD0,TitleInf::interrupt_handle,63,matching,100.00,title_interrupt_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CD10,TitleInf::send_event,63,matching,100.00,title_send_event,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CDF0,TitleInf::retire_handle,59,matching,100.00,title_retire_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CE50,TitleInf::set_substate,39,matching,100.00,title_set_substate,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CED0,TitleInf::set_mode,61,matching,100.00,title_set_mode,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CF80,TitleInf::spawn_handle,83,matching,100.00,title_spawn_handle,CLAUDE/TITLE-01; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004BF020,th20::Cursor::next,24,matching,100.00,cursor_next,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004BF040,th20::Cursor::prev,24,matching,100.00,cursor_prev,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004BFA00,th20::Cursor::move,198,matching,100.00,cursor_move,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
@@ -2105,24 +2105,24 @@ address,name,size,status,match_percent,unit,evidence
 0x0052CEB0,th20::Session::set_field_74,22,matching,100.00,session_set_field_74,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052CF10,th20::Session::set_flag6,39,matching,100.00,session_set_flag6,CLAUDE/TITLE-02; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0051F310,th20::title_sample_keyboard,168,matching,100.00,title_sample_keyboard,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0051F3C0,th20::TitleInf::load,202,matching,100.00,title_load,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0051FD80,th20::TitleInf::select_entry,291,matching,100.00,title_select_entry,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051F3C0,TitleInf::load,202,matching,100.00,title_load,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0051FD80,TitleInf::select_entry,291,matching,100.00,title_select_entry,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C320,th20::ProgressSaveManager::pop_metadata,184,matching,100.00,progress_pop_metadata,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C440,th20::ProgressSaveManager::profile_statistic,166,matching,100.00,progress_profile_statistic,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C870,th20::ProgressSaveManager::any_configuration_available,324,matching,100.00,progress_any_configuration_available,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x0052CB30,th20::TitleInf::spell_group_attempted,158,matching,100.00,title_spell_group_attempted,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x005277F0,th20::TitleInf::draw_replay_save,1793,matching,100.00,title_draw_replay_save,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00528A50,th20::TitleInf::draw_spell_practice,1380,matching,100.00,title_draw_spell_practice,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00529B40,th20::TitleInf::draw_practice_select,825,matching,100.00,title_draw_practice_select,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x0052CB30,TitleInf::spell_group_attempted,158,matching,100.00,title_spell_group_attempted,CLAUDE/TITLE-03; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x005277F0,TitleInf::draw_replay_save,1793,matching,100.00,title_draw_replay_save,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00528A50,TitleInf::draw_spell_practice,1380,matching,100.00,title_draw_spell_practice,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00529B40,TitleInf::draw_practice_select,825,matching,100.00,title_draw_practice_select,CLAUDE/TITLE-04; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0051E080,th20::Cursor::operator+,21,matching,100.00,cursor_add,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0051E0A0,th20::Cursor::operator/,22,matching,100.00,cursor_divide,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0051E0C0,th20::Cursor::operator%,24,matching,100.00,cursor_modulo,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x005265A0,th20::TitleInf::update_three_option_menu,1229,matching,100.00,title_update_three_option_menu,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x005265A0,TitleInf::update_three_option_menu,1229,matching,100.00,title_update_three_option_menu,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C4F0,th20::ProgressSaveManager::statistic_in_all_profiles,331,matching,100.00,progress_statistic_in_all_profiles,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C640,th20::ProgressSaveManager::statistic_complete,184,matching,100.00,progress_statistic_complete,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0052C7B0,th20::ProgressSaveManager::any_player_configuration_available,180,matching,100.00,progress_any_player_configuration_available,CLAUDE/TITLE-05; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004E68A0,th20::Cursor::clear_exclusions,23,matching,100.00,cursor_clear_exclusions,CLAUDE/TITLE-06; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00528FC0,th20::TitleInf::update_resume_menu,1104,matching,100.00,title_update_resume_menu,CLAUDE/TITLE-06; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00528FC0,TitleInf::update_resume_menu,1104,matching,100.00,title_update_resume_menu,CLAUDE/TITLE-06; docs/TITLE_INF_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00461310,th20::EffectMenuWindowInf::configure,133,matching,100.00,effect_menu_window_configure,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
 0x004614E0,th20::Animation::set_scale_mode,40,matching,100.00,animation_set_scale_mode,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
 0x00466990,th20::EffectShortLineEffect3Inf::EffectShortLineEffect3Inf,63,matching,100.00,effect_short_line3_ctor,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
@@ -2132,7 +2132,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00466C10,th20::ShortLine3Segment::draw,83,matching,100.00,short_line3_segment_draw,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
 0x00466F80,th20::spawn_short_line3_effect,47,matching,100.00,effect_short_line3_spawn,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
 0x0050A3E0,th20::Session::set_player_field_08,47,matching,100.00,session_set_player_field_08,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
-0x00521BC0,th20::TitleInf::update_difficulty_menu,2047,matching,100.00,title_update_difficulty_menu,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
+0x00521BC0,TitleInf::update_difficulty_menu,2047,matching,100.00,title_update_difficulty_menu,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
 0x0052CF40,th20::Session::set_player_field_0c,47,matching,100.00,session_set_player_field_0c,CLAUDE/BIG-01; fresh locked build and complete canonical relocation replay
 0x004DFAD0,StoneMenuInf::stone_name,32,matching,100.00,stone_menu_stone_name,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
 0x004E67E0,th20::AsciiInf::reset_style,190,matching,100.00,ascii_reset_style,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
@@ -2142,33 +2142,33 @@ address,name,size,status,match_percent,unit,evidence
 0x004E69F0,th20::AsciiInf::set_rotation,39,matching,100.00,ascii_set_rotation,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
 0x004E6AF0,th20::AsciiInf::set_frames,25,matching,100.00,ascii_set_frames,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
 0x00519840,StoneMenuInf::close,132,matching,100.00,stone_menu_close,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x0051E100,th20::TitleInf::update_background_wave::fade,105,matching,100.00,title_background_wave_fade,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x0051E100,TitleInf::update_background_wave::fade,105,matching,100.00,title_background_wave_fade,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
 0x0051E1C0,th20::ProgressSaveManager::unlock_all,505,matching,100.00,progress_unlock_all,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x0051ED90,th20::TitleInf::update_background_wave,1168,matching,100.00,title_update_background_wave,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x0051F220,th20::TitleInf::draw_frame,175,matching,100.00,title_draw_frame,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x0051FEB0,th20::TitleInf::draw_spell_list,1543,matching,100.00,title_draw_spell_list,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x00520C80,th20::TitleInf::draw_music_room,806,matching,100.00,title_draw_music_room,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x00521060,th20::TitleInf::update_character_menu,2886,matching,100.00,title_update_character_menu,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x00522E20,th20::TitleInf::draw_score_entry,1559,matching,100.00,title_draw_score_entry,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x005257F0,th20::TitleInf::draw_player_data,3502,matching,100.00,title_draw_player_data,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x005284F0,th20::TitleInf::update_spell_select,1355,matching,100.00,title_update_spell_select,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
-0x0052A700,th20::TitleInf::draw_main_menu,402,matching,100.00,title_draw_main_menu,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
-0x0052B480,th20::TitleInf::draw_achievements,1116,matching,100.00,title_draw_achievements,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
+0x0051ED90,TitleInf::update_background_wave,1168,matching,100.00,title_update_background_wave,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x0051F220,TitleInf::draw_frame,175,matching,100.00,title_draw_frame,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x0051FEB0,TitleInf::draw_spell_list,1543,matching,100.00,title_draw_spell_list,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x00520C80,TitleInf::draw_music_room,806,matching,100.00,title_draw_music_room,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x00521060,TitleInf::update_character_menu,2886,matching,100.00,title_update_character_menu,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x00522E20,TitleInf::draw_score_entry,1559,matching,100.00,title_draw_score_entry,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x005257F0,TitleInf::draw_player_data,3502,matching,100.00,title_draw_player_data,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x005284F0,TitleInf::update_spell_select,1355,matching,100.00,title_update_spell_select,CLAUDE/TITLE-07; fresh locked build and complete canonical relocation replay
+0x0052A700,TitleInf::draw_main_menu,402,matching,100.00,title_draw_main_menu,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
+0x0052B480,TitleInf::draw_achievements,1116,matching,100.00,title_draw_achievements,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
 0x0052CA70,th20::ProgressSaveManager::trophy_unlocked,180,matching,100.00,progress_trophy_unlocked,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
 0x0052F4E0,th20::trophy_text::line,88,matching,100.00,trophy_text_line,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
 0x0052F540,th20::trophy_text::title,70,matching,100.00,trophy_text_title,CLAUDE/TITLE-08; fresh locked build and complete canonical relocation replay
 0x0050A220,ReplayInf::version_text,87,matching,100.00,replay_record_version_text,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
-0x005240D0,th20::TitleInf::draw_replay_list,2877,matching,100.00,title_draw_replay_list,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
+0x005240D0,TitleInf::draw_replay_list,2877,matching,100.00,title_draw_replay_list,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
 0x0052C400,th20::PlayerTable::score,27,matching,100.00,player_table_score,CLAUDE/TITLE-09; fresh locked build and complete canonical relocation replay
-0x0051E3C0,th20::TitleInf::update_frame,2412,matching,100.00,title_update_frame,CLAUDE/TITLE-10; fresh locked build and complete canonical relocation replay
-0x00529E80,th20::TitleInf::update_main_menu,2061,matching,100.00,title_update_main_menu,CLAUDE/TITLE-11; fresh locked build and complete canonical relocation replay
-0x005204C0,th20::TitleInf::update_help,268,matching,100.00,title_update_help,CLAUDE/TITLE-12; fresh locked build and complete canonical relocation replay
-0x00520FB0,th20::TitleInf::update_options,175,matching,100.00,title_update_options,CLAUDE/TITLE-12; fresh locked build and complete canonical relocation replay
+0x0051E3C0,TitleInf::update_frame,2412,matching,100.00,title_update_frame,CLAUDE/TITLE-10; fresh locked build and complete canonical relocation replay
+0x00529E80,TitleInf::update_main_menu,2061,matching,100.00,title_update_main_menu,CLAUDE/TITLE-11; fresh locked build and complete canonical relocation replay
+0x005204C0,TitleInf::update_help,268,matching,100.00,title_update_help,CLAUDE/TITLE-12; fresh locked build and complete canonical relocation replay
+0x00520FB0,TitleInf::update_options,175,matching,100.00,title_update_options,CLAUDE/TITLE-12; fresh locked build and complete canonical relocation replay
 0x0051C6B0,th20::AnimationHandle::interrupt_plus_7,29,matching,100.00,animation_handle_interrupt_plus_7,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
-0x005205D0,th20::TitleInf::update_music_room,1691,matching,100.00,title_update_music_room,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
-0x00529430,th20::TitleInf::update_practice_select,1774,matching,100.00,title_update_practice_select,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
-0x00527F00,th20::TitleInf::update_spell_practice,1497,matching,100.00,title_update_spell_practice,CLAUDE/TITLE-14; fresh locked build and complete canonical relocation replay
-0x0052B8E0,th20::TitleInf::update_stone_select,1842,matching,100.00,title_update_stone_select,CLAUDE/TITLE-14; fresh locked build and complete canonical relocation replay
+0x005205D0,TitleInf::update_music_room,1691,matching,100.00,title_update_music_room,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
+0x00529430,TitleInf::update_practice_select,1774,matching,100.00,title_update_practice_select,CLAUDE/TITLE-13; fresh locked build and complete canonical relocation replay
+0x00527F00,TitleInf::update_spell_practice,1497,matching,100.00,title_update_spell_practice,CLAUDE/TITLE-14; fresh locked build and complete canonical relocation replay
+0x0052B8E0,TitleInf::update_stone_select,1842,matching,100.00,title_update_stone_select,CLAUDE/TITLE-14; fresh locked build and complete canonical relocation replay
 
 0x0042B5D0,"th20::Animation::update",39470,"matching",100.00,"animation_update_vm_39470","CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; pinned MSVC canonical replay: 39,470/39,470 function bytes, 40,752/40,752 complete COFF contribution bytes and 721/721 relocations; final affected closure 1,747/1,747 exact units with 495/495 fresh object receipts."
 0x00443880,th20::AnimationPoolOwner::draw,5993,matching,100.00,animation_draw_boss_5993,"CORE/RECON-1162; docs/ANIMATION_DRAW_BOSS_5993_MODE45_MODE46_RETURN_FRONTIER.md; pinned MSVC /Od /Ob1 canonical replay exact: 5,993/5,993 function bytes, 6,316/6,316 complete contribution bytes and 235/235 relocations; 123 ordered E8 roles, 80 switch-table pointers and independent native CFG audit."
@@ -2672,7 +2672,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00465960,th20::spawn_screen_switch_effect,57,matching,100.00,screen_switch_factory,docs/EFFECT_SCREEN_SWITCH.md
 0x004659A0,EffectScreenSwitchInf::interrupt,743,matching,100.00,screen_switch_interrupt,docs/EFFECT_SCREEN_SWITCH.md
 0x00508310,ReplayInf::capture_session,80,matching,100.00,replay_capture_session,docs/TITLE_REPLAY_SAVE.md
-0x00526A90,th20::TitleInf::update_replay_save,3394,matching,100.00,title_update_replay_save,docs/TITLE_REPLAY_SAVE.md
+0x00526A90,TitleInf::update_replay_save,3394,matching,100.00,title_update_replay_save,docs/TITLE_REPLAY_SAVE.md
 0x00507190,th20::DiagnosticAllocator::allocate_object<ReplayInputChunk>,135,matching,100.00,replay_chunk_allocate,docs/REPLAY_RECORD_WRITE.md
 0x00507530,th20::ReplayButtonSample::ReplayButtonSample,40,matching,100.00,replay_button_sample_construct,docs/REPLAY_RECORD_WRITE.md
 0x00507720,th20::ReplayInputChunk::ReplayInputChunk,169,matching,100.00,replay_input_chunk_construct,docs/REPLAY_RECORD_WRITE.md
@@ -2687,9 +2687,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A1A0,th20::ReplayInputChunk::buttons_size,53,matching,100.00,replay_chunk_buttons_size,docs/REPLAY_RECORD_WRITE.md
 0x0050A1E0,th20::NativeFrameDeviceClockView::replay_slowdown,61,matching,100.00,replay_slowdown,docs/REPLAY_RECORD_WRITE.md
 0x0050A2E0,ReplayInf::append_chunk,94,matching,100.00,replay_append_chunk,docs/REPLAY_RECORD_WRITE.md
-0x0051F490,th20::TitleInf::scan_replay_files,841,matching,100.00,title_scan_replay_files,docs/TITLE_REPLAY_LIST.md
+0x0051F490,TitleInf::scan_replay_files,841,matching,100.00,title_scan_replay_files,docs/TITLE_REPLAY_LIST.md
 0x0051FD60,th20::load_title_replays,18,matching,100.00,title_replay_file_worker,docs/TITLE_REPLAY_LIST.md
-0x00523440,th20::TitleInf::update_replay_list,3189,matching,100.00,title_update_replay_list,docs/TITLE_REPLAY_LIST.md
+0x00523440,TitleInf::update_replay_list,3189,matching,100.00,title_update_replay_list,docs/TITLE_REPLAY_LIST.md
 0x0052C300,ReplayInf::source_path,19,matching,100.00,replay_source_path,docs/TITLE_REPLAY_LIST.md
 0x00506F80,th20::DiagnosticAllocator::allocate_object<ReplayInfo>,122,matching,100.00,replay_info_allocate,docs/REPLAY_RECORD_READ.md
 0x00507000,th20::DiagnosticAllocator::allocate_object<ReplayFileHeader>,119,matching,100.00,replay_file_header_allocate,docs/REPLAY_RECORD_READ.md
@@ -2710,9 +2710,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A870,th20::PlayerRecord::set_component_weapon_choice,95,matching,100.00,replay_set_component_weapon,docs/REPLAY_RECORD_READ.md
 0x004886B0,th20::count_spells_by_kind,70,matching,100.00,count_spells_by_kind,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0050F170,th20::ProgressProfile::insert_current_score,379,matching,100.00,progress_insert_current_score,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
-0x005223E0,th20::TitleInf::update_score_entry,2604,matching,100.00,title_update_score_entry,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
-0x00524C10,th20::TitleInf::update_player_data,3019,matching,100.00,title_update_player_data,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
-0x0052A8A0,th20::TitleInf::update_achievements,3017,matching,100.00,title_update_achievements,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x005223E0,TitleInf::update_score_entry,2604,matching,100.00,title_update_score_entry,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x00524C10,TitleInf::update_player_data,3019,matching,100.00,title_update_player_data,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
+0x0052A8A0,TitleInf::update_achievements,3017,matching,100.00,title_update_achievements,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052CE80,StoneMenuInf::set_preview_character,39,matching,100.00,stone_menu_preview_character,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x004BC570,th20::GameController::conclude_dialogue,1836,matching,100.00,game_controller_conclude_dialogue,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BCE10,th20::Session::commit_elapsed_play_time,223,matching,100.00,session_commit_elapsed_play_time,docs/DIALOGUE_STAGE_CONCLUSION.md
@@ -2816,7 +2816,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004E5980,PauseInf::initialize,89,matching,100.00,pause_initialize,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004E6B80,th20::create_pause,78,matching,100.00,pause_create,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004E6520,th20::pause_update_callback,13,matching,100.00,pause_update_callback,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
-0x0051F890,th20::TitleInf::load_music_room,1165,matching,100.00,title_load_music_room,docs/TITLE_MUSIC_COMMENTS.md; locked MSVC and complete canonical relocation replay
+0x0051F890,TitleInf::load_music_room,1165,matching,100.00,title_load_music_room,docs/TITLE_MUSIC_COMMENTS.md; locked MSVC and complete canonical relocation replay
 0x004F5320,PlayerInf::~PlayerInf,449,matching,100.00,player_destruct,docs/PLAYER_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004F52D0,th20::PlayerFeedback::~PlayerFeedback,65,matching,100.00,player_feedback_destruct,docs/PLAYER_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004FB420,PlayerInf::enable,44,matching,100.00,player_enable,docs/PLAYER_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
@@ -2870,6 +2870,14 @@ address,name,size,status,match_percent,unit,evidence
 0x004C38D0,th20::ItemInf::draw,815,matching,100.00,item_draw,docs/ITEM_DRAW_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004C4770,th20::ItemInf::draw_callback,46,matching,100.00,item_draw_callback,docs/ITEM_DRAW_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004C4740,th20::ItemInf::second_draw_callback,46,matching,100.00,item_second_draw_callback,docs/ITEM_DRAW_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
-0x0052C030,th20::TitleInf::create_background_mesh,344,matching,100.00,title_create_background_mesh,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
+0x0052C030,TitleInf::create_background_mesh,344,matching,100.00,title_create_background_mesh,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
 0x0051E030,th20::TitleWaveColor::operator=,79,matching,100.00,title_wave_color_assign,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
-0x0051E0E0,th20::TitleInf::create_background_mesh::callback,26,matching,100.00,title_background_mesh_callback,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
+0x0051E0E0,TitleInf::create_background_mesh::callback,26,matching,100.00,title_background_mesh_callback,docs/TITLE_BACKGROUND_MESH.md; locked MSVC and complete canonical relocation replay
+0x0051DB00,TitleInf::TitleInf,922,matching,100.00,title_construct,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0051DEA0,TitleInf::~TitleInf,385,matching,100.00,title_destruct,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0051D900,th20::DiagnosticAllocator::allocate_object<TitleInf>,135,matching,100.00,title_allocate,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0052CFE0,th20::create_title,90,matching,100.00,title_create,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0052CF70,TitleInf::object_size,16,matching,100.00,title_object_size,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0051F7E0,th20::title_load_thread,163,matching,100.00,title_load_thread,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0052C280,th20::LoadingInf::elapsed_frames,20,matching,100.00,title_loading_elapsed_frames,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0051D230,"th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>",176,matching,100.00,title_worker_start,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay

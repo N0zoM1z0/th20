@@ -2136,3 +2136,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Stone gauge line effect](EFFECT_STONE_GAUGE_LINE.md): complete 993-byte update, configuration, draw, factory and math leaves.
 - [Item drawing](ITEM_DRAW_RECONSTRUCTION.md) — exact draw member, both pass gates and iterator unwind.
 - [Title background mesh](TITLE_BACKGROUND_MESH.md) — native mesh setup, packed color and callback.
+- [Title task lifetime](TITLE_TASK_LIFETIME.md) — native global owner, construction, destruction, startup worker, RTTI, and scene creation.

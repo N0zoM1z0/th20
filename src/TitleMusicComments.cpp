@@ -8,7 +8,7 @@
 #include <sstream>
 #include <string>
 
-namespace th20 {
+using namespace th20;
 
 std::int32_t TitleInf::load_music_room(void*) {
     auto* bytes = read_game_resource("musiccmt.txt", nullptr, 0);
@@ -45,5 +45,3 @@ std::int32_t TitleInf::load_music_room(void*) {
     music_loaded = true;
     return 0;
 }
-
-} // namespace th20

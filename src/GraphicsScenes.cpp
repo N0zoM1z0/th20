@@ -24,6 +24,7 @@
 #include "SceneResources.hpp"
 #include "SoundInf.hpp"
 #include "TaskInfo.hpp"
+#include "TitleInf.hpp"
 #include "WindowState.hpp"
 #include "Worker.hpp"
 
@@ -35,11 +36,9 @@ extern GameController* current_game_controller;
 extern void* native_scene_task_5c49e8;
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c6114;
-extern void* native_scene_task_5c6124;
 extern std::int32_t native_stage_entry_mode_5c6128;
 
 void release_scene_task_4217c0(void* task);
-void create_stage_scene_52cfe0();
 TaskInfo* create_title_scene_4d85c0();
 
 extern InputInf* process_input_inf;
@@ -61,7 +60,7 @@ void Graphics::release_scenes_4dd730() {
     release_scene_task_4217c0(current_keyconfig);
     release_scene_task_4217c0(current_option);
     destroy_game_controller_4bd3d0(current_game_controller);
-    release_scene_task_4217c0(native_scene_task_5c6124);
+    release_scene_task_4217c0(current_title);
     release_scene_task_4217c0(current_loading);
     release_scene_task_4217c0(native_scene_task_5c49e8);
     release_scene_task_4217c0(native_scene_task_5c60fc);
@@ -96,15 +95,15 @@ std::int32_t Graphics::update_scene_4da540() {
             switch (field_b08) {
             case 1:
             case 2:
-                create_stage_scene_52cfe0();
+                create_title();
                 break;
             case 7:
                 destroy_game_controller_4bd3d0(current_game_controller);
-                create_stage_scene_52cfe0();
+                create_title();
                 break;
             case 15:
                 release_scene_task_4217c0(native_scene_task_5c49e8);
-                create_stage_scene_52cfe0();
+                create_title();
                 break;
             }
             break;
@@ -114,21 +113,21 @@ std::int32_t Graphics::update_scene_4da540() {
                 destroy_game_controller_4bd3d0(current_game_controller);
                 field_b0c = 4;
                 native_stage_entry_mode_5c6128 = 3;
-                create_stage_scene_52cfe0();
+                create_title();
                 break;
             case 15:
                 release_scene_task_4217c0(native_scene_task_5c49e8);
             case 2:
                 field_b0c = 4;
                 native_stage_entry_mode_5c6128 = 3;
-                create_stage_scene_52cfe0();
+                create_title();
                 break;
             }
             break;
         case 7:
             switch (field_b08) {
             case 4:
-                release_scene_task_4217c0(native_scene_task_5c6124);
+                release_scene_task_4217c0(current_title);
             }
             field_b18 = 1;
             create_game_controller(0);
@@ -136,7 +135,7 @@ std::int32_t Graphics::update_scene_4da540() {
         case 13:
             switch (field_b08) {
             case 4:
-                release_scene_task_4217c0(native_scene_task_5c6124);
+                release_scene_task_4217c0(current_title);
             }
             field_b0c = 7;
             field_b18 = 1;

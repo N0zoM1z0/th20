@@ -15,19 +15,22 @@ namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern std::int32_t native_stage_entry_mode_5c6128;
 std::int32_t title_saved_replay_slot;
-extern void* native_scene_task_5c6124;
 extern char native_replay_filename_5c4b20[256];
 extern AnimationHandle title_practice_effect;
 
 void release_scene_task_4217c0(void* task);
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 
+} // namespace th20
+
+using namespace th20;
+
 void TitleInf::scan_replay_files() {
     char filename[64];
     for (int slot = 1; slot <= 25; ++slot) {
         sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", slot);
         replay_records[slot - 1] = load_replay(filename);
-        if (title_flags.replay_selection_closing) break;
+        if (title_flags.replay_read_cancelled) break;
     }
     {
         std::filesystem::path path(window_state.user_data_directory);
@@ -48,23 +51,29 @@ void TitleInf::scan_replay_files() {
                 narrow = path.string();
                 name = narrow.c_str();
                 replay_records[slot] = load_replay(name);
-                if (title_flags.replay_selection_closing) break;
+                if (title_flags.replay_read_cancelled) break;
                 if (!FindNextFileW(search, &entry)) break;
             }
         }
         FindClose(search);
     }
-    title_flags.replay_loader_done = 1;
-    title_flags.replay_selection_closing = 0;
+    title_flags.replay_read_finished = 1;
+    title_flags.replay_read_cancelled = 0;
 }
 
+namespace th20 {
+
 std::int32_t load_title_replays(void*) {
-    static_cast<TitleInf*>(native_scene_task_5c6124)->scan_replay_files();
+    current_title->scan_replay_files();
     return 0;
 }
 
 #define REPLAY_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
+
+} // namespace th20
+
+using namespace th20;
 
 std::int32_t TitleInf::update_replay_list() {
     switch (substate) {
@@ -82,8 +91,8 @@ std::int32_t TitleInf::update_replay_list() {
         set_substate(1);
         replay_records.fill(nullptr);
         field_5734 = 0;
-        title_flags.replay_loader_done = 0;
-        title_flags.replay_selection_closing = 0;
+        title_flags.replay_read_finished = 0;
+        title_flags.replay_read_cancelled = 0;
         music_loader.start(load_title_replays, static_cast<void*>(this));
         if (!handle_alive(0)) {
             spawn_handle(0);
@@ -106,7 +115,7 @@ std::int32_t TitleInf::update_replay_list() {
         if (REPLAY_INPUT(pressed_bits, 0x106)) {
             set_substate(5);
             process_sound.request_effect(9, 0);
-            title_flags.replay_selection_closing = 1;
+            title_flags.replay_read_cancelled = 1;
             break;
         }
         if (REPLAY_INPUT(pressed_bits, 0x80001)) {
@@ -150,7 +159,7 @@ std::int32_t TitleInf::update_replay_list() {
         confirm_stage:
             field_573c = cursor_24.current_value();
             set_substate(3);
-            title_flags.replay_selection_closing = 1;
+            title_flags.replay_read_cancelled = 1;
             process_sound.request_effect(50, 0);
             process_graphics.fade_music(0.05f);
         }
@@ -166,7 +175,7 @@ std::int32_t TitleInf::update_replay_list() {
                 title_practice_effect.interrupt_plus_7(0);
                 current_ascii->create_transition_animation(480.0f, 392.0f);
             }
-            if (mode_timer.at_least(32) && title_flags.replay_loader_done) {
+            if (mode_timer.at_least(32) && title_flags.replay_read_finished) {
                 set_mode(2);
                 session.set_stage(field_573c + 1);
                 process_graphics.set_next_scene_4be250(13);
@@ -191,7 +200,7 @@ std::int32_t TitleInf::update_replay_list() {
         }
         break;
     case 5:
-        if (mode_timer.at_least(6) && title_flags.replay_loader_done) {
+        if (mode_timer.at_least(6) && title_flags.replay_read_finished) {
             for (int i = 0; i < 100; ++i) release_scene_task_4217c0(replay_records[i]);
             replay_records.fill(nullptr);
             interrupt_and_clear_handle(38);
@@ -203,5 +212,7 @@ std::int32_t TitleInf::update_replay_list() {
     }
     return 1;
 }
+
+namespace th20 {
 #undef REPLAY_INPUT
 } // namespace th20

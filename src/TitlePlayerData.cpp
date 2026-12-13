@@ -32,10 +32,20 @@ std::int32_t count_spells_by_kind(std::int32_t kind) {
     return count;
 }
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t TitleInf::update_unused() { return 0; }
+
+namespace th20 {
 
 #define PLAYER_DATA_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
+
+} // namespace th20
+
+using namespace th20;
 
 std::int32_t TitleInf::update_player_data() {
     switch (substate) {
@@ -209,5 +219,7 @@ std::int32_t TitleInf::update_player_data() {
     }
     return 1;
 }
+
+namespace th20 {
 #undef PLAYER_DATA_INPUT
 } // namespace th20

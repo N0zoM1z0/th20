@@ -29,6 +29,10 @@ const int achievement_unlock_keys[8] = {0x1f, 0x16, 0x19, 0x12, 0x13, 0x20, 0x13
 #define ACHIEVEMENT_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t TitleInf::update_achievements() {
     switch (substate) {
     case 0:
@@ -183,5 +187,7 @@ std::int32_t TitleInf::update_achievements() {
     ++trophy_display_frames;
     return 1;
 }
+
+namespace th20 {
 #undef ACHIEVEMENT_INPUT
 } // namespace th20

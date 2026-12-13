@@ -38,6 +38,10 @@ std::int32_t ProgressProfile::insert_current_score() {
 #define SCORE_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
+} // namespace th20
+
+using namespace th20;
+
 std::int32_t TitleInf::update_score_entry() {
     switch (substate) {
     case 0: {
@@ -172,5 +176,7 @@ std::int32_t TitleInf::update_score_entry() {
     }
     return 1;
 }
+
+namespace th20 {
 #undef SCORE_INPUT
 } // namespace th20
