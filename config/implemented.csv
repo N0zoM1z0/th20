@@ -3314,3 +3314,6 @@ th20::FrontInf::clear_replay_front_panels
 th20::FrontInf::clear_replay_front_handle
 th20::Dialogue::clear_replay_dialogue_handles
 th20::Animation::sprite_texture_index
+th20::Player::restore_replay_position
+th20::Player::restore_replay_focus
+th20::Player::reset_position_history

@@ -2763,3 +2763,6 @@ address,name,size,status,match_percent,unit,evidence
 0x004B8810,th20::FrontInf::clear_replay_front_handle,26,matching,100.00,front_clear_replay_handle,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004B8B30,th20::Dialogue::clear_replay_dialogue_handles,185,matching,100.00,dialogue_clear_replay_handles,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
 0x004E6740,th20::Animation::sprite_texture_index,48,matching,100.00,animation_sprite_texture_index,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x0050A430,th20::Player::restore_replay_position,107,matching,100.00,player_restore_replay_position,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
+0x0050A410,th20::Player::restore_replay_focus,29,matching,100.00,player_restore_replay_focus,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
+0x0050A340,th20::Player::reset_position_history,114,matching,100.00,player_reset_position_history,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay

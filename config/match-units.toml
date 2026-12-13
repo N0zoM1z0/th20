@@ -74763,3 +74763,41 @@ relocations = [
   { offset = 0xD, type = "REL32", symbol = "?animation_file@Animation@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437500 },
   { offset = 0x25, type = "REL32", symbol = "?sprite@AnimationFile@th20@@QAEPAUSpriteData@2@H@Z", target = 0x00437C80 },
 ]
+
+[units.player_restore_replay_position]
+source = "src/PlayerReplayState.cpp"
+object = "build/gptweb-replay-lifetime/PlayerReplayState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::Player::restore_replay_position"]
+symbol = "?restore_replay_position@Player@th20@@QAEXABUIntPoint@2@@Z"
+target_address = 0x0050A430
+size = 107
+relocations = [
+  { offset = 0x2D, type = "DIR32", symbol = "?native_128@th20@@3MB", target = 0x0056CD98 },
+  { offset = 0x4B, type = "DIR32", symbol = "?native_128@th20@@3MB", target = 0x0056CD98 },
+  { offset = 0x60, type = "REL32", symbol = "?set_option_field_fc@Player@th20@@QAEXH@Z", target = 0x004FB290 },
+]
+
+[units.player_restore_replay_focus]
+source = "src/PlayerReplayState.cpp"
+object = "build/gptweb-replay-lifetime/PlayerReplayState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::Player::restore_replay_focus"]
+symbol = "?restore_replay_focus@Player@th20@@QAE_N_N@Z"
+target_address = 0x0050A410
+size = 29
+relocations = [
+]
+
+[units.player_reset_position_history]
+source = "src/PlayerReplayState.cpp"
+object = "build/gptweb-replay-lifetime/PlayerReplayState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::Player::reset_position_history"]
+symbol = "?reset_position_history@Player@th20@@QAEXXZ"
+target_address = 0x0050A340
+size = 114
+relocations = [
+  { offset = 0x38, type = "REL32", symbol = "?fixed_position_ref@Player@th20@@QAEAAUIntPoint@2@XZ", target = 0x004FF690 },
+  { offset = 0x5A, type = "REL32", symbol = "?at@?$PlayerValues@UIntPoint@th20@@$0CB@@th20@@QAEAAUIntPoint@2@H@Z", target = 0x0045D670 },
+]

@@ -126,6 +126,9 @@ public:
     void enter_special_state();
     void clear_entity_flag2();
     IntPoint& fixed_position_ref();
+    void restore_replay_position(const IntPoint& value);
+    bool restore_replay_focus(bool value);
+    void reset_position_history();
     void set_clock_scale(float value);
     // Original 29B Player+0x20EC float setter at 0x00479080.
     void set_field_20ec(float value);

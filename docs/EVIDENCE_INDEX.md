@@ -2114,3 +2114,4 @@ Compiler scores labelled "current" in historical entries below mean
 
 - [Replay frame callbacks](REPLAY_FRAME_CALLBACKS.md) — playback and recording roots, input-lane history, chunk rollover and typed clock getter.
 - [Replay result transition](REPLAY_RESULT_TRANSITION.md) — exact result-menu entry, panel blit, animation visibility and music-pause support.
+- [Player replay state restoration](PLAYER_REPLAY_STATE.md) — fixed coordinates, focus, and all 33 history points.

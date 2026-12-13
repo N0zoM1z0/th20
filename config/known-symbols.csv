@@ -1741,3 +1741,6 @@ address,name,module,confidence,evidence
 0x004B8810,th20::FrontInf::clear_replay_front_handle,FrontInf,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004B8B30,th20::Dialogue::clear_replay_dialogue_handles,Dialogue,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004E6740,th20::Animation::sprite_texture_index,Animation,high,docs/REPLAY_RESULT_TRANSITION.md
+0x0050A430,th20::Player::restore_replay_position,Player,high,docs/PLAYER_REPLAY_STATE.md
+0x0050A410,th20::Player::restore_replay_focus,Player,high,docs/PLAYER_REPLAY_STATE.md
+0x0050A340,th20::Player::reset_position_history,Player,high,docs/PLAYER_REPLAY_STATE.md

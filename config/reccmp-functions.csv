@@ -3316,3 +3316,6 @@ th20::FrontInf::clear_replay_front_panels,0x004E6B30,function
 th20::FrontInf::clear_replay_front_handle,0x004B8810,function
 th20::Dialogue::clear_replay_dialogue_handles,0x004B8B30,function
 th20::Animation::sprite_texture_index,0x004E6740,function
+th20::Player::restore_replay_position,0x0050A430,function
+th20::Player::restore_replay_focus,0x0050A410,function
+th20::Player::reset_position_history,0x0050A340,function
