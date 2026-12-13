@@ -287,6 +287,7 @@ public:
     SpriteTexturedVertex* mesh_vertices();
     Vector3& position_ref();
     AnimationFile* animation_file();
+    std::uint32_t sprite_texture_index();
     SpriteData* sprite_data();
     SpriteData* sprite_data(std::int32_t index);
     float inherited_scale_y();

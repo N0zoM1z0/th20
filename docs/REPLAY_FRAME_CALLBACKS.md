@@ -25,7 +25,7 @@ assigned. Likewise the stage array index at 0x00486E30 shares an existing
 folded body. The input states are the established process_button_states
 array at 0x005B88B0, not separate globals per lane. The result-menu call
 uses the established PauseInf member at 0x004E5F30; its own source
-reconstruction remains a separate checkpoint.
+reconstruction is described in [Replay result transition](REPLAY_RESULT_TRANSITION.md).
 
 The ordinary COFF provider uses the locked C++20 /Od /Ob0 profile. Complete
 comparison of all four authored contributions checks 70 relocations.

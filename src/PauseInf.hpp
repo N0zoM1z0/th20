@@ -38,6 +38,7 @@ public:
     void open_pause_menu();
     void open_practice_result();
     void open_replay_result();
+    void build_replay_result_panel();
     void prepare_name_entry();
     void finish_pause();
     void finish_result();

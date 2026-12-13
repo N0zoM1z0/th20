@@ -2113,3 +2113,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [ASCII per-character rendering](ASCII_GLYPH_RENDER_RECONSTRUCTION.md) — complete original 5639-byte renderer, four switch tables, shared geometry setters, font constants and EH-enabled PMR support.
 
 - [Replay frame callbacks](REPLAY_FRAME_CALLBACKS.md) — playback and recording roots, input-lane history, chunk rollover and typed clock getter.
+- [Replay result transition](REPLAY_RESULT_TRANSITION.md) — exact result-menu entry, panel blit, animation visibility and music-pause support.

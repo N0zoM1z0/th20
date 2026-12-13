@@ -68,6 +68,7 @@ struct SoundInf {
     std::int32_t poll();
     void resume_channels();
     void queue_resume_music();
+    void queue_pause_music();
     void seek_music(double seconds);
     void update_streams();
     std::int32_t preload(std::int32_t, const char*);

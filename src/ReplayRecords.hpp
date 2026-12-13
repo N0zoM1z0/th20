@@ -152,6 +152,7 @@ struct ReplayRecord : TaskInfo {
     std::int32_t read_file(const char* filename);
     std::int32_t initialize(std::int32_t mode, const char* filename);
     std::uint32_t playback_stopped();
+    void mark_playback_stopped();
     std::int32_t play_frame();
     std::int32_t record_frame();
     std::int32_t update_overlay();

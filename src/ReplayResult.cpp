@@ -1,0 +1,99 @@
+#include "PauseInf.hpp"
+#include "ReplayRecords.hpp"
+#include "HudGauge.hpp"
+#include "DialogueText.hpp"
+#include "SoundInf.hpp"
+#include "Animation.hpp"
+#include "AnimationFile.hpp"
+#include "ClockScalar.hpp"
+#include "GameController.hpp"
+#include "Graphics.hpp"
+#include "NativeRendererSurfaceBlitView.hpp"
+#include "TextLine.hpp"
+
+namespace th20 {
+extern std::uint32_t native_loading_flag_5b8858;
+void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+
+void SoundInf::queue_pause_music() {
+    enqueue(6, 0, "Pause");
+}
+
+void ReplayRecord::mark_playback_stopped() {
+    replay_flags |= 2u;
+}
+
+void FrontInf::clear_replay_front_handle() {
+    handle_118.clear_flag0_recursively();
+}
+
+void FrontInf::clear_replay_front_panels() {
+    (*animations_88.slot(0))->clear_flag0_recursively();
+    (*animations_88.slot(1))->clear_flag0_recursively();
+}
+
+void Dialogue::clear_replay_dialogue_handles() {
+    for (std::int32_t i = 0; i < 4; ++i) {
+        portraits[i].clear_flag0_recursively();
+        portrait_overlays[i].clear_flag0_recursively();
+    }
+    handle_54.clear_flag0_recursively();
+    handle_58.clear_flag0_recursively();
+    handle_5c.clear_flag0_recursively();
+    handle_60.clear_flag0_recursively();
+    handle_64.clear_flag0_recursively();
+    handle_68.clear_flag0_recursively();
+    handle_70.clear_flag0_recursively();
+    handle_6c.clear_flag0_recursively();
+}
+
+void PauseInf::open_replay_result() {
+    if (current_replay_record->playback_stopped()) return;
+    change_mode(1);
+    change_substate(1);
+    current_game_controller->game_flags.bits = current_game_controller->game_flags.bits | 0x10u;
+    build_replay_result_panel();
+    front_file = current_front->front_animation_file();
+    { menu_animation.retire(); }
+    menu_animation = front_file->spawn_flag4("front", 146, nullptr);
+    cancel_animation_handle_mode3(menu_animation);
+    process_sound.clear_effect_requests();
+    process_sound.queue_pause_music();
+    saved_game_speed = default_timer_clock;
+    default_timer_clock.set(1.0f);
+    saved_loading_flag = native_loading_flag_5b8858;
+    native_loading_flag_5b8858 = 0;
+    if (current_front->has_dialogue()) current_front->dialogue_value()->clear_replay_dialogue_handles();
+    current_front->clear_replay_front_handle();
+    current_front->clear_replay_front_panels();
+    pause_flags.practice = 0;
+    current_replay_record->mark_playback_stopped();
+}
+
+std::uint32_t AnimationFile::file_index() { return id; }
+
+std::uint32_t Animation::sprite_texture_index() {
+    return animation_file()->sprite(base.field_20)->texture_index;
+}
+
+void PauseInf::build_replay_result_panel() {
+    { secondary_animation.retire(); }
+    secondary_animation = current_ascii->text_animation_file()->spawn_flag4("text", 87, nullptr);
+    auto* animation = secondary_animation.resolve();
+    auto* sprite = animation->sprite_data();
+    const RECT destination{
+        static_cast<LONG>(sprite->left), static_cast<LONG>(sprite->top),
+        static_cast<LONG>(sprite->left + sprite->extent_4c - 1.0f),
+        static_cast<LONG>(sprite->top + sprite->extent_48 - 1.0f),
+    };
+    const auto& view = process_graphics.viewports[1];
+    const RECT source{
+        static_cast<LONG>(view.adjusted_viewport.x), static_cast<LONG>(view.adjusted_viewport.y),
+        static_cast<LONG>(view.adjusted_viewport.x + view.adjusted_viewport.width),
+        static_cast<LONG>(view.adjusted_viewport.y + view.adjusted_viewport.height),
+    };
+    static_cast<NativeRendererSurfaceBlitView*>(current_animation_pool)->blit_surface_effect_44be40(
+        current_ascii->text_animation_file()->file_index(), animation->sprite_texture_index(),
+        static_cast<IDirect3DSurface9*>(process_graphics.resource_1a0), &destination, &source, 1);
+}
+} // namespace th20

@@ -3308,3 +3308,11 @@ th20::ReplayRecord::play_frame,0x00507B70,function
 th20::ReplayRecord::record_frame,0x00507F80,function
 th20::ReplayRecord::playback_stopped,0x004E6790,function
 th20::ReplayInputChunk::append_auxiliary,0x00509EE0,function
+th20::PauseInf::open_replay_result,0x004E5F30,function
+th20::PauseInf::build_replay_result_panel,0x004E60C0,function
+th20::SoundInf::queue_pause_music,0x004E60A0,function
+th20::ReplayRecord::mark_playback_stopped,0x004E69D0,function
+th20::FrontInf::clear_replay_front_panels,0x004E6B30,function
+th20::FrontInf::clear_replay_front_handle,0x004B8810,function
+th20::Dialogue::clear_replay_dialogue_handles,0x004B8B30,function
+th20::Animation::sprite_texture_index,0x004E6740,function

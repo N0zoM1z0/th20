@@ -2755,3 +2755,11 @@ address,name,size,status,match_percent,unit,evidence
 0x00507F80,th20::ReplayRecord::record_frame,606,matching,100.00,replay_record_frame,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
 0x004E6790,th20::ReplayRecord::playback_stopped,25,matching,100.00,replay_playback_stopped,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
 0x00509EE0,th20::ReplayInputChunk::append_auxiliary,109,matching,100.00,replay_append_auxiliary,docs/REPLAY_FRAME_CALLBACKS.md; locked MSVC and complete canonical relocation replay
+0x004E5F30,th20::PauseInf::open_replay_result,359,matching,100.00,pause_open_replay_result,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E60C0,th20::PauseInf::build_replay_result_panel,363,matching,100.00,pause_build_replay_result_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E60A0,th20::SoundInf::queue_pause_music,29,matching,100.00,sound_queue_pause_music,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E69D0,th20::ReplayRecord::mark_playback_stopped,32,matching,100.00,replay_mark_playback_stopped,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E6B30,th20::FrontInf::clear_replay_front_panels,71,matching,100.00,front_clear_replay_panel,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004B8810,th20::FrontInf::clear_replay_front_handle,26,matching,100.00,front_clear_replay_handle,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004B8B30,th20::Dialogue::clear_replay_dialogue_handles,185,matching,100.00,dialogue_clear_replay_handles,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay
+0x004E6740,th20::Animation::sprite_texture_index,48,matching,100.00,animation_sprite_texture_index,docs/REPLAY_RESULT_TRANSITION.md; locked MSVC and complete canonical relocation replay

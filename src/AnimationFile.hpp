@@ -39,6 +39,7 @@ static_assert(offsetof(SpriteData,scale_50)==0x50);
 class AnimationFile {
 public:
     std::uint32_t id;
+    std::uint32_t file_index();
     std::pmr::string filename, stem;
     std::uint8_t* bytes;
     Animation* templates;

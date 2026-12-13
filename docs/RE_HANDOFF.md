@@ -17,6 +17,10 @@ The [Replay frame callbacks](REPLAY_FRAME_CALLBACKS.md) are now ordinary
 canonical C++: playback (1,019 bytes), recording (606), stop query (25),
 and auxiliary writer (109). The clock getter folds into an existing body.
 
+The [Replay result transition](REPLAY_RESULT_TRANSITION.md) now closes
+the playback terminator's result-menu and panel path and six helper
+bodies (1,113 bytes). Replay enable/lifetime is still open.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

@@ -124,6 +124,8 @@ public:
     std::int32_t dialogue_ready();
     void set_dialogue_command_4b9740(std::int32_t command);
     void show_stage_title();
+    void clear_replay_front_handle();
+    void clear_replay_front_panels();
     void mark_stage_finished();
     Dialogue* dialogue_value();
     void set_field_180(std::int32_t value);
