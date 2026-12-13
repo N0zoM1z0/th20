@@ -3130,3 +3130,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004FF6B0,PlayerInf::shot_controller,19,matching,100.00,player_shot_controller_accessor,docs/PLAYER_SPECIAL_STATE_BRIDGES.md; locked MSVC and complete canonical relocation replay
 0x0049C760,th20::Bullet::set_collision_cooldown_to_ten,21,matching,100.00,bullet_set_collision_cooldown_to_ten,docs/PLAYER_SPECIAL_STATE_BRIDGES.md; locked MSVC and complete canonical relocation replay
 0x004AE930,th20::DiagnosticAllocator::allocate_object<Dialogue>,156,matching,100.00,dialogue_allocate_object,docs/DIALOGUE_TYPED_ALLOCATION.md; locked MSVC and complete canonical relocation replay
+0x004E6530,th20::NativeWindowCaptureRenderer::queue_capture,208,matching,100.00,renderer_queue_capture,docs/WINDOW_CAPTURE_QUEUE_EXACT.md; locked MSVC and complete canonical relocation replay

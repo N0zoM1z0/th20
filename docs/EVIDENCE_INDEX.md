@@ -2211,3 +2211,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Dialogue typed allocation](DIALOGUE_TYPED_ALLOCATION.md) — native shared allocator and complete constructor-failure cleanup.
 
 - [AnimationHandle visibility owner](ANIMATION_HANDLE_VISIBILITY_OWNER.md) — real handle members across Enemy, HUD, Pause and Stone callers.
+
+- [Window capture queue](WINDOW_CAPTURE_QUEUE_EXACT.md) — complete native first-free-slot command publication.

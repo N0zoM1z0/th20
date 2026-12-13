@@ -164,17 +164,19 @@ std::int32_t NativeWindowCaptureRenderer::queue_capture(std::int32_t file, std::
     std::int32_t dest_x, std::int32_t dest_y, std::int32_t dest_width, std::int32_t dest_height) {
     for (std::int32_t i = 0; i < 4; ++i) {
         if (pending[i].file_index >= 0) continue;
-        pending[i].file_index = file;
-        pending[i].texture_index = texture;
-        pending[i].src_left = x;
-        pending[i].src_top = y;
-        pending[i].src_width = width;
-        pending[i].src_height = height;
-        pending[i].dest_left = dest_x;
-        pending[i].dest_top = dest_y;
-        pending[i].dest_width = dest_width;
-        pending[i].dest_height = dest_height;
-        break;
+        {
+            pending[i].file_index = file;
+            pending[i].texture_index = texture;
+            pending[i].src_left = x;
+            pending[i].src_top = y;
+            pending[i].src_width = width;
+            pending[i].src_height = height;
+            pending[i].dest_left = dest_x;
+            pending[i].dest_top = dest_y;
+            pending[i].dest_width = dest_width;
+            pending[i].dest_height = dest_height;
+            break;
+        }
     }
     return 0;
 }
