@@ -56,6 +56,10 @@ The [music-room comment parser](TITLE_MUSIC_COMMENTS.md) and
 [animation sprite crop](ANIMATION_SPRITE_CROP.md) now match their
 complete 1,165-byte and 877-byte bodies.
 
+The [two Stone line effects](EFFECT_LINE_STONE.md) now match their
+constructors, configuration, update, shared draw and factories. Their
+allocation instances remain source-present without exact credit.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

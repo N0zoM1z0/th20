@@ -3385,3 +3385,8 @@ EffectLineStoneInf::draw,0x00460570,function
 EffectLineStoneInf::configure,0x00460620,function
 th20::spawn_line_stone_effect,0x00460800,function
 th20::DiagnosticAllocator::allocate_object<EffectLineStoneInf>,0x00460040,function
+EffectLineStone2Inf::EffectLineStone2Inf,0x00460910,function
+EffectLineStone2Inf::update,0x004609E0,function
+EffectLineStone2Inf::configure,0x00460B60,function
+th20::spawn_line_stone2_effect,0x00460F30,function
+th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>,0x00460870,function

@@ -1810,3 +1810,8 @@ address,name,module,confidence,evidence
 0x00460620,EffectLineStoneInf::configure,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
 0x00460800,th20::spawn_line_stone_effect,spawn_line_stone_effect,high,docs/EFFECT_LINE_STONE.md
 0x00460040,th20::DiagnosticAllocator::allocate_object<EffectLineStoneInf>,DiagnosticAllocator,high,docs/EFFECT_LINE_STONE.md
+0x00460910,EffectLineStone2Inf::EffectLineStone2Inf,EffectLineStone2Inf,high,docs/EFFECT_LINE_STONE.md
+0x004609E0,EffectLineStone2Inf::update,EffectLineStone2Inf,high,docs/EFFECT_LINE_STONE.md
+0x00460B60,EffectLineStone2Inf::configure,EffectLineStone2Inf,high,docs/EFFECT_LINE_STONE.md
+0x00460F30,th20::spawn_line_stone2_effect,spawn_line_stone2_effect,high,docs/EFFECT_LINE_STONE.md
+0x00460870,th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>,DiagnosticAllocator,high,docs/EFFECT_LINE_STONE.md

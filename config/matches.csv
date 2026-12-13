@@ -2829,3 +2829,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00460570,EffectLineStoneInf::draw,165,matching,100.00,effect_line_stone_draw,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
 0x00460620,EffectLineStoneInf::configure,477,matching,100.00,effect_line_stone_configure,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
 0x00460800,th20::spawn_line_stone_effect,47,matching,100.00,effect_line_stone_spawn,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460910,EffectLineStone2Inf::EffectLineStone2Inf,141,matching,100.00,effect_line_stone2_construct,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x004609E0,EffectLineStone2Inf::update,369,matching,100.00,effect_line_stone2_update,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460B60,EffectLineStone2Inf::configure,964,matching,100.00,effect_line_stone2_configure,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460F30,th20::spawn_line_stone2_effect,47,matching,100.00,effect_line_stone2_spawn,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay

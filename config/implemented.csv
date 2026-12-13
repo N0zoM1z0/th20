@@ -3383,3 +3383,8 @@ EffectLineStoneInf::draw
 EffectLineStoneInf::configure
 th20::spawn_line_stone_effect
 th20::DiagnosticAllocator::allocate_object<EffectLineStoneInf>
+EffectLineStone2Inf::EffectLineStone2Inf
+EffectLineStone2Inf::update
+EffectLineStone2Inf::configure
+th20::spawn_line_stone2_effect
+th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>

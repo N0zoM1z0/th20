@@ -76490,3 +76490,102 @@ relocations = [
   { offset = 0x14, type = "REL32", symbol = "??$allocate_object@VEffectLineStoneInf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectLineStoneInf@@PBDPAVAnimation@1@@Z", target = 0x00460040 },
   { offset = 0x27, type = "REL32", symbol = "?configure@EffectLineStoneInf@@QAEHABUEffectParameters@th20@@H@Z", target = 0x00460620 },
 ]
+
+[units.effect_line_stone2_construct]
+source = "src/EffectLineStone2.cpp"
+object = "build/gptweb-stone-line-effect/EffectLineStone2.obj"
+profile = ["/nologo", "/c", "/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EffectLineStone2Inf::EffectLineStone2Inf"]
+symbol = "??0EffectLineStone2Inf@@QAE@PAVAnimation@th20@@@Z"
+target_address = 0x00460910
+size = 141
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??0AnimationCallback@th20@@QAE@PAVAnimation@1@@Z", target = 0x00446B60 },
+  { offset = 0x18, type = "DIR32", symbol = "??_7EffectLineStone2Inf@@6B@", target = 0x0056EF30 },
+  { offset = 0x23, type = "REL32", symbol = "??0?$array@UVector2@th20@@$0FA@@std@@QAE@XZ", target = 0x00460130 },
+  { offset = 0x31, type = "REL32", symbol = "??0?$array@UPackedColor@th20@@$0FA@@std@@QAE@XZ", target = 0x004600E0 },
+  { offset = 0x5B, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x76, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
+]
+
+[units.effect_line_stone2_update]
+source = "src/EffectLineStone2.cpp"
+object = "build/gptweb-stone-line-effect/EffectLineStone2.obj"
+profile = ["/nologo", "/c", "/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EffectLineStone2Inf::update"]
+symbol = "?update@EffectLineStone2Inf@@UAEHXZ"
+target_address = 0x004609E0
+size = 369
+relocations = [
+  { offset = 0x1A, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
+  { offset = 0x33, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
+  { offset = 0x49, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
+  { offset = 0x89, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x96, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
+  { offset = 0xA0, type = "REL32", symbol = "?unit@GameRandom@th20@@QAEMXZ", target = 0x00429830 },
+  { offset = 0xB0, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0xB8, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0xE3, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x109, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x12E, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
+  { offset = 0x138, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUVector3@th20@@XZ", target = 0x00460850 },
+  { offset = 0x147, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
+  { offset = 0x167, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
+]
+
+[units.effect_line_stone2_configure]
+source = "src/EffectLineStone2.cpp"
+object = "build/gptweb-stone-line-effect/EffectLineStone2.obj"
+profile = ["/nologo", "/c", "/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["EffectLineStone2Inf::configure"]
+symbol = "?configure@EffectLineStone2Inf@@QAEHABUEffectParameters@th20@@H@Z"
+target_address = 0x00460B60
+size = 964
+relocations = [
+  { offset = 0x28, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0FA@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x42, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0FA@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0xA3, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+  { offset = 0xEC, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x113, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x11A, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
+  { offset = 0x11F, type = "REL32", symbol = "?random_byte_449d20@NativeRendererRandomPulse@th20@@QAEEXZ", target = 0x00449D20 },
+  { offset = 0x13A, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x163, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x191, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1C0, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0FA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1F2, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0FA@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x1FE, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
+  { offset = 0x217, type = "REL32", symbol = "?polar2@th20@@YAXAAUVector2@1@MM@Z", target = 0x00439330 },
+  { offset = 0x241, type = "REL32", symbol = "?add_angles@th20@@YAMMM@Z", target = 0x00438600 },
+  { offset = 0x257, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
+  { offset = 0x25C, type = "REL32", symbol = "?unit@GameRandom@th20@@QAEMXZ", target = 0x00429830 },
+  { offset = 0x26C, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
+  { offset = 0x274, type = "DIR32", symbol = "__real@40800000", target = 0x0056C8E0 },
+  { offset = 0x29E, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0FA@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x2C0, type = "REL32", symbol = "?polar2@th20@@YAXAAUVector2@1@MM@Z", target = 0x00439330 },
+  { offset = 0x2C8, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
+  { offset = 0x2CD, type = "REL32", symbol = "?radians@GameRandom@th20@@QAEMXZ", target = 0x004297D0 },
+  { offset = 0x2DD, type = "DIR32", symbol = "__real@3dcccccd", target = 0x0056EF28 },
+  { offset = 0x31C, type = "REL32", symbol = "?add_angles@th20@@YAMMM@Z", target = 0x00438600 },
+  { offset = 0x346, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0FA@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x366, type = "REL32", symbol = "??A?$array@UVector2@th20@@$0FA@@std@@QAEAAUVector2@th20@@I@Z", target = 0x0045D670 },
+  { offset = 0x36D, type = "REL32", symbol = "??YVector2@th20@@QAE?AU01@ABU01@@Z", target = 0x00439960 },
+  { offset = 0x388, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
+  { offset = 0x39B, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
+  { offset = 0x3B7, type = "REL32", symbol = "?interpolate_channel_438c60@NativeAnimationFadeConfig86@th20@@QAEXHHEE@Z", target = 0x00438C60 },
+]
+
+[units.effect_line_stone2_spawn]
+source = "src/EffectLineStone2.cpp"
+object = "build/gptweb-stone-line-effect/EffectLineStone2.obj"
+profile = ["/nologo", "/c", "/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::spawn_line_stone2_effect"]
+symbol = "?spawn_line_stone2_effect@th20@@YAHPAVAnimation@1@PBUEffectParameters@1@H@Z"
+target_address = 0x00460F30
+size = 47
+relocations = [
+  { offset = 0x9, type = "DIR32", symbol = "$SG87482", target = 0x0056EF48 },
+  { offset = 0xF, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x14, type = "REL32", symbol = "??$allocate_object@VEffectLineStone2Inf@@PAVAnimation@th20@@@DiagnosticAllocator@th20@@QAEPAVEffectLineStone2Inf@@PBDPAVAnimation@1@@Z", target = 0x00460870 },
+  { offset = 0x27, type = "REL32", symbol = "?configure@EffectLineStone2Inf@@QAEHABUEffectParameters@th20@@H@Z", target = 0x00460B60 },
+]

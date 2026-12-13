@@ -1706,11 +1706,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00460830,authored,EnemyDefeat,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 26-byte body; receiver 0x005BA568 loaded at 0x00460837, call 0x0046083C to th20::Session::context at 0x0040BBC0."
 0x00460850,authored,Player,authored,high,CORE/EXACT-209; docs/PLAYER_DIRECTION_EXACT_RECONSTRUCTION.md; real +0x614 Player spatial field and original game caller
 0x00460870,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; efflinestone2.cpp:145 EffectLineStone2Inf at caller 0x00460F43.
-0x00460910,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf vptr 0x0056EF30 written at 0x00460926; complete 141-byte body.
+0x00460910,authored,EffectLineStone2Inf,authored,high,docs/EFFECT_LINE_STONE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf vptr 0x0056EF30 written at 0x00460926; complete 141-byte body.
 0x004609A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056EF30; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(1012).
-0x004609E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf slot at 0x0056EF34; complete 369-byte body.
-0x00460B60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00460F30,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original efflinestone2.cpp:145 EffectLineStone2Inf allocation label at 0x0056EF48; complete 47-byte body.
+0x004609E0,authored,EffectLineStone2Inf,authored,high,docs/EFFECT_LINE_STONE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectLineStone2Inf slot at 0x0056EF34; complete 369-byte body.
+0x00460B60,authored,EffectLineStone2Inf,authored,high,docs/EFFECT_LINE_STONE.md; original game callback or member and complete native body.
+0x00460F30,authored,spawn_line_stone2_effect,authored,high,docs/EFFECT_LINE_STONE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original efflinestone2.cpp:145 EffectLineStone2Inf allocation label at 0x0056EF48; complete 47-byte body.
 0x00460F60,authored,DiagnosticAllocator,authored,high,docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md; complete 150-byte allocate_object body; effmenuwindow.cpp:93 EffectMenuWindowInf at caller 0x004613A8.
 0x00461000,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectMenuWindowInf vptr 0x0056EFA0 written at 0x00461016; complete 103-byte body.
 0x00461070,authored,Timer,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004F8FB9; complete 46-byte timer_greater_than body.

@@ -25,3 +25,22 @@ compiler does not emit the original __autoclassinit2 preclear with the
 currently established member types. The trailing token has not been
 shown to be a pointer, so it remains an integer. No allocator exact
 credit is claimed.
+
+## Second variant
+
+The independent global EffectLineStone2Inf has the same first 0x3E4
+bytes of storage, then a Vector3 origin and a byte controlling whether
+the animation follows the player. The 141-byte constructor establishes
+these fields. The 964-byte configuration at 0x00460B60 fills the line
+in reverse order, generating both the complete cumulative trajectory
+and the color gradient. The 369-byte update fades the alpha lanes from
+frame 70 and follows the player only when the byte is nonzero.
+The second variant's 47-byte factory at 0x00460F30 also matches.
+
+Both variants' draw members match the same physical 165-byte head at
+0x00460570; the second symbol receives no duplicate authored credit.
+Both derived vtables, RTTI, array constructors, deleting wrappers and
+folded accessors were independently checked. The second allocation
+instance is also source-present without exact credit, for the same
+missing native compiler preclear. Neither derived class invents an
+unproven pointer member to force that preclear.
