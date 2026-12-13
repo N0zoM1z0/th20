@@ -735,13 +735,13 @@ address,name,module,confidence,evidence
 0x00477FD0,th20::destroy_bomb_controller,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
 0x00477960,th20::DiagnosticAllocator::allocate_object<BombController>,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
 0x00478300,th20::create_bomb_controller,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x004F46A0,th20::Player::Player,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x004F46A0,PlayerInf::PlayerInf,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004F4110,"th20::PlayerValues<PlayerOption,10>::PlayerValues",Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004F4170,"th20::PlayerValues<PlayerOption,12>::PlayerValues",Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004F40C0,"th20::PlayerValues<IntPoint,33>::PlayerValues",Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
-0x004F9B80,th20::Player::load_shot_data,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
-0x004FF4E0,th20::Player::damage_limit,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
-0x004FF5E0,th20::Player::focused_mode,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x004F9B80,PlayerInf::load_shot_data,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x004FF4E0,PlayerInf::damage_limit,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x004FF5E0,PlayerInf::focused_mode,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x00532880,th20::WeaponStoneInfo::WeaponStoneInfo,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004FF840,th20::WeaponStoneInfo::phase_one,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x00533700,th20::WeaponStoneInfo::disable,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
@@ -750,8 +750,8 @@ address,name,module,confidence,evidence
 0x004E14B0,th20::PlayerRecord::add_score,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00488550,th20::Session::add_score,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00478E00,th20::Timer::every,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004C0CE0,th20::Player::frame_changed,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004C0FB0,th20::Player::find_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004C0CE0,PlayerInf::frame_changed,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004C0FB0,PlayerInf::find_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00506360,th20::PlayerShotController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C0F70,th20::DamageRegion::player_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00498A80,th20::EnemyController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
@@ -867,7 +867,7 @@ address,name,module,confidence,evidence
 0x004AFC00,th20::Dialogue::~Dialogue,Dialogue,high,CORE/EXACT-162
 0x004B89A0,th20::Dialogue::follow_box,Dialogue,high,CORE/EXACT-163
 0x0044C670,th20::AnimationHandle::find_child,AnimationHandle,high,CORE/EXACT-163
-0x0049C390,th20::Player::set_entity_flag_10,Player,high,CORE/EXACT-166; typed native Player bit10 owner
+0x0049C390,PlayerInf::set_entity_flag_10,Player,high,CORE/EXACT-166; typed native Player bit10 owner
 0x00426EB0,th20::SoundInf::request_effect_at,SoundEffects,high,CORE/EXACT-167; independently verified SoundInf coordinate-to-pan owner
 0x0049C490,th20::EnemyController::set_field_88,EnemyController,high,CORE/EXACT-171; actual controller +0x98 field; original full write and x86 object layout
 0x0049C970,th20::PlayerTable::set_field_1fc,Session,high,CORE/EXACT-172; actual native game and session typed owners with full cold-compiler proof
@@ -1007,10 +1007,10 @@ address,name,module,confidence,evidence
 0x00424080,th20::NativeAnimationResetHooks::reset_sprite_cache_424080,Graphics,high,CORE/RECON-1136; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
 0x004240A0,th20::NativeAnimationResetHooks::reset_color_cache_4240a0,Graphics,high,CORE/RECON-1137; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
 0x00423650,th20::screen_draw_rect_423650,Graphics,high,CORE/RECON-1138; docs/SCREEN_DRAW_RECTANGLE_1407_STRICT_EXACT.md
-0x004C4940,th20::Player::motion_parameter_00_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
-0x004C4920,th20::Player::motion_parameter_04_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
-0x004C4900,th20::Player::motion_parameter_08_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
-0x004B8050,th20::Player::motion_parameter_10_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
+0x004C4940,PlayerInf::motion_parameter_00_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
+0x004C4920,PlayerInf::motion_parameter_04_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
+0x004C4900,PlayerInf::motion_parameter_08_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
+0x004B8050,PlayerInf::motion_parameter_10_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004C4F70,th20::ItemInf::set_speed_scale,Item,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004C4F00,th20::BombController::active_for,Bomb,high,CORE/RECON-1149; docs/BOMB_CONTROLLER_ACTIVE_FOR_72_EXACT.md
 0x004C4B30,th20::PlayerRecord::clamped_field_40,PlayerRecord,high,CORE/RECON-1141
@@ -1099,13 +1099,13 @@ address,name,module,confidence,evidence
 0x004751B0,th20::StageBackgroundFogOwner::execute_script,StageResource,high,GPTWEB/STAGE-VM-EXACT; native opcode and camera tables; complete locked compiler replay; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md
 0x00477480,th20::StageResourceOwner::interrupt_animations,StageResource,high,CORE/RECON-1301; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; complete 160-byte original body and both original event-bridge relocations strictly replayed
 0x00477790,th20::StageResourceOwner::set_primary_rotation_flag,StageResource,medium,CORE/RECON-1300; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original 45-byte Background owner flag helper and opcode-22 caller
-0x004F7430,th20::Player::update_state_frame,Player,high,"GPTWEB/PLAYER-STATE-EXACT; complete native state protocol, isolated read-only Vector3 boundary, independently attested call roles and locked compiler replay"
-0x004F86C0,th20::Player::revive_after_bomb,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004FF3F0,th20::Player::direction_from,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004FFD80,th20::Player::set_position_xy,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004FF820,th20::Player::entity_flag5,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004FF610,th20::Player::motion_scale_value,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004FFEE0,th20::Player::set_extra_motion,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004F7430,PlayerInf::update_state_frame,Player,high,"GPTWEB/PLAYER-STATE-EXACT; complete native state protocol, isolated read-only Vector3 boundary, independently attested call roles and locked compiler replay"
+0x004F86C0,PlayerInf::revive_after_bomb,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004FF3F0,PlayerInf::direction_from,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004FFD80,PlayerInf::set_position_xy,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004FF820,PlayerInf::entity_flag5,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004FF610,PlayerInf::motion_scale_value,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004FFEE0,PlayerInf::set_extra_motion,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004AB2E0,th20::GameController::flag_19_set,GameController,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004B58E0,th20::InputButtonState::replay_pressed_bits,InputButtonState,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004E1680,th20::PlayerRecord::consume_power,PlayerRecord,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
@@ -1304,7 +1304,7 @@ address,name,module,confidence,evidence
 0x00478680,th20::NativeBombPulse::update,Bomb,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00478F00,th20::Animation::raw_world_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00478F70,th20::Animation::transform_raw_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
-0x00479080,th20::Player::set_field_20ec,Player,high,GPTWEB/PLAYER-FIELD-20EC; independent Enemy opcode and Marisa Bomb frame consumers; complete locked compiler replay
+0x00479080,PlayerInf::set_field_20ec,Player,high,GPTWEB/PLAYER-FIELD-20EC; independent Enemy opcode and Marisa Bomb frame consumers; complete locked compiler replay
 0x004BD6E0,th20::Session::capture_load_time,Session,high,GPTWEB/SESSION-LOAD-CLOCK; independent GameController loading call and original WindowState clock owner; complete locked compiler replay
 0x004791D0,th20::ReimuBombOrb::ReimuBombOrb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x004792F0,th20::ReimuBombOrbs::ReimuBombOrbs,CxxRuntime,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
@@ -1741,9 +1741,9 @@ address,name,module,confidence,evidence
 0x004B8810,th20::FrontInf::clear_replay_front_handle,FrontInf,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004B8B30,th20::Dialogue::clear_replay_dialogue_handles,Dialogue,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004E6740,th20::Animation::sprite_texture_index,Animation,high,docs/REPLAY_RESULT_TRANSITION.md
-0x0050A430,th20::Player::restore_replay_position,Player,high,docs/PLAYER_REPLAY_STATE.md
-0x0050A410,th20::Player::restore_replay_focus,Player,high,docs/PLAYER_REPLAY_STATE.md
-0x0050A340,th20::Player::reset_position_history,Player,high,docs/PLAYER_REPLAY_STATE.md
+0x0050A430,PlayerInf::restore_replay_position,Player,high,docs/PLAYER_REPLAY_STATE.md
+0x0050A410,PlayerInf::restore_replay_focus,Player,high,docs/PLAYER_REPLAY_STATE.md
+0x0050A340,PlayerInf::reset_position_history,Player,high,docs/PLAYER_REPLAY_STATE.md
 0x00508F70,ReplayInf::enable,ReplayRecord,high,docs/REPLAY_ACTIVATION.md
 0x00509DD0,ReplayInf::disable,ReplayRecord,high,docs/REPLAY_ACTIVATION.md
 0x00509DA0,th20::ReplayStageSlot::begin_playback,ReplayStageSlot,high,docs/REPLAY_ACTIVATION.md
@@ -1751,9 +1751,9 @@ address,name,module,confidence,evidence
 0x00509FA0,ReplayInf::release_stage_chunks,ReplayRecord,high,docs/REPLAY_ACTIVATION.md
 0x00506F10,th20::DiagnosticAllocator::release_object<ReplayInputChunk>,DiagnosticAllocator,high,docs/REPLAY_ACTIVATION.md
 0x00507A80,th20::ReplayInputChunk::~ReplayInputChunk,ReplayInputChunk,high,docs/REPLAY_ACTIVATION.md
-0x004F9520,th20::Player::initialize,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x004F9520,PlayerInf::initialize,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004F9470,th20::PlayerFeedback::initialize,PlayerFeedback,high,docs/PLAYER_RESOURCE_INITIALIZE.md
-0x004FFE40,th20::Player::select_context,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
+0x004FFE40,PlayerInf::select_context,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004FFE80,th20::PlayerOption::select_context,PlayerOption,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004FFE10,th20::PlayerFeedback::select_context,PlayerFeedback,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x005076B0,th20::ReplayStageSlot::ReplayStageSlot,ReplayStageSlot,high,docs/REPLAY_STAGE_LIFETIME.md
@@ -1798,3 +1798,8 @@ address,name,module,confidence,evidence
 0x004E6B80,th20::create_pause,create_pause,high,docs/PAUSE_TASK_LIFETIME.md
 0x004E6520,th20::pause_update_callback,pause_update_callback,high,docs/PAUSE_TASK_LIFETIME.md
 0x0051F890,th20::TitleInf::load_music_room,TitleInf,high,docs/TITLE_MUSIC_COMMENTS.md
+0x004F5320,PlayerInf::~PlayerInf,PlayerInf,high,docs/PLAYER_TASK_LIFETIME.md
+0x004F52D0,th20::PlayerFeedback::~PlayerFeedback,PlayerFeedback,high,docs/PLAYER_TASK_LIFETIME.md
+0x004FB420,PlayerInf::enable,PlayerInf,high,docs/PLAYER_TASK_LIFETIME.md
+0x004F32B0,th20::DiagnosticAllocator::allocate_object<PlayerInf>,DiagnosticAllocator,high,docs/PLAYER_TASK_LIFETIME.md
+0x004FFFF0,th20::create_player,create_player,high,docs/PLAYER_TASK_LIFETIME.md

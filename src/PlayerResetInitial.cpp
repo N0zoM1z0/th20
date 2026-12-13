@@ -15,7 +15,11 @@ extern const float native_three;
 extern const float native_ten;
 template<class T,unsigned Count>
 T* PlayerValues<T,Count>::begin() {return values;}
-void Player::reset_initial_state() {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::reset_initial_state() {
     state = 1;
     timer_644 = 0;
     timer_654 = 0;
@@ -71,4 +75,3 @@ void Player::reset_initial_state() {
         session.flag0_value() == 0 && view_index == 1)
         enter_special_state();
 }
-} // namespace th20

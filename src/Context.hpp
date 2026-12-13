@@ -1,7 +1,8 @@
 #pragma once
 #include "TaskInfo.hpp"
+class PlayerInf;
 namespace th20 {
-class Player;
+using Player = ::PlayerInf;
 class EffectInfo;
 class ItemInf;
 struct EnemyController;
@@ -13,7 +14,6 @@ class BombController;
 class WeaponStoneInfo;
 class LaserController;
 class ItemRewardPopupQueue;
-struct Player;
 // Twelve independent context slots. Unresolved pointer roles retain offsets.
 struct Context {
     BulletController* primary_owner;

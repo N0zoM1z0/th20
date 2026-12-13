@@ -7,7 +7,11 @@
 
 namespace th20 {
 extern const float native_screen_height_448_56d7c0, native_16, native_128;
-void Player::apply_move_delta(std::int32_t x, std::int32_t y) {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::apply_move_delta(std::int32_t x, std::int32_t y) {
     vector_20c4.x = static_cast<float>(x) * static_cast<float>(default_timer_clock);
     vector_20c4.y = static_cast<float>(y) * static_cast<float>(default_timer_clock);
     if (field_67c != 0) {
@@ -44,5 +48,4 @@ void Player::apply_move_delta(std::int32_t x, std::int32_t y) {
     position_ref().x = world_x;
     const float world_y = static_cast<float>(fixed_position_ref().y) / native_128;
     position_ref().y = world_y;
-}
 }

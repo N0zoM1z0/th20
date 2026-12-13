@@ -8,12 +8,16 @@ namespace th20 {
 extern const float native_zero_56e0e8;
 extern const float native_pi;
 extern const float native_two;
-Vector3& Player::position_ref() { return position; }
-float Player::direction_to(const Vector3& target) {
+} // namespace th20
+
+using namespace th20;
+
+Vector3& PlayerInf::position_ref() { return position; }
+
+float PlayerInf::direction_to(const Vector3& target) {
     const float dx=position_ref().x-target.x;
     const float dy=position_ref().y-target.y;
     if (dy==native_zero_56e0e8 && dx==native_zero_56e0e8)
         return native_pi/native_two;
     return scalar_math::arctangent(dy,dx);
-}
 }

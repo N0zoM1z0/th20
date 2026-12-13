@@ -9,9 +9,15 @@ namespace th20 {
 std::int32_t GameController::primary_enemies_empty() {
     return (enemy_controller(0) && enemy_controller(0)->count()) ? 0 : 1;
 }
-std::int32_t Player::shot_enabled() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::shot_enabled() {
     return ((entity_flags.bits >> 2) & 1) == 0 ? 1 : 0;
 }
+
+namespace th20 {
 void WeaponStoneInfo::update_shot_activity(bool idle) {
     if (idle) {
         weapon_28->activate_main();

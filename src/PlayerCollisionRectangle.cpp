@@ -11,7 +11,11 @@ extern FrontInf* process_front;
 extern const float native_graze_diameter;
 extern const float native_two;
 
-std::int32_t Player::collision_rectangle(const Vector3& bullet_position,
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::collision_rectangle(const Vector3& bullet_position,
                                          const Vector2& extents, std::int32_t mode) {
     Vector2 minimum, maximum;
     Vector3 player_minimum, player_maximum;
@@ -50,4 +54,3 @@ std::int32_t Player::collision_rectangle(const Vector3& bullet_position,
     apply_player_hit();
     return 1;
 }
-} // namespace th20

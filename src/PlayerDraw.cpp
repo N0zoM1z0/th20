@@ -1,8 +1,9 @@
 #include "Player.hpp"
 #include "AnimationRuntimeOwner.hpp"
 
-namespace th20 {
-std::int32_t Player::draw() {
+using namespace th20;
+
+std::int32_t PlayerInf::draw() {
     if (state_value() == 2) return 1;
     current_animation_pool->select_draw_layer(12, view_index);
     animation.vector_5bc = position_ref();
@@ -11,4 +12,3 @@ std::int32_t Player::draw() {
     current_animation_pool->flush_draws();
     return 1;
 }
-} // namespace th20

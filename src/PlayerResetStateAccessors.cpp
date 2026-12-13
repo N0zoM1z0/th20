@@ -9,5 +9,8 @@ std::int32_t PlayerTable::clamped_field_1e4() {
     return field_1e4;
 }
 std::uint32_t Session::flag0_value() const { return flags.bits & 1u; }
-void Player::clear_entity_flag2() { entity_flags.bits &= ~4u; }
 } // namespace th20
+
+using namespace th20;
+
+void PlayerInf::clear_entity_flag2() { entity_flags.bits &= ~4u; }

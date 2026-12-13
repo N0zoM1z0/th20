@@ -28,8 +28,9 @@ The actual global class, derived RTTI and array lifetime are integrated.
 
 The [Player resource initializer](PLAYER_RESOURCE_INITIALIZE.md) now
 matches the complete 1,620-byte root, filename unwind, feedback and
-three context selection helpers (1,945 authored bytes). The PlayerInf
-global-owner/lifetime migration remains open.
+three context selection helpers (1,945 authored bytes). The [PlayerInf task
+lifetime](PLAYER_TASK_LIFETIME.md) is now integrated, including the real global
+class, factory, destructor and activation.
 
 The [Trophy resource initializer](TROPHY_RESOURCE_INITIALIZE.md) matches
 1,308 bytes plus the 208-byte array allocator, including both unwind
@@ -57,8 +58,6 @@ registration. The global class identity and current_pause are integrated.
   (`0x00512FB0`) matches privately including the defeat callback, both switch
   tables, script bank and RTTI. See `.analysis/gpt62-large-unclassified/next-owner.md`
   for the proof and the broader Enemy/EnemyID and `std::function` migration.
-- `.analysis/gpt62-player-load/next-owner.md` has the privately matched
-  `PlayerInf` lifetime; its global-owner alias affects shared declarations.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.

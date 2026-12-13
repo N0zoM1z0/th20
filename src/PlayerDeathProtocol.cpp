@@ -66,7 +66,11 @@ std::uint32_t EffectInfo::spawn_script(std::int32_t file_index, std::int32_t scr
     (*slots)[static_cast<std::uint32_t>(slot)].handle.value = handle;
     return static_cast<std::uint32_t>(slot) | 0x80000000u;
 }
-void Player::enter_death_state() {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::enter_death_state() {
     {
         if (!session.field_70_is_two() && current_front->has_dialogue()) {}
         enemy_controller(0)->notify_player_death();
@@ -106,5 +110,4 @@ void Player::enter_death_state() {
     context->enemy_controller()->add_field_48(1);
     context->enemy_controller()->set_field_50(0);
     player_table().add_field_208_clamped(1);
-}
 }

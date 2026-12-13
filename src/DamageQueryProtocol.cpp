@@ -10,11 +10,18 @@ std::int32_t Timer::changed() const {return current!=previous?1:0;}
 std::int32_t Timer::every(std::int32_t divisor) const {
     return current!=previous && current%divisor==0?1:0;
 }
-std::int32_t Player::frame_changed() {return timer_644.changed();}
-PlayerShot* Player::find_shot(std::int32_t identifier) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::frame_changed() {return timer_644.changed();}
+
+PlayerShot* PlayerInf::find_shot(std::int32_t identifier) {
     auto& controller=shots;
     return controller.find(identifier);
 }
+
+namespace th20 {
 PlayerShot* PlayerShotController::find(std::int32_t identifier) {
     if (!identifier) return nullptr;
     {

@@ -22,7 +22,11 @@ extern const float native_one, native_two, native_128;
 
 // Source-level owner of the entire original frame; this is independent of
 // the separately exact Player::frame_changed() (25B at 0x004C0CE0).
-std::int32_t Player::update_main_frame() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::update_main_frame() {
     std::int32_t dx = 0;
     std::int32_t dy = 0;
     const std::int32_t input_view = process_input_inf->for_view(view_index);
@@ -252,4 +256,3 @@ finish_normal_movement:
     if (static_cast<std::int32_t>(field_20e8) >= 30) field_680 = 0;
     return 0;
 }
-} // namespace th20

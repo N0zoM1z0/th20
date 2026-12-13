@@ -1,14 +1,25 @@
 // Complete game-owned Player fixed position and scalar, and native
 // 33-entry fixed-position history array end (no synthetic array storage).
 #include "Player.hpp"
+using namespace th20;
+
+IntPoint& PlayerInf::fixed_position_ref() { return fixed_position; }
+
+void PlayerInf::set_clock_scale(float value) { clock_scale = value; }
+
+void PlayerInf::set_field_20ec(float value) { field_20ec = value; }
+
 namespace th20 {
-IntPoint& Player::fixed_position_ref() { return fixed_position; }
-void Player::set_clock_scale(float value) { clock_scale = value; }
-void Player::set_field_20ec(float value) { field_20ec = value; }
 // Original Player+0x223C returns through the native x87 float ABI.
 // The exact 29B setter above and two independent original E8 callers
 // establish this as the real game-owned clock-scale member.
-float Player::clock_scale_value() const { return clock_scale; }
+} // namespace th20
+
+using namespace th20;
+
+float PlayerInf::clock_scale_value() const { return clock_scale; }
+
+namespace th20 {
 template<class T, unsigned Count>
 T* PlayerValues<T,Count>::end() { return values + Count; }
 template IntPoint* PlayerValues<IntPoint,33>::end();

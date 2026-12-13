@@ -14,7 +14,11 @@
 
 namespace th20 {
 extern GameRandom script_random;
-void Player::record_bullet_graze(const Vector3& location, std::uint32_t bullet_color) {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::record_bullet_graze(const Vector3& location, std::uint32_t bullet_color) {
     {
         context->player_record()->add_field_e4(1);
     }
@@ -38,5 +42,4 @@ void Player::record_bullet_graze(const Vector3& location, std::uint32_t bullet_c
         player_record(0)->add_field_44(reward_amount);
     }
     process_sound.request_effect_at(42,location.x);
-}
 }

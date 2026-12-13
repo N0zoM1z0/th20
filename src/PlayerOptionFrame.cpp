@@ -18,7 +18,11 @@
 namespace th20 {
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 
-std::int32_t Player::update_option_frame(PlayerOption* option) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
     Vector3 presentation_position;
     if (option->state == 0) return 0;
 
@@ -95,5 +99,4 @@ std::int32_t Player::update_option_frame(PlayerOption* option) {
     option->handle_e0.set_position(presentation_position);
     option->previous_position = presentation_position;
     return 0;
-}
 }

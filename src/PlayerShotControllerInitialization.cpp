@@ -32,5 +32,8 @@ void PlayerShot::select_player(std::int32_t index) {
 }
 PlayerShot* PlayerShotPool::begin() { return slots; }
 PlayerShot* PlayerShotPool::end() { return slots+256; }
-PlayerShotData* Player::shot_data_value() { return shot_data; }
-}
+} // namespace th20
+
+using namespace th20;
+
+PlayerShotData* PlayerInf::shot_data_value() { return shot_data; }

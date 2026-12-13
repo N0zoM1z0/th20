@@ -7,7 +7,11 @@ std::int32_t signed_resource_offset(std::uint32_t input) {
 std::uint32_t relocated_resource_address(std::uint32_t offset,const void* base) {
     return offset+static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(base));
 }
-std::int32_t Player::load_shot_data(PlayerShotData** output,const char* path) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::load_shot_data(PlayerShotData** output,const char* path) {
     *output=reinterpret_cast<PlayerShotData*>(read_game_resource(path,nullptr,0));
     if (!*output) return -1;
     for (std::int32_t i=0;i<(*output)->entry_count;++i) {
@@ -17,5 +21,4 @@ std::int32_t Player::load_shot_data(PlayerShotData** output,const char* path) {
         }
     }
     return 0;
-}
 }

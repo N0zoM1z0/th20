@@ -26,7 +26,11 @@ extern const float native_radius_margin_minimum;
 extern const float native_frame_origin_y;
 extern const Vector3 player_zero_motion_572664;
 
-std::int32_t Player::update_state_frame() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::update_state_frame() {
     current_animation_pool->select_view(view_index);
     const std::int32_t input_view = process_input_inf->for_view(view_index);
     switch (state_value()) {
@@ -211,6 +215,8 @@ death_state:
     feedback.update();
     return 1;
 }
+
+namespace th20 {
 // Native FunctionChain update registration forwards the actual Player owner.
 std::int32_t player_state_frame_callback(void* userdata) {
     return static_cast<Player*>(userdata)->update_state_frame();

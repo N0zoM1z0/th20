@@ -17,7 +17,11 @@ namespace th20 {
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 void __fastcall clear_animation_handle_value(AnimationHandle&);
 
-void Player::rebuild_option_animations(std::int32_t requested_count) {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
     PlayerOption* option;
     current_animation_pool->select_view(view_index);
     shots.set_flag0(1);
@@ -109,4 +113,3 @@ void Player::rebuild_option_animations(std::int32_t requested_count) {
         option->state_100.flags &= ~2u;
     }
 }
-} // namespace th20

@@ -12,7 +12,11 @@ extern FrontInf* process_front;
 extern const float native_radius_hundred;
 extern const float native_rotated_graze_margin;
 
-std::int32_t Player::collision_rectangle_circle(const Vector3& source,
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::collision_rectangle_circle(const Vector3& source,
                                                 float width,float height,
                                                 float angle,std::int32_t mode) {
     Vector3 bullet_position;
@@ -38,4 +42,3 @@ std::int32_t Player::collision_rectangle_circle(const Vector3& source,
     apply_player_hit();
     return 1;
 }
-} // namespace th20

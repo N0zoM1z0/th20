@@ -20,11 +20,15 @@ std::int32_t PlayerRecord::collision_radius_multiplier() {
     return field_e8;
 }
 
-std::uint32_t Player::collision_expansion_enabled() const {
+} // namespace th20
+
+using namespace th20;
+
+std::uint32_t PlayerInf::collision_expansion_enabled() const {
     return (entity_flags.bits >> 4) & 1u;
 }
 
-std::int32_t Player::collision_circle(const Vector3& bullet_position,
+std::int32_t PlayerInf::collision_circle(const Vector3& bullet_position,
                                       float bullet_radius, std::int32_t mode) {
     const float squared_distance = geometry::squared_distance_xy(position_ref(), bullet_position);
     float radius;
@@ -53,4 +57,3 @@ std::int32_t Player::collision_circle(const Vector3& bullet_position,
     apply_player_hit();
     return 1;
 }
-} // namespace th20

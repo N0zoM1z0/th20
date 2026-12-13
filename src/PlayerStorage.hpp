@@ -76,6 +76,7 @@ struct PlayerFeedback : Timer {
     std::int32_t player_index;
     Context* context;
     PlayerFeedback();
+    ~PlayerFeedback();
     void initialize(std::int32_t view);
     void select_context(std::int32_t view);
     void update();

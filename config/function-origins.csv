@@ -4413,7 +4413,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F30F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F31A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F31E0,library,StlFormatOutput,exclude,high,"docs/ORIGIN_STL_FORMAT_OUTPUT_REVIEW.md; iterator copy unwraps, copies the exact span, and rewraps the advanced cursor; complete 208-byte body; original call at 0x004E96BE in 0x004E96A0."
-0x004F32B0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; player.cpp:313 PlayerInf at caller 0x004FFFFF.
+0x004F32B0,authored,DiagnosticAllocator,authored,high,docs/PLAYER_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 73-byte allocate_object body; player.cpp:313 PlayerInf at caller 0x004FFFFF.
 0x004F3300,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F3310,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F3320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4509,8 +4509,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004F5240,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5260,library,StlStreamFacetResource,exclude,high,docs/ORIGIN_STL_STREAM_BUFFER_REVIEW.md; complete 38-byte original typed vptr store in stream/facet lifetime; .?AV?$numpunct@D@std@@ vptr 0x00572F9C at 0x004F526C.
 0x004F5290,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F52D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004F5320,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PlayerInf destructor writes vptr 0x00572BAC at 0x004F5349; complete 449-byte body.
+0x004F52D0,authored,PlayerFeedback,authored,high,docs/PLAYER_TASK_LIFETIME.md; original game callback or member and complete native body.
+0x004F5320,authored,PlayerInf,authored,high,docs/PLAYER_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; PlayerInf destructor writes vptr 0x00572BAC at 0x004F5349; complete 449-byte body.
 0x004F54F0,library,CrtFacet,exclude,high,"docs/CRT_FACET_VIRTUAL_LIFETIME_ORIGIN_REVIEW.md; Complete 20B ??1_Facet_base@std@@UAE@XZ is emitted naturally by pinned SDK headers; full body/relocations, original vtable/RTTI and constructor/destructor chains reviewed."
 0x004F5510,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004F5540,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4571,7 +4571,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FB290,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FB340,authored,Player,authored,high,CORE/EXACT-420; docs/PLAYER_MOVEMENT_MODE_188_EXACT_RECONSTRUCTION.md; original Player frame caller and real movement bitfield and option array game ownership
 0x004FB3A0,authored,EnemyDefeatState,authored,high,CORE/EXACT-316; docs/PLAYER_FEEDBACK_RECORD_HIT_EXACT_RECONSTRUCTION.md; full native typed PlayerFeedback hit path
-0x004FB420,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00572BB0; complete 44-byte body.
+0x004FB420,authored,PlayerInf,authored,high,docs/PLAYER_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00572BB0; complete 44-byte body.
 0x004FB450,authored,Player,authored,high,CORE/EXACT-314; docs/PLAYER_INITIAL_RESET_966_EXACT_RECONSTRUCTION.md; entire original gameplay Player reset and native object owners
 0x004FB820,authored,EffectInfo,authored,high,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md
 0x004FB8C0,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 62-byte body; format buffer ASCII uppercase loop: converts a..z before emitting an uppercase presentation; original call at 0x004F0765 in 0x004F0540.
@@ -4738,7 +4738,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FFF60,library,CrtLeafUtilities,exclude,high,docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; SDK signbit(float); complete 51-byte body; original call at 0x004FFF6F to archive entry 0x00551420; tests for nonzero.
 0x004FFFA0,library,CrtLeafUtilities,exclude,high,docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; SDK signbit(double); complete 53-byte body; original call at 0x004FFFB1 to archive entry 0x00551410; tests for nonzero.
 0x004FFFE0,authored,Player,authored,high,CORE/EXACT-429; docs/PLAYER_HISTORY_AND_MOVEMENT_555_FRONTIER.md; independently original full Player frame caller and custom game state; 555B root remains nonexact
-0x004FFFF0,authored,GameSourceLocation,authored,high,docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 104-byte body; game/player.cpp:313 PlayerInf at 0x004FFFF4 to 0x004F32B0.
+0x004FFFF0,authored,create_player,authored,high,docs/PLAYER_TASK_LIFETIME.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 104-byte body; game/player.cpp:313 PlayerInf at 0x004FFFF4 to 0x004F32B0.
 0x00500060,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00500080,library,StlFormatInteger,exclude,high,docs/ORIGIN_STL_FORMAT_INTEGER_DEPENDENCIES_REVIEW.md; complete 47-byte body; unsigned byte to_chars: explicit zero extension before integral conversion; original call at 0x004F01F6 in 0x004F0020.
 0x005000B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -6,7 +6,13 @@ namespace th20 {
 extern GameRandom script_random;
 extern const float native_pi, native_negative_pi, native_two;
 void Motion::add_position_x(float value) { position.x += value; }
-Vector3& Player::vector_20c4_ref() { return vector_20c4; }
+} // namespace th20
+
+using namespace th20;
+
+Vector3& PlayerInf::vector_20c4_ref() { return vector_20c4; }
+
+namespace th20 {
 std::int32_t PlayerShot::initialize_horizontal_jitter_scale(std::int32_t) {
     auto& movement = motion;
     movement.add_position_x(script_random.signed_unit() * 32.0f);

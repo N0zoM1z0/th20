@@ -8,7 +8,11 @@ void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 template<class T, unsigned Count>
 T& PlayerValues<T,Count>::at(std::int32_t index) { return values[index]; }
 
-void Player::clear_option_animations() {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::clear_option_animations() {
     entity_flags.bits &= ~2u;
     for (std::int32_t i = 0; i < 10; ++i) {
         cancel_animation_handle_mode2(options.at(i).handle_dc);
@@ -20,11 +24,17 @@ void Player::clear_option_animations() {
     }
     field_20e8 = 0;
 }
+
+namespace th20 {
 // Whole original mode-3 option suspension: unlike the separate mode-2
 // clear_option_animations, this sets Player entity bit 1, interrupts
 // both handles on all ten primary and twelve secondary options, and
 // clears the live option frame counter. No game resource is deleted.
-void Player::suspend_option_animations() {
+} // namespace th20
+
+using namespace th20;
+
+void PlayerInf::suspend_option_animations() {
     entity_flags.bits |= 2u;
     for (std::int32_t i = 0; i < 10; ++i) {
         cancel_animation_handle_mode3(options.at(i).handle_dc);
@@ -36,4 +46,3 @@ void Player::suspend_option_animations() {
     }
     field_20e8 = 0;
 }
-} // namespace th20

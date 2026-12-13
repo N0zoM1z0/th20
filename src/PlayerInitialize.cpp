@@ -14,12 +14,18 @@ std::int32_t __cdecl player_state_frame_callback(void* owner);
 std::int32_t __cdecl player_draw_callback(void* owner);
 
 void Context::set_player(Player* owner) { object_04 = owner; }
-void Player::retain_shot_animation_file(AnimationFile* file) { shot_animation_file_value = file; }
+} // namespace th20
 
-void Player::select_context(std::int32_t view) {
+using namespace th20;
+
+void PlayerInf::retain_shot_animation_file(AnimationFile* file) { shot_animation_file_value = file; }
+
+void PlayerInf::select_context(std::int32_t view) {
     view_index = view;
     context = &session.context(view_index);
 }
+
+namespace th20 {
 
 void PlayerOption::select_context(std::int32_t view) {
     player_index = view;
@@ -43,7 +49,11 @@ void PlayerFeedback::initialize(std::int32_t view) {
     enabled = false;
 }
 
-std::int32_t Player::initialize(std::int32_t view) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t PlayerInf::initialize(std::int32_t view) {
     session.context(view).set_player(this);
     select_context(view);
     current_animation_pool->select_view(view);
@@ -103,4 +113,3 @@ std::int32_t Player::initialize(std::int32_t view) {
     feedback.initialize(view);
     return 0;
 }
-} // namespace th20
