@@ -33,20 +33,16 @@ void NativePolygonRadiusFields::forward_radius_45ffa0(const float* value) {
     native_polygon_apply_radius_45d360(this, 0x3E, value);
 }
 void NativePolygonSegmentSlot::initialize_palette_45fc90(std::uint32_t value) {
-    auto* color_fields = reinterpret_cast<NativePolygonColorFields*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x1E8);
+    auto* color_fields = reinterpret_cast<NativePolygonColorFields*>(&colors);
     PackedColor color(value);
     color_fields->forward_color_45ffc0(&color);
     {
-        auto* color_fields_again = reinterpret_cast<NativePolygonColorFields*>(
-            reinterpret_cast<std::uint8_t*>(this)+0x1E8);
-        reinterpret_cast<PackedColor&>(
-            reinterpret_cast<Vector3*>(color_fields_again)->operator[](0)) = 0u;
+        auto* color_fields_again = reinterpret_cast<NativePolygonColorFields*>(&colors);
+        (*reinterpret_cast<std::array<PackedColor,61>*>(color_fields_again))[0] = 0u;
     }
-    auto* radius_fields = reinterpret_cast<NativePolygonRadiusFields*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x2DC);
-    float radius = native_polygon_radius32;
-    radius_fields->forward_radius_45ffa0(&radius);
+    auto* radius_fields = reinterpret_cast<NativePolygonRadiusFields*>(&radius);
+    float initial_radius = native_polygon_radius32;
+    radius_fields->forward_radius_45ffa0(&initial_radius);
 }
 
 } // namespace th20

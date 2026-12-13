@@ -1,11 +1,6 @@
-// Whole original 233B/78-i386 polygon Motion group Boss native strict exact.
-// Original 9 E8/2 PE HIGHLOW site/targets, actual 3x0x3D4 records, and
-// complete 233/233 relocated bytes under pinned x86 MSVC were accepted.
-// Its 23B/19B array pointer helpers are also whole strict exact but have
-// unresolved likely STL/generated-vs-authored provenance and are not counted
-// as hand-authored game code pending independent origin proof.
-// Retained record bytes reflect original offset evidence, not code padding.
-#include "NativeMotionPolygonOwner.hpp"
+// Original polygon group draw, tick, configuration and registration.
+// The actual three-segment std::array supplies its native accessors.
+#include "NativePolygonSegmentSlot.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "Animation.hpp"
@@ -20,16 +15,6 @@
 #include "NativeAnimationFadeConfig86.hpp"
 namespace th20 {
 
-NativePolygonSegmentSlot* NativePolygonSegmentArray::at(std::int32_t index) {
-    return reinterpret_cast<NativePolygonSegmentSlot*>(this) + index;
-}
-NativePolygonSegmentSlot* NativePolygonSegmentArray::end() {
-    return reinterpret_cast<NativePolygonSegmentSlot*>(
-        reinterpret_cast<std::uint8_t*>(this) + sizeof(segments));
-}
-
-
-
 // Complete original game 140B/46-x86 polygon dynamic dispatch Boss.
 // The following 4 PE INT3 bytes are alignment, not game function code.
 // The unaccepted 827B per-segment update and the timer gate keep
@@ -37,10 +22,9 @@ NativePolygonSegmentSlot* NativePolygonSegmentArray::end() {
 
 std::int32_t NativePolygonMotionGroup::update() {
     if (timer_b88.changed()) {
-        NativePolygonSegmentArray* const segment_array=reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
-        auto* current = reinterpret_cast<NativePolygonSegmentSlot*>(
-            &reinterpret_cast<Motion*>(segment_array)->position_ref());
-        auto* finish = segment_array->end();
+        auto* const segment_array = &segments_08;
+        auto* current = segment_array->_Unchecked_begin();
+        auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativePolygonSegmentSlot* const active=current;
             active->update_polygon_dynamics_45f670(animation->scale_x_value());
@@ -59,19 +43,17 @@ std::int32_t NativePolygonMotionGroup::draw() {
         position = saved_position_b9c;
     }
     {
-        NativePolygonSegmentArray* const segment_array=reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
-        auto* current = reinterpret_cast<NativePolygonSegmentSlot*>(
-            &reinterpret_cast<Motion*>(segment_array)->position_ref());
-        auto* finish = segment_array->end();
+        auto* const segment_array = &segments_08;
+        auto* current = segment_array->_Unchecked_begin();
+        auto* finish = segment_array->_Unchecked_end();
         for (; current!=finish; ++current) {
-            NativeMotionPolygonOwner* const active_segment =
-                reinterpret_cast<NativeMotionPolygonOwner*>(current);
+            NativePolygonSegmentSlot* const active_segment = current;
             active_segment->draw_polygon_outline_45faa0(
                 reinterpret_cast<const Vector2*>(&position));
         }
     }
-    NativePolygonSegmentArray* const first_segment_array=reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
-    reinterpret_cast<NativeMotionPolygonOwner*>(first_segment_array->at(0))->draw_polygon_fan_45fb10(
+    auto* const first_segment_array = &segments_08;
+    (*first_segment_array)[0].draw_polygon_fan_45fb10(
         reinterpret_cast<const Vector2*>(&position));
     return 0;
 }
@@ -87,14 +69,14 @@ std::int32_t NativePolygonMotionGroup::configure_group_45fb60(
     saved_position_b9c = config.position;
     use_animation_position_ba8 = config.choose_animation_28;
     timer_b88 = 0;
-    NativePolygonSegmentArray* const array0 = reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
-    NativePolygonSegmentSlot* const slot0 = array0->at(0);
+    auto* const array0 = &segments_08;
+    NativePolygonSegmentSlot* const slot0 = &(*array0)[0];
     slot0->initialize_palette_45fc90(0x8040F010u);
-    NativePolygonSegmentArray* const array1 = reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
-    NativePolygonSegmentSlot* const slot1 = array1->at(1);
+    auto* const array1 = &segments_08;
+    NativePolygonSegmentSlot* const slot1 = &(*array1)[1];
     slot1->initialize_palette_45fc90(0xFF20F000u);
-    NativePolygonSegmentArray* const array2 = reinterpret_cast<NativePolygonSegmentArray*>(&segments_08);
-    NativePolygonSegmentSlot* const slot2 = array2->at(2);
+    auto* const array2 = &segments_08;
+    NativePolygonSegmentSlot* const slot2 = &(*array2)[2];
     slot2->initialize_palette_45fc90(0x80FF1010u);
     Animation* const animation0 = animation;
     animation0->set_position(config.position);

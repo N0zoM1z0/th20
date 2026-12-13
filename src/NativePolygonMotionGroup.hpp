@@ -11,15 +11,6 @@
 namespace th20 {
 class Animation;
 
-struct NativePolygonSegmentArray {
-    // Native 78B C++20 STL constructor owns this original three-segment array.
-    std::array<NativePolygonSegmentSlot,3> segments;
-    NativePolygonSegmentArray();
-    NativePolygonSegmentSlot* at(std::int32_t index);
-    NativePolygonSegmentSlot* end();
-};
-static_assert(sizeof(NativePolygonSegmentArray)==0xB7C);
-
 struct NativePolygonGroupOptions {
     Vector3 position;
     std::uint8_t unresolved_0c_to_24[0x18];

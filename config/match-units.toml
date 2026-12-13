@@ -25257,13 +25257,13 @@ relocations = [
 source = "src/AnimationPolygonFanCaller76.cpp"
 object = "build/gpt61-player-state-canonical/AnimationPolygonFanCaller76.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeMotionPolygonOwner::draw_polygon_fan_45fb10"]
-symbol = "?draw_polygon_fan_45fb10@NativeMotionPolygonOwner@th20@@QAEXPBUVector2@2@@Z"
+functions = ["th20::NativePolygonSegmentSlot::draw_polygon_fan_45fb10"]
+symbol = "?draw_polygon_fan_45fb10@NativePolygonSegmentSlot@th20@@QAEXPBUVector2@2@@Z"
 target_address = 0x0045FB10
 size = 76
 relocations = [
-  { offset = 0x1A, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
-  { offset = 0x25, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+  { offset = 0x1A, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0DN@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x25, type = "REL32", symbol = "?data@?$array@UVector2@th20@@$0DN@@std@@QAEPAUVector2@th20@@XZ", target = 0x0040BDA0 },
   { offset = 0x3C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x41, type = "REL32", symbol = "?draw_vertex_fan_43cb70@AnimationDrawDetailedOwner@th20@@QAEHHPBUVector2@2@0PBI@Z", target = 0x0043CB70 },
 ]
@@ -25284,11 +25284,11 @@ relocations = [
   { offset = 0x21, type = "REL32", symbol = "?bind_native_texture_state@AnimationQuadSubmitOwner@th20@@QAEXPAVAnimation@2@@Z", target = 0x00445BC0 },
   { offset = 0x29, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
   { offset = 0x4D, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
-  { offset = 0x7B, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x86, type = "REL32", symbol = "?end@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@XZ", target = 0x0045FD40 },
-  { offset = 0xB0, type = "REL32", symbol = "?draw_polygon_outline_45faa0@NativeMotionPolygonOwner@th20@@QAEXPBUVector2@2@@Z", target = 0x0045FAA0 },
-  { offset = 0xC6, type = "REL32", symbol = "?at@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@H@Z", target = 0x0045F400 },
-  { offset = 0xD5, type = "REL32", symbol = "?draw_polygon_fan_45fb10@NativeMotionPolygonOwner@th20@@QAEXPBUVector2@2@@Z", target = 0x0045FB10 },
+  { offset = 0x7B, type = "REL32", symbol = "?_Unchecked_begin@?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEPAUNativePolygonSegmentSlot@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x86, type = "REL32", symbol = "?_Unchecked_end@?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEPAUNativePolygonSegmentSlot@th20@@XZ", target = 0x0045FD40 },
+  { offset = 0xB0, type = "REL32", symbol = "?draw_polygon_outline_45faa0@NativePolygonSegmentSlot@th20@@QAEXPBUVector2@2@@Z", target = 0x0045FAA0 },
+  { offset = 0xC6, type = "REL32", symbol = "??A?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEAAUNativePolygonSegmentSlot@th20@@I@Z", target = 0x0045F400 },
+  { offset = 0xD5, type = "REL32", symbol = "?draw_polygon_fan_45fb10@NativePolygonSegmentSlot@th20@@QAEXPBUVector2@2@@Z", target = 0x0045FB10 },
   { offset = 0xE1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -25298,8 +25298,8 @@ relocations = [
 source = "src/AnimationPolygonMotionGroup233.cpp"
 object = "build/gpt61-player-state-canonical/AnimationPolygonMotionGroup233.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativePolygonSegmentArray::at"]
-symbol = "?at@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@H@Z"
+functions = ["std::array<th20::NativePolygonSegmentSlot,3>::operator[]"]
+symbol = "??A?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEAAUNativePolygonSegmentSlot@th20@@I@Z"
 target_address = 0x0045F400
 size = 23
 relocations = [
@@ -25311,8 +25311,8 @@ relocations = [
 source = "src/AnimationPolygonMotionGroup233.cpp"
 object = "build/gpt61-player-state-canonical/AnimationPolygonMotionGroup233.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativePolygonSegmentArray::end"]
-symbol = "?end@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@XZ"
+functions = ["std::array<th20::NativePolygonSegmentSlot,3>::_Unchecked_end"]
+symbol = "?_Unchecked_end@?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEPAUNativePolygonSegmentSlot@th20@@XZ"
 target_address = 0x0045FD40
 size = 19
 relocations = [
@@ -25330,11 +25330,11 @@ target_address = 0x0045FB60
 size = 296
 relocations = [
   { offset = 0x5C, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
-  { offset = 0x6F, type = "REL32", symbol = "?at@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@H@Z", target = 0x0045F400 },
+  { offset = 0x6F, type = "REL32", symbol = "??A?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEAAUNativePolygonSegmentSlot@th20@@I@Z", target = 0x0045F400 },
   { offset = 0x7F, type = "REL32", symbol = "?initialize_palette_45fc90@NativePolygonSegmentSlot@th20@@QAEXI@Z", target = 0x0045FC90 },
-  { offset = 0x92, type = "REL32", symbol = "?at@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@H@Z", target = 0x0045F400 },
+  { offset = 0x92, type = "REL32", symbol = "??A?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEAAUNativePolygonSegmentSlot@th20@@I@Z", target = 0x0045F400 },
   { offset = 0xA2, type = "REL32", symbol = "?initialize_palette_45fc90@NativePolygonSegmentSlot@th20@@QAEXI@Z", target = 0x0045FC90 },
-  { offset = 0xB5, type = "REL32", symbol = "?at@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@H@Z", target = 0x0045F400 },
+  { offset = 0xB5, type = "REL32", symbol = "??A?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEAAUNativePolygonSegmentSlot@th20@@I@Z", target = 0x0045F400 },
   { offset = 0xC5, type = "REL32", symbol = "?initialize_palette_45fc90@NativePolygonSegmentSlot@th20@@QAEXI@Z", target = 0x0045FC90 },
   { offset = 0xDA, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
   { offset = 0xED, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
@@ -25356,7 +25356,7 @@ size = 120
 relocations = [
   { offset = 0x1C, type = "REL32", symbol = "??0PackedColor@th20@@QAE@I@Z", target = 0x004142A0 },
   { offset = 0x28, type = "REL32", symbol = "?forward_color_45ffc0@NativePolygonColorFields@th20@@QAEXPBUPackedColor@2@@Z", target = 0x0045FFC0 },
-  { offset = 0x40, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
+  { offset = 0x40, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0DN@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
   { offset = 0x47, type = "REL32", symbol = "??4PackedColor@th20@@QAEII@Z", target = 0x0045D650 },
   { offset = 0x5C, type = "DIR32", symbol = "?native_polygon_radius32@th20@@3MB", target = 0x0056CD94 },
   { offset = 0x6D, type = "REL32", symbol = "?forward_radius_45ffa0@NativePolygonRadiusFields@th20@@QAEXPBM@Z", target = 0x0045FFA0 },
@@ -25497,8 +25497,8 @@ target_address = 0x0045F5E0
 size = 140
 relocations = [
   { offset = 0x13, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
-  { offset = 0x28, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x33, type = "REL32", symbol = "?end@NativePolygonSegmentArray@th20@@QAEPAUNativePolygonSegmentSlot@2@XZ", target = 0x0045FD40 },
+  { offset = 0x28, type = "REL32", symbol = "?_Unchecked_begin@?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEPAUNativePolygonSegmentSlot@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x33, type = "REL32", symbol = "?_Unchecked_end@?$array@UNativePolygonSegmentSlot@th20@@$02@std@@QAEPAUNativePolygonSegmentSlot@th20@@XZ", target = 0x0045FD40 },
   { offset = 0x5D, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
   { offset = 0x69, type = "REL32", symbol = "?update_polygon_dynamics_45f670@NativePolygonSegmentSlot@th20@@QAEXM@Z", target = 0x0045F670 },
   { offset = 0x82, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
@@ -26013,7 +26013,7 @@ target_address = 0x0045F3C0
 size = 60
 relocations = [
   { offset = 0xB, type = "REL32", symbol = "??0?$array@UVector2@th20@@$0DN@@std@@QAE@XZ", target = 0x0045F260 },
-  { offset = 0x19, type = "REL32", symbol = "??0?$array@UAnimationHandle@th20@@$0DN@@std@@QAE@XZ", target = 0x0045F210 },
+  { offset = 0x19, type = "REL32", symbol = "??0?$array@UPackedColor@th20@@$0DN@@std@@QAE@XZ", target = 0x0045F210 },
   { offset = 0x2E, type = "REL32", symbol = "_memset", target = 0x00544760 },
 ]
 
@@ -26022,15 +26022,15 @@ relocations = [
 source = "src/AnimationPolygonSegmentArrayCtor78.cpp"
 object = "build/core906-canonical/AnimationPolygonSegmentArrayCtor78.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["std::array<th20::AnimationHandle,61>::array"]
-symbol = "??0?$array@UAnimationHandle@th20@@$0DN@@std@@QAE@XZ"
+functions = ["std::array<th20::PackedColor,61>::array"]
+symbol = "??0?$array@UPackedColor@th20@@$0DN@@std@@QAE@XZ"
 target_address = 0x0045F210
 size = 75
 compare_size = 80
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0?$array@UAnimationHandle@th20@@$0DN@@std@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0?$array@UPackedColor@th20@@$0DN@@std@@QAE@XZ", target = 0x00567600 },
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x27, type = "DIR32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x27, type = "DIR32", symbol = "??0PackedColor@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
 ]
 

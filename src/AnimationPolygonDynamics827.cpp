@@ -17,23 +17,14 @@ namespace th20 {
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 
-struct NativePolygonGeometryView {
-    std::array<Vector2, 61> perimeter;
-    std::array<AnimationHandle, 61> color_handles;
-    std::array<float, 62> radius;
-};
-static_assert(sizeof(NativePolygonGeometryView) == sizeof(NativePolygonSegmentSlot));
-static_assert(offsetof(NativePolygonGeometryView, color_handles) == 0x1E8);
-static_assert(offsetof(NativePolygonGeometryView, radius) == 0x2DC);
-
 void NativePolygonSegmentSlot::update_polygon_dynamics_45f670(float limit) {
-    reinterpret_cast<NativePolygonGeometryView*>(this)->radius[0] = 0.0f;
-    const float first_radius = reinterpret_cast<NativePolygonGeometryView*>(this)->radius[0];
-    Vector3* const initial_point = reinterpret_cast<Vector3*>(&reinterpret_cast<NativePolygonGeometryView*>(this)->perimeter[0]);
+    radius[0] = 0.0f;
+    const float first_radius = radius[0];
+    Vector3* const initial_point = reinterpret_cast<Vector3*>(&perimeter[0]);
     polar(*initial_point, 0.0f, first_radius);
 
     // Native std::views::drop(1) visits radii 1..61, with COMISS bounds.
-    for (float& current_radius : reinterpret_cast<NativePolygonGeometryView*>(this)->radius | std::views::drop(1)) {
+    for (float& current_radius : radius | std::views::drop(1)) {
         current_radius += progress_random.signed_unit() * native_two;
         if (current_radius > limit + native_four) {
             current_radius = limit + native_four;
@@ -45,13 +36,13 @@ void NativePolygonSegmentSlot::update_polygon_dynamics_45f670(float limit) {
     std::int32_t index = 1;
     Angle angle(0.0f);
     // This second native drop view visits vertices 1..60.
-    for (Vector2& vertex : reinterpret_cast<NativePolygonGeometryView*>(this)->perimeter | std::views::drop(1)) {
+    for (Vector2& vertex : perimeter | std::views::drop(1)) {
         polar(*reinterpret_cast<Vector3*>(&vertex),
-              static_cast<float>(angle), reinterpret_cast<NativePolygonGeometryView*>(this)->radius[index]);
+              static_cast<float>(angle), radius[index]);
         angle += (native_pi * native_two) / native_fifty_nine;
         ++index;
     }
     // The original explicitly duplicates point 1 into the closure point 60.
-    reinterpret_cast<NativePolygonGeometryView*>(this)->perimeter[60] = reinterpret_cast<NativePolygonGeometryView*>(this)->perimeter[1];
+    perimeter[60] = perimeter[1];
 }
 } // namespace th20

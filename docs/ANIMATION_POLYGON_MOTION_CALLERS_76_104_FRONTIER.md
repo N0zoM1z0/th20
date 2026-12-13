@@ -122,3 +122,7 @@ scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_mo
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
+
+## Superseding owner recovery
+
+The borrowed Motion receiver has been removed in favor of the actual polygon segment arrays; see [Polygon segment array owners](POLYGON_SEGMENT_ARRAY_OWNERS.md). The 76-byte caller remains exact and the typed outline still emits 102 of the native 104 bytes.

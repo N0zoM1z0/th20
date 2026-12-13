@@ -4,13 +4,15 @@
 // the actual segment-array and color-cell array subobjects; only their
 // corresponding compiler-generated std::array methods earn native unit credit.
 #include "NativePolygonMotionGroup.hpp"
-#include "AnimationHandle.hpp"
+#include "EffectParameters.hpp"
 #include <array>
 #include <memory>
 namespace th20 {
-NativePolygonSegmentArray::NativePolygonSegmentArray() : segments() {}
+void construct_polygon_segments(std::array<NativePolygonSegmentSlot,3>& segments) {
+    std::construct_at(&segments);
+}
 
-void construct_polygon_color_cells_45f210(std::array<AnimationHandle,61>& cells) {
+void construct_polygon_color_cells_45f210(std::array<PackedColor,61>& cells) {
     std::construct_at(&cells);
 }
 } // namespace th20

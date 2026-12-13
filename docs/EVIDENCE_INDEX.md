@@ -2299,3 +2299,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Screen flash exact expression](SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md) — natural unsigned conversion and complete callback.
 
 - [WAV chunk traversal](SOUND_WAVE_CHUNK_EXACT.md) — actual byte-header offsets and complete scanner.
+
+- [Polygon segment array owners](POLYGON_SEGMENT_ARRAY_OWNERS.md) — actual Vector2/PackedColor/float arrays, real group array accessors and constructors; 48/48 affected exact units preserved, typed outline remains nonexact.

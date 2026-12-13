@@ -1280,11 +1280,11 @@ th20::NativeAnimationCornerProjector::project_rotated_corners_43ef20,0x0043EF20,
 th20::Vector2::operator*=,0x00439910,function
 th20::Vector2::operator+=,0x00439960,function
 th20::AnimationDrawDetailedOwner::draw_polygon_outline_43d370,0x0043D370,function
-th20::NativeMotionPolygonOwner::draw_polygon_fan_45fb10,0x0045FB10,function
-th20::NativeMotionPolygonOwner::draw_polygon_outline_45faa0,0x0045FAA0,function
+th20::NativePolygonSegmentSlot::draw_polygon_fan_45fb10,0x0045FB10,function
+th20::NativePolygonSegmentSlot::draw_polygon_outline_45faa0,0x0045FAA0,function
 th20::NativePolygonMotionGroup::draw,0x0045F9B0,function
-th20::NativePolygonSegmentArray::at,0x0045F400,function
-th20::NativePolygonSegmentArray::end,0x0045FD40,function
+"std::array<th20::NativePolygonSegmentSlot,3>::operator[]",0x0045F400,function
+"std::array<th20::NativePolygonSegmentSlot,3>::_Unchecked_end",0x0045FD40,function
 th20::NativePolygonMotionGroup::configure_group_45fb60,0x0045FB60,function
 th20::NativePolygonSegmentSlot::initialize_palette_45fc90,0x0045FC90,function
 th20::NativePolygonColorFields::forward_color_45ffc0,0x0045FFC0,function
@@ -1332,7 +1332,7 @@ th20::native_polygon_std_range_00460000,0x00460000,function
 th20::native_polygon_std_range_00460020,0x00460020,function
 "th20::DiagnosticAllocator::allocate_object<NativePolygonMotionGroup,Animation*>",0x0045F0A0,function
 th20::NativePolygonSegmentSlot::NativePolygonSegmentSlot,0x0045F3C0,function
-"std::array<th20::AnimationHandle,61>::array",0x0045F210,function
+"std::array<th20::PackedColor,61>::array",0x0045F210,function
 "std::array<th20::NativePolygonSegmentSlot,3>::array",0x0045F2B0,function
 th20::NativePolygonMotionGroup::NativePolygonMotionGroup(Animation*),0x0045F340,function
 th20::NativePolygonMotionGroup::scalar_deleting_destructor,0x0045F5A0,function

@@ -1,0 +1,11 @@
+# Polygon segment array owners
+
+The native polygon segment has stride `0x3D4`: 61 `Vector2` perimeter points at offset zero, 61 `PackedColor` values at `0x1E8`, and 62 float radii at `0x2DC`. The three-segment motion group contains the actual `std::array<NativePolygonSegmentSlot,3>`. The previous Motion receiver and Vector3/color-handle views described folded code addresses rather than these object types.
+
+Independent source comparisons established the complete 22-byte `std::array<PackedColor,61>::operator[]` body at `0x00414580`, the 14-byte `std::array<Vector2,61>::data()` body at `0x0040BDA0`, and the same 14-byte body for the group array's `_Unchecked_begin`. The actual group index and end accessors match the 23-byte body at `0x0045F400` and 19-byte body at `0x0045FD40`. The default PackedColor constructor matches the folded four-byte-element constructor at `0x00425CC0`. The color array construction at `0x0045F210` is therefore an array of PackedColor, not animation handles. It retains compiler provenance and the original five following alignment bytes. The three-segment array constructor retains its original 78-byte body and five following alignment bytes.
+
+Production code uses these typed members for the 827-byte dynamics, 76-byte fan, 120-byte palette, 140-byte tick, 233-byte draw and 296-byte configuration methods. The group constructor and allocator continue to match. Existing color/radius forwarding interfaces remain separate; this is not a claim that all renderer type recovery is finished.
+
+Two scoped cold replays of eight affected canonical objects passed all 48 units (41/41 and 7/7). The native immutable PE witnesses for the motion callers, segment construction, group configuration/tick, dynamics, group constructor and factory pass independently. The typed 104-byte outline caller still emits 102 bytes with the pinned compiler: its original ESI register lifetime remains unresolved. It is source-present, not exact. The migration does not add authored-byte credit or split a folded physical head.
+
+Private compiler controls and replay logs: `.analysis/gptweb-last-origin-exact/polygon-migration/`. The maintained source and canonical bindings are the reproducible artifacts.

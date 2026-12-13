@@ -1278,11 +1278,11 @@ th20::NativeAnimationCornerProjector::project_rotated_corners_43ef20
 th20::Vector2::operator*=
 th20::Vector2::operator+=
 th20::AnimationDrawDetailedOwner::draw_polygon_outline_43d370
-th20::NativeMotionPolygonOwner::draw_polygon_fan_45fb10
-th20::NativeMotionPolygonOwner::draw_polygon_outline_45faa0
+th20::NativePolygonSegmentSlot::draw_polygon_fan_45fb10
+th20::NativePolygonSegmentSlot::draw_polygon_outline_45faa0
 th20::NativePolygonMotionGroup::draw
-th20::NativePolygonSegmentArray::at
-th20::NativePolygonSegmentArray::end
+"std::array<th20::NativePolygonSegmentSlot,3>::operator[]"
+"std::array<th20::NativePolygonSegmentSlot,3>::_Unchecked_end"
 th20::NativePolygonMotionGroup::configure_group_45fb60
 th20::NativePolygonSegmentSlot::initialize_palette_45fc90
 th20::NativePolygonColorFields::forward_color_45ffc0
@@ -1330,7 +1330,7 @@ th20::native_polygon_std_range_00460000
 th20::native_polygon_std_range_00460020
 "th20::DiagnosticAllocator::allocate_object<NativePolygonMotionGroup,Animation*>"
 th20::NativePolygonSegmentSlot::NativePolygonSegmentSlot
-"std::array<th20::AnimationHandle,61>::array"
+"std::array<th20::PackedColor,61>::array"
 "std::array<th20::NativePolygonSegmentSlot,3>::array"
 th20::NativePolygonMotionGroup::NativePolygonMotionGroup(Animation*)
 th20::NativePolygonMotionGroup::scalar_deleting_destructor
