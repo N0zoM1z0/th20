@@ -3704,3 +3704,6 @@ th20::scene_resources::initialize_hud
 th20::scene_resources::release_hud
 th20::front_resource_worker::dynamic_initializer
 th20::front_resource_worker::dynamic_atexit
+th20::Animation::scalar_deleting_destructor
+std::destroy_at<th20::Animation>
+th20::DiagnosticAllocator::release_object<Animation>

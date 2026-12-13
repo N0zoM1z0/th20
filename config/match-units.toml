@@ -83173,3 +83173,47 @@ relocations = [
   { offset = 0x4, type = "DIR32", symbol = "?front_resource_worker@th20@@3VWorker@1@A", target = 0x5c4a04 },
   { offset = 0x9, type = "REL32", symbol = "??1Worker@th20@@QAE@XZ", target = 0x40b980 },
 ]
+
+[units.animation_scalar_delete]
+source = "src/AnimationPoolRelease308.cpp"
+object = "build/gpt61-player-state-canonical/AnimationPoolRelease308.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::scalar_deleting_destructor"]
+symbol = "??_GAnimation@th20@@QAEPAXI@Z"
+target_address = 0x00449790
+size = 49
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??1Animation@th20@@QAE@XZ", target = 0x449370 },
+  { offset = 0x21, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x54278d },
+]
+
+[units.animation_destroy_at]
+source = "src/AnimationPoolRelease308.cpp"
+object = "build/gpt61-player-state-canonical/AnimationPoolRelease308.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::destroy_at<th20::Animation>"]
+symbol = "??$destroy_at@VAnimation@th20@@@std@@YAXQAVAnimation@th20@@@Z"
+target_address = 0x00447860
+size = 16
+relocations = [
+  { offset = 0x9, type = "REL32", symbol = "??_GAnimation@th20@@QAEPAXI@Z", target = 0x449790 },
+]
+
+[units.animation_release_object]
+source = "src/AnimationPoolRelease308.cpp"
+object = "build/gpt61-player-state-canonical/AnimationPoolRelease308.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::release_object<Animation>"]
+symbol = "??$release_object@VAnimation@th20@@@DiagnosticAllocator@th20@@QAEXPAVAnimation@1@@Z"
+target_address = 0x00447410
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VAnimation@th20@@@std@@YAXQAVAnimation@th20@@@Z", target = 0x447860 },
+  { offset = 0x2a, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x5c0240 },
+  { offset = 0x2f, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x40c310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x40b730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x5429fc },
+  { offset = 0x4c, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x40b900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]

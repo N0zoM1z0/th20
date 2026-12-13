@@ -2129,3 +2129,6 @@ address,name,module,confidence,evidence
 0x004B6560,th20::scene_resources::release_hud,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
 0x0040A9C0,th20::front_resource_worker::dynamic_initializer,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
 0x0056B3E0,th20::front_resource_worker::dynamic_atexit,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
+0x00449790,th20::Animation::scalar_deleting_destructor,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
+0x00447860,std::destroy_at<th20::Animation>,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
+0x00447410,th20::DiagnosticAllocator::release_object<Animation>,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md

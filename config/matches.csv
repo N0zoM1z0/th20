@@ -3125,3 +3125,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00530370,StoneGreenReimu2Inf::unfocused_offset,384,matching,100.00,stone_option_unfocused_offset,docs/STONE_OPTION_OFFSET_EXACT.md; locked MSVC and complete canonical relocation replay
 0x004B5900,th20::scene_resources::initialize_hud,17,matching,100.00,front_resource_initialize,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004B6560,th20::scene_resources::release_hud,30,matching,100.00,front_resource_release,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00447410,th20::DiagnosticAllocator::release_object<Animation>,97,matching,100.00,animation_release_object,docs/ANIMATION_SCALAR_RELEASE.md; locked MSVC and complete canonical relocation replay
