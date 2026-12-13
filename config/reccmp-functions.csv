@@ -3319,3 +3319,10 @@ th20::Animation::sprite_texture_index,0x004E6740,function
 th20::Player::restore_replay_position,0x0050A430,function
 th20::Player::restore_replay_focus,0x0050A410,function
 th20::Player::reset_position_history,0x0050A340,function
+th20::ReplayRecord::enable,0x00508F70,function
+th20::ReplayRecord::disable,0x00509DD0,function
+th20::ReplayStageSlot::begin_playback,0x00509DA0,function
+th20::ReplayRecord::clear_playback_stopped,0x0050A3C0,function
+th20::ReplayRecord::release_stage_chunks,0x00509FA0,function
+th20::DiagnosticAllocator::release_object<ReplayInputChunk>,0x00506F10,function
+th20::ReplayInputChunk::~ReplayInputChunk,0x00507A80,function

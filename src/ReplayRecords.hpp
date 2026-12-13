@@ -96,6 +96,7 @@ public:
     std::uint8_t* auxiliary_cursor;
     IntrusiveLink<ReplayInputChunk> link;
     ReplayInputChunk();
+    ~ReplayInputChunk();
     std::int32_t button_count();
     std::int32_t buttons_size();
     std::int32_t auxiliary_size();
@@ -120,6 +121,7 @@ struct ReplayStageSlot {
     std::int32_t field_14;
     std::uint8_t unresolved_link[0x14];
     void reset_cursors();
+    void begin_playback();
 };
 static_assert(sizeof(ReplayStageSlot) == 0x2C);
 
@@ -151,6 +153,10 @@ struct ReplayRecord : TaskInfo {
     const char* source_path();
     std::int32_t read_file(const char* filename);
     std::int32_t initialize(std::int32_t mode, const char* filename);
+    void enable() override;
+    void disable() override;
+    void release_stage_chunks(std::int32_t stage_index);
+    void clear_playback_stopped();
     std::uint32_t playback_stopped();
     void mark_playback_stopped();
     std::int32_t play_frame();

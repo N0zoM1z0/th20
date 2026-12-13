@@ -74801,3 +74801,137 @@ relocations = [
   { offset = 0x38, type = "REL32", symbol = "?fixed_position_ref@Player@th20@@QAEAAUIntPoint@2@XZ", target = 0x004FF690 },
   { offset = 0x5A, type = "REL32", symbol = "?at@?$PlayerValues@UIntPoint@th20@@$0CB@@th20@@QAEAAUIntPoint@2@H@Z", target = 0x0045D670 },
 ]
+
+[units.replay_enable]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayRecord::enable"]
+symbol = "?enable@ReplayRecord@th20@@UAEXXZ"
+target_address = 0x00508F70
+size = 598
+relocations = [
+  { offset = 0x31, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x4C, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x61, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
+  { offset = 0x70, type = "DIR32", symbol = "?process_button_states@th20@@3PAUInputButtonState@1@A", target = 0x005B88B0 },
+  { offset = 0x75, type = "REL32", symbol = "?reset_replay@InputButtonState@th20@@QAEXXZ", target = 0x005091D0 },
+  { offset = 0x91, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x96, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0x9F, type = "REL32", symbol = "??A?$array@PAUReplayStageState@th20@@$07@std@@QAEAAPAUReplayStageState@th20@@I@Z", target = 0x00414580 },
+  { offset = 0xA9, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xAE, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0xB7, type = "REL32", symbol = "?release_stage_chunks@ReplayRecord@th20@@QAEXH@Z", target = 0x00509FA0 },
+  { offset = 0xBC, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xC1, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0xCA, type = "REL32", symbol = "?append_chunk@ReplayRecord@th20@@QAEPAV?$IntrusiveLink@VReplayInputChunk@th20@@@2@H@Z", target = 0x0050A2E0 },
+  { offset = 0xD8, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0xEE, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0xF8, type = "REL32", symbol = "?fixed_position_ref@Player@th20@@QAEAAUIntPoint@2@XZ", target = 0x004FF690 },
+  { offset = 0x10D, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x117, type = "REL32", symbol = "?focused_mode@Player@th20@@QAE_NXZ", target = 0x004FF5E0 },
+  { offset = 0x14F, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x154, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0x15D, type = "REL32", symbol = "??A?$array@UReplayStageSlot@th20@@$07@std@@QAEAAUReplayStageSlot@th20@@I@Z", target = 0x00486E30 },
+  { offset = 0x168, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x16D, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0x18E, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
+  { offset = 0x1A4, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1B9, type = "REL32", symbol = "?restore_replay_position@Player@th20@@QAEXABUIntPoint@2@@Z", target = 0x0050A430 },
+  { offset = 0x1C0, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1E6, type = "REL32", symbol = "?restore_replay_focus@Player@th20@@QAE_N_N@Z", target = 0x0050A410 },
+  { offset = 0x1ED, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x1F7, type = "REL32", symbol = "?reset_position_history@Player@th20@@QAEXXZ", target = 0x0050A340 },
+  { offset = 0x207, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x20C, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0x215, type = "REL32", symbol = "??A?$array@UReplayStageSlot@th20@@$07@std@@QAEAAUReplayStageSlot@th20@@I@Z", target = 0x00486E30 },
+  { offset = 0x21C, type = "REL32", symbol = "?begin_playback@ReplayStageSlot@th20@@QAEXXZ", target = 0x00509DA0 },
+  { offset = 0x223, type = "REL32", symbol = "?player@th20@@YAPAVPlayer@1@H@Z", target = 0x00460830 },
+  { offset = 0x233, type = "REL32", symbol = "?rebuild_option_animations@Player@th20@@QAEXH@Z", target = 0x004FACA0 },
+  { offset = 0x23B, type = "REL32", symbol = "?clear_playback_stopped@ReplayRecord@th20@@QAEXXZ", target = 0x0050A3C0 },
+]
+
+[units.replay_disable]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayRecord::disable"]
+symbol = "?disable@ReplayRecord@th20@@UAEXXZ"
+target_address = 0x00509DD0
+size = 59
+relocations = [
+  { offset = 0x1D, type = "REL32", symbol = "?disable@FunctionChainNode@th20@@QAEXXZ", target = 0x004127F0 },
+  { offset = 0x32, type = "REL32", symbol = "?disable@FunctionChainNode@th20@@QAEXXZ", target = 0x004127F0 },
+]
+
+[units.replay_stage_begin_playback]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayStageSlot::begin_playback"]
+symbol = "?begin_playback@ReplayStageSlot@th20@@QAEXXZ"
+target_address = 0x00509DA0
+size = 44
+relocations = [
+]
+
+[units.replay_clear_playback_stopped]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayRecord::clear_playback_stopped"]
+symbol = "?clear_playback_stopped@ReplayRecord@th20@@QAEXXZ"
+target_address = 0x0050A3C0
+size = 32
+relocations = [
+]
+
+[units.replay_release_stage_chunks]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayRecord::release_stage_chunks"]
+symbol = "?release_stage_chunks@ReplayRecord@th20@@QAEXH@Z"
+target_address = 0x00509FA0
+size = 85
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "?next_value@?$IntrusiveLink@VReplayInputChunk@th20@@@th20@@QAEPAV12@XZ", target = 0x0040FF90 },
+  { offset = 0x26, type = "REL32", symbol = "?next_value@?$IntrusiveLink@VReplayInputChunk@th20@@@th20@@QAEPAV12@XZ", target = 0x0040FF90 },
+  { offset = 0x31, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VReplayInputChunk@th20@@@th20@@QAEPAVReplayInputChunk@2@XZ", target = 0x0040C300 },
+  { offset = 0x3E, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x43, type = "REL32", symbol = "??$release_object@VReplayInputChunk@th20@@@DiagnosticAllocator@th20@@QAEXPAVReplayInputChunk@1@@Z", target = 0x00506F10 },
+]
+
+[units.replay_release_input_chunk]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::DiagnosticAllocator::release_object<ReplayInputChunk>"]
+symbol = "??$release_object@VReplayInputChunk@th20@@@DiagnosticAllocator@th20@@QAEXPAVReplayInputChunk@1@@Z"
+target_address = 0x00506F10
+size = 97
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x20, type = "REL32", symbol = "??$destroy_at@VReplayInputChunk@th20@@@std@@YAXQAVReplayInputChunk@th20@@@Z", target = 0x00507220 },
+  { offset = 0x2A, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
+  { offset = 0x2F, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
+  { offset = 0x38, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
+  { offset = 0x41, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x005429FC },
+  { offset = 0x4C, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
+  { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]
+
+[units.replay_input_chunk_destruct]
+source = "src/ReplayActivation.cpp"
+object = "build/gptweb-replay-lifetime/ReplayActivation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/sdl", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/source-charset:utf-8", "/execution-charset:.932"]
+functions = ["th20::ReplayInputChunk::~ReplayInputChunk"]
+symbol = "??1ReplayInputChunk@th20@@QAE@XZ"
+target_address = 0x00507A80
+size = 68
+compare_size = 73
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1ReplayInputChunk@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x30, type = "REL32", symbol = "?detach@?$IntrusiveLink@VReplayInputChunk@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
+]

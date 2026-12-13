@@ -19,7 +19,10 @@ and auxiliary writer (109). The clock getter folds into an existing body.
 
 The [Replay result transition](REPLAY_RESULT_TRANSITION.md) now closes
 the playback terminator's result-menu and panel path and six helper
-bodies (1,113 bytes). Replay enable/lifetime is still open.
+bodies (1,113 bytes). The [Replay activation](REPLAY_ACTIVATION.md) now
+matches the 598-byte virtual enable entry, disable and chunk retirement.
+The [Player replay state](PLAYER_REPLAY_STATE.md) members match as well.
+The global ReplayInf RTTI and full task lifetime remain open.
 
 ## Next native work
 
@@ -29,7 +32,7 @@ bodies (1,113 bytes). Replay enable/lifetime is still open.
   for the proof and the broader Enemy/EnemyID and `std::function` migration.
 - `.analysis/gpt62-player-load/next-owner.md` has the matched 1,620-byte
   `PlayerInf` initializer and lifetime; its global-owner alias affects shared
-  declarations. `.analysis/gpt62-replay-read/next-owner.md` has the open replay enable/lifetime path at `0x00508F70`.
+  declarations. `.analysis/gpt62-replay-read/next-owner.md` has the remaining replay task lifetime path.
 - The [open backlog](RE_OPEN_BOSS_BACKLOG.md) lists remaining large bodies and
   actual blockers. Use the [evidence index](EVIDENCE_INDEX.md) to find earlier
   proofs, and `config/matches.csv` and `config/match-units.toml` for live credit.

@@ -3317,3 +3317,10 @@ th20::Animation::sprite_texture_index
 th20::Player::restore_replay_position
 th20::Player::restore_replay_focus
 th20::Player::reset_position_history
+th20::ReplayRecord::enable
+th20::ReplayRecord::disable
+th20::ReplayStageSlot::begin_playback
+th20::ReplayRecord::clear_playback_stopped
+th20::ReplayRecord::release_stage_chunks
+th20::DiagnosticAllocator::release_object<ReplayInputChunk>
+th20::ReplayInputChunk::~ReplayInputChunk

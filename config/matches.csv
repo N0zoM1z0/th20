@@ -2766,3 +2766,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0050A430,th20::Player::restore_replay_position,107,matching,100.00,player_restore_replay_position,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
 0x0050A410,th20::Player::restore_replay_focus,29,matching,100.00,player_restore_replay_focus,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
 0x0050A340,th20::Player::reset_position_history,114,matching,100.00,player_reset_position_history,docs/PLAYER_REPLAY_STATE.md; locked MSVC and complete canonical relocation replay
+0x00508F70,th20::ReplayRecord::enable,598,matching,100.00,replay_enable,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00509DD0,th20::ReplayRecord::disable,59,matching,100.00,replay_disable,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00509DA0,th20::ReplayStageSlot::begin_playback,44,matching,100.00,replay_stage_begin_playback,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x0050A3C0,th20::ReplayRecord::clear_playback_stopped,32,matching,100.00,replay_clear_playback_stopped,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00509FA0,th20::ReplayRecord::release_stage_chunks,85,matching,100.00,replay_release_stage_chunks,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00506F10,th20::DiagnosticAllocator::release_object<ReplayInputChunk>,97,matching,100.00,replay_release_input_chunk,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
+0x00507A80,th20::ReplayInputChunk::~ReplayInputChunk,68,matching,100.00,replay_input_chunk_destruct,docs/REPLAY_ACTIVATION.md; locked MSVC and complete canonical relocation replay
