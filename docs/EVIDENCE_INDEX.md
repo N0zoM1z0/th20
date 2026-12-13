@@ -2237,3 +2237,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Typed gameplay leaf origins](ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md) — game call and RTTI-slot evidence for existing strict units.
 
 - [CRT conversion partitions](ORIGIN_CRT_CONVERSION_PARTITIONS_REVIEW.md) — corrected overlapping floating conversion and wide input dispatch.
+
+- [Remaining typed STL and CRT owners](ORIGIN_STL_REMAINING_TYPED_OWNERS_REVIEW.md): complete SDK contributions and original error-category RTTI slots.
