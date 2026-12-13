@@ -787,7 +787,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004240C0,authored,Screen,authored,high,CORE/RECON-1127; docs/SCREEN_FADE_OUT_UPDATE_180_STRICT_EXACT.md; callback registered by the native ScreenInf initialization switch
 0x00424180,authored,Screen,authored,high,CORE/RECON-1128; docs/SCREEN_HOLD_UPDATE_221_STRICT_EXACT.md; callback registered by the native ScreenInf initialization switch
 0x00424260,authored,Screen,authored,high,CORE/RECON-1129; docs/SCREEN_FADE_IN_UPDATE_239_STRICT_EXACT.md; callback registered by the native ScreenInf initialization switch
-0x00424350,authored,Screen,authored,high,"docs/ORIGIN_GAME_OPERATIONS_AND_D3DX_IDENTITY_REVIEW.md; original Screen initializer case 4 registers this complete 264-byte flash callback; native Timer and Screen state operations; origin only, remaining SSE codegen difference."
+0x00424350,authored,Screen,authored,high,docs/SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x00424460,authored,Screen,authored,high,CORE/RECON-1130; docs/SCREEN_SOLID_UPDATE_82_STRICT_EXACT.md; callback registered by the native ScreenInf initialization switch
 0x004244C0,authored,Screen,authored,high,"GPTWEB/SCREEN-ENVELOPE; original ScreenInf mode-0 callback registration at 0x00423DCC and independent Timer, RNG and Graphics owners; complete locked compiler replay"
 0x004249F0,authored,Screen,authored,high,"CORE/RECON-1139; docs/SCREEN_SHAKE_UPDATE_1040_SOURCE_RECONSTRUCTION.md; native immutable SHA-256, five E8 destinations and 35 PE HIGHLOW fields independently verified"

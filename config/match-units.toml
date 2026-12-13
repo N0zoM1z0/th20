@@ -84073,3 +84073,20 @@ target_address = 0x0052C190
 size = 19
 relocations = [
 ]
+
+[units.screen_update_flash_264]
+source = "src/ScreenFlashUpdate264.cpp"
+object = "build/gptweb-last-origin-exact/screen/ScreenFlashUpdate264.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::screen_update_flash_424350"]
+symbol = "?screen_update_flash_424350@th20@@YAHPAX@Z"
+target_address = 0x00424350
+size = 264
+relocations = [
+  { offset = 0x1a, type = "DIR32", symbol = "?native_screen_stopped_5ba518@th20@@3HA", target = 0x5ba518 },
+  { offset = 0x3f, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x423560 },
+  { offset = 0x51, type = "REL32", symbol = "?fraction@Timer@th20@@QBEMXZ", target = 0x423bd0 },
+  { offset = 0x73, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x56cdd0 },
+  { offset = 0xe7, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
+  { offset = 0xfb, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x423540 },
+]

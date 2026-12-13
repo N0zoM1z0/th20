@@ -2295,3 +2295,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Title replay array end correction](TITLE_REPLAY_ARRAY_ORIGIN_CORRECTION.md) — actual SDK end accessor and original destructor call.
 
 - [Actual Card progress-record owner](CARD_PROGRESS_RECORD_OWNER.md) — typed record counters, real array and four complete game callers.
+
+- [Screen flash exact expression](SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md) — natural unsigned conversion and complete callback.

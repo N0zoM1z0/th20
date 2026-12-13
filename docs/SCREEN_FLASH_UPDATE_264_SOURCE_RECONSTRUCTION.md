@@ -31,3 +31,17 @@ and two data relocations. It is not yet whole-function exact: the remaining
 difference is the SSE register/temporary order around fraction/alpha
 multiplication. It is recorded as `reconstructed`, with zero exact-byte
 credit and no strict match unit. No assembly or hand padding is used.
+
+## Exact natural conversion
+
+The former explicit conversion table and volatile fraction temporary are
+unnecessary. The direct expression multiplies the Timer fraction by
+static_cast<float>(alpha), divides by the signed duration converted to
+float, truncates to int and subtracts from alpha. MSVC generates the
+unsigned-to-double correction table access and the original evaluation
+order automatically. Both precise and strict profiles match ordinary
+bytes; the maintained precise profile matches all 264 bytes with the four
+Timer calls and two previously anchored data references. The 16-byte
+conversion table at 0x0056CDD0 already has independent canonical
+__xmm@41f00000000000000000000000000000 bindings. No explicit lookup or
+temporary is required. Private controls: .analysis/gptweb-last-origin-exact/screen.
