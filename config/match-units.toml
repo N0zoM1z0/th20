@@ -84102,3 +84102,47 @@ size = 100
 relocations = [
   { offset = 0x27, type = "REL32", symbol = "_strncmp", target = 0x54fda0 },
 ]
+
+[units.pause_cursor_any_of_peer]
+source = "src/CursorSelection.cpp"
+object = "build/gpt61-stone-menu-transition/Cursor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::any_of<Cursor exclusions> (Pause copy)"]
+symbol = "??$any_of@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@std@@YA_NV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@0V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@Z"
+target_address = 0x004E1B30
+size = 104
+relocations = [
+  { offset = 0xf, type = "REL32", symbol = "??$_Adl_verify_range@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@V12@@std@@YAXABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@0@Z", target = 0x40c6b0 },
+  { offset = 0x1b, type = "REL32", symbol = "??$_Get_unwrapped@ABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@@std@@YA?A_TABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@@Z", target = 0x4690e0 },
+  { offset = 0x2a, type = "REL32", symbol = "??$_Get_unwrapped@ABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@@std@@YA?A_TABV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@@Z", target = 0x4690e0 },
+  { offset = 0x51, type = "REL32", symbol = "??R<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@QBE@H@Z", target = 0x46b330 },
+]
+
+[units.pause_cursor_selection_excluded_peer]
+source = "src/CursorSelection.cpp"
+object = "build/gpt61-stone-menu-transition/Cursor.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Cursor::is_excluded (Pause copy)"]
+symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z"
+target_address = 0x004E1C30
+size = 122
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "??0<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@QAE@ABH@Z", target = 0x40b670 },
+  { offset = 0x31, type = "REL32", symbol = "?end@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@2@XZ", target = 0x470550 },
+  { offset = 0x51, type = "REL32", symbol = "?begin@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@2@XZ", target = 0x4702b0 },
+  { offset = 0x6d, type = "REL32", symbol = "??$any_of@V?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@std@@V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@std@@YA_NV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@H@std@@@std@@@0@0V<lambda_1>@?1??is_excluded@Cursor@th20@@QAE_NH@Z@@Z", target = 0x4e1b30 },
+]
+
+[units.pause_cursor_exclude_unsigned_peer]
+source = "src/Cursor.cpp"
+object = "build/core141-canonical/Cursor.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::Cursor::exclude(uint32_t) (Pause copy)"]
+symbol = "?exclude@Cursor@th20@@QAEXI@Z"
+target_address = 0x004E1AB0
+size = 122
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x4e1c30 },
+  { offset = 0x35, type = "REL32", symbol = "?push_back@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAEX$$QAH@Z", target = 0x4e67b0 },
+  { offset = 0x44, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x46a4d0 },
+]

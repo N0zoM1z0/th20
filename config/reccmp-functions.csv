@@ -3772,3 +3772,6 @@ StoneEnemyInf::enemy_handle_ref,0x004A0DA0,function
 DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator,0x0040B120,function
 th20::EclScriptInterpolation::EclScriptInterpolation,0x0053B4A0,function
 "std::array<ReplayInf*,100>::_Unchecked_end",0x0052C190,function
+std::any_of<Cursor exclusions> (Pause copy),0x004E1B30,function
+th20::Cursor::is_excluded (Pause copy),0x004E1C30,function
+th20::Cursor::exclude(uint32_t) (Pause copy),0x004E1AB0,function

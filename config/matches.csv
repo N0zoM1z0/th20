@@ -3233,3 +3233,5 @@ address,name,size,status,match_percent,unit,evidence
 0x0053B4A0,th20::EclScriptInterpolation::EclScriptInterpolation,44,matching,100.00,ecl_script_interpolation_ctor,docs/ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md; locked MSVC and complete canonical relocation replay
 0x00424350,th20::screen_update_flash_424350,264,matching,100.00,screen_update_flash_264,docs/SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004283B0,th20::find_wave_chunk,100,matching,100.00,sound_find_wave_chunk,docs/SOUND_WAVE_CHUNK_EXACT.md; locked MSVC and complete canonical relocation replay
+0x004E1C30,th20::Cursor::is_excluded (Pause copy),122,matching,100.00,pause_cursor_selection_excluded_peer,docs/PAUSE_CURSOR_PHYSICAL_COPIES.md; locked MSVC and complete canonical relocation replay
+0x004E1AB0,th20::Cursor::exclude(uint32_t) (Pause copy),122,matching,100.00,pause_cursor_exclude_unsigned_peer,docs/PAUSE_CURSOR_PHYSICAL_COPIES.md; locked MSVC and complete canonical relocation replay
