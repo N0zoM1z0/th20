@@ -1,0 +1,5 @@
+# Script stack frame entry
+
+`ScriptStack::enter_frame` (`0x005405B0`, 170 bytes) reserves bytes for a script frame. The signed comparison rejects a resulting byte pointer of 256 or greater, emitting `Script stack over\n` and returning -1 before changing the stack. On success it saves the old byte pointer, increases the pointer, resizes the PMR word vector when required for the saved frame-base word, pushes the old frame base with tag zero, sets the new base to the saved pointer, and returns zero. This pairs with the existing native `leave_frame` implementation. No extra bounds handling is inferred.
+
+Evidence: native disassembly and decompilation; the literal at `0x00576B24` is independently verified against the original image, and the diagnostic at `0x0040C6B0`, PMR vector size/resize and `ScriptStack::push` use the existing canonical symbol bindings. Complete 170-byte comparison includes five relocations, not merely 150 non-relocation bytes. Scoped cold replay covers the ScriptStack translation unit.

@@ -3655,3 +3655,4 @@ th20::Card::~Card
 th20::StoneEnemyController::dominant_stone_class
 th20::AsciiInf::update_text_queue
 Pbg::File::read_buffer
+th20::ScriptStack::enter_frame

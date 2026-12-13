@@ -81564,3 +81564,19 @@ relocations = [
   { offset = 0xc4, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x41f670 },
   { offset = 0xe0, type = "DIR32", symbol = "?archive_seek_start@th20@@3IA", target = 0x5767d4 },
 ]
+
+[units.script_stack_enter_frame]
+source = "src/ScriptStack.cpp"
+object = "build/core141-canonical/ScriptStack.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
+functions = ["th20::ScriptStack::enter_frame"]
+symbol = "?enter_frame@ScriptStack@th20@@QAEHH@Z"
+target_address = 0x005405B0
+size = 170
+relocations = [
+  { offset = 0x1b, type = "DIR32", symbol = "$SG77721", target = 0x576b24 },
+  { offset = 0x20, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x40c6b0 },
+  { offset = 0x48, type = "REL32", symbol = "?size@?$vector@IV?$polymorphic_allocator@I@pmr@std@@@std@@QBEIXZ", target = 0x53f750 },
+  { offset = 0x81, type = "REL32", symbol = "?resize@?$vector@IV?$polymorphic_allocator@I@pmr@std@@@std@@QAEXI@Z", target = 0x53f370 },
+  { offset = 0x95, type = "REL32", symbol = "?push@ScriptStack@th20@@QAEHHPBXD@Z", target = 0x53f260 },
+]

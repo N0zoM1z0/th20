@@ -2172,3 +2172,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [ASCII frame update](ASCII_FRAME_UPDATE_EXACT.md) — text compaction, native frame hook, pending tasks and owned EH.
 
 - [Native File buffer reader](PBG_FILE_READ_BUFFER.md) — complete 248-byte buffer allocation, virtual read/seek and cleanup.
+
+- [Script stack frame entry](SCRIPT_STACK_ENTER_FRAME.md) — native frame reservation and overflow handling.

@@ -1,4 +1,5 @@
 #include "ScriptStack.hpp"
+#include "EclDiagnostic.hpp"
 
 namespace th20 {
 
@@ -24,6 +25,22 @@ std::uint32_t& ScriptStack::local(std::int32_t byte_offset) {
         words.resize((frame_base + byte_offset) / 4 + 1);
     }
     return words[(frame_base + byte_offset) / 4];
+}
+
+int ScriptStack::enter_frame(std::int32_t byte_count) {
+    if (pointer + byte_count >= 256) {
+        ecl_diagnostic_hint("Script stack over\n");
+        return -1;
+    }
+    const auto previous = pointer;
+    pointer += byte_count;
+    if (words.size() < static_cast<std::size_t>((pointer + 4) / 4)) {
+        auto& storage = words;
+        storage.resize((pointer + 4) / 4);
+    }
+    push(4, &frame_base, 0);
+    frame_base = previous;
+    return 0;
 }
 
 int ScriptStack::leave_frame() {

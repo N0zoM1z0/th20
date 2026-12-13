@@ -2082,3 +2082,4 @@ address,name,module,confidence,evidence
 0x00513F70,th20::StoneEnemyController::dominant_stone_class,StoneEnemyController,high,docs/STONE_ENEMY_DOMINANT_CLASS.md
 0x0046B6E0,th20::AsciiInf::update_text_queue,AsciiInf,high,docs/ASCII_FRAME_UPDATE_EXACT.md
 0x00538AF0,Pbg::File::read_buffer,PbgFile,high,docs/PBG_FILE_READ_BUFFER.md
+0x005405B0,th20::ScriptStack::enter_frame,ScriptStack,high,docs/SCRIPT_STACK_ENTER_FRAME.md
