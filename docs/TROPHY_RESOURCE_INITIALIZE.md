@@ -30,3 +30,11 @@ exact; the 130-byte original is not counted toward exact progress.
 
 These are scoped contribution matches, not a runtime test or a
 whole-game build.
+
+The teardown at 0x0052E730 now matches all 62 bytes and eight relocations.
+It retires the task at the native trophy-owner global, releases animation
+slot 20, deletes the message array through the diagnostic allocator and
+clears the message pointer. The typed array deletion is byte-identical
+to the already accepted 120-byte physical allocator body at 0x0040D840;
+it is not counted a second time. The trophy notification task's own
+lifetime and callback implementation are separate frontiers.

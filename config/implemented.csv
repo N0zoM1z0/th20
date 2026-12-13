@@ -3342,3 +3342,4 @@ th20::scene_resources::initialize_trophies
 th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>
 th20::trophy_text::store_encoded
 th20::StoneEnemyController::draw_announcement
+th20::scene_resources::release_trophies
