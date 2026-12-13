@@ -84146,3 +84146,16 @@ relocations = [
   { offset = 0x35, type = "REL32", symbol = "?push_back@?$vector@HV?$polymorphic_allocator@H@pmr@std@@@std@@QAEX$$QAH@Z", target = 0x4e67b0 },
   { offset = 0x44, type = "REL32", symbol = "?is_excluded@Cursor@th20@@QAE_NH@Z", target = 0x46a4d0 },
 ]
+
+[units.enemy_controller_reset_for_stage]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["EnemyCtrlInf::reset_for_stage"]
+symbol = "?reset_for_stage@EnemyCtrlInf@@QAEHPBD@Z"
+target_address = 0x004A7040
+size = 61
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
+  { offset = 0x2a, type = "REL32", symbol = "?reset@?$IntrusiveList@VEnemyInf@@@th20@@QAEXPAVEnemyInf@@@Z", target = 0x44a640 },
+]

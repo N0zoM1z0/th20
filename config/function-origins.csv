@@ -3040,7 +3040,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004A5BA0,authored,EnemyController,authored,high,docs/ENEMY_CONTROLLER_STARTUP.md; original game callback or member and complete native body.
 0x004A5BE0,authored,EclFileLoader,authored,high,"docs/ECL_INCLUDE_RESOURCES.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_JAPANESE_DIAGNOSTICS_REVIEW.md; complete 516-byte body; game resource corruption diagnostic; original string 0x0056F610 at 0x004A5D04, call 0x004A5D0E to 0x00454150."
 0x004A5DF0,authored,SoundInfCallers,authored,high,"docs/ORIGIN_GAME_DISPLAY_SOUND_CALLERS_REVIEW.md; complete 4673-byte body; receiver 0x005BA830 loaded at 0x004A6709, call 0x004A670E to th20::SoundInf::request_effect_at at 0x00426EB0."
-0x004A7040,authored,EnemyController,authored,high,docs/ENEMY_CONTROLLER_STARTUP.md; native body and actual source implementation.
+0x004A7040,authored,Enemy,authored,high,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
 0x004A7080,authored,EnemyController,authored,high,docs/ENEMY_CONTROLLER_STARTUP.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SOURCE_LOCATIONS_REVIEW.md; complete 238-byte body; game/enemy.cpp:205 EclResourceInf at 0x004A70B2 to 0x004A2870.
 0x004A7170,authored,Enemy,authored,high,"CORE/ORIGIN-529; docs/ENEMY_MOTION_7204_EXACT_ORIGIN_AUDIT.md; independent original native Enemy ECL/Enemy state/Motion gameplay caller, complete original E8/HIGHLOW/table and source whole exact"
 0x004A7310,authored,EnemyHealth,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 65-byte enemy_health_reset body; typed native call and complete retained caller at 0x004A72C7 (enemy_state_initialize).

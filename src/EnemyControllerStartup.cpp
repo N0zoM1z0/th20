@@ -21,9 +21,11 @@ void EnemyCtrlInf::bind_player(std::int32_t index) {
     context = &session.context(player_index);
 }
 
-std::int32_t EnemyCtrlInf::reset_for_stage(const char*) {
+std::int32_t EnemyCtrlInf::reset_for_stage(const char* filename) {
     data.timer_8c = 0;
     enemies.reset(nullptr);
+    // The original clears its local filename parameter, not the caller's pointer.
+    filename = nullptr;
     return 0;
 }
 

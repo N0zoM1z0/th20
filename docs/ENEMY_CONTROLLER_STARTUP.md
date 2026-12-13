@@ -23,3 +23,14 @@ controller allocation instance currently lacks the native 13-byte
 compiler preclear, so its 60-byte contribution also remains nonexact.
 The subsequent [native lifecycle checkpoint](ENEMY_CONTROLLER_LIFETIME.md)
 closes the global owner, allocation and complete destructor.
+
+## Stage reset
+
+The 61-byte reset_for_stage at 0x004A7040 resets the timer and the
+intrusive sentinel, then explicitly writes zero to its incoming
+filename parameter slot at +0x2e before returning zero. The native
+store is to the local copy of the real parameter, not to the caller's
+string or pointer. Restoring that observed assignment yields the
+complete body and both independently bound calls, without introducing
+a synthetic local or an additional runtime operation. The source
+provider's existing units retain strict coverage.
