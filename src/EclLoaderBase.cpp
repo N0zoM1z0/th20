@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-EclLoader::EclLoader()
+EclLoader::EclLoader() noexcept
     : file_count(0), subroutine_count(0), files{}, fields_10c{} {}
 
 EclLoader::~EclLoader() = default;

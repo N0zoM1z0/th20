@@ -98,7 +98,7 @@ public:
     std::pmr::vector<EclSubroutineRecord> records;
     ScriptStack globals;
 
-    EclLoader();
+    EclLoader() noexcept;
     // Borrow writable resource buffers. These complete buffer methods have
     // semantic coverage; their compiler contributions remain nonexact.
     int append(std::uint8_t* buffer);

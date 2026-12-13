@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-EclFileLoader::EclFileLoader() : player_index(0), context(nullptr) {}
+EclFileLoader::EclFileLoader() noexcept : player_index(0), context(nullptr) {}
 
 std::int32_t EclFileLoader::load(const char* path) {
     for (auto& name : context->enemy_controller()->loaded_names) {

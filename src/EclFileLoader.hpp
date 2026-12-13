@@ -23,7 +23,7 @@ public:
     std::int32_t player_index;
     Context* context;
 
-    EclFileLoader();
+    EclFileLoader() noexcept;
     ~EclFileLoader() override = default;
     std::int32_t load(const char* path) override;
     std::int32_t include_resources(std::uint8_t* block) override;

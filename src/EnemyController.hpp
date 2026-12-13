@@ -65,6 +65,9 @@ struct EnemyController : TaskInfo {
     Enemy* create(const char* name, const EnemySpawn& parameters, Enemy* parent);
     void notify_player_death();
     std::int32_t update();
+    std::int32_t draw();
+    std::int32_t initialize(std::int32_t index, const char* filename);
+    void bind_player(std::int32_t index);
     void forget(Enemy* enemy);
     void add_field_48(std::int32_t amount);
     void set_field_50(std::uint32_t value);
@@ -84,6 +87,7 @@ struct EnemyController : TaskInfo {
 extern std::uint32_t current_enemy_generation, previous_enemy_generation;
 // Actual cdecl player/context lookup through the reconstructed process Session.
 EnemyController* enemy_controller(std::int32_t index);
+EnemyController* create_enemy_controller(std::int32_t index, const char* filename);
 // Four process script words; original global initialization remains open.
 extern std::int32_t enemy_script_globals[4];
 #if defined(_M_IX86)

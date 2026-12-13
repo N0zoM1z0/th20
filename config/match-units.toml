@@ -78041,3 +78041,120 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?update@TrophyInf@@QAEHXZ", target = 0x0052DF30 },
 ]
+
+[units.enemy_controller_initialize]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyController::initialize"]
+symbol = "?initialize@EnemyController@th20@@QAEHHPBD@Z"
+target_address = 0x004A7080
+size = 238
+relocations = [
+  { offset = 0xE, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x13, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+  { offset = 0x22, type = "REL32", symbol = "?set_enemy_controller@Context@th20@@QAEXPAUEnemyController@2@@Z", target = 0x0049C4E0 },
+  { offset = 0x2E, type = "REL32", symbol = "?bind_player@EnemyController@th20@@QAEXH@Z", target = 0x004AB8F0 },
+  { offset = 0x33, type = "DIR32", symbol = "$SG115107", target = 0x00570460 },
+  { offset = 0x39, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x3E, type = "REL32", symbol = "??$allocate_object@VEclFileLoader@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVEclFileLoader@1@PBD@Z", target = 0x004A2870 },
+  { offset = 0x5F, type = "REL32", symbol = "?bind_player@EclFileLoader@th20@@QAEXH@Z", target = 0x004AB8B0 },
+  { offset = 0x8F, type = "DIR32", symbol = "?enemy_controller_update_callback@th20@@YAHPAX@Z", target = 0x004AA1B0 },
+  { offset = 0x96, type = "REL32", symbol = "?register_update_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x00412310 },
+  { offset = 0xA8, type = "DIR32", symbol = "?enemy_controller_draw_callback@th20@@YAHPAX@Z", target = 0x004AA930 },
+  { offset = 0xAF, type = "REL32", symbol = "?register_draw_disabled@th20@@YAPAVFunctionChainNode@1@HP6AHPAX@Z0@Z", target = 0x004123B0 },
+  { offset = 0xC8, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
+]
+
+[units.enemy_controller_bind_player]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyController::bind_player"]
+symbol = "?bind_player@EnemyController@th20@@QAEXH@Z"
+target_address = 0x004AB8F0
+size = 54
+relocations = [
+  { offset = 0x1E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x0040BBC0 },
+]
+
+[units.enemy_controller_draw]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyController::draw"]
+symbol = "?draw@EnemyController@th20@@QAEHXZ"
+target_address = 0x004A5BA0
+size = 51
+relocations = [
+  { offset = 0x15, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x1A, type = "REL32", symbol = "?select_draw_layer@AnimationPoolOwner@th20@@QAEXHH@Z", target = 0x0044F3D0 },
+  { offset = 0x1F, type = "REL32", symbol = "?stone_enemy_controller@th20@@YAPAUStoneEnemyController@1@XZ", target = 0x00513DD0 },
+  { offset = 0x26, type = "REL32", symbol = "?draw_announcement@StoneEnemyController@th20@@QAEXXZ", target = 0x00512AA0 },
+]
+
+[units.enemy_controller_draw_callback]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::enemy_controller_draw_callback"]
+symbol = "?enemy_controller_draw_callback@th20@@YAHPAX@Z"
+target_address = 0x004AA930
+size = 13
+relocations = [
+  { offset = 0x7, type = "REL32", symbol = "?draw@EnemyController@th20@@QAEHXZ", target = 0x004A5BA0 },
+]
+
+[units.enemy_controller_update_callback]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::enemy_controller_update_callback"]
+symbol = "?enemy_controller_update_callback@th20@@YAHPAX@Z"
+target_address = 0x004AA1B0
+size = 146
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x15, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x1A, type = "REL32", symbol = "?update_suppressed@GameController@th20@@QBEHXZ", target = 0x00424030 },
+  { offset = 0x2A, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x45, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x4A, type = "REL32", symbol = "?animation_frozen@GameController@th20@@QBEHXZ", target = 0x00424060 },
+  { offset = 0x5B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x60, type = "REL32", symbol = "?flag_7_value@GameController@th20@@QBEEXZ", target = 0x004AB270 },
+  { offset = 0x74, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x79, type = "REL32", symbol = "?flag_19_set@GameController@th20@@QBEIXZ", target = 0x004AB2E0 },
+  { offset = 0x8C, type = "REL32", symbol = "?update@EnemyController@th20@@QAEHXZ", target = 0x004A5040 },
+]
+
+[units.enemy_controller_create]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::create_enemy_controller"]
+symbol = "?create_enemy_controller@th20@@YAPAUEnemyController@1@HPBD@Z"
+target_address = 0x004ABA70
+size = 96
+relocations = [
+  { offset = 0x5, type = "DIR32", symbol = "$SG115122", target = 0x005704F8 },
+  { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x10, type = "REL32", symbol = "??$allocate_object@UEnemyController@th20@@$$V@DiagnosticAllocator@th20@@QAEPAUEnemyController@1@PBD@Z", target = 0x004A28C0 },
+  { offset = 0x2D, type = "REL32", symbol = "?initialize@EnemyController@th20@@QAEHHPBD@Z", target = 0x004A7080 },
+  { offset = 0x4A, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x4F, type = "REL32", symbol = "??$release_object@UEnemyController@th20@@@DiagnosticAllocator@th20@@QAEXPAUEnemyController@1@@Z", target = 0x0041F7C0 },
+]
+
+[units.ecl_file_loader_allocate]
+source = "src/EnemyControllerStartup.cpp"
+object = "build/gptweb-enemy-owner/EnemyControllerStartup.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::DiagnosticAllocator::allocate_object<th20::EclFileLoader>"]
+symbol = "??$allocate_object@VEclFileLoader@th20@@$$V@DiagnosticAllocator@th20@@QAEPAVEclFileLoader@1@PBD@Z"
+target_address = 0x004A2870
+size = 73
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
+  { offset = 0x28, type = "REL32", symbol = "?__autoclassinit2@EclFileLoader@th20@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x30, type = "REL32", symbol = "??0EclFileLoader@th20@@QAE@XZ", target = 0x004A2E40 },
+]

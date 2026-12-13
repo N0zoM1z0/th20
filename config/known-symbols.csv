@@ -1886,3 +1886,12 @@ address,name,module,confidence,evidence
 0x0052F900,th20::show_ending_trophy,show_ending_trophy,high,docs/TROPHY_TASK.md
 0x0052D690,th20::DiagnosticAllocator::allocate_object<TrophyInf>,DiagnosticAllocator,high,docs/TROPHY_TASK.md
 0x0052F030,th20::trophy_update_callback,trophy_update_callback,high,docs/TROPHY_TASK.md
+0x004A7080,th20::EnemyController::initialize,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004AB8F0,th20::EnemyController::bind_player,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A5BA0,th20::EnemyController::draw,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004AA930,th20::enemy_controller_draw_callback,enemy_controller_draw_callback,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004AA1B0,th20::enemy_controller_update_callback,enemy_controller_update_callback,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004ABA70,th20::create_enemy_controller,create_enemy_controller,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A2870,th20::DiagnosticAllocator::allocate_object<th20::EclFileLoader>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A28C0,th20::DiagnosticAllocator::allocate_object<th20::EnemyController>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A7040,th20::EnemyController::reset_for_stage,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md

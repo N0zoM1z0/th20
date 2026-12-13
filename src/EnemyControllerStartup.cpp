@@ -1,0 +1,75 @@
+#include "EnemyController.hpp"
+#include "EclFileLoader.hpp"
+#include "Context.hpp"
+#include "Session.hpp"
+#include "AnimationRuntimeOwner.hpp"
+#include "FunctionChainController.hpp"
+#include "DiagnosticObjectFactories.hpp"
+#include "GameController.hpp"
+#include "WeaponStoneInfo.hpp"
+
+namespace th20 {
+
+void Context::set_enemy_controller(EnemyController* owner) { enemies = owner; }
+
+void EnemyController::bind_player(std::int32_t index) {
+    player_index = index;
+    context = &session.context(player_index);
+}
+
+std::int32_t EnemyController::reset_for_stage(const char*) {
+    data.timer_8c = 0;
+    enemies.reset(nullptr);
+    return 0;
+}
+
+std::int32_t EnemyController::draw() {
+    current_animation_pool->select_draw_layer(6, player_index);
+    stone_enemy_controller()->draw_announcement();
+    return 1;
+}
+
+std::int32_t __cdecl enemy_controller_draw_callback(void* owner) {
+    return static_cast<EnemyController*>(owner)->draw();
+}
+
+std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
+    if (!current_game_controller) return 1;
+    if (current_game_controller->update_suppressed()) return 1;
+    if ((current_game_controller->game_flags.bits >> 11) & 1u) return 1;
+    if (current_game_controller->animation_frozen()) return 1;
+    if (current_game_controller->flag_7_value()) return 1;
+    if (current_game_controller->flag_19_set()) return 1;
+    return static_cast<EnemyController*>(owner)->update();
+}
+
+std::int32_t EnemyController::initialize(std::int32_t index, const char* filename) {
+    session.context(index).set_enemy_controller(this);
+    bind_player(index);
+    loader = process_allocator->allocate_object<EclFileLoader>(
+        "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:205 EclResourceInf");
+    { static_cast<EclFileLoader*>(loader)->bind_player(index); }
+    loader->load(filename);
+    update_node = register_update_disabled(36, enemy_controller_update_callback, this);
+    draw_node = register_draw_disabled(23, enemy_controller_draw_callback, this);
+    data.timer_8c = 0;
+    data.field_88 = 99999;
+    field_c8 = 0;
+    return 0;
+}
+
+EnemyController* create_enemy_controller(std::int32_t index, const char* filename) {
+    auto* task = process_allocator->allocate_object<EnemyController>(
+        "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:420 EnemyCtrlInf");
+    if (!task) return nullptr;
+    if (task->initialize(index, filename) != 0) goto failed;
+    return task;
+failed:
+    if (task) {
+        process_allocator->release_object(task);
+        task = nullptr;
+    }
+    return nullptr;
+}
+
+} // namespace th20

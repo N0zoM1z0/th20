@@ -3459,3 +3459,12 @@ th20::ProgressSaveManager::unlock_trophy
 th20::show_ending_trophy
 th20::DiagnosticAllocator::allocate_object<TrophyInf>
 th20::trophy_update_callback
+th20::EnemyController::initialize
+th20::EnemyController::bind_player
+th20::EnemyController::draw
+th20::enemy_controller_draw_callback
+th20::enemy_controller_update_callback
+th20::create_enemy_controller
+th20::DiagnosticAllocator::allocate_object<th20::EclFileLoader>
+th20::DiagnosticAllocator::allocate_object<th20::EnemyController>
+th20::EnemyController::reset_for_stage

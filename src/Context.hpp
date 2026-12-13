@@ -54,6 +54,7 @@ struct Context {
     void set_laser_controller(LaserController* value);
     void set_bullet_controller(BulletController* value);
     EnemyController* enemy_controller();
+    void set_enemy_controller(EnemyController* owner);
     PlayerRecord* player_record();
     void set_player_record(PlayerRecord* value);
     Card* card();

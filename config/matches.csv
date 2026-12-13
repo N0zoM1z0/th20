@@ -2898,3 +2898,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0052F900,th20::show_ending_trophy,165,matching,100.00,trophy_create,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052D690,th20::DiagnosticAllocator::allocate_object<TrophyInf>,67,matching,100.00,trophy_allocate,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052F030,th20::trophy_update_callback,13,matching,100.00,trophy_update_callback,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x004A7080,th20::EnemyController::initialize,238,matching,100.00,enemy_controller_initialize,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004AB8F0,th20::EnemyController::bind_player,54,matching,100.00,enemy_controller_bind_player,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004A5BA0,th20::EnemyController::draw,51,matching,100.00,enemy_controller_draw,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004AA930,th20::enemy_controller_draw_callback,13,matching,100.00,enemy_controller_draw_callback,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004AA1B0,th20::enemy_controller_update_callback,146,matching,100.00,enemy_controller_update_callback,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004ABA70,th20::create_enemy_controller,96,matching,100.00,enemy_controller_create,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004A2870,th20::DiagnosticAllocator::allocate_object<th20::EclFileLoader>,73,matching,100.00,ecl_file_loader_allocate,docs/ENEMY_CONTROLLER_STARTUP.md; locked MSVC and complete canonical relocation replay
