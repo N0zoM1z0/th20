@@ -2183,3 +2183,5 @@ Compiler scores labelled "current" in historical entries below mean
 
 - [Stone controller creation](STONE_CONTROLLER_CREATION.md) — exact startup publication and native value initialization.
 - [Initial Front animation load](FRONT_ANIMATION_PRELOAD.md) — complete resource load and readiness protocol.
+
+- [AnimationHandle previous-file sprite operation](ANIMATION_HANDLE_PREVIOUS_FILE_SPRITE.md) — 69-byte complete member and typed Card result HUD consumers.

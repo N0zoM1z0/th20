@@ -28,7 +28,7 @@ void FrontInf::report_spell_result_4b90e0(std::int32_t mode,
             handles_94[i].retire();
             handles_94[i]=current_ascii->current_animation_file()->spawn(nullptr,i+4,-1,nullptr);
             if(remaining/divisor!=0) visible=1;
-            reinterpret_cast<NativeCardGlyphView*>(&handles_94[i])->set_digit_44bd70(remaining/divisor+0xEF);
+            handles_94[i].apply_previous_file_sprite(remaining/divisor+0xEF);
             if (!visible) {
                 reinterpret_cast<NativeCardGlyphView*>(&handles_94[i])->hide_leading_450120();
             } else {
@@ -40,12 +40,12 @@ void FrontInf::report_spell_result_4b90e0(std::int32_t mode,
         handles_94[8].retire();
         if(score>=1000000) {
             handles_94[8]=current_ascii->current_animation_file()->spawn(nullptr,0xC,-1,nullptr);
-            reinterpret_cast<NativeCardGlyphView*>(&handles_94[8])->set_digit_44bd70(0xFD);
+            handles_94[8].apply_previous_file_sprite(0xFD);
         }
         handles_94[9].retire();
         if(score>=1000) {
             handles_94[9]=current_ascii->current_animation_file()->spawn(nullptr,0xD,-1,nullptr);
-            reinterpret_cast<NativeCardGlyphView*>(&handles_94[9])->set_digit_44bd70(0xFD);
+            handles_94[9].apply_previous_file_sprite(0xFD);
         }
         field_138=1;
         handle_114=

@@ -28526,7 +28526,7 @@ relocations = [
   { offset = 0x100, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x11D, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x14C, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x164, type = "REL32", symbol = "?set_digit_44bd70@NativeCardGlyphView@th20@@QAEXH@Z", target = 0x0044BD70 },
+  { offset = 0x164, type = "REL32", symbol = "?apply_previous_file_sprite@AnimationHandle@th20@@QAEXH@Z", target = 0x0044BD70 },
   { offset = 0x183, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x18A, type = "REL32", symbol = "?hide_leading_450120@NativeCardGlyphView@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x1A4, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
@@ -28538,7 +28538,7 @@ relocations = [
   { offset = 0x215, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x230, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x24B, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x25B, type = "REL32", symbol = "?set_digit_44bd70@NativeCardGlyphView@th20@@QAEXH@Z", target = 0x0044BD70 },
+  { offset = 0x25B, type = "REL32", symbol = "?apply_previous_file_sprite@AnimationHandle@th20@@QAEXH@Z", target = 0x0044BD70 },
   { offset = 0x271, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x278, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x288, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
@@ -28546,7 +28546,7 @@ relocations = [
   { offset = 0x2A7, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x2C1, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x2DC, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x2EC, type = "REL32", symbol = "?set_digit_44bd70@NativeCardGlyphView@th20@@QAEXH@Z", target = 0x0044BD70 },
+  { offset = 0x2EC, type = "REL32", symbol = "?apply_previous_file_sprite@AnimationHandle@th20@@QAEXH@Z", target = 0x0044BD70 },
   { offset = 0x311, type = "DIR32", symbol = "$SG79746", target = 0x00570638 },
   { offset = 0x320, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x345, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$02@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
@@ -81892,4 +81892,19 @@ relocations = [
   { offset = 0x1f, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x5c0678 },
   { offset = 0x24, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x454150 },
   { offset = 0x34, type = "DIR32", symbol = "?native_front_animation_ready_5c4a18@th20@@3IA", target = 0x5c4a18 },
+]
+
+[units.animation_handle_apply_previous_file_sprite]
+source = "src/AnimationHandleRefresh118.cpp"
+object = "build/gpt61-player-state-canonical/AnimationHandleRefresh118.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::AnimationHandle::apply_previous_file_sprite"]
+symbol = "?apply_previous_file_sprite@AnimationHandle@th20@@QAEXH@Z"
+target_address = 0x0044BD70
+size = 69
+relocations = [
+  { offset = 0x11, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x5c0028 },
+  { offset = 0x16, type = "REL32", symbol = "?resolve_handle@AnimationPoolOwner@th20@@QAEPAVAnimation@2@I@Z", target = 0x44cd00 },
+  { offset = 0x27, type = "REL32", symbol = "?previous_file_437470@NativeAnimationLegacyFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x437470 },
+  { offset = 0x3a, type = "REL32", symbol = "?apply_sprite_forward@AnimationFile@th20@@QAEHPAVAnimation@2@H@Z", target = 0x44bd50 },
 ]

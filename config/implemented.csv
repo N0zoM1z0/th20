@@ -3679,3 +3679,4 @@ std::__d2d_small_int
 th20::create_task_514240
 th20::load_front_animation
 th20::DiagnosticAllocator::allocate_object<StoneEnemyController>
+th20::AnimationHandle::apply_previous_file_sprite

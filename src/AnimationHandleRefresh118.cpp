@@ -23,4 +23,11 @@ void NativeAnimationHandleRefreshView::rebind_animation_44bcd0(std::int32_t scri
         previous->base.field_1c=reinterpret_cast<const Identifier32*>(file)->get();
     }
 }
+void AnimationHandle::apply_previous_file_sprite(std::int32_t script) {
+    Animation* animation = current_animation_pool->resolve_handle(value);
+    if (animation != nullptr) {
+        AnimationFile* file = static_cast<NativeAnimationLegacyFileView*>(animation)->previous_file_437470();
+        file->apply_sprite_forward(animation, script);
+    }
+}
 }
