@@ -60,6 +60,10 @@ The [two Stone line effects](EFFECT_LINE_STONE.md) now match their
 constructors, configuration, update, shared draw and factories. Their
 allocation instances remain source-present without exact credit.
 
+The [first two short line effects](EFFECT_SHORT_LINE.md) now match
+their complete construction, trajectory update, draw, setup and
+factories, including both derived RTTI regions.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

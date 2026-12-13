@@ -1815,3 +1815,15 @@ address,name,module,confidence,evidence
 0x00460B60,EffectLineStone2Inf::configure,EffectLineStone2Inf,high,docs/EFFECT_LINE_STONE.md
 0x00460F30,th20::spawn_line_stone2_effect,spawn_line_stone2_effect,high,docs/EFFECT_LINE_STONE.md
 0x00460870,th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>,DiagnosticAllocator,high,docs/EFFECT_LINE_STONE.md
+0x00465DF0,EffectShortLineEffectInf::EffectShortLineEffectInf,EffectShortLineEffectInf,high,docs/EFFECT_SHORT_LINE.md
+0x00465E90,EffectShortLineEffectInf::update,EffectShortLineEffectInf,high,docs/EFFECT_SHORT_LINE.md
+0x004660A0,EffectShortLineEffectInf::draw,EffectShortLineEffectInf,high,docs/EFFECT_SHORT_LINE.md
+0x00466140,EffectShortLineEffectInf::configure,EffectShortLineEffectInf,high,docs/EFFECT_SHORT_LINE.md
+0x00466270,th20::spawn_short_line_effect,spawn_short_line_effect,high,docs/EFFECT_SHORT_LINE.md
+0x004663E0,EffectShortLineEffect2Inf::EffectShortLineEffect2Inf,EffectShortLineEffect2Inf,high,docs/EFFECT_SHORT_LINE.md
+0x00466480,EffectShortLineEffect2Inf::update,EffectShortLineEffect2Inf,high,docs/EFFECT_SHORT_LINE.md
+0x00466690,EffectShortLineEffect2Inf::draw,EffectShortLineEffect2Inf,high,docs/EFFECT_SHORT_LINE.md
+0x00466730,EffectShortLineEffect2Inf::configure,EffectShortLineEffect2Inf,high,docs/EFFECT_SHORT_LINE.md
+0x00466860,th20::spawn_short_line2_effect,spawn_short_line2_effect,high,docs/EFFECT_SHORT_LINE.md
+0x00465CB0,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>,DiagnosticAllocator,high,docs/EFFECT_SHORT_LINE.md
+0x004662A0,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>,DiagnosticAllocator,high,docs/EFFECT_SHORT_LINE.md

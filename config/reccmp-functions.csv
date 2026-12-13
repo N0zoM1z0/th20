@@ -3390,3 +3390,15 @@ EffectLineStone2Inf::update,0x004609E0,function
 EffectLineStone2Inf::configure,0x00460B60,function
 th20::spawn_line_stone2_effect,0x00460F30,function
 th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>,0x00460870,function
+EffectShortLineEffectInf::EffectShortLineEffectInf,0x00465DF0,function
+EffectShortLineEffectInf::update,0x00465E90,function
+EffectShortLineEffectInf::draw,0x004660A0,function
+EffectShortLineEffectInf::configure,0x00466140,function
+th20::spawn_short_line_effect,0x00466270,function
+EffectShortLineEffect2Inf::EffectShortLineEffect2Inf,0x004663E0,function
+EffectShortLineEffect2Inf::update,0x00466480,function
+EffectShortLineEffect2Inf::draw,0x00466690,function
+EffectShortLineEffect2Inf::configure,0x00466730,function
+th20::spawn_short_line2_effect,0x00466860,function
+th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>,0x00465CB0,function
+th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>,0x004662A0,function

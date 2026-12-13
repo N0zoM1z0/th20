@@ -1783,21 +1783,21 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00465CB0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effshortline.cpp:60 EffectShortLineEffectInf at caller 0x00466283.
 0x00465D50,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 20 elements at stride 0x4, iterator 0x0040BC20."
 0x00465DA0,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 20 elements at stride 0x8, iterator 0x0040BC20."
-0x00465DF0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf vptr 0x0056F11C written at 0x00465E06; complete 91-byte body.
+0x00465DF0,authored,EffectShortLineEffectInf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf vptr 0x0056F11C written at 0x00465E06; complete 91-byte body.
 0x00465E50,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F11C; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(268).
-0x00465E90,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F120; complete 520-byte body.
-0x004660A0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F124; complete 157-byte body.
-0x00466140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466270,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline.cpp:60 EffectShortLineEffectInf allocation label at 0x0056F138; complete 47-byte body.
+0x00465E90,authored,EffectShortLineEffectInf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F120; complete 520-byte body.
+0x004660A0,authored,EffectShortLineEffectInf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffectInf slot at 0x0056F124; complete 157-byte body.
+0x00466140,authored,EffectShortLineEffectInf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.
+0x00466270,authored,spawn_short_line_effect,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline.cpp:60 EffectShortLineEffectInf allocation label at 0x0056F138; complete 47-byte body.
 0x004662A0,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effshortline2.cpp:60 EffectShortLineEffect2Inf at caller 0x00466873.
 0x00466340,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 30 elements at stride 0x4, iterator 0x0040BC20."
 0x00466390,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 30 elements at stride 0x8, iterator 0x0040BC20."
-0x004663E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf vptr 0x0056F194 written at 0x004663F6; complete 91-byte body.
+0x004663E0,authored,EffectShortLineEffect2Inf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf vptr 0x0056F194 written at 0x004663F6; complete 91-byte body.
 0x00466440,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F194; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(388).
-0x00466480,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F198; complete 520-byte body.
-0x00466690,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F19C; complete 157-byte body.
-0x00466730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00466860,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline2.cpp:60 EffectShortLineEffect2Inf allocation label at 0x0056F1B0; complete 47-byte body.
+0x00466480,authored,EffectShortLineEffect2Inf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F198; complete 520-byte body.
+0x00466690,authored,EffectShortLineEffect2Inf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect2Inf slot at 0x0056F19C; complete 157-byte body.
+0x00466730,authored,EffectShortLineEffect2Inf,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.
+0x00466860,authored,spawn_short_line2_effect,authored,high,docs/EFFECT_SHORT_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effshortline2.cpp:60 EffectShortLineEffect2Inf allocation label at 0x0056F1B0; complete 47-byte body.
 0x00466890,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effshortline3.cpp:83 EffectShortLineEffect3Inf at caller 0x00466F93.
 0x00466930,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 78-byte array_construct body; 32 elements at stride 0x168, iterator 0x0040BC20."
 0x00466990,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectShortLineEffect3Inf vptr 0x0056F20C written at 0x004669A6; complete 63-byte body.

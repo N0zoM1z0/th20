@@ -3388,3 +3388,15 @@ EffectLineStone2Inf::update
 EffectLineStone2Inf::configure
 th20::spawn_line_stone2_effect
 th20::DiagnosticAllocator::allocate_object<EffectLineStone2Inf>
+EffectShortLineEffectInf::EffectShortLineEffectInf
+EffectShortLineEffectInf::update
+EffectShortLineEffectInf::draw
+EffectShortLineEffectInf::configure
+th20::spawn_short_line_effect
+EffectShortLineEffect2Inf::EffectShortLineEffect2Inf
+EffectShortLineEffect2Inf::update
+EffectShortLineEffect2Inf::draw
+EffectShortLineEffect2Inf::configure
+th20::spawn_short_line2_effect
+th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>
+th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>

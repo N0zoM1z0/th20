@@ -2833,3 +2833,13 @@ address,name,size,status,match_percent,unit,evidence
 0x004609E0,EffectLineStone2Inf::update,369,matching,100.00,effect_line_stone2_update,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
 0x00460B60,EffectLineStone2Inf::configure,964,matching,100.00,effect_line_stone2_configure,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
 0x00460F30,th20::spawn_line_stone2_effect,47,matching,100.00,effect_line_stone2_spawn,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00465DF0,EffectShortLineEffectInf::EffectShortLineEffectInf,91,matching,100.00,effect_short_line_construct,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00465E90,EffectShortLineEffectInf::update,520,matching,100.00,effect_short_line_update,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x004660A0,EffectShortLineEffectInf::draw,157,matching,100.00,effect_short_line_draw,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466140,EffectShortLineEffectInf::configure,301,matching,100.00,effect_short_line_configure,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466270,th20::spawn_short_line_effect,47,matching,100.00,effect_short_line_spawn,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x004663E0,EffectShortLineEffect2Inf::EffectShortLineEffect2Inf,91,matching,100.00,effect_short_line2_construct,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466480,EffectShortLineEffect2Inf::update,520,matching,100.00,effect_short_line2_update,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466690,EffectShortLineEffect2Inf::draw,157,matching,100.00,effect_short_line2_draw,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466730,EffectShortLineEffect2Inf::configure,303,matching,100.00,effect_short_line2_configure,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00466860,th20::spawn_short_line2_effect,47,matching,100.00,effect_short_line2_spawn,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
