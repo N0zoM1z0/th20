@@ -83921,3 +83921,25 @@ size = 53
 relocations = [
   { offset = 0x2c, type = "REL32", symbol = "?deallocate@?$polymorphic_allocator@I@pmr@std@@QAEXQAII@Z", target = 0x497fc0 },
 ]
+
+[units.scene_optional_step]
+source = "src/SceneResources.cpp"
+object = "build/core141-canonical/SceneResources.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/Gd"]
+functions = ["th20::scene_resources::optional_step"]
+symbol = "?optional_step@scene_resources@th20@@YAHXZ"
+target_address = 0x004A7700
+size = 7
+relocations = [
+]
+
+[units.weapon_default_shoot]
+source = "src/WeaponBehavior.cpp"
+object = "build/gptweb-green-close/WeaponBehavior.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["StoneBaseInf::shoot_main"]
+symbol = "?shoot_main@StoneBaseInf@@UAEXHHH@Z"
+target_address = 0x0052FBC0
+size = 13
+relocations = [
+]

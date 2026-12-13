@@ -2273,3 +2273,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Residual member and vector guard lifetimes](ORIGIN_RESIDUAL_MEMBER_AND_GUARD_LIFETIME.md) — original base RTTI, captures and reserve exception graph.
 
 - [Typed array aliases and glyph insertion](ORIGIN_TYPED_ARRAY_ALIAS_AND_GLYPH_INSERTION.md) — actual byte-array owner, folded array access, closure and vector insertion origins.
+
+- [Scene defaults and SDK forwarders](ORIGIN_SCENE_DEFAULT_AND_SDK_FORWARDERS.md) — verified original scene default and Stone slots, actual SDK math and stream position.

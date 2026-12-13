@@ -2,6 +2,9 @@
 
 namespace th20 {
 
+// The original optional resource step performs no work and returns success.
+int scene_resources::optional_step() { return 0; }
+
 int initialize_shared_scene_resources() {
     if (scene_resources::initialize_hud() != 0) return -1;
     if (scene_resources::create_effects(0) == nullptr) return -1;
