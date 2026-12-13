@@ -168,7 +168,7 @@ std::int32_t Dialogue::execute_frame() {
                 }
             }
             break;
-        case 18:
+        case 18: {
             retire_box();
             { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_58, 11, true>(this, handle_58.resolve()))); }
             { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_5c, 11, true>(this, handle_5c.resolve()))); }
@@ -181,6 +181,9 @@ std::int32_t Dialogue::execute_frame() {
                 pause_menu_event3(handle_64);
             }
             break;
+        }
+        // The original case also retains the enclosing switch terminator.
+        break;
         case 1: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
             if (index == 0) {

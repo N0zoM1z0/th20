@@ -54,7 +54,7 @@ Opcode 518 now calls the dialogue setter directly from
 `src/EnemyStateExecuteOpcode.cpp`. After the setter returns, the native
 case reloads the Enemy's Context separately for Bullet, Laser and Enemy
 cleanup. It does not use the global controller accessors for player zero.
-The dispatcher and this dialogue setter are still nonexact.
+The dialogue setter is still nonexact; the dispatcher is separately exact.
 
 ## Typed stage and receiver ownership
 

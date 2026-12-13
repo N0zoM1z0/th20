@@ -2118,3 +2118,4 @@ address,name,module,confidence,evidence
 0x00539CF0,th20::ArchiveEntry::~ArchiveEntry,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
 0x00539D60,th20::ArchiveOwner::~ArchiveOwner,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
 0x00539CD0,std::destroy_at<Pbg::File>,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
+0x004B0720,th20::Dialogue::execute_frame,Dialogue,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md

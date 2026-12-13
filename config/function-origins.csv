@@ -3357,7 +3357,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004B0630,authored,GameCallback,authored,high,"docs/ORIGIN_GAME_CALLBACK_PAYLOAD_REVIEW.md; MsgInf closure vtable 0x00570978, invoke bridge 0x004AEB30; complete 110-byte body."
 0x004B06A0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0057062C; 49-byte wrapper calls 0x004AFAA0 and optionally sized delete(728).
 0x004B06E0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x004AE9F8; 49-byte wrapper calls 0x004AFC00 and optionally sized delete(320).
-0x004B0720,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0720,authored,Dialogue,authored,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md; locked MSVC and complete canonical relocation replay
 0x004B2C90,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B4450,authored,Dialogue,authored,high,GPT61/EXACT-FRONT-FRAME-01; docs/FRONT_FRAME_EXACT.md
 0x004B4490,authored,FrontInf,authored,high,GPT61/EXACT-FRONT-SCORE-01; docs/FRONT_SCORE_ADVANCE_EXACT.md

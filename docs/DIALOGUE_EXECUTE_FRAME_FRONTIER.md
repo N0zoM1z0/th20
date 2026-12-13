@@ -67,16 +67,22 @@ allocation. The replay-held query uses a conditional result, preserving the
 native shared return slot. The two ruby operators share the same 52-byte EH
 text extent at `0x005698F0` and 44-byte unwind map and FuncInfo at `0x005AABF4`.
 
-The maintained [`execute_frame`](../src/DialogueExecuteFrame.cpp) has one
-case-18 `break`. It emits 9,428 body bytes, five short of the original, and
-has no exact credit. A private second `break` reproduced the dead jump at
-`0x004B1528` and matched all 9,584 contribution bytes and 387 relocations;
-it was not retained. The maintained build does match the full 226-byte
-EH contribution, the writable portrait scripts `{66, 77}` at `0x005AFD00`,
-and the shared clear string. Re-reading the selected portrait in states 7
-and 8 and keeping the stage animation references as indexed pairs reproduce
-the original load order. The mutable `std::strchr` overload goes through
-`0x004A1070` on both ruby separator searches.
+The maintained [`execute_frame`](../src/DialogueExecuteFrame.cpp) now retains
+the original case-18 redundant switch terminator. After the four handle
+events, the two native jumps at 0x004B1523 and 0x004B1528 both target
+the switch exit at 0x004B297C. The second is unreachable; an ordinary
+scoped C++ case with a trailing break reproduces the observed structure.
+Its precise source spelling is inferred, and this is not additional
+runtime behavior. No synthetic condition or byte padding is used.
+
+The complete 9,433-byte body and 9,584-byte contribution now match all
+387 relocations and ordinary bytes, including the original jump table
+and alignment. The independently replayed 226-byte dispatcher EH
+contribution, 96 shared ruby EH bytes, writable portrait scripts
+`{66, 77}` at 0x005AFD00, and shared clear string also match. Re-reading
+the selected portrait in states 7 and 8 and keeping the stage animation
+references as indexed pairs preserve the original load order. The mutable
+`std::strchr` overload goes through 0x004A1070 on both ruby separator searches.
 
 Run `scripts/repo-python scripts/verify-dialogue-frame-owned-extents.py`
 for both EH contributions and the two data objects. The locked MSVC build
