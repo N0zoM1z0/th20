@@ -3402,3 +3402,13 @@ th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>
 th20::EffectShortLineEffect3Inf::configure
 th20::ShortLine3Segment::initialize
+th20::PlayerRecord::stone_attack_variant
+th20::EnemyPattern::set_stone_count
+th20::Enemy::stone_counters
+th20::Enemy::stone_pattern
+th20::PlayerRecord::add_stone_red
+th20::PlayerRecord::add_stone_blue
+th20::PlayerRecord::add_stone_yellow
+th20::PlayerRecord::add_stone_green
+th20::PlayerRecord::add_stone_total
+th20::PlayerRecord::add_stone_limit

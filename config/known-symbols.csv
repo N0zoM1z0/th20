@@ -1829,3 +1829,13 @@ address,name,module,confidence,evidence
 0x004662A0,th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>,DiagnosticAllocator,high,docs/EFFECT_SHORT_LINE.md
 0x00466C70,th20::EffectShortLineEffect3Inf::configure,EffectShortLineEffect3Inf,high,docs/EFFECT_SHORT_LINE.md
 0x00466E20,th20::ShortLine3Segment::initialize,ShortLine3Segment,high,docs/EFFECT_SHORT_LINE.md
+0x00513D80,th20::PlayerRecord::stone_attack_variant,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x00514130,th20::EnemyPattern::set_stone_count,EnemyPattern,high,docs/STONE_ATTACK_STATE.md
+0x00513D60,th20::Enemy::stone_counters,Enemy,high,docs/STONE_ATTACK_STATE.md
+0x00513D40,th20::Enemy::stone_pattern,Enemy,high,docs/STONE_ATTACK_STATE.md
+0x00513B50,th20::PlayerRecord::add_stone_red,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x00513A90,th20::PlayerRecord::add_stone_blue,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x00513C10,th20::PlayerRecord::add_stone_yellow,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x00513AF0,th20::PlayerRecord::add_stone_green,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x00513BB0,th20::PlayerRecord::add_stone_total,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
+0x00513C70,th20::PlayerRecord::add_stone_limit,PlayerRecord,high,docs/STONE_ATTACK_STATE.md

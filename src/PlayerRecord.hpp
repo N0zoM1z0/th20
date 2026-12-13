@@ -85,6 +85,13 @@ struct PlayerRecord {
     std::int32_t clamped_field_68();
     std::int32_t clamped_field_6c();
     std::int32_t clamped_field_70();
+    std::int32_t stone_attack_variant();
+    void add_stone_red(std::int32_t amount);
+    void add_stone_blue(std::int32_t amount);
+    void add_stone_yellow(std::int32_t amount);
+    void add_stone_green(std::int32_t amount);
+    void add_stone_total(std::int32_t amount);
+    void add_stone_limit(std::int32_t amount);
     std::int32_t stone_level_red();
     std::int32_t stone_level_blue();
     std::int32_t stone_level_yellow();

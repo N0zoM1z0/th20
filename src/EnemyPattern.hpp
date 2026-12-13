@@ -23,6 +23,7 @@ struct EnemyPattern {
     void set_base_kind(std::int32_t value);
     void set_bomb_kind(std::int32_t value);
     void set_count(std::uint32_t kind, std::uint32_t value);
+    void set_stone_count(std::uint32_t kind, std::uint32_t value);
     void set_extra_count(std::uint32_t kind, std::uint32_t value);
     void set_duration(std::uint32_t value);
     void set_radii(float x, float y);

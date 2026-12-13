@@ -39,6 +39,8 @@ struct Enemy : EclManager {
     // Session::player_table and receives no duplicate physical byte credit.
     EnemyState& state_value();
     Vector3& position_ref();
+    EnemyCounters& stone_counters();
+    EnemyPattern& stone_pattern();
     std::int32_t targeting_disabled();
     std::int32_t execute_opcode() override;
     std::int32_t read_integer(std::int32_t index) override;

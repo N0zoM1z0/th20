@@ -5050,17 +5050,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005139E0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Do_call slot 0x005742BC; complete native 41-byte body.
 0x00513A10,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Move slot 0x005742B8; complete native 104-byte body.
 0x00513A80,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Target_type slot 0x005742C0; complete native 16-byte body.
-0x00513A90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513AF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513B50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513BB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513C10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513C70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00513A90,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513AF0,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513B50,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513BB0,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513C10,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513C70,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
 0x00513CC0,authored,StoneEnemyController,authored,high,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
 0x00513CE0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x0051396C and complete 83-byte body.
-0x00513D40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00513D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00513D40,authored,Enemy,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513D60,authored,Enemy,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
+0x00513D80,authored,PlayerRecord,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
 0x00513DD0,unknown,EnemyDefeat,review,unknown,"CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md; Complete10-byte process StoneEnemyController access. Slot5C6118 is independently established by genuine factory/allocation/release and native StoneEnemyCtrlInf diagnostic, not a compared field solution. Broader origin pending."
 0x00513DE0,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x00513E20,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
@@ -5072,7 +5072,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00514080,authored,Interpolation,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x005140B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00514110,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00514212 and complete 24-byte body.
-0x00514130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00514130,authored,EnemyPattern,authored,high,docs/STONE_ATTACK_STATE.md; original game callback or member and complete native body.
 0x00514150,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x00514206 and complete 23-byte body.
 0x00514170,authored,PlayerRecord,authored,high,docs/STONE_ENEMY_UPDATE.md
 0x005141C0,authored,Interpolation,authored,high,docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; original game interpolation call at 0x005141FA and complete 25-byte body.

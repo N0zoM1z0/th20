@@ -76854,3 +76854,121 @@ relocations = [
   { offset = 0xEF, type = "REL32", symbol = "?_Unchecked_end@?$array@UVector2@th20@@$0BO@@std@@QAEPAUVector2@th20@@XZ", target = 0x0045DCA0 },
   { offset = 0x12A, type = "REL32", symbol = "?polar2@th20@@YAXAAUVector2@1@MM@Z", target = 0x00439330 },
 ]
+
+[units.stone_attack_variant]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::stone_attack_variant"]
+symbol = "?stone_attack_variant@PlayerRecord@th20@@QAEHXZ"
+target_address = 0x00513D80
+size = 73
+relocations = [
+  { offset = 0x2A, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.stone_pattern_count]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::EnemyPattern::set_stone_count"]
+symbol = "?set_stone_count@EnemyPattern@th20@@QAEXII@Z"
+target_address = 0x00514130
+size = 30
+relocations = [
+  { offset = 0x13, type = "REL32", symbol = "?set_count@EnemyPattern@th20@@QAEXII@Z", target = 0x0049C7B0 },
+]
+
+[units.stone_counters_ref]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::Enemy::stone_counters"]
+symbol = "?stone_counters@Enemy@th20@@QAEAAUEnemyCounters@2@XZ"
+target_address = 0x00513D60
+size = 19
+relocations = [
+]
+
+[units.stone_pattern_ref]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::Enemy::stone_pattern"]
+symbol = "?stone_pattern@Enemy@th20@@QAEAAUEnemyPattern@2@XZ"
+target_address = 0x00513D40
+size = 19
+relocations = [
+]
+
+[units.player_add_stone_red]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::add_stone_red"]
+symbol = "?add_stone_red@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00513B50
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_add_stone_blue]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::add_stone_blue"]
+symbol = "?add_stone_blue@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00513A90
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_add_stone_yellow]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::add_stone_yellow"]
+symbol = "?add_stone_yellow@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00513C10
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_add_stone_green]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::add_stone_green"]
+symbol = "?add_stone_green@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00513AF0
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_add_stone_total]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::add_stone_total"]
+symbol = "?add_stone_total@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00513BB0
+size = 87
+relocations = [
+  { offset = 0x3F, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]
+
+[units.player_add_stone_limit]
+source = "src/StoneAttackState.cpp"
+object = "build/gptweb-stone-attack/StoneAttackState.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::PlayerRecord::add_stone_limit"]
+symbol = "?add_stone_limit@PlayerRecord@th20@@QAEXH@Z"
+target_address = 0x00513C70
+size = 75
+relocations = [
+  { offset = 0x36, type = "REL32", symbol = "??$clamp@H@std@@YAABHABH00@Z", target = 0x00471170 },
+]

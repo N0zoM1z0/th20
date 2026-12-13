@@ -2845,3 +2845,13 @@ address,name,size,status,match_percent,unit,evidence
 0x00466860,th20::spawn_short_line2_effect,47,matching,100.00,effect_short_line2_spawn,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
 0x00466C70,th20::EffectShortLineEffect3Inf::configure,429,matching,100.00,effect_short_line3_configure,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
 0x00466E20,th20::ShortLine3Segment::initialize,343,matching,100.00,short_line3_segment_initialize,docs/EFFECT_SHORT_LINE.md; locked MSVC and complete canonical relocation replay
+0x00513D80,th20::PlayerRecord::stone_attack_variant,73,matching,100.00,stone_attack_variant,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00514130,th20::EnemyPattern::set_stone_count,30,matching,100.00,stone_pattern_count,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513D60,th20::Enemy::stone_counters,19,matching,100.00,stone_counters_ref,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513D40,th20::Enemy::stone_pattern,19,matching,100.00,stone_pattern_ref,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513B50,th20::PlayerRecord::add_stone_red,87,matching,100.00,player_add_stone_red,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513A90,th20::PlayerRecord::add_stone_blue,87,matching,100.00,player_add_stone_blue,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513C10,th20::PlayerRecord::add_stone_yellow,87,matching,100.00,player_add_stone_yellow,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513AF0,th20::PlayerRecord::add_stone_green,87,matching,100.00,player_add_stone_green,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513BB0,th20::PlayerRecord::add_stone_total,87,matching,100.00,player_add_stone_total,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay
+0x00513C70,th20::PlayerRecord::add_stone_limit,75,matching,100.00,player_add_stone_limit,docs/STONE_ATTACK_STATE.md; locked MSVC and complete canonical relocation replay

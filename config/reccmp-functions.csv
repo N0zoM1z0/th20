@@ -3404,3 +3404,13 @@ th20::DiagnosticAllocator::allocate_object<EffectShortLineEffectInf>,0x00465CB0,
 th20::DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf>,0x004662A0,function
 th20::EffectShortLineEffect3Inf::configure,0x00466C70,function
 th20::ShortLine3Segment::initialize,0x00466E20,function
+th20::PlayerRecord::stone_attack_variant,0x00513D80,function
+th20::EnemyPattern::set_stone_count,0x00514130,function
+th20::Enemy::stone_counters,0x00513D60,function
+th20::Enemy::stone_pattern,0x00513D40,function
+th20::PlayerRecord::add_stone_red,0x00513B50,function
+th20::PlayerRecord::add_stone_blue,0x00513A90,function
+th20::PlayerRecord::add_stone_yellow,0x00513C10,function
+th20::PlayerRecord::add_stone_green,0x00513AF0,function
+th20::PlayerRecord::add_stone_total,0x00513BB0,function
+th20::PlayerRecord::add_stone_limit,0x00513C70,function

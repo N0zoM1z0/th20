@@ -2130,3 +2130,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Animation sprite crop](ANIMATION_SPRITE_CROP.md) — complete native UV, matrix and rectangle update.
 - [Stone line effects](EFFECT_LINE_STONE.md) — native line callback construction, update, initialization and drawing.
 - [Short line effects](EFFECT_SHORT_LINE.md) — exact two native short-line classes and their trajectory/alpha logic.
+- [Stone attack state](STONE_ATTACK_STATE.md) — native pattern accessors and cumulative stone counters.
