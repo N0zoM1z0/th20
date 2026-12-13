@@ -34467,7 +34467,7 @@ relocations = [
   { offset = 0x3C, type = "REL32", symbol = "?enqueue@SoundInf@th20@@QAEXHHPBD@Z", target = 0x00428C90 },
   { offset = 0x42, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x47, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
-  { offset = 0x59, type = "REL32", symbol = "?slot_411c10@NativeCardStageVoiceFlagsView@th20@@QAEPAEH@Z", target = 0x00411C10 },
+  { offset = 0x59, type = "REL32", symbol = "??A?$array@E$0CA@@std@@QAEAAEI@Z", target = 0x00411C10 },
 ]
 
 [units.progress_metadata]
@@ -34484,8 +34484,8 @@ relocations = []
 source = "src/FrontDialogueVoiceSound104.cpp"
 object = "build/gpt-web-dialogue-canonical/FrontDialogueVoiceSound104.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::NativeCardStageVoiceFlagsView::slot_411c10"]
-symbol = "?slot_411c10@NativeCardStageVoiceFlagsView@th20@@QAEPAEH@Z"
+functions = ["std::array<uint8_t,32>::operator[]"]
+symbol = "??A?$array@E$0CA@@std@@QAEAAEI@Z"
 target_address = 0x00411C10
 size = 19
 relocations = []

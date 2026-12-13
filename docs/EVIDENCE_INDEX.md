@@ -2271,3 +2271,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Fixed-array accessors](ORIGIN_FIXED_ARRAY_ACCESSORS_REVIEW.md) — real SDK array dimensions and iterator call roles.
 
 - [Residual member and vector guard lifetimes](ORIGIN_RESIDUAL_MEMBER_AND_GUARD_LIFETIME.md) — original base RTTI, captures and reserve exception graph.
+
+- [Typed array aliases and glyph insertion](ORIGIN_TYPED_ARRAY_ALIAS_AND_GLYPH_INSERTION.md) — actual byte-array owner, folded array access, closure and vector insertion origins.
