@@ -3161,8 +3161,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004AB880,authored,EnemyCtrlInf,authored,high,docs/ECL_INCLUDE_RESOURCES.md; original game callback or member and complete native body.
 0x004AB8B0,authored,EclBuffer,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004AB8CD, call 0x004AB8D2 to th20::Session::context at 0x0040BBC0."
 0x004AB8F0,authored,EnemyController,authored,high,"docs/ENEMY_CONTROLLER_STARTUP.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004AB90D, call 0x004AB912 to th20::Session::context at 0x0040BBC0."
-0x004AB930,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 54-byte body; receiver 0x005BA568 loaded at 0x004AB94D, call 0x004AB952 to th20::Session::context at 0x0040BBC0."
-0x004AB970,authored,SessionCallers,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 81-byte body; receiver 0x005BA568 loaded at 0x004AB98F, call 0x004AB994 to th20::Session::context at 0x0040BBC0."
+0x004AB930,authored,Enemy,authored,high,docs/ENEMY_CONTEXT_SELECTION.md; locked MSVC and complete canonical relocation replay
+0x004AB970,authored,Enemy,authored,high,docs/ENEMY_CONTEXT_SELECTION.md; locked MSVC and complete canonical relocation replay
 0x004AB9D0,authored,EnemyDamage,authored,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md; Sets Card flag bit 7 before refresh on timed phase.
 0x004AB9F0,library,EnemyRetirementSupport,exclude,high,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004ABA00,library,EnemyPhase,exclude,high,CORE/EXACT-147; docs/ENEMY_PHASE_PRODUCER_INVESTIGATION.md; Complete relocation-free pinned STL vector size body; pointer difference divided by136. One complete raw target occurrence. Origin evidence is separate from strict exact acceptance; full actual receiver and storage/control flow are reviewed.

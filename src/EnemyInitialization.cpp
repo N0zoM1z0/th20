@@ -1,8 +1,20 @@
 #include "EnemyController.hpp"
 #include "Context.hpp"
+#include "Session.hpp"
 #include "SecureCrt.hpp"
 
 using namespace th20;
+
+void EnemyState::select_context(std::int32_t index) {
+    field_2e8 = index;
+    context = &session.context(field_2e8);
+}
+
+void EnemyInf::select_context(std::int32_t index) {
+    player_index = index;
+    context = &session.context(player_index);
+    state.select_context(index);
+}
 
 void EnemyInf::initialize(std::int32_t index, const char* name) {
     reset();

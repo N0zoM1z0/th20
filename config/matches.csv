@@ -3095,3 +3095,5 @@ address,name,size,status,match_percent,unit,evidence
 0x005405B0,th20::ScriptStack::enter_frame,170,matching,100.00,script_stack_enter_frame,docs/SCRIPT_STACK_ENTER_FRAME.md; locked MSVC and complete canonical relocation replay
 0x004E6450,th20::SoundEffectChannel::resume,73,matching,100.00,sound_effect_channel_resume,docs/SOUND_CHANNEL_RESUME.md; locked MSVC and complete canonical relocation replay
 0x004E2080,th20::SoundInf::resume_channels,71,matching,100.00,sound_resume_channels,docs/SOUND_CHANNEL_RESUME.md; locked MSVC and complete canonical relocation replay
+0x004AB930,th20::EnemyState::select_context,54,matching,100.00,enemy_state_select_context,docs/ENEMY_CONTEXT_SELECTION.md; locked MSVC and complete canonical relocation replay
+0x004AB970,EnemyInf::select_context,81,matching,100.00,enemy_select_context,docs/ENEMY_CONTEXT_SELECTION.md; locked MSVC and complete canonical relocation replay

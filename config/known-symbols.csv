@@ -2085,3 +2085,5 @@ address,name,module,confidence,evidence
 0x005405B0,th20::ScriptStack::enter_frame,ScriptStack,high,docs/SCRIPT_STACK_ENTER_FRAME.md
 0x004E6450,th20::SoundEffectChannel::resume,Sound,high,docs/SOUND_CHANNEL_RESUME.md
 0x004E2080,th20::SoundInf::resume_channels,Sound,high,docs/SOUND_CHANNEL_RESUME.md
+0x004AB930,th20::EnemyState::select_context,Enemy,high,docs/ENEMY_CONTEXT_SELECTION.md
+0x004AB970,EnemyInf::select_context,Enemy,high,docs/ENEMY_CONTEXT_SELECTION.md

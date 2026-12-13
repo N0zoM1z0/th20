@@ -3660,3 +3660,5 @@ Pbg::File::read_buffer,0x00538AF0,function
 th20::ScriptStack::enter_frame,0x005405B0,function
 th20::SoundEffectChannel::resume,0x004E6450,function
 th20::SoundInf::resume_channels,0x004E2080,function
+th20::EnemyState::select_context,0x004AB930,function
+EnemyInf::select_context,0x004AB970,function

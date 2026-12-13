@@ -2176,3 +2176,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Script stack frame entry](SCRIPT_STACK_ENTER_FRAME.md) — native frame reservation and overflow handling.
 
 - [Sound channel resume](SOUND_CHANNEL_RESUME.md) — complete result-menu channel restoration.
+
+- [Enemy context selection](ENEMY_CONTEXT_SELECTION.md) — native outer and embedded context bindings.

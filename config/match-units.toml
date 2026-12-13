@@ -81604,3 +81604,30 @@ relocations = [
   { offset = 0x35, type = "REL32", symbol = "??A?$array@USoundEffectChannel@th20@@$0FK@@std@@QAEAAUSoundEffectChannel@th20@@I@Z", target = 0x4260f0 },
   { offset = 0x3c, type = "REL32", symbol = "?resume@SoundEffectChannel@th20@@QAEXXZ", target = 0x4e6450 },
 ]
+
+[units.enemy_state_select_context]
+source = "src/EnemyInitialization.cpp"
+object = "build/gpt61-player-state-canonical/EnemyInitialization.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::EnemyState::select_context"]
+symbol = "?select_context@EnemyState@th20@@QAEXH@Z"
+target_address = 0x004AB930
+size = 54
+relocations = [
+  { offset = 0x1e, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x5ba568 },
+  { offset = 0x23, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x40bbc0 },
+]
+
+[units.enemy_select_context]
+source = "src/EnemyInitialization.cpp"
+object = "build/gpt61-player-state-canonical/EnemyInitialization.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["EnemyInf::select_context"]
+symbol = "?select_context@EnemyInf@@QAEXH@Z"
+target_address = 0x004AB970
+size = 81
+relocations = [
+  { offset = 0x20, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x5ba568 },
+  { offset = 0x25, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x40bbc0 },
+  { offset = 0x46, type = "REL32", symbol = "?select_context@EnemyState@th20@@QAEXH@Z", target = 0x4ab930 },
+]

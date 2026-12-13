@@ -120,6 +120,7 @@ struct EnemyState {
 
     EnemyState();
     ~EnemyState();
+    void select_context(std::int32_t index);
     int initialize();
     int tick();
     int advance_scripts();
