@@ -303,6 +303,7 @@ public:
     void set_sprite_from_previous_file(std::int32_t script);
     void set_rotation_z(float angle);
     float rotation_y_value() const;
+    float base_position_y() const;
     void set_rotation_y(float angle);
     void set_rotation_y_forward(float angle);
     // ANM opcode 0x57 angular-rate vector and opcode 0x58 scale-rate pair.

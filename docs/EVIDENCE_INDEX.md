@@ -2134,3 +2134,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md) — complete native boss, closure ABI, script bank, lifetime and direct caller migration.
 
 - [Stone gauge line effect](EFFECT_STONE_GAUGE_LINE.md): complete 993-byte update, configuration, draw, factory and math leaves.
+- [Item drawing](ITEM_DRAW_RECONSTRUCTION.md) — exact draw member, both pass gates and iterator unwind.

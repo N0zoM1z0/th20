@@ -3427,3 +3427,6 @@ th20::Vector2::operator/
 th20::normalize_to_length_xy
 EffectStoneGaugeLineInf::configure
 th20::spawn_stone_gauge_line_effect
+th20::ItemInf::draw
+th20::ItemInf::draw_callback
+th20::ItemInf::second_draw_callback

@@ -1854,3 +1854,6 @@ address,name,module,confidence,evidence
 0x004678C0,th20::normalize_to_length_xy,normalize_to_length_xy,high,docs/EFFECT_STONE_GAUGE_LINE.md
 0x00467990,EffectStoneGaugeLineInf::configure,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
 0x00467C20,th20::spawn_stone_gauge_line_effect,spawn_stone_gauge_line_effect,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x004C38D0,th20::ItemInf::draw,ItemInf,high,docs/ITEM_DRAW_RECONSTRUCTION.md
+0x004C4770,th20::ItemInf::draw_callback,ItemInf,high,docs/ITEM_DRAW_RECONSTRUCTION.md
+0x004C4740,th20::ItemInf::second_draw_callback,ItemInf,high,docs/ITEM_DRAW_RECONSTRUCTION.md

@@ -53,6 +53,7 @@ public:
                 std::int32_t delay,std::uint32_t extra,std::int32_t sound);
     static std::int32_t update_callback(void* owner);
     std::int32_t update_main();
+    std::int32_t draw(std::int32_t pass);
     static std::int32_t draw_callback(void* owner);
     static std::int32_t second_draw_callback(void* owner);
 };

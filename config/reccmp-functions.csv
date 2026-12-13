@@ -3429,3 +3429,6 @@ th20::Vector2::operator/,0x004673B0,function
 th20::normalize_to_length_xy,0x004678C0,function
 EffectStoneGaugeLineInf::configure,0x00467990,function
 th20::spawn_stone_gauge_line_effect,0x00467C20,function
+th20::ItemInf::draw,0x004C38D0,function
+th20::ItemInf::draw_callback,0x004C4770,function
+th20::ItemInf::second_draw_callback,0x004C4740,function
