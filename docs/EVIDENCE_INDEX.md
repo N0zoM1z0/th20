@@ -2215,3 +2215,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Window capture queue](WINDOW_CAPTURE_QUEUE_EXACT.md) — complete native first-free-slot command publication.
 
 - [Ending scene owner](ENDING_SCENE_OWNER.md) — typed scene global, completion predicate and real consumers.
+
+- [Remaining CRT/STL archive origins](ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md) — complete installed-library contribution review.
