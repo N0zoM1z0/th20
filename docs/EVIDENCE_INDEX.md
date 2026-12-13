@@ -2217,3 +2217,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Ending scene owner](ENDING_SCENE_OWNER.md) — typed scene global, completion predicate and real consumers.
 
 - [Remaining CRT/STL archive origins](ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md) — complete installed-library contribution review.
+
+- [Complete MSVC SDK provider origin review](ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md) — typed call graph and whole-function library fingerprints.
