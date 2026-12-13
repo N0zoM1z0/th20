@@ -2178,3 +2178,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Sound channel resume](SOUND_CHANNEL_RESUME.md) — complete result-menu channel restoration.
 
 - [Enemy context selection](ENEMY_CONTEXT_SELECTION.md) — native outer and embedded context bindings.
+
+- [Native Ryu arithmetic helpers](STL_RYU_FORMAT_HELPERS.md) — two complete large library routines and their arithmetic helpers.

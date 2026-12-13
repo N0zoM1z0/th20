@@ -1968,21 +1968,21 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046EF70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046EF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046F100,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2615-byte body; Ryu scientific precision: original powers-of-ten tables and exponent emission; original caller at 0x00468FAD in 0x00468F40; original tables 0x0057C5E0, 0x005838A0."
-0x0046FB40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FBD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FC00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FC30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046FB40,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FBD0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FC00,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FC30,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FC70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FCA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FCB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FF30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046FCB0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FCE0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x0046FF30,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x0046FF80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0046FFC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0046FFD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00470140,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0046FFD0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x00470030,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x00470140,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x00470180,authored,AsciiInf,authored,high,"CORE/RECON-1027; docs/CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md; original lock slot18, AsciiInf-specific list publication, real original Card start parent E8 and complete 153B/45 native strict, all 9 relocations anchored"
 0x00470220,library,StlNestedStorage,exclude,high,docs/ORIGIN_ECL_CONTAINER_NESTING_REVIEW.md; callback-list standard allocator forwards the checked node byte count; complete 34-byte body; original call at 0x0046EA1E in 0x0046E9E0.
 0x00470250,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4645,8 +4645,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FCF50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FCFA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FD000,library,StlCharconv,exclude,high,"docs/ORIGIN_STL_CHARCONV_REVIEW.md; complete 2211-byte body; Ryu binary64 decimal interval: complete inverse and direct powers-of-five tables; original caller at 0x004F1DE2 in 0x004F1C10; original tables 0x00579F40, 0x0057B180."
-0x004FD8B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FD950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FD8B0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FD950,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FDAF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FDB20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FDB50,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -4655,13 +4655,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FE1A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE1B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE1E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE210,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE2C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE210,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
+0x004FE2C0,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE730,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE790,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE790,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE7E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004FE800,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FE800,library,StlCharconv,exclude,high,docs/STL_RYU_FORMAT_HELPERS.md; locked MSVC and complete canonical relocation replay
 0x004FE850,unknown,ScalarMath,review,pending,GPT61/SHOT-HORIZONTAL-INITIALIZE-01; docs/PLAYER_SHOT_HORIZONTAL_INITIALIZATION.md
 0x004FE870,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FE8A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

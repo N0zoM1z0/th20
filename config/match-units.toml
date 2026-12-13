@@ -81631,3 +81631,232 @@ relocations = [
   { offset = 0x25, type = "REL32", symbol = "?context@Session@th20@@QAEAAUContext@2@H@Z", target = 0x40bbc0 },
   { offset = 0x46, type = "REL32", symbol = "?select_context@EnemyState@th20@@QAEXH@Z", target = 0x4ab930 },
 ]
+
+[units.stl_ryu_umul128]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__ryu_umul128"]
+symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z"
+target_address = 0x00470030
+size = 271
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x2b, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x71, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x98, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0xbf, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0xe6, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+]
+
+[units.stl_ryu_shiftright128]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__ryu_shiftright128"]
+symbol = "?__ryu_shiftright128@std@@YA_K_K0I@Z"
+target_address = 0x004FE800
+size = 68
+relocations = [
+  { offset = 0x22, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+  { offset = 0x34, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+]
+
+[units.stl_ryu_umulh]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__umulh"]
+symbol = "?__umulh@std@@YA_K_K0@Z"
+target_address = 0x00470140
+size = 64
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x25, type = "REL32", symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z", target = 0x470030 },
+  { offset = 0x38, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.stl_ryu_div1e9]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__div1e9"]
+symbol = "?__div1e9@std@@YA_K_K@Z"
+target_address = 0x0046FBD0
+size = 45
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x1d, type = "REL32", symbol = "?__umulh@std@@YA_K_K0@Z", target = 0x470140 },
+  { offset = 0x27, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+]
+
+[units.stl_ryu_mod1e9]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__mod1e9"]
+symbol = "?__mod1e9@std@@YAI_K@Z"
+target_address = 0x0046FCB0
+size = 36
+relocations = [
+  { offset = 0x10, type = "REL32", symbol = "?__div1e9@std@@YA_K_K@Z", target = 0x46fbd0 },
+]
+
+[units.stl_ryu_div5]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__div5"]
+symbol = "?__div5@std@@YA_K_K@Z"
+target_address = 0x0046FC00
+size = 38
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?__umulh@std@@YA_K_K0@Z", target = 0x470140 },
+  { offset = 0x20, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+]
+
+[units.stl_ryu_mul_shift_all]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__mulShiftAll"]
+symbol = "?__mulShiftAll@std@@YA_K_KQB_KHQA_K2I@Z"
+target_address = 0x004FE2C0
+size = 1134
+relocations = [
+  { offset = 0xa, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x1d, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+  { offset = 0x48, type = "REL32", symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z", target = 0x470030 },
+  { offset = 0x76, type = "REL32", symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z", target = 0x470030 },
+  { offset = 0x197, type = "REL32", symbol = "?__ryu_shiftright128@std@@YA_K_K0I@Z", target = 0x4fe800 },
+  { offset = 0x284, type = "REL32", symbol = "?__ryu_shiftright128@std@@YA_K_K0I@Z", target = 0x4fe800 },
+  { offset = 0x431, type = "REL32", symbol = "?__ryu_shiftright128@std@@YA_K_K0I@Z", target = 0x4fe800 },
+  { offset = 0x458, type = "REL32", symbol = "?__ryu_shiftright128@std@@YA_K_K0I@Z", target = 0x4fe800 },
+  { offset = 0x466, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.stl_ryu_mul_shift_mod1e9]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__mulShift_mod1e9"]
+symbol = "?__mulShift_mod1e9@std@@YAI_KQB_KH@Z"
+target_address = 0x0046FCE0
+size = 587
+relocations = [
+  { offset = 0xa, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x36, type = "REL32", symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z", target = 0x470030 },
+  { offset = 0x64, type = "REL32", symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z", target = 0x470030 },
+  { offset = 0x91, type = "REL32", symbol = "?__ryu_umul128@std@@YA_K_K0QA_K@Z", target = 0x470030 },
+  { offset = 0x152, type = "REL32", symbol = "?__mod1e9@std@@YAI_K@Z", target = 0x46fcb0 },
+  { offset = 0x16a, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+  { offset = 0x17b, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x186, type = "REL32", symbol = "?__mod1e9@std@@YAI_K@Z", target = 0x46fcb0 },
+  { offset = 0x19e, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+  { offset = 0x1c5, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x1cc, type = "REL32", symbol = "?__mod1e9@std@@YAI_K@Z", target = 0x46fcb0 },
+  { offset = 0x1e0, type = "REL32", symbol = "?__mod1e9@std@@YAI_K@Z", target = 0x46fcb0 },
+  { offset = 0x1f8, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+  { offset = 0x209, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x22d, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x234, type = "REL32", symbol = "?__mod1e9@std@@YAI_K@Z", target = 0x46fcb0 },
+  { offset = 0x243, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.stl_ryu_decimal_length9]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__decimalLength9"]
+symbol = "?__decimalLength9@std@@YAII@Z"
+target_address = 0x0046FB40
+size = 132
+relocations = [
+]
+
+[units.stl_ryu_double_bits]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__double_to_bits"]
+symbol = "?__double_to_bits@std@@YA_KN@Z"
+target_address = 0x0046FC30
+size = 62
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x23, type = "REL32", symbol = "_memcpy", target = 0x543e20 },
+  { offset = 0x36, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
+]
+
+[units.stl_ryu_pow5_factor64]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__pow5Factor(uint64_t)"]
+symbol = "?__pow5Factor@std@@YAI_K@Z"
+target_address = 0x0046FFD0
+size = 81
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?__div5@std@@YA_K_K@Z", target = 0x46fc00 },
+]
+
+[units.stl_ryu_multiple_power2]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__multipleOfPowerOf2"]
+symbol = "?__multipleOfPowerOf2@std@@YA_N_KI@Z"
+target_address = 0x0046FF30
+size = 71
+relocations = [
+  { offset = 0x11, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+]
+
+[units.stl_ryu_pow5_factor32]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__pow5Factor(uint32_t)"]
+symbol = "?__pow5Factor@std@@YAII@Z"
+target_address = 0x004FE790
+size = 75
+relocations = [
+]
+
+[units.stl_ryu_mul_shift]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__mulShift"]
+symbol = "?__mulShift@std@@YAII_KH@Z"
+target_address = 0x004FE210
+size = 168
+relocations = [
+  { offset = 0x15, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x3d, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+  { offset = 0x53, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+]
+
+[units.stl_ryu_decimal_length17]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__decimalLength17"]
+symbol = "?__decimalLength17@std@@YAI_K@Z"
+target_address = 0x004FD950
+size = 415
+relocations = [
+]
+
+[units.stl_ryu_d2d_small_int]
+source = "src/PlayerInitialize.cpp"
+object = "build/gptweb-replay-lifetime/PlayerInitialize.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::__d2d_small_int"]
+symbol = "?__d2d_small_int@std@@YA_N_KIQAU__floating_decimal_64@1@@Z"
+target_address = 0x004FD8B0
+size = 155
+relocations = [
+  { offset = 0x45, type = "REL32", symbol = "__allshl", target = 0x5432f0 },
+  { offset = 0x7f, type = "REL32", symbol = "__aullshr", target = 0x542e90 },
+]
