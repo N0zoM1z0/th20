@@ -2,9 +2,10 @@
 
 class StoneMenuInf;
 
+class EffectInf;
 namespace th20 {
 
-class EffectInfo;
+using EffectInfo = ::EffectInf;
 class WeaponStoneInfo;
 using StoneMenuInfo = ::StoneMenuInf;
 

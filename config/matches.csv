@@ -189,8 +189,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004A4A20,EnemyCtrlInf::clear,501,matching,100.00,enemy_controller_clear,CORE/EXACT-152; docs/ENEMY_CLEAR_PROTOCOL_RECONSTRUCTION.md
 0x004A4C20,EnemyCtrlInf::clear_variant_565,514,matching,100.00,enemy_controller_clear_variant_565,CORE/EXACT-152; docs/ENEMY_CLEAR_PROTOCOL_RECONSTRUCTION.md
 0x004A4E30,EnemyCtrlInf::clear_variant_573,526,matching,100.00,enemy_controller_clear_variant_573,CORE/EXACT-152; docs/ENEMY_CLEAR_PROTOCOL_RECONSTRUCTION.md
-0x00498E70,th20::EffectInfo::select_handle_slot,196,matching,100.00,effect_select_handle_slot,CORE/EXACT-153; docs/ENEMY_DEFEAT_RESOURCE_RECONSTRUCTION.md
-0x00497D20,th20::EffectInfo::publish_handle,79,matching,100.00,effect_publish_handle,CORE/EXACT-153; docs/ENEMY_DEFEAT_RESOURCE_RECONSTRUCTION.md
+0x00498E70,EffectInf::select_handle_slot,196,matching,100.00,effect_select_handle_slot,CORE/EXACT-153; docs/ENEMY_DEFEAT_RESOURCE_RECONSTRUCTION.md
+0x00497D20,EffectInf::publish_handle,79,matching,100.00,effect_publish_handle,CORE/EXACT-153; docs/ENEMY_DEFEAT_RESOURCE_RECONSTRUCTION.md
 0x004A5640,EnemyInf::defeat,1371,matching,100.00,enemy_defeat,CORE/EXACT-155; docs/ENEMY_DEFEAT_RECONSTRUCTION.md
 0x004A9EC0,th20::PlayerRecord::add_field_64,83,matching,100.00,player_record_add_field_64,CORE/EXACT-156; docs/ENEMY_DEFEAT_STATE_RECONSTRUCTION.md
 0x004A9D80,th20::PlayerRecord::add_field_68,83,matching,100.00,player_record_add_field_68,CORE/EXACT-156; docs/ENEMY_DEFEAT_STATE_RECONSTRUCTION.md
@@ -326,12 +326,12 @@ address,name,size,status,match_percent,unit,evidence
 0x0049DA50,th20::clear_animation_handle_value,20,matching,100.00,animation_handle_clear_value,CORE/EXACT-335; docs/ANIMATION_HANDLE_VALUE_CLEAR_EXACT_RECONSTRUCTION.md; entire native 20B strict exact
 0x004F8B90,PlayerInf::record_bullet_graze,332,matching,100.00,player_record_bullet_graze,CORE/EXACT-347; docs/PLAYER_BULLET_GRAZE_FEEDBACK_EXACT_RECONSTRUCTION.md; full 105 native instructions and 20 original E8/HIGHLOW references
 0x004FE8D0,th20::PlayerRecord::add_field_e4,87,matching,100.00,player_record_graze_counter_add,CORE/EXACT-348; docs/PLAYER_GRAZE_COUNTER_ADD_EXACT_RECONSTRUCTION.md; exact whole 87B and independent native std::clamp call
-0x0049DC60,th20::EffectInfo::queue_effect,143,matching,100.00,effect_info_queue_effect,CORE/EXACT-352; docs/EFFECT_REQUEST_QUEUE_143_EXACT_RECONSTRUCTION.md; 143 native bytes and two E8 targets exact
+0x0049DC60,EffectInf::queue_effect,143,matching,100.00,effect_info_queue_effect,CORE/EXACT-352; docs/EFFECT_REQUEST_QUEUE_143_EXACT_RECONSTRUCTION.md; 143 native bytes and two E8 targets exact
 0x0049BE20,EnemyCtrlInf::graze_reward_active,123,matching,100.00,enemy_graze_reward_active,CORE/EXACT-355; docs/ENEMY_GRAZE_REWARD_123_EXACT_RECONSTRUCTION.md; whole original 123B with three independent E8 anchors
-0x0049D4A0,th20::EffectInfo::process_queued_effects,271,matching,100.00,effect_info_process_queued_effects,CORE/EXACT-358; docs/EFFECT_REQUEST_FRAME_271_EXACT_RECONSTRUCTION.md; full original 271B 90 instructions 8 E8/HIGHLOW references exact
-0x0049DB70,th20::EffectInfo::spawn_effect,227,matching,100.00,effect_info_spawn_effect,CORE/EXACT-361; docs/EFFECT_SPAWN_227_EXACT_RECONSTRUCTION.md; full original 227B with eight independent native original E8 and PE HIGHLOW refs
+0x0049D4A0,EffectInf::process_queued_effects,271,matching,100.00,effect_info_process_queued_effects,CORE/EXACT-358; docs/EFFECT_REQUEST_FRAME_271_EXACT_RECONSTRUCTION.md; full original 271B 90 instructions 8 E8/HIGHLOW references exact
+0x0049DB70,EffectInf::spawn_effect,227,matching,100.00,effect_info_spawn_effect,CORE/EXACT-361; docs/EFFECT_SPAWN_227_EXACT_RECONSTRUCTION.md; full original 227B with eight independent native original E8 and PE HIGHLOW refs
 0x0049E080,th20::AnimationFile::spawn_flag4,55,matching,100.00,animation_file_spawn_flag4,CORE/EXACT-362; docs/EFFECT_SPAWN_FLAG4_VARIANT_EXACT_RECONSTRUCTION.md; complete native 55B strict original
-0x0049DCF0,th20::EffectInfo::spawn_effect_variant,202,matching,100.00,effect_info_spawn_effect_variant,CORE/EXACT-362; docs/EFFECT_SPAWN_FLAG4_VARIANT_EXACT_RECONSTRUCTION.md; complete native 202B strict original
+0x0049DCF0,EffectInf::spawn_effect_variant,202,matching,100.00,effect_info_spawn_effect_variant,CORE/EXACT-362; docs/EFFECT_SPAWN_FLAG4_VARIANT_EXACT_RECONSTRUCTION.md; complete native 202B strict original
 0x004FACA0,PlayerInf::rebuild_option_animations,1518,matching,100.00,player_rebuild_option_animations,CORE/EXACT-369; docs/PLAYER_OPTION_REBUILD_1518_EXACT_RECONSTRUCTION.md; original complete 418 instructions and all 60 native PE E8/HIGHLOW anchors exact
 0x00438540,th20::normalize_angle,187,matching,100.00,angle_normalize,CORE/EXACT-376; docs/ANGLE_ANIMATION_DRAW_ABI_EXACT_RECONSTRUCTION.md; entire native 187B strict exact original
 0x00438600,th20::add_angles,29,matching,100.00,angle_add_values,CORE/EXACT-376; docs/ANGLE_ANIMATION_DRAW_ABI_EXACT_RECONSTRUCTION.md; entire native 29B strict exact original
@@ -439,7 +439,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0044FA10,th20::Animation::set_packed_color,25,matching,100.00,animation_set_packed_color,"CORE/EXACT-507; docs/ANIMATION_FRAME_5527_EXACT_ORIGIN_AUDIT.md; 17 native game-authored functions complete fresh strict replay, all original independent E8/HIGHLOW fields incl actual compiler switch-table contribution"
 0x0041CAD0,th20::Context::effect_info,17,matching,100.00,context_effect_info,"CORE/EXACT-510; docs/PLAYER_FRAME_LEAF_120_EXACT_RECONSTRUCTION.md; 4 complete original PE/COFF whole exact bodies (120B), original Player main E8 callers; two cold providers 20/20 strict replay"
 0x00449430,th20::EffectAnimationHandle::matches_value,45,matching,100.00,effect_handle_matches_value,"CORE/EXACT-510; docs/PLAYER_FRAME_LEAF_120_EXACT_RECONSTRUCTION.md; 4 complete original PE/COFF whole exact bodies (120B), original Player main E8 callers; two cold providers 20/20 strict replay"
-0x0045D100,th20::EffectInfo::animation_file,38,matching,100.00,effect_animation_file,"CORE/EXACT-510; docs/PLAYER_FRAME_LEAF_120_EXACT_RECONSTRUCTION.md; 4 complete original PE/COFF whole exact bodies (120B), original Player main E8 callers; two cold providers 20/20 strict replay"
+0x0045D100,EffectInf::animation_file,38,matching,100.00,effect_animation_file,"CORE/EXACT-510; docs/PLAYER_FRAME_LEAF_120_EXACT_RECONSTRUCTION.md; 4 complete original PE/COFF whole exact bodies (120B), original Player main E8 callers; two cold providers 20/20 strict replay"
 0x00478080,EnemyCtrlInf::count,20,matching,100.00,enemy_count,"CORE/EXACT-510; docs/PLAYER_FRAME_LEAF_120_EXACT_RECONSTRUCTION.md; 4 complete original PE/COFF whole exact bodies (120B), original Player main E8 callers; two cold providers 20/20 strict replay"
 0x00429E90,th20::IntegerInterpolation::sample,639,matching,100.00,integer_interpolation_sample,"CORE/EXACT-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; 10 original whole game interpolation functions, one source cold build / 41/41 strict native units, 117 independent E8 plus 90 PE HIGHLOW fields"
 0x0042A110,th20::FloatInterpolation::sample,649,matching,100.00,float_interpolation_sample,"CORE/EXACT-511; docs/INTERPOLATION_BOSSES_8571_EXACT_ORIGIN_AUDIT.md; 10 original whole game interpolation functions, one source cold build / 41/41 strict native units, 117 independent E8 plus 90 PE HIGHLOW fields"
@@ -1175,9 +1175,9 @@ address,name,size,status,match_percent,unit,evidence
 0x004BA440,th20::SoundInf::clear_effect_requests,96,matching,100.00,sound_clear_effect_requests,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004B64A0,th20::FrontInf::release_stage_resources,183,matching,100.00,front_release_stage_resources,GPT61/EXACT-FRONT-RETIREMENT-01; docs/FRONT_STAGE_RETIREMENT_EXACT.md
 0x00532F40,th20::WeaponStoneInfo::retire_for_transition,103,matching,100.00,weapon_stone_retirement,GPT61/EXACT-WEAPON-RETIREMENT-01; docs/WEAPON_STONE_RETIREMENT_EXACT.md
-0x0049CE80,th20::EffectInfo::EffectInfo,211,matching,100.00,effect_info_construct,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
-0x0049D2F0,th20::EffectInfo::~EffectInfo,190,matching,100.00,effect_info_destroy,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
-0x0049D400,th20::EffectInfo::reset_requests,158,matching,100.00,effect_info_reset_requests,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
+0x0049CE80,EffectInf::EffectInf,211,matching,100.00,effect_info_construct,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
+0x0049D2F0,EffectInf::~EffectInf,190,matching,100.00,effect_info_destroy,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
+0x0049D400,EffectInf::reset_requests,158,matching,100.00,effect_info_reset_requests,GPT61/EXACT-EFFECT-LIFETIME-01; docs/EFFECT_LIFETIME_EXACT.md
 0x004A80F0,EnemyCtrlInf::retire_for_transition,362,matching,100.00,enemy_transition_retirement,GPT61/EXACT-ENEMY-TRANSITION-01; docs/ENEMY_TRANSITION_RETIREMENT_EXACT.md
 0x004A0AA0,th20::AsciiInf::create_transition_animation,174,matching,100.00,ascii_transition_animation,GPT61/EXACT-ASCII-TRANSITION-01; docs/ASCII_TRANSITION_ANIMATION_EXACT.md
 0x00511A30,th20::StoneEnemyController::~StoneEnemyController,186,matching,100.00,stone_enemy_controller_destroy,GPT61/EXACT-STONE-LIFETIME-01; docs/STONE_ENEMY_CONTROLLER_LIFETIME_EXACT.md
@@ -1472,7 +1472,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004FEAB0,th20::PlayerRecord::add_field_7c_clamped,75,matching,100.00,player_death_record_7c,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004FEA00,th20::PlayerRecord::add_field_80_clamped,87,matching,100.00,player_death_record_80,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004FEB00,th20::PlayerTable::add_field_208_clamped,87,matching,100.00,player_death_table_208,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x004FB820,th20::EffectInfo::spawn_script,147,matching,100.00,player_death_spawn_script,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x004FB820,EffectInf::spawn_script,147,matching,100.00,player_death_spawn_script,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00478190,EnemyCtrlInf::notify_player_death,200,matching,100.00,player_death_notify_enemies,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004F8420,PlayerInf::enter_death_state,663,matching,100.00,player_death_enter_state,GPT61/PLAYER-DEATH-01; docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x0040B1D0,"th20::Worker::start<int(void*), void*>",176,matching,100.00,worker_start,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -1773,7 +1773,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004973C0,th20::EclManager::terminate_async,93,matching,100.00,ecl_manager_terminate_async,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00497420,th20::Card::request_flag_4,38,matching,100.00,card_request_flag_4,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00497450,th20::Card::request_flag_3,26,matching,100.00,card_request_flag_3,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x004974D0,th20::EffectInfo::spawn_effect_at_position,108,matching,100.00,effect_info_spawn_effect_at_position,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x004974D0,EffectInf::spawn_effect_at_position,108,matching,100.00,effect_info_spawn_effect_at_position,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00497C60,th20::PlayerRecord::add_field_e0,87,matching,100.00,player_record_add_field_e0,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00497CC0,th20::PlayerRecord::add_field_dc,87,matching,100.00,player_record_add_field_dc,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004989D0,th20::PlayerRecord::profile_kind,19,matching,100.00,front_enable_profile_kind,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -3061,13 +3061,13 @@ address,name,size,status,match_percent,unit,evidence
 0x00537130,StoneYellowMarisa2Inf::StoneYellowMarisa2Inf,63,matching,100.00,yellow_marisa2_construct,docs/STONE_YELLOW_SECOND_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x005370A0,th20::DiagnosticAllocator::allocate_object<StoneYellowMarisa2Inf>,135,matching,100.00,yellow_marisa2_allocate,docs/STONE_YELLOW_SECOND_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x005381B0,th20::create_yellow_2_marisa_weapon,21,matching,100.00,yellow_marisa2_create,docs/STONE_YELLOW_SECOND_LIFETIME.md; locked MSVC and complete canonical relocation replay
-0x0049DA70,th20::EffectInfo::load_files,250,matching,100.00,effect_load_files,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
-0x0049D790,th20::EffectInfo::initialize,183,matching,100.00,effect_initialize,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
-0x0049E010,th20::EffectInfo::select_context,54,matching,100.00,effect_select_context,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x0049DA70,EffectInf::load_files,250,matching,100.00,effect_load_files,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x0049D790,EffectInf::initialize,183,matching,100.00,effect_initialize,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x0049E010,EffectInf::select_context,54,matching,100.00,effect_select_context,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
 0x0049DE90,th20::effect_update_callback,13,matching,100.00,effect_update_callback,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
-0x004BED20,th20::EffectInfo::wait_until_ready,34,matching,100.00,effect_wait_until_ready,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x004BED20,EffectInf::wait_until_ready,34,matching,100.00,effect_wait_until_ready,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
 0x0049E0C0,th20::scene_resources::create_effects,92,matching,100.00,effect_create,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
-0x0049CC90,th20::DiagnosticAllocator::allocate_object<th20::EffectInfo>,73,matching,100.00,effect_allocate,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
+0x0049CC90,th20::DiagnosticAllocator::allocate_object<EffectInf>,73,matching,100.00,effect_allocate,docs/EFFECT_TASK_STARTUP.md; locked MSVC and complete canonical relocation replay
 0x0050A6B0,ReplayInf::begin_stage,315,matching,100.00,replay_begin_stage,docs/REPLAY_BEGIN_STAGE.md; locked MSVC and complete canonical relocation replay
 0x004F86F0,PlayerInf::apply_player_hit,336,matching,100.00,player_apply_hit,docs/PLAYER_HIT_ENTRY.md; locked MSVC and complete canonical relocation replay
 0x004FFEC0,th20::WeaponStoneInfo::set_phase,22,matching,100.00,weapon_stone_set_phase,docs/PLAYER_HIT_ENTRY.md; locked MSVC and complete canonical relocation replay

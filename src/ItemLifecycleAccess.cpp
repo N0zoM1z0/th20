@@ -9,11 +9,17 @@ bool EffectAnimationHandle::matches_value(std::uint32_t input) { return handle.v
 bool EffectAnimationHandle::missing() { return handle.resolve() == nullptr; }
 StoneMenuInfo* stone_menu_info() {return process_stone_menu;}
 EffectInfo* Context::effect_info() {return object_20;}
-AnimationFile* EffectInfo::animation_file(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+AnimationFile* EffectInf::animation_file(std::int32_t index) {
     auto& loaded=files;
     return loaded[index];
 }
-std::int32_t EffectInfo::select_handle_slot() {
+
+
+std::int32_t EffectInf::select_handle_slot() {
     for (std::int32_t attempt = 0; attempt < 1024; ++attempt) {
         const auto previous = handle_cursor;
         ++handle_cursor;
@@ -26,13 +32,17 @@ std::int32_t EffectInfo::select_handle_slot() {
     }
     return -1;
 }
-std::uint32_t EffectInfo::publish_handle(std::uint32_t handle) {
+
+
+std::uint32_t EffectInf::publish_handle(std::uint32_t handle) {
     const auto slot = select_handle_slot();
     if (slot == -1 || slot >= 1024) return 0;
     auto& entries = handles;
     entries[slot].handle.value = handle;
     return static_cast<std::uint32_t>(slot) | 0x80000000u;
 }
+
+namespace th20 {
 std::int32_t PlayerRecord::starting_configuration(std::int32_t index) {
     switch(index) {
     case 0:

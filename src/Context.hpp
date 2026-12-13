@@ -2,9 +2,10 @@
 #include "TaskInfo.hpp"
 class PlayerInf;
 class EnemyCtrlInf;
+class EffectInf;
 namespace th20 {
 using Player = ::PlayerInf;
-class EffectInfo;
+using EffectInfo = ::EffectInf;
 class ItemInf;
 using EnemyController = ::EnemyCtrlInf;
 class BulletController;

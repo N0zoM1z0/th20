@@ -11,12 +11,17 @@ extern const char native_front_resource_error_56f610[];
 
 void Context::set_effect_info(EffectInfo* value) { object_20 = value; }
 
-void EffectInfo::select_context(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+void EffectInf::select_context(std::int32_t index) {
     view_index = index;
     context = &session.context(view_index);
 }
 
-std::int32_t EffectInfo::load_files() {
+
+std::int32_t EffectInf::load_files() {
     auto* bullet = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(7, "bullet.anm");
     files[1] = bullet;
     if (!bullet) {
@@ -39,7 +44,10 @@ std::int32_t EffectInfo::load_files() {
     return 0;
 }
 
-std::int32_t EffectInfo::draw() { return 1; }
+
+std::int32_t EffectInf::draw() { return 1; }
+
+namespace th20 {
 
 std::int32_t __cdecl effect_update_callback(void* owner) {
     return static_cast<EffectInfo*>(owner)->process_queued_effects();
@@ -48,7 +56,11 @@ std::int32_t __cdecl effect_draw_callback(void* owner) {
     return static_cast<EffectInfo*>(owner)->draw();
 }
 
-std::int32_t EffectInfo::initialize(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t EffectInf::initialize(std::int32_t index) {
     select_context(index);
     session.context(index).set_effect_info(this);
     load_files();
@@ -61,12 +73,17 @@ std::int32_t EffectInfo::initialize(std::int32_t index) {
     return 0;
 }
 
-std::uint32_t EffectInfo::ready_value() { return ready; }
-void EffectInfo::wait_until_ready() {
+
+std::uint32_t EffectInf::ready_value() { return ready; }
+
+
+void EffectInf::wait_until_ready() {
     while (!ready_value()) {
         Sleep(1);
     }
 }
+
+namespace th20 {
 
 namespace scene_resources {
 EffectInfo* create_effects(int view) {

@@ -5,8 +5,10 @@
 #include "AnimationRuntimeOwner.hpp"
 #include "Animation.hpp"
 #include <cstring>
-namespace th20 {
-void EffectInfo::queue_effect(std::int32_t delay_frames, std::int32_t kind,
+
+using namespace th20;
+
+void EffectInf::queue_effect(std::int32_t delay_frames, std::int32_t kind,
                               const EffectParameters& parameters, Animation* existing_animation) {
     EffectRequest* request=&requests[0];
     for (std::int32_t i=0;i<1024;++i) {
@@ -21,9 +23,11 @@ void EffectInfo::queue_effect(std::int32_t delay_frames, std::int32_t kind,
         ++request;
     }
 }
+
 // Whole original 271B native EffectInfo frame: preserve direct indexed
 // handle access and the delay <= 0 branch's original /Od evaluation order.
-std::int32_t EffectInfo::process_queued_effects() {
+
+std::int32_t EffectInf::process_queued_effects() {
     current_animation_pool->select_view(view_index);
     for (std::int32_t i = 0; i < 1024; ++i) {
         if (!handles[i].handle.resolve()) {
@@ -44,6 +48,8 @@ std::int32_t EffectInfo::process_queued_effects() {
     }
     return 1;
 }
+
+namespace th20 {
 // Original +0x005AFAB8 table: native 0x20-byte records with observed
 // signed file/script indices and an optional cdecl effect setup callback.
 // The remaining 24 bytes of each actual record are not yet classified.
@@ -59,7 +65,11 @@ extern const EffectScriptSpec native_effect_scripts[];
 void __fastcall clear_animation_handle_value(AnimationHandle& value);
 
 
-AnimationHandle EffectInfo::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
+} // namespace th20
+
+using namespace th20;
+
+AnimationHandle EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
                                          Animation* existing_animation) {
     const EffectScriptSpec* spec = &native_effect_scripts[kind];
     AnimationHandle result;
@@ -82,10 +92,16 @@ AnimationHandle EffectInfo::spawn_effect(std::int32_t kind, const EffectParamete
     return result;
 }
 
+namespace th20 {
+
 // The separate original alternate 202-byte spawner uses the same observed
 // 32-byte specification records and callback, but flag-4 ANM creation
 // skips recursive Animation flag updates present in the 227-byte variant.
-AnimationHandle EffectInfo::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
+} // namespace th20
+
+using namespace th20;
+
+AnimationHandle EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
                                                  Animation* existing_animation) {
     const EffectScriptSpec* spec = &native_effect_scripts[kind];
     AnimationHandle result;
@@ -104,5 +120,3 @@ AnimationHandle EffectInfo::spawn_effect_variant(std::int32_t kind,const EffectP
     }
     return result;
 }
-
-} // namespace th20

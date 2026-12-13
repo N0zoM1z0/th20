@@ -65,7 +65,11 @@ void PlayerTable::add_field_208_clamped(std::int32_t amount) {
         + static_cast<std::uint32_t>(amount));
     field_208 = std::clamp(field_208, 0, 99999);
 }
-std::uint32_t EffectInfo::spawn_script(std::int32_t file_index, std::int32_t script,
+} // namespace th20
+
+using namespace th20;
+
+std::uint32_t EffectInf::spawn_script(std::int32_t file_index, std::int32_t script,
     const Vector3& position, float rotation) {
     const std::int32_t slot = select_handle_slot();
     if (slot == -1 || slot >= 1024) return 0;
@@ -75,9 +79,7 @@ std::uint32_t EffectInfo::spawn_script(std::int32_t file_index, std::int32_t scr
     (*slots)[static_cast<std::uint32_t>(slot)].handle.value = handle;
     return static_cast<std::uint32_t>(slot) | 0x80000000u;
 }
-} // namespace th20
 
-using namespace th20;
 
 void PlayerInf::enter_death_state() {
     {
