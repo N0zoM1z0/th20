@@ -21,6 +21,7 @@ struct PlayerWordFlags {
     union {
         std::uint32_t bits;
         struct { std::uint32_t lower:10, bit_10:1, upper:21; } fields;
+        struct { std::uint32_t low5:5, bit_5:1, high26:26; } flag5_view;
         struct { std::uint32_t bit0:1, remaining:31; } bit0_view;
         struct { std::uint32_t low3:3, reduced_scale:1, high28:28; } shot_scale_view;
         struct { std::uint32_t low1:1, focused:1, high30:30; } focus_view;

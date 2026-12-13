@@ -3442,3 +3442,7 @@ th20::title_load_thread
 th20::LoadingInf::elapsed_frames
 "th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>"
 th20::FrontInf::retire_for_transition
+th20::Timer::operator/
+PlayerInf::set_entity_flag5
+th20::DiagnosticAllocator::release_referenced_object<EnemyInf>
+th20::EnemyController::update

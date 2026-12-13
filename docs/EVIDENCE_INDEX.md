@@ -2138,3 +2138,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Title background mesh](TITLE_BACKGROUND_MESH.md) — native mesh setup, packed color and callback.
 - [Title task lifetime](TITLE_TASK_LIFETIME.md) — native global owner, construction, destruction, startup worker, RTTI, and scene creation.
 - [Front transition retirement](FRONT_TRANSITION_RETIREMENT.md) — complete dialogue, message, animation and boss-panel cleanup.
+- [Enemy controller frame](ENEMY_CONTROLLER_FRAME.md) — native frame logic and three complete leaf contributions.

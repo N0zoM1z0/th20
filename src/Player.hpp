@@ -119,6 +119,7 @@ public:
     th20::Vector3& vector_20c4_ref();
     void set_position_xy(float x, float y);
     std::uint32_t entity_flag5() const;
+    void set_entity_flag5(std::uint32_t value);
     float motion_scale_value() const;
     void set_extra_motion(const th20::Vector3& value);
     std::int32_t active_option_count() const;

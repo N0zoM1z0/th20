@@ -30,7 +30,8 @@ struct EnemyData {
 struct EnemyController : TaskInfo {
     EnemyData data;
     std::pmr::vector<std::pmr::string> loaded_names;
-    std::uint32_t field_c4, field_c8, field_cc;
+    std::uint32_t field_c4, field_c8;
+    std::int32_t field_cc;
     Timer timer_d0;
     std::uint32_t field_e0;
     std::array<AnimationFile*,8> animation_files;
@@ -63,6 +64,7 @@ struct EnemyController : TaskInfo {
     std::int32_t capacity() const;
     Enemy* create(const char* name, const EnemySpawn& parameters, Enemy* parent);
     void notify_player_death();
+    std::int32_t update();
     void forget(Enemy* enemy);
     void add_field_48(std::int32_t amount);
     void set_field_50(std::uint32_t value);
