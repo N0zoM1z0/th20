@@ -83886,3 +83886,26 @@ relocations = [
   { offset = 0x4, type = "DIR32", symbol = "?process_ecl_cache@th20@@3V?$list@U?$pair@PAEV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@std@@V?$polymorphic_allocator@U?$pair@PAEV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@std@@@pmr@2@@std@@A", target = 0x5c49f4 },
   { offset = 0x9, type = "REL32", symbol = "??1?$list@U?$pair@PAEV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@std@@V?$polymorphic_allocator@U?$pair@PAEV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@@std@@@pmr@2@@std@@QAE@XZ", target = 0x4a3800 },
 ]
+
+[units.text_job_capture_move]
+source = "src/TextJobCache.cpp"
+object = "build/gptweb-text-cache/TextJobCache.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TextJobTask::TextJobTask(move)"]
+symbol = "??0TextJobTask@th20@@QAE@$$QAU01@@Z"
+target_address = 0x0046A5A0
+size = 53
+relocations = [
+  { offset = 0x27, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@$$QAV01@@Z", target = 0x46a710 },
+]
+
+[units.enemy_graze_reward_predicate]
+source = "src/EnemyGrazeReward.cpp"
+object = "build/gpt61-player-state-canonical/EnemyGrazeReward.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["EnemyCtrlInf::graze_reward_active::predicate"]
+symbol = "??R<lambda_1>@?2??graze_reward_active@EnemyCtrlInf@@QAE_NXZ@QBE@VEnemyID@@@Z"
+target_address = 0x0048BE50
+size = 41
+relocations = [
+]

@@ -3754,3 +3754,5 @@ std::pmr::list<EclCachedFile>::~list
 std::pmr::list<EclCachedFile>::_Tidy
 th20::process_ecl_cache::dynamic_initializer
 th20::process_ecl_cache::dynamic_atexit
+th20::TextJobTask::TextJobTask(move)
+EnemyCtrlInf::graze_reward_active::predicate

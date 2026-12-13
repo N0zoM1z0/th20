@@ -2265,3 +2265,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Game defaults and member lifetimes](ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md) — original state initialization policy and mechanical special members.
 
 - [ECL cache static lifetime](ECL_CACHE_STATIC_LIFETIME.md) — actual global PMR file cache construction and retirement.
+
+- [Capture lifetimes and BulletCommand vector origins](ORIGIN_CAPTURE_LIFETIME_AND_BULLET_VECTOR_REVIEW.md) — original lambda RTTI, complete memberwise lifetimes and typed SDK operations.
