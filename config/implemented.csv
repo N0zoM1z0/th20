@@ -1446,9 +1446,9 @@ th20::AnimationHandle::set_entry_callback_forward_44f100
 th20::particle_float_is_zero
 th20::NativeRendererTextureOwner::create_render_target_44c150
 th20::NativeCardUiDirtyView::mark_finished_4883a0
-th20::NativeSpellRecordView::increment_capture_488510
+th20::ProgressSpell::increment_capture
 th20::ProgressSaveManager::fallback_profile
-th20::NativeSpellRecordArrayView::record_486e10
+"std::array<ProgressSpell,123>::operator[]"
 th20::NativeCardPlayView::is_paused_488800
 th20::NativeCardEndFlagView::requires_extra_sound_488880
 th20::Animation::activate_display
@@ -1457,7 +1457,7 @@ th20::NativeCardHudView::clear_spell_effects_488ab0
 th20::Card::finish_spell
 th20::NativeCardStartFlagsView::clear_capture_effect_flag_4888c0
 th20::NativeCardStartFlagsView::set_spell_flag9_488960
-th20::NativeSpellRecordView::increment_attempt_488590
+th20::ProgressSpell::increment_attempt
 th20::NativeHudAnimationView::start_stage_4888e0
 th20::NativeCardHudView::start_spell_effects_488a60
 th20::FrontInf::report_spell_result_4b90e0

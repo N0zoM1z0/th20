@@ -14,6 +14,7 @@ struct ProgressSpell {
     void record_practice_score(std::uint64_t tens);
     // Increments attempts[kind], saturating at 99999.
     void increment_attempt(std::int32_t kind);
+    void increment_capture(std::int32_t kind);
 };
 struct ProgressStatistics {
     // Unsigned: the title player-data view divides it with __aulldiv.

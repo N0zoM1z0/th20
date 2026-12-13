@@ -1,6 +1,7 @@
 // Exact original Card start flag/record/HUD state chain. The real Card owner,
 // borrowed HUD and record views retain their independently observed ABI.
 #include "Card.hpp"
+#include "ProgressProfile.hpp"
 #include "Animation.hpp"
 #include "NativeCardStartFlagsView.hpp"
 #include "NativeCardFinishViews.hpp"
@@ -22,9 +23,9 @@ void NativeCardStartFlagsView::set_spell_flag9_488960(std::uint32_t value) {
     reinterpret_cast<NativeCardBit9Field*>(
         reinterpret_cast<std::uint8_t*>(this)+0x78)->bit9=value;
 }
-void NativeSpellRecordView::increment_attempt_488590(std::int32_t kind) {
-    if (reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC8)[kind]<99999)
-        ++reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC8)[kind];
+void ProgressSpell::increment_attempt(std::int32_t kind) {
+    if (attempts[kind] < 99999)
+        ++attempts[kind];
 }
 void NativeHudAnimationView::start_stage_4888e0() {
     reinterpret_cast<Animation*>(this)->activate_display(2);

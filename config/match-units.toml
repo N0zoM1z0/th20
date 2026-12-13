@@ -28291,8 +28291,8 @@ relocations = []
 source = "src/CardSpellNativeLeaves.cpp"
 object = "build/core999-canonical/CardSpellNativeLeaves.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeSpellRecordView::increment_capture_488510"]
-symbol = "?increment_capture_488510@NativeSpellRecordView@th20@@QAEXH@Z"
+functions = ["th20::ProgressSpell::increment_capture"]
+symbol = "?increment_capture@ProgressSpell@th20@@QAEXH@Z"
 target_address = 0x00488510
 size = 61
 relocations = []
@@ -28313,8 +28313,8 @@ relocations = []
 source = "src/CardSpellNativeLeaves.cpp"
 object = "build/core999-canonical/CardSpellNativeLeaves.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeSpellRecordArrayView::record_486e10"]
-symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z"
+functions = ["std::array<ProgressSpell,123>::operator[]"]
+symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z"
 target_address = 0x00486E10
 size = 23
 relocations = []
@@ -28413,18 +28413,18 @@ relocations = [
   { offset = 0xEF, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x112, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x117, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x134, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
-  { offset = 0x143, type = "REL32", symbol = "?increment_capture_488510@NativeSpellRecordView@th20@@QAEXH@Z", target = 0x00488510 },
+  { offset = 0x134, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x143, type = "REL32", symbol = "?increment_capture@ProgressSpell@th20@@QAEXH@Z", target = 0x00488510 },
   { offset = 0x149, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x14E, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
-  { offset = 0x16B, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
-  { offset = 0x17A, type = "REL32", symbol = "?increment_capture_488510@NativeSpellRecordView@th20@@QAEXH@Z", target = 0x00488510 },
+  { offset = 0x16B, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x17A, type = "REL32", symbol = "?increment_capture@ProgressSpell@th20@@QAEXH@Z", target = 0x00488510 },
   { offset = 0x19F, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x1A4, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
-  { offset = 0x1B8, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x1B8, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x1D0, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x1D5, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
-  { offset = 0x1E9, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x1E9, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x213, type = "REL32", symbol = "?show_ending_trophy@th20@@YAPAVTrophyInf@@H@Z", target = 0x0052F900 },
   { offset = 0x21F, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x224, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
@@ -28464,8 +28464,8 @@ relocations = [
 source = "src/CardStartNativeLeaves.cpp"
 object = "build/core1003-canonical/CardStartNativeLeaves.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeSpellRecordView::increment_attempt_488590"]
-symbol = "?increment_attempt_488590@NativeSpellRecordView@th20@@QAEXH@Z"
+functions = ["th20::ProgressSpell::increment_attempt"]
+symbol = "?increment_attempt@ProgressSpell@th20@@QAEXH@Z"
 target_address = 0x00488590
 size = 61
 relocations = [
@@ -31058,26 +31058,26 @@ relocations = [
   { offset = 0x152, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x175, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x17A, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x197, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x197, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x1AE, type = "DIR32", symbol = "$SG54917", target = 0x0056FDFC },
   { offset = 0x1B3, type = "REL32", symbol = "??0?$basic_string_view@DU?$char_traits@D@std@@@std@@QAE@QBD@Z", target = 0x0040DDD0 },
   { offset = 0x1BD, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x1C2, type = "REL32", symbol = "?render_text@AsciiInf@th20@@QAEXABUVector3@2@V?$basic_string_view@DU?$char_traits@D@std@@@std@@@Z", target = 0x0046CE90 },
   { offset = 0x1CE, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x1D3, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x1F0, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x1F0, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x203, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x208, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x225, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x225, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x23B, type = "DIR32", symbol = "$SG54920", target = 0x0056FE04 },
   { offset = 0x244, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x24A, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
   { offset = 0x258, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x25D, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x27A, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x27A, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x28D, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x292, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x2AF, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x2AF, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x2C9, type = "DIR32", symbol = "$SG54921", target = 0x0056FE10 },
   { offset = 0x2D2, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x2D8, type = "REL32", symbol = "?render_format@AsciiInf@th20@@QAAXABUVector3@2@PBDZZ", target = 0x0046C990 },
@@ -35203,20 +35203,20 @@ relocations = [
   { offset = 0xCA, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0xED, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0xF2, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x115, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x115, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x11B, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
   { offset = 0x124, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x129, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
-  { offset = 0x13D, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
-  { offset = 0x14C, type = "REL32", symbol = "?increment_attempt_488590@NativeSpellRecordView@th20@@QAEXH@Z", target = 0x00488590 },
+  { offset = 0x13D, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x14C, type = "REL32", symbol = "?increment_attempt@ProgressSpell@th20@@QAEXH@Z", target = 0x00488590 },
   { offset = 0x152, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x157, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
-  { offset = 0x174, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x174, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x17A, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
   { offset = 0x183, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x188, type = "REL32", symbol = "?fallback_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x00488700 },
-  { offset = 0x19C, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
-  { offset = 0x1AB, type = "REL32", symbol = "?increment_attempt_488590@NativeSpellRecordView@th20@@QAEXH@Z", target = 0x00488590 },
+  { offset = 0x19C, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
+  { offset = 0x1AB, type = "REL32", symbol = "?increment_attempt@ProgressSpell@th20@@QAEXH@Z", target = 0x00488590 },
   { offset = 0x1B2, type = "DIR32", symbol = "?native_card_hud_5c06a4@th20@@3PAUNativeCardHudView@1@A", target = 0x005C06A4 },
   { offset = 0x1B7, type = "REL32", symbol = "?start_spell_effects_488a60@NativeCardHudView@th20@@QAEXXZ", target = 0x00488A60 },
   { offset = 0x1CD, type = "REL32", symbol = "?bomb_controller@th20@@YAPAVBombController@1@H@Z", target = 0x00478040 },
@@ -43446,7 +43446,7 @@ relocations = [
   { offset = 0x47A, type = "REL32", symbol = "?profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@HH@Z", target = 0x004BD460 },
   { offset = 0x48A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x48F, type = "REL32", symbol = "?clamped_field_204@Session@th20@@QAEHXZ", target = 0x00499460 },
-  { offset = 0x4A7, type = "REL32", symbol = "?record_486e10@NativeSpellRecordArrayView@th20@@QAEPAUNativeSpellRecordView@2@H@Z", target = 0x00486E10 },
+  { offset = 0x4A7, type = "REL32", symbol = "??A?$array@UProgressSpell@th20@@$0HL@@std@@QAEAAUProgressSpell@th20@@I@Z", target = 0x00486E10 },
   { offset = 0x4BA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x4BF, type = "REL32", symbol = "?set_field_60@Session@th20@@QAEX_K@Z", target = 0x004B8960 },
   { offset = 0x4C6, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },

@@ -62,25 +62,16 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
 
     if (!native_card_play_5c60fc->is_paused_488800()) {
         const std::int32_t attempt_kind = session.field_70_is_two() ? 1 : 0;
-        strcpy_s(reinterpret_cast<char*>(
-                     reinterpret_cast<NativeSpellRecordArrayView*>(
-                         reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->primary_profile())+0xB08)->record_486e10(index)),
+        strcpy_s(progress_save_manager_5c6108->primary_profile()->spells[index].name,
                  0xC0,spell_name);
-        auto* main_records = reinterpret_cast<NativeSpellRecordArrayView*>(
-            reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->primary_profile())+0xB08);
-        main_records->record_486e10(index)->increment_attempt_488590(attempt_kind);
+        auto* main_records = &progress_save_manager_5c6108->primary_profile()->spells;
+        (*main_records)[index].increment_attempt(attempt_kind);
 
-        // As with the primary record, retain the secondary archive/record
-        // lookup as the first strcpy_s argument so native right-to-left
-        // argument evaluation reproduces the original call ordering.
-        strcpy_s(reinterpret_cast<char*>(
-                     reinterpret_cast<NativeSpellRecordArrayView*>(
-                         reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08)
-                         ->record_486e10(index)),
+        strcpy_s(progress_save_manager_5c6108->fallback_profile()->spells[index].name,
                  0xC0,spell_name);
-        auto* alternate = reinterpret_cast<NativeSpellRecordArrayView*>(
-            reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08);
-        alternate->record_486e10(index)->increment_attempt_488590(attempt_kind);
+        auto* alternate = &progress_save_manager_5c6108->fallback_profile()->spells;
+        (*alternate)[index].increment_attempt(attempt_kind);
+
     }
 
     native_card_hud_5c06a4->start_spell_effects_488a60();

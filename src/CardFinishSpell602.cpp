@@ -31,22 +31,16 @@ void Card::finish_spell() {
             // Capture kind is consumed before the same local is recycled for
             // the 113-record completion count, as observed in original x86.
             std::int32_t capture_progress = session.field_70_is_two()?1:0;
-            auto* primary = reinterpret_cast<NativeSpellRecordArrayView*>(
-                reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->primary_profile())+0xB08);
+            auto* primary = &progress_save_manager_5c6108->primary_profile()->spells;
             std::int32_t primary_spell_index = spell_index;
-            primary->record_486e10(primary_spell_index)->increment_capture_488510(capture_progress);
-            auto* secondary = reinterpret_cast<NativeSpellRecordArrayView*>(
-                reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08);
+            (*primary)[primary_spell_index].increment_capture(capture_progress);
+            auto* secondary = &progress_save_manager_5c6108->fallback_profile()->spells;
             std::int32_t secondary_spell_index = spell_index;
-            secondary->record_486e10(secondary_spell_index)->increment_capture_488510(capture_progress);
+            (*secondary)[secondary_spell_index].increment_capture(capture_progress);
             capture_progress=0;
             for (int i=0;i<113;i++) {
-                if ((*reinterpret_cast<std::int32_t(*)[2]>(reinterpret_cast<std::uint8_t*>(
-                    reinterpret_cast<NativeSpellRecordArrayView*>(
-                        reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08)->record_486e10(i))+0xC0))[0]!=0 ||
-                    (*reinterpret_cast<std::int32_t(*)[2]>(reinterpret_cast<std::uint8_t*>(
-                       reinterpret_cast<NativeSpellRecordArrayView*>(
-                        reinterpret_cast<std::uint8_t*>(progress_save_manager_5c6108->fallback_profile())+0xB08)->record_486e10(i))+0xC0))[1]!=0) {
+                if (progress_save_manager_5c6108->fallback_profile()->spells[i].captures[0]!=0 ||
+                    progress_save_manager_5c6108->fallback_profile()->spells[i].captures[1]!=0) {
                     ++capture_progress;
                 }
             }

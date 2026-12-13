@@ -1451,9 +1451,9 @@ th20::particle_float_is_zero,0x0045D270,function
 th20::NativeRendererTextureOwner::create_render_target_44c150,0x0044C150,function
 th20::NativeRendererTextureOwner::create_dynamic_texture_44c0b0,0x0044C0B0,function
 th20::NativeCardUiDirtyView::mark_finished_4883a0,0x004883A0,function
-th20::NativeSpellRecordView::increment_capture_488510,0x00488510,function
+th20::ProgressSpell::increment_capture,0x00488510,function
 th20::ProgressSaveManager::fallback_profile,0x00488700,function
-th20::NativeSpellRecordArrayView::record_486e10,0x00486E10,function
+"std::array<ProgressSpell,123>::operator[]",0x00486E10,function
 th20::Card::finish_spell,0x004878B0,function
 th20::NativeCardPlayView::is_paused_488800,0x00488800,function
 th20::NativeCardEndFlagView::requires_extra_sound_488880,0x00488880,function
@@ -1462,7 +1462,7 @@ th20::NativeHudAnimationView::finish_stage_488900,0x00488900,function
 th20::NativeCardHudView::clear_spell_effects_488ab0,0x00488AB0,function
 th20::NativeCardStartFlagsView::clear_capture_effect_flag_4888c0,0x004888C0,function
 th20::NativeCardStartFlagsView::set_spell_flag9_488960,0x00488960,function
-th20::NativeSpellRecordView::increment_attempt_488590,0x00488590,function
+th20::ProgressSpell::increment_attempt,0x00488590,function
 th20::NativeHudAnimationView::start_stage_4888e0,0x004888E0,function
 th20::NativeCardHudView::start_spell_effects_488a60,0x00488A60,function
 th20::FrontInf::report_spell_result_4b90e0,0x004B90E0,function

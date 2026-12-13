@@ -108,11 +108,9 @@ std::int32_t GameController::load() {
         if (session.clamped_field_1f4() == 7 && session.mode() < 4)
             session.set_mode(4);
         if (session.field_70_is_two()) {
-            session.set_field_60(reinterpret_cast<ProgressSpell*>(
-                reinterpret_cast<NativeSpellRecordArrayView*>(
-                    &progress_save_manager_5c6108->profile(session.primary_profile_kind(),
-                        progress_save_manager_5c6108->configuration_choice(0, session.primary_profile_kind()))->spells)
-                    ->record_486e10(session.clamped_field_204()))->field_d8);
+            session.set_field_60(progress_save_manager_5c6108->profile(session.primary_profile_kind(),
+                progress_save_manager_5c6108->configuration_choice(0, session.primary_profile_kind()))
+                ->spells[session.clamped_field_204()].field_d8);
             session.set_field_68(0);
         } else if (session.field_70_nonzero()) {
             session.set_field_60(progress_save_manager_5c6108->profile(session.primary_profile_kind(),

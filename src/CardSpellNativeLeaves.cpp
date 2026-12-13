@@ -1,15 +1,14 @@
-// Three original whole Card spell-finish leaves. The array helper has
-// unresolved compiler-or-game ownership and no duplicate authored credit.
+// Original Card finish UI update and actual ProgressSpell capture counter.
 #include "NativeCardSpellViews.hpp"
+#include "ProgressProfile.hpp"
 namespace th20 {
 void NativeCardUiDirtyView::mark_finished_4883a0() {
     *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x3344) |= 1u;
 }
-void NativeSpellRecordView::increment_capture_488510(std::int32_t kind) {
-    if (reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC0)[kind] < 99999)
-        ++reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC0)[kind];
+void ProgressSpell::increment_capture(std::int32_t kind) {
+    if (captures[kind] < 99999)
+        ++captures[kind];
 }
-NativeSpellRecordView* NativeSpellRecordArrayView::record_486e10(std::int32_t index) {
-    return reinterpret_cast<NativeSpellRecordView*>(reinterpret_cast<std::uint8_t*>(this)+index*0xE0);
-}
-}
+} // namespace th20
+
+template th20::ProgressSpell& std::array<th20::ProgressSpell,123>::operator[](std::size_t) noexcept;

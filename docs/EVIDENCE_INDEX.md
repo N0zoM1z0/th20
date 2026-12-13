@@ -2293,3 +2293,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [ECL interpolation frame default](ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md) — real member initializer, 44-byte constructor, complete header-dependent replay.
 
 - [Title replay array end correction](TITLE_REPLAY_ARRAY_ORIGIN_CORRECTION.md) — actual SDK end accessor and original destructor call.
+
+- [Actual Card progress-record owner](CARD_PROGRESS_RECORD_OWNER.md) — typed record counters, real array and four complete game callers.
