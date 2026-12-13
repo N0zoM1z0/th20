@@ -106,6 +106,7 @@ public:
     std::int32_t initialize();
     std::int32_t update_text_queue();
     void compact_text_queue();
+    void frame_hook();
     void clear_text_queue();
     std::int32_t draw_transition_layer();
     std::int32_t draw_text_layer(std::int32_t layer);

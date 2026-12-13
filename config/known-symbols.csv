@@ -1481,7 +1481,6 @@ address,name,module,confidence,evidence
 0x004704F0,th20::ascii_draw_layer3_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470510,th20::ascii_draw_layer4_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470530,th20::ascii_draw_main_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
-0x0046B6E0,th20::AsciiInf::update_text_queue,Ascii,high,GPTWEB/ASCII-STARTUP; native update control flow
 0x0046AC80,th20::TextJob::TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046B0D0,th20::TextJob::~TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A1C0,th20::DiagnosticAllocator::allocate_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
@@ -2081,3 +2080,4 @@ address,name,module,confidence,evidence
 0x004BE200,FPSInf::set_time_28,FPSInf,high,docs/FPS_TASK_LIFETIME.md
 0x00486D20,th20::Card::~Card,Card,high,docs/CARD_DESTRUCTION.md
 0x00513F70,th20::StoneEnemyController::dominant_stone_class,StoneEnemyController,high,docs/STONE_ENEMY_DOMINANT_CLASS.md
+0x0046B6E0,th20::AsciiInf::update_text_queue,AsciiInf,high,docs/ASCII_FRAME_UPDATE_EXACT.md

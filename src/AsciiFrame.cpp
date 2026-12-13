@@ -38,9 +38,12 @@ void AsciiInf::clear_text_queue() {
     line_count = 0;
 }
 
+// The original frame calls this folded empty member before draining tasks.
+void AsciiInf::frame_hook() {}
+
 std::int32_t AsciiInf::update_text_queue() {
     compact_text_queue();
-    // The original also calls an unidentified folded empty member here.
+    frame_hook();
     while (pending_tasks.size()) {
         std::function<void()> task;
         task = pending_tasks.front();

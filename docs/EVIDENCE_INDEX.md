@@ -2169,3 +2169,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Card destruction](CARD_DESTRUCTION.md) — native handle retirement, callbacks and exception cleanup.
 - [Dominant stone class](STONE_ENEMY_DOMINANT_CLASS.md) — active record and four-way charge selection.
 - [Effect script table](EFFECT_SCRIPT_TABLE.md) — full native writable factory bank and unified callback ABI.
+- [ASCII frame update](ASCII_FRAME_UPDATE_EXACT.md) — text compaction, native frame hook, pending tasks and owned EH.

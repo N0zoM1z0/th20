@@ -1923,7 +1923,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046B510,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F5C0; 49-byte wrapper calls 0x0046AEF0 and optionally sized delete(107360).
 0x0046B550,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; call at 0x0046A218; 49-byte wrapper calls 0x0046B0D0 and optionally sized delete(1668).
 0x0046B590,authored,Option,authored,high,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
-0x0046B6E0,authored,Ascii,authored,high,GPTWEB/ASCII-STARTUP; native update control flow
+0x0046B6E0,authored,AsciiInf,authored,high,docs/ASCII_FRAME_UPDATE_EXACT.md; original game callback or member and complete native body.; GPTWEB/ASCII-STARTUP; native update control flow
 0x0046B7F0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046B9A0,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x0046BA20,authored,Ascii,authored,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
