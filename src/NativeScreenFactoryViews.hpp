@@ -1,11 +1,11 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+class ScreenInf;
 namespace th20 {
-struct NativeScreenInf;
+using NativeScreenInf = ::ScreenInf;
 struct NativeScreenFactoryAllocatorView {
     NativeScreenInf* allocate_screen_422d40(const char* source_label);
-    void release_screen_41f7c0(NativeScreenInf* screen);
 };
 struct NativeScreenMemoryView {
     void clear_40c080(std::size_t bytes) noexcept;

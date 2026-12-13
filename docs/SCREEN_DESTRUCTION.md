@@ -15,3 +15,22 @@ and TaskInfo destructor identities bind the remaining relocations. The
 scalar deleting wrapper is compiler-origin, without authored byte credit.
 The existing NativeScreenInf source spelling and borrowed allocation
 interfaces remain separate work.
+
+## Actual native owner and shutdown call
+
+The original RTTI type descriptor at 0x005B4210 names the global class
+ScreenInf, not a nested NativeScreenInf struct. The maintained global class
+now has that spelling; the old name is a compatibility alias. The destructor,
+constructor and ten-mode initializer belong to this class, and the shutdown
+callback calls the real DiagnosticAllocator::release_object<TaskInfo> instead
+of a borrowed release declaration. The actual emitted type descriptor name,
+three virtual slot identities (including the MSVC weak deleting alias), and
+the common zero-state constructor/destructor EH handler were checked against
+the native target. The existing base-class RTTI spelling and screen allocation
+constructor view remain separate unresolved issues.
+
+The affected-only comparison covers 108 units in 25 sources, including the
+41,967-byte Enemy opcode dispatcher, the Ending VM, the Title update and the
+screen update/draw callbacks. The first command completed 106 comparisons
+before its time limit; the two remaining constructor-provider destructor units
+passed against that freshly rebuilt object.

@@ -7610,7 +7610,7 @@ relocations = [
   { offset = 0x7F87, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x7F9A, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x7FAD, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0x7FD5, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAUNativeScreenInf@1@HIIIIHI@Z", target = 0x004250F0 },
+  { offset = 0x7FD5, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAVScreenInf@@HIIIIHI@Z", target = 0x004250F0 },
   { offset = 0x7FEA, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x7FFD, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
   { offset = 0x8002, type = "REL32", symbol = "?set_dialogue_command_4b9740@FrontInf@th20@@QAEXH@Z", target = 0x004B9740 },
@@ -32449,8 +32449,8 @@ relocations = []
 source = "src/ScreenInitialize637.cpp"
 object = "build/gptweb-screen-boss-canonical/ScreenInitialize637.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeScreenInf::initialize_423bf0"]
-symbol = "?initialize_423bf0@NativeScreenInf@th20@@QAEXHIIIIH@Z"
+functions = ["ScreenInf::initialize_423bf0"]
+symbol = "?initialize_423bf0@ScreenInf@@QAEXHIIIIH@Z"
 target_address = 0x00423BF0
 size = 637
 compare_size = 680
@@ -32513,10 +32513,10 @@ source = "src/ScreenEffectDefault37.cpp"
 object = "build/gptweb-screen-factory/ScreenEffectDefault37.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::screen_effect_default_425090"]
-symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z"
+symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z"
 target_address = 0x00425090
 size = 37
-relocations = [{ offset = 0x1C, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAUNativeScreenInf@1@HIIIIHI@Z", target = 0x004250F0 }]
+relocations = [{ offset = 0x1C, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAVScreenInf@@HIIIIHI@Z", target = 0x004250F0 }]
 
 # CORE/RECON-1125: whole native 81B ScreenInf allocation and initializer.
 [units.screen_effect_factory_81]
@@ -32524,14 +32524,14 @@ source = "src/ScreenEffectFactory81.cpp"
 object = "build/gptweb-screen-factory/ScreenEffectFactory81.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::screen_factory_4250f0"]
-symbol = "?screen_factory_4250f0@th20@@YAPAUNativeScreenInf@1@HIIIIHI@Z"
+symbol = "?screen_factory_4250f0@th20@@YAPAVScreenInf@@HIIIIHI@Z"
 target_address = 0x004250F0
 size = 81
 relocations = [
   { offset = 0x5, type = "DIR32", symbol = "?native_screen_diagnostic_56d768@th20@@3QBDB", target = 0x0056D768 },
   { offset = 0xB, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0x10, type = "REL32", symbol = "?allocate_screen_422d40@NativeScreenFactoryAllocatorView@th20@@QAEPAUNativeScreenInf@2@PBD@Z", target = 0x00422D40 },
-  { offset = 0x46, type = "REL32", symbol = "?initialize_423bf0@NativeScreenInf@th20@@QAEXHIIIIH@Z", target = 0x00423BF0 },
+  { offset = 0x10, type = "REL32", symbol = "?allocate_screen_422d40@NativeScreenFactoryAllocatorView@th20@@QAEPAVScreenInf@@PBD@Z", target = 0x00422D40 },
+  { offset = 0x46, type = "REL32", symbol = "?initialize_423bf0@ScreenInf@@QAEXHIIIIH@Z", target = 0x00423BF0 },
 ]
 
 # CORE/RECON-1126: complete ScreenInf lifecycle native boundary.
@@ -32539,16 +32539,16 @@ relocations = [
 source = "src/ScreenInfConstruction187.cpp"
 object = "build/gptweb-screen-boss-canonical/ScreenInfConstruction187.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeScreenInf::NativeScreenInf"]
-symbol = "??0NativeScreenInf@th20@@QAE@XZ"
+functions = ["ScreenInf::ScreenInf"]
+symbol = "??0ScreenInf@@QAE@XZ"
 target_address = 0x004233B0
 size = 187
 compare_size = 192
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0NativeScreenInf@th20@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0ScreenInf@@QAE@XZ", target = 0x00567600 },
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x2A, type = "REL32", symbol = "??0TaskInfo@th20@@QAE@XZ", target = 0x0041FD20 },
-  { offset = 0x33, type = "DIR32", symbol = "??_7NativeScreenInf@th20@@6B@", target = 0x0056D744 },
+  { offset = 0x33, type = "DIR32", symbol = "??_7ScreenInf@@6B@", target = 0x0056D744 },
   { offset = 0x8E, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
   { offset = 0x9D, type = "DIR32", symbol = "$SG1558", target = 0x0056D750 },
   { offset = 0xA2, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
@@ -32560,13 +32560,13 @@ source = "src/ScreenAllocate67.cpp"
 object = "build/gptweb-screen-boss-canonical/ScreenAllocate67.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::NativeScreenFactoryAllocatorView::allocate_screen_422d40"]
-symbol = "?allocate_screen_422d40@NativeScreenFactoryAllocatorView@th20@@QAEPAUNativeScreenInf@2@PBD@Z"
+symbol = "?allocate_screen_422d40@NativeScreenFactoryAllocatorView@th20@@QAEPAVScreenInf@@PBD@Z"
 target_address = 0x00422D40
 size = 67
 relocations = [
   { offset = 0xC, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0054275D },
   { offset = 0x22, type = "REL32", symbol = "?clear_40c080@NativeScreenMemoryView@th20@@QAEXI@Z", target = 0x0040C080 },
-  { offset = 0x2A, type = "REL32", symbol = "?construct_4233b0@NativeScreenInfConstructorView@th20@@QAEPAUNativeScreenInf@2@XZ", target = 0x004233B0 },
+  { offset = 0x2A, type = "REL32", symbol = "?construct_4233b0@NativeScreenInfConstructorView@th20@@QAEPAVScreenInf@@XZ", target = 0x004233B0 },
 ]
 
 # CORE/RECON-1126: complete ScreenInf lifecycle native boundary.
@@ -32580,7 +32580,7 @@ target_address = 0x00425070
 size = 29
 relocations = [
   { offset = 0x9, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
-  { offset = 0xE, type = "REL32", symbol = "?release_screen_41f7c0@NativeScreenFactoryAllocatorView@th20@@QAEXPAUNativeScreenInf@2@@Z", target = 0x0041F7C0 },
+  { offset = 0xE, type = "REL32", symbol = "??$release_object@VTaskInfo@th20@@@DiagnosticAllocator@th20@@QAEXPAVTaskInfo@1@@Z", target = 0x0041F7C0 },
 ]
 
 # CORE/RECON-1127: whole native ScreenInf fade-out update callback.
@@ -43829,11 +43829,11 @@ source = "src/GameControllerFrame.cpp"
 object = "build/gpt61-game-frame/Frame.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::screen_effect_priority"]
-symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z"
+symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z"
 target_address = 0x004250C0
 size = 39
 relocations = [
-  { offset = 0x1E, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAUNativeScreenInf@1@HIIIIHI@Z", target = 0x004250F0 },
+  { offset = 0x1E, type = "REL32", symbol = "?screen_factory_4250f0@th20@@YAPAVScreenInf@@HIIIIHI@Z", target = 0x004250F0 },
 ]
 
 [units.game_frame_update]
@@ -43853,7 +43853,7 @@ relocations = [
   { offset = 0x9C, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
   { offset = 0xA1, type = "REL32", symbol = "?open_replay_result@PauseInf@@QAEXXZ", target = 0x004E5F30 },
   { offset = 0xAA, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
-  { offset = 0xCE, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x004250C0 },
+  { offset = 0xCE, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z", target = 0x004250C0 },
   { offset = 0xD9, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xF1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xF6, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
@@ -43879,7 +43879,7 @@ relocations = [
   { offset = 0x27B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x280, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
   { offset = 0x297, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
-  { offset = 0x2AF, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x004250C0 },
+  { offset = 0x2AF, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z", target = 0x004250C0 },
   { offset = 0x2CA, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
   { offset = 0x2D8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x2DD, type = "REL32", symbol = "?request_scene@Graphics@th20@@QAEXH@Z", target = 0x004A0FB0 },
@@ -43953,7 +43953,7 @@ symbol = "?begin_fade_out@StageResourceOwner@th20@@QAEXXZ"
 target_address = 0x00477910
 size = 68
 relocations = [
-  { offset = 0x14, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x004250C0 },
+  { offset = 0x14, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z", target = 0x004250C0 },
   { offset = 0x27, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
 ]
 
@@ -54447,20 +54447,20 @@ relocations = [
   { offset = 0x6B2, type = "REL32", symbol = "?field_08_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
   { offset = 0x6C5, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x6CA, type = "REL32", symbol = "?set_configuration_choice@ProgressSaveManager@th20@@QAEXHHH@Z", target = 0x0051C920 },
-  { offset = 0x6D9, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x6D9, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x6E6, type = "REL32", symbol = "?spawn_handle@TitleInf@@QAEXH@Z", target = 0x0052CF80 },
   { offset = 0x6F0, type = "REL32", symbol = "?send_event_3@TitleInf@@QAEXH@Z", target = 0x0052CC90 },
   { offset = 0x6FA, type = "REL32", symbol = "?set_mode@TitleInf@@QAEXH@Z", target = 0x0052CED0 },
   { offset = 0x700, type = "DIR32", symbol = "?native_stage_entry_mode_5c6128@th20@@3HA", target = 0x005C6128 },
   { offset = 0x70F, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x725, type = "DIR32", symbol = "?native_stage_entry_mode_5c6128@th20@@3HA", target = 0x005C6128 },
-  { offset = 0x737, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x737, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x744, type = "REL32", symbol = "?spawn_handle@TitleInf@@QAEXH@Z", target = 0x0052CF80 },
   { offset = 0x74E, type = "REL32", symbol = "?send_event_3@TitleInf@@QAEXH@Z", target = 0x0052CC90 },
   { offset = 0x758, type = "REL32", symbol = "?set_mode@TitleInf@@QAEXH@Z", target = 0x0052CED0 },
   { offset = 0x763, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x776, type = "DIR32", symbol = "?native_stage_entry_mode_5c6128@th20@@3HA", target = 0x005C6128 },
-  { offset = 0x788, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x788, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x795, type = "REL32", symbol = "?spawn_handle@TitleInf@@QAEXH@Z", target = 0x0052CF80 },
   { offset = 0x79F, type = "REL32", symbol = "?send_event_3@TitleInf@@QAEXH@Z", target = 0x0052CC90 },
   { offset = 0x7A9, type = "REL32", symbol = "?set_mode@TitleInf@@QAEXH@Z", target = 0x0052CED0 },
@@ -58092,7 +58092,7 @@ relocations = [
   { offset = 0x1A1, type = "REL32", symbol = "?set_invulnerability_479060@NativeBombPlayerView@th20@@QAEXH@Z", target = 0x00479060 },
   { offset = 0x1A8, type = "REL32", symbol = "?enemy_controller@th20@@YAPAVEnemyCtrlInf@@H@Z", target = 0x00478060 },
   { offset = 0x1B8, type = "REL32", symbol = "?advance_477f40@NativeBombEnemyCounterView@th20@@QAEXH@Z", target = 0x00477F40 },
-  { offset = 0x1CA, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x1CA, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x1D4, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
   { offset = 0x1DE, type = "REL32", symbol = "?mark_bomb_used_4790a0@NativeBombPlayerView@th20@@QAEXXZ", target = 0x004790A0 },
   { offset = 0x1EA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
@@ -58500,7 +58500,7 @@ relocations = [
   { offset = 0x43E, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
   { offset = 0x44F, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x454, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
-  { offset = 0x463, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x463, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x482, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
   { offset = 0x48B, type = "REL32", symbol = "?set_position@ReimuDamageHandleView@th20@@QAEXABUVector3@2@@Z", target = 0x004C1FF0 },
   { offset = 0x4EA, type = "REL32", symbol = "??LTimer@th20@@QBEHH@Z", target = 0x00472040 },
@@ -64433,7 +64433,7 @@ relocations = [
   { offset = 0x264, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x26D, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x275, type = "REL32", symbol = "?apply_volume@OptionTaskInf@th20@@QAEXXZ", target = 0x004E0FC0 },
-  { offset = 0x28A, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x28A, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x2A7, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0x2AD, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x2B2, type = "REL32", symbol = "?display_mode@WindowState@th20@@QBEHXZ", target = 0x0041CC70 },
@@ -64480,7 +64480,7 @@ relocations = [
   { offset = 0x469, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x474, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x47D, type = "REL32", symbol = "?apply_volume@OptionTaskInf@th20@@QAEXXZ", target = 0x004E0FC0 },
-  { offset = 0x492, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAUNativeScreenInf@1@HIIII@Z", target = 0x00425090 },
+  { offset = 0x492, type = "REL32", symbol = "?screen_effect_default_425090@th20@@YAPAVScreenInf@@HIIII@Z", target = 0x00425090 },
   { offset = 0x4AF, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0x4B5, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x4BA, type = "REL32", symbol = "?display_mode@WindowState@th20@@QBEHXZ", target = 0x0041CC70 },
@@ -70055,8 +70055,8 @@ relocations = [
   { offset = 0xF17, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0xF24, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0xF31, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
-  { offset = 0xF7E, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x4250C0 },
-  { offset = 0xFA5, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAUNativeScreenInf@1@HIIIIH@Z", target = 0x4250C0 },
+  { offset = 0xF7E, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z", target = 0x4250C0 },
+  { offset = 0xFA5, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z", target = 0x4250C0 },
   { offset = 0xFEA, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x423540 },
   { offset = 0x1003, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429EE },
   { offset = 0x100C, type = "DIR32", symbol = "$LN21", target = 0x49F44D },
@@ -81913,15 +81913,15 @@ relocations = [
 source = "src/ScreenInfConstruction187.cpp"
 object = "build/gptweb-screen-boss-canonical/ScreenInfConstruction187.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeScreenInf::~NativeScreenInf"]
-symbol = "??1NativeScreenInf@th20@@UAE@XZ"
+functions = ["ScreenInf::~ScreenInf"]
+symbol = "??1ScreenInf@@UAE@XZ"
 target_address = 0x004234A0
 size = 121
 compare_size = 126
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1NativeScreenInf@th20@@UAE@XZ", target = 0x567600 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1ScreenInf@@UAE@XZ", target = 0x567600 },
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
-  { offset = 0x2b, type = "DIR32", symbol = "??_7NativeScreenInf@th20@@6B@", target = 0x56d744 },
+  { offset = 0x2b, type = "DIR32", symbol = "??_7ScreenInf@@6B@", target = 0x56d744 },
   { offset = 0x30, type = "DIR32", symbol = "$SG78406", target = 0x56d7a8 },
   { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x40c6b0 },
   { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x5b66d8 },
@@ -81935,12 +81935,12 @@ relocations = [
 source = "src/ScreenInfConstruction187.cpp"
 object = "build/gptweb-screen-boss-canonical/ScreenInfConstruction187.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeScreenInf::scalar_deleting_destructor"]
-symbol = "??_GNativeScreenInf@th20@@UAEPAXI@Z"
+functions = ["ScreenInf::scalar_deleting_destructor"]
+symbol = "??_GScreenInf@@UAEPAXI@Z"
 target_address = 0x00423620
 size = 46
 relocations = [
-  { offset = 0xb, type = "REL32", symbol = "??1NativeScreenInf@th20@@UAE@XZ", target = 0x4234a0 },
+  { offset = 0xb, type = "REL32", symbol = "??1ScreenInf@@UAE@XZ", target = 0x4234a0 },
   { offset = 0x1e, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x54278d },
 ]
 

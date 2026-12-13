@@ -17,7 +17,11 @@ std::int32_t __cdecl screen_draw_flash_424fa0(void*);
 std::int32_t __cdecl screen_draw_hold_424e80(void*);
 std::int32_t __cdecl screen_shutdown_425070(void*);
 
-void NativeScreenInf::initialize_423bf0(
+} // namespace th20
+
+using namespace th20;
+
+void ScreenInf::initialize_423bf0(
     std::int32_t mode, std::uint32_t p1, std::uint32_t p2,
     std::uint32_t p3, std::uint32_t p4, std::int32_t draw_priority) {
     switch (mode) {
@@ -71,4 +75,3 @@ void NativeScreenInf::initialize_423bf0(
     field_24=p3;
     field_28=p4;
 }
-} // namespace th20

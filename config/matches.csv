@@ -845,10 +845,10 @@ address,name,size,status,match_percent,unit,evidence
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,39,matching,100.00,bomb_pulse_animation_update_39,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00450320,th20::NativeAnimationPositionRelayView::set_position_forward_450320,33,matching,100.00,bomb_pulse_animation_position_relay_33,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x004502F0,th20::NativeAnimationPoolPositionView::set_animation_position_4502f0,40,matching,100.00,bomb_pulse_animation_pool_position_40,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
-0x00423BF0,th20::NativeScreenInf::initialize_423bf0,637,matching,100.00,screen_init_boss_637,CORE/RECON-1124; docs/SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md
+0x00423BF0,ScreenInf::initialize_423bf0,637,matching,100.00,screen_init_boss_637,CORE/RECON-1124; docs/SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md
 0x00425090,th20::screen_effect_default_425090,37,matching,100.00,screen_effect_default_37,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
 0x004250F0,th20::screen_factory_4250f0,81,matching,100.00,screen_effect_factory_81,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
-0x004233B0,th20::NativeScreenInf::NativeScreenInf,187,matching,100.00,screen_inf_constructor_187,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
+0x004233B0,ScreenInf::ScreenInf,187,matching,100.00,screen_inf_constructor_187,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
 0x00422D40,th20::NativeScreenFactoryAllocatorView::allocate_screen_422d40,67,matching,100.00,screen_inf_allocate_67,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
 0x00425070,th20::screen_shutdown_425070,29,matching,100.00,screen_inf_shutdown_29,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
 0x004240C0,th20::screen_update_fade_out_4240c0,180,matching,100.00,screen_fade_out_180,CORE/RECON-1127; docs/SCREEN_FADE_OUT_UPDATE_180_STRICT_EXACT.md
@@ -3100,7 +3100,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00514240,th20::create_task_514240,26,matching,100.00,stone_enemy_controller_create,docs/STONE_CONTROLLER_CREATION.md; locked MSVC and complete canonical relocation replay
 0x004B5920,th20::load_front_animation,64,matching,100.00,front_load_animation,docs/FRONT_ANIMATION_PRELOAD.md; locked MSVC and complete canonical relocation replay
 0x0044BD70,th20::AnimationHandle::apply_previous_file_sprite,69,matching,100.00,animation_handle_apply_previous_file_sprite,docs/ANIMATION_HANDLE_PREVIOUS_FILE_SPRITE.md; locked MSVC and complete canonical relocation replay
-0x004234A0,th20::NativeScreenInf::~NativeScreenInf,121,matching,100.00,screen_inf_destructor,docs/SCREEN_DESTRUCTION.md; locked MSVC and complete canonical relocation replay
+0x004234A0,ScreenInf::~ScreenInf,121,matching,100.00,screen_inf_destructor,docs/SCREEN_DESTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004504F0,th20::Animation::set_rotation_y,47,matching,100.00,animation_set_rotation_y,docs/ANIMATION_Y_PROPERTIES_EXACT.md; locked MSVC and complete canonical relocation replay
 0x004504C0,th20::Animation::set_rotation_y_forward,33,matching,100.00,animation_set_rotation_y_forward,docs/ANIMATION_Y_PROPERTIES_EXACT.md; locked MSVC and complete canonical relocation replay
 0x004777C0,th20::Animation::set_scale_y,47,matching,100.00,animation_set_scale_y,docs/ANIMATION_Y_PROPERTIES_EXACT.md; locked MSVC and complete canonical relocation replay

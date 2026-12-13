@@ -1673,10 +1673,10 @@ th20::bomb_pulse_animation_callback_478380
 th20::NativeBombPulseAnimationDelegate::update_478610
 th20::NativeAnimationPositionRelayView::set_position_forward_450320
 th20::NativeAnimationPoolPositionView::set_animation_position_4502f0
-th20::NativeScreenInf::initialize_423bf0
+ScreenInf::initialize_423bf0
 th20::screen_effect_default_425090
 th20::screen_factory_4250f0
-th20::NativeScreenInf::NativeScreenInf
+ScreenInf::ScreenInf
 th20::NativeScreenFactoryAllocatorView::allocate_screen_422d40
 th20::screen_shutdown_425070
 th20::screen_update_envelope_4244c0
@@ -3680,8 +3680,8 @@ th20::create_task_514240
 th20::load_front_animation
 th20::DiagnosticAllocator::allocate_object<StoneEnemyController>
 th20::AnimationHandle::apply_previous_file_sprite
-th20::NativeScreenInf::~NativeScreenInf
-th20::NativeScreenInf::scalar_deleting_destructor
+ScreenInf::~ScreenInf
+ScreenInf::scalar_deleting_destructor
 th20::Animation::set_rotation_y
 th20::Animation::set_rotation_y_forward
 th20::Animation::set_scale_y
