@@ -1782,3 +1782,12 @@ address,name,module,confidence,evidence
 0x004E6A70,th20::PlayerTable::set_stage_unclamped,PlayerTable,high,docs/PAUSE_RESULT_PREPARATION.md
 0x0050F2F0,th20::ProgressProfile::record_current_practice_score,ProgressProfile,high,docs/PAUSE_RESULT_PREPARATION.md
 0x004E64A0,th20::SoundInf::queue_resume_music,SoundInf,high,docs/PAUSE_RESULT_PREPARATION.md
+0x004B8880,th20::Dialogue::resume_animation,Dialogue,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E58F0,th20::PauseInf::finish_pause,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E6710,th20::SoundInf::music_elapsed_seconds,SoundInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E5BD0,th20::PauseInf::open_stage_result,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E5D60,th20::PauseInf::open_pause_menu,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E59E0,th20::PauseInf::open_practice_result,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004B8430,th20::PauseInf::hud_hidden_value,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E6600,th20::NativeWindowCaptureRenderer::queue_sprite_capture,NativeWindowCaptureRenderer,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E6530,th20::NativeWindowCaptureRenderer::queue_capture,NativeWindowCaptureRenderer,high,docs/PAUSE_RESULT_TRANSITIONS.md

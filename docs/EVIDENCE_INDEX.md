@@ -2123,3 +2123,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Wonder Stone announcement](STONE_ENEMY_ANNOUNCEMENT.md) — exact appearance text, color and four-pass interpolation.
 - [Pause and result drawing](PAUSE_RESULT_DRAW.md) — complete native result dispatch, ranking, replay rows and name-entry keyboard.
 - [Pause result preparation](PAUSE_RESULT_PREPARATION.md) — ranking insertion, practice best score, stage setters and music resume.
+- [Pause result transitions](PAUSE_RESULT_TRANSITIONS.md) — exact entry/exit, dialogue restoration, music time and sprite capture.

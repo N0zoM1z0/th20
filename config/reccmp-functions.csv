@@ -3357,3 +3357,12 @@ th20::Session::set_stage_unclamped,0x004E6A40,function
 th20::PlayerTable::set_stage_unclamped,0x004E6A70,function
 th20::ProgressProfile::record_current_practice_score,0x0050F2F0,function
 th20::SoundInf::queue_resume_music,0x004E64A0,function
+th20::Dialogue::resume_animation,0x004B8880,function
+th20::PauseInf::finish_pause,0x004E58F0,function
+th20::SoundInf::music_elapsed_seconds,0x004E6710,function
+th20::PauseInf::open_stage_result,0x004E5BD0,function
+th20::PauseInf::open_pause_menu,0x004E5D60,function
+th20::PauseInf::open_practice_result,0x004E59E0,function
+th20::PauseInf::hud_hidden_value,0x004B8430,function
+th20::NativeWindowCaptureRenderer::queue_sprite_capture,0x004E6600,function
+th20::NativeWindowCaptureRenderer::queue_capture,0x004E6530,function

@@ -44,7 +44,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
     if (command == -2) {
         if (reinterpret_cast<NativeCardEndFlagView*>(th20::card(0))
                 ->requires_extra_sound_488880() != 0) {
-            native_screen_dialogue_transition_5c60bc->finish_dialogue_4e5bd0();
+            native_screen_dialogue_transition_5c60bc->open_stage_result();
         } else {
             current_game_controller->conclude_dialogue();
         }

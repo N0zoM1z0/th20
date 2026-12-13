@@ -47,6 +47,8 @@ public:
     void update_menu();
     void open_pause_menu();
     void open_practice_result();
+    void open_stage_result();
+    std::int32_t hud_hidden_value();
     void open_replay_result();
     void build_replay_result_panel();
     void prepare_name_entry();

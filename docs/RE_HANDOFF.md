@@ -42,6 +42,11 @@ The [Pause result draw chain](PAUSE_RESULT_DRAW.md) now matches seven
 complete functions (2,875 bytes), including the main result draw,
 ranking and replay-name keyboard.
 
+The [Pause result preparation](PAUSE_RESULT_PREPARATION.md) and
+[transition paths](PAUSE_RESULT_TRANSITIONS.md) now match their complete
+entry, resume, practice score and result-preparation bodies. The
+renderer capture queue is source-present, without exact credit.
+
 ## Next native work
 
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)

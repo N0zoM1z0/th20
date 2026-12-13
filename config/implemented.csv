@@ -3355,3 +3355,12 @@ th20::Session::set_stage_unclamped
 th20::PlayerTable::set_stage_unclamped
 th20::ProgressProfile::record_current_practice_score
 th20::SoundInf::queue_resume_music
+th20::Dialogue::resume_animation
+th20::PauseInf::finish_pause
+th20::SoundInf::music_elapsed_seconds
+th20::PauseInf::open_stage_result
+th20::PauseInf::open_pause_menu
+th20::PauseInf::open_practice_result
+th20::PauseInf::hud_hidden_value
+th20::NativeWindowCaptureRenderer::queue_sprite_capture
+th20::NativeWindowCaptureRenderer::queue_capture

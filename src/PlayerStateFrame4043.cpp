@@ -130,7 +130,7 @@ death_state:
             if (player_record(0)->clamped_field_b8() < 0) {
                 if (timer_644.equals(30)) {
                     if (!native_card_play_5c60fc->is_paused_488800())
-                        native_screen_dialogue_transition_5c60bc->finish_dialogue_4e5bd0();
+                        native_screen_dialogue_transition_5c60bc->open_stage_result();
                     timer_644++;
                     break;
                 }

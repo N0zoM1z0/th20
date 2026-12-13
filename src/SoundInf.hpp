@@ -70,6 +70,7 @@ struct SoundInf {
     void queue_resume_music();
     void queue_pause_music();
     void seek_music(double seconds);
+    double music_elapsed_seconds();
     void update_streams();
     std::int32_t preload(std::int32_t, const char*);
     std::int32_t load_track(std::int32_t);

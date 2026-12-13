@@ -2803,3 +2803,11 @@ address,name,size,status,match_percent,unit,evidence
 0x004E6A70,th20::PlayerTable::set_stage_unclamped,25,matching,100.00,table_set_stage_unclamped,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x0050F2F0,th20::ProgressProfile::record_current_practice_score,190,matching,100.00,progress_record_practice_score,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
 0x004E64A0,th20::SoundInf::queue_resume_music,29,matching,100.00,sound_queue_resume_music,docs/PAUSE_RESULT_PREPARATION.md; locked MSVC and complete canonical relocation replay
+0x004B8880,th20::Dialogue::resume_animation,185,matching,100.00,dialogue_resume_animation,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E58F0,th20::PauseInf::finish_pause,135,matching,100.00,pause_finish_pause,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E6710,th20::SoundInf::music_elapsed_seconds,33,matching,100.00,sound_music_elapsed_seconds,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E5BD0,th20::PauseInf::open_stage_result,400,matching,100.00,pause_open_stage_result,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E5D60,th20::PauseInf::open_pause_menu,440,matching,100.00,pause_open_pause_menu,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E59E0,th20::PauseInf::open_practice_result,492,matching,100.00,pause_open_practice_result,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004B8430,th20::PauseInf::hud_hidden_value,20,matching,100.00,pause_hud_hidden_value,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
+0x004E6600,th20::NativeWindowCaptureRenderer::queue_sprite_capture,149,matching,100.00,renderer_queue_sprite_capture,docs/PAUSE_RESULT_TRANSITIONS.md; locked MSVC and complete canonical relocation replay
