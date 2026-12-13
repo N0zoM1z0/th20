@@ -2257,3 +2257,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Residual SDK container and format origins](ORIGIN_STL_RESIDUAL_CONTAINER_FORMAT_REVIEW.md) — typed native callers, full boundaries and residual SDK differences.
 
 - [Glyph queue static lifetime](GLYPH_QUEUE_STATIC_LIFETIME.md) — actual global PMR list and full sentinel/cleanup contributions.
+
+- [Diagnostic log static lifetime](DIAGNOSTIC_LOG_STATIC_LIFETIME.md) — real process log definition and original constructor/exit chain.

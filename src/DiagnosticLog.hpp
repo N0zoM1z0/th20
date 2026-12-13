@@ -6,10 +6,11 @@
 
 namespace th20 {
 // The native log owns a byte PMR string at +0 and an error byte at +1c.
-// Original process construction and flushing remain separate pending owners.
+// The process instance owns its actual string and error-state lifetime.
 struct DiagnosticLog {
     std::pmr::string text;
     std::int8_t error;
+    DiagnosticLog() noexcept;
     void clear_text();
     void show_errors();
 };

@@ -2169,3 +2169,6 @@ address,name,module,confidence,evidence
 0x004135D0,std::pmr::list<std::function<void()>>::_Free_non_head,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
 0x00401060,th20::native_glyph_task_queue::dynamic_initializer,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
 0x0056B380,th20::native_glyph_task_queue::dynamic_atexit,GlyphQueue,high,docs/GLYPH_QUEUE_STATIC_LIFETIME.md
+0x00452DD0,th20::DiagnosticLog::DiagnosticLog,DiagnosticLog,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md
+0x00452F00,th20::DiagnosticLog::~DiagnosticLog,DiagnosticLog,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md
+0x0056B3C0,th20::diagnostic_log::dynamic_atexit,DiagnosticLog,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md

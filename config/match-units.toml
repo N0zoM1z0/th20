@@ -83778,3 +83778,41 @@ relocations = [
   { offset = 0x4, type = "DIR32", symbol = "?native_glyph_task_queue_5b66e0@th20@@3V?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@A", target = 0x5b66e0 },
   { offset = 0x9, type = "REL32", symbol = "??1?$list@V?$function@$$A6AXXZ@std@@V?$polymorphic_allocator@V?$function@$$A6AXXZ@std@@@pmr@2@@std@@QAE@XZ", target = 0x414420 },
 ]
+
+[units.diagnostic_log_construct]
+source = "src/DiagnosticLogLifetime.cpp"
+object = "build/gptweb-origin-99-next/DiagnosticLogLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::DiagnosticLog::DiagnosticLog"]
+symbol = "??0DiagnosticLog@th20@@QAE@XZ"
+target_address = 0x00452DD0
+size = 37
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x447cc0 },
+  { offset = 0x13, type = "REL32", symbol = "?clear@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXXZ", target = 0x41c0e0 },
+]
+
+[units.diagnostic_log_destroy]
+source = "src/DiagnosticLogLifetime.cpp"
+object = "build/gptweb-origin-99-next/DiagnosticLogLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::DiagnosticLog::~DiagnosticLog"]
+symbol = "??1DiagnosticLog@th20@@QAE@XZ"
+target_address = 0x00452F00
+size = 20
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x449240 },
+]
+
+[units.diagnostic_log_static_exit]
+source = "src/DiagnosticLogLifetime.cpp"
+object = "build/gptweb-origin-99-next/DiagnosticLogLifetime.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc", "/FI../config/msvc-out-of-line-utility.hpp"]
+functions = ["th20::diagnostic_log::dynamic_atexit"]
+symbol = "??__Fdiagnostic_log@th20@@YAXXZ"
+target_address = 0x0056B3C0
+size = 16
+relocations = [
+  { offset = 0x4, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x5c0678 },
+  { offset = 0x9, type = "REL32", symbol = "??1DiagnosticLog@th20@@QAE@XZ", target = 0x452f00 },
+]

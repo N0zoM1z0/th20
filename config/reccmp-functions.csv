@@ -3748,3 +3748,6 @@ std::pmr::list<std::function<void()>>::_Tidy,0x00414DC0,function
 std::pmr::list<std::function<void()>>::_Free_non_head,0x004135D0,function
 th20::native_glyph_task_queue::dynamic_initializer,0x00401060,function
 th20::native_glyph_task_queue::dynamic_atexit,0x0056B380,function
+th20::DiagnosticLog::DiagnosticLog,0x00452DD0,function
+th20::DiagnosticLog::~DiagnosticLog,0x00452F00,function
+th20::diagnostic_log::dynamic_atexit,0x0056B3C0,function

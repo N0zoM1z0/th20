@@ -1423,11 +1423,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00452C20,library,StlStringCapacity,exclude,high,"docs/ORIGIN_STL_STRING_CAPACITY_REVIEW.md; string reallocation grows capacity, copies the value and releases old storage; complete 307-byte body; original call at 0x004543C4 in 0x00454340."
 0x00452D60,library,CxxRuntime,exclude,high,docs/ORIGIN_STL_REMAINING_TYPED_OWNERS_REVIEW.md; complete 30-byte contribution in build/gptweb-origin-next/DiagnosticLog-forward.obj; ??$vsprintf_s@$0EAA@@@YAHAAY0EAA@DPBDPAD@Z; native typed caller or RTTI-slot evidence.
 0x00452D80,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 22 elements at stride 0x30, iterator 0x0040BC20."
-0x00452DD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00452DD0,authored,DiagnosticLog,authored,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00452E00,game-user,LockRegistry,authored,high,docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; retained lock_registry_ctor agrees over the complete 61-byte body; original call at 0x00401248 in 0x00401240.
 0x00452E40,library,StlProvider,exclude,high,docs/ORIGIN_STL_COMPLETE_PROVIDER_REVIEW.md; build/core141-canonical/LockRegistry.obj; ??0_Mutex_base@std@@QAE@H@Z; complete 155-byte contribution; unique complete SDK body and independently established reference roles; 0 relocation fields.
 0x00452EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00452F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00452F00,compiler,DiagnosticLog,exclude,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00452F20,authored,Angle,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004C1CD5; complete 40-byte angle_assign_float body.
 0x00452F50,authored,ClockScalar,authored,high,docs/ORIGIN_SESSION_STATE_REVIEW.md; original game binding at 0x004531C5; complete 35-byte clock_scalar_multiply body.
 0x00452F80,authored,Angle,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x005048EA; complete 59-byte shot_frame_angle_subtract_float body.
@@ -7096,7 +7096,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0056B390,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011AA; complete native 16-byte body.
 0x0056B3A0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011DD; complete native 16-byte body.
 0x0056B3B0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x004011F4; complete native 16-byte body.
-0x0056B3C0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040122A; complete native 16-byte body.
+0x0056B3C0,compiler,DiagnosticLog,exclude,high,docs/DIAGNOSTIC_LOG_STATIC_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0056B3D0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040A9AA; complete native 16-byte body.
 0x0056B3E0,compiler,FrontInf,exclude,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0056B3F0,compiler,StaticLifetime,exclude,high,docs/ORIGIN_LINKER_STATIC_LIFETIME_REVIEW.md; atexit operand at 0x0040AA2D; complete native 16-byte body.
