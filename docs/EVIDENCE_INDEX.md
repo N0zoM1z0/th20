@@ -2223,3 +2223,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Complete SDK provider tails and dependencies](ORIGIN_STL_COMPLETE_PROVIDER_TAIL_REVIEW.md) — whole switch contributions and rooted library dependencies.
 
 - [Remaining matched gameplay origins](ORIGIN_GAMEPLAY_REMAINING_MATCHED_REVIEW.md) — original game caller evidence and scoped strict replay.
+
+- [CRT archive owned tails](ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md) — complete library switch and exception contributions.

@@ -5902,19 +5902,19 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005406CC,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcpmt.lib:atomic_wait.obj; complete 19-byte body, 2 archive relocations; symbol ?_Acquire_wait_functions@?A0x92702888@@YA?AW4__std_atomic_api_level@@XZ."
 0x005406DF,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(atomic_wait.obj), ?_Atomic_wait_are_equal_direct_fallback@?A0x92702888@@YG_NPBXPAXI1@Z; complete 115-byte body and 1 terminal INT3, 1 bound relocations."
 0x00540753,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcpmt.lib:atomic_wait.obj; complete 147-byte body, 13 archive relocations; symbol ?_Init_wait_functions@?A0x92702888@@YA?AW4__std_atomic_api_level@@W42@@Z."
-0x005407E6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005407E6,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:atomic_wait.obj; ___std_atomic_notify_all_direct@4; 87 primary bytes, 92 complete bytes; 6 relocation fields. Complete associated exception metadata checked."
 0x00540842,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcpmt.lib:atomic_wait.obj; complete 96-byte body, 4 archive relocations; symbol ___std_atomic_notify_all_indirect@4."
-0x005408A2,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540917,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x005408A2,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:atomic_wait.obj; ___std_atomic_wait_direct@16; 112 primary bytes, 117 complete bytes; 7 relocation fields. Complete associated exception metadata checked."
+0x00540917,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:atomic_wait.obj; ___std_atomic_wait_indirect@24; 243 primary bytes, 248 complete bytes; 8 relocation fields. Complete associated exception metadata checked."
 0x00540A0F,library,RuntimeArchiveLeaves,exclude,high,"docs/ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md; libcpmt.lib(cthread.obj), __Thrd_detach; complete 24-byte body, 1 bound relocations."
 0x00540A27,library,ImportThunk,exclude,high,docs/IMPORT_THUNK_ORIGIN_BOUNDARY_REVIEW.md; Complete 6B FF25 import-library jump through 0x0056C1E0 to KERNEL32.dll::GetCurrentThreadId; independent PE ILT/IAT and HIGHLOW at +2; attested Ghidra body has exactly six addresses.
 0x00540A2D,library,RuntimeArchiveLeaves,exclude,high,"docs/ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md; libcpmt.lib(cthread.obj), __Thrd_join; complete 79-byte body, 3 bound relocations."
 0x00540A7C,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcpmt.lib:mutex.obj; complete 17-byte body, 1 archive relocations; symbol __Mtx_lock."
 0x00540A8D,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(mutex.obj), __Mtx_unlock; complete 34-byte body, 1 bound relocations."
 0x00540AAF,library,MsvcStlSupport,exclude,high,"docs/ORIGIN_MSVC_STL_ARCHIVE_HELPERS_REVIEW.md; libcpmt.lib(mutex.obj), _mtx_do_lock; complete 300-byte body, 8 bound relocations."
-0x00540BDB,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540BDB,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:xnotify.obj; __Cnd_do_broadcast_at_thread_exit; 191 primary bytes, 196 complete bytes; 10 relocation fields. Complete associated exception metadata checked."
 0x00540C9F,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 80-byte .?AVsystem_error@std@@ body; vptr 0x0056C4F8 at 0x00540CE1; EH 0x0056B221 / FuncInfo 0x005ABEC4.
-0x00540CEF,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540CEF,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:thread0.obj; ?_Throw_Cpp_error@std@@YAXH@Z; 52 primary bytes, 53 complete bytes; 6 relocation fields."
 0x00540D24,library,CrtAllocation,exclude,high,"docs/CRT_ALLOCATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 30B ??0bad_alloc@std@@QAE@XZ reviewed against full CRT contribution or natural pinned-header emission; original flow, shared failure entries, relocation roles and complete exception-type records reconciled."
 0x00540D42,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 27-byte .?AVbad_function_call@std@@ body; vptr 0x00576DA8 at 0x00540D52.
 0x00540D5D,library,CxxErrorTypes,exclude,high,docs/ORIGIN_CXX_ERROR_TYPES_REVIEW.md; complete 23-byte .?AVbad_function_call@std@@ body; vptr 0x00576DA8 at 0x00540D6F.
@@ -5928,11 +5928,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00540E3D,library,CrtExceptionMessageLifetime,exclude,high,"docs/CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md; Complete 17B ??1bad_exception@std@@UAE@XZ reviewed in eleven whole class/message/header/string contributions: 579B instructions, full 342B class/throw/string metadata and 6B zero data alignment. Natural pinned-header variants, canonical class-specific deleting bindings and all branches/relocation roles retained; constructor/alias negatives preserved."
 0x00540E4E,compiler,CrtExceptionMessageLifetime,exclude,high,"docs/CRT_BAD_EXCEPTION_MESSAGE_LIFETIME_REVIEW.md; Complete 45B ??_Gbad_exception@std@@UAEPAXI@Z reviewed in eleven whole class/message/header/string contributions: 579B instructions, full 342B class/throw/string metadata and 6B zero data alignment. Natural pinned-header variants, canonical class-specific deleting bindings and all branches/relocation roles retained; constructor/alias negatives preserved."
 0x00540E7B,library,CrtAllocation,exclude,high,"docs/CRT_ALLOCATION_ORIGIN_BOUNDARY_REVIEW.md; Complete 28B ?__scrt_throw_std_bad_alloc@@YAXXZ reviewed against full CRT contribution or natural pinned-header emission; original flow, shared failure entries, relocation roles and complete exception-type records reconciled."
-0x00540E98,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00540EB5,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540E98,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:xthrow.obj; ?_Xbad_function_call@std@@YAXXZ; 28 primary bytes, 29 complete bytes; 3 relocation fields."
+0x00540EB5,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:xthrow.obj; ?_Xinvalid_argument@std@@YAXPBD@Z; 31 primary bytes, 32 complete bytes; 3 relocation fields."
 0x00540ED5,library,StlStringLifetime,exclude,high,docs/ORIGIN_STL_STRING_LIFETIME_REVIEW.md; MSVC _Xlength_error constructs and throws the original length_error class; complete 31-byte body; original call at 0x0040FB08 in 0x0040FB00.
 0x00540EF5,library,StlFilesystemPath,exclude,high,docs/ORIGIN_FILESYSTEM_PATH_CONSUMERS_REVIEW.md; MSVC _Xout_of_range constructs and throws the original typed exception; complete 31-byte body; original call at 0x0041BE98 in 0x0041BE90.
-0x00540F15,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00540F15,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcpmt.lib:xthrow.obj; ?_Xruntime_error@std@@YAXPBD@Z; 31 primary bytes, 32 complete bytes; 3 relocation fields."
 0x00540F3B,library,RuntimeArchiveLeaves,exclude,high,"docs/ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md; libcpmt.lib(syserror_import_lib.obj), ___std_get_string_size_without_trailing_whitespace@8; complete 36-byte body, 1 bound relocations."
 0x00540F5F,library,RuntimeArchiveLeaves,exclude,high,"docs/ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md; libcpmt.lib(syserror_import_lib.obj), ___std_system_error_allocate_message@8; complete 122-byte body, 4 bound relocations."
 0x00540FD9,library,ImportThunk,exclude,high,docs/IMPORT_THUNK_ORIGIN_BOUNDARY_REVIEW.md; Complete 6B FF25 import-library jump through 0x0056C12C to KERNEL32.dll::LocalFree; independent PE ILT/IAT and HIGHLOW at +2; attested Ghidra body has exactly six addresses.
@@ -6012,7 +6012,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0054279B,library,CrtProcess,exclude,high,"docs/ORIGIN_CRT_PROCESS_ARGUMENTS_REVIEW.md; libcmt.lib(utility.obj), ?find_pe_section@@YAPAU_IMAGE_SECTION_HEADER@@QAEI@Z; complete 66-byte body, 0 bound relocations."
 0x005427DD,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcmt.lib:utility.obj; complete 50-byte body, 2 archive relocations; symbol ___scrt_acquire_startup_lock."
 0x0054280F,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcmt.lib:utility.obj; complete 57-byte body, 5 archive relocations; symbol ___scrt_initialize_crt."
-0x00542848,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00542848,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcmt.lib:utility.obj; ___scrt_initialize_onexit_tables; 134 primary bytes, 135 complete bytes; 14 relocation fields."
 0x005428CF,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcmt.lib:utility.obj; complete 151-byte body, 8 archive relocations; symbol ___scrt_is_nonwritable_in_current_image."
 0x00542966,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcmt.lib:utility.obj; complete 29-byte body, 2 archive relocations; symbol ___scrt_release_startup_lock."
 0x00542983,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libcmt.lib:utility.obj; complete 40-byte body, 3 archive relocations; symbol ___scrt_uninitialize_crt."
@@ -6049,7 +6049,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005432F0,library,CRT,exclude,high,docs/CRT_INTEGER_ABI_ORIGIN_BOUNDARY_REVIEW.md; Complete 31B / 15-instruction native body equals the full libcmt.lib llshl.obj contribution for __allshl; no relocations or external control-flow edges.
 0x00543310,library,CxxRuntime,exclude,high,docs/CRT_FORWARDING_ORIGIN_BOUNDARY_REVIEW.md; Complete 5B native body and CRT ftol2.obj symbol __ftol2_sse_excpt reviewed; full ordinary-byte agreement and original relocation roles; no authored or canonical exact credit.
 0x00543320,library,CxxRuntime,exclude,high,docs/CRT_FORWARDING_ORIGIN_BOUNDARY_REVIEW.md; Complete 124B native body and CRT ftol2.obj symbol __ftoi2 reviewed; full ordinary-byte agreement and original relocation roles; no authored or canonical exact credit.
-0x00543461,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00543461,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libcmt.lib:exe_wwinmain.obj; ?__scrt_common_main_seh@@YAHXZ; 382 primary bytes, 383 complete bytes; 33 relocation fields. Complete associated exception metadata checked."
 0x005435E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005435EA,library,CrtExceptionValidation,exclude,high,"docs/CRT_EXCEPTION_VALIDATION_NLG_REVIEW.md; Complete 3B @_guard_check_icall_nop@4 partition reviewed in nine whole CRT validation/notification contributions: 518B instructions, 39B alignment and full 44B SEH/NLG data. All branches, relocation roles, exceptional ownership and actual shared tails retained."
 0x005435ED,library,CrtFrameStackHelpers,exclude,high,"docs/CRT_FRAME_STACK_HELPER_ORIGIN_REVIEW.md; Complete 20B __EH_epilog3 partition reviewed in eight whole installed libcmt frame/stack contributions: 350B instructions and 5B alignment, all control flow/relocations and custom stack/cookie protocols. No overlapping aligned-epilog credit."
@@ -6258,9 +6258,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00549536,library,UcrtOutput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md; libucrt.lib(output.obj), find_next_state_00549536; complete 61-byte body, 2 bound relocations."
 0x00549573,library,CrtDecimalOutput,exclude,high,"docs/CRT_DECIMAL_OUTPUT_ORIGIN_REVIEW.md; Complete 98B symbol ?force_decimal_point@__crt_stdio_output@@YAXPADQAU__crt_locale_pointers@@@Z reviewed in two complete decimal-output contributions, 204B/96 instructions with original runtime locale fields and carry/copy order; every ordinary byte, source addend, relocation role, embedded table and alignment retained. Classification only; exact replay scope zero."
 0x005495D5,library,UcrtOutput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md; libucrt.lib(output.obj), parse_int_from_format_string_005495d5; complete 120-byte body, 1 bound relocations."
-0x0054964D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0054964D,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:output.obj; ?process@?$output_processor@DV?$string_output_adapter@D@__crt_stdio_output@@V?$format_validation_base@DV?$string_output_adapter@D@__crt_stdio_output@@@2@@__crt_stdio_output@@QAEHXZ; 710 primary bytes, 744 complete bytes; 19 relocation fields. Native switch bounds and table destinations checked."
 0x00549935,library,UcrtOutput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md; libucrt.lib(output.obj), state_case_size_00549935; complete 345-byte body, 2 bound relocations."
-0x00549A8E,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00549A8E,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:output.obj; ?state_case_type@?$output_processor@DV?$string_output_adapter@D@__crt_stdio_output@@V?$format_validation_base@DV?$string_output_adapter@D@__crt_stdio_output@@@2@@__crt_stdio_output@@AAE_NXZ; 1082 primary bytes, 1087 complete bytes; 19 relocation fields. Complete associated exception metadata checked."
 0x00549ECD,library,CrtFormatTypes,exclude,high,"docs/CRT_FORMAT_TYPE_MAPPING_ORIGIN_REVIEW.md; Complete 49B symbol ?to_integer_size@__crt_stdio_output@@YAIW4length_modifier@1@@Z reviewed in two complete 133B format-mapping contributions including the full 32B internal table owner; every ordinary byte, source addend, relocation role, embedded table and alignment retained. Classification only; exact replay scope zero."
 0x00549F21,library,UcrtOutput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_OUTPUT_REVIEW.md; libucrt.lib(output.obj), type_case_Z_00549f21; complete 115-byte body, 2 bound relocations."
 0x00549F94,library,CrtFloatingOutput,exclude,high,"docs/CRT_FLOAT_OUTPUT_OWNER_ORIGIN_REVIEW.md; Complete 439B symbol ?type_case_a@?$output_processor@DV?$stream_output_adapter@D@__crt_stdio_output@@V?$format_validation_base@DV?$stream_output_adapter@D@__crt_stdio_output@@@2@@__crt_stdio_output@@AAE_NXZ reviewed in complete 439B/91B floating-output and cached-locale contributions, 530B/212 instructions with all thirteen real REL32 roles and SelectAny alternatives retained; every ordinary byte, source addend, relocation role, embedded table and alignment retained. Classification only; exact replay scope zero."
@@ -6297,8 +6297,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0054B464,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 289-byte body; libucrt.lib(input.obj), parse_floating_point_possible_nan_0054b464, 13 bound relocations."
 0x0054B585,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 64-byte body; libucrt.lib(input.obj), parse_floating_point_possible_nan_is_ind_0054b585, 3 bound relocations."
 0x0054B5C5,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 64-byte body; libucrt.lib(input.obj), parse_floating_point_possible_nan_is_snan_0054b5c5, 3 bound relocations."
-0x0054B605,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0054B74D,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0054B605,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:atof.obj; ??$parse_floating_point_write_result@M@__crt_strtox@@YA?AW4SLD_STATUS@@W4floating_point_parse_result@0@ABUfloating_point_string@0@QAM@Z; 285 primary bytes, 328 complete bytes; 13 relocation fields. Native switch bounds and table destinations checked."
+0x0054B74D,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:atof.obj; ??$parse_floating_point_write_result@N@__crt_strtox@@YA?AW4SLD_STATUS@@W4floating_point_parse_result@0@ABUfloating_point_string@0@QAN@Z; 249 primary bytes, 292 complete bytes; 14 relocation fields. Native switch bounds and table destinations checked."
 0x0054B871,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 1583-byte body; libucrt.lib(input.obj), parse_integer_0054b871, 16 bound relocations."
 0x0054BEA0,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 92-byte body; libucrt.lib(input.obj), parse_integer_0054bea0, 4 bound relocations."
 0x0054BEFC,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 104-byte body; libucrt.lib(input.obj), ??$process_floating_point_specifier_t@M@?$input_processor@_WV?$string_input_adapter@_W@__crt_stdio_input@@@__crt_stdio_input@@AAE_NXZ, 3 bound relocations."
@@ -6330,7 +6330,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0054EF0D,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 26-byte body; libucrt.lib(input.obj), ?get@?$string_input_adapter@_W@__crt_stdio_input@@QAEGXZ, 0 bound relocations."
 0x0054EF27,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 21-byte body; libucrt.lib(input.obj), ?invert@?$scanset_buffer@_W@__crt_stdio_input@@QAEXXZ, 1 bound relocations."
 0x0054EF3C,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 74-byte body; libucrt.lib(input.obj), ?is_character_allowed_in_string@?$input_processor@_WV?$string_input_adapter@_W@__crt_stdio_input@@@__crt_stdio_input@@ABE_NW4conversion_mode@2@G@Z, 1 bound relocations."
-0x0054EF86,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0054EF86,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:input.obj; ?length@?$format_string_parser@_W@__crt_stdio_input@@QBEIXZ; 55 primary bytes, 78 complete bytes; 7 relocation fields. Native switch bounds and table destinations checked."
 0x0054EFD4,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 23-byte body; libucrt.lib(input.obj), ?normal_mantissa_mask@floating_point_value@__crt_strtox@@QBE_KXZ, 0 bound relocations."
 0x0054EFEB,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 142-byte body; libucrt.lib(input.obj), ?process@?$input_processor@_WV?$string_input_adapter@_W@__crt_stdio_input@@@__crt_stdio_input@@QAEHXZ, 8 bound relocations."
 0x0054F093,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -6353,7 +6353,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0054F96F,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 52-byte body; libucrt.lib(input.obj), ?should_default_to_wide@?$format_string_parser@_W@__crt_stdio_input@@AAE_N_W@Z, 0 bound relocations."
 0x0054F9A3,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 53-byte body; libucrt.lib(input.obj), ?test@?$scanset_buffer@_W@__crt_stdio_input@@QBE_N_W@Z, 1 bound relocations."
 0x0054F9D8,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 35-byte body; libucrt.lib(input.obj), ?to_floating_point_length@__crt_stdio_input@@YAIW4length_modifier@1@@Z, 0 bound relocations."
-0x0054F9FB,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0054F9FB,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:input.obj; ?to_integer_length@__crt_stdio_input@@YAIW4length_modifier@1@@Z; 49 primary bytes, 83 complete bytes; 7 relocation fields. Native switch bounds and table destinations checked."
 0x0054FA4E,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 75-byte body; libucrt.lib(input.obj), ?unget@?$input_adapter_character_source@V?$string_input_adapter@_W@__crt_stdio_input@@@__crt_strtox@@QAEX_W@Z, 1 bound relocations."
 0x0054FA99,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 38-byte body; libucrt.lib(input.obj), ?unget@?$string_input_adapter@_W@__crt_stdio_input@@QAEXG@Z, 0 bound relocations."
 0x0054FABF,library,UcrtInput,exclude,high,"docs/ORIGIN_UCRT_FORMATTED_INPUT_REVIEW.md; complete 28-byte body; libucrt.lib(input.obj), validate_0054fabf, 2 bound relocations."
@@ -6386,7 +6386,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00550ABE,library,UcrtIntegerConversion,exclude,high,"docs/ORIGIN_UCRT_TIME_DIRECTORY_INTEGER_REVIEW.md; libucrt.lib(strtox.obj), ??$parse_integer@_KV?$c_string_character_source@_W@__crt_strtox@@$00@__crt_strtox@@YA_KAAV__crt_cached_ptd_host@@V?$c_string_character_source@_W@0@H_N@Z; complete 1487-byte body, 9 bound relocations."
 0x0055108D,library,RuntimeArchiveLeaves,exclude,high,"docs/ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md; libucrt.lib(atox.obj), folded_helper_0055108d; complete 63-byte body, 3 bound relocations."
 0x005510CC,library,RuntimeArchiveLeaves,exclude,high,"docs/ORIGIN_RUNTIME_ARCHIVE_LEAVES_REVIEW.md; libucrt.lib(atox.obj), folded_helper_005510cc; complete 63-byte body, 3 bound relocations."
-0x0055110B,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0055110B,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:localtime.obj; ??$common_localtime_s@_J@@YAHQAUtm@@QB_J@Z; 656 primary bytes, 657 complete bytes; 21 relocation fields."
 0x0055139C,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x005513B0,library,CrtLeafUtilities,exclude,high,"docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; libucrt.lib(wcscmpc.obj), _wcscmp; complete 70-byte body, 0 bound relocations."
 0x00551400,library,CrtVcruntimeApi,exclude,high,"docs/CRT_VCRUNTIME_API_CACHE_REVIEW.md; Complete 11B _calloc reviewed in nine whole archive contributions: 623B instructions, 5B INT3, complete 305B cache/name/module data and 7B zero alignment. All branches, imports and relocation roles retain actual VCRT/UCRT ownership; wrong-callee/export lookalikes rejected."
@@ -6422,7 +6422,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00551F10,library,CrtLocks,exclude,high,"docs/CRT_LOCK_OWNERSHIP_BOUNDARY_REVIEW.md; Complete 9B original contribution agrees with CRT locks.obj symbol __unlock_locales, including independently checked relocation roles and full attested instruction coverage."
 0x00551F19,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00551F68,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00551F74,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00551F74,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:setlocale.obj; ??R<lambda_2116bde18c9e5f34230805ea4a4660ed>@@QBEPADXZ; 350 primary bytes, 351 complete bytes; 10 relocation fields."
 0x005520D3,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(setlocale.obj), _call_wsetlocale; complete 154-byte body and 1 terminal INT3, 7 bound relocations."
 0x0055216E,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(setlocale.obj), _setlocale; complete 56-byte body, 2 bound relocations."
 0x005521A6,library,CrtWideClassification,exclude,high,"docs/CRT_WIDE_CLASSIFICATION_ORIGIN_REVIEW.md; Complete 36B ___pctype_func body reviewed in five whole SDK case/classification contributions, all 412B code and 520B complete table/pointer data. Full branches/HIGHLOW/callee/import roles and all 258 wide table words retained."
@@ -6485,7 +6485,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005534DB,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libucrt.lib:environment_initialization.obj; complete 27-byte body, 2 archive relocations; symbol ??$uninitialize_environment_internal@D@@YAXAAPAPAD@Z."
 0x005534F6,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libucrt.lib:environment_initialization.obj; complete 27-byte body, 2 archive relocations; symbol ??$uninitialize_environment_internal@_W@@YAXAAPAPA_W@Z."
 0x00553511,library,CxxRuntime,exclude,high,docs/CRT_FORWARDING_ORIGIN_BOUNDARY_REVIEW.md; Complete 5B native body and CRT environment_initialization.obj symbol ___dcrt_get_or_create_wide_environment_nolock reviewed; full ordinary-byte agreement and original relocation roles; no authored or canonical exact credit.
-0x00553516,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00553516,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:environment_initialization.obj; ___dcrt_uninitialize_environments_nolock; 76 primary bytes, 81 complete bytes; 11 relocation fields. Complete associated exception metadata checked."
 0x00553567,library,CxxRuntime,exclude,high,docs/CRT_FORWARDING_ORIGIN_BOUNDARY_REVIEW.md; Complete 5B native body and CRT environment_initialization.obj symbol __initialize_narrow_environment reviewed; full ordinary-byte agreement and original relocation roles; no authored or canonical exact credit.
 0x0055356C,library,CrtOnexitRegistry,exclude,high,"docs/CRT_ONEXIT_REGISTRY_BOUNDARY_REVIEW.md; Complete 76B ??$?RV<lambda_69a2805e680e0e292e8ba93315fe43a8>@@AAV<lambda_f03950bc5685219e0bcd2087efbe011e>@@V<lambda_03fcd07e894ec930e3f35da366ca99d6>@@@?$__crt_seh_guarded_call@H@@QAEH$$QAV<lambda_69a2805e680e0e292e8ba93315fe43a8>@@AAV<lambda_f03950bc5685219e0bcd2087efbe011e>@@$$QAV<lambda_03fcd07e894ec930e3f35da366ca99d6>@@@Z partition reviewed in eleven whole SDK onexit/initializer/EH contributions: 964B instructions, 5B INT3 and 124B full registries/SEH/EH. Real lock/action/table identities and reentrant allocation/callback protocol retained."
 0x005535B8,compiler,CrtOnexitRegistry,exclude,high,"docs/CRT_ONEXIT_REGISTRY_BOUNDARY_REVIEW.md; Complete 3B OnexitExecute_finally_entry partition reviewed in eleven whole SDK onexit/initializer/EH contributions: 964B instructions, 5B INT3 and 124B full registries/SEH/EH. Real lock/action/table identities and reentrant allocation/callback protocol retained."
@@ -6566,9 +6566,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005560BF,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __expandlocale; complete 981-byte body and 1 terminal INT3, 25 bound relocations."
 0x00556495,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __wcscats; complete 64-byte body and 1 terminal INT3, 2 bound relocations."
 0x005564D6,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), __wsetlocale; complete 131-byte body, 6 bound relocations."
-0x00556559,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005566F6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x005569E6,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00556559,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:wsetlocale.obj; __wsetlocale_get_all; 412 primary bytes, 413 complete bytes; 16 relocation fields."
+0x005566F6,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:wsetlocale.obj; __wsetlocale_nolock; 751 primary bytes, 752 complete bytes; 17 relocation fields."
+0x005569E6,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:wsetlocale.obj; __wsetlocale_set_cat; 944 primary bytes, 945 complete bytes; 20 relocation fields."
 0x00556D97,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _get_default_code_page; complete 47-byte body, 1 bound relocations."
 0x00556DC6,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47; complete 474-byte body, 18 bound relocations."
 0x00556FA0,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(wsetlocale.obj), _parse_bcp47_code_page; complete 62-byte body and 1 terminal INT3, 2 bound relocations."
@@ -6764,12 +6764,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0055C05F,library,UcrtTimeDirectory,exclude,high,"docs/ORIGIN_UCRT_TIME_DIRECTORY_INTEGER_REVIEW.md; libucrt.lib(gmtime.obj), ?compute_year@@YAHAA_JAA_N@Z; complete 185-byte body, 4 bound relocations."
 0x0055C118,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0055C123,library,CrtProcess,exclude,high,"docs/ORIGIN_CRT_PROCESS_ARGUMENTS_REVIEW.md; libucrt.lib(argv_wildcards.obj), ?__acrt_get_utf8_acp_compatibility_codepage@@YAIXZ; complete 63-byte body, 2 bound relocations."
-0x0055C162,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0055C37E,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0055C162,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:tzset.obj; ?_isindst_nolock@@YAHQAUtm@@@Z; 539 primary bytes, 540 complete bytes; 31 relocation fields."
+0x0055C37E,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:tzset.obj; ?cvtdate@@YAXW4transition_type@?A0x7639d0b4@@W4date_type@2@HHHHHHHHH@Z; 330 primary bytes, 331 complete bytes; 19 relocation fields."
 0x0055C4C9,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libucrt.lib:tzset.obj; complete 119-byte body, 6 archive relocations; symbol ?get_tz_environment_variable@@YAPA_WAAY0BAA@_W@Z."
 0x0055C540,library,UcrtTimeDirectory,exclude,high,"docs/ORIGIN_UCRT_TIME_DIRECTORY_INTEGER_REVIEW.md; libucrt.lib(tzset.obj), ?tzset_env_copy_to_tzname@@YAXQB_WQA_WQADI@Z; complete 70-byte body and 1 terminal INT3, 4 bound relocations."
-0x0055C587,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0055C81A,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0055C587,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:tzset.obj; ?tzset_from_environment_nolock@@YAXPA_W@Z; 658 primary bytes, 659 complete bytes; 23 relocation fields."
+0x0055C81A,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:tzset.obj; ?tzset_from_system_nolock@@YAXXZ; 345 primary bytes, 346 complete bytes; 29 relocation fields."
 0x0055C974,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libucrt.lib:tzset.obj; complete 117-byte body, 9 archive relocations; symbol ?tzset_nolock@@YAXXZ."
 0x0055C9E9,library,UcrtTimeDirectory,exclude,high,"docs/ORIGIN_UCRT_TIME_DIRECTORY_INTEGER_REVIEW.md; libucrt.lib(tzset.obj), ?tzset_os_copy_to_tzname@@YAXQB_WQA_WQADI@Z; complete 65-byte body and 1 terminal INT3, 3 bound relocations."
 0x0055CA2B,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -6849,7 +6849,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0055F0B7,library,CrtLeafUtilities,exclude,high,"docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; libucrt.lib(get_environment_from_os.obj), ?find_end_of_double_null_terminated_sequence@@YAPB_WQB_W@Z; complete 55-byte body, 0 bound relocations."
 0x0055F0EE,library,CrtLeafUtilities,exclude,high,"docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; libucrt.lib(get_environment_from_os.obj), ___dcrt_get_narrow_environment_from_os; complete 160-byte body, 11 bound relocations."
 0x0055F18E,library,CrtLeafUtilities,exclude,high,"docs/ORIGIN_CRT_LEAF_UTILITIES_REVIEW.md; libucrt.lib(get_environment_from_os.obj), ___dcrt_get_wide_environment_from_os; complete 78-byte body, 6 bound relocations."
-0x0055F1DC,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0055F1DC,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:setenv.obj; ??$common_set_variable_in_environment_nolock@_W@@YAHQA_WH@Z; 649 primary bytes, 650 complete bytes; 37 relocation fields."
 0x0055F466,library,CrtProcess,exclude,high,"docs/ORIGIN_CRT_PROCESS_ARGUMENTS_REVIEW.md; libucrt.lib(setenv.obj), ??$copy_environment@_W@@YAPAPA_WQAPA_W@Z; complete 189-byte body and 1 terminal INT3, 7 bound relocations."
 0x0055F524,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libucrt.lib:setenv.obj; complete 26-byte body, 4 archive relocations; symbol ??$ensure_current_environment_is_not_initial_environment_nolock@_W@@YAXXZ."
 0x0055F53E,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_REMAINING_ARCHIVE_REVIEW.md; libucrt.lib:setenv.obj; complete 88-byte body, 2 archive relocations; symbol ??$find_in_environment_nolock@_W@@YAHQB_WI@Z."
@@ -6909,7 +6909,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x005611A0,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _ProcessCodePage; complete 240-byte body, 8 bound relocations."
 0x00561290,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _TestDefaultCountry; complete 77-byte body, 4 bound relocations."
 0x005612DD,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(get_qualified_locale.obj), _TranslateName; complete 109-byte body, 1 bound relocations."
-0x0056134A,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0056134A,library,CrtStlArchive,exclude,high,"docs/ORIGIN_CRT_ARCHIVE_TAILS_REVIEW.md; libucrt.lib:get_qualified_locale.obj; ___acrt_get_qualified_locale; 526 primary bytes, 527 complete bytes; 23 relocation fields."
 0x00561559,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _CountryEnumProc@4; complete 163-byte body, 8 bound relocations."
 0x005615FC,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _GetLcidFromCountry; complete 75-byte body, 3 bound relocations."
 0x00561647,library,UcrtLocale,exclude,high,"docs/ORIGIN_UCRT_LOCALE_SELECTION_REVIEW.md; libucrt.lib(getqloc_downlevel.obj), _GetLcidFromLangCountry; complete 155-byte body, 4 bound relocations."
