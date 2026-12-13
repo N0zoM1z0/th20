@@ -3682,3 +3682,5 @@ th20::create_task_514240,0x00514240,function
 th20::load_front_animation,0x004B5920,function
 th20::DiagnosticAllocator::allocate_object<StoneEnemyController>,0x005117E0,function
 th20::AnimationHandle::apply_previous_file_sprite,0x0044BD70,function
+th20::NativeScreenInf::~NativeScreenInf,0x004234A0,function
+th20::NativeScreenInf::scalar_deleting_destructor,0x00423620,function

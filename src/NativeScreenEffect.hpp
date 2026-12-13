@@ -7,6 +7,7 @@
 namespace th20 {
 struct NativeScreenInf : TaskInfo {
     NativeScreenInf() noexcept;
+    ~NativeScreenInf() override;
     std::int32_t mode_10;
     std::uint32_t field_14;
     std::uint32_t alpha_18;

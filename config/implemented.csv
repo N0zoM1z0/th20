@@ -3680,3 +3680,5 @@ th20::create_task_514240
 th20::load_front_animation
 th20::DiagnosticAllocator::allocate_object<StoneEnemyController>
 th20::AnimationHandle::apply_previous_file_sprite
+th20::NativeScreenInf::~NativeScreenInf
+th20::NativeScreenInf::scalar_deleting_destructor

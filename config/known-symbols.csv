@@ -2107,3 +2107,5 @@ address,name,module,confidence,evidence
 0x004B5920,th20::load_front_animation,FrontInf,high,docs/FRONT_ANIMATION_PRELOAD.md
 0x005117E0,th20::DiagnosticAllocator::allocate_object<StoneEnemyController>,DiagnosticAllocator,high,docs/STONE_CONTROLLER_CREATION.md
 0x0044BD70,th20::AnimationHandle::apply_previous_file_sprite,AnimationHandle,high,docs/ANIMATION_HANDLE_PREVIOUS_FILE_SPRITE.md
+0x004234A0,th20::NativeScreenInf::~NativeScreenInf,Screen,high,docs/SCREEN_DESTRUCTION.md
+0x00423620,th20::NativeScreenInf::scalar_deleting_destructor,Screen,high,docs/SCREEN_DESTRUCTION.md

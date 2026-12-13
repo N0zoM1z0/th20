@@ -81908,3 +81908,38 @@ relocations = [
   { offset = 0x27, type = "REL32", symbol = "?previous_file_437470@NativeAnimationLegacyFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x437470 },
   { offset = 0x3a, type = "REL32", symbol = "?apply_sprite_forward@AnimationFile@th20@@QAEHPAVAnimation@2@H@Z", target = 0x44bd50 },
 ]
+
+[units.screen_inf_destructor]
+source = "src/ScreenInfConstruction187.cpp"
+object = "build/gptweb-screen-boss-canonical/ScreenInfConstruction187.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeScreenInf::~NativeScreenInf"]
+symbol = "??1NativeScreenInf@th20@@UAE@XZ"
+target_address = 0x004234A0
+size = 121
+compare_size = 126
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??1NativeScreenInf@th20@@UAE@XZ", target = 0x567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x5b25c0 },
+  { offset = 0x2b, type = "DIR32", symbol = "??_7NativeScreenInf@th20@@6B@", target = 0x56d744 },
+  { offset = 0x30, type = "DIR32", symbol = "$SG78406", target = 0x56d7a8 },
+  { offset = 0x35, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x40c6b0 },
+  { offset = 0x45, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x5b66d8 },
+  { offset = 0x4a, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x4124b0 },
+  { offset = 0x57, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x5b66d8 },
+  { offset = 0x5c, type = "REL32", symbol = "?remove@FunctionChainController@th20@@QAEXPAVFunctionChainNode@2@@Z", target = 0x4124b0 },
+  { offset = 0x65, type = "REL32", symbol = "??1TaskInfo@th20@@UAE@XZ", target = 0x41fdf0 },
+]
+
+[units.screen_inf_scalar_delete]
+source = "src/ScreenInfConstruction187.cpp"
+object = "build/gptweb-screen-boss-canonical/ScreenInfConstruction187.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::NativeScreenInf::scalar_deleting_destructor"]
+symbol = "??_GNativeScreenInf@th20@@UAEPAXI@Z"
+target_address = 0x00423620
+size = 46
+relocations = [
+  { offset = 0xb, type = "REL32", symbol = "??1NativeScreenInf@th20@@UAE@XZ", target = 0x4234a0 },
+  { offset = 0x1e, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x54278d },
+]
