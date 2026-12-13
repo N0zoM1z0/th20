@@ -2032,3 +2032,17 @@ address,name,module,confidence,evidence
 0x00538500,StoneYellowMarisaInf::update_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00538290,StoneYellowMarisaInf::end_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00538980,StoneYellowMarisaInf::cancel_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
+0x00535FF0,th20::StoneYellowReimu2Inf::reset,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00536080,th20::StoneYellowReimu2Inf::activate_main,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00536120,th20::StoneYellowReimu2Inf::activate_unfocused,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00536210,th20::StoneYellowReimu2Inf::shoot_focused,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x005365A0,th20::StoneYellowReimu2Inf::shoot_unfocused,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00536560,th20::StoneYellowReimu2Inf::initialize_passive,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00536820,th20::StoneYellowReimu2Inf::start_phase,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00535F70,th20::StoneYellowReimu2Inf::end_phase,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00537490,th20::StoneYellowMarisa2Inf::reset,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00537530,th20::StoneYellowMarisa2Inf::activate_main,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x005375D0,th20::StoneYellowMarisa2Inf::activate_focused,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x005376C0,th20::StoneYellowMarisa2Inf::shoot_focused,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00537A30,th20::StoneYellowMarisa2Inf::shoot_unfocused,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md
+0x00537410,th20::StoneYellowMarisa2Inf::end_phase,StoneYellowMarisa2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md

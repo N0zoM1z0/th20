@@ -3041,3 +3041,17 @@ address,name,size,status,match_percent,unit,evidence
 0x00538500,StoneYellowMarisaInf::update_phase,165,matching,100.00,yellow_marisa_update_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00538290,StoneYellowMarisaInf::end_phase,220,matching,100.00,yellow_marisa_end_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00538980,StoneYellowMarisaInf::cancel_phase,33,matching,100.00,yellow_marisa_cancel_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00535FF0,th20::StoneYellowReimu2Inf::reset,140,matching,100.00,yellow_reimu2_reset,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00536080,th20::StoneYellowReimu2Inf::activate_main,153,matching,100.00,yellow_reimu2_activate_main,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00536120,th20::StoneYellowReimu2Inf::activate_unfocused,199,matching,100.00,yellow_reimu2_activate_unfocused,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00536210,th20::StoneYellowReimu2Inf::shoot_focused,98,matching,100.00,yellow_reimu2_shoot_focused,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x005365A0,th20::StoneYellowReimu2Inf::shoot_unfocused,98,matching,100.00,yellow_reimu2_shoot_unfocused,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00536560,th20::StoneYellowReimu2Inf::initialize_passive,25,matching,100.00,yellow_reimu2_initialize_passive,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00536820,th20::StoneYellowReimu2Inf::start_phase,35,matching,100.00,yellow_reimu2_start_phase,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00535F70,th20::StoneYellowReimu2Inf::end_phase,119,matching,100.00,yellow_reimu2_end_phase,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00537490,th20::StoneYellowMarisa2Inf::reset,149,matching,100.00,yellow_marisa2_reset,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00537530,th20::StoneYellowMarisa2Inf::activate_main,153,matching,100.00,yellow_marisa2_activate_main,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x005375D0,th20::StoneYellowMarisa2Inf::activate_focused,199,matching,100.00,yellow_marisa2_activate_focused,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x005376C0,th20::StoneYellowMarisa2Inf::shoot_focused,98,matching,100.00,yellow_marisa2_shoot_focused,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00537A30,th20::StoneYellowMarisa2Inf::shoot_unfocused,98,matching,100.00,yellow_marisa2_shoot_unfocused,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x00537410,th20::StoneYellowMarisa2Inf::end_phase,119,matching,100.00,yellow_marisa2_end_phase,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay

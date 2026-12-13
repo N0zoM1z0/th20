@@ -5667,18 +5667,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00535CA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00535D00,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
 0x00535E20,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
-0x00535F70,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x58 at 0x00576490; complete 119-byte body.
-0x00535FF0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x0 at 0x00576438; complete 140-byte body.
-0x00536080,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x1C at 0x00576454; complete 153-byte body.
-0x00536120,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x20 at 0x00576458; complete 199-byte body.
+0x00535F70,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x58 at 0x00576490; complete 119-byte body.
+0x00535FF0,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x0 at 0x00576438; complete 140-byte body.
+0x00536080,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x1C at 0x00576454; complete 153-byte body.
+0x00536120,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x20 at 0x00576458; complete 199-byte body.
 0x005361F0,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x00536210,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0xC at 0x00576444; complete 98-byte body.
+0x00536210,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0xC at 0x00576444; complete 98-byte body.
 0x00536280,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
-0x00536560,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x38 at 0x00576470; complete 25-byte body.
+0x00536560,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x38 at 0x00576470; complete 25-byte body.
 0x00536580,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x005365A0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x10 at 0x00576448; complete 98-byte body.
+0x005365A0,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x10 at 0x00576448; complete 98-byte body.
 0x00536610,authored,Weapon,authored,high,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md
-0x00536820,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x50 at 0x00576488; complete 35-byte body.
+0x00536820,authored,StoneYellowReimu2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowReimu2Inf slot +0x50 at 0x00576488; complete 35-byte body.
 0x00536850,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576520; complete native 47-byte body.
 0x00536880,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576504; complete native 47-byte body.
 0x005368B0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x0057653C; complete native 47-byte body.
@@ -5706,15 +5706,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00537170,authored,Geometry,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
 0x005371A0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x005372C0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
-0x00537410,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x58 at 0x005765B0; complete 119-byte body.
-0x00537490,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x0 at 0x00576558; complete 149-byte body.
-0x00537530,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x1C at 0x00576574; complete 153-byte body.
-0x005375D0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x20 at 0x00576578; complete 199-byte body.
+0x00537410,authored,StoneYellowMarisa2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x58 at 0x005765B0; complete 119-byte body.
+0x00537490,authored,StoneYellowMarisa2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x0 at 0x00576558; complete 149-byte body.
+0x00537530,authored,StoneYellowMarisa2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x1C at 0x00576574; complete 153-byte body.
+0x005375D0,authored,StoneYellowMarisa2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x20 at 0x00576578; complete 199-byte body.
 0x005376A0,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md
-0x005376C0,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0xC at 0x00576564; complete 98-byte body.
+0x005376C0,authored,StoneYellowMarisa2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0xC at 0x00576564; complete 98-byte body.
 0x00537730,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00537A10,authored,Weapon,authored,high,GPT61/YELLOW-OPTION-MOTION-02; docs/PLAYER_OPTION_YELLOW_REIMU2_MOTION.md
-0x00537A30,authored,WeaponStone,authored,high,docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x10 at 0x00576568; complete 98-byte body.
+0x00537A30,authored,StoneYellowMarisa2Inf,authored,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; original game callback or member and complete native body.; docs/ORIGIN_WEAPON_STONE_VTABLE_REVIEW.md; StoneYellowMarisa2Inf slot +0x10 at 0x00576568; complete 98-byte body.
 0x00537AA0,authored,Weapon,authored,high,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md
 0x00537CB0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576644; complete native 47-byte body.
 0x00537CE0,library,StdFunction,exclude,high,docs/ORIGIN_STD_FUNCTION_VIRTUAL_REVIEW.md; _Copy slot 0x00576628; complete native 47-byte body.

@@ -3605,3 +3605,17 @@ StoneYellowMarisaInf::start_phase
 StoneYellowMarisaInf::update_phase
 StoneYellowMarisaInf::end_phase
 StoneYellowMarisaInf::cancel_phase
+th20::StoneYellowReimu2Inf::reset
+th20::StoneYellowReimu2Inf::activate_main
+th20::StoneYellowReimu2Inf::activate_unfocused
+th20::StoneYellowReimu2Inf::shoot_focused
+th20::StoneYellowReimu2Inf::shoot_unfocused
+th20::StoneYellowReimu2Inf::initialize_passive
+th20::StoneYellowReimu2Inf::start_phase
+th20::StoneYellowReimu2Inf::end_phase
+th20::StoneYellowMarisa2Inf::reset
+th20::StoneYellowMarisa2Inf::activate_main
+th20::StoneYellowMarisa2Inf::activate_focused
+th20::StoneYellowMarisa2Inf::shoot_focused
+th20::StoneYellowMarisa2Inf::shoot_unfocused
+th20::StoneYellowMarisa2Inf::end_phase
