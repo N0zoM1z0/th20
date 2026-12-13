@@ -78291,3 +78291,22 @@ size = 46
 relocations = [
   { offset = 0x1C, type = "REL32", symbol = "?at@?$array@PAVAnimationFile@th20@@$07@std@@QAEAAPAVAnimationFile@th20@@I@Z", target = 0x004AA130 },
 ]
+
+[units.effect_stone_gauge_line_construct]
+source = "src/EffectStoneGaugeLine.cpp"
+object = "build/gptweb-stone-gauge/EffectStoneGaugeLine.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["EffectStoneGaugeLineInf::EffectStoneGaugeLineInf"]
+symbol = "??0EffectStoneGaugeLineInf@@QAE@PAVAnimation@th20@@@Z"
+target_address = 0x004672E0
+size = 146
+relocations = [
+  { offset = 0xF, type = "REL32", symbol = "??0AnimationCallback@th20@@QAE@PAVAnimation@1@@Z", target = 0x00446B60 },
+  { offset = 0x18, type = "DIR32", symbol = "??_7EffectStoneGaugeLineInf@@6B@", target = 0x0056F288 },
+  { offset = 0x23, type = "REL32", symbol = "??0?$array@UVector2@th20@@$0BO@@std@@QAE@XZ", target = 0x00466390 },
+  { offset = 0x31, type = "REL32", symbol = "??0?$array@UPackedColor@th20@@$0BO@@std@@QAE@XZ", target = 0x00466340 },
+  { offset = 0x3F, type = "REL32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
+  { offset = 0x5B, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
+  { offset = 0x76, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
+  { offset = 0x84, type = "REL32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
+]

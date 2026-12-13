@@ -2911,3 +2911,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004A5BE0,th20::EclFileLoader::include_resources,516,matching,100.00,ecl_include_resources,docs/ECL_INCLUDE_RESOURCES.md; locked MSVC and complete canonical relocation replay
 0x004AAEB0,th20::AnimationRendererStorage::find_file,145,matching,100.00,renderer_find_file,docs/ECL_INCLUDE_RESOURCES.md; locked MSVC and complete canonical relocation replay
 0x004AB880,EnemyCtrlInf::set_animation_file,46,matching,100.00,enemy_set_animation_file,docs/ECL_INCLUDE_RESOURCES.md; locked MSVC and complete canonical relocation replay
+0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,146,matching,100.00,effect_stone_gauge_line_construct,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay

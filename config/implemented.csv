@@ -3419,7 +3419,6 @@ StoneEnemyInf::Start::defeat_callback
 StoneEnemyInf::Start::animation_callback
 EnemyInf::set_defeat_callback
 th20::DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf>
-EffectStoneGaugeLineInf::EffectStoneGaugeLineInf
 EffectStoneGaugeLineInf::update
 EffectStoneGaugeLineInf::draw
 th20::Timer::fraction_scaled
@@ -3474,3 +3473,4 @@ th20::PlayerShot::initialize
 th20::EclFileLoader::include_resources
 th20::AnimationRendererStorage::find_file
 EnemyCtrlInf::set_animation_file
+EffectStoneGaugeLineInf::EffectStoneGaugeLineInf

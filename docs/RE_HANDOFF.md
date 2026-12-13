@@ -77,9 +77,9 @@ segment initializer.
 
 The [Stone gauge line effect](EFFECT_STONE_GAUGE_LINE.md) adds the native
 993-byte vtable update omitted by automated inventory, 645-byte configuration,
-draw, factory and three math/timer leaves. Its constructor and allocator
-remain source-present without exact credit. Scoped replay passes 58 units
-across seven objects.
+draw, factory and three math/timer leaves. The nonthrowing Angle
+default constructor now also closes the 146-byte effect constructor;
+the allocator remains source-present without exact credit.
 
 The [Enemy controller startup](ENEMY_CONTROLLER_STARTUP.md) and
 [native lifetime](ENEMY_CONTROLLER_LIFETIME.md) now match the scene

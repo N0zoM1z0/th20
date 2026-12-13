@@ -1821,7 +1821,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467100,authored,DiagnosticAllocator,authored,high,docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; complete 156-byte allocate_object body; effstonegaugeline.cpp:130 EffectStoneGaugeLineInf at caller 0x00467C33.
 0x004671A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00467230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004672E0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf vptr 0x0056F288 written at 0x004672F6; complete 146-byte body.
+0x004672E0,authored,EffectStoneGaugeLineInf,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectStoneGaugeLineInf vptr 0x0056F288 written at 0x004672F6; complete 146-byte body.
 0x00467380,authored,Timer,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.
 0x004673B0,authored,Vector2,authored,high,docs/EFFECT_STONE_GAUGE_LINE.md; original game callback or member and complete native body.
 0x004673F0,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F288; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(412).

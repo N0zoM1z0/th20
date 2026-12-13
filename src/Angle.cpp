@@ -23,7 +23,7 @@ float normalize_angle(float value) {
     return value;
 }
 
-Angle::Angle() : value(0.0f) {}
+Angle::Angle() noexcept : value(0.0f) {}
 Angle::Angle(float input) : value(0.0f) { value = normalize_angle(input); }
 
 Angle::operator float() const { return value; }

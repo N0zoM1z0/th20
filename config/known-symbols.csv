@@ -1846,7 +1846,6 @@ address,name,module,confidence,evidence
 0x00511ED0,StoneEnemyInf::Start::animation_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
 0x005140B0,EnemyInf::set_defeat_callback,EnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
 0x00467100,th20::DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf>,DiagnosticAllocator,high,docs/EFFECT_STONE_GAUGE_LINE.md
-0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,SpriteEffect,high,docs/EFFECT_STONE_GAUGE_LINE.md
 0x00467430,EffectStoneGaugeLineInf::update,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
 0x00467820,EffectStoneGaugeLineInf::draw,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
 0x00467380,th20::Timer::fraction_scaled,Timer,high,docs/EFFECT_STONE_GAUGE_LINE.md
@@ -1901,3 +1900,4 @@ address,name,module,confidence,evidence
 0x004A5BE0,th20::EclFileLoader::include_resources,EclFileLoader,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004AAEB0,th20::AnimationRendererStorage::find_file,AnimationRendererStorage,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004AB880,EnemyCtrlInf::set_animation_file,EnemyCtrlInf,high,docs/ECL_INCLUDE_RESOURCES.md
+0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md

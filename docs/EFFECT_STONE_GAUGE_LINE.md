@@ -26,10 +26,16 @@ their non-relocation bytes also match. They are compiler/library support,
 not additional authored coverage. The derived RTTI, vtable, shared
 destructor and deleting wrapper independently match.
 
-The constructor is source-present (202 compiled bytes vs. 146 native):
-the maintained Angle default constructor declaration allows exceptions,
-so this call chain emits a cleanup frame absent from the native body.
-The allocator is also source-present (143 vs. 156 bytes), with the same
-unresolved native compiler preclear as the preceding line effects.
-Neither body receives exact credit. No dummy members, assembly, padding,
-or fake exception behavior are introduced to hide those differences.
+The default Angle constructor is a nonthrowing zero initialization.
+Marking that declaration and definition noexcept removes the spurious
+cleanup frame and matches the complete 146-byte gauge-line constructor
+at 0x004672E0. The existing 30-point and 30-color array constructors,
+timer, angle and Vector2 members retain their independently established
+bindings. All 211 existing units in the directly affected Angle and
+gauge-line providers pass scoped replay; the derived RTTI and deleting
+wrapper remain exact. The allocator still lacks the original preclear
+(143 versus 156 bytes), so it remains source-present without exact
+credit.
+
+The compiler evidence and scoped comparisons are retained in
+.analysis/gptweb-angle-construction/.

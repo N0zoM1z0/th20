@@ -11,7 +11,7 @@ float add_angles(float first, float second);
 struct Angle {
     float value;
 
-    Angle();
+    Angle() noexcept;
     explicit Angle(float input);
     operator float() const;
     float& reference() { return value; }
