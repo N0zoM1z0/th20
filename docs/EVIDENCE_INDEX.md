@@ -2281,3 +2281,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Game zero-default construction](ORIGIN_GAME_ZERO_DEFAULT_CONSTRUCTION_REVIEW.md) — explicit native initialization and actual default-construction parent witnesses.
 
 - [Actual system-clock pipeline](ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md) — original SDK time types, corrected authored attribution and complete game caller migration.
+
+- [Remaining CRT transcendental regions](ORIGIN_CRT_REMAINING_TRIG_DISPATCH_REGIONS.md) — complete original archive sections, dispatch table and shared return boundaries.
