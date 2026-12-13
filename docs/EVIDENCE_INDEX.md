@@ -2267,3 +2267,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [ECL cache static lifetime](ECL_CACHE_STATIC_LIFETIME.md) — actual global PMR file cache construction and retirement.
 
 - [Capture lifetimes and BulletCommand vector origins](ORIGIN_CAPTURE_LIFETIME_AND_BULLET_VECTOR_REVIEW.md) — original lambda RTTI, complete memberwise lifetimes and typed SDK operations.
+
+- [Fixed-array accessors](ORIGIN_FIXED_ARRAY_ACCESSORS_REVIEW.md) — real SDK array dimensions and iterator call roles.
