@@ -2205,3 +2205,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Animation scalar release](ANIMATION_SCALAR_RELEASE.md) — native scalar allocator retirement and generated destructor chain.
 
 - [Stage draw tint owner](STAGE_DRAW_TINT_OWNER.md) — typed renderer tint state and preserved full early-pass candidate.
+
+- [Player special-state bridges](PLAYER_SPECIAL_STATE_BRIDGES.md) — native special-state transition, shot controller and bullet cooldown.

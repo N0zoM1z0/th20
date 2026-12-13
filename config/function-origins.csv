@@ -2751,7 +2751,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0049C6F0,authored,EnemyDrop,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 42-byte enemy_pattern_set_duration body; original typed call at 0x00491A8B (ENEMY_41967_PATTERN_506_510_556_567_568_572_SOURCE_FRONTIER.md).
 0x0049C720,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained front_set_field_180 agrees over the complete 25-byte body; original call at 0x004B61C2 in 0x004B5BB0.
 0x0049C740,authored,BulletController,authored,high,"CORE/EXACT-203; docs/ENEMY_BULLET_SCALAR_601_DEPENDENCY.md; whole 26B game-specific field_48 setter used in original Enemy opcode601 live BulletController; complete pinned MSVC bytes, six affected providers/35 strict units."
-0x0049C760,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0049C760,authored,Bullet,authored,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md; locked MSVC and complete canonical relocation replay
 0x0049C780,authored,EnemyDrop,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 44-byte enemy_pattern_set_extra_count body; original typed call at 0x00491A5B (ENEMY_41967_PATTERN_506_510_556_567_568_572_SOURCE_FRONTIER.md).
 0x0049C7B0,authored,EnemyDrop,authored,high,docs/ORIGIN_ENEMY_ECL_OWNER_REVIEW.md; complete 44-byte enemy_pattern_set_count body; original typed call at 0x004919E0 (ENEMY_41967_PATTERN_506_510_556_567_568_572_SOURCE_FRONTIER.md).
 0x0049C7E0,authored,Motion,authored,high,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004A7FB8; complete 26-byte motion_set_position_y body.
@@ -4708,7 +4708,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FF630,authored,PlayerOptions,authored,high,CORE/EXACT-322; docs/PLAYER_OPTION_COUNT_AND_WEAPON_EXACT_RECONSTRUCTION.md; native Player option state/count/virtual interface
 0x004FF670,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FF690,authored,Player,authored,high,CORE/EXACT-307; docs/PLAYER_OPTION_RESET_EXACT_RECONSTRUCTION.md; native typed Player option and scalar consumer
-0x004FF6B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FF6B0,authored,Player,authored,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md; locked MSVC and complete canonical relocation replay
 0x004FF6D0,authored,WeaponStoneInfo,authored,high,GPT61/SHOT-PHASE-BEAM-01; docs/PLAYER_SHOT_PHASE_BEAM_RECONSTRUCTION.md
 0x004FF6F0,authored,PlayerShotController,authored,high,GPT61/SHOT-RECORD-INITIALIZE-01; docs/PLAYER_SHOT_RECORD_INITIALIZATION.md
 0x004FF710,authored,Motion,authored,medium,docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; original game receiver at call 0x004F7FDF; complete 68-byte player_state_angle_to_vector body.
@@ -4727,7 +4727,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004FFC80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFCB0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004FFD00,authored,PlayerInf,authored,high,docs/PLAYER_HIT_ENTRY.md; original game callback or member and complete native body.
-0x004FFD20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004FFD20,authored,Player,authored,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md; locked MSVC and complete canonical relocation replay
 0x004FFD50,authored,Player,authored,high,CORE/EXACT-320; docs/PLAYER_OPTION_MANAGEMENT_EXACT_RECONSTRUCTION.md; real option data and whole x86 ABI
 0x004FFD80,authored,Player,authored,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md; game-specific owner fields and native Player state caller; exactness recorded separately
 0x004FFE10,authored,PlayerFeedback,authored,high,"docs/PLAYER_RESOURCE_INITIALIZE.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 45-byte body; receiver 0x005BA568 loaded at 0x004FFE27, call 0x004FFE2C to th20::Session::context at 0x0040BBC0."

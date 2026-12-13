@@ -75,3 +75,14 @@ void PlayerInf::reset_initial_state() {
         session.flag0_value() == 0 && view_index == 1)
         enter_special_state();
 }
+
+
+void PlayerInf::enter_special_state() {
+    animation.clear_flag0_recursively();
+    set_state_value(6);
+    suspend_option_animations();
+}
+
+PlayerShotController* PlayerInf::shot_controller() {
+    return &shots;
+}

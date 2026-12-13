@@ -3707,3 +3707,6 @@ th20::front_resource_worker::dynamic_atexit
 th20::Animation::scalar_deleting_destructor
 std::destroy_at<th20::Animation>
 th20::DiagnosticAllocator::release_object<Animation>
+PlayerInf::enter_special_state
+PlayerInf::shot_controller
+th20::Bullet::set_collision_cooldown_to_ten

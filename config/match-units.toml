@@ -83217,3 +83217,39 @@ relocations = [
   { offset = 0x4c, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x40b900 },
   { offset = 0x57, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x5429ee },
 ]
+
+[units.player_enter_special_state]
+source = "src/PlayerResetInitial.cpp"
+object = "build/gpt61-player-state-canonical/PlayerResetInitial.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["PlayerInf::enter_special_state"]
+symbol = "?enter_special_state@PlayerInf@@QAEXXZ"
+target_address = 0x004FFD20
+size = 41
+relocations = [
+  { offset = 0xe, type = "REL32", symbol = "?clear_flag0_recursively@Animation@th20@@QAEXXZ", target = 0x450160 },
+  { offset = 0x18, type = "REL32", symbol = "?set_state_value@PlayerInf@@QAEXH@Z", target = 0x412da0 },
+  { offset = 0x20, type = "REL32", symbol = "?suspend_option_animations@PlayerInf@@QAEXXZ", target = 0x4bd0c0 },
+]
+
+[units.player_shot_controller_accessor]
+source = "src/PlayerResetInitial.cpp"
+object = "build/gpt61-player-state-canonical/PlayerResetInitial.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["PlayerInf::shot_controller"]
+symbol = "?shot_controller@PlayerInf@@QAEPAUPlayerShotController@th20@@XZ"
+target_address = 0x004FF6B0
+size = 19
+relocations = [
+]
+
+[units.bullet_set_collision_cooldown_to_ten]
+source = "src/Bullet.cpp"
+object = "build/gpt61-player-state-canonical/Bullet.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl"]
+functions = ["th20::Bullet::set_collision_cooldown_to_ten"]
+symbol = "?set_collision_cooldown_to_ten@Bullet@th20@@QAEXXZ"
+target_address = 0x0049C760
+size = 21
+relocations = [
+]

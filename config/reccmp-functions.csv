@@ -3709,3 +3709,6 @@ th20::front_resource_worker::dynamic_atexit,0x0056B3E0,function
 th20::Animation::scalar_deleting_destructor,0x00449790,function
 std::destroy_at<th20::Animation>,0x00447860,function
 th20::DiagnosticAllocator::release_object<Animation>,0x00447410,function
+PlayerInf::enter_special_state,0x004FFD20,function
+PlayerInf::shot_controller,0x004FF6B0,function
+th20::Bullet::set_collision_cooldown_to_ten,0x0049C760,function
