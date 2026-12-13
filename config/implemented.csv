@@ -3470,3 +3470,4 @@ EnemyCtrlInf::reset_for_stage
 EnemyCtrlInf::~EnemyCtrlInf
 th20::DiagnosticAllocator::release_object<th20::EclLoader>
 th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>
+th20::PlayerShot::initialize

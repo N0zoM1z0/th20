@@ -3472,3 +3472,4 @@ EnemyCtrlInf::reset_for_stage,0x004A7040,function
 EnemyCtrlInf::~EnemyCtrlInf,0x004A3920,function
 th20::DiagnosticAllocator::release_object<th20::EclLoader>,0x004A2790,function
 th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>,0x004A28C0,function
+th20::PlayerShot::initialize,0x00504E90,function

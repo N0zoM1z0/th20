@@ -2143,3 +2143,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy controller frame](ENEMY_CONTROLLER_FRAME.md) — native frame logic and three complete leaf contributions.
 - [Enemy controller startup](ENEMY_CONTROLLER_STARTUP.md) — native registration, gates, draw and ECL loader allocation.
 - [Enemy controller lifetime](ENEMY_CONTROLLER_LIFETIME.md) — native global owner, cache cleanup, loader release and exact allocation.
+- [PlayerShot initialization source](PLAYER_SHOT_INITIALIZATION_SOURCE.md) — complete maintained initializer and three independently located callback table prefixes.

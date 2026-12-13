@@ -86,6 +86,10 @@ The [Enemy controller startup](ENEMY_CONTROLLER_STARTUP.md) and
 factory, initializer, callback gates, destructor and allocation.
 The unused-counter frame and unused-parameter reset remain nonexact.
 
+The [PlayerShot initializer and callbacks](PLAYER_SHOT_INITIALIZATION_SOURCE.md)
+are now maintained source. The complete 2,972-byte diagnostic comparison
+passes, while the two zero-only native data identities still block exact credit.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

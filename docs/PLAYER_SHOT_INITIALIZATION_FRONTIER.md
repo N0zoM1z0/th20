@@ -1,5 +1,7 @@
 # PlayerShot initialization frontier
 
+**Current status:** the complete maintained [initializer and callback tables](PLAYER_SHOT_INITIALIZATION_SOURCE.md) are source-present. The historical private-probe findings below retain the independent-binding blockers; no exact root credit has been added.
+
 The 2,949-byte function at `0x00504E90` initializes a `PlayerShot`, not its
 controller. Its full contribution is 2,972 bytes: the body, three alignment
 bytes and five switch destinations at `0x00505A18`. The private C++20
