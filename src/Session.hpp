@@ -26,6 +26,7 @@ struct PlayerTable {
     void reset_for_load();
     void set_mode(std::int32_t value);
     void set_stage(std::int32_t value);
+    void set_stage_unclamped(std::int32_t value);
     void advance_stage();
     void restore_stage();
     void set_continue_count(std::int32_t value);
@@ -75,6 +76,7 @@ struct Session {
     std::int32_t primary_profile_kind_forward();
     std::int32_t primary_character_index();
     void set_stage(std::int32_t value);
+    void set_stage_unclamped(std::int32_t value);
     bool field_70_nonzero();
     void clear_flag3();
     void capture_load_time();

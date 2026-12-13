@@ -3352,3 +3352,8 @@ th20::PauseInf::draw_replay_line,0x004E5390,function
 th20::PauseInf::draw_replay_name,0x004E54C0,function
 th20::PauseInf::draw_score_ranking,0x004E5620,function
 th20::pause_draw_callback,0x004E66A0,function
+th20::PauseInf::prepare_name_entry,0x004E6250,function
+th20::Session::set_stage_unclamped,0x004E6A40,function
+th20::PlayerTable::set_stage_unclamped,0x004E6A70,function
+th20::ProgressProfile::record_current_practice_score,0x0050F2F0,function
+th20::SoundInf::queue_resume_music,0x004E64A0,function

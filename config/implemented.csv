@@ -3350,3 +3350,8 @@ th20::PauseInf::draw_replay_line
 th20::PauseInf::draw_replay_name
 th20::PauseInf::draw_score_ranking
 th20::pause_draw_callback
+th20::PauseInf::prepare_name_entry
+th20::Session::set_stage_unclamped
+th20::PlayerTable::set_stage_unclamped
+th20::ProgressProfile::record_current_practice_score
+th20::SoundInf::queue_resume_music

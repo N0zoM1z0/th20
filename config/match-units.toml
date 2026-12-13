@@ -75721,3 +75721,105 @@ size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?draw@PauseInf@th20@@QAEHXZ", target = 0x004E4D50 },
 ]
+
+[units.pause_prepare_name_entry]
+source = "src/PauseResultPreparation.cpp"
+object = "build/gptweb-pause-prepare/PauseResultPreparation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PauseInf::prepare_name_entry"]
+symbol = "?prepare_name_entry@PauseInf@th20@@QAEXXZ"
+target_address = 0x004E6250
+size = 512
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xF, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
+  { offset = 0x2F, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x34, type = "REL32", symbol = "?field_70_nonzero@Session@th20@@QAE_NXZ", target = 0x004BD820 },
+  { offset = 0x41, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x46, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
+  { offset = 0x4D, type = "REL32", symbol = "?record_current_practice_score@ProgressProfile@th20@@QAEXXZ", target = 0x0050F2F0 },
+  { offset = 0x64, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x69, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0x81, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x86, type = "REL32", symbol = "?set_stage_unclamped@Session@th20@@QAEXH@Z", target = 0x004E6A40 },
+  { offset = 0x8D, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x92, type = "REL32", symbol = "?primary_profile@ProgressSaveManager@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
+  { offset = 0x99, type = "REL32", symbol = "?insert_current_score@ProgressProfile@th20@@QAEHXZ", target = 0x0050F170 },
+  { offset = 0xA1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xA6, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0xBE, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xC3, type = "REL32", symbol = "?set_stage_unclamped@Session@th20@@QAEXH@Z", target = 0x004E6A40 },
+  { offset = 0xE1, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
+  { offset = 0xF4, type = "REL32", symbol = "?set_wrapping@Cursor@th20@@QAEXH@Z", target = 0x004BFBE0 },
+  { offset = 0x103, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
+  { offset = 0x110, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
+  { offset = 0x11F, type = "DIR32", symbol = "?name_entry_characters@th20@@3PBDB", target = 0x005AFF7C },
+  { offset = 0x125, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },
+  { offset = 0x131, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
+  { offset = 0x144, type = "REL32", symbol = "?set_wrapping@Cursor@th20@@QAEXH@Z", target = 0x004BFBE0 },
+  { offset = 0x14A, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
+  { offset = 0x14F, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
+  { offset = 0x163, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x178, type = "DIR32", symbol = "$SG174861", target = 0x005724AC },
+  { offset = 0x187, type = "REL32", symbol = "_strcmp", target = 0x0054FD10 },
+  { offset = 0x1A1, type = "REL32", symbol = "?prev@Cursor@th20@@QAEXH@Z", target = 0x004BF040 },
+]
+
+[units.session_set_stage_unclamped]
+source = "src/PauseResultPreparation.cpp"
+object = "build/gptweb-pause-prepare/PauseResultPreparation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Session::set_stage_unclamped"]
+symbol = "?set_stage_unclamped@Session@th20@@QAEXH@Z"
+target_address = 0x004E6A40
+size = 39
+relocations = [
+  { offset = 0x1C, type = "REL32", symbol = "?set_stage_unclamped@PlayerTable@th20@@QAEXH@Z", target = 0x004E6A70 },
+]
+
+[units.table_set_stage_unclamped]
+source = "src/PauseResultPreparation.cpp"
+object = "build/gptweb-pause-prepare/PauseResultPreparation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::PlayerTable::set_stage_unclamped"]
+symbol = "?set_stage_unclamped@PlayerTable@th20@@QAEXH@Z"
+target_address = 0x004E6A70
+size = 25
+relocations = [
+]
+
+[units.progress_record_practice_score]
+source = "src/PauseResultPreparation.cpp"
+object = "build/gptweb-pause-prepare/PauseResultPreparation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::ProgressProfile::record_current_practice_score"]
+symbol = "?record_current_practice_score@ProgressProfile@th20@@QAEXXZ"
+target_address = 0x0050F2F0
+size = 190
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xF, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x27, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x2C, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+  { offset = 0x3A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x3F, type = "REL32", symbol = "?current_score@Session@th20@@QAE_KXZ", target = 0x004B8290 },
+  { offset = 0x6A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x6F, type = "REL32", symbol = "?current_score@Session@th20@@QAE_KXZ", target = 0x004B8290 },
+  { offset = 0x7A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x7F, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
+  { offset = 0x97, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x9C, type = "REL32", symbol = "?clamped_field_1f4@Session@th20@@QAEHXZ", target = 0x00474D60 },
+]
+
+[units.sound_queue_resume_music]
+source = "src/PauseResultPreparation.cpp"
+object = "build/gptweb-pause-prepare/PauseResultPreparation.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::SoundInf::queue_resume_music"]
+symbol = "?queue_resume_music@SoundInf@th20@@QAEXXZ"
+target_address = 0x004E64A0
+size = 29
+relocations = [
+  { offset = 0x8, type = "DIR32", symbol = "$SG174866", target = 0x00572494 },
+  { offset = 0x14, type = "REL32", symbol = "?enqueue@SoundInf@th20@@QAEXHHPBD@Z", target = 0x00428C90 },
+]

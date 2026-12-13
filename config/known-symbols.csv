@@ -1777,3 +1777,8 @@ address,name,module,confidence,evidence
 0x004E54C0,th20::PauseInf::draw_replay_name,PauseInf,high,docs/PAUSE_RESULT_DRAW.md
 0x004E5620,th20::PauseInf::draw_score_ranking,PauseInf,high,docs/PAUSE_RESULT_DRAW.md
 0x004E66A0,th20::pause_draw_callback,pause_draw_callback,high,docs/PAUSE_RESULT_DRAW.md
+0x004E6250,th20::PauseInf::prepare_name_entry,PauseInf,high,docs/PAUSE_RESULT_PREPARATION.md
+0x004E6A40,th20::Session::set_stage_unclamped,Session,high,docs/PAUSE_RESULT_PREPARATION.md
+0x004E6A70,th20::PlayerTable::set_stage_unclamped,PlayerTable,high,docs/PAUSE_RESULT_PREPARATION.md
+0x0050F2F0,th20::ProgressProfile::record_current_practice_score,ProgressProfile,high,docs/PAUSE_RESULT_PREPARATION.md
+0x004E64A0,th20::SoundInf::queue_resume_music,SoundInf,high,docs/PAUSE_RESULT_PREPARATION.md
