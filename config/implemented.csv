@@ -3441,3 +3441,4 @@ TitleInf::object_size
 th20::title_load_thread
 th20::LoadingInf::elapsed_frames
 "th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>"
+th20::FrontInf::retire_for_transition

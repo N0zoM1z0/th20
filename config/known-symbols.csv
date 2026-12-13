@@ -1868,3 +1868,4 @@ address,name,module,confidence,evidence
 0x0051F7E0,th20::title_load_thread,title_load_thread,high,docs/TITLE_TASK_LIFETIME.md
 0x0052C280,th20::LoadingInf::elapsed_frames,LoadingInf,high,docs/TITLE_TASK_LIFETIME.md
 0x0051D230,"th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>",Worker,high,docs/TITLE_TASK_LIFETIME.md
+0x004B6220,th20::FrontInf::retire_for_transition,FrontInf,high,docs/FRONT_TRANSITION_RETIREMENT.md

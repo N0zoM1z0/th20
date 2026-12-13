@@ -121,6 +121,7 @@ public:
     std::int32_t has_dialogue();
     void set_phase_time(std::int32_t seconds, std::int32_t hundredths);
     void release_stage_resources();
+    void retire_for_transition();
     std::int32_t dialogue_ready();
     void set_dialogue_command_4b9740(std::int32_t command);
     void show_stage_title();

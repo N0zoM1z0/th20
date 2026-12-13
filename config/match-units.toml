@@ -77708,3 +77708,44 @@ relocations = [
   { offset = 0x90, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0xA6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+[units.front_retire_for_transition]
+source = "src/FrontTransitionRetirement.cpp"
+object = "build/gptweb-front-retire/FrontTransitionRetirement.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::retire_for_transition"]
+symbol = "?retire_for_transition@FrontInf@th20@@QAEXXZ"
+target_address = 0x004B6220
+size = 568
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xF, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x18, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x1D, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0x29, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x2E, type = "REL32", symbol = "?release_file_slot_44c430@NativeFileClearPoolView@th20@@QAEXH@Z", target = 0x0044C430 },
+  { offset = 0x3B, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0x40, type = "REL32", symbol = "?retire_file_animations@NativeFileClearPoolView@th20@@QAEXHD@Z", target = 0x004863F0 },
+  { offset = 0x56, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0x6A, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x6F, type = "REL32", symbol = "??$release_object@UDialogue@th20@@@DiagnosticAllocator@th20@@QAEXPAUDialogue@1@@Z", target = 0x004AE830 },
+  { offset = 0x8E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x93, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x9C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0xA1, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0xC1, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0xC6, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0xE6, type = "DIR32", symbol = "?prefetched_front_message@th20@@3PAEA", target = 0x005C4A14 },
+  { offset = 0xFB, type = "DIR32", symbol = "?prefetched_front_message@th20@@3PAEA", target = 0x005C4A14 },
+  { offset = 0x10F, type = "REL32", symbol = "?disable@FunctionChainNode@th20@@QAEXXZ", target = 0x004127F0 },
+  { offset = 0x126, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$02@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x12D, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x142, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$02@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x149, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x157, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x18A, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x191, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
+  { offset = 0x1C4, type = "REL32", symbol = "??A?$array@UAnimationHandle@th20@@$09@std@@QAEAAUAnimationHandle@th20@@I@Z", target = 0x00414580 },
+  { offset = 0x1CB, type = "REL32", symbol = "?retire@AnimationHandle@th20@@QAEXXZ", target = 0x0044FCD0 },
+  { offset = 0x1D8, type = "REL32", symbol = "?set_field_180@FrontInf@th20@@QAEXH@Z", target = 0x0049C720 },
+]

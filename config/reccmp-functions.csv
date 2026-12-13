@@ -3443,3 +3443,4 @@ TitleInf::object_size,0x0052CF70,function
 th20::title_load_thread,0x0051F7E0,function
 th20::LoadingInf::elapsed_frames,0x0052C280,function
 "th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>",0x0051D230,function
+th20::FrontInf::retire_for_transition,0x004B6220,function

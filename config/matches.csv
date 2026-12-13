@@ -2881,3 +2881,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0051F7E0,th20::title_load_thread,163,matching,100.00,title_load_thread,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0052C280,th20::LoadingInf::elapsed_frames,20,matching,100.00,title_loading_elapsed_frames,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x0051D230,"th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>",176,matching,100.00,title_worker_start,docs/TITLE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x004B6220,th20::FrontInf::retire_for_transition,568,matching,100.00,front_retire_for_transition,docs/FRONT_TRANSITION_RETIREMENT.md; locked MSVC and complete canonical relocation replay
