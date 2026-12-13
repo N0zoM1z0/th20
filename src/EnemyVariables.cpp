@@ -57,13 +57,7 @@ float* EnemyInf::float_destination(std::int32_t index) {
     }
 }
 
-namespace th20 {
-
-Enemy* EnemyController::selected(std::uint32_t index) { return data.handles.at(index).resolve(); }
-
-} // namespace th20
-
-using namespace th20;
+Enemy* EnemyCtrlInf::selected(std::uint32_t index) { return data.handles.at(index).resolve(); }
 
 Enemy* EnemyID::resolve() {
     Enemy* result = nullptr;

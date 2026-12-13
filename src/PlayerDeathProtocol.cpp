@@ -16,8 +16,7 @@ void EnemyInf::set_flag08_bit5(std::uint32_t value) {
     state.flags.fields_08.bit_5 = value;
 }
 
-namespace th20 {
-void EnemyController::notify_player_death() {
+void EnemyCtrlInf::notify_player_death() {
     auto& list = enemies;
     auto iterator = list.begin();
     auto* end = list.end();
@@ -26,12 +25,16 @@ void EnemyController::notify_player_death() {
         link->node_value()->set_flag08_bit5(1);
     }
 }
-void EnemyController::add_field_48(std::int32_t amount) {
+
+void EnemyCtrlInf::add_field_48(std::int32_t amount) {
     data.field_38 += amount;
 }
-void EnemyController::set_field_50(std::uint32_t value) {
+
+void EnemyCtrlInf::set_field_50(std::uint32_t value) {
     data.field_40 = value;
 }
+
+namespace th20 {
 void PlayerRecord::add_field_c8_clamped(std::int32_t amount) {
     field_c8 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_c8)
         + static_cast<std::uint32_t>(amount));

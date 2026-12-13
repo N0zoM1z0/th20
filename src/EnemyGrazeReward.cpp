@@ -3,8 +3,8 @@
 // branch preserves original bool normalization without any fake padding.
 #include "EnemyController.hpp"
 #include <algorithm>
-namespace th20 {
-bool EnemyController::graze_reward_active() {
+using namespace th20;
+
+bool EnemyCtrlInf::graze_reward_active() {
     if (std::any_of(data.handles.begin(),data.handles.end(),[](EnemyHandle handle) { return handle.value != 0; })) return true; return false;
-}
 }

@@ -1,11 +1,12 @@
 #pragma once
 #include "TaskInfo.hpp"
 class PlayerInf;
+class EnemyCtrlInf;
 namespace th20 {
 using Player = ::PlayerInf;
 class EffectInfo;
 class ItemInf;
-struct EnemyController;
+using EnemyController = ::EnemyCtrlInf;
 class BulletController;
 struct PlayerRecord;
 class Card;

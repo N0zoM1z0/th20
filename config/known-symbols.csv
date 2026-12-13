@@ -496,12 +496,12 @@ address,name,module,confidence,evidence
 0x0049C520,th20::Animation::interpolate_alpha_494,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
 0x0045DD40,th20::Animation::set_flag_byte_01,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
 0x00450350,th20::Animation::set_layer,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x004A8920,th20::EnemyController::create,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00478080,th20::EnemyController::count,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x0045BCF0,th20::EnemyController::capacity,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004A8920,EnemyCtrlInf::create,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00478080,EnemyCtrlInf::count,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x0045BCF0,EnemyCtrlInf::capacity,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004A73F0,EnemyInf::initialize,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004AABF0,th20::EnemyController::generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004AB140,th20::EnemyController::advance_generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004AABF0,EnemyCtrlInf::generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004AB140,EnemyCtrlInf::advance_generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004972C0,th20::EclManager::reset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00540280,th20::EclLoader::select,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00540340,th20::EclLoader::subroutine_index,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
@@ -551,7 +551,7 @@ address,name,module,confidence,evidence
 0x004AB070,th20::EclManager::read_float,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x00498600,EnemyInf::integer_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x00498210,EnemyInf::float_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
-0x00485660,th20::EnemyController::selected,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
+0x00485660,EnemyCtrlInf::selected,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x004AAAC0,EnemyID::resolve,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x004A2FC0,th20::EnemyData::EnemyData,EnemyData,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x0049EBE0,th20::EnemyHandles::EnemyHandles,EnemyData,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
@@ -576,7 +576,7 @@ address,name,module,confidence,evidence
 0x004BDD60,th20::Session::set_flag1,Session,high,EXACT-073; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x00464080,th20::player_record,Session,high,EXACT-073; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x0041FD20,th20::TaskInfo::TaskInfo,TaskInfo,high,EXACT-074; docs/EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md
-0x004A2E80,th20::EnemyController::EnemyController,EnemyController,high,EXACT-074; docs/EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md
+0x004A2E80,EnemyCtrlInf::EnemyCtrlInf,EnemyController,high,EXACT-074; docs/EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md
 0x00486BB0,th20::Card::Card,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
 0x00488990,th20::Card::encode_time,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
 0x004885E0,th20::Card::invalid_encoded_time,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
@@ -754,7 +754,7 @@ address,name,module,confidence,evidence
 0x004C0FB0,PlayerInf::find_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00506360,th20::PlayerShotController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C0F70,th20::DamageRegion::player_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x00498A80,th20::EnemyController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x00498A80,EnemyCtrlInf::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004AABD0,EnemyInf::health_value,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C1E90,th20::EnemyHealth::force_defeat,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C1AC0,EnemyInf::reward_multiplier_enabled,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
@@ -869,18 +869,18 @@ address,name,module,confidence,evidence
 0x0044C670,th20::AnimationHandle::find_child,AnimationHandle,high,CORE/EXACT-163
 0x0049C390,PlayerInf::set_entity_flag_10,Player,high,CORE/EXACT-166; typed native Player bit10 owner
 0x00426EB0,th20::SoundInf::request_effect_at,SoundEffects,high,CORE/EXACT-167; independently verified SoundInf coordinate-to-pan owner
-0x0049C490,th20::EnemyController::set_field_88,EnemyController,high,CORE/EXACT-171; actual controller +0x98 field; original full write and x86 object layout
+0x0049C490,EnemyCtrlInf::set_field_88,EnemyController,high,CORE/EXACT-171; actual controller +0x98 field; original full write and x86 object layout
 0x0049C970,th20::PlayerTable::set_field_1fc,Session,high,CORE/EXACT-172; actual native game and session typed owners with full cold-compiler proof
 0x0049C940,th20::GameController::set_field_34,GameController,high,CORE/EXACT-172; actual native game and session typed owners with full cold-compiler proof
 0x00486480,th20::BulletController::set_vector_4c,BulletController,high,CORE/EXACT-174; whole native 39B two-float setter and typed BulletInf+0x4C owner
 0x0045D650,th20::PackedColor::operator=(uint32_t),EffectParameters,high,CORE/EXACT-178; full original native method; independent owner and canonical source proof
-0x0049BF00,th20::EnemyController::has_identifier,EnemyController,high,CORE/EXACT-178; full original native method; independent owner and canonical source proof
+0x0049BF00,EnemyCtrlInf::has_identifier,EnemyController,high,CORE/EXACT-178; full original native method; independent owner and canonical source proof
 0x004AC0C0,th20::Graphics::field_b0c_value,Graphics,high,CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; complete native owner/address and callable control flow
 0x004B8390,th20::Session::flag5_value,Session,high,CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; complete native owner/address and callable control flow
 0x004B96F0,th20::FrontInf::show_stage_title,FrontInf,high,CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; complete native owner/address and callable control flow
 0x004D2430,th20::LaserController::reset_all_lasers,LaserController,high,"CORE/EXACT-182; docs/ENEMY_OPCODE_539_LASER_RESET_EXACT_RECONSTRUCTION.md; full native, real owner, fresh scoped strict replay"
 0x004859B0,th20::BulletController::animation_file,BulletController,high,"CORE/EXACT-185; docs/ENEMY_OPCODE_555_EFFECT_RECONSTRUCTION.md; 20B real file pointer view, original name inferred"
-0x004AAE10,th20::EnemyController::animation_file,EnemyController,high,"CORE/EXACT-190; docs/ENEMY_RESOURCE_SELECTOR_EXACT_RECONSTRUCTION.md; 151B full four-way native resource selector, stage owner spelling inferred"
+0x004AAE10,EnemyCtrlInf::animation_file,EnemyController,high,"CORE/EXACT-190; docs/ENEMY_RESOURCE_SELECTOR_EXACT_RECONSTRUCTION.md; 151B full four-way native resource selector, stage owner spelling inferred"
 0x004C9300,th20::LaserController::register_laser,LaserController,high,"CORE/EXACT-194; docs/LASER_REGISTRATION_NATIVE_EXACT_RECONSTRUCTION.md; game-specific original Laser list registration, exact complete body, spelling inferred"
 0x004D47F0,th20::LaserController::create_laser,LaserController,high,"CORE/EXACT-195; docs/LASER_CONTROLLER_CREATE_WHOLE_EXACT_RECONSTRUCTION.md; complete four-way native 474B factory, real 4-entry jump table, 21 original relocations, original method name inferred"
 0x00498D10,th20::EnemyState::shared_shot,EnemyState,high,"CORE/EXACT-200; docs/ENEMY_QUEUED_SELECTORS_EXACT_RECONSTRUCTION.md; complete native typed queue selection body, symbol spelling inferred"
@@ -1840,7 +1840,7 @@ address,name,module,confidence,evidence
 0x00513BB0,th20::PlayerRecord::add_stone_total,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x00513C70,th20::PlayerRecord::add_stone_limit,PlayerRecord,high,docs/STONE_ATTACK_STATE.md
 0x004A3B10,EnemyInf::~EnemyInf,EnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
-0x004A55D0,th20::EnemyController::forget,EnemyController,high,docs/STONE_ATTACK_INITIALIZE.md
+0x004A55D0,EnemyCtrlInf::forget,EnemyController,high,docs/STONE_ATTACK_INITIALIZE.md
 0x00512FB0,StoneEnemyInf::Start,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
 0x00511F00,StoneEnemyInf::Start::defeat_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
 0x00511ED0,StoneEnemyInf::Start::animation_callback,StoneEnemyInf,high,docs/STONE_ATTACK_INITIALIZE.md
@@ -1872,7 +1872,7 @@ address,name,module,confidence,evidence
 0x004A3F00,th20::Timer::operator/,Timer,high,docs/ENEMY_CONTROLLER_FRAME.md
 0x004AB850,PlayerInf::set_entity_flag5,PlayerInf,high,docs/ENEMY_CONTROLLER_FRAME.md
 0x004A2720,th20::DiagnosticAllocator::release_referenced_object<EnemyInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_FRAME.md
-0x004A5040,th20::EnemyController::update,EnemyController,high,docs/ENEMY_CONTROLLER_FRAME.md
+0x004A5040,EnemyCtrlInf::update,EnemyController,high,docs/ENEMY_CONTROLLER_FRAME.md
 0x0052DA70,TrophyInf::TrophyInf,TrophyInf,high,docs/TROPHY_TASK.md
 0x0052DC00,TrophyInf::~TrophyInf,TrophyInf,high,docs/TROPHY_TASK.md
 0x0052DF00,TrophyInf::enqueue,TrophyInf,high,docs/TROPHY_TASK.md
@@ -1886,12 +1886,14 @@ address,name,module,confidence,evidence
 0x0052F900,th20::show_ending_trophy,show_ending_trophy,high,docs/TROPHY_TASK.md
 0x0052D690,th20::DiagnosticAllocator::allocate_object<TrophyInf>,DiagnosticAllocator,high,docs/TROPHY_TASK.md
 0x0052F030,th20::trophy_update_callback,trophy_update_callback,high,docs/TROPHY_TASK.md
-0x004A7080,th20::EnemyController::initialize,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
-0x004AB8F0,th20::EnemyController::bind_player,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
-0x004A5BA0,th20::EnemyController::draw,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A7080,EnemyCtrlInf::initialize,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004AB8F0,EnemyCtrlInf::bind_player,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A5BA0,EnemyCtrlInf::draw,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004AA930,th20::enemy_controller_draw_callback,enemy_controller_draw_callback,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004AA1B0,th20::enemy_controller_update_callback,enemy_controller_update_callback,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004ABA70,th20::create_enemy_controller,create_enemy_controller,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004A2870,th20::DiagnosticAllocator::allocate_object<th20::EclFileLoader>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_STARTUP.md
-0x004A28C0,th20::DiagnosticAllocator::allocate_object<th20::EnemyController>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_STARTUP.md
-0x004A7040,th20::EnemyController::reset_for_stage,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A7040,EnemyCtrlInf::reset_for_stage,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A3920,EnemyCtrlInf::~EnemyCtrlInf,EnemyCtrlInf,high,docs/ENEMY_CONTROLLER_LIFETIME.md
+0x004A2790,th20::DiagnosticAllocator::release_object<th20::EclLoader>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
+0x004A28C0,th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md

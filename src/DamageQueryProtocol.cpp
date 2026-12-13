@@ -42,8 +42,7 @@ PlayerShot* DamageRegion::player_shot() {
 }
 }
 
-namespace th20 {
-Enemy* EnemyController::find(std::uint32_t identifier) {
+Enemy* EnemyCtrlInf::find(std::uint32_t identifier) {
     if (!identifier) return nullptr;
     {
         auto& list=enemies;
@@ -56,9 +55,15 @@ Enemy* EnemyController::find(std::uint32_t identifier) {
     }
     return nullptr;
 }
+
+namespace th20 {
 // The original bool-valued EnemyController list query, distinct from find().
 // Original x86 uses the real iterator lifetime, including unwind cleanup.
-bool EnemyController::has_identifier(std::uint32_t identifier) {
+} // namespace th20
+
+using namespace th20;
+
+bool EnemyCtrlInf::has_identifier(std::uint32_t identifier) {
     if (!identifier) return false;
     {
         auto& list = enemies;
@@ -71,9 +76,6 @@ bool EnemyController::has_identifier(std::uint32_t identifier) {
     }
     return false;
 }
-} // namespace th20
-
-using namespace th20;
 
 EnemyHealth* EnemyInf::health_value() {return &state.health;}
 

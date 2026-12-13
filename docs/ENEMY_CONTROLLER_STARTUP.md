@@ -21,5 +21,5 @@ by-value parameter just before return; the natural 54-byte contribution
 does not reproduce that store and receives no exact credit. The
 controller allocation instance currently lacks the native 13-byte
 compiler preclear, so its 60-byte contribution also remains nonexact.
-The native global EnemyCtrlInf owner and complete destructor are the
-next lifecycle step.
+The subsequent [native lifecycle checkpoint](ENEMY_CONTROLLER_LIFETIME.md)
+closes the global owner, allocation and complete destructor.

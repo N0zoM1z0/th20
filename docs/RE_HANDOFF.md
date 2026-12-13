@@ -81,6 +81,11 @@ draw, factory and three math/timer leaves. Its constructor and allocator
 remain source-present without exact credit. Scoped replay passes 58 units
 across seven objects.
 
+The [Enemy controller startup](ENEMY_CONTROLLER_STARTUP.md) and
+[native lifetime](ENEMY_CONTROLLER_LIFETIME.md) now match the scene
+factory, initializer, callback gates, destructor and allocation.
+The unused-counter frame and unused-parameter reset remain nonexact.
+
 ## Next native work
 
 - [Stone attack initialization and EnemyInf lifetime](STONE_ATTACK_INITIALIZE.md)

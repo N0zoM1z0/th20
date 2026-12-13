@@ -42,11 +42,11 @@ void EnemyInf::configure_timeout(std::uint32_t index, const char* name) {
     else state.phases[index].timeout_script[0] = 0;
 }
 
-namespace th20 {
+EclLoader* EnemyCtrlInf::script_loader() const { return loader; }
 
-EclLoader* EnemyController::script_loader() const { return loader; }
-std::uint32_t EnemyController::generation() const { return current_enemy_generation; }
-std::uint32_t EnemyController::advance_generation() {
+std::uint32_t EnemyCtrlInf::generation() const { return current_enemy_generation; }
+
+std::uint32_t EnemyCtrlInf::advance_generation() {
     previous_enemy_generation = current_enemy_generation;
     ++current_enemy_generation;
     current_enemy_generation &= 0xffff;
@@ -54,5 +54,3 @@ std::uint32_t EnemyController::advance_generation() {
     current_enemy_generation |= static_cast<std::uint32_t>(player_index) << 16;
     return previous_enemy_generation;
 }
-
-} // namespace th20

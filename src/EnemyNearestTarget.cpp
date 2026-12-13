@@ -1,7 +1,8 @@
 #include "EnemyController.hpp"
 #include "CollisionGeometry.hpp"
-namespace th20 {
-EnemyHandle EnemyController::nearest_target(const Vector3& position,float radius) {
+using namespace th20;
+
+EnemyHandle EnemyCtrlInf::nearest_target(const Vector3& position,float radius) {
     Enemy* nearest=nullptr;
     radius*=radius;
     {
@@ -27,5 +28,4 @@ EnemyHandle EnemyController::nearest_target(const Vector3& position,float radius
     if (nearest) result=nearest->identifier_value();
     else result=0;
     return result;
-}
 }

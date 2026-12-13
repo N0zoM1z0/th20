@@ -24,12 +24,19 @@ float Motion::vector_38_x() const { return vector_38.x; }
 float Motion::vector_38_y() const { return vector_38.y; }
 float Motion::motion_heading() const { return vector_direction(vector_38); }
 
-std::int32_t EnemyController::data_field_38_value() const { return data.field_38; }
-std::int32_t EnemyController::data_field_3c_value() const { return data.field_3c; }
-std::int32_t EnemyController::data_field_40_value() const { return data.field_40; }
-std::uint32_t EnemyController::previous_generation() const { return previous_enemy_generation; }
+} // namespace th20
 
-std::int32_t EnemyController::visible_enemy_count() {
+using namespace th20;
+
+std::int32_t EnemyCtrlInf::data_field_38_value() const { return data.field_38; }
+
+std::int32_t EnemyCtrlInf::data_field_3c_value() const { return data.field_3c; }
+
+std::int32_t EnemyCtrlInf::data_field_40_value() const { return data.field_40; }
+
+std::uint32_t EnemyCtrlInf::previous_generation() const { return previous_enemy_generation; }
+
+std::int32_t EnemyCtrlInf::visible_enemy_count() {
     std::int32_t count = 0;
     {
         auto& list = enemies;
@@ -45,17 +52,13 @@ std::int32_t EnemyController::visible_enemy_count() {
     return count;
 }
 
-Enemy* EnemyController::first_reward_target() {
+Enemy* EnemyCtrlInf::first_reward_target() {
     // Resolve the first populated slot, not the first handle that still resolves.
     auto target = std::ranges::find_if(data.handles, [](EnemyHandle handle) {
         return handle.get() != 0u;
     });
     return target->resolve();
 }
-
-} // namespace th20
-
-using namespace th20;
 
 float EnemyInf::read_float(std::int32_t index) {
     switch (index) {

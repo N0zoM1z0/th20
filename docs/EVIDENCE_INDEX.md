@@ -2142,3 +2142,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Front transition retirement](FRONT_TRANSITION_RETIREMENT.md) — complete dialogue, message, animation and boss-panel cleanup.
 - [Enemy controller frame](ENEMY_CONTROLLER_FRAME.md) — native frame logic and three complete leaf contributions.
 - [Enemy controller startup](ENEMY_CONTROLLER_STARTUP.md) — native registration, gates, draw and ECL loader allocation.
+- [Enemy controller lifetime](ENEMY_CONTROLLER_LIFETIME.md) — native global owner, cache cleanup, loader release and exact allocation.

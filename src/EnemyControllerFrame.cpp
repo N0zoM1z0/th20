@@ -17,7 +17,11 @@ std::int32_t Timer::operator/(std::int32_t divisor) const {
     return current / divisor;
 }
 
-std::int32_t EnemyController::update() {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t EnemyCtrlInf::update() {
     current_animation_pool->select_view(player_index);
     data.field_9c = 0;
     data.field_a0 = 0;
@@ -52,5 +56,3 @@ std::int32_t EnemyController::update() {
     data.timer_8c++;
     return 1;
 }
-
-} // namespace th20

@@ -8,7 +8,11 @@ namespace th20 {
 
 // Native full 0x004AAE10 selector. The stage-owner getter itself remains a
 // separate unresolved 20-byte dependency; no Stage layout is assumed here.
-AnimationFile* EnemyController::animation_file(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+AnimationFile* EnemyCtrlInf::animation_file(std::int32_t index) {
     AnimationFile* selected;
     if (index == 7) {
         selected = process_stage_resource->animation_file();
@@ -28,5 +32,3 @@ AnimationFile* EnemyController::animation_file(std::int32_t index) {
     }
     return selected;
 }
-
-} // namespace th20

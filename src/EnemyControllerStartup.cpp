@@ -12,22 +12,28 @@ namespace th20 {
 
 void Context::set_enemy_controller(EnemyController* owner) { enemies = owner; }
 
-void EnemyController::bind_player(std::int32_t index) {
+} // namespace th20
+
+using namespace th20;
+
+void EnemyCtrlInf::bind_player(std::int32_t index) {
     player_index = index;
     context = &session.context(player_index);
 }
 
-std::int32_t EnemyController::reset_for_stage(const char*) {
+std::int32_t EnemyCtrlInf::reset_for_stage(const char*) {
     data.timer_8c = 0;
     enemies.reset(nullptr);
     return 0;
 }
 
-std::int32_t EnemyController::draw() {
+std::int32_t EnemyCtrlInf::draw() {
     current_animation_pool->select_draw_layer(6, player_index);
     stone_enemy_controller()->draw_announcement();
     return 1;
 }
+
+namespace th20 {
 
 std::int32_t __cdecl enemy_controller_draw_callback(void* owner) {
     return static_cast<EnemyController*>(owner)->draw();
@@ -43,7 +49,11 @@ std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
     return static_cast<EnemyController*>(owner)->update();
 }
 
-std::int32_t EnemyController::initialize(std::int32_t index, const char* filename) {
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t EnemyCtrlInf::initialize(std::int32_t index, const char* filename) {
     session.context(index).set_enemy_controller(this);
     bind_player(index);
     loader = process_allocator->allocate_object<EclFileLoader>(
@@ -57,6 +67,8 @@ std::int32_t EnemyController::initialize(std::int32_t index, const char* filenam
     field_c8 = 0;
     return 0;
 }
+
+namespace th20 {
 
 EnemyController* create_enemy_controller(std::int32_t index, const char* filename) {
     auto* task = process_allocator->allocate_object<EnemyController>(

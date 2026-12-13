@@ -7,10 +7,15 @@ namespace th20 {
 
 template Enemy* DiagnosticAllocator::allocate_object<Enemy>(const char*);
 
-std::int32_t EnemyController::count() const { return static_cast<std::int32_t>(field_124); }
-std::int32_t EnemyController::capacity() const { return static_cast<std::int32_t>(data.field_88); }
+} // namespace th20
 
-Enemy* EnemyController::create(const char* name, const EnemySpawn& parameters, Enemy* parent) {
+using namespace th20;
+
+std::int32_t EnemyCtrlInf::count() const { return static_cast<std::int32_t>(field_124); }
+
+std::int32_t EnemyCtrlInf::capacity() const { return static_cast<std::int32_t>(data.field_88); }
+
+Enemy* EnemyCtrlInf::create(const char* name, const EnemySpawn& parameters, Enemy* parent) {
     Enemy* enemy = process_allocator->allocate_object<Enemy>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:69 EnemyInf");
     enemy->initialize(player_index, name);
@@ -25,7 +30,7 @@ Enemy* EnemyController::create(const char* name, const EnemySpawn& parameters, E
     return enemy;
 }
 
-void EnemyController::clear() {
+void EnemyCtrlInf::clear() {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
@@ -48,7 +53,8 @@ void EnemyController::clear() {
     }
     data.timer_8c++;
 }
-void EnemyController::clear_matching(std::int32_t field_30) {
+
+void EnemyCtrlInf::clear_matching(std::int32_t field_30) {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
@@ -73,7 +79,8 @@ void EnemyController::clear_matching(std::int32_t field_30) {
     }
     data.timer_8c++;
 }
-void EnemyController::clear_variant_565() {
+
+void EnemyCtrlInf::clear_variant_565() {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
@@ -97,7 +104,8 @@ void EnemyController::clear_variant_565() {
     }
     data.timer_8c++;
 }
-void EnemyController::clear_variant_573() {
+
+void EnemyCtrlInf::clear_variant_573() {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
@@ -123,6 +131,4 @@ void EnemyController::clear_variant_573() {
     data.timer_8c++;
 }
 
-void EnemyController::set_angle_128(float angle) { angle_128 = angle; }
-
-} // namespace th20
+void EnemyCtrlInf::set_angle_128(float angle) { angle_128 = angle; }

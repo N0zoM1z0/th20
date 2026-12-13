@@ -17,7 +17,13 @@ void FrontInf::reset_transition() {
 }
 AnimationFile* FrontInf::front_animation_file() { return front_file; }
 
-std::uint32_t EnemyController::hud_disabled() { return data.field_84.value&1u; }
+} // namespace th20
+
+using namespace th20;
+
+std::uint32_t EnemyCtrlInf::hud_disabled() { return data.field_84.value&1u; }
+
+namespace th20 {
 std::uint32_t GameController::flag16_value() { return game_flags.bits>>16&1u; }
 } // namespace th20
 
