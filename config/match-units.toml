@@ -54812,8 +54812,8 @@ relocations = [
   { offset = 0x66, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
   { offset = 0x7B, type = "REL32", symbol = "?spawn_handle@TitleInf@th20@@QAEXH@Z", target = 0x0052CF80 },
   { offset = 0x8B, type = "REL32", symbol = "??4?$atomic@_N@std@@QAE_N_N@Z", target = 0x0040BAA0 },
-  { offset = 0xA8, type = "DIR32", symbol = "?load_music_room@TitleInf@th20@@QAEXPAX@Z", target = 0x0051F890 },
-  { offset = 0xB4, type = "REL32", symbol = "??$start@VTitleInf@th20@@P812@AEXPAX@ZPAX@Worker@th20@@QAEXPAVTitleInf@1@P821@AEXPAX@Z$$QAPAX@Z", target = 0x0050AB10 },
+  { offset = 0xA8, type = "DIR32", symbol = "?load_music_room@TitleInf@th20@@QAEHPAX@Z", target = 0x0051F890 },
+  { offset = 0xB4, type = "REL32", symbol = "??$start@VTitleInf@th20@@P812@AEHPAX@ZPAX@Worker@th20@@QAEXPAVTitleInf@1@P821@AEHPAX@Z$$QAPAX@Z", target = 0x0050AB10 },
   { offset = 0xE6, type = "REL32", symbol = "?set_substate@TitleInf@th20@@QAEXH@Z", target = 0x0052CE50 },
   { offset = 0xF7, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0x106, type = "REL32", symbol = "??B?$atomic@_N@std@@QBE_NXZ", target = 0x0046B230 },
@@ -76191,4 +76191,60 @@ size = 13
 compare_size = 13
 relocations = [
   { offset = 0x7, type = "REL32", symbol = "?update@PauseInf@@QAEHXZ", target = 0x004E20D0 },
+]
+
+[units.title_load_music_room]
+source = "src/TitleMusicComments.cpp"
+object = "build/gptweb-music-comments/TitleMusicComments.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::TitleInf::load_music_room"]
+symbol = "?load_music_room@TitleInf@th20@@QAEHPAX@Z"
+target_address = 0x0051F890
+size = 1165
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?load_music_room@TitleInf@th20@@QAEHPAX@Z", target = 0x0056AF60 },
+  { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x36, type = "DIR32", symbol = "$SG98983", target = 0x005753E0 },
+  { offset = 0x3B, type = "REL32", symbol = "?read_game_resource@th20@@YAPAEPBDPAHH@Z", target = 0x00410AA0 },
+  { offset = 0x4E, type = "REL32", symbol = "?__autoclassinit2@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x5D, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@QBD@Z", target = 0x0046A830 },
+  { offset = 0x73, type = "REL32", symbol = "?end@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x0051B500 },
+  { offset = 0x9D, type = "REL32", symbol = "?end@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x0051B500 },
+  { offset = 0xB4, type = "REL32", symbol = "?begin@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x004FED00 },
+  { offset = 0xDD, type = "REL32", symbol = "??$remove@V?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@D@std@@YA?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@V10@ABD@Z", target = 0x00515550 },
+  { offset = 0x111, type = "REL32", symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@0@Z", target = 0x0051B5E0 },
+  { offset = 0x121, type = "REL32", symbol = "?end@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x0051B500 },
+  { offset = 0x14B, type = "REL32", symbol = "?end@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x0051B500 },
+  { offset = 0x162, type = "REL32", symbol = "?begin@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@XZ", target = 0x004FED00 },
+  { offset = 0x18B, type = "REL32", symbol = "??$remove@V?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@std@@D@std@@YA?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@0@V10@V10@ABD@Z", target = 0x00515550 },
+  { offset = 0x1BF, type = "REL32", symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE?AV?$_String_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@D@std@@@std@@@2@0@Z", target = 0x0051B5E0 },
+  { offset = 0x1D0, type = "REL32", symbol = "?__autoclassinit2@?$basic_istringstream@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x1E3, type = "REL32", symbol = "??0?$basic_istringstream@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@1@H@Z", target = 0x005142B0 },
+  { offset = 0x1F1, type = "REL32", symbol = "?__autoclassinit2@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXI@Z", target = 0x0040C080 },
+  { offset = 0x1F9, type = "REL32", symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00447CC0 },
+  { offset = 0x217, type = "REL32", symbol = "??$getline@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@0@@Z", target = 0x00515500 },
+  { offset = 0x238, type = "REL32", symbol = "??Bios_base@std@@QBE_NXZ", target = 0x00516420 },
+  { offset = 0x24B, type = "REL32", symbol = "?size@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEIXZ", target = 0x0041CA90 },
+  { offset = 0x259, type = "REL32", symbol = "??A?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEAADI@Z", target = 0x0049F1C0 },
+  { offset = 0x272, type = "REL32", symbol = "??A?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEAADI@Z", target = 0x0049F1C0 },
+  { offset = 0x28E, type = "REL32", symbol = "??A?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEAADI@Z", target = 0x0049F1C0 },
+  { offset = 0x2AD, type = "REL32", symbol = "?substr@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBE?AV12@II@Z", target = 0x0051CC80 },
+  { offset = 0x2BE, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x2DD, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x2EB, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x2FC, type = "REL32", symbol = "??$getline@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@0@@Z", target = 0x00515500 },
+  { offset = 0x307, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x324, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x35B, type = "REL32", symbol = "??$getline@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@0@@Z", target = 0x00515500 },
+  { offset = 0x366, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBEPBDXZ", target = 0x0044BAF0 },
+  { offset = 0x38F, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0x3BE, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x3C3, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
+  { offset = 0x3EE, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
+  { offset = 0x3FE, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
+  { offset = 0x433, type = "REL32", symbol = "??4?$atomic@_N@std@@QAE_N_N@Z", target = 0x0040BAA0 },
+  { offset = 0x44A, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x459, type = "REL32", symbol = "??_D?$basic_istringstream@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAEXXZ", target = 0x00516530 },
+  { offset = 0x468, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
+  { offset = 0x483, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]

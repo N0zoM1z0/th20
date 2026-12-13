@@ -3372,3 +3372,4 @@ th20::DiagnosticAllocator::allocate_object<PauseInf>,0x004E1BA0,function
 PauseInf::initialize,0x004E5980,function
 th20::create_pause,0x004E6B80,function
 th20::pause_update_callback,0x004E6520,function
+th20::TitleInf::load_music_room,0x0051F890,function

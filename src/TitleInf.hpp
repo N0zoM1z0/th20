@@ -155,8 +155,8 @@ public:
     std::int32_t update_achievements();
     // Mode 24 has no work; the native call target is a folded `return 0` body.
     std::int32_t update_unused();
-    // Loads the music-room titles and comments on the loader thread (pending).
-    void load_music_room(void* argument);
+    // Loads the music-room titles and comments on the loader thread.
+    std::int32_t load_music_room(void* argument);
     // Creates the background RenderMesh (game/title.cpp:5302, pending).
     void create_background_mesh();
 

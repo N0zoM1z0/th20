@@ -5293,7 +5293,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0051F3C0,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 202-byte body; 'title.anm' at original operand 0x0051F3FB, call 0x0051F408 to 0x0044EE50."
 0x0051F490,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
 0x0051F7E0,authored,GraphicsCallers,authored,high,"docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; complete 163-byte body; receiver 0x005C4D40 loaded at 0x0051F873, call site 0x0051F878, th20::Graphics::request_scene."
-0x0051F890,authored,GameResourceOperands,authored,high,"docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1165-byte body; 'musiccmt.txt' at original operand 0x0051F8C5, call 0x0051F8CA to 0x00410AA0; EH 0x0056AF60."
+0x0051F890,authored,TitleInf,authored,high,"docs/TITLE_MUSIC_COMMENTS.md; original game callback or member and complete native body.; docs/ORIGIN_GAME_RESOURCE_OPERANDS_REVIEW.md; complete 1165-byte body; 'musiccmt.txt' at original operand 0x0051F8C5, call 0x0051F8CA to 0x00410AA0; EH 0x0056AF60."
 0x0051FD20,authored,TaskLifetime,authored,high,docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; original TaskInf hierarchy slot +0x4 at 0x00574FC0; complete 54-byte body.
 0x0051FD60,authored,TitleInf,authored,high,docs/TITLE_REPLAY_LIST.md
 0x0051FD80,authored,TitleTrophyState,authored,high,docs/TITLE_INF_RECONSTRUCTION.md; TitleInf member: calls TitleInf::send_event_2/send_event_3 on its receiver and reads TitleInf +0x394/+0x58E4; original calls at 0x00527F85 and 0x005280A6 in 0x00527F00; complete 291-byte body.

@@ -2817,3 +2817,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004E5980,PauseInf::initialize,89,matching,100.00,pause_initialize,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004E6B80,th20::create_pause,78,matching,100.00,pause_create,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004E6520,th20::pause_update_callback,13,matching,100.00,pause_update_callback,docs/PAUSE_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x0051F890,th20::TitleInf::load_music_room,1165,matching,100.00,title_load_music_room,docs/TITLE_MUSIC_COMMENTS.md; locked MSVC and complete canonical relocation replay
