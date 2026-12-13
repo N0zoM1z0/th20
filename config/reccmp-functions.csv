@@ -3654,3 +3654,4 @@ th20::PlayerTable::display_fps,0x004AC160,function
 th20::AsciiInf::render_number(float),0x0046CE00,function
 FPSInf::set_time_30,0x004BDCB0,function
 FPSInf::set_time_28,0x004BE200,function
+th20::Card::~Card,0x00486D20,function

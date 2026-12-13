@@ -3652,3 +3652,4 @@ th20::PlayerTable::display_fps
 th20::AsciiInf::render_number(float)
 FPSInf::set_time_30
 FPSInf::set_time_28
+th20::Card::~Card

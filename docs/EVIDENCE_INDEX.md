@@ -2166,3 +2166,4 @@ Compiler scores labelled "current" in historical entries below mean
 - [Native EffectInf owner](EFFECT_NATIVE_OWNER.md) — global task class, full RTTI and preserved direct consumers.
 - [Front destruction](FRONT_DESTRUCTION.md) — native resource retirement, callbacks and immediate stone menu cleanup.
 - [FPS task lifetime and display](FPS_TASK_LIFETIME.md) — native clock owner, factory, draw callback and float text formatting.
+- [Card destruction](CARD_DESTRUCTION.md) — native handle retirement, callbacks and exception cleanup.
