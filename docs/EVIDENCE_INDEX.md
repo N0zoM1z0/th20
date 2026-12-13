@@ -2231,3 +2231,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Out-of-line game provider dependencies](ORIGIN_STL_OUT_OF_LINE_GAME_PROVIDERS_REVIEW.md) — Worker, Enemy, glyph and Stone SDK origins.
 
 - [CRT forwarding and guarded-call origins](ORIGIN_CRT_SEH_AND_FORWARDERS_REVIEW.md) — complete array lifetime, locale, time and startup contributions.
+
+- [Rooted SDK leaf closure](ORIGIN_STL_ROOTED_LEAF_CLOSURE_REVIEW.md) — typed complete-provider dependency traversal.
