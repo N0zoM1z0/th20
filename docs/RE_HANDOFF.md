@@ -16,12 +16,9 @@ replayed in 35 objects.
 [Effect callback class-key recovery](EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md)
 closes all seven 156-byte allocation specializations from the real public
 class base (1,092 authored bytes), with complete exception metadata.
-The 71 complete-type consumers passed all 182 units. The additional
-373 indirect forward-declaration consumers still need their build
-receipts refreshed and strict units replayed. Resume the bounded closure
-using `scripts/repo-python .analysis/gptweb-next-exact/base-class/replay.py N`
-and its affected.json/replay.log; do not re-run completed objects. This
-is a partial header-closure checkpoint, not a claim of whole-graph replay.
+The complete affected header closure now passes all 1,640 units in
+444 objects, including the 373 indirect forward-declaration consumers.
+No pending header-receipt migration remains for this change.
 
 The 2,949-byte PlayerShot initializer still lacks independent zero-object
 bindings; the [extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md)

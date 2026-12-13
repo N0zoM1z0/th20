@@ -48,13 +48,11 @@ units) passed fresh strict replay, including the 39,470-byte Animation VM,
 the callback release/registration methods and the other existing derived
 effects. The independent native callback verifier also passes.
 
-Changing the forward declaration makes a further 373 objects (1,458 units)
-depend on an updated header receipt. Those objects have not been cold
-replayed at this checkpoint. They are not counted among the 182 passes;
-no receipt is rewritten or silently refreshed. The seven newly admitted
-units themselves have current build receipts and full strict comparisons.
-The remaining scoped validation can resume from the private affected
-object list and completion log.
+The remaining 373 forward-declaration consumers (1,458 units) have
+now passed fresh replay. The complete affected header closure is
+444/444 objects and 1,640/1,640 units, with no exactness regression.
+The interrupted batches resumed from the per-object completion log;
+the source inputs remained unchanged.
 
 Evidence: .analysis/gptweb-next-exact/base-class/{verify.py,allocations.json,
 verify-maintained.py,maintained-allocations.json,affected.json,replay.py,

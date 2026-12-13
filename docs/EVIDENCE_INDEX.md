@@ -2308,4 +2308,4 @@ Compiler scores labelled "current" in historical entries below mean
 
 - [Actual renderer spawn owner](RENDERER_SPAWN_REAL_OWNER.md) — typed generation, group enqueue, spawn/child and detachment operations.
 
-- [Effect callback class-key allocation recovery](EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md) — seven canonical allocator bodies and EH contributions; actual native base-class key, with indirect forward-declaration replay still pending.
+- [Effect callback class-key allocation recovery](EFFECT_CALLBACK_CLASS_KEY_ALLOCATION.md) — seven canonical allocator bodies and EH contributions; actual native base-class key, with all 1,640 affected canonical units replayed.
