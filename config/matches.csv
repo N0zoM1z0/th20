@@ -2824,3 +2824,8 @@ address,name,size,status,match_percent,unit,evidence
 0x004F32B0,th20::DiagnosticAllocator::allocate_object<PlayerInf>,73,matching,100.00,player_allocate,docs/PLAYER_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x004FFFF0,th20::create_player,104,matching,100.00,player_create,docs/PLAYER_TASK_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00438F10,th20::Animation::crop_sprite,877,matching,100.00,animation_crop_sprite,docs/ANIMATION_SPRITE_CROP.md; locked MSVC and complete canonical relocation replay
+0x00460180,EffectLineStoneInf::EffectLineStoneInf,117,matching,100.00,effect_line_stone_construct,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460240,EffectLineStoneInf::update,810,matching,100.00,effect_line_stone_update,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460570,EffectLineStoneInf::draw,165,matching,100.00,effect_line_stone_draw,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460620,EffectLineStoneInf::configure,477,matching,100.00,effect_line_stone_configure,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay
+0x00460800,th20::spawn_line_stone_effect,47,matching,100.00,effect_line_stone_spawn,docs/EFFECT_LINE_STONE.md; locked MSVC and complete canonical relocation replay

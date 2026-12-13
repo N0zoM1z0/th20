@@ -1804,3 +1804,9 @@ address,name,module,confidence,evidence
 0x004F32B0,th20::DiagnosticAllocator::allocate_object<PlayerInf>,DiagnosticAllocator,high,docs/PLAYER_TASK_LIFETIME.md
 0x004FFFF0,th20::create_player,create_player,high,docs/PLAYER_TASK_LIFETIME.md
 0x00438F10,th20::Animation::crop_sprite,Animation,high,docs/ANIMATION_SPRITE_CROP.md
+0x00460180,EffectLineStoneInf::EffectLineStoneInf,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
+0x00460240,EffectLineStoneInf::update,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
+0x00460570,EffectLineStoneInf::draw,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
+0x00460620,EffectLineStoneInf::configure,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
+0x00460800,th20::spawn_line_stone_effect,spawn_line_stone_effect,high,docs/EFFECT_LINE_STONE.md
+0x00460040,th20::DiagnosticAllocator::allocate_object<EffectLineStoneInf>,DiagnosticAllocator,high,docs/EFFECT_LINE_STONE.md

@@ -3379,3 +3379,9 @@ PlayerInf::enable,0x004FB420,function
 th20::DiagnosticAllocator::allocate_object<PlayerInf>,0x004F32B0,function
 th20::create_player,0x004FFFF0,function
 th20::Animation::crop_sprite,0x00438F10,function
+EffectLineStoneInf::EffectLineStoneInf,0x00460180,function
+EffectLineStoneInf::update,0x00460240,function
+EffectLineStoneInf::draw,0x00460570,function
+EffectLineStoneInf::configure,0x00460620,function
+th20::spawn_line_stone_effect,0x00460800,function
+th20::DiagnosticAllocator::allocate_object<EffectLineStoneInf>,0x00460040,function
