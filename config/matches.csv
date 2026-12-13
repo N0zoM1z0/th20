@@ -3116,3 +3116,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004B0720,th20::Dialogue::execute_frame,9433,matching,100.00,dialogue_execute_frame,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md; locked MSVC and complete canonical relocation replay
 0x004BD730,th20::delay_before_loading,36,matching,100.00,game_delay_before_loading,docs/GAME_LOADING_LEAVES.md; locked MSVC and complete canonical relocation replay
 0x004BD9B0,th20::GameController::set_flag_23,48,matching,100.00,game_set_flag_23,docs/GAME_LOADING_LEAVES.md; locked MSVC and complete canonical relocation replay
+0x004A2910,th20::DiagnosticAllocator::allocate_object<EnemyInf>,73,matching,100.00,enemy_inf_allocate,docs/ENEMY_INF_ALLOCATION.md; locked MSVC and complete canonical relocation replay

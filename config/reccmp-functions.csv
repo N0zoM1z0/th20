@@ -3698,3 +3698,4 @@ th20::ArchiveOwner::~ArchiveOwner,0x00539D60,function
 std::destroy_at<Pbg::File>,0x00539CD0,function
 th20::delay_before_loading,0x004BD730,function
 th20::GameController::set_flag_23,0x004BD9B0,function
+th20::DiagnosticAllocator::allocate_object<EnemyInf>,0x004A2910,function

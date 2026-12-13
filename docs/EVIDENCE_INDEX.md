@@ -2193,3 +2193,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Archive catalog lifetime](ARCHIVE_CATALOG_LIFETIME.md) — native array allocation/release, entry and owner destruction, and catalog traversal.
 
 - [Game loading leaves](GAME_LOADING_LEAVES.md) — native delay predicate and flag assignment.
+
+- [EnemyInf allocation](ENEMY_INF_ALLOCATION.md) — native scalar factory from the shared template.
