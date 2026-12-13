@@ -6,7 +6,6 @@
 #include "EnemyController.hpp"
 #include "CollisionGeometry.hpp"
 #include "MotionMath.hpp"
-#include "LaserRectanglePolarCxx14.hpp"
 #include <cstring>
 
 namespace th20 {
@@ -40,7 +39,7 @@ std::int32_t LaserLineInf::count_rectangle_hits(
     local_position = this->position - center;
     local_position.z = 0.0f;
     rotate_xy(local_position, local_position, direction);
-    set_rectangle_sample_step(local_step, angle, direction);
+    polar(local_step, normalize_angle(angle + direction), 16.0f / 2.0f);
     local_step.z = 0.0f;
     half_size = size / native_two;
     local_position += local_step;

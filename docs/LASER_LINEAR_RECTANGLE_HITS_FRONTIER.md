@@ -1,8 +1,7 @@
 # Line and Infinite rectangle hit-count frontier
 
-Both maintained methods match in the mixed-language diagnostic link. Later
-[ordinary COFF probes](#ordinary-coff-probes) also match, but are not yet
-published as canonical units. The sizes below describe the early C++20
+Both maintained methods now match in ordinary canonical COFF. The earlier
+mixed-language diagnostic link established the original virtual dispatch slots. The sizes below describe the early C++20
 `/fp:precise` candidates, which spilled two arguments at the nested
 angle-normalization call.
 
@@ -100,9 +99,10 @@ Leaving one operand opaque retains spills; `/fp:precise` folds the division
 and produces a different call shape. This removes the need for the C++14
 helper without changing the shared Laser interfaces.
 
-The Line and Infinite probes match all 1,772 and 1,570 bytes, with 73 and 63
-independently bound relocations respectively. The native `+0x28` virtual slots
+The Line and Infinite canonical providers match all 1,772 and 1,570 bytes,
+with 73 and 63 independently bound relocations respectively. The native `+0x28` virtual slots
 and emitted literal data also agree. Sources and proof logs are under
-`.analysis/gpt62-large-unclassified/`. Next, publish the two ordinary
-providers and use their canonical outputs in the focused Bullet diagnostic;
-the unrelated Bullet draw helper still needs its existing profile.
+`.analysis/gpt62-large-unclassified/`. The maintained providers now use the same strict profile, and their canonical
+objects replace the Laser-only LTCG helper in the focused Bullet diagnostic.
+The unrelated Bullet draw helper retains its existing profile. Both ordinary
+providers passed a fresh scoped replay (2/2 units).

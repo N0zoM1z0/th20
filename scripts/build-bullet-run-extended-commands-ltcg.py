@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Link the ordinary COFF Bullet command interpreter with its focused dependencies.
 
-LTCG is still used for the neighboring draw and Laser rectangle diagnostics,
+LTCG is still used for the neighboring draw diagnostic,
 not to generate the command interpreter.
 """
 from __future__ import annotations
@@ -21,9 +21,6 @@ SOURCES = {
     "reflection": ROOT / "src/BulletReflection.cpp",
     "bullet_draw": ROOT / "src/BulletDrawGroup.cpp",
     "bullet_draw_helper": ROOT / "src/BulletDrawRotationCxx14.cpp",
-    "laser_rectangle_helper": ROOT / "src/LaserRectanglePolarCxx14.cpp",
-    "laser_line_rectangle": ROOT / "src/LaserLineRectangleHits.cpp",
-    "laser_infinite_rectangle": ROOT / "src/LaserInfiniteRectangleHits.cpp",
     "polygon_widths": ROOT / "src/AnimationPolygonWidths8.cpp",
     "native_floats": ROOT / "src/NativeFloatGlobals.cpp",
     "native_game_globals": ROOT / "src/NativeGameGlobals.cpp",
@@ -31,10 +28,12 @@ SOURCES = {
     "sound_loading": ROOT / "src/SoundLoading.cpp",
 }
 
-# Keep the actual native call/data owners in the focused link. The draw and
-# rectangle diagnostics still rely on their complete LTCG context.
+# Keep the actual native call/data owners in the focused link. The draw
+# diagnostic still relies on its complete LTCG context.
 DEPENDENCIES = [
     PARENT,
+    ROOT / "build/gptweb-laser-rectangle/LaserLineRectangleHits.obj",
+    ROOT / "build/gptweb-laser-rectangle/LaserInfiniteRectangleHits.obj",
     ROOT / "build/core1052-canonical/GlyphMaskComposite2245.obj",
     ROOT / "build/core1114-canonical/GameFileExists157.obj",
     ROOT / "build/core141-canonical/BulletStyle.obj",
@@ -260,9 +259,6 @@ def main() -> int:
     }
     profiles["bullet_draw"] = [flag for flag in profiles["reflection"] if flag != "/sdl"] + ["/sdl-"]
     profiles["bullet_draw_helper"] = profiles["legacy_inline"]
-    profiles["laser_rectangle_helper"] = profiles["legacy_inline"]
-    profiles["laser_line_rectangle"] = profiles["reflection"]
-    profiles["laser_infinite_rectangle"] = profiles["reflection"]
     profiles["polygon_widths"] = profiles["native_floats"]
     objects = {}
     commands = {}
@@ -289,8 +285,7 @@ def main() -> int:
         parent, *other_dependencies = (ROOT / d["path"] for d in dependencies)
         link_inputs = [parent, *[objects[k] for k in (
             "reflection", "native_floats", "native_game_globals", "sound_loading",
-            "bullet_style_data", "laser_line_rectangle", "laser_infinite_rectangle",
-            "laser_rectangle_helper", "polygon_widths", "bullet_draw", "bullet_draw_helper",
+            "bullet_style_data", "polygon_widths", "bullet_draw", "bullet_draw_helper",
         )], *other_dependencies, *runtime_libraries]
         link_cmd = ["wine", str(linker), "/NOLOGO", "/MACHINE:X86", "/DLL", "/NOENTRY", "/INCREMENTAL:NO", "/LTCG", "/CGTHREADS:1", "/FORCE:UNRESOLVED", "/OPT:REF", "/MAP:" + probe.wine_path(map_file), "/EXPORT:?run_extended_commands@Bullet@th20@@QAEXXZ", "/EXPORT:?draw_group@BulletController@th20@@QAEHH@Z", "/EXPORT:?draw_groups@BulletController@th20@@QAEHXZ", "/EXPORT:?count_rectangle_hits@LaserLineInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/EXPORT:?count_rectangle_hits@LaserInfiniteInf@th20@@UAEHABUVector3@2@0MHHPAH@Z", "/OUT:" + probe.wine_path(dll), *[probe.wine_path(path) for path in link_inputs]]
         link_log = OUT / "BulletRunExtendedCommands-ltcg.link.log"

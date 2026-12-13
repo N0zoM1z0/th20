@@ -9,12 +9,10 @@ cover 2,079 units across 521 objects; all passed after correcting the constructo
 symbol decoration. Tracking and the progress check passed. See `next-owner.md`
 for the log split and `scoped-sources.txt` for the affected providers.
 
+Both [Line and Infinite Laser rectangle counters](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md#ordinary-coff-probes) now pass ordinary canonical COFF replay (2/2 units, 3,342 bytes). The focused Bullet link uses those providers rather than the Laser-only LTCG helper.
+
 ## Next native work
 
-- [Line and Infinite Laser rectangle counting](LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md#ordinary-coff-probes)
-  is the narrow next checkpoint: both large bodies match in private ordinary
-  COFF with `/fp:strict`. Publish the two providers and reuse their canonical
-  objects in the existing focused Bullet link. No shared header needs to change.
 - [Stone attack initialization](STONE_ENEMY_RECORD_RECONSTRUCTION.md#initializer-inputs-and-callback-abi)
   (`0x00512FB0`) matches privately including the defeat callback, both switch
   tables, script bank and RTTI. See `.analysis/gpt62-large-unclassified/next-owner.md`
