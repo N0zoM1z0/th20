@@ -2187,3 +2187,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [AnimationHandle previous-file sprite operation](ANIMATION_HANDLE_PREVIOUS_FILE_SPRITE.md) — 69-byte complete member and typed Card result HUD consumers.
 
 - [Screen task destruction](SCREEN_DESTRUCTION.md) — derived destructor and compiler deleting wrapper.
+
+- [Animation Y properties](ANIMATION_Y_PROPERTIES_EXACT.md) — complete ordinary COFF comparisons for the rotation, scale and forwarding members.

@@ -3684,3 +3684,6 @@ th20::DiagnosticAllocator::allocate_object<StoneEnemyController>,0x005117E0,func
 th20::AnimationHandle::apply_previous_file_sprite,0x0044BD70,function
 th20::NativeScreenInf::~NativeScreenInf,0x004234A0,function
 th20::NativeScreenInf::scalar_deleting_destructor,0x00423620,function
+th20::Animation::set_rotation_y,0x004504F0,function
+th20::Animation::set_rotation_y_forward,0x004504C0,function
+th20::Animation::set_scale_y,0x004777C0,function

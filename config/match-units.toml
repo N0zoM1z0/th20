@@ -81943,3 +81943,37 @@ relocations = [
   { offset = 0xb, type = "REL32", symbol = "??1NativeScreenInf@th20@@UAE@XZ", target = 0x4234a0 },
   { offset = 0x1e, type = "REL32", symbol = "??3@YAXPAXI@Z", target = 0x54278d },
 ]
+
+[units.animation_set_rotation_y]
+source = "src/AnimationObjectDrawLeaves.cpp"
+object = "build/gpt61-shot-growing-beam/Animation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_rotation_y"]
+symbol = "?set_rotation_y@Animation@th20@@QAEXM@Z"
+target_address = 0x004504F0
+size = 47
+relocations = [
+]
+
+[units.animation_set_rotation_y_forward]
+source = "src/AnimationObjectDrawLeaves.cpp"
+object = "build/gpt61-shot-growing-beam/Animation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_rotation_y_forward"]
+symbol = "?set_rotation_y_forward@Animation@th20@@QAEXM@Z"
+target_address = 0x004504C0
+size = 33
+relocations = [
+  { offset = 0x16, type = "REL32", symbol = "?set_rotation_y@Animation@th20@@QAEXM@Z", target = 0x4504f0 },
+]
+
+[units.animation_set_scale_y]
+source = "src/AnimationObjectDrawLeaves.cpp"
+object = "build/gpt61-shot-growing-beam/Animation.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::Animation::set_scale_y"]
+symbol = "?set_scale_y@Animation@th20@@QAEXM@Z"
+target_address = 0x004777C0
+size = 47
+relocations = [
+]
