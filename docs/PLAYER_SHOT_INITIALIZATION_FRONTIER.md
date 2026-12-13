@@ -24,7 +24,7 @@ No new exact credit is assigned.
 - The angle branches test `>=1000`, then `>=995`; reversed less-than tests
   change unordered floating-point behavior. Animation orientation reads
   Base+0x4A2 bits 5..7. Type 2 scales by 1.0; other types use 0.8 with the
-  controller flag or 1.1 without it.
+  controller flag or 1.6 without it (`0x0056F798`).
 - Shot+0x40 takes a frame argument in addition to its ECX receiver and returns
   an integer. The 1,198-byte Shot update at `0x00504480` calls +0x44 without
   stack arguments and retires the shot on a nonzero result. The nearby
@@ -198,8 +198,10 @@ The newer helper-owner probe also corrects two borrowed call identities: the
 Shot option selector is not the primary-only Player::option, and the Shot
 animation file comes from Player +0x24 rather than +0x1C. Its initializer
 comparison independently agrees on 124/126 relocation fields and 2,964/2,972
-bytes. See the helper document for the two explicitly unresolved data fields
-and preserved private contexts.
+bytes. A later probe using the current public headers at
+`.analysis/gpt62-shot-504e90/ShotInitializeProbe.cpp` reproduces the complete
+contribution. Its all-field binding is diagnostic: it assumes the two
+unresolved addresses rather than selecting them by independent evidence.
 
 The [original SHT selector audit](PLAYER_SHOT_RESOURCE_SELECTORS.md) finds zero
 in record +0x50 for all 856 supplied records. This corroborates resource use
