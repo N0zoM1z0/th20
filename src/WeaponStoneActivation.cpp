@@ -18,6 +18,20 @@ void PlayerRecord::set_component_state(std::int32_t component, std::uint8_t valu
     case 3: set_field_2f(value); break;
     }
 }
+std::uint8_t PlayerRecord::field_2c_value() { return field_2c; }
+std::uint8_t PlayerRecord::field_2d_value() { return field_2d; }
+std::uint8_t PlayerRecord::field_2e_value() { return field_2e; }
+
+std::uint8_t PlayerRecord::component_state(std::int32_t component) {
+    switch (component) {
+    default:
+    case 0: return field_2c_value();
+    case 1: return field_2e_value();
+    case 2: return field_2d_value();
+    case 3: return field_2f_value();
+    }
+}
+
 void WeaponStoneInfo::enable() {
     TaskInfo::enable();
     configure_from_record(player_record(0)->field_08_value());

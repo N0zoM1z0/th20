@@ -131,7 +131,15 @@ struct AnimationFlags {
     // use the recovered names from the native corner and triangle paths.
     union { std::uint32_t horizontal_anchor; std::uint32_t word_10; };
     union { std::uint32_t vertical_anchor; std::uint32_t word_14; };
-    std::uint32_t word_18, word_1c;
+    union {
+        std::uint32_t word_18;
+        struct {
+            std::uint8_t first : 1;
+            std::uint8_t bit_1 : 1;
+            std::uint8_t rest : 6;
+        } bits_18;
+    };
+    std::uint32_t word_1c;
 };
 static_assert(sizeof(AnimationFlags) == 0x20);
 static_assert(offsetof(AnimationFlags, byte_02) == 2);
@@ -333,6 +341,7 @@ public:
     void set_scale_mode(std::uint8_t mode);
     void update_layer();
     void set_flag_byte_01(std::uint32_t value);
+    void set_flag_4b0_bit1(std::uint8_t value);
 };
 // Actual pooled storage; its constructor retains the shared child contracts.
 // The whole fixed-capacity owner follows the native array lifetime protocol.

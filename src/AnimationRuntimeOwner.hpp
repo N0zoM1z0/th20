@@ -37,6 +37,7 @@ struct AnimationPoolOwner : NativeAnimationResetHooks {
     void set_handle_rotation(std::uint32_t index, float value);
     void set_handle_position(std::uint32_t index, const Vector3& position);
     void set_handle_scale(std::uint32_t index, float x, float y);
+    void set_handle_scale_58(std::uint32_t index, float x, float y);
 };
 static_assert(std::is_empty_v<NativeAnimationResetHooks>);
 static_assert(std::is_base_of_v<NativeAnimationResetHooks, AnimationPoolOwner>);

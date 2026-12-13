@@ -79,6 +79,10 @@ public:
     bool phase_one();
     std::int32_t phase_value() const;
     Weapon* passive_weapon();
+    bool main_phase_active();
+    bool unfocused_shooting();
+    bool focused_shooting();
+    bool passive_active();
     std::int32_t option_script_variant();
     void initialize_option_pair(PlayerOption* option, std::int32_t index);
     const Vector2* focused_offset(std::int32_t count, std::int32_t index);

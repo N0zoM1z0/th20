@@ -1279,8 +1279,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044CB80,authored,Animation,authored,high,"CORE/RECON-965; docs/ANIMATION_RAW_WORLD_POSITION236_STRICT_EXACT.md; original native 236B/77-i386 game-owned recursive Animation position with actual parent flag and Vector3 ops, eight true E8 including self recursion, one HIGHLOW cookie and all 236 strict original bytes"
 0x0044CC70,authored,AnimationHandle,authored,high,ghidra-12.1.3-initial-inventory; docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Uses the live or resident Animation to fill and return the caller-owned position.
 0x0044CCA0,authored,AnimationParameters,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 17-byte animation_scale_ref body; typed native call and complete retained caller at 0x0049C6C1 (animation_interpolate_scale).
-0x0044CCC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0044CCE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0044CCC0,authored,AnimationHandle,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x0044CCE0,authored,AnimationHandle,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x0044CD00,authored,Animation,authored,high,"CORE/RECON-772; docs/ANIMATION_POOL_RESOLVER_456_STRICT_EXACT_RECONSTRUCTION.md; exact entire 456B, 20 original native E8 independently attested, original SprtCtrlInf::getSprt(SprtID) RTTI and ABI preserved for 495 existing exact header consumers"
 0x0044CED0,authored,Animation,authored,high,"CORE/EXACT-275; docs/BULLET_COLLISION_HANDLE_EXACT_RECONSTRUCTION.md; Complete native 51B AnimationHandle resolve. Loads genuine global AnimationPoolOwner pointer 0x005C0028, calls external full 456B handle resolver 0x0044CD00, clears the actual four-byte AnimationHandle value if result null and returns Animation*; exact 51/51B and two real PE original relocations."
 0x0044CF10,authored,AnimationHandle,authored,high,"CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md; original complete 56B game-owned AnimationHandle live-or-pool-resident callback source, actual physical original call/PE roles and scoped C++20 56/56 strict exact"
@@ -1343,8 +1343,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00450560,authored,AnimationHandle,authored,high,GPT61/SHOT-BEAM-HIT-02; docs/PLAYER_SHOT_BEAM_HIT_FRONTIER.md
 0x00450590,authored,Animation,authored,high,CORE/EXACT-376; docs/ANGLE_ANIMATION_DRAW_ABI_EXACT_RECONSTRUCTION.md; entire original function and independently native PE anchors; one physical folded Angle ClockScalar float converter
 0x004505C0,authored,Animation,authored,high,CORE/EXACT-376; docs/ANGLE_ANIMATION_DRAW_ABI_EXACT_RECONSTRUCTION.md; entire original function and independently native PE anchors; one physical folded Angle ClockScalar float converter
-0x004505F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00450630,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004505F0,authored,Animation,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00450630,authored,AnimationHandle,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00450670,authored,Animation,authored,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004506B0,authored,Animation,authored,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004506F0,authored,AnimationFileDescriptors,authored,high,"CORE/EXACT-133: Independent postload producer and geometry/texture consumers establish whole 88-byte descriptor copy, ordered UV/dimension writes and original input-scale reads on the actual File array. Complete native control flow and whole compiler contributions strictly replay with independent relocations. All 106 prior affected units remain exact after 23 actual including objects build once; 140 objects are reused. Loaded File clear, Renderer ownership, packet lifetime and native startup/runtime remain open. See docs/ANIMATION_DESCRIPTOR_RECONSTRUCTION.md."
@@ -1729,17 +1729,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461640,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 12 elements at stride 0x8, iterator 0x0040BC20."
 0x00461690,compiler,ArrayLifetime,exclude,high,"docs/ORIGIN_COMPILER_ARRAY_LIFETIME_REVIEW.md; complete 75-byte array_construct body; 4 elements at stride 0x8, iterator 0x0040BC20."
 0x004616E0,compiler,Dialogue,exclude,high,CORE/EXACT-161; docs/DIALOGUE_OWNER_RECONSTRUCTION.md; Pinned std::array aggregate has no written default constructor. Native count4/stride4/AnimationHandle callback and complete75-byte compiler constructor plus all5 emitted INT3 bytes strictly replay with complete shared flags5 noexcept support. Compiler-generated origin is excluded from authored credit.
-0x00461730,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf vptr 0x0056F014 written at 0x00461746; complete 270-byte body.
+0x00461730,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00461840,authored,EffectParameters,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 31-byte selection_pulse_construct body; original typed callback operand at 0x004616B6 (REFERENCE_EFFECT_SPECIAL_REVIEW.md).
 0x00461860,game-user,FrontProgressValues,authored,high,docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; typed game caller agrees with the complete native body; retained integer_iterator_increment agrees over the complete 27-byte body; original call at 0x0053332F in 0x005332B0.
 0x00461880,compiler,DeletingDestructor,exclude,high,docs/ORIGIN_SCALAR_DELETING_WRAPPERS_REVIEW.md; vtable slot 0x0056F014; 49-byte wrapper calls 0x0045C2A0 and optionally sized delete(436).
-0x004618C0,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F018; complete 691-byte body.
-0x00461B80,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F01C; complete 4238-byte body.
-0x00462C10,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F020; complete 112-byte body.
-0x00462C80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463280,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; original effpyramid.cpp:379 EffectPyramidInf allocation label at 0x0056F038; complete 47-byte body.
-0x004632B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00463310,authored,SpriteEffect,authored,high,docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; EffectPyramidInf slot at 0x0056F024; complete 2932-byte body / 3023-byte contribution.
+0x004618C0,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00461B80,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00462C10,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00462C80,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00463280,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004632B0,authored,EffectParameters,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00463310,authored,SpriteEffect,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00463EE0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00463F00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00463F20,authored,ProgressIntegrity,authored,high,"CORE/EXACT-165; docs/PROGRESS_INTEGRITY_BYTE_EXACT.md; Complete 134-byte game ProgressMetadata checksum using slot20 lock and byte return; native full body and six genuine bound destinations replay exact. Earlier CORE089 investigation and source presence are historical, not present exact status. CORE/EXACT-089: Whole native file protocol uses actual slot2 handle/IATs, slot3 PMR narrow log/error entry, slot20 SaveManager and real Profile/Metadata/default/RNG owners. Eight whole roots strictly replay1924 bytes and95 independently established relocations;23 entire SDK/EH support contributions receive no extra credit. Complete load574/native562, writer1274/native1198 and integrity125/native134 remain nonexact without partial units. Actual shared O2/UBSan protocol executes real threads, initializers, load/write/save, checksum, codec, allocator/log/I/O bodies over complete18-Profile/fallback/Metadata packets, backup ordering, reload, preservation, failure, short writes and real ordered malloc/free. Native write results are ignored and the closed process handle is not reset. Startup, pending resource read, Win32 and valid-input secure CRT remain explicit boundary fixtures. Full-body native custom record transformations, score.cpp diagnostics and independent game lock/handle/log state consumers corroborate authored origins; SDK helpers do not. Original range helper/source emission, Metadata sum expression, unchecked-access rejected hypothesis, CRT/global/resource startup and real disk/game runtime remain open. See docs/PROGRESS_FILE_IO_RECONSTRUCTION.md."
@@ -1753,21 +1753,21 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004641D0,unknown,ItemLifecycleProtocol,review,pending,"CORE/EXACT-115: Complete Item retirement70/effect344/activation381+19 table/alignment; actual Effect/Stone owner storage, Element wrapper23 and Stone enable20 independently corroborated by native constructors, consumers, vtables and sized deleting wrappers. Whole Record selector75+17 table/alignment preserves signed selection and default/case0 sharing. Original resource constructors/destructors, ANM VM, renderer handle retirement, sound request and full link/runtime remain undefined interfaces; actual owner/storage and integer return spellings are inferred. Maintained-body O2/ASan/UBSan passes651 RNG/callback/container/order cases with explicit API/lifetime fixtures. Three shared physical getter aliases add no duplicate credit. See docs/ITEM_UPDATE_RECONSTRUCTION.md. Frozen264-source graph passes772 strict units/149 fresh objects/145631 disjoint bytes. Eleven physical roots admitted; three main Item origins independently audited. Eight support origins remain pending."
 0x00464230,authored,Player,authored,high,"docs/ORIGIN_GAME_SESSION_ASCII_CALLERS_REVIEW.md; complete 26-byte body; receiver 0x005BA568 loaded at 0x00464237, call 0x0046423C to th20::Session::context at 0x0040BBC0."
 0x00464250,authored,Player,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 17-byte context_weapon_stone body; typed native call and complete retained caller at 0x00464243 (weapon_stone_current).
-0x00464270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004642C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004642E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00464330,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464270,authored,WeaponStoneInfo,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004642C0,authored,Player,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004642E0,authored,WeaponStoneInfo,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00464330,authored,Player,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464350,authored,GameController,authored,high,CORE/EXACT-1209
 0x00464390,authored,FunctionChainNode,authored,high,CORE/EXACT-1209
-0x004643B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004643B0,authored,WeaponStoneInfo,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464400,authored,ItemSpawnProtocol,authored,high,docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; complete 18-byte player_record_field_2f_value body; typed native call and complete retained caller at 0x004C3CE7 (item_spawn_primary).
-0x00464420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00464480,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004644D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464420,authored,Player,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00464480,authored,WeaponStoneInfo,authored,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004644D0,authored,Player,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x004644F0,authored,FrontResultState,authored,high,docs/ORIGIN_FRONT_RESULT_STATE_REVIEW.md; animation event forwards the original receiver with event 6; complete 22-byte body; original call at 0x004E2E91 in 0x004E2260.
 0x00464510,authored,AnimationHandle,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 29-byte animation_handle_interrupt_offset_7 body; typed native call and complete retained caller at 0x004AF56D (dialogue_ctor).
 0x00464530,authored,ProgressSelection,authored,high,"GPT61/EXACT-GAME-LOAD-PROFILE-01; docs/GAME_LOADING_PROGRESS_EXACT.md; Native game-specific storage, loading callers and complete reset/setter protocol."
-0x00464550,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00464550,authored,Animation,authored,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464580,authored,AnimationParameters,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 91-byte animation_interpolate_alpha body; typed native call and complete retained caller at 0x00496E32 (enemy_change_animation).
 0x004645E0,authored,AnimationHandle,authored,high,CORE/EXACT-439; docs/ANIMATION_HANDLE_MAIN_FRAME_FORWARDERS_EXACT_RECONSTRUCTION.md; game main frame actual source and separate native resolver/position callee reference
 0x00464600,authored,AnimationFile,authored,high,docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; complete 57-byte stone_menu_spawn body; typed native call and complete retained caller at 0x0051A653 (stone_menu_transition).

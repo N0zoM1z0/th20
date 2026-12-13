@@ -1923,6 +1923,7 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy State tick and life phase](ENEMY_STATE_TICK.md) — exact outer tick, facing table, Pattern clock and life-phase threshold.
 - [Ending message dispatcher](ENDING_MESSAGE_DISPATCH.md) — exact script, both dispatch tables, resource paths, text jobs and Worker handoff.
 - [Ending scene lifetime](ENDING_SCENE_LIFETIME.md) — exact message and task lifetime, frame manager, factory, RTTI and unwind.
+- [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) — draw, marker update, initialization, interrupt table and RTTI.
 - [Enemy damage, drops, defeat, cleanup and mesh review](REFERENCE_ENEMY_DAMAGE_REVIEW.md)
 - [Enemy frame, movement, spawn and variable review](REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
 - [Gameplay and ECL implementation review](REFERENCE_GAMEPLAY_ECL_REVIEW.md)

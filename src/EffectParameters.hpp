@@ -24,12 +24,14 @@ struct PackedColor {
     std::uint32_t operator=(std::uint32_t input);
     // Native 16B word read; folds with the other four-byte value getters.
     std::uint32_t get() const;
+    // Average only the color channels; alpha is a separate operation.
+    void average_rgb(const PackedColor& other);
 };
 
 struct SelectionPulse {
     std::uint8_t enabled;
     float radius;
-    SelectionPulse();
+    SelectionPulse() noexcept;
 };
 
 // Named neutral scalar lanes are interpreted differently by individual effects.

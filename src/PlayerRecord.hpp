@@ -138,7 +138,11 @@ struct PlayerRecord {
     std::int32_t field_14_value();
     std::uint8_t field_a4_value();
     std::uint8_t field_a5_value();
+    std::uint8_t field_2c_value();
+    std::uint8_t field_2d_value();
+    std::uint8_t field_2e_value();
     std::uint8_t field_2f_value();
+    std::uint8_t component_state(std::int32_t component);
     void set_field_ec(std::int32_t value);
     void add_field_dc(std::int32_t delta);
     void add_field_e0(std::int32_t delta);

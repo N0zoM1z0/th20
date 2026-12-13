@@ -1,16 +1,17 @@
 # TH20 reconstruction handoff
 
-Take the source-open `EffectPyramidInf` draw at `0x00461B80` (4,238 bytes).
-The original factory, constructor and virtual slots identify its `0x1B4`-byte
-owner. The constructor and draw PE traces in `.analysis/gpt62-effect-pyramid/`
-identify two 12-point banks and three handle banks; decompile the draw and
-its update/event neighbors before reconstructing that layout. The [Enemy mesh
-at `0x004A4190`](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#origins-and-whole-deformation)
-still has an unexplained radius-dependent byte store.
+Take `EffectScreenSwitchInf::draw` at `0x004648E0` (3,816 bytes). The PE traces
+in `.analysis/gpt62-effect-screen-switch/` establish its five embedded
+Animation instances and first render-state sequence. Recover both draw
+branches and their D3D9 call sites before editing the owner.
 
 ## Latest verified checkpoints
 
-- [Ending scene initialization](ENDING_SCENE_LIFETIME.md#scene-initialization),
+- [EffectPyramidInf](EFFECT_PYRAMID_DRAW.md) draw, update, initializer, and
+  interrupt dispatcher are exact. The 668 affected providers passed all 2,277
+  comparisons; the array EH, derived RTTI, vtable, and deletion paths also
+  match. The allocation instantiation still lacks its native `/sdl` preclear.
+- `8678fade`: [Ending scene initialization](ENDING_SCENE_LIFETIME.md#scene-initialization),
   Session selection and the progress query match. The scoped replay covers the
   new provider and the actual header consumers.
 - `58e9a032`: The [Ending lifetimes and outer frame](ENDING_SCENE_LIFETIME.md) are exact.
