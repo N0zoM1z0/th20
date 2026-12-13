@@ -3474,3 +3474,14 @@ th20::EclFileLoader::include_resources
 th20::AnimationRendererStorage::find_file
 EnemyCtrlInf::set_animation_file
 EffectStoneGaugeLineInf::EffectStoneGaugeLineInf
+th20::AnimationHandle::clear_flag_4b4_recursively
+StoneGreenReimu2Inf::reset
+StoneGreenReimu2Inf::start_phase
+StoneGreenReimu2Inf::update_phase
+StoneGreenReimu2Inf::phase_position
+StoneGreenReimu2Inf::start_phase::animation_callback
+StoneGreenMarisa2Inf::reset
+StoneGreenMarisa2Inf::start_phase
+StoneGreenMarisa2Inf::update_phase
+StoneGreenMarisa2Inf::phase_position
+StoneGreenMarisa2Inf::start_phase::animation_callback

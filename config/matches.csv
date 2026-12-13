@@ -2912,3 +2912,14 @@ address,name,size,status,match_percent,unit,evidence
 0x004AAEB0,th20::AnimationRendererStorage::find_file,145,matching,100.00,renderer_find_file,docs/ECL_INCLUDE_RESOURCES.md; locked MSVC and complete canonical relocation replay
 0x004AB880,EnemyCtrlInf::set_animation_file,46,matching,100.00,enemy_set_animation_file,docs/ECL_INCLUDE_RESOURCES.md; locked MSVC and complete canonical relocation replay
 0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,146,matching,100.00,effect_stone_gauge_line_construct,docs/EFFECT_STONE_GAUGE_LINE.md; locked MSVC and complete canonical relocation replay
+0x0044F130,th20::AnimationHandle::clear_flag_4b4_recursively,50,matching,100.00,animation_handle_clear_flag_4b4,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531760,StoneGreenReimu2Inf::reset,149,matching,100.00,green_reimu2_reset,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531A50,StoneGreenReimu2Inf::start_phase,351,matching,100.00,green_reimu2_start_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531850,StoneGreenReimu2Inf::update_phase,411,matching,100.00,green_reimu2_update_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531BB0,StoneGreenReimu2Inf::phase_position,17,matching,100.00,green_reimu2_phase_position,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005316C0,StoneGreenReimu2Inf::start_phase::animation_callback,154,matching,100.00,green_reimu2_start_phase_animation_callback,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531DE0,StoneGreenMarisa2Inf::reset,152,matching,100.00,green_marisa2_reset,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00532030,StoneGreenMarisa2Inf::start_phase,354,matching,100.00,green_marisa2_start_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531E80,StoneGreenMarisa2Inf::update_phase,419,matching,100.00,green_marisa2_update_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005321A0,StoneGreenMarisa2Inf::phase_position,19,matching,100.00,green_marisa2_phase_position,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531D30,StoneGreenMarisa2Inf::start_phase::animation_callback,163,matching,100.00,green_marisa2_start_phase_animation_callback,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay

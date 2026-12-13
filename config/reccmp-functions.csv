@@ -3476,3 +3476,14 @@ th20::EclFileLoader::include_resources,0x004A5BE0,function
 th20::AnimationRendererStorage::find_file,0x004AAEB0,function
 EnemyCtrlInf::set_animation_file,0x004AB880,function
 EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,0x004672E0,function
+th20::AnimationHandle::clear_flag_4b4_recursively,0x0044F130,function
+StoneGreenReimu2Inf::reset,0x00531760,function
+StoneGreenReimu2Inf::start_phase,0x00531A50,function
+StoneGreenReimu2Inf::update_phase,0x00531850,function
+StoneGreenReimu2Inf::phase_position,0x00531BB0,function
+StoneGreenReimu2Inf::start_phase::animation_callback,0x005316C0,function
+StoneGreenMarisa2Inf::reset,0x00531DE0,function
+StoneGreenMarisa2Inf::start_phase,0x00532030,function
+StoneGreenMarisa2Inf::update_phase,0x00531E80,function
+StoneGreenMarisa2Inf::phase_position,0x005321A0,function
+StoneGreenMarisa2Inf::start_phase::animation_callback,0x00531D30,function

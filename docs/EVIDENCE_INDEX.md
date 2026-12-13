@@ -2145,3 +2145,5 @@ Compiler scores labelled "current" in historical entries below mean
 - [Enemy controller lifetime](ENEMY_CONTROLLER_LIFETIME.md) — native global owner, cache cleanup, loader release and exact allocation.
 - [PlayerShot initialization source](PLAYER_SHOT_INITIALIZATION_SOURCE.md) — complete maintained initializer and three independently located callback table prefixes.
 - [ECL include resources](ECL_INCLUDE_RESOURCES.md) — ANIM/ECLI parser, renderer filename search and controller slot publication.
+
+- [Green second-variant stone phase routines](STONE_GREEN_SECOND_PHASE.md)

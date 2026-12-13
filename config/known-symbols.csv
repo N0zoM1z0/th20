@@ -1901,3 +1901,14 @@ address,name,module,confidence,evidence
 0x004AAEB0,th20::AnimationRendererStorage::find_file,AnimationRendererStorage,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004AB880,EnemyCtrlInf::set_animation_file,EnemyCtrlInf,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
+0x0044F130,th20::AnimationHandle::clear_flag_4b4_recursively,AnimationHandle,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531760,StoneGreenReimu2Inf::reset,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531A50,StoneGreenReimu2Inf::start_phase,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531850,StoneGreenReimu2Inf::update_phase,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531BB0,StoneGreenReimu2Inf::phase_position,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x005316C0,StoneGreenReimu2Inf::start_phase::animation_callback,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531DE0,StoneGreenMarisa2Inf::reset,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00532030,StoneGreenMarisa2Inf::start_phase,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531E80,StoneGreenMarisa2Inf::update_phase,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x005321A0,StoneGreenMarisa2Inf::phase_position,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531D30,StoneGreenMarisa2Inf::start_phase::animation_callback,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
