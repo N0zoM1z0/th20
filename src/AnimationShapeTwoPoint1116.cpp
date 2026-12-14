@@ -11,7 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-void __cdecl animation_shape_xy(Vector2&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const float native_half, native_one;
 
@@ -46,9 +46,9 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43cd40(
     }
     anchors_y[1]=0.0f;
     anchors_y[0]=0.0f;
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[0].position),
+    animation_shape_xy(vertices[0].position,
                        anchors_x[0],anchors_y[0],sine,cosine,x,y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[1].position),
+    animation_shape_xy(vertices[1].position,
                        anchors_x[1],anchors_y[1],sine,cosine,x,y);
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;

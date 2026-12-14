@@ -13,7 +13,7 @@
 #include <cstdint>
 
 namespace th20 {
-void __cdecl animation_shape_xy(Vector2&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const float native_one, native_half;
 
@@ -75,11 +75,11 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43b0e0(
     }
     default:break;
     }
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[0].position),anchors_x[0],anchors_y[0],sine,cosine,x,y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[1].position),anchors_x[1],anchors_y[1],sine,cosine,x,y);
+    animation_shape_xy(vertices[0].position,anchors_x[0],anchors_y[0],sine,cosine,x,y);
+    animation_shape_xy(vertices[1].position,anchors_x[1],anchors_y[1],sine,cosine,x,y);
     // For a closed line strip vertex3 is lower-left; vertex2 is lower-right.
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[3].position),anchors_x[2],anchors_y[2],sine,cosine,x,y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[2].position),anchors_x[3],anchors_y[3],sine,cosine,x,y);
+    animation_shape_xy(vertices[3].position,anchors_x[2],anchors_y[2],sine,cosine,x,y);
+    animation_shape_xy(vertices[2].position,anchors_x[3],anchors_y[3],sine,cosine,x,y);
     // The actual fifth line vertex closes the shape by copying vertex0 XY/Z.
     vertices[4].position=vertices[0].position;
     vertices[4].position.z=0.0f;

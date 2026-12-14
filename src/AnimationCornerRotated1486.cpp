@@ -10,7 +10,7 @@
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
-void __cdecl animation_shape_xy(Vector2&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
 extern const float native_half;
 
 void NativeAnimationCornerProjector::project_rotated_corners_43ef20(
@@ -47,10 +47,10 @@ void NativeAnimationCornerProjector::project_rotated_corners_43ef20(
     xs[3]=(x_offsets[3]*animation->base.vector_70.x-offset_x)*sprite->field_2c*scale_x;
     ys[3]=(y_offsets[3]*animation->base.vector_70.y-offset_y)*sprite->field_30*scale_y;
     animation->position(*d);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(a),xs[0],ys[0],sine,cosine,d->x,d->y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(b),xs[1],ys[1],sine,cosine,d->x,d->y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(c),xs[2],ys[2],sine,cosine,d->x,d->y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(d),xs[3],ys[3],sine,cosine,d->x,d->y);
+    animation_shape_xy(*a,xs[0],ys[0],sine,cosine,d->x,d->y);
+    animation_shape_xy(*b,xs[1],ys[1],sine,cosine,d->x,d->y);
+    animation_shape_xy(*c,xs[2],ys[2],sine,cosine,d->x,d->y);
+    animation_shape_xy(*d,xs[3],ys[3],sine,cosine,d->x,d->y);
     const float z=animation->base.vector_2c.z+animation->vector_5bc.z+animation->base.vector_484.z;
     d->z=z;
     c->z=z;

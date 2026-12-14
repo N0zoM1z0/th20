@@ -12,7 +12,7 @@
 #include <cstdint>
 
 namespace th20 {
-void __cdecl animation_shape_xy(Vector2&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const float native_one, native_half;
 
@@ -74,10 +74,10 @@ std::int32_t AnimationDrawDetailedOwner::draw_rect_439a00(
     }
     default:break;
     }
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[0].position),anchors_x[0],anchors_y[0],sine,cosine,x,y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[1].position),anchors_x[1],anchors_y[1],sine,cosine,x,y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[2].position),anchors_x[2],anchors_y[2],sine,cosine,x,y);
-    animation_shape_xy(*reinterpret_cast<Vector2*>(&vertices[3].position),anchors_x[3],anchors_y[3],sine,cosine,x,y);
+    animation_shape_xy(vertices[0].position,anchors_x[0],anchors_y[0],sine,cosine,x,y);
+    animation_shape_xy(vertices[1].position,anchors_x[1],anchors_y[1],sine,cosine,x,y);
+    animation_shape_xy(vertices[2].position,anchors_x[2],anchors_y[2],sine,cosine,x,y);
+    animation_shape_xy(vertices[3].position,anchors_x[3],anchors_y[3],sine,cosine,x,y);
     vertices[3].position.z=0.0f;
     vertices[2].position.z=0.0f;
     vertices[1].position.z=0.0f;
