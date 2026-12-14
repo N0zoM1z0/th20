@@ -5,6 +5,7 @@
 
 #include "StageResource.hpp"
 #include "AnimationFile.hpp"
+#include "DiagnosticAllocator.hpp"
 #include "StageResourceDrawAdapters.hpp"
 #include "StageResourceScriptAdapters.hpp"
 #include "ClockScalar.hpp"
@@ -51,7 +52,6 @@ R cpu_cdecl(std::uint32_t va, A... args) {
     throw std::runtime_error("A dependency outside the StageResource VM state oracle scope was reached");
 }
 
-std::uint32_t source_clear_color = 0;
 std::vector<std::uint32_t> stage_draw_state_trace;
 
 void record_stage_draw_state(std::uint32_t event, std::uint32_t argument = 0) {
@@ -188,11 +188,63 @@ T* NativeDrawScratch<T>::get_first() {
 template D3DXVECTOR3* NativeDrawScratch<D3DXVECTOR3>::get_first();
 template D3DXMATRIX* NativeDrawScratch<D3DXMATRIX>::get_first();
 NativeViewIndexOwner test_view_index_owner{};
-ViewportState source_camera_viewport{};
 Graphics process_graphics{};
 AnimationPoolOwner* current_animation_pool =
     reinterpret_cast<AnimationPoolOwner*>(&test_view_index_owner);
 SpriteData stage_test_sprite_data{};
+LockRegistry process_locks;
+
+// These are fixture lifetimes, not native lifetime comparisons. The owners
+// refer to stack-backed animation and resource tables in this test.
+TaskInfo::~TaskInfo() = default;
+void TaskInfo::enable() { outside_scope(); }
+void TaskInfo::disable() { outside_scope(); }
+StageOverlayColor::StageOverlayColor() noexcept : packed(0) {}
+StageResourceFlags::StageResourceFlags() noexcept
+    : active(0), hide_on_fade(0), fading(0), hidden(0), primary_rotation(0) {}
+StageBackgroundFogOwner::StageBackgroundFogOwner() noexcept
+    : instruction_offset(0), camera_motion(0), owner(nullptr), scalars{},
+      mesh_mode(0), overlay() {}
+StageBackgroundFogOwner::~StageBackgroundFogOwner() noexcept = default;
+StageResourceOwner::StageResourceOwner() noexcept
+    : primitive_animations(nullptr), file(nullptr), objects(nullptr), instances(nullptr),
+      instructions(nullptr), animation_file_value(nullptr), render_counts{},
+      state_flags_bits(), stage_id(0), frame_count(0), original_data(nullptr),
+      data_size(0), additional_draw(nullptr) {}
+StageResourceOwner::~StageResourceOwner() = default;
+void StageResourceOwner::enable() { outside_scope(); }
+
+// Allocation and destruction are excluded from the oracle. Both the original
+// and maintained opcode 17 still execute their own branch and call sequence.
+template<> void DiagnosticAllocator::release_referenced_object<RenderMesh>(
+    RenderMesh* const& mesh) {
+    if (mesh != nullptr) outside_scope();
+}
+template<> RenderMesh* DiagnosticAllocator::allocate_object<RenderMesh, int, int, int, int>(
+    const char*, int columns, int rows, int first, int index) {
+    if (columns != 17 || (rows != 7 && rows != 17) || first != 0 ||
+        (index != 0 && index != 1)) outside_scope();
+    return nullptr;
+}
+extern "C" void __fastcall stage_test_native_mesh_release(
+    DiagnosticAllocator* allocator, void*, RenderMesh* const& mesh) {
+    allocator->release_referenced_object(mesh);
+}
+extern "C" RenderMesh* __fastcall stage_test_native_mesh_allocate(
+    DiagnosticAllocator* allocator, void*, const char* label,
+    int columns, int rows, int first, int index) {
+    return allocator->allocate_object<RenderMesh, int, int, int, int>(
+        label, columns, rows, first, index);
+}
+void Animation::release_resources() { outside_scope(); }
+void AnimationFile::bind_animation(Animation*, std::int32_t) { outside_scope(); }
+std::int32_t Animation::submit_draw() {
+    record_stage_draw_state(7, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(this)));
+    return 0;
+}
+void NativeGraphicsModeAction::set_clip_41dce0(int index) {
+    record_stage_draw_state(8, static_cast<std::uint32_t>(index));
+}
 
 SpriteData::SpriteData() noexcept
     : file_id(0), texture_index(0), texture_id(0), left(0), top(0), right(0),
@@ -269,7 +321,7 @@ void stage_resource_disable_fog() { record_stage_draw_state(3); }
 void stage_resource_enable_depth_writes() { record_stage_draw_state(4); }
 void stage_resource_disable_depth_writes() { record_stage_draw_state(5); }
 const ViewportState& stage_resource_viewport(std::int32_t) {
-    return source_camera_viewport;
+    return process_graphics.viewports[3];
 }
 
 void AnimationPoolOwner::select_view(std::int32_t value) {
@@ -283,7 +335,6 @@ void RenderMesh::initialize(float x, float y, float width, float height) {
     cpu<void>(0x0049d850, this, x, y, width, height);
 }
 void stage_vm_publish_camera(const ViewportState& camera) {
-    source_camera_viewport = camera;
     process_graphics.viewports[3] = camera;
 }
 
@@ -325,7 +376,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
 void stage_vm_interrupt_animations(StageResourceOwner& owner, std::uint32_t event) {
     owner.interrupt_animations(static_cast<std::int32_t>(event));
 }
-void stage_vm_set_clear_color(std::uint32_t value) { source_clear_color = value; }
+void stage_vm_set_clear_color(std::uint32_t value) { process_graphics.clear_color = value; }
 void stage_vm_set_primary_rotation_flag(std::uint32_t value) {
     process_stage_resource->set_primary_rotation_flag(value);
 }
@@ -394,9 +445,11 @@ int wmain(int argc, wchar_t** argv) {
         sprite_lookup[0] = 0xB8;
         std::memcpy(sprite_lookup + 1, &sprite_address, sizeof(sprite_address));
         sprite_lookup[5] = 0xC3;
-        auto* native_zero = reinterpret_cast<float*>(mapped_image_base + 0x16e0e8);
-        const float native_zero_original = *native_zero;
-        *native_zero = 200.0f;
+        th20::DiagnosticAllocator allocator;
+        th20::process_allocator = &allocator;
+        *reinterpret_cast<th20::DiagnosticAllocator**>(mapped_image_base + 0x1b8894) = &allocator;
+        patch_jump(0x00471210, reinterpret_cast<const void*>(&th20::stage_test_native_mesh_release));
+        patch_jump(0x004712D0, reinterpret_cast<const void*>(&th20::stage_test_native_mesh_allocate));
         // Isolate the mesh deformation body from RenderMesh initialization; the
         // source-side RenderMesh::initialize test seam is the same no-op.
         auto* mesh_initialize = reinterpret_cast<std::uint8_t*>(mapped_image_base + 0x9d850);
@@ -522,7 +575,7 @@ int wmain(int argc, wchar_t** argv) {
                 std::memcpy(primitive_animations.data(), primitive_before.data(), primitive_before.size());
                 owner.state_flags = initial_flags;
                 th20::test_view_index_owner.view_index_6c4 = initial_view_index;
-                source_clear_color = initial_color;
+                th20::process_graphics.clear_color = initial_color;
                 FloatingEnvironment::prepare();
                 state.execute_script();
 
@@ -544,7 +597,7 @@ int wmain(int argc, wchar_t** argv) {
                     why += " primitive animation array";
                 if (owner.state_flags != expected_flags) why += " rotation global";
                 if (th20::test_view_index_owner.view_index_6c4 != expected_view_index) why += " view index global";
-                if (source_clear_color != expected_color) why += " clear color global";
+                if (th20::process_graphics.clear_color != expected_color) why += " clear color global";
                 if (!why.empty()) {
                     ++failed;
                     if (failures.size() < 30) {
@@ -651,7 +704,7 @@ int wmain(int argc, wchar_t** argv) {
             std::array<std::uint8_t, sizeof(th20::ViewportState)> viewport_before{}, viewport_expected{};
             for (unsigned index = 0; index < viewport_before.size(); ++index)
                 viewport_before[index] = static_cast<std::uint8_t>(random());
-            std::memcpy(&th20::source_camera_viewport, viewport_before.data(), viewport_before.size());
+            std::memcpy(&th20::process_graphics.viewports[3], viewport_before.data(), viewport_before.size());
             std::memcpy(reinterpret_cast<void*>(mapped_image_base + 0x1c53fc),
                         viewport_before.data(), viewport_before.size());
             std::memcpy(owner_before.data(), &owner, sizeof(owner));
@@ -697,7 +750,7 @@ int wmain(int argc, wchar_t** argv) {
                 std::memcpy(position_storage, positions_before.data(), positions_before.size());
                 std::memcpy(strip_storage, strips_before.data(), strips_before.size());
                 std::memcpy(strip_animations.data(), strip_animations_before.data(), strip_animations_before.size());
-                std::memcpy(&th20::source_camera_viewport, viewport_before.data(), viewport_before.size());
+                std::memcpy(&th20::process_graphics.viewports[3], viewport_before.data(), viewport_before.size());
                 owner.state_flags = flags;
                 owner.fade_timer.previous = fade_time - 1;
                 owner.fade_timer.current = fade_time;
@@ -740,7 +793,7 @@ int wmain(int argc, wchar_t** argv) {
                 if (std::memcmp(strip_storage, strips_expected.data(), strips_expected.size()) != 0 ||
                     std::memcmp(strip_animations.data(), strip_animations_expected.data(), strip_animations_expected.size()) != 0)
                     why += " mesh strip publication";
-                if (std::memcmp(&th20::source_camera_viewport, viewport_expected.data(), viewport_expected.size()) != 0)
+                if (std::memcmp(&th20::process_graphics.viewports[3], viewport_expected.data(), viewport_expected.size()) != 0)
                     why += " Graphics::viewports[3]";
                 if (!why.empty()) {
                     ++failed;
@@ -967,17 +1020,12 @@ int wmain(int argc, wchar_t** argv) {
             object.parameters.bounds_center = position;
             object.parameters.bounds_extent = extent;
 
-            // The surrounding VM oracle uses 200 in this shared global to
-            // suppress unrelated geometry paths; restore the PE's real zero
-            // while this function's depth and edge clipping are compared.
-            *native_zero = native_zero_original;
             FloatingEnvironment::prepare();
             const auto expected = cpu<std::int32_t>(0x00473b20, &object,
                 &instance_offset, max_distance_squared, &viewport);
             FloatingEnvironment::prepare();
             const auto actual = object.is_outside_viewport(
                 instance_offset, max_distance_squared, viewport);
-            *native_zero = 200.0f;
             ++checks;
             ++groups["stage_object_viewport_culling"];
             if (expected != actual) {
@@ -993,7 +1041,6 @@ int wmain(int argc, wchar_t** argv) {
         };
         for (unsigned test = 0; test < 1024; ++test)
             compare_stage_object_culling(test);
-        *native_zero = 200.0f;
 
         {
             constexpr std::size_t sparse_extent = 0x07D42000u;
@@ -1228,8 +1275,6 @@ int wmain(int argc, wchar_t** argv) {
             th20::current_animation_pool =
                 reinterpret_cast<th20::AnimationPoolOwner*>(pool_storage);
 
-            const float saved_native_zero = *native_zero;
-            *native_zero = 0.0f;
             for (unsigned test = 0; test < 128; ++test) {
                 sprite.extent_48 = sprite_extents[test & 7u];
                 sprite.extent_4c = sprite_extents[(test + 3u) & 7u];
@@ -1250,7 +1295,6 @@ int wmain(int argc, wchar_t** argv) {
                 camera.vector_3c = {static_cast<float>(static_cast<int>(test % 7) - 3) * 0.01f,
                                     0.0f, 0.0f};
                 camera.viewport = {0, 0, 640, 480, 0.0f, 1.0f};
-                th20::source_camera_viewport = camera;
                 th20::process_graphics.viewports[3] = camera;
                 std::memcpy(reinterpret_cast<void*>(mapped_image_base + 0x1c53fc),
                             &camera, sizeof(camera));
@@ -1334,7 +1378,6 @@ int wmain(int argc, wchar_t** argv) {
                     }
                 }
             }
-            *native_zero = saved_native_zero;
             th20::current_animation_pool = previous_pool;
             *native_pool_slot = previous_native_pool;
             VirtualFree(pool_storage, 0, MEM_RELEASE);
@@ -1517,7 +1560,7 @@ int wmain(int argc, wchar_t** argv) {
             comma = true;
             report << th20::json_string(label) << ':' << count;
         }
-        report << "},\n  \"scope\":\"Original 0x4751B0 versus maintained StageBackgroundScriptState; original parent update 0x472100 with fade/flag gates, Graphics::viewports[3] publication, empty object table in the parent fixture, and eight Animation early returns; original mesh boss 0x4722E0 over two live 3x3 grids in both mesh modes with phase/amplitude/alpha/interior-Z/Timer updates (native RenderMesh::initialize deliberately suppressed); original object boss 0x4739E0 over 12 variable-size primitive fixtures (8/12/16-byte advances, negative sentinels, Animation::is_active, object-flag clearing and rotation lock); Matrix4 identity leaf 0x472840 (128 cases), Animation flag-clear leaf 0x472A10 (128 cases), and StageResourceObjectRecord viewport culling boss 0x473B20 (1024 cases with two independently implemented D3DX import test seams); AnimationPool stage-draw reset boss 0x4750A0 (128 sparse-memory cases across three committed pages); Animation Y-rotation getter/setter and X/Y scale setters 0x474D40/0x4504C0/0x4504F0/0x4777F0/0x4777C0 (raw payload comparisons); angle normalization 0x438540 (128 raw-float cases); inline Animation layer helper 0x474780 and StageResource object-layer draw boss 0x474880 (128 cases across matching signed layers 8/9/-1 and unmatched layers 7/-128/127/0, with 16 cull-distance values spanning signed zero, negative/positive finite thresholds, max/lowest finite, NaN, both infinities, subnormal and minimum-normal values, unknown positive primitive kinds 1/2/7/0x7fff, 8/12/16/20-byte record advances, negative sentinels -1/-2/INT16_MIN, and unused signed animation indices INT16_MAX/INT16_MIN/-1/0, animation-mode boundaries 0/3/4/5/7/8/9/23/24/25/127/255, object rotations, primitive scales and SpriteData extents spanning signed zero, finite signs, NaN, infinities, zero denominators and the smallest subnormal, comparing the complete native/source clip, fog, depth-write, viewport, AnimationPool draw and flush trace from the inline-animation prelude through final cleanup); camera modes 0..15; future-time interpolation; opcodes 1..22; unknown opcodes 23 and -1; opcode17 checks null-mesh reset with native allocation suppressed; opcode19 checks event writes and primitive/eight-inline traversal with Animation::update early-return gated; positive ANM binding, RenderMesh initialization/allocation/destruction, nontrivial Animation::update paths and full stage rendering remain outside this oracle\",\n  \"failure_examples\":[";
+        report << "},\n  \"scope\":\"Original 0x4751B0 versus maintained StageBackgroundScriptState; original parent update 0x472100 with fade/flag gates, Graphics::viewports[3] publication, empty object table in the parent fixture, and eight Animation early returns; original mesh boss 0x4722E0 over two live 3x3 grids in both mesh modes with phase/amplitude/alpha/interior-Z/Timer updates (native RenderMesh::initialize deliberately suppressed); original object boss 0x4739E0 over 12 variable-size primitive fixtures (8/12/16-byte advances, negative sentinels, Animation::is_active, object-flag clearing and rotation lock); Matrix4 identity leaf 0x472840 (128 cases), Animation flag-clear leaf 0x472A10 (128 cases), and StageResourceObjectRecord viewport culling boss 0x473B20 (1024 cases with two independently implemented D3DX import test seams); AnimationPool stage-draw reset boss 0x4750A0 (128 sparse-memory cases across three committed pages); Animation Y-rotation getter/setter and X/Y scale setters 0x474D40/0x4504C0/0x4504F0/0x4777F0/0x4777C0 (raw payload comparisons); angle normalization 0x438540 (128 raw-float cases); inline Animation layer helper 0x474780 and StageResource object-layer draw boss 0x474880 (128 cases across matching signed layers 8/9/-1 and unmatched layers 7/-128/127/0, with 16 cull-distance values spanning signed zero, negative/positive finite thresholds, max/lowest finite, NaN, both infinities, subnormal and minimum-normal values, unknown positive primitive kinds 1/2/7/0x7fff, 8/12/16/20-byte record advances, negative sentinels -1/-2/INT16_MIN, and unused signed animation indices INT16_MAX/INT16_MIN/-1/0, animation-mode boundaries 0/3/4/5/7/8/9/23/24/25/127/255, object rotations, primitive scales and SpriteData extents spanning signed zero, finite signs, NaN, infinities, zero denominators and the smallest subnormal, comparing the complete native/source clip, fog, depth-write, viewport, AnimationPool draw and flush trace from the inline-animation prelude through final cleanup); camera modes 0..15; future-time interpolation; opcodes 1..22; unknown opcodes 23 and -1; opcode17 checks null-mesh reset with matching allocation-call seams returning null; opcode19 checks event writes and primitive/eight-inline traversal with Animation::update early-return gated; positive ANM binding, RenderMesh initialization/allocation/destruction, nontrivial Animation::update paths and full stage rendering remain outside this oracle\",\n  \"failure_examples\":[";
         for (unsigned index = 0; index < failures.size(); ++index) {
             if (index) report << ',';
             report << th20::json_string(failures[index]);

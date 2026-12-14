@@ -10,7 +10,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from project import ROOT, attest_compiler
+from project import ROOT, attest_compiler, source_tree_paths, verify_build_receipt
 
 
 def digest_bundle(paths: list[Path]) -> str:
@@ -38,7 +38,6 @@ def main() -> int:
         "/DTH20_NATIVE_CORE_SHA256=\"unused\"",
         "/I" + module.wine_path(ROOT / "_reference/Touhou20/include"),
         "/I" + module.wine_path(ROOT / "_reference/Touhou20/native_recovered"),
-        "/I" + module.wine_path(ROOT / ".tools/dxsdk-d3dx/include"),
     ]
     sources = [
         ROOT / "tests/stage_resource_vm_cpu_compare.cpp",
@@ -55,6 +54,11 @@ def main() -> int:
         ROOT / "src/AnimationIsActive.cpp",
         ROOT / "src/AnimationObjectDrawLeaves.cpp",
         ROOT / "src/StageResourceObjectVisibility.cpp",
+        ROOT / "src/AnimationDepthMath.cpp",
+        ROOT / "src/TaskInfoConstruction.cpp",
+        ROOT / "src/DiagnosticAllocator.cpp",
+        ROOT / "src/DebugMemoryResource.cpp",
+        ROOT / "src/LockRegistry.cpp",
         ROOT / "src/Graphics.cpp",
         ROOT / "src/Configuration.cpp",
         ROOT / "src/ConfigurationValue.cpp",
@@ -84,12 +88,20 @@ def main() -> int:
     output_dir = ROOT / "build/gpt-web-stage-resource/cpu-compare"
     output_dir.mkdir(parents=True, exist_ok=True)
     objects = []
-    for index, source in enumerate(sources):
-        output = output_dir / f"{index:02d}-{source.stem}.obj"
-        module.compile_probe(source, output, profile)
+    lock, vc = attest_compiler()
+    compiler_hash = lock["files"]["bin/HostX64/x86/cl.exe"]
+    source_paths = source_tree_paths()
+    for source in sources:
+        output = output_dir / f"{source.stem}.obj"
+        unit = {"source": str(source), "object": str(output), "profile": profile}
+        try:
+            verify_build_receipt(unit, compiler_hash=compiler_hash, source_paths=source_paths)
+        except (OSError, ValueError):
+            module.compile_probe(source, output, profile)
+        else:
+            print(f"Reusing verified COFF: {output.relative_to(ROOT)}")
         objects.append(output)
 
-    lock, vc = attest_compiler()
     env = module.compiler_environment()
     executable = output_dir / "stage-resource-vm-cpu-compare.exe"
     report = output_dir / "stage-resource-vm-cpu-report.json"
