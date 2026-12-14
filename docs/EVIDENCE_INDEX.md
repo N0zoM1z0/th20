@@ -7,7 +7,18 @@ investigations preserve their **original dated checkpoint observations**;
 earlier `NONEXACT`, missing-source, object-count or scope claims are
 not current facts when newer canonical units supersede them.
 
-## Start here: current state and remaining Bosses
+## Start here: current state and remaining bosses
+
+- [Remaining authored functions](RE_OPEN_BOSS_BACKLOG.md): the live bounded
+  work queue and compiler/evidence blockers.
+- [StageResource object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md):
+  locally exact draw and cursor, separate early render frontier and Factory status.
+- [Animation-list sentinel composition](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md):
+  three exact list leaves and native caller closure.
+- [Sound notification worker](SOUND_NOTIFICATION_WORKER244_EXACT.md):
+  244-byte worker exact with genuine local state.
+- [Ribbon and Polygon container recovery](RIBBON_POLYGON_NATIVE_CONTAINER_RECONSTRUCTION.md):
+  actual fixed arrays, packed color and standard-library fill bodies.
 
 - [Trophy notification task](TROPHY_TASK.md): typed native task, award persistence, deque, initialization and complete 564-byte update.
 

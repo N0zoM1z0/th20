@@ -1,41 +1,54 @@
-# TH20 — open reconstruction frontiers
+# TH20 — remaining authored reconstruction work
 
-Use the [handoff](RE_HANDOFF.md) for the next bounded checkpoint and the
-[canonical ledgers](../config/matches.csv) for accepted coverage. The evidence
-notes below retain earlier experiments; their old status statements may have
-been superseded.
+This is the current bounded work queue, not a historical list of every prior
+frontier. All twelve rows already have maintained C++ source. None has an
+authored exact match unit. The live source of truth is `config/functions.csv`,
+`config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
-## Large open functions
+    scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
 
-| Native function | Current frontier |
-| --- | --- |
-| PlayerShot initializer `0x00504E90`, 2,949 bytes | The maintained 2,972-byte contribution including its switch table agrees outside relocation fields. The typed callback prefixes are integrated. Independent bindings for the zero-only callback table and the origin vector remain open. [Initializer evidence](PLAYER_SHOT_INITIALIZATION_FRONTIER.md). |
-| Stage early background draw `0x00472D10`, 1,063 bytes | The current candidate has one extra compiler NOP at `+0x203`; the documented 280 native instructions and 61 relocation roles otherwise align. See `src/StageResourceRenderPasses.cpp` and the [boundary ledger](../config/functions.csv). |
+## Open physical functions
 
-## Related smaller frontiers
+| Address | Bytes | Maintained source | Actual blocker |
+| --- | ---: | --- | --- |
+| 0x00504E90 | 2949 | `PlayerShotInitialize.cpp` | Complete 2,972-byte contribution, including the switch table, agrees diagnostically. Auxiliary zero-only callback table and shared origin-vector identity require independent proof. [Extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md); [source](PLAYER_SHOT_INITIALIZATION_SOURCE.md). |
+| 0x00472D10 | 1063 | `StageResourceRenderPasses.cpp` | 1,064-byte candidate; extra compiler NOP at +0x203 after the first Clear. Other 280 instruction heads and 61 relocation roles align. Scope and branch-exit experiments did not remove it. |
+| 0x0041C730 | 697 | `GraphicsDeviceStartup.cpp` | Complete body length; seven differing stack displacement bytes at +0x198/+0x21B/+0x234/+0x274/+0x27F/+0x282/+0x285. The refresh-rate and COM-call temporary allocation order remains unresolved. |
+| 0x004B9740 | 626 | `FrontInfDialogueCommand626.cpp` | Natural 623-byte candidate omits native WAIT/FNINIT. Thirty relocation roles agree. Do not add assembly or treat an omitted x87 reset as exact. [Front dialogue](FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md). |
+| 0x0044ADD0 | 586 | `AnimationRendererCenteredText586.cpp` | Full-length candidate; native advance/strlen ordering and SSE spill schedule still differ. [Centered text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md). |
+| 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). |
+| 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
+| 0x005117E0 | 135 | `StoneEnemyControllerLifetime.cpp` | 141-byte factory uses memset rather than native compiler preclear; list composition alone did not resolve the initialization ABI. [Stone creation](STONE_CONTROLLER_CREATION.md). |
+| 0x0045FAA0 | 104 | `AnimationPolygonMotionCall104.cpp` | 102-byte candidate; ESI lifetime across point-array data() call. Prior pointer/index/language variants do not reproduce native 104B. |
+| 0x00512F60 | 69 | `StoneEnemyRecord.cpp` | Real EnemyID value-parameter construction and caller staging must agree with the exact 41,967-byte Enemy dispatcher. [Residual controls](RESIDUAL_EXACT_COMPILER_CONTROLS.md). |
+| 0x004C7FD0 | 67 | `LaserRuntimeState.cpp` | 57-byte factory omits compiler preclear. Either pointer hypothesis at +0x30 or +0x34 matches, but no independent field identity chooses one. [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md). |
+| 0x004AADB0 | 61 | `StoneEnemyRecordUpdate.cpp` | Full ordinary bytes match; independent identity of the zero-vector fallback is unresolved. [Position leaves](ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md). |
+| **Total** | **7208** | | **12 game-authored nonexact functions** |
 
-- [ASCII text render](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md), 578 bytes,
-  and [centered narrow text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md),
-  586 bytes, retain float conversion and ordering differences. The
-  [294-byte submit](ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md) is exact.
-- [Ascii SDK copy chain](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) and
-  [PMR glyph offset growth](GLYPH_OFFSET_PMR_FIVE_PARENTS_NATIVE_FRONTIER.md)
-  remain separate from the accepted queue, glyph core and compositing functions.
-- [Renderer list constructor and reset](ANIMATION_RENDERER_LIST_HELPERS_40_42_NATIVE_FRONTIER.md)
-  remain open despite both list-update parents matching. Three
-  [Vector2 array constructors](ANIMATION_VECTOR2_ARRAY_60_64_61_NOEXCEPT_FRONTIER.md)
-  still need the proper shared ABI without regressing existing consumers.
+All extents are physical game bodies, not necessarily entire COFF contributions.
+The four formerly missing source-present registrations were reconciled from
+the maintained definitions; no match credit was added.
 
-## Already closed
+## Recommended next investigations
 
-Do not reopen these on the strength of older frontier descriptions:
-[Enemy integer operand reader](ENEMY_ECL_VARIABLE_READ_FRONTIER.md),
-[Dialogue VM](DIALOGUE_EXECUTE_FRAME_FRONTIER.md),
-[Enemy mesh deformation](ENEMY_MESH_LIFETIME_RECONSTRUCTION.md#whole-deformation-exact-closure),
-[Player state frame](PLAYER_STATE4043_NATIVE_FRONTIER.md#complete-ordinary-coff-resolution),
-[Window D3D9 reset-state initializer](WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md#exact-closure),
-[particle-grid update](ANIMATION_PARTICLE_GRID_UPDATE_2884_TYPED_OWNER_SOURCE_FRONTIER.md),
-[Renderer ANM group parser](ANIMATION_FILE_GROUP336_NATIVE_FRONTIER.md),
-[Front frame](FRONT_FRAME_EXACT.md) (the 6,073-byte function formerly described
-as a Card battle controller), and [Enemy damage frame](ENEMY_DAMAGE_FRAME_FRONTIER.md).
-For other exact roots, use the [evidence index](EVIDENCE_INDEX.md).
+For the Graphics and text roots, prefer genuine local/object or expression
+models over repeated equivalent spelling experiments. The Sound worker's
+two-field local state and Animation-list sentinel composition are successful
+examples of correcting the actual source model. For PlayerShot and EnemyID,
+seek independent producer/consumer evidence; do not solve a compared
+relocation to choose an otherwise indistinguishable zero object.
+
+The final eight-byte origin-review entry at 0x0040B280 is separate from the
+twelve authored gaps; see [final shared roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
+The [Ascii SDK copy chain](ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) and
+[glyph PMR helpers](GLYPH_OFFSET_PMR_FIVE_PARENTS_NATIVE_FRONTIER.md) are
+library/compiler frontiers, not additional authored gaps.
+
+## Closed checkpoints
+
+Do not use old NONEXACT notes to reopen the exact Animation VM, Animation Draw,
+Enemy ECL dispatch, Bullet commands, Dialogue VM, Player state frame, Enemy
+damage frame, particle grid, or Front frame. The [list sentinel leaves](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md),
+three Vector2 array constructor units, and [Sound worker](SOUND_NOTIFICATION_WORKER244_EXACT.md)
+also supersede the earlier open claims. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
+remains locally exact. Factory acceptance and whole-game linkage remain separate.
