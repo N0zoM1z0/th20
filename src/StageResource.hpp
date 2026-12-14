@@ -181,20 +181,27 @@ static_assert(offsetof(StageResourceInstructionHeader, size) == 6);
 
 // Each opcode determines the number of operand words it consumes.
 // Model that extent rather than indexing beyond a one-element array.
+// Each four-byte operand independently carries an integer, a real value or
+// four byte lanes (for example, packed fog color).
+union StageResourceOperand {
+    std::int32_t integer;
+    float real;
+    std::uint8_t bytes[4];
+};
+static_assert(sizeof(StageResourceOperand) == 4);
+static_assert(alignof(StageResourceOperand) == alignof(std::int32_t));
+static_assert(std::is_trivially_copyable_v<StageResourceOperand>);
+
 template<std::size_t WordCount>
 struct StageResourceInstruction : StageResourceInstructionHeader {
-    union {
-        std::int32_t arguments[WordCount];
-        float real_arguments[WordCount];
-        std::uint8_t byte_arguments[WordCount * 4];
-    };
+    StageResourceOperand operands[WordCount];
 };
 static_assert(sizeof(StageResourceInstruction<1>) == 12);
 static_assert(sizeof(StageResourceInstruction<2>) == 16);
 static_assert(sizeof(StageResourceInstruction<3>) == 20);
 static_assert(sizeof(StageResourceInstruction<5>) == 28);
 static_assert(sizeof(StageResourceInstruction<11>) == 52);
-static_assert(offsetof(StageResourceInstruction<1>, arguments) == 8);
+static_assert(offsetof(StageResourceInstruction<1>, operands) == 8);
 
 // Inline animation layers, cull distance and the two owned mesh slots.
 struct StageBackgroundScriptScalars {

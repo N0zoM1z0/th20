@@ -9,7 +9,7 @@ void StageResourceOwner::select_record(std::int32_t identifier) {
     const auto* current = instructions;
     while (current->time >= 0) {
         if (current->opcode == 0x10 &&
-            static_cast<const StageResourceInstruction<1>*>(current)->arguments[0] == identifier) {
+            static_cast<const StageResourceInstruction<1>*>(current)->operands[0].integer == identifier) {
             script_state.instruction_offset = static_cast<std::uint32_t>(
                 reinterpret_cast<std::uintptr_t>(current) -
                 reinterpret_cast<std::uintptr_t>(instructions));

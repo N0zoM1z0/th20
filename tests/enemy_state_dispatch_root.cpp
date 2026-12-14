@@ -842,8 +842,8 @@ int main() {
     // opcode/argument. It publishes the byte cursor before assigning the
     // ScriptState Timer from the instruction's leading time word.
     {
-        const StageResourceInstruction<1> first{{17, 0x11, 12}, {100}};
-        const StageResourceInstruction<1> second{{23, 0x10, 12}, {200}};
+        const StageResourceInstruction<1> first{{17, 0x11, 12}, {{100}}};
+        const StageResourceInstruction<1> second{{23, 0x10, 12}, {{200}}};
         const StageResourceInstructionHeader sentinel{-1, 0, 0};
         alignas(StageResourceInstructionHeader) std::array<std::byte,32> records{};
         std::memcpy(records.data(), &first, sizeof(first));
