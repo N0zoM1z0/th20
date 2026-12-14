@@ -49,7 +49,7 @@ std::int32_t StageResourceOwner::load_background_file(const char* filename) {
     instructions = stage_file_pointer(instructions, reinterpret_cast<const void*>(file->script_offset + reinterpret_cast<std::uintptr_t>(file)));
     for (std::int32_t index = 0; index < file->object_count; ++index) {
         objects[index].object = reinterpret_cast<StageResourceObjectRecord*>(
-            static_cast<std::uintptr_t>(objects[index].file_offset) + reinterpret_cast<std::uintptr_t>(file));
+            static_cast<std::uintptr_t>(objects[index].file_offset.value) + reinterpret_cast<std::uintptr_t>(file));
     }
 
     primitive_animations = static_cast<Animation*>(process_allocator->allocate_bytes(

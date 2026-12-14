@@ -74,14 +74,23 @@ static_assert(offsetof(StageResourceObjectRecord, parameters) == 0x04);
 // A serialized object-table slot changes representation exactly once during
 // loading: file_offset is active after the resource copy, then the loader's
 // assignment starts the object pointer member lifetime. Later passes use object.
+struct StageResourceObjectFileOffset {
+    std::uint32_t value;
+};
+static_assert(sizeof(StageResourceObjectFileOffset) == sizeof(std::uint32_t));
+static_assert(alignof(StageResourceObjectFileOffset) == alignof(std::uint32_t));
+static_assert(offsetof(StageResourceObjectFileOffset, value) == 0x00);
+static_assert(std::is_aggregate_v<StageResourceObjectFileOffset>);
+static_assert(std::is_trivially_copyable_v<StageResourceObjectFileOffset>);
+
 union StageResourceObjectTableEntry {
-    std::uint32_t file_offset;
+    StageResourceObjectFileOffset file_offset;
     StageResourceObjectRecord* object;
 };
-static_assert(sizeof(StageResourceObjectRecord*) == sizeof(std::uint32_t));
-static_assert(alignof(StageResourceObjectRecord*) == alignof(std::uint32_t));
-static_assert(sizeof(StageResourceObjectTableEntry) == sizeof(std::uint32_t));
-static_assert(alignof(StageResourceObjectTableEntry) == alignof(std::uint32_t));
+static_assert(sizeof(StageResourceObjectRecord*) == sizeof(StageResourceObjectFileOffset));
+static_assert(alignof(StageResourceObjectRecord*) == alignof(StageResourceObjectFileOffset));
+static_assert(sizeof(StageResourceObjectTableEntry) == sizeof(StageResourceObjectFileOffset));
+static_assert(alignof(StageResourceObjectTableEntry) == alignof(StageResourceObjectFileOffset));
 static_assert(offsetof(StageResourceObjectTableEntry, file_offset) == 0x00);
 static_assert(offsetof(StageResourceObjectTableEntry, object) == 0x00);
 static_assert(std::is_aggregate_v<StageResourceObjectTableEntry>);
