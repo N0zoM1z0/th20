@@ -1,4 +1,5 @@
 #include "StageResource.hpp"
+#include "StageResourceCursor.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -9,14 +10,6 @@
 #include <cstdint>
 
 namespace th20 {
-// The typed instruction advance folds with the native primitive byte-stride
-// helper at 0x00471160; it never dereferences the variable-length record.
-const StageResourceInstructionHeader* advance_stage_instruction(
-    const StageResourceInstructionHeader* instruction, std::int32_t size) {
-    return reinterpret_cast<const StageResourceInstructionHeader*>(
-        reinterpret_cast<const std::byte*>(instruction) + size);
-}
-
 extern const float native_zero_56e0e8;
 extern const float native_pi_56e0f0;
 extern const float native_one, native_two, native_six_56f00c;
@@ -35,7 +28,7 @@ extern template void DiagnosticAllocator::release_referenced_object<RenderMesh>(
 
 std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
     const StageResourceInstructionHeader* instruction =
-        advance_stage_instruction(owner->instructions, instruction_offset);
+        advance_stage_record(owner->instructions, instruction_offset);
     while (instruction->time <= static_cast<std::int32_t>(timer)) {
         switch (instruction->opcode) {
         case 15: break;
@@ -45,7 +38,7 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
         case 1:
             timer = instruction->arguments[1];
             instruction_offset = instruction->arguments[0];
-            instruction = advance_stage_instruction(owner->instructions, instruction_offset);
+            instruction = advance_stage_record(owner->instructions, instruction_offset);
             continue;
         case 2:
             camera.final_vector = camera.vector_00;
@@ -209,7 +202,7 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             break;
         }
         instruction_offset += static_cast<std::int32_t>(instruction->size);
-        instruction = advance_stage_instruction(owner->instructions, instruction_offset);
+        instruction = advance_stage_record(owner->instructions, instruction_offset);
     }
     timer++;
 

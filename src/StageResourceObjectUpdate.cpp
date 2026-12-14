@@ -1,4 +1,5 @@
 #include "StageResource.hpp"
+#include "StageResourceCursor.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "Angle.hpp"
 #include <cstddef>
@@ -6,8 +7,6 @@
 
 namespace th20 {
 extern const float native_zero_56e0e8;
-StageResourcePrimitiveHeader* __cdecl advance_stage_resource_primitive(
-    StageResourcePrimitiveHeader* primitive, std::int32_t size);
 
 std::int32_t __fastcall StageResourceOwner::update_objects() {
     for (std::int32_t object_index = 0; object_index < file->object_count;
@@ -25,7 +24,7 @@ std::int32_t __fastcall StageResourceOwner::update_objects() {
                 current_animation_pool->update_animation(animation);
                 if (animation->is_active())
                     ++active_animations;
-                primitive = advance_stage_resource_primitive(primitive, primitive->size);
+                primitive = advance_stage_record(primitive, primitive->size);
             }
             if (active_animations == 0)
                 object->flags &= ~StageResourceObjectRecord::has_active_animations_mask;

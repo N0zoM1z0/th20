@@ -3733,7 +3733,7 @@ std::__pow5bits [0x004FE7E0]
 std::__d2d [0x004FD000]
 std::__f2d [0x004FDB80]
 EndingInf::finished
-th20::advance_stage_resource_primitive
+th20::advance_stage_record<StageResourcePrimitiveHeader>
 th20::Bullet::position_ref
 th20::AnimationPool::end
 th20::Animation::rotation_y_value

@@ -1,4 +1,5 @@
 #include "StageResource.hpp"
+#include "StageResourceCursor.hpp"
 #include "AnimationFile.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "FunctionChainController.hpp"
@@ -9,8 +10,6 @@
 
 namespace th20 {
 extern void* native_scene_task_5c06a0;
-extern StageResourcePrimitiveHeader* __cdecl advance_stage_resource_primitive(
-    StageResourcePrimitiveHeader*, std::int32_t);
 extern template void DiagnosticAllocator::release_referenced_object<RenderMesh>(RenderMesh* const&);
 
 StageOverlayColor::StageOverlayColor() noexcept : packed(0) {}
@@ -92,7 +91,7 @@ void StageResourceOwner::enable() {
             animation_file_value->bind_animation(&primitive_animations[animation_index], primitive->script_index);
             primitive->animation_index = static_cast<std::int16_t>(animation_index);
             ++animation_index;
-            primitive = advance_stage_resource_primitive(primitive, primitive->size);
+            primitive = advance_stage_record(primitive, primitive->size);
         }
     }
     script_state.instruction_offset = 0;

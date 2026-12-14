@@ -34773,7 +34773,7 @@ relocations = [
   { offset = 0x3A8, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x3AD, type = "REL32", symbol = "?draw@AnimationPoolOwner@th20@@QAEHPAVAnimation@2@@Z", target = 0x00443880 },
   { offset = 0x3C3, type = "REL32", symbol = "?set_rotation_y_forward@Animation@th20@@QAEXM@Z", target = 0x004504C0 },
-  { offset = 0x3E9, type = "REL32", symbol = "?advance_stage_resource_primitive@th20@@YAPAUStageResourcePrimitiveHeader@1@PAU21@H@Z", target = 0x00471160 },
+  { offset = 0x3E9, type = "REL32", symbol = "??$advance_stage_record@UStageResourcePrimitiveHeader@th20@@@th20@@YAPAUStageResourcePrimitiveHeader@0@PAU10@H@Z", target = 0x00471160 },
   { offset = 0x42E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x433, type = "REL32", symbol = "?graphics_disable_depth_writes@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDF80 },
   { offset = 0x439, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
@@ -34788,8 +34788,8 @@ relocations = [
 source = "src/StageResourceObjectDraw.cpp"
 object = "build/gpt61-player-state-canonical/StageResourceObjectDraw.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::advance_stage_resource_primitive"]
-symbol = "?advance_stage_resource_primitive@th20@@YAPAUStageResourcePrimitiveHeader@1@PAU21@H@Z"
+functions = ["th20::advance_stage_record<StageResourcePrimitiveHeader>"]
+symbol = "??$advance_stage_record@UStageResourcePrimitiveHeader@th20@@@th20@@YAPAUStageResourcePrimitiveHeader@0@PAU10@H@Z"
 target_address = 0x00471160
 size = 11
 relocations = [
@@ -56660,7 +56660,7 @@ relocations = [
   { offset = 0x8B, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x90, type = "REL32", symbol = "?update_animation@AnimationPoolOwner@th20@@QAEHPAVAnimation@2@@Z", target = 0x00435500 },
   { offset = 0x99, type = "REL32", symbol = "?is_active@Animation@th20@@QBE_NXZ", target = 0x00474DD0 },
-  { offset = 0xBA, type = "REL32", symbol = "?advance_stage_resource_primitive@th20@@YAPAUStageResourcePrimitiveHeader@1@PAU21@H@Z", target = 0x00471160 },
+  { offset = 0xBA, type = "REL32", symbol = "??$advance_stage_record@UStageResourcePrimitiveHeader@th20@@@th20@@YAPAUStageResourcePrimitiveHeader@0@PAU10@H@Z", target = 0x00471160 },
   { offset = 0xE7, type = "DIR32", symbol = "?native_zero_56e0e8@th20@@3MB", target = 0x0056E0E8 },
   { offset = 0x119, type = "REL32", symbol = "?normalize_angle@th20@@YAMM@Z", target = 0x00438540 },
 ]
@@ -56944,7 +56944,7 @@ relocations = [
   { offset = 0x1B, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x29, type = "REL32", symbol = "?enable@FunctionChainNode@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0xB6, type = "REL32", symbol = "?bind_animation@AnimationFile@th20@@QAEXPAVAnimation@2@H@Z", target = 0x00438380 },
-  { offset = 0xDB, type = "REL32", symbol = "?advance_stage_resource_primitive@th20@@YAPAUStageResourcePrimitiveHeader@1@PAU21@H@Z", target = 0x00471160 },
+  { offset = 0xDB, type = "REL32", symbol = "??$advance_stage_record@UStageResourcePrimitiveHeader@th20@@@th20@@YAPAUStageResourcePrimitiveHeader@0@PAU10@H@Z", target = 0x00471160 },
 ]
 
 [units.stage_resource_scalar_deleting_destructor]
@@ -57003,11 +57003,11 @@ size = 8572
 compare_size = 8716
 relocations = [
   { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x30, type = "REL32", symbol = "?advance_stage_instruction@th20@@YAPBUStageResourceInstructionHeader@1@PBU21@H@Z", target = 0x00471160 },
+  { offset = 0x30, type = "REL32", symbol = "??$advance_stage_record@$$CBUStageResourceInstructionHeader@th20@@@th20@@YAPBUStageResourceInstructionHeader@0@PBU10@H@Z", target = 0x00471160 },
   { offset = 0x3E, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
   { offset = 0x67, type = "DIR32", symbol = "$LN87", target = 0x0047732C },
   { offset = 0x93, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
-  { offset = 0xC4, type = "REL32", symbol = "?advance_stage_instruction@th20@@YAPBUStageResourceInstructionHeader@1@PBU21@H@Z", target = 0x00471160 },
+  { offset = 0xC4, type = "REL32", symbol = "??$advance_stage_record@$$CBUStageResourceInstructionHeader@th20@@@th20@@YAPBUStageResourceInstructionHeader@0@PBU10@H@Z", target = 0x00471160 },
   { offset = 0x162, type = "REL32", symbol = "??GVector3@th20@@QBE?AU01@ABU01@@Z", target = 0x00429440 },
   { offset = 0x1A4, type = "REL32", symbol = "?set_duration@?$Interpolation@UVector3@th20@@@th20@@QAEXH@Z", target = 0x00438E70 },
   { offset = 0x1C7, type = "REL32", symbol = "?set_mode@?$Interpolation@UVector3@th20@@@th20@@QAEHH@Z", target = 0x004394F0 },
@@ -57081,7 +57081,7 @@ relocations = [
   { offset = 0xEA7, type = "REL32", symbol = "?interrupt_animations@StageResourceOwner@th20@@QAEXH@Z", target = 0x00477480 },
   { offset = 0xEC0, type = "DIR32", symbol = "?process_stage_resource@th20@@3PAVStageResourceOwner@1@A", target = 0x005C069C },
   { offset = 0xEC5, type = "REL32", symbol = "?set_primary_rotation_flag@StageResourceOwner@th20@@QAEXI@Z", target = 0x00477790 },
-  { offset = 0xEF5, type = "REL32", symbol = "?advance_stage_instruction@th20@@YAPBUStageResourceInstructionHeader@1@PBU21@H@Z", target = 0x00471160 },
+  { offset = 0xEF5, type = "REL32", symbol = "??$advance_stage_record@$$CBUStageResourceInstructionHeader@th20@@@th20@@YAPBUStageResourceInstructionHeader@0@PBU10@H@Z", target = 0x00471160 },
   { offset = 0xF16, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0xF22, type = "REL32", symbol = "?duration_value@?$Interpolation@UVector3@th20@@@th20@@QBEHXZ", target = 0x00438500 },
   { offset = 0xF44, type = "REL32", symbol = "?sample@?$Interpolation@UVector3@th20@@@th20@@QAE?AUVector3@2@XZ", target = 0x0042AD80 },
