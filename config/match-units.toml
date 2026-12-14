@@ -294,24 +294,24 @@ relocations = []
 
 # REF-001: natural C++20 /Od emission; this profile is local to these sources.
 [units.random_step]
-source = "src/Random.cpp"
-object = "build/core141-canonical/Random.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
-functions = ["th20::random_step"]
-symbol = "?random_step@th20@@YAII@Z"
+source = "src/GameRandomStream.cpp"
+object = "build/core145-canonical/GameRandomStream.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/sdl"]
+functions = ["std::_Next_linear_congruential_value<minstd_rand>"]
+symbol = "??$_Next_linear_congruential_value@I$0LMIP@$0A@$0HPPPPPPP@@std@@YAII@Z"
 target_address = 0x00422CB0
 size = 133
 relocations = [{ offset = 0x20, type = "REL32", symbol = "__aullshr", target = 0x00542E90 }]
 
 [units.random_next]
-source = "src/Random.cpp"
-object = "build/core141-canonical/Random.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise"]
-functions = ["th20::RandomState::next"]
-symbol = "?next@RandomState@th20@@QAEIXZ"
+source = "src/GameRandomStream.cpp"
+object = "build/core145-canonical/GameRandomStream.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc", "/Gd", "/sdl"]
+functions = ["std::minstd_rand::operator()"]
+symbol = "??R?$linear_congruential_engine@I$0LMIP@$0A@$0HPPPPPPP@@std@@QAEIXZ"
 target_address = 0x004235F0
 size = 35
-relocations = [{ offset = 0xE, type = "REL32", symbol = "?random_step@th20@@YAII@Z", target = 0x00422CB0 }]
+relocations = [{ offset = 0xE, type = "REL32", symbol = "??$_Next_linear_congruential_value@I$0LMIP@$0A@$0HPPPPPPP@@std@@YAII@Z", target = 0x00422CB0 }]
 
 [units.timer_reset]
 source = "src/Timer.cpp"
@@ -27908,7 +27908,7 @@ relocations = [
  { offset = 0x16, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
  { offset = 0x1B, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
  { offset = 0x24, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
- { offset = 0x2F, type = "REL32", symbol = "?next@RandomState@th20@@QAEIXZ", target = 0x004235F0 },
+ { offset = 0x2F, type = "REL32", symbol = "??R?$linear_congruential_engine@I$0LMIP@$0A@$0HPPPPPPP@@std@@QAEIXZ", target = 0x004235F0 },
  { offset = 0x46, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
  { offset = 0x54, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]

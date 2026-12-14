@@ -1,5 +1,5 @@
-th20::random_step
-th20::RandomState::next
+std::_Next_linear_congruential_value<minstd_rand>
+std::minstd_rand::operator()
 th20::Timer::reset
 th20::Timer::set
 th20::Timer::set_mode
