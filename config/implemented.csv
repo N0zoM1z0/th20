@@ -3795,3 +3795,7 @@ std::ranges::drop closure _Call
 "std::array<th20::Vector2,61>::array"
 "std::array<th20::Vector2,64>::array"
 th20::IntrusiveList<Animation>::IntrusiveList
+th20::NativeTextSubmitOwner::draw_44b020
+EnemyID::position
+th20::FrontInf::set_dialogue_command_4b9740
+th20::DiagnosticAllocator::allocate_object<LaserRuntimeState>

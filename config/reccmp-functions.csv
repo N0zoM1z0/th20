@@ -3797,3 +3797,6 @@ std::ranges::drop closure _Call,0x0045F050,function
 "std::array<th20::Vector2,61>::array",0x0045F260,function
 "std::array<th20::Vector2,64>::array",0x0045DE80,function
 th20::IntrusiveList<Animation>::IntrusiveList,0x00418A50,function
+EnemyID::position,0x004AADB0,function
+th20::FrontInf::set_dialogue_command_4b9740,0x004B9740,function
+th20::DiagnosticAllocator::allocate_object<LaserRuntimeState>,0x004C7FD0,function
