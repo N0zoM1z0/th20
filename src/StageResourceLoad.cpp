@@ -17,9 +17,10 @@ const char* stage_background_path(const char* filename) {
     return stage_background_path_buffer;
 }
 
-// The native loader calls a two-argument conversion for each
-// file-relative table. A type-deducing pointer helper accounts for its ABI;
-// all specializations return the address of the serialized table.
+// The native loader passes the previous table pointer and the rebased
+// address to the same two-argument, second-argument-returning body.
+// Its game-side template spelling is unknown; it shares the native body
+// with the SDK placement allocation operator, not necessarily its role.
 template<class T>
 T* stage_file_pointer(T*, const void* address) {
     return static_cast<T*>(const_cast<void*>(address));
@@ -42,8 +43,7 @@ std::int32_t StageResourceOwner::load_background_file(const char* filename) {
         return -1;
     }
 
-    objects = reinterpret_cast<StageResourceObjectTableEntry*>(
-        stage_file_pointer(reinterpret_cast<StageResourceObjectRecord**>(objects), &file[1]));
+    objects = stage_file_pointer(objects, &file[1]);
     instances = stage_file_pointer(instances, reinterpret_cast<const void*>(file->instance_offset + reinterpret_cast<std::uintptr_t>(file)));
     instructions = stage_file_pointer(instructions, reinterpret_cast<const void*>(file->script_offset + reinterpret_cast<std::uintptr_t>(file)));
     for (std::int32_t index = 0; index < file->object_count; ++index) {

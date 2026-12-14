@@ -56552,7 +56552,7 @@ relocations = [
   { offset = 0xDA, type = "DIR32", symbol = "$SG82415", target = 0x0056F91C },
   { offset = 0xDF, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
   { offset = 0xE4, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
-  { offset = 0x110, type = "REL32", symbol = "??$stage_file_pointer@PAUStageResourceObjectRecord@th20@@@th20@@YAPAPAUStageResourceObjectRecord@0@PAPAU10@PBX@Z", target = 0x0040E700 },
+  { offset = 0x110, type = "REL32", symbol = "??$stage_file_pointer@TStageResourceObjectTableEntry@th20@@@th20@@YAPATStageResourceObjectTableEntry@0@PAT10@PBX@Z", target = 0x0040E700 },
   { offset = 0x141, type = "REL32", symbol = "??$stage_file_pointer@UStageResourceInstanceRecord@th20@@@th20@@YAPAUStageResourceInstanceRecord@0@PAU10@PBX@Z", target = 0x0040E700 },
   { offset = 0x172, type = "REL32", symbol = "??$stage_file_pointer@$$CBUStageResourceInstructionHeader@th20@@@th20@@YAPBUStageResourceInstructionHeader@0@PBU10@PBX@Z", target = 0x0040E700 },
   { offset = 0x1CF, type = "DIR32", symbol = "$SG82416", target = 0x0056F954 },
