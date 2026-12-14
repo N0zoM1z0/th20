@@ -2,6 +2,7 @@
 // CORE/RECON-1091: WHOLE STRICT EXACT 439/439 native i386 game Boss.
 #include "NativeRendererSurfaceBlitView.hpp"
 #include "AnimationFile.hpp"
+#include "AnimationRendererStorage.hpp"
 #include <d3d9.h>
 #include <d3dx9tex.h>
 #include <array>
@@ -9,8 +10,7 @@
 namespace th20 {
 extern IDirect3DSurface9* source_texture_surface_5c4ee4;
 void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurfaceBlitCommand* command) {
-    auto& files=*reinterpret_cast<std::array<AnimationFile*,42>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x06000730);
+    auto& files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
     if (files[command->file_index]->textures[command->texture_index].texture == nullptr)
         return;
     flush_draws();
@@ -19,8 +19,7 @@ void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurface
     // This genuine surface-owner scope also restores the native /Od NOP
     // after the flush call; do not substitute a synthetic empty statement.
     {
-        auto& second_files=*reinterpret_cast<std::array<AnimationFile*,42>*>(
-            reinterpret_cast<std::uint8_t*>(this)+0x06000730);
+        auto& second_files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
         IDirect3DSurface9* surface;
         if (second_files[command->file_index]->textures[command->texture_index].texture
                 ->GetSurfaceLevel(0,&surface)!=D3D_OK)
@@ -34,8 +33,7 @@ void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurface
             surface->Release();
             return;
         }
-        auto& third_files=*reinterpret_cast<std::array<AnimationFile*,42>*>(
-            reinterpret_cast<std::uint8_t*>(this)+0x06000730);
+        auto& third_files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
         third_files[command->file_index]->textures[command->texture_index].texture->AddDirtyRect(nullptr);
         surface->Release();
     }
