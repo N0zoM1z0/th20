@@ -1,5 +1,9 @@
 # TH20 reconstruction handoff
 
+## Current locked source focus
+
+Continue [the StageResource object-layer draw boss](TH20_RECONSTRUCTION_FOCUS.md) at `0x00474880`; do not move to another function before a fresh accepted Factory replay. Its current source passes local strict replay at 1,119/1,119 bytes with 48/48 relocations, and the primitive-advance leaf passes at 11/11 bytes. The Factory replay worker currently accepts only `th04`, `th08`, `th09`, `th095`, `th10` and `th105`; `th20` is not registered, so Factory acceptance remains externally blocked.
+
 ## Current origin and callback checkpoint
 
 Origin/boundary review covers 7,108 of 7,109 physical entries. The
