@@ -43,6 +43,15 @@ changes the order. A source construct that 19.44 evaluates right-first
 (assignment, compound assignment or call arguments) would add stores or
 calls that the native does not have.
 
+Compiler version is unlikely to explain it. The companion `custom.exe` Rich
+header lists C++ objects from 19.44.35211 (the CRT/STL libraries are 35207),
+and it was linked one day before the game with the same 14.44 linker. A
+diagnostic-only compile with the 17.13 toolset (19.43.34808, from the pinned
+manifest via `.analysis/claude-alt-compile.py`) gives the same order and the
+same five differing bytes. Helpers marked `[[msvc::forceinline]]` or called
+under `[[msvc::forceinline_calls]]` are not inlined at `/Ob0`, although their
+right-to-left argument evaluation reproduces the native W-before-LEN prefix.
+
 ## Recommended next investigations
 
 For the text roots, prefer genuine local/object or expression
