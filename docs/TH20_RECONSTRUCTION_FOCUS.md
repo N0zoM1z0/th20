@@ -19,6 +19,12 @@ The primitive stream cursor is a StageResourcePrimitiveHeader* because unknown r
 
 ## Focused source experiments
 
+The type-0 primitive is now modeled as `StageResourcePrimitiveTransform : StageResourcePrimitiveHeader`, rather than a separate header member. This reflects the stream's actual tagged-record relationship: all records begin with the eight-byte signed header, while type 0 extends that prefix with `Vector3 position` and two scale floats. The loader allocates storage for the serialized resource and copies the file bytes with `std::memmove`; the derived payload remains an aggregate, trivially destructible and trivially copyable implicit-lifetime type. Compile-time checks pin its 0x1c size, Vector3 alignment, base relationship and payload offsets (+0x08/+0x14/+0x18). Only the type-0 switch arm performs the base-to-derived `static_cast`; unknown positive record kinds remain header-only and keep their signed-size advance. This change removes the source-level type-punning cast without changing native code generation.
+
+A reference alias for the type-0 payload was also tested, but it expands the complete COFF contribution to 1,134 bytes; the direct `static_cast` member accesses are retained because they preserve the exact 1,119-byte body.
+
+The affected header closure was replayed selectively across `StageResourceObjectDraw.cpp`, `StageResourceLoad.cpp`, `StageResourceObjectUpdate.cpp` and `StageResourceLifetime.cpp`: 13/13 configured units passed in four cold objects. The draw boss remains 1,119/1,119 bytes with 48/48 relocations, and the 11-byte primitive-advance leaf remains exact. No full-repository cold replay was run.
+
 The native caller graph has two shared render-pass entries: `0x00472A30` invokes this boss for layers 8, 9, 10 and 11, while `0x00472D10` invokes it for layers 0 through 7. Both callers converge on the same object-layer implementation, so culling, primitive traversal, state transitions and cleanup remain centralized in this boss. The two callers are listed by the repository-selected exploratory Ghidra function-context query; its attestation state was not checked, and their source names remain unresolved.
 
 The D3DX rotation matrix and the project `Matrix4` passed to `matrix_identity` share the native 4x4 storage shape. Compile-time assertions now pin both sizes and alignments and require both matrix storage views to begin at offset zero; the focused body remains byte-exact.
