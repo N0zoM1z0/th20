@@ -25,7 +25,7 @@ the maintained definitions; no match credit was added.
 For the text roots, prefer genuine local/object or expression
 models over repeated equivalent spelling experiments. The Sound worker's
 two-field local state and Animation-list sentinel composition are successful
-examples of correcting the actual source model. 
+examples of correcting the actual source model.
 
 The final eight-byte origin-review entry at 0x0040B280 is separate from the
 twelve authored gaps; see [final shared roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
