@@ -1,9 +1,5 @@
-// CORE/RECON-1173: the original unsigned-length correction data at 0x56CDD0
-// is now a typed const double[2] owner. The natural-C++ candidate keeps the
-// exact native call/data roles; current MSVC fuses one scalar load/multiply.
-// Original 578B native text rendering Boss — source-present, NONEXACT.
-// Current natural-C++ candidate is 574B/138 i386; it now names the original
-// unsigned conversion table directly. No ASM, padding, or target patching.
+// Complete native ASCII renderer; ordinary unsigned strlen conversion.
+// The 578-byte contribution retains five nonexact SSE operand bytes.
 #include "NativeAsciiTextDrawView.hpp"
 #include "AnimationTextFormat.hpp"
 #include "Animation.hpp"
@@ -20,7 +16,6 @@ namespace th20 {
 extern const float native_text_sizes_56c768[];
 extern const float native_double_56c8d0;
 extern const float native_one;
-extern const double native_unsigned_length_correction_56cdd0[2];
 NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
  Animation* animation,
  std::int32_t layer,std::uint32_t color,std::int32_t font,
@@ -43,18 +38,10 @@ NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
     transform.field_d=animation->base.field_3b4;
     animation->base.flags.bits_02.bit_10 = 1;
     auto shadow=static_cast<std::int32_t>((animation->base.flags.word_04>>10)&1);
-    // The signed cvtsi2sd plus sign-selected native correction table preserves
-    // the original unsigned byte-count conversion for the full uint32 range.
-    const float width_factor =
-        glyph_width*native_double_56c8d0-native_one;
-    const std::uint32_t byte_length = static_cast<std::uint32_t>(
-        std::strlen(formatted));
-    const double corrected_length =
-        static_cast<double>(static_cast<std::int32_t>(byte_length)) +
-        native_unsigned_length_correction_56cdd0[byte_length >> 31];
     std::int32_t x=static_cast<std::int32_t>(
         sprite->extent_4c -
-        (width_factor*static_cast<float>(corrected_length))/native_double_56c8d0);
+        ((glyph_width*native_double_56c8d0-native_one) *
+         static_cast<float>(std::strlen(formatted))) / native_double_56c8d0);
     auto* texture=reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite(sprite->texture_id);
     return this->submit_text_44fff0(
        texture,sprite,x,layer,color,formatted,

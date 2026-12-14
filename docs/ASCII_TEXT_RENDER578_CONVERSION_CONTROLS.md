@@ -1,3 +1,10 @@
+**Superseding checkpoint:** The maintained source now uses the direct
+unsigned conversion. Both precise and strict compiler controls emit 578
+bytes with five SSE operand-byte differences. The current candidate
+verifier checks the complete extent, exact relocation positions, and the
+actual compiler-generated 16-byte constant. The earlier 574-byte baseline
+described below is historical.
+
 # ASCII text conversion controls and call-role validation
 
 The current `AsciiTextRender578.cpp` still compiles to **574B / 138

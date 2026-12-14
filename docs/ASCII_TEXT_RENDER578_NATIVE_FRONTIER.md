@@ -1,13 +1,13 @@
-**Current source:** The maintained candidate is **574B / 138 instructions**,
-with all eleven original call roles and eight data roles. It explicitly owns
-the original unsigned-length correction table at `0x0056CDD0`, containing
-`{0.0, 4294967296.0}`. The native 578B body still differs in width-spill
-scheduling and a separate scalar load/register multiply. It remains NONEXACT.
-
-[2026-11-26 conversion controls and verifier fix](ASCII_TEXT_RENDER578_CONVERSION_CONTROLS.md)
-record the failed comma, double-cast, assigned-double and strict-FP controls.
-The call-role checker now rejects foreign symbols using complete prefixes.
-Earlier source states below are historical.
+**Current source:** The maintained candidate now uses the natural unsigned
+`std::strlen` conversion in the width expression. Under the locked MSVC x86
+C++20 precise profile it emits **578 bytes / 139 instructions**, with all
+11 call and eight data relocation positions aligned to the native body.
+The emitted 16-byte correction constant is independently checked against
+the original two doubles at 0x0056CDD0. Exactly five ordinary bytes differ
+at +0x16D, +0x171, +0x17F, +0x184 and +0x188 (SSE operand selection).
+The function remains NONEXACT; all six related canonical std::function
+units still pass. The older 574-byte explicit-table baseline below is
+historical.
 
 **CORE/RECON-1037 update:** The 111B Card text lambda calling this renderer is now [whole strict exact](CARD_TEXT_CALLBACK111_STRICT_EXACT.md); the 578B renderer still has five SSE operand bytes and an unverified correction-data symbol, so this original 578B function is still NONEXACT.
 

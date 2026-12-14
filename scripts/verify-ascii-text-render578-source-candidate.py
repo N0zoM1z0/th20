@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Verify the 578B ASCII renderer and its current 574B natural-C++ candidate."""
+"""Verify the 578B ASCII renderer and its current 578B natural-C++ candidate."""
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
 import importlib.util
-import re
 import struct
 import sys
 from pathlib import Path
@@ -35,9 +34,8 @@ CALLS = {
     0x239: 0x005429EE,
 }
 NATIVE_DATA_OFFSETS = {0x6, 0x18, 0x35, 0x56, 0x10F, 0x117, 0x14E, 0x172}
-CANDIDATE_CALL_OFFSETS = [0x39, 0x45, 0x7D, 0x92, 0x12A,
-                          0x198, 0x1B2, 0x1FE, 0x20D, 0x21C, 0x235]
-CANDIDATE_DATA_OFFSETS = [0x6, 0x18, 0x35, 0x56, 0x10F, 0x117, 0x14E, 0x16E]
+CANDIDATE_CALL_OFFSETS = sorted(CALLS)
+CANDIDATE_DATA_OFFSETS = sorted(NATIVE_DATA_OFFSETS)
 CALL_TARGET_FRAGMENTS = (
     '?slot@LockRegistry@th20',
     '??0?$lock_guard@Vrecursive_mutex@std@@',
@@ -58,7 +56,7 @@ DATA_TARGET_FRAGMENTS = (
     '?native_text_sizes_56c768@th20',
     '?native_double_56c8d0@th20',
     '?native_one@th20',
-    '?native_unsigned_length_correction_56cdd0@th20',
+    '__xmm@41f00000000000000000000000000000',
     '?native_double_56c8d0@th20',
 )
 
@@ -87,39 +85,38 @@ def load_pe_helper():
     return module
 
 
-def normalize_instructions(instructions, data_offsets, base: int):
-    result = []
-    for insn in instructions:
-        offset = insn.address - base
-        if insn.mnemonic == "call":
-            result.append(("call",))
-        elif insn.mnemonic.startswith("j"):
-            result.append((insn.mnemonic, "REL"))
-        elif any(offset <= relocation < offset + insn.size
-                 for relocation in data_offsets):
-            operands = insn.op_str
-            memory = re.search(r"\[([^\]]+)\]", operands)
-            if memory:
-                expression = memory.group(1)
-                if re.search(r"0x[0-9a-fA-F]+|(?<![\w])0(?![\w])", expression):
-                    expression = re.sub(
-                        r"0x[0-9a-fA-F]+|(?<![\w])0(?![\w])", "ABS", expression)
-                else:
-                    expression += " + ABS"
-                operands = operands[:memory.start(1)] + expression + operands[memory.end(1):]
-            else:
-                operands = re.sub(r"(?:0x[0-9a-fA-F]+|(?<![\w])0(?![\w]))$",
-                                  "ABS", operands)
-            result.append((insn.mnemonic, operands))
+def coff_constant(path: Path, name: str) -> bytes:
+    """Read the complete defined constant contribution, not a guessed symbol value."""
+    data = path.read_bytes()
+    _, section_count, _, symbol_offset, symbol_count, optional_size, _ = struct.unpack_from(
+        "<HHIIIHH", data)
+    string_offset = symbol_offset + symbol_count * 18
+    matches = []
+    index = 0
+    while index < symbol_count:
+        raw, value, section, _, _, aux = struct.unpack_from(
+            "<8sIhHBB", data, symbol_offset + index * 18)
+        if raw[:4] == bytes(4):
+            start = string_offset + struct.unpack_from("<I", raw, 4)[0]
+            symbol = data[start:data.index(b"\0", start)].decode()
         else:
-            result.append((insn.mnemonic, insn.op_str))
-    return result
+            symbol = raw.rstrip(b"\0").decode()
+        if symbol == name and section > 0:
+            assert section <= section_count
+            header = 20 + optional_size + (section - 1) * 40
+            size, raw_offset = struct.unpack_from("<II", data, header + 16)
+            reloc_count = struct.unpack_from("<H", data, header + 32)[0]
+            assert value == 0 and reloc_count == 0
+            matches.append(data[raw_offset:raw_offset+size])
+        index += 1 + aux
+    assert len(matches) == 1, name
+    return matches[0]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidate-object", type=Path,
-                        default=ROOT / "build/gptweb-ascii-text-render578/AsciiTextRender578.obj")
+                        default=ROOT / "build/gpt61-player-state-canonical/AsciiTextRender578.obj")
     args = parser.parse_args()
 
     pe_bytes = PE_PATH.read_bytes()
@@ -175,9 +172,9 @@ def main() -> None:
     coff = load_coff_helper()
     symbol = ("?draw_44b020@NativeTextSubmitOwner@th20@@QAA?AUNativeTextDrawResult8@2@"
               "PAVAnimation@2@HIHHHV?$function@$$A6AXXZ@std@@PBDZZ")
-    code, relocations = coff.object_function(args.candidate_object, symbol, 574)
+    code, relocations = coff.object_function(args.candidate_object, symbol, NATIVE_SIZE)
     candidate = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(code, 0))
-    assert len(code) == 574 and len(candidate) == 138
+    assert len(code) == NATIVE_SIZE and len(candidate) == NATIVE_INSTRUCTIONS
     assert len(relocations) == 19
     rel32 = [r for r in relocations if r["type"] == "REL32"]
     dir32 = [r for r in relocations if r["type"] == "DIR32"]
@@ -193,30 +190,13 @@ def main() -> None:
     for actual, fragment in zip(data_symbols, DATA_TARGET_FRAGMENTS):
         assert actual.startswith(fragment), (fragment, actual)
 
-    native_by_offset = {insn.address - HEAD: insn for insn in native}
-    candidate_by_offset = {insn.address: insn for insn in candidate}
-    # The spill is moved across the independent LEA/PUSH pair by the current
-    # compiler; the actual strlen call and all observable calls stay ordered.
-    assert native_by_offset[0x122].mnemonic == "movss"
-    assert candidate_by_offset[0x11B].mnemonic == "movss"
-    # Original register load + register multiply versus the compiler's fused
-    # memory-source multiply. This is the sole 4-byte / one-head size delta.
-    assert native_by_offset[0x162].mnemonic == "movss"
-    assert native_by_offset[0x16A].mnemonic == "mulss"
-    assert candidate_by_offset[0x162].mnemonic == "mulss"
-    assert "xmm1" in native_by_offset[0x162].op_str
-    assert "xmm0, xmm1" in native_by_offset[0x16A].op_str
-    assert "xmm0, dword ptr [ebp - 0x538]" in candidate_by_offset[0x162].op_str
-
-    native_skip = {0x122, 0x162, 0x16A}
-    candidate_skip = {0x11B, 0x162}
-    normalized_native = normalize_instructions(
-        [i for i in native if i.address - HEAD not in native_skip],
-        NATIVE_DATA_OFFSETS, HEAD)
-    normalized_candidate = normalize_instructions(
-        [i for i in candidate if i.address not in candidate_skip],
-        {offset_value(r["offset"]) for r in dir32}, 0)
-    assert normalized_native == normalized_candidate
+    # The ordinary size_t-to-float conversion emits the native two-double
+    # constant. Check its actual COFF bytes against the independent PE data.
+    assert coff_constant(args.candidate_object, data_symbols[6]) == correction
+    skip = {i for r in relocations
+            for i in range(offset_value(r["offset"]), offset_value(r["offset"]) + 4)}
+    mismatches = [i for i in range(NATIVE_SIZE) if i not in skip and code[i] != original[i]]
+    assert mismatches == [0x16D, 0x171, 0x17F, 0x184, 0x188], mismatches
 
     globals_rows = list(csv.reader(
         (ROOT / "config/known-globals.csv").read_text(encoding="utf8").splitlines()))
@@ -226,10 +206,10 @@ def main() -> None:
 
     print("PASS original ASCII renderer: 578B / 139 x86 / 11 E8 / 8 physical PE HIGHLOW in the locked PE")
     print("PASS original 294B submit ret 0x58 and 111B Card lambda E8 into this renderer")
-    print("PASS native 0x56CDD0 table: {0.0, 4294967296.0}; unsigned strlen conversion now has a typed natural-C++ data owner")
-    print("PASS candidate: 574B / 138 x86 / 11 REL32 / 8 DIR32; all original call and data target roles remain in order")
-    print("PASS all other instruction/operand heads match after relocation normalization and two documented compiler scheduling/fusion differences")
-    print("NONEXACT: candidate is 4B and one instruction shorter; no exact function-map status or byte credit is claimed")
+    print("PASS native 0x56CDD0 table: {0.0, 4294967296.0}; compiler-emitted unsigned strlen conversion constant agrees in full")
+    print("PASS candidate: 578B / 139 x86 / 11 REL32 / 8 DIR32; all original relocation positions and target roles agree")
+    print("PASS 497/502 ordinary bytes; only five SSE operand bytes differ")
+    print("NONEXACT: SSE register selection differs; no exact function-map status or byte credit is claimed")
 
 
 if __name__ == "__main__":
