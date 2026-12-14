@@ -72,7 +72,8 @@ negative searches. Ghidra function bodies can omit valid listing
 instructions; only the complete original PE control flow/tables establish
 whole native extents.
 
-No whole-game compile/link or playable reconstruction is available. Historical
+The whole game links and runs headless to Stage 1 gameplay; see
+[GAME_LINK.md](GAME_LINK.md). Historical
 semantic fixtures describe dated investigations; that portable suite is retired.
 Current validation uses affected native comparisons and the retained oracle/tool
 checks, with startup, resource lifetime and runtime integration still open.

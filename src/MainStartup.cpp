@@ -39,7 +39,12 @@ extern template AnimationRendererStorage* DiagnosticAllocator::allocate_object<A
 extern template void DiagnosticAllocator::release_object<AnimationRendererStorage>(AnimationRendererStorage*);
 extern template void DiagnosticAllocator::release_object<FunctionChainController>(FunctionChainController*);
 
-std::int32_t WINAPI game_main(HINSTANCE instance, HINSTANCE, LPSTR, int) {
+} // namespace th20
+
+// The original WinMain at 0x0041E7D0, entered from the static CRT's
+// WinMainCRTStartup (it reads the narrow command line).
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
+    using namespace th20;
     std::int32_t status = 0;
     MSG message;
     int restart_messages;
@@ -269,5 +274,3 @@ cleanup:
     process_locks.disable();
     return 0;
 }
-
-} // namespace th20

@@ -5,6 +5,12 @@
 #include "DebugAllocator.hpp"
 #include <iterator>
 #include <memory>
+
+// The legacy STL move assignment is explicitly specialized in
+// ShotSharedPtrMoveLegacy.cpp; calls here bind to that one body.
+template <>
+std::shared_ptr<EtamaArgInf>&
+std::shared_ptr<EtamaArgInf>::operator=(std::shared_ptr<EtamaArgInf>&& other) noexcept;
 namespace th20 {
 std::pair<EnemyQueuedRecord*,ShotMetadata*> EnemyState::shared_shot(std::uint32_t index) {
     DebugAllocator<ShotMetadata> allocator;

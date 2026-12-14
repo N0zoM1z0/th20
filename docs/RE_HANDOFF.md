@@ -95,5 +95,7 @@ evidence documents are historical; redundant snapshots and staging copies
 may have been retired. Reproduce a needed probe using its source, recorded
 profile and Git provenance. Do not infer a missing artifact is a new mismatch.
 
-There is no complete playable whole-game build. Exact function coverage,
-link coherence, runtime behavior and Factory acceptance are distinct.
+The whole game links (`scripts/build-game.py`) and runs headless to Stage 1
+gameplay (`scripts/run-game.py`); see [GAME_LINK.md](GAME_LINK.md). Exact
+function coverage, link coherence, runtime behavior and Factory acceptance
+remain distinct.

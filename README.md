@@ -20,7 +20,8 @@ with Ghidra and a separate modern MSVC environment for TH20.
 
 > [!IMPORTANT]
 > Reconstruction is in progress. Verified source components and exact function
-> comparisons are available; the repository does not yet build a playable game.
+> comparisons are available, and the sources link into a game that runs to
+> Stage 1 gameplay headless under Wine ([game link](docs/GAME_LINK.md)).
 > Origin review, source presence, exactness, linkage and runtime behavior are
 > separate statuses.
 
@@ -60,7 +61,8 @@ Read live counts with:
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```
 
-A complete playable reconstruction has not been built, linked or runtime-validated.
+`scripts/build-game.py` links the whole game and `scripts/run-game.py` runs it
+headless; see [the game link notes](docs/GAME_LINK.md) for scope and open points.
 Use the [current handoff](docs/RE_HANDOFF.md) for the next action, the
 [open backlog](docs/RE_OPEN_BOSS_BACKLOG.md) for all remaining authored functions, and
 [the evidence index](docs/EVIDENCE_INDEX.md) for individual proofs.

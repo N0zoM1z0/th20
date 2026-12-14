@@ -11,6 +11,8 @@ not current facts when newer canonical units supersede them.
 
 - [Remaining authored functions](RE_OPEN_BOSS_BACKLOG.md): the live bounded
   work queue and compiler/evidence blockers.
+- [Whole-game link](GAME_LINK.md): link procedure, view binding and the
+  headless runtime smoke that reaches Stage 1 gameplay.
 - [StageResource object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md):
   locally exact draw and cursor, separate early render frontier and Factory status.
 - [Animation-list sentinel composition](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md):
