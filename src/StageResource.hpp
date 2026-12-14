@@ -108,16 +108,22 @@ static_assert(offsetof(StageResourcePrimitiveHeader, size) == 0x02);
 static_assert(offsetof(StageResourcePrimitiveHeader, script_index) == 0x04);
 static_assert(offsetof(StageResourcePrimitiveHeader, animation_index) == 0x06);
 
-struct StageResourcePrimitiveTransform {
-    StageResourcePrimitiveHeader header;
+// Type-0 records extend the common eight-byte stream header. Unknown positive
+// record kinds remain header-only and are advanced by their signed byte size.
+// The loader copies serialized bytes into allocator storage; keeping this record
+// an aggregate preserves implicit-lifetime creation for that type-0 payload.
+struct StageResourcePrimitiveTransform : StageResourcePrimitiveHeader {
     Vector3 position;
     float scale_x;
     float scale_y;
 };
 static_assert(sizeof(StageResourcePrimitiveTransform) == 0x1c);
-static_assert(std::is_standard_layout_v<StageResourcePrimitiveTransform>);
-static_assert(offsetof(StageResourcePrimitiveTransform, header) == 0x00);
-static_assert(offsetof(StageResourcePrimitiveTransform, position) == 0x08);
+static_assert(alignof(StageResourcePrimitiveTransform) == alignof(Vector3));
+static_assert(std::is_base_of_v<StageResourcePrimitiveHeader, StageResourcePrimitiveTransform>);
+static_assert(std::is_aggregate_v<StageResourcePrimitiveTransform>);
+static_assert(std::is_trivially_destructible_v<StageResourcePrimitiveTransform>);
+static_assert(std::is_trivially_copyable_v<StageResourcePrimitiveTransform>);
+static_assert(offsetof(StageResourcePrimitiveTransform, position) == sizeof(StageResourcePrimitiveHeader));
 static_assert(offsetof(StageResourcePrimitiveTransform, scale_x) == 0x14);
 static_assert(offsetof(StageResourcePrimitiveTransform, scale_y) == 0x18);
 
