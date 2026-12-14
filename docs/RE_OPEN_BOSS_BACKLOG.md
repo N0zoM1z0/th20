@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All seven rows already have maintained C++ source. None has an
+frontier. All six rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -17,8 +17,7 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). Native multiplies with the length register as destination (`mulss xmm0,xmm1`) after spilling the width term; operand swaps, association, literal 2.0f/1.0f, `/fp:strict`/`fast`, inline call arguments and strlen intrinsic pragmas all keep the left-operand destination or reorder the call. |
 | 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
 | 0x005117E0 | 135 | `StoneEnemyControllerLifetime.cpp` | 141-byte factory uses memset rather than native compiler preclear; list composition alone did not resolve the initialization ABI. [Stone creation](STONE_CONTROLLER_CREATION.md). |
-| 0x00512F60 | 69 | `StoneEnemyRecord.cpp` | Real EnemyID value-parameter construction and caller staging must agree with the exact 41,967-byte Enemy dispatcher. [Residual controls](RESIDUAL_EXACT_COMPILER_CONTROLS.md). |
-| **Total** | **5287** | | **7 game-authored nonexact functions** |
+| **Total** | **5218** | | **6 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -29,7 +28,7 @@ the maintained definitions; no match credit was added.
 For the Graphics and text roots, prefer genuine local/object or expression
 models over repeated equivalent spelling experiments. The Sound worker's
 two-field local state and Animation-list sentinel composition are successful
-examples of correcting the actual source model. For PlayerShot and the Stone record append,
+examples of correcting the actual source model. For PlayerShot,
 seek independent producer/consumer evidence; do not solve a compared
 relocation to choose an otherwise indistinguishable zero object.
 
@@ -58,5 +57,9 @@ for a `class`-key type with a pointer reachable through `class`-key members
 controller factory needs the same trigger, but its list member is the
 `struct`-key `IntrusiveList`. The 104-byte polygon outline is exact once both
 array addresses and a literal `16.0f` are written directly as call arguments:
-MSVC then holds the scaled point index in ESI across `data()`. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
+MSVC then holds the scaled point index in ESI across `data()`. The 69-byte
+Stone record append is exact: it keeps the dispatcher's raw `int` handle and
+forwards those bytes as `Start`'s `EnemyID` argument through a reference cast.
+An `EnemyID` parameter instead needs an `EnemyID` local in the dispatcher,
+which moves its frame (`this` from -0x3F4 to -0x3FC). The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
 remains locally exact. Factory acceptance and whole-game linkage remain separate.

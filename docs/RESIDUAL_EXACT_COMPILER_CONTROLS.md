@@ -22,12 +22,9 @@ and the current natural source; no new game exact unit is admitted.
   argument controls under C++17/C++20 precise/strict profiles retain
   extra spills or a different Angle overload. The earlier complete
   mixed-language LTCG result is not ordinary COFF canonical evidence.
-- Stone record append (0x00512F60): the original caller's two scalar
-  materializations remain at the established 41,967-byte dispatcher
-  positions. The earlier typed EnemyID copy and bit-cast controls were
-  rechecked; the matching-length bit-cast variant still changes the
-  dispatcher frame and three local displacements. Keep the existing
-  complete caller until both contributions can be restored together.
+- Stone record append (0x00512F60) is exact. The dispatcher keeps its two
+  scalar materializations, and `add_record` forwards the raw `int` handle as
+  `Start`'s `EnemyID` argument via `reinterpret_cast<const EnemyID&>`.
 
 Private sources/objects: .analysis/gptweb-next16/{outline,sound,bullet}/
 and their corresponding build directories; previous Stone typed controls
