@@ -1,6 +1,7 @@
 // Original full 82B geometry storage release and 90B pool-record bounds,
 // plus native 23B STL index for 0x600-byte PooledAnimation records.
 #include "NativeAnimationPoolReleaseViews.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
 void NativeAnimationGeometryReleaseView::release_geometry_44c5f0() {
@@ -13,10 +14,8 @@ void NativeAnimationGeometryReleaseView::release_geometry_44c5f0() {
     }
 }
 int NativeAnimationPoolRecordView::belongs_to_pool_44d970(Animation* animation) {
-    return animation >= reinterpret_cast<Animation*>(&(*reinterpret_cast<std::array<PooledAnimation,65536>*>(reinterpret_cast<std::uint8_t*>(this)+0x710))[0]) &&
-           animation <= reinterpret_cast<Animation*>(&(*reinterpret_cast<std::array<PooledAnimation,65536>*>(reinterpret_cast<std::uint8_t*>(this)+0x710))[65535]);
+    return animation >= &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->pool[0].animation &&
+           animation <= &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->pool[65535].animation;
 }
-void instantiate_native_pooled_array_index(std::array<PooledAnimation,65536>& records,std::uint32_t index) {
-    (void)&records[index];
-}
+
 }

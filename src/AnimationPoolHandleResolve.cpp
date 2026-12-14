@@ -6,6 +6,7 @@
 // boundaries; do not add an artificial adapter or change the public ABI.
 // Two original list predicates and normal pool lookups share this one body.
 #include "AnimationRuntimeOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "Animation.hpp"
 #include "AnimationHandle.hpp"
 #include "SprtID.hpp"
@@ -91,21 +92,18 @@ Animation* AnimationPoolOwner::resolve_handle(std::uint32_t raw_id) {
         // Normal IDs index real 0x600-byte pooled records at owner+0x710.
         // Active lives at record+0x5f8, with the handle word at +0x4c0.
         const std::uint32_t record_index = reinterpret_cast<SprtID&>(raw_id) & 0xffffu;
-        auto& records_a = *reinterpret_cast<std::array<PooledAnimation, 65536>*>(
-            reinterpret_cast<unsigned char*>(this) + 0x710);
+        auto& records_a = static_cast<AnimationRendererStorage*>(this)->pool;
         if (!records_a[record_index].active) {
             reinterpret_cast<SprtID&>(raw_id) = 0;
             return nullptr;
         }
-        auto& records_b = *reinterpret_cast<std::array<PooledAnimation, 65536>*>(
-            reinterpret_cast<unsigned char*>(this) + 0x710);
+        auto& records_b = static_cast<AnimationRendererStorage*>(this)->pool;
         if (reinterpret_cast<const SprtID&>(records_b[record_index].animation.handle) !=
             reinterpret_cast<SprtID&>(raw_id)) {
             reinterpret_cast<SprtID&>(raw_id) = 0;
             return nullptr;
         }
-        auto& records_c = *reinterpret_cast<std::array<PooledAnimation, 65536>*>(
-            reinterpret_cast<unsigned char*>(this) + 0x710);
+        auto& records_c = static_cast<AnimationRendererStorage*>(this)->pool;
         return &records_c[record_index].animation;
     }
     return nullptr;

@@ -23164,12 +23164,12 @@ relocations = [
   { offset = 0x105, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEPAVAnimation@2@XZ", target = 0x0040C300 },
   { offset = 0x119, type = "REL32", symbol = "??4SprtID@th20@@QAEXI@Z", target = 0x004117A0 },
   { offset = 0x12C, type = "REL32", symbol = "??ISprtID@th20@@QBEII@Z", target = 0x004495A0 },
-  { offset = 0x147, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
+  { offset = 0x147, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
   { offset = 0x15C, type = "REL32", symbol = "??4SprtID@th20@@QAEXI@Z", target = 0x004117A0 },
-  { offset = 0x178, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
+  { offset = 0x178, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
   { offset = 0x18C, type = "REL32", symbol = "??9SprtID@th20@@QBE_NABU01@@Z", target = 0x00449460 },
   { offset = 0x19D, type = "REL32", symbol = "??4SprtID@th20@@QAEXI@Z", target = 0x004117A0 },
-  { offset = 0x1B9, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
+  { offset = 0x1B9, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
 ]
 
 # CORE/RECON-773: entire 47B game-authored SprtID reference equality.
@@ -27776,8 +27776,8 @@ symbol = "?belongs_to_pool_44d970@NativeAnimationPoolRecordView@th20@@QAEHPAVAni
 target_address = 0x0044D970
 size = 90
 relocations = [
- { offset = 0x01A, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
- { offset = 0x038, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
+ { offset = 0x01A, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
+ { offset = 0x038, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
 ]
 
 
@@ -27786,8 +27786,8 @@ relocations = [
 source = "src/AnimationPoolReleaseHelpers.cpp"
 object = "build/gpt61-player-state-canonical/AnimationPoolReleaseHelpers.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["std::array<th20::PooledAnimation,65536>::operator[]"]
-symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z"
+functions = ["th20::AnimationPool::operator[]"]
+symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z"
 target_address = 0x004494D0
 size = 23
 relocations = [

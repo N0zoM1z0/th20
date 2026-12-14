@@ -1425,7 +1425,7 @@ th20::format_text_447940,0x00447940,function
 th20::AnimationPoolOwner::release_animation,0x0044C2F0,function
 th20::NativeAnimationGeometryReleaseView::release_geometry_44c5f0,0x0044C5F0,function
 th20::NativeAnimationPoolRecordView::belongs_to_pool_44d970,0x0044D970,function
-"std::array<th20::PooledAnimation,65536>::operator[]",0x004494D0,function
+th20::AnimationPool::operator[],0x004494D0,function
 th20::animation_renderer_update_4497d0,0x004497D0,function
 th20::NativeAnimationRetirePoolView::queue_retired_animation_44f840,0x0044F840,function
 th20::animation_renderer_update_if_running_450880,0x00450880,function
