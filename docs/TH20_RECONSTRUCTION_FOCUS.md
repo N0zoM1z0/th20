@@ -34,8 +34,12 @@ record construction and selector, culling and draw behavior; it is not a
 whole GPU/ANM integration test. See `scripts/run-stage-resource-vm-cpu.py`
 and the [background VM evidence](STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md).
 
-The separate early background pass at 0x00472D10 remains nonexact: one extra
-compiler NOP at +0x203. The late pass is exact. Avoid repeating already
+The early background pass at 0x00472D10 is now exact as well. MSVC /Od emits
+a NOP after a discarded call that ends a block; the native fog clear has none
+because its HRESULT feeds an empty `FAILED(...)` condition (the same pattern
+as the Timer predicates in PLAYER_MAIN3111_STRICT_EXACT.md). Moving the
+rectangles into branch scopes, same-line `else`, profile changes and
+`__forceinline` helpers (not inlined under /Ob0) all kept the NOP. Avoid repeating already
 validated object-layer refactors as new physical coverage.
 
 For a fresh targeted replay:

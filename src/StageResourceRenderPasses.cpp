@@ -104,8 +104,11 @@ std::int32_t StageResourceOwner::draw_background_early() {
             fog_rectangle.y1 = process_graphics.viewports[3].viewport.y;
             fog_rectangle.x2 = process_graphics.viewports[3].viewport.x + process_graphics.viewports[3].viewport.width;
             fog_rectangle.y2 = process_graphics.viewports[3].viewport.y + process_graphics.viewports[3].viewport.height;
-            process_graphics.get_device()->Clear(1, &fog_rectangle, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
-                script_state.camera.fog.packed, 1.0f, 0);
+            // The native fog clear consumes its HRESULT as an empty condition:
+            // the call has no following NOP, unlike the unchecked black clear.
+            if (FAILED(process_graphics.get_device()->Clear(1, &fog_rectangle,
+                    D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, script_state.camera.fog.packed, 1.0f, 0))) {
+            }
         } else {
             black_rectangle.x1 = process_graphics.viewports[3].viewport.x;
             black_rectangle.y1 = process_graphics.viewports[3].viewport.y;
