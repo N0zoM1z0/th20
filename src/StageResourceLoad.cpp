@@ -27,14 +27,13 @@ T* stage_file_pointer(T*, const void* address) {
 
 std::int32_t StageResourceOwner::load_background_file(const char* filename) {
     if (!original_data) {
-        original_data = reinterpret_cast<const std::byte*>(read_game_resource(
-            stage_background_path(filename), reinterpret_cast<std::int32_t*>(&data_size), 0));
+        original_data = read_game_resource(stage_background_path(filename), &data_size, 0);
         if (!original_data)
             return -1;
     }
     file = static_cast<StageResourceFileHeader*>(process_allocator->allocate_bytes(
         data_size, "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\background.cpp:601 StageFileHeaderInf"));
-    std::memmove(const_cast<StageResourceFileHeader*>(file), original_data, data_size);
+    std::memmove(file, original_data, data_size);
     AnimationFile* loaded = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)
         ->find_or_load_file_44eb30((stage_id & 1) + 3, file->animation_name);
     animation_file_value = loaded;

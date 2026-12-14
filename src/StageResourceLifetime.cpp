@@ -50,13 +50,13 @@ StageResourceOwner::~StageResourceOwner() {
         script_state.animations[i].release_resources();
     if (file) {
         if (file) {
-            process_allocator->release_bytes(const_cast<StageResourceFileHeader*>(file));
+            process_allocator->release_bytes(file);
             file = nullptr;
         }
     }
     if (original_data) {
         if (original_data) {
-            process_allocator->release_bytes(const_cast<std::byte*>(original_data));
+            process_allocator->release_bytes(original_data);
             original_data = nullptr;
         }
     }

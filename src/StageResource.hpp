@@ -264,7 +264,7 @@ public:
     void enable() override;
     StageBackgroundScriptState script_state;
     Animation* primitive_animations;
-    const StageResourceFileHeader* file;
+    StageResourceFileHeader* file;
     StageResourceObjectTableEntry* objects;
     StageResourceInstanceRecord* instances;
     const StageResourceInstructionHeader* instructions;
@@ -274,8 +274,8 @@ public:
     Timer fade_timer;
     std::int32_t stage_id;
     std::uint32_t frame_count;
-    const std::byte* original_data;
-    std::uint32_t data_size;
+    std::uint8_t* original_data;
+    std::int32_t data_size;
     FunctionChainNode* additional_draw;
 
     AnimationFile* animation_file();
