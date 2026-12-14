@@ -10,7 +10,8 @@ class EnemyID;
 class StoneBaseInf;
 namespace th20 {
 using StoneEnemyRecord = ::StoneEnemyInf;
-struct StoneEnemyController {
+class StoneEnemyController {
+public:
     IntrusiveList<StoneEnemyRecord> records;
     Timer timer_18, timer_28;
     FloatInterpolation scalar_38;
@@ -20,7 +21,7 @@ struct StoneEnemyController {
     void add_record(std::int32_t enemy_handle, std::int32_t color);
     void update();
     void draw_announcement();
-    StoneEnemyController() = default;
+    StoneEnemyController();
     ~StoneEnemyController();
     std::uint8_t byte_b0_value();
     std::int32_t dominant_stone_class();

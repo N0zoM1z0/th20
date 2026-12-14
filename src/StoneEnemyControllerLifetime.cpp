@@ -12,6 +12,8 @@ void create_task_514240() {
 }
 
 
+StoneEnemyController::StoneEnemyController() = default;
+
 StoneEnemyController::~StoneEnemyController() {
     auto& list = records;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {

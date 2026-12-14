@@ -3,7 +3,7 @@
 // Five-pointer nodes, sentinel lists and single-observer iteration share one
 // typed protocol. Reset requires detached storage; list operations do not own T.
 namespace th20 {
-template<class T> struct IntrusiveList;
+template<class T> class IntrusiveList;
 template<class T> class IntrusiveIterator;
 template<class T> class IntrusiveLink {
 public:
@@ -34,7 +34,8 @@ public:
     IntrusiveIterator<T> begin();
     IntrusiveIterator<T>* end();
 };
-template<class T> struct IntrusiveList : IntrusiveLink<T> {
+template<class T> class IntrusiveList : public IntrusiveLink<T> {
+public:
     IntrusiveLink<T>* tail;
     IntrusiveList();
     T* node_value();

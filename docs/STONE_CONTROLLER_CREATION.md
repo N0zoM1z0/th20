@@ -6,14 +6,18 @@ existing singleton slot at 0x005C6118. The complete wrapper matches with
 four relocations; its diagnostic string at 0x005741F0 establishes the
 allocation site at 0x005117E0 independently.
 
-The controller now has a first-declaration defaulted constructor and a
-default member initializer for byte_b0, rather than a user-provided empty
-constructor. This preserves the original 90-byte constructor and lets the
-shared scalar allocation template value-initialize the complete controller,
-including the initial zeroing. The constructor is emitted by its actual
-allocation provider. The generated 141-byte allocation uses a memset for
-the initial zeroing, whereas the original 135-byte allocation calls the
-compiler's __autoclassinit2 helper. The factory is source-present, not exact.
-No pointer member or other speculative storage is introduced to force the
-compiler helper. The existing controller singleton receives its original
-zero-initialized storage.
+The 135-byte allocation at 0x005117E0 is exact (unit
+`stone_enemy_controller_allocate`). It calls the folded `__autoclassinit2`
+helper at 0x0040C080 and then the 90-byte constructor, with no memset. MSVC
+19.44 `/sdl` emits that pre-clear only when every type on the path to a
+pointer is `class`-keyed, and value-initialization skips its own zeroing only
+for a user-provided constructor. The maintained source therefore declares
+`class StoneEnemyController` with `StoneEnemyController()` defined as
+`= default` in `StoneEnemyControllerLifetime.cpp`, and `IntrusiveList` is a
+`class` publicly derived from `IntrusiveLink`. The constructor and destructor
+bytes are unchanged. The `IntrusiveList` key change alters mangled names only
+where the list is a parameter or member type; all 2,727 units of the 719
+objects that include `IntrusiveLink.hpp` or `WeaponStoneInfo.hpp` replayed
+exact afterwards, so no other owner gains an unwanted pre-clear. The cleanup
+funclet before the EH handler at 0x0056A9E7 frees `[ebp-0x10]` with size 0xB4,
+the controller size, which ties that handler to this factory.

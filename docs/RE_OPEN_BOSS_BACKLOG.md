@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All five rows already have maintained C++ source. None has an
+frontier. All four rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -15,8 +15,7 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | 0x0044ADD0 | 586 | `AnimationRendererCenteredText586.cpp` | Full-length candidate; native advance/strlen ordering and SSE spill schedule still differ. [Centered text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md). |
 | 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). Native multiplies with the length register as destination (`mulss xmm0,xmm1`) after spilling the width term; operand swaps, association, literal 2.0f/1.0f, `/fp:strict`/`fast`, inline call arguments and strlen intrinsic pragmas all keep the left-operand destination or reorder the call. |
 | 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
-| 0x005117E0 | 135 | `StoneEnemyControllerLifetime.cpp` | 141-byte factory uses memset rather than native compiler preclear; list composition alone did not resolve the initialization ABI. [Stone creation](STONE_CONTROLLER_CREATION.md). |
-| **Total** | **4521** | | **5 game-authored nonexact functions** |
+| **Total** | **4386** | | **4 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -52,9 +51,10 @@ setter is exact with an inline x87 `finit` under the AGENTS.md x87 exception.
 zero Vector3 at 0x0057038C, which only this helper reads. The 67-byte
 LaserRuntimeState factory is exact: MSVC `/sdl` emits `__autoclassinit2` only
 for a `class`-key type with a pointer reachable through `class`-key members
-(see [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md)). The Stone
-controller factory needs the same trigger, but its list member is the
-`struct`-key `IntrusiveList`. The 104-byte polygon outline is exact once both
+(see [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md)). The 135-byte
+Stone controller factory is exact with `class`-key `IntrusiveList` and
+controller types and a user-provided constructor; see
+[Stone creation](STONE_CONTROLLER_CREATION.md). The 104-byte polygon outline is exact once both
 array addresses and a literal `16.0f` are written directly as call arguments:
 MSVC then holds the scaled point index in ESI across `data()`. The 69-byte
 Stone record append is exact: it keeps the dispatcher's raw `int` handle and
