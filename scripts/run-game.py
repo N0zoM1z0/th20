@@ -102,7 +102,7 @@ def main() -> int:
     parser.add_argument("--name", default="built")
     parser.add_argument("--seconds", type=float, default=40)
     parser.add_argument("--shots", type=int, default=4)
-    parser.add_argument("--keys", default="", help="comma-separated xdotool keys sent after the first shot; sleep:N waits N seconds, down:K/up:K hold and release K")
+    parser.add_argument("--keys", default="", help="comma-separated xdotool keys sent after the first shot; sleep:N waits N seconds, down:K/up:K hold and release K, shot captures the display")
     parser.add_argument("--display", default=":97")
     parser.add_argument("--snapshot", action="append", default=[], metavar="SYMBOL:NATIVE:SIZE",
                         help="after the first shot, save SIZE bytes of SYMBOL (original: NATIVE) to snapshot.json")
@@ -118,7 +118,7 @@ def main() -> int:
             link.symlink_to(GAME_DATA / name)
     exe = run / "th20.exe"
     shutil.copyfile(args.exe.resolve(), exe)
-    for old in run.glob("shot-*.png"):
+    for old in run.glob("shot*.png"):
         old.unlink()
 
     alsa = run / "asound-null.conf"
@@ -146,7 +146,12 @@ def main() -> int:
                            env=env, stderr=subprocess.DEVNULL)
             print(f"screenshot {png.relative_to(ROOT)}")
             if shot == 0 and keys:
-                for key in keys:
+                for step, key in enumerate(keys):
+                    if key == "shot":
+                        png = run / f"shot-step{step:02d}.png"
+                        subprocess.run(f"xwd -root -display {args.display} | convert xwd:- {png}", shell=True,
+                                       env=env, stderr=subprocess.DEVNULL)
+                        continue
                     if key.startswith("sleep:"):
                         time.sleep(float(key[6:]))
                         continue
