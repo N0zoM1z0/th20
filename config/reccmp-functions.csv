@@ -1341,8 +1341,8 @@ th20::NativeRibbonSegmentArray::end_45eca0,0x0045ECA0,function
 th20::NativeRibbonGroup::update,0x0045E770,function
 th20::NativeRibbonGroup::draw,0x0045EA20,function
 th20::NativeRibbonSegment::draw_ribbon_45eac0,0x0045EAC0,function
-th20::NativeRibbonScalarSpan::end_45dca0,0x0045DCA0,function
-th20::NativeRibbonPointSpan::end_45dcc0,0x0045DCC0,function
+"std::array<float,60>::_Unchecked_end",0x0045DCA0,function
+"std::array<th20::Vector2,60>::_Unchecked_end",0x0045DCC0,function
 th20::NativeRibbonSegment::update_ribbon_45e800,0x0045E800,function
 th20::NativeRibbonSegment::NativeRibbonSegment,0x0045D610,function
 "std::array<th20::NativeRibbonSegment,3>::array",0x0045E670,function

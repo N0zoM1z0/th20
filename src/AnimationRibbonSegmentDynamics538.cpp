@@ -3,7 +3,6 @@
 // polar position recomputation and one physical closure copy at vertex 59.
 // Scope after Angle construction naturally reproduces the original NOP.
 #include "NativeRibbonPolygonGroup.hpp"
-#include "Motion.hpp"
 #include "Vector3.hpp"
 #include "Angle.hpp"
 #include "GameRandom.hpp"
@@ -13,10 +12,9 @@ namespace th20 {
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 void NativeRibbonSegment::update_ribbon_45e800(float limit) {
-    NativeRibbonScalarSpan* const radius = &radius_2d0;
-    auto* current = reinterpret_cast<float*>(
-        &reinterpret_cast<Motion*>(radius)->position_ref());
-    auto* finish = radius->end_45dca0();
+    auto* const radius = &radius_2d0.values;
+    auto* current = radius->_Unchecked_begin();
+    auto* finish = radius->_Unchecked_end();
     for (; current != finish; ++current) {
         float* const active = current;
         *active += progress_random.signed_unit() * native_two;
@@ -29,10 +27,9 @@ void NativeRibbonSegment::update_ribbon_45e800(float limit) {
     std::int32_t index = 0;
     Angle direction(0.0f);
     {
-        NativeRibbonPointSpan* const points = &perimeter_00;
-        auto* point = reinterpret_cast<Vector2*>(
-            &reinterpret_cast<Motion*>(points)->position_ref());
-        auto* point_finish = points->end_45dcc0();
+        auto* const points = &perimeter_00.values;
+        auto* point = points->_Unchecked_begin();
+        auto* point_finish = points->_Unchecked_end();
         for (; point != point_finish; ++point) {
             Vector2* const active = point;
             polar(*reinterpret_cast<Vector3*>(active), static_cast<float>(direction), radius_2d0.values[index]);

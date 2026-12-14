@@ -1339,8 +1339,8 @@ th20::NativeRibbonSegmentArray::end_45eca0
 th20::NativeRibbonGroup::update
 th20::NativeRibbonGroup::draw
 th20::NativeRibbonSegment::draw_ribbon_45eac0
-th20::NativeRibbonScalarSpan::end_45dca0
-th20::NativeRibbonPointSpan::end_45dcc0
+"std::array<float,60>::_Unchecked_end"
+"std::array<th20::Vector2,60>::_Unchecked_end"
 th20::NativeRibbonSegment::update_ribbon_45e800
 th20::NativeRibbonSegment::NativeRibbonSegment
 "std::array<th20::NativeRibbonSegment,3>::array"
