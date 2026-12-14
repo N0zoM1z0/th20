@@ -12,7 +12,7 @@ void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_eight;
 extern const float native_sixteen, native_frame_origin_y;
-void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
+void NativeRibbonSegment::update_45d780(float limit) {
     auto* const colors = &color_cells_1e0;
     auto* color = colors->_Unchecked_begin();
     auto* color_end = colors->_Unchecked_end();

@@ -22,6 +22,7 @@ struct NativeRibbonSegment {
     std::array<float,60> radius_2d0;
     NativeRibbonSegment() noexcept;
     void update_ribbon_45e800(float scale);
+    void update_45d780(float limit);
     void draw_ribbon_45eac0(const Vector3* position);
     void draw_45dae0(const Vector3* position);
     void initialize_palette_45dbf0(std::uint32_t color);

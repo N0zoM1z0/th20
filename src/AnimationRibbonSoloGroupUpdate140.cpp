@@ -8,7 +8,7 @@ std::int32_t NativeRibbonSoloGroup::update() {
         auto* finish = array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativeRibbonSegment* const active = current;
-            reinterpret_cast<NativeRibbonSoloSegmentUpdateView*>(active)->update_45d780(animation->scale_x_value());
+            active->update_45d780(animation->scale_x_value());
         }
     }
     timer_3cc++;

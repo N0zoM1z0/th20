@@ -4,12 +4,6 @@
 #include "NativeRibbonPolygonGroup.hpp"
 namespace th20 {
 struct NativeRibbonSoloGroupOptions;
-// Non-owning segment receiver for the genuine separate 697B dynamics. It
-// shares the actual NativeRibbonSegment storage without a second allocation.
-struct NativeRibbonSoloSegmentUpdateView : NativeRibbonSegment {
-    void update_45d780(float limit);
-};
-static_assert(sizeof(NativeRibbonSoloSegmentUpdateView)==0x3C0);
 class NativeRibbonSoloGroup : public AnimationCallback {
 public:
     std::array<NativeRibbonSegment,1> segments_08;
