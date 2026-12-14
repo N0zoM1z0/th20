@@ -15,6 +15,8 @@ not current facts when newer canonical units supersede them.
   headless runtime smoke that reaches Stage 1 gameplay.
 - [Position independence](POSITION_INDEPENDENCE.md): reference, storage and
   demo-replay checks for the regular and reordered game links.
+- [Replay comparison](REPLAY_TESTING.md): frame-exact capture of a full
+  Lunatic all-clear replay; both links match the original on every stage.
 - [StageResource object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md):
   locally exact draw and cursor, separate early render frontier and Factory status.
 - [Animation-list sentinel composition](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md):
