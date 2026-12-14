@@ -9,6 +9,7 @@
 // Two original physical list-head/front calls intentionally stay distinct;
 // the second result feeds node_value() directly as in the original PE.
 #include "AnimationRuntimeOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "Animation.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "IntrusiveLink.hpp"
@@ -26,10 +27,8 @@ extern template Animation* DiagnosticAllocator::allocate_object<Animation>(const
 // exact credit or a fabricated trampoline into the Timer implementation.
 
 Animation* AnimationPoolOwner::allocate_animation() {
-    if (reinterpret_cast<IntrusiveList<Animation>*>(
-            reinterpret_cast<unsigned char*>(this) + 0x6000718)->front() != nullptr) {
-        Animation* animation = reinterpret_cast<IntrusiveList<Animation>*>(
-            reinterpret_cast<unsigned char*>(this) + 0x6000718)->front()->node_value();
+    if (static_cast<AnimationRendererStorage*>(this)->free_head.next_value() != nullptr) {
+        Animation* animation = static_cast<AnimationRendererStorage*>(this)->free_head.next_value()->node_value();
         reinterpret_cast<PooledAnimation*>(animation)->free_link.detach();
         animation->index = reinterpret_cast<PooledAnimation*>(animation)->index;
         reinterpret_cast<PooledAnimation*>(animation)->active = 1;

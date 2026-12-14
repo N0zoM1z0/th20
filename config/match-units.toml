@@ -22554,8 +22554,8 @@ symbol = "?allocate_animation@AnimationPoolOwner@th20@@QAEPAVAnimation@2@XZ"
 target_address = 0x0044C9B0
 size = 298
 relocations = [
-  { offset = 0x13, type = "REL32", symbol = "?front@?$IntrusiveList@VAnimation@th20@@@th20@@QAEPAV?$IntrusiveLink@VAnimation@th20@@@2@XZ", target = 0x40ff90 },
-  { offset = 0x29, type = "REL32", symbol = "?front@?$IntrusiveList@VAnimation@th20@@@th20@@QAEPAV?$IntrusiveLink@VAnimation@th20@@@2@XZ", target = 0x40ff90 },
+  { offset = 0x13, type = "REL32", symbol = "?next_value@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEPAV12@XZ", target = 0x40ff90 },
+  { offset = 0x29, type = "REL32", symbol = "?next_value@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEPAV12@XZ", target = 0x40ff90 },
   { offset = 0x30, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEPAVAnimation@2@XZ", target = 0x40c300 },
   { offset = 0x41, type = "REL32", symbol = "?detach@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXXZ", target = 0x411ce0 },
   { offset = 0x65, type = "REL32", symbol = "?reset@Animation@th20@@QAEXXZ", target = 0x4299d0 },
@@ -27741,8 +27741,8 @@ relocations = [
  { offset = 0x062, type = "REL32", symbol = "?detach@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
  { offset = 0x070, type = "REL32", symbol = "?detach@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXXZ", target = 0x00411CE0 },
  { offset = 0x096, type = "REL32", symbol = "?belongs_to_pool_44d970@NativeAnimationPoolRecordView@th20@@QAEHPAVAnimation@2@@Z", target = 0x0044D970 },
- { offset = 0x0B8, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
- { offset = 0x0E9, type = "REL32", symbol = "??A?$array@UPooledAnimation@th20@@$0BAAAA@@std@@QAEAAUPooledAnimation@th20@@I@Z", target = 0x004494D0 },
+ { offset = 0x0B8, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
+ { offset = 0x0E9, type = "REL32", symbol = "??AAnimationPool@th20@@QAEAAUPooledAnimation@1@I@Z", target = 0x004494D0 },
  { offset = 0x0F7, type = "REL32", symbol = "?insert_after@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAV12@@Z", target = 0x00411EE0 },
  { offset = 0x0FF, type = "REL32", symbol = "?release_resources@Animation@th20@@QAEXXZ", target = 0x0044C240 },
  { offset = 0x10F, type = "REL32", symbol = "??4AnimationHandle@th20@@QAEXI@Z", target = 0x004117A0 },
