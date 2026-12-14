@@ -42,6 +42,7 @@ def main() -> int:
     sources = [
         ROOT / "tests/stage_resource_vm_cpu_compare.cpp",
         ROOT / "src/StageResourceScript.cpp",
+        ROOT / "src/StageResourceRecordSelection.cpp",
         ROOT / "src/StageResourceFog.cpp",
         ROOT / "src/StageResourceInterruptAnimations.cpp",
         ROOT / "src/StageResourcePrimaryRotationFlag.cpp",
@@ -137,6 +138,7 @@ def main() -> int:
         raise ValueError(f"StageResource VM CPU oracle reported mismatches: {data}")
     source_inputs = [path for path in sources if path != ROOT / "tests/stage_resource_vm_cpu_compare.cpp"] + [
         ROOT / "src/StageResource.hpp",
+        ROOT / "src/StageResourceCursor.hpp",
         ROOT / "src/Animation.hpp",
         ROOT / "src/Matrix4.hpp",
         ROOT / "src/RenderMesh.hpp",

@@ -917,6 +917,74 @@ int wmain(int argc, wchar_t** argv) {
             compare_object_update(test);
         }
 
+        // The selector walks the serialized byte sizes, not a C++ array of
+        // instruction objects. A negative time terminates the scan before
+        // either the opcode or operand is considered.
+        for (unsigned test = 0; test < 128; ++test) {
+            alignas(th20::StageResourceOwner)
+                std::uint8_t storage[sizeof(th20::StageResourceOwner)]{};
+            auto& owner = *::new (storage) th20::StageResourceOwner{};
+            const auto identifier = std::array<std::int32_t, 8>{
+                0, 1, -1, 100, -200, std::numeric_limits<std::int32_t>::min(),
+                std::numeric_limits<std::int32_t>::max(), 0x12345678}[test / 4 % 8];
+            const auto word = static_cast<std::uint32_t>(identifier);
+            std::vector<std::uint32_t> records;
+            auto append = [&](int opcode, std::vector<std::uint32_t> args, int time) {
+                const auto record = instruction(opcode, std::move(args), time);
+                records.insert(records.end(), record.begin(), record.end());
+            };
+            owner.script_state.instruction_offset = 0xaabbccddu;
+            owner.script_state.timer.previous = -41;
+            owner.script_state.timer.current = 42;
+            owner.script_state.timer.current_fraction = 42.25f;
+            owner.script_state.timer.flags = test / 16;
+            auto selected_offset = owner.script_state.instruction_offset;
+            auto selected_time = owner.script_state.timer.current;
+            if (test % 4 == 3) {
+                append(16, {word}, -1);
+            } else {
+                if (test % 4 != 0) {
+                    append(0, {}, 0);
+                    append(17, {word, 0, 0}, 3);
+                    append(16, {word ^ 1u, 0}, 4);
+                }
+                if (test % 4 != 2) {
+                    selected_offset = static_cast<std::uint32_t>(records.size() * 4);
+                    selected_time = test & 16u ? 0 : static_cast<int>(test * 23);
+                    append(16, {word}, selected_time);
+                    append(16, {word, 0}, selected_time + 1);
+                }
+                // A matching operand after the negative-time sentinel
+                // must never be selected, even for a missing identifier.
+                append(16, {word}, test & 32u ? -32768 : -1);
+            }
+            append(16, {word}, 123);
+            owner.instructions = reinterpret_cast<const th20::StageResourceInstructionHeader*>(
+                records.data());
+            const auto records_before = records;
+            std::array<std::uint8_t, sizeof(owner)> before{}, expected{};
+            std::memcpy(before.data(), &owner, before.size());
+            FloatingEnvironment::prepare();
+            cpu<void>(0x004773C0, &owner, identifier);
+            std::memcpy(expected.data(), &owner, expected.size());
+            const bool native_selection =
+                owner.script_state.instruction_offset == selected_offset &&
+                owner.script_state.timer.current == selected_time;
+            const bool native_records = records == records_before;
+            std::memcpy(&owner, before.data(), before.size());
+            std::copy(records_before.begin(), records_before.end(), records.begin());
+            FloatingEnvironment::prepare();
+            owner.select_record(identifier);
+            ++checks;
+            ++groups["stage_record_selector"];
+            if (!native_selection || !native_records || records != records_before ||
+                std::memcmp(&owner, expected.data(), expected.size()) != 0) {
+                ++failed;
+                if (failures.size() < 30)
+                    failures.push_back("stage_record_selector test" + std::to_string(test));
+            }
+        }
+
         auto compare_matrix_identity = [&](unsigned test) {
             D3DXMATRIX matrix{};
             for (unsigned row = 0; row < 4; ++row)
@@ -1567,7 +1635,7 @@ int wmain(int argc, wchar_t** argv) {
             comma = true;
             report << th20::json_string(label) << ':' << count;
         }
-        report << "},\n  \"scope\":\"Original 0x4751B0 versus maintained StageBackgroundScriptState; original parent update 0x472100 with fade/flag gates, Graphics::viewports[3] publication, empty object table in the parent fixture, and eight Animation early returns; original mesh boss 0x4722E0 over two live 3x3 grids in both mesh modes with phase/amplitude/alpha/interior-Z/Timer updates (native RenderMesh::initialize deliberately suppressed); original object boss 0x4739E0 over 12 variable-size primitive fixtures (8/12/16-byte advances, negative sentinels, Animation::is_active, object-flag clearing and rotation lock); Matrix4 identity leaf 0x472840 (128 cases), Animation flag-clear leaf 0x472A10 (128 cases), and StageResourceObjectRecord viewport culling boss 0x473B20 (1024 cases with two independently implemented D3DX import test seams); AnimationPool stage-draw reset boss 0x4750A0 (128 sparse-memory cases across three committed pages); Animation Y-rotation getter/setter and X/Y scale setters 0x474D40/0x4504C0/0x4504F0/0x4777F0/0x4777C0 (raw payload comparisons); angle normalization 0x438540 (128 raw-float cases); inline Animation layer helper 0x474780 and StageResource object-layer draw boss 0x474880 (128 cases across matching signed layers 8/9/-1 and unmatched layers 7/-128/127/0, with 16 cull-distance values spanning signed zero, negative/positive finite thresholds, max/lowest finite, NaN, both infinities, subnormal and minimum-normal values, unknown positive primitive kinds 1/2/7/0x7fff, 8/12/16/20-byte record advances, negative sentinels -1/-2/INT16_MIN, and unused signed animation indices INT16_MAX/INT16_MIN/-1/0, animation-mode boundaries 0/3/4/5/7/8/9/23/24/25/127/255, object rotations, primitive scales and SpriteData extents spanning signed zero, finite signs, NaN, infinities, zero denominators and the smallest subnormal, comparing the complete native/source clip, fog, depth-write, viewport, AnimationPool draw and flush trace from the inline-animation prelude through final cleanup); camera modes 0..15; future-time interpolation; opcodes 1..22; unknown opcodes 23 and -1; opcode17 checks null-mesh reset with matching allocation-call seams returning null; opcode19 checks event writes and primitive/eight-inline traversal with Animation::update early-return gated; positive ANM binding, RenderMesh initialization/allocation/destruction, nontrivial Animation::update paths and full stage rendering remain outside this oracle\",\n  \"failure_examples\":[";
+        report << "},\n  \"scope\":\"Original 0x4751B0 versus maintained StageBackgroundScriptState; original parent update 0x472100 with fade/flag gates, Graphics::viewports[3] publication, empty object table in the parent fixture, and eight Animation early returns; original mesh boss 0x4722E0 over two live 3x3 grids in both mesh modes with phase/amplitude/alpha/interior-Z/Timer updates (native RenderMesh::initialize deliberately suppressed); original object boss 0x4739E0 over 12 variable-size primitive fixtures (8/12/16-byte advances, negative sentinels, Animation::is_active, object-flag clearing and rotation lock); stage record selector 0x4773C0 (128 cases with variable 8/12/16/20-byte records, first duplicate match, missing identifier and negative-time termination); Matrix4 identity leaf 0x472840 (128 cases), Animation flag-clear leaf 0x472A10 (128 cases), and StageResourceObjectRecord viewport culling boss 0x473B20 (1024 cases with two independently implemented D3DX import test seams); AnimationPool stage-draw reset boss 0x4750A0 (128 sparse-memory cases across three committed pages); Animation Y-rotation getter/setter and X/Y scale setters 0x474D40/0x4504C0/0x4504F0/0x4777F0/0x4777C0 (raw payload comparisons); angle normalization 0x438540 (128 raw-float cases); inline Animation layer helper 0x474780 and StageResource object-layer draw boss 0x474880 (128 cases across matching signed layers 8/9/-1 and unmatched layers 7/-128/127/0, with 16 cull-distance values spanning signed zero, negative/positive finite thresholds, max/lowest finite, NaN, both infinities, subnormal and minimum-normal values, unknown positive primitive kinds 1/2/7/0x7fff, 8/12/16/20-byte record advances, negative sentinels -1/-2/INT16_MIN, and unused signed animation indices INT16_MAX/INT16_MIN/-1/0, animation-mode boundaries 0/3/4/5/7/8/9/23/24/25/127/255, object rotations, primitive scales and SpriteData extents spanning signed zero, finite signs, NaN, infinities, zero denominators and the smallest subnormal, comparing the complete native/source clip, fog, depth-write, viewport, AnimationPool draw and flush trace from the inline-animation prelude through final cleanup); camera modes 0..15; future-time interpolation; opcodes 1..22; unknown opcodes 23 and -1; opcode17 checks null-mesh reset with matching allocation-call seams returning null; opcode19 checks event writes and primitive/eight-inline traversal with Animation::update early-return gated; positive ANM binding, RenderMesh initialization/allocation/destruction, nontrivial Animation::update paths and full stage rendering remain outside this oracle\",\n  \"failure_examples\":[";
         for (unsigned index = 0; index < failures.size(); ++index) {
             if (index) report << ',';
             report << th20::json_string(failures[index]);
