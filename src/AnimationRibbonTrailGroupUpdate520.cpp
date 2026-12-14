@@ -10,6 +10,7 @@
 #include "Angle.hpp"
 #include <cstdint>
 namespace th20 {
+void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_five, native_four;
 struct ColorChannels { unsigned char r,g,b,a; };
@@ -28,7 +29,7 @@ std::int32_t NativeRibbonTrailGroup::update() {
             float radius = progress_random.unit()*native_five + native_four;
             float direction=angle_308;
             Vector2* const point = &vertices_08[count];
-            polar(*reinterpret_cast<Vector3*>(point), direction, radius);
+            polar2(*point, direction, radius);
             if (count>0) {
                 (void)(vertices_08[count] += vertices_08[count-1]);
             }

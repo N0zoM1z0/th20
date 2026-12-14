@@ -14,14 +14,15 @@
 #include <cstdint>
 #include <ranges>
 namespace th20 {
+void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 
 void NativePolygonSegmentSlot::update_polygon_dynamics_45f670(float limit) {
     radius[0] = 0.0f;
     const float first_radius = radius[0];
-    Vector3* const initial_point = reinterpret_cast<Vector3*>(&perimeter[0]);
-    polar(*initial_point, 0.0f, first_radius);
+    Vector2* const initial_point = &perimeter[0];
+    polar2(*initial_point, 0.0f, first_radius);
 
     // Native std::views::drop(1) visits radii 1..61, with COMISS bounds.
     for (float& current_radius : radius | std::views::drop(1)) {
@@ -37,7 +38,7 @@ void NativePolygonSegmentSlot::update_polygon_dynamics_45f670(float limit) {
     Angle angle(0.0f);
     // This second native drop view visits vertices 1..60.
     for (Vector2& vertex : perimeter | std::views::drop(1)) {
-        polar(*reinterpret_cast<Vector3*>(&vertex),
+        polar2(vertex,
               static_cast<float>(angle), radius[index]);
         angle += (native_pi * native_two) / native_fifty_nine;
         ++index;

@@ -9,6 +9,7 @@
 #include "MotionMath.hpp"
 #include <cstdint>
 namespace th20 {
+void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 void NativeRibbonSegment::update_ribbon_45e800(float limit) {
@@ -32,7 +33,7 @@ void NativeRibbonSegment::update_ribbon_45e800(float limit) {
         auto* point_finish = points->_Unchecked_end();
         for (; point != point_finish; ++point) {
             Vector2* const active = point;
-            polar(*reinterpret_cast<Vector3*>(active), static_cast<float>(direction), radius_2d0[index]);
+            polar2(*active, static_cast<float>(direction), radius_2d0[index]);
             direction += (native_pi * native_two) / native_fifty_nine;
             ++index;
         }
