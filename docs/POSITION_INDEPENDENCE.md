@@ -162,7 +162,7 @@ an ALSA null device (see [GAME_LINK.md](GAME_LINK.md)).
 ## Scope and open points
 
 - Coverage is the units' relocation fields, the referenced initialized
-  objects and the attract-demo replay paths (Stage 1 gameplay under recorded
+  objects and the attract-demo replay paths (gameplay under recorded
   input). Later stages, bosses, menus and saved-replay playback are not yet
   traced. Data referenced only by the two nonexact
   text renderers or by linked library code is not compared field by field.
