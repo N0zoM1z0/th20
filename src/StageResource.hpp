@@ -120,7 +120,6 @@ struct StageResourcePrimitiveHeader {
     std::int16_t size;
     std::int16_t script_index;
     std::int16_t animation_index;
-    StageResourcePrimitiveHeader* advance(std::int32_t size);
 };
 static_assert(sizeof(StageResourcePrimitiveHeader) == 8);
 static_assert(std::is_standard_layout_v<StageResourcePrimitiveHeader>);

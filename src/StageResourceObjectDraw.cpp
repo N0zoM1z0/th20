@@ -27,10 +27,13 @@ std::int32_t __fastcall graphics_enable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
+// Variable-length records share one serialized allocation, not a C++ array of
+// header objects. Advance the native signed byte stride in address space.
 StageResourcePrimitiveHeader* __cdecl advance_stage_resource_primitive(
     StageResourcePrimitiveHeader* primitive, std::int32_t size) {
     return reinterpret_cast<StageResourcePrimitiveHeader*>(
-        reinterpret_cast<std::byte*>(primitive) + size);
+        reinterpret_cast<std::uintptr_t>(primitive) +
+        static_cast<std::uintptr_t>(size));
 }
 
 std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
