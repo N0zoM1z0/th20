@@ -80,7 +80,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                     reinterpret_cast<std::uintptr_t>(primitive_animations) +
                     static_cast<std::intptr_t>(primitive->animation_index) *
                     static_cast<std::intptr_t>(sizeof(Animation)));
-                switch (static_cast<StageResourcePrimitiveKind>(primitive->type)) {
+                switch (primitive->type) {
                 case StageResourcePrimitiveKind::animation_transform: {
                     const float original_rotation = animation->rotation_y_value();
                     if (animation->base.flags.bytes_00.animation_mode >= 4) {

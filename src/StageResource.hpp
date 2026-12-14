@@ -89,13 +89,16 @@ static_assert(sizeof(StageResourceInstanceRecord) == 0x10);
 static_assert(offsetof(StageResourceInstanceRecord, visibility) == 0x02);
 static_assert(offsetof(StageResourceInstanceRecord, position) == 0x04);
 
-enum class StageResourcePrimitiveKind : std::int16_t {
+// The signed fixed underlying type also represents unclassified positive
+// record kinds and the negative end-of-stream sentinels.
+enum StageResourcePrimitiveKind : std::int16_t {
     animation_transform = 0,
 };
-static_assert(sizeof(StageResourcePrimitiveKind) == 2);
+static_assert(sizeof(StageResourcePrimitiveKind) == sizeof(std::int16_t));
+static_assert(std::is_same_v<std::underlying_type_t<StageResourcePrimitiveKind>, std::int16_t>);
 
 struct StageResourcePrimitiveHeader {
-    std::int16_t type;
+    StageResourcePrimitiveKind type;
     std::int16_t size;
     std::int16_t script_index;
     std::int16_t animation_index;
