@@ -9,7 +9,7 @@ and the current natural source; no new game exact unit is admitted.
   either emit 95 or 102 bytes. None reproduces the original 104-byte
   contribution's ESI lifetime across the data() call. Do not replace
   the actual typed point/color arrays with an artificial register holder.
-- Sound notification thread (0x00426C70): all complete 244-byte controls
+- Sound notification thread (0x00426C70): **closed** by the [local state model](SOUND_NOTIFICATION_WORKER244_EXACT.md). Historical scalar-local experiments: all complete 244-byte controls
   retain the same two differing local displacements, +0x19 and +0x99.
   Moving the observed unused flag and notification HRESULT between the
   outer, loop and case scopes or changing their four-byte scalar types

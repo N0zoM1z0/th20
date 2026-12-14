@@ -84577,3 +84577,29 @@ relocations = [
   { offset = 0x17, type = "REL32", symbol = "?insert_after@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAV12@@Z", target = 0x00411EE0 },
   { offset = 0x23, type = "REL32", symbol = "?set_owner@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAV?$IntrusiveList@VAnimation@th20@@@2@@Z", target = 0x00412DC0 },
 ]
+
+# Complete native sound notification worker and its local state.
+[units.sound_notification_worker_244]
+source = "src/SoundNotification.cpp"
+object = "build/gptweb-poll-closure/SoundNotification.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::sound_notification_thread"]
+symbol = "?sound_notification_thread@th20@@YGKPAX@Z"
+target_address = 0x00426C70
+size = 244
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x32, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x3A, type = "DIR32", symbol = "__imp__MsgWaitForMultipleObjects@20", target = 0x0056C2CC },
+  { offset = 0x43, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x67, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x70, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x7C, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x8E, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x93, type = "REL32", symbol = "?handle_notification@StreamingSound@th20@@QAEJH@Z", target = 0x0045A580 },
+  { offset = 0x9B, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0xB9, type = "DIR32", symbol = "__imp__PeekMessageW@20", target = 0x0056C2D0 },
+  { offset = 0xD6, type = "DIR32", symbol = "$SG178056", target = 0x0056DFFC },
+  { offset = 0xDB, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
+  { offset = 0xEA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

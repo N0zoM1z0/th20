@@ -104,7 +104,12 @@ done:
 DWORD WINAPI sound_notification_thread(void*) {
     BOOL done = FALSE;
     // Native worker initializes this flag and retains the notification HRESULT.
-    [[maybe_unused]] BOOL initial_flag = TRUE;
+    struct NotificationState {
+        BOOL initial_flag;
+        HRESULT status;
+    };
+    NotificationState notification;
+    notification.initial_flag = TRUE;
     while (!done) {
         DWORD result = MsgWaitForMultipleObjects(1, &process_sound.notification, FALSE, INFINITE, QS_ALLINPUT & ~QS_SENDMESSAGE);
         if (!process_sound.stream)
@@ -113,7 +118,7 @@ DWORD WINAPI sound_notification_thread(void*) {
         case WAIT_OBJECT_0:
             if (process_sound.stream && process_sound.stream->playing) {
                 process_sound.stream->busy = TRUE;
-                [[maybe_unused]] HRESULT result = process_sound.stream->handle_notification(TRUE);
+                notification.status = process_sound.stream->handle_notification(TRUE);
                 process_sound.stream->busy = FALSE;
             }
             break;
