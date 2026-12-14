@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All nine rows already have maintained C++ source. None has an
+frontier. All eight rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -19,8 +19,7 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | 0x005117E0 | 135 | `StoneEnemyControllerLifetime.cpp` | 141-byte factory uses memset rather than native compiler preclear; list composition alone did not resolve the initialization ABI. [Stone creation](STONE_CONTROLLER_CREATION.md). |
 | 0x0045FAA0 | 104 | `AnimationPolygonMotionCall104.cpp` | 102-byte candidate; ESI lifetime across point-array data() call. Prior pointer/index/language variants do not reproduce native 104B. |
 | 0x00512F60 | 69 | `StoneEnemyRecord.cpp` | Real EnemyID value-parameter construction and caller staging must agree with the exact 41,967-byte Enemy dispatcher. [Residual controls](RESIDUAL_EXACT_COMPILER_CONTROLS.md). |
-| 0x004C7FD0 | 67 | `LaserRuntimeState.cpp` | 57-byte factory omits compiler preclear. Either pointer hypothesis at +0x30 or +0x34 matches, but no independent field identity chooses one. [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md). |
-| **Total** | **5458** | | **9 game-authored nonexact functions** |
+| **Total** | **5391** | | **8 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -53,5 +52,10 @@ at 0x00472D10 is exact: its fog-clear HRESULT is consumed by an empty
 statement emits before the `else` jump. The 626-byte FrontInf dialogue
 setter is exact with an inline x87 `finit` under the AGENTS.md x87 exception.
 `EnemyID::position` (61 bytes) is exact: its fallback is the function-local
-zero Vector3 at 0x0057038C, which only this helper reads. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
+zero Vector3 at 0x0057038C, which only this helper reads. The 67-byte
+LaserRuntimeState factory is exact: MSVC `/sdl` emits `__autoclassinit2` only
+for a `class`-key type with a pointer reachable through `class`-key members
+(see [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md)). The Stone
+controller factory needs the same trigger, but its list member is the
+`struct`-key `IntrusiveList`. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
 remains locally exact. Factory acceptance and whole-game linkage remain separate.

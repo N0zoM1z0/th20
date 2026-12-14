@@ -9,7 +9,7 @@
 
 namespace th20 {
 
-struct LaserRuntimeState;
+class LaserRuntimeState;
 
 // Aggregate view of the parameter flag word, also accessed through raw flags.
 struct LaserParameterFlags { std::uint32_t word; };

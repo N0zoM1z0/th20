@@ -11,12 +11,17 @@ namespace th20 {
 // Native 0x3C Laser-owned runtime geometry/state allocated by 0x004C7FD0.
 struct LaserRuntimeFlags { std::uint32_t word; };
 
-struct LaserRuntimeState {
+// The class key and the pointer word make /sdl pre-clear the allocation with
+// __autoclassinit2, as the native factory does. No TH20 code reads +0x30 or
+// +0x34; a pointer at either offset emits identical bytes.
+class LaserRuntimeState {
+public:
     Vector3 vector_00;
     Vector3 vector_0c;
     Vector2 vector_18;
     float field_20, field_24, field_28, field_2c;
-    std::uint32_t field_30, field_34;
+    void* field_30;
+    std::uint32_t field_34;
     LaserRuntimeFlags flags;
 
     LaserRuntimeState() noexcept;

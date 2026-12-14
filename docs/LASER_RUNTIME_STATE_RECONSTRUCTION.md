@@ -8,12 +8,24 @@ are preserved. The three exact hit-record producers identify the final word
 at +0x38 through real flag masks; see
 [the record construction and virtual output protocol](LASER_HIT_RECORD_RECONSTRUCTION.md).
 
-The shared allocation factory at `0x004C7FD0` remains nonexact. Its native
-67-byte body requests 0x3C bytes, calls the shared 31-byte compiler
-`__autoclassinit2` at `0x0040C080`, and invokes this constructor. Line and
-Infinite store the result at Laser+0x6D8; the Laser destructor releases it.
-The current natural allocation specialization is 57 bytes and omits the
-preclear call.
+The shared allocation factory at `0x004C7FD0` is exact (unit
+`laser_runtime_state_allocate`). Its native 67-byte body requests 0x3C bytes,
+calls the shared 31-byte compiler `__autoclassinit2` at `0x0040C080`, and
+invokes this constructor. Line and Infinite store the result at Laser+0x6D8;
+the Laser destructor releases it.
+
+MSVC 19.44 `/sdl` emits that pre-clear only for a `class`-key type that has a
+pointer member directly or through a `class`-key member. Probes in
+`.analysis/claude-laser/` show that a `struct` key, a `struct` with private
+members, or pointers inside a `struct`-key member never emit it. The type is
+therefore declared `class LaserRuntimeState` with `void* field_30`. No TH20
+code reads or writes +0x30 or +0x34 outside the constructor: every +0x6D8
+access belongs to the Laser lifetime, initializers, hit-record builders and
+player collisions, and none touches those words. A pointer at +0x34 instead
+emits identical bytes, so the choice of +0x30 is a naming convention, not a
+recovered field identity. The class key changes the mangled names of the
+factory, the release template and the three `build_hit_records` overrides;
+the manifest uses the new names.
 
 Private controls in `.analysis/gpt61-laser-runtime/` narrow that question:
 
@@ -36,7 +48,7 @@ seven relocations. Attested direct-call references list this allocator as the
 sole constructor caller, with Line and Infinite initialization calling it.
 
 These two candidates leave the final flags word intact, but their identical
-output cannot identify which neutral word has pointer type. The reviewed
+output cannot identify which neutral word has pointer type (see above). The reviewed
 record builders and collision consumers do not resolve that choice. Seek an
 independent use of +0x30/+0x34 or another supported preclear trigger before
 changing the public type. The maintained integer fields and aggregate flags
