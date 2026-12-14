@@ -25355,11 +25355,11 @@ target_address = 0x0045FC90
 size = 120
 relocations = [
   { offset = 0x1C, type = "REL32", symbol = "??0PackedColor@th20@@QAE@I@Z", target = 0x004142A0 },
-  { offset = 0x28, type = "REL32", symbol = "?forward_color_45ffc0@NativePolygonColorFields@th20@@QAEXPBUPackedColor@2@@Z", target = 0x0045FFC0 },
+  { offset = 0x28, type = "REL32", symbol = "?fill@?$array@UPackedColor@th20@@$0DN@@std@@QAEXABUPackedColor@th20@@@Z", target = 0x0045FFC0 },
   { offset = 0x40, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0DN@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
   { offset = 0x47, type = "REL32", symbol = "??4PackedColor@th20@@QAEII@Z", target = 0x0045D650 },
   { offset = 0x5C, type = "DIR32", symbol = "?native_polygon_radius32@th20@@3MB", target = 0x0056CD94 },
-  { offset = 0x6D, type = "REL32", symbol = "?forward_radius_45ffa0@NativePolygonRadiusFields@th20@@QAEXPBM@Z", target = 0x0045FFA0 },
+  { offset = 0x6D, type = "REL32", symbol = "?fill@?$array@M$0DO@@std@@QAEXABM@Z", target = 0x0045FFA0 },
 ]
 
 # CORE/RECON-889: original 120B polygon palette and two 31B tag leaves,
@@ -25369,12 +25369,12 @@ relocations = [
 source = "src/AnimationPolygonPalette120.cpp"
 object = "build/core889-canonical/AnimationPolygonPalette120.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::NativePolygonColorFields::forward_color_45ffc0"]
-symbol = "?forward_color_45ffc0@NativePolygonColorFields@th20@@QAEXPBUPackedColor@2@@Z"
+functions = ["std::array<th20::PackedColor,61>::fill"]
+symbol = "?fill@?$array@UPackedColor@th20@@$0DN@@std@@QAEXABUPackedColor@th20@@@Z"
 target_address = 0x0045FFC0
 size = 31
 relocations = [
-  { offset = 0x12, type = "REL32", symbol = "?native_polygon_apply_color_45d430@th20@@YAXPAXHPBUPackedColor@1@@Z", target = 0x0045D430 },
+  { offset = 0x12, type = "REL32", symbol = "??$fill_n@PAUPackedColor@th20@@IU12@@std@@YAPAUPackedColor@th20@@PAU12@IABU12@@Z", target = 0x0045D430 },
 ]
 
 # CORE/RECON-889: original 120B polygon palette and two 31B tag leaves,
@@ -25384,12 +25384,12 @@ relocations = [
 source = "src/AnimationPolygonPalette120.cpp"
 object = "build/core889-canonical/AnimationPolygonPalette120.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::NativePolygonRadiusFields::forward_radius_45ffa0"]
-symbol = "?forward_radius_45ffa0@NativePolygonRadiusFields@th20@@QAEXPBM@Z"
+functions = ["std::array<float,62>::fill"]
+symbol = "?fill@?$array@M$0DO@@std@@QAEXABM@Z"
 target_address = 0x0045FFA0
 size = 31
 relocations = [
-  { offset = 0x12, type = "REL32", symbol = "?native_polygon_apply_radius_45d360@th20@@YAXPAXHPBM@Z", target = 0x0045D360 },
+  { offset = 0x12, type = "REL32", symbol = "??$fill_n@PAMIM@std@@YAPAMPAMIABM@Z", target = 0x0045D360 },
 ]
 
 # CORE/RECON-892: complete native original 47B cdecl registry->polygon
@@ -26399,33 +26399,33 @@ target_address = 0x0045EC10
 size = 88
 relocations = [
   { offset = 0x1C, type = "REL32", symbol = "??0PackedColor@th20@@QAE@I@Z", target = 0x004142A0 },
-  { offset = 0x28, type = "REL32", symbol = "?forward_color_45dd20@NativeRibbonColorFields@th20@@QAEXPBUPackedColor@2@@Z", target = 0x0045DD20 },
+  { offset = 0x28, type = "REL32", symbol = "?fill@?$array@UPackedColor@th20@@$0DM@@std@@QAEXABUPackedColor@th20@@@Z", target = 0x0045DD20 },
   { offset = 0x3C, type = "DIR32", symbol = "?native_polygon_radius32@th20@@3MB", target = 0x0056CD94 },
-  { offset = 0x4D, type = "REL32", symbol = "?forward_radius_45dd00@NativeRibbonRadiusFields@th20@@QAEXPBM@Z", target = 0x0045DD00 },
+  { offset = 0x4D, type = "REL32", symbol = "?fill@?$array@M$0DM@@std@@QAEXABM@Z", target = 0x0045DD00 },
 ]
 
 [units.animation_ribbon_color_forward_31]
 source = "src/AnimationRibbonPalette88.cpp"
 object = "build/core923-canonical/AnimationRibbonPalette88.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::NativeRibbonColorFields::forward_color_45dd20"]
-symbol = "?forward_color_45dd20@NativeRibbonColorFields@th20@@QAEXPBUPackedColor@2@@Z"
+functions = ["std::array<th20::PackedColor,60>::fill"]
+symbol = "?fill@?$array@UPackedColor@th20@@$0DM@@std@@QAEXABUPackedColor@th20@@@Z"
 target_address = 0x0045DD20
 size = 31
 relocations = [
-  { offset = 0x12, type = "REL32", symbol = "?native_polygon_apply_color_45d430@th20@@YAXPAXHPBUPackedColor@1@@Z", target = 0x0045D430 },
+  { offset = 0x12, type = "REL32", symbol = "??$fill_n@PAUPackedColor@th20@@IU12@@std@@YAPAUPackedColor@th20@@PAU12@IABU12@@Z", target = 0x0045D430 },
 ]
 
 [units.animation_ribbon_radius_forward_31]
 source = "src/AnimationRibbonPalette88.cpp"
 object = "build/core923-canonical/AnimationRibbonPalette88.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::NativeRibbonRadiusFields::forward_radius_45dd00"]
-symbol = "?forward_radius_45dd00@NativeRibbonRadiusFields@th20@@QAEXPBM@Z"
+functions = ["std::array<float,60>::fill"]
+symbol = "?fill@?$array@M$0DM@@std@@QAEXABM@Z"
 target_address = 0x0045DD00
 size = 31
 relocations = [
-  { offset = 0x12, type = "REL32", symbol = "?native_polygon_apply_radius_45d360@th20@@YAXPAXHPBM@Z", target = 0x0045D360 },
+  { offset = 0x12, type = "REL32", symbol = "??$fill_n@PAMIM@std@@YAPAMPAMIABM@Z", target = 0x0045D360 },
 ]
 
 # CORE/RECON-924: original 75B ribbon 60x4-byte color-array ctor plus five
@@ -26725,11 +26725,11 @@ target_address = 0x0045DBF0
 size = 123
 relocations = [
  { offset = 0x1C, type = "REL32", symbol = "??0PackedColor@th20@@QAE@I@Z", target = 0x004142A0 },
- { offset = 0x28, type = "REL32", symbol = "?forward_color_45dd20@NativeRibbonColorFields@th20@@QAEXPBUPackedColor@2@@Z", target = 0x0045DD20 },
+ { offset = 0x28, type = "REL32", symbol = "?fill@?$array@UPackedColor@th20@@$0DM@@std@@QAEXABUPackedColor@th20@@@Z", target = 0x0045DD20 },
  { offset = 0x43, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0DM@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
  { offset = 0x4A, type = "REL32", symbol = "??4PackedColor@th20@@QAEII@Z", target = 0x0045D650 },
  { offset = 0x5F, type = "DIR32", symbol = "?native_polygon_radius32@th20@@3MB", target = 0x0056CD94 },
- { offset = 0x70, type = "REL32", symbol = "?forward_radius_45dd00@NativeRibbonRadiusFields@th20@@QAEXPBM@Z", target = 0x0045DD00 },
+ { offset = 0x70, type = "REL32", symbol = "?fill@?$array@M$0DM@@std@@QAEXABM@Z", target = 0x0045DD00 },
 ]
 
 # CORE/RECON-936: original 103B native 64-point ribbon group constructor.

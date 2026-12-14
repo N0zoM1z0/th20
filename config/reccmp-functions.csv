@@ -1287,8 +1287,8 @@ th20::NativePolygonMotionGroup::draw,0x0045F9B0,function
 "std::array<th20::NativePolygonSegmentSlot,3>::_Unchecked_end",0x0045FD40,function
 th20::NativePolygonMotionGroup::configure_group_45fb60,0x0045FB60,function
 th20::NativePolygonSegmentSlot::initialize_palette_45fc90,0x0045FC90,function
-th20::NativePolygonColorFields::forward_color_45ffc0,0x0045FFC0,function
-th20::NativePolygonRadiusFields::forward_radius_45ffa0,0x0045FFA0,function
+"std::array<th20::PackedColor,61>::fill",0x0045FFC0,function
+"std::array<float,62>::fill",0x0045FFA0,function
 th20::configure_polygon_group_45fd10,0x0045FD10,function
 th20::NativePolygonMotionGroup::update,0x0045F5E0,function
 th20::NativePolygonSegmentSlot::update_polygon_dynamics_45f670,0x0045F670,function
@@ -1354,8 +1354,8 @@ th20::configure_ribbon_group_45ec70,0x0045EC70,function
 "std::array<th20::NativeRibbonSegment,3>::operator[]",0x0045D690,function
 th20::NativeRibbonGroup::configure_group_45eb10,0x0045EB10,function
 th20::NativeRibbonSegment::initialize_palette_45ec10,0x0045EC10,function
-th20::NativeRibbonColorFields::forward_color_45dd20,0x0045DD20,function
-th20::NativeRibbonRadiusFields::forward_radius_45dd00,0x0045DD00,function
+"std::array<th20::PackedColor,60>::fill",0x0045DD20,function
+"std::array<float,60>::fill",0x0045DD00,function
 "std::array<th20::PackedColor,60>::array",0x0045D4B0,function
 "std::fill_n<PackedColor*,uint32_t,PackedColor>",0x0045D430,function
 "std::fill_n<float*,uint32_t,float>",0x0045D360,function

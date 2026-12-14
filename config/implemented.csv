@@ -1285,8 +1285,8 @@ th20::NativePolygonMotionGroup::draw
 "std::array<th20::NativePolygonSegmentSlot,3>::_Unchecked_end"
 th20::NativePolygonMotionGroup::configure_group_45fb60
 th20::NativePolygonSegmentSlot::initialize_palette_45fc90
-th20::NativePolygonColorFields::forward_color_45ffc0
-th20::NativePolygonRadiusFields::forward_radius_45ffa0
+"std::array<th20::PackedColor,61>::fill"
+"std::array<float,62>::fill"
 th20::configure_polygon_group_45fd10
 th20::NativePolygonMotionGroup::update
 th20::NativePolygonSegmentSlot::update_polygon_dynamics_45f670
@@ -1352,8 +1352,8 @@ th20::configure_ribbon_group_45ec70
 "std::array<th20::NativeRibbonSegment,3>::operator[]"
 th20::NativeRibbonGroup::configure_group_45eb10
 th20::NativeRibbonSegment::initialize_palette_45ec10
-th20::NativeRibbonColorFields::forward_color_45dd20
-th20::NativeRibbonRadiusFields::forward_radius_45dd00
+"std::array<th20::PackedColor,60>::fill"
+"std::array<float,60>::fill"
 "std::array<th20::PackedColor,60>::array"
 "std::fill_n<PackedColor*,uint32_t,PackedColor>"
 "std::fill_n<float*,uint32_t,float>"
