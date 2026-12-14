@@ -3791,3 +3791,6 @@ std::ranges::drop closure _Call
 "std::array<Vector2,61>::end"
 "std::ranges::ref_view<array<float,62>>::end"
 "std::ranges::ref_view<array<Vector2,61>>::end"
+"std::array<th20::Vector2,60>::array"
+"std::array<th20::Vector2,61>::array"
+"std::array<th20::Vector2,64>::array"

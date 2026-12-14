@@ -26034,6 +26034,22 @@ relocations = [
   { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
 ]
 
+[units.animation_polygon_point_array_ctor_75]
+source = "src/AnimationPolygonSegmentArrayCtor78.cpp"
+object = "build/core906-canonical/AnimationPolygonSegmentArrayCtor78.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::Vector2,61>::array"]
+symbol = "??0?$array@UVector2@th20@@$0DN@@std@@QAE@XZ"
+target_address = 0x0045F260
+size = 75
+compare_size = 80
+relocations = [
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$??0?$array@UVector2@th20@@$0DN@@std@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x27, type = "DIR32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
+  { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+]
+
 # CORE/RECON-906: original 78B/27 x86 C++20 three-segment std::array ctor,
 # with five authentic following original INT3 bytes and all four PE roles.
 [units.animation_polygon_segment_array_ctor_78]
@@ -26427,6 +26443,22 @@ relocations = [
   { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??0?$array@UAnimationHandle@th20@@$0DM@@std@@QAE@XZ", target = 0x00567600 },
   { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x27, type = "DIR32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+]
+
+[units.animation_ribbon_point_array_ctor_75]
+source = "src/AnimationRibbonColorArrayCtor75.cpp"
+object = "build/core924-canonical/AnimationRibbonColorArrayCtor75.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::Vector2,60>::array"]
+symbol = "??0?$array@UVector2@th20@@$0DM@@std@@QAE@XZ"
+target_address = 0x0045D500
+size = 75
+compare_size = 80
+relocations = [
+  { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??0?$array@UVector2@th20@@$0DM@@std@@QAE@XZ", target = 0x00567600 },
+  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x27, type = "DIR32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
   { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
 ]
 
@@ -26903,6 +26935,22 @@ relocations = [
  { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??0?$array@UAnimationHandle@th20@@$0EA@@std@@QAE@XZ", target = 0x00567600 },
  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
  { offset = 0x27, type = "DIR32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+ { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
+]
+
+[units.animation_ribbon_trail_point_array_ctor_75]
+source = "src/AnimationRibbonTrailColorArrayCtor75.cpp"
+object = "build/core943-canonical/AnimationRibbonTrailColorArrayCtor75.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::Vector2,64>::array"]
+symbol = "??0?$array@UVector2@th20@@$0EA@@std@@QAE@XZ"
+target_address = 0x0045DE80
+size = 75
+compare_size = 80
+relocations = [
+ { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??0?$array@UVector2@th20@@$0EA@@std@@QAE@XZ", target = 0x00567600 },
+ { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+ { offset = 0x27, type = "DIR32", symbol = "??0Vector2@th20@@QAE@XZ", target = 0x004398A0 },
  { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
 ]
 

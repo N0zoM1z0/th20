@@ -3793,3 +3793,6 @@ std::ranges::drop closure _Call,0x0045F050,function
 "std::array<Vector2,61>::end",0x0045FEE0,function
 "std::ranges::ref_view<array<float,62>>::end",0x0045FF40,function
 "std::ranges::ref_view<array<Vector2,61>>::end",0x0045FF70,function
+"std::array<th20::Vector2,60>::array",0x0045D500,function
+"std::array<th20::Vector2,61>::array",0x0045F260,function
+"std::array<th20::Vector2,64>::array",0x0045DE80,function
