@@ -34,7 +34,9 @@ pinned MSVC 19.44.35211 x86 compiler and per-unit profiles, and the attested
   presented as new coverage. The [backlog](RE_OPEN_BOSS_BACKLOG.md) lists all
   two current authored gaps and the useful negative controls.
 - The two text renderers (578/586 bytes) share one SSE evaluation-order
-  question; see the backlog for the rejected forms.
+  question: the native evaluates `LEN * W` and the outer subtraction right to
+  left, which 19.44 does not do for these shapes. See the backlog for the
+  rule and the rejected forms before trying new spellings.
 - Do not reopen Animation VM (39,470B), Enemy opcode dispatch (41,967B), Bullet
   extended commands (12,140B), Animation Draw (5,993B), Dialogue VM, Player
   state frame or the three Animation-list leaves on the basis of old frontier

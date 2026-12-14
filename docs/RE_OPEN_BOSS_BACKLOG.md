@@ -19,6 +19,30 @@ All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
 the maintained definitions; no match credit was added.
 
+## Text width evaluation order (both remaining rows)
+
+Both renderers compute a glyph-width offset with one `strlen` call. The
+native order is right-to-left throughout: the width term `W = glyph*2-1` is
+evaluated and spilled first, then `LEN = (float)strlen(...)`, then
+`LEN * W` with LEN as destination, then the left operand of the final
+subtraction (`extent` in ASCII, `extent / 2` in the centered text). The
+pinned 19.44 compiler instead evaluates a binary operator left to right
+unless the left operand is a plain memory leaf: `LEN * W` evaluates the call
+first, and `W * LEN` makes W the destination; in the centered text it also
+evaluates `extent / 2` before the call.
+
+Rejected controls (2026-12-14, `.analysis/claude-ascii/`): 144 combinations of
+operand order, association, five LEN conversion spellings, three W spellings,
+literal or global constants and `/fp:precise|strict`; `/fp:fast`,
+`/fp:contract`, `/std:c++17|latest` (C++14 cannot build the `std::pmr`
+headers), `/Oi`, `#pragma function|intrinsic(strlen)`, `__builtin_strlen`
+(inlined), inline call arguments, volatile or mutable constants, user-defined
+length functions, and front-end/debug switches (`/permissive`,
+`/Zc:twoPhase-`, `/Zi`, `/Z7`, `/JMC`, `/RTC1`, `/d2SSAOptimizer-`). None
+changes the order. A source construct that 19.44 evaluates right-first
+(assignment, compound assignment or call arguments) would add stores or
+calls that the native does not have.
+
 ## Recommended next investigations
 
 For the text roots, prefer genuine local/object or expression
