@@ -10,7 +10,9 @@ follow the same deterministic path when:
   demo depends on wall-clock time), every state seen by only one side lies
   between its neighbouring common
   states: its minstd_rand engine is reachable from the previous common state
-  and reaches the next one, and its score lies between theirs.
+  and reaches the next one, and its score lies between theirs. States
+  between two shared states whose score drops belong to a demo change
+  (reseeded engine, reset score) and are counted separately.
 
 usage: scripts/repo-python scripts/compare-game-traces.py REFERENCE OTHER...
        (names of build/game/run/<name>/trace.json)
@@ -73,6 +75,7 @@ def check(reference: list, other: list) -> dict:
     for side, sequence, counterpart in (("reference_only", reference, set(other)),
                                          ("other_only", other, set(reference))):
         unexplained = []
+        boundary = 0
         # The title phase before the demo depends on wall-clock time; compare
         # from the first shared state with a score.
         start = sequence.index(first) if first in sequence else len(sequence)
@@ -83,8 +86,14 @@ def check(reference: list, other: list) -> dict:
             following = next((sequence[i] for i in range(index + 1, len(sequence)) if sequence[i] in counterpart), None)
             if previous is None or following is None:
                 continue  # outside the shared window
+            if score(following) < score(previous):
+                # A demo ended between the two shared states: the engine is
+                # reseeded and the score reset, so no chain links them.
+                boundary += 1
+                continue
             if not between(previous, state, following):
                 unexplained.append(index)
+        report[side + "_demo_boundary_states"] = boundary
         report[side + "_unexplained"] = len(unexplained)
         report[side + "_first_unexplained"] = unexplained[:5]
     return report

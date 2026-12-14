@@ -120,14 +120,27 @@ consecutive reads agree. `scripts/compare-game-traces.py` then requires that
 states seen by both runs appear in the same order, and that each state seen
 by only one run lies on the `minstd_rand` chain between its neighbouring
 common states with a score between theirs, so that a sampling gap is
-distinguished from a divergence. A trace with one altered state fails.
+distinguished from a divergence. States between two common states whose
+score drops belong to a demo change (the engine is reseeded and the score
+reset) and are counted separately. A trace with one altered state fails.
 
-| Run | States | Common with original | Order | Unexplained |
-| --- | ---: | ---: | --- | ---: |
-| Regular link, first demo | 2,116 | 2,050 | equal | 0 |
-| Reordered link, first demo | 2,211 | 2,058 | equal | 0 |
+A 430-second run per executable played the attract demos in sequence; the
+original passed through three complete demos and part of a fourth.
 
-The shared window covers the demo from score 1 to 242,755 in both products.
+| Demo segment (original final score) | Original states | Common: regular | Common: reordered |
+| --- | ---: | ---: | ---: |
+| 1 (242,755) | 2,138 | 2,055 | 2,057 |
+| 2 (27,763) | 1,798 | 1,758 | 1,758 |
+| 3 (269,687) | 2,479 | 2,399 | 2,393 |
+| 4 (41,401 when the trace ended) | 817 | 623 | 611 |
+
+| Product | States | Common with original | Order | Demo-change states | Unexplained |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Regular link | 7,068 | 6,835 | equal | 12 / 12 | 0 / 0 |
+| Reordered link | 7,073 | 6,819 | equal | 12 / 12 | 0 / 0 |
+
+(Pairs are original-only / product-only.) A shorter 180-second run of the
+first demo gave the same result.
 
 All runs are headless: a private Xvfb display, the game's own Wine prefix and
 an ALSA null device (see [GAME_LINK.md](GAME_LINK.md)).
@@ -142,14 +155,16 @@ an ALSA null device (see [GAME_LINK.md](GAME_LINK.md)).
              "build/game/reordered/th20.exe reordered"; do
         set -- $x
         scripts/repo-python scripts/run-game.py --exe $1 --name $2 \
-            --seconds 180 --shots 18 --keys Return --trace
+            --seconds 430 --shots 43 --keys Return --trace
     done
     scripts/repo-python scripts/compare-game-traces.py original built reordered
 
 ## Scope and open points
 
 - Coverage is the units' relocation fields, the referenced initialized
-  objects and the demo replay path. Data referenced only by the two nonexact
+  objects and the attract-demo replay paths (Stage 1 gameplay under recorded
+  input). Later stages, bosses, menus and saved-replay playback are not yet
+  traced. Data referenced only by the two nonexact
   text renderers or by linked library code is not compared field by field.
 - Identity for member views and aliases is established by the build's
   binding step, which derives names and offsets from original addresses.
