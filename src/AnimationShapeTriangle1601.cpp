@@ -4,6 +4,7 @@
 // 11 E8 + 19 HIGHLOW roles and full 1601/1601 strict bytes accepted.
 // The enclosing 5993B Animation main Draw dispatcher is still NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -23,11 +24,10 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43e2c0(
     // The original buffer is 65536 source SpriteColoredVertex records,
     // with its live write cursor stored on the original renderer object.
     if (reinterpret_cast<std::uintptr_t>(
-            &(*reinterpret_cast<SpriteColoredVertex (*)[65536]>(
-                *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)))[3])
+            &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current[3])
             >= reinterpret_cast<std::uintptr_t>(
-                &reinterpret_cast<SpriteColoredVertex*>(reinterpret_cast<std::uint8_t*>(this)+0x7C00E80)[0x10000])) return 0;
-    SpriteColoredVertex* vertices=*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80);
+                &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_vertices[0x10000])) return 0;
+    SpriteColoredVertex* vertices=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current;
     flush_draws();
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);
@@ -76,12 +76,12 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43e2c0(
     vertices[2].position.z=0.0f;
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;
-    vertices[0].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[0].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
-    vertices[1].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[1].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
-    vertices[2].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[2].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+    vertices[0].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[0].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
+    vertices[1].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[1].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
+    vertices[2].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[2].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
     vertices[2].reciprocal_w=native_one;
     vertices[1].reciprocal_w=native_one;
     vertices[0].reciprocal_w=native_one;
@@ -89,13 +89,13 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43e2c0(
     vertices[0].color=first_color;
     vertices[1].color=second_color;
     graphics_disable_depth_writes(&process_graphics);
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e=1;
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,1,
-        *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80),sizeof(SpriteColoredVertex));
-    *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)+=3;
-    ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC4);
+        static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current,sizeof(SpriteColoredVertex));
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current+=3;
+    ++static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_c4;
     return 0;
 }
 }

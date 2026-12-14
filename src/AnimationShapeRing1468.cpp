@@ -4,6 +4,7 @@
 // independently attested; entire original 1468B canonical replay exact.
 // The enclosing 5993B Animation Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -26,11 +27,11 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43ab20(
     std::uint32_t inside_color,std::uint32_t outside_color) {
     // The original owner has a fixed pool of 0x10000 typed 20B vertices
     // starting at this+0x7C00E80, with a live write cursor at +0x7D40E80.
-    if (reinterpret_cast<std::uintptr_t>(*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)+(segment_count+2))>=
-        reinterpret_cast<std::uintptr_t>(&reinterpret_cast<SpriteColoredVertex*>(reinterpret_cast<std::uint8_t*>(this)+0x7C00E80)[0x10000])) return 0;
+    if (reinterpret_cast<std::uintptr_t>(static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current+(segment_count+2))>=
+        reinterpret_cast<std::uintptr_t>(&static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_vertices[0x10000])) return 0;
     if (segment_count<2) return 0;
 
-    SpriteColoredVertex* current=*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80);
+    SpriteColoredVertex* current=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current;
     float current_angle=native_negative_pi;
     const float step=(native_pi*native_two)/static_cast<float>(segment_count);
     flush_draws();
@@ -58,8 +59,8 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43ab20(
                   *reinterpret_cast<const Vector2*>(&current->position),rotation);
         current->position.x+=x;
         current->position.y+=y;
-        current->position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-        current->position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+        current->position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+        current->position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
 
         ++current;  // original cursor now designates the second strip vertex
         polar2(*reinterpret_cast<Vector2*>(&current->position),current_angle,radius+half_thickness);
@@ -83,20 +84,20 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43ab20(
                   *reinterpret_cast<const Vector2*>(&current->position),rotation);
         current->position.x+=x;
         current->position.y+=y;
-        current->position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-        current->position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+        current->position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+        current->position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
         ++current;
         current_angle=add_angles(current_angle,step);
     }
     graphics_disable_depth_writes(&process_graphics);
     process_graphics.set_render_state_4d9db0(0x17,8);
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e=1;
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,
-        segment_count*2,*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80),sizeof(SpriteColoredVertex));
-    *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)+=segment_count*2+2;
-    ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC4);
+        segment_count*2,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current,sizeof(SpriteColoredVertex));
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current+=segment_count*2+2;
+    ++static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_c4;
     return 0;
 }
 } // namespace th20
