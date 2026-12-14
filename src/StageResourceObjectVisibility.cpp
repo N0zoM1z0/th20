@@ -69,12 +69,7 @@ Vector3* project_culling_vertices(Vector3* output, std::uint32_t output_stride,
 
 
 // The native world matrix is initialized from a shared identity value.
-extern const D3DMATRIX native_stage_world_identity = {.m = {
-    {1.0f, 0.0f, 0.0f, 0.0f},
-    {0.0f, 1.0f, 0.0f, 0.0f},
-    {0.0f, 0.0f, 1.0f, 0.0f},
-    {0.0f, 0.0f, 0.0f, 1.0f}
-}};
+extern const Matrix4 native_stage_world_identity = Matrix4::identity_value();
 extern const float native_two;
 float __cdecl animation_depth_squared(const Vector3& delta);
 
@@ -143,7 +138,7 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
     corners[15].y = parameters.bounds_center.y + half_extent.y;
     corners[15].z = half_extent.z / native_two + parameters.bounds_center.z;
 
-    world = *reinterpret_cast<const Matrix4*>(&native_stage_world_identity);
+    world = native_stage_world_identity;
     D3DXMatrixTranslation(reinterpret_cast<D3DXMATRIX*>(&world),
         instance_offset.x, instance_offset.y, instance_offset.z);
     D3DXVec3ProjectArray(reinterpret_cast<D3DXVECTOR3*>(projected), sizeof(Vector3),

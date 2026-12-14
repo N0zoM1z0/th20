@@ -56750,7 +56750,7 @@ relocations = [
   { offset = 0x17D, type = "REL32", symbol = "??KVector3@th20@@QBE?AU01@M@Z", target = 0x00452FF0 },
   { offset = 0x768, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0x7D4, type = "DIR32", symbol = "?native_two@th20@@3MB", target = 0x0056C8D0 },
-  { offset = 0x7FA, type = "DIR32", symbol = "?native_stage_world_identity@th20@@3U_D3DMATRIX@@B", target = 0x0056F7C8 },
+  { offset = 0x7FA, type = "DIR32", symbol = "?native_stage_world_identity@th20@@3UMatrix4@1@B", target = 0x0056F7C8 },
   { offset = 0x837, type = "REL32", symbol = "_D3DXMatrixTranslation@16", target = 0x005406B4 },
   { offset = 0x871, type = "REL32", symbol = "_D3DXVec3ProjectArray@36", target = 0x005406AE },
   { offset = 0x87C, type = "DIR32", symbol = "?native_cull_screen_width_56cdac@th20@@3MB", target = 0x0056CDAC },
