@@ -1,3 +1,4 @@
+#include "AnimationRendererStorage.hpp"
 #include "NativeAnimationResetHooksBase.hpp"
 #include "NativeAnimationFileLoadView.hpp"
 #include "NativeRendererTextureCreate.hpp"
@@ -9,8 +10,7 @@ namespace th20 {
 // Both original reset callbacks visit the same 42 file slots as the
 // native file lookup and retirement methods, without freeing file storage.
 void NativeAnimationResetHooks::frame_lost_41dbe0() {
-    for (auto& file : *reinterpret_cast<std::array<AnimationFile*, 42>*>(
-             reinterpret_cast<std::uint8_t*>(this) + 0x06000730)) {
+    for (auto& file : static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files) {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
                 if ((file->textures[index].flags.bits & 3u) != 0 &&
@@ -24,8 +24,7 @@ void NativeAnimationResetHooks::frame_lost_41dbe0() {
 }
 
 void NativeAnimationResetHooks::frame_restored_41d9f0() {
-    for (auto& file : *reinterpret_cast<std::array<AnimationFile*, 42>*>(
-             reinterpret_cast<std::uint8_t*>(this) + 0x06000730)) {
+    for (auto& file : static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files) {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
                 switch (file->textures[index].flags.bits & 3u) {
