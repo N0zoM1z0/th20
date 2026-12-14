@@ -43,12 +43,13 @@ std::int32_t StageResourceOwner::load_background_file(const char* filename) {
         return -1;
     }
 
-    objects = stage_file_pointer(objects, &file[1]);
+    objects = reinterpret_cast<StageResourceObjectTableEntry*>(
+        stage_file_pointer(reinterpret_cast<StageResourceObjectRecord**>(objects), &file[1]));
     instances = stage_file_pointer(instances, reinterpret_cast<const void*>(file->instance_offset + reinterpret_cast<std::uintptr_t>(file)));
     instructions = stage_file_pointer(instructions, reinterpret_cast<const void*>(file->script_offset + reinterpret_cast<std::uintptr_t>(file)));
     for (std::int32_t index = 0; index < file->object_count; ++index) {
-        objects[index] = reinterpret_cast<StageResourceObjectRecord*>(
-            reinterpret_cast<std::uintptr_t>(objects[index]) + reinterpret_cast<std::uintptr_t>(file));
+        objects[index].object = reinterpret_cast<StageResourceObjectRecord*>(
+            static_cast<std::uintptr_t>(objects[index].file_offset) + reinterpret_cast<std::uintptr_t>(file));
     }
 
     primitive_animations = static_cast<Animation*>(process_allocator->allocate_bytes(

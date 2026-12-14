@@ -71,6 +71,24 @@ static_assert(offsetof(StageResourceObjectRecord, layer) == 0x02);
 static_assert(offsetof(StageResourceObjectRecord, flags) == 0x03);
 static_assert(offsetof(StageResourceObjectRecord, parameters) == 0x04);
 
+// A serialized object-table slot changes representation exactly once during
+// loading: file_offset is active after the resource copy, then the loader's
+// assignment starts the object pointer member lifetime. Later passes use object.
+union StageResourceObjectTableEntry {
+    std::uint32_t file_offset;
+    StageResourceObjectRecord* object;
+};
+static_assert(sizeof(StageResourceObjectRecord*) == sizeof(std::uint32_t));
+static_assert(alignof(StageResourceObjectRecord*) == alignof(std::uint32_t));
+static_assert(sizeof(StageResourceObjectTableEntry) == sizeof(std::uint32_t));
+static_assert(alignof(StageResourceObjectTableEntry) == alignof(std::uint32_t));
+static_assert(offsetof(StageResourceObjectTableEntry, file_offset) == 0x00);
+static_assert(offsetof(StageResourceObjectTableEntry, object) == 0x00);
+static_assert(std::is_aggregate_v<StageResourceObjectTableEntry>);
+static_assert(std::is_standard_layout_v<StageResourceObjectTableEntry>);
+static_assert(std::is_trivially_destructible_v<StageResourceObjectTableEntry>);
+static_assert(std::is_trivially_copyable_v<StageResourceObjectTableEntry>);
+
 // The instance visibility bit shares its native short with retained flags.
 struct StageResourceInstanceFlagBits {
     std::uint16_t visible : 1;
@@ -240,7 +258,7 @@ public:
     StageBackgroundScriptState script_state;
     Animation* primitive_animations;
     const StageResourceFileHeader* file;
-    StageResourceObjectRecord** objects;
+    StageResourceObjectTableEntry* objects;
     StageResourceInstanceRecord* instances;
     const StageResourceInstructionHeader* instructions;
     AnimationFile* animation_file_value;

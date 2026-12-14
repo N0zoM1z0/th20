@@ -12,7 +12,7 @@ StageResourcePrimitiveHeader* __cdecl advance_stage_resource_primitive(
 std::int32_t __fastcall StageResourceOwner::update_objects() {
     for (std::int32_t object_index = 0; object_index < file->object_count;
          ++object_index) {
-        StageResourceObjectRecord* object = objects[object_index];
+        StageResourceObjectRecord* object = objects[object_index].object;
         if (object->flags & StageResourceObjectRecord::has_active_animations_mask) {
             std::int32_t active_animations = 0;
             auto* primitive = reinterpret_cast<StageResourcePrimitiveHeader*>(

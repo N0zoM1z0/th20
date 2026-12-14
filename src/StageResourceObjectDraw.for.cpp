@@ -45,7 +45,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
 
     while (cursor.instance->object_index >= 0) {
         StageResourceObjectRecord& object =
-            *static_cast<StageResourceObjectRecord**>(objects)[cursor.instance->object_index];
+            *objects[cursor.instance->object_index].object;
         if (static_cast<std::int8_t>(object.layer) != layer)
             goto next_instance;
 
