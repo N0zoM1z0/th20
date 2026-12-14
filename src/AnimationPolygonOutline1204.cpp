@@ -4,6 +4,7 @@
 // The original reserves count+1 and publishes count vertices even after
 // generating TWO source vertices per input; preserve this observable state.
 #include "AnimationDrawDetailedOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -18,12 +19,11 @@ std::int32_t AnimationDrawDetailedOwner::draw_polygon_outline_43d370(
         std::int32_t count, const Vector2* origin, const Vector2* points,
         const std::uint32_t* colors, float thickness, std::uint8_t closed) {
     if (reinterpret_cast<std::uintptr_t>(
-            &(*reinterpret_cast<SpriteColoredVertex (*)[65536]>(
-                *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)))[count+1])
+            &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current[count+1])
             >= reinterpret_cast<std::uintptr_t>(
-                &reinterpret_cast<SpriteColoredVertex*>(reinterpret_cast<std::uint8_t*>(this)+0x7C00E80)[0x10000])) return 0;
+                &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_vertices[0x10000])) return 0;
     if (count<2) return 0;
-    SpriteColoredVertex* current=*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80);
+    SpriteColoredVertex* current=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current;
     flush_draws();
     Vector2 direction;
     Vector2 next;
@@ -55,26 +55,26 @@ std::int32_t AnimationDrawDetailedOwner::draw_polygon_outline_43d370(
         current->position.z=0.0f;
         current->reciprocal_w=native_one;
         current->color=*colors;
-        current->position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-        current->position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+        current->position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+        current->position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
         ++current;
         current->position.x=(points[i].x+origin->x)-direction.x;
         current->position.y=(points[i].y+origin->y)-direction.y;
         current->position.z=0.0f;
         current->reciprocal_w=native_one;
         current->color=*colors;
-        current->position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-        current->position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+        current->position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+        current->position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
         ++current;
         ++colors;
     }
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e=1;
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,count*2-2,
-        *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80),sizeof(SpriteColoredVertex));
-    *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)+=count;
-    ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC4);
+        static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current,sizeof(SpriteColoredVertex));
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current+=count;
+    ++static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_c4;
     return 0;
 }
 }
