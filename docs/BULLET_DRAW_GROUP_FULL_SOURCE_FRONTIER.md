@@ -1,5 +1,17 @@
 # Bullet single-group drawing: argument staging frontier
 
+## Resolution (2026-12-14)
+
+The 273-byte draw loop is exact in ordinary COFF (unit
+`bullet_controller_draw_group`, profile `/fp:strict`). The staging difference
+came from the operands of the quarter-turn: `native_pi / native_two` reads two
+extern globals, which MSVC must evaluate before the Angle conversion call, so
+both `add_angles` arguments go to temporaries. Written as
+`add_angles(current->angle, 3.14159265f / 2.0f)`, the constants bind by value
+to 0x0056E0F0 and 0x0056C8D0, `/fp:strict` keeps the runtime `divss`, and the
+quotient is pushed directly before the conversion call as in the native. The
+C++14 helper and LTCG link below are no longer needed for this function.
+
 ## Current pinned-compiler result
 
 The maintained draw-group still emits 283 bytes against the complete 273-byte

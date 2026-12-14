@@ -85003,3 +85003,23 @@ relocations = [
   { offset = 0xB94, type = "DIR32", symbol = "$LN27", target = 0x005056DC },
   { offset = 0xB98, type = "DIR32", symbol = "$LN28", target = 0x0050570D },
 ]
+
+# BulletController single-group draw loop.
+[units.bullet_controller_draw_group]
+source = "src/BulletDrawGroup.cpp"
+object = "build/claude-canonical/BulletDrawGroup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::BulletController::draw_group"]
+symbol = "?draw_group@BulletController@th20@@QAEHH@Z"
+target_address = 0x0047DB70
+size = 273
+relocations = [
+  { offset = 0x67, type = "DIR32", symbol = "__real@40490fdb", target = 0x0056E0F0 },
+  { offset = 0x6F, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
+  { offset = 0x83, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
+  { offset = 0x8C, type = "REL32", symbol = "?add_angles@th20@@YAMMM@Z", target = 0x00438600 },
+  { offset = 0xA5, type = "REL32", symbol = "?set_rotation@Animation@th20@@QAEXM@Z", target = 0x00450590 },
+  { offset = 0xE1, type = "REL32", symbol = "?set_scale_58@Animation@th20@@QAEXMM@Z", target = 0x004864F0 },
+  { offset = 0xEF, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
+  { offset = 0xF4, type = "REL32", symbol = "?draw@AnimationPoolOwner@th20@@QAEHPAVAnimation@2@@Z", target = 0x00443880 },
+]
