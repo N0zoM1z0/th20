@@ -1,3 +1,5 @@
+**Superseded physical frontier:** The maintained Animation specialization now uses an owned sentinel member and matches all three complete bodies. See [the exact composition checkpoint](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md). The earlier experiments below remain historical evidence.
+
 # CORE/RECON-1194/1195 — shared 66B IntrusiveList prepend boundary
 
 Target: Japanese TH20 v1.00a Steamless PE, SHA-256

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Renderer update's real 40/42B list helpers versus compiled 40/42B probe.
 
-Prove the 63/61B child templates are already matched elsewhere; these are
-not new game-authored contributions. No ignored or fake machine instructions.
+Verify the original 63/61B link callees and the now-exact 40/42B list bodies.
+The canonical units independently bind the complete relocation roles.
 """
 import argparse
 import hashlib
@@ -56,32 +56,26 @@ def verify(candidate):
         assert calls==expected,(name,calls,expected)
         print(f'PASS original {name}: {length}B/{len(instructions)} x86, real call sites and SHA')
         if not candidate:continue
-        if name=='list_ctor':
-            code,rels=coff.object_function(candidate,symbol,40)
-            assert len(code)==40
-            result=coff.compare(candidate,symbol,addr,length)
-            assert result['result']=='mismatch'
-            assert (result['matched_comparable_bytes'],result['comparable_bytes'])==(34,36)
-            assert result['first_differences']==[
-                {'offset':'0x16','object':0x48,'target':0x41},
-                {'offset':'0x1F','object':0x42,'target':0x50},
-            ]
-            assert len(rels)==1 and rels[0]['offset']==0x0B and rels[0]['type']=='REL32'
-            assert result['relocations'][0]['solved_destination']=='0x00418A10'
-            print('FRONTIER list ctor: maintained 40B/16 source, 34/36 ordinary bytes; two ModRM register-direction bytes remain')
+        code, rels = coff.object_function(candidate, symbol, length)
+        assert len(code) == length
+        expected_symbols = {
+            'list_ctor': '??0?$IntrusiveLink@VAnimation@th20@@@th20@@QAE@XZ',
+            'list_reset': '?initialize@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAVAnimation@2@@Z',
+        }
+        if name in expected_symbols:
+            offset, target = next(iter(expected.items()))
+            assert len(rels) == 1
+            relocation = rels[0]
+            assert relocation['offset'] == offset + 1
+            assert relocation['type'] == 'REL32'
+            assert relocation['symbol'] == expected_symbols[name]
+            assert relocation['addend'] == 0
+            assert code[:offset+1] == body[:offset+1]
+            assert code[offset+5:] == body[offset+5:]
         else:
-            result=coff.compare(candidate,symbol,addr,length)
-            if name=='list_reset':
-                assert result['result']=='mismatch'
-                assert (result['matched_comparable_bytes'],result['comparable_bytes'])==(37,38)
-                assert result['first_differences']==[{'offset':'0x22','object':0x42,'target':0x50}]
-                assert result['relocations'][0]['solved_destination']=='0x0044A670'
-                print('FRONTIER list reset: 37/38 nonrelocated bytes, register-direction byte at +0x22')
-            else:
-                assert result['result']=='structural-exact' and result['comparable_bytes']==length
-                assert not result['relocations']
-                print(f'PASS {name}: complete {length}/{length} native bytes; ALREADY covered by EXACT-051')
-    print('No new strict head/bytes credited: 63B and 61B leaves already exist in canonical exact units.')
+            assert not rels and code == body
+        print(f'PASS {name}: complete {length}/{length} bytes with native call roles')
+    print('Animation list constructor and reset are now covered by canonical exact units.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

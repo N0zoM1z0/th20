@@ -1791,7 +1791,7 @@ std::_Func_impl_no_alloc<NativeCardTickCallback>::_Delete_this
 std::invoke<NativeCardTickCallback>
 th20::NativeCardTickCallback::operator()
 th20::AnimationHandle::update_descendants_event4
-th20::IntrusiveList<T>::prepend
+th20::IntrusiveList<Animation>::prepend
 th20::EnemyState::execute_opcode
 th20::AnimationHandle::clear_flag0_recursively
 th20::EnemyState::spawn_animation
@@ -2101,7 +2101,7 @@ th20::LaserController::update_callback
 th20::LaserController::draw_callback
 th20::LaserController::initialize
 th20::create_laser_controller
-th20::IntrusiveList<Laser>::reset
+th20::IntrusiveList<Animation>::reset
 th20::Context::release_bullet_controller
 th20::Context::release_card
 th20::Context::release_effects
@@ -3794,3 +3794,4 @@ std::ranges::drop closure _Call
 "std::array<th20::Vector2,60>::array"
 "std::array<th20::Vector2,61>::array"
 "std::array<th20::Vector2,64>::array"
+th20::IntrusiveList<Animation>::IntrusiveList

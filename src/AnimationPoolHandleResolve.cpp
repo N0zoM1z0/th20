@@ -52,8 +52,8 @@ static IntrusiveLink<Animation>* __fastcall find_link_with_predicate(
 // the real intrusive link representation, without a fabricated owner object.
 IntrusiveLink<Animation>* AnimationLookupList::find_if(LinkPredicate predicate) {
     IntrusiveLink<Animation>* result;
-    if (next_value()) {
-        IntrusiveLink<Animation>* first = next_value();
+    if (head.next_value()) {
+        IntrusiveLink<Animation>* first = head.next_value();
         result = find_link_with_predicate(first, predicate);
     } else {
         result = nullptr;

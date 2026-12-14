@@ -1808,7 +1808,7 @@ std::_Func_impl_no_alloc<NativeCardTickCallback>::_Delete_this,0x0044B3A0,functi
 std::invoke<NativeCardTickCallback>,0x00486AD0,function
 th20::NativeCardTickCallback::operator(),0x00486E50,function
 th20::AnimationHandle::update_descendants_event4,0x00488920,function
-th20::IntrusiveList<T>::prepend,0x0044A6B0,function
+th20::IntrusiveList<Animation>::prepend,0x0044A6B0,function
 th20::EnemyState::execute_opcode,0x0048C010,function
 th20::AnimationHandle::clear_flag0_recursively,0x00450120,function
 th20::EnemyState::spawn_animation,0x00496A00,function
@@ -2104,7 +2104,7 @@ th20::LaserController::update_callback,0x004D5B10,function
 th20::LaserController::draw_callback,0x004D5BB0,function
 th20::LaserController::initialize,0x004D3CA0,function
 th20::create_laser_controller,0x004D7E40,function
-th20::IntrusiveList<Laser>::reset,0x0044A640,function
+th20::IntrusiveList<Animation>::reset,0x0044A640,function
 th20::Context::release_bullet_controller,0x004BD1E0,function
 th20::Context::release_card,0x004BD210,function
 th20::Context::release_effects,0x004BD240,function
@@ -3796,3 +3796,4 @@ std::ranges::drop closure _Call,0x0045F050,function
 "std::array<th20::Vector2,60>::array",0x0045D500,function
 "std::array<th20::Vector2,61>::array",0x0045F260,function
 "std::array<th20::Vector2,64>::array",0x0045DE80,function
+th20::IntrusiveList<Animation>::IntrusiveList,0x00418A50,function

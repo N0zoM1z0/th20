@@ -84537,3 +84537,43 @@ size = 34
 relocations = [
   { offset = 0x12, type = "REL32", symbol = "??$?RAAV?$array@UVector2@th20@@$0DN@@std@@@_Cpo@_End@ranges@std@@SA?A_PAAV?$array@UVector2@th20@@$0DN@@3@@Z", target = 0x45eeb0 },
 ]
+
+# Native list sentinel composition: complete game-authored physical body.
+[units.intrusive_animation_list_ctor_40]
+source = "src/AnimationRendererListUpdate508.cpp"
+object = "build/gpt61-player-state-canonical/AnimationRendererListUpdate508.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::IntrusiveList<Animation>::IntrusiveList"]
+symbol = "??0?$IntrusiveList@VAnimation@th20@@@th20@@QAE@XZ"
+target_address = 0x00418A50
+size = 40
+relocations = [
+  { offset = 0xB, type = "REL32", symbol = "??0?$IntrusiveLink@VAnimation@th20@@@th20@@QAE@XZ", target = 0x00418A10 },
+]
+
+# Native list sentinel composition: complete game-authored physical body.
+[units.intrusive_animation_list_reset_42]
+source = "src/AnimationRendererListUpdate508.cpp"
+object = "build/gpt61-player-state-canonical/AnimationRendererListUpdate508.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::IntrusiveList<Animation>::reset"]
+symbol = "?reset@?$IntrusiveList@VAnimation@th20@@@th20@@QAEXPAVAnimation@2@@Z"
+target_address = 0x0044A640
+size = 42
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "?initialize@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAVAnimation@2@@Z", target = 0x0044A670 },
+]
+
+# Native list sentinel composition: complete game-authored physical body.
+[units.intrusive_animation_list_prepend_66]
+source = "src/AnimationSpawnRendererFourModes.cpp"
+object = "build/gpt61-player-state-canonical/AnimationSpawnRendererFourModes.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::IntrusiveList<Animation>::prepend"]
+symbol = "?prepend@?$IntrusiveList@VAnimation@th20@@@th20@@QAEXPAV?$IntrusiveLink@VAnimation@th20@@@2@@Z"
+target_address = 0x0044A6B0
+size = 66
+relocations = [
+  { offset = 0x17, type = "REL32", symbol = "?insert_after@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAV12@@Z", target = 0x00411EE0 },
+  { offset = 0x23, type = "REL32", symbol = "?set_owner@?$IntrusiveLink@VAnimation@th20@@@th20@@QAEXPAV?$IntrusiveList@VAnimation@th20@@@2@@Z", target = 0x00412DC0 },
+]

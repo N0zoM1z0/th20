@@ -1218,7 +1218,7 @@ address,name,module,confidence,evidence
 0x004D5BB0,th20::LaserController::draw_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
 0x004D3CA0,th20::LaserController::initialize,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
 0x004D7E40,th20::create_laser_controller,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
-0x0044A640,th20::IntrusiveList<Laser>::reset,IntrusiveLink,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x0044A640,th20::IntrusiveList<Animation>::reset,IntrusiveLink,high,"docs/INTRUSIVE_LIST_SENTINEL_COMPOSITION.md; complete maintained Animation specialization, independently verified native link callees and strict whole-function replay"
 0x004BD1E0,th20::Context::release_bullet_controller,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004BD210,th20::Context::release_card,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004BD240,th20::Context::release_effects,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md

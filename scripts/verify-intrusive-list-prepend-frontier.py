@@ -98,7 +98,7 @@ def main():
     print('PASS 15 physical native callers, including BulletEmitter 0x481975 and Animation callers')
     print('PASS natural IntrusiveList<Bullet>::prepend candidate is 66B with both relocation roles')
     print('PARTIAL 56/58 ordinary bytes match; only +0x2E..+0x2F CMP operand-order opcode differs')
-    print('NO strict exact unit or game-authored byte credit; no assembly, volatile, or padding workaround')
+    print('Generic Bullet instantiation remains a frontier; the member-composed Animation specialization now owns the exact physical head.')
 
 if __name__=='__main__':
     main()

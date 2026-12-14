@@ -1,3 +1,5 @@
+**Superseded physical frontier:** The maintained Animation specialization now uses an owned sentinel member and matches all three complete bodies. See [the exact composition checkpoint](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md). The earlier experiments below remain historical evidence.
+
 ## CORE/RECON-1113 — maintained 40B double-tail constructor and 42B reset frontier
 
 The original `0x00418A50` has **40 genuine code bytes and 16 x86

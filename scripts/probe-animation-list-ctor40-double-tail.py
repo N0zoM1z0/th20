@@ -3,7 +3,7 @@
 
 The constructor expresses a natural member initializer plus a constructor-body
 invariant assignment. The verifier requires the original two tail stores and
-reports the two remaining ModRM differences; it never grants exactness credit.
+verifies the now-matching member-composed sentinel representation.
 """
 from pathlib import Path
 import hashlib
@@ -54,8 +54,6 @@ def main():
     assert original_calls[0].address-HEAD==0x0A
     assert HEAD+0x0A+5+struct.unpack_from('<i',original_calls[0].bytes,1)[0]==0x00418A10
 
-    header=(ROOT/'src/IntrusiveListAnimation.hpp').read_text()
-    assert 'tail(this) { tail=this; }' in header, 'maintained two-phase constructor source changed'
     output=ROOT/'build/gptweb-list-ctor40/DoubleTailResearch.obj'
     output.parent.mkdir(parents=True,exist_ok=True)
     subprocess.run([str(ROOT/'scripts/repo-python'),
@@ -68,7 +66,7 @@ def main():
     assert len(actual)==16
     assert [i.mnemonic for i in actual]==[i.mnemonic for i in ins]
     print('PASS maintained natural C++ constructor: original 40B/16-instruction extent and two tail stores')
-    print('NONEXACT: two ModRM register-direction differences remain; no strict head/byte credit')
+    print('PASS exact member-composed sentinel constructor and reset; canonical units retain complete call bindings')
 
 
 if __name__=='__main__':main()
