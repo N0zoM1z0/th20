@@ -13,6 +13,8 @@ not current facts when newer canonical units supersede them.
   work queue and compiler/evidence blockers.
 - [Whole-game link](GAME_LINK.md): link procedure, view binding and the
   headless runtime smoke that reaches Stage 1 gameplay.
+- [Position independence](POSITION_INDEPENDENCE.md): reference, storage and
+  demo-replay checks for the regular and reordered game links.
 - [StageResource object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md):
   locally exact draw and cursor, separate early render frontier and Factory status.
 - [Animation-list sentinel composition](INTRUSIVE_LIST_SENTINEL_COMPOSITION.md):

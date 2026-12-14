@@ -16,6 +16,19 @@
 #include "TrophyText.hpp"
 #include "Vector3.hpp"
 
+// The original indexes player_names past its own two entries
+// (player_names[character * 9 + shot]), reading the tables that follow it.
+// Grouped .data$ sections make the linker keep these eight objects
+// contiguous and in their original order, independent of emission order.
+#pragma section(".data$th20names_a", read, write)
+#pragma section(".data$th20names_b", read, write)
+#pragma section(".data$th20names_c", read, write)
+#pragma section(".data$th20names_d", read, write)
+#pragma section(".data$th20names_e", read, write)
+#pragma section(".data$th20names_f", read, write)
+#pragma section(".data$th20names_g", read, write)
+#pragma section(".data$th20names_h", read, write)
+
 namespace th20 {
 
 // 0x0056C768
@@ -114,8 +127,6 @@ extern const char graphics_worker_close_message_571e48[] = "SyncCloseSubThread\n
 extern const float native_camera_max_z_571ea0 = 10000.0f;
 // 0x00571F5C
 extern const char trophy_load_failure[] = "\x89\xe6\x96\xca\x8d\\\x90\xac\x83" "f\x81[\x83^\x82\xaa\x8c\xa9\x82\xc2\x82\xa9\x82\xe8\x82\xdc\x82\xb9\x82\xf1\x81" "B\x83" "f\x81[\x83^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n";
-// 0x005724AC
-extern const char progress_metadata_default_name[] = "        ";
 // 0x00573164
 extern const float native_boost_factor = 3.5999999046325684f;
 // 0x005739F8
@@ -140,14 +151,14 @@ extern const float native_screen_negative_32_576360 = -32.0f;
 std::uint32_t archive_seek_start = 0;
 // 0x005AE000
 ArchiveCipherParameters archive_member_parameters[8] = {
-    {0x1b, 0x73, 0x100, 0x3800},
-    {0x12, 0x43, 0x200, 0x3e00},
-    {0x35, 0x79, 0x400, 0x3c00},
-    {0x03, 0x91, 0x80, 0x6400},
-    {0xab, 0xdc, 0x80, 0x7000},
-    {0x51, 0x9e, 0x100, 0x4000},
-    {0xc1, 0x15, 0x400, 0x2c00},
-    {0x99, 0x7d, 0x80, 0x4400}};
+    {0x1b, 0x73, 0xaa, 0x100, 0x3800},
+    {0x12, 0x43, 0xff, 0x200, 0x3e00},
+    {0x35, 0x79, 0x11, 0x400, 0x3c00},
+    {0x03, 0x91, 0xdd, 0x80, 0x6400},
+    {0xab, 0xdc, 0xee, 0x80, 0x7000},
+    {0x51, 0x9e, 0xbb, 0x100, 0x4000},
+    {0xc1, 0x15, 0xcc, 0x400, 0x2c00},
+    {0x99, 0x7d, 0x77, 0x80, 0x4400}};
 // 0x005AE060
 void* game_file_handle = INVALID_HANDLE_VALUE;
 // 0x005AE078
@@ -168,17 +179,17 @@ extern const std::int32_t title_spell_groups[8][13][5] = {0, 1, 2, 3, -1, 4, 5, 
 // 0x005AFCFC
 std::int32_t native_starting_mode_5afcfc = -1;
 // 0x005AFF7C
-const char* name_entry_characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=.,!?@:;[]()_/{}|~^#$%&*   ";
+__declspec(allocate(".data$th20names_a")) const char* name_entry_characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=.,!?@:;[]()_/{}|~^#$%&*   ";
 // 0x005AFF80
-const char* player_names[2] = {
+__declspec(allocate(".data$th20names_b")) const char* player_names[2] = {
     "Reimu ",
     "Marisa"};
 // 0x005AFF88
-const char* player_full_names[2] = {
+__declspec(allocate(".data$th20names_c")) const char* player_full_names[2] = {
     "\x94\x8e\x97\xed \x97\xec\x96\xb2",
     "\x96\xb6\x89J \x96\x82\x97\x9d\x8d\xb9"};
 // 0x005AFF90
-const char* difficulty_names[6] = {
+__declspec(allocate(".data$th20names_d")) const char* difficulty_names[6] = {
     "Easy   ",
     "Normal ",
     "Hard   ",
@@ -186,7 +197,7 @@ const char* difficulty_names[6] = {
     "Extra  ",
     "O.D.   "};
 // 0x005AFFA8
-const char* stage_names[10] = {
+__declspec(allocate(".data$th20names_e")) const char* stage_names[10] = {
     "test   ",
     "Stage 1",
     "Stage 2",
@@ -198,7 +209,7 @@ const char* stage_names[10] = {
     "Clear  ",
     "ExClear"};
 // 0x005AFFD0
-const char* stage_short_names[11] = {
+__declspec(allocate(".data$th20names_f")) const char* stage_short_names[11] = {
     "tst",
     "St1",
     "St2",
@@ -211,7 +222,7 @@ const char* stage_short_names[11] = {
     "All",
     "ExA"};
 // 0x005AFFFC
-const char* shot_names[8] = {
+__declspec(allocate(".data$th20names_g")) const char* shot_names[8] = {
     "Red    ",
     "Red2   ",
     "Blue   ",
@@ -221,7 +232,7 @@ const char* shot_names[8] = {
     "Green  ",
     "Green2 "};
 // 0x005B001C
-const char* replay_result_difficulty_names[7] = {
+__declspec(allocate(".data$th20names_h")) const char* replay_result_difficulty_names[7] = {
     "E ",
     "N ",
     "H ",

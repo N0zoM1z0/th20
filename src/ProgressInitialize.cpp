@@ -7,7 +7,7 @@ namespace th20 {
 // The complete owner is declared; its process-global startup remains pending.
 extern GameRandom progress_random;
 const char progress_score_default_name[]="--------";
-const char progress_metadata_default_name[]="        ";
+extern const char progress_metadata_default_name[]="        ";
 
 void ProgressProfile::initialize() {
     header.magic=0x5243;
