@@ -17,8 +17,8 @@ void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
     auto* color = colors->_Unchecked_begin();
     auto* color_end = colors->_Unchecked_end();
     for (; color != color_end; ++color) {
-        AnimationHandle* const active = color;
-        *(reinterpret_cast<std::uint8_t*>(active) + 2) = static_cast<std::uint8_t>(
+        PackedColor* const active = color;
+        active->channels.red = static_cast<std::uint8_t>(
             progress_random.signed_unit() * native_sixteen + native_frame_origin_y);
     }
     auto* const radius = &radius_2d0;

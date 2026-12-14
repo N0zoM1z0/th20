@@ -1356,13 +1356,13 @@ th20::NativeRibbonGroup::configure_group_45eb10,0x0045EB10,function
 th20::NativeRibbonSegment::initialize_palette_45ec10,0x0045EC10,function
 th20::NativeRibbonColorFields::forward_color_45dd20,0x0045DD20,function
 th20::NativeRibbonRadiusFields::forward_radius_45dd00,0x0045DD00,function
-"std::array<th20::AnimationHandle,60>::array",0x0045D4B0,function
+"std::array<th20::PackedColor,60>::array",0x0045D4B0,function
 "std::fill_n<PackedColor*,uint32_t,PackedColor>",0x0045D430,function
 "std::fill_n<float*,uint32_t,float>",0x0045D360,function
 th20::NativeRibbonSoloGroup::update,0x0045D6F0,function
 "std::array<th20::NativeRibbonSegment,1>::_Unchecked_end",0x0045DCE0,function
 th20::NativeRibbonSoloGroup::draw,0x0045DA40,function
-th20::NativeRibbonSoloSegmentDrawView::draw_45dae0,0x0045DAE0,function
+th20::NativeRibbonSegment::draw_45dae0,0x0045DAE0,function
 th20::NativeRibbonSoloSegmentUpdateView::update_45d780,0x0045D780,function
 "std::array<th20::NativeRibbonSegment,1>::array",0x0045D550,function
 th20::NativeRibbonSoloGroup::NativeRibbonSoloGroup,0x0045D5B0,function
@@ -1370,7 +1370,7 @@ th20::NativeRibbonSoloGroup::scalar_deleting_destructor,0x0045D6B0,function
 "th20::DiagnosticAllocator::allocate_object<NativeRibbonSoloGroup,Animation*>",0x0045D2C0,function
 th20::configure_ribbon_solo_group_45dc70,0x0045DC70,function
 th20::NativeRibbonSoloGroup::configure_group_45db30,0x0045DB30,function
-th20::NativeRibbonSoloPaletteView::initialize_palette_45dbf0,0x0045DBF0,function
+th20::NativeRibbonSegment::initialize_palette_45dbf0,0x0045DBF0,function
 th20::NativeRibbonTrailGroup::NativeRibbonTrailGroup,0x0045DED0,function
 th20::NativeRibbonTrailGroup::scalar_deleting_destructor,0x0045DF40,function
 th20::NativeRibbonTrailGroup::update,0x0045DF80,function

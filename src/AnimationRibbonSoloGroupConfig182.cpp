@@ -11,9 +11,6 @@ struct NativeRibbonSoloGroupOptions {
     std::uint32_t control_24;
 };
 static_assert(offsetof(NativeRibbonSoloGroupOptions,control_24)==0x24);
-struct NativeRibbonSoloPaletteView {
-    void initialize_palette_45dbf0(std::uint32_t color);
-};
 
 std::int32_t NativeRibbonSoloGroup::configure_group_45db30(
         const NativeRibbonSoloGroupOptions& config,std::int32_t token) {
@@ -22,7 +19,7 @@ std::int32_t NativeRibbonSoloGroup::configure_group_45db30(
     timer_3cc = 0;
     auto* const array = &segments_08;
     NativeRibbonSegment* const slot = &(*array)[0];
-    reinterpret_cast<NativeRibbonSoloPaletteView*>(slot)->initialize_palette_45dbf0(0x00FF0000u);
+    slot->initialize_palette_45dbf0(0x00FF0000u);
     Animation* const anim0 = animation;
     anim0->set_position(config.position);
     Animation* const anim1 = animation;

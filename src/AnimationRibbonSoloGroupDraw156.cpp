@@ -16,7 +16,7 @@ std::int32_t NativeRibbonSoloGroup::draw() {
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativeRibbonSegment* const active = current;
-            reinterpret_cast<NativeRibbonSoloSegmentDrawView*>(active)->draw_45dae0(&position);
+            active->draw_45dae0(&position);
         }
     }
     return 0;

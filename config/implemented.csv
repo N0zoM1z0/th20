@@ -1354,13 +1354,13 @@ th20::NativeRibbonGroup::configure_group_45eb10
 th20::NativeRibbonSegment::initialize_palette_45ec10
 th20::NativeRibbonColorFields::forward_color_45dd20
 th20::NativeRibbonRadiusFields::forward_radius_45dd00
-"std::array<th20::AnimationHandle,60>::array"
+"std::array<th20::PackedColor,60>::array"
 "std::fill_n<PackedColor*,uint32_t,PackedColor>"
 "std::fill_n<float*,uint32_t,float>"
 th20::NativeRibbonSoloGroup::update
 "std::array<th20::NativeRibbonSegment,1>::_Unchecked_end"
 th20::NativeRibbonSoloGroup::draw
-th20::NativeRibbonSoloSegmentDrawView::draw_45dae0
+th20::NativeRibbonSegment::draw_45dae0
 th20::NativeRibbonSoloSegmentUpdateView::update_45d780
 "std::array<th20::NativeRibbonSegment,1>::array"
 th20::NativeRibbonSoloGroup::NativeRibbonSoloGroup
@@ -1368,7 +1368,7 @@ th20::NativeRibbonSoloGroup::scalar_deleting_destructor
 "th20::DiagnosticAllocator::allocate_object<NativeRibbonSoloGroup,Animation*>"
 th20::configure_ribbon_solo_group_45dc70
 th20::NativeRibbonSoloGroup::configure_group_45db30
-th20::NativeRibbonSoloPaletteView::initialize_palette_45dbf0
+th20::NativeRibbonSegment::initialize_palette_45dbf0
 th20::NativeRibbonTrailGroup::NativeRibbonTrailGroup
 th20::NativeRibbonTrailGroup::scalar_deleting_destructor
 th20::NativeRibbonTrailGroup::update

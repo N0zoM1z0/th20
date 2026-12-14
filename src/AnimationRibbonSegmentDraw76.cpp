@@ -3,19 +3,16 @@
 #include "NativeRibbonPolygonGroup.hpp"
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationRuntimeOwner.hpp"
-#include "Motion.hpp"
 #include "Vector3.hpp"
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
 void NativeRibbonSegment::draw_ribbon_45eac0(const Vector3* position) {
-    Vector3* const vertex_data = reinterpret_cast<Vector3*>(
-        reinterpret_cast<std::uint8_t*>(this) + 0x1E0);
-    float* const colors = &(*vertex_data)[0];
-    const Vector2* const points = reinterpret_cast<const Vector2*>(
-        &reinterpret_cast<Motion*>(this)->position_ref());
+    auto* const color_array = &color_cells_1e0;
+    const std::uint32_t* const colors = &(*color_array)[0].value;
+    const Vector2* const points = perimeter_00._Unchecked_begin();
     reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_vertex_line_43d1a0(
         60, reinterpret_cast<const Vector2*>(position), points,
-        reinterpret_cast<const std::uint32_t*>(colors));
+        colors);
 }
 } // namespace th20

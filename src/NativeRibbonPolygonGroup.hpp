@@ -6,7 +6,7 @@
 #include "Timer.hpp"
 #include "Vector2.hpp"
 #include "Vector3.hpp"
-#include "AnimationHandle.hpp"
+#include "EffectParameters.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -18,11 +18,13 @@ struct NativeRibbonGroupOptions;
 // 60 four-byte color cells, and 60 float radii: 0x1E0+0xF0+0xF0=0x3C0.
 struct NativeRibbonSegment {
     std::array<Vector2,60> perimeter_00;
-    std::array<AnimationHandle, 60> color_cells_1e0;
+    std::array<PackedColor, 60> color_cells_1e0;
     std::array<float,60> radius_2d0;
     NativeRibbonSegment() noexcept;
     void update_ribbon_45e800(float scale);
     void draw_ribbon_45eac0(const Vector3* position);
+    void draw_45dae0(const Vector3* position);
+    void initialize_palette_45dbf0(std::uint32_t color);
     void initialize_palette_45ec10(std::uint32_t color);
 };
 static_assert(offsetof(NativeRibbonSegment, color_cells_1e0) == 0x1E0);

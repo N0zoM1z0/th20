@@ -4,11 +4,6 @@
 #include "NativeRibbonPolygonGroup.hpp"
 namespace th20 {
 struct NativeRibbonSoloGroupOptions;
-// Non-owning receiver ABI view of the original distinct solo segment fan.
-// This adds no constructed object or conflicting native segment storage.
-struct NativeRibbonSoloSegmentDrawView {
-    void draw_45dae0(const Vector3* position);
-};
 // Non-owning segment receiver for the genuine separate 697B dynamics. It
 // shares the actual NativeRibbonSegment storage without a second allocation.
 struct NativeRibbonSoloSegmentUpdateView : NativeRibbonSegment {
