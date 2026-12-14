@@ -87,7 +87,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                             native_zero_56e0e8) {
                             D3DXMATRIX rotation;
                             D3DXVECTOR3 transformed_position;
-                            matrix_identity(reinterpret_cast<Matrix4*>(&rotation));
+                            D3DXMatrixIdentity(&rotation);
                             D3DXMatrixRotationY(&rotation,
                                 *reinterpret_cast<const float*>(
                                     reinterpret_cast<const std::byte*>(&object) + 0x0c));

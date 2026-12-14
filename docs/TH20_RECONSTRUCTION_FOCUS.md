@@ -35,7 +35,7 @@ The affected header closure was replayed selectively across `StageResourceObject
 
 The native caller graph has two shared render-pass entries: `0x00472A30` invokes this boss for layers 8, 9, 10 and 11, while `0x00472D10` invokes it for layers 0 through 7. Both callers converge on the same object-layer implementation, so culling, primitive traversal, state transitions and cleanup remain centralized in this boss. The two callers are listed by the repository-selected exploratory Ghidra function-context query; its attestation state was not checked, and their source names remain unresolved.
 
-The D3DX rotation matrix and the project `Matrix4` passed to `matrix_identity` share the native 4x4 storage shape. Compile-time assertions now pin both sizes and alignments and require both matrix storage views to begin at offset zero; the focused body remains byte-exact.
+The native caller uses the actual SDK `D3DXMatrixIdentity` helper at `0x00472840`. The 452-byte SDK header contribution and all four 1.0f relocations replay exactly from `StageResourceObjectDraw.cpp`. The game-side duplicate and the unrelated Matrix4 cast are gone.
 
 The type-0 primitive payload is now read through `const StageResourcePrimitiveTransform*` views. This preserves the complete 1,119-byte body and all 48 relocations. Introducing a local reference alias instead changes the COFF contribution to 1,134 bytes, so the direct const-qualified views are retained.
 

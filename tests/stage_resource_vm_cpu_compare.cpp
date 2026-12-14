@@ -770,9 +770,9 @@ int wmain(int argc, wchar_t** argv) {
                 std::byte primitive_data[32];
             };
             std::array<ObjectWithPrimitives, 3> records{};
-            std::array<th20::StageResourceObjectRecord*, 3> object_table{};
+            std::array<th20::StageResourceObjectTableEntry, 3> object_table{};
             for (unsigned index = 0; index < records.size(); ++index) {
-                object_table[index] = &records[index].object;
+                object_table[index].object = &records[index].object;
                 records[index].object.identifier = static_cast<std::uint16_t>(index + 10);
                 records[index].object.layer = static_cast<std::int8_t>(random());
                 records[index].object.flags = static_cast<std::int8_t>(random());
@@ -800,13 +800,13 @@ int wmain(int argc, wchar_t** argv) {
                             &primitive, sizeof(primitive));
             };
             records[0].object.flags |= th20::StageResourceObjectRecord::has_active_animations_mask;
-            write_primitive(0, 0, {0, 12, 4, 0});
-            write_primitive(0, 12, {1, 8, 5, 1});
-            write_primitive(0, 20, {-1, 0, 0, 0});
+            write_primitive(0, 0, {static_cast<th20::StageResourcePrimitiveKind>(0), 12, 4, 0});
+            write_primitive(0, 12, {static_cast<th20::StageResourcePrimitiveKind>(1), 8, 5, 1});
+            write_primitive(0, 20, {static_cast<th20::StageResourcePrimitiveKind>(-1), 0, 0, 0});
             records[1].object.flags |= th20::StageResourceObjectRecord::has_active_animations_mask;
-            write_primitive(1, 0, {0, 16, 6, 2});
-            write_primitive(1, 16, {-1, 0, 0, 0});
-            write_primitive(2, 0, {-1, 0, 0, 0});
+            write_primitive(1, 0, {static_cast<th20::StageResourcePrimitiveKind>(0), 16, 6, 2});
+            write_primitive(1, 16, {static_cast<th20::StageResourcePrimitiveKind>(-1), 0, 0, 0});
+            write_primitive(2, 0, {static_cast<th20::StageResourcePrimitiveKind>(-1), 0, 0, 0});
             owner.objects = object_table.data();
 
             std::array<th20::Animation, 3> primitive_animations{};
@@ -856,20 +856,20 @@ int wmain(int argc, wchar_t** argv) {
         }
 
         auto compare_matrix_identity = [&](unsigned test) {
-            th20::Matrix4 matrix{};
+            D3DXMATRIX matrix{};
             for (unsigned row = 0; row < 4; ++row)
                 for (unsigned column = 0; column < 4; ++column)
-                    matrix.elements[row][column] = std::bit_cast<float>(bits());
+                    matrix.m[row][column] = std::bit_cast<float>(bits());
             std::array<std::uint8_t, sizeof(matrix)> before{}, expected{};
             std::memcpy(before.data(), &matrix, before.size());
 
             FloatingEnvironment::prepare();
-            auto* expected_return = cpu_cdecl<th20::Matrix4*>(0x00472840, &matrix);
+            auto* expected_return = cpu_cdecl<D3DXMATRIX*>(0x00472840, &matrix);
             std::memcpy(expected.data(), &matrix, expected.size());
 
             std::memcpy(&matrix, before.data(), before.size());
             FloatingEnvironment::prepare();
-            auto* source_return = th20::matrix_identity(&matrix);
+            auto* source_return = D3DXMatrixIdentity(&matrix);
 
             ++checks;
             ++groups["matrix_identity"];
@@ -918,9 +918,8 @@ int wmain(int argc, wchar_t** argv) {
         auto compare_stage_object_culling = [&](unsigned test) {
             th20::StageResourceObjectRecord object{};
             th20::ViewportState viewport{};
-            th20::Matrix4 view{}, projection{};
-            th20::matrix_identity(&view);
-            th20::matrix_identity(&projection);
+            auto view = th20::Matrix4::identity_value();
+            auto projection = th20::Matrix4::identity_value();
             const float jitter = static_cast<float>(static_cast<int>(test % 9) - 4) * 0.025f;
             view.elements[3][0] = jitter;
             view.elements[3][1] = -jitter;
@@ -1069,34 +1068,26 @@ int wmain(int argc, wchar_t** argv) {
                                       std::int16_t animation_index,
                                       const th20::Vector3& position,
                                       float scale_x, float scale_y) {
-                auto* header = reinterpret_cast<th20::StageResourcePrimitiveHeader*>(
-                    fixture.primitive_stream + offset);
-                header->type = type;
-                header->size = size;
-                header->script_index = 0;
-                header->animation_index = animation_index;
+                const th20::StageResourcePrimitiveHeader header{
+                    static_cast<th20::StageResourcePrimitiveKind>(type), size, 0, animation_index};
                 if (type == 0) {
-                    auto* values = reinterpret_cast<float*>(
-                        fixture.primitive_stream + offset + sizeof(*header));
-                    values[0] = position.x;
-                    values[1] = position.y;
-                    values[2] = position.z;
-                    values[3] = scale_x;
-                    values[4] = scale_y;
+                    const th20::StageResourcePrimitiveTransform transform{
+                        header, position, scale_x, scale_y};
+                    std::memcpy(fixture.primitive_stream + offset, &transform, sizeof(transform));
+                } else {
+                    std::memcpy(fixture.primitive_stream + offset, &header, sizeof(header));
                 }
             };
             auto initialize_fixture = [&](th20::StageResourceOwner& owner,
                                           std::array<ObjectFixture, 3>& fixtures,
-                                          std::array<th20::StageResourceObjectRecord*, 3>& table,
+                                          std::array<th20::StageResourceObjectTableEntry, 3>& table,
                                           std::array<th20::StageResourceInstanceRecord, 5>& instances,
                                           std::array<th20::Animation, 8>& animations,
                                           unsigned test) {
                 owner.primitive_animations = animations.data();
                 owner.objects = table.data();
                 owner.instances = instances.data();
-                owner.rendered[0] = 3 + test;
-                owner.rendered[1] = 5 + test * 2;
-                owner.rendered[2] = 7 + test * 3;
+                owner.render_counts = {3 + test, 5 + test * 2, 7 + test * 3};
                 constexpr std::array<float, 16> cull_distance_squared{
                     0.0f, -0.0f, 5000.0f, 10000.0f,
                     -5000.0f, 1.0f, 2500.0f, 7500.0f,
@@ -1160,7 +1151,7 @@ int wmain(int argc, wchar_t** argv) {
                         std::numeric_limits<float>::denorm_min()};
                     fixtures[index].object.parameters.rotation_y =
                         index == 0 ? object_rotations[test & 7u] : 0.0f;
-                    table[index] = &fixtures[index].object;
+                    table[index].object = &fixtures[index].object;
                 }
 
                 constexpr std::array<float, 8> primitive_scales{
@@ -1246,14 +1237,15 @@ int wmain(int argc, wchar_t** argv) {
                     std::uint8_t owner_storage[sizeof(th20::StageResourceOwner)]{};
                 auto& owner = *::new (owner_storage) th20::StageResourceOwner{};
                 std::array<ObjectFixture, 3> fixtures{};
-                std::array<th20::StageResourceObjectRecord*, 3> table{};
+                std::array<th20::StageResourceObjectTableEntry, 3> table{};
                 std::array<th20::StageResourceInstanceRecord, 5> instances{};
                 std::array<th20::Animation, 8> animations{};
                 initialize_fixture(owner, fixtures, table, instances, animations, test);
 
                 th20::ViewportState camera{};
-                th20::matrix_identity(reinterpret_cast<th20::Matrix4*>(&camera.view));
-                th20::matrix_identity(reinterpret_cast<th20::Matrix4*>(&camera.projection));
+                const auto identity = th20::Matrix4::identity_value();
+                std::memcpy(&camera.view, &identity, sizeof(identity));
+                std::memcpy(&camera.projection, &identity, sizeof(identity));
                 camera.vector_00 = {};
                 camera.vector_3c = {static_cast<float>(static_cast<int>(test % 7) - 3) * 0.01f,
                                     0.0f, 0.0f};
@@ -1539,11 +1531,3 @@ int wmain(int argc, wchar_t** argv) {
         return 2;
     }
 }
-
-
-namespace th20 {
-StageResourcePrimitiveHeader* StageResourcePrimitiveHeader::advance(std::int32_t size) {
-    return reinterpret_cast<StageResourcePrimitiveHeader*>(
-        reinterpret_cast<std::byte*>(this) + size);
-}
-} // namespace th20

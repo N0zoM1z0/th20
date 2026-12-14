@@ -61,7 +61,6 @@ def main() -> int:
         ROOT / "src/StageResourceObjectDraw.cpp",
         ROOT / "src/StageResourceInlineDraw.cpp",
         ROOT / "src/AnimationClearFlag02.cpp",
-        ROOT / "src/Matrix4Identity.cpp",
         ROOT / "src/StageResourceUpdate.cpp",
         ROOT / "src/AnimationParticleGridNormalize202.cpp",
         ROOT / "src/Interpolation.cpp",

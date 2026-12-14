@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Verify the original 452-byte Matrix4 identity helper and natural source order."""
+"""Verify the original 452-byte SDK identity function and its emitted contribution."""
 from pathlib import Path
 import hashlib
 import importlib.util
 import sys
+import subprocess
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,9 +16,6 @@ spec.loader.exec_module(pe)
 EXPECTED_SHA256 = "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
 ADDRESS = 0x00472840
 SIZE = 452
-ZERO_ORDER = [(3,2),(3,1),(3,0),(2,3),(2,1),(2,0),
-              (1,3),(1,2),(1,0),(0,3),(0,2),(0,1)]
-ONE_ORDER = [(3,3),(2,2),(1,1),(0,0)]
 
 
 def main():
@@ -35,15 +33,10 @@ def main():
     assert len(stores) == 16
     assert not any(i.mnemonic == "call" for i in ins)
 
-    source = (ROOT / "src/Matrix4Identity.cpp").read_text()
-    expected = [f"output->elements[{r}][{c}] = 0.0f;" for r,c in ZERO_ORDER]
-    expected += [f"output->elements[{r}][{c}] = 1.0f;" for r,c in ONE_ORDER]
-    positions = [source.index(line) for line in expected]
-    assert positions == sorted(positions)
-    assert source.count("output->elements[") == 16
-    print("PASS original Matrix4 identity helper: 452B/117 i386, 16 scalar stores, 4 DIR32 constant references")
-    print("PASS source restores the original 12-zero reverse row/column order then 4 diagonal ones")
-    print("NOTE generic matrix helper origin remains unknown; no authored match credit is inferred")
+    subprocess.run([sys.executable, "scripts/build.py", "--unit", "matrix_identity"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "scripts/compare-coff-function.py", "--unit", "matrix_identity"], cwd=ROOT, check=True)
+    print("PASS original D3DXMatrixIdentity: 452B/117 i386, 16 scalar stores, 4 DIR32 constant references")
+    print("PASS complete SDK header contribution emitted by the object-layer caller")
 
 
 if __name__ == "__main__":

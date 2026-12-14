@@ -14956,11 +14956,11 @@ relocations = [
 ]
 
 [units.matrix_identity]
-source = "src/Matrix4Identity.cpp"
-object = "build/core163-canonical/Matrix4Identity.obj"
+source = "src/StageResourceObjectDraw.cpp"
+object = "build/gpt61-player-state-canonical/StageResourceObjectDraw.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::matrix_identity"]
-symbol = "?matrix_identity@th20@@YAPAUMatrix4@1@PAU21@@Z"
+functions = ["D3DXMatrixIdentity"]
+symbol = "?D3DXMatrixIdentity@@YAPAUD3DXMATRIX@@PAU1@@Z"
 target_address = 0x00472840
 size = 452
 relocations = [
@@ -34751,7 +34751,7 @@ relocations = [
   { offset = 0x1C8, type = "REL32", symbol = "??0D3DXMATRIX@@QAE@XZ", target = 0x0040BDA0 },
   { offset = 0x1FE, type = "DIR32", symbol = "?native_zero_56e0e8@th20@@3MB", target = 0x0056E0E8 },
   { offset = 0x20C, type = "REL32", symbol = "??0D3DXVECTOR3@@QAE@XZ", target = 0x0040BDA0 },
-  { offset = 0x215, type = "REL32", symbol = "?matrix_identity@th20@@YAPAUMatrix4@1@PAU21@@Z", target = 0x00472840 },
+  { offset = 0x215, type = "REL32", symbol = "?D3DXMatrixIdentity@@YAPAUD3DXMATRIX@@PAU1@@Z", target = 0x00472840 },
   { offset = 0x22F, type = "REL32", symbol = "_D3DXMatrixRotationY@8", target = 0x0054068A },
   { offset = 0x240, type = "REL32", symbol = "_D3DXVec3TransformCoord@12", target = 0x005406A8 },
   { offset = 0x26D, type = "REL32", symbol = "?normalize_angle@th20@@YAMM@Z", target = 0x00438540 },

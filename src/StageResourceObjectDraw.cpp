@@ -4,22 +4,12 @@
 #include "AnimationFile.hpp"
 #include "Angle.hpp"
 #include "Graphics.hpp"
-#include "Matrix4.hpp"
 
 #include <d3dx9math.h>
 #include <cstddef>
 #include <cstdint>
 
 namespace th20 {
-
-// matrix_identity consumes the project's 4x4 float view while D3DXMatrixRotationY
-// consumes the SDK matrix. Both views must remain the same native storage shape.
-static_assert(sizeof(Matrix4) == sizeof(D3DMATRIX));
-static_assert(alignof(Matrix4) == alignof(D3DMATRIX));
-static_assert(offsetof(Matrix4, elements) == 0);
-static_assert(offsetof(D3DMATRIX, m) == 0);
-static_assert(sizeof(D3DXMATRIX) == sizeof(D3DMATRIX));
-static_assert(alignof(D3DXMATRIX) == alignof(D3DMATRIX));
 
 extern const float native_zero_56e0e8;
 
@@ -99,7 +89,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                         if (object.parameters.rotation_y !=
                             native_zero_56e0e8) {
                             D3DXVECTOR3 transformed_position;
-                            matrix_identity(reinterpret_cast<Matrix4*>(&rotation));
+                            D3DXMatrixIdentity(&rotation);
                             D3DXMatrixRotationY(&rotation,
                                 object.parameters.rotation_y);
                             D3DXVec3TransformCoord(&transformed_position,
