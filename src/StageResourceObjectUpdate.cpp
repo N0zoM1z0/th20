@@ -15,7 +15,7 @@ std::int32_t __fastcall StageResourceOwner::update_objects() {
         if (object->flags & StageResourceObjectRecord::has_active_animations_mask) {
             std::int32_t active_animations = 0;
             auto* primitive = reinterpret_cast<StageResourcePrimitiveHeader*>(
-                reinterpret_cast<std::byte*>(object) + sizeof(*object));
+                reinterpret_cast<std::uintptr_t>(object) + sizeof(*object));
             while (primitive->type >= 0) {
                 Animation* animation = reinterpret_cast<Animation*>(
                     reinterpret_cast<std::uintptr_t>(primitive_animations) +

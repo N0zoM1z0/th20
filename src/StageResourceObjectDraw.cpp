@@ -56,7 +56,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             object.flags |= StageResourceObjectRecord::passed_viewport_cull_mask;
             // The serialized primitive stream begins immediately after the 0x30-byte object.
             auto* primitive = reinterpret_cast<StageResourcePrimitiveHeader*>(
-                reinterpret_cast<std::byte*>(&object) + sizeof(object));
+                reinterpret_cast<std::uintptr_t>(&object) + sizeof(object));
             while (primitive->type >= 0) {
                 // The native computes this signed stride even for unknown positive
                 // record kinds; use integer address arithmetic, not out-of-range

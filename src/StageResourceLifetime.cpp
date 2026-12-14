@@ -86,7 +86,7 @@ void StageResourceOwner::enable() {
     for (std::int32_t i = 0; i < file->object_count; ++i) {
         objects[i].object->flags = 1;
         auto* primitive = reinterpret_cast<StageResourcePrimitiveHeader*>(
-            reinterpret_cast<std::byte*>(objects[i].object) + sizeof(StageResourceObjectRecord));
+            reinterpret_cast<std::uintptr_t>(objects[i].object) + sizeof(StageResourceObjectRecord));
         while (primitive->type >= 0) {
             animation_file_value->bind_animation(&primitive_animations[animation_index], primitive->script_index);
             primitive->animation_index = static_cast<std::int16_t>(animation_index);
