@@ -1,4 +1,5 @@
 address,name,size,status,match_percent,unit,evidence
+0x0041C730,th20::configure_graphics_device,697,matching,100.00,graphics_configure_device,CLAUDE/GRAPHICS-CONFIGURE-DEVICE; first refresh probe read by an empty rate test restores the native frame; full locked compiler replay
 0x00423F50,th20::Timer::reset,41,matching,100.00,timer_reset,REF-001; locked MSVC cold build and complete canonical relocation replay
 0x00423F80,th20::Timer::set,90,matching,100.00,timer_set,REF-001; locked MSVC cold build and complete canonical relocation replay
 0x00423FE0,th20::Timer::set_mode,38,matching,100.00,timer_mode,REF-002; locked MSVC cold build and complete canonical relocation replay

@@ -84783,3 +84783,67 @@ relocations = [
   { offset = 0x2A, type = "REL32", symbol = "?append@?$IntrusiveList@VStoneEnemyInf@@@th20@@QAEXPAV?$IntrusiveLink@VStoneEnemyInf@@@2@@Z", target = 0x00411EA0 },
   { offset = 0x3A, type = "REL32", symbol = "?Start@StoneEnemyInf@@QAEXVEnemyID@@H@Z", target = 0x00512FB0 },
 ]
+
+# Direct3D device resolution retry, refresh probes and final reset.
+[units.graphics_configure_device]
+source = "src/GraphicsDeviceStartup.cpp"
+object = "build/gptweb-device-startup/GraphicsDeviceStartup.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["th20::configure_graphics_device"]
+symbol = "?configure_graphics_device@th20@@YAHH@Z"
+target_address = 0x0041C730
+size = 697
+relocations = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x1F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x36, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x3F, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x76, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x7B, type = "REL32", symbol = "?display_mode@WindowState@th20@@QBEHXZ", target = 0x0041CC70 },
+  { offset = 0x85, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x8A, type = "REL32", symbol = "?display_mode@WindowState@th20@@QBEHXZ", target = 0x0041CC70 },
+  { offset = 0x94, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x9D, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xB6, type = "DIR32", symbol = "?display_resolutions@th20@@3PAY01HA", target = 0x005AE150 },
+  { offset = 0xBC, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xD0, type = "DIR32", symbol = "?display_resolutions@th20@@3PAY01HA", target = 0x005AE150 },
+  { offset = 0xD6, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xEF, type = "DIR32", symbol = "?display_resolutions@th20@@3PAY01HA", target = 0x005AE150 },
+  { offset = 0x104, type = "DIR32", symbol = "?display_resolutions@th20@@3PAY01HA", target = 0x005AE150 },
+  { offset = 0x110, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x119, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x128, type = "REL32", symbol = "?create_graphics_device@th20@@YAHPAU_D3DPRESENT_PARAMETERS_@@@Z", target = 0x0041C1A0 },
+  { offset = 0x134, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x139, type = "REL32", symbol = "?release_device@Graphics@th20@@QAEXXZ", target = 0x0041A240 },
+  { offset = 0x146, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x14B, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x177, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x17C, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0x183, type = "DIR32", symbol = "__imp__GetDC@4", target = 0x0056C2AC },
+  { offset = 0x192, type = "DIR32", symbol = "__imp__GetDeviceCaps@8", target = 0x0056C014 },
+  { offset = 0x19E, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x1A3, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0x1AA, type = "DIR32", symbol = "__imp__ReleaseDC@8", target = 0x0056C2B0 },
+  { offset = 0x1D5, type = "DIR32", symbol = "$SG176624", target = 0x0056CBA4 },
+  { offset = 0x1DA, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x1DF, type = "REL32", symbol = "?report_log_error@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454230 },
+  { offset = 0x1E7, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1EC, type = "REL32", symbol = "?release_direct3d@Graphics@th20@@QAEXXZ", target = 0x0041A200 },
+  { offset = 0x1FA, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x1FF, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0x206, type = "DIR32", symbol = "__imp__GetDC@4", target = 0x0056C2AC },
+  { offset = 0x215, type = "DIR32", symbol = "__imp__GetDeviceCaps@8", target = 0x0056C014 },
+  { offset = 0x221, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x226, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0x22D, type = "DIR32", symbol = "__imp__ReleaseDC@8", target = 0x0056C2B0 },
+  { offset = 0x23A, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x243, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x257, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x25E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x263, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x296, type = "DIR32", symbol = "$SG176627", target = 0x0056CBDC },
+  { offset = 0x29B, type = "DIR32", symbol = "?diagnostic_log@th20@@3UDiagnosticLog@1@A", target = 0x005C0678 },
+  { offset = 0x2A0, type = "REL32", symbol = "?report_log_message@th20@@YAPBDPAUDiagnosticLog@1@PBDZZ", target = 0x00454150 },
+  { offset = 0x2B1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All six rows already have maintained C++ source. None has an
+frontier. All five rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -12,12 +12,11 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | Address | Bytes | Maintained source | Actual blocker |
 | --- | ---: | --- | --- |
 | 0x00504E90 | 2949 | `PlayerShotInitialize.cpp` | Complete 2,972-byte contribution, including the switch table, agrees diagnostically. Auxiliary zero-only callback table and shared origin-vector identity require independent proof. [Extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md); [source](PLAYER_SHOT_INITIALIZATION_SOURCE.md). |
-| 0x0041C730 | 697 | `GraphicsDeviceStartup.cpp` | Complete body length; seven differing stack displacement bytes at +0x198/+0x21B/+0x234/+0x274/+0x27F/+0x282/+0x285. The refresh-rate and COM-call temporary allocation order remains unresolved. |
 | 0x0044ADD0 | 586 | `AnimationRendererCenteredText586.cpp` | Full-length candidate; native advance/strlen ordering and SSE spill schedule still differ. [Centered text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md). |
 | 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). Native multiplies with the length register as destination (`mulss xmm0,xmm1`) after spilling the width term; operand swaps, association, literal 2.0f/1.0f, `/fp:strict`/`fast`, inline call arguments and strlen intrinsic pragmas all keep the left-operand destination or reorder the call. |
 | 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
 | 0x005117E0 | 135 | `StoneEnemyControllerLifetime.cpp` | 141-byte factory uses memset rather than native compiler preclear; list composition alone did not resolve the initialization ABI. [Stone creation](STONE_CONTROLLER_CREATION.md). |
-| **Total** | **5218** | | **6 game-authored nonexact functions** |
+| **Total** | **4521** | | **5 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -25,7 +24,7 @@ the maintained definitions; no match credit was added.
 
 ## Recommended next investigations
 
-For the Graphics and text roots, prefer genuine local/object or expression
+For the text roots, prefer genuine local/object or expression
 models over repeated equivalent spelling experiments. The Sound worker's
 two-field local state and Animation-list sentinel composition are successful
 examples of correcting the actual source model. For PlayerShot,
@@ -61,5 +60,10 @@ MSVC then holds the scaled point index in ESI across `data()`. The 69-byte
 Stone record append is exact: it keeps the dispatcher's raw `int` handle and
 forwards those bytes as `Start`'s `EnemyID` argument through a reference cast.
 An `EnemyID` parameter instead needs an `EnemyID` local in the dispatcher,
-which moves its frame (`this` from -0x3F4 to -0x3FC). The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
+which moves its frame (`this` from -0x3F4 to -0x3FC). The 697-byte
+`configure_graphics_device` is exact: MSVC /Od places a write-only local after
+every other slot, so the first refresh probe must be read. An empty
+`if (refresh_rate != 60) {}` emits no code and restores the native order
+(-0x60, -0x64, -0x68, -0x6C); removing `[[maybe_unused]]`/`const`, hoisting the
+variable or moving `break` out of its block did not. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
 remains locally exact. Factory acceptance and whole-game linkage remain separate.
