@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All eight rows already have maintained C++ source. None has an
+frontier. All seven rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -14,12 +14,11 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | 0x00504E90 | 2949 | `PlayerShotInitialize.cpp` | Complete 2,972-byte contribution, including the switch table, agrees diagnostically. Auxiliary zero-only callback table and shared origin-vector identity require independent proof. [Extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md); [source](PLAYER_SHOT_INITIALIZATION_SOURCE.md). |
 | 0x0041C730 | 697 | `GraphicsDeviceStartup.cpp` | Complete body length; seven differing stack displacement bytes at +0x198/+0x21B/+0x234/+0x274/+0x27F/+0x282/+0x285. The refresh-rate and COM-call temporary allocation order remains unresolved. |
 | 0x0044ADD0 | 586 | `AnimationRendererCenteredText586.cpp` | Full-length candidate; native advance/strlen ordering and SSE spill schedule still differ. [Centered text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md). |
-| 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). |
+| 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). Native multiplies with the length register as destination (`mulss xmm0,xmm1`) after spilling the width term; operand swaps, association, literal 2.0f/1.0f, `/fp:strict`/`fast`, inline call arguments and strlen intrinsic pragmas all keep the left-operand destination or reorder the call. |
 | 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
 | 0x005117E0 | 135 | `StoneEnemyControllerLifetime.cpp` | 141-byte factory uses memset rather than native compiler preclear; list composition alone did not resolve the initialization ABI. [Stone creation](STONE_CONTROLLER_CREATION.md). |
-| 0x0045FAA0 | 104 | `AnimationPolygonMotionCall104.cpp` | 102-byte candidate; ESI lifetime across point-array data() call. Prior pointer/index/language variants do not reproduce native 104B. |
 | 0x00512F60 | 69 | `StoneEnemyRecord.cpp` | Real EnemyID value-parameter construction and caller staging must agree with the exact 41,967-byte Enemy dispatcher. [Residual controls](RESIDUAL_EXACT_COMPILER_CONTROLS.md). |
-| **Total** | **5391** | | **8 game-authored nonexact functions** |
+| **Total** | **5287** | | **7 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -57,5 +56,7 @@ LaserRuntimeState factory is exact: MSVC `/sdl` emits `__autoclassinit2` only
 for a `class`-key type with a pointer reachable through `class`-key members
 (see [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md)). The Stone
 controller factory needs the same trigger, but its list member is the
-`struct`-key `IntrusiveList`. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
+`struct`-key `IntrusiveList`. The 104-byte polygon outline is exact once both
+array addresses and a literal `16.0f` are written directly as call arguments:
+MSVC then holds the scaled point index in ESI across `data()`. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
 remains locally exact. Factory acceptance and whole-game linkage remain separate.
