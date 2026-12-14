@@ -3,6 +3,7 @@
 // calls and 20 real HIGHLOW data references at their physical PE offsets.
 // The containing 5993B Animation Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -38,7 +39,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_mesh_2425(
     if ((animation->base.flags.word_04&1u)==0) return -1;
     if (vertex_count<=2) return -1;
 
-    if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E70))
+    if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->quad_count)
         flush_draws();
     if (((animation->base.flags.word_04>>4)&1u)==0)
         graphics_enable_depth_writes(&process_graphics);
@@ -89,17 +90,17 @@ std::int32_t AnimationDrawDetailedOwner::draw_mesh_2425(
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->bind_native_texture_state(animation);
     SpriteData* sprite=animation->sprite_data();
 
-    if ((*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)) != sprite->texture_id) {
-        (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))=sprite->texture_id;
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id) != sprite->texture_id) {
+        (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)=sprite->texture_id;
         process_graphics.get_device()->SetTexture(0,
-            reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))));
+            reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)));
     }
 
-    if ((*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
         animation->base.field_7c!=native_zero_56e0e8 ||
         animation->base.vector_68.x!=native_one ||
         animation->base.vector_68.y!=native_one) {
-        (*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))=sprite;
+        (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)=sprite;
         Matrix4 texture=animation->base.matrix_3f8;
         texture.elements[2][0]=animation->base.vectors_378[0].x+animation->base.field_78;
         texture.elements[2][1]=animation->base.vectors_378[0].y+animation->base.field_7c;
@@ -110,14 +111,14 @@ std::int32_t AnimationDrawDetailedOwner::draw_mesh_2425(
     }
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(1);
 
-    if (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)!=5) {
+    if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e!=5) {
         process_graphics.get_device()->SetFVF(0x142);
         // Original native pushes the 0 value with stage-state IDs 6 and 3.
         process_graphics.get_device()->SetTextureStageState(
             0,static_cast<D3DTEXTURESTAGESTATETYPE>(6),0);
         process_graphics.get_device()->SetTextureStageState(
             0,static_cast<D3DTEXTURESTAGESTATETYPE>(3),0);
-        *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=5;
+        static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e=5;
     }
     process_graphics.get_device()->DrawPrimitiveUP(
         D3DPT_TRIANGLESTRIP,vertex_count-2,stream,0x18);

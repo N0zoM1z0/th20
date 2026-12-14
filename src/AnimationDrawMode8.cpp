@@ -4,6 +4,7 @@
 // Independent original 101 E8, 39 body HIGHLOW and six case pointers match;
 // the enclosing original 5993B Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -41,7 +42,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
     // Real source byte is the AnimationBase packed alpha at +0x493;
     // direct field-alias access avoids a false byte-array index multiply.
     if (*reinterpret_cast<const std::uint8_t*>(reinterpret_cast<const std::uint8_t*>(animation)+0x493)==0) return -1;
-    if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E70)) flush_draws();
+    if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->quad_count) flush_draws();
     if (((animation->base.flags.word_04 >>4)&1u)!=0)
         graphics_disable_depth_writes(&process_graphics);
     else
@@ -107,33 +108,33 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->bind_native_texture_state(animation);
     Mode8PackedColor color;
     color.word=animation->base.flags.bits_09.color_mode != 0 ? animation->base.color_494:animation->base.color_490;
-    if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E90)) {
-        color.lanes.red=multiply_color_128_saturating(color.lanes.red,reinterpret_cast<const Mode8PackedColor*>(reinterpret_cast<const std::uint8_t*>(this)+0x7D40E8C)->lanes.red);
-        color.lanes.green=multiply_color_128_saturating(color.lanes.green,reinterpret_cast<const Mode8PackedColor*>(reinterpret_cast<const std::uint8_t*>(this)+0x7D40E8C)->lanes.green);
-        color.lanes.blue=multiply_color_128_saturating(color.lanes.blue,reinterpret_cast<const Mode8PackedColor*>(reinterpret_cast<const std::uint8_t*>(this)+0x7D40E8C)->lanes.blue);
-        color.lanes.alpha=multiply_color_128_saturating(color.lanes.alpha,reinterpret_cast<const Mode8PackedColor*>(reinterpret_cast<const std::uint8_t*>(this)+0x7D40E8C)->lanes.alpha);
+    if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override) {
+        color.lanes.red=multiply_color_128_saturating(color.lanes.red,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.red);
+        color.lanes.green=multiply_color_128_saturating(color.lanes.green,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.green);
+        color.lanes.blue=multiply_color_128_saturating(color.lanes.blue,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.blue);
+        color.lanes.alpha=multiply_color_128_saturating(color.lanes.alpha,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.alpha);
     }
 
-    if ((*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E04))!=color.word) {
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e04)!=color.word) {
         flush_draws();
-        (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E04))=color.word;
-        process_graphics.get_device()->SetRenderState(D3DRS_TEXTUREFACTOR,(*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E04)));
+        (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e04)=color.word;
+        process_graphics.get_device()->SetRenderState(D3DRS_TEXTUREFACTOR,(static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e04));
     }
     world.elements[3][2]=animation->base.vector_2c.z+animation->vector_5bc.z+animation->base.vector_484.z;
     process_graphics.get_device()->SetTransform(D3DTS_WORLD,reinterpret_cast<const D3DMATRIX*>(&world));
     SpriteData* sprite=animation->sprite_data();
 
-    if ((*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))!=sprite->texture_id) {
-        (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))=sprite->texture_id;
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)!=sprite->texture_id) {
+        (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)=sprite->texture_id;
         flush_draws();
         process_graphics.get_device()->SetTexture(0,
-            reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))));
+            reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)));
     }
 
-    if ((*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
         animation->base.field_7c!=native_zero_56e0e8 ||
         animation->base.vector_68.x!=native_one || animation->base.vector_68.y!=native_one) {
-        (*reinterpret_cast<SpriteData**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18))=sprite;
+        (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)=sprite;
         texture=*reinterpret_cast<const Matrix4*>(reinterpret_cast<NativeMode8MatrixView*>(&animation->base.matrix_3f8)->data());
         texture.elements[2][0]=animation->base.vectors_378[0].x+animation->base.field_78;
         texture.elements[2][1]=animation->base.vectors_378[0].y+animation->base.field_7c;
@@ -142,11 +143,11 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
         process_graphics.get_device()->SetTransform(D3DTS_TEXTURE0,reinterpret_cast<const D3DMATRIX*>(&texture));
     }
 
-    if ((*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E))!=2) {
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e)!=2) {
         process_graphics.get_device()->SetStreamSource(0,
-            *reinterpret_cast<IDirect3DVertexBuffer9**>(reinterpret_cast<std::uint8_t*>(this)+0x6000E1C),0,0x14);
+            static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->corner_vertex_buffer,0,0x14);
         process_graphics.get_device()->SetFVF(0x102);
-        (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E))=2;
+        (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e)=2;
     }
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(1);
     const std::int32_t corner_index=animation->base.flags.vertical_anchor*3+animation->base.flags.horizontal_anchor;
