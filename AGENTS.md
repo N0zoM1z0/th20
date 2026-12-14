@@ -120,6 +120,12 @@ attested Ghidra workflow directly.
   inert compiler-shaping locals, fake returns, ABI lies or assembly.
 - Do not add `TH20_MATCH_EXACT`/`DIFFBUILD` branches below `src/`. TH095's
   historical debt and special user-authorized assembly exceptions do not apply.
+- x87 exception (user-approved 2026-12-14, following TH10): an original x87
+  operation that MSVC cannot emit from C++ (FINIT/FNINIT, FSINCOS, FRNDINT and
+  similar float/trigonometric sequences) may be a minimal `__asm` block guarded
+  by `#if defined(_MSC_VER) && defined(_M_IX86)`, with a natural C++ fallback
+  when the operation has a portable meaning. Keep the rest of the function in
+  C++; no assembly for control flow, scheduling, registers or padding.
 - Preserve MSVC x86 calling conventions, widths, layout, vtable/RTTI/EH,
   initialization and translation-unit ownership. Compiler 19.44.35211 is an
   installed candidate; game build/flags/SDK/CRT are not globally proven.

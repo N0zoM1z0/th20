@@ -13,6 +13,11 @@
 namespace th20 {
 
 void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    // The original resets the x87 unit (WAIT/FNINIT) before handling the
+    // command. MSVC has no intrinsic for it and _fpreset is a CRT call.
+    __asm { finit }
+#endif
     if (command == -1 || command == -3) {
         const std::int32_t selector = command == -1 ? 1 : 0;
         if (session.field_70_is_two() && current_game_controller->restart() == 0) {

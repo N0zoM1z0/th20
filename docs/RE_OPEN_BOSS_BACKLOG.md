@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All eleven rows already have maintained C++ source. None has an
+frontier. All ten rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -13,7 +13,6 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | --- | ---: | --- | --- |
 | 0x00504E90 | 2949 | `PlayerShotInitialize.cpp` | Complete 2,972-byte contribution, including the switch table, agrees diagnostically. Auxiliary zero-only callback table and shared origin-vector identity require independent proof. [Extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md); [source](PLAYER_SHOT_INITIALIZATION_SOURCE.md). |
 | 0x0041C730 | 697 | `GraphicsDeviceStartup.cpp` | Complete body length; seven differing stack displacement bytes at +0x198/+0x21B/+0x234/+0x274/+0x27F/+0x282/+0x285. The refresh-rate and COM-call temporary allocation order remains unresolved. |
-| 0x004B9740 | 626 | `FrontInfDialogueCommand626.cpp` | Natural 623-byte candidate omits native WAIT/FNINIT. Thirty relocation roles agree. Do not add assembly or treat an omitted x87 reset as exact. [Front dialogue](FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md). |
 | 0x0044ADD0 | 586 | `AnimationRendererCenteredText586.cpp` | Full-length candidate; native advance/strlen ordering and SSE spill schedule still differ. [Centered text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md). |
 | 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). |
 | 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
@@ -22,7 +21,7 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 | 0x00512F60 | 69 | `StoneEnemyRecord.cpp` | Real EnemyID value-parameter construction and caller staging must agree with the exact 41,967-byte Enemy dispatcher. [Residual controls](RESIDUAL_EXACT_COMPILER_CONTROLS.md). |
 | 0x004C7FD0 | 67 | `LaserRuntimeState.cpp` | 57-byte factory omits compiler preclear. Either pointer hypothesis at +0x30 or +0x34 matches, but no independent field identity chooses one. [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md). |
 | 0x004AADB0 | 61 | `StoneEnemyRecordUpdate.cpp` | Full ordinary bytes match; independent identity of the zero-vector fallback is unresolved. [Position leaves](ORIGIN_GAME_POSITION_AND_RANGE_LEAVES.md). |
-| **Total** | **6145** | | **11 game-authored nonexact functions** |
+| **Total** | **5519** | | **10 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -52,5 +51,6 @@ three Vector2 array constructor units, and [Sound worker](SOUND_NOTIFICATION_WOR
 also supersede the earlier open claims. The 1,063-byte early stage pass
 at 0x00472D10 is exact: its fog-clear HRESULT is consumed by an empty
 `FAILED` condition, which removes the post-call NOP that a discarded call
-statement emits before the `else` jump. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
+statement emits before the `else` jump. The 626-byte FrontInf dialogue
+setter is exact with an inline x87 `finit` under the AGENTS.md x87 exception. The [stage object-layer checkpoint](TH20_RECONSTRUCTION_FOCUS.md)
 remains locally exact. Factory acceptance and whole-game linkage remain separate.

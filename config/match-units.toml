@@ -84676,3 +84676,45 @@ relocations = [
   { offset = 0xDB, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
   { offset = 0xEA, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+# FrontInf dialogue command setter (Enemy ECL opcode 518), with its x87 reset.
+[units.front_inf_set_dialogue_command_4b9740]
+source = "src/FrontInfDialogueCommand626.cpp"
+object = "build/claude-canonical/FrontInfDialogueCommand626.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["th20::FrontInf::set_dialogue_command_4b9740"]
+symbol = "?set_dialogue_command_4b9740@FrontInf@th20@@QAEXH@Z"
+target_address = 0x004B9740
+size = 626
+relocations = [
+  { offset = 0xA, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
+  { offset = 0x55, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
+  { offset = 0x5A, type = "REL32", symbol = "?field_70_is_two@Session@th20@@QAE_NXZ", target = 0x00488850 },
+  { offset = 0x6B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x70, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x83, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0x99, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
+  { offset = 0xA8, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },
+  { offset = 0x11D, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x122, type = "REL32", symbol = "?queued_track_name@SoundInf@th20@@QAEPADXZ", target = 0x004B8090 },
+  { offset = 0x128, type = "REL32", symbol = "_strcmp", target = 0x0054FD10 },
+  { offset = 0x140, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
+  { offset = 0x151, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x156, type = "REL32", symbol = "?play_front_dialogue_voice_4d9b50@Graphics@th20@@QAEHHH@Z", target = 0x004D9B50 },
+  { offset = 0x15D, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
+  { offset = 0x162, type = "REL32", symbol = "?message_animation_file@FrontInf@th20@@QAEPAVAnimationFile@2@XZ", target = 0x004B8270 },
+  { offset = 0x18A, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
+  { offset = 0x19D, type = "REL32", symbol = "?card@th20@@YAPAVCard@1@H@Z", target = 0x00478EA0 },
+  { offset = 0x1A7, type = "REL32", symbol = "?requires_extra_sound_488880@NativeCardEndFlagView@th20@@QAEIXZ", target = 0x00488880 },
+  { offset = 0x1B1, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
+  { offset = 0x1B6, type = "REL32", symbol = "?open_stage_result@PauseInf@@QAEXXZ", target = 0x004E5BD0 },
+  { offset = 0x1BF, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
+  { offset = 0x1C4, type = "REL32", symbol = "?conclude_dialogue@GameController@th20@@QAEHXZ", target = 0x004BC570 },
+  { offset = 0x1D5, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
+  { offset = 0x1EC, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x1F1, type = "REL32", symbol = "??$release_object@VDialogue@th20@@@DiagnosticAllocator@th20@@QAEXPAVDialogue@1@@Z", target = 0x004AE830 },
+  { offset = 0x236, type = "DIR32", symbol = "?front_dialogue_allocator_label_5706f8@th20@@3QBDB", target = 0x005706F8 },
+  { offset = 0x23C, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
+  { offset = 0x241, type = "REL32", symbol = "??$allocate_object@VDialogue@th20@@PAE@DiagnosticAllocator@th20@@QAEPAVDialogue@1@PBDPAE@Z", target = 0x004AE930 },
+  { offset = 0x268, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
+]

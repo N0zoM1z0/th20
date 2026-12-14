@@ -1,4 +1,4 @@
-# FrontInf dialogue command — 626B native boss source frontier
+# FrontInf dialogue command — 626B native boss (exact)
 
 The original `FrontInf::set_dialogue_command` at `0x004B9740` is the 626-byte
 boss reached by Enemy ECL opcode 518. Its maintained implementation is
@@ -25,10 +25,13 @@ ends in its own scope, and the message-table operand is added to the
 integer buffer address before converting to a script pointer.
 
 The complete native body also executes a three-byte `WAIT/FNINIT` at
-`0x004B9759`, immediately after saving `this`. The current C++ does not
-reset the x87 state there. MSVC rejects `_fpreset` as an intrinsic
-(C4163) and emits a CRT call instead. No exact credit was added. Evidence:
-`.analysis/gpt62-enemy-dispatch/dialogue-owner-stage/live-proof.log`.
+`0x004B9759`, immediately after saving `this`. MSVC rejects `_fpreset` as an
+intrinsic (C4163) and emits a CRT call instead. Under the user-approved x87
+exception in AGENTS.md (the TH10 convention), the source now opens with a
+guarded inline `__asm { finit }`, which MSVC encodes as exactly `9B DB E3`.
+The unit `front_inf_set_dialogue_command_4b9740` replays 626/626 bytes with
+30 relocations; the allocator label at 0x005706F8 is the known
+`front.cpp` path literal in `config/known-globals.csv`.
 The 156-byte allocator callee now matches the shared typed allocation
 template, with native class initialization, out-of-line forwarding and
 constructor-failure cleanup. See [the typed allocation checkpoint](DIALOGUE_TYPED_ALLOCATION.md).
@@ -51,8 +54,8 @@ Opcode 518 now calls the dialogue setter directly from
 `src/EnemyStateExecuteOpcode.cpp`. After the setter returns, the native
 case reloads the Enemy's Context separately for Bullet, Laser and Enemy
 cleanup. It does not use the global controller accessors for player zero.
-The dialogue setter is still nonexact; the dispatcher is separately exact.
+The dialogue setter and the dispatcher are both exact.
 
 ## Typed stage and receiver ownership
 
-The command now indexes `StageDefinition::music_paths` and `voice_ids` directly. The native queued-track and message-file getters are real nonvirtual members of `SoundInf` and `FrontInf`, returning their existing typed fields rather than offset-based receiver views. This also removes the receiver casts in Dialogue opcode 19 and the stage-result transition. Both getter bodies retain their independent exact units. The complete command still emits 623 bytes matching the native projection after 30 relocations; the original x87 reset remains the three-byte blocker. The 9,576-byte emitted Dialogue dispatcher contribution and all 387 relocation roles agree with a freshly built pre-change source after the getter symbol migration and translation-unit-local portrait-table name normalization. Its missing native jump remains outside exact coverage. Scoped replay passed all 30 affected exact units in the getter, dispatcher and pause-transition objects, plus the separate Dialogue EH and data extents.
+The command now indexes `StageDefinition::music_paths` and `voice_ids` directly. The native queued-track and message-file getters are real nonvirtual members of `SoundInf` and `FrontInf`, returning their existing typed fields rather than offset-based receiver views. This also removes the receiver casts in Dialogue opcode 19 and the stage-result transition. Both getter bodies retain their independent exact units. The complete command still emits 623 bytes matching the native projection after 30 relocations; the original x87 reset was the three-byte blocker, now an inline `finit`. The 9,576-byte emitted Dialogue dispatcher contribution and all 387 relocation roles agree with a freshly built pre-change source after the getter symbol migration and translation-unit-local portrait-table name normalization. Its missing native jump remains outside exact coverage. Scoped replay passed all 30 affected exact units in the getter, dispatcher and pause-transition objects, plus the separate Dialogue EH and data extents.
