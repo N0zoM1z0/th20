@@ -84718,3 +84718,19 @@ relocations = [
   { offset = 0x241, type = "REL32", symbol = "??$allocate_object@VDialogue@th20@@PAE@DiagnosticAllocator@th20@@QAEPAVDialogue@1@PBDPAE@Z", target = 0x004AE930 },
   { offset = 0x268, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
+
+# EnemyID position helper: resolved enemy position or the function-local zero vector.
+[units.enemy_id_position]
+source = "src/StoneEnemyRecordUpdate.cpp"
+object = "build/gpt62-large-unclassified/StoneEnemyRecordUpdate.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["EnemyID::position"]
+symbol = "?position@EnemyID@@QAEABUVector3@th20@@XZ"
+target_address = 0x004AADB0
+size = 61
+relocations = [
+  { offset = 0xD, type = "REL32", symbol = "?resolve@EnemyID@@QAEPAVEnemyInf@@XZ", target = 0x004AAAC0 },
+  { offset = 0x19, type = "REL32", symbol = "?resolve@EnemyID@@QAEPAVEnemyInf@@XZ", target = 0x004AAAC0 },
+  { offset = 0x20, type = "REL32", symbol = "?position_ref@EnemyInf@@QAEAAUVector3@th20@@XZ", target = 0x0047A2C0 },
+  { offset = 0x2C, type = "DIR32", symbol = "?absent_enemy_position@?1??position@EnemyID@@QAEABUVector3@th20@@XZ@4U34@B", target = 0x0057038C },
+]
