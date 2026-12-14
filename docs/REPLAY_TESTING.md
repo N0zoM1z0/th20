@@ -45,17 +45,38 @@ llvmpipe's draw calls and the per-frame stop.
 
 ## Comparison
 
-`compare-replay-traces.py` requires equal bytes, frame by frame, for the
-`PlayerRecord`, `script_random` and the player position, and reports the first
-difference with decoded score, engine states and positions. Floats are
-compared as raw bits. `progress_random` is recorded but not compared: it also
+`compare-replay-traces.py` compares the `PlayerRecord`, `script_random` and
+the player position as raw bytes (floats as bits). It reports the strict
+equal prefix, then collapses each trace into runs of identical consecutive
+states: the state sequences must be equal, and every run whose length differs
+is listed with its frame, score and position. Between stages the player waits
+with a frozen state while the next stage loads on a worker thread, and the
+stage's RNG seed lands on a frame that depends on load timing; such runs are
+expected to differ in length, also between two runs of the original. `progress_random` is recorded but not compared: it also
 drives title and menu animation, so its state when gameplay starts depends on
 how long the menus ran. Gameplay determinism does not depend on it, otherwise
 the original's own replays would desynchronize.
 
-A four-minute trial on the replay below matched for all 17,764 frames the
-rebuilt executable recorded (score 193,385).
+A capture that receives no gameplay frame within `--first-frame` seconds
+(default 300) reports that the menu input was missed; rerun it.
 
 ## Results
 
-Results are recorded per replay with the tested executables.
+Replay `th20_01.rpy` (SHA-256 `276f0b4a...a961b`): NOB, Reimu, Lunatic,
+Stage All Clear, final score 86,999,311 in the file. Captures on 2026-12-14
+with clock rate 64; executables from `main` at `89c9e243` (regular link map
+`4c0d3bca...`, reordered link map `1b8ca313...`).
+
+| Candidate vs original | Frames | Strict prefix | State runs | State sequence | Waiting runs differing |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Original, second run (control) | 238,857 / 238,873 | 22,418 | 153,333 / 153,333 | equal | 5 |
+| Regular link | 238,857 / 238,859 | 22,418 | 153,333 / 153,333 | equal | 9 |
+| Reordered link | 238,857 / 238,852 | 22,418 | 153,333 / 153,333 | equal | 7 |
+
+All three comparisons follow every gameplay frame of the six stages to the
+end of the replay with identical score, counters, `script_random` and player
+position; the last gameplay frame has score 66,544,857 in every capture. The
+file's 86,999,311 includes the bonuses settled after the last player frame.
+Every differing run, including the control's, is a waiting run at one of the
+five stage changes (scores 221,171, 3,151,938, 13,399,940, 29,290,159 and
+37,820,966), with the player at (0, 400). Each capture took 43 to 48 minutes.

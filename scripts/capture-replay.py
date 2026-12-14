@@ -121,6 +121,8 @@ def main() -> int:
     parser.add_argument("--keys", default=MENU_KEYS)
     parser.add_argument("--timeout", type=float, default=3600)
     parser.add_argument("--idle", type=float, default=30)
+    parser.add_argument("--first-frame", type=float, default=300,
+                        help="give up when no gameplay frame arrives this long after start (menu input missed)")
     parser.add_argument("--display", default=":96")
     args = parser.parse_args()
     if os.uname().machine != "x86_64":
@@ -176,6 +178,7 @@ def main() -> int:
     count, installed, start = 0, False, time.monotonic()
     last_frame = None
     last_score = 0
+    installed_at = None
     result = "timeout"
     try:
         _, status = os.waitpid(child.pid, 0)
@@ -186,6 +189,9 @@ def main() -> int:
             if installed:
                 waited, status = os.waitpid(child.pid, os.WNOHANG)
                 if not waited:
+                    if not count and time.monotonic() - start > args.first_frame:
+                        result = "no gameplay frame (menu input missed)"
+                        break
                     if last_frame and time.monotonic() - last_frame > args.idle:
                         result = "replay ended"
                         break
@@ -211,6 +217,7 @@ def main() -> int:
                     ptrace(6, child.pid, DEBUG_REGISTERS, boundary)
                     ptrace(6, child.pid, DEBUG_REGISTERS + 7 * 8, 1)  # DR7: local enable, execute
                     installed = True
+                    installed_at = round(time.monotonic() - start, 1)
             elif stopped == signal.SIGTRAP and not event:
                 dr6 = ptrace(3, child.pid, DEBUG_REGISTERS + 6 * 8)
                 registers = Registers()
@@ -253,7 +260,8 @@ def main() -> int:
         shutil.rmtree(run, ignore_errors=True)
     metadata = {"executable": str(args.exe), "identity": identity, "replay": str(args.replay),
                 "replay_sha256": hashlib.sha256(args.replay.read_bytes()).hexdigest(),
-                "clock_rate": args.clock_rate, "frames": count, "result": result,
+                "clock_rate": args.clock_rate, "breakpoint_installed_at": installed_at,
+                "frames": count, "result": result,
                 "seconds": round(time.monotonic() - start, 1)}
     (out / "metadata.json").write_text(json.dumps(metadata, indent=1) + "\n")
     print(json.dumps(metadata))

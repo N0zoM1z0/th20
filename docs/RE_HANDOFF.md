@@ -98,4 +98,5 @@ profile and Git provenance. Do not infer a missing artifact is a new mismatch.
 The whole game links (`scripts/build-game.py`) and runs headless to Stage 1
 gameplay (`scripts/run-game.py`); see [GAME_LINK.md](GAME_LINK.md). Exact
 function coverage, link coherence, runtime behavior and Factory acceptance
-remain distinct.
+remain distinct. A full Lunatic all-clear replay matches the original
+frame by frame in both links; see [REPLAY_TESTING.md](REPLAY_TESTING.md).
