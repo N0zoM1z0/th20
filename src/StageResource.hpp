@@ -1,5 +1,6 @@
 #pragma once
 #include "Animation.hpp"
+#include "EffectParameters.hpp"
 #include "TaskInfo.hpp"
 #include "Interpolation.hpp"
 #include "Timer.hpp"
@@ -219,11 +220,6 @@ static_assert(offsetof(StageBackgroundScriptScalars, meshes) == 0x24);
 // Native ScriptState is the 0x3310-byte subobject at Background+0x10.
 // Its historical class/type spelling is still unresolved; this view names
 // only fields independently anchored by the original VM and Fog routines.
-struct StageOverlayColor {
-    std::uint32_t packed;
-    StageOverlayColor() noexcept;
-};
-
 struct StageBackgroundFogOwner {
     StageBackgroundFogOwner() noexcept;
     ~StageBackgroundFogOwner() noexcept;
@@ -246,13 +242,7 @@ struct StageBackgroundFogOwner {
     Angle mesh_phase_x[2];
     Angle mesh_phase_y[2];
     std::uint32_t mesh_mode;
-    union {
-        std::uint32_t overlay_color;
-        StageOverlayColor overlay;
-        struct {
-            std::uint8_t blue, green, red, alpha;
-        } overlay_channels;
-    };
+    PackedColor overlay;
 
     void set_fog(std::int32_t duration, std::int32_t mode,
                  const FogValue& target);
@@ -341,7 +331,7 @@ static_assert(offsetof(StageBackgroundScriptState, mesh_timers) == 0x32d8);
 static_assert(offsetof(StageBackgroundScriptState, mesh_phase_x) == 0x32f8);
 static_assert(offsetof(StageBackgroundScriptState, mesh_phase_y) == 0x3300);
 static_assert(offsetof(StageBackgroundScriptState, mesh_mode) == 0x3308);
-static_assert(offsetof(StageBackgroundScriptState, overlay_color) == 0x330c);
+static_assert(offsetof(StageBackgroundScriptState, overlay) == 0x330c);
 static_assert(sizeof(StageBackgroundScriptState) == 0x3310);
 static_assert(offsetof(StageResourceOwner, script_state) == 0x010);
 static_assert(offsetof(StageResourceOwner, primitive_animations) == 0x3320);

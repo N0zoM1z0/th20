@@ -42,6 +42,7 @@ def main() -> int:
     sources = [
         ROOT / "tests/stage_resource_vm_cpu_compare.cpp",
         ROOT / "src/StageResourceScript.cpp",
+        ROOT / "src/EffectParameters.cpp",
         ROOT / "src/StageResourceRecordSelection.cpp",
         ROOT / "src/StageResourceFog.cpp",
         ROOT / "src/StageResourceInterruptAnimations.cpp",

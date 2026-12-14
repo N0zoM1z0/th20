@@ -56846,7 +56846,7 @@ relocations = [
   { offset = 0x176, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
   { offset = 0x17B, type = "DIR32", symbol = "??0Angle@th20@@QAE@XZ", target = 0x00447DE0 },
   { offset = 0x18D, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
-  { offset = 0x1A8, type = "REL32", symbol = "??0StageOverlayColor@th20@@QAE@XZ", target = 0x00425CC0 },
+  { offset = 0x1A8, type = "REL32", symbol = "??0PackedColor@th20@@QAE@XZ", target = 0x00425CC0 },
 ]
 
 [units.stage_script_state_destruct]

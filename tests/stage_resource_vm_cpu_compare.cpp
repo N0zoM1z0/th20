@@ -199,7 +199,6 @@ LockRegistry process_locks;
 TaskInfo::~TaskInfo() = default;
 void TaskInfo::enable() { outside_scope(); }
 void TaskInfo::disable() { outside_scope(); }
-StageOverlayColor::StageOverlayColor() noexcept : packed(0) {}
 StageResourceFlags::StageResourceFlags() noexcept
     : active(0), hide_on_fade(0), fading(0), hidden(0), primary_rotation(0) {}
 StageBackgroundFogOwner::StageBackgroundFogOwner() noexcept

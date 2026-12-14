@@ -17,7 +17,7 @@ std::int32_t __fastcall StageResourceOwner::update() {
     script_state.camera.final_vector = Vector3(0.0f, 0.0f, 0.0f);
     const Vector3 camera_target = script_state.camera.vector_0c + script_state.camera.vector_48;
     normalize_vector3_45cf10(script_state.camera.vector_24, camera_target);
-    script_state.overlay_color = 0x00808080u;
+    script_state.overlay.value = 0x00808080u;
 
     if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 30) {
         update_objects();

@@ -41,7 +41,7 @@ std::int32_t StageResourceOwner::draw_background_late() {
         if (static_cast<std::int32_t>(fade_timer) < 30) {
             // Preserve the overlay during the first half of the fade.
         } else {
-            script_state.overlay_channels.alpha = 0;
+            script_state.overlay.channels.alpha = 0;
         }
     }
 
@@ -58,10 +58,10 @@ std::int32_t StageResourceOwner::draw_background_late() {
     if (static_cast<std::int32_t>(fade_timer) > 0) {
         fade_timer--;
         if (fade_timer.at_most(0)) {
-            script_state.overlay_channels.alpha = 0xff;
+            script_state.overlay.channels.alpha = 0xff;
             if (state_flags.hide_on_fade)
                 state_flags.hidden = 1;
-            script_state.overlay_color = 0x00ffffffu;
+            script_state.overlay.value = 0x00ffffffu;
             state_flags.hide_on_fade = 0;
             state_flags.fading = 0;
         }
@@ -122,13 +122,13 @@ std::int32_t StageResourceOwner::draw_background_early() {
             state_flags.active = 1;
             fade_timer = 1;
         } else {
-            script_state.overlay_channels.alpha = 0;
+            script_state.overlay.channels.alpha = 0;
             state_flags.active = 0;
         }
     }
-    if (script_state.overlay_channels.alpha != 0) {
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->set_draw_tint(script_state.overlay_color);
-        script_state.overlay_channels.alpha = 0;
+    if (script_state.overlay.channels.alpha != 0) {
+        static_cast<AnimationRendererStorage*>(current_animation_pool)->set_draw_tint(script_state.overlay.value);
+        script_state.overlay.channels.alpha = 0;
     }
     render_counts.visible_objects = 0;
     render_counts.culled_objects = 0;

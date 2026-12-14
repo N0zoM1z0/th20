@@ -12,7 +12,6 @@ namespace th20 {
 extern void* native_scene_task_5c06a0;
 extern template void DiagnosticAllocator::release_referenced_object<RenderMesh>(RenderMesh* const&);
 
-StageOverlayColor::StageOverlayColor() noexcept : packed(0) {}
 StageResourceFlags::StageResourceFlags() noexcept
     : active(0), hide_on_fade(0), fading(0), hidden(0), primary_rotation(0) {}
 
