@@ -24,7 +24,9 @@ struct ArchiveCatalogCursor {
     }
 };
 struct ArchiveHeader { std::uint32_t magic; std::int32_t decoded_size,stored_size,count; };
-struct ArchiveCipherParameters { std::uint8_t key,step;std::int32_t block,limit; };
+// field_02 holds a distinct byte in each of the eight original entries; no
+// reader of it is known in this build.
+struct ArchiveCipherParameters { std::uint8_t key,step,field_02;std::int32_t block,limit; };
 extern ArchiveCipherParameters archive_member_parameters[8];
 extern const char* archive_read_mode;
 extern std::uint32_t archive_seek_start;

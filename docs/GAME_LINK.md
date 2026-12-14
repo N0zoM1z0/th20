@@ -22,12 +22,22 @@ link uses the static CRT (`libcmt`, `libcpmt`, `libvcruntime`, `libucrt`) as
 the original `WinMainCRTStartup` entry does, plus the SDK, D3DX and WMI import
 libraries. The current link has no warnings.
 
+The original's resources (startup dialogs 203 and 204, the icon group
+`IDI_ICON3`, the application manifest and two dialog layout records) are
+written from the locked target into `th20.res` at link time and linked with
+`/MANIFEST:NO`. Without them `DialogBox` fails, the resolution dialog never
+appears and the startup path differs from the original. The resource bytes
+are original data, like `th20.dat`, and are not committed.
+
 `src/GameDataDefinitions.cpp` defines the data that sources declared but no
 source defined: shared `.rdata` constants and strings, initialized `.data`
 tables (archive cipher parameters, glyph pixel formats, menu and name tables)
 and zero-initialized `.bss` globals. Values are the original initial
 contents, and the definitions stay in native address order so adjacent tables
-keep their contiguous layout (`player_names` is indexed past its own extent).
+keep their contiguous layout. The eight name tables that the original
+indexes across (`player_names` is read past its own extent) are pinned in
+ordered `.data$th20names_*` sections; see
+[position independence](POSITION_INDEPENDENCE.md).
 
 ## Binding declared views
 
@@ -77,6 +87,10 @@ With input (`down:z` holds the shot button; `down:Left`/`up:Left` move),
 the rebuilt game scored 25,900 instead of 9,260 without input and showed hit
 counters, so shooting and movement reach the game. A 150-second run did not
 crash.
+
+`scripts/build-game.py --reverse` links the same objects in reverse order
+into `build/game/reordered/`. [POSITION_INDEPENDENCE.md](POSITION_INDEPENDENCE.md)
+records the reference, storage and replay checks for both links.
 
 ## Open points
 

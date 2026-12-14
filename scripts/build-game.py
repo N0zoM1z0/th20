@@ -144,6 +144,36 @@ def address_evidence(units: dict) -> tuple[dict[str, int], dict[int, set[str]]]:
     return address, at
 
 
+def write_resources(target: Path, output: Path) -> int:
+    """Write the original executable's resources (startup dialogs, icon,
+    manifest) as a binary .res file for the linker."""
+    import pefile
+
+    def ident(entry) -> bytes:
+        if entry.name is not None:
+            return str(entry.name).encode("utf-16-le") + b"\0\0"
+        return struct.pack("<HH", 0xFFFF, entry.id)
+
+    pe = pefile.PE(str(target))
+    image = pe.get_memory_mapped_image()
+    blob = bytearray(struct.pack("<II", 0, 32) + struct.pack("<HHHH", 0xFFFF, 0, 0xFFFF, 0)
+                     + struct.pack("<IHHII", 0, 0, 0, 0, 0))
+    count = 0
+    for kind in pe.DIRECTORY_ENTRY_RESOURCE.entries:
+        for name in kind.directory.entries:
+            for language in name.directory.entries:
+                data = language.data.struct
+                payload = image[data.OffsetToData:data.OffsetToData + data.Size]
+                header = ident(kind) + ident(name)
+                header += b"\0" * (-len(header) % 4)
+                header += struct.pack("<IHHII", 0, 0x1030, language.id, 0, 0)
+                blob += struct.pack("<II", len(payload), 8 + len(header)) + header + payload
+                blob += b"\0" * (-len(blob) % 4)
+                count += 1
+    output.write_bytes(bytes(blob))
+    return count
+
+
 def load(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -161,7 +191,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-build", action="store_true", help="link existing objects only")
     parser.add_argument("--keep-going", action="store_true", help="continue past compile failures")
+    parser.add_argument("--reverse", action="store_true",
+                        help="link the game objects in reverse order into build/game/reordered "
+                             "(a moved layout for position-independence checks)")
     args = parser.parse_args()
+    product = OUT / "reordered" if args.reverse else OUT
     units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
     objects: dict[str, Path] = {}
     first_unit: dict[str, str] = {}
@@ -241,31 +275,34 @@ def main() -> int:
         targets.sort(key=lambda d: d.startswith(("__real@", "__xmm@")))
         if targets:
             aliases[name] = targets[0]
-    (OUT / "bindings.json").write_text(json.dumps(
+    product.mkdir(parents=True, exist_ok=True)
+    (product / "bindings.json").write_text(json.dumps(
         {"member_views": {k: [v[0], hex(v[1])] for k, v in sorted(views.items())},
          "aliases": dict(sorted(aliases.items()))}, indent=1) + "\n")
     print(f"{len(views)} member views ({rewritten} fields), {len(aliases)} same-address aliases")
 
     cp = load(ROOT / "scripts/compile-probe.py", "compile_probe")
     lock, vc = cp.attest_compiler()
-    OUT.mkdir(parents=True, exist_ok=True)
-    exe = OUT / "th20.exe"
-    response = OUT / "link.rsp"
+    resources = product / "th20.res"
+    print(f"{write_resources(ROOT / 'resources/th20.exe', resources)} original resources")
+    exe = product / "th20.exe"
+    response = product / "link.rsp"
     lines = ["/NOLOGO", "/MACHINE:X86", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO",
              "/LARGEADDRESSAWARE", "/DYNAMICBASE", "/NXCOMPAT", "/SAFESEH:NO",
-             "/OPT:REF", "/OPT:ICF", "/MAP:" + cp.wine_path(OUT / "th20.map"),
+             "/OPT:REF", "/OPT:ICF", "/MANIFEST:NO", "/MAP:" + cp.wine_path(product / "th20.map"),
              "/OUT:" + cp.wine_path(exe)]
     lines += [f"/ALTERNATENAME:{name}={target}" for name, target in sorted(aliases.items())]
-    lines += [cp.wine_path(path) for path in link_objects]
+    lines += [cp.wine_path(path) for path in (link_objects[::-1] if args.reverse else link_objects)]
+    lines += [cp.wine_path(resources)]
     lines += LIBRARIES
     response.write_text("\n".join(f'"{line}"' if " " in line else line for line in lines) + "\n")
     exe.unlink(missing_ok=True)
     command = [*cp.shared_command("wine"), str(vc / "bin/HostX64/x86/link.exe"), "@" + cp.wine_path(response)]
     result = subprocess.run(command, cwd=ROOT, env=cp.compiler_environment(), capture_output=True, text=True)
-    (OUT / "link.log").write_text(result.stdout + result.stderr)
+    (product / "link.log").write_text(result.stdout + result.stderr)
     print(result.stdout[-6000:] + result.stderr[-2000:])
     if result.returncode or not exe.is_file():
-        print(f"link failed ({result.returncode}); see {(OUT / 'link.log').relative_to(ROOT)}")
+        print(f"link failed ({result.returncode}); see {(product / 'link.log').relative_to(ROOT)}")
         return 1
     print(f"linked {exe.relative_to(ROOT)} ({exe.stat().st_size} bytes) from {len(objects)} objects")
     return 0

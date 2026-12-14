@@ -13,7 +13,10 @@ usage: scripts/repo-python scripts/run-game.py [--exe build/game/th20.exe]
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -33,6 +36,66 @@ AUDIO_OFF = "winepulse.drv,wineoss.drv,winecoreaudio.drv,winejack.drv=d"
 ALSA_NULL = "pcm.!default { type null }\nctl.!default { type hw card 0 }\n"
 
 
+# Deterministic, pointer-free game state: the first PlayerRecord inside
+# Session::table and both GameRandom objects. Original addresses are the
+# reference executable's; a rebuilt image resolves the same names in its map.
+TRACE = {
+    "player_record": ("?session@th20@@3USession@1@A", 0x005BA568, 0x88, 0xF0),
+    "script_random": ("?script_random@th20@@3UGameRandom@1@A", 0x005BA4A8, 0, 0x1C),
+    "progress_random": ("?progress_random@th20@@3UGameRandom@1@A", 0x005BA4C4, 0, 0x1C),
+}
+TARGET_SHA256 = "a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897"
+
+
+def trace_addresses(exe: Path, table=None) -> dict[str, tuple[int, int]]:
+    table = TRACE if table is None else table
+    if hashlib.sha256(exe.read_bytes()).hexdigest() == TARGET_SHA256:
+        return {name: (native + offset, size) for name, (_, native, offset, size) in table.items()}
+    symbols = {}
+    for line in exe.with_suffix(".map").read_text(errors="replace").splitlines():
+        match = re.match(r"^\s*[0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\b", line)
+        if match:
+            symbols.setdefault(match.group(1), int(match.group(2), 16))
+    return {name: (symbols[symbol] + offset, size) for name, (symbol, _, offset, size) in table.items()}
+
+
+def find_game_process(run: Path) -> int | None:
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            cmdline = (entry / "cmdline").read_bytes()
+            environ = (entry / "environ").read_bytes()
+        except OSError:
+            continue
+        if b"th20.exe" in cmdline and str(PREFIX).encode() in environ and b"wineserver" not in cmdline:
+            try:
+                with open(entry / "mem", "rb", buffering=0) as mem:
+                    if os.pread(mem.fileno(), 2, 0x400000) == b"MZ":
+                        return int(entry.name)
+            except OSError:
+                continue
+    return None
+
+
+def trace_state(pid: int, addresses: dict[str, tuple[int, int]], until: float) -> list[dict[str, str]]:
+    samples: list[dict[str, str]] = []
+    last = None
+    with open(f"/proc/{pid}/mem", "rb", buffering=0) as mem:
+        fd = mem.fileno()
+        while time.monotonic() < until:
+            try:
+                first = tuple(os.pread(fd, size, address) for address, size in addresses.values())
+                second = tuple(os.pread(fd, size, address) for address, size in addresses.values())
+            except OSError:
+                break
+            if first == second and first != last:
+                samples.append({name: value.hex() for name, value in zip(addresses, first)})
+                last = first
+            time.sleep(0.0005)
+    return samples
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, default=ROOT / "build/game/th20.exe")
@@ -41,6 +104,10 @@ def main() -> int:
     parser.add_argument("--shots", type=int, default=4)
     parser.add_argument("--keys", default="", help="comma-separated xdotool keys sent after the first shot; sleep:N waits N seconds, down:K/up:K hold and release K")
     parser.add_argument("--display", default=":97")
+    parser.add_argument("--snapshot", action="append", default=[], metavar="SYMBOL:NATIVE:SIZE",
+                        help="after the first shot, save SIZE bytes of SYMBOL (original: NATIVE) to snapshot.json")
+    parser.add_argument("--trace", action="store_true",
+                        help="after the key sequence, sample deterministic game state into trace.json")
     args = parser.parse_args()
 
     run = ROOT / "build/game/run" / args.name
@@ -91,6 +158,28 @@ def main() -> int:
                     time.sleep(0.15)
                     subprocess.run(["xdotool", "keyup", key], env=env, stderr=subprocess.DEVNULL)
                     time.sleep(1.0)
+            if shot == 0 and args.snapshot:
+                pid = find_game_process(run)
+                table = {}
+                for item in args.snapshot:
+                    symbol, native, size = item.rsplit(":", 2)
+                    table[symbol] = (symbol, int(native, 16), 0, int(size, 0))
+                saved = {}
+                with open(f"/proc/{pid}/mem", "rb", buffering=0) as mem:
+                    for name, (address, size) in trace_addresses(args.exe.resolve(), table).items():
+                        saved[name] = {"address": hex(address), "bytes": os.pread(mem.fileno(), size, address).hex()}
+                (run / "snapshot.json").write_text(json.dumps(saved, indent=1) + "\n")
+                print(f"snapshot: {len(saved)} objects from pid {pid}")
+            if shot == 0 and args.trace:
+                pid = find_game_process(run)
+                if pid is None:
+                    print("trace: game process not found")
+                else:
+                    deadline = time.monotonic() + args.seconds - interval
+                    samples = trace_state(pid, trace_addresses(args.exe.resolve()), deadline)
+                    (run / "trace.json").write_text(json.dumps(samples) + "\n")
+                    print(f"trace: {len(samples)} distinct states from pid {pid}")
+                    break
         else:
             print(f"process still running after {args.seconds:.0f}s")
     finally:
