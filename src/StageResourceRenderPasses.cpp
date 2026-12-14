@@ -11,10 +11,10 @@ std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 std::int32_t StageResourceOwner::draw_background_late() {
-    if ((state_flags >> 3) & 1u)
+    if (state_flags.hidden)
         return 1;
 
-    if (!((state_flags >> 2) & 1u) || static_cast<std::int32_t>(fade_timer) < 60) {
+    if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
         // Preserve the two viewport point lanes as their actual raw scalar bits.
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].x) =
@@ -37,7 +37,7 @@ std::int32_t StageResourceOwner::draw_background_late() {
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.far_distance));
     }
 
-    if ((state_flags >> 2) & 1u) {
+    if (state_flags.fading) {
         if (static_cast<std::int32_t>(fade_timer) < 30) {
             // Preserve the overlay during the first half of the fade.
         } else {
@@ -45,7 +45,7 @@ std::int32_t StageResourceOwner::draw_background_late() {
         }
     }
 
-    if (state_flags & 1u) {
+    if (state_flags.active) {
         graphics_disable_depth_writes(&process_graphics);
         graphics_enable_fog(&process_graphics);
         draw_objects_for_layer(8);
@@ -59,11 +59,11 @@ std::int32_t StageResourceOwner::draw_background_late() {
         fade_timer--;
         if (fade_timer.at_most(0)) {
             script_state.overlay_channels.alpha = 0xff;
-            if ((state_flags >> 1) & 1u)
-                state_flags |= 8u;
+            if (state_flags.hide_on_fade)
+                state_flags.hidden = 1;
             script_state.overlay_color = 0x00ffffffu;
-            state_flags &= ~2u;
-            state_flags &= ~4u;
+            state_flags.hide_on_fade = 0;
+            state_flags.fading = 0;
         }
     }
     graphics_disable_depth_writes(&process_graphics);
@@ -80,10 +80,10 @@ void AnimationRendererStorage::set_draw_tint(std::uint32_t color) {
 }
 
 std::int32_t StageResourceOwner::draw_background_early() {
-    if ((state_flags >> 3) & 1u)
+    if (state_flags.hidden)
         return 1;
 
-    if (!((state_flags >> 2) & 1u) || static_cast<std::int32_t>(fade_timer) < 60) {
+    if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].x) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].x);
@@ -99,7 +99,7 @@ std::int32_t StageResourceOwner::draw_background_early() {
         process_graphics.set_render_state_4d9db0(D3DRS_FOGEND,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.far_distance));
         D3DRECT fog_rectangle, black_rectangle;
-        if (!((state_flags >> 2) & 1u) || static_cast<std::int32_t>(frame_count) >= 34) {
+        if (!state_flags.fading || static_cast<std::int32_t>(frame_count) >= 34) {
             fog_rectangle.x1 = process_graphics.viewports[3].viewport.x;
             fog_rectangle.y1 = process_graphics.viewports[3].viewport.y;
             fog_rectangle.x2 = process_graphics.viewports[3].viewport.x + process_graphics.viewports[3].viewport.width;
@@ -116,14 +116,14 @@ std::int32_t StageResourceOwner::draw_background_early() {
         }
     }
 
-    if ((state_flags >> 2) & 1u) {
+    if (state_flags.fading) {
         if (static_cast<std::int32_t>(fade_timer) < 30) {
             screen_effect_priority(3, 30, 0, 0, 0, 10);
-            state_flags |= 1u;
+            state_flags.active = 1;
             fade_timer = 1;
         } else {
             script_state.overlay_channels.alpha = 0;
-            state_flags &= ~1u;
+            state_flags.active = 0;
         }
     }
     if (script_state.overlay_channels.alpha != 0) {
@@ -133,7 +133,7 @@ std::int32_t StageResourceOwner::draw_background_early() {
     render_counts.visible_objects = 0;
     render_counts.culled_objects = 0;
     render_counts.primitive_draws = 0;
-    if (state_flags & 1u) {
+    if (state_flags.active) {
         graphics_enable_fog(&process_graphics);
         draw_objects_for_layer(0);
         draw_objects_for_layer(1);

@@ -5,9 +5,9 @@ namespace th20 {
 void normalize_vector3_45cf10(Vector3& output, const Vector3& input);
 
 std::int32_t __fastcall StageResourceOwner::update() {
-    if ((state_flags >> 3) & 1u)
+    if (state_flags.hidden)
         return 1;
-    if (((state_flags >> 2) & 1u) && static_cast<std::int32_t>(fade_timer) >= 60)
+    if (state_flags.fading && static_cast<std::int32_t>(fade_timer) >= 60)
         return 1;
 
     for (std::int32_t index = 0; index < 3; ++index) {
@@ -19,7 +19,7 @@ std::int32_t __fastcall StageResourceOwner::update() {
     normalize_vector3_45cf10(script_state.camera.vector_24, camera_target);
     script_state.overlay_color = 0x00808080u;
 
-    if (!((state_flags >> 2) & 1u) || static_cast<std::int32_t>(fade_timer) < 30) {
+    if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 30) {
         update_objects();
         script_state.execute_script();
     }

@@ -254,6 +254,8 @@ struct StageResourceFlags {
     std::uint32_t reserved_flags_high : 27;
     StageResourceFlags() noexcept;
 };
+static_assert(sizeof(StageResourceFlags) == sizeof(std::uint32_t));
+static_assert(std::is_trivially_copyable_v<StageResourceFlags>);
 
 class StageResourceOwner : public TaskInfo {
 public:
@@ -267,16 +269,8 @@ public:
     StageResourceInstanceRecord* instances;
     const StageResourceInstructionHeader* instructions;
     AnimationFile* animation_file_value;
-    union {
-        std::uint32_t rendered[3];
-        StageResourceRenderCounts render_counts;
-    };
-    // Opcode 22 updates bit 4 as a one-bit field; keep the complete word view
-    // for the other StageResource flag consumers sharing this owner word.
-    union {
-        std::uint32_t state_flags;
-        StageResourceFlags state_flags_bits;
-    };
+    StageResourceRenderCounts render_counts;
+    StageResourceFlags state_flags;
     Timer fade_timer;
     std::int32_t stage_id;
     std::uint32_t frame_count;
@@ -336,10 +330,8 @@ static_assert(offsetof(StageResourceOwner, objects) == 0x3328);
 static_assert(offsetof(StageResourceOwner, instances) == 0x332c);
 static_assert(offsetof(StageResourceOwner, instructions) == 0x3330);
 static_assert(offsetof(StageResourceOwner, animation_file_value) == 0x3334);
-static_assert(offsetof(StageResourceOwner, rendered) == 0x3338);
 static_assert(offsetof(StageResourceOwner, render_counts) == 0x3338);
 static_assert(offsetof(StageResourceOwner, state_flags) == 0x3344);
-static_assert(offsetof(StageResourceOwner, state_flags_bits) == 0x3344);
 static_assert(offsetof(StageResourceOwner, fade_timer) == 0x3348);
 static_assert(offsetof(StageResourceOwner, stage_id) == 0x3358);
 static_assert(offsetof(StageResourceOwner, frame_count) == 0x335c);

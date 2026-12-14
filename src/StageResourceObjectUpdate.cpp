@@ -31,7 +31,7 @@ std::int32_t __fastcall StageResourceOwner::update_objects() {
                 object->flags &= ~StageResourceObjectRecord::has_active_animations_mask;
         }
         if (object->parameters.rotation_y_velocity != native_zero_56e0e8 &&
-            !((state_flags >> 4) & 1u)) {
+            !state_flags.primary_rotation) {
             object->parameters.rotation_y = normalize_angle(
                 object->parameters.rotation_y + object->parameters.rotation_y_velocity);
         }

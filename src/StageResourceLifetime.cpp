@@ -28,7 +28,7 @@ StageBackgroundFogOwner::~StageBackgroundFogOwner() noexcept = default;
 StageResourceOwner::StageResourceOwner() noexcept
     : primitive_animations(nullptr), file(nullptr), objects(nullptr), instances(nullptr),
       instructions(nullptr), animation_file_value(nullptr), render_counts{0,0,0},
-      state_flags_bits(), stage_id(0), frame_count(0), original_data(nullptr),
+      state_flags(), stage_id(0), frame_count(0), original_data(nullptr),
       data_size(0), additional_draw(nullptr) {
     ecl_diagnostic_hint("initialize BackGroundInf\n");
 }

@@ -42,8 +42,7 @@ void stage_vm_interrupt_animations(StageResourceOwner&, std::uint32_t event) {
 }
 void stage_vm_set_clear_color(std::uint32_t color) { test_clear_color = color; }
 void stage_vm_set_primary_rotation_flag(std::uint32_t value) {
-    process_stage_resource->state_flags = (process_stage_resource->state_flags & ~16u) |
-                                          ((value & 1u) << 4);
+    process_stage_resource->state_flags.primary_rotation = value;
 }
 }
 
@@ -187,7 +186,7 @@ int main() {
         assert(test_interrupt_calls == 1 && test_interrupt_event == 12);
         assert(state.scalars.cull_distance_squared == 9.0f);
         assert(state.fov_interpolation.duration == 8);
-        assert((owner.state_flags & 16u) != 0);
+        assert(owner.state_flags.primary_rotation != 0);
     }
 
     // Unknown opcodes consume their signed size without changing state.

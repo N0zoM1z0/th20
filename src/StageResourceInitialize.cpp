@@ -47,7 +47,7 @@ std::int32_t StageResourceOwner::initialize_background(const char* filename, std
     script_state.timer = 0;
     script_state.direction_interpolation.stop();
     script_state.position_interpolation.stop();
-    state_flags |= 1u;
+    state_flags.active = 1;
     return 0;
 }
 } // namespace th20

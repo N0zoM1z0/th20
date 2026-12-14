@@ -209,7 +209,7 @@ StageBackgroundFogOwner::~StageBackgroundFogOwner() noexcept = default;
 StageResourceOwner::StageResourceOwner() noexcept
     : primitive_animations(nullptr), file(nullptr), objects(nullptr), instances(nullptr),
       instructions(nullptr), animation_file_value(nullptr), render_counts{},
-      state_flags_bits(), stage_id(0), frame_count(0), original_data(nullptr),
+      state_flags(), stage_id(0), frame_count(0), original_data(nullptr),
       data_size(0), additional_draw(nullptr) {}
 StageResourceOwner::~StageResourceOwner() = default;
 void StageResourceOwner::enable() { outside_scope(); }
@@ -568,7 +568,7 @@ int wmain(int argc, wchar_t** argv) {
                 std::memcpy(primitive_before.data(), primitive_animations.data(), primitive_before.size());
                 const auto initial_flags = random();
                 const auto initial_color = random();
-                owner.state_flags = initial_flags;
+                owner.state_flags = std::bit_cast<th20::StageResourceFlags>(static_cast<std::uint32_t>(initial_flags));
                 th20::test_view_index_owner.view_index_6c4 = initial_view_index;
                 *reinterpret_cast<std::uint32_t*>(mapped_image_base + 0x1c5b20) = initial_color;
 
@@ -576,14 +576,14 @@ int wmain(int argc, wchar_t** argv) {
                 cpu<void>(0x004751b0, &state);
                 std::memcpy(expected.data(), &state, sizeof(state));
                 std::memcpy(primitive_expected.data(), primitive_animations.data(), primitive_expected.size());
-                const auto expected_flags = owner.state_flags;
+                const auto expected_flags = std::bit_cast<std::uint32_t>(owner.state_flags);
                 const auto expected_view_index = th20::test_view_index_owner.view_index_6c4;
                 const auto expected_color = *reinterpret_cast<std::uint32_t*>(
                     mapped_image_base + 0x1c5b20);
 
                 std::memcpy(&state, before.data(), sizeof(state));
                 std::memcpy(primitive_animations.data(), primitive_before.data(), primitive_before.size());
-                owner.state_flags = initial_flags;
+                owner.state_flags = std::bit_cast<th20::StageResourceFlags>(static_cast<std::uint32_t>(initial_flags));
                 th20::test_view_index_owner.view_index_6c4 = initial_view_index;
                 th20::process_graphics.clear_color = initial_color;
                 FloatingEnvironment::prepare();
@@ -605,7 +605,7 @@ int wmain(int argc, wchar_t** argv) {
                 }
                 if (std::memcmp(primitive_animations.data(), primitive_expected.data(), primitive_expected.size()) != 0)
                     why += " primitive animation array";
-                if (owner.state_flags != expected_flags) why += " rotation global";
+                if (std::bit_cast<std::uint32_t>(owner.state_flags) != expected_flags) why += " rotation global";
                 if (th20::test_view_index_owner.view_index_6c4 != expected_view_index) why += " view index global";
                 if (th20::process_graphics.clear_color != expected_color) why += " clear color global";
                 if (!why.empty()) {
@@ -691,7 +691,7 @@ int wmain(int argc, wchar_t** argv) {
                 state.mesh_timers[index].flags = random();
             }
             owner.frame_count = random();
-            owner.state_flags = flags;
+            owner.state_flags = std::bit_cast<th20::StageResourceFlags>(flags);
             owner.fade_timer.previous = fade_time - 1;
             owner.fade_timer.current = fade_time;
             owner.fade_timer.current_fraction = static_cast<float>(fade_time) + 0.25f;
@@ -734,7 +734,7 @@ int wmain(int argc, wchar_t** argv) {
                 std::memcpy(strip_animations.data(), strip_animations_before.data(), strip_animations_before.size());
                 std::memcpy(reinterpret_cast<void*>(mapped_image_base + 0x1c53fc),
                             viewport_before.data(), viewport_before.size());
-                owner.state_flags = flags;
+                owner.state_flags = std::bit_cast<th20::StageResourceFlags>(flags);
                 owner.fade_timer.previous = fade_time - 1;
                 owner.fade_timer.current = fade_time;
                 owner.fade_timer.current_fraction = static_cast<float>(fade_time) + 0.25f;
@@ -760,7 +760,7 @@ int wmain(int argc, wchar_t** argv) {
                 std::memcpy(strip_storage, strips_before.data(), strips_before.size());
                 std::memcpy(strip_animations.data(), strip_animations_before.data(), strip_animations_before.size());
                 std::memcpy(&th20::process_graphics.viewports[3], viewport_before.data(), viewport_before.size());
-                owner.state_flags = flags;
+                owner.state_flags = std::bit_cast<th20::StageResourceFlags>(flags);
                 owner.fade_timer.previous = fade_time - 1;
                 owner.fade_timer.current = fade_time;
                 owner.fade_timer.current_fraction = static_cast<float>(fade_time) + 0.25f;
@@ -878,8 +878,8 @@ int wmain(int argc, wchar_t** argv) {
                     (test + index) % 3 == 0 ? -1 : static_cast<std::int32_t>(test + index);
             }
             owner.primitive_animations = primitive_animations.data();
-            owner.state_flags = (test & 1u) ? 16u : 0u;
-            const auto expected_flags = owner.state_flags;
+            owner.state_flags = std::bit_cast<th20::StageResourceFlags>(std::uint32_t{(test & 1u) ? 16u : 0u});
+            const auto expected_flags = std::bit_cast<std::uint32_t>(owner.state_flags);
             std::array<std::uint8_t, sizeof(records)> records_before{}, records_expected{};
             std::array<std::uint8_t, sizeof(primitive_animations)> animations_before{}, animations_expected{};
             std::memcpy(records_before.data(), records.data(), records_before.size());
@@ -892,7 +892,7 @@ int wmain(int argc, wchar_t** argv) {
 
             std::memcpy(records.data(), records_before.data(), records_before.size());
             std::memcpy(primitive_animations.data(), animations_before.data(), animations_before.size());
-            owner.state_flags = expected_flags;
+            owner.state_flags = std::bit_cast<th20::StageResourceFlags>(expected_flags);
             FloatingEnvironment::prepare();
             const auto source_return = owner.update_objects();
 
