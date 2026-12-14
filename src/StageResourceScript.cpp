@@ -36,107 +36,107 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
         case 0:
             goto sample_camera;
         case 1:
-            timer = instruction->arguments[1];
-            instruction_offset = instruction->arguments[0];
+            timer = static_cast<const StageResourceInstruction<2>*>(instruction)->arguments[1];
+            instruction_offset = static_cast<const StageResourceInstruction<2>*>(instruction)->arguments[0];
             instruction = advance_stage_record(owner->instructions, instruction_offset);
             continue;
         case 2:
             camera.final_vector = camera.vector_00;
-            camera.vector_00.x = instruction->real_arguments[0];
-            camera.vector_00.y = instruction->real_arguments[1];
-            camera.vector_00.z = instruction->real_arguments[2];
+            camera.vector_00.x = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[0];
+            camera.vector_00.y = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[1];
+            camera.vector_00.z = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[2];
             camera.final_vector = camera.vector_00 - camera.final_vector;
             break;
         case 3:
-            position_interpolation.set_duration(instruction->arguments[0]);
-            position_interpolation.set_mode(instruction->arguments[1]);
+            position_interpolation.set_duration(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[0]);
+            position_interpolation.set_mode(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[1]);
             position_interpolation.set_start(camera.vector_00);
-            position_interpolation.set_end({instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]});
+            position_interpolation.set_end({static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[2],
+                static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[3], static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[4]});
             position_interpolation.reset_timer();
             break;
         case 4:
-            camera.vector_0c.x = instruction->real_arguments[0];
-            camera.vector_0c.y = instruction->real_arguments[1];
-            camera.vector_0c.z = instruction->real_arguments[2];
+            camera.vector_0c.x = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[0];
+            camera.vector_0c.y = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[1];
+            camera.vector_0c.z = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[2];
             break;
         case 5:
-            direction_interpolation.set_duration(instruction->arguments[0]);
-            direction_interpolation.set_mode(instruction->arguments[1]);
+            direction_interpolation.set_duration(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[0]);
+            direction_interpolation.set_mode(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[1]);
             direction_interpolation.set_start(camera.vector_0c);
-            direction_interpolation.set_end({instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]});
+            direction_interpolation.set_end({static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[2],
+                static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[3], static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[4]});
             direction_interpolation.reset_timer();
             break;
         case 6:
-            camera.vector_18.x = instruction->real_arguments[0];
-            camera.vector_18.y = instruction->real_arguments[1];
-            camera.vector_18.z = instruction->real_arguments[2];
+            camera.vector_18.x = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[0];
+            camera.vector_18.y = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[1];
+            camera.vector_18.z = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[2];
             break;
         case 18:
-            up_interpolation.set_duration(instruction->arguments[0]);
-            up_interpolation.set_mode(instruction->arguments[1]);
+            up_interpolation.set_duration(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[0]);
+            up_interpolation.set_mode(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[1]);
             up_interpolation.set_start(camera.vector_18);
-            up_interpolation.set_end({instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]});
+            up_interpolation.set_end({static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[2],
+                static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[3], static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[4]});
             up_interpolation.reset_timer();
             break;
 
         case 7:
-            camera.field_of_view = instruction->real_arguments[0];
+            camera.field_of_view = static_cast<const StageResourceInstruction<1>*>(instruction)->real_arguments[0];
             break;
         case 21:
-            fov_interpolation.set_duration(instruction->arguments[0]);
-            fov_interpolation.set_mode(instruction->arguments[1]);
+            fov_interpolation.set_duration(static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0]);
+            fov_interpolation.set_mode(static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[1]);
             fov_interpolation.set_start(camera.field_of_view);
-            fov_interpolation.set_end(instruction->real_arguments[2]);
+            fov_interpolation.set_end(static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[2]);
             fov_interpolation.reset_timer();
             break;
         case 8:
-            camera.fog.packed = instruction->arguments[0];
+            camera.fog.packed = static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0];
             camera.fog.channels[0] = static_cast<float>(reinterpret_cast<const std::uint8_t*>(&camera.fog.packed)[0]);
             camera.fog.channels[1] = static_cast<float>(reinterpret_cast<const std::uint8_t*>(&camera.fog.packed)[1]);
             camera.fog.channels[2] = static_cast<float>(reinterpret_cast<const std::uint8_t*>(&camera.fog.packed)[2]);
             camera.fog.channels[3] = static_cast<float>(reinterpret_cast<const std::uint8_t*>(&camera.fog.packed)[3]);
-            camera.fog.near_distance = instruction->real_arguments[1];
-            camera.fog.far_distance = instruction->real_arguments[2];
+            camera.fog.near_distance = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[1];
+            camera.fog.far_distance = static_cast<const StageResourceInstruction<3>*>(instruction)->real_arguments[2];
             break;
         case 9: {
-            FogValue target(instruction->real_arguments[3], instruction->real_arguments[4],
-                static_cast<float>(instruction->byte_arguments[8]),
-                static_cast<float>(instruction->byte_arguments[9]),
-                static_cast<float>(instruction->byte_arguments[10]),
-                static_cast<float>(instruction->byte_arguments[11]));
-            set_fog(instruction->arguments[0], instruction->arguments[1], target);
+            FogValue target(static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[3], static_cast<const StageResourceInstruction<5>*>(instruction)->real_arguments[4],
+                static_cast<float>(static_cast<const StageResourceInstruction<5>*>(instruction)->byte_arguments[8]),
+                static_cast<float>(static_cast<const StageResourceInstruction<5>*>(instruction)->byte_arguments[9]),
+                static_cast<float>(static_cast<const StageResourceInstruction<5>*>(instruction)->byte_arguments[10]),
+                static_cast<float>(static_cast<const StageResourceInstruction<5>*>(instruction)->byte_arguments[11]));
+            set_fog(static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[0], static_cast<const StageResourceInstruction<5>*>(instruction)->arguments[1], target);
             break;
         }
         case 10:
-            position_interpolation.set_duration(instruction->arguments[0]);
+            position_interpolation.set_duration(static_cast<const StageResourceInstruction<11>*>(instruction)->arguments[0]);
             position_interpolation.set_mode(8);
             position_interpolation.set_start(camera.vector_00);
-            position_interpolation.set_tangent_start({instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]});
-            position_interpolation.set_end({instruction->real_arguments[5],
-                instruction->real_arguments[6], instruction->real_arguments[7]});
-            position_interpolation.set_tangent_end({instruction->real_arguments[8],
-                instruction->real_arguments[9], instruction->real_arguments[10]});
+            position_interpolation.set_tangent_start({static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[2],
+                static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[3], static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[4]});
+            position_interpolation.set_end({static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[5],
+                static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[6], static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[7]});
+            position_interpolation.set_tangent_end({static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[8],
+                static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[9], static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[10]});
             position_interpolation.reset_timer();
             break;
         case 11:
-            direction_interpolation.set_duration(instruction->arguments[0]);
+            direction_interpolation.set_duration(static_cast<const StageResourceInstruction<11>*>(instruction)->arguments[0]);
             direction_interpolation.set_mode(8);
             direction_interpolation.set_start(camera.vector_0c);
-            direction_interpolation.set_tangent_start({instruction->real_arguments[2],
-                instruction->real_arguments[3], instruction->real_arguments[4]});
-            direction_interpolation.set_end({instruction->real_arguments[5],
-                instruction->real_arguments[6], instruction->real_arguments[7]});
-            direction_interpolation.set_tangent_end({instruction->real_arguments[8],
-                instruction->real_arguments[9], instruction->real_arguments[10]});
+            direction_interpolation.set_tangent_start({static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[2],
+                static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[3], static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[4]});
+            direction_interpolation.set_end({static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[5],
+                static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[6], static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[7]});
+            direction_interpolation.set_tangent_end({static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[8],
+                static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[9], static_cast<const StageResourceInstruction<11>*>(instruction)->real_arguments[10]});
             direction_interpolation.reset_timer();
             break;
 
         case 12:
-            camera_motion = instruction->byte_arguments[0];
+            camera_motion = static_cast<const StageResourceInstruction<1>*>(instruction)->byte_arguments[0];
             if (camera_motion == 0) {
                 camera.vector_3c.x = 0.0f;
                 camera.vector_3c.y = 0.0f;
@@ -150,22 +150,22 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
                 motion_timer = 512;
             break;
         case 13:
-            process_graphics.clear_color = instruction->arguments[0];
+            process_graphics.clear_color = static_cast<const StageResourceInstruction<1>*>(instruction)->arguments[0];
             break;
         case 14:
-            if (instruction->arguments[1] >= 0) {
-                animations[instruction->arguments[0]].release_resources();
+            if (static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[1] >= 0) {
+                animations[static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0]].release_resources();
                 owner->animation_file_value->bind_animation(
-                    &animations[instruction->arguments[0]], instruction->arguments[1]);
-            } else if (instruction->arguments[1] == -2) {
-                animations[instruction->arguments[0]].clear_flag_02();
-            } else if (instruction->arguments[1] == -1) {
-                animations[instruction->arguments[0]].stop();
+                    &animations[static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0]], static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[1]);
+            } else if (static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[1] == -2) {
+                animations[static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0]].clear_flag_02();
+            } else if (static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[1] == -1) {
+                animations[static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0]].stop();
             }
-            scalars.inline_animation_layers[instruction->arguments[0]] = instruction->arguments[2];
+            scalars.inline_animation_layers[static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[0]] = static_cast<const StageResourceInstruction<3>*>(instruction)->arguments[2];
             break;
         case 17:
-            mesh_mode = instruction->arguments[0];
+            mesh_mode = static_cast<const StageResourceInstruction<1>*>(instruction)->arguments[0];
             for (std::int32_t index = 0; index < 2; ++index) {
                 process_allocator->release_referenced_object(
                     scalars.meshes[index]);
@@ -192,13 +192,13 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             }
             break;
         case 20:
-            scalars.cull_distance_squared = instruction->real_arguments[0] * instruction->real_arguments[0];
+            scalars.cull_distance_squared = static_cast<const StageResourceInstruction<1>*>(instruction)->real_arguments[0] * static_cast<const StageResourceInstruction<1>*>(instruction)->real_arguments[0];
             break;
         case 19:
-            owner->interrupt_animations(instruction->arguments[0] + 7);
+            owner->interrupt_animations(static_cast<const StageResourceInstruction<1>*>(instruction)->arguments[0] + 7);
             break;
         case 22:
-            process_stage_resource->set_primary_rotation_flag(instruction->arguments[0]);
+            process_stage_resource->set_primary_rotation_flag(static_cast<const StageResourceInstruction<1>*>(instruction)->arguments[0]);
             break;
         }
         instruction_offset += static_cast<std::int32_t>(instruction->size);

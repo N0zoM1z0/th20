@@ -167,21 +167,34 @@ static_assert(offsetof(StageResourceRenderCounts, visible_objects) == 0x00);
 static_assert(offsetof(StageResourceRenderCounts, culled_objects) == 0x04);
 static_assert(offsetof(StageResourceRenderCounts, primitive_draws) == 0x08);
 
+// Serialized instruction prefix; the following argument words belong to the
+// particular opcode, not to an array contained in the common header.
 struct StageResourceInstructionHeader {
     std::int32_t time;
     std::int16_t opcode;
     std::int16_t size;
+};
+static_assert(sizeof(StageResourceInstructionHeader) == 8);
+static_assert(offsetof(StageResourceInstructionHeader, time) == 0);
+static_assert(offsetof(StageResourceInstructionHeader, opcode) == 4);
+static_assert(offsetof(StageResourceInstructionHeader, size) == 6);
+
+// Each opcode determines the number of operand words it consumes.
+// Model that extent rather than indexing beyond a one-element array.
+template<std::size_t WordCount>
+struct StageResourceInstruction : StageResourceInstructionHeader {
     union {
-        std::int32_t arguments[1];
-        float real_arguments[1];
-        std::uint8_t byte_arguments[4];
+        std::int32_t arguments[WordCount];
+        float real_arguments[WordCount];
+        std::uint8_t byte_arguments[WordCount * 4];
     };
 };
-static_assert(sizeof(StageResourceInstructionHeader) == 12);
-static_assert(offsetof(StageResourceInstructionHeader, time) == 0x0);
-static_assert(offsetof(StageResourceInstructionHeader, opcode) == 0x4);
-static_assert(offsetof(StageResourceInstructionHeader, size) == 0x6);
-static_assert(offsetof(StageResourceInstructionHeader, arguments) == 0x8);
+static_assert(sizeof(StageResourceInstruction<1>) == 12);
+static_assert(sizeof(StageResourceInstruction<2>) == 16);
+static_assert(sizeof(StageResourceInstruction<3>) == 20);
+static_assert(sizeof(StageResourceInstruction<5>) == 28);
+static_assert(sizeof(StageResourceInstruction<11>) == 52);
+static_assert(offsetof(StageResourceInstruction<1>, arguments) == 8);
 
 // Inline animation layers, cull distance and the two owned mesh slots.
 struct StageBackgroundScriptScalars {

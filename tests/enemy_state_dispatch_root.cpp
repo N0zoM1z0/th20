@@ -842,13 +842,13 @@ int main() {
     // opcode/argument. It publishes the byte cursor before assigning the
     // ScriptState Timer from the instruction's leading time word.
     {
-        alignas(StageResourceInstructionHeader) std::array<std::byte,36> records{};
-        auto* first = reinterpret_cast<StageResourceInstructionHeader*>(records.data());
-        *first = {17, 0x11, 12, {100}};
-        auto* second = reinterpret_cast<StageResourceInstructionHeader*>(records.data() + 12);
-        *second = {23, 0x10, 12, {200}};
-        auto* sentinel = reinterpret_cast<StageResourceInstructionHeader*>(records.data() + 24);
-        *sentinel = {-1, 0, 0, {0}};
+        const StageResourceInstruction<1> first{{17, 0x11, 12}, {100}};
+        const StageResourceInstruction<1> second{{23, 0x10, 12}, {200}};
+        const StageResourceInstructionHeader sentinel{-1, 0, 0};
+        alignas(StageResourceInstructionHeader) std::array<std::byte,32> records{};
+        std::memcpy(records.data(), &first, sizeof(first));
+        std::memcpy(records.data() + sizeof(first), &second, sizeof(second));
+        std::memcpy(records.data() + sizeof(first) + sizeof(second), &sentinel, sizeof(sentinel));
         stage_resource.instructions = reinterpret_cast<const StageResourceInstructionHeader*>(records.data());
         stage_resource.script_state.instruction_offset = 0xaabbccddu;
         stage_resource.script_state.timer = 41;
