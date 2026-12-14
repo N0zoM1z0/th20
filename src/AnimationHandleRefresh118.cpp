@@ -7,7 +7,6 @@
 #include "NativeAnimationHandleRefreshView.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"
-#include "Identifier32.hpp"
 #include <cstdint>
 namespace th20 {
 AnimationFile* NativeAnimationLegacyFileView::previous_file_437470() {
@@ -19,8 +18,8 @@ void NativeAnimationHandleRefreshView::rebind_animation_44bcd0(std::int32_t scri
         AnimationFile* file=static_cast<NativeAnimationLegacyFileView*>(previous)->previous_file_437470();
         previous->stop();
         handle=file->spawn(nullptr,script,-1,nullptr);
-        previous->base.field_18=reinterpret_cast<const Identifier32*>(file)->get();
-        previous->base.field_1c=reinterpret_cast<const Identifier32*>(file)->get();
+        previous->base.field_18=file->file_index();
+        previous->base.field_1c=file->file_index();
     }
 }
 void AnimationHandle::apply_previous_file_sprite(std::int32_t script) {

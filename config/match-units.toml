@@ -30272,8 +30272,8 @@ relocations = [
   { offset = 0x27, type = "REL32", symbol = "?previous_file_437470@NativeAnimationLegacyFileView@th20@@QAEPAVAnimationFile@2@XZ", target = 0x00437470 },
   { offset = 0x32, type = "REL32", symbol = "?stop@Animation@th20@@QAEXXZ", target = 0x0044FD00 },
   { offset = 0x49, type = "REL32", symbol = "?spawn@AnimationFile@th20@@QAE?AUAnimationHandle@2@PBDHHPAPAVAnimation@2@@Z", target = 0x00450C70 },
-  { offset = 0x58, type = "REL32", symbol = "?get@Identifier32@th20@@QBEIXZ", target = 0x0040C300 },
-  { offset = 0x66, type = "REL32", symbol = "?get@Identifier32@th20@@QBEIXZ", target = 0x0040C300 },
+  { offset = 0x58, type = "REL32", symbol = "?file_index@AnimationFile@th20@@QAEIXZ", target = 0x0040C300 },
+  { offset = 0x66, type = "REL32", symbol = "?file_index@AnimationFile@th20@@QAEIXZ", target = 0x0040C300 },
 ]
 
 # CORE/RECON-1090: whole original game 40B 42-file Renderer index.
