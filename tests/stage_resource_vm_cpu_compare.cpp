@@ -362,11 +362,11 @@ void stage_vm_assign_animation(StageBackgroundScriptState&, std::int32_t,
 void stage_vm_stop_animation(Animation& animation) { animation.stop(); }
 void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
     for (std::int32_t index = 0; index < 2; ++index) {
-        if (state.fields_3294[9 + index] != 0) outside_scope();
-        state.fields_3294[9 + index] = 0;
-        state.fields_3294[11 + index] = std::bit_cast<std::uint32_t>(112.0f);
-        state.fields_3294[13 + index] = std::bit_cast<std::uint32_t>(192.0f);
-        state.fields_3294[15 + index] = 0xffffffffu;
+        if (state.scalars.meshes[index] != nullptr) outside_scope();
+        state.scalars.meshes[index] = nullptr;
+        state.scalars.mesh_half_height[index] = 112.0f;
+        state.scalars.mesh_half_width[index] = 192.0f;
+        state.scalars.mesh_color[index] = 0xffffffffu;
         state.mesh_phase_x[index].value = 0.0f;
         state.mesh_phase_y[index].value = 0.0f;
         state.mesh_timers[index] = 0;
@@ -499,7 +499,17 @@ int wmain(int argc, wchar_t** argv) {
                 animation.base.flags.byte_02 = static_cast<std::uint8_t>(random());
                 animation.base.field_28 = static_cast<std::int32_t>(random());
             }
-            for (auto& value : state.fields_3294) value = random();
+            for (auto& layer : state.scalars.inline_animation_layers) layer = random();
+            state.scalars.cull_distance_squared = std::bit_cast<float>(static_cast<std::uint32_t>(random()));
+            for (auto& mesh : state.scalars.meshes) {
+                (void)random();
+                mesh = nullptr;
+            }
+            for (auto& height : state.scalars.mesh_half_height)
+                height = std::bit_cast<float>(static_cast<std::uint32_t>(random()));
+            for (auto& width : state.scalars.mesh_half_width)
+                width = std::bit_cast<float>(static_cast<std::uint32_t>(random()));
+            for (auto& color : state.scalars.mesh_color) color = random();
         };
 
         auto compare = [&](const std::string& label,
@@ -530,8 +540,8 @@ int wmain(int argc, wchar_t** argv) {
             for (auto& animation : state.animations)
                 animation.base.flags.word_1c = 1;
             if (label == "opcode_17") {
-                state.fields_3294[9] = 0;
-                state.fields_3294[10] = 0;
+                state.scalars.meshes[0] = nullptr;
+                state.scalars.meshes[1] = nullptr;
                 for (unsigned index = 0; index < 2; ++index) {
                     state.mesh_timers[index].previous = static_cast<std::int32_t>(random());
                     state.mesh_timers[index].current = static_cast<std::int32_t>(random());
@@ -672,8 +682,7 @@ int wmain(int argc, wchar_t** argv) {
                     positions[vertex_index].y = finite();
                     positions[vertex_index].z = finite();
                 }
-                state.fields_3294[9 + index] = static_cast<std::uint32_t>(
-                    reinterpret_cast<std::uintptr_t>(mesh_storage[index]));
+                state.scalars.meshes[index] = reinterpret_cast<th20::RenderMesh*>(mesh_storage[index]);
                 state.mesh_phase_x[index].value = float(random() % 6284u) / 1000.0f - 3.1415927f;
                 state.mesh_phase_y[index].value = float(random() % 6284u) / 1000.0f - 3.1415927f;
                 state.mesh_timers[index].previous = static_cast<std::int32_t>(random());
@@ -1146,12 +1155,10 @@ int wmain(int argc, wchar_t** argv) {
                     std::numeric_limits<float>::denorm_min(),
                     -std::numeric_limits<float>::denorm_min(),
                     std::numeric_limits<float>::min()};
-                owner.script_state.fields_3294[8] =
-                    std::bit_cast<std::uint32_t>(
-                        cull_distance_squared[test & 15u]);
+                owner.script_state.scalars.cull_distance_squared = cull_distance_squared[test & 15u];
 
                 for (unsigned index = 0; index < 8; ++index) {
-                    owner.script_state.fields_3294[index] =
+                    owner.script_state.scalars.inline_animation_layers[index] =
                         index < 2 || index == 3 ? 8u : 9u;
                     auto& inline_animation = owner.script_state.animations[index];
                     inline_animation.base.flags.bytes_00.animation_mode =

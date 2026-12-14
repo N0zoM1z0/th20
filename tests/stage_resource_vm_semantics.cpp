@@ -185,7 +185,7 @@ int main() {
         assert(state.animations[0].base.flags.byte_02 == 0xfe);
         assert(test_mesh_reset_calls == 1);
         assert(test_interrupt_calls == 1 && test_interrupt_event == 12);
-        assert(state.fields_3294[8] == bits(9.0f));
+        assert(state.scalars.cull_distance_squared == 9.0f);
         assert(state.fov_interpolation.duration == 8);
         assert((owner.state_flags & 16u) != 0);
     }

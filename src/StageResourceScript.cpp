@@ -169,14 +169,14 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             } else if (instruction->arguments[1] == -1) {
                 animations[instruction->arguments[0]].stop();
             }
-            fields_3294[instruction->arguments[0]] = instruction->arguments[2];
+            scalars.inline_animation_layers[instruction->arguments[0]] = instruction->arguments[2];
             break;
         case 17:
             mesh_mode = instruction->arguments[0];
             for (std::int32_t index = 0; index < 2; ++index) {
                 process_allocator->release_referenced_object(
-                    reinterpret_cast<RenderMesh* const&>(scalars.mesh_addresses[index]));
-                scalars.mesh_addresses[index] = 0;
+                    scalars.meshes[index]);
+                scalars.meshes[index] = nullptr;
                 scalars.mesh_half_height[index] = 112.0f;
                 scalars.mesh_half_width[index] = 192.0f;
                 scalars.mesh_color[index] = 0xffffffffu;
@@ -186,15 +186,15 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
                 current_animation_pool->select_view(index);
                 if (scalars.mesh_half_height[index] > native_zero_56e0e8) {
                     if (mesh_mode == 1)
-                        scalars.mesh_addresses[index] = reinterpret_cast<std::uintptr_t>(
+                        scalars.meshes[index] =
                             process_allocator->allocate_object<RenderMesh, int, int, int, int>(
                                 R"(D:\cygwin\home\zun\prog\th20\src\game\background.cpp:1029 RenderMeshInf)",
-                                17, 7, 0, index));
+                                17, 7, 0, index);
                     else
-                        scalars.mesh_addresses[index] = reinterpret_cast<std::uintptr_t>(
+                        scalars.meshes[index] =
                             process_allocator->allocate_object<RenderMesh, int, int, int, int>(
                                 R"(D:\cygwin\home\zun\prog\th20\src\game\background.cpp:1031 RenderMeshInf)",
-                                17, 17, 0, index));
+                                17, 17, 0, index);
                 }
             }
             break;

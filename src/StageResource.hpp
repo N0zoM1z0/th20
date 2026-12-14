@@ -10,6 +10,7 @@
 
 namespace th20 {
 class AnimationFile;
+class RenderMesh;
 struct Graphics;
 class StageResourceOwner;
 
@@ -182,19 +183,18 @@ static_assert(offsetof(StageResourceInstructionHeader, opcode) == 0x4);
 static_assert(offsetof(StageResourceInstructionHeader, size) == 0x6);
 static_assert(offsetof(StageResourceInstructionHeader, arguments) == 0x8);
 
-// Typed overlay for the script-state scalar slots. The cull radius squared
-// is independently consumed as a float by the native object-layer draw path.
+// Inline animation layers, cull distance and the two owned mesh slots.
 struct StageBackgroundScriptScalars {
-    std::uint32_t fields_before_cull_distance[8];
+    std::uint32_t inline_animation_layers[8];
     float cull_distance_squared;
-    std::uint32_t mesh_addresses[2];
+    RenderMesh* meshes[2];
     float mesh_half_height[2];
     float mesh_half_width[2];
     std::uint32_t mesh_color[2];
 };
 static_assert(sizeof(StageBackgroundScriptScalars) == 0x44);
 static_assert(offsetof(StageBackgroundScriptScalars, cull_distance_squared) == 0x20);
-static_assert(offsetof(StageBackgroundScriptScalars, mesh_addresses) == 0x24);
+static_assert(offsetof(StageBackgroundScriptScalars, meshes) == 0x24);
 
 // Native ScriptState is the 0x3310-byte subobject at Background+0x10.
 // Its historical class/type spelling is still unresolved; this view names
@@ -221,10 +221,7 @@ struct StageBackgroundFogOwner {
     ViewportState camera;
     StageResourceOwner* owner;
     Animation animations[8];
-    union {
-        std::uint32_t fields_3294[17];
-        StageBackgroundScriptScalars scalars;
-    };
+    StageBackgroundScriptScalars scalars;
     Timer mesh_timers[2];
     Angle mesh_phase_x[2];
     Angle mesh_phase_y[2];
@@ -322,7 +319,7 @@ static_assert(offsetof(StageBackgroundScriptState, camera) == 0x204);
 static_assert(offsetof(StageBackgroundScriptState, owner) == 0x370);
 #if defined(_M_IX86)
 static_assert(offsetof(StageBackgroundScriptState, animations) == 0x374);
-static_assert(offsetof(StageBackgroundScriptState, fields_3294) == 0x3294);
+static_assert(offsetof(StageBackgroundScriptState, scalars) == 0x3294);
 static_assert(offsetof(StageBackgroundScriptState, scalars) +
               offsetof(StageBackgroundScriptScalars, cull_distance_squared) ==
               0x32b4);

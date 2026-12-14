@@ -19,8 +19,8 @@ StageResourceFlags::StageResourceFlags() noexcept
 
 StageBackgroundFogOwner::StageBackgroundFogOwner() noexcept
     : instruction_offset(0), camera_motion(0), owner(nullptr),
-      scalars{.fields_before_cull_distance{}, .cull_distance_squared=0.0f,
-              .mesh_addresses{0}, .mesh_half_height{}, .mesh_half_width{}, .mesh_color{}},
+      scalars{.inline_animation_layers{}, .cull_distance_squared=0.0f,
+              .meshes{nullptr}, .mesh_half_height{}, .mesh_half_width{}, .mesh_color{}},
       mesh_mode(0), overlay() {}
 
 StageBackgroundFogOwner::~StageBackgroundFogOwner() noexcept = default;
@@ -61,15 +61,15 @@ StageResourceOwner::~StageResourceOwner() {
         }
     }
     original_data = nullptr;
-    if (script_state.scalars.mesh_addresses[0]) {
+    if (script_state.scalars.meshes[0]) {
         process_allocator->release_referenced_object(
-            reinterpret_cast<RenderMesh* const&>(script_state.scalars.mesh_addresses[0]));
-        script_state.scalars.mesh_addresses[0] = 0;
+            script_state.scalars.meshes[0]);
+        script_state.scalars.meshes[0] = nullptr;
     }
-    if (script_state.scalars.mesh_addresses[1]) {
+    if (script_state.scalars.meshes[1]) {
         process_allocator->release_referenced_object(
-            reinterpret_cast<RenderMesh* const&>(script_state.scalars.mesh_addresses[1]));
-        script_state.scalars.mesh_addresses[1] = 0;
+            script_state.scalars.meshes[1]);
+        script_state.scalars.meshes[1] = nullptr;
     }
     if (!session.flag0_value())
         static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430((stage_id & 1) + 3);

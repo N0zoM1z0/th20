@@ -24,13 +24,12 @@ void stage_vm_stop_animation(Animation& animation) {
 
 void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
     for (std::int32_t index = 0; index < 2; ++index) {
-        auto* mesh = reinterpret_cast<RenderMesh*>(
-            static_cast<std::uintptr_t>(state.fields_3294[9 + index]));
+        auto* mesh = state.scalars.meshes[index];
         process_allocator->release_object(mesh);
-        state.fields_3294[9 + index] = 0;
-        state.fields_3294[11 + index] = std::bit_cast<std::uint32_t>(112.0f);
-        state.fields_3294[13 + index] = std::bit_cast<std::uint32_t>(192.0f);
-        state.fields_3294[15 + index] = 0xffffffffu;
+        state.scalars.meshes[index] = nullptr;
+        state.scalars.mesh_half_height[index] = 112.0f;
+        state.scalars.mesh_half_width[index] = 192.0f;
+        state.scalars.mesh_color[index] = 0xffffffffu;
         state.mesh_phase_x[index].value = 0.0f;
         state.mesh_phase_y[index].value = 0.0f;
         state.mesh_timers[index] = 0;
@@ -40,8 +39,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
                 RenderMesh, std::int32_t, std::int32_t, std::int32_t, std::int32_t>(
                     "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:430 SprtID",
                     17, state.mesh_mode == 1 ? 7 : 17, 0, index);
-            state.fields_3294[9 + index] = static_cast<std::uint32_t>(
-                reinterpret_cast<std::uintptr_t>(created));
+            state.scalars.meshes[index] = created;
         }
     }
 }
