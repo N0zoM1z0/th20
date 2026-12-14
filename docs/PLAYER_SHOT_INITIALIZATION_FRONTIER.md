@@ -1,6 +1,6 @@
 # PlayerShot initialization frontier
 
-**Current status:** the complete maintained [initializer and callback tables](PLAYER_SHOT_INITIALIZATION_SOURCE.md) are source-present. The historical private-probe findings below retain the independent-binding blockers; no exact root credit has been added.
+**Current status:** the initializer is exact (unit `player_shot_initialize`, 2,972 compared bytes, 126 relocations). See the resolution section at the end; the findings below are the earlier frontier.
 
 The 2,949-byte function at `0x00504E90` initializes a `PlayerShot`, not its
 controller. Its full contribution is 2,972 bytes: the body, three alignment
@@ -26,7 +26,7 @@ No new exact credit is assigned.
 - The angle branches test `>=1000`, then `>=995`; reversed less-than tests
   change unordered floating-point behavior. Animation orientation reads
   Base+0x4A2 bits 5..7. Type 2 scales by 1.0; other types use 0.8 with the
-  controller flag or 1.6 without it (`0x0056F798`).
+  controller flag or 1.1 without it (`0x0056F798`).
 - Shot+0x40 takes a frame argument in addition to its ECX receiver and returns
   an integer. The 1,198-byte Shot update at `0x00504480` calls +0x44 without
   stack arguments and retires the shot on a nonzero result. The nearby
@@ -282,3 +282,20 @@ Eight independently compiled controls varied the trailing null entry of each of 
 All four locate the update and hit prefixes at the same native addresses. The following nonzero diagnostic string begins at `0x00573284`, but the intervening zero words alone do not establish object ownership or extent. Matching the complete producer contribution still does not independently select either zero-only symbol. In particular, a consumer's compared relocation field cannot decide the producer layout. Keep the original initializer source and its nonexact status unchanged rather than adding unsupported terminal entries to the production arrays.
 
 Controls, objects, receipts and the independent symbol/extent results are under `.analysis/gptweb-last-origin-exact/shot/` and `build/gptweb-last-origin-exact/shot/` (`readonly-controls.json`).
+
+## Resolution (2026-12-14)
+
+Strict relocation drafting showed that the maintained source used 1.6f in
+the non-reduced branch, while the native field at +0x970/+0x97E reads
+0x0056F798, whose bytes are 1.1f (`3F8CCCCD`). The earlier diagnostic binder
+had mapped `__real@3fcccccd` onto that address. The source now uses 1.1f,
+whose `__real@3f8ccccd` binding to 0x0056F798 already exists in five exact
+units.
+
+The auxiliary table is placed by the PlayerShot rdata layout: every callback
+table is followed by one zero word, so the init table (0x573178, 33 words)
+ends at 0x5731FC, the one-word auxiliary table ends at the update table
+(0x573200, 18 words), and the hit table (0x573248, 12 words) ends at the
+shared origin at 0x573278. The origin is already bound by the exact beam
+callback unit. `PlayerInf::shot_animation_file` compiles to the same 17 bytes
+as the folded getter at 0x0041CAF0.

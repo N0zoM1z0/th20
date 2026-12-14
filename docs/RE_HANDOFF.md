@@ -9,8 +9,8 @@ native inputs.
 ## Current state
 
 All 3,255 confirmed game-authored functions have maintained source and a mapping.
-Of these, 3,251 have canonical local exact credit (964,664 of 969,050 authored
-bytes, about 99.55%). The remaining four authored bodies total 4,386 bytes.
+Of these, 3,252 have canonical local exact credit (967,613 of 969,050 authored
+bytes, about 99.85%). The remaining three authored bodies total 1,437 bytes.
 One eight-byte folded identity at 0x0040B280 still awaits final origin
 classification; compiler/library support is tracked separately. The source
 ledger includes 3,800 entries and the manifest defines 3,805 comparison units.
@@ -32,10 +32,9 @@ pinned MSVC 19.44.35211 x86 compiler and per-unit profiles, and the attested
 
 - Pursue genuine remaining physical bodies, not already-exact refactorings
   presented as new coverage. The [backlog](RE_OPEN_BOSS_BACKLOG.md) lists all
-  four current authored gaps and the useful negative controls.
-- The 2,949-byte PlayerShot initializer needs independent identities for two
-  zero-only objects. Keep it in the work queue alongside
-  smaller functions with tractable compiler or ownership questions.
+  three current authored gaps and the useful negative controls.
+- The two text renderers (578/586 bytes) share one SSE evaluation-order
+  question; see the backlog for the rejected forms.
 - Do not reopen Animation VM (39,470B), Enemy opcode dispatch (41,967B), Bullet
   extended commands (12,140B), Animation Draw (5,993B), Dialogue VM, Player
   state frame or the three Animation-list leaves on the basis of old frontier

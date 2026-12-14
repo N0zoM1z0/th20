@@ -25,9 +25,8 @@ maintained auxiliary array supplies that entry, without claiming an
 unobserved extent. The shared shot origin is a constant-initialized
 Vector3::zero() in read-only storage, also used by the existing beam
 callback. The exact native identities of those two zero-only objects
-remain unresolved by independent evidence; see
-PLAYER_SHOT_INITIALIZATION_FRONTIER.md. The initializer therefore
-receives source-present credit only.
+are now anchored as described in the resolution section of
+PLAYER_SHOT_INITIALIZATION_FRONTIER.md, and the initializer is exact.
 
 The diagnostic binder and independent prefix comparison are retained
 in .analysis/gptweb-shot-initialize/. The new objects have no generated

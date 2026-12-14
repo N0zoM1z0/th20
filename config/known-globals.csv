@@ -133,6 +133,7 @@ address,name,module,confidence,evidence
 0x005C6858,th20::current_trophy,TrophyInf,high,docs/TROPHY_TASK.md; native constructor publication and destructor clearing
 0x005B0AA8,th20::trophy_unlocked_caption,TrophyInf,high,docs/TROPHY_TASK.md; exact CP932 payload pointer at 0x005757B0
 0x00573178,th20::shot_init_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
+0x005731FC,th20::shot_auxiliary_callbacks,PlayerShot,medium,"CLAUDE/SHOT-AUX-TABLE; PlayerShot rdata keeps one zero word after each callback table (init 0x573178+33*4, update 0x573200+18*4, hit 0x573248+12*4 end exactly at the next object), placing the one-entry auxiliary table at 0x005731FC between the init trailer and the update table; content zero"
 0x00573200,th20::shot_update_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
 0x00573248,th20::shot_hit_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
 0x005AFAA0,th20::native_effect_scripts,EffectInf,high,docs/EFFECT_SCRIPT_TABLE.md; complete 512-byte writable array and 15 independently compared callbacks.

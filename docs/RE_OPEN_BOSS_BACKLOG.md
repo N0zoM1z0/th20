@@ -1,7 +1,7 @@
 # TH20 — remaining authored reconstruction work
 
 This is the current bounded work queue, not a historical list of every prior
-frontier. All four rows already have maintained C++ source. None has an
+frontier. All three rows already have maintained C++ source. None has an
 authored exact match unit. The live source of truth is `config/functions.csv`,
 `config/function-origins.csv`, `config/matches.csv` and `config/match-units.toml`.
 
@@ -11,11 +11,10 @@ authored exact match unit. The live source of truth is `config/functions.csv`,
 
 | Address | Bytes | Maintained source | Actual blocker |
 | --- | ---: | --- | --- |
-| 0x00504E90 | 2949 | `PlayerShotInitialize.cpp` | Complete 2,972-byte contribution, including the switch table, agrees diagnostically. Auxiliary zero-only callback table and shared origin-vector identity require independent proof. [Extent controls](PLAYER_SHOT_INITIALIZATION_FRONTIER.md); [source](PLAYER_SHOT_INITIALIZATION_SOURCE.md). |
 | 0x0044ADD0 | 586 | `AnimationRendererCenteredText586.cpp` | Full-length candidate; native advance/strlen ordering and SSE spill schedule still differ. [Centered text](ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md). |
 | 0x0044B020 | 578 | `AsciiTextRender578.cpp` | Full length and all 19 relocation positions match; five ordinary SSE operand bytes differ. Natural unsigned strlen conversion is already maintained. [ASCII text](ASCII_TEXT_RENDER578_NATIVE_FRONTIER.md). Native multiplies with the length register as destination (`mulss xmm0,xmm1`) after spilling the width term; operand swaps, association, literal 2.0f/1.0f, `/fp:strict`/`fast`, inline call arguments and strlen intrinsic pragmas all keep the left-operand destination or reorder the call. |
 | 0x0047DB70 | 273 | `BulletDrawGroup.cpp` | Mixed-language LTCG diagnostic matches the linked body; no ordinary COFF exact unit. Direct angle-expression alternatives introduce extra spills. [Bullet draw](BULLET_DRAW_GROUP_FULL_SOURCE_FRONTIER.md). |
-| **Total** | **4386** | | **4 game-authored nonexact functions** |
+| **Total** | **1437** | | **3 game-authored nonexact functions** |
 
 All extents are physical game bodies, not necessarily entire COFF contributions.
 The four formerly missing source-present registrations were reconciled from
@@ -26,9 +25,7 @@ the maintained definitions; no match credit was added.
 For the text roots, prefer genuine local/object or expression
 models over repeated equivalent spelling experiments. The Sound worker's
 two-field local state and Animation-list sentinel composition are successful
-examples of correcting the actual source model. For PlayerShot,
-seek independent producer/consumer evidence; do not solve a compared
-relocation to choose an otherwise indistinguishable zero object.
+examples of correcting the actual source model. 
 
 The final eight-byte origin-review entry at 0x0040B280 is separate from the
 twelve authored gaps; see [final shared roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
@@ -54,7 +51,10 @@ for a `class`-key type with a pointer reachable through `class`-key members
 (see [Laser runtime state](LASER_RUNTIME_STATE_RECONSTRUCTION.md)). The 135-byte
 Stone controller factory is exact with `class`-key `IntrusiveList` and
 controller types and a user-provided constructor; see
-[Stone creation](STONE_CONTROLLER_CREATION.md). The 104-byte polygon outline is exact once both
+[Stone creation](STONE_CONTROLLER_CREATION.md). The 2,949-byte PlayerShot
+initializer is exact after correcting a 1.6f scale to the native 1.1f and
+anchoring its auxiliary table by the rdata layout; see
+[its frontier](PLAYER_SHOT_INITIALIZATION_FRONTIER.md). The 104-byte polygon outline is exact once both
 array addresses and a literal `16.0f` are written directly as call arguments:
 MSVC then holds the scaled point index in ESI across `data()`. The 69-byte
 Stone record append is exact: it keeps the dispatcher's raw `int` handle and

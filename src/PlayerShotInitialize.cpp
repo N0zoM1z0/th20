@@ -124,7 +124,7 @@ std::int32_t PlayerShot::initialize(std::int32_t packed_record, std::int32_t fra
             animation->set_scale_58(1.0f, 1.0f);
         }
     } else if (record->kind != 2) {
-        animation->set_scale_58(1.6f, 1.6f);
+        animation->set_scale_58(1.1f, 1.1f);
     } else {
         animation->set_scale_58(1.0f, 1.0f);
     }
