@@ -73,10 +73,15 @@ on the stage loading screen. The script therefore keeps only `winealsa.drv`
 and points `ALSA_CONFIG_PATH` at a config whose default PCM is the ALSA null
 plugin, which discards all samples.
 
+With input (`down:z` holds the shot button; `down:Left`/`up:Left` move),
+the rebuilt game scored 25,900 instead of 9,260 without input and showed hit
+counters, so shooting and movement reach the game. A 150-second run did not
+crash.
+
 ## Open points
 
-- Gameplay was observed without player input; longer play, replays, menus
-  beyond the first path and the remaining two nonexact text renderers are not
-  yet exercised.
+- Play was scripted and undodged, so every run ends at Game Over; later
+  stages, bosses, replays, menus beyond the first path and the two nonexact
+  text renderers are not yet exercised.
 - Function layout, data addresses and therefore the image differ from the
   original; byte identity of the whole image is not a goal of this build.

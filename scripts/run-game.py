@@ -39,7 +39,7 @@ def main() -> int:
     parser.add_argument("--name", default="built")
     parser.add_argument("--seconds", type=float, default=40)
     parser.add_argument("--shots", type=int, default=4)
-    parser.add_argument("--keys", default="", help="comma-separated xdotool keys sent after the first shot; sleep:N waits N seconds")
+    parser.add_argument("--keys", default="", help="comma-separated xdotool keys sent after the first shot; sleep:N waits N seconds, down:K/up:K hold and release K")
     parser.add_argument("--display", default=":97")
     args = parser.parse_args()
 
@@ -82,6 +82,10 @@ def main() -> int:
                 for key in keys:
                     if key.startswith("sleep:"):
                         time.sleep(float(key[6:]))
+                        continue
+                    if key.startswith(("down:", "up:")):
+                        action, name = key.split(":", 1)
+                        subprocess.run(["xdotool", "key" + action, name], env=env, stderr=subprocess.DEVNULL)
                         continue
                     subprocess.run(["xdotool", "keydown", key], env=env, stderr=subprocess.DEVNULL)
                     time.sleep(0.15)
