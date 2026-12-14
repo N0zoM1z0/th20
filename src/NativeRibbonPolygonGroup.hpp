@@ -7,7 +7,6 @@
 #include "Vector2.hpp"
 #include "Vector3.hpp"
 #include "AnimationHandle.hpp"
-#include "NativeRibbonArraySpans.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -18,9 +17,9 @@ struct NativeRibbonGroupOptions;
 // Native element boundaries independently confirm 60 two-float positions,
 // 60 four-byte color cells, and 60 float radii: 0x1E0+0xF0+0xF0=0x3C0.
 struct NativeRibbonSegment {
-    NativeRibbonPointSpan perimeter_00;
+    std::array<Vector2,60> perimeter_00;
     std::array<AnimationHandle, 60> color_cells_1e0;
-    NativeRibbonScalarSpan radius_2d0;
+    std::array<float,60> radius_2d0;
     NativeRibbonSegment() noexcept;
     void update_ribbon_45e800(float scale);
     void draw_ribbon_45eac0(const Vector3* position);

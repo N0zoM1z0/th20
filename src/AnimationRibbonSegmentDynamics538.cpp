@@ -12,7 +12,7 @@ namespace th20 {
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 void NativeRibbonSegment::update_ribbon_45e800(float limit) {
-    auto* const radius = &radius_2d0.values;
+    auto* const radius = &radius_2d0;
     auto* current = radius->_Unchecked_begin();
     auto* finish = radius->_Unchecked_end();
     for (; current != finish; ++current) {
@@ -27,16 +27,16 @@ void NativeRibbonSegment::update_ribbon_45e800(float limit) {
     std::int32_t index = 0;
     Angle direction(0.0f);
     {
-        auto* const points = &perimeter_00.values;
+        auto* const points = &perimeter_00;
         auto* point = points->_Unchecked_begin();
         auto* point_finish = points->_Unchecked_end();
         for (; point != point_finish; ++point) {
             Vector2* const active = point;
-            polar(*reinterpret_cast<Vector3*>(active), static_cast<float>(direction), radius_2d0.values[index]);
+            polar(*reinterpret_cast<Vector3*>(active), static_cast<float>(direction), radius_2d0[index]);
             direction += (native_pi * native_two) / native_fifty_nine;
             ++index;
         }
     }
-    perimeter_00.values[59] = perimeter_00.values[0];
+    perimeter_00[59] = perimeter_00[0];
 }
 } // namespace th20

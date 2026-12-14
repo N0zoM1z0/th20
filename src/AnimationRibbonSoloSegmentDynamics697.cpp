@@ -20,7 +20,7 @@ void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
         *(reinterpret_cast<std::uint8_t*>(active) + 2) = static_cast<std::uint8_t>(
             progress_random.signed_unit() * native_sixteen + native_frame_origin_y);
     }
-    auto* const radius = &radius_2d0.values;
+    auto* const radius = &radius_2d0;
     auto* current = radius->_Unchecked_begin();
     auto* finish = radius->_Unchecked_end();
     for (; current != finish; ++current) {
@@ -34,16 +34,17 @@ void NativeRibbonSoloSegmentUpdateView::update_45d780(float limit) {
     }
     std::int32_t index = 0;
     Angle direction(0.0f);
-    reinterpret_cast<Vector3*>(&radius_2d0)->operator[](0) = 0.0f;
-    auto* const points = &perimeter_00.values;
+    radius_2d0[0] = 0.0f;
+    auto* const points = &perimeter_00;
     auto* point = points->_Unchecked_begin();
     auto* point_finish = points->_Unchecked_end();
     for (; point != point_finish; ++point) {
         Vector2* const active = point;
-        polar(*reinterpret_cast<Vector3*>(active), static_cast<float>(direction), radius_2d0.values[index]);
+        polar(*reinterpret_cast<Vector3*>(active), static_cast<float>(direction), radius_2d0[index]);
         direction += (native_pi * native_two) / native_fifty_eight;
         ++index;
     }
-    perimeter_00.values[59] = perimeter_00.values[1];
+    static_cast<NativeRibbonSegment&>(*this).perimeter_00[59] =
+        static_cast<NativeRibbonSegment&>(*this).perimeter_00[1];
 }
 } // namespace th20
