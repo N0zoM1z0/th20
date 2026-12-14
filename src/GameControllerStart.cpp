@@ -122,11 +122,11 @@ std::int32_t GameController::prepare_stage_frame() {
 void StageResourceOwner::begin_fade_out() {
     screen_effect_priority(2,30,0,0,0,10);
     fade_timer=30;
-    state_flags|=2u;
+    state_flags.hide_on_fade = 1;
 }
 void StageResourceOwner::begin_fade_in() {
     fade_timer=60;
-    state_flags|=4u;
+    state_flags.fading = 1;
 }
 void FrontInf::clear_stage_handle() {
     cancel_animation_handle(handles_bc[0]);

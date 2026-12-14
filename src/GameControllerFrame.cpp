@@ -92,7 +92,7 @@ std::uint8_t GameController::flag_7_value() const {
     return game_flags.bits >> 7 & 1u;
 }
 std::uint32_t StageResourceOwner::flag_3_value() const {
-    return state_flags >> 3 & 1u;
+    return state_flags.hidden;
 }
 
 void PlayerTable::add_field_1ec(std::int32_t value) {
