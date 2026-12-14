@@ -13,17 +13,16 @@ namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_five, native_four;
-struct ColorChannels { unsigned char r,g,b,a; };
 std::int32_t NativeRibbonTrailGroup::update() {
     if (timer_30c.less_than(64)) {
         if (timer_30c.changed()) {
             std::int32_t count = static_cast<std::int32_t>(timer_30c);
             for (std::int32_t index=0;index<count;++index) {
-                if ((reinterpret_cast<ColorChannels*>(&reinterpret_cast<Vector3*>(&colors_208)->operator[](index))->a) >= 16) {
-                    std::uint8_t* const alpha = reinterpret_cast<std::uint8_t*>(&reinterpret_cast<Vector3*>(&colors_208)->operator[](index))+3;
+                if (colors_208[index].channels.alpha >= 16) {
+                    std::uint8_t* const alpha = &colors_208[index].channels.alpha;
                     *alpha-=16;
                 } else {
-                    reinterpret_cast<ColorChannels*>(&reinterpret_cast<Vector3*>(&colors_208)->operator[](index))->a=0;
+                    colors_208[index].channels.alpha=0;
                 }
             }
             float radius = progress_random.unit()*native_five + native_four;

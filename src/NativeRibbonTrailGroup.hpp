@@ -2,7 +2,7 @@
 // Independently native-observed vtable 0x0056ED1C: 64 two-float points,
 // 64 four-byte color records, angle, Timer and final four-byte pointer.
 #include "AnimationCallback.hpp"
-#include "AnimationHandle.hpp"
+#include "EffectParameters.hpp"
 #include "Vector2.hpp"
 #include "Timer.hpp"
 #include <array>
@@ -14,7 +14,7 @@ struct Vector3;
 class NativeRibbonTrailGroup : public AnimationCallback {
 public:
     std::array<Vector2,64> vertices_08;
-    std::array<AnimationHandle,64> colors_208;
+    std::array<PackedColor,64> colors_208;
     float angle_308;
     Timer timer_30c;
     void* token_31c;

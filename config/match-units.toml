@@ -26745,7 +26745,7 @@ relocations = [
  { offset = 0x0F, type = "REL32", symbol = "??0AnimationCallback@th20@@QAE@PAVAnimation@1@@Z", target = 0x00446B60 },
  { offset = 0x18, type = "DIR32", symbol = "??_7NativeRibbonTrailGroup@th20@@6B@", target = 0x0056ED1C },
  { offset = 0x23, type = "REL32", symbol = "??0?$array@UVector2@th20@@$0EA@@std@@QAE@XZ", target = 0x0045DE80 },
- { offset = 0x31, type = "REL32", symbol = "??0?$array@UAnimationHandle@th20@@$0EA@@std@@QAE@XZ", target = 0x0045DE30 },
+ { offset = 0x31, type = "REL32", symbol = "??0?$array@UPackedColor@th20@@$0EA@@std@@QAE@XZ", target = 0x0045DE30 },
  { offset = 0x4D, type = "REL32", symbol = "??0Timer@th20@@QAE@XZ", target = 0x00422D90 },
 ]
 
@@ -26778,9 +26778,9 @@ relocations = [
  { offset = 0x01A, type = "REL32", symbol = "?less_than@Timer@th20@@QBE_NH@Z", target = 0x00423560 },
  { offset = 0x033, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
  { offset = 0x049, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
- { offset = 0x07E, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x09F, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x0CC, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
+ { offset = 0x07E, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x09F, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x0CC, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
  { offset = 0x0D7, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
  { offset = 0x0DC, type = "REL32", symbol = "?unit@GameRandom@th20@@QAEMXZ", target = 0x00429830 },
  { offset = 0x0EC, type = "DIR32", symbol = "?native_five@th20@@3MB", target = 0x0056EDD4 },
@@ -26812,8 +26812,8 @@ relocations = [
  { offset = 0x21, type = "REL32", symbol = "?bind_native_texture_state@AnimationQuadSubmitOwner@th20@@QAEXPAVAnimation@2@@Z", target = 0x00445BC0 },
  { offset = 0x29, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
  { offset = 0x3E, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
- { offset = 0x54, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x62, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
+ { offset = 0x54, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x62, type = "REL32", symbol = "?_Unchecked_begin@?$array@UVector2@th20@@$0EA@@std@@QAEPAUVector2@th20@@XZ", target = 0x0040BDA0 },
  { offset = 0x73, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
  { offset = 0x8C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
  { offset = 0x91, type = "REL32", symbol = "?draw_vertex_line_43d1a0@AnimationDrawDetailedOwner@th20@@QAEHHPBUVector2@2@0PBI@Z", target = 0x0043D1A0 },
@@ -26856,9 +26856,9 @@ relocations = [
  { offset = 0x04E, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
  { offset = 0x053, type = "REL32", symbol = "?range@GameRandom@th20@@QAEMM@Z", target = 0x004298B0 },
  { offset = 0x06C, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
- { offset = 0x0A7, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x0D7, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x103, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
+ { offset = 0x0A7, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x0D7, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x103, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
  { offset = 0x129, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
  { offset = 0x13C, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
  { offset = 0x147, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E590 },
@@ -26880,9 +26880,9 @@ relocations = [
  { offset = 0x05A, type = "DIR32", symbol = "?progress_random@th20@@3UGameRandom@1@A", target = 0x005BA4C4 },
  { offset = 0x05F, type = "REL32", symbol = "?range@GameRandom@th20@@QAEMM@Z", target = 0x004298B0 },
  { offset = 0x078, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
- { offset = 0x0B2, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x0E3, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
- { offset = 0x111, type = "REL32", symbol = "??AVector3@th20@@QAEAAMH@Z", target = 0x00414580 },
+ { offset = 0x0B2, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x0E3, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
+ { offset = 0x111, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
  { offset = 0x137, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
  { offset = 0x14A, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
  { offset = 0x155, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVAnimation@1@@Z", target = 0x0045E5B0 },
@@ -26926,15 +26926,15 @@ relocations = [
 source = "src/AnimationRibbonTrailColorArrayCtor75.cpp"
 object = "build/core943-canonical/AnimationRibbonTrailColorArrayCtor75.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["std::array<th20::AnimationHandle,64>::array"]
-symbol = "??0?$array@UAnimationHandle@th20@@$0EA@@std@@QAE@XZ"
+functions = ["std::array<th20::PackedColor,64>::array"]
+symbol = "??0?$array@UPackedColor@th20@@$0EA@@std@@QAE@XZ"
 target_address = 0x0045DE30
 size = 75
 compare_size = 80
 relocations = [
- { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??0?$array@UAnimationHandle@th20@@$0EA@@std@@QAE@XZ", target = 0x00567600 },
+ { offset = 0x06, type = "DIR32", symbol = "__ehhandler$??0?$array@UPackedColor@th20@@$0EA@@std@@QAE@XZ", target = 0x00567600 },
  { offset = 0x13, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
- { offset = 0x27, type = "DIR32", symbol = "??0AnimationHandle@th20@@QAE@XZ", target = 0x00425CC0 },
+ { offset = 0x27, type = "DIR32", symbol = "??0PackedColor@th20@@QAE@XZ", target = 0x00425CC0 },
  { offset = 0x34, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
 ]
 
