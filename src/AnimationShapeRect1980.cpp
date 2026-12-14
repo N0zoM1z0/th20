@@ -3,6 +3,7 @@
 // anchors, original 65536x20B typed sprite pool and 12 real E8/16 HIGHLOW
 // roles replay identical; main 5993B Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
+#include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -23,10 +24,10 @@ std::int32_t AnimationDrawDetailedOwner::draw_rect_439a00(
     // receiver +0x7D40E80 holds the mutable vertex write cursor.
     // The original 4-vertex emission checks the fixed 65,536 x20B pool.
     if (reinterpret_cast<std::uintptr_t>(
-            &(*reinterpret_cast<SpriteColoredVertex (*)[65536]>(*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)))[4])
+            &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current[4])
             >= reinterpret_cast<std::uintptr_t>(
-            &reinterpret_cast<SpriteColoredVertex*>(reinterpret_cast<std::uint8_t*>(this)+0x7C00E80)[0x10000])) return 0;
-    SpriteColoredVertex* vertices=*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80);
+            &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_vertices[0x10000])) return 0;
+    SpriteColoredVertex* vertices=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current;
     flush_draws();
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);
@@ -82,14 +83,14 @@ std::int32_t AnimationDrawDetailedOwner::draw_rect_439a00(
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;
     // Native emits eight separate 20B indexed vertex XY offset updates.
-    vertices[0].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[0].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
-    vertices[1].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[1].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
-    vertices[2].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[2].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
-    vertices[3].position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-    vertices[3].position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+    vertices[0].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[0].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
+    vertices[1].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[1].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
+    vertices[2].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[2].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
+    vertices[3].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
+    vertices[3].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
     vertices[3].reciprocal_w=native_one;
     vertices[2].reciprocal_w=native_one;
     vertices[1].reciprocal_w=native_one;
@@ -99,12 +100,12 @@ std::int32_t AnimationDrawDetailedOwner::draw_rect_439a00(
     vertices[3].color=second_color;
     vertices[1].color=second_color;
     graphics_disable_depth_writes(&process_graphics);
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e=1;
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
-    process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,*reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80),sizeof(SpriteColoredVertex));
-    *reinterpret_cast<SpriteColoredVertex**>(reinterpret_cast<std::uint8_t*>(this)+0x7D40E80)+=4;
-    ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0xC4);
+    process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current,sizeof(SpriteColoredVertex));
+    static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current+=4;
+    ++static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_c4;
     return 0;
 }
 }
