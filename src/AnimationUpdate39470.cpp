@@ -1461,10 +1461,10 @@ LAB_0042df8e:
       case 0x1a2: {
         Vector3 corners[4];
         this->project_corners(corners);
-        normalize_coordinates_438eb0(&base.vectors_378[0],reinterpret_cast<const Vector2*>(&corners[0]));
-        normalize_coordinates_438eb0(&base.vectors_378[1],reinterpret_cast<const Vector2*>(&corners[1]));
-        normalize_coordinates_438eb0(&base.vectors_378[2],reinterpret_cast<const Vector2*>(&corners[2]));
-        normalize_coordinates_438eb0(&base.vectors_378[3],reinterpret_cast<const Vector2*>(&corners[3]));
+        normalize_coordinates_438eb0(&base.vectors_378[0],&corners[0]);
+        normalize_coordinates_438eb0(&base.vectors_378[1],&corners[1]);
+        normalize_coordinates_438eb0(&base.vectors_378[2],&corners[2]);
+        normalize_coordinates_438eb0(&base.vectors_378[3],&corners[3]);
         base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
         base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
         break;
@@ -2748,7 +2748,7 @@ LAB_0042df8e:
             : (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         local_75c = (sampled_outer_radius - local_4f0) * progress_random.signed_unit() + local_4f0;
         local_760 = progress_random.radians();
-        polar(*reinterpret_cast<Vector3*>(&local_c0),local_760,local_75c);
+        polar(local_c0,local_760,local_75c);
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_c0.x;
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = local_c0.y;
         break;
@@ -3016,10 +3016,10 @@ LAB_00434dce:
   if ((base.flags.word_04 >> 0xb & 1) != 0) {
     Vector3 corners[4];
     this->project_corners(corners);
-    normalize_coordinates_438eb0(&base.vectors_378[0],reinterpret_cast<const Vector2*>(&corners[0]));
-    normalize_coordinates_438eb0(&base.vectors_378[1],reinterpret_cast<const Vector2*>(&corners[1]));
-    normalize_coordinates_438eb0(&base.vectors_378[2],reinterpret_cast<const Vector2*>(&corners[2]));
-    normalize_coordinates_438eb0(&base.vectors_378[3],reinterpret_cast<const Vector2*>(&corners[3]));
+    normalize_coordinates_438eb0(&base.vectors_378[0],&corners[0]);
+    normalize_coordinates_438eb0(&base.vectors_378[1],&corners[1]);
+    normalize_coordinates_438eb0(&base.vectors_378[2],&corners[2]);
+    normalize_coordinates_438eb0(&base.vectors_378[3],&corners[3]);
     base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
     base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
   }
