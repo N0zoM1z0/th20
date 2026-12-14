@@ -1,7 +1,8 @@
-// Original 78B native std::array<NativeRibbonSegment,3> constructor.
-// Each actual element is 0x3C0 bytes, initialized by whole-exact 60B
-// ribbon segment ctor; five native INT3 bytes follow the 78B function.
+// Original compiler-emitted fixed-array constructor.
 #include "NativeRibbonPolygonGroup.hpp"
+#include <memory>
 namespace th20 {
-NativeRibbonSegmentArray::NativeRibbonSegmentArray() : elements() {}
+void construct_ribbon_segments_3(std::array<NativeRibbonSegment,3>& segments) {
+    std::construct_at(&segments);
 }
+} // namespace th20

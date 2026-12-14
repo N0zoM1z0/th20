@@ -15,11 +15,6 @@ struct NativeRibbonSoloSegmentUpdateView : NativeRibbonSegment {
     void update_45d780(float limit);
 };
 static_assert(sizeof(NativeRibbonSoloSegmentUpdateView)==0x3C0);
-struct NativeRibbonSoloSegmentArray {
-    std::array<NativeRibbonSegment,1> elements;
-    NativeRibbonSoloSegmentArray();
-    NativeRibbonSegment* end_45dce0();
-};
 class NativeRibbonSoloGroup : public AnimationCallback {
 public:
     std::array<NativeRibbonSegment,1> segments_08;
@@ -31,7 +26,7 @@ public:
     std::int32_t update() override;
     std::int32_t draw() override;
 };
-static_assert(sizeof(NativeRibbonSoloSegmentArray)==0x3C0);
+static_assert(sizeof(std::array<NativeRibbonSegment,1>)==0x3C0);
 static_assert(offsetof(NativeRibbonSoloGroup,segments_08)==8);
 static_assert(offsetof(NativeRibbonSoloGroup,timer_3cc)==0x3CC);
 static_assert(offsetof(NativeRibbonSoloGroup,resource_token_3dc)==0x3DC);

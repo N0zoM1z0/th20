@@ -27,12 +27,6 @@ struct NativeRibbonSegment {
 };
 static_assert(offsetof(NativeRibbonSegment, color_cells_1e0) == 0x1E0);
 static_assert(offsetof(NativeRibbonSegment, radius_2d0) == 0x2D0);
-struct NativeRibbonSegmentArray {
-    std::array<NativeRibbonSegment, 3> elements;
-    NativeRibbonSegmentArray();
-    NativeRibbonSegment* at_45d690(std::int32_t index);
-    NativeRibbonSegment* end_45eca0();
-};
 struct NativeRibbonGroupOptions {
     Vector3 position;
     std::uint8_t unresolved_0c_to_24[0x18];
@@ -56,7 +50,7 @@ public:
     std::int32_t draw() override;
 };
 static_assert(sizeof(NativeRibbonSegment) == 0x3C0);
-static_assert(sizeof(NativeRibbonSegmentArray) == 0xB40);
+static_assert(sizeof(std::array<NativeRibbonSegment,3>) == 0xB40);
 static_assert(offsetof(NativeRibbonGroup, segments_08) == 8);
 static_assert(offsetof(NativeRibbonGroup, timer_b4c) == 0xB4C);
 static_assert(offsetof(NativeRibbonGroup, resource_token_b5c) == 0xB5C);

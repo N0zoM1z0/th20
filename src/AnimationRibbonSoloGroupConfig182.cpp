@@ -20,8 +20,8 @@ std::int32_t NativeRibbonSoloGroup::configure_group_45db30(
     resource_token_3dc = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
     control_3c8 = config.control_24;
     timer_3cc = 0;
-    NativeRibbonSegmentArray* const array = reinterpret_cast<NativeRibbonSegmentArray*>(&segments_08);
-    NativeRibbonSegment* const slot = array->at_45d690(0);
+    auto* const array = &segments_08;
+    NativeRibbonSegment* const slot = &(*array)[0];
     reinterpret_cast<NativeRibbonSoloPaletteView*>(slot)->initialize_palette_45dbf0(0x00FF0000u);
     Animation* const anim0 = animation;
     anim0->set_position(config.position);

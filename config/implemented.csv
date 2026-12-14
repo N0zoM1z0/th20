@@ -1335,7 +1335,7 @@ th20::NativePolygonSegmentSlot::NativePolygonSegmentSlot
 th20::NativePolygonMotionGroup::NativePolygonMotionGroup(Animation*)
 th20::NativePolygonMotionGroup::scalar_deleting_destructor
 "std::ranges::ref_view<array<float,62>>::ref_view"
-th20::NativeRibbonSegmentArray::end_45eca0
+"std::array<th20::NativeRibbonSegment,3>::_Unchecked_end"
 th20::NativeRibbonGroup::update
 th20::NativeRibbonGroup::draw
 th20::NativeRibbonSegment::draw_ribbon_45eac0
@@ -1349,7 +1349,7 @@ th20::NativeRibbonGroup::~NativeRibbonGroup
 th20::NativeRibbonGroup::scalar_deleting_destructor
 "th20::DiagnosticAllocator::allocate_object<NativeRibbonGroup,Animation*>"
 th20::configure_ribbon_group_45ec70
-th20::NativeRibbonSegmentArray::at_45d690
+"std::array<th20::NativeRibbonSegment,3>::operator[]"
 th20::NativeRibbonGroup::configure_group_45eb10
 th20::NativeRibbonSegment::initialize_palette_45ec10
 th20::NativeRibbonColorFields::forward_color_45dd20
@@ -1358,7 +1358,7 @@ th20::NativeRibbonRadiusFields::forward_radius_45dd00
 "std::fill_n<PackedColor*,uint32_t,PackedColor>"
 "std::fill_n<float*,uint32_t,float>"
 th20::NativeRibbonSoloGroup::update
-th20::NativeRibbonSoloSegmentArray::end_45dce0
+"std::array<th20::NativeRibbonSegment,1>::_Unchecked_end"
 th20::NativeRibbonSoloGroup::draw
 th20::NativeRibbonSoloSegmentDrawView::draw_45dae0
 th20::NativeRibbonSoloSegmentUpdateView::update_45d780

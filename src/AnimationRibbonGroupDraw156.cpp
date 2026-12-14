@@ -3,7 +3,6 @@
 // traversal after the separate texture binding and position preparation.
 #include "NativeRibbonPolygonGroup.hpp"
 #include "Animation.hpp"
-#include "Motion.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "Vector3.hpp"
@@ -13,11 +12,9 @@ std::int32_t NativeRibbonGroup::draw() {
     Vector3 position;
     animation->position(position);
     {
-        NativeRibbonSegmentArray* const segment_array =
-            reinterpret_cast<NativeRibbonSegmentArray*>(&segments_08);
-        auto* current = reinterpret_cast<NativeRibbonSegment*>(
-            &reinterpret_cast<Motion*>(segment_array)->position_ref());
-        auto* finish = segment_array->end_45eca0();
+        auto* const segment_array = &segments_08;
+        auto* current = segment_array->_Unchecked_begin();
+        auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativeRibbonSegment* const active = current;
             active->draw_ribbon_45eac0(&position);

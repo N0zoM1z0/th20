@@ -26117,11 +26117,11 @@ relocations = [
 # CORE/RECON-910/911: actual three-segment 3*0x3C0 array one-past-end.
 # Original source class and authored-vs-template provenance still need review.
 [units.animation_ribbon_segment_array_end_19]
-source = "src/AnimationRibbonSegmentArrayEnd19.cpp"
-object = "build/core911-canonical/AnimationRibbonSegmentArrayEnd19.obj"
-profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl"]
-functions = ["th20::NativeRibbonSegmentArray::end_45eca0"]
-symbol = "?end_45eca0@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ"
+source = "src/AnimationRibbonGroupUpdate140.cpp"
+object = "build/gpt61-player-state-canonical/AnimationRibbonGroupUpdate140.obj"
+profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
+functions = ["std::array<th20::NativeRibbonSegment,3>::_Unchecked_end"]
+symbol = "?_Unchecked_end@?$array@UNativeRibbonSegment@th20@@$02@std@@QAEPAUNativeRibbonSegment@th20@@XZ"
 target_address = 0x0045ECA0
 size = 19
 relocations = []
@@ -26137,8 +26137,8 @@ target_address = 0x0045E770
 size = 140
 relocations = [
   { offset = 0x13, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
-  { offset = 0x28, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x33, type = "REL32", symbol = "?end_45eca0@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ", target = 0x0045ECA0 },
+  { offset = 0x28, type = "REL32", symbol = "?_Unchecked_begin@?$array@UNativeRibbonSegment@th20@@$02@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x33, type = "REL32", symbol = "?_Unchecked_end@?$array@UNativeRibbonSegment@th20@@$02@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0045ECA0 },
   { offset = 0x5D, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
   { offset = 0x69, type = "REL32", symbol = "?update_ribbon_45e800@NativeRibbonSegment@th20@@QAEXM@Z", target = 0x0045E800 },
   { offset = 0x82, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
@@ -26160,8 +26160,8 @@ relocations = [
   { offset = 0x21, type = "REL32", symbol = "?bind_native_texture_state@AnimationQuadSubmitOwner@th20@@QAEXPAVAnimation@2@@Z", target = 0x00445BC0 },
   { offset = 0x29, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
   { offset = 0x3E, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
-  { offset = 0x50, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x5B, type = "REL32", symbol = "?end_45eca0@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ", target = 0x0045ECA0 },
+  { offset = 0x50, type = "REL32", symbol = "?_Unchecked_begin@?$array@UNativeRibbonSegment@th20@@$02@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x5B, type = "REL32", symbol = "?_Unchecked_end@?$array@UNativeRibbonSegment@th20@@$02@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0045ECA0 },
   { offset = 0x85, type = "REL32", symbol = "?draw_ribbon_45eac0@NativeRibbonSegment@th20@@QAEXPBUVector3@2@@Z", target = 0x0045EAC0 },
   { offset = 0x94, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -26355,11 +26355,11 @@ relocations = [
 # CORE/RECON-921: original 23B ribbon 0x3C0 segment index; provenance
 # could be generated/templated, so no authored game credit without proof.
 [units.animation_ribbon_segment_at_23]
-source = "src/AnimationRibbonSegmentAt23.cpp"
-object = "build/core921-canonical/AnimationRibbonSegmentAt23.obj"
+source = "src/AnimationRibbonGroupConfig252.cpp"
+object = "build/gpt61-player-state-canonical/AnimationRibbonGroupConfig252.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeRibbonSegmentArray::at_45d690"]
-symbol = "?at_45d690@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@H@Z"
+functions = ["std::array<th20::NativeRibbonSegment,3>::operator[]"]
+symbol = "??A?$array@UNativeRibbonSegment@th20@@$02@std@@QAEAAUNativeRibbonSegment@th20@@I@Z"
 target_address = 0x0045D690
 size = 23
 relocations = []
@@ -26375,11 +26375,11 @@ target_address = 0x0045EB10
 size = 252
 relocations = [
   { offset = 0x30, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
-  { offset = 0x43, type = "REL32", symbol = "?at_45d690@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@H@Z", target = 0x0045D690 },
+  { offset = 0x43, type = "REL32", symbol = "??A?$array@UNativeRibbonSegment@th20@@$02@std@@QAEAAUNativeRibbonSegment@th20@@I@Z", target = 0x0045D690 },
   { offset = 0x53, type = "REL32", symbol = "?initialize_palette_45ec10@NativeRibbonSegment@th20@@QAEXI@Z", target = 0x0045EC10 },
-  { offset = 0x66, type = "REL32", symbol = "?at_45d690@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@H@Z", target = 0x0045D690 },
+  { offset = 0x66, type = "REL32", symbol = "??A?$array@UNativeRibbonSegment@th20@@$02@std@@QAEAAUNativeRibbonSegment@th20@@I@Z", target = 0x0045D690 },
   { offset = 0x76, type = "REL32", symbol = "?initialize_palette_45ec10@NativeRibbonSegment@th20@@QAEXI@Z", target = 0x0045EC10 },
-  { offset = 0x89, type = "REL32", symbol = "?at_45d690@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@H@Z", target = 0x0045D690 },
+  { offset = 0x89, type = "REL32", symbol = "??A?$array@UNativeRibbonSegment@th20@@$02@std@@QAEAAUNativeRibbonSegment@th20@@I@Z", target = 0x0045D690 },
   { offset = 0x99, type = "REL32", symbol = "?initialize_palette_45ec10@NativeRibbonSegment@th20@@QAEXI@Z", target = 0x0045EC10 },
   { offset = 0xAE, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
   { offset = 0xC1, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
@@ -26512,8 +26512,8 @@ target_address = 0x0045D6F0
 size = 140
 relocations = [
   { offset = 0x13, type = "REL32", symbol = "?changed@Timer@th20@@QBEHXZ", target = 0x0045D030 },
-  { offset = 0x28, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x33, type = "REL32", symbol = "?end_45dce0@NativeRibbonSoloSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ", target = 0x0045DCE0 },
+  { offset = 0x28, type = "REL32", symbol = "?_Unchecked_begin@?$array@UNativeRibbonSegment@th20@@$00@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x33, type = "REL32", symbol = "?_Unchecked_end@?$array@UNativeRibbonSegment@th20@@$00@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0045DCE0 },
   { offset = 0x5D, type = "REL32", symbol = "?scale_x_value@Animation@th20@@QAEMXZ", target = 0x004379C0 },
   { offset = 0x69, type = "REL32", symbol = "?update_45d780@NativeRibbonSoloSegmentUpdateView@th20@@QAEXM@Z", target = 0x0045D780 },
   { offset = 0x82, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
@@ -26521,11 +26521,11 @@ relocations = [
 
 # CORE/RECON-926: original 19B solo-ribbon one-past-end pointer helper.
 [units.animation_ribbon_solo_end_19]
-source = "src/AnimationRibbonSoloArrayEnd19.cpp"
-object = "build/core925-canonical/AnimationRibbonSoloArrayEnd19.obj"
+source = "src/AnimationRibbonSoloGroupUpdate140.cpp"
+object = "build/gpt61-player-state-canonical/AnimationRibbonSoloGroupUpdate140.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeRibbonSoloSegmentArray::end_45dce0"]
-symbol = "?end_45dce0@NativeRibbonSoloSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ"
+functions = ["std::array<th20::NativeRibbonSegment,1>::_Unchecked_end"]
+symbol = "?_Unchecked_end@?$array@UNativeRibbonSegment@th20@@$00@std@@QAEPAUNativeRibbonSegment@th20@@XZ"
 target_address = 0x0045DCE0
 size = 19
 relocations = []
@@ -26545,8 +26545,8 @@ relocations = [
   { offset = 0x21, type = "REL32", symbol = "?bind_native_texture_state@AnimationQuadSubmitOwner@th20@@QAEXPAVAnimation@2@@Z", target = 0x00445BC0 },
   { offset = 0x29, type = "REL32", symbol = "??0Vector3@th20@@QAE@XZ", target = 0x00422E10 },
   { offset = 0x3E, type = "REL32", symbol = "?position@Animation@th20@@QAEAAUVector3@2@AAU32@@Z", target = 0x004376E0 },
-  { offset = 0x50, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUVector3@2@XZ", target = 0x0040BDA0 },
-  { offset = 0x5B, type = "REL32", symbol = "?end_45dce0@NativeRibbonSoloSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@XZ", target = 0x0045DCE0 },
+  { offset = 0x50, type = "REL32", symbol = "?_Unchecked_begin@?$array@UNativeRibbonSegment@th20@@$00@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0040BDA0 },
+  { offset = 0x5B, type = "REL32", symbol = "?_Unchecked_end@?$array@UNativeRibbonSegment@th20@@$00@std@@QAEPAUNativeRibbonSegment@th20@@XZ", target = 0x0045DCE0 },
   { offset = 0x85, type = "REL32", symbol = "?draw_45dae0@NativeRibbonSoloSegmentDrawView@th20@@QAEXPBUVector3@2@@Z", target = 0x0045DAE0 },
   { offset = 0x94, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -26705,7 +26705,7 @@ target_address = 0x0045DB30
 size = 182
 relocations = [
  { offset = 0x30, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
- { offset = 0x43, type = "REL32", symbol = "?at_45d690@NativeRibbonSegmentArray@th20@@QAEPAUNativeRibbonSegment@2@H@Z", target = 0x0045D690 },
+ { offset = 0x43, type = "REL32", symbol = "??A?$array@UNativeRibbonSegment@th20@@$00@std@@QAEAAUNativeRibbonSegment@th20@@I@Z", target = 0x0045D690 },
  { offset = 0x53, type = "REL32", symbol = "?initialize_palette_45dbf0@NativeRibbonSoloPaletteView@th20@@QAEXI@Z", target = 0x0045DBF0 },
  { offset = 0x68, type = "REL32", symbol = "?set_position@Animation@th20@@QAEXABUVector3@2@@Z", target = 0x0045DD60 },
  { offset = 0x7B, type = "REL32", symbol = "?set_layer@Animation@th20@@QAEXH@Z", target = 0x00450350 },
