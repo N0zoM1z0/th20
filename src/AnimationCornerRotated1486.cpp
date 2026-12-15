@@ -11,7 +11,6 @@
 #include <cstdint>
 namespace th20 {
 void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
-extern const float native_half;
 
 void NativeAnimationCornerProjector::project_rotated_corners_43ef20(
         Animation* animation, Vector3* a, Vector3* b, Vector3* c, Vector3* d) {
@@ -34,8 +33,8 @@ void NativeAnimationCornerProjector::project_rotated_corners_43ef20(
         scale_x=scale_x*window_state.scale;
         scale_y=scale_y*window_state.scale;
     } else if (animation->base.flags.scale_mode==2 || animation->base.flags.scale_mode==6) {
-        scale_x=window_state.scale*native_half*scale_x;
-        scale_y=window_state.scale*native_half*scale_y;
+        scale_x=window_state.scale*0.5f*scale_x;
+        scale_y=window_state.scale*0.5f*scale_y;
     }
     float xs[4],ys[4];
     xs[0]=(x_offsets[0]*animation->base.vector_70.x-offset_x)*sprite->field_2c*scale_x;

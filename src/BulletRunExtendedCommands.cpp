@@ -180,11 +180,6 @@ constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
 constexpr std::uint32_t laser_type0_flag_bit_0 = 0x1u;
 }
 
-extern const float native_selector_min;
-extern const float native_990;
-extern const float native_minus_990;
-extern const float native_selector_player_lo;
-extern const float native_selector_player_hi;
 extern GameRandom script_random;
 extern const Vector3 native_zero_position;
 extern std::int32_t bullet_cancel_scripts_by_color[8];
@@ -303,7 +298,7 @@ void Bullet::run_extended_commands() {
         case BulletOpcode::repeat_speed_angle: {
             command_flags.words.low |= repeated_speed_angle_active;
             float selected_speed;
-            if (command->operand_04 > native_selector_min)
+            if (command->operand_04 > (-9.9999e+05f))
                 selected_speed = command->operand_04;
             else
                 selected_speed = speed;
@@ -344,11 +339,11 @@ void Bullet::run_extended_commands() {
                 break;
             case BulletAimMode::explicit_or_player_aim_with_random_speed: {
                 float target_angle;
-                if (command->operand_00 <= native_selector_min) {
+                if (command->operand_00 <= (-9.9999e+05f)) {
                     target_angle = static_cast<float>(angle);
                 } else {
                     float selected_angle;
-                    if (command->operand_00 >= native_990)
+                    if (command->operand_00 >= 9.9e+02f)
                         selected_angle = context->player()->direction_to(position);
                     else
                         selected_angle = command->operand_00;
@@ -538,7 +533,7 @@ void Bullet::run_extended_commands() {
                     view_index, static_cast<float>(angle), position,
                     command->operand_00, command[1].operand_0c);
                 shot_parameters.angle_step = command->operand_04;
-                shot_parameters.speed = native_selector_min >= command->operand_08
+                shot_parameters.speed = (-9.9999e+05f) >= command->operand_08
                     ? speed : command->operand_08;
                 shot_parameters.speed_step = command->operand_0c;
                 command += 1;
@@ -575,7 +570,7 @@ void Bullet::run_extended_commands() {
                     line_laser_parameters.angle = select_bullet_aim(
                         view_index, static_cast<float>(angle), position,
                         aim_direction_code, aim_deviation);
-                    line_laser_parameters.speed = native_selector_min >= command->operand_04
+                    line_laser_parameters.speed = (-9.9999e+05f) >= command->operand_04
                         ? speed : command->operand_04;
                     line_laser_parameters.initial_length = command->operand_08;
                     line_laser_parameters.length = command->operand_0c;
@@ -614,19 +609,19 @@ void Bullet::run_extended_commands() {
                         static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_cancel_after_create_mask) >> 16;
                     infinite_laser_parameters.command_index = static_cast<std::int32_t>(command->operand_1c_word & opcode27_type1_command_index_mask) >> 8;
                     float target_angle;
-                    if (native_selector_min >= command->operand_00) {
+                    if ((-9.9999e+05f) >= command->operand_00) {
                         target_angle = static_cast<float>(angle);
                     } else {
                         float selected_angle;
-                        if (command->operand_00 >= native_selector_player_lo &&
-                            command->operand_00 < native_selector_player_hi)
+                        if (command->operand_00 >= 9.9999e+05f &&
+                            command->operand_00 < 1.99999e+06f)
                             selected_angle = context->player()->direction_to(position);
                         else
                             selected_angle = command->operand_00;
                         target_angle = selected_angle;
                     }
                     infinite_laser_parameters.angle = target_angle;
-                    infinite_laser_parameters.growth_speed = native_selector_min >= command->operand_04
+                    infinite_laser_parameters.growth_speed = (-9.9999e+05f) >= command->operand_04
                         ? speed : command->operand_04;
                     infinite_laser_parameters.length = command->operand_08;
                     infinite_laser_parameters.length_limit = command->operand_0c;
@@ -715,10 +710,10 @@ void Bullet::run_extended_commands() {
                 angle = add_angles(
                     context->player()->direction_to(position),
                     command->operand_00 - immediate_player_angle_origin);
-            } else if (command->operand_00 >= native_minus_990) {
+            } else if (command->operand_00 >= (-9.9e+02f)) {
                 angle = command->operand_00;
             }
-            if (command->operand_04 >= native_minus_990)
+            if (command->operand_04 >= (-9.9e+02f))
                 speed = command->operand_04;
             polar(velocity, static_cast<float>(angle), speed);
             ++extended_command_index;

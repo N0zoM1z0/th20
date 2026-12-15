@@ -148,7 +148,8 @@ silently discarding any meaningful changes. For an unfinished ABI hypothesis,
 retain its exact diff and private source before restoring validated public
 headers; keep exact claims separate from unverified hypotheses.
 
-Keep native reconstruction writes and MSVC builds serialized. Do not delegate
+Keep native reconstruction writes serialized. MSVC builds may run in parallel
+within the limit below. Do not delegate
 matching. Keep `config/claims.csv` header-only. Work on one
 bounded address, coherent owner/protocol, or workflow-maintenance batch.
 Replay only exact units actually affected by source, shared-header, profile,
@@ -185,7 +186,11 @@ verify retained hashes. See `docs/RE_WORKFLOW.md`.
 
 The user also requires controlled CPU and memory use. Run compiler, headless
 Ghidra, cold replay and focused probes at reduced scheduling priority (for
-example `nice -n 15`), keep heavy jobs serial and reuse existing evidence.
+example `nice -n 15`) and reuse existing evidence. On 2026-12-15 the user
+approved parallel compiles using at most about two thirds of host CPU and
+memory, without saturating either: set `TH20_COMPILER_SLOTS` (default 1) and
+run no more compile jobs than slots; 6 suits the current 20-core, 15 GB host
+when other repositories are also compiling. Keep Ghidra and game runs serial.
 Keep queries bounded to the reviewed scope. Do not repeat cold builds of an
 unchanged graph solely for documentation or cleanup.
 

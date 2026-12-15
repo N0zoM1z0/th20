@@ -17,7 +17,6 @@ std::uint32_t __fastcall animation_draw_enabled(Animation*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const Matrix4 native_projection_identity;
-extern const float native_zero_56e0e8, native_one;
 // Original native ECX +0x20/+0x24 WindowState integer field getters,
 // folded with existing 17B member getter heads. Source identifiers unknown.
 struct NativeMeshWindowGetter {
@@ -96,10 +95,10 @@ std::int32_t AnimationDrawDetailedOwner::draw_mesh_2425(
             reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)));
     }
 
-    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
-        animation->base.field_7c!=native_zero_56e0e8 ||
-        animation->base.vector_68.x!=native_one ||
-        animation->base.vector_68.y!=native_one) {
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)!=sprite || animation->base.field_78!=0.0f ||
+        animation->base.field_7c!=0.0f ||
+        animation->base.vector_68.x!=1.0f ||
+        animation->base.vector_68.y!=1.0f) {
         (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)=sprite;
         Matrix4 texture=animation->base.matrix_3f8;
         texture.elements[2][0]=animation->base.vectors_378[0].x+animation->base.field_78;

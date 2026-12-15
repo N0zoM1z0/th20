@@ -15,7 +15,6 @@
 namespace th20 {
 void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
-extern const float native_one, native_half;
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43b0e0(
         float x,float y,float width,float height,float angle,
@@ -41,9 +40,9 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43b0e0(
         anchors_x[3]=width; anchors_x[1]=width;
         break;
     case 0: {
-        const float left_offset=-width*native_half;
+        const float left_offset=-width*0.5f;
         anchors_x[2]=left_offset; anchors_x[0]=left_offset;
-        const float right_offset=width*native_half;
+        const float right_offset=width*0.5f;
         anchors_x[3]=right_offset; anchors_x[1]=right_offset;
         break;
     }
@@ -61,9 +60,9 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43b0e0(
         anchors_y[3]=height; anchors_y[2]=height;
         break;
     case 0: {
-        const float top_offset=-height*native_half;
+        const float top_offset=-height*0.5f;
         anchors_y[1]=top_offset; anchors_y[0]=top_offset;
-        const float bottom_offset=height*native_half;
+        const float bottom_offset=height*0.5f;
         anchors_y[3]=bottom_offset; anchors_y[2]=bottom_offset;
         break;
     }
@@ -98,11 +97,11 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43b0e0(
     vertices[3].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
     vertices[4].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
     vertices[4].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
-    vertices[4].reciprocal_w=native_one;
-    vertices[3].reciprocal_w=native_one;
-    vertices[2].reciprocal_w=native_one;
-    vertices[1].reciprocal_w=native_one;
-    vertices[0].reciprocal_w=native_one;
+    vertices[4].reciprocal_w=1.0f;
+    vertices[3].reciprocal_w=1.0f;
+    vertices[2].reciprocal_w=1.0f;
+    vertices[1].reciprocal_w=1.0f;
+    vertices[0].reciprocal_w=1.0f;
     vertices[4].color=first_color;
     vertices[3].color=first_color;
     vertices[0].color=first_color;

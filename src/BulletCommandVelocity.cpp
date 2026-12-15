@@ -7,7 +7,6 @@
 #include "BulletVelocityMagnitude.hpp"
 
 namespace th20 {
-extern const float native_velocity_threshold;
 std::int32_t Bullet::advance_command1() {
     if (commands.at(1).timer.at_least(commands.at(1).word_30)) {
         command_flags.words.low &= ~4u;
@@ -18,8 +17,8 @@ std::int32_t Bullet::advance_command1() {
         speed = prior_speed + delta_speed;
         velocity += commands.at(1).vector_24 * static_cast<float>(default_timer_clock);
         float abs_x = scalar_math::absolute(velocity.x);
-        if (abs_x > native_velocity_threshold ||
-            scalar_math::absolute(velocity.y) > native_velocity_threshold) {
+        if (abs_x > 0.0001f ||
+            scalar_math::absolute(velocity.y) > 0.0001f) {
             angle = scalar_math::arctangent(velocity.y,velocity.x);
             speed = bullet_velocity_magnitude(velocity);
         }
@@ -38,8 +37,8 @@ std::int32_t Bullet::advance_command10() {
         speed = prior_speed + delta_speed;
         velocity += commands.at(10).vector_24 * static_cast<float>(default_timer_clock);
         float abs_x = scalar_math::absolute(velocity.x);
-        if (abs_x > native_velocity_threshold ||
-            scalar_math::absolute(velocity.y) > native_velocity_threshold) {
+        if (abs_x > 0.0001f ||
+            scalar_math::absolute(velocity.y) > 0.0001f) {
             angle = scalar_math::arctangent(velocity.y,velocity.x);
             speed = bullet_velocity_magnitude(velocity);
         }

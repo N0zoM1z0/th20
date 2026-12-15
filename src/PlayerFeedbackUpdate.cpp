@@ -2,9 +2,6 @@
 
 namespace th20 {
 
-extern const float native_eighty_56fa30;
-extern const float native_card_y_edge_96_56fe7c;
-extern const float native_viewport_near_56f280;
 // Original distinct file-backed hysteresis boundaries.
 extern const float native_feedback_x_enter = -140.0f;
 extern const float native_feedback_x_exit = -120.0f;
@@ -28,11 +25,11 @@ void PlayerFeedback::update() {
     // the feedback text. The entry and exit rectangles differ.
     if (!enabled) {
         if (native_feedback_x_enter > player(0)->position_ref().x &&
-            native_eighty_56fa30 > player(0)->position_ref().y)
+            8e+01f > player(0)->position_ref().y)
             enabled = 1;
     } else {
         if (player(0)->position_ref().x > native_feedback_x_exit ||
-            player(0)->position_ref().y > native_card_y_edge_96_56fe7c)
+            player(0)->position_ref().y > 96.0f)
             enabled = 0;
     }
 
@@ -46,7 +43,7 @@ void PlayerFeedback::update() {
         field_38 = 0;
         Timer::operator=(0);
     } else {
-        handle_4c.set_scale(Timer::fraction() / native_viewport_near_56f280, 1.0f);
+        handle_4c.set_scale(Timer::fraction() / 3e+01f, 1.0f);
     }
 }
 

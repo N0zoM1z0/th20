@@ -2,7 +2,6 @@
 #include "AnimationFile.hpp"
 
 namespace th20 {
-extern const float native_256;
 
 void Animation::crop_sprite(float x, float y, float width, float height) {
     auto* sprite = sprite_data(base.field_20);
@@ -16,8 +15,8 @@ void Animation::crop_sprite(float x, float y, float width, float height) {
     base.vector_70.y = height;
     base.matrix_3b8 = identity_matrix;
     base.matrix_3f8 = identity_matrix;
-    base.matrix_3b8.elements[0][0] = base.vector_70.x / native_256;
-    base.matrix_3b8.elements[1][1] = base.vector_70.y / native_256;
+    base.matrix_3b8.elements[0][0] = base.vector_70.x / 256.0f;
+    base.matrix_3b8.elements[1][1] = base.vector_70.y / 256.0f;
     base.matrix_3f8.elements[0][0] = (base.vector_70.x / sprite->extent_20) * sprite->scale_50;
     base.matrix_3f8.elements[1][1] = (base.vector_70.y / sprite->extent_1c) * sprite->scale_54;
     matrix_57c = base.matrix_3b8;

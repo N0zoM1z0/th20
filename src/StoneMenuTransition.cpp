@@ -28,8 +28,6 @@ void StoneMenuInf::close() {
     state = 0;
 }
 namespace th20 {
-extern const float native_stone_effect_x_57370c, native_stone_effect_y_56f108;
-extern const float popup_half_width_56e050, native_stone_exit_x_56cdb0, native_stone_exit_y_56fa3c;
 extern const std::uint32_t stone_configuration_colors[9] = {
     0xffff0000, 0xffff0000, 0xff0000ff, 0xff0000ff, 0xffffff00,
     0xffffff00, 0xff00c000, 0xff00c000, 0xff808080
@@ -64,11 +62,11 @@ void StoneMenuInf::transition(std::int32_t mode) {
                 progress_save_manager_5c6108->configuration_choice(3, player_record(0)->field_08_value()));
         }
         EffectParameters parameters;
-        parameters.vector_00 = Vector3(native_stone_effect_x_57370c, native_stone_effect_y_56f108, 0);
+        parameters.vector_00 = Vector3(4.5e+02f, 2.4e+02f, 0);
         parameters.scalar_18 = 0;
         parameters.scalar_1c = 0;
         parameters.color = 0xffff0000;
-        parameters.scalar_24 = popup_half_width_56e050;
+        parameters.scalar_24 = 192.0f;
         handle_c4 = particle_effect_info_for_session_437520(0)->spawn_effect(12, parameters, nullptr);
         age = 0;
         category.set_count(5);
@@ -91,7 +89,7 @@ void StoneMenuInf::transition(std::int32_t mode) {
         age = 0;
         state = 8;
         handle_e4 = animation_file()->spawn_flag4("stone", 1,
-            Vector3(native_stone_exit_x_56cdb0, native_stone_exit_y_56fa3c, 0), nullptr);
+            Vector3(1e+03f, 8e+02f, 0), nullptr);
         handle_e4.update_descendants_event4();
         break;
     }

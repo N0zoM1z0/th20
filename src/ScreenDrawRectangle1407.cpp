@@ -10,7 +10,6 @@
 #include "Vector3.hpp"
 #include <cstdint>
 namespace th20 {
-extern const float native_one;
 extern void __fastcall native_colored_vertex_ctor_423470(ColoredVertex* vertex);
 void __cdecl screen_draw_rect_423650(const float* rectangle,std::uint32_t color) {
     current_animation_pool->flush_draws();
@@ -32,10 +31,10 @@ void __cdecl screen_draw_rect_423650(const float* rectangle,std::uint32_t color)
     reinterpret_cast<ColoredVertex*>(vertex_storage)[3].position.x+=*reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd0);
     reinterpret_cast<ColoredVertex*>(vertex_storage)[3].position.y+=*reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd4);
 
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[3].reciprocal_w=native_one;
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[2].reciprocal_w=native_one;
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[1].reciprocal_w=native_one;
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[0].reciprocal_w=native_one;
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[3].reciprocal_w=1.0f;
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[2].reciprocal_w=1.0f;
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[1].reciprocal_w=1.0f;
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[0].reciprocal_w=1.0f;
     reinterpret_cast<ColoredVertex*>(vertex_storage)[3].color=color;
     reinterpret_cast<ColoredVertex*>(vertex_storage)[2].color=color;
     reinterpret_cast<ColoredVertex*>(vertex_storage)[1].color=color;

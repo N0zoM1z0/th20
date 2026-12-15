@@ -5,7 +5,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
 
 std::int32_t LaserLineInf::slot_18() {
     if (((flags >> 5) & 1u) != 0)
@@ -63,7 +62,7 @@ retry_commands:
     } else {
         field_80 += field_7c * static_cast<float>(default_timer_clock) * field_84_real * field_88_real;
         position += velocity * static_cast<float>(default_timer_clock) * field_84_real * field_88_real;
-        if (parameters.length_limit > native_zero_56e0e8 && field_80 + field_74 > parameters.length_limit) {
+        if (parameters.length_limit > 0.0f && field_80 + field_74 > parameters.length_limit) {
             parameters.length = field_74 = parameters.length_limit - field_80;
             if (0.0f >= field_74)
                 return 1;

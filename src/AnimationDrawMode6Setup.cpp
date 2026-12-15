@@ -14,7 +14,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_half, native_one;
 extern const TransformMatrix native_projection_identity;
 extern const float projection_mode_offsets[2][3][4];
 
@@ -36,7 +35,7 @@ std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(Animation* animat
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->projection),
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->view),
         reinterpret_cast<const D3DXMATRIX*>(&world));
-    if (0.0f>projected_zero.z || projected_zero.z>native_one) return -1;
+    if (0.0f>projected_zero.z || projected_zero.z>1.0f) return -1;
     // Successful projection owns a real local calculation scope. The
     // original compiler places its genuine NOP at this scope boundary;
     // it is not hand-authored padding or a dummy source statement.
@@ -53,7 +52,7 @@ std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(Animation* animat
     const float distance=animation_vector3_length(*reinterpret_cast<const Vector3*>(&delta_projected));
     // The original reuses this *same* live float slot after scaling.
     // A second independent offset-x local changed the stack and x86.
-    float scaled_half=distance*native_half;
+    float scaled_half=distance*0.5f;
     const float scale_x=scaled_half*animation->base.vector_70.x*animation->base.vector_50.x*animation->base.vector_58.x;
     const float scale_y=scaled_half*animation->base.vector_70.y*animation->base.vector_50.y*animation->base.vector_58.y;
     scaled_half=projected_zero.x;

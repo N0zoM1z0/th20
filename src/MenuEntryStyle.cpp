@@ -3,7 +3,6 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-extern const float native_two;
 // Ten native pairs indexed by the remaining shake timer. The original
 // style function uses the first coordinate for both X and Y.
 extern const float menu_entry_shake[10][2] = {
@@ -29,8 +28,8 @@ void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor,
             current_ascii->set_shadow_color(0xffffffff);
         }
         if (shake > 0) {
-            position->x += menu_entry_shake[shake][0] / native_two;
-            position->y += menu_entry_shake[shake][0] / native_two;
+            position->x += menu_entry_shake[shake][0] / 2.0f;
+            position->y += menu_entry_shake[shake][0] / 2.0f;
         }
     } else {
         current_ascii->set_color(0xff608080);

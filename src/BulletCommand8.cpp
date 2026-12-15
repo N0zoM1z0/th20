@@ -5,7 +5,6 @@
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-extern const float native_velocity_threshold;
 std::int32_t Bullet::advance_command8() {
     if (commands.at(8).timer.at_least(commands.at(8).word_30)) {
         command_flags.words.low &= ~0x20000u;
@@ -21,8 +20,8 @@ std::int32_t Bullet::advance_command8() {
         Vector3 old_position = position;
         velocity = interpolation_420.sample() - old_position;
         float abs_x = scalar_math::absolute(velocity.x);
-        if (abs_x > native_velocity_threshold ||
-            scalar_math::absolute(velocity.y) > native_velocity_threshold) {
+        if (abs_x > 0.0001f ||
+            scalar_math::absolute(velocity.y) > 0.0001f) {
             angle = scalar_math::arctangent(velocity.y, velocity.x);
         }
         velocity.z = 0.0f;

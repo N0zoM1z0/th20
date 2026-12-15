@@ -7,7 +7,6 @@
 
 namespace th20 {
 
-extern const float native_double_56c8d0;
 extern template void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
 
 void Animation::set_anchors(std::uint32_t horizontal, std::uint32_t vertical) {
@@ -59,16 +58,16 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                         (link->node_access()->shared_ready && *link->node_access()->shared_ready)) {
                         {
                             link->node_access()->animation.set_scale(
-                                link->node_access()->scale_x * window_state.scale / native_double_56c8d0,
-                                link->node_access()->scale_y * window_state.scale / native_double_56c8d0);
+                                link->node_access()->scale_x * window_state.scale / 2.0f,
+                                link->node_access()->scale_y * window_state.scale / 2.0f);
                             link->node_access()->animation.set_anchors(
                                 link->node_access()->align_x, link->node_access()->align_y);
                             link->node_access()->animation.set_rotation(link->node_access()->rotation);
                         }
                         if (link->node_access()->shadow) {
                             Vector3 position = link->node_access()->position;
-                            position.x = native_double_56c8d0 * window_state.scale + position.x;
-                            position.y = native_double_56c8d0 * window_state.scale + position.y;
+                            position.x = 2.0f * window_state.scale + position.x;
+                            position.y = 2.0f * window_state.scale + position.y;
                             {
                                 link->node_access()->animation.set_position(position);
                                 link->node_access()->animation.set_packed_color(0xc0000000u);

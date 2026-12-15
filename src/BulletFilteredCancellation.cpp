@@ -5,7 +5,6 @@
 #include "BulletDistance.hpp"
 #include <functional>
 namespace th20 {
-extern const float native_two;
 std::int32_t BulletController::cancel_near_if(const Vector3& center,float radius,
     std::function<std::int32_t(Vector3&)> predicate) {
     std::int32_t count=0;
@@ -18,7 +17,7 @@ std::int32_t BulletController::cancel_near_if(const Vector3& center,float radius
             auto* bullet=entry->node_value();
             if (bullet->state!=2 && bullet->state!=1) continue;
             if (bullet->collision_cooldown!=0) continue;
-            if (bullet_distance_within(bullet->position,center,bullet->size.x/native_two+radius) &&
+            if (bullet_distance_within(bullet->position,center,bullet->size.x/2.0f+radius) &&
                 predicate(bullet->position)) {
                 bullet->flags.bits &= ~0x1800u;
                 bullet->cancel(0);

@@ -18,7 +18,6 @@ extern InputButtonState* process_input_views[4];
 // sizeof(int)*1 inner subscripts, then indexes nine signed (x,y) rows.
 // A flat IntPoint[9] matched the values but omitted those native i386 ops.
 extern const std::int32_t native_player_direction_table[9][2]; // original 0x00572C48
-extern const float native_one, native_two, native_128;
 
 // Source-level owner of the entire original frame; this is independent of
 // the separately exact Player::frame_changed() (25B at 0x004C0CE0).
@@ -151,10 +150,10 @@ std::int32_t PlayerInf::update_main_frame() {
             // and compiler reference fields even though normal values agree.
             if (collision_expansion_enabled()) {
                 active->set_scale_58(
-                    (collision_expansion - native_one) * native_two + native_one,
-                    (collision_expansion - native_one) * native_two + native_one);
+                    (collision_expansion - 1.0f) * 2.0f + 1.0f,
+                    (collision_expansion - 1.0f) * 2.0f + 1.0f);
             } else {
-                active->set_scale_58(native_one, native_one);
+                active->set_scale_58(1.0f, 1.0f);
             }
         }
         // Original native CMP/JL makes direction slot 5 a SIGNED
@@ -193,10 +192,10 @@ std::int32_t PlayerInf::update_main_frame() {
     // Unsigned intermediate addition preserves native 32-bit wraparound.
     dx = static_cast<std::int32_t>(
         static_cast<std::uint32_t>(dx) +
-        static_cast<std::uint32_t>(static_cast<std::int32_t>(vector_20f0.x * native_128)));
+        static_cast<std::uint32_t>(static_cast<std::int32_t>(vector_20f0.x * 128.0f)));
     dy = static_cast<std::int32_t>(
         static_cast<std::uint32_t>(dy) +
-        static_cast<std::uint32_t>(static_cast<std::int32_t>(vector_20f0.y * native_128)));
+        static_cast<std::uint32_t>(static_cast<std::int32_t>(vector_20f0.y * 128.0f)));
     // The original scales both accumulated components only after both
     // native source vector contributions have been consumed.
     dx = static_cast<std::int32_t>(static_cast<float>(dx) * field_20ec);

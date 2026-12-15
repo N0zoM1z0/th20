@@ -10,7 +10,6 @@ namespace th20 {
 extern std::int32_t native_screen_stopped_5ba518;
 extern GameController* current_game_controller;
 extern GameRandom progress_random;
-extern const float native_camera_min_z_56c8cc;
 
 std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
@@ -34,7 +33,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
         if (static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30)<
             static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20)+
             static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_24)) {
-            progress=native_camera_min_z_56c8cc;
+            progress=1.0f;
         } else {
             if (static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30)<
                 static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20)+

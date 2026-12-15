@@ -3,7 +3,6 @@
 
 namespace th20 {
 
-extern const float native_256;
 
 // Native AnimationFile+0x3C is the loaded byte-buffer sentinel. A loaded
 // file's SpriteData record is copied into the Animation's four UV corners,
@@ -26,8 +25,8 @@ std::int32_t AnimationFile::apply_sprite(Animation* animation,std::int32_t sprit
     animation->base.vector_70.y=sprite->extent_48;
     animation->base.matrix_3b8=identity_matrix;
     animation->base.matrix_3f8=identity_matrix;
-    animation->base.matrix_3b8.elements[0][0]=animation->base.vector_70.x/native_256;
-    animation->base.matrix_3b8.elements[1][1]=animation->base.vector_70.y/native_256;
+    animation->base.matrix_3b8.elements[0][0]=animation->base.vector_70.x/256.0f;
+    animation->base.matrix_3b8.elements[1][1]=animation->base.vector_70.y/256.0f;
     animation->base.matrix_3f8.elements[0][0]=
         (animation->base.vector_70.x/sprite->extent_20)*sprite->scale_50;
     animation->base.matrix_3f8.elements[1][1]=

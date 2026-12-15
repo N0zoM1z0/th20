@@ -3,7 +3,6 @@
 #include "DamageRegion.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-extern const float native_two;
 std::int32_t PlayerShot::update_growing_beam() {
     auto& movement=motion;
     movement.accelerate(0.1f);
@@ -18,7 +17,7 @@ std::int32_t PlayerShot::update_growing_beam() {
     if (region) {
         Vector3 position;
         Vector2 dimensions;
-        normalize_to_length(position,motion.motion_vector(),-length/native_two);
+        normalize_to_length(position,motion.motion_vector(),-length/2.0f);
         position+=motion.position_ref();
         region->set_position(position);
         region->set_angle(static_cast<float>(motion.angle_ref()));

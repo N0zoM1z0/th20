@@ -15,7 +15,9 @@ import argparse
 import importlib.util
 import json
 import struct
+import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import sys
 import tomllib
 from pathlib import Path
@@ -213,33 +215,40 @@ def main() -> int:
 
     failures = []
     if not args.no_build:
-        rebuild = stale("") & set(first_unit)
-        for source in sorted(rebuild):
-            print(f"rebuild {source}", flush=True)
-            result = subprocess.run([sys.executable, "scripts/build.py", "--unit", first_unit[source]],
-                                    cwd=ROOT, capture_output=True, text=True)
-            if result.returncode:
-                failures.append(source)
-                print(result.stdout[-2000:] + result.stderr[-2000:])
-                if not args.keep_going:
-                    return 1
-        for source in extra:
-            output = objects[source]
+        jobs = max(1, int(os.environ.get("TH20_COMPILER_SLOTS", "1")))
+        probe = load(ROOT / "scripts/project.py", "project")
+
+        def current(source: str, output: Path) -> bool:
             receipt = output.with_suffix(".receipt.json")
-            if output.is_file() and receipt.is_file():
-                inputs = json.loads(receipt.read_text()).get("inputs")
-                probe = load(ROOT / "scripts/project.py", "project")
-                if inputs == probe.source_fingerprint(ROOT / source):
-                    continue
+            if not (output.is_file() and receipt.is_file()):
+                return False
+            record = json.loads(receipt.read_text())
+            if record.get("inputs") != probe.source_fingerprint(ROOT / source):
+                return False
+            return all(Path(header).is_file() and probe.digest(Path(header)) == value
+                       for header, value in record.get("headers", {}).items())
+
+        tasks = []
+        for source in sorted(stale("") & set(first_unit)):
+            tasks.append((source, [sys.executable, "scripts/build.py", "--unit", first_unit[source]]))
+        for source in extra:
+            if not current(source, objects[source]):
+                tasks.append((source, [str(ROOT / "scripts/compile-probe.sh"), source,
+                                       str(objects[source].relative_to(ROOT)), *GAME_PROFILE]))
+
+        def run(task):
+            source, command = task
             print(f"compile {source}", flush=True)
-            result = subprocess.run([str(ROOT / "scripts/compile-probe.sh"), source,
-                                     str(output.relative_to(ROOT)), *GAME_PROFILE],
-                                    cwd=ROOT, capture_output=True, text=True)
-            if result.returncode:
-                failures.append(source)
-                print(result.stdout[-2000:] + result.stderr[-2000:])
-                if not args.keep_going:
-                    return 1
+            return source, subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+
+        with ThreadPoolExecutor(jobs) as pool:
+            for source, result in pool.map(run, tasks):
+                if result.returncode:
+                    failures.append(source)
+                    print(result.stdout[-2000:] + result.stderr[-2000:])
+        if failures and not args.keep_going:
+            print(f"failed: {failures}")
+            return 1
     missing = [s for s, o in objects.items() if not o.is_file()]
     if missing or failures:
         print(f"missing objects: {missing}\nfailed: {failures}")

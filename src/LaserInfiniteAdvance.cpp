@@ -7,7 +7,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
 
 std::int32_t LaserInfiniteInf::slot_18() {
     if (((flags >> 5) & 1u) != 0)
@@ -38,7 +37,7 @@ std::int32_t LaserInfiniteInf::slot_18() {
     if ((parameters.flags & 1u) != 0 && context->enemy_controller()->selected(0) != nullptr)
         position = context->enemy_controller()->selected(0)->position_ref();
     position += parameters.velocity * static_cast<float>(default_timer_clock);
-    if (parameters.radial_offset != native_zero_56e0e8) {
+    if (parameters.radial_offset != 0.0f) {
         Vector3 offset;
         polar(offset, angle, parameters.radial_offset);
         position.x += offset.x;

@@ -6,7 +6,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_zero_56e0e8;
 
 std::int32_t __fastcall StageResourceOwner::update_objects() {
     for (std::int32_t object_index = 0; object_index < file->object_count;
@@ -29,7 +28,7 @@ std::int32_t __fastcall StageResourceOwner::update_objects() {
             if (active_animations == 0)
                 object->flags &= ~StageResourceObjectRecord::has_active_animations_mask;
         }
-        if (object->parameters.rotation_y_velocity != native_zero_56e0e8 &&
+        if (object->parameters.rotation_y_velocity != 0.0f &&
             !state_flags.primary_rotation) {
             object->parameters.rotation_y = normalize_angle(
                 object->parameters.rotation_y + object->parameters.rotation_y_velocity);

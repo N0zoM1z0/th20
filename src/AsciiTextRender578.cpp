@@ -14,8 +14,6 @@
 #include <mutex>
 namespace th20 {
 extern const float native_text_sizes_56c768[];
-extern const float native_double_56c8d0;
-extern const float native_one;
 NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
  Animation* animation,
  std::int32_t layer,std::uint32_t color,std::int32_t font,
@@ -40,8 +38,8 @@ NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
     auto shadow=static_cast<std::int32_t>((animation->base.flags.word_04>>10)&1);
     std::int32_t x=static_cast<std::int32_t>(
         sprite->extent_4c -
-        ((glyph_width*native_double_56c8d0-native_one) *
-         static_cast<float>(std::strlen(formatted))) / native_double_56c8d0);
+        ((glyph_width*2.0f-1.0f) *
+         static_cast<float>(std::strlen(formatted))) / 2.0f);
     auto* texture=reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite(sprite->texture_id);
     return this->submit_text_44fff0(
        texture,sprite,x,layer,color,formatted,

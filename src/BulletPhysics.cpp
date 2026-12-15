@@ -10,7 +10,6 @@
 #include "MotionMath.hpp"
 
 namespace th20 {
-extern const float native_one;
 
 
 std::int32_t Bullet::update_physics() {
@@ -28,16 +27,16 @@ std::int32_t Bullet::update_physics() {
         scale = interpolation_474.sample();
         if (interpolation_474.duration_value() == 0) {
             command_flags.words.low &= ~0x400000u;
-            if (scale == native_one) flags.bits &= ~0x40u;
+            if (scale == 1.0f) flags.bits &= ~0x40u;
         }
     }
     switch (state) {
     case 2:
         position += velocity / 2.0f;
 reset_command_timers:
-        timer_4d8 = native_one;
-        timer_4e8 = native_one;
-        default_timer_clock.set(native_one);
+        timer_4d8 = 1.0f;
+        timer_4e8 = 1.0f;
+        default_timer_clock.set(1.0f);
         if (animation->variables().field_00 == 0) break;
         state = 1;
         [[fallthrough]];
@@ -85,15 +84,15 @@ command_loop:
         break;
     }
     case 3:
-        timer_4d8 = native_one;
-        timer_4e8 = native_one;
-        default_timer_clock.set(native_one);
+        timer_4d8 = 1.0f;
+        timer_4e8 = 1.0f;
+        default_timer_clock.set(1.0f);
         position += (velocity * static_cast<float>(default_timer_clock)) / 2.0f;
         break;
     case 4:
-        timer_4d8 = native_one;
-        timer_4e8 = native_one;
-        default_timer_clock.set(native_one);
+        timer_4d8 = 1.0f;
+        timer_4e8 = 1.0f;
+        default_timer_clock.set(1.0f);
         break;
     }
 after_motion:

@@ -9,7 +9,6 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern const float native_one;
 
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
@@ -44,8 +43,8 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
     }
     position += (velocity * static_cast<float>(default_timer_clock)) / 2.0f;
     state=4;
-    timer_4d8 = native_one;
-    timer_4e8 = native_one;
+    timer_4d8 = 1.0f;
+    timer_4e8 = 1.0f;
     timer_4f8=0;
     current_animation_pool->select_view(original_view);
     return 0;

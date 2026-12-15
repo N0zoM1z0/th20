@@ -13,8 +13,7 @@
 #include <mutex>
 #include <cstdint>
 namespace th20 {
-extern const float native_spawn_width_640, native_screen_rect_inner_width_384_56cda4;
-extern const float native_spawn_divisor_2, native_spawn_shift_16;
+extern const float native_screen_rect_inner_width_384_56cda4;
 extern const char native_spawn_bad_name_hint[];
 AnimationHandle AnimationFile::spawn(const char* expected_stem,std::int32_t script,
     const Vector3* position,float rotation,std::int32_t layer,
@@ -41,9 +40,9 @@ AnimationHandle AnimationFile::spawn(const char* expected_stem,std::int32_t scri
     if (position != nullptr || (flags&8u)!=0) {
         if ((flags&1u)!=0) {
             if (position) {
-                anim->vector_5bc.x=(native_spawn_width_640-native_screen_rect_inner_width_384_56cda4)/native_spawn_divisor_2
-                                    +native_screen_rect_inner_width_384_56cda4/native_spawn_divisor_2+position->x;
-                anim->vector_5bc.y=position->y+native_spawn_shift_16;
+                anim->vector_5bc.x=(6.4e+02f-native_screen_rect_inner_width_384_56cda4)/2.0f
+                                    +native_screen_rect_inner_width_384_56cda4/2.0f+position->x;
+                anim->vector_5bc.y=position->y+16.0f;
                 anim->vector_5bc.z=position->z;
             }
         } else {

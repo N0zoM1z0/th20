@@ -12,7 +12,6 @@
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
-extern const float native_five, native_four;
 std::int32_t NativeRibbonTrailGroup::update() {
     if (timer_30c.less_than(64)) {
         if (timer_30c.changed()) {
@@ -25,14 +24,14 @@ std::int32_t NativeRibbonTrailGroup::update() {
                     colors_208[index].channels.alpha=0;
                 }
             }
-            float radius = progress_random.unit()*native_five + native_four;
+            float radius = progress_random.unit()*5.0f + 4.0f;
             float direction=angle_308;
             Vector2* const point = &vertices_08[count];
             polar2(*point, direction, radius);
             if (count>0) {
                 (void)(vertices_08[count] += vertices_08[count-1]);
             }
-            angle_308=add_angles(angle_308,progress_random.radians()/native_five);
+            angle_308=add_angles(angle_308,progress_random.radians()/5.0f);
         }
     } else {
         return 1;

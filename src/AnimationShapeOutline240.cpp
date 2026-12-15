@@ -6,7 +6,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_one;
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43a1c0(
     float x, float y, float width, float height, float angle,
@@ -16,7 +15,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43a1c0(
         | (((color_first >> 24) >> 1) << 24);
     const std::uint32_t outline_second=(color_second & 0x00FFFFFFu)
         | (((color_second >> 24) >> 1) << 24);
-    draw_rect_439a00(x,y,width+native_one,height+native_one,angle,
+    draw_rect_439a00(x,y,width+1.0f,height+1.0f,angle,
                      outline_first,outline_second,horizontal_anchor,vertical_anchor);
     draw_rect_439a00(x,y,width,height,angle,
                      color_first,color_second,horizontal_anchor,vertical_anchor);

@@ -215,3 +215,38 @@ fixed. The bit-field reads (`flags.shutdown_request != 0`) emit the same
 shifts and masks as the word expressions. Relink: no member views remain
 (22 at the first link), aliases 147. PI result unchanged; a headless run
 reaches gameplay.
+
+### Pooled float constants as literals — 2026-12-15
+
+Question: are the extern `native_*` float and double constants (170 names)
+named objects in the original, or compiler literals?
+
+Observed: most of them resolve to MSVC literal-pool symbols
+(`__real@40000000` and similar). Several unrelated names point at one
+pooled constant: 0x0056C8D0 (2.0f) had six (`native_two`, `native_double`,
+`native_font_size`, `native_screen_half_2`, `native_camera_half_divisor`,
+`native_texture_nominal_scale`). Their names were address-based guesses,
+not semantics. A literal compiles to a reference to the same pooled
+constant, so the manifest relocation moves to the `__real@` symbol at the
+same address.
+
+Method: `.analysis/claude-literalize.py` replaced every constant in one
+source file, moved that file's relocations and replayed the file's units. It
+kept the file only when every unit stayed exact. A second pass split the
+rejected files by bisection over their constants; it was stopped early to
+save time, with 70 files still unprocessed.
+
+Result: 108 source files now use literals; 19 definitions lost their
+last user and were removed. Constants that stay named because the target
+needs them:
+- Call arguments where MSVC pushes a literal as an immediate but the
+  original loads the value from memory (`native_one`, `native_two`,
+  `native_pi` in the shape and ribbon dynamics). The original source used a
+  named value there.
+- `1.0 / 60.0`, which a literal pair constant-folds; the frame scheduler
+  keeps its named operands.
+- Every name used by a file whose bisection had not finished.
+
+Oracles: each kept file replayed exact on its own (all edits were private to
+the file). Relink: aliases 147 to 120; PI result unchanged; a headless run
+plays to Game Over normally.

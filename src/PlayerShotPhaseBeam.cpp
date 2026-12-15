@@ -9,7 +9,6 @@
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-extern const float beam_growth;
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle&);
 std::int32_t PlayerShot::update_phase_beam() {
@@ -31,7 +30,7 @@ std::int32_t PlayerShot::update_phase_beam() {
     if (field_9c==2) return 0;
     process_sound.set_effect_pan_at(20,context->player()->position_ref().x);
     if (extent.x<512.0f) {
-        extent.x+=beam_growth;
+        extent.x+=18.0f;
         auto* region=damage.resolve();
         if (region) region->set_length(extent.x);
     }

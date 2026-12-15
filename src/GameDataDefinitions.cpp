@@ -34,7 +34,6 @@ namespace th20 {
 // 0x0056C768
 extern const float native_text_sizes_56c768[16] = {8.0f, 10.0f, 12.0f, 14.0f, 16.0f, 18.0f, 20.0f, 22.0f, 24.0f, 30.0f, 32.0f, 16.0f, 12.0f, 16.0f, 20.0f, 24.0f};
 // 0x0056C8D4
-extern const float native_font_size_56c8d4 = 2.5f;
 // 0x0056CAAC
 extern const char native_snapshot_subdir_56caac[9] = "snapshot";
 // 0x0056CABC
@@ -88,7 +87,6 @@ extern const std::uint8_t native_polygon_type_marker_56ee68[] = "D:\\cygwin\\hom
 // 0x0056F610
 extern const char native_front_resource_error_56f610[] = "\x83" "f\x81[\x83^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n";
 // 0x0056FD30
-extern const float native_velocity_threshold = 9.99999975e-05f;
 // 0x0056FD68
 extern const float native_floor_margin = -64.0f;
 // 0x0056FD70
@@ -100,19 +98,14 @@ extern const double native_card_tick_seconds_56fe60 = 0.0167;
 // 0x0056FE68
 extern const double native_card_double_two_56fe68 = 2.0;
 // 0x0056FE78
-extern const float native_card_y_37_56fe78 = 37.0f;
 // 0x0056FE80
-extern const float native_card_x_266_56fe80 = 266.0f;
 // 0x0056FE84
-extern const float native_card_x_282_56fe84 = 282.0f;
 // 0x005704B4
 extern const char ecl_duplicate_file_format[] = "%s is skiped.\n";
 // 0x005704C4
 extern const char ecl_cached_file_format[] = "%s was loaded in 1P.\n";
 // 0x00570614
-extern const float native_frame_minimum_fps_570614 = 57.0f;
 // 0x00570618
-extern const float native_frame_maximum_fps_570618 = 65.0f;
 // 0x005706F8
 extern const char front_dialogue_allocator_label_5706f8[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\front.cpp:1199 MsgInf";
 // 0x00570B10
@@ -124,11 +117,9 @@ extern const char sound_command_name_571b14[] = "dummy";
 // 0x00571E48
 extern const char graphics_worker_close_message_571e48[] = "SyncCloseSubThread\n";
 // 0x00571EA0
-extern const float native_camera_max_z_571ea0 = 10000.0f;
 // 0x00571F5C
 extern const char trophy_load_failure[] = "\x89\xe6\x96\xca\x8d\\\x90\xac\x83" "f\x81[\x83^\x82\xaa\x8c\xa9\x82\xc2\x82\xa9\x82\xe8\x82\xdc\x82\xb9\x82\xf1\x81" "B\x83" "f\x81[\x83^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n";
 // 0x00573164
-extern const float native_boost_factor = 3.5999999046325684f;
 // 0x005739F8
 extern const float popup_bonus_line_step_5739f8 = 11.0f;
 // 0x005750A0

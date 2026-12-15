@@ -9,7 +9,6 @@
 
 namespace th20 {
 
-extern const float native_screen_half_2_56c8d0;
 
 std::int32_t LaserCurveInf::cancel_rectangle(
     const Vector3& rectangle_center, const Vector3& rectangle_size,
@@ -32,7 +31,7 @@ std::int32_t LaserCurveInf::cancel_rectangle(
 
     std::memset(segment_mask,0,parameters.count);
 
-    half_size=rectangle_size/native_screen_half_2_56c8d0;
+    half_size=rectangle_size/2.0f;
     lower_corner=rectangle_center-half_size;
     half_size=rectangle_center+half_size;
 

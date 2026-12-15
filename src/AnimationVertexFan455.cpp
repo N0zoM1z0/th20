@@ -8,7 +8,6 @@
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
-extern const float native_one;
 
 std::int32_t AnimationDrawDetailedOwner::draw_vertex_fan_43cb70(
     std::int32_t count, const Vector2* origin, const Vector2* points,
@@ -24,7 +23,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_vertex_fan_43cb70(
         current->position.x=points->x+origin->x;
         current->position.y=points->y+origin->y;
         current->position.z=0.0f;
-        current->reciprocal_w=native_one;
+        current->reciprocal_w=1.0f;
         current->color=*colors;
         current->position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
         current->position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;

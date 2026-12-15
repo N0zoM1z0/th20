@@ -5,7 +5,6 @@
 namespace th20 {
 
 extern const Vector3 native_curve_zero_velocity_571068;
-extern const float native_zero_56e0e8;
 
 std::int32_t LaserCurveInf::slot_18() {
     if (((flags >> 5) & 1u) != 0)
@@ -63,7 +62,7 @@ retry_commands:
         if (((flags >> 4) & 1u) == 0) {
             std::int32_t step = 0;
             for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
-                if (timer_48.fraction() - static_cast<float>(index) >= native_zero_56e0e8) {
+                if (timer_48.fraction() - static_cast<float>(index) >= 0.0f) {
                     path_state.evaluate_at(points[index].position, points[index].speed,
                         points[index].direction, points[index - 1].position,
                         points[index - 1].speed, points[index - 1].direction,

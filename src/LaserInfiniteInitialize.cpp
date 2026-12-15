@@ -9,8 +9,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
-extern const float native_screen_half_2_56c8d0;
 
 std::int32_t laser_infinite_animation_script_callback(Animation*, std::int32_t);
 void __fastcall set_animation_flag_byte_01_one(Animation*);
@@ -56,14 +54,14 @@ std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
     if (parameters.sound >= 0) process_sound.request_effect_at(parameters.sound, 0.0f);
 
     position = parameters.position;
-    if (parameters.radial_offset != native_zero_56e0e8) {
+    if (parameters.radial_offset != 0.0f) {
         Vector3 offset;
         polar(offset, parameters.angle, parameters.radial_offset);
         position.x += offset.x;
         position.y += offset.y;
     }
     field_74 = parameters.length;
-    speed = native_screen_half_2_56c8d0;
+    speed = 2.0f;
     field_7c = parameters.growth_speed;
     angle = parameters.angle;
     command_index = parameters.command_index;

@@ -13,7 +13,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_one;
 
 #if defined(_M_IX86)
 static_assert(sizeof(EnemyBounds)==0x10);
@@ -65,7 +64,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode7(Animation* animation)
         float depth=animation_depth(relative);
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             depth=(process_graphics.current_viewport->fog.near_distance-depth)/fog_range;
-            if (depth >= native_one) {
+            if (depth >= 1.0f) {
                 native_quad_vertices[i].color=process_graphics.current_viewport->fog.packed;
                 native_quad_vertices[i].channels.alpha=selected.channels.alpha;
             } else {
@@ -88,10 +87,10 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode7(Animation* animation)
         }
     }
     const auto result=render_quad(animation,2);
-    native_quad_vertices[3].reciprocal_w=native_one;
-    native_quad_vertices[2].reciprocal_w=native_one;
-    native_quad_vertices[1].reciprocal_w=native_one;
-    native_quad_vertices[0].reciprocal_w=native_one;
+    native_quad_vertices[3].reciprocal_w=1.0f;
+    native_quad_vertices[2].reciprocal_w=1.0f;
+    native_quad_vertices[1].reciprocal_w=1.0f;
+    native_quad_vertices[0].reciprocal_w=1.0f;
     return result;
 }
 } // namespace th20

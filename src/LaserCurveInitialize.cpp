@@ -12,9 +12,6 @@
 namespace th20 {
 
 extern const Vector3 native_curve_zero_velocity_571068;
-extern const float native_zero_56e0e8;
-extern const float native_one;
-extern const float native_curve_path_end_time_571790;
 void __fastcall set_animation_flag_byte_01_one(Animation* animation);
 
 std::int32_t LaserCurveInf::initialize_laser(const void* input) {
@@ -79,7 +76,7 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     std::memset(field_132c, 0, parameters.count * sizeof(SpriteTexturedVertex) * 2);
     std::memset(point_data, 0, parameters.count * sizeof(LaserCurvePathPoint));
     position = parameters.position;
-    if (parameters.radial_offset != native_zero_56e0e8) {
+    if (parameters.radial_offset != 0.0f) {
         Vector3 offset;
         polar(offset, parameters.angle, parameters.radial_offset);
         position.x += offset.x;
@@ -120,18 +117,18 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
         path_state.next = nullptr;
         path_state.field_30 = field_7c;
         path_state.angle_2c = angle;
-        polar(path_state.vector_14, angle, native_one);
+        polar(path_state.vector_14, angle, 1.0f);
         path_state.vector_14.z = 0.0f;
         path_state.field_10 = 0;
         path_state.field_08 = 0.0f;
         path_state.vector_20 = position;
-        path_state.field_0c = native_curve_path_end_time_571790;
+        path_state.field_0c = 999999.0f;
         command_index = parameters.command_index;
     }
     point_data[0].velocity = velocity;
     std::int32_t step = 0;
     for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
-        if (timer_48.fraction() - static_cast<float>(index) >= native_zero_56e0e8) {
+        if (timer_48.fraction() - static_cast<float>(index) >= 0.0f) {
             path_state.evaluate_at(point_data[index].position, point_data[index].speed,
                 point_data[index].direction, point_data[index - 1].position,
                 point_data[index - 1].speed, point_data[index - 1].direction,
@@ -148,8 +145,8 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     if (parameters.sound >= 0)
         process_sound.request_effect_at(parameters.sound, 0.0f);
     timer_38 = 0;
-    field_88_real = native_one;
-    field_84_real = native_one;
+    field_88_real = 1.0f;
+    field_84_real = 1.0f;
     field_6dc = parameters.count - 1;
     runtime_state_6d8 = static_cast<LaserRuntimeState*>(process_allocator->allocate_bytes(
         field_6dc * 0x3c,

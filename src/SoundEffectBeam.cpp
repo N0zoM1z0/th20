@@ -1,9 +1,8 @@
 #include "SoundInf.hpp"
 namespace th20 {
-extern const float sound_pan_scale,sound_pan_range;
 void SoundEffectChannel::set_pan(std::int32_t value) { buffer->SetPan(value); }
 void SoundInf::set_effect_pan_at(std::int32_t id,float position) {
-    const auto pan=static_cast<std::int32_t>(position*sound_pan_scale/sound_pan_range);
+    const auto pan=static_cast<std::int32_t>(position*1e+03f/192.0f);
     auto& channels=effects;
     channels[id].set_pan(pan);
 }

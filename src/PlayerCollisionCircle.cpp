@@ -10,10 +10,6 @@
 
 namespace th20 {
 extern FrontInf* process_front;
-extern const float native_radius_hundred;
-extern const float native_boost_factor;
-extern const float native_radius_margin_divisor;
-extern const float native_radius_margin_minimum;
 
 std::int32_t PlayerRecord::collision_radius_multiplier() {
     field_e8 = std::clamp(field_e8, 0, 100);
@@ -38,13 +34,13 @@ std::int32_t PlayerInf::collision_circle(const Vector3& bullet_position,
         radius = collision_bounds.normal_radius;
     }
     float adjusted = radius;
-    adjusted = static_cast<float>(context->player_record()->collision_radius_multiplier()) * adjusted / native_radius_hundred;
+    adjusted = static_cast<float>(context->player_record()->collision_radius_multiplier()) * adjusted / 1e+02f;
     if (collision_expansion_enabled() != 0) {
-        adjusted = collision_expansion * native_boost_factor * adjusted;
+        adjusted = collision_expansion * 3.6f * adjusted;
     }
     if (squared_distance >= adjusted * adjusted + bullet_radius * bullet_radius) {
-        float margin = bullet_radius / native_radius_margin_divisor;
-        if (margin < native_radius_margin_minimum) margin = native_radius_margin_minimum;
+        float margin = bullet_radius / 2.5f;
+        if (margin < 4e+01f) margin = 4e+01f;
         if (squared_distance >= (adjusted + margin) * (adjusted + margin) + bullet_radius * bullet_radius) return 0;
         return 2;
     }

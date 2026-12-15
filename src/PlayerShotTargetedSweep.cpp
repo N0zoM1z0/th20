@@ -1,7 +1,6 @@
 #include "PlayerStorage.hpp"
 #include "EnemyController.hpp"
 namespace th20 {
-extern const float native_negative_pi;
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
 std::int32_t PlayerShot::update_targeted_sweep() {
     if (field_9c==2) return 0;
@@ -37,7 +36,7 @@ std::int32_t PlayerShot::update_targeted_sweep() {
         auto& clock=secondary_timer_ref();
         if (clock.equals(4)) {
             if (motion.position_x()>vector_100.x) {
-                auto& movement=motion; movement.set_angle(native_negative_pi);
+                auto& movement=motion; movement.set_angle((-3.1415927f));
             } else {
                 auto& movement=motion; movement.set_angle(0.0f);
             }

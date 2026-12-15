@@ -5,7 +5,6 @@
 #include "WeaponStoneInfo.hpp"
 
 namespace th20 {
-extern const float native_two;
 
 int __cdecl apply_shot_hit(DamageRegion* region, const Vector3& position,
                            const Vector2* size, float direction, float radius) {
@@ -22,7 +21,7 @@ int __cdecl apply_single_damage(DamageRegion* region, const Vector3& position,
                                 const Vector2*, float, float) {
     PlayerShot* shot = region->player_shot();
     Vector3 contact = region->position() + position;
-    contact /= native_two;
+    contact /= 2.0f;
     contact.z = 0.0f;
     int damage = shot->field_ac;
     shot->field_ac = 1;
@@ -97,7 +96,7 @@ int HitCtrlInf::query_damage(const Vector3& position, const Vector2* bounds, flo
                 auto* enemy = context->enemy_controller()->find(target.get());
                 if (enemy) {
                     Vector3 reward_position = region->motion.position_ref() - position;
-                    reward_position /= native_two;
+                    reward_position /= 2.0f;
                     reward_position += position;
                     weapon_stone_info(0)->record_damage(&reward_position,
                         !enemy->reward_multiplier_enabled() ? total : total * 10, 13);

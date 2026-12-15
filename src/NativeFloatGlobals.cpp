@@ -17,7 +17,6 @@ extern const float native_three = 3.0f;
 extern const float native_card_y_edge_96_56fe7c = 96.0f;
 extern const float native_laser_enemy_sprite_scale_571788 = 0.75f;
 extern const float native_laser_weight_speed_high_56f7a8 = 12.0f;
-extern const float native_curve_path_end_time_571790 = 999999.0f;
 extern const float native_ten_56e734 = 10.0f;
 extern const float native_six_56f00c = 6.0f;
 extern const float native_zero_56e0e8 = 0.0f;
@@ -36,17 +35,8 @@ extern const float native_screen_height_128_56cd98 = 128.0f;
 extern const float native_screen_rect_inner_width_384_56cda4 = playfield::width;
 extern const float native_screen_height_448_56d7c0 = playfield::height;
 extern const float native_viewport_near_56f280 = 30.0f;
-extern const float native_viewport_far_571e9c = 8000.0f;
 // Native Bullet/ECL selector boundaries recovered from original PE operands.
 // These names remain independent symbols even when numeric values coincide.
-extern const float native_990 = 990.0f;
-extern const float native_minus_990 = -990.0f;
-extern const float native_selector_min = -999990.0f;
-extern const float native_selector_player_lo = 999990.0f;
-extern const float native_selector_player_hi = 1999990.0f;
-extern const float native_selector_wobble_lo = 2999990.0f;
-extern const float native_selector_wobble_hi = 3999990.0f;
-extern const float native_selector_random_hi = 4999990.0f;
 extern const float native_pi = 3.1415927410125732f;
 
 } // namespace th20

@@ -13,8 +13,6 @@
 
 namespace th20 {
 extern GameController* current_game_controller;
-extern const float native_screen_alpha_128_56cd98;
-extern const float native_twenty_four_56f7b4;
 
 std::int32_t WeaponStoneInfo::update_main() {
     if (current_game_controller!=nullptr &&
@@ -32,7 +30,7 @@ std::int32_t WeaponStoneInfo::update_main() {
             player_record(0)->field_0c_value()==7) ? false : true;
         if (phase==2) {
             if (weapon_28->end_phase()==0) {
-                radius=native_screen_alpha_128_56cd98;
+                radius=128.0f;
                 if (allow_cancellation) timer_64=60;
                 goto phase_complete;
             }
@@ -51,7 +49,7 @@ std::int32_t WeaponStoneInfo::update_main() {
                 if (player_record(0)->field_0c_value()==6)
                     allow_cancellation=false;
                 if (allow_cancellation) timer_64=4;
-                radius=native_twenty_four_56f7b4;
+                radius=24.0f;
 
             phase_complete:
 

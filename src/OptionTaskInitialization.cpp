@@ -4,7 +4,6 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern const float native_one;
 
 std::int32_t option_update_callback(void* option) {
     return static_cast<OptionTaskInf*>(option)->update();
@@ -42,10 +41,10 @@ void OptionTaskInf::apply_volume() {
     process_sound.effect_level = static_cast<std::int8_t>(process_graphics.configuration.value_7f);
     float scale = static_cast<float>(process_sound.music_level) / 100.0f;
     if (process_sound.effect_level != 0) {
-        scale = native_one - scale;
+        scale = 1.0f - scale;
         scale *= scale;
         scale *= scale;
-        scale = native_one - scale;
+        scale = 1.0f - scale;
         process_sound.music_directsound_volume = static_cast<int>(5000.0f * scale) - 5000;
     } else {
         process_sound.music_directsound_volume = -10000;

@@ -13,7 +13,7 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_two, native_screen_height_448_56d7c0, native_128, native_negative_128, native_256, native_negative_256;
+extern const float native_screen_height_448_56d7c0;
 std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animation) {
     // Original order constructs the projection value at [ebp-0x80]
     // before the 64B rotation matrix at [ebp-0xC0].
@@ -45,8 +45,8 @@ std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animati
     transformed = *reinterpret_cast<TransformMatrix*>(&animation->matrix_57c);
     transformed.elements[3][0] += animation->vector_5bc.x + animation->base.vector_2c.x + animation->base.vector_484.x;
     if (animation->base.flags.bits_0b.viewport_placement_mode && !animation->parent_55c) {
-        transformed.elements[3][0] += static_cast<float>(window_state.scaled_width)/native_two;
-        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/native_two;
+        transformed.elements[3][0] += static_cast<float>(window_state.scaled_width)/2.0f;
+        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/2.0f;
     }
     transformed.elements[3][1] += animation->vector_5bc.y + animation->base.vector_2c.y + animation->base.vector_484.y;
     transformed.elements[3][2] = animation->base.vector_2c.z + animation->vector_5bc.z + animation->base.vector_484.z;
@@ -63,14 +63,14 @@ std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animati
     default:
     case 1:
         corners[2].x=0.0f; corners[0].x=0.0f;
-        corners[3].x=native_256; corners[1].x=native_256;
+        corners[3].x=256.0f; corners[1].x=256.0f;
         break;
     case 0:
-        corners[2].x=native_negative_128; corners[0].x=native_negative_128;
-        corners[3].x=native_128; corners[1].x=native_128;
+        corners[2].x=(-128.0f); corners[0].x=(-128.0f);
+        corners[3].x=128.0f; corners[1].x=128.0f;
         break;
     case 2:
-        corners[2].x=native_negative_256; corners[0].x=native_negative_256;
+        corners[2].x=(-256.0f); corners[0].x=(-256.0f);
         corners[3].x=0.0f; corners[1].x=0.0f;
         break;
     }
@@ -78,14 +78,14 @@ std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animati
     default:
     case 1:
         corners[1].y=0.0f; corners[0].y=0.0f;
-        corners[3].y=native_256; corners[2].y=native_256;
+        corners[3].y=256.0f; corners[2].y=256.0f;
         break;
     case 0:
-        corners[1].y=native_negative_128; corners[0].y=native_negative_128;
-        corners[3].y=native_128; corners[2].y=native_128;
+        corners[1].y=(-128.0f); corners[0].y=(-128.0f);
+        corners[3].y=128.0f; corners[2].y=128.0f;
         break;
     case 2:
-        corners[1].y=native_negative_256; corners[0].y=native_negative_256;
+        corners[1].y=(-256.0f); corners[0].y=(-256.0f);
         corners[3].y=0.0f; corners[2].y=0.0f;
         break;
     }

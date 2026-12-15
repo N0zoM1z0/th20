@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Serial, hash-attested x86 MSVC compilation with explicit flags and receipts."""
+"""Hash-attested x86 MSVC compilation with explicit flags and receipts.
+
+Serial by default; TH20_COMPILER_SLOTS allows that many concurrent compiles."""
 import fcntl
 
 from shared_runtime import command as shared_command
@@ -11,6 +13,24 @@ import subprocess
 import sys
 
 from project import ROOT, attest_compiler, digest, load_manifest, source_fingerprint, toolchain_paths
+
+
+def acquire_compiler_slot():
+    """Hold one of TH20_COMPILER_SLOTS compiler slots (default 1: serial).
+
+    A caller that finds every slot busy fails at once, as the single
+    serial lock always did; parallel drivers keep their own job count at or
+    below the slot count."""
+    slots = int(os.environ.get("TH20_COMPILER_SLOTS", "1"))
+    for index in range(max(slots, 1)):
+        name = ".tools/compiler.lock" if index == 0 else f".tools/compiler.lock.{index}"
+        gate = (ROOT / name).open("a+")
+        try:
+            fcntl.flock(gate, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return gate
+        except BlockingIOError:
+            gate.close()
+    raise BlockingIOError(11, "all compiler slots are busy")
 
 
 def wine_path(path):
@@ -71,8 +91,7 @@ def compile_probe(source, output, profile):
     lock, vc = attest_compiler()
     output.parent.mkdir(parents=True, exist_ok=True)
     receipt = output.with_suffix(".receipt.json")
-    with (ROOT / ".tools/compiler.lock").open("a+") as gate:
-        fcntl.flock(gate, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with acquire_compiler_slot() as gate:
         output.unlink(missing_ok=True)
         receipt.unlink(missing_ok=True)
         inputs = source_fingerprint(source)

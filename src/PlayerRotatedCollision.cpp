@@ -9,8 +9,6 @@
 
 namespace th20 {
 extern FrontInf* process_front;
-extern const float native_radius_hundred;
-extern const float native_rotated_graze_margin;
 
 } // namespace th20
 
@@ -25,10 +23,10 @@ std::int32_t PlayerInf::collision_rectangle_circle(const Vector3& source,
     if (focused_mode()) selected_radius=collision_bounds.focus_radius;
     else selected_radius=collision_bounds.normal_radius;
     float radius = selected_radius;
-    radius=static_cast<float>(context->player_record()->collision_radius_multiplier())*radius/native_radius_hundred;
+    radius=static_cast<float>(context->player_record()->collision_radius_multiplier())*radius/1e+02f;
     float graze_radius;
-    if (focused_mode()) graze_radius=collision_bounds.focus_radius+native_rotated_graze_margin;
-    else graze_radius=collision_bounds.normal_radius+native_rotated_graze_margin;
+    if (focused_mode()) graze_radius=collision_bounds.focus_radius+3e+01f;
+    else graze_radius=collision_bounds.normal_radius+3e+01f;
     if (!geometry::rectangle_circle(bullet_position.x,bullet_position.y,angle,height,width,
                                     position_ref().x,position_ref().y,graze_radius)) return 0;
     if (!geometry::rectangle_circle(bullet_position.x,bullet_position.y,angle,height,width,

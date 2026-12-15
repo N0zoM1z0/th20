@@ -4,8 +4,6 @@
 
 namespace th20 {
 
-extern const float native_speed_override_threshold;
-extern const float native_one;
 
 void LaserCurvePathState::evaluate_step(
     Vector3& output, float& speed, float& direction,
@@ -17,7 +15,7 @@ void LaserCurvePathState::evaluate_step(
         direction = static_cast<float>(angle_2c);
         break;
     case 1:
-        if (native_speed_override_threshold > field_38) {
+        if ((-9.9e+02f) > field_38) {
             output = input - vector_14 * (input_speed - field_34);
             speed = field_30 - field_34;
             direction = input_direction;
@@ -42,7 +40,7 @@ void LaserCurvePathState::evaluate_step(
         speed = input_speed - field_34;
         direction = normalize_angle(input_direction - field_38);
         polar(step, direction, speed);
-        output = output - step * (native_one - time + floor_scalar(time));
+        output = output - step * (1.0f - time + floor_scalar(time));
         break;
     }
     }

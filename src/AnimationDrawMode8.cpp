@@ -19,7 +19,6 @@ std::uint32_t __fastcall animation_draw_enabled(Animation*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t,std::uint8_t);
-extern const float native_one, native_zero_56e0e8, native_half;
 struct NativeMode8MatrixView { D3DXMATRIX* data(); };
 struct NativeMode8RotationBits { std::uint8_t low2:2; std::uint8_t mode:3; std::uint8_t high3:3; };
 union Mode8PackedColor { std::uint32_t word; AnimationColorChannels lanes; };
@@ -56,8 +55,8 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
             animation->matrix_57c.elements[0][0]*=window_state.scale;
             animation->matrix_57c.elements[1][1]*=window_state.scale;
         } else if (animation->base.flags.scale_mode==2 || animation->base.flags.scale_mode==6) {
-            animation->matrix_57c.elements[0][0]*=window_state.scale*native_half;
-            animation->matrix_57c.elements[1][1]*=window_state.scale*native_half;
+            animation->matrix_57c.elements[0][0]*=window_state.scale*0.5f;
+            animation->matrix_57c.elements[1][1]*=window_state.scale*0.5f;
         }
         Vector3 angles=animation->rotation_sum();
         switch (reinterpret_cast<const NativeMode8RotationBits*>(&animation->base.flags.field_0a)->mode) {
@@ -131,9 +130,9 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
             reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)));
     }
 
-    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)!=sprite || animation->base.field_78!=native_zero_56e0e8 ||
-        animation->base.field_7c!=native_zero_56e0e8 ||
-        animation->base.vector_68.x!=native_one || animation->base.vector_68.y!=native_one) {
+    if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)!=sprite || animation->base.field_78!=0.0f ||
+        animation->base.field_7c!=0.0f ||
+        animation->base.vector_68.x!=1.0f || animation->base.vector_68.y!=1.0f) {
         (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->cached_sprite)=sprite;
         texture=*reinterpret_cast<const Matrix4*>(reinterpret_cast<NativeMode8MatrixView*>(&animation->base.matrix_3f8)->data());
         texture.elements[2][0]=animation->base.vectors_378[0].x+animation->base.field_78;

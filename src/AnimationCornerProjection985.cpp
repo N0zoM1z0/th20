@@ -9,7 +9,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_half;
 
 void NativeAnimationCornerProjector::project_corners_43eb40(
         Animation* animation, Vector3* a, Vector3* b, Vector3* c, Vector3* d) {
@@ -28,8 +27,8 @@ void NativeAnimationCornerProjector::project_corners_43eb40(
         scale_x=scale_x*window_state.scale;
         scale_y=scale_y*window_state.scale;
     } else if (animation->base.flags.scale_mode==2 || animation->base.flags.scale_mode==6) {
-        scale_x=window_state.scale*native_half*scale_x;
-        scale_y=window_state.scale*native_half*scale_y;
+        scale_x=window_state.scale*0.5f*scale_x;
+        scale_y=window_state.scale*0.5f*scale_y;
     }
     a->x=(x_offsets[0]*animation->base.vector_70.x-offset_x)*sprite->field_2c*scale_x;
     a->y=(y_offsets[0]*animation->base.vector_70.y-offset_y)*sprite->field_30*scale_y;

@@ -16,11 +16,6 @@
 
 namespace th20 {
 
-extern const float native_minus_999;
-extern const float native_selector_min;
-extern const float native_selector_player_lo;
-extern const float native_zero_56e0e8;
-extern const float native_curve_path_end_time_571790;
 
 void __fastcall set_animation_flag_byte_01_zero(Animation*);
 void __fastcall set_animation_flag_byte_01_one(Animation*);
@@ -69,9 +64,9 @@ void LaserCurveInf::slot_08() {
                 path->vector_20.z = 0.0f;
                 polar(path->vector_14, static_cast<float>(path->angle_2c), 1.0f);
                 path->vector_14.z = 0.0f;
-                path->field_0c = native_curve_path_end_time_571790;
+                path->field_0c = 999999.0f;
             } else {
-                path->field_0c = native_curve_path_end_time_571790;
+                path->field_0c = 999999.0f;
             }
             ++command_index;
             continue;
@@ -99,9 +94,9 @@ void LaserCurveInf::slot_08() {
                 path->vector_20.z = 0.0f;
                 polar(path->vector_14, static_cast<float>(path->angle_2c), 1.0f);
                 path->vector_14.z = 0.0f;
-                path->field_0c = native_curve_path_end_time_571790;
+                path->field_0c = 999999.0f;
             } else {
-                path->field_0c = native_curve_path_end_time_571790;
+                path->field_0c = 999999.0f;
             }
             break;
         }
@@ -110,7 +105,7 @@ void LaserCurveInf::slot_08() {
             active_command_words.low |= 0x10;
             commands.at(3).scalar_14 = command->operand_00;
             commands.at(3).scalar_10 =
-                command->operand_04 > native_minus_999 ? command->operand_04 : field_7c;
+                command->operand_04 > (-999.0f) ? command->operand_04 : field_7c;
             commands.at(3).timer = 0;
             commands.at(3).word_30 = command->operand_10_word;
             commands.at(3).word_34 = command->operand_14_word;
@@ -121,7 +116,7 @@ void LaserCurveInf::slot_08() {
         case 6:
             if (command->operand_10 > 0) {
                 active_command_words.low |= 0x40;
-                if (command->operand_00 >= native_zero_56e0e8)
+                if (command->operand_00 >= 0.0f)
                     commands.at(4).scalar_10 = command->operand_00;
                 else
                     commands.at(4).scalar_10 = field_7c;
@@ -184,12 +179,12 @@ void LaserCurveInf::slot_08() {
             spawn.count = static_cast<std::int16_t>(command->operand_18_word);
             spawn.rows = static_cast<std::int16_t>(command->operand_1c_word);
 
-            spawn.angle = native_selector_min >= command->operand_00
+            spawn.angle = (-9.9999e+05f) >= command->operand_00
                 ? angle
-                : (command->operand_00 >= native_selector_player_lo
+                : (command->operand_00 >= 9.9999e+05f
                     ? context->player()->direction_to(position) : command->operand_00);
             spawn.angle_step = command->operand_04;
-            spawn.speed = native_selector_min >= command->operand_08
+            spawn.speed = (-9.9999e+05f) >= command->operand_08
                 ? field_7c : command->operand_08;
             spawn.speed_step = command->operand_0c;
 

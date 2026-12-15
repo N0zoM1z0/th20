@@ -9,9 +9,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
-extern const float native_0_01;
-extern const float native_one;
 
 std::int32_t laser_infinite_animation_script_callback(Animation*, std::int32_t);
 void __fastcall set_animation_flag_byte_01_one(Animation*);
@@ -70,7 +67,7 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
     timer_38 = 0;
     timer_48 = 0;
     position = parameters.position;
-    if (parameters.radial_offset != native_zero_56e0e8) {
+    if (parameters.radial_offset != 0.0f) {
         Vector3 offset;
         polar(offset, parameters.angle, parameters.radial_offset);
         position.x += offset.x;
@@ -81,13 +78,13 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
     field_7c = parameters.speed;
     angle = parameters.angle;
     if (field_74 > parameters.length)
-        field_80 = native_0_01;
+        field_80 = 0.01f;
     else
         field_80 = 0.0f;
     polar(velocity, angle, field_7c);
     command_index = parameters.command_index;
-    field_88_real = native_one;
-    field_84_real = native_one;
+    field_88_real = 1.0f;
+    field_84_real = 1.0f;
     runtime_state_6d8 = process_allocator->allocate_object<LaserRuntimeState>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:551 LaserHitDataInf");
     field_6dc = 1;

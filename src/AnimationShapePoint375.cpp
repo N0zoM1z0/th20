@@ -9,7 +9,6 @@
 #include <cstdint>
 namespace th20 {
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
-extern const float native_one;
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43d830(
         float x,float y,std::uint32_t color) {
@@ -22,7 +21,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43d830(
     vertex[0].position.x=x+static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
     vertex[0].position.y=y+static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
     vertex[0].position.z=0.0f;
-    vertex[0].reciprocal_w=native_one;
+    vertex[0].reciprocal_w=1.0f;
     vertex[0].color=color;
     graphics_disable_depth_writes(&process_graphics);
     static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_6000e0e=1;

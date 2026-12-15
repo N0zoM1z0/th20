@@ -3,11 +3,9 @@
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-extern const float native_five;
-extern const float native_sixteen;
 std::int32_t Bullet::advance_command0() {
     if (commands.at(0).timer.at_most(16)) {
-        float remaining = native_five - commands.at(0).timer.fraction() * native_five / native_sixteen;
+        float remaining = 5.0f - commands.at(0).timer.fraction() * 5.0f / 16.0f;
         float length = remaining + speed;
         float direction = static_cast<float>(angle);
         polar(velocity, direction, length);

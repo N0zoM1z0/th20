@@ -2,10 +2,9 @@
 #include "CollisionGeometry.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-extern const float native_0_01;
 void normalize_vector3_45cf10(Vector3& output, const Vector3& input) {
     float magnitude=scalar_math::square_root(input.x*input.x + input.y*input.y + input.z*input.z);
-    if (geometry::absolute(magnitude) < native_0_01) {
+    if (geometry::absolute(magnitude) < 0.01f) {
         output = input;
     } else {
         output.x = input.x / magnitude;

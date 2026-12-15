@@ -5,7 +5,6 @@
 #include "Player.hpp"
 
 namespace th20 {
-extern const float native_32;
 
 std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
     LaserRuntimeState* record = runtime_state_6d8;
@@ -30,7 +29,7 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
         if (selection.collision == 2)
             player_position = context->player()->position_ref();
         if (selection.collision == 1) {
-            Vector3 size(native_32, native_32, 0.0f);
+            Vector3 size(32.0f, 32.0f, 0.0f);
             cancel_rectangle(context->player()->position_ref(), size, 0.0f, 0, 1);
         } else if (selection.collision == 2 && found_graze == 0) {
             found_graze = 1;

@@ -22,7 +22,6 @@ float __fastcall animation_inherited_aux_scale_x(Animation*);
 std::int32_t __fastcall graphics_enable_fog(Graphics*);
 std::int32_t __fastcall graphics_disable_fog(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
-extern const float native_two;
 
 // Keep the width-half expression in the renderer argument phase. MSVC's
 // inline expansion preserves the native scale-first, width-second order.
@@ -31,28 +30,28 @@ static __forceinline std::int32_t draw_shape_43c780_with_expanded_width(
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43c780(position.x, position.y, scale,
-        width + (height / native_two), height, angle, count, color0, color1);
+        width + (height / 2.0f), height, angle, count, color0, color1);
 }
 static __forceinline std::int32_t draw_shape_43c780_with_reduced_width(
         AnimationDrawDetailedOwner* renderer, const Vector3& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43c780(position.x, position.y, scale,
-        width - (height / native_two), height, angle, count, color0, color1);
+        width - (height / 2.0f), height, angle, count, color0, color1);
 }
 static __forceinline std::int32_t draw_shape_43df30_with_expanded_width(
         AnimationDrawDetailedOwner* renderer, const Vector3& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43df30(position.x, position.y,
-        width + (height / native_two), scale, height, angle, count, color0, color1);
+        width + (height / 2.0f), scale, height, angle, count, color0, color1);
 }
 static __forceinline std::int32_t draw_shape_43df30_with_reduced_width(
         AnimationDrawDetailedOwner* renderer, const Vector3& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43df30(position.x, position.y,
-        width - (height / native_two), scale, height, angle, count, color0, color1);
+        width - (height / 2.0f), scale, height, angle, count, color0, color1);
 }
 
 #if defined(_M_IX86)
@@ -221,16 +220,16 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43a750((position.x),(position.y),width,height,(animation->base.variables.rounded_shape_radius),angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation));
         break;
     case 39:
-        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43ab20((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*native_two,height-(animation->base.variables.ring_center_radius)*native_two,
+        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43ab20((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*2.0f,height-(animation->base.variables.ring_center_radius)*2.0f,
                                      (animation->base.variables.ring_center_radius),(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation),animation_draw_color_494(animation));
         break;
     case 40:
-        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43ab20((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*native_two,height-(animation->base.variables.ring_center_radius)*native_two,
-                                     (animation->base.variables.ring_center_radius) + (animation->base.variables.ring_thickness) / native_two,(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation),animation_draw_color_494(animation));
+        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43ab20((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*2.0f,height-(animation->base.variables.ring_center_radius)*2.0f,
+                                     (animation->base.variables.ring_center_radius) + (animation->base.variables.ring_thickness) / 2.0f,(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation),animation_draw_color_494(animation));
         break;
     case 41:
-        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43ab20((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*native_two,height-(animation->base.variables.ring_center_radius)*native_two,
-                                     (animation->base.variables.ring_center_radius) - (animation->base.variables.ring_thickness) / native_two,(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation),animation_draw_color_494(animation));
+        reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43ab20((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*2.0f,height-(animation->base.variables.ring_center_radius)*2.0f,
+                                     (animation->base.variables.ring_center_radius) - (animation->base.variables.ring_thickness) / 2.0f,(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color_490(animation),animation_draw_color_494(animation));
         break;
     case 28:
         // horizontal_anchor/vertical_anchor are the horizontal/vertical 0..2 anchor indices.
@@ -259,7 +258,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         const auto quad_count=animation->base.variables.draw_shape_count;
         draw_shape_43c780_with_expanded_width(
             reinterpret_cast<AnimationDrawDetailedOwner*>(this),position,
-            animation_inherited_aux_scale_x(animation)+(height/native_two),
+            animation_inherited_aux_scale_x(animation)+(height/2.0f),
             width,height,angle,quad_count,first_color,second_color);
         break;
     }
@@ -270,7 +269,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         const auto quad_count=animation->base.variables.draw_shape_count;
         draw_shape_43c780_with_reduced_width(
             reinterpret_cast<AnimationDrawDetailedOwner*>(this),position,
-            animation_inherited_aux_scale_x(animation)-(height/native_two),
+            animation_inherited_aux_scale_x(animation)-(height/2.0f),
             width,height,angle,quad_count,first_color,second_color);
         break;
     }
@@ -287,7 +286,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         const auto first_color=animation_draw_color_490(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
         reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43be80(
-            position.x,position.y,width + (height/native_two),height,angle,
+            position.x,position.y,width + (height/2.0f),height,angle,
             quad_count,first_color,second_color);
         break;
     }
@@ -296,7 +295,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         const auto first_color=animation_draw_color_490(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
         reinterpret_cast<AnimationDrawDetailedOwner*>(this)->draw_shape_43be80(
-            position.x,position.y,width - (height/native_two),height,angle,
+            position.x,position.y,width - (height/2.0f),height,angle,
             quad_count,first_color,second_color);
         break;
     }
@@ -318,7 +317,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         const auto quad_count=animation->base.variables.draw_shape_count;
         draw_shape_43df30_with_expanded_width(
             reinterpret_cast<AnimationDrawDetailedOwner*>(this),position,
-            animation_inherited_aux_scale_x(animation)+(height/native_two),
+            animation_inherited_aux_scale_x(animation)+(height/2.0f),
             width,height,angle,quad_count,primary_color,secondary_color);
         break;
     }
@@ -328,7 +327,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
         const auto quad_count=animation->base.variables.draw_shape_count;
         draw_shape_43df30_with_reduced_width(
             reinterpret_cast<AnimationDrawDetailedOwner*>(this),position,
-            animation_inherited_aux_scale_x(animation)-(height/native_two),
+            animation_inherited_aux_scale_x(animation)-(height/2.0f),
             width,height,angle,quad_count,primary_color,secondary_color);
         break;
     }

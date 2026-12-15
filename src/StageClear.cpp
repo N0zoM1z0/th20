@@ -51,7 +51,6 @@ void* native_scene_task_5c6114;
 void release_scene_task_4217c0(void* task);
 StageClearInf* create_stage_clear(std::int32_t kind);
 void format_grouped_score(char* buffer, std::int32_t capacity, std::int64_t score);
-extern const float native_two;
 extern InputButtonState* process_input_views[4];
 } // namespace th20
 
@@ -187,7 +186,7 @@ std::int32_t StageClearInf::update() {
             { panel_handle.retire(); }
             state = 6;
             { age = 0; }
-            process_graphics.fade_music(native_two);
+            process_graphics.fade_music(2.0f);
             break;
         }
         break;

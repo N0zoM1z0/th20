@@ -13,7 +13,6 @@
 namespace th20 {
 void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
-extern const float native_half, native_one;
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43cd40(
        float x,float y,float width,float angle,
@@ -35,8 +34,8 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43cd40(
         anchors_x[1]=width;
         break;
     case 0:
-        anchors_x[0]=-width*native_half;
-        anchors_x[1]=width*native_half;
+        anchors_x[0]=-width*0.5f;
+        anchors_x[1]=width*0.5f;
         break;
     case 2:
         anchors_x[0]=-width;
@@ -56,11 +55,11 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43cd40(
     vertices[0].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
     vertices[1].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
     vertices[1].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
-    vertices[4].reciprocal_w=native_one;
-    vertices[3].reciprocal_w=native_one;
-    vertices[2].reciprocal_w=native_one;
-    vertices[1].reciprocal_w=native_one;
-    vertices[0].reciprocal_w=native_one;
+    vertices[4].reciprocal_w=1.0f;
+    vertices[3].reciprocal_w=1.0f;
+    vertices[2].reciprocal_w=1.0f;
+    vertices[1].reciprocal_w=1.0f;
+    vertices[0].reciprocal_w=1.0f;
     vertices[0].color=color_first;
     vertices[1].color=color_second;
     graphics_disable_depth_writes(&process_graphics);

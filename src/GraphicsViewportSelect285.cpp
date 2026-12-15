@@ -7,8 +7,6 @@
 #include <cstring>
 
 namespace th20 {
-extern const float native_viewport_near_56f280;
-extern const float native_viewport_far_571e9c;
 void normalize_vector3_45cf10(Vector3& output, const Vector3& input);
 
 void cross_vector3(Vector3& output, const Vector3& left, const Vector3& right) {
@@ -32,7 +30,7 @@ void NativeGraphicsModeAction::recompute_view_4d9f60(ViewportState* state) {
         reinterpret_cast<D3DXMATRIX*>(&state->projection), state->field_of_view,
         static_cast<float>(state->viewport.width) /
             static_cast<float>(state->viewport.height),
-        native_viewport_near_56f280, native_viewport_far_571e9c);
+        3e+01f, 8e+03f);
 
     process_graphics.get_device()->SetTransform(D3DTS_VIEW,
         reinterpret_cast<const D3DMATRIX*>(&state->view));

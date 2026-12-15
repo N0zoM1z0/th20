@@ -9,7 +9,6 @@ extern const char* keyconfig_pad_labels[6];
 extern const char* keyconfig_keyboard_labels[9];
 extern const char* keyconfig_pad_help[6];
 extern const char* keyconfig_keyboard_help[9];
-extern const float native_one;
 const char* input_button_name(std::int32_t kind, std::int32_t index);
 void style_menu_entry(Vector3*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
 
@@ -74,7 +73,7 @@ std::int32_t KeyConfigTaskInf::draw_bindings() {
         current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+380.0f,0.0f),keyconfig_keyboard_help[cursor.current_value()]);
     }
     current_ascii->set_color(0xffffffff);
-    current_ascii->set_scale(native_one,native_one);
+    current_ascii->set_scale(1.0f,1.0f);
     current_ascii->set_alignment(1,1);
     return 1;
 }
@@ -133,7 +132,7 @@ std::int32_t KeyConfigTaskInf::draw_devices() {
         break;
     }
     current_ascii->set_color(0xffffffff);
-    current_ascii->set_scale(native_one,native_one);
+    current_ascii->set_scale(1.0f,1.0f);
     current_ascii->set_alignment(1,1);
     return 1;
 }

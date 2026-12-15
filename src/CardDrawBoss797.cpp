@@ -14,10 +14,6 @@
 #include <cstdint>
 #include <string_view>
 namespace th20 {
-extern const float native_card_x_266_56fe80;
-extern const float native_card_x_282_56fe84;
-extern const float native_card_x_360_56fe88;
-extern const float native_card_y_37_56fe78;
 #define CARD_RECORD() (progress_save_manager_5c6108->primary_profile()->spells[reinterpret_cast<Card*>(this)->spell_index])
 #define CARD_CAPTURE() CARD_RECORD().captures[which]
 #define CARD_ATTEMPT() CARD_RECORD().attempts[which]
@@ -32,13 +28,13 @@ std::int32_t NativeCardDrawView::draw_487590() {
                 &reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0())->alpha;
             current_ascii->set_alpha(alpha);
             if ((reinterpret_cast<Card*>(this)->spell_flags.bits>>1)&1u) {
-                Vector3 count_position(native_card_x_266_56fe80,native_card_y_37_56fe78,0.0f);
+                Vector3 count_position(266.0f,37.0f,0.0f);
                 current_ascii->render_number(count_position,static_cast<std::uint32_t>(reinterpret_cast<Card*>(this)->bonus),8,' ');
             } else {
-                Vector3 dollar_position(native_card_x_282_56fe84,native_card_y_37_56fe78,0.0f);
+                Vector3 dollar_position(282.0f,37.0f,0.0f);
                 current_ascii->render_text(dollar_position,"$");
             }
-            Vector3 score_position(native_card_x_360_56fe88,native_card_y_37_56fe78,0.0f);
+            Vector3 score_position(3.6e+02f,37.0f,0.0f);
             std::int32_t which=session.field_70_is_two()?1:0;
             if (CARD_CAPTURE()>=100) {
                 current_ascii->render_text(score_position,"MASTER");

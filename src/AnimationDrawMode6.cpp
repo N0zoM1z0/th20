@@ -16,7 +16,7 @@
 #include <cstddef>
 
 namespace th20 {
-extern const float native_one, native_two, native_screen_height_448_56d7c0;
+extern const float native_screen_height_448_56d7c0;
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t a,std::uint8_t b);
 std::uint8_t __cdecl multiply_color_255(std::uint8_t a,std::uint8_t b);
 
@@ -50,8 +50,8 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
     camera_vector=animation->base.vector_2c + animation->vector_5bc +
                   animation->base.vector_484 - process_graphics.current_viewport->vector_00;
     if (animation->base.flags.bits_0b.viewport_placement_mode && animation->parent_55c==nullptr) {
-        camera_vector.x+=static_cast<float>(window_state.scaled_width)/native_two;
-        camera_vector.y+=(static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/native_two;
+        camera_vector.x+=static_cast<float>(window_state.scaled_width)/2.0f;
+        camera_vector.y+=(static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/2.0f;
     }
     float depth=animation_depth(camera_vector);
     Mode6PackedColor main_color, other_color;
@@ -65,7 +65,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
         if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override!=0) { ANM6_TINT(main_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             fade=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
-            if (fade>=native_one) return -1;
+            if (fade>=1.0f) return -1;
             // The original fog float channels are truncated to signed int
             // before computing their per-byte normalized differences.
             native_quad_vertices[0].channels.blue=static_cast<std::uint8_t>(
@@ -81,7 +81,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
                     (static_cast<float>(static_cast<std::int32_t>(main_color.lanes.red)-
                       static_cast<std::int32_t>(process_graphics.current_viewport->fog.channels[2])))*fade)));
             native_quad_vertices[0].channels.alpha=static_cast<std::uint8_t>(static_cast<std::int32_t>(
-                static_cast<float>(main_color.lanes.alpha)*(native_one-fade*fade*fade)));
+                static_cast<float>(main_color.lanes.alpha)*(1.0f-fade*fade*fade)));
 
         } else {
             native_quad_vertices[0].color=main_color.word;
@@ -94,7 +94,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
                 fade=(animation->base.field_4b8-depth)/
                            (animation->base.field_4b8-animation->base.field_4bc);
                 native_quad_vertices[0].channels.alpha=static_cast<std::uint8_t>(
-                    static_cast<std::int32_t>(static_cast<float>(native_quad_vertices[0].channels.alpha)*(native_one-fade)));
+                    static_cast<std::int32_t>(static_cast<float>(native_quad_vertices[0].channels.alpha)*(1.0f-fade)));
             }
         }
         native_quad_vertices[1].color=native_quad_vertices[0].color;
@@ -109,7 +109,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
         if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override!=0) { ANM6_TINT(main_color); ANM6_TINT(other_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             depth=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
-            if (depth>=native_one) return -1;
+            if (depth>=1.0f) return -1;
             // In this original mode both endpoints interpolate independently;
             // the original fade of alpha is linear rather than cubic.
             native_quad_vertices[0].channels.blue=static_cast<std::uint8_t>(main_color.lanes.blue-
@@ -125,7 +125,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
                     static_cast<float>(static_cast<std::int32_t>(main_color.lanes.red)-
                         static_cast<std::int32_t>(process_graphics.current_viewport->fog.channels[2]))*depth)));
             native_quad_vertices[0].channels.alpha=static_cast<std::uint8_t>(static_cast<std::int32_t>(
-                static_cast<float>(main_color.lanes.alpha)*(native_one-depth)));
+                static_cast<float>(main_color.lanes.alpha)*(1.0f-depth)));
             native_quad_vertices[3].channels.blue=static_cast<std::uint8_t>(other_color.lanes.blue-
                 static_cast<std::uint8_t>(static_cast<std::int32_t>(
                     static_cast<float>(static_cast<std::int32_t>(other_color.lanes.blue)-
@@ -139,7 +139,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
                     static_cast<float>(static_cast<std::int32_t>(other_color.lanes.red)-
                         static_cast<std::int32_t>(process_graphics.current_viewport->fog.channels[2]))*depth)));
             native_quad_vertices[3].channels.alpha=static_cast<std::uint8_t>(static_cast<std::int32_t>(
-                static_cast<float>(other_color.lanes.alpha)*(native_one-depth)));
+                static_cast<float>(other_color.lanes.alpha)*(1.0f-depth)));
 
 
         } else {
@@ -162,7 +162,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
         if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override!=0) { ANM6_TINT(main_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             depth=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
-            if (depth>=native_one) return -1;
+            if (depth>=1.0f) return -1;
             native_quad_vertices[0].channels.blue=static_cast<std::uint8_t>(main_color.lanes.blue-
                 static_cast<std::uint8_t>(static_cast<std::int32_t>((static_cast<float>(
                     static_cast<std::int32_t>(main_color.lanes.blue)-static_cast<std::int32_t>(process_graphics.current_viewport->fog.channels[0])))*depth)));
@@ -173,7 +173,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation
                 static_cast<std::uint8_t>(static_cast<std::int32_t>((static_cast<float>(
                     static_cast<std::int32_t>(main_color.lanes.red)-static_cast<std::int32_t>(process_graphics.current_viewport->fog.channels[2])))*depth)));
             native_quad_vertices[0].channels.alpha=static_cast<std::uint8_t>(static_cast<std::int32_t>(
-                static_cast<float>(main_color.lanes.alpha)*(native_one-depth*depth*depth)));
+                static_cast<float>(main_color.lanes.alpha)*(1.0f-depth*depth*depth)));
 
         } else {
             native_quad_vertices[0].color=main_color.word;

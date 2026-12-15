@@ -5,7 +5,6 @@
 #include "Player.hpp"
 
 namespace th20 {
-extern const float native_32, native_five, native_thirty;
 
 std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
     LaserRuntimeState* record = runtime_state_6d8;
@@ -26,10 +25,10 @@ std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
         center, record->field_24, record->vector_18.y, record->vector_18.x, mode);
     if (collision == 2) {
         player_position = context->player()->position_ref();
-        graze_radius = record->vector_18.y + native_five + native_thirty;
+        graze_radius = record->vector_18.y + 5.0f + 3e+01f;
     }
     if (collision == 1) {
-        Vector3 size(native_32, native_32, 0.0f);
+        Vector3 size(32.0f, 32.0f, 0.0f);
         cancel_rectangle(context->player()->position_ref(), size, 0.0f, 0, 1);
     } else if (collision == 2) {
         ++field_6d4;

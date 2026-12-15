@@ -4,8 +4,6 @@
 #include <cstring>
 
 namespace th20 {
-extern const float native_16, native_half;
-extern const float native_one, native_screen_half_2_56c8d0;
 
 std::int32_t LaserCurveInf::build_hit_records(LaserRuntimeState* output) {
     LaserRuntimeState* record = runtime_state_6d8;
@@ -13,17 +11,17 @@ std::int32_t LaserCurveInf::build_hit_records(LaserRuntimeState* output) {
     flags |= 0x40;
     float distance = 0.0f;
     LaserCurvePathPoint* point = point_data;
-    field_84_real = native_one;
+    field_84_real = 1.0f;
     for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count) - 1; ++index) {
         Vector3 center;
-        polar(center, point->direction, point->speed * native_half);
+        polar(center, point->direction, point->speed * 0.5f);
         center += point->position;
         distance += point->speed;
-        if (distance >= native_16) {
+        if (distance >= 16.0f) {
             Vector3 offset;
-            float half_width = speed * native_half;
+            float half_width = speed * 0.5f;
             float length = point->speed;
-            polar(offset, angle, length / native_screen_half_2_56c8d0);
+            polar(offset, angle, length / 2.0f);
             center += offset;
             record->vector_00 = center;
             record->vector_18.x = length * 1.1f;

@@ -7,7 +7,6 @@
 namespace th20 {
 extern const char* option_labels[6];
 extern const char* option_display_descriptions[10];
-extern const float native_one;
 void style_menu_entry(Vector3*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
 
 std::int32_t OptionTaskInf::draw() {
@@ -89,7 +88,7 @@ std::int32_t OptionTaskInf::draw() {
         break;
     }
     current_ascii->set_color(0xffffffff);
-    current_ascii->set_scale(native_one, native_one);
+    current_ascii->set_scale(1.0f, 1.0f);
     current_ascii->set_alignment(1, 1);
     return 1;
 }

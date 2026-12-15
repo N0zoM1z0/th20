@@ -25,11 +25,6 @@ namespace th20 {
 // The matching original absolute-address owners are kept external.
 extern bool native_font_extra_padding_5b66ec;
 extern float native_font_outline_scale_5ae120;
-extern const float native_font_size_56c8d0;
-extern const float native_font_size_56c8d4;
-extern const float native_font_size_56c8d8;
-extern const float native_font_size_56c8dc;
-extern const float native_four;
 
 // Native original 73B allocator-body owner now has its own canonical
 // template instantiation; this large nonexact producer borrows that exact
@@ -50,7 +45,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
     std::lock_guard<std::recursive_mutex> raster_guard(process_locks.slot(0x12));
     // The original selects an existing native font via array-index helper.
     HFONT selected_font=native_glyph_fonts_5b66f0[font];
-    float outline_radius=native_font_size_56c8d0;
+    float outline_radius=2.0f;
     std::int32_t baseline=2;
     auto* canvas=process_allocator->allocate_object<NativeGlyphCanvasStorage>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\grpfont.cpp:920 AflDIB");
@@ -60,39 +55,39 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
     // when some values coincide. Only true native aliases are grouped.
     switch (font) {
       case 0: case 7: case 11: default:
-        outline_radius=native_font_size_56c8d0; baseline=3; break;
+        outline_radius=2.0f; baseline=3; break;
       case 1:
-        outline_radius=native_font_size_56c8d0; baseline=3; break;
+        outline_radius=2.0f; baseline=3; break;
       case 2:
-        outline_radius=native_font_size_56c8d0; baseline=3; break;
+        outline_radius=2.0f; baseline=3; break;
       case 3:
-        outline_radius=native_font_size_56c8d0; baseline=3; break;
+        outline_radius=2.0f; baseline=3; break;
       case 4:
-        outline_radius=native_font_size_56c8d4; baseline=3; break;
+        outline_radius=2.5f; baseline=3; break;
       case 5:
-        outline_radius=native_font_size_56c8d4; baseline=3; break;
+        outline_radius=2.5f; baseline=3; break;
       case 6: case 8:
-        outline_radius=native_font_size_56c8d8; baseline=3; break;
+        outline_radius=3.0f; baseline=3; break;
       case 9:
-        outline_radius=native_font_size_56c8dc; baseline=3; break;
+        outline_radius=3.5f; baseline=3; break;
       case 10:
-        outline_radius=native_four; baseline=4; break;
+        outline_radius=4.0f; baseline=4; break;
       case 12: case 13:
-        outline_radius=native_font_size_56c8d0; baseline=6; break;
+        outline_radius=2.0f; baseline=6; break;
       case 14:
-        outline_radius=native_font_size_56c8d8; baseline=6; break;
+        outline_radius=3.0f; baseline=6; break;
       case 15:
-        outline_radius=native_font_size_56c8d8; baseline=6; break;
+        outline_radius=3.0f; baseline=6; break;
       case 16:
-        outline_radius=native_four; baseline=6; break;
+        outline_radius=4.0f; baseline=6; break;
       case 17:
-        outline_radius=native_four; baseline=6; break;
+        outline_radius=4.0f; baseline=6; break;
       case 18: case 19:
-        outline_radius=native_font_size_56c8d0; baseline=2; break;
+        outline_radius=2.0f; baseline=2; break;
       case 20:
-        outline_radius=native_font_size_56c8d8; baseline=7; break;
+        outline_radius=3.0f; baseline=7; break;
       case 21:
-        outline_radius=native_font_size_56c8d8; baseline=7; break;
+        outline_radius=3.0f; baseline=7; break;
     }
     outline_radius*=native_font_outline_scale_5ae120;
     native_font_outline_scale_5ae120=1.0f;

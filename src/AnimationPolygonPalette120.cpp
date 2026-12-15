@@ -6,7 +6,6 @@
 #include "Vector3.hpp"
 #include <cstdint>
 namespace th20 {
-extern const float native_polygon_radius32;
 void NativePolygonSegmentSlot::initialize_palette_45fc90(std::uint32_t value) {
     auto* color_fields = &colors;
     PackedColor color(value);
@@ -16,7 +15,7 @@ void NativePolygonSegmentSlot::initialize_palette_45fc90(std::uint32_t value) {
         (*color_fields_again)[0] = 0u;
     }
     auto* radius_fields = &radius;
-    float initial_radius = native_polygon_radius32;
+    float initial_radius = 32.0f;
     radius_fields->fill(initial_radius);
 }
 

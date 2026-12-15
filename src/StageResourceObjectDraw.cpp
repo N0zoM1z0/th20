@@ -12,7 +12,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
 
 std::int32_t __fastcall graphics_enable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
@@ -79,7 +78,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                             static_cast<const StageResourcePrimitiveTransform*>(primitive)->position.z;
 
                         if (object.parameters.rotation_y !=
-                            native_zero_56e0e8) {
+                            0.0f) {
                             D3DXVECTOR3 transformed_position;
                             D3DXMatrixIdentity(&rotation);
                             D3DXMatrixRotationY(&rotation,
@@ -99,13 +98,13 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                             local_position.z + instance->position.z;
 
                         if (static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_x !=
-                            native_zero_56e0e8) {
+                            0.0f) {
                             animation->set_scale_x(
                                 static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_x /
                                 animation->sprite_data()->extent_4c);
                         }
                         if (static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_y !=
-                            native_zero_56e0e8) {
+                            0.0f) {
                             animation->set_scale_y(
                                 static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_y /
                                 animation->sprite_data()->extent_48);

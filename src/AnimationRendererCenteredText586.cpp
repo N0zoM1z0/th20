@@ -14,7 +14,6 @@
 
 namespace th20 {
 extern const float native_text_sizes_56c768[];
-extern const float native_double_56c8d0;
 extern const float native_one;
 
 NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_centered_text_44add0(
@@ -37,9 +36,9 @@ NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_centered_tex
     animation->base.flags.bits_02.bit_10 = 1;
     std::uint32_t bit10 = (animation->base.flags.word_04 >> 10) & 1;
     std::int32_t offset = static_cast<std::int32_t>(
-        sprite->extent_4c / native_double_56c8d0 -
+        sprite->extent_4c / 2.0f -
         ((static_cast<float>(std::strlen(formatted)) *
-          (glyph_width * native_double_56c8d0 - native_one)) / 4.0f));
+          (glyph_width * 2.0f - native_one)) / 4.0f));
     auto* texture = reinterpret_cast<AnimationQuadSubmitOwner*>(this)
         ->texture_for_sprite(sprite->texture_id);
     return submit_text_44fff0(texture, sprite, offset, layer, color,
