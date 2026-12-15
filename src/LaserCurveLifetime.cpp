@@ -12,7 +12,7 @@ std::int32_t LaserCurveInf::release_resources() {
     while (node != nullptr) {
         CurveEquationInf* next = node->next;
         process_allocator->release_object(node);
-        // Retain the native released-cursor reset before advancing.
+        // Clear the released cursor before advancing.
         node = nullptr;
         node = next;
     }

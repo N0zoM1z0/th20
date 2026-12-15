@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-// REF-001: field accesses checked at 0x00423F50, 0x00423FE0, 0x00423F80.
+// Field accesses checked at 0x00423F50, 0x00423FE0 and 0x00423F80.
 // Reset preserves flags. Setting a value initializes only when bit 0 is clear.
 struct TimerFlagBits {
     std::uint32_t initialized : 1;
@@ -18,7 +18,7 @@ struct Timer {
     std::int32_t previous;
     std::int32_t current;
     float current_fraction;
-    // Raw-word and bit-field views follow the MSVC x86 flag representation.
+    // Raw-word and bit-field views of the flags.
     union {
         std::uint32_t flags;
         TimerFlagBits flag_bits;
@@ -30,14 +30,14 @@ struct Timer {
     operator std::int32_t() const;
     float fraction() const;
     float fraction_scaled(float divisor) const;
-    // Unchecked native clock lookup; the established source slot is mode 0.
+    // Unchecked clock lookup; mode 0 is the only known slot.
     float step() const;
     void operator=(std::int32_t value);
     void operator=(float value);
     // The divisor must be nonzero; INT32_MIN / -1 is outside the C++ domain.
     std::int32_t operator%(std::int32_t divisor) const;
     std::int32_t operator/(std::int32_t divisor) const;
-    // Original signed 32-bit current-frame multiply and nonzero comparison.
+    // Signed 32-bit multiply of the current frame.
     std::int32_t operator*(std::int32_t factor) const;
     bool operator!=(std::int32_t value) const;
     void operator+=(std::int32_t amount);
@@ -52,12 +52,12 @@ struct Timer {
     void reset();
     void set_mode(std::uint32_t mode);
     void set(std::int32_t value);
-    // Copy only the source current frame through the destination's set protocol.
+    // Copies only the source's current frame, through set().
     void operator=(const Timer& source);
     void set(float value);
     void add(float delta);
     void add(std::int32_t amount);
-    // Direct VM fractional advance; intentionally bypasses clock/mode scaling.
+    // Fractional advance for the script VM; bypasses clock/mode scaling.
     void add_unscaled(float delta);
     std::int32_t tick();
     bool at_least(std::int32_t value) const;

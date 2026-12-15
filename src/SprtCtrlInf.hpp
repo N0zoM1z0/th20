@@ -5,8 +5,8 @@
 #include "Worker.hpp"
 #include "Matrix4.hpp"
 #include "SpriteVertices.hpp"
-#include "NativeRendererPoolRegister.hpp"
-#include "NativeAsciiTextDrawView.hpp"
+#include "HandleGeneration.hpp"
+#include "TextTypes.hpp"
 #include "EffectParameters.hpp"
 #include <array>
 #include <functional>
@@ -55,7 +55,7 @@ struct RendererGroupArray {
 };
 void __fastcall apply_renderer_staging(RendererGroup* renderer);
 
-// The original sprite manager (SprtCtrlInf, core/main.cpp:173 and
+// The sprite manager (SprtCtrlInf, core/main.cpp:173 and
 // SprtCtrlInf::getSprt(SprtID) in RTTI). It owns the SprtInf pool, the loaded
 // SprtGroupInf files, the vertex staging buffers and every draw routine; the
 // single instance is published through current_animation_pool.
@@ -78,8 +78,8 @@ public:
     std::array<SprtGroupInf*, 42> files{};
     Matrix4 matrix;
     SprtInf unused_resident_animation;
-    // A four-byte interval separates the resident SprtInf and the next
-    // independently observed scalar. No constructor write is observed here.
+    // Four bytes between the resident SprtInf and the next field; the
+    // constructor does not write them.
     std::uint32_t unused_tail_word;
     std::uint32_t unused_cache_word = 0, texture_factor_cache = 0;
     std::int32_t texture_id = 0;
@@ -236,83 +236,80 @@ public:
     std::int32_t append_quad(sprtVERTEXC*);
 
     // Detailed modes and primitive shapes.
-    // Original mode6 projected quad helper: six float parameters and one
-    // 2-float output pointer; native RET 0x1C, no additional instance.
+    // Mode-6 projected quad helper: rotates and translates (x, y) and writes
+    // two floats to output.
     void transform_projected_xy(Vector2* output, float x, float y,
                                 float sine, float cosine, float tx, float ty);
-    std::int32_t prepare_complex_mode6(SprtInf*);       // full original 0x00440340, strict exact
-    std::int32_t draw_complex_mode6(SprtInf*);             // 0x004408B0 native thiscall
-    std::int32_t prepare_simple_mode7(SprtInf*);          // actual original 0x00441430; EAX=0, RET 4
+    std::int32_t prepare_complex_mode6(SprtInf*);       // 0x00440340
+    std::int32_t draw_complex_mode6(SprtInf*);             // 0x004408B0
+    std::int32_t prepare_simple_mode7(SprtInf*);          // 0x00441430; returns 0
     std::int32_t draw_simple_mode7(SprtInf*);              // 0x00441C00
     std::int32_t draw_simple_mode8(SprtInf*);              // 0x00441F00
     std::int32_t draw_strip_mode9(SprtInf*, void*, int);   // 0x00445350
     std::int32_t draw_strip_mode11(SprtInf*, void*, int);  // 0x00445130
     std::int32_t draw_world_strip(SprtInf*, void*, int);     // 0x00443020
 
-    // Complete original native 1204B/354-x86 polygon outline strict exact;
-    // returns EAX=0/RET 0x18, reserves count+1 but publishes only count
-    // vertices to its mutable cursor after writing 2*count records.
+    // Primitive draws below all return 0.
+    // Polygon outline: reserves count+1 vertices but publishes only count
+    // to the cursor after writing 2*count records.
     std::int32_t draw_polygon_outline(std::int32_t count,
         const Vector2* origin, const Vector2* points, const std::uint32_t* colors,
         float thickness, std::uint8_t closed);
-    // Whole original native 455B colored vertex renders: fan >=3, line >=2.
-    // Both return EAX zero and RET 0x10, with a 0x20 native frame.
+    // Colored vertex fan (at least 3 points) and line (at least 2 points).
     std::int32_t draw_vertex_fan(std::int32_t count, const Vector2* origin,
                                         const Vector2* points, const std::uint32_t* colors);
     std::int32_t draw_vertex_line(std::int32_t count, const Vector2* origin,
                                          const Vector2* points, const std::uint32_t* colors);
-    // Native original 1980B rectangle source is int-returning, RET 0x24.
+    // Filled rectangle.
     std::int32_t draw_rect(float, float, float, float, float,
                            std::uint32_t, std::uint32_t, int, int);
-    // Original whole 755B simple triangle fan EAX=0/RET 0x1C.
+    // Triangle fan.
     std::int32_t draw_simple_fan(float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // Original 541B simple circle LINESTRIP EAX-zero/RET 0x18.
+    // Circle as a line strip.
     std::int32_t draw_simple_line(float, float, float, float, int, std::uint32_t);
-    // Original 766B inner/outer polar TRIANGLESTRIP EAX-zero/RET 0x20.
+    // Ring between inner and outer radii, as a triangle strip.
     std::int32_t draw_polar_strip(float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // 240B original double-pass outline returns EAX zero, RET 0x24.
+    // Outlined rectangle drawn in two passes.
     std::int32_t draw_outlined_rect(float, float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
-    // Native mode26 pushes SprtInf flag words +0x4AC AND +0x4A8;
-    // callee 0x0043CD40 ends in RET 0x20, eight stack arguments.
-    // Whole original 1116B two-point LINESTRIP EAX=0/RET 0x20.
+    // Line strip between two points. Mode 26 passes the SprtInf flag words
+    // at +0x4AC and +0x4A8 (0x0043CD40).
     std::int32_t draw_two_point_line(float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
-    // Original 2169B closed line-strip returns EAX=0 / RET 0x24, not void.
+    // Closed line strip.
     std::int32_t draw_closed_line_strip(float, float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
-    // Native 1601B triangle draw returns EAX zero, RET 0x24.
+    // Triangle.
     std::int32_t draw_triangle(float, float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
-    // Original 863B elliptic TRIANGLEFAN EAX=0, RET 0x20.
+    // Elliptic triangle fan.
     std::int32_t draw_elliptic_fan(float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // Whole original 375B single point, EAX=0/RET 0xC.
+    // Single point.
     std::int32_t draw_point(float, float, std::uint32_t);
-    // Native mode33 consumes BOTH packed colors; callee RET 0x20.
-    // Original 660B elliptic LINESTRIP EAX=0, RET 0x20.
+    // Elliptic line strip. Mode 33 passes both packed colors.
     std::int32_t draw_elliptic_line(float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // Whole original 1001B rotated TRIANGLESTRIP EAX=0/RET 0x24.
+    // Rotated ring as a triangle strip.
     std::int32_t draw_rotated_ring(float, float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // 1174B original center+rounded ring returns EAX zero, RET 0x24.
+    // Center point plus rounded ring.
     std::int32_t draw_rounded_fan(float, float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // Original whole 971B rounded line strip EAX=0/RET 0x20.
+    // Rounded line strip.
     std::int32_t draw_rounded_line(float, float, float, float, float, float, int,
                             std::uint32_t);
-    // Original whole 1468B ring emitter: EAX=0 and RET 0x28, not void.
+    // Ring emitter.
     std::int32_t draw_ring(float, float, float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // Whole original 809B alternating triangle fan, RET 0x20.
+    // Triangle fan with alternating colors.
     std::int32_t draw_alternate_fan(float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
-    // Whole original 583B alternating LINESTRIP, RET 0x1C.
+    // Line strip with alternating colors.
     std::int32_t draw_alternate_line(float, float, float, float, float, int, std::uint32_t);
-    // Original whole 899B alternating polar TRIANGLESTRIP EAX=0/RET 0x24.
+    // Polar triangle strip with alternating colors.
     std::int32_t draw_alternate_strip(float, float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
     std::int32_t create_dynamic_texture(

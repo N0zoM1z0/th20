@@ -32,8 +32,8 @@ struct GraphicsFlags {
     std::uint32_t unused_after_joystick:1, retained:18;
     GraphicsFlags();
 };
-// Complete native owner: two matrices, three presentation records, six
-// viewports and two actual Workers. Unknown scalar roles retain offsets.
+// Graphics state: two matrices, three presentation records, six viewports
+// and two worker threads.
 struct Graphics {
     void* instance_handle;
     void set_instance_handle(void* instance);
@@ -112,7 +112,7 @@ struct Graphics {
     void release_direct3d();
     void release_device();
     std::int32_t start_background_task(void (&task)(void*), void* argument);
-    // The locked target's texture-format predicate is a constant-zero method.
+    // Always returns zero.
     std::int32_t texture_format_mode();
     std::int32_t load_configuration(const char* filename);
     std::int32_t save_configuration();
@@ -155,7 +155,6 @@ struct Graphics {
     void recompute_view(ViewportState* state);
     void select_camera_viewport(int index);
 };
-// Production global definition/startup and destruction remain open.
 extern Graphics process_graphics;
 extern const graphics_api::TextureFormat texture_api_formats[9];
 std::uint32_t select_texture_format(std::uint32_t format);

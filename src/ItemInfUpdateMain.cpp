@@ -57,7 +57,7 @@ std::int32_t ItemInf::update_main() {
                     }
                     link->node_access()->velocity.y += static_cast<float>(default_timer_clock) * 0.03f * speed_scale;
                     if (link->node_access()->timer.at_least(32)) {
-                        // The native age test has no conditional action.
+                        // The age test has no effect.
                     }
                     if (link->node_access()->velocity.y >= constants::zero) {
                         link->node_access()->velocity.x = 0.0f;
@@ -119,7 +119,7 @@ chase_player:
             }
 
             if (context->player()->state_value() != 2) {
-                // The native path computes a rectangle with zero width and height before the distance tests.
+                // The game builds a zero-size rectangle before the distance tests.
                 FVector collision_minimum, collision_maximum;
                 collision_minimum.x = link->node_access()->position.x - 0.0f / constants::two;
                 collision_minimum.y = link->node_access()->position.y - 0.0f / constants::two;

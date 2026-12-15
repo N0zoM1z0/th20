@@ -6,9 +6,8 @@
 #include "TaskInfo.hpp"
 
 namespace th20 {
-// Native BombBaseInf/BombInf storage and six/three virtual slots. Original
-// start/update/character gameplay and ANM resource implementations remain open.
-// Offset names preserve unresolved scalar roles; padding is implicit.
+// Bomb base class (six virtual slots) and the bomb controller (three slots).
+// Offset-style names mark fields whose role is still unknown.
 class BombBaseInf {
 public:
     virtual ~BombBaseInf();
@@ -16,8 +15,7 @@ public:
     virtual std::int32_t update();
     virtual std::int32_t draw();
     virtual std::int32_t finish();
-    // Query caller passes position/dimensions pointers. Native base ignores
-    // both arguments; original parameter type spellings remain inferred.
+    // Callers pass position/dimensions pointers; the base ignores both.
     virtual std::int32_t event(const FVector* position,const Vector2* dimensions);
     std::uint32_t unread_word_after_vtable;
     Timer age,secondary_age;

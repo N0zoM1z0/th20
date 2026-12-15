@@ -1,6 +1,5 @@
-// Original 707-byte native Bullet rectangle/radial cancellation boss.
-// The two compound geometry filters, full iterator lifetime, and effect
-// mode publication are all game-owned code, not an isolated branch.
+// Cancel bullets inside a (possibly rotated) rectangle, setting each one's
+// cancellation effect mode.
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "CollisionGeometry.hpp"

@@ -1,6 +1,4 @@
-// Native Player movement and playfield clamp at 0x004FFA10.
-// The C++14 unit profile preserves integer conversion across the getter call;
-// world-coordinate locals retain each float result until its destination lookup.
+// Player movement and playfield clamp (0x004FFA10).
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "ClockScalar.hpp"
@@ -40,7 +38,7 @@ void PlayerInf::apply_move_delta(std::int32_t x, std::int32_t y) {
             fixed_position_ref().y = 0x1000;
         else if (fixed_position_ref().y >
                  static_cast<std::int32_t>((constants::four_hundred_forty_eight - constants::sixteen) * constants::one_hundred_twenty_eight)) {
-            // The native clamp recomputes the bound after the comparison.
+            // The original recomputes the bound after the comparison.
             fixed_position_ref().y = static_cast<std::int32_t>((constants::four_hundred_forty_eight - constants::sixteen) * constants::one_hundred_twenty_eight);
         }
     }

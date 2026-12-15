@@ -1,10 +1,6 @@
-// Entire original native 0x00447800..0x00447848 SprtInf allocation factory.
-// Original uses one 0x5E4-byte allocation, compiler class zero-init
-// helper and genuine 498B SprtInf constructor; no manual memset.
-// MSVC /sdl and the canonical class SprtInf declaration naturally emit
-// the real 73-byte method with its three physical E8 relocations.
-// The non-/sdl 298B pool boss declares extern template so the factory
-// has exactly one canonical definition and linker-decorated type.
+// SprtInf allocation factory (0x00447800): one 0x5E4-byte allocation that
+// /sdl zero-initializes before the SprtInf constructor runs. The non-/sdl
+// pool allocator declares it extern template so only one definition exists.
 #include "Animation.hpp"
 #include "DiagnosticObjectFactories.hpp"
 namespace th20 {

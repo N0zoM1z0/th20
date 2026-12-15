@@ -1,6 +1,6 @@
 #include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
-#include "NativeAnimationFileLoadView.hpp"
+#include "AnmGroupHeader.hpp"
 #include "Graphics.hpp"
 #include <d3dx9tex.h>
 

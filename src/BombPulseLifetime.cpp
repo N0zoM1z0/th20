@@ -1,6 +1,6 @@
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 #include "DiagnosticObjectFactories.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 
 namespace th20 {
 

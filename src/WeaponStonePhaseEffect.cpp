@@ -4,7 +4,7 @@
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EffectParameters.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "ItemResourceOwners.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"

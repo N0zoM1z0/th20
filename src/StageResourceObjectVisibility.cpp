@@ -64,7 +64,7 @@ FVector* project_culling_vertices(FVector* output, std::uint32_t output_stride,
 }
 
 
-// The native world matrix is initialized from a shared identity value.
+// The world matrix starts from a shared identity value.
 extern const Matrix4 stage_world_identity = Matrix4::identity_value();
 float __cdecl animation_depth_squared(const FVector& delta);
 

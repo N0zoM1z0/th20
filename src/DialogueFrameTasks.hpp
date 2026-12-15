@@ -15,8 +15,7 @@ void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
 
 namespace dialogue_frame {
 
-// The two event bridges have identical receiver conventions but dispatch
-// different animation operations. The bodies are separate native entries.
+// Animation event helpers for dialogue text handles.
 void __fastcall play_text_ready_event(SprtID& handle);
 
 extern const char text_clear_spaces[];
@@ -43,8 +42,8 @@ struct NotifyTextReady {
     }
 };
 
-// These tasks borrow two pointers. In particular, the write task does not
-// decode the script until the ASCII task queue invokes it.
+// These tasks hold two non-owning pointers. The write task decodes the
+// script only when the ASCII task queue runs it.
 template<TextSlot Slot>
 struct WriteLiveText {
     MsgInf* dialogue;

@@ -2,7 +2,6 @@
 #include "CollisionGeometry.hpp"
 
 namespace th20 {
-// Native shared exception metadata corroborates nonthrowing construction.
 HitInf::HitInf() noexcept : link(this), flags{},radius_a(0),radius_b(0),radius_growth(0),
     angle(),angular_velocity(0),dimensions(),motion(),timer(),identifier(),shot_id(0),damage(0),
     accumulated_damage(0),damage_limit(0),hit_interval(0),target(),cooldown(0),group(0),animation(),callback_index(0),

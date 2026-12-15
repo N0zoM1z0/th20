@@ -1,6 +1,7 @@
 #include "PlayerStorage.hpp"
 namespace th20 {
 DamageHandle::DamageHandle(std::uint32_t initial):value(initial) {}
+FVector& PlayerOption::previous_position_ref() { return previous_position; }
 PlayerOption::PlayerOption() noexcept
     : state(0),unread_float_after_orbit(0),unread_word_after_motion_timer(0),option_index(0),snap_frames(0),focus_state{},
       unread_cleared_on_rebuild(0),unread_cleared_on_spawn(0),unread_float_after_focus_state(0),unread_word_after_unused_handle(0),focused_motion(0),unfocused_motion(0),

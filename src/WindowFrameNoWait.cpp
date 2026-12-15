@@ -1,0 +1,56 @@
+// Fixed-step frame runner: WindowState clock, optional Sleep(1),
+// function-chain update/draw, the D3D9 scene and an immediate Present.
+#include "FloatConstants.hpp"
+#include "WindowState.hpp"
+#include "Graphics.hpp"
+#include "FunctionChainController.hpp"
+#include "SprtCtrlInf.hpp"
+#include <d3d9.h>
+#include <windows.h>
+#include <cstdint>
+namespace th20 {
+std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
+std::int32_t WindowState::run_frame_fixed_step() {
+    current_time=current_seconds();
+    if (current_time < previous_time)
+        next_update_time=current_time;
+    previous_time=current_time;
+    if ((next_update_time-current_time)*constants::one_thousand_double>=constants::frame_sleep_threshold)
+        Sleep(1);
+    if (current_time>next_update_time) {
+        while (current_time > next_update_time) {
+            next_update_time=constants::one_double/constants::sixty_double+next_update_time;
+        }
+        current_animation_pool->flush_draws();
+        process_graphics.set_clip(2);
+        int status=process_chain->update();
+        if (status==0) {
+            process_graphics.bail_out();
+            return 1;
+        } else {
+            if (status==-1) {
+                process_graphics.bail_out();
+                return 2;
+            }
+        }
+        ++draw_counter;
+        if (static_cast<int>(process_graphics.configuration.frame_skip)+1 <= draw_counter) {
+            process_graphics.get_device()->BeginScene();
+            current_animation_pool->reset_staging_buffers();
+            process_graphics.fog_enable_state=0xff;
+            graphics_disable_fog(&process_graphics);
+            process_chain->draw();
+            current_animation_pool->flush_draws();
+            process_graphics.get_device()->SetTexture(0,nullptr);
+            process_graphics.get_device()->EndScene();
+            draw_counter=0;
+            present_immediately();
+        }
+        process_graphics.update_duration=current_seconds()-current_time;
+        {
+            end_frame();
+        }
+    }
+    return 0;
+}
+}

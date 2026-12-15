@@ -15,9 +15,7 @@ Factory acceptance.
 
 Each `src/` source with match units contributes its canonical object; stale
 objects are rebuilt through `build.py --unit`. The few sources without units
-are compiled with the common game profile into `build/game/extra/`. Three
-diagnostic variants are excluded (`BulletDrawRotationCxx14.cpp`,
-`BulletRunExtendedCommandsCxx14.cpp`, `StageResourceObjectDraw.for.cpp`). The
+are compiled with the common game profile into `build/game/extra/`. The
 link uses the static CRT (`libcmt`, `libcpmt`, `libvcruntime`, `libucrt`) as
 the original `WinMainCRTStartup` entry does, plus the SDK, D3DX and WMI import
 libraries. The current link has no warnings.

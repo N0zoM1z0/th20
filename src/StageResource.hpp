@@ -16,8 +16,8 @@ struct Graphics;
 class BackGroundInf;
 
 // The instruction stream is variable length: time/opcode/size form the
-// native eight-byte instruction header and argument zero follows at +0x08.
-// The selector and the 8.5KB VM both consume the same signed size field.
+// eight-byte instruction header and argument zero follows at +0x08. The
+// selector and the stage VM both use the same signed size field.
 struct StageResourceFileHeader {
     std::int16_t object_count;
     std::int16_t animation_count;
@@ -31,7 +31,7 @@ static_assert(offsetof(StageResourceFileHeader, animation_count) == 0x02);
 static_assert(offsetof(StageResourceFileHeader, instance_offset) == 0x04);
 static_assert(offsetof(StageResourceFileHeader, animation_name) == 0x10);
 
-// Typed view of the native object parameter block. The update path advances
+// Object parameter block. The update path advances
 // rotation_y by rotation_y_velocity; the culler consumes the center and full
 // extent vectors at object offsets +0x18 and +0x24 respectively.
 struct StageResourceObjectParameters {
@@ -51,7 +51,7 @@ static_assert(offsetof(StageResourceObjectParameters, rotation_y) == 0x08);
 static_assert(offsetof(StageResourceObjectParameters, bounds_center) == 0x14);
 static_assert(offsetof(StageResourceObjectParameters, bounds_extent) == 0x20);
 
-// Native resource object and its variable-length primitive table. Object
+// Resource object and its variable-length primitive table. Object
 // records are 0x30 bytes; primitive records begin immediately after the object
 // and advance by their signed byte-size field until a negative type sentinel.
 struct StageResourceObjectRecord {
@@ -63,7 +63,7 @@ struct StageResourceObjectRecord {
     std::int8_t flags;
     StageResourceObjectParameters parameters;
 
-    // Original 0x473B20 object-space distance and projected-bounds culler.
+    // Object-space distance and projected-bounds cull test (0x00473B20).
     std::int32_t is_outside_viewport(const FVector& instance_offset,
                                      float max_distance_squared,
                                      const ViewportState& viewport) const;
@@ -73,9 +73,8 @@ static_assert(offsetof(StageResourceObjectRecord, layer) == 0x02);
 static_assert(offsetof(StageResourceObjectRecord, flags) == 0x03);
 static_assert(offsetof(StageResourceObjectRecord, parameters) == 0x04);
 
-// A serialized object-table slot changes representation exactly once during
-// loading: file_offset is active after the resource copy, then the loader's
-// assignment starts the object pointer member lifetime. Later passes use object.
+// An object-table slot holds a file offset after loading and is then
+// replaced by the object pointer. Later passes use object.
 struct StageResourceObjectFileOffset {
     std::uint32_t value;
 };
@@ -100,7 +99,7 @@ static_assert(std::is_standard_layout_v<StageResourceObjectTableEntry>);
 static_assert(std::is_trivially_destructible_v<StageResourceObjectTableEntry>);
 static_assert(std::is_trivially_copyable_v<StageResourceObjectTableEntry>);
 
-// The instance visibility bit shares its native short with retained flags.
+// The instance visibility bit shares its short with the remaining flags.
 struct StageResourceInstanceFlagBits {
     std::uint16_t visible : 1;
     std::uint16_t retained : 15;
@@ -108,7 +107,7 @@ struct StageResourceInstanceFlagBits {
 static_assert(sizeof(StageResourceInstanceFlagBits) == 2);
 
 // Per-instance object placement list. The signed object index is the
-// terminating sentinel; each record is exactly two shorts plus a FVector.
+// terminating sentinel; each record is two shorts plus a FVector.
 struct StageResourceInstanceRecord {
     std::int16_t object_index;
     StageResourceInstanceFlagBits visibility;
@@ -118,8 +117,8 @@ static_assert(sizeof(StageResourceInstanceRecord) == 0x10);
 static_assert(offsetof(StageResourceInstanceRecord, visibility) == 0x02);
 static_assert(offsetof(StageResourceInstanceRecord, position) == 0x04);
 
-// The signed fixed underlying type also represents unclassified positive
-// record kinds and the negative end-of-stream sentinels.
+// Signed so that it also covers unknown positive record kinds and the
+// negative end-of-stream sentinels.
 enum StageResourcePrimitiveKind : std::int16_t {
     animation_transform = 0,
 };
@@ -140,9 +139,8 @@ static_assert(offsetof(StageResourcePrimitiveHeader, script_index) == 0x04);
 static_assert(offsetof(StageResourcePrimitiveHeader, animation_index) == 0x06);
 
 // Type-0 records extend the common eight-byte stream header. Unknown positive
-// record kinds remain header-only and are advanced by their signed byte size.
-// The loader copies serialized bytes into allocator storage; keeping this record
-// an aggregate preserves implicit-lifetime creation for that type-0 payload.
+// record kinds have only the header and are skipped by their signed byte size.
+// Kept an aggregate so the loader can create it by copying file bytes.
 struct StageResourcePrimitiveTransform : StageResourcePrimitiveHeader {
     FVector position;
     float scale_x;
@@ -168,8 +166,7 @@ static_assert(offsetof(StageResourceRenderCounts, visible_objects) == 0x00);
 static_assert(offsetof(StageResourceRenderCounts, culled_objects) == 0x04);
 static_assert(offsetof(StageResourceRenderCounts, primitive_draws) == 0x08);
 
-// Serialized instruction prefix; the following argument words belong to the
-// particular opcode, not to an array contained in the common header.
+// Instruction header; the argument words that follow depend on the opcode.
 struct StageResourceInstructionHeader {
     std::int32_t time;
     std::int16_t opcode;
@@ -180,10 +177,9 @@ static_assert(offsetof(StageResourceInstructionHeader, time) == 0);
 static_assert(offsetof(StageResourceInstructionHeader, opcode) == 4);
 static_assert(offsetof(StageResourceInstructionHeader, size) == 6);
 
-// Each opcode determines the number of operand words it consumes.
-// Model that extent rather than indexing beyond a one-element array.
-// Each four-byte operand independently carries an integer, a real value or
-// four byte lanes (for example, packed fog color).
+// Each opcode determines how many operand words it consumes. Each four-byte
+// operand is an integer, a float or four bytes (for example, a packed fog
+// color).
 union StageResourceOperand {
     std::int32_t integer;
     float real;
@@ -217,9 +213,8 @@ static_assert(sizeof(StageBackgroundScriptScalars) == 0x44);
 static_assert(offsetof(StageBackgroundScriptScalars, cull_distance_squared) == 0x20);
 static_assert(offsetof(StageBackgroundScriptScalars, meshes) == 0x24);
 
-// Native ScriptState is the 0x3310-byte subobject at Background+0x10.
-// Its historical class/type spelling is still unresolved; this view names
-// only fields independently anchored by the original VM and Fog routines.
+// The 0x3310-byte stage VM state at Background+0x10. Only fields used by the
+// VM and fog routines are named.
 struct StageBackgroundFogOwner {
     StageBackgroundFogOwner() noexcept;
     ~StageBackgroundFogOwner() noexcept;
@@ -252,9 +247,8 @@ struct StageBackgroundFogOwner {
 };
 using StageBackgroundScriptState = StageBackgroundFogOwner;
 
-// Process Background owner at 0x005C069C. The first subobject is the complete
-// VM state; the trailing fields are anchored by native resource/animation,
-// update, fade and frame-count consumers. Original class name remains open.
+// Process background owner (0x005C069C). The first subobject is the VM state;
+// the trailing fields hold resources, animations, fade and frame counts.
 struct StageResourceFlags {
     std::uint32_t active : 1;
     std::uint32_t hide_on_fade : 1;

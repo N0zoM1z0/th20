@@ -13,7 +13,6 @@ namespace th20 {
 EndingInf* current_ending = nullptr;
 extern const char* ending_message_paths[23];
 extern const char corrupt_data_message[];
-const char* stage_background_path(const char* name);
 std::int32_t __cdecl ending_update_callback(void* owner);
 extern template EndingMsgInf* DiagnosticAllocator::allocate_object<EndingMsgInf>(
     const char*, const EndingInstruction*, std::int32_t);
@@ -80,7 +79,7 @@ std::int32_t EndingInf::initialize() {
         progress_save_manager->metadata().ending_seen[21] = 1;
     }
     script_resource = reinterpret_cast<EndingResource*>(
-        read_game_resource(stage_background_path(ending_message_paths[ending_index]), nullptr, 0));
+        read_game_resource(resource_path(ending_message_paths[ending_index]), nullptr, 0));
     if (!script_resource) {
         report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;

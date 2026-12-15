@@ -4,9 +4,8 @@ namespace th20 {
 
 WindowFlags::Bits::Bits() = default;
 
-// The original native window/instance HWND/HINSTANCE getters fold to
-// already exact physically shared tiny game getters at 0x0040C300
-// and 0x0041CAB0; do not count their bytes again.
+// The window and instance getters share code with other tiny getters
+// (0x0040C300, 0x0041CAB0).
 HWND__* WindowState::window_handle() const { return window; }
 HINSTANCE__* WindowState::instance_handle() const { return instance; }
 

@@ -1,6 +1,6 @@
 #include "IntrusiveListAnimation.hpp"
-// Four independently native-exact renderer enqueue and handle-registration
-// functions sharing one original two-list owner with SprtGroupInf::spawn.
+// The four RendererGroup spawn modes: enqueue an animation and register its
+// handle. They share the two-list owner used by SprtGroupInf::spawn.
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
 #include "IntrusiveLink.hpp"

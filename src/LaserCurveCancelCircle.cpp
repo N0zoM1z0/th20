@@ -27,9 +27,7 @@ std::int32_t LaserCurveInf::cancel_circle(const FVector& center, float radius,
         point=current_point->position;
 
         const float squared_distance=geometry::squared_distance_xy(center,point);
-        // Preserve the native unordered-aware hit edge with a forward miss path.
-        // A forward miss edge preserves the native JBE/two-JMP layout
-        // while retaining the unordered-aware COMISS hit semantics.
+        // A miss jumps forward to the loop tail; a NaN distance counts as a hit.
         if (squared_distance>radius) goto curve_iteration_tail;
         {
             segment_mask[point_index]=1;

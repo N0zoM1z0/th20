@@ -6,20 +6,19 @@
 
 namespace th20 {
 
-// XY operations preserve the destination's z lane. Rotation permits aliasing.
+// XY operations leave the destination's z unchanged. Rotation allows aliasing.
 void polar(FVector& destination, float direction, float length);
-// Write independent script-variable outputs from a polar pair.
+// Writes a polar pair to two separate script variables.
 void polar_components(float* x, float* y, float direction, float length);
 void ellipse_polar(FVector& destination, float direction, float axis_x, float axis_y);
-// Below magnitude 0.01, multiply the original vector rather than divide it.
-// The complete three-lane result permits destination/input aliasing.
+// Below magnitude 0.01, the input is multiplied instead of divided.
+// destination may alias input.
 void normalize_to_length(FVector& destination, const FVector& input, float length);
-// The native scalar head is shared by actual Vector2 and FVector values.
-// Both explicit instantiations preserve the same XY-only operation and ABI.
+// Rotates only X and Y; the Vector2 and FVector instantiations share one body.
 template<class Coordinate>
 void rotate_xy(Coordinate& destination, const Coordinate& input, float direction);
-// Forward traversal permits identical arrays and preserves each destination z.
-// Count signedness is unproved; the established domain is a valid array length.
+// Processes elements in order, so destination may equal input; each
+// destination z is left unchanged.
 template<class Coordinate>
 void rotate_xy_array(Coordinate* destination, const Coordinate* input,
                      float direction, std::uint32_t count);

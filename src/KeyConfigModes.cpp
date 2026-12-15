@@ -10,7 +10,7 @@ extern InputBindings default_input_bindings;
 void copy_binding_to_edit(std::int16_t*, const InputBindingSlots*);
 void copy_edit_to_binding(const std::int16_t*, InputBindingSlots*);
 
-// Native selectable virtual-key codes, not a synthetic ASCII mapping.
+// Selectable virtual-key codes.
 std::uint8_t keyconfig_virtual_keys[72] = {
     0x01,0x02,0x04,0x05,0x06,0x08,0x09,0x10,0x11,0x12,0x1b,0x20,
     0x21,0x22,0x23,0x24,0x2d,0x2e,0x30,0x31,0x32,0x33,0x34,0x35,

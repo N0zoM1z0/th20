@@ -1,24 +1,19 @@
-// The *entire* original 1,163-byte game quad-renderer texture-stage
-// state machine at 0x00446690. Its native four-branch switch uses a direct
-// four-pointer jump table after the genuine 1-byte alignment NOP; compare
-// the FULL 1,180-byte COFF extent (code + 1-byte pad + 16B PE table).
-// No separate renderer instance or owner storage is introduced. Original
-// D3D9 device state method is SetTextureStageState (vtable +0x10C).
-// This is a distinct exact child of the separately WHOLE STRICT EXACT
-// 3159B quad submit Boss; neither native body is recredited twice.
+// Quad renderer texture-stage state machine (0x00446690). Mode changes flush
+// queued draws, then set the stage states through SetTextureStageState
+// (vtable +0x10C).
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include <cstdint>
 
 namespace th20 {
 void SprtCtrlInf::select_render_color_mode(std::uint8_t mode) {
-    // Direct byte-lvalue expression is required for the native stack slots:
-    // storing an arbitrary receiver-reference local adds 12 real code bytes.
+    // The mode byte is compared directly through this; a reference local
+    // would add stack traffic.
     if (mode != *reinterpret_cast<std::uint8_t*>(this)) {
         flush_draws();
         switch (mode) {
-        // The original 0..3 primary dispatch uses four actual absolute
-        // HIGHLOW case pointers; default and explicit mode zero share code.
+        // Modes 0..3 dispatch through a four-entry jump table; the default
+        // shares mode zero's code.
         case 0:
         default:
             process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, 2);

@@ -11,8 +11,8 @@ namespace th20 {
 class SprtInf;
 struct AnmHeader;
 struct TextureRecordFlags { std::uint32_t bits; };
-// GPU and external-image retirement belongs to Renderer/File clearing.
-// Array storage release does not destroy either pointed-to resource.
+// Textures and external images are released by Renderer/File clearing;
+// releasing the array storage does not destroy either resource.
 struct SprtGroupTexInf {
     IDirect3DTexture9* texture;
     std::uint8_t* external_bytes;
@@ -25,7 +25,7 @@ struct SprtDataInf {
     std::uint32_t file_id, texture_index, texture_id;
     float left, top, right, bottom;
     float texture_height, texture_width;
-    // Independent construction and loading use float lanes for these values.
+    // Construction and loading both treat these values as float lanes.
     float pivot_x, pivot_y, scale_x, scale_y, rotation;
     float u0, v0, u1, v1;
     float height, width, texture_scale_x, texture_scale_y;
@@ -56,21 +56,21 @@ public:
     IDirect3DTexture9* texture(std::int32_t index);
     void store_sprite(std::int32_t index,const SprtDataInf& source);
     SprtDataInf* sprite(std::int32_t index);
-    // Apply a file-owned SprtDataInf record to the native SprtInf state.
+    // Apply a file-owned SprtDataInf record to the SprtInf state.
     std::int32_t apply_sprite(SprtInf* animation,std::int32_t sprite_index);
     std::int32_t apply_sprite_forward(SprtInf* animation,std::int32_t script);
     std::int32_t initialize_sprite(SprtInf* animation, std::int32_t sprite_index);
     void apply_template(SprtInf* animation, std::int32_t script);
     SprtGroupInf();
     ~SprtGroupInf();
-    // Loaded-resource retirement still requires the actual Renderer protocol.
+    // Releasing loaded resources goes through the Renderer.
     void clear();
-    // Separate 338B native script load/reset at 0x004383A0, not the
-    // 32B bind_animation wrapper at 0x00438380.
+    // Script load/reset (0x004383A0); bind_animation (0x00438380) is the
+    // separate short wrapper.
     void load_script(SprtInf* animation, std::int32_t script);
     std::int32_t prepare_template(SprtInf* animation, std::int32_t script);
     void bind_animation(SprtInf* animation, std::int32_t script);
-    // Parent binding prepares the actual SprtInf before its VM update.
+    // Parent binding prepares the SprtInf before its VM update.
     void bind_animation(SprtInf* animation, std::int32_t script, SprtInf* parent);
     // VM child-spawn helper: creates a child SprtInf under the supplied
     // parent and returns its renderer registration by value.
@@ -83,15 +83,15 @@ public:
                           std::int32_t layer, SprtInf** output);
     SprtID spawn(const char* expected_stem,std::int32_t script,
                           std::int32_t layer,SprtInf** output);
-    // Real 57-byte native wrapper: non-spatial spawn with flag bit 1 set.
-    // Native 55-byte wrapper: non-spatial spawn at draw layer -1 with flag 4.
+    // Non-spatial spawn with flag bit 1 set.
+    // Non-spatial spawn at draw layer -1 with flag 4.
     SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
                                 std::int32_t layer, SprtInf** output);
     SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
                                 SprtInf** output);
     SprtID spawn_flag2(const char* expected_stem,std::int32_t script,
                                 std::int32_t layer,SprtInf** output);
-    // Native 61-byte positioned flag-2 wrapper at 0x0049CBB0.
+    // Positioned spawn with flag 2 (0x0049CBB0).
     SprtID spawn_flag2_position(const char* expected_stem,std::int32_t script,
                                          const FVector& position,float rotation,
                                          std::int32_t layer,SprtInf** output);
@@ -100,7 +100,7 @@ public:
                                std::int32_t layer,SprtInf** output);
     SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
                                 const FVector& position, SprtInf** output);
-    // Full native VM creation supports a null position and optional output.
+    // Full VM creation; accepts a null position and an optional output.
     SprtID spawn(const char* expected_stem,std::int32_t script,
                           const FVector* position,float rotation,std::int32_t layer,
                           std::uint32_t flags,SprtInf** output);

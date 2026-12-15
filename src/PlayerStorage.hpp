@@ -12,11 +12,10 @@
 #include <array>
 
 namespace th20 {
-// EXACT-076: real native Option, Feedback and Shot storage protocols. Names
-// containing offsets describe observed storage with unresolved gameplay roles.
-// The enclosing 0x1485c Player and its untouched +0x14850 region remain open.
+// Option, feedback and shot storage. Names containing offsets describe
+// fields whose gameplay role is unknown.
 
-// Native Player+14 word: only bit 10 has an established script setter.
+// Player+14 flag word: only bit 10 has a known script setter.
 struct PlayerWordFlags {
     union {
         std::uint32_t bits;
@@ -25,7 +24,7 @@ struct PlayerWordFlags {
         struct { std::uint32_t bit0:1, remaining:31; } bit0_view;
         struct { std::uint32_t low3:3, reduced_scale:1, high28:28; } shot_scale_view;
         struct { std::uint32_t low1:1, focused:1, high30:30; } focus_view;
-        // Native bits 6..7 store the current two-bit Player movement mode.
+        // Bits 6..7 store the two-bit Player movement mode.
         struct { std::uint32_t low6:6, mode:2, high24:24; } mode_6_view;
         struct { std::uint32_t low2:2, mode:4, high26:26; } shot_target_view;
     };
@@ -38,7 +37,7 @@ struct PlayerOption {
     IntPoint fixed_position, previous_fixed_position, offsets[7];
     IntPoint unused_point,second_unused_point;
     FVector unused_vector;
-    // Native motion assigns radians and rotates through this Angle value.
+    // Orbit angle in radians.
     Angle orbit_angle;
     float unread_float_after_orbit;
     SprtID body_animation,full_power_animation;
@@ -49,9 +48,8 @@ struct PlayerOption {
     float unread_float_after_focus_state;
     SprtID unused_handle;
     std::uint32_t unread_word_after_unused_handle;
-    // Native ECX-receiver callbacks in the per-option frame method.
-    // These are single-inheritance 4-byte *member* function pointers,
-    // not integer addresses or free-function pointers.
+    // Motion callbacks called with the option in ECX. These are
+    // single-inheritance member function pointers.
     void (PlayerOption::*focused_motion)();
     void (PlayerOption::*unfocused_motion)();
     std::int32_t player_index;
@@ -203,16 +201,13 @@ public:
     void initialize_storage(std::int32_t index);
     void select_player(std::int32_t index);
     std::int32_t update();
-    // Native original 0x00506AF0 retirement, resolved separately from the
-    // calling PlayerShotController reset; full 166-byte original now
-    // reconstructed separately, with ownership and damage retirement.
+    // Shot retirement (0x00506AF0): retires the animation, releases the
+    // damage region and frees heap-owned shots.
     void retire();
     bool heap_owned() const;
 };
-// Native 0x4f41d0 constructs exactly 256 typed Shot objects at stride 0x124.
-// Its full nonthrowing EH protocol establishes the array owner's contract;
-// child construction retains its separately observed potentially throwing ABI.
-// The original class/template spelling is unknown.
+// Pool of 256 shots at stride 0x124, constructed at 0x004F41D0. The
+// original class name is unknown.
 struct PlayerShotPool {
     ShotInf slots[256];
     PlayerShotPool() noexcept;
@@ -224,7 +219,7 @@ struct PlayerShotController {
     Timer timer_12400,timer_12410,timer_12420;
     IntrusiveList<ShotInf> active,free;
     std::uint32_t field_12460,field_12464;
-    // Native counters are filled as uint32_t; the parallel slots store Shots.
+    // Per-group shot counts, parallel to group_shots.
     std::array<std::uint32_t,30> group_shot_counts;
     std::array<ShotInf*,30> group_shots;
     PlayerShotData* field_12558;
@@ -251,7 +246,7 @@ struct PlayerShotController {
     std::int32_t update();
     std::int32_t fire_at_position(std::int32_t script, std::int32_t frame,
                                   std::int32_t secondary_frame, const FVector& position);
-    // Native 32-byte wrapper for the owner +0x12400 Timer assignment.
+    // Assigns the Timer at +0x12400.
     void set_shot_frame(std::int32_t value);
     void reset_all();
     ShotInf* acquire();
@@ -261,16 +256,15 @@ struct PlayerShotController {
     ShotInf* group_shot(std::int32_t group);
     std::uint32_t group_count(std::int32_t group, std::uint32_t);
     void advance_identifier();
-    // Return a native non-heap Shot to the original free intrusive list.
+    // Returns a pool-owned shot to the free list.
     void return_to_free(ShotInf* shot);
     void set_flag0(std::uint32_t flag);
     ShotInf* find(std::int32_t identifier);
     std::uint32_t flag0_value() const;
     std::uint32_t emitted_shot_this_frame() const;
-    // Native callers pass three stack words. The final word is ignored.
+    // Callers pass three stack words; the last is ignored.
     void set_group_count(std::int32_t group,std::uint32_t count,std::uint32_t);
 };
-// No explicit padding fields: byte flags and pointers use native alignment.
 static_assert(sizeof(PlayerOptionState)==8);
 #if defined(_M_IX86)
 static_assert(sizeof(PlayerOption)==0x12c);

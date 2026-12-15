@@ -1,6 +1,5 @@
-// Complete native 0x004D47F0 LaserInf four-type creator. The separately
-// native-verified registration method executes after each successful virtual
-// initializer. All four concrete families use the shared typed allocator.
+// LaserInf creator for the four laser types (0x004D47F0). Each laser is
+// registered after its virtual initializer succeeds.
 #include "LaserParameters.hpp"
 #include "LaserCurveInf.hpp"
 #include "LaserLineInf.hpp"

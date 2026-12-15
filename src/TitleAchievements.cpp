@@ -4,7 +4,7 @@
 #include "Graphics.hpp"
 #include "InputState.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "ProgressSaveManager.hpp"
 #include "SoundInf.hpp"
 #include "TextLine.hpp"

@@ -32,7 +32,7 @@ def verify():
  assert len(pins)==612 and pins[-1].address+pins[-1].size==PARENT+2245
  with (ROOT/'config/functions.csv').open(newline='',encoding='utf-8') as stream:
   row=next(row for row in csv.DictReader(stream) if row['address']=='0x00416420')
- assert row['status']=='reconstructed' and row['source_file']=='src/GlyphMaskComposite2245.cpp'
+ assert row['status']=='reconstructed' and row['source_file']=='src/GlyphMaskComposite.cpp'
  assert tuple(o for o,d in calls(pins,PARENT).items() if d==HEAD)==CALL_SITES
  result=cm.compare_unit('glyph_canvas_width_20')
  assert result['result']=='exact' and result['size']==20 and result['matched_bytes']==20

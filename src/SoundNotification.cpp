@@ -103,7 +103,7 @@ done:
 
 DWORD WINAPI sound_notification_thread(void*) {
     BOOL done = FALSE;
-    // Native worker initializes this flag and retains the notification HRESULT.
+    // Worker state: an initial flag and the last notification HRESULT.
     struct NotificationState {
         BOOL initial_flag;
         HRESULT status;

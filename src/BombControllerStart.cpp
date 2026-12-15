@@ -5,8 +5,7 @@
 
 namespace th20 {
 
-// The native writable two-entry table dispatches the selected character.
-// The factories themselves retain their separate reconstruction boundaries.
+// Bomb factory per character, indexed by the player's character value.
 BombBaseInf* __cdecl create_reimu_bomb(std::int32_t index);
 BombBaseInf* __cdecl create_marisa_bomb(std::int32_t index);
 using BombFactory = BombBaseInf* (__cdecl*)(std::int32_t);

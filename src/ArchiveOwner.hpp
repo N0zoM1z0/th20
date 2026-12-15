@@ -5,9 +5,9 @@
 #include <cstring>
 
 namespace th20 {
-// Native four-word owners, sentinel record and catalog cursor. Nonvirtual
-// spellings remain inferred; names use the C heap. A cursor word advance reads
-// its new position even when the caller discards the result: guard is required.
+// Archive catalog: entries, cipher parameters and the catalog cursor.
+// Entry names live on the C heap. advance_word reads the new position even
+// when the caller discards the result, so the cursor must stay in bounds.
 struct ArchiveEntry {
     ArchiveEntry() noexcept:name(nullptr),offset(0),decoded_size(0),reserved_catalog_word(0) {}
     ~ArchiveEntry() { if (name) TH20_RELEASE_BYTES_AND_RESET(name); }
@@ -24,8 +24,8 @@ struct ArchiveCatalogCursor {
     }
 };
 struct ArchiveHeader { std::uint32_t magic; std::int32_t decoded_size,stored_size,count; };
-// unread_tag holds a distinct byte in each of the eight original entries; no
-// reader of it is known in this build.
+// unread_tag holds a distinct byte in each of the eight entries; nothing
+// reads it.
 struct ArchiveCipherParameters { std::uint8_t key,step,unread_tag;std::int32_t block,limit; };
 extern ArchiveCipherParameters archive_member_parameters[8];
 extern const char* archive_read_mode;

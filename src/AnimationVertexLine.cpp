@@ -1,0 +1,41 @@
+// Draw a line strip from per-vertex colors and points offset by an
+// origin (needs at least 2 points).
+#include "SprtCtrlInf.hpp"
+#include "SpriteVertices.hpp"
+#include "Graphics.hpp"
+#include "Vector2.hpp"
+#include <cstdint>
+namespace th20 {
+
+std::int32_t SprtCtrlInf::draw_vertex_line(
+    std::int32_t count, const Vector2* origin, const Vector2* points,
+    const std::uint32_t* colors) {
+    if (reinterpret_cast<std::uintptr_t>(
+            &this->colored_current[count+1])
+            >= reinterpret_cast<std::uintptr_t>(
+                &this->colored_vertices[0x10000])) return 0;
+    if (count<2) return 0;
+    SpriteColoredVertex* current=this->colored_current;
+    flush_draws();
+    for (int i=0;i<count;++i) {
+        current->position.x=points->x+origin->x;
+        current->position.y=points->y+origin->y;
+        current->position.z=0.0f;
+        current->reciprocal_w=1.0f;
+        current->color=*colors;
+        current->position.x+=this->viewport_offset_x;
+        current->position.y+=this->viewport_offset_y;
+        ++points;
+        ++colors;
+        ++current;
+    }
+    this->vertex_stream_cache=1;
+    this->select_render_color_mode(2);
+    process_graphics.get_device()->SetFVF(0x44);
+    process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,count-1,
+        this->colored_current,sizeof(SpriteColoredVertex));
+    this->colored_current+=count;
+    ++this->draw_call_count;
+    return 0;
+}
+}

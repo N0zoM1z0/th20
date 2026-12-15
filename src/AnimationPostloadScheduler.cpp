@@ -1,6 +1,6 @@
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "LockRegistry.hpp"
 
 namespace th20 {

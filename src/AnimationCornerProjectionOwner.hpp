@@ -1,6 +1,6 @@
 #pragma once
-// Both native corner projection methods save an unused ECX receiver. The
-// original source class name is unknown; no runtime state is allocated here.
+// Data shared by the corner projection methods. Neither method uses its
+// receiver, and the original class name is unknown.
 #include "Animation.hpp"
 #include "Vector3.hpp"
 namespace th20 {

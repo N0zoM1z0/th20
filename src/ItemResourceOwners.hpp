@@ -11,8 +11,7 @@
 #include <array>
 
 namespace th20 {
-// Native storage corroborated by constructors, array strides and deleting sizes.
-// Effect handle composition follows the native four-byte storage.
+// Four-byte effect animation handle.
 struct EffectAnimationHandle {
     SprtID handle;
     EffectAnimationHandle() noexcept;
@@ -45,30 +44,30 @@ public:
     std::uint32_t spawn_script(std::int32_t file_index, std::int32_t script,
                                const th20::FVector& position, float rotation);
     std::uint32_t publish_handle(std::uint32_t handle);
-    // Native 108-byte scheduled effect spawn from a position view.
+    // Spawns an effect at a position.
     std::uint32_t spawn_effect_at_position(std::int32_t kind, const th20::FVector& position,
                                            th20::SprtInf* existing_animation);
-    // Native scheduler returns void. The final pointer selects an existing
-    // animation for the later deferred creator (null means spawn new).
-    // Process 1024 animation handles and all 1024 scheduled effect requests.
-    // The native frame tick returns 1, independently from queue_effect().
+    // Frame tick: processes the 1024 animation handles and the 1024 queued
+    // effect requests. Returns 1.
     std::int32_t process_queued_effects();
+    // Queues an effect. A non-null existing_animation is reused when the
+    // request is spawned; null spawns a new one.
     void queue_effect(std::int32_t delay_frames, std::int32_t kind,
                       const th20::EffectParameters& parameters, th20::SprtInf* existing_animation);
     th20::SprtID spawn_effect(std::int32_t kind, const th20::EffectParameters& parameters,
                                  th20::SprtInf* existing_animation);
-    // Alternate original effect spawn: flag-4 SprtGroupInf creation and
-    // the same callback table, but no recursive SprtInf flag setting.
+    // Alternate effect spawn: creates the animation with flag 4 and skips
+    // the recursive SprtInf flag setting.
     th20::SprtID spawn_effect_variant(std::int32_t kind,
                                          const th20::EffectParameters* parameters,
                                          th20::SprtInf* existing_animation);
-    // Nonzero once the effect files are loaded (+0x38; folded getter 0x00438520).
+    // Nonzero once the effect files are loaded (+0x38; getter 0x00438520).
     std::uint32_t ready_value();
 };
 namespace th20 {
 } // namespace th20
 
-// Native RTTI names the scene owner in the global namespace.
+// RTTI places this scene owner in the global namespace.
 class StoneMenuInf : public th20::TaskInf {
 public:
     th20::SprtGroupInf* file;

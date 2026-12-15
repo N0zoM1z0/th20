@@ -1,4 +1,4 @@
-// Complete original 726B InputInf DirectInput device creation pipeline.
+// InputInf DirectInput device discovery and creation.
 #include "InputInf.hpp"
 #include "WindowState.hpp"
 #include "GraphicsApi.hpp"
@@ -7,7 +7,6 @@
 namespace th20 {
 extern InputInf* process_input_inf;
 extern const char original_directinput_create_error[];
-extern const char original_keyboard_create_error[];
 extern const char original_keyboard_format_error[];
 extern const char original_keyboard_cooperative_error[];
 extern const char original_directinput_started[];
@@ -27,7 +26,7 @@ std::int32_t InputInf::discover_directinput_devices() {
     IDirectInput8W* dinput = direct_input_handle();
     if (FAILED(dinput->CreateDevice(GUID_SysKeyboard, &keyboard_input_device, nullptr))) {
         release_direct_input();
-        report_log_message(&diagnostic_log, original_keyboard_create_error);
+        report_log_message(&diagnostic_log, original_directinput_create_error);
         return -1;
     }
     if (FAILED(keyboard_input_device->SetDataFormat(&c_dfDIKeyboard))) {

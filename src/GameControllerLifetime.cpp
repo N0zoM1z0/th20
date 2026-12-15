@@ -16,7 +16,7 @@
 #include "EnemyController.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "FunctionChainController.hpp"
 #include "EclDiagnostic.hpp"
 #include "SoundInf.hpp"
@@ -54,7 +54,7 @@ GameInf::~GameInf() {
         }
         session.set_flag0(1);
     } else if (process_graphics.next_scene_value()) {
-        // Preserve the native fallback scene predicate.
+        // A pending scene takes no action here.
     }
     if (!session.flag2_value()) {
         if (process_graphics.next_scene_value() != 15 && process_graphics.next_scene_value() != 16)

@@ -98,8 +98,8 @@ void AsciiInf::draw_text_line(TextLine* line) {
             break;
         }
         case 12: case 13: {
-            // The native alignment pass retains this family base even
-            // though the lookups below use their own direct sprite indices.
+            // The family base is stored though the lookups below use
+            // direct sprite indices.
             [[maybe_unused]] int sprite_start = 0x2c8;
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
@@ -160,8 +160,8 @@ void AsciiInf::draw_text_line(TextLine* line) {
             break;
         }
         case 12: case 13: {
-            // The native alignment pass retains this family base even
-            // though the lookups below use their own direct sprite indices.
+            // The family base is stored though the lookups below use
+            // direct sprite indices.
             [[maybe_unused]] int sprite_start = 0x2c8;
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);

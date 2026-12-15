@@ -8,8 +8,8 @@ namespace th20 {
 // to the shot records.
 struct PlayerShotData {
     std::uint16_t unread_header_half,entry_count;
-    // Observed native Player reset reads these four original file scalars as
-    // IEEE-754 float, at +0x10 through +0x1C, without conversion.
+    // Speeds at +0x10 through +0x1C are read directly as floats by the
+    // Player reset.
     std::uint32_t unread_header_words[3];
     float normal_speed;
     float focused_speed;
@@ -24,8 +24,8 @@ struct PlayerShotData {
     std::int32_t unread_option_words[3];
     // Option offsets per stone, unfocused and focused, for one to four options.
     StoneOptionPositions stone_option_positions[8];
-    // Native variable-sized resource tail; supported by MSVC/GCC as a flexible
-    // array extension, with actual allocation extent supplied by resource I/O.
+    // Variable-length tail (flexible array member); its size comes from
+    // the loaded file.
     std::uint32_t entry_offsets[];
 };
 static_assert(sizeof(PlayerShotData)==0x5d4);

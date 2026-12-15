@@ -3,8 +3,7 @@
 
 namespace th20 {
 
-// Native four-byte value protocol. Original tag and enclosing owner names
-// remain unknown; identical zero constructors do not establish tag identity.
+// Four-byte identifier value. Its original name is unknown.
 struct Identifier32 {
     std::uint32_t value;
     Identifier32();

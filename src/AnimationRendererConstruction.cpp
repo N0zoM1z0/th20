@@ -1,12 +1,12 @@
 #include "SprtCtrlInf.hpp"
-#include "NativeAnimationRendererUpdate.hpp"
+#include "AnimationRendererUpdates.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
 
 namespace th20 {
 
-// Native quad templates: their reciprocal/depth and UV lanes are initialized
-// by the renderer constructor, before the first draw.
+// Quad vertex templates: the renderer constructor initializes their
+// reciprocal/depth and UV lanes before the first draw.
 struct UncoloredTexturedVertex { FVector position; float reciprocal_w, u, v; };
 static_assert(sizeof(UncoloredTexturedVertex)==24);
 UncoloredTexturedVertex uncolored_quad_vertices[4];

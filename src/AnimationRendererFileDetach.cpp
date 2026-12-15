@@ -1,0 +1,46 @@
+#include "IntrusiveListAnimation.hpp"
+// Renderer file detachment. Iterates both 24-byte SprtInf intrusive lists in
+// the 72-byte Renderer slot at pool+0x6C8 and marks affected SprtInf records
+// at +0x570. The null-file case is an explicit empty branch.
+#include "SprtCtrlInf.hpp"
+#include "Animation.hpp"
+#include "IntrusiveLink.hpp"
+#include <cstdint>
+namespace th20 {
+void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
+    if(file == nullptr) { } else {
+        for(std::int32_t view=0;view<1;++view) {
+            auto* renderer = &this->renderers[view];
+            {
+                IntrusiveIterator<SprtInf> iterator=reinterpret_cast<IntrusiveList<SprtInf>*>(renderer)->begin();
+                IntrusiveIterator<SprtInf>* end=renderer->main.end();
+                for(;iterator.differs(end);iterator.advance()) {
+                    IntrusiveLink<SprtInf>* link=iterator.get();
+                    if (link->node_access()->base.script_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
+                        link->node_access()->retirement_state=1;
+                    } else if(link->node_access()->base.sprite_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
+                        link->node_access()->retirement_state=1;
+                    }
+                }
+            }
+            {
+                auto* secondary = &this->renderers[view].secondary;
+                IntrusiveIterator<SprtInf> iterator=secondary->begin();
+                IntrusiveIterator<SprtInf>* end=secondary->end();
+                for(;iterator.differs(end);iterator.advance()) {
+                    IntrusiveLink<SprtInf>* link=iterator.get();
+                    if (link->node_access()->base.script_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
+                        link->node_access()->retirement_state=1;
+                    } else if(link->node_access()->base.sprite_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
+                        link->node_access()->retirement_state=1;
+                    }
+                }
+            }
+        }
+    }
+}
+}

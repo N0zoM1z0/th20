@@ -1,5 +1,4 @@
-// Full original BulletInf cancellation traversal, including complete
-// observed list-iterator lifetime, state filtering, and native cancellation ABI.
+// Cancel every active bullet not in state 0 or 3; returns the count.
 #include "Bullet.hpp"
 namespace th20 {
 std::int32_t BulletInf::cancel_all(std::int32_t mode) {

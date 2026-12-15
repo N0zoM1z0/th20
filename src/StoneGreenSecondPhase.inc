@@ -1,5 +1,5 @@
 #include "FloatConstants.hpp"
-// Both native classes have the same phase algorithm with distinct member offsets.
+// Shared phase algorithm for both classes; only member offsets differ.
 void GREEN_SECOND_OWNER::reset() {
     active = 0;
     phase_timer = 0;

@@ -1,5 +1,5 @@
-// Whole native BulletInf firing path, including shared ownership,
-// signed row/column traversal, early-stop status and positional sound.
+// Fire a shot pattern: emit every row/column bullet, stopping early when the
+// pool is full, then play the shot sound at the shot's position.
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "SoundInf.hpp"

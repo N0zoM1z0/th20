@@ -1,5 +1,5 @@
-// Complete native Player option-handle interruption/retirement sweep.
-// The two index instantiations share one original linker-folded 23-byte body.
+// Player option-handle interruption and retirement sweeps. The two index
+// instantiations share one linker-folded body.
 #include "Player.hpp"
 namespace th20 {
 void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
@@ -26,10 +26,10 @@ void PlayerInf::clear_option_animations() {
 }
 
 namespace th20 {
-// Whole original mode-3 option suspension: unlike the separate mode-2
-// clear_option_animations, this sets Player entity bit 1, interrupts
-// both handles on all ten primary and twelve secondary options, and
-// clears the live option frame counter. No game resource is deleted.
+// Mode-3 option suspension: unlike the mode-2 clear_option_animations,
+// this sets Player entity bit 1, interrupts both handles on all ten primary
+// and twelve secondary options, and clears the option frame counter.
+// No resource is deleted.
 } // namespace th20
 
 using namespace th20;

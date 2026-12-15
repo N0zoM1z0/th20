@@ -8,7 +8,7 @@
 #include "Player.hpp"
 #include "Bullet.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 using namespace th20;
 void TH20_YELLOW_STONE_OWNER::update_unfocused_options(std::int32_t count) {
     for (std::int32_t index=0;index<count;++index) {

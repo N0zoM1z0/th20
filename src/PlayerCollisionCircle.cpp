@@ -1,6 +1,5 @@
-// Entire original Player circle hit/graze classifier: true Player position,
-// real PlayerRecord radius cap, focused and enlarged bullet radii, and the
-// complete native 0/1/2 hit protocol with actual player damage handler.
+// Player circle hit/graze test: uses the PlayerRecord radius cap and the
+// focused or enlarged bullet radius, and returns 0 (miss), 1 or 2.
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "CollisionGeometry.hpp"
@@ -9,7 +8,7 @@
 #include <algorithm>
 
 namespace th20 {
-extern FrontInf* process_front;
+extern FrontInf* current_front;
 
 std::int32_t PlayerRecord::collision_radius_multiplier() {
     hitbox_scale_percent = std::clamp(hitbox_scale_percent, 0, 100);
@@ -44,7 +43,7 @@ std::int32_t PlayerInf::collision_circle(const FVector& bullet_position,
         if (squared_distance >= (adjusted + margin) * (adjusted + margin) + bullet_radius * bullet_radius) return 0;
         return 2;
     }
-    if (process_front != nullptr && process_front->has_dialogue()) return 0;
+    if (current_front != nullptr && current_front->has_dialogue()) return 0;
     if (mode != 0) return 2;
     if (state_value() == 2) return 0;
     if (state_value() == 4) return 0;

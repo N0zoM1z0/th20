@@ -1,4 +1,4 @@
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "Session.hpp"
 #include "TextLine.hpp"
 #include "Graphics.hpp"

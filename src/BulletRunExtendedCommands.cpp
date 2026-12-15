@@ -19,8 +19,8 @@
 #include "SoundInf.hpp"
 #include <cstdint>
 
-// Preserve the original legacy MSVC shared_ptr rvalue-forwarding call.
-// Its concrete specialization is defined by ShotSharedPtrMoveLegacy.cpp.
+// The old MSVC STL calls std::move for shared_ptr out of line; the
+// specialization is defined in ShotSharedPtrMoveLegacy.cpp.
 namespace std {
 template <>
 shared_ptr<EtamaArgInf>&& move<shared_ptr<EtamaArgInf>&>(
@@ -29,8 +29,8 @@ shared_ptr<EtamaArgInf>&& move<shared_ptr<EtamaArgInf>&>(
 
 namespace th20 {
 namespace {
-// Raw script opcode values, including the three shared reserved entries.
-// Names describe the recovered operations rather than original identifiers.
+// Bullet command opcodes, including three reserved values. Names describe
+// what each opcode does.
 enum class BulletOpcode : std::uint32_t {
     end = 0,
     enter_spawn_animation = 1,
@@ -68,8 +68,8 @@ enum class BulletOpcode : std::uint32_t {
     set_graze_visual_suppression = 33,
 };
 
-// The fourteen ExtendedCommand slots are distinct runtime state records,
-// not opcode indices. Their names follow the corresponding physics consumers.
+// The fourteen ExtendedCommand slots hold runtime state, not opcode indices.
+// They are named after the physics code that reads them.
 namespace command_slot {
 constexpr std::int32_t initial_speed_transition = 0;
 constexpr std::int32_t velocity_delta = 1;
@@ -87,19 +87,18 @@ constexpr std::int32_t saved_motion = 12;
 constexpr std::int32_t freeze_wait = 13;
 } // namespace command_slot
 
-// The renderer consumes SprtInf's byte_01 as its blend-state selector.
-// The Bullet command exposes only these three of the renderer's modes.
+// Blend modes a bullet command can select (a subset of the renderer's).
 enum class BulletBlendMode : std::uint32_t {
     alpha = 0,
     additive = 1,
     reverse_subtract = 2,
 };
 
-// Setup modes also select the subsequent angle update in advance_command3.
+// Setup modes also select the later angle update in advance_command3.
 // Modes 0/5 add to the current heading, 1/6 re-aim at the player each
 // time, and 2/3/4 use an absolute angle. Mode 7 has its own randomized
-// speed setup and no angle assignment in that later switch. Keep the two
-// native random setup cases and the shared setup for modes 1/4 distinct.
+// speed setup and no angle update. The two random setup cases and the
+// shared setup for modes 1/4 are separate code paths.
 enum class BulletAimMode : std::int32_t {
     relative_to_heading = 0,
     relative_to_player = 1,
@@ -148,16 +147,16 @@ constexpr std::uint32_t scaled_collision = 1u << 6;
 // The sequencer's limit is independent of the vector's allocated size.
 constexpr std::int32_t max_extended_command_records = 24;
 
-// A reflection command can supply a private rectangle rather than the
-// original playfield dimensions. Position interpolation encodes the mode
+// A reflection command can supply its own rectangle instead of the
+// default playfield dimensions. Position interpolation encodes the mode
 // in the low byte and a relative endpoint in the next bit.
 constexpr std::uint32_t reflection_use_command_extents = 0x20u;
 constexpr std::uint32_t interpolation_mode_mask = 0xffu;
 constexpr std::uint32_t interpolation_relative_endpoint = 0x100u;
 
 // The immediate velocity command encodes player-relative angles around
-// 999.0f. Keep the native literal here rather than substituting the separate
-// selector global used by the repeated-speed/angle command.
+// 999.0f. These are literals, unlike the selector constant used by the
+// repeated speed/angle command.
 constexpr float immediate_player_angle_threshold = 990.0f;
 constexpr float immediate_player_angle_origin = 999.0f;
 
@@ -212,8 +211,8 @@ void Bullet::run_extended_commands() {
             position -= velocity * 4.0f;
             ++extended_command_index;
             continue;
-        // Opcode zero is terminated by the guard above. Keep its original
-        // table destination and body for the native dispatcher layout.
+        // Opcode 0 is handled by the guard above; this case is unreachable
+        // but keeps its slot in the jump table.
         case BulletOpcode::end:
             command_flags.words.low |= initial_speed_transition_active;
             commands.at(command_slot::initial_speed_transition).timer = 0;
@@ -647,8 +646,7 @@ void Bullet::run_extended_commands() {
                 break;
             }
             default:
-                // The native default edge returns to the command-loop head
-                // without advancing the cursor; preserve this retry behavior.
+                // Returns to the loop head without advancing the cursor.
                 break;
             }
             continue;
@@ -751,8 +749,7 @@ void Bullet::run_extended_commands() {
             flags.bits |= scaled_collision;
             ++extended_command_index;
             continue;
-            // Preserve the native switch-exit edge emitted by /Od even though
-            // the preceding continue makes this break unreachable at runtime.
+            // Unreachable after the continue; kept for the switch-exit edge.
             break;
         case BulletOpcode::save_motion_state: {
             commands.at(command_slot::saved_motion).bounds_or_position = position;
@@ -794,8 +791,7 @@ void Bullet::run_extended_commands() {
             break;
         }
         case BulletOpcode::set_graze_visual_suppression:
-            // The one-bit view preserves every other flag and truncates the
-            // raw operand to its low bit, matching the native bit-33 update.
+            // Sets only bit 33, from the operand's low bit.
             command_flags.fields.high_bit_1 = command->int_a_word;
             [[fallthrough]];
         case BulletOpcode::reserved_5:
@@ -803,8 +799,7 @@ void Bullet::run_extended_commands() {
         case BulletOpcode::curve_laser_only:
             break;
         }
-        // Keep the primary switch without a default: the native unsigned
-        // range-check edge joins this shared increment tail directly.
+        // No default case: out-of-range opcodes fall through to here.
         ++extended_command_index;
     }
 }

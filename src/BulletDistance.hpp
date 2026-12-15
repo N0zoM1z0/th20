@@ -3,8 +3,8 @@
 
 namespace th20 {
 struct FVector;
-// Native whole three-dimensional difference, XY-squared-distance predicate.
-// Return is full EAX integer, not an AL-only bool; callers use this ABI.
+// Nonzero if the XY distance between the points is within radius.
+// Returns a 32-bit int, not bool.
 std::int32_t bullet_distance_within(const FVector& first,
                                     const FVector& second, float radius);
 } // namespace th20

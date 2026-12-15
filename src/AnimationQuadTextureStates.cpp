@@ -1,10 +1,4 @@
-// Complete original 2,725-byte /699-instruction native game texture-state
-// boss at 0x00445BC0, reproduced with 50 real E8 call roles and 57 genuine
-// original PE HIGHLOW fields. Canonical comparison MUST include the complete
-// 2,768-byte COFF contribution: executable body, 3-byte alignment and ten
-// original 32-bit after-RET mode table pointers. The parent 3,159-byte quad
-// submit is also WHOLE STRICT EXACT; only the separate 5,993-byte
-// SprtInf Draw dispatcher remains NONEXACT. Keep independent coverage.
+// Renderer texture-state update (0x00445BC0).
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -56,9 +50,8 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
             D3D_SET_RENDER(0x14, 4);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        // The real native case 6 body precedes case 5 in .text. Preserve
-        // this non-numerical source ordering to retain all four original
-        // DWORD immediate bytes and the genuine 10-pointer jump targets.
+        // Case 6 comes before case 5 to keep the original code order of the
+        // case bodies.
         case 6:
             D3D_SET_RENDER(0x13, 4);
             D3D_SET_RENDER(0x14, 6);
@@ -86,7 +79,7 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
             break;
         }
     }
-    // Real sampler MAG/MIN (5/6) state cache uses SprtInf+0x4A0 bits2-3.
+    // Sampler MAG/MIN (5/6) state cache, from SprtInf+0x4A0 bits 2-3.
     if (filter_mode_cache != animation->base.flags.render_bits.filter_mode) {
         flush_draws();
         filter_mode_cache = animation->base.flags.render_bits.filter_mode;
@@ -98,7 +91,7 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
             D3D_SET_SAMPLER(6, 1);
         }
     }
-    // Original +0x4A2 bit 0..1 sampler state 1.
+    // Sampler state 1 from +0x4A2 bits 0..1.
     if (address_u_cache != animation->base.flags.orientation_bits.address_mode_u) {
         flush_draws();
         address_u_cache = animation->base.flags.orientation_bits.address_mode_u;
@@ -115,7 +108,7 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         default: break;
         }
     }
-    // Original +0x4A1 bits 5..6 sampler state 2.
+    // Sampler state 2 from +0x4A1 bits 5..6.
     if (address_v_cache != animation->base.flags.script_bits.address_mode_v) {
         flush_draws();
         address_v_cache = animation->base.flags.script_bits.address_mode_v;

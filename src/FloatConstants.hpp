@@ -79,7 +79,7 @@ extern const float negative_twenty;  // 0x0056FA5C
 extern const float negative_thirty;  // 0x0056FA60
 extern const float negative_forty;  // 0x0056FA64
 extern const float negative_fifty;  // 0x0056FA68
-extern const float negative_one_hundred_ninety_two;  // 0x0056FA6C
+extern const float negative_half_playfield_width;  // 0x0056FA6C
 extern const float forty_eight;  // 0x0056FB7C
 extern const float one_fifth;  // 0x0056FBF8
 extern const float two_point_two;  // 0x0056FD34

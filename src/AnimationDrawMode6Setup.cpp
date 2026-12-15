@@ -1,8 +1,5 @@
-// Complete native-original 1378B/335-x86 Mode6 screen projection setup.
-// One natural C++ source function strict exact for all 17 original E8
-// calls/21 actual PE HIGHLOW sites with genuine 2x3x4 coordinate tensor.
-// The separate 2769B Mode6 renderer caller is also WHOLE STRICT EXACT.
-// The enclosing 5993B SprtInf Draw dispatcher still remains NONEXACT.
+// SprtInf mode 6 screen projection setup, using a 2x3x4 corner offset table.
+#include "AnimationCornerProjectionOwner.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnimationProjectionMath.hpp"
 #include "Animation.hpp"
@@ -14,8 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-extern const TransformMatrix animation_identity_matrix;
-extern const float projection_mode_offsets[2][3][4];
+extern const Matrix4 animation_identity_matrix;
 
 std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     const float angle=animation->rotation_sum().z;
@@ -26,7 +22,7 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     D3DXVECTOR3 projected_view;
     D3DXVECTOR3 delta_projected;
     FVector zero(0.0f,0.0f,0.0f);
-    world=animation_identity_matrix;
+    world=reinterpret_cast<const TransformMatrix&>(animation_identity_matrix);
     world.elements[3][0]=animation->base.position.x+animation->entity_position.x+animation->base.position_offset.x;
     world.elements[3][1]=animation->base.position.y+animation->entity_position.y+animation->base.position_offset.y;
     world.elements[3][2]=animation->base.position.z+animation->entity_position.z+animation->base.position_offset.z;
@@ -36,9 +32,8 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->view),
         reinterpret_cast<const D3DXMATRIX*>(&world));
     if (0.0f>projected_zero.z || projected_zero.z>1.0f) return -1;
-    // Successful projection owns a real local calculation scope. The
-    // original compiler places its genuine NOP at this scope boundary;
-    // it is not hand-authored padding or a dummy source statement.
+    // Successful projection runs in its own inner scope, which affects the
+    // emitted code.
     {
     D3DXVec3Project(&projected_view,
         reinterpret_cast<const D3DXVECTOR3*>(&process_graphics.current_viewport->right),
@@ -50,8 +45,8 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
         *reinterpret_cast<const FVector*>(&projected_view) -
         *reinterpret_cast<const FVector*>(&projected_zero);
     const float distance=animation_vector3_length(*reinterpret_cast<const FVector*>(&delta_projected));
-    // The original reuses this *same* live float slot after scaling.
-    // A second independent offset-x local changed the stack and x86.
+    // scaled_half is reused for the x offset after scaling; a separate local
+    // would change the stack layout.
     float scaled_half=distance*0.5f;
     const float scale_x=scaled_half*animation->base.sprite_size.x*animation->base.scale.x*animation->base.secondary_scale.x;
     const float scale_y=scaled_half*animation->base.sprite_size.y*animation->base.scale.y*animation->base.secondary_scale.y;
@@ -61,10 +56,10 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     screen_quad_vertices[2].position.z=projected_zero.z;
     screen_quad_vertices[1].position.z=projected_zero.z;
     screen_quad_vertices[0].position.z=projected_zero.z;
-    // The actual original immutable data owner is [2 axes][3 modes][4
-    // corners], with 0x30-byte axis stride and 0x10-byte mode stride.
-    const float* x_offsets=projection_mode_offsets[0][animation->base.flags.horizontal_anchor];
-    const float* y_offsets=projection_mode_offsets[1][animation->base.flags.vertical_anchor];
+    // Offset table layout: [2 axes][3 modes][4 corners], with a 0x30-byte
+    // axis stride and a 0x10-byte mode stride.
+    const float* x_offsets=quad_anchor_offsets[0].corners[animation->base.flags.horizontal_anchor];
+    const float* y_offsets=quad_anchor_offsets[1].corners[animation->base.flags.vertical_anchor];
     transform_projected_xy(reinterpret_cast<Vector2*>(&screen_quad_vertices[0].position),
         x_offsets[0]*scale_x,y_offsets[0]*scale_y,sine,cosine,scaled_half,offset_y);
     transform_projected_xy(reinterpret_cast<Vector2*>(&screen_quad_vertices[1].position),

@@ -7,10 +7,9 @@
 
 namespace th20 {
 
-// REF-003: original array construction uses 22 elements of 48 bytes on x86;
-// tracked depths occupy +0x420..+0x435 and the enable byte is at +0x436.
-// Tracking requires matched enter/leave calls and a stable enabled state.
-// Slot indices belong to the native 0..21 domain. Global lifetime remains open.
+// 22 recursive mutexes of 48 bytes each; tracked depths occupy
+// +0x420..+0x435 and the enable byte is at +0x436. Tracking requires matched
+// enter/leave calls while the enabled state stays fixed. Slots are 0..21.
 class LockRegistry {
 public:
     static constexpr std::size_t count = 22;
@@ -29,8 +28,7 @@ private:
     bool enabled_ = false;
 };
 
-// Independently observed shared native object at 0x005C0240. Definition/startup
-// is deferred; portable fixtures provide their own owned instance.
+// 0x005C0240.
 extern LockRegistry process_locks;
 
 static_assert(sizeof(void*) != 4 || sizeof(std::recursive_mutex) == 48);

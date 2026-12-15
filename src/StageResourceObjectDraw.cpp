@@ -24,7 +24,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     };
 
     auto* instance = instances;
-    // The original /Od body writes this local at each depth transition but never reads it.
+    // Written at each depth transition but never read.
     DepthWriteState depth_write_state = DepthWriteState::enabled;
     script_state.draw_inline_animations_for_layer(layer);
 
@@ -53,13 +53,12 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
             }
 
             object.flags |= StageResourceObjectRecord::passed_viewport_cull_mask;
-            // The serialized primitive stream begins immediately after the 0x30-byte object.
+            // The primitive stream begins right after the 0x30-byte object.
             auto* primitive = reinterpret_cast<StageResourcePrimitiveHeader*>(
                 reinterpret_cast<std::uintptr_t>(&object) + sizeof(object));
             while (primitive->type >= 0) {
-                // The native computes this signed stride even for unknown positive
-                // record kinds; use integer address arithmetic, not out-of-range
-                // SprtInf* pointer arithmetic, before the type dispatch.
+                // The animation address is computed for every record, even
+                // unknown kinds, before the type dispatch.
                 SprtInf* animation = reinterpret_cast<SprtInf*>(
                     reinterpret_cast<std::uintptr_t>(primitive_animations) +
                     static_cast<std::intptr_t>(primitive->animation_index) *
@@ -142,7 +141,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
             ++render_counts.visible_objects;
         }
 
-// Native shared edge for layer mismatch and viewport-cull exits.
+// Shared exit for layer mismatch and viewport culling.
 next_instance:
         ++instance;
     }

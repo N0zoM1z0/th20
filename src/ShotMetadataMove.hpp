@@ -3,8 +3,8 @@
 #include "ShotMetadata.hpp"
 #include <memory>
 
-// The native forwarding specialization is defined in ShotSharedPtrMoveLegacy.cpp.
-// Declaring it before use preserves the shared_ptr move-argument lifetime.
+// Out-of-line std::move specialization defined in ShotSharedPtrMoveLegacy.cpp.
+// It must be declared before use.
 namespace std {
 template <>
 __declspec(noinline) shared_ptr<th20::ShotMetadata>&& __cdecl

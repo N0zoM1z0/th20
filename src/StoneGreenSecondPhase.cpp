@@ -10,8 +10,8 @@
 #include "LaserParameters.hpp"
 #include "HitCtrlInf.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "ParticleEffectInfoLookup.hpp"
+#include "BombPulse.hpp"
 #include "WeaponStoneInfo.hpp"
 
 namespace th20 {

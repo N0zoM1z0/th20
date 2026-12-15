@@ -1,6 +1,5 @@
-// Original game-specific Bullet command 1/10 velocity and direction updates.
-// Both whole bodies use the same exact XY velocity magnitude and native
-// scalar math/ClockScalar ABI, while preserving distinct command slots.
+// Bullet commands 1 and 10: accelerate the velocity and update speed and
+// direction from it. Both share the XY velocity magnitude helper.
 #include "Bullet.hpp"
 #include "ClockScalar.hpp"
 #include "ScalarMath.hpp"

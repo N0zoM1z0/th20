@@ -11,11 +11,11 @@ namespace th20 {
 
 class LaserHitDataInf;
 
-// Aggregate view of the parameter flag word, also accessed through raw flags.
+// Parameter flag word.
 struct LaserParameterFlags { std::uint32_t word; };
 static_assert(sizeof(LaserParameterFlags) == 4);
 
-// Aggregate Type0 flag view used by the Infinite-to-Line segment transfer.
+// Type-0 flag fields used by the Infinite-to-Line segment transfer.
 struct LaserType0FlagFields {
     std::uint32_t bit_0 : 1;
     std::uint32_t remaining_bits : 31;
@@ -97,7 +97,7 @@ class SprtGroupInf;
 class LaserDataInf;
 struct Context;
 
-// Native LaserInf owns an observed list; individual LaserDataInf bodies are separate.
+// Laser controller task; owns the list of active lasers.
 class LaserInf : public TaskInf {
 public:
     IntrusiveList<LaserDataInf> active;
@@ -145,9 +145,9 @@ static_assert(sizeof(LaserType0Parameters) == 0x54);
 static_assert(sizeof(LaserType1Parameters) == 0x74);
 static_assert(sizeof(LaserType2Parameters) == 0x5c);
 static_assert(sizeof(LaserType3Parameters) == 0x50);
-// All four derived LaserDataInf parameter records share the native three-word
-// lane at LaserDataInf+0x704 and the scalar lane at LaserDataInf+0x714, although their
-// type-specific meanings differ (velocity/vector vs. angle/width/etc.).
+// All four parameter records map onto the three-word field at
+// LaserDataInf+0x704 and the scalar at +0x714; their meaning depends on the
+// type (velocity or vector, angle, width and so on).
 static_assert(offsetof(LaserType0Parameters, angle) == 0x0c);
 static_assert(offsetof(LaserType0Parameters, initial_length) == 0x14);
 static_assert(offsetof(LaserType1Parameters, velocity) == 0x0c);
@@ -170,13 +170,8 @@ static_assert(offsetof(LaserType3Parameters, flags) == 0x38);
 static_assert(offsetof(LaserType3Parameters, commands) == 0x3c);
 #endif
 
-// The four native beam vtables (571148, 571214, 5712E8, 571374) all
-// contain 34 entries. The slots named below have independently observed
-// consumers; unresolved slots remain abstract and have no invented behavior.
-// Layout is deliberately partial until the complete LaserDataInf lifetimes are
-// recovered. Its participating fields match the actual native offsets.
-// The 24 per-laser extended commands. Its native constructor at 0x004C81F0
-// builds the slots; at() folds with the identical Bullet accessor.
+// The 24 per-laser extended commands, built by the constructor at
+// 0x004C81F0. at() shares its body with the Bullet accessor.
 struct LaserExtendedCommands {
     ExtendedCommand slots[24];
     LaserExtendedCommands() noexcept;
@@ -186,9 +181,11 @@ struct LaserExtendedCommands {
 #if defined(_M_IX86)
 #pragma pack(push, 4)
 #endif
+// Base of the four laser types; their vtables (0x00571148, 0x00571214,
+// 0x005712E8, 0x00571374) each have 34 entries.
 class LaserDataInf {
 public:
-    // Native 0x6F8-byte common prefix; derived constructors replace the base vtable.
+    // Builds the 0x6F8-byte common part; derived constructors replace the vtable.
     LaserDataInf() noexcept;
     void select_context(std::int32_t index);
     virtual void set_position(const FVector&);            // slot 00
@@ -196,7 +193,7 @@ public:
     virtual void run_commands();
     virtual void set_parameter_flag(std::uint32_t);       // slot 0C; common no-op for Line/Curve/Infinite
     virtual std::int32_t build_hit_records(LaserHitDataInf* output); // slot 10
-    virtual std::int32_t initialize_laser(const void* parameters); // Native slot +0x14; returns negative on failure
+    virtual std::int32_t initialize_laser(const void* parameters); // slot 14; returns negative on failure
     virtual std::int32_t advance();
     virtual std::int32_t update();                    // slot 1C
     virtual std::int32_t draw();                      // slot 20
@@ -206,8 +203,7 @@ public:
         std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap); // slot 28
     virtual std::int32_t cancel_rectangle(const FVector&, const FVector&,
                                           float, std::int32_t, std::int32_t); // slot 2C
-    // The native Beam vtable inherits this no-op default; the three other
-    // concrete LaserDataInf families override the slot with segment cancellation.
+    // No-op for Beam; the other three types cancel segments.
     virtual std::int32_t cancel_circle(const FVector&, float,
                                        std::int32_t, std::int32_t); // slot 30
     virtual std::int32_t cancel_polygon(const FVector& center, float radius,
@@ -245,8 +241,8 @@ public:
 
     std::uint32_t unread_header_word;
     IntrusiveLink<LaserDataInf> link;                            // +08
-    // The 24 actual 64-byte command records are constructed by the native
-    // base constructor before its final whole-prefix zeroing pass.
+    // The 24 64-byte command records are constructed before the base
+    // constructor zeroes the whole prefix.
     union {
         std::uint32_t flags;
         struct {
@@ -282,7 +278,7 @@ public:
             std::uint32_t remaining_command_bits : 30;
         } active_command_fields;
     };
-    // The native constructor clears this two-word record together.
+    // The constructor clears both words together.
     union {
         struct { std::uint32_t unread_pair_low, unread_pair_high; };
         struct { std::uint32_t low, high; } unread_pair_words;

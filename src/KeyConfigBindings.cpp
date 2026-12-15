@@ -4,8 +4,7 @@
 
 namespace th20 {
 extern InputInf* process_input_inf;
-// The native static initializer at 0x4010F0 invokes InputBindings' real
-// default constructor on this shared default record.
+// Default bindings, constructed by the static initializer at 0x004010F0.
 InputBindings default_input_bindings;
 
 InputDevice* InputInf::selected_device(std::int32_t view) {

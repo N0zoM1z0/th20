@@ -12,7 +12,7 @@ struct EffectScriptSetup {
 };
 
 struct EffectScriptSpec {
-    // The six leading words are zero in every native record.
+    // The six leading words are zero in every record.
     std::array<std::uint32_t, 6> reserved;
     EffectScriptSetup setup;
 };

@@ -1,0 +1,23 @@
+// Solo ribbon group draw. The segment traversal runs in an inner scope after
+// the position update.
+#include "RibbonSoloGroup.hpp"
+#include "Animation.hpp"
+#include "SprtCtrlInf.hpp"
+#include "Vector3.hpp"
+namespace th20 {
+std::int32_t EffectFanSparkInf::draw() {
+    current_animation_pool->bind_native_texture_state(animation);
+    FVector position;
+    animation->position(position);
+    {
+        auto* const segment_array = &segments;
+        auto* current = segment_array->_Unchecked_begin();
+        auto* finish = segment_array->_Unchecked_end();
+        for (; current != finish; ++current) {
+            RibbonSegment* const active = current;
+            active->draw_fan(&position);
+        }
+    }
+    return 0;
+}
+} // namespace th20

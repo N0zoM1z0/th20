@@ -36,15 +36,11 @@ static_assert(sizeof(EclScriptPosition) == 8);
 struct EclScriptInterpolation : FloatInterpolation {
     std::int32_t frame_base = 0;
     EclScriptPosition position;
-    void set_tangent_start(const float& value);
-    void set_tangent_end(const float& value);
-    void reset_time();
 };
 
 class SptInf;
 
-// Aggregate flag storage preserves the observed four-byte initialization.
-// The original source type name remains unknown.
+// Runtime flag word, initialized as a whole.
 struct EclRuntimeFlags { std::uint32_t bits; };
 static_assert(sizeof(EclRuntimeFlags) == 4);
 
@@ -85,8 +81,8 @@ struct EclSubroutineRecord {
 
 class SptResourceInf {
 public:
-    // File loading and include parsing precede the deleting destructor.
-    // Derived loading borrows the process cache's writable resource buffers.
+    // Loading in derived classes uses the process cache's writable
+    // resource buffers.
     virtual std::int32_t load(const char* path);
     virtual std::int32_t include_resources(std::uint8_t* block);
     virtual ~SptResourceInf();
@@ -99,8 +95,7 @@ public:
     ScriptStack globals;
 
     SptResourceInf() noexcept;
-    // Borrow writable resource buffers. These complete buffer methods have
-    // semantic coverage; their compiler contributions remain nonexact.
+    // Use writable resource buffers owned elsewhere.
     int append(std::uint8_t* buffer);
     int activate(SptInf* manager, const char* name);
     int select(SptInf* manager, const char* name);
@@ -111,7 +106,7 @@ public:
 
 class SptInf {
 public:
-    // Native defaults are concrete zero-return methods, not pure virtual slots.
+    // The base implementations return zero; they are not pure virtual.
     virtual ~SptInf();
     virtual std::int32_t execute_opcode();
     virtual std::int32_t read_integer(std::int32_t index);
@@ -140,14 +135,14 @@ public:
     EclInstruction* current_instruction();
     int spawn(std::int32_t async_id, std::int32_t argument_skip);
     IntrusiveLink<EclRuntime>* find_runtime(std::int32_t async_id);
-    // Destructive owner cleanup; the surrounding lifecycle resets the sentinel.
+    // Frees every runtime and its link; the caller resets the list sentinel.
     void terminate_async();
-    // VM opcode 21 marks children ended; tick performs their later retirement.
+    // Opcode 21: mark children ended; tick() retires them later.
     void invalidate_async();
     int tick(float delta);
 };
 
-// Native shared random owner. Production construction remains unresolved.
+// Random generator used by scripts.
 extern GameRandom script_random;
 
 #if defined(_M_IX86)

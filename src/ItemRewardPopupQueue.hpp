@@ -7,7 +7,7 @@
 namespace th20 {
 struct Context;
 using ItemRewardPopupEntry = ScoreEntry;
-// Native SmallScoreInf owns two arrays of eighteen records. Enqueue cycles
+// SmallScoreInf owns two arrays of eighteen records. Enqueue cycles
 // through the first ten slots of the first array.
 class SmallScoreInf : public TaskInf {
 public:

@@ -1,9 +1,6 @@
-// Native 273-byte BulletInf single-group draw loop.
-// The quarter-turn is written as literals under /fp:strict: MSVC keeps the
-// native runtime division and, since the constants cannot change across the
-// Angle conversion call, pushes it directly before that call as the original
-// does. Reading extern float globals instead forces both arguments into
-// temporaries first.
+// Draw one bullet draw group. The quarter turn is written as literals so
+// the division is evaluated at run time (/fp:strict) right before the angle
+// call, as in the original.
 #include "Bullet.hpp"
 #include "Angle.hpp"
 #include "Animation.hpp"

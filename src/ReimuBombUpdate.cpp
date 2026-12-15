@@ -1,13 +1,13 @@
 #include "FloatConstants.hpp"
 #include "ReimuBomb.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 #include "Player.hpp"
 #include "DamageRegion.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "SoundInf.hpp"
-#include "NativeCardFinishViews.hpp"
-#include "NativeScreenEffect.hpp"
+#include "CardFinish.hpp"
+#include "ScreenInf.hpp"
 
 namespace th20 {
 

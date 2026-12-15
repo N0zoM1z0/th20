@@ -2,8 +2,8 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-// Native factories access the actual DirectSound pointer at owner offset zero.
-// Construction and retirement are defined in the sound lifetime sources.
+// Holds the DirectSound pointer at offset zero. Construction and teardown
+// are in the sound lifetime sources.
 class CSoundManager {
 public:
     IDirectSound8* direct_sound;

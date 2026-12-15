@@ -1,10 +1,6 @@
-// Complete native-exact 192-byte SprtCtrlInf submission-queue
-// flush at original 0x004455C0. Original D3D9 DrawPrimitiveUP evaluates
-// the true virtual call receiver before the source argument temporaries;
-// both named arguments are written during the original call expression.
-// Confirmed with all four independently PE-attested relocation operands.
-// Keep unknown multi-megabyte owner fields as separately native-attested
-// offsets instead of inventing a padded 130-MiB Renderer layout.
+// SprtCtrlInf submission-queue flush (0x004455C0). The device pointer for
+// DrawPrimitiveUP is fetched before the argument temporaries, and both named
+// arguments are written inside the call expression.
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "SpriteVertices.hpp"

@@ -5,7 +5,6 @@
 namespace th20 {
 
 // Graphics frame-chain callbacks registered by register_graphics_chain.
-// Callbacks without a body here are native functions still under review.
 std::int32_t __cdecl graphics_update(void* graphics);
 std::int32_t __cdecl graphics_startup(void* graphics);
 std::int32_t __cdecl graphics_begin_frame(void* graphics);

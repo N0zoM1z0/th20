@@ -9,8 +9,8 @@
 
 namespace th20 {
 
-// REF-032: four 8-byte markers per boss panel. Native 0x004B3BB0 reads
-// fraction as a float. The second word's role and signedness are unresolved.
+// Four 8-byte markers per boss panel. 0x004B3BB0 reads fraction as a float.
+// The second word's meaning is unknown.
 struct HudGauge {
     float fraction;
     std::uint32_t unread_script_value;
@@ -45,8 +45,7 @@ struct FrontFlags {
 class SprtGroupInf;
 class MsgInf;
 
-// Complete native FrontInf storage. Resource startup and destruction remain
-// separate protocols; construction retains the as-yet-unloaded front_file.
+// FrontInf: the in-game HUD. front_file is loaded after construction.
 class FrontInf : public TaskInf {
 public:
     std::array<SprtID, 7> life_icon_handles, bomb_icon_handles;

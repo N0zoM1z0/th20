@@ -1,6 +1,6 @@
 #include "LoadingInf.hpp"
 #include "SprtCtrlInf.hpp"
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
 #include "FunctionChainController.hpp"

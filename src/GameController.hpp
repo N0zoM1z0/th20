@@ -3,10 +3,9 @@
 #include "Timer.hpp"
 #include "Configuration.hpp"
 namespace th20 {
-// EXACT-077: native GameInf storage, independently allocated at size 0x110.
-// Field-offset names preserve unknown roles. No source-only Services suffix.
+// GameInf: the in-game controller, allocated with size 0x110.
 
-// Full aggregate zeroing is distinct from the inherited Task flag word.
+// Game flag word, separate from the inherited Task flag word.
 union GameFlagWord {
     std::uint32_t bits;
     struct {
@@ -26,7 +25,7 @@ public:
     std::int32_t restart_mode;
     std::uint32_t finish_frames;
     GameInf() noexcept;
-    // Native retirement coordinates the scene and Session ownership protocols.
+    // Coordinates scene and Session shutdown.
     ~GameInf() override;
     std::int32_t load();
     std::uint32_t flag16_value();

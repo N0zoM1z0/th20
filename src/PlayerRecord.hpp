@@ -6,9 +6,8 @@
 
 namespace th20 {
 
-// Actual 240-byte value stored twice in the session player table. Original
-// names are unknown; offset labels preserve that uncertainty. The compiler
-// supplies the native gaps at A6/A7 and B1..B3; no explicit padding is needed.
+// 240-byte player record, stored twice in the session player table.
+// Field names are unknown; offset labels are used instead.
 struct PlayerRecord {
     std::uint64_t score;
     std::int32_t character;
@@ -119,8 +118,7 @@ struct PlayerRecord {
     void add_blue_stone_charge(std::int32_t amount);
     void add_yellow_stone_charge(std::int32_t amount);
     void add_green_stone_charge(std::int32_t amount);
-    // Four native clamped option-count operands. The original source names
-    // remain inferred, but their fields, bounds and call ABI are observed.
+    // Clamped option-count values; the names are inferred.
     std::int32_t clamped_option_units();
     std::int32_t clamped_option_cap();
     std::int32_t clamped_point_item_value();

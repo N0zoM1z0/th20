@@ -1,6 +1,5 @@
-// Original entire game Bullet command-3 speed/angle transition, including
-// all seven switch arms and both interpolating motion paths. The associated
-// 28-byte native switch table and two-byte alignment are separately verified.
+// Bullet command 3: decelerate over the duration, then change angle (by
+// mode) and speed, repeating up to the configured count.
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "SoundInf.hpp"

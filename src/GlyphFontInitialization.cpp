@@ -1,4 +1,4 @@
-#include "NativeGlyphFontResources.hpp"
+#include "GlyphFontResources.hpp"
 #include "FontDetection.hpp"
 #include <cstring>
 #include <cwchar>

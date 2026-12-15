@@ -6,7 +6,8 @@
 
 namespace th20 {
 
-// Native XYZ/diffuse/one-texture geometry record; independent FVF142/stride24 consumer.
+// Vertex with position, diffuse color and one texture coordinate
+// (FVF 0x142, stride 24).
 struct SpriteWorldTexturedVertex {
     FVector position;
     std::uint32_t color;

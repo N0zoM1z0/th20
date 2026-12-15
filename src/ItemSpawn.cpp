@@ -10,7 +10,7 @@
 #include <type_traits>
 namespace th20 {
 extern GameRandom script_random;
-// Native immutable primary/secondary script selections, including -1.
+// Primary and secondary ANM scripts per item type; -1 means none.
 extern const std::int32_t item_scripts[16][2]={
     {-1,-1},{115,137},{116,138},{117,139},{118,140},{119,141},{120,142},{121,143},
     {122,144},{123,-1},{124,-1},{125,-1},{126,-1},{127,-1},{128,-1},{-1,-1}
@@ -34,7 +34,7 @@ Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t col
     if(type>=16)return nullptr;
     spawn_counter=static_cast<std::int32_t>(static_cast<std::uint32_t>(spawn_counter)+1u);
     if(type==9||type==10||type==11||type==12||type==13) {
-        // Actual special nodes point to the first member of standard-layout Item.
+        // Special list nodes point at the first member of Item.
         auto* item=reinterpret_cast<Item*>(special_free.front());
         if(item) {
             item->generation=generation;
@@ -59,8 +59,7 @@ Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t col
             if(point_counter<10)return nullptr;
             point_counter=0;type=2;
         }
-        // The original requires an available ordinary head, even before testing
-        // its stored Item pointer. Do not insert a fabricated empty-list guard.
+        // The game assumes the ordinary free list is not empty.
         auto* item=ordinary_free.front()->node_value();
         if(item) {
             item->link.detach();auto& list=active;list.prepend(&item->link);
@@ -108,10 +107,7 @@ void EnemyPattern::emit_items(const FVector& origin) {
         auto count = counts[i];
         if (duration && timer.less_than(static_cast<std::int32_t>(duration))) {
             if (static_cast<std::int32_t>(extra_counts[i]) > 0) {
-                // The native IMUL retains its low word before signed division.
-                // The original evaluates the positive extra count first,
-                // preserves Timer's converted low word, and uses a distinct
-                // signed division numerator after modulo-32 multiplication.
+                // The product wraps to 32 bits before the signed division.
                 count += extra_counts[i] - static_cast<std::int32_t>(
                     extra_counts[i] * static_cast<std::uint32_t>(static_cast<std::int32_t>(timer)))
                     / static_cast<std::int32_t>(duration);

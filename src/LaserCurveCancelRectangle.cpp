@@ -17,8 +17,8 @@ std::int32_t LaserCurveInf::cancel_rectangle(
 
     std::int32_t hit_count=0;
     std::int32_t point_index=0;
-    // These three native vector results are materialized even though the
-    // later point predicate consumes the original rectangle arguments.
+    // lower_corner and half_size are computed but unused: the point test
+    // takes the rectangle arguments directly.
     FVector lower_corner;
     FVector half_size;
     FVector point;
@@ -39,8 +39,7 @@ std::int32_t LaserCurveInf::cancel_rectangle(
     point_index=0;
     for (;point_index<static_cast<std::int32_t>(parameters.count);++point_index) {
         point=current_point->position;
-        // The original /Od body keeps the miss edge as a forward goto. This
-        // preserves the native two-jump control-flow shape without assembly.
+        // A miss jumps forward to the loop tail.
         if (!geometry::rotated_rectangle_point(
                 rectangle_center.x,rectangle_center.y,
                 rectangle_size.x,rectangle_size.y,rectangle_direction,

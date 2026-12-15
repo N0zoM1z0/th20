@@ -1,12 +1,12 @@
 #include "FloatConstants.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 #include "Animation.hpp"
 #include "Player.hpp"
 #include "HitCtrlInf.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "MotionMath.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 
 namespace th20 {
 

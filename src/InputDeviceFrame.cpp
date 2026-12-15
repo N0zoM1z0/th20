@@ -1,7 +1,5 @@
-// Whole native InputDevice input frame at 0x00421B00: keyboard,
-// DirectInput, XInput and shared input-history update.
-// WHOLE STRICT EXACT through canonical unit input_device_poll (3490B);
-// the InputInf manager and higher-level Player frame remain separate.
+// InputDevice frame poll (0x00421B00): keyboard, DirectInput and XInput
+// reads and the shared input-history update.
 #include "WindowState.hpp"
 #include "InputState.hpp"
 #include "InputInf.hpp"
@@ -14,7 +12,7 @@
 
 namespace th20 {
 extern InputInf* process_input_inf;
-// Native XInput masks shared with the system input configuration.
+// XInput button masks shared with the input configuration.
 extern std::uint32_t xinput_button_masks[20]; // 0x005AE220
 
 std::uint32_t InputDevice::poll() {
@@ -99,8 +97,8 @@ std::uint32_t InputDevice::poll() {
         }
     } break;
     case 1: {
-        // The original exits without committing a new button history when
-        // a Poll or GetDeviceState failure reaches the guard cleanup.
+        // A Poll or GetDeviceState failure exits without committing a new
+        // button history.
         initial_flags = flags;
         HRESULT status = direct_input->Poll();
         if (FAILED(status)) {

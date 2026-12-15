@@ -1,6 +1,4 @@
-// Original entire Bullet command-7 player-homing velocity interpolation.
-// Real typed clock, Player direction, FVector temporary and terminal Timer
-// are maintained with the complete native 493-byte control-flow extent.
+// Bullet command 7: steer the velocity toward the player each frame.
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "ClockScalar.hpp"

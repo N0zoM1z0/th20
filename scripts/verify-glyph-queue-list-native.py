@@ -189,7 +189,7 @@ def verify():
   assert len(pi)==pcount and calls(pi,ph)[calloff]==head
   print(f'PASS {unit}: original {n}B/{count} instructions, {len(edges)} E8/{len(reloc)} HL, authentic {par} E8 +0x{calloff:X}')
  manifest=cm.load_manifest('match-units.toml')['units']
- sources={'src/GlyphTextQueueList151.cpp','src/GlyphTaskAllocatorConstruct.cpp'}
+ sources={'src/GlyphTextQueueList.cpp','src/GlyphTaskAllocatorConstruct.cpp'}
  names=[name for name,u in manifest.items() if u['source'] in sources]
  obj=ROOT/manifest['glyph_queue_list_emplace_151']['object']
  verify_owned_eh(obj,img,base,secs)

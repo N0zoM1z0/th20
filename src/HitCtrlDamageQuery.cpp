@@ -46,7 +46,7 @@ int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, flo
     int group_seen[4] = {0, 0, 0, 0};
     int group_raw_damage[4] = {0, 0, 0, 0};
     int group_applied_damage[4] = {0, 0, 0, 0};
-    // The native traversal counts each observed link before applying the filters.
+    // The traversal counts each link before applying the filters.
     [[maybe_unused]] int visits = 0;
     {
         auto& list = active;
@@ -77,7 +77,7 @@ int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, flo
             HitInf* region = link->node_access();
             if (link->node_access()->damage_limit < 9999999 &&
                 link->node_access()->damage_limit <= link->node_access()->accumulated_damage) {
-                // The original continues with the saved region and re-reads the link.
+                // Later reads use the saved region; this one re-reads the link.
                 link->node_access()->retire();
             }
             damage = region->damage;

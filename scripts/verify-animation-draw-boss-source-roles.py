@@ -18,7 +18,7 @@ assert spec.loader is not None
 spec.loader.exec_module(COFF)
 
 UNIT = "animation_draw_boss_5993"
-SOURCE = ROOT / "src/AnimationDrawBoss.cpp"
+SOURCE = ROOT / "src/AnimationDraw.cpp"
 
 
 def main() -> int:

@@ -6,7 +6,7 @@
 
 namespace th20 {
 
-// Native 72-entry file table at 0x005AEDF0, in resource loading order.
+// 72-entry sound file table (0x005AEDF0), in resource loading order.
 const char* sound_effect_files[72] = {
     "se_plst00.wav", "se_enep00.wav", "se_pldead00.wav", "se_power0.wav",
     "se_power1.wav", "se_tan00.wav", "se_tan01.wav", "se_tan02.wav",

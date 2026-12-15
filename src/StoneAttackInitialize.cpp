@@ -5,8 +5,8 @@
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "ItemResourceOwners.hpp"
-#include "NativeBombPulseViews.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "BombPulse.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 
 #include <algorithm>
 

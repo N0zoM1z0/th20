@@ -2,8 +2,7 @@
 #include <cstdlib>
 namespace th20 {
 
-// Native main startup publishes the heap-allocated owner at 0x005B8894.
-// Preserve the original null storage until that startup path is executed.
+// 0x005B8894; set to a heap-allocated instance during startup.
 DiagnosticAllocator* process_allocator = nullptr;
 
 DiagnosticAllocator::DiagnosticAllocator()

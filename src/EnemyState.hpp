@@ -29,8 +29,7 @@ struct EnemyAnimationLink {
     EnemyAnimationLink();
 };
 
-// The queued record owns the real shared metadata value through shared_ptr.
-// Queue access/factory implementations remain open.
+// A queued shot record; it shares its metadata through shared_ptr.
 struct EnemyQueuedRecord {
     std::shared_ptr<ShotMetadata> owner;
     ShotParameters parameters;
@@ -40,7 +39,7 @@ struct EnemyQueuedRecord {
     EnemyQueuedRecord& operator=(const EnemyQueuedRecord& source);
 };
 
-// Native phase configuration writes two independently terminated 64-byte names.
+// Phase configuration with two separately terminated 64-byte script names.
 struct EnemyPhase {
     std::int32_t life = -1, time = -1;
     char script[64]{}, timeout_script[64]{};
@@ -77,8 +76,8 @@ struct EnemyStateFlags {
     };
 };
 
-// Actual 752-byte subobject at EnemyInf+88. Neutral scalar names retain unresolved
-// roles. The update callback uses the observed single-inheritance member ABI.
+// 752-byte enemy state at EnemyInf+0x88. The update callback is a
+// single-inheritance member function pointer.
 struct EnemyState {
     EnemyHandle identifier, parent_identifier;
     EnemyInf* entity;
@@ -124,7 +123,7 @@ struct EnemyState {
     int tick();
     int advance_scripts();
     int update_damage();
-    // Native callback-table targets used by EnemyInf ECL opcode 629.
+    // Callback-table targets used by ECL opcode 629.
     int clear_bullets_in_animation_rectangle();
     int clear_all_bullets_for_enemy_clear();
     void combine_movements();
@@ -140,12 +139,11 @@ struct EnemyState {
     void update_mesh();
     FVector& position_ref();
     EnemyHealth& health_ref();
-    // Partial natural-C++ entry for the 41,967B 0x48C010 opcode boss.
-    // Movement 400-448 and independently reconstructed opcode families are
-    // wired; the remaining inline switch cases are still an open frontier.
+    // ECL opcode interpreter (0x0048C010).
     int execute_opcode();
-    // Original 305B ensure-only and 396B COW queued record/metadata pair
-    // selectors. They return raw record and value pointers, NOT a shared_ptr.
+    // Queued record/metadata selectors: shared_shot only ensures the record
+    // exists, writable_shot copies shared metadata first. Both return raw
+    // pointers, not a shared_ptr.
     std::pair<EnemyQueuedRecord*, ShotMetadata*> shared_shot(std::uint32_t index);
     std::pair<EnemyQueuedRecord*, ShotMetadata*> writable_shot(std::uint32_t index);
     void change_animation();

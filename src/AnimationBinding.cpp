@@ -3,10 +3,9 @@
 #include "AnimationFile.hpp"
 #include <cstring>
 #include <type_traits>
-// The template clone copies the native object representation, including
-// all Timer fields. It must not invoke a current-frame assignment operator.
-// Require the real standard-layout base with trivial copy construction
-// and destruction; assignment is a separate native Timer protocol.
+// Cloning a template copies the whole object representation, including every
+// Timer field, without calling Timer's assignment operator. These checks
+// guarantee that a plain copy is valid.
 static_assert(std::is_standard_layout_v<th20::AnimationBase>);
 static_assert(std::is_trivially_copy_constructible_v<th20::AnimationBase>);
 static_assert(std::is_trivially_destructible_v<th20::AnimationBase>);

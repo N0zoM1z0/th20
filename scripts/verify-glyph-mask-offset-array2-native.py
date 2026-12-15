@@ -70,7 +70,7 @@ def verify(candidate):
  # under the new real template/type ABI, including the 165B allocator boss.
  import tomllib
  units=tomllib.loads((ROOT/'config/match-units.toml').read_text())['units']
- affected=[k for k,u in units.items() if u.get('source')=='src/GlyphMaskComposite2245.cpp']
+ affected=[k for k,u in units.items() if u.get('source')=='src/GlyphMaskComposite.cpp']
  for unit in affected:
   result=cm.compare_unit(unit)
   assert result['result']=='exact' and result['matched_bytes']==result['size']

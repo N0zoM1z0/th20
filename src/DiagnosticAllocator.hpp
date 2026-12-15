@@ -7,17 +7,15 @@
 
 namespace th20 {
 
-// Native startup allocates eight bytes: an observed zero word followed by the
-// real four-slot PMR resource. The word's meaning and startup body remain open.
+// Process allocator. Startup allocates eight bytes: a zero word (meaning
+// unknown) followed by the four-slot pmr resource.
 class LaserDataInf;
 class SprtGroupInf;
 class DiagnosticAllocator {
 public:
     // Releases a loaded file slot (0x00447330).
     void release_file_entry(SprtGroupInf** entry);
-    // Four original 92-byte native concrete LaserDataInf factory boundaries.
-    // Only the ABI/call targets are established here; their C++ bodies and
-    // the four large concrete beam constructors remain open.
+    // Factories for the four laser kinds.
     LaserDataInf* allocate_laser_line(const char* source_label);
     LaserDataInf* allocate_laser_infinite(const char* source_label);
     LaserDataInf* allocate_laser_beam(const char* source_label);
@@ -28,12 +26,8 @@ public:
     void* allocate_bytes(std::int32_t size, const char* label);
     void release_bytes(void* memory);
 
-    // Preserve the native unconditional destroy_at call, including for
-    // trivially destructible template arguments. The SDK destroy_at body is
-    // itself a no-op for those types, but its call is part of the original
-    // out-of-line /Od allocator contribution. Destruction remains outside the
-    // lock; scalar storage is released under slot 1.
-    // Null is a no-op; process startup remains an external dependency.
+    // Destroy outside the lock, then free under lock slot 1. Null is ignored.
+    // destroy_at is called even for trivially destructible types.
     template<class T>
     void release_object(T* memory) {
         if (!memory) return;
@@ -42,8 +36,8 @@ public:
         ::operator delete(memory);
     }
 
-    // Native lvalue protocol reloads the pointer after destruction and keeps
-    // the caller's storage unchanged. Destruction remains outside the lock.
+    // Takes the pointer by reference, so it is re-read after destruction;
+    // the caller's pointer is left unchanged.
     template<class T>
     void release_referenced_object(T* const& memory) {
         if (!memory) return;
@@ -52,7 +46,7 @@ public:
         ::operator delete(memory);
     }
 
-    // Copy constructor arguments; an empty pack value-initializes the owner.
+    // Arguments are copied; with none, the object is value-initialized.
     template<class T, class... Args>
     T* allocate_object(const char*, Args... args);
 
@@ -75,19 +69,18 @@ private:
     debug_memory_resource resource_;
 };
 
-// Native pointer at 0x005B8894; production construction/startup remains pending.
+// 0x005B8894, set during startup.
 extern DiagnosticAllocator* process_allocator;
 
 static_assert(sizeof(void*) != 4 || sizeof(DiagnosticAllocator) == 8);
 
 } // namespace th20
 
-// Native owned-buffer cleanup releases storage and clears its owning lvalue.
-// Keep this shared protocol visible to callers with more than one exit path.
+// Release an array and null the pointer.
 #define TH20_RELEASE_ARRAY_AND_RESET(pointer) \
     (th20::process_allocator->release_array(pointer), (pointer) = nullptr)
 
-// File and decoded buffers come from allocate_bytes(), using the C heap family.
+// Release an allocate_bytes() buffer (C heap) and null the pointer.
 #define TH20_RELEASE_BYTES_AND_RESET(pointer) \
     { \
         if (pointer) { \

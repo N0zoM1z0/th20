@@ -2,7 +2,7 @@
 #include "Card.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 
 namespace th20 {
 

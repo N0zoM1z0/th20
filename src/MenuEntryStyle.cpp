@@ -3,8 +3,8 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-// Ten native pairs indexed by the remaining shake timer. The original
-// style function uses the first coordinate for both X and Y.
+// Ten offsets indexed by the remaining shake timer. The style function uses
+// the first coordinate for both X and Y.
 extern const float menu_entry_shake[10][2] = {
     {2.0f, 0.0f}, {-1.0f, 2.0f}, {0.0f, 2.0f},
     {3.0f, 1.0f}, {-3.0f, -1.0f}, {2.0f, 3.0f},

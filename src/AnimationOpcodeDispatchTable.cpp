@@ -1,7 +1,5 @@
-// Original 636-byte SprtInf VM opcode-to-dispatch map from TH20 1.00a.
-// Entry zero is the signed opcode -1 sentinel; SprtInf::update indexes it
-// with its already range-checked opcode+1 cursor. This is native .rdata, not
-// executable-code credit or a compiler-generated switch table.
+// SprtInf VM opcode-to-handler map. Entry zero is the sentinel for opcode -1;
+// SprtInf::update indexes the table with its range-checked opcode + 1.
 #include <cstdint>
 namespace th20 {
 extern const std::uint8_t anm_opcode_case_index[0x27c] = {

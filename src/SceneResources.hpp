@@ -14,11 +14,11 @@ int initialize_hud();
 EffectInf* create_effects(int view);
 WeaponStoneInf* create_weapon_stone(int view);
 StoneMenuInfo* create_stone_menu(int view);
-int optional_step(); // Observed native helper returns zero; source identity open.
+int optional_step(); // Returns zero; purpose unknown.
 int initialize_trophies();
 void release_effects(int view);
 void release_weapon_stone(int view);
-// The native caller passes zero; the current native callee does not read it.
+// Callers pass zero; the value is not read.
 void release_stone_menu(int view);
 int release_hud();
 int release_trophies();

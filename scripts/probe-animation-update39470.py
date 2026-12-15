@@ -101,7 +101,7 @@ def count_call_subsequence(sequence,pattern):
 # Numeric case references in the binary comparisons are native compressed
 # switch-table indices. Source-shape checks use the actual script opcodes.
 def compile_candidate(original_targets):
- source=ROOT/'src/AnimationUpdate39470.cpp';text=source.read_text()
+ source=ROOT/'src/AnimationUpdate.cpp';text=source.read_text()
  assert 'DAT_' not in text,'raw decompiler global names remain in the VM source'
  cases=set(int(x,0) for x in re.findall(r'^\s*case\s+(-?0x[0-9a-fA-F]+|-?\d+)\s*:',text,re.M))
  image,_=pe.verified_target();base,sections=pe.parse_sections(image)

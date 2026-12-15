@@ -1,8 +1,7 @@
-// Reconstruction of the 41,967-byte EnemyState opcode interpreter.
-// Case bodies are inline; their physical layout and frame are still nonexact.
+// EnemyState ECL opcode interpreter.
 #include "FloatConstants.hpp"
 #include "EnemyState.hpp"
-#include "NativeScreenEffect.hpp"
+#include "ScreenInf.hpp"
 #include "AnimationHandleSetFlag0Recursive.hpp"
 #include "Enemy.hpp"
 #include "GameController.hpp"
@@ -35,7 +34,7 @@
 #include <iterator>
 
 namespace std {
-// The native MSVC STL keeps these two forwarding calls inside rvalue get.
+// The MSVC STL keeps these two forwarding calls inside rvalue get.
 template <>
 __declspec(noinline) constexpr th20::EnemyQueuedRecord*&&
 forward<th20::EnemyQueuedRecord*>(th20::EnemyQueuedRecord*& value) noexcept {
@@ -63,7 +62,7 @@ const EnemyUpdateCallback enemy_clear_callbacks[] = {
     &EnemyState::clear_bullets_in_animation_rectangle,
     &EnemyState::clear_all_bullets_for_enemy_clear,
 };
-// Opcodes 625 and 626 index overlapping views of this native null-callback span.
+// Opcodes 625 and 626 index overlapping ranges of this null-callback table.
 const EnemyState::CollisionCallback enemy_callback_options[7]{};
 const char enemy_midboss_death_script[] = "MBossDead";
 const char enemy_boss_death_script[] = "BossDead";
@@ -84,9 +83,8 @@ static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 void TH20_FASTCALL set_enemy_state_flag_04_bit_9(EnemyInf* enemy);
 
 int EnemyState::execute_opcode() {
-    // EclRuntime::tick enters this virtual owner only with a live current
-    // runtime. The original packet, including any trailing payload, remains
-    // borrowed; no instruction or operand copy is introduced here.
+    // EclRuntime::tick only calls this with a live current runtime. The
+    // instruction is read in place; it is not copied.
     const auto& instruction = *entity->current_instruction();
     std::int32_t first_operand;
     switch (instruction.opcode) {
@@ -109,8 +107,7 @@ int EnemyState::execute_opcode() {
     case 343:
         flags.extra_state_bits.follow_parent = static_cast<std::uint32_t>(integer_argument(0));
         break;
-    // Native switch case 1 is the scalar field setter: opcode 302 consumes
-    // integer argument zero and stores it in EnemyState::field_1c.
+    // Opcode 302 stores integer argument zero as the ANM file index.
     case 302: {
         animation_file_index = integer_argument(0);
         break;
@@ -138,7 +135,7 @@ int EnemyState::execute_opcode() {
         queue->enqueue(&position, first_operand, 0xffffffffu);
         break;
     }
-    // Native case 2 is the complete animation-link creation operation.
+    // Opcode 303 creates an animation link.
     case 303:
         spawn_animation();
         break;
@@ -149,8 +146,8 @@ int EnemyState::execute_opcode() {
         animations[first_operand].offset.z = 0.0f;
         break;
     }
-    // Native switch case 0x0d funnels this complete animation-setter family
-    // through EnemyState::change_animation (the original 0x00496B90 owner).
+    // The animation-setter family all goes through
+    // EnemyState::change_animation (0x00496B90).
     case 319: case 325: case 326: case 327: case 328: case 329: case 330:
     case 331: case 332: case 333: case 335: case 336: case 337:
         change_animation();
@@ -395,8 +392,8 @@ int EnemyState::execute_opcode() {
     }
     case 427: {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(movements.size()) - 1; ++index) {
-            // The native loop evaluates the slot-zero access and reacquires
-            // the position after adding each subsequent movement.
+            // The loop evaluates the slot-zero access and re-reads the
+            // position after adding each later movement.
             (static_cast<void>(movements[0]),
                 position_ref() += movements[index + 1].motion,
                 static_cast<void>(position_ref()));
@@ -906,8 +903,7 @@ int EnemyState::execute_opcode() {
         }
 
         const int mode = integer_argument(1);
-        // The native random-heading case retains separate mode paths even
-        // though both use the same heading and zero speed endpoint.
+        // Both mode paths set the same heading and zero speed endpoint.
         if (mode != 7) {
             end.x = angle;
             end.y = 0.0f;
@@ -925,7 +921,7 @@ int EnemyState::execute_opcode() {
         heading.reset_timer();
 
         speed.set_duration(integer_argument(0));
-        // The native second mode write still targets the heading curve.
+        // The second mode write also targets the heading curve.
         heading.set_mode(mode);
         speed.set_tangent_start(0.0f);
         speed.set_tangent_end(0.0f);
@@ -1205,8 +1201,8 @@ int EnemyState::execute_opcode() {
     case 573:
         context->enemy_controller()->clear_non_stone();
         break;
-    // difficulty selects the operand, but out-of-range selectors use the
-    // last operand. Each arm resolves its destination after reading the value.
+    // The difficulty selects the operand; out-of-range values use the last
+    // one. Each arm resolves its destination after reading the value.
     case 529:
         switch (difficulty) {
         case 0: {
@@ -1740,7 +1736,7 @@ int EnemyState::execute_opcode() {
         break;
     case 703: {
         LaserType1Parameters laser;
-        // The native case leaves the optional factory result destination unset.
+        // This case leaves the optional result destination unset.
         std::int32_t* handle_destination = nullptr;
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -1958,18 +1954,17 @@ int EnemyState::execute_opcode() {
         lasers->cancel_near(laser_center, radius, 0, 1);
         break;
     }
-    // Native case 120 / opcode 575 captures Player zero before reading the
-    // operand, then invokes the bit-10 setter on that saved receiver. The
-    // setter consumes the complete 32-bit word.
+    // Opcode 575 fetches player zero before reading the operand, then passes
+    // the whole 32-bit word to its bit-10 setter.
     case 575: {
         Player* receiver = player(0);
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         receiver->set_respawn_cancels_bullets(value);
         break;
     }
-    // Native case 74 / opcode 524 reads its operand before loading the
-    // published GameInf owner, then preserves the full signed value
-    // in section and clears section_credit after the GameInf setter returns.
+    // Opcode 524 reads its operand before loading the GameInf, then stores
+    // the signed value in section and clears section_credit after the
+    // setter returns.
     case 524: {
         const auto value = integer_argument(0);
         current_game_controller->set_chapter(static_cast<std::uint32_t>(value));
@@ -2154,14 +2149,14 @@ int EnemyState::execute_opcode() {
         flags.extra_state_bits.stone_player_index = static_cast<std::uint32_t>(integer_argument(0));
         break;
     }
-    // Native opcode 1002 reads its operand before loading the current
-    // Context's EnemyCtrlInf, then stores the complete word at +0xE0.
+    // Opcode 1002 reads its operand before loading the current Context's
+    // EnemyCtrlInf, then stores the word at +0xE0.
     case 1002: {
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         context->enemy_controller()->script_shared_word = value;
         break;
     }
-    // Native opcode 1003 writes the full signed operand to EnemyState+0x278.
+    // Opcode 1003 writes the signed operand to EnemyState+0x278.
     case 1003: {
         defeat_reward = integer_argument(0);
         break;

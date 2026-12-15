@@ -5,7 +5,7 @@
 #include "EclDiagnostic.hpp"
 
 #include <utility>
-// Preserve the native out-of-line forwarding used by the pointer swaps.
+// The pointer swaps call std::move out of line.
 template __declspec(noinline) EtamaArgInf*&& std::move<EtamaArgInf*&>(EtamaArgInf*&) noexcept;
 template __declspec(noinline) std::_Ref_count_base*&&
 std::move<std::_Ref_count_base*&>(std::_Ref_count_base*&) noexcept;

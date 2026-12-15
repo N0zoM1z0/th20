@@ -25,7 +25,7 @@ std::int32_t FrontInf::load_stage_resources() {
             session.primary_profile_kind() * 8 + session.primary_character_index()]);
         prefetched_front_message = nullptr;
     } else {
-        message_bytes = read_game_resource(build_front_message_path(
+        message_bytes = read_game_resource(resource_path(
             current_stage_definition->message_files[
                 session.primary_profile_kind() * 8 + session.primary_character_index()]), nullptr, 0);
         if (!message_bytes) {

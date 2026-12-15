@@ -8,9 +8,7 @@
 #include "GameResourceIo.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeCardAsciiTaskQueueView.hpp"
-#include "NativeCardHudAnimationView.hpp"
-#include "NativeScreenEffect.hpp"
+#include "ScreenInf.hpp"
 #include "PauseAnimationEvents.hpp"
 #include "Session.hpp"
 #include "SoundInf.hpp"
@@ -41,7 +39,6 @@ const char* ending_message_paths[23] = {
 };
 void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 int __cdecl ending_load_worker(void* argument);
-const char* stage_background_path(const char* name);
 
 namespace {
 template<bool Ruby>
@@ -311,7 +308,7 @@ std::uint32_t EndingInf::loading() {
 }
 
 EndingResource* EndingInf::read_script(const char* path) {
-    auto* loaded = reinterpret_cast<EndingResource*>(read_game_resource(stage_background_path(path), nullptr, 0));
+    auto* loaded = reinterpret_cast<EndingResource*>(read_game_resource(resource_path(path), nullptr, 0));
     if (script_resource) {
         process_allocator->release_bytes(script_resource);
         script_resource = nullptr;

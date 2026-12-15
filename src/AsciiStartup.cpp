@@ -6,12 +6,12 @@
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
-#include "NativeGlyphFontResources.hpp"
+#include "GlyphFontResources.hpp"
 
 namespace th20 {
 
 
-// These six callback entry points are the native disabled registrations.
+// The six ASCII callbacks, registered disabled.
 std::int32_t ascii_update_callback(void*);
 std::int32_t ascii_draw_main_callback(void*);
 std::int32_t ascii_draw_transition_callback(void*);

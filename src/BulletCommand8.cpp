@@ -1,6 +1,5 @@
-// Complete original Bullet command8 position-interpolation and velocity path.
-// Preserve the exact VectorInterpolation<FVector> native sample result and
-// original Timer early-exit/else with common trailing increment.
+// Bullet command 8: interpolate the position toward a target, then resume
+// moving at the configured speed.
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"

@@ -57,8 +57,7 @@ public:
     HRESULT restore_buffer(IDirectSoundBuffer*, BOOL*);
     HRESULT fill_buffer(IDirectSoundBuffer*, BOOL, DWORD);
 
-    // The native first buffer pointer is at +8. The natural MSVC alignment
-    // follows the vptr; unclassified playback fields retain offset names.
+    // The first buffer pointer is at +8, right after the vptr.
     IDirectSoundBuffer** buffers;
     DWORD buffer_size;
     CWaveFile* wave;

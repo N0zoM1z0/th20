@@ -16,7 +16,6 @@ extern const char ecl_duplicate_file_format[], ecl_cached_file_format[];
 
 // Resource-path construction and process archive startup remain dependencies.
 // The resource reader is shared with the actual archive/file protocol.
-const char* ecl_resource_path(const char* filename);
 
 class EclResourceInf : public SptResourceInf {
 public:

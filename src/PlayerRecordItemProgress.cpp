@@ -1,6 +1,6 @@
 #include "PlayerRecord.hpp"
 #include "HudGauge.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include "Session.hpp"
 #include "SoundInf.hpp"
 #include <cstdint>

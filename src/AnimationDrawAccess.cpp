@@ -1,7 +1,5 @@
-// Original game SprtInf draw-Boss field access and recursive parent scale.
-// These complete native functions are separate children of the 5,993-byte
-// renderer/SprtInf submission dispatcher; their exactness does not make
-// that large parent itself exact or establish whole-game linkage.
+// SprtInf field accessors used by the draw dispatcher, and the recursive
+// parent scale.
 #include "Animation.hpp"
 
 namespace th20 {

@@ -1,11 +1,11 @@
-// Task construction retains the native C++17 tuple-application protocol.
-#include "NativeGlyphTaskAllocator.hpp"
+// PMR construction of glyph tasks through the allocator argument tuple.
+#include "GlyphTaskAllocator.hpp"
 #include <tuple>
 #include <utility>
 
 namespace std {
 #if _MSVC_LANG < 202002L
-// C++17 compatibility for the one-element C++20 allocator argument protocol.
+// C++17 declaration of the C++20 helper, which builds a one-element tuple.
 template <class _Ty, class _Alloc, class... _Types>
 _NODISCARD constexpr auto uses_allocator_construction_args(const _Alloc&, _Types&&...) noexcept;
 #endif

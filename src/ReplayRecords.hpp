@@ -10,8 +10,7 @@
 #include "Rectangle.hpp"
 
 namespace th20 {
-// REF-025: the disk header is an actual 48-byte value. Unknown fields retain
-// their observed widths; alignment gaps are supplied by the compiler.
+// 48-byte replay file header. Unknown fields keep their observed widths.
 struct ReplayFileHeaderInf {
     std::uint32_t magic;
     std::uint16_t version;
@@ -61,7 +60,7 @@ static_assert(offsetof(ReplayInfo, stage) == 0xF4);
 static_assert(offsetof(ReplayInfo, score) == 0x18);
 static_assert(offsetof(ReplayInfo, spell) == 0xFC);
 
-// A stage saves a full PlayerTable value, separately constructed from the live table.
+// Each stage saves its own copy of the PlayerTable.
 struct ReplayPlayerTable : PlayerTable {
     using PlayerTable::operator=;
 };
@@ -136,7 +135,7 @@ struct ReplayFlagWord {
 };
 } // namespace th20
 
-// Native global task owner (RTTI: .?AVReplayInf@@).
+// Global replay task (RTTI: .?AVReplayInf@@).
 class ReplayInf : public th20::TaskInf {
 public:
     ReplayInf();
@@ -180,7 +179,6 @@ public:
     std::int32_t capture_session(std::int32_t stage_code);
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
     std::int32_t is_paused() const;
-    std::uint8_t* saved_state_bytes() const;
     // Stage state being recorded in this run, or nullptr.
     th20::ReplayStageDataHeaderInf* recorded_stage(std::int32_t index);
 };

@@ -1,5 +1,4 @@
-// Entire original native animation-handle resolver and integer validity
-// forwarding wrapper, used by the 2018-byte Bullet collision state machine.
+// Animation-handle resolution and validity test used by bullet collision.
 #include "BulletCollisionHandle.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"

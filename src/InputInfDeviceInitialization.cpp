@@ -7,10 +7,9 @@
 #include "EclDiagnostic.hpp"
 #include <mutex>
 namespace th20 {
-// Entire original 465-byte signed device/route initialization boss.
-// First tear down the old devices, hold real lock slot 15, initialize
-// keyboard, discover DirectInput and XInput, and update persistent
-// Graphics configuration through its actual two-DWORD route array.
+// Tears down the old devices, then under lock slot 15 initializes the
+// keyboard, discovers DirectInput and XInput devices and updates the
+// configuration's two-word route array.
 std::int32_t InputInf::initialize_devices() {
     shutdown();
     std::lock_guard<std::recursive_mutex> lock(process_locks.slot(15));
@@ -36,9 +35,8 @@ std::int32_t InputInf::initialize_devices() {
     return 0;
 }
 
-// Complete original 170-byte XInput device discovery. The native
-// local result of XInputGetState is retained before comparing with
-// ERROR_SUCCESS, as observed in the original machine code.
+// XInput device discovery. The XInputGetState result is stored in a local
+// before the comparison with ERROR_SUCCESS.
 std::int32_t InputInf::discover_xinput_devices() {
     std::int32_t found = 0;
     for (std::int32_t i = 0; i < 4; ++i) {

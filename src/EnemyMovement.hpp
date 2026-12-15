@@ -12,7 +12,7 @@ struct AxisModes { std::int32_t values[3]; };
 struct EnemyInterpolationFlags { std::uint32_t bits; };
 
 // ECL movement puts current first and adds three independent axis modes.
-// This is a distinct native value from the 84-byte ANM VectorInterpolation.
+// This is distinct from the 84-byte ANM VectorInterpolation.
 struct EnemyMotionInterpolation {
     FVector current, start, end, tangent_start, tangent_end;
     Timer timer;
@@ -36,7 +36,7 @@ struct EnemyMotionInterpolation {
     void reset_timer();
     std::int32_t duration_value() const;
     float factor() const;
-    // Axis indices are the native signed 0, 1 and 2 coordinate indices.
+    // Axis indices are the signed coordinate indices 0, 1 and 2.
     float factor(std::int32_t axis) const;
 };
 

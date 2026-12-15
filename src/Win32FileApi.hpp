@@ -1,6 +1,6 @@
 #pragma once
-// Windows uses the actual locked SDK. Portable CPU checks fixture only these
-// OS calls, retaining the native 32-bit DWORD width and the same argument order.
+// Win32 file API declarations. On non-Windows hosts these are stubs with the
+// same 32-bit DWORD widths and argument order.
 #if defined(_WIN32)
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -32,7 +32,6 @@ DWORD GetLastError();
 DWORD FormatMessageW(DWORD, const void*, DWORD, DWORD, LPWSTR, DWORD, void*);
 void* LocalFree(void*);
 }
-// std::filesystem::path has char storage on the portable host. Convert only
-// at the wide OS fixture boundary; Windows already stores wchar_t natively.
+// Non-Windows paths store char; convert to wide strings at the OS call.
 #define TH20_FILE_NATIVE_NAME(path) (path).wstring().c_str()
 #endif

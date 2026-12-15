@@ -7,8 +7,8 @@
 
 namespace th20 {
 
-// Shared 64-byte state: fourteen entries in Bullet, twenty-four in LaserDataInf.
-// Slots have opcode-dependent meanings; neutral names preserve that uncertainty.
+// 64-byte command state: fourteen in Bullet, twenty-four in LaserDataInf.
+// Field meanings depend on the opcode, hence the neutral names.
 struct ExtendedCommand {
     Timer timer;
     float speed;
@@ -37,9 +37,9 @@ struct ShotParameters {
     ShotParameters() = default;
 };
 
-// ECL command operands. The eight payload words are opcode-dependent bit
-// fields; their float/integer aliases share the native 32-bit storage. The
-// final slot is consumed as a script-name pointer by opcode24.
+// ECL command operands. The eight payload words are opcode-dependent; each
+// has float and integer views. Opcode 24 reads the final slot as a
+// script-name pointer.
 struct BulletCommand {
     union { float float_r; std::int32_t float_r_integer; std::uint32_t float_r_word; };
     union { float float_s; std::int32_t float_s_integer; std::uint32_t float_s_word; };

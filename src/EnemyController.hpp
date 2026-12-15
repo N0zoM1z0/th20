@@ -9,8 +9,7 @@
 #include <vector>
 namespace th20 {
 using EnemyHandles = std::array<EnemyHandle,16>;
-// Native construction zeros this word; bit zero is independently writable.
-// Its broader role remains unknown.
+// Zeroed on construction; bit zero is written on its own. Meaning unknown.
 struct EnemyDataWord {
     union {
         std::uint32_t value;
@@ -29,7 +28,7 @@ struct EnemyData {
 };
 } // namespace th20
 
-// Native global task class (RTTI: .?AVEnemyCtrlInf@@).
+// Global task class (RTTI: .?AVEnemyCtrlInf@@).
 class EnemyCtrlInf : public th20::TaskInf {
 public:
     th20::EnemyData data;
@@ -92,12 +91,12 @@ public:
 };
 
 namespace th20 {
-// Actual process generation words; production initialization remains open.
+// Enemy generation counters.
 extern std::uint32_t current_enemy_generation, previous_enemy_generation;
-// Actual cdecl player/context lookup through the reconstructed process Session.
+// cdecl lookup of a player's enemy controller through the Session.
 EnemyCtrlInf* enemy_controller(std::int32_t index);
 EnemyCtrlInf* create_enemy_controller(std::int32_t index, const char* filename);
-// Four process script words; original global initialization remains open.
+// Four global ECL script variables.
 extern std::int32_t enemy_script_globals[4];
 #if defined(_M_IX86)
 static_assert(sizeof(EnemyData)==0xa4);

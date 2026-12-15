@@ -6,9 +6,8 @@
 #include "SoundEffects.hpp"
 
 namespace th20 {
-// Complete native storage. Unnamed scalars retain observed offsets;
-// original startup remains an open interface; shutdown owns resource retirement.
-// All fields have native storage evidence; there is no appended service context.
+// Process sound manager.
+// Shutdown releases all sound resources.
 class CSoundManager;
 class CStreamingSound;
 struct TrackFormat {

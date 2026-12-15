@@ -8,12 +8,11 @@
 
 namespace th20 {
 
-// Native 0x3C LaserDataInf-owned runtime geometry/state allocated by 0x004C7FD0.
+// 0x3C-byte laser hit geometry, allocated by 0x004C7FD0.
 struct LaserRuntimeFlags { std::uint32_t word; };
 
-// The class key and the pointer word make /sdl pre-clear the allocation with
-// __autoclassinit2, as the native factory does. No TH20 code reads +0x30 or
-// +0x34; a pointer at either offset emits identical bytes.
+// Declared as a class with a pointer member so that /sdl clears the
+// allocation with __autoclassinit2. Nothing reads +0x30 or +0x34.
 class LaserHitDataInf {
 public:
     FVector center;

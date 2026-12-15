@@ -1,5 +1,5 @@
-// Original PlayerRecord clamp bounds and signed option-count division.
-// Each complete method returns the native updated and/or derived integer.
+// PlayerRecord clamp accessors and the option-count division. Each clamp
+// stores the clamped value back before returning it.
 #include "PlayerRecord.hpp"
 #include <algorithm>
 namespace th20 {

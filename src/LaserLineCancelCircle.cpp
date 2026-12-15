@@ -18,7 +18,7 @@ std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
     std::int32_t segment_count=0;
     FVector position;
     FVector step;
-    // The native body also materializes a separate copy of the base position.
+    // The game also keeps a separate copy of the base position.
     const FVector base_position_snapshot=this->position;
     float distance=constants::sixteen/constants::two;
     std::uint8_t segment_mask[512];
@@ -34,9 +34,7 @@ std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
     std::int32_t hit_index=0;
     while (constants::sixteen/constants::two+distance<=length) {
         float squared_distance=geometry::squared_distance_xy(center,position);
-        // Keep the native forward miss edge as ordinary C++ control flow.
-        // Under the locked MSVC /Od profile this also preserves the original
-        // JBE/two-JMP layout without inline assembly or synthetic padding.
+        // A miss jumps forward to the loop tail.
         if (squared_distance>radius) goto line_iteration_tail;
         {
             segment_mask[segment_count]=1;

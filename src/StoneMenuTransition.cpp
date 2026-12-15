@@ -3,7 +3,7 @@
 #include "ProgressRanges.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "Animation.hpp"
 
 namespace th20 {

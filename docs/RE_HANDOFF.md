@@ -18,71 +18,43 @@ acceptance.
   all-clear replay matches the original frame by frame
   ([REPLAY_TESTING.md](REPLAY_TESTING.md)).
 - **Semantic phase.** The policy is in
-  [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md) and every accepted
-  batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). Done so far:
-  - all 22 link-time member views and almost all `Native*View` overlay types
-    are folded into their real owners;
-  - classes and several methods use ZUN's original names from RTTI and
-    allocation labels ([ORIGINAL_NAMES.md](ORIGINAL_NAMES.md));
-  - pooled float constants are literals where the bytes allow;
-  - 245 address suffixes were dropped.
+  [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md), the subsystem
+  navigation in [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md) and every accepted
+  batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). The debt report is at
+  zero in every source category, as in TH08:
 
-Live numbers:
+      scripts/repo-python scripts/report-semantic-debt.py
 
-    scripts/repo-python scripts/report-reconstruction-status.py --summary
-    scripts/repo-python scripts/report-semantic-debt.py
+  | Category | Uses |
+  | --- | ---: |
+  | Offset-named members (`field_7c`, `local_d8`, `unread_04`) | 0 |
+  | Other offset or size suffixes (`timer_12400`, `draw_mesh_2425`) | 0 |
+  | Address-suffixed names | 0 |
+  | View overlays and `Native*`/`native_*` names | 0 |
+  | Raw byte offsets | 0 |
+  | Link-time aliases | 57 |
 
-At this handoff (commit `5288bd79`), the debt report shows:
+  The remaining aliases are the original linker's identical-code folding
+  (lambda helpers, `std::forward` instantiations that this compiler treats
+  as intrinsics, equal getters, the folded draw preparation pairs) and
+  compiler literals sharing an address with a named constant. Each is
+  listed in `build/game/bindings.json` after a link.
 
-| Category | Uses | Distinct |
-| --- | ---: | ---: |
-| Offset-named members | 5,992 | 469 |
-| Address-suffixed names | 1,310 | 167 |
-| View overlays | 52 | 10 |
-| Constant byte offsets | 132 | 71 |
-| Link-time aliases | 105 | 105 |
+All 3,815 units compare exact; the game links, is position independent and
+replays the Lunatic all-clear identically.
 
-All 3,815 units compare exact.
+## Next work
 
-## Next work, in order
+The semantic phase meets the TH08 bar. Useful follow-ups, none blocking:
 
-1. **Finish the member-naming batch.** Six read-only reviews proposed about
-   900 evidence-backed names for offset-named members and offset-named
-   accessors. They cover the player, enemy/ECL, animation, laser/HUD,
-   system and text/progress classes. Each row cites a producer or consumer;
-   see [docs/semantic-name-proposals/](semantic-name-proposals/). A first
-   application is saved locally as `.analysis/semantic-names-wip/` (the
-   applied patch, the class-scoped list and the remaining compile errors).
-   It was not committed, because about 100 errors remain:
-   - derived classes use base members implicitly (the laser families' `speed`
-     and `field_74`);
-   - Stone `.inc` macro bodies.
-
-   Re-run `scripts/semantic/apply_names.py` on the TSVs, then
-   `scripts/semantic/fix_member_errors.py build/semantic/scoped-renames.tsv`.
-   Extend the fixer to resolve the owner through base classes, then apply
-   `build/semantic/deferred.tsv` (`LaserDataInf::field_7c` becomes `speed`
-   only after the old `speed` became `width`).
-2. **Constant byte offsets** (`reinterpret_cast<std::uint8_t*>(this)+0x...`),
-   now mostly inside SprtCtrlInf, AflDIB and CardInf methods.
-   `scripts/semantic/member_offsets.py HEADER CLASS` prints compiler member
-   offsets, which map each cast to a named member.
-3. **Remaining address-suffixed names** whose base collides (`draw_shape_43xxxx`,
-   `restart_state_41db40..41dbc0`, `update_44dfb0`) and the `native_*` pooled
-   constants that must stay named. A constant the original loaded from memory
-   is a named value; give it a value name.
-4. **Protocols.** Scene ids (`Graphics::field_b08/b0c/b10`, set through
-   `request_scene` and `set_next_scene`), ECL opcodes and variable ids,
-   GraphicsFlags bits 4/7/8/10/11/13.
-5. **Link-time aliases.** These are mostly ICF-folded getters, which become
-   methods on the real owner (see the window and matrix getters in the
-   history), and literal-pool constants.
-6. A `SEMANTIC_INDEX.md` subsystem navigation page in the TH08 style, once the
-   names settle.
-
-The glyph task queue view (`NativeGlyphQueueView`) wraps the `std::pmr::list`
-at 0x005B66E0. Its submit body calls `std::_Unfancy`, which `push_back` does
-not, so the original wrapper type is still open.
+1. Names marked `unread_*`/`unused_*` state that nothing in the game reads
+   the field; a runtime watch could still find a writer-only role.
+2. Several protocol names rest on one consumer (the stone menu handles, the
+   front tally group, `ExtendedCommand` operands); their proposal rows say
+   so.
+3. `GlyphTaskListAccess::push_back` and `CARD_SCRIPT_ENTRY` keep the
+   original's representation (see the index); a later compiler/STL match
+   could replace them.
 
 ## How to verify a semantic batch
 

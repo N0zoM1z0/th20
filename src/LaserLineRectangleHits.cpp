@@ -24,7 +24,7 @@ std::int32_t LaserLineInf::count_rectangle_hits(
     FVector local_step;
     const FVector base_position_snapshot = this->position;
     float distance = 16.0f / 2.0f;
-    // The native counting path retains its sampled mask without publishing it.
+    // The counting path fills its mask but never publishes it.
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 

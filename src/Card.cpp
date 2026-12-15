@@ -10,8 +10,8 @@ CardInf::CardInf() noexcept
     ecl_diagnostic_hint("initialize CardInf\n");
 }
 
-// Signed remainders follow the native IDIV operations. Unsigned intermediates
-// preserve native 32-bit addition/multiplication wrap for every input word.
+// Remainders are signed; additions and multiplications wrap as unsigned
+// 32-bit arithmetic.
 void CardInf::encode_time(std::int32_t seconds, std::int32_t hundredths) {
     encoded_time = static_cast<std::int32_t>(static_cast<std::uint32_t>(seconds)+66u)%1000*100;
     encoded_time += static_cast<std::int32_t>(static_cast<std::uint32_t>(hundredths)+33u)%100;

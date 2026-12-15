@@ -4,8 +4,8 @@ namespace th20 {
 
 EnemyAnimationLink::EnemyAnimationLink() : handle(), offset(), parent(-1) {}
 
-// Default-initialize the owner and parameters. The native record constructor
-// calls their constructors without the zeroing pass of value initialization.
+// Default-initialize the owner and parameters: their constructors run without
+// the zeroing pass of value initialization.
 EnemyQueuedRecord::EnemyQueuedRecord() : command_cursor(0), offset(), absolute_origin() {}
 
 EnemyBounds::EnemyBounds() : x(0.0f), y(0.0f), width(0.0f), height(0.0f) {}
@@ -35,7 +35,7 @@ int EnemyState::initialize() {
     defeat_feedback_amount = 3;
     damage_sound = -1;
     defeat_effect_script = 0;
-    defeat_effect_script = 0; // Both stores are present in the native initialization protocol.
+    defeat_effect_script = 0; // The game stores this field twice.
     combined_motion.clear();
     hurtbox_size.x = 24.0f;
     hurtbox_size.y = 24.0f;

@@ -1,6 +1,6 @@
-// Entire original 661-byte Player rotated rectangle/circle hit-and-graze
-// boss, two full native geometry intersections, true Player collision radius
-// and focused-mode margins, genuine dialogue/invulnerability/hit handling.
+// Player rotated rectangle/circle hit-and-graze test, using the player
+// collision radius, focused-mode margins and the dialogue, invulnerability
+// and hit handling.
 #include "Player.hpp"
 #include "HudGauge.hpp"
 #include "CollisionGeometry.hpp"
@@ -8,7 +8,7 @@
 #include "PlayerRecord.hpp"
 
 namespace th20 {
-extern FrontInf* process_front;
+extern FrontInf* current_front;
 
 } // namespace th20
 
@@ -31,7 +31,7 @@ std::int32_t PlayerInf::collision_rectangle_circle(const FVector& source,
                                     position_ref().x,position_ref().y,graze_radius)) return 0;
     if (!geometry::rectangle_circle(bullet_position.x,bullet_position.y,angle,height,width,
                                     position_ref().x,position_ref().y,radius)) return 2;
-    if (process_front && process_front->has_dialogue()) return 0;
+    if (current_front && current_front->has_dialogue()) return 0;
     if (mode != 0) return 2;
     if (state_value()==2) return 0;
     if (state_value()==4) return 0;

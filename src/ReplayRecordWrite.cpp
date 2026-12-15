@@ -3,7 +3,7 @@
 #include "ArchiveLzss.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "GameFileIo.hpp"
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "WindowState.hpp"
 #include <cstdio>
 #include <cstring>

@@ -1,9 +1,6 @@
-// Original TH20 data definitions that the reconstructed sources declare but
-// did not define yet: shared .rdata constants and strings, initialized
-// .data tables and the zero-initialized .bss globals. Values are the
-// original initial contents. Definitions stay in native address order so
-// adjacent tables keep their original contiguous layout. Names that are
-// further views of the same storage are bound by the game link.
+// Shared .rdata constants and strings, initialized .data tables and
+// zero-initialized .bss globals, in address order so adjacent tables stay
+// contiguous.
 #include "FloatConstants.hpp"
 #include <windows.h>
 #include <cstdint>
@@ -11,16 +8,15 @@
 #include "DialogueText.hpp"
 #include "GameRandom.hpp"
 #include "Matrix4.hpp"
-#include "NativeGlyphPixelFormat.hpp"
+#include "GlyphPixelFormat.hpp"
 #include "PlayerStorage.hpp"
 #include "ReplayRecords.hpp"
 #include "TrophyText.hpp"
 #include "Vector3.hpp"
 
-// The original indexes player_names past its own two entries
+// The game indexes player_names past its own two entries
 // (player_names[character * 9 + shot]), reading the tables that follow it.
-// Grouped .data$ sections make the linker keep these eight objects
-// contiguous and in their original order, independent of emission order.
+// Grouped .data$ sections keep these eight objects contiguous and in order.
 #pragma section(".data$th20names_a", read, write)
 #pragma section(".data$th20names_b", read, write)
 #pragma section(".data$th20names_c", read, write)

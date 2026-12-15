@@ -1,6 +1,4 @@
-// Original complete 966-byte Player state reset root, provisional C++.
-// External Player/shot state callees retain original typed member ABIs;
-// exact linker ownership of those separate game subsystems remains open.
+// Player state reset.
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "ShotData.hpp"

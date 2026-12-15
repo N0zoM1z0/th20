@@ -2,7 +2,7 @@
 #include "Context.hpp"
 #include "PlayerRecord.hpp"
 namespace th20 {
-// Native low-bit setters preserve the other flags.
+// Low-bit setters preserve the other flags.
 struct SessionFlags {
     union {
         std::uint32_t bits;
@@ -15,7 +15,7 @@ struct SessionFlags {
         } flag56_fields;
     };
 };
-// Two real PlayerRecord values; alignment supplies the trailing four-byte gap.
+// Two PlayerRecord values; alignment adds a trailing four-byte gap.
 struct PlayerTable {
     PlayerRecord players[2];
     std::int32_t difficulty, second_player_enabled, continue_count;
@@ -57,8 +57,7 @@ struct PlayerTable {
     std::int32_t clamped_practice_spell();
     std::int32_t clamped_miss_count();
 };
-// Actual process Session. Native construction and accessors establish every
-// subobject below. Original scalar names retain their offsets and uncertainty.
+// Process-wide game session.
 struct Session {
     Context contexts[2];
     std::uint64_t high_score;

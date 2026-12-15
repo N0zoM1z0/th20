@@ -14,14 +14,14 @@ namespace th20 {
 class SprtInf;
 struct SprtDataInf;
 class SprtGroupInf;
-// Native indices 0/1 select the sibling node and child sentinel. The separate
-// +53C publication node is independently initialized and appended.
+// Index 0 is the sibling node and index 1 the child sentinel. The separate
+// +0x53C publication node is initialized and appended on its own.
 struct AnimationChildLinks {
     IntrusiveLink<SprtInf> nodes[2];
     IntrusiveLink<SprtInf>& operator[](std::int32_t index);
 };
 class SprtFuncBaseInf;
-// Native x86 default __cdecl calls return signed32 and clean 4/8 caller bytes.
+// Default __cdecl callbacks returning a signed 32-bit value.
 using AnimationEntryCallback = std::int32_t (*)(SprtInf*);
 using AnimationScriptCallback = std::int32_t (*)(SprtInf*, std::int32_t);
 struct sprtVERTEXC;
@@ -33,9 +33,8 @@ struct AnimationFlagBytes {
 static_assert(sizeof(AnimationFlagBytes) == 2);
 static_assert(offsetof(AnimationFlagBytes, animation_mode) == 0);
 static_assert(offsetof(AnimationFlagBytes, blend_mode) == 1);
-// Mixed flag storage observed through byte/word producers and consumers.
-// Offset labels preserve unresolved roles; no packing or explicit padding.
-// Native renderer reads bits 4..5 together; their mode meaning is unresolved.
+// Flag storage accessed both as bytes and as words. The renderer reads
+// bits 4..5 together as the texture combine mode.
 struct AnimationModeBits {
     std::uint8_t mode : 2;
     std::uint8_t filter_mode : 2;
@@ -64,8 +63,8 @@ struct AnimationWord04Bits {
 };
 static_assert(sizeof(AnimationWord04Bits) == 4);
 struct AnimationFlagByte02 {
-    // Raw byte alias preserves the native flag-byte operations while keeping
-    // the independently observed bit names available to other owners.
+    // The raw byte is used for whole-byte flag operations; the bit names
+    // serve the other readers.
     union {
         std::uint8_t raw;
         struct { std::uint8_t visible : 1; std::uint8_t unused_bits : 7; };
@@ -110,9 +109,8 @@ struct AnimationFlags {
         AnimationModeBits render_bits;
     };
     union { std::uint8_t script_flags; AnimationFlagByte09 script_bits; };
-    // Native SprtInf+0x4A2 high three bits are read as a true byte bitfield
-    // by the entire BulletInf single draw-group loop. Keep the exact
-    // original one-byte raw alias for existing consumers.
+    // The BulletInf single draw-group loop reads the top three bits of
+    // SprtInf+0x4A2 as a byte bitfield; other readers use the raw byte.
     union {
         std::uint8_t orientation_flags;
         struct { std::uint8_t address_mode_u : 2; std::uint8_t rotation_order : 3; std::uint8_t auto_rotate_mode : 3; } orientation_bits;
@@ -142,10 +140,9 @@ static_assert(offsetof(AnimationFlags, orientation_flags) == 10);
 static_assert(offsetof(AnimationFlags, placement_flags) == 11);
 static_assert(offsetof(AnimationFlags, horizontal_anchor) == 0x10);
 static_assert(offsetof(AnimationFlags, vertical_anchor) == 0x14);
-// Native immutable identity value at 0056E068; production data definition
-// and its original global initialization contract remain pending.
+// Identity matrix at 0x0056E068; its definition and initialization are not
+// reconstructed yet.
 extern const Matrix4 identity_matrix;
-// Native nested constructors establish every value owner and its stride.
 struct AnimationBase {
     Timer timer;
     std::int32_t interrupt_return_offset, layer, script_file_id, sprite_file_id, sprite_index, script_index, instruction_offset;
@@ -188,7 +185,7 @@ public:
     IntrusiveLink<SprtInf> renderer_link, staging_link;
     AnimationChildLinks child_links;
     IntrusiveLink<SprtInf> retirement_link;
-    // These two observed words remain semantically unresolved.
+    // The purpose of these two words is not fully known.
     std::uint32_t release_guard, unread_cleared_word;
     SprtInf* root;
     SprtInf* parent;
@@ -202,7 +199,7 @@ public:
     std::uint8_t unread_text_setting, unread_text_setting_pair;
     Matrix4 transform_matrix;
     FVector entity_position;
-    // Native callers publish different callback-owner pointers at +5C8.
+    // Callers store different callback-owner pointers at +0x5C8.
     void* user_data;
     std::uint32_t effective_color;
     FVector accumulated_rotation;
@@ -210,7 +207,7 @@ public:
     AnimationScriptCallback sprite_remap_callback;
     SprtInf() noexcept;
     ~SprtInf() noexcept;
-    // Nonzero release_guard enters the native repeated-handle-clear loop.
+    // A nonzero release_guard runs the repeated handle-clear loop.
     void release_resources();
     void* allocate_geometry(std::int32_t bytes);
     AnmVariables& variables();
@@ -239,7 +236,7 @@ public:
     bool is_active() const;
     void hide();
     FVector& position(FVector& output);
-    // Recursive raw world-position composition used by VM child spawning.
+    // Recursive raw world-position composition, used when the VM spawns children.
     FVector& world_position_for_spawn(FVector& output);
     FVector& raw_world_position(FVector& output);
     FVector& transform_raw_position(FVector& value);
@@ -248,7 +245,7 @@ public:
     float scale_x_value();
     float scale_y_value();
     void update_geometry();
-    // Native 0x445770 SprtInf corner-mode projection dispatch.
+    // Corner-mode projection dispatch (0x00445770).
     void project_corners(FVector* corners);
     void update_motion();
     void update_interpolations();
@@ -355,8 +352,8 @@ public:
     void fade_alpha(std::int32_t frames, std::int32_t mode,
         std::uint8_t start, std::uint8_t end);
 };
-// Actual pooled storage; its constructor retains the shared child contracts.
-// The whole fixed-capacity owner follows the native array lifetime protocol.
+// Pool record: an animation, its free-list link, the active flag and the
+// record index. The pool is a fixed-capacity array of these.
 struct PooledAnimation {
     SprtInf animation;
     IntrusiveLink<SprtInf> free_link;

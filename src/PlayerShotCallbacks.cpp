@@ -5,9 +5,8 @@ using ShotInitCallback = std::int32_t (ShotInf::*)(std::int32_t);
 using ShotUpdateCallback = std::int32_t (ShotInf::*)();
 using ShotHitCallback = std::int32_t (ShotInf::*)(const FVector&, const Vector2*, float, float);
 
-// All nonzero entries in the native initializer/update/hit table prefixes
-// have independently compared callback bodies. The trailing zero words
-// between those prefixes do not establish their original array bounds.
+// Shot initializer, update and hit callback tables. The zero words between
+// the tables do not tell where each table ends.
 extern const ShotInitCallback shot_init_callbacks[] = {
     nullptr,
     &ShotInf::initialize_no_target,
@@ -43,8 +42,8 @@ extern const ShotInitCallback shot_init_callbacks[] = {
     &ShotInf::initialize_quarter_scaled_random_angle,
 };
 
-// Only selector zero is observed in the supplied SHT records. The native
-// address and full extent of the auxiliary table remain independently open.
+// Only selector zero appears in the shipped SHT records. The table's address
+// and full extent are unknown.
 extern const std::uint32_t shot_auxiliary_callbacks[] = {0};
 
 extern const ShotUpdateCallback shot_update_callbacks[] = {

@@ -1,3 +1,4 @@
+#include "GameResourceIo.hpp"
 #include "EclFileLoader.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
@@ -24,7 +25,7 @@ std::int32_t EclResourceInf::load(const char* path) {
         }
     }
     if (!data) {
-        data = read_game_resource(ecl_resource_path(path), nullptr, 0);
+        data = read_game_resource(resource_path(path), nullptr, 0);
         process_ecl_cache.emplace_back(EclCachedFile(data, path));
     }
     if (append(data) < 0) {

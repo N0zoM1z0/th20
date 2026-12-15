@@ -1632,7 +1632,7 @@ th20::SprtCtrlInf::invalidate_state_cache
 th20::SprtCtrlInf::invalidate_vertex_stream_cache
 th20::SprtCtrlInf::invalidate_texture_cache
 th20::SprtCtrlInf::invalidate_draw_mode
-th20::SprtInf::interpolate_alpha
+th20::SprtInf::fade_alpha
 th20::SprtInf::interpolate_secondary_scale
 th20::SprtInf::interpolate_scale_range
 th20::SprtInf::interpolate_uv_scale
@@ -2723,7 +2723,7 @@ th20::SprtCtrlInf::set_draw_tint
 th20::stage_background_early_callback
 th20::BackGroundInf::draw_background_early
 th20::Interpolation<Vector3>::begin
-th20::stage_background_path
+th20::resource_path
 th20::BackGroundInf::load_background_file
 th20::BackGroundInf::load_background
 th20::BackGroundInf::initialize_background

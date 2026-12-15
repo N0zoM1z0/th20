@@ -1,6 +1,5 @@
-// Two native game renderer math helpers, original whole 73B and 86B.
-// 73B: natural three-component Euclidean norm then scalar sqrt wrapper.
-// 86B: original 2D rotation with translation to caller's output record.
+// Renderer math helpers: a three-component Euclidean length with a scalar
+// sqrt wrapper, and a 2D rotation with translation into the caller's output.
 #include "AnimationProjectionMath.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Vector3.hpp"

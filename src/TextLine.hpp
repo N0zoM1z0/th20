@@ -18,7 +18,7 @@
 
 namespace th20 {
 
-// REF-022: native ASCII queue records have a 0x140-byte stride.
+// ASCII queue records have a 0x140-byte stride.
 struct TextLine {
     char text[256];
     FVector position;
@@ -60,7 +60,7 @@ class SprtGroupInf;
 class JapaneseStrInf;
 
 // The text queue and resource receiver at process slot 0x005c0698.
-// The three Animations are separate members in the native constructor.
+// The three Animations are separate members.
 class AsciiInf : public TaskInf {
 public:
     SprtInf glyph_sprite;
@@ -141,7 +141,7 @@ public:
     void enqueue_shadow(const FVector& position, std::int32_t shadow_font);
     void render_character(const FVector& position, std::uint8_t value);
     void render_score(const FVector& position, std::int64_t score, std::int32_t continues);
-    // The native charconv path preserves a signed decimal value.
+    // Formats a signed decimal value through charconv.
     void render_number(const FVector& position, std::int32_t value);
     void render_number(const FVector& position, float value, std::string_view suffix, int precision);
     void render_number(const FVector& position, std::int32_t value, std::string_view suffix);

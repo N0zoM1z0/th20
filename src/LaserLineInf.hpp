@@ -5,9 +5,7 @@
 
 namespace th20 {
 
-// Concrete Line laser layout corroborated by its native constructor and
-// vtable. The three SprtInf subobjects are real independently-owned
-// subobjects, not a byte-array size surrogate.
+// Line laser; it owns three SprtInf subobjects.
 class LaserLineInf : public LaserDataInf {
 public:
     LaserLineInf() noexcept = default;

@@ -1,5 +1,5 @@
 #include "PlayerRecord.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include "HudGauge.hpp"
 #include <algorithm>
 namespace th20 {

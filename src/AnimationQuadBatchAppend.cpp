@@ -1,14 +1,11 @@
-// Whole original 352-byte renderer quad batch append at 0x0043E9B0.
-// Six complete 28-byte POD vertices are naturally copied via native x86
-// rep movsd, with capacity checked against the actual original pool tail.
-// All field offsets are original game owner byte offsets: no padded owner
-// or separate render manager is allocated, and no assembler is involved.
+// Renderer quad batch append (0x0043E9B0). Six 28-byte vertices are copied
+// with rep movsd after checking capacity against the pool tail.
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include <cstdint>
 namespace th20 {
 std::int32_t SprtCtrlInf::append_quad(sprtVERTEXC* source) {
-    // Six vertices must fit before the native fixed-capacity pool tail.
+    // Six vertices must fit before the end of the fixed-capacity pool.
     if (!(&textured_current[0] < &textured_vertices[0xFFFFA])) return 1;
     textured_current[0] = source[0];
     textured_current[3] = source[1];

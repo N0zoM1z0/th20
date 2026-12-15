@@ -1,6 +1,4 @@
-// Entire original BulletInf radial cancellation gameplay method.
-// Uses the native IntrusiveList<Bullet> lifetime; the separate native radius
-// predicate and 662B individual cancellation routine remain external ABI.
+// Cancel every active bullet within a radius of center.
 #include "Bullet.hpp"
 #include "BulletDistance.hpp"
 namespace th20 {

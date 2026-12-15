@@ -5,7 +5,7 @@
 #include "DiagnosticLog.hpp"
 #include "GameController.hpp"
 #include <ranges>
-// Keep the SDK range constructors at their native out-of-line boundaries.
+// The pool's range constructors are called out of line.
 using BulletIterator = th20::BulletPool::iterator;
 using CountedBulletIterator = std::counted_iterator<BulletIterator>;
 template __declspec(noinline) BulletIterator&& std::move<BulletIterator&>(BulletIterator&) noexcept;
@@ -23,7 +23,7 @@ std::int32_t __cdecl bullet_draw_callback(void* owner) {
 }
 std::int32_t BulletInf::initialize(std::int32_t index) {
     if (!(file = current_animation_pool->find_or_load_file(7, "bullet.anm"))) {
-        // Original CP932 message: missing or damaged enemy bullet data.
+        // CP932 message: enemy bullet data is missing or damaged.
         report_log_message(&diagnostic_log, "\x93\x47\x92\x65\x83\x66\x81\x5b\x83\x5e\x82\xaa\x8c\xa9\x82\xc2\x82\xa9\x82\xe8\x82\xdc\x82\xb9\x82\xf1\x81\x42\x83\x66\x81\x5b\x83\x5e\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n");
         return -1;
     }

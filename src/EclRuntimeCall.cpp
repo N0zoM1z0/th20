@@ -1,7 +1,7 @@
 #include "EclRuntime.hpp"
 #include "EclDiagnostic.hpp"
 
-// Payload indices intentionally retain the native word-addressing protocol.
+// Integer operand by word index.
 #define ECL_INTEGER_ARGUMENT(ins, index) (reinterpret_cast<std::int32_t*>((ins)+1)[index])
 
 namespace th20 {
@@ -61,7 +61,7 @@ int EclRuntime::call_into(EclRuntime* target,std::int32_t argument_skip,std::int
         position.offset=-1;position.subroutine=-1;
         return -1;
     }
-    // Native failure retains the target as current; only success restores it.
+    // On failure the target stays current; success restores the caller.
     manager->current_runtime=saved;
     return 0;
 }

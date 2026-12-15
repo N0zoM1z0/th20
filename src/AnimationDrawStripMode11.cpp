@@ -1,7 +1,5 @@
-// Complete original 534B/159-native-x86 SprtInf strip renderer strict exact.
-// Native 28B vertex updates, D3D FVF/texture stage and real ten E8/six
-// HIGHLOW fields are independently attested and 534/534 bytes replay exact.
-// The original enclosing 5993B Draw dispatcher remains independently NONEXACT.
+// SprtInf strip renderer for mode 11: updates 28-byte vertices and sets the
+// D3D FVF and texture stage state.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"

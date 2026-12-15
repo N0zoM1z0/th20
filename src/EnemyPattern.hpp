@@ -10,7 +10,7 @@ namespace th20 {
 
 struct FVector;
 
-// Fifteen item kinds are emitted, but each native count array has sixteen slots.
+// Fifteen item kinds are emitted, but each count array has sixteen slots.
 struct EnemyPattern {
     std::int32_t player, base_kind, bomb_kind;
     std::array<std::uint32_t, 16> counts, extra_counts;
@@ -35,8 +35,8 @@ struct EnemyPattern {
     void advance();
 };
 
-// The native value record has trivial construction from an existing
-// record and destruction, but Timer assignment is a separate protocol.
+// Copy construction and destruction are trivial, but assignment goes through
+// the Timer assignment operator.
 static_assert(std::is_standard_layout_v<EnemyPattern>);
 static_assert(std::is_trivially_copy_constructible_v<EnemyPattern>);
 static_assert(std::is_trivially_destructible_v<EnemyPattern>);

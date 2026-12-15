@@ -18,7 +18,7 @@ std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
     }
     FVector center;
     FVector player_position;
-    // Retain the native radius calculation at its two original write sites.
+    // Assigned but never read.
     [[maybe_unused]] float graze_radius = 0.0f;
     center = record->center;
     std::int32_t collision = context->player()->collision_rectangle_circle(

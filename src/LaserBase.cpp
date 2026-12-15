@@ -24,8 +24,8 @@ LaserDataInf::~LaserDataInf() {
     }
 }
 
-// The native constructor initializes its subobjects and scalar lanes before
-// clearing the complete 0x6F8 prefix, then assigns zero to the age timer.
+// The constructor initializes its subobjects and scalars, then clears the
+// whole 0x6F8-byte prefix and zeroes the age timer.
 LaserDataInf::LaserDataInf() noexcept
     : frame_flags{}, state(0), kind(0), age(), graze_timer(), path_time(),
       position(), velocity(), angle(0.0f), length(0.0f), width(0.0f),

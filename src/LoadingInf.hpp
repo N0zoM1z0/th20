@@ -9,7 +9,7 @@ namespace th20 {
 
 class SprtGroupInf;
 
-// Native loading scene. The animation resident at +0x24 is owned by
+// Loading scene. The animation at +0x24 is owned by
 // the task; the signal animation file at +0x60C belongs to the renderer.
 class LoadingInf : public TaskInf {
 public:

@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-// Native script storage uses a PMR vector; offsets and frame bases are bytes.
+// Script stack stored in a PMR vector; offsets and frame bases are in bytes.
 struct ScriptStack {
     std::pmr::vector<std::uint32_t> words;
     std::int32_t pointer;

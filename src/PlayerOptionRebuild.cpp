@@ -1,9 +1,5 @@
-// Complete strict-exact original native Player option-animation rebuild.
-// Original 0x004FACA0: 1,518 bytes, 418 native instructions, 60 independently
-// audited original E8/HIGHLOW relocation fields. The real shot-data script
-// bases +0x88/+0xA8 are observed; their larger serialized schema is open.
-// The shared option pointer/counter and full SprtID assignments
-// reproduce the original MSVC i386 aggregate-return/position ABI.
+// Player option-animation rebuild (0x004FACA0). The shot-data script tables
+// at +0x88/+0xA8 are known; the rest of that file layout is not.
 #include "Player.hpp"
 #include "AnimationFile.hpp"
 #include "PlayerRecord.hpp"
@@ -38,10 +34,8 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             option->full_power_animation.retire();
             if (context->player()->animation_file_ref() != nullptr) {
                 SprtGroupInf* file = context->player()->animation_file_ref();
-                // The shot-data script tables at +0xA8 are not yet
-                // semantically classified in the maintained file schema.
-                // Original early resource branch uses the independent +0xA8
-                // script-table base before computing the index displacement.
+                // The full-power option scripts at +0xA8 are indexed by a
+                // byte displacement computed after taking the table base.
                 const std::int32_t* script_table = shot_data->full_power_option_scripts;
                 const std::int32_t displacement = weapon_stone_info(0)->option_script_variant() * 4;
                 const std::int32_t script = *reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(script_table)+displacement);
@@ -85,8 +79,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             option->previous_fixed_position = *destination;
 
             SprtGroupInf* file = context->player()->animation_file_ref();
-            // The original indexes by a 4-byte displacement after first
-            // taking the shot-data script-table base, not by direct SIB form.
+            // Indexed by a byte displacement after taking the table base.
             const std::int32_t* script_table = shot_data->option_scripts;
             const std::int32_t displacement = weapon_stone_info(0)->option_script_variant() * 4;
             const std::int32_t script = *reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(script_table)+displacement);

@@ -11,11 +11,10 @@ using FunctionChainList = IntrusiveList<funcChainInf>;
 using FunctionChainIterator = IntrusiveIterator<funcChainInf>;
 using FunctionChainLink = IntrusiveLink<funcChainInf>;
 
-// The x86 compile profile explicitly selects the default __cdecl convention.
+// Callbacks use __cdecl.
 using FunctionChainCallback = std::int32_t (*)(void*);
 
-// The native flags are a four-byte aggregate word. Allocation, destruction
-// and enclosing dispatch ownership remain separately reconstructed.
+// Four-byte flag word.
 struct FunctionChainFlags { std::uint32_t bits; };
 class funcChainInf {
 public:

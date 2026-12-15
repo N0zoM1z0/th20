@@ -2,7 +2,7 @@
 #include <cstdint>
 namespace th20 {
 class SprtInf;
-// Native SprtFuncBaseInf: vptr followed by its SprtInf receiver.
+// SprtFuncBaseInf: vtable pointer followed by the owning SprtInf.
 class SprtFuncBaseInf {
 public:
     SprtInf* animation;
@@ -12,7 +12,7 @@ public:
     virtual std::int32_t draw();
     virtual std::int32_t on_release();
     virtual std::int32_t interrupt(std::int32_t event);
-    // Sixth slot; every reviewed vtable keeps the folded one-argument default.
+    // Sixth slot; every known vtable uses the shared one-argument default.
     virtual std::int32_t unused_callback(std::int32_t value);
 };
 #if defined(_M_IX86)

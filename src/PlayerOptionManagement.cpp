@@ -1,5 +1,5 @@
-// Exact native Player option count, shared 10/12-slot iteration, and
-// PlayerShotController bit-zero update. Original option index storage is typed.
+// Player option count, option iteration helpers and the
+// PlayerShotController bit-zero setter.
 #include "Player.hpp"
 
 using namespace th20;
@@ -25,7 +25,7 @@ void PlayerInf::set_option_snap_frames(std::int32_t value) {
 
 namespace th20 {
 
-// Original two-bit Player movement-mode getter at 0x004FF870.
+// Two-bit movement-mode getter (0x004FF870).
 } // namespace th20
 
 using namespace th20;
@@ -36,9 +36,7 @@ std::uint32_t PlayerInf::movement_mode() const {
 
 namespace th20 {
 
-// The native 75-byte setter returns the actual *assigned bitfield value*.
-// Returning the assignment expression preserves MSVC's original single
-// temporary state word, rather than reloading the field or fabricating data.
+// Returns the assigned bitfield value.
 } // namespace th20
 
 using namespace th20;
@@ -50,8 +48,8 @@ std::uint32_t PlayerInf::set_movement_mode(std::uint32_t value) {
 
 namespace th20 {
 
-// The original 90-byte method updates only the twelve secondary options;
-// the previously exact set_option_snap_frames updates both option arrays.
+// Updates only the twelve secondary options; set_option_snap_frames updates
+// both arrays.
 } // namespace th20
 
 using namespace th20;

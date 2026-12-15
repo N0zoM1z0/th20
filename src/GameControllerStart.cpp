@@ -15,13 +15,13 @@
 #include "Bomb.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include "Card.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "ItemResourceOwners.hpp"
 #include "TextLine.hpp"
 #include "StageDefinition.hpp"
-#include "NativeCardFinishViews.hpp"
-#include "NativeScreenEffect.hpp"
+#include "CardFinish.hpp"
+#include "ScreenInf.hpp"
 
 namespace th20 {
 

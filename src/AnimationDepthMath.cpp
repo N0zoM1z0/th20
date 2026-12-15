@@ -1,6 +1,5 @@
-// Complete native three-coordinate squared depth and square-root wrapper.
-// These functions are independent native E8 calls of original mode7/8
-// drawing and do not yet establish the exactness of their render callers.
+// Squared length of a three-coordinate vector and its square-root wrapper,
+// used by the mode 7 and mode 8 renderers.
 #include "AnimationDepthMath.hpp"
 #include "Vector3.hpp"
 #include "ScalarMath.hpp"

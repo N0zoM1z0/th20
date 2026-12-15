@@ -1,7 +1,7 @@
 #include "TextLine.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
-#include "NativeGlyphTaskQueue.hpp"
+#include "GlyphTaskQueue.hpp"
 #include <ranges>
 #include <cstring>
 

@@ -2,7 +2,7 @@
 #include "Graphics.hpp"
 #include "InputState.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "SoundInf.hpp"
 #include "TextLine.hpp"
 #include "WindowState.hpp"

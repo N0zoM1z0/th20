@@ -1,6 +1,6 @@
-// Native glyph PMR construction and tuple-application protocol.
-// C++17 preserves the original out-of-line forwarding and empty-sequence ABI.
-#include "NativeGlyphMaskOffsets.hpp"
+// PMR construction of glyph mask offsets through the allocator
+// argument tuple. The forwarding helpers stay out of line.
+#include "GlyphMaskOffsets.hpp"
 #include <tuple>
 #include <utility>
 
@@ -9,8 +9,8 @@ std::move<const th20::GlyphMaskOffset&>(const th20::GlyphMaskOffset&) noexcept;
 
 namespace std {
 #if _MSVC_LANG < 202002L
-// C++17 library compatibility: the native PMR allocator helper predates the
-// C++20 standard declaration, but its ABI is the same one-element argument tuple.
+// C++17 declaration of the C++20 helper, which builds the same one-element
+// argument tuple.
 template <class _Ty, class _Alloc, class... _Types>
 _NODISCARD constexpr auto uses_allocator_construction_args(const _Alloc&, _Types&&...) noexcept;
 #endif

@@ -6,17 +6,15 @@
 
 namespace th20 {
 
-// Native 50-byte global DirectInput interface teardown: release the real
-// interface at this+0x1C and clear only after the COM Release completes.
+// Releases the DirectInput interface at +0x1C, clearing it afterwards.
 void InputInf::release_direct_input() {
     if (direct_input != nullptr) {
         direct_input->Release();
         direct_input = nullptr;
     }
 }
-// Complete 466-byte shutdown of the 12 real input devices and four
-// DirectInput pads under the native recursive lock slot 15. COM
-// Unacquire/Release are real IDirectInputDevice8W interface methods.
+// Shuts down the 12 input devices and four DirectInput pads under lock
+// slot 15, unacquiring and releasing each device.
 std::int32_t InputInf::shutdown() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(15));
     num_devices = 0;

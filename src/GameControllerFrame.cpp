@@ -4,9 +4,9 @@
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
 #include "StageResource.hpp"
-#include "FrontInfDialogueCommand626.hpp"
-#include "NativeScreenEffect.hpp"
-#include "NativeScreenShakeChannels.hpp"
+#include "FrontInfDialogueCommand.hpp"
+#include "ScreenInf.hpp"
+#include "ScreenShakeChannels.hpp"
 #include "InputState.hpp"
 #include <algorithm>
 
@@ -45,7 +45,7 @@ std::int32_t GameInf::update() {
         return 1;
     }
     if (session.flags.bits >> 5 & 1u) {
-        // Native channel zero retains the even/odd input-mode guard.
+        // Channel zero keeps the even/odd input-mode guard.
         std::uint32_t input;
         if (!(((0 & 1) == 1) || !process_input_views[0]))
             input = process_input_views[0]->current_bits(0x8010f);
@@ -105,7 +105,7 @@ void PlayerTable::add_music_frames(std::int32_t value) {
     music_frames = std::clamp(music_frames,0,999999999);
 }
 
-// The complete locked-target hook has an empty body and a saved receiver.
+// Empty frame hook.
 void PlayerRecord::frame_hook() {}
 
 void Graphics::request_scene(std::int32_t scene) {

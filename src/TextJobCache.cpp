@@ -4,7 +4,7 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
-#include "NativeCardAsciiTaskQueueView.hpp"
+#include <functional>
 #include "SecureCrt.hpp"
 
 #include <cstdarg>
@@ -28,8 +28,7 @@ struct TextJobTask {
     void operator()() const;
 };
 
-// Preserve the original out-of-line std::forward instantiation for the
-// erased callable that owns the text job.
+// Out-of-line std::forward for the erased callable that owns the text job.
 template __declspec(noinline) TextJobTask&&
 std::forward<TextJobTask>(TextJobTask&) noexcept;
 
@@ -42,7 +41,7 @@ void TextJobTask::operator()() const {
     current_animation_pool->draw_formatted_text(
         &job->animation, job->text_color, job->shadow_color, job->font,
         0, job->spacing, reinterpret_cast<std::int32_t>(&job->ready),
-        // The upload job publishes ready itself; the native notification is empty.
+        // The upload job sets ready itself, so the notification is empty.
         [] {}, text.c_str());
 }
 

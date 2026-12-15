@@ -4,7 +4,7 @@ namespace th20 {
 struct FVector;
 struct Vector2;
 
-// Native reduction is bounded to 34 steps, including for infinite input.
+// Reduction stops after at most 34 steps, so infinite input still terminates.
 float normalize_angle(float value);
 float add_angles(float first, float second);
 

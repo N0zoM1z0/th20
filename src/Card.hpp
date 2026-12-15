@@ -5,8 +5,7 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-// Native construction clears this aggregate; bit 0 denotes an active spell.
-// Other bit meanings and the complete start/finish protocol remain open.
+// Spell card flags, cleared on construction. Bit 0 marks an active spell.
 struct CardFlags {
     union {
         std::uint32_t bits;
@@ -14,8 +13,8 @@ struct CardFlags {
     };
 };
 
-// Actual CardInf owner: five typed handles, Timer, name, scalar state, two
-// aligned double clocks and a real FVector. Alignment supplies the gaps.
+// Spell card state: animation handles, timer, name, bonus, timing clocks
+// and effect position.
 class CardInf final : public TaskInf {
 public:
     SprtID background_handle;
@@ -35,7 +34,6 @@ public:
     Context* context;
     CardInf() noexcept;
     std::int32_t initialize(std::int32_t index);
-    // Native cleanup is declared separately; construction is not disposal.
     ~CardInf() override;
     void encode_time(std::int32_t seconds, std::int32_t hundredths);
     std::int32_t invalid_encoded_time();
@@ -48,11 +46,10 @@ public:
     void freeze_bonus();
     void remove_spell_effect();
     void set_info_at_bottom(std::uint32_t value);
-    // The full resource-owning start/finish bodies remain undefined.
     void Start(std::int32_t index, const char* spell_name,
                      std::int32_t duration, std::int32_t arg_3);
     void finish_spell();
-    // Valid index is 0 or 1. Binding does not publish or register callbacks.
+    // index is 0 or 1. Only binds the Context; registers nothing.
     void bind_context(std::int32_t index);
     void refresh();
     std::uint32_t info_at_bottom() const;

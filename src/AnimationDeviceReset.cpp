@@ -1,13 +1,13 @@
 #include "SprtCtrlInf.hpp"
-#include "NativeAnimationFileLoadView.hpp"
+#include "AnmGroupHeader.hpp"
 #include <cstdint>
 #include <array>
 #include <d3d9.h>
 
 namespace th20 {
 
-// Both original reset callbacks visit the same 42 file slots as the
-// native file lookup and retirement methods, without freeing file storage.
+// Both device-reset callbacks visit the 42 file slots, like the file lookup
+// and retirement methods, without freeing file storage.
 void SprtCtrlInf::frame_lost() {
     for (auto& file : this->files) {
         if (file != nullptr) {

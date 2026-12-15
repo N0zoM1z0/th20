@@ -1,6 +1,6 @@
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "ReplayRecords.hpp"
-// Scene transitions of the Graphics owner (original game/mother.cpp).
+// Scene transitions of the Graphics owner (mother.cpp).
 #include <mutex>
 
 #include "EclDiagnostic.hpp"
@@ -236,7 +236,7 @@ std::int32_t __cdecl graphics_update(void* graphics) {
     if (window_state.reset_delay_value() != 0) {
         window_state.add_reset_delay(-1);
     }
-    // The native evaluates the delay once more as part of this condition.
+    // The game reads the delay once more as part of this condition.
     if (window_state.reset_delay_value(), static_cast<Graphics*>(graphics)->scene_update_block != 0) {
         if (static_cast<Graphics*>(graphics)->scene_update_block == 2) {
             return 4;

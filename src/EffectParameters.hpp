@@ -6,8 +6,8 @@
 
 namespace th20 {
 
-// Native four-byte BGRA word. The channel view exposes the actual byte
-// order used by the glyph compositor without changing the packed ABI.
+// Four-byte BGRA color word. The channel view exposes the byte order used by
+// the glyph compositor.
 struct PackedColorChannels {
     std::uint8_t blue, green, red, alpha;
 };
@@ -22,7 +22,7 @@ struct PackedColor {
     PackedColor() noexcept;
     explicit PackedColor(std::uint32_t value) noexcept;
     std::uint32_t operator=(std::uint32_t input);
-    // Native 16B word read; folds with the other four-byte value getters.
+    // Shares its body with the other four-byte value getters.
     std::uint32_t get() const;
     // Average only the color channels; alpha is a separate operation.
     void average_rgb(const PackedColor& other);
@@ -34,7 +34,7 @@ struct SelectionPulse {
     SelectionPulse() noexcept;
 };
 
-// Named neutral scalar lanes are interpreted differently by individual effects.
+// Generic effect parameters; each effect interprets the scalar fields its own way.
 struct EffectParameters {
     FVector position, size;
     float angle = 0, angle_step = 0;
@@ -48,8 +48,8 @@ class SprtInf;
 struct EffectRequest {
     std::int32_t type = -1;
     const EffectParameters* original_parameters = nullptr;
-    // Native EffectRequest+8 is an optional existing SprtInf* passed to
-    // the actual spawn frame; the +0xc word is the independent delay timer.
+    // +0x8 is an optional existing SprtInf* passed on to the spawn; +0xc is
+    // the delay timer.
     SprtInf* animation = nullptr;
     std::int32_t delay = 0;
     EffectParameters parameters;

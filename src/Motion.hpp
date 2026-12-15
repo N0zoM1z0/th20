@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-// The low four bits select motion mode; bit 5 freezes both native updates.
+// The low four bits select the motion mode; bit 5 freezes both updates.
 struct MotionFlags {
     union {
         std::uint32_t bits;
@@ -20,7 +20,7 @@ struct MotionFlags {
     };
 };
 
-// Shared by native BombBaseInf, Damage and EnemyInf. Unknown scalar roles retain offsets.
+// Shared by BombBaseInf, Damage and EnemyInf.
 struct Motion {
     FVector position, velocity;
     float move_speed;

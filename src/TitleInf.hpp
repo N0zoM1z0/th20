@@ -1,7 +1,6 @@
 #pragma once
-// Native TitleInf from game/title.cpp: the title-screen task (0x5978 bytes,
-// vtable 0x574FBC). Only the members its reconstructed methods use are typed;
-// the remaining storage is kept as unreviewed bytes.
+// TitleInf from game/title.cpp: the title-screen task (0x5978 bytes,
+// vtable 0x00574FBC). Storage not used by the methods here is kept as bytes.
 #include "AnimationHandle.hpp"
 #include "Angle.hpp"
 #include "Cursor.hpp"
@@ -27,7 +26,7 @@ struct TitleWaveColor {
 };
 static_assert(sizeof(TitleWaveColor) == 16);
 
-// Two independently constructed four-word values, with roles still open.
+// Two separately constructed four-word values; their roles are unknown.
 struct TitleQuadWords {
     std::int32_t first, second, third, fourth;
     TitleQuadWords() : first(0), second(0), third(0), fourth(0) {}
@@ -165,7 +164,7 @@ public:
     std::int32_t update_score_entry();
     std::int32_t update_replay_save();
     std::int32_t update_achievements();
-    // Mode 24 has no work; the native call target is a folded `return 0` body.
+    // Mode 24 has no work; the body just returns 0.
     std::int32_t update_unused();
     // Loads the music-room titles and comments on the loader thread.
     std::int32_t load_music_room(void* argument);

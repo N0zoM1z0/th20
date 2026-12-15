@@ -3,7 +3,7 @@
 #include "ProgressSaveManager.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "SoundInf.hpp"
 #include "TextLine.hpp"
 #include <cstring>

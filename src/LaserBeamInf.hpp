@@ -8,9 +8,8 @@
 
 namespace th20 {
 
-// Original type-3 LaserBeamInf: native factory allocates 0x1D30 bytes and
-// installs vtable 0x00571374. Its trailing 0x800-byte lanes are real
-// zero-initialized storage, not opaque padding.
+// Type-3 laser: 0x1D30 bytes, vtable 0x00571374. The trailing 0x800-byte
+// arrays are zero-initialized.
 class LaserBeamInf : public LaserDataInf {
 public:
     LaserBeamInf() noexcept = default;

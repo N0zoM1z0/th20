@@ -1,5 +1,5 @@
 // Replay pause test and the card's extra-sound flag.
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include "ReplayRecords.hpp"
 #include "Card.hpp"
 std::int32_t ReplayInf::is_paused() const {

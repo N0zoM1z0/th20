@@ -24,9 +24,8 @@ union WindowFlags {
     } bits;
 };
 
-// Native global construction and frame/path consumers establish these fields.
-// Unnamed fields retain their observed storage; natural alignment supplies the
-// actual inter-member gaps. The native constructor is defined in WindowLifetime.cpp.
+// Process window state. Fields with unknown roles keep their observed
+// storage. The constructor is defined in WindowLifetime.cpp.
 struct WindowState {
     WindowState() noexcept;
     HWND__* window;
@@ -82,8 +81,7 @@ struct WindowState {
     };
     PresentSleep present_sleep[4];
 
-    // Folded original native getters: the physical 16B and 17B bodies
-    // are already strict exact under other game-class aliases.
+    // These getters share their bodies with identical getters of other classes.
     HWND__* window_handle() const;
     HWND__* dialog_handle() const;
     void set_dialog_handle(HWND__* value);
@@ -105,8 +103,8 @@ struct WindowState {
     void restore_system_settings();
     void request_integrity_exit();
 
-    // Screen layout members; several bodies fold with identical game getters
-    // and setters that are already credited under other class aliases.
+    // Screen layout members; several share their bodies with identical
+    // getters and setters of other classes.
     std::int32_t nominal_width_value();
     std::int32_t nominal_height_value();
     std::int32_t offset_x_value();
@@ -165,7 +163,7 @@ struct WindowState {
 
 static_assert(sizeof(WindowFlags) == 4);
 static_assert(sizeof(WindowState::PresentSleep) == 12);
-// Portable tests exercise the same member bodies; only x86 claims this layout.
+// Layout checks apply to 32-bit x86 only.
 static_assert(sizeof(void*) != 4 || sizeof(WindowState) == 0x2138);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, draw_counter) == 0x70);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, performance_frequency) == 0x78);

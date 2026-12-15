@@ -1,5 +1,5 @@
-// Whole native Bullet command-0 timed speed interpolation. The original
-// 16-frame gating, Angle conversion, polar call and timer advance are retained.
+// Bullet command 0: for 16 frames, add a decaying speed boost (5 to 0) to
+// the velocity.
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
 namespace th20 {

@@ -1,5 +1,5 @@
 #include "ReimuBomb.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
 #include "Card.hpp"

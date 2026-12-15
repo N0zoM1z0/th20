@@ -1,10 +1,7 @@
 #include "IntrusiveListAnimation.hpp"
-// Complete original native 456-byte SprtCtrlInf::getSprt(SprtID) behavior,
-// retained under the existing ABI-compatible SprtCtrlInf::getSprt
-// name because its many already native-exact callers supply a four-byte word.
-// The source uses SprtID lvalue views only at true native member-operation
-// boundaries; do not add an artificial adapter or change the public ABI.
-// Two original list predicates and normal pool lookups share this one body.
+// SprtCtrlInf::getSprt(SprtID). The handle is passed as a four-byte word.
+// Special IDs search two live-link lists with a predicate; normal IDs index
+// the pool directly.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationHandle.hpp"
@@ -17,9 +14,8 @@
 namespace th20 {
 namespace {
 using LinkPredicate = std::function<bool(IntrusiveLink<SprtInf>&)>;
-// Only the +0/+0x18 lists and 0x48 slot stride are observed here. The
-// trailing third list-shaped slot remains a layout hypothesis rather than
-// a claim about its native use or original source-level type name.
+// Only the +0/+0x18 lists and the 0x48 slot stride are used here. The third
+// list-shaped slot is a layout guess.
 struct AnimationLookupList : IntrusiveList<SprtInf> {
     IntrusiveLink<SprtInf>* find_if(LinkPredicate predicate);
 };
@@ -47,9 +43,8 @@ static IntrusiveLink<SprtInf>* __fastcall find_link_with_predicate(
     return nullptr;
 }
 
-// The native 159-byte ECX/40-byte-by-value predicate loop is a separate
-// original game method from the 154-byte list entry wrapper. Both operate on
-// the real intrusive link representation, without a fabricated owner object.
+// Walks the list from its first link and returns the first link the predicate
+// accepts. The predicate loop is a separate function.
 IntrusiveLink<SprtInf>* AnimationLookupList::find_if(LinkPredicate predicate) {
     IntrusiveLink<SprtInf>* result;
     if (head.next_value()) {
@@ -62,16 +57,14 @@ IntrusiveLink<SprtInf>* AnimationLookupList::find_if(LinkPredicate predicate) {
 }
 
 SprtInf* SprtCtrlInf::getSprt(std::uint32_t raw_id) {
-    // The immutable original argument is a 4-byte SprtID, while previously
-    // accepted callers use the compatible 4-byte uint32_t ABI. Each direct
-    // type view refers to the existing by-value stack argument (not a copy).
-    // No pointer, ownership or game state is changed by this local view.
+    // The argument is a SprtID passed as a uint32_t; the casts view the same
+    // stack argument as a SprtID.
     IntrusiveLink<SprtInf>* selected;
     if (reinterpret_cast<SprtID&>(raw_id) == 0) return nullptr;
     if ((reinterpret_cast<SprtID&>(raw_id) & 0xffffu) == 0xffffu) {
-        // Special IDs (low word FFFF) search the two observed live-link
-        // lists. The original uses two distinct four-byte value-capturing lambdas
-        // and passes each as a 40-byte std::function object by value.
+        // Special IDs (low word 0xFFFF) search the two live-link lists. Each
+        // search passes a four-byte capturing lambda as a 40-byte
+        // std::function by value.
         for (std::int32_t index = 0; index < 1; ++index) {
             auto& groups = reinterpret_cast<std::array<AnimationLookupGroup, 1>&>(renderers);
             if ((selected = groups[index].first.find_if([raw_id](IntrusiveLink<SprtInf>& node) {
@@ -86,8 +79,8 @@ SprtInf* SprtCtrlInf::getSprt(std::uint32_t raw_id) {
         }
         reinterpret_cast<SprtID&>(raw_id) = 0;
     } else {
-        // Normal IDs index real 0x600-byte pooled records at owner+0x710.
-        // Active lives at record+0x5f8, with the handle word at +0x4c0.
+        // Normal IDs index the 0x600-byte pooled records at owner+0x710.
+        // The active flag is at record+0x5F8 and the handle word at +0x4C0.
         const std::uint32_t record_index = reinterpret_cast<SprtID&>(raw_id) & 0xffffu;
         auto& records_a = this->pool;
         if (!records_a[record_index].active) {

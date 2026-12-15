@@ -4,8 +4,7 @@
 #include <ranges>
 using BulletIterator = th20::BulletPool::iterator;
 using CountedBulletIterator = std::counted_iterator<BulletIterator>;
-// Preserve the native out-of-line move/forward boundaries in the SDK range
-// constructors and fill path; each forwards through the shared 8-byte head.
+// The pool's range constructors and fill call std::move out of line.
 template __declspec(noinline) BulletIterator&& std::move<BulletIterator&>(BulletIterator&) noexcept;
 template __declspec(noinline) CountedBulletIterator&& std::move<CountedBulletIterator&>(CountedBulletIterator&) noexcept;
 template __declspec(noinline) std::default_sentinel_t&& std::move<std::default_sentinel_t&>(std::default_sentinel_t&) noexcept;

@@ -9,9 +9,14 @@
 
 namespace th20 {
 extern GameRandom script_random;
-// Seven original native immutable float boundaries; true values are
-// -999990, 999990, 1999990, 2999990, 3999990, 4999990 and pi.
-// They remain external data until game startup/global ownership is resolved.
+// Direction codes select the aim mode by band:
+//   <= -999990            fixed angle
+//   [999990, 1999990)     at the player, plus deviation
+//   [2999990, 3999990)    at the player, plus random deviation
+//   [3999990, 4999990)    fixed angle, plus random deviation
+//   >= 4999990            at the selected enemy
+//   otherwise             the code itself is the angle
+// A deviation <= -999990 means pi.
 
 float select_bullet_aim(std::int32_t view_index, float fixed_angle,
                         const FVector& position, float direction_code,
@@ -19,8 +24,8 @@ float select_bullet_aim(std::int32_t view_index, float fixed_angle,
     if (deviation <= (-9.9999e+05f))
         deviation = 3.1415927f;
 
-    // The original nested conditional expression preserves its float
-    // intermediate-return slots and the native NaN/threshold comparisons.
+    // Written as one nested conditional; the evaluation order and NaN
+    // behaviour of the comparisons depend on it.
     return direction_code <= (-9.9999e+05f)
         ? fixed_angle
         : ((direction_code >= 9.9999e+05f &&

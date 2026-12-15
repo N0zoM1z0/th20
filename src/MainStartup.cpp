@@ -1,7 +1,7 @@
 #include "Graphics.hpp"
 #include "GraphicsPasses.hpp"
 #include "WindowState.hpp"
-#include "NativeGlyphFontResources.hpp"
+#include "GlyphFontResources.hpp"
 #include "SprtCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -28,14 +28,14 @@ std::int32_t configure_graphics_device(std::int32_t);
 void window_frame_initialize();
 std::int32_t shutdown_graphics(Graphics*);
 
-// These specializations own the complete native renderer, not the borrowed view.
+// Renderer and function-chain allocator instantiations.
 extern template SprtCtrlInf* DiagnosticAllocator::allocate_object<SprtCtrlInf>(const char*);
 extern template void DiagnosticAllocator::release_object<SprtCtrlInf>(SprtCtrlInf*);
 extern template void DiagnosticAllocator::release_object<FuncCtrlInf>(FuncCtrlInf*);
 
 } // namespace th20
 
-// The original WinMain at 0x0041E7D0, entered from the static CRT's
+// WinMain (0x0041E7D0), entered from the static CRT's
 // WinMainCRTStartup (it reads the narrow command line).
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     using namespace th20;
@@ -69,9 +69,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     if (window_state.flags.bits.startup_dialog_state)
         goto cleanup;
     window_state.display_mode_value = process_graphics.configuration.saved_display_mode;
-    // Native startup discards the result of the shared all-ones return
-    // helper. numeric_limits::max is an independently identified folded
-    // source identity; the original spelling at this call remains unknown.
+    // The game calls an all-ones helper here and discards the result; its
+    // source form is unknown.
     (void)(std::numeric_limits<std::uint32_t>::max)();
     initialize_glyph_fonts();
 

@@ -11,10 +11,10 @@
 
 namespace th20::dialogue_text {
 
-// Original shared storage starts at 0x005c4a20; its allocation remains external.
+// Shared decode buffer at 0x005C4A20.
 extern char decoded_text[];
 
-// Native ABI takes one byte and returns a full int, not a bool.
+// Whether the byte is a CP932 lead byte. Returns int, not bool.
 int is_lead(std::uint8_t value);
 
 // Input includes its encoded NUL. Both passes must stay within result storage;
@@ -26,7 +26,7 @@ const char* decode(const char* input);
 
 namespace th20 {
 
-// Complete nonvirtual message owner. Cursor owns its three containers.
+// Dialogue message manager.
 class MsgInf {
 public:
     void resume_animation();

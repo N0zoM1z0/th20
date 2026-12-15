@@ -62,8 +62,6 @@ failed:
 }
 
 extern const float popup_half_width;
-extern const float popup_origin_x;
-extern const float popup_origin_y;
 extern const float popup_bonus_line_step;
 
 std::int32_t SmallScoreInf::draw() {
@@ -112,8 +110,8 @@ std::int32_t SmallScoreInf::draw() {
         current_ascii->set_color(entry->color);
         current_ascii->set_alignment(0, 0);
         position = entry->position;
-        position.x = popup_half_width + popup_origin_x + position.x;
-        position.y += popup_origin_y;
+        position.x = popup_half_width + constants::thirty_two + position.x;
+        position.y += constants::sixteen;
         if (entry->bonus >= 0) {
             current_ascii->render_format(position, "BONUS %.1f", entry->multiplier);
             position.y += popup_bonus_line_step;

@@ -1,6 +1,6 @@
 #include "ReimuBomb.hpp"
 #include "DiagnosticObjectFactories.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 
 namespace th20 {
 

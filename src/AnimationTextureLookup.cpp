@@ -1,9 +1,6 @@
-// Original complete 60-byte game renderer texture lookup 0x00445A00.
-// Use actual ID high-24 signed file slot and low-8 24-byte SprtGroupTexInf
-// offset, with authentic 42-slot checked std::array::at native E8 method.
-// Plain operator[] emits the same 60B caller body but a *different* COFF
-// target symbol; the immutable original callee is the checked 34B at().
-// The receiver is the shared no-new-storage SprtCtrlInf ABI.
+// Texture lookup by sprite id (0x00445A00): the high 24 bits (signed) pick
+// the file slot, the low 8 bits the texture. The file array is accessed
+// through the checked std::array::at, which the original calls.
 #include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "GraphicsApi.hpp"

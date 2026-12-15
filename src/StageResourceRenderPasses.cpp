@@ -1,7 +1,7 @@
 #include "StageResource.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
-#include "NativeScreenEffect.hpp"
+#include "ScreenInf.hpp"
 
 namespace th20 {
 std::int32_t __fastcall graphics_enable_fog(Graphics*);
@@ -15,7 +15,7 @@ std::int32_t BackGroundInf::draw_background_late() {
 
     if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
-        // Preserve the two viewport point lanes as their actual raw scalar bits.
+        // Copy the viewport point as raw bits.
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].x) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].x);
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].y) =
@@ -71,8 +71,8 @@ std::int32_t BackGroundInf::draw_background_late() {
     return 1;
 }
 
-// The original tint operation enables the same packed color consumed by
-// the quad and mesh drawing paths. reset_draw_cache clears this state.
+// Enables a tint color used by the quad and mesh drawing paths.
+// reset_draw_cache clears it.
 void SprtCtrlInf::set_draw_tint(std::uint32_t color) {
     color_override = 1;
     draw_color.value = color;
@@ -103,8 +103,7 @@ std::int32_t BackGroundInf::draw_background_early() {
             fog_rectangle.y1 = process_graphics.viewports[3].viewport.y;
             fog_rectangle.x2 = process_graphics.viewports[3].viewport.x + process_graphics.viewports[3].viewport.width;
             fog_rectangle.y2 = process_graphics.viewports[3].viewport.y + process_graphics.viewports[3].viewport.height;
-            // The native fog clear consumes its HRESULT as an empty condition:
-            // the call has no following NOP, unlike the unchecked black clear.
+            // The Clear result is tested but nothing is done on failure.
             if (FAILED(process_graphics.get_device()->Clear(1, &fog_rectangle,
                     D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, script_state.camera.fog.packed, 1.0f, 0))) {
             }
@@ -157,7 +156,7 @@ std::int32_t __cdecl stage_background_early_callback(void* owner) {
     return static_cast<BackGroundInf*>(owner)->draw_background_early();
 }
 
-// Function-chain registration uses the original late-pass cdecl bridge.
+// Function-chain callback for the late background pass.
 std::int32_t __cdecl stage_background_late_callback(void* owner) {
     return static_cast<BackGroundInf*>(owner)->draw_background_late();
 }

@@ -6,7 +6,7 @@
 namespace th20 {
 
 
-// These three virtual overrides share one native folded implementation.
+// These three overrides compile to one shared body.
 #define TH20_DEFINE_LINEAR_PROXIMITY(Family) \
 std::int32_t Family::proximity(const FVector& point, float radius) { \
     FVector lower; \

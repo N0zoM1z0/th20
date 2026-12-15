@@ -4,8 +4,8 @@
 
 namespace th20 {
 
-// Native file reset reads the zero-initialized BSS word at 0x005C0004.
-// Both direct PE references are reads; a separate producing owner is not established.
+// File reset reads the zero-initialized word at 0x005C0004; nothing is
+// known to write it.
 
 HRESULT CWaveFile::open_file(const char* path, TrackFormat* track, DWORD flags) {
     mode = flags;

@@ -23,8 +23,8 @@ template<class T> void Interpolation<T>::set_end(const T& value) {
     end = value;
 }
 
-// Original Bullet +0x420 FVector and +0x474 float interpolation command
-// setters. These are genuine members on the same native typed instance.
+// Tangent setters, used by the bullet commands on Bullet +0x420 (FVector)
+// and +0x474 (float).
 template<class T> void Interpolation<T>::set_tangent_start(const T& value) {
     tangent_start = value;
 }

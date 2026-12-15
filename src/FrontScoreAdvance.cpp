@@ -1,6 +1,6 @@
 #include "HudGauge.hpp"
 #include "Session.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include <algorithm>
 
 namespace th20 {

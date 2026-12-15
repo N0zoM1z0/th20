@@ -8,8 +8,8 @@ EnemyPattern::EnemyPattern()
       duration(0), timer(), radius_x(0.0f), radius_y(0.0f) {}
 
 void EnemyPattern::reset() {
-    // Native reset clears the complete trivially copyable value before applying
-    // the two radii and Timer assignment protocol; this differs from construction.
+    // Reset clears the whole value before assigning the two radii and the
+    // Timer; construction does not.
     std::memset(static_cast<void*>(this), 0, sizeof(*this));
     radius_y = 32.0f;
     radius_x = 32.0f;

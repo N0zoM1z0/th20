@@ -3,7 +3,7 @@
 #include "EnemyController.hpp"
 #include "GameRandom.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 
 namespace th20 {
 extern GameRandom script_random;

@@ -1,5 +1,5 @@
-// Native entire capped radial Bullet cancellation, with the actual
-// two-bit Bullet effect-mode field, native iterator and early EH return.
+// Cancel bullets within a radius, up to limit bullets, setting each one's
+// cancellation effect mode.
 #include "Bullet.hpp"
 #include "BulletDistance.hpp"
 namespace th20 {

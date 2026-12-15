@@ -4,7 +4,7 @@
 #include "DiagnosticAllocator.hpp"
 
 namespace th20 {
-// Complete native owner storage; process construction and shutdown are open.
+// Owner of the function chains.
 class FuncCtrlInf {
 public:
     FunctionChainLink* current;

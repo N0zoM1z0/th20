@@ -6,20 +6,20 @@ namespace th20 {
 
 struct Angle;
 
-// REF-018: CardInf position and native vector arithmetic use three float lanes.
+// Three-float vector used for positions such as CardInf and general vector
+// arithmetic.
 struct FVector {
     float x;
     float y;
     float z;
 
-    // Native unchecked access returns a reference to the actual float subobject.
-    // Requires index in [0,2]; byte addressing keeps the named coordinate storage.
+    // Unchecked access to a coordinate by index; index must be in [0,2].
     float& operator[](int index);
     FVector() noexcept;
     FVector(float x, float y, float z);
     FVector(float x, float y);
 
-    // Constant initialization without changing the two native runtime constructors.
+    // Constant initialization that bypasses the runtime constructors.
     static constexpr FVector zero() noexcept { return FVector(ZeroInit{}); }
     FVector operator+(const FVector& other) const;
     FVector operator-(const FVector& other) const;

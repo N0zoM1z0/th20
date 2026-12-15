@@ -1,6 +1,5 @@
-// Full original player-owned 777-byte Bullet rectangle hit/graze boss.
-// Real focused/unfocused PlayerCollisionBounds, four reusable AABB limits,
-// native 48px graze diameter, FrontInf dialogue and exact Player hit flow.
+// Player rectangle hit/graze test for bullets: focused/unfocused collision
+// bounds, AABB limits, a 48px graze diameter and FrontInf dialogue checks.
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "HudGauge.hpp"
@@ -8,7 +7,7 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-extern FrontInf* process_front;
+extern FrontInf* current_front;
 
 } // namespace th20
 
@@ -44,7 +43,7 @@ std::int32_t PlayerInf::collision_rectangle(const FVector& bullet_position,
         }
         return 2;
     }
-    if (process_front != nullptr && process_front->has_dialogue()) return 0;
+    if (current_front != nullptr && current_front->has_dialogue()) return 0;
     if (mode != 0) return 2;
     if (state_value() == 2) return 0;
     if (state_value() == 4) return 0;

@@ -2,13 +2,12 @@
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "PauseInf.hpp"
 
 namespace th20 {
 extern InputButtonState process_button_states[4];
 extern InputButtonState* process_input_views[4];
-// The device-clock getter folds with Motion::motion_x in the target.
 } // namespace th20
 
 using namespace th20;
@@ -35,7 +34,7 @@ using namespace th20;
 std::int32_t ReplayInf::play_frame() {
     if (!current_game_controller) return 1;
     if (playback_stopped()) return 1;
-    // Native playback checks the slot frame counter before its index guard.
+    // Playback checks the slot frame counter before its index guard.
     if (stages[recording_index].frame_index < 0) {
         process_button_states[0].replay_current = 0;
         process_button_states[0].replay_pressed = 0;

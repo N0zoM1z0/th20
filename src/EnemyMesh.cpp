@@ -22,9 +22,8 @@ void EnemyState::update_mesh() {
         const float strength=8.0f;
         if (mesh->current_radius<mesh->radius)
             mesh->current_radius+=float(default_timer_clock)*2.0f;
-        // The original computes this radius-dependent opacity but does not
-        // subsequently consume the byte. Retain the actual FP calculation;
-        // vertex alpha below follows the separate native per-point policy.
+        // The game computes this radius-dependent opacity but never uses the
+        // byte; vertex alpha below is set per point instead.
         [[maybe_unused]] std::uint8_t radius_alpha = 255;
         if (mesh->current_radius < 32.0f) {
             radius_alpha = 0;

@@ -4,19 +4,18 @@
 
 namespace th20 {
 
-// REF-004: caller supplies the exact byte count, including embedded zeros if
-// present. The wrapped sum feeds the archive parameter-table index; parameter
-// selection is maintained by the shared archive owner.
+// Byte sum of an archive member name (size includes any embedded zeros).
+// The wrapped sum indexes the archive cipher parameter table.
 std::uint8_t archive_name_sum(const char* name, std::uint32_t size);
 
-// Original signed six-argument protocol. Valid archive parameters have positive
-// even blocks and a copy limit covering each transformed block. Odd/small tails
-// remain untouched. Returns the original pointer; scratch storage uses new[].
+// Decrypt in place. Valid parameters have a positive even block size and a
+// limit covering each transformed block; odd or short tails are left
+// untouched. Returns data; scratch storage uses new[].
 std::uint8_t* archive_decrypt(std::uint8_t* data, std::int32_t size,
     std::uint8_t key, std::uint8_t step, std::int32_t block, std::int32_t limit);
 
-// Inverse permutation with the same signed parameters, retained tails and
-// caller-owned input pointer. Scratch allocation and release use new[]/delete[].
+// Inverse of archive_decrypt with the same parameters and tail handling.
+// Scratch storage uses new[]/delete[].
 std::uint8_t* archive_encrypt(std::uint8_t* data, std::int32_t size,
     std::uint8_t key, std::uint8_t step, std::int32_t block, std::int32_t limit);
 

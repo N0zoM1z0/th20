@@ -7,7 +7,7 @@ namespace th20 {
 struct PlayerOption;
 } // namespace th20
 
-// Native global weapon base; all 30 slots are corroborated by concrete tables.
+// Global weapon base class with a 30-slot vtable.
 class StoneBaseInf {
 public:
     virtual void reset();

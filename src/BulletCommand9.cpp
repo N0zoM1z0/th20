@@ -1,5 +1,4 @@
-// Complete native Bullet extended-command-9 update, with true Game Timer,
-// original conditional early return and native FVector clock motion.
+// Bullet command 9: move by a fixed per-frame offset scaled by the game clock.
 #include "Bullet.hpp"
 #include "ClockScalar.hpp"
 namespace th20 {

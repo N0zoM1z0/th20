@@ -8,8 +8,8 @@
 
 namespace th20 {
 
-// Native JapaneseStrInf owner. The list link belongs to the job itself;
-// cached copies observe the original job's completion byte.
+// JapaneseStrInf text job. The list link belongs to the job itself; cached
+// copies observe the original job's completion byte.
 class JapaneseStrInf {
 public:
     IntrusiveLink<JapaneseStrInf> link;

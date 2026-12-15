@@ -4,7 +4,7 @@
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include "Session.hpp"
 
 namespace th20 {

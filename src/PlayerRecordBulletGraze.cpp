@@ -5,7 +5,7 @@
 namespace th20 {
 
 // Graze progress is a signed counter with a saturating range of 0..100.
-// The native addition wraps in its 32-bit storage before the clamp.
+// The addition wraps in its 32-bit storage before the clamp.
 void PlayerRecord::add_bullet_graze(std::int32_t amount) {
     graze_passive_counter = static_cast<std::int32_t>(
         static_cast<std::uint32_t>(graze_passive_counter) + static_cast<std::uint32_t>(amount));

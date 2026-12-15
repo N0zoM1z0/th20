@@ -4,8 +4,8 @@
 
 namespace th20 {
 
-// The two native startup array constructors each initialize four 0x2C0
-// records. Frame polling snapshots the current records before device polling.
+// Each button-state array holds four 0x2C0-byte records. Frame polling
+// snapshots the current records before polling the devices.
 InputInf* process_input_inf = nullptr;
 InputButtonState* process_input_views[4]{};
 InputButtonState process_button_states[4];

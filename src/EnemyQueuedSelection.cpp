@@ -1,6 +1,6 @@
-// Complete native 305B ensure-only and 396B writable COW selectors.
-// Real original EnemyState PMR forward_list and shared EtamaArgInf owner;
-// the record+metadata pointer pair is the actual native ABI.
+// Copy-on-write selectors for EnemyState's queued records: one only ensures
+// a record exists, the other returns a writable one. Records live in a PMR
+// forward_list and share an EtamaArgInf owner.
 #include "EnemyState.hpp"
 #include "DebugAllocator.hpp"
 #include <iterator>

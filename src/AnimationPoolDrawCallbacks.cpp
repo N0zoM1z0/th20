@@ -1,7 +1,7 @@
 // Draw-chain callbacks registered by the SprtCtrlInf constructor at
 // 0x00447E00. Each one classifies one renderer group; the groups listed with
 // a view reset first clear the owner view selection at +0x6C0.
-#include "NativeAnimationRendererUpdate.hpp"
+#include "AnimationRendererUpdates.hpp"
 #include "SprtCtrlInf.hpp"
 
 #include <cstdint>

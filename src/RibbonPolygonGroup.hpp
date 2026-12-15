@@ -1,0 +1,57 @@
+#pragma once
+// EffectLineSparkInf: ribbon effect group, separate from EffectLineSpark2Inf.
+// Vtable 0x0056EDDC (update 0x0045E770, draw 0x0045EA20); three
+// 0x3C0-byte segments at +8.
+#include "AnimationCallback.hpp"
+#include "Timer.hpp"
+#include "Vector2.hpp"
+#include "Vector3.hpp"
+#include "EffectParameters.hpp"
+#include <array>
+#include <cstddef>
+#include <cstdint>
+namespace th20 {
+class SprtInf;
+struct FVector;
+struct RibbonGroupOptions;
+// 60 positions, 60 colors and 60 radii: 0x1E0+0xF0+0xF0=0x3C0.
+struct RibbonSegment {
+    std::array<Vector2,60> perimeter;
+    std::array<PackedColor, 60> vertex_colors;
+    std::array<float,60> radii;
+    RibbonSegment() noexcept;
+    void update_ribbon(float scale);
+    void update_fan(float limit);
+    void draw_ribbon(const FVector* position);
+    void draw_fan(const FVector* position);
+    void initialize_fan_palette(std::uint32_t color);
+    void initialize_ribbon_palette(std::uint32_t color);
+};
+static_assert(offsetof(RibbonSegment, vertex_colors) == 0x1E0);
+static_assert(offsetof(RibbonSegment, radii) == 0x2D0);
+struct RibbonGroupOptions {
+    FVector position;
+    std::uint8_t unused_parameter_lanes[0x18];
+    std::uint32_t length_bits;
+};
+static_assert(offsetof(RibbonGroupOptions, length_bits) == 0x24);
+class EffectLineSparkInf : public SprtFuncBaseInf {
+public:
+    std::array<RibbonSegment, 3> segments;
+    union { std::uint32_t unread_length_bits; float control_b48_float; };
+    Timer age;
+    // Zeroed by the constructor.
+    void* resource_token_b5c;
+    explicit EffectLineSparkInf(SprtInf* owner);
+    std::int32_t configure(const RibbonGroupOptions& options,
+                                          std::int32_t token);
+    std::int32_t update() override;
+    std::int32_t draw() override;
+};
+static_assert(sizeof(RibbonSegment) == 0x3C0);
+static_assert(sizeof(std::array<RibbonSegment,3>) == 0xB40);
+static_assert(offsetof(EffectLineSparkInf, segments) == 8);
+static_assert(offsetof(EffectLineSparkInf, age) == 0xB4C);
+static_assert(offsetof(EffectLineSparkInf, resource_token_b5c) == 0xB5C);
+static_assert(sizeof(EffectLineSparkInf) == 0xB60);
+} // namespace th20

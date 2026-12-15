@@ -4,12 +4,12 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "FrontInfDialogueCommand626.hpp"
+#include "FrontInfDialogueCommand.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
 #include "Animation.hpp"
 #include <cstdint>
-#include "NativeScreenShakeChannels.hpp"
+#include "ScreenShakeChannels.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
 #include "TaskInfo.hpp"
@@ -19,7 +19,7 @@
 #include <algorithm>
 #include <cstring>
 
-// The native RTTI names StageClearInf in the global namespace.
+// RTTI places StageClearInf in the global namespace.
 using namespace th20;
 
 class StageClearInf final : public TaskInf {
@@ -136,7 +136,7 @@ bool GameInf::hide_clear_status() const {
 }
 
 namespace {
-// Original Shift-JIS clear-status labels, in draw order.
+// Shift-JIS clear-status labels, in draw order.
 constexpr char clear_status[] = "\x83\x4e\x83\x8a\x83\x41\x83\x58\x83\x65\x81\x5b\x83\x5e\x83\x58";
 constexpr char red_level[] = "\x90\xd4\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78\x83\x8b\x81\x40\x81\x40\x81\x40%d";
 constexpr char blue_level[] = "\x90\xc2\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78\x83\x8b\x81\x40\x81\x40\x81\x40%d";
@@ -145,7 +145,7 @@ constexpr char green_level[] = "\x97\xce\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78
 constexpr char clear_bonus[] = "\x83\x4e\x83\x8a\x83\x41\x83\x7b\x81\x5b\x83\x69\x83\x58\x81\x40\x81\x40\x81\x40%s";
 } // namespace
 
-// Read the even input slot twice, as the native input-view expansion does.
+// Reads the even input slot twice, as the original input-view macro does.
 #define STAGE_CLEAR_INPUT(index, mask) \
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->pressed_bits(mask) : 0u)
@@ -199,8 +199,8 @@ std::int32_t StageClearInf::update() {
 std::int32_t StageClearInf::draw() {
     if (panel_handle.is_valid() &&
         !current_game_controller->hide_clear_status()) {
-        // Native constructs the heading position before resetting the text style.
-        // The actual heading render below uses a separate temporary.
+        // The original builds the heading position before resetting the text
+        // style; the heading render below uses its own temporary.
         [[maybe_unused]] const FVector header_position{224.0f, 200.0f, 0.0f};
         current_ascii->reset_style();
         const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&panel_handle.resolve()->color_ref())->alpha;

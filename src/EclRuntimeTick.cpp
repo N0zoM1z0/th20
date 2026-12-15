@@ -182,7 +182,7 @@ check_time:
                     *float_destination(1)=from;
                     from=0;to=0;
                     interpolators[index].set_tangent_start(from);interpolators[index].set_tangent_end(to);
-                    interpolators[index].reset_time();
+                    interpolators[index].reset_timer();
                     interpolators[index].frame_base=stack.frame_value();
                 }
                 break;
@@ -199,7 +199,7 @@ check_time:
                 *float_destination(1)=from;
                 from=float_argument(6);to=float_argument(7);
                 interpolators[index].set_tangent_start(from);interpolators[index].set_tangent_end(to);
-                interpolators[index].reset_time();
+                interpolators[index].reset_timer();
                 interpolators[index].frame_base=stack.frame_value();break;
             }
             case 93: {

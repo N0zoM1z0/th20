@@ -1,6 +1,8 @@
-// Original full 82B geometry storage release and 90B pool-record bounds,
-// plus native 23B STL index for 0x600-byte PooledAnimation records.
-#include "NativeAnimationPoolReleaseViews.hpp"
+// SprtInf geometry storage release, pool-record bounds check, and indexing
+// of the 0x600-byte PooledAnimation records.
+#include "Animation.hpp"
+#include <array>
+#include <cstdint>
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {

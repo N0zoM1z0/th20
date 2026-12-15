@@ -1,5 +1,5 @@
 #pragma once
-// Native EffectMenuWindowInf from effmenuwindow.cpp: a 0x48-byte callback effect
+// EffectMenuWindowInf (effmenuwindow.cpp): a 0x48-byte callback effect
 // (vtable 0x56EFA0) that draws a framed window centred on its SprtInf.
 #include "AnimationCallback.hpp"
 #include "EffectParameters.hpp"
@@ -17,8 +17,7 @@ public:
     FVector position;
     FVector size;
     PackedColor color;
-    // Pointer-typed (the /sdl allocation runs __autoclassinit2); no reviewed
-    // method reads it.
+    // Pointer-typed, so the /sdl allocation clears it. Nothing reads it.
     void* unread_pointer = nullptr;
     Timer frame_timer;
     // Counts down after the close event; the effect retires when it expires.

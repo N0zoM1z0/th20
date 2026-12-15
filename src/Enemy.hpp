@@ -11,8 +11,6 @@ class SprtGroupInf;
 
 struct EnemyFlags { std::uint32_t bits; };
 
-// Native construction and initialization establish these subobjects.
-// Destruction and the whole opcode dispatcher remain open.
 } // namespace th20
 
 class EnemyInf : public th20::SptInf {
@@ -38,8 +36,7 @@ public:
     ~EnemyInf() override;
     ::EnemyInf* parent();
     bool bomb_drop_disabled();
-    // Native +0x88 view; the 19-byte code head is shared with
-    // Session::player_table and receives no duplicate physical byte credit.
+    // Field at +0x88. The accessor shares its code with Session::player_table.
     th20::EnemyState& state_value();
     th20::FVector& position_ref();
     th20::EnemyCounters& stone_counters();
@@ -67,7 +64,7 @@ public:
     int apply_spawn(const th20::EnemySpawn& parameters);
     const char* check_life_phase();
     const char* check_timed_phase();
-    // Complete defeat protocol; native resource/record interfaces remain separate.
+    // Handles the enemy's defeat.
     std::int32_t defeat();
     bool damage_marked();
     th20::SprtGroupInf* animation_file(std::int32_t index);

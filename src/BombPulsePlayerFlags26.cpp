@@ -1,7 +1,0 @@
-// Native 0x004790A0 Player bit-2 marker after a BombBaseInf has started.
-#include "NativeBombPulseViews.hpp"
-#include "Player.hpp"
-using namespace th20;
-void PlayerInf::mark_bomb_used() {
-    reinterpret_cast<Player*>(this)->entity_flags.bits |= 4u;
-}

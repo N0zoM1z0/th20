@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "src/AnimationCornerProjectionDispatch244.cpp"
+SOURCE = ROOT / "src/AnimationCornerProjectionDispatch.cpp"
 OBJECT = ROOT / "build/gptweb-corner-dispatch/AnimationCornerProjectionDispatch244.obj"
 
 

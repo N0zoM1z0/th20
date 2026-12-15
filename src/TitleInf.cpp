@@ -22,7 +22,7 @@
 #include "ProgressSaveManager.hpp"
 #include "InputState.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include <ctime>
 #include "Session.hpp"
 #include "SoundInf.hpp"
@@ -33,8 +33,9 @@
 #include <cstring>
 #include "FunctionChain.hpp"
 #include "InputInf.hpp"
-#include "NativeAnimationChildHandleLookup.hpp"
-#include "NativeScreenEffect.hpp"
+#include "Animation.hpp"
+#include "AnimationHandle.hpp"
+#include "ScreenInf.hpp"
 #include "ReplayRecords.hpp"
 #include <random>
 
@@ -106,8 +107,8 @@ namespace scalar_math {
 float absolute_forward(float value);
 }
 
-// Channel-0 input read. The odd-channel guard is a compile-time false that the
-// native /Od build still evaluates before testing the view pointer.
+// Channel-0 input read. The odd-channel guard is always false but is still
+// evaluated before the view pointer test.
 #define TITLE_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
@@ -642,7 +643,7 @@ std::int32_t TitleInf::update_character_menu() {
                     }
                 }
             }
-            // Unsigned: the native calls the unsigned Cursor::exclude overload.
+            // Unsigned, to call the unsigned Cursor::exclude overload.
             for (std::uint32_t character : ProgressCharacters::all) {
                 if (!progress_save_manager->any_configuration_available(character))
                     menu_cursor.exclude(character);
@@ -2337,7 +2338,6 @@ void TitleInf::spawn_handle(std::int32_t slot) {
 }
 
 void TitleInf::interrupt_and_clear_handle(std::int32_t slot) {
-    // The native NOP after this call marks a scope boundary in the original.
     {
         current_animation_pool->interrupt_handle(handles[slot].value, 1);
     }

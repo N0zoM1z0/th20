@@ -9,7 +9,7 @@
 namespace th20 {
 extern InputInf* process_input_inf;
 extern const char original_directinput_pad_attached_message[];
-BOOL CALLBACK original_directinput_device_object(const DIDEVICEOBJECTINSTANCEW*, void*);
+BOOL CALLBACK original_directinput_pad_object_callback(const DIDEVICEOBJECTINSTANCEW*, void*);
 
 void InputDevice::initialize_directinput(std::int32_t physical, std::int32_t logical) {
     IDirectInputDevice8W* device = process_input_inf->pad_device(physical);
@@ -19,7 +19,7 @@ void InputDevice::initialize_directinput(std::int32_t physical, std::int32_t log
         process_graphics.input_device_caps.dwSize = sizeof(DIDEVCAPS);
         device->GetCapabilities(&process_graphics.input_device_caps);
         direct_input = device;
-        device->EnumObjects(original_directinput_device_object, nullptr, DIDFT_ALL);
+        device->EnumObjects(original_directinput_pad_object_callback, nullptr, DIDFT_ALL);
         report_log_message(&diagnostic_log, original_directinput_pad_attached_message);
         kind = 1;
         xinput_index = -1;

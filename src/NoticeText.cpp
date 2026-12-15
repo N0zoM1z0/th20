@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-// Native notice text pairs in original event order, encoded as CP932.
+// Notice text pairs in event order, encoded as CP932.
 std::pmr::string notice_text[25][2] = {
     {"no notice", "no notice"},
     {"\x92""\xc7""\x89""\xc1""\x82""\xcc""\x81""w%s\x81""x\x82""\xf0""\x93""\xfc""\x8e""\xe8""\x82""\xb5""\x82""\xbd""", " \x8a""g\x8e""U\x90""\xce""\x81""A\x8f""W\x92""\x86""\x90""\xce""\x81""A\x8e""x\x89""\x87""\x90""\xce""\x82""\xc9""\x91""\x95""\x94""\xf5""\x89""\xc2""\x94""\x5c"" "},

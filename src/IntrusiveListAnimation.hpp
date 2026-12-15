@@ -2,10 +2,9 @@
 #include "IntrusiveLink.hpp"
 namespace th20 {
 class SprtInf;
-// Consistent original SprtInf-specific class-key template specialization.
-// Generic IntrusiveList<T> stays a struct for unrelated T; the original
-// MSVC /sdl SprtInf list users need this 24B class to emit native preclear.
-// Every actual IntrusiveList<SprtInf> owner must include this header first.
+// SprtInf list specialization declared as a class: under /sdl, MSVC clears
+// class members before construction, which the SprtInf list owners rely on.
+// Every IntrusiveList<SprtInf> owner must include this header first.
 template<> class IntrusiveList<SprtInf> {
 public:
     IntrusiveLink<SprtInf> head;

@@ -3,9 +3,8 @@
 
 namespace th20 {
 
-// Complete original 340-byte input button-state constructor. The five
-// 128-byte counter arrays and final current-word reset are actual native
-// operations, rather than compiler-padding or synthetic state changes.
+// Clears the button words and the five 128-byte counter arrays, then resets
+// the current word.
 InputButtonState::InputButtonState()
     : current(0), previous(0), repeat8(0), repeat12(0),
       pressed(0), released(0),
@@ -25,7 +24,7 @@ std::uint32_t InputButtonState::current_bits(std::uint32_t mask) const {
     return current & mask;
 }
 
-// Actual Player frame replay-mask read, from this receiver's native +0x29C.
+// Replay input bits at +0x29C, read by the Player frame.
 std::uint32_t InputButtonState::replay_current_bits(std::uint32_t mask) const {
     return replay_current & mask;
 }

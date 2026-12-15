@@ -1,6 +1,5 @@
-// Complete native 143-byte request scheduler; returns void, scans exactly
-// 1024 preallocated 72-byte EffectRequest records and copies 56-byte payload.
-// Request+8 is the optional live SprtInf* (not a strategy number).
+// Effect request queue: stores a request in the first free slot of the 1024
+// preallocated 72-byte EffectRequest records, copying the 56-byte parameters.
 #include "ItemResourceOwners.hpp"
 #include "EffectScriptTable.hpp"
 #include "SprtCtrlInf.hpp"
@@ -25,8 +24,8 @@ void EffectInf::queue_effect(std::int32_t delay_frames, std::int32_t kind,
     }
 }
 
-// Whole original 271B native EffectInf frame: preserve direct indexed
-// handle access and the delay <= 0 branch's original /Od evaluation order.
+// EffectInf frame: counts down queued requests and spawns those whose delay
+// has expired.
 
 std::int32_t EffectInf::process_queued_effects() {
     current_animation_pool->select_view(view_index);
@@ -83,9 +82,9 @@ SprtID EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parame
 
 namespace th20 {
 
-// The separate original alternate 202-byte spawner uses the same observed
-// 32-byte specification records and callback, but flag-4 ANM creation
-// skips recursive SprtInf flag updates present in the 227-byte variant.
+// A separate alternate spawner uses the same 32-byte specification records
+// and callback, but its flag-4 ANM creation skips the recursive SprtInf flag
+// updates done above.
 } // namespace th20
 
 using namespace th20;

@@ -1,6 +1,5 @@
-// Complete original std::function-filtered Bullet cancellation, including
-// the ABI-correct by-value 40-byte callback owner, real EH teardown, full
-// intrusive-list traversal and native cancellation calls.
+// Cancel active bullets within a radius that also pass a predicate. The
+// std::function predicate (40 bytes) is passed by value.
 #include "Bullet.hpp"
 #include "BulletDistance.hpp"
 #include <functional>

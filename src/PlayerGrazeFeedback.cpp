@@ -1,6 +1,4 @@
-// Entire original 332-byte Player bullet-graze feedback state machine.
-// Three native side-effect scopes preserve actual MSVC i386 ownership and
-// natural post-call NOPs; no manual padding, fake return or shortened body.
+// Player bullet-graze feedback state machine.
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "ItemResourceOwners.hpp"

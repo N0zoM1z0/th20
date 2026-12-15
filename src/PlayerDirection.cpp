@@ -1,7 +1,5 @@
-// Full native Player position view at 0x460850 (19B) and 157-byte
-// direction-to-target at 0x4FF350. Constants are three independently
-// identified original PE floating objects: zero, pi, and two. Their
-// original variable names are inferred and no definitions are fabricated.
+// Player position accessor (0x00460850) and direction to a target
+// (0x004FF350).
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "ScalarMath.hpp"

@@ -12,23 +12,21 @@
 #include <array>
 #include <functional>
 namespace th20 {
-// EXACT-078: native BulletInf and its typed 2001-entry pool. Offset names
-// retain unresolved roles; alignment gaps are supplied by actual members.
+// BulletInf and its 2001-entry bullet pool. Offset-style names mark fields
+// whose role is still unknown.
 class SprtGroupInf;
 struct BulletStyle;
-// Native +88 is packed color consumed by effect parameters, not an ANM id.
-// Its zero-construction head folds with other independent four-byte values.
+// Packed color at +88, consumed by effect parameters (not an ANM id).
 struct BulletColor {
     std::uint32_t value;
     BulletColor();
-    // Original 24-byte physical PackedColor word assignment at 0x0045D650
-    // is shared by this genuine four-byte Bullet color owner: source roles
-    // fold at one physical native head; no duplicate original byte credit.
+    // Shares the PackedColor word assignment at 0x0045D650 (identical code
+    // folded by the linker).
     std::uint32_t operator=(std::uint32_t input);
     std::uint32_t get() const;
 };
-// The native low word has a two-bit cancellation effect mode in bits 11..12.
-// Keep the full raw word for the existing independent flag consumers.
+// Bullet flags. Bits 11..12 hold the two-bit cancellation effect mode; other
+// code reads the raw word.
 struct BulletFlags {
     union {
         std::uint32_t bits;
@@ -39,8 +37,7 @@ struct BulletFlags {
         } fields;
     };
 };
-// Native 64-bit command flags also have a 32-bit low-word consumer in the
-// original full Bullet boundary dispatcher; preserve both views and size.
+// 64-bit command flags; the boundary dispatcher also reads the low word alone.
 struct BulletCommandFlags {
     union {
         std::uint64_t bits;
@@ -60,9 +57,7 @@ struct Bullet {
     SprtInf* animation;
     float speed,initial_speed;
     std::uint32_t index;
-    // Raw 32-bit value copied by ECL extended-command opcode 15. Its native
-    // writer and Bullet lifetime resets are known; no gameplay reader has
-    // been identified, so keep the name limited to the observed role.
+    // Raw value set by ECL extended-command opcode 15. No reader is known.
     std::uint32_t script_parameter;
     std::uint32_t command_index;
     std::int32_t cancel_script;
@@ -96,7 +91,7 @@ struct Bullet {
     FVector& position_ref();
     SprtInf* animation_ref();
     void set_time_scale(float value);
-    // Native callback leaves at 0x0049C760 and 0x0049C260.
+    // Callbacks at 0x0049C760 and 0x0049C260.
     void set_collision_cooldown_to_ten();
     void clear_collision_cooldown();
     Bullet();
@@ -144,7 +139,7 @@ public:
     std::int32_t view_index;
     Context* context;
     BulletInf() noexcept;
-    // Callback registration and retirement use the live indexed Session Context.
+    // Registers and retires callbacks through the per-view Context.
     ~BulletInf() override;
     void enable() override;
     void disable() override;
@@ -178,8 +173,7 @@ public:
 BulletInf* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)
 static_assert(sizeof(Bullet)==0x528);
-// The 12,140-byte native command dispatcher reads these members directly.
-// Keep its receiver ABI explicit rather than relying on the aggregate size.
+// Offsets read directly by the bullet command dispatcher.
 static_assert(offsetof(Bullet,flags)==0x14);
 static_assert(offsetof(Bullet,collision_cooldown)==0x18);
 static_assert(offsetof(Bullet,animation)==0x1c);

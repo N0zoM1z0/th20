@@ -4,10 +4,8 @@
 namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern InputButtonState process_button_states[4];
-// Complete native InputInf startup (265B / 75 x86 instructions).
-// Three true 16-byte binding subrecords must be assigned separately,
-// matching the game's actual per-record MSVC copy order; whole
-// InputBindings 48-byte assignment incorrectly compiles to rep movsd.
+// InputInf startup. The three 16-byte binding records are assigned one by
+// one; the game copies them separately rather than as one 48-byte block.
 std::int32_t InputInf::start() {
     ecl_diagnostic_hint("start InputInf\n");
     poll_count = 0;

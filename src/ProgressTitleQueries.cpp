@@ -1,5 +1,5 @@
 // ScoreInf queries used by the title menus. Each holds progress
-// lock 20 for its whole body (strict /sdl GS and EH frames, as in the native).
+// lock 20 for its whole body.
 #include "ProgressSaveManager.hpp"
 #include "LockRegistry.hpp"
 #include "ProgressRanges.hpp"

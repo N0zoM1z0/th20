@@ -1,6 +1,5 @@
-// Whole native original 92B Graphics D3D9 Z-write state enable leaf.
-// The original Graphics+0xDBC cache is set to one, only after flushing the
-// game animation pool. The device's true vtable +0xE4 sets render state 14.
+// Enables depth writes: flushes the animation pool, then sets render state
+// 14 (D3DRS_ZWRITEENABLE, device vtable +0xE4) and caches it at +0xDBC.
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
 

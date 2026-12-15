@@ -7,8 +7,7 @@
 
 namespace th20 {
 
-// Complete native NUL-terminated diagnostics, shared independently of local
-// compiler literal numbering. These names do not assert original source names.
+// Score file diagnostics. The variable names are not original.
 const char progress_file_init[] = "Init ScoreFile\n";
 const char progress_file_header_label[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\score.cpp:175 ScoreFileHeaderInf";
 const char progress_file_version[] = "Attention : ScoreFile の Version が変わったので作り直しました\n";

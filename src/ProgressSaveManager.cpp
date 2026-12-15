@@ -5,8 +5,6 @@
 namespace th20 {
 
 ScoreInf::ScoreInf() {
-    // The native Worker shutdown is a real completed lifecycle statement.
-    // This scope naturally emits the original MSVC /Od post-call NOP.
     {
         worker.close_and_join();
     }
@@ -22,7 +20,6 @@ std::int32_t ScoreInf::commit() {
     }
     auto& owned_worker=worker;
     void* argument=nullptr;
-    // The native standalone Worker start has its own completed scope.
     {
         owned_worker.start(this, &ScoreInf::save, argument);
     }
@@ -39,8 +36,8 @@ ScoreInf::~ScoreInf() {
 }
 
 std::int32_t ScoreInf::copy_current_to_backup() {
-    // The native block includes all eighteen selectable profiles and fallback.
-    // Buffer ownership and file size are deliberately outside both copies.
+    // Copies all eighteen selectable profiles and the fallback; buffer
+    // pointers and the file size are not copied.
     std::memcpy(backup.profiles, current.profiles,
         sizeof(current.profiles)+sizeof(current.fallback));
     std::memcpy(&backup.metadata, &current.metadata, sizeof(current.metadata));

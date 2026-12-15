@@ -4,8 +4,8 @@
 #include <type_traits>
 
 namespace th20 {
-// Native construction allocates 123 physical records; startup assigns the
-// currently active 113. The roles of the remaining ten slots are unknown.
+// 123 records are allocated; startup fills the first 113. The roles of the
+// remaining ten are unknown.
 struct ProgressSpell {
     char name[192];
     std::int32_t captures[2]{}, attempts[2]{};
@@ -37,8 +37,7 @@ struct ProgressProfile {
     void record_current_practice_score();
     void add_play_time(std::uint64_t hundredths);
 };
-// Native initialization consumes entries 0..112. The complete original table
-// extent and startup definition remain pending; do not invent its remaining data.
+// Startup fills entries 0..112. The full table extent is unknown.
 // Signed: the spell-practice draw compares entries with jg.
 extern std::int32_t progress_spell_defaults[];
 static_assert(std::is_aggregate_v<ProgressScore>);

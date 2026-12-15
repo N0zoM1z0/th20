@@ -1,7 +1,6 @@
 #include "IntrusiveListAnimation.hpp"
-// Complete original SprtID comparison and position protocol.
-// Uses the real four-byte handle, external Renderer handle resolution and
-// the original full SprtInf FVector position value owner at +0x5BC.
+// SprtID comparison and position access, resolving through the Renderer and
+// reading the SprtInf FVector position at +0x5BC.
 #include "AnimationHandle.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -13,12 +12,9 @@ bool SprtID::operator!=(std::uint32_t input) const {
 void SprtID::set_position(const FVector& position) {
     current_animation_pool->set_handle_position(value,position);
 }
-// Entire native 246-byte pool-owned animation interruption, including
-// the original exception-safe IntrusiveIterator lifetime and child walk.
-// Resolves the handle through the real separate pool resolver; an invalid
-// handle exits before iterator construction. Each child receives the
-// original integer interruption event; the 456B handle resolver is
-// independently WHOLE STRICT EXACT, not an unresolved helper.
+// Pool-owned animation interruption. An invalid handle returns before the
+// IntrusiveIterator is built; otherwise every child receives the integer
+// interruption event.
 void SprtCtrlInf::interrupt_handle(std::uint32_t index, std::int32_t event) {
     SprtInf* animation = getSprt(index);
     if (!animation) return;

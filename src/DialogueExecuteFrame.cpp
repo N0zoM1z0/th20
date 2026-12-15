@@ -10,8 +10,8 @@
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
 #include "InputState.hpp"
-#include "NativeCardAsciiTaskQueueView.hpp"
-#include "NativeCardFinishViews.hpp"
+#include <functional>
+#include "CardFinish.hpp"
 #include "PauseAnimationEvents.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"

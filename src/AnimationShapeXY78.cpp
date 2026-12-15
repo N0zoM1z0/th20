@@ -1,5 +1,5 @@
-// Native original complete 78-byte game geometry XY transform (0x00445AD0).
-// Genuine cdecl seven-stack-argument helper called by SprtInf shape Bosses.
+// Rotate (x, y) by the given sine/cosine and translate by (tx, ty).
+// 0x00445AD0; used by the anchored shape renderers.
 #include "Vector3.hpp"
 namespace th20 {
 void __cdecl animation_shape_xy(FVector& output, float x, float y,

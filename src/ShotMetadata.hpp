@@ -5,8 +5,8 @@
 #include <memory_resource>
 #include <vector>
 
-// Native shared-control RTTI establishes this original global struct name.
-// Unknown operand roles stay neutral; commands are the real 44-byte values.
+// Bullet shot parameters; the type name comes from RTTI. Commands are
+// 44-byte values.
 struct EtamaArgInf {
     float radial_spawn_offset;
     std::pmr::vector<th20::BulletCommand> commands;
@@ -26,7 +26,7 @@ struct EtamaArgInf {
 
 namespace th20 {
 
-// Preserve the semantic spelling without changing the RTTI-visible type.
+// Game-side alias; the RTTI-visible name stays EtamaArgInf.
 using ShotMetadata = ::EtamaArgInf;
 
 #if defined(_M_IX86)

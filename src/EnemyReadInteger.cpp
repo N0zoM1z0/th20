@@ -19,7 +19,7 @@ std::int32_t SprtInf::script_id_value() const {
     return static_cast<std::int16_t>(base.script_id);
 }
 
-// The native casts of conditional x87 results wait for floating-point exceptions.
+// Casts of conditional x87 results wait for floating-point exceptions.
 #pragma float_control(push)
 #pragma float_control(except, on)
 } // namespace th20
@@ -160,7 +160,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case -9892: {
         return enemy_script_globals[3];
     }
-    // The original case retains its redundant switch terminator.
+    // This case keeps an unreachable break after its return.
     break;
     case -9887: return context->enemy_controller()->data.unwritten_script_value_a;
     case -9886: return context->enemy_controller()->data.unwritten_script_value_b;

@@ -10,8 +10,9 @@
 #include "HelpInf.hpp"
 #include "HudGauge.hpp"
 #include "InputState.hpp"
-#include "NativeAnimationChildHandleLookup.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "Animation.hpp"
+#include "AnimationHandle.hpp"
+#include "CardFinish.hpp"
 #include "OptionTaskInf.hpp"
 #include "PauseAnimationEvents.hpp"
 #include "Player.hpp"
@@ -34,7 +35,6 @@ TaskInf* front_task();
 #define PAUSE_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
 
-// Keep the cursor dispatch and its shared exits in the owning switch.
 } // namespace th20
 
 using namespace th20;
@@ -511,7 +511,7 @@ void PauseInf::update_menu() {
     case 16:
         if (substate_timer.equals(20)) {
             { menu_animation.clear_flag0_recursively(); }
-            // The SDK type keeps the position in the native stack buffer region.
+            // D3DXVECTOR3 and FVector must share a layout.
             static_assert(sizeof(D3DXVECTOR3) == sizeof(FVector));
             static_assert(alignof(D3DXVECTOR3) == alignof(FVector));
             D3DXVECTOR3 position(52.0f, 76.0f, 0.0f);

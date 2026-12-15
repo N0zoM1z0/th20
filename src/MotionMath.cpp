@@ -18,11 +18,8 @@ void polar(FVector& destination, float direction, float length) {
     destination.y = std::sin(direction) * length;
 }
 
-// Native 89-byte 2D/3D polar body at 0x00439330 is linker-folded.
-// The original Bullet command-11 E8 targets the very same whole native
-// implementation even though its destination is a real eight-byte Vector2.
-// Preserve a genuine typed second symbol rather than an unresolved alias,
-// illegal FVector reinterpret cast, or an additional exact byte count.
+// Vector2 version of polar, used by bullet command 11. It compiles to the
+// same body as polar, so the two share one copy (0x00439330).
 void polar2(Vector2& destination, float direction, float length) {
     destination.x = std::cos(direction) * length;
     destination.y = std::sin(direction) * length;

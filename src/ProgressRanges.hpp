@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 namespace th20 {
-// Native shared four-byte integer cursor; original source spelling is unknown.
+// Four-byte integer cursor used by the range-for loops below.
 struct IntegerIterator {
     std::int32_t value;
     explicit IntegerIterator(std::int32_t input) : value(input) {}
@@ -9,8 +9,7 @@ struct IntegerIterator {
     bool operator!=(const IntegerIterator& other) const { return value!=other.value; }
     std::int32_t operator*() const { return value; }
 };
-// Full-width value tags select the independently observed finite domains.
-// Their enum spelling is a hypothesis; only the native one-word ABI is proven.
+// Tag types for the loop domains; each is a single 32-bit word.
 enum class ProgressCharacters : std::int32_t { all=0, count=2 };
 enum class ProgressProfiles : std::int32_t { all=0, count=9 };
 enum class ProgressComponents : std::int32_t { all=0, count=4 };

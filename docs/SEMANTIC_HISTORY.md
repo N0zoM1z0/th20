@@ -558,3 +558,38 @@ emits 22 more bytes.
 
 Oracles: all objects rebuilt; all 3,815 units exact; game links and runs;
 PI unchanged; link-time aliases 85 to 78.
+
+### Comments, file names and link-time aliases — 2026-12-15
+
+- Comments in 527 sources were rewritten to describe the code: byte and
+  instruction counts, relocation and matching-status notes, ledger IDs and
+  defensive sentences went; behaviour, units, unknowns, one address per
+  declaration and the reasons for unusual expression forms stayed.
+  `check_comment_only.py` confirmed that no code token changed.
+- 279 sources and headers were renamed: no `Native` prefixes, byte-size or
+  `Boss` suffixes (`AnimationUpdate39470.cpp` is `AnimationUpdate.cpp`,
+  `NativeGlyphCanvasStorage.hpp` is `AflDIB.hpp`). Decimal protocol numbers
+  stay (`AnimationDrawStripMode11.cpp`, `BulletCommand11.cpp`). Nine headers
+  that no longer declared anything were removed.
+- Names that were one object under two spellings merged: `process_front` is
+  `current_front`, `process_bullet_visual_random` is `progress_random`,
+  `next_text_outline_scale` is `next_glyph_outline_scale`, the two
+  DirectInput error strings are one, and the role-named popup and front
+  constants use the shared `constants::` storage
+  (`negative_half_playfield_width`). `stage_background_path`,
+  `ecl_resource_path` and `build_front_message_path` were one function:
+  `resource_path` in `GameResourceIo.hpp`.
+- Functions the source declared but never defined are now defined
+  (`sound_log`, `PlayerInf::state_value`, `PlayerOption::previous_position_ref`,
+  `HandleGeneration::slot_matches`); the link folds identical code as the
+  original's did. `EclScriptInterpolation` no longer hides its
+  `Interpolation<float>` base methods, and the replay component states are
+  read through `ReplayInf::info()`.
+- Five historical verifier scripts and four host test sources that named
+  deleted sources were removed.
+
+Oracles: all objects rebuilt; all 3,815 units exact; game links and runs;
+PI unchanged; link-time aliases 78 to 57; the debt report is zero in every
+source category. The Lunatic all-clear replay gives the original's state
+sequence (153,333 runs; 7 load-wait runs differ in length, as between two runs
+of the original).

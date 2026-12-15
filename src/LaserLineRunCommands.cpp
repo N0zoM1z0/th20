@@ -14,8 +14,8 @@
 #include <memory>
 #include <utility>
 
-// The native out-of-line move specialization is supplied by
-// ShotSharedPtrMoveLegacy.cpp, as in the Bullet emitter.
+// The out-of-line move specialization is defined in
+// ShotSharedPtrMoveLegacy.cpp, as for the Bullet emitter.
 namespace std {
 template <>
 __declspec(noinline)
@@ -28,8 +28,8 @@ namespace th20 {
 void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
 void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 
-// Line's command interpreter occupies virtual slot +0x08. Its command
-// cursor is independent of the 24 live ExtendedCommand state records.
+// Line command interpreter (virtual slot +0x08). Its command cursor is
+// separate from the 24 ExtendedCommand state records.
 void LaserLineInf::run_commands() {
     for (;;) {
         if (command_index >= parameters.commands.size())

@@ -16,7 +16,7 @@
 
 namespace th20 {
 extern const FVector bullet_zero_vector;
-extern GameRandom script_random, process_bullet_visual_random;
+extern GameRandom script_random, progress_random;
 PlayerRecord* player_record(std::int32_t index);
 void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
 void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
@@ -116,8 +116,8 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             if (alpha < 96) alpha = 96;
             animation->set_collision_color_mode(1);
             animation->set_tint_channels(0xff,static_cast<std::uint8_t>(alpha),0x80,0xff);
-            const float y = process_bullet_visual_random.signed_range(1.0f);
-            const float x = process_bullet_visual_random.signed_range(1.0f);
+            const float y = progress_random.signed_range(1.0f);
+            const float x = progress_random.signed_range(1.0f);
             FVector random_offset(x,y,0.0f);
             animation->set_base_position(random_offset);
         }

@@ -197,7 +197,7 @@ effects_pending:
         return commands[0].type;
     {
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(11));
-        // The native request pass resets the same command-retirement counter.
+        // The request pass resets the same command-retirement counter.
         retired = 0;
         for (auto& request : requests) {
             if (request.id < 0)

@@ -33,7 +33,7 @@ def calls(inst,head):
          for i in inst if i.size==5 and i.bytes[0]==0xE8}
 def verify():
  image,_=pe.verified_target();base,sec=pe.parse_sections(image);hl=pe.physical_highlow(image,base,sec)
- seen=set();source='src/AnimationFileLoad1022.cpp'
+ seen=set();source='src/AnimationFileLoad.cpp'
  for unit,(head,n,nins,sha,expected,parent,pn,poff) in SPECS.items():
   b=pe.raw_at(image,base,sec,head,n)
   assert hashlib.sha256(b).hexdigest()==sha,unit

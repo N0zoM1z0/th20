@@ -33,7 +33,7 @@ enum TextureFormat : std::int32_t {
     format_unknown = 0, format_rgb8 = 20, format_argb8 = 21
 };
 using WindowHandle = void*;
-// Portable API records for owned tests. Native builds use actual SDK types.
+// Portable stand-ins for SDK records; Windows builds use the SDK types.
 struct WindowRect { std::int32_t left, top, right, bottom; };
 struct InputDeviceCaps {
     std::uint32_t dwSize, dwFlags, dwDevType, dwAxes, dwButtons, dwPOVs;

@@ -1,6 +1,5 @@
-// Whole original 781-byte Bullet screen-wrap boss. Four direction-specific
-// mirrors use the real SprtDataInf extents and converge at one native shared
-// hit-processing branch. Keep compiler-observed short-circuit/goto structure.
+// Wrap a bullet that leaves the screen to the opposite edge, for each edge
+// enabled in command slot 6. All four cases share one exit path.
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "Animation.hpp"

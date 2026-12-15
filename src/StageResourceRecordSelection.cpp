@@ -2,9 +2,7 @@
 
 namespace th20 {
 
-// Native 0x004773C0 walks the variable-length records at owner+0x3330.
-// The original type/name is unknown; only the eight-byte header, selector operand and
-// the ScriptState Timer/instruction-offset members are established by the native body.
+// Walks the variable-length records at owner+0x3330 (0x004773C0).
 void BackGroundInf::select_record(std::int32_t identifier) {
     const auto* current = instructions;
     while (current->time >= 0) {

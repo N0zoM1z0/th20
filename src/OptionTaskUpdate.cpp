@@ -4,7 +4,7 @@
 #include "WindowState.hpp"
 #include "InputState.hpp"
 #include "SoundInf.hpp"
-#include "NativeScreenEffect.hpp"
+#include "ScreenInf.hpp"
 
 namespace th20 {
 extern InputButtonState* process_input_views[4];

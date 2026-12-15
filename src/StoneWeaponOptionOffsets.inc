@@ -1,5 +1,4 @@
-// Preserve the original scoped case terminators; the return makes the first
-// four breaks unreachable in each native switch. The last case ends directly.
+// Each case keeps a break after its return; the last case ends directly.
 const Vector2* STONE_WEAPON_OWNER::focused_offset(int count, int index) {
     switch (count) {
     default: {

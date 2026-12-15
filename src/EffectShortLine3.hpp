@@ -1,5 +1,5 @@
 #pragma once
-// Native EffectShortLineEffect3Inf from effshortline3.cpp: a 0x2D18-byte
+// EffectShortLineEffect3Inf (effshortline3.cpp): a 0x2D18-byte
 // callback effect (vtable 0x56F20C) that draws 32 fading 30-point line strips.
 #include "AnimationCallback.hpp"
 #include "EffectParameters.hpp"

@@ -8,7 +8,7 @@
 #include <array>
 
 namespace th20 {
-// Native RTTI, construction and consumers establish the whole owner and pool.
+// Hit controller task with a pool of 256 hit regions.
 class HitCtrlInf : public TaskInf {
 public:
     std::array<HitInf,256> pool;

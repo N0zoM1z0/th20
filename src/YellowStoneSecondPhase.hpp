@@ -11,7 +11,7 @@
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 using namespace th20;
 
 int TH20_YELLOW_STONE_OWNER::OnStoneAttack() {

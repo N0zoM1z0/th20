@@ -5,8 +5,8 @@
 
 namespace th20 {
 
-// REF-007: three fixed records of eight signed bindings. Negative values disable
-// pad actions; keyboard indexing and configuration validation remain elsewhere.
+// Eight signed input bindings (three such records). A negative value
+// disables the pad action.
 struct InputBindingSlots {
     std::int16_t slot0 = 0;
     std::int16_t slot1 = 0;
@@ -28,8 +28,8 @@ static_assert(sizeof(InputBindings) == 48);
 static_assert(offsetof(InputBindings, alternate_pad) == 16);
 static_assert(offsetof(InputBindings, keyboard) == 32);
 
-// Low nine option bits are constructed individually; bits 9..31 are retained.
-// Unnamed option roles remain numbered until independent consumers identify them.
+// Option bits. The low nine are set individually; bits 9..31 are kept.
+// Bits whose purpose is unknown keep numbered names.
 struct ConfigurationFlags {
     std::uint32_t force_16bit_textures : 1;
     std::uint32_t reference_rasterizer : 1;
@@ -46,9 +46,7 @@ struct ConfigurationFlags {
 
 static_assert(sizeof(ConfigurationFlags) == 4);
 
-// Original InputInf initialization indexes these two DWORDs at [0].
-// The C array ABI preserves the native 4*0 address calculations in
-// InputInf::initialize_devices; both records remain eight bytes.
+// Two words, read through an array index by InputInf::initialize_devices.
 struct ConfigurationCounterPair { std::uint32_t values[2]; };
 static_assert(sizeof(ConfigurationCounterPair) == 8);
 struct ConfigurationByteFlag { std::uint8_t bit0:1, retained:7; };

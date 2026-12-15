@@ -1,7 +1,5 @@
-// Original three complete 97-byte game renderer quad-draw mode wrappers.
-// The four native shared vertices are 28-byte sprtVERTEXC records.
-// The locally named method receiver is the same existing renderer owner ABI,
-// not a separately allocated manager or a claim about historical C++ names.
+// Three renderer quad-draw mode wrappers. The four shared vertices are
+// 28-byte sprtVERTEXC records.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "SpriteVertices.hpp"

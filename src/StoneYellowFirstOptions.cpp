@@ -1,6 +1,6 @@
 #include "StoneYellowFirst.hpp"
 #include "Player.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "HitCtrlInf.hpp"
 #include "ItemResourceOwners.hpp"
 

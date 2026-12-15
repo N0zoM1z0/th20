@@ -1,6 +1,4 @@
-// Original game per-channel color combination from the 3159B renderer Boss.
-// Both functions are separately whole original physical code bodies, not
-// compiler library routines; exact source-level naming remains provisional.
+// Per-channel color combination helpers used by the quad submission path.
 #include <cstdint>
 
 namespace th20 {

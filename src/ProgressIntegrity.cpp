@@ -9,7 +9,7 @@ std::uint8_t ProgressMetadata::calculate_integrity() const {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     const auto* cursor = &reserved_before_play_time[0];
     std::uint8_t sum = 0;
-    // The native x86 traversal compares addresses as signed 32-bit values.
+    // The traversal compares addresses as signed 32-bit values.
     while (static_cast<std::int32_t>(reinterpret_cast<std::uintptr_t>(cursor)) <
            static_cast<std::int32_t>(reinterpret_cast<std::uintptr_t>(this) +
                offsetof(ProgressMetadata, update_counter))) {

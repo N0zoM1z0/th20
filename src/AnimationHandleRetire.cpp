@@ -1,6 +1,5 @@
 #include "IntrusiveListAnimation.hpp"
-// Native SprtID retirement and recursive pool-owned subtree marking.
-// Original handle index and pool owner have distinct, observed lifetimes.
+// SprtID retirement and recursive marking of the pool-owned subtree.
 #include "AnimationHandle.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"

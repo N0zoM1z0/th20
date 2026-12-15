@@ -1,8 +1,8 @@
 #include "Timer.hpp"
 
 namespace th20 {
-// Original game clock initialization uses a native float, preserving its
-// fractional value and truncating only the whole current/previous fields.
+// Float set: keeps the fractional value and truncates only the integer
+// current/previous fields.
 
 void Timer::set(float value) {
     if (!(flags & 1u)) {

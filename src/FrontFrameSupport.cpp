@@ -1,6 +1,6 @@
 #include "HudGauge.hpp"
 #include "Animation.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include "Enemy.hpp"
 #include "EnemyController.hpp"
 #include "EnemyHealth.hpp"

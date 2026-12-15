@@ -5,8 +5,8 @@
 
 namespace th20 {
 class SprtGroupInf;
-// Complete native Player storage. +18 has a floating-angle consumer;
-// +1484c has the same floating-zero producer but its role/tag remain unknown.
+// Fixed-size Player arrays. Field +18 holds an angle; +1484c is set to
+// zero the same way but its role is unknown.
 template<class T, unsigned Count> struct PlayerValues {
     T values[Count];
     PlayerValues() noexcept;
@@ -20,7 +20,7 @@ PlayerValues<T,Count>::PlayerValues() noexcept {}
 struct PlayerShotData;
 } // namespace th20
 
-// Native global task owner (RTTI: .?AVPlayerInf@@).
+// Global player task (RTTI: .?AVPlayerInf@@).
 class PlayerInf : public th20::TaskInf {
 public:
     std::int32_t state;
@@ -103,15 +103,14 @@ public:
     th20::SprtGroupInf* shot_animation_file() const;
     th20::PlayerShotController* shot_controller();
     void clear_option_animations();
-    // Separate whole native 237B mode-3 sweep: sets entity flag bit 1.
+    // Mode-3 sweep that sets entity flag bit 1.
     void suspend_option_animations();
     void reset_initial_state();
     void rebuild_option_animations(std::int32_t mode);
-    // Native original 1,081-byte Player frame child, one 300-byte option.
+    // Per-frame update of one 300-byte option.
     std::int32_t update_option_frame(th20::PlayerOption* option);
-    // Complete native 555-byte motion/clamp routine; exact C++14 unit.
+    // Applies a movement delta and clamps the result.
     void apply_move_delta(std::int32_t x, std::int32_t y);
-    // Complete native 3111-byte main frame; exact C++20 unit.
     std::int32_t update_main_frame();
     std::int32_t update_state_frame();
     void set_state_value(std::int32_t value);
@@ -126,7 +125,6 @@ public:
     void set_extra_motion(const th20::FVector& value);
     std::int32_t active_option_count() const;
     void set_option_snap_frames(std::int32_t value);
-    // Original complete Player movement bits and secondary option frame delay.
     void set_secondary_option_snap_frames(std::int32_t value);
     std::uint32_t movement_mode() const;
     std::uint32_t set_movement_mode(std::uint32_t mode);
@@ -137,9 +135,9 @@ public:
     bool restore_replay_focus(bool value);
     void reset_position_history();
     void set_clock_scale(float value);
-    // Original 29B Player+0x20EC float setter at 0x00479080.
+    // Sets the float at +0x20EC (0x00479080).
     void set_movement_scale(float value);
-    // Original 20B x87 getter at 0x004AAA40; real field +0x223C.
+    // Returns the float at +0x223C (0x004AAA40).
     float clock_scale_value() const;
     th20::FVector& position_ref();
     float direction_to(const th20::FVector& target);

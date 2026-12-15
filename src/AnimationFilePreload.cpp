@@ -1,0 +1,38 @@
+// Renderer ANM file preload and registration into the 42 SprtGroupInf slots.
+#include "SprtCtrlInf.hpp"
+#include "AnmGroupHeader.hpp"
+#include "DiagnosticObjectFactories.hpp"
+#include "DiagnosticLog.hpp"
+#include "EclDiagnostic.hpp"
+#include "LockRegistry.hpp"
+#include <array>
+#include <cstdint>
+#include <mutex>
+namespace th20 {
+extern const char anm_preload_format[];
+extern const char anm_texture_slots_full_error[];
+SprtGroupInf* SprtCtrlInf::preload_anm(
+        std::uint32_t index,const char* filename) {
+    ecl_diagnostic_hint(anm_preload_format,filename);
+    if (static_cast<std::int32_t>(index)>=42) {
+        report_log_error(&diagnostic_log,anm_texture_slots_full_error);
+        return nullptr;
+    }
+    SprtGroupInf* result;
+    {
+        std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0x11));
+        SprtGroupInf* file=process_allocator->allocate_object<SprtGroupInf>(
+            "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:950 SprtGroupInf");
+        auto& files=this->files;
+        files.at(index)=file;
+        result=file;
+        result->id=index;
+    }
+    if (result->load_resource(filename)!=0) {
+        process_allocator->release_object(static_cast<SprtGroupInf*>(result));
+        result=nullptr;
+        return nullptr;
+    }
+    return result;
+}
+}

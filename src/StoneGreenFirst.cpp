@@ -9,7 +9,7 @@
 #include "StoneOptionPositions.hpp"
 #include "Item.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "WeaponFactory.hpp"
 #include "DiagnosticObjectFactories.hpp"
 

@@ -1,7 +1,5 @@
-// Full original native Bullet boundary-routing boss (832 bytes).
-// Four complete typed reflection functions are called directly. The original
-// four-edge geometry predicate at 0x00485420 is now the separately
-// reconstructed complete native BulletRectangle.cpp function.
+// Bullet boundary handling: route to one of four reflection functions.
+// The rectangle test (0x00485420) is in BulletRectangle.cpp.
 #include "Bullet.hpp"
 #include "BulletRectangle.hpp"
 #include "SoundInf.hpp"

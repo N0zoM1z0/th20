@@ -35,5 +35,5 @@ BulletInf* bullet_controller(std::int32_t index) {
     return session.context(index).bullet_controller();
 }
 }
-// Keep the native pool's generated destruction contribution available here.
+// Instantiate the bullet pool destructor in this file.
 template std::array<th20::Bullet,2001>::~array();

@@ -1,8 +1,5 @@
-// Entire original Bullet command-11 edge-ray state machine.
-// Original native MSVC /Od code initializes two 32-bit scalar screen bounds
-// after polar2; the initializations survive in the original even though
-// their local stack slots are not subsequently loaded. Preserve the actual
-// native local writes, not arbitrary padding or dead invented instructions.
+// Bullet command 11: when the bullet leaves the screen, cast a ray to find
+// the edge it crossed.
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "Animation.hpp"
@@ -13,9 +10,8 @@
 
 namespace th20 {
 
-// This Vector2-based XY polar call shares the observed native 0x00439330
-// entry with the existing FVector polar method. Native alias linkage remains
-// unresolved; the pointer ABI and two written lanes are independently observed.
+// Writes only x and y. Shares its entry point (0x00439330) with the FVector
+// polar function.
 void polar2(Vector2& result, float angle, float length);
 
 std::int32_t Bullet::advance_command11() {
@@ -29,10 +25,8 @@ std::int32_t Bullet::advance_command11() {
             float crossed[4]{};
             float projected[4]{};
             polar2(direction, static_cast<float>(angle), 1.0f);
-            // Original +0x105..+0x11E performs four real instructions:
-            // load original 384.0f / 448.0f and initialize distinct local
-            // stack slots -0x78 / -0x7C. No later instructions read them;
-            // the original source-level scalar initializations survive /Od.
+            // Half-screen extents; the original stores them but never
+            // reads them back.
             const float screen_half_width = constants::three_hundred_eighty_four;
             const float screen_half_height = constants::four_hundred_forty_eight;
 

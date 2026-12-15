@@ -1,9 +1,4 @@
-// Complete original 1,081-byte Player per-option frame boss.
-// Original 0x004FA860 has 325 native i386 instructions and 40 independent
-// E8 / PE HIGHLOW reference fields. This native member pointer ABI is
-// deliberate: both original option callbacks use PlayerOption in ECX.
-// True __thiscall receiver Player*, real PlayerOption* native stack argument.
-// All game-owned member offsets remain type checked through the real headers.
+// Per-frame update of one Player option (0x004FA860).
 #include "Player.hpp"
 #include "AnimationFile.hpp"
 #include "PlayerRecord.hpp"
@@ -27,8 +22,8 @@ std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
     if (option->state == 0) return 0;
 
     if (option->focus_state.focused != player(0)->focused_mode()) {
-        // The native option script for unfocused alternate rendering
-        // is only launched above the original clamped option limit.
+        // The unfocused alternate option script only starts once the
+        // clamped option limit is reached.
         if (context->player_record()->clamped_option_units() >=
             context->player_record()->clamped_option_cap()) {
             { option->full_power_animation.retire(); }
@@ -53,8 +48,8 @@ std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
 
     if (((entity_flags.bits >> 1) & 1u) == 0) {
         if (((option->focus_state.flags >> 1) & 1u) == 0) {
-            // The original falls through its unfocused branch and jumps
-            // to the focused (offsets[1]) branch, preserving callback ECX.
+            // The unfocused branch falls through into the focused
+            // (offsets[1]) branch.
             if (!focused_mode()) {
                 option->fixed_position = fixed_position_ref() + option->offsets[0];
                 if (option->unfocused_motion != 0) {

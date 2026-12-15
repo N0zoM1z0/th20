@@ -7,10 +7,9 @@ static_assert(offsetof(LaserInf, active) == 0x10);
 static_assert(offsetof(LaserDataInf, handle) == 0x8c);
 #endif
 
-// Native 0x00498FF0 is the shared handle lookup used by LaserDataInf ECL opcodes
-// 704-710. Keep the second node_value() call on the match path: the original
-// reads the link's LaserDataInf pointer once for the +0x8C comparison and again for
-// the returned pointer, before destroying the iterator.
+// 0x00498FF0: handle lookup used by laser ECL opcodes 704-710. On a match
+// the game reads the link's laser pointer twice, once for the +0x8C
+// comparison and once for the result.
 LaserDataInf* LaserInf::find_laser(std::int32_t handle) {
     IntrusiveList<LaserDataInf>* list = &active;
     {

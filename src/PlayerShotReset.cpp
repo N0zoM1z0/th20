@@ -1,7 +1,4 @@
-// Complete native ShotInf lifetime and controller reset chain.
-// Independently exact physical originals: 269B reset, 32B timer wrapper,
-// 166B ShotInf retire, 55B controller recycle, 41B heap ownership.
-// The distinct 67B DamageHandle::resolve is exact in its own source owner.
+// ShotInf lifetime and PlayerShotController reset.
 #include "PlayerStorage.hpp"
 #include "DamageRegion.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -10,8 +7,7 @@ void PlayerShotController::set_shot_frame(std::int32_t value) {
     timer_12400 = value;
 }
 void PlayerShotController::reset_all() {
-    // Iterator and its observed callback registrations must be fully
-    // retired before any of the three original controller timers reset.
+    // Retire every active shot before the three controller timers reset.
     {
         auto& list = active;
         auto iterator = list.begin();
@@ -27,12 +23,12 @@ void PlayerShotController::reset_all() {
     group_shot_counts.fill(0);
 }
 
-// Complete original 41B owned-shot bit predicate.
+// True when the shot was heap-allocated rather than taken from the pool.
 bool ShotInf::heap_owned() const {
     return (identifier & 0x01000000u) ? true : false;
 }
 
-// Actual 55B PlayerShotController recycle: return only pool-owned shots.
+// Returns pool-owned shots to the free list; heap shots are left alone.
 void PlayerShotController::return_to_free(ShotInf* shot) {
     if (!shot->heap_owned()) {
         auto& list = free;
@@ -40,9 +36,7 @@ void PlayerShotController::return_to_free(ShotInf* shot) {
     }
 }
 
-// Complete original 166B ShotInf retirement and conditional destruction.
-// DamageHandle::resolve is independently whole exact in its own source
-// provider and has its own original native 67-byte accounting.
+// Retires a shot and conditionally destroys it.
 void ShotInf::retire() {
     state = 0;
     { animation.retire(); }

@@ -8,7 +8,7 @@
 
 #include <array>
 
-// The native RTTI places this callback in the global namespace.
+// RTTI places this callback in the global namespace.
 class EffectPyramidInf : public th20::SprtFuncBaseInf {
 public:
     struct MarkerFlash {

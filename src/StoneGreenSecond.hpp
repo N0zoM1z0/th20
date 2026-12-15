@@ -3,8 +3,8 @@
 #include "AnimationHandle.hpp"
 #include "Interpolation.hpp"
 
-// The two native second green-stone types use different orders for the
-// phase position, radius and interpolation at the end of their 0x98 bytes.
+// The two second green-stone types order the phase position, radius and
+// interpolation differently at the end of their 0x98 bytes.
 class StoneGreenReimu2Inf : public th20::Weapon {
 public:
     th20::SprtID phase_animation;

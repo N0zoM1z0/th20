@@ -66,7 +66,7 @@ address,name,module,confidence,evidence
 0x0056FE7C,th20::constants::ninety_six,Constants,high,96.0f native card and laser width threshold; file-backed native float and independent consumer relocation anchors.
 0x00571788,th20::constants::three_quarters,Constants,high,0.75f native laser enemy sprite extent factor; file-backed native float and independent consumer relocation anchors.
 0x0056F7A8,th20::constants::twelve,Constants,high,12.0f native laser speed weight threshold; file-backed native float and independent consumer relocation anchors.
-0x005C4C20,th20::stage_background_path_buffer,StageResource,high,Native path helper uses all 260 bytes of the writable process buffer.
+0x005C4C20,th20::resource_path_buffer,StageResource,high,Native path helper uses all 260 bytes of the writable process buffer.
 0x005C06A0,th20::secondary_stage_background,StageResource,high,Secondary background publication and game transition consumers.
 0x0056FA4C,th20::constants::stage_cull_distance,Constants,high,Native read-only 3100.0f squared by background initialization.
 0x0056F7C8,th20::stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.

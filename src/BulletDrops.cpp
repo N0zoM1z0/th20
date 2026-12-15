@@ -7,8 +7,8 @@
 namespace th20 {
 extern GameRandom script_random;
 
-// Complete native 419-byte cancellation-to-item gameplay routing. Preserve
-// original per-branch Context lookups, signed remainder and short-circuit RNG.
+// Item drops when a bullet is cancelled. Each branch looks up the Context
+// itself; the remainder is signed and the RNG is short-circuited.
 void Bullet::cancel_drops(const FVector& at, std::int32_t mode) {
     if (mode != 0) {
         if (!bullet_position_outside_screen(at, constants::thirty_two, constants::thirty_two)) {

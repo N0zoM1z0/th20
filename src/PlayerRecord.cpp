@@ -266,8 +266,7 @@ std::int32_t PlayerRecord::unfocused_stone_value() {return unfocused_stone;}
 std::uint8_t PlayerRecord::item_drop_bonus_enabled_value() {return item_drop_bonus_enabled;}
 std::uint8_t PlayerRecord::passive_uses_main_stone_value() {return passive_uses_main_stone;}
 
-// Native original graze-count addition wraps the scalar as a 32-bit word
-// before applying the real capped signed PlayerRecord field protocol.
+// The addition wraps as a 32-bit value before the signed clamp is applied.
 void PlayerRecord::add_graze_count(std::int32_t amount) {
     graze_count = static_cast<std::int32_t>(static_cast<std::uint32_t>(graze_count)
         + static_cast<std::uint32_t>(amount));

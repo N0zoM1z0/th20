@@ -43,12 +43,11 @@ public:
     void enable() override;
     void select_context(std::int32_t index);
     void set_speed_scale(float value);
-    // Native whole-pool byte initialization requires fresh, resource-free
-    // Item/SprtInf storage. It is not a general release/reset operation.
+    // Initializes the whole pool byte by byte; only valid on fresh storage
+    // that holds no resources.
     void initialize_pool();
     std::int32_t initialize(std::int32_t index);
     void spawn_many(const FVector* position,std::int32_t count,std::int32_t type);
-    // Primary spawning is maintained; original frame callbacks remain open.
     Item* spawn(std::int32_t type,const FVector& position,std::uint32_t color,float angle,float speed,
                 std::int32_t delay,std::uint32_t extra,std::int32_t sound);
     static std::int32_t update_callback(void* owner);

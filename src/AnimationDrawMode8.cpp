@@ -1,8 +1,4 @@
-// Complete original 4347B/1063-x86 SprtInf Mode8 renderer, strict exact.
-// Full 4372/4372 native canonical relocation replay includes original 1B
-// after-RET NOP and six genuine 32-bit PE code-pointer case table entries.
-// Independent original 101 E8, 39 body HIGHLOW and six case pointers match;
-// the enclosing original 5993B Draw dispatcher remains NONEXACT.
+// SprtInf mode 8 renderer.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -95,8 +91,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
     world.elements[3][1]=animation->base.position.y+animation->entity_position.y+
         animation->base.position_offset.y-animation->base.anchor_offset.y*
         animation->base.scale.y*animation->base.secondary_scale.y;
-    // Native geometry writes the original already constructed 64B world
-    // matrix's translation row in place; no extra temporary FVector.
+    // Write the translation row of the world matrix in place.
     animation->transform_position(*reinterpret_cast<FVector*>(world.elements[3]));
     this->bind_native_texture_state(animation);
     Mode8PackedColor color;

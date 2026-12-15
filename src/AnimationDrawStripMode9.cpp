@@ -1,7 +1,4 @@
-// Whole original 612B/182-i386 SprtInf strip9 renderer, strict exact.
-// Eleven real E8 and five Graphics PE HIGHLOW source physical fields are
-// independently attested; full original 612/612 bytes zero-difference replay.
-// Its enclosing original 5993B SprtInf Draw Boss remains NONEXACT.
+// SprtInf strip renderer for mode 9.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -45,10 +42,8 @@ std::int32_t SprtCtrlInf::draw_strip_mode9(SprtInf* animation,
     }
 
     std::uint8_t render_mode;
-    // Native original calls the real texture-state method immediately
-    // before evaluating the true SprtInf+0x4A0 2-bit mode field. A
-    // sequenced C++ expression preserves this required order and avoids
-    // a non-native /Od NOP between two separate statements.
+    // The texture-state call runs before the 2-bit mode field at +0x4A0 is
+    // read; the comma expression keeps that order in a single statement.
     if ((this->prepare_texture_states(animation), animation->base.flags.render_bits.texture_combine_mode) !=3)
         render_mode=0;
     else

@@ -32,7 +32,7 @@ def main():
     assert ins[6].op_str == "cl, 0xfe"
     assert ins[8].op_str == "byte ptr [edx + 0x49a], cl"
     assert ins[-1].mnemonic == "ret" and ins[-1].op_str == ""
-    source = (ROOT / "src/AnimationClearFlag02.cpp").read_text()
+    source = (ROOT / "src/AnimationClearVisibleFlag.cpp").read_text()
     assert "base.flags.bits_02.bit_10 = 0;" in source
     print("PASS original Animation+0x49A bit-zero clear: 32B/12 i386, no calls/relocations")
     print("PASS source uses the natural AnimationFlagByte02::bit_10 C++ bitfield assignment")

@@ -1,9 +1,5 @@
-// Whole original 2769B/683-x86 Mode6 renderer, complete native strict exact.
-// Canonical 2792/2792B comparison includes genuine 3B alignment, five
-// compiler-generated original case pointers and all 111 independent COFF
-// relocations (28 E8, 78 body HIGHLOW, five after-RET pointer fields).
-// Original 1378B setup, 25B depth, 3159B quad submit are separate exact
-// callees; the enclosing 5993B Draw dispatcher remains NONEXACT.
+// SprtInf mode 6 renderer. Uses the mode 6 projection setup, the depth helper
+// and the shared quad submission path.
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -25,8 +21,7 @@ union Mode6PackedColor {
 };
 static_assert(sizeof(Mode6PackedColor)==4);
 
-// Native pixel arithmetic uses four actual independent B/G/R/A channel
-// calls; keep their ordinary channel order instead of byte-swizzle helpers.
+// Tint each B/G/R/A channel with its own call, in channel order.
 #define ANM6_TINT(value) { \
     (value).lanes.red=multiply_color_128_saturating((value).lanes.red,this->draw_color.channels.red); \
     (value).lanes.green=multiply_color_128_saturating((value).lanes.green,this->draw_color.channels.green); \
@@ -65,8 +60,8 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             fade=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
             if (fade>=1.0f) return -1;
-            // The original fog float channels are truncated to signed int
-            // before computing their per-byte normalized differences.
+            // The fog float channels are truncated to signed int before the
+            // per-byte normalized differences are computed.
             screen_quad_vertices[0].channels.blue=static_cast<std::uint8_t>(
                 main_color.lanes.blue-static_cast<std::uint8_t>(static_cast<std::int32_t>(
                     (static_cast<float>(static_cast<std::int32_t>(main_color.lanes.blue)-
@@ -86,8 +81,8 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
             screen_quad_vertices[0].color=main_color.word;
         }
         if ((animation->base.flags.state_flags >> 20) & 1u) {
-            // Compare original lower bound first: unordered values follow
-            // the original JB pass path rather than an inverted JA check.
+            // Test the lower bound first so unordered (NaN) depths take the
+            // pass path.
             if (animation->base.camera_fade_end >= depth) return -1;
             if (depth<animation->base.camera_fade_start) {
                 fade=(animation->base.camera_fade_start-depth)/
@@ -109,8 +104,8 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             depth=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
             if (depth>=1.0f) return -1;
-            // In this original mode both endpoints interpolate independently;
-            // the original fade of alpha is linear rather than cubic.
+            // In this mode both endpoints interpolate independently, and the
+            // alpha fade is linear rather than cubic.
             screen_quad_vertices[0].channels.blue=static_cast<std::uint8_t>(main_color.lanes.blue-
                 static_cast<std::uint8_t>(static_cast<std::int32_t>(
                     static_cast<float>(static_cast<std::int32_t>(main_color.lanes.blue)-

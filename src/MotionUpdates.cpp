@@ -36,7 +36,7 @@ void Motion::update_velocity() {
 }
 
 #ifdef _MSC_VER
-// Preserve the native cookie around addressable local vector lifetimes.
+// The game protects these functions' local vectors with a stack cookie.
 #pragma strict_gs_check(push, on)
 #endif
 void Motion::update_position() {

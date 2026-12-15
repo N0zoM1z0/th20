@@ -19,7 +19,7 @@ using ReplayRecord = ::ReplayInf;
 
 } // namespace th20
 
-// Native global task owner (RTTI: .?AVPauseInf@@).
+// Global pause-menu task (RTTI: .?AVPauseInf@@).
 class PauseInf : public th20::TaskInf {
 public:
     th20::Timer substate_timer, mode_timer;

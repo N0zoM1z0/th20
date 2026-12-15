@@ -1,7 +1,5 @@
-// Complete native Bullet collision SprtInf and SprtID protocols.
-// Every SprtInf setter uses real AnimationBase members and genuine flag
-// bitfields. Handle interrupt itself reads the value; the const bridge only
-// calls the established non-const original member ABI on a live handle.
+// Animation setters and handle helpers used by bullet collision.
+// cancel_animation_handle forwards to the non-const interrupt member.
 #include "Animation.hpp"
 #include "AnimationHandle.hpp"
 
@@ -23,8 +21,7 @@ void SprtInf::set_tint_channels(std::uint8_t red, std::uint8_t green,
     base.secondary_color_channels.alpha = alpha;
 }
 
-// The original fastcall head receives a live SprtID and clears
-// only its four-byte value. Original member/free-function spelling is open.
+// Clears the handle value only.
 void __fastcall clear_animation_handle_value(SprtID& handle) {
     handle.value = 0u;
 }

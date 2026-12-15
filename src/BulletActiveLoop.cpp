@@ -1,6 +1,5 @@
-// Complete original 863-byte active Bullet iteration and six draw-group
-// publication boss. Iterator lifetime, true reference-return node access,
-// live GameInf pause flag and shared draw-path jumps are preserved.
+// Per-frame pass over active bullets: update each one and rebuild the six
+// draw-group lists.
 #include "Bullet.hpp"
 #include "SprtCtrlInf.hpp"
 #include "GameController.hpp"
@@ -19,7 +18,7 @@ std::int32_t BulletInf::rebuild_active_bullets() {
     auto* end=active_list.end();
     for (; iterator.differs(end); iterator.advance()) {
         IntrusiveLink<Bullet>* link=iterator.get();
-        // The actual paused-game path skips physics but still queues drawing.
+        // While the game is paused, skip physics but still queue drawing.
         if (current_game_controller && ((current_game_controller->game_flags.bits >> 11) & 1u))
             goto publish_draw;
             if (((link->node_access()->flags.bits >> 8) & 1u) &&

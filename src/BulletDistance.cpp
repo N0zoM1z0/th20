@@ -2,8 +2,7 @@
 #include "RenderMesh.hpp"
 
 namespace th20 {
-// The original 122B gameplay predicate constructs and copies the complete
-// FVector difference but compares XY squared distance against radius squared.
+// Builds the full 3D difference but compares only the XY squared distance.
 std::int32_t bullet_distance_within(const FVector& first,
                                     const FVector& second, float radius) {
     FVector difference;

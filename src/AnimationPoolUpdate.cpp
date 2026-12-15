@@ -1,5 +1,4 @@
-// Complete 21-byte original 0x00435500 renderer-owner update wrapper, native exact.
-// The 39,470-byte SprtInf::update VM itself remains separately NONEXACT.
+// Renderer update wrapper (0x00435500) around the SprtInf::update VM.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 namespace th20 {

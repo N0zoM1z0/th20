@@ -1,7 +1,5 @@
-// Full strict native exact 753B/178-i386 SprtInf draw mode7 at 0x00441C00.
-// Original D3DX transform, x87-returned vector depth, per-lane fog color
-// interpolation and the existing strict quad submit are ordinary natural C++.
-// All seven genuine E8 and 29 PE HIGHLOW source fields replay exactly.
+// SprtInf draw mode 7 (0x00441C00): D3DX transform, vector depth, per-lane
+// fog color interpolation and quad submission.
 #include "SprtCtrlInf.hpp"
 #include "AnimationDepthMath.hpp"
 #include "Animation.hpp"
@@ -33,14 +31,12 @@ union Mode7PackedColor {
 static_assert(sizeof(Mode7PackedColor)==4);
 
 std::int32_t SprtCtrlInf::draw_simple_mode7(SprtInf* animation) {
-    // This is the actual original 0x00441430 owner-member call, not a
-    // fabricated free function or an alternate renderer instance.
+    // Member call to the mode 7 preparation at 0x00441430.
     prepare_simple_mode7(animation);
 
-    // 0x004398D0 is a genuine four-float zero constructor currently
-    // provisionally named EnemyBounds. The same 16B native value is used
-    // as a D3DX four-lane transformed result. Its original type spelling
-    // remains unresolved; no new layout or constructor is invented here.
+    // 0x004398D0 is a four-float zero constructor, provisionally named
+    // EnemyBounds. The same 16-byte value receives the four-lane D3DX
+    // transform result. Its original type name is unknown.
     EnemyBounds projected[4];
     FVector relative;
     const float fog_range = process_graphics.current_viewport->fog.near_distance -

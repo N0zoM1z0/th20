@@ -4,7 +4,7 @@
 #include "FogValue.hpp"
 #include <cstdint>
 namespace th20 {
-// Default construction preserves matrix elements, as in the native SDK value.
+// Default construction leaves the elements uninitialized, like the SDK matrix.
 struct TransformMatrix {
     float elements[4][4];
     TransformMatrix();

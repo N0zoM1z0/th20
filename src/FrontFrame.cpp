@@ -7,9 +7,9 @@
 #include "Enemy.hpp"
 #include "Player.hpp"
 #include "Card.hpp"
-#include "NativeCardTickViews.hpp"
-#include "NativeCardHudAnimationView.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardTick.hpp"
+#include <cstdint>
+#include "CardFinish.hpp"
 #include "GameController.hpp"
 #include "SoundInf.hpp"
 #include "DialogueText.hpp"
@@ -23,8 +23,6 @@ namespace th20 {
 extern const float popup_half_width;
 extern const float front_hide_y, front_marker_radius;
 extern const float front_alpha_gain;
-extern const float front_fade_span;
-extern const float front_left_edge;
 void __fastcall interrupt_animation_mode5(SprtInf* animation);
 void __fastcall interrupt_animation_mode4(SprtInf* animation);
 void __fastcall restart_hud_animation(SprtInf* animation);
@@ -267,8 +265,8 @@ std::int32_t FrontInf::update() {
             animation->entity_position_ref().y=960.0f;
             float distance=scalar_math::absolute(enemy->position_ref().x-player(0)->position_ref().x);
             if (static_cast<double>(distance)>=64.0) animation->set_alpha(255);
-            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(front_alpha_gain*distance/front_fade_span))+64);
-            if (enemy->position_ref().x<front_left_edge || enemy->position_ref().x>popup_half_width)
+            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(front_alpha_gain*distance/constants::sixty_four))+64);
+            if (enemy->position_ref().x<constants::negative_half_playfield_width || enemy->position_ref().x>popup_half_width)
                 animation->set_alpha(0);
         } else {
             enemy_marker_handle.clear_flag0_recursively();

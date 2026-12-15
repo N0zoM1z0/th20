@@ -6,10 +6,9 @@
 namespace th20 {
 struct FVector;
 
-// REF-032: native Overlay constructs this 8-byte member at offset 0x38.
-// Native reward accounting uses signed comparisons and modulo32 addition.
-// add_reward is implemented in Item.cpp and forwards threshold rewards to the
-// actual Item controller. Original Overlay ownership remains unresolved.
+// 8-byte member of the Overlay at offset 0x38. Reward accounting uses signed
+// comparisons and wrapping addition. add_reward is implemented in Item.cpp
+// and forwards threshold rewards to the Item controller.
 struct OverlayCounter {
     std::int32_t current;
     std::int32_t threshold;

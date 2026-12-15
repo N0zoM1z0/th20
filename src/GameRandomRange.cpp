@@ -2,8 +2,7 @@
 
 namespace th20 {
 
-// Keep these strict-floating-point range operations independent of the
-// gameplay systems that consume them.
+// Random ranges built on the unit generators (strict floating point).
 float GameRandom::range(float limit) {
     return unit() * limit;
 }

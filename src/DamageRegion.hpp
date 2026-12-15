@@ -23,7 +23,6 @@ struct DamageRegionFlags {
         } fields;
     };
 };
-// Opaque native owner, corroborated by allocation and dispatch consumers.
 struct Context;
 class ShotInf;
 class HitInf {
@@ -47,8 +46,8 @@ public:
     HitInf() noexcept;
     ShotInf* player_shot();
     void update();
-    // Retirement detaches before clearing the identifier and conditionally
-    // releases heap storage through the actual Context controller.
+    // Detaches, clears the identifier, then releases heap storage through
+    // the Context's controller when needed.
     void retire();
     void select_context(std::int32_t index);
     bool intersects(const FVector* center,const Vector2* size,float direction,float radius);

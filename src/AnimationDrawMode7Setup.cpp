@@ -1,10 +1,6 @@
-// Whole original 1,996B SprtInf mode7 transform/quad-corner setup.
-// Two real 64B TransformMatrix values, original D3DX XYZ rotations and
-// multiply, one native SprtInf rotation-sum, true parent / window
-// position accumulation, four native FVector corner objects and the
-// original renderer matrix write. The final return is EAX=0 / RET 4.
-// The original corner constructors and assignments are real native
-// operations, not compiler padding or a fabricated ABI shape.
+// SprtInf mode 7 transform and quad-corner setup: D3DX XYZ rotations and
+// multiply, rotation sum, parent/window position accumulation, four corner
+// vectors and the renderer matrix write. Always returns 0.
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -15,8 +11,8 @@
 
 namespace th20 {
 std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
-    // Original order constructs the projection value at [ebp-0x80]
-    // before the 64B rotation matrix at [ebp-0xC0].
+    // The projection value ([ebp-0x80]) is constructed before the rotation
+    // matrix ([ebp-0xC0]).
     TransformMatrix transformed;
     TransformMatrix rotation;
     if (!((animation->base.flags.state_flags >> 26) & 1u)) {
@@ -55,9 +51,9 @@ std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
         transformed.elements[3][1] += animation->parent->entity_position.y + animation->parent->base.position.y + animation->parent->base.position_offset.y;
         transformed.elements[3][2] += animation->parent->entity_position.z + animation->parent->base.position.z + animation->parent->base.position_offset.z;
     }
-    // Original code really constructs all four 12B local corner vectors,
-    // assigns fixed anchor coordinates for each state and clears all Z
-    // lanes even though no later PE read of these locals is observed.
+    // All four 12-byte corner vectors are built, with fixed anchor
+    // coordinates per state and Z cleared, even though nothing reads them
+    // afterwards.
     FVector corners[4];
     switch (animation->base.flags.horizontal_anchor) {
     default:

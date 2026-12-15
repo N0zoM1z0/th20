@@ -113,9 +113,8 @@ retry_resolutions:
             HDC dc = GetDC(window_state.window_handle());
             const int refresh_rate = GetDeviceCaps(dc,VREFRESH);
             ReleaseDC(window_state.window_handle(),dc);
-            // The first probe tests the rate but takes no action. The test
-            // emits no code; its read gives the rate the native frame slot
-            // ahead of the later probe (-0x60 before -0x64).
+            // This first refresh-rate check does nothing; it only places the
+            // rate's stack slot ahead of the later check's.
             if (refresh_rate != 60) {
             }
             break;

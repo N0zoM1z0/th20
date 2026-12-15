@@ -1,6 +1,5 @@
-// Original Bullet command helper operations, independently confirmed from the
-// locked native callers. Source-level member/free-function spelling is open;
-// one-argument __fastcall preserves the original ECX receiver ABI.
+// Animation helpers used by bullet commands. __fastcall passes the
+// animation in ECX.
 #include "Animation.hpp"
 
 namespace th20 {

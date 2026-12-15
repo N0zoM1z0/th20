@@ -9,8 +9,6 @@ namespace th20 {
 class SprtInf;
 struct Context;
 
-// Native constructor, allocation widths and grid/strip consumers establish all
-// nine words. Compiler initialization independently corroborates the class tag.
 class RenderMeshInf {
 public:
     std::int32_t columns, rows;
@@ -38,7 +36,7 @@ struct EnemyMeshOwner {
     EnemyMeshOwner() = default;
     ~EnemyMeshOwner();
 };
-// Native cdecl passes all three coordinates by value; z is not consumed.
+// Takes all three coordinates by value; z is not used.
 void render_mesh_uv(FVector position,float& u,float& v);
 float squared_norm_xy(const FVector& value);
 #if defined(_M_IX86)

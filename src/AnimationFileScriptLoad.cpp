@@ -1,7 +1,5 @@
-// Whole original 0x004383A0 338-byte direct SprtGroupInf VM script loader.
-// Complete whole original native 338/338 exact at 0x004383A0, with all
-// original five direct calls, three PE HIGHLOW global fields and mode bits.
-// Distinct from the earlier strictly exact 32B bind_animation wrapper.
+// Direct SprtGroupInf VM script load (0x004383A0), distinct from the short
+// bind_animation wrapper.
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -9,17 +7,17 @@
 
 namespace th20 {
 void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
-    // Both conditions and their order are native-observed. +0x54 is the
-    // loaded script-pointer array, +0x5C is the original atomic stage.
+    // +0x54 is the loaded script-pointer array and +0x5C the atomic load
+    // stage; both are checked in this order.
     if (scripts[script_index] == nullptr || stage) {
-        // The original zeros the entire real 0x5E4-byte SprtInf object.
+        // Zero the entire 0x5E4-byte SprtInf object.
         std::memset(animation, 0, sizeof(SprtInf));
     } else {
         animation->base.script_id = static_cast<std::uint16_t>(script_index);
         animation->base.script_file_id = id;
         animation->base.sprite_file_id = id;
-        // Original +0x4A0 first drops the upper two mode bits, then sets
-        // the low two bits to 2 through a separate byte write.
+        // +0x4A0: first clear the upper two mode bits, then set the low two
+        // bits to 2 with a separate byte write.
         animation->base.flags.render_bits.flip_bits = false;
         animation->base.flags.render_bits.mode = 2;
         animation->base.script_index = script_index;

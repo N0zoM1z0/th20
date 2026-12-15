@@ -1,7 +1,5 @@
-// Entire original game Bullet physics state machine, including the native
-// four-way state dispatch and its real post-increment / Timer / interpolation
-// protocol. The 1,404B command11 and 12,140B command sequencer remain
-// separate external full game methods, not synthetic subbranches.
+// Per-frame bullet physics: time scaling, active commands and the
+// four-state dispatch.
 #include "Bullet.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"

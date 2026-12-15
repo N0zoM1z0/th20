@@ -3,27 +3,25 @@
 #include "SprtCtrlInf.hpp"
 
 namespace th20 {
-// Original SprtInf+0x1C file identity goes through the real Renderer
-// manager interface. The owner layout remains unknown: use its true ABI.
+// Look up the sprite file (SprtInf+0x1C) through the renderer manager.
+// The manager's layout is still unknown.
 SprtGroupInf* SprtInf::animation_file() {
     return current_animation_pool->file_by_index(base.sprite_file_id);
 }
 
-// Native SprtDataInf storage belongs to the existing 0x70-byte SprtGroupInf;
-// the original sprite element is 0x58 bytes, not a fabricated prefix.
+// Sprites live in the 0x70-byte SprtGroupInf; each element is 0x58 bytes.
 SprtDataInf* SprtGroupInf::sprite(std::int32_t index) {
     return &sprites[index];
 }
 
-// Complete typed native SprtInf sprite lookup. The original script/sprite
-// selector lives in AnimationBase+0x20 and uses the real file lookup above.
+// Current sprite: the index is stored at AnimationBase+0x20.
 SprtDataInf* SprtInf::sprite_data() {
     SprtGroupInf* file = animation_file();
     const std::int32_t index = base.sprite_index;
     return file->sprite(index);
 }
 
-// Native indexed sprite lookup used by SprtInf's geometry preparation.
+// Indexed sprite lookup used by geometry preparation.
 SprtDataInf* SprtInf::sprite_data(std::int32_t index) {
     SprtGroupInf* file = animation_file();
     return file->sprite(index);

@@ -5,7 +5,7 @@
 #include "Card.hpp"
 #include "TextLine.hpp"
 #include "EnemyController.hpp"
-#include "FrontInfDialogueCommand626.hpp"
+#include "FrontInfDialogueCommand.hpp"
 #include "Animation.hpp"
 #include <cstdint>
 

@@ -36,7 +36,7 @@ void WeaponStoneInf::update_progress_mesh() {
 
             Angle frame_phase;
             Angle wave;
-            // Preserve the native normalization and its floating-point status effects.
+            // Normalized through Angle assignment, as in the original.
             frame_phase=(static_cast<float>(static_cast<std::int32_t>(progress_mesh_timer))*
                 constants::pi)/constants::ten;
             auto* point=mesh->positions;

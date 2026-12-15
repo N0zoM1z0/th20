@@ -5,7 +5,7 @@
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "SoundInf.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 
 namespace th20 {
 

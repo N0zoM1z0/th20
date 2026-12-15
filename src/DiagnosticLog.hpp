@@ -5,8 +5,7 @@
 #include <string>
 
 namespace th20 {
-// The native log owns a byte PMR string at +0 and an error byte at +1c.
-// The process instance owns its actual string and error-state lifetime.
+// Diagnostic log: accumulated text at +0 and an error flag byte at +0x1C.
 struct DiagnosticLog {
     std::pmr::string text;
     std::int8_t error;
@@ -15,10 +14,9 @@ struct DiagnosticLog {
     void show_errors();
 };
 extern DiagnosticLog diagnostic_log;
-// Native variadic cdecl entry returns its format pointer after formatting.
+// Append a formatted message and set the error flag. Returns format.
 const char* report_log_error(DiagnosticLog* log, const char* format, ...);
-// A physically separate 215-byte original append-only message logger;
-// unlike the 221B error entry, this does not set DiagnosticLog::error.
+// Append a formatted message without setting the error flag. Returns format.
 const char* report_log_message(DiagnosticLog* log, const char* format, ...);
 #if defined(_M_IX86)
 static_assert(sizeof(std::pmr::string) == 28);

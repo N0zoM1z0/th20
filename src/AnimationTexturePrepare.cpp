@@ -1,6 +1,4 @@
-// Whole 26-byte original renderer texture-state wrapper, native 0x00445BA0.
-// Shared receiver with the exact 352B quad append and the separately
-// WHOLE STRICT EXACT 3,159B quad submit Boss; no new owner or storage.
+// Bind the texture state for an animation (0x00445BA0).
 #include "SprtCtrlInf.hpp"
 namespace th20 {
 void SprtCtrlInf::prepare_texture_states(SprtInf* animation) {

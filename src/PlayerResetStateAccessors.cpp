@@ -1,5 +1,4 @@
-// Full native Player/Session state accessors in the Player reset call chain.
-// Original std::clamp is proven by its actual codegen and one native call.
+// Player and Session state accessors used by the Player reset.
 #include "Player.hpp"
 #include "Session.hpp"
 #include <algorithm>

@@ -44,14 +44,17 @@ focused semantic evidence: [child traversal](ANIMATION_CHILDREN_RECONSTRUCTION.m
     scripts/repo-python scripts/report-semantic-debt.py --category link-binding --details
 
 The report is a work selector, not a completion metric. Its categories are
-offset-named members, address-named identifiers, `Native*View` overlays,
-constant byte offsets, numeric address casts and the names the game link still
-binds by address (`build/game/bindings.json`). For current numbers run the
-report; [RE_HANDOFF.md](RE_HANDOFF.md) records them at each handoff. Baseline
-at the start of the phase (2026-12-15): 6,069
-offset-named member uses (476 distinct names), 3,350 address-named uses (492
-distinct), 628 overlay uses (65 types), 150 constant byte offsets, no numeric
-address casts and 180 link-time bindings.
+offset-named members (including Ghidra `local_XX` and `unread_XX` names),
+other identifiers ending in an offset or size, address-named identifiers,
+`Native*View` overlays, other `Native*`/`native_*` names, constant byte
+offsets, numeric address casts and the names the game link still binds by
+address (`build/game/bindings.json`). Decimal protocol indices
+(`draw_renderer_group_10`, `DrawStripMode11`) are names, not offsets.
+Baseline at the start of the phase (2026-12-15): 6,069 offset-named member
+uses, 3,350 address-named uses, 628 overlay uses, 150 constant byte offsets
+and 180 link-time bindings. Since the end of that day every source category
+is zero and 57 link-time aliases remain (see
+[RE_HANDOFF.md](RE_HANDOFF.md)).
 
 Start each batch from one question about one owner: who owns this storage,
 what state transition a field takes part in, which values form one protocol,
@@ -113,24 +116,27 @@ the acceptance evidence; a name is supported by its evidence record.
 
 ## Tools
 
-`scripts/semantic/` holds the batch tools used so far:
+`scripts/semantic/` holds the batch tools:
 - `verify_graph.sh` rebuilds stale objects in parallel, links, compares every
-  unit and runs the PI verifier.
-- `compare_all_units.py` and `recheck_units.py` compare units, rebuilding
-  stale objects when needed.
-- `fold_view.py VIEW=OWNER` moves a view's methods into its owner, removes the
-  casts and renames the ledgers.
-- `rename_classes.py OLD=NEW` renames classes in sources and decorated names.
+  unit and runs the PI verifier; `recheck_units.py` rebuilds and compares a
+  list of units.
 - `apply_names.py TSV...` applies class-scoped member renames, and
-  `fix_member_errors.py` finishes them from compiler errors.
-- `sync_names.py LOG PATTERN` copies compiler-emitted spellings of renamed
-  decorated names into the manifest.
-- `drop_address_suffix.py` drops free address suffixes.
-- `literalize_constants.py` replaces named pooled constants with literals
-  file by file, keeping only exact results.
-- `member_offsets.py HEADER CLASS` prints compiler member offsets.
-- `include_closure.py` and `replay_sources.py` select and replay a header's
-  include closure.
+  `fix_member_errors.py` finishes them from compiler errors, following base
+  classes. `check_shadowing.py` lists uses a local or parameter of the new
+  name may capture; write `this->` there or rename the local.
+- `rename_words.py` renames distinctive identifiers in sources and ledgers;
+  `rename_classes.py OLD=NEW` renames classes including decorated names;
+  `rename_constants.py` moves named float constants into `th20::constants`.
+- `name_raw_offsets.py MAP FILE...` replaces `this + 0x...` accesses by the
+  member, keeping the access type with `reinterpret_cast<T&>` when it
+  differs from the member's.
+- `fold_view.py VIEW=OWNER` moves a view's methods into its owner;
+  `remove_header.py` deletes a header that no longer declares anything.
+- `rename_files.py` renames sources and their references;
+  `sync_anon_hashes.py` updates anonymous-namespace hashes in the ledgers.
+- `check_comment_only.py [REV]` confirms an edit changed only comments.
+- `member_offsets.py HEADER CLASS` prints compiler member offsets;
+  `include_closure.py` and `replay_sources.py` replay a header's closure.
 
 `scripts/rename-symbols.py` renames or moves single symbols in the ledgers.
 

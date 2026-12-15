@@ -1,5 +1,5 @@
-// Original native forwarding of option offsets through real Weapon
-// virtual slots, without inventing a mock Weapon vtable or callback owner.
+// WeaponStoneInf forwarding of option offsets and scripts to the focused
+// and unfocused stone weapons.
 #include "WeaponStoneInfo.hpp"
 #include "Weapon.hpp"
 #include "Player.hpp"
@@ -10,7 +10,6 @@ const Vector2* WeaponStoneInf::focused_offset(std::int32_t count,std::int32_t in
 const Vector2* WeaponStoneInf::unfocused_offset(std::int32_t count,std::int32_t index) {
     return unfocused_stone->unfocused_offset(count,index);
 }
-// The explicit else preserves both native branches and their return ABI.
 std::int32_t WeaponStoneInf::option_script_variant() {
     if (player(0)->focused_mode()) {
         return focused_stone->script_variant();

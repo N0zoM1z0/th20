@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-// Actual two-float value constructed in Bullet, Region and LaserSegment.
+// Two-float vector used by Bullet, Region and LaserSegment.
 struct Vector2 {
     float x;
     float y;
@@ -12,14 +12,14 @@ struct Vector2 {
     Vector2() noexcept;
     Vector2(float x, float y);
 
-    // Constant initialization leaves both native runtime constructors intact.
+    // Constant initialization that bypasses the runtime constructors.
     static constexpr Vector2 zero() noexcept { return Vector2(ZeroInit{}); }
     Vector2 operator+(const Vector2& other) const;
     Vector2 operator-(const Vector2& other) const;
     Vector2 operator*(float factor) const;
     Vector2 operator/(float divisor) const;
-    // Original game operators mutate the receiver but return a Vector2
-    // by value: hidden output pointer and native thiscall RET 8.
+    // These compound operators modify the receiver but return a Vector2
+    // by value.
     Vector2 operator*=(float factor);
     Vector2 operator+=(const Vector2& other);
 

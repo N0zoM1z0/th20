@@ -1,13 +1,9 @@
 #include "IntrusiveListAnimation.hpp"
-// Complete original 0x0044C9B0..0x0044CAD9 298-byte SprtInf-pool
-// allocation game boss. Entire native owner/reuse/new path, natural C++.
-// Renderer remains an opaque external owner: original x86 attests its
-// real free-list offset 0x06000718. This source does not invent a padded
-// 96-MiB class or claim full Renderer startup/whole-game linkage.
-// Pool reuse acts on actual typed PooledAnimation (0x600B stride), copies
-// its real +0x5FC index into SprtInf+0x4C4, not SprtID+0x4C0.
-// Two original physical list-head/front calls intentionally stay distinct;
-// the second result feeds node_value() directly as in the original PE.
+// SprtInf pool allocation (0x0044C9B0): reuses a free PooledAnimation
+// (0x600-byte stride) when one is available, otherwise allocates a new
+// SprtInf. The Renderer free list is at +0x06000718. A reused record copies
+// its +0x5FC index into SprtInf+0x4C4. The free-list front is read twice;
+// the second result feeds node_value() directly.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "DiagnosticObjectFactories.hpp"
@@ -15,15 +11,11 @@
 #include <cstddef>
 #include <cstdint>
 namespace th20 {
-// The original 298B game boss uses the canonical 73B allocation function.
-// This parent is compiled without /sdl: do not instantiate a conflicting
-// same-symbol 60B factory instead of the original /sdl 73B code.
+// This file is compiled without /sdl, so it uses the /sdl SprtInf factory
+// through an extern template declaration.
 extern template SprtInf* DiagnosticAllocator::allocate_object<SprtInf>(const char*);
-// The original pool free-list front and existing 17B Timer integer getter
-// share one physical original head at 0x0040FF90: each reads +4 from ECX.
-// A real typed specialization returns the already modeled next link without
-// an extra helper call; it is a folded *source role*, not another 17B game
-// exact credit or a fabricated trampoline into the Timer implementation.
+// The free-list front accessor shares its code with the Timer integer getter
+// at 0x0040FF90; both read +4 from ECX.
 
 SprtInf* SprtCtrlInf::allocate_animation() {
     if (this->free_head.next_value() != nullptr) {

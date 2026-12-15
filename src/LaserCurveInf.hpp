@@ -6,7 +6,7 @@
 
 namespace th20 {
 
-// Native CurveEquationInf: a 60-byte doubly linked path node.
+// CurveEquationInf: a 60-byte doubly linked path node.
 // LaserCurveInf embeds the first node at +0x1330; the following word belongs to the enclosing LaserDataInf.
 struct CurveEquationInf {
     CurveEquationInf* next;
@@ -48,8 +48,8 @@ static_assert(offsetof(LaserCurveVtxInf,velocity)==0x0c);
 static_assert(offsetof(LaserCurveVtxInf,direction)==0x18);
 static_assert(offsetof(LaserCurveVtxInf,speed)==0x1c);
 
-// Native Curve family (vtable 0x00571214). The point-data pointer is a real
-// member at +0x1328, advanced in 0x20-byte records by cancel_circle().
+// Curve laser (vtable 0x00571214). The point-data pointer at +0x1328 is
+// advanced in 0x20-byte records by cancel_circle().
 class LaserCurveInf : public LaserDataInf {
 public:
     LaserCurveInf() noexcept = default;

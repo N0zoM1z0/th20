@@ -8,24 +8,24 @@ namespace th20 {
 class SprtInf;
 struct FVector;
 
-// The original four-byte animation handle, named SprtID by the allocation
-// label effect.cpp:430 and by SprtCtrlInf::getSprt(SprtID). The low 16 bits
+// Four-byte animation handle, named SprtID by the allocation label
+// effect.cpp:430 and by SprtCtrlInf::getSprt(SprtID). The low 16 bits
 // index the pool record; resolve clears a handle whose lookup fails.
 struct SprtID {
     std::uint32_t value;
 
     SprtID() noexcept;
     explicit SprtID(std::uint32_t input);
-    // Native word assignment; the shared physical head is audited separately.
+    // Word assignment.
     void operator=(std::uint32_t input);
     SprtInf* resolve();
-    // Native alternate 56B resolver: non-null result or resident pool SprtInf.
+    // Alternate resolver: the resolved SprtInf, or the resident pool SprtInf.
     SprtInf* resolve_or_resident();
-    // Native 39B wrapper publishes a callback to resolved/resident SprtInf.
+    // Sets the entry callback on the resolved or resident SprtInf.
     void set_entry_callback_forward(std::int32_t (*callback)(SprtInf*));
-    // Original whole 45-byte native live-handle validity predicate.
+    // True while the handle resolves to a live animation.
     bool is_valid();
-    // Original whole 26-byte positional member forwarding wrapper.
+    // Forwards to set_position.
     void set_position_forward(const FVector& position);
     SprtInf* find_child(std::int32_t identifier, std::int32_t ordinal);
     void interrupt(std::int32_t event);
@@ -36,15 +36,13 @@ struct SprtID {
     FVector& world_position(FVector& output);
     // Interrupts with EVENT + 7 (0x0051C6B0).
     void interrupt_plus_7(std::int32_t event);
-    // Genuine distinct original 35B bridge to the 261B child-event/VM pass.
+    // Bridge to the descendant event/VM pass.
     void update_descendants_event(std::int32_t event);
     void interrupt_offset_7(std::int32_t event);
     void retire();
     bool operator!=(std::uint32_t input) const;
-    // Native Player caller observes genuine word equality. The complete
-    // 45-byte body is byte-identical to the independently accepted
-    // EffectAnimationHandle equality (possible original COMDAT folding);
-    // no second physical original body is credited.
+    // Word equality, used by Player. The body is identical to the
+    // EffectAnimationHandle equality (possibly folded by the linker).
     bool operator==(std::uint32_t input) const;
     std::uint32_t operator&(std::uint32_t mask) const;
     bool operator==(const SprtID& other) const;

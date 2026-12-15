@@ -40,14 +40,12 @@ struct SoundEffectChannel {
     void stop();
     void resume();
     void set_pan(std::int32_t value);
-    // Original 22-byte scalar sound-channel cooldown setter folds to
-    // the existing original EnemyPattern::set_base_kind physical code.
+    // Shares its code with EnemyPattern::set_base_kind.
     void set_cooldown(std::int32_t value);
 };
 static_assert(sizeof(void*) != 4 || sizeof(SoundEffectChannel) == 24);
 static_assert(sizeof(void*) != 4 || offsetof(SoundEffectChannel, definition) == 8);
 
-// Constructor contributions are exact, but authored versus compiler-generated
-// origin remains open. These records do not initialize the enclosing SoundInf.
+// These records do not initialize the enclosing SoundInf.
 
 } // namespace th20

@@ -4,7 +4,7 @@
 #include "Session.hpp"
 #include "GameController.hpp"
 #include "ProgressRanges.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 namespace th20 {
 void PlayerRecord::set_main_component_state(std::uint8_t value) { main_component_state=value; }
 void PlayerRecord::set_focused_uses_main_stone(std::uint8_t value) { focused_uses_main_stone=value; }
@@ -39,7 +39,7 @@ void WeaponStoneInf::enable() {
     if (current_game_controller->restart()) {
         for (auto component : ProgressComponents::all)
             player_record(0)->set_component_state(component,
-                current_replay_record->saved_state_bytes()[0xec+component]);
+                current_replay_record->info()->component_states[component]);
     }
     weapon_stone_info(0)->reset_for_stage();
 }
