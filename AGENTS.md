@@ -173,7 +173,10 @@ replay scope in the handoff (zero for an unchanged native graph). Reuse passing
 evidence for unchanged inputs. Shared headers expand their captured include
 closure. Use `replay-exact-units.py --source ...` or individual `build.py --unit`
 and `compare-coff-function.py --unit` commands. Never use an unfiltered
-whole-graph replay for routine checkpoints. These scope rules supersede broader
+whole-graph replay for routine checkpoints. A semantic rename of a widely
+included name changes decorated names across the graph; for such a batch,
+rebuilding the stale objects and comparing all units
+(`scripts/semantic/verify_graph.sh`) is the affected scope. These scope rules supersede broader
 verification requirements in historical records.
 
 Keep required inputs, current reconstruction products and useful knowledge.

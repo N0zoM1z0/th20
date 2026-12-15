@@ -19,9 +19,13 @@ one hash-attested target. The workflow follows [TH095](https://github.com/N0zoM1
 with Ghidra and a separate modern MSVC environment for TH20.
 
 > [!IMPORTANT]
-> Reconstruction is in progress. Verified source components and exact function
-> comparisons are available, and the sources link into a game that runs to
-> Stage 1 gameplay headless under Wine ([game link](docs/GAME_LINK.md)).
+> 3,253 of 3,255 authored functions are exact. The sources link into the whole
+> game ([game link](docs/GAME_LINK.md)), the link is position independent
+> ([PI](docs/POSITION_INDEPENDENCE.md)), and a full Lunatic all-clear replay
+> runs frame by frame identically to the original
+> ([replay testing](docs/REPLAY_TESTING.md)). The current phase makes the
+> source readable ([semantic reconstruction](docs/SEMANTIC_RECONSTRUCTION.md));
+> classes use ZUN's original names ([original names](docs/ORIGINAL_NAMES.md)).
 > Origin review, source presence, exactness, linkage and runtime behavior are
 > separate statuses.
 
@@ -70,7 +74,7 @@ Use the [current handoff](docs/RE_HANDOFF.md) for the next action, the
 | Area | Current state |
 | --- | --- |
 | Player | The [main frame](docs/PLAYER_MAIN3111_STRICT_EXACT.md), [movement](docs/PLAYER_MOVEMENT555_STRICT_EXACT.md), [death transition](docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md) and [4,072-byte state-frame contribution](docs/PLAYER_STATE4043_NATIVE_FRONTIER.md#complete-ordinary-coff-resolution) are canonical exact. The [1,620-byte initializer](docs/PLAYER_RESOURCE_INITIALIZE.md) and its filename unwind are exact; the [native Player task lifetime](docs/PLAYER_TASK_LIFETIME.md) is also integrated. |
-| PlayerShot | The [frame and bounds](docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md), [1,652B beam hit](docs/PLAYER_SHOT_BEAM_HIT_FRONTIER.md), [853B firing update](docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update), [617B outer frame](docs/PLAYER_SHOT_CONTROLLER_FRAME.md), [record dispatch](docs/PLAYER_SHOT_RECORD_DISPATCH.md) and [acquisition](docs/PLAYER_SHOT_ACQUISITION.md) are canonical exact. The [2,949B initializer / 2,972B complete contribution](docs/PLAYER_SHOT_INITIALIZATION_FRONTIER.md) has maintained source with two unresolved data identities. |
+| PlayerShot | The [frame and bounds](docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md), [1,652B beam hit](docs/PLAYER_SHOT_BEAM_HIT_FRONTIER.md), [853B firing update](docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update), [617B outer frame](docs/PLAYER_SHOT_CONTROLLER_FRAME.md), [record dispatch](docs/PLAYER_SHOT_RECORD_DISPATCH.md) and [acquisition](docs/PLAYER_SHOT_ACQUISITION.md) are canonical exact. The [2,949B initializer / 2,972B complete contribution](docs/PLAYER_SHOT_INITIALIZATION_FRONTIER.md) is exact. |
 | Animation rendering | Many backends, geometry routines and the 3,180B quad-submit contribution are exact. The [5,993B Draw dispatcher](docs/ANIMATION_DRAW_BOSS_5993_COMPILER_CONTEXT.md) is exact, including the 6,316-byte contribution and 235 relocations. |
 | Glyph and text | The [2,245B compositor](docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md), [2,316B GDI contribution](docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and glyph queue support are exact. The [294-byte text submit](docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md) is exact; the 578-byte ASCII renderer and 586-byte centered caller remain open. The [417B formatter uses narrow characters](docs/RENDERER_TEXT_NARROW_CRT_ABI.md). |
 | Card | The [1,896-byte spell start](docs/CARD_START1896_STRICT_EXACT.md) and [602-byte finish](docs/CARD_FINISH_602_STRICT_EXACT.md) are exact. |
@@ -154,6 +158,9 @@ limits; nonexact implementations remain documented for further reconstruction.
 - [Tool routing](docs/TOOLS.md)
 - [Source ownership](docs/SOURCE_MAP.md)
 - [Semantic reconstruction policy](docs/SEMANTIC_RECONSTRUCTION.md)
+- [Semantic batch history](docs/SEMANTIC_HISTORY.md)
+- [Original class and file names](docs/ORIGINAL_NAMES.md)
+- [Whole-game link](docs/GAME_LINK.md), [position independence](docs/POSITION_INDEPENDENCE.md) and [replay testing](docs/REPLAY_TESTING.md)
 - [Reference review](docs/REFERENCE_REVIEW.md)
 - [Function-by-function reference review](docs/REFERENCE_FUNCTION_REVIEW.md)
 - [Complete reference review and final tooling batch](docs/REFERENCE_SUPPORT_REVIEW.md)

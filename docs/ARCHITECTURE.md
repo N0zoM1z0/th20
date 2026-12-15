@@ -18,31 +18,36 @@ dated investigations are indexed in [evidence](EVIDENCE_INDEX.md).
 | Sections | .text, .rdata, .data, .fptable, .rsrc, .reloc |
 
 Imports establish Win32, DirectInput, DirectSound, Direct3D9/D3DX, XInput, WinMM,
-COM and GDI+ dependencies. A CodeView path ends in `bin/Release/th20.pdb`; source
-strings name `src/game`, `src/pack` and `src/script`. These are discovery evidence,
-not proof of optimization flags or subsystem ownership.
+COM and GDI+ dependencies. A CodeView path ends in `bin/Release/th20.pdb`. Debug
+allocator labels name the original files under `src/core`, `src/game`,
+`src/effect` and `src/pack`, and RTTI names 100 classes; both are collected in
+[ORIGINAL_NAMES.md](ORIGINAL_NAMES.md). They are discovery evidence, not proof
+of optimization flags or translation-unit ownership.
 
 ## Maintained owner graph
 
-The source uses canonical typed owners rather than method-only facades. Storage,
-construction, destruction, resource interfaces and emitted code have independent
-acceptance boundaries; a complete declaration may still have undefined methods.
+The source uses canonical typed owners rather than method-only facades, under
+ZUN's original class names where the executable records them (SprtInf for an
+animation, SprtCtrlInf for the sprite manager, SprtID for a handle, FVector,
+GameInf, CardInf, SptInf for the ECL manager; see
+[ORIGINAL_NAMES.md](ORIGINAL_NAMES.md)). Storage, construction, destruction,
+resource interfaces and emitted code have independent acceptance boundaries.
 
-| Area | Established structure | Remaining integration boundary |
+| Area | Established structure | Open semantic work |
 | --- | --- | --- |
-| Animation | Base 0x4C0, Animation 0x5E4, pooled record 0x600; complete 65,536-record pool lifetime, real values/links/vertices, descriptors/binding, template lifetime and File destruction | Remaining render/text frontiers and full renderer resource integration |
-| Animation callbacks | Eight-byte base, five virtual slots; cdecl entry/script callbacks | Remaining concrete owners, lambda adapters and native RTTI name identity |
-| ECL | Runtime 72, Manager 112, Loader 564; actual stack/frame/async and indexed selection, whole Runtime tick, buffer registration and instruction resolution | Full resource/startup graph and whole-program linkage |
-| Enemy | Actual EnemyState/Enemy, movement, parameters, handles and whole defeat; independently identified 0xB4 StoneEnemyController, exact 0x34 StoneEnemyRecord constructor/factory and source-present nonexact record-append wrapper | Enemy dispatch is exact; remaining Stone append, zero-vector fallback and resource/VM integration |
-| Scheduler | Actual controller/nodes, observed lists, sorted registration/dispatch and scalar allocation/release | Unlocked removal emission and process-global startup |
-| Player/Bomb/Bullet/Item/Hit | Typed ownership, pools, Context publication, SHT/damage consumers, Hit allocation/lifecycle and Item spawning | Whole damage query, full gameplay, resource callbacks and remaining controller factories |
-| Archive/File/Progress | Real PMR/heap ownership, cipher/LZSS, file I/O, typed records, load/parse/serialization and destruction; **whole original 1,036B compressor and 706B decoder are already strict exact** | Remaining File write/SaveManager emission, integration and startup |
-| Graphics/mesh | Actual Graphics, device/format accessors, RenderMesh, owned mesh allocation/retirement, real 28-byte quad vertices; **2,725B texture/sampler-state** and **1,163B blend-state** D3D9 renderer bosses each whole strict exact, with real PE switch tables | 3,159B quad submission is **whole strict exact** (3,180B including genuine NOP/case table); the separate 5,993B Animation Draw dispatcher is **local strict exact**; renderer creation, mesh/resource integration and full-program linkage remain open |
-| Sound | Actual SoundInf storage and loading/preload protocol | Full runtime startup and resource-owning integration; the 244B notification worker is exact |
-| Game and Front | Typed GameController lifetime, complete loading/frame/stage startup; Front storage, creation, stage loading/retirement, frame, drawing, score publication and enable | Whole-program startup/linkage, Front resource-owning lifetime, remaining Dialogue and menu protocols |
-| Platform/UI | Verified window/input/value/menu components; complete AsciiInf and Dialogue storage/construction, exact follow-box geometry and callback routing | Ascii enqueue/grouped-score and Dialogue VM are locally exact; remaining text/render paths, OS resources and global initialization |
+| Animation (SprtInf, SprtCtrlInf, SprtGroupInf, SprtID) | AnimationBase 0x4C0, SprtInf 0x5E4, pooled record 0x600; the 65,536-record pool, files, textures, vertex staging and all draw modes; one SprtCtrlInf class owns every pool method | Offset-named AnimationBase/flag members, `draw_shape_43xxxx` primitive names |
+| Animation callbacks (SprtFuncBaseInf) | Eight-byte base, five virtual slots; cdecl entry/script callbacks | Concrete owner names of lambda adapters |
+| ECL (SptInf, SptResourceInf, EclResourceInf) | Runtime, manager and loader; stack/frame/async, indexed selection and instruction resolution | Opcode and variable-id enums |
+| Enemy (EnemyInf, EnemyCtrlInf, StoneEnemyCtrlInf) | EnemyState, movement, parameters, handles, defeat and the stone enemies | Offset-named EnemyState/EnemyData members |
+| Scheduler (FuncCtrlInf, funcChainInf) | Controller, nodes, sorted registration and dispatch | None known |
+| Player/Bomb/Bullet/Item/Hit | Typed ownership, pools, Context publication, damage and spawning | Offset-named PlayerRecord/ShotInf members |
+| Archive/File/Progress (ScoreInf) | PMR/heap ownership, cipher/LZSS, file I/O, typed records and serialization | Score and replay header field names |
+| Graphics/mesh (Graphics, RenderMeshInf) | Device, render targets, viewports, scene switch, meshes and render-state caches | Scene id enum, `field_b08..b10` scene fields |
+| Sound (SoundInf, CSoundManager, CStreamingSound) | Command ring, preload, streaming and levels | Remaining command field names |
+| Game and Front (GameInf, FrontInf, MsgInf) | Game loading/frame/stage, HUD, dialogue | Offset-named Front/MsgInf members |
+| Platform/UI | Window frame loop, input, menus, AsciiInf text | Remaining menu cursor names |
 
-Animation +568 points to the actual virtual callback base. +5DC is an
+SprtInf +568 points to the actual virtual callback base. +5DC is an
 `AnimationEntryCallback`; +5E0 is an `AnimationScriptCallback`. +5C8 is generic
 `void* user_data`, because native producers publish different real owners.
 The two parent pointers +558/+55C serve distinct operations. Vertex storage has
@@ -63,8 +68,8 @@ See [source ownership](SOURCE_MAP.md) for the current providers and
 [the remaining work list](RE_OPEN_BOSS_BACKLOG.md) for all open authored
 functions. Exact callees do not establish whole-program linkage.
 
-The Renderer allocation and still-unresolved original
-Renderer+0x6000DFC..0x6000DFF field are documented in the focused
+The SprtCtrlInf allocation and still-unresolved original
+SprtCtrlInf+0x6000DFC..0x6000DFF field are documented in the focused
 [Animation pool lifetime proof](ANIMATION_POOL_LIFETIME_RECONSTRUCTION.md)
 and [native knowledge base](KNOWLEDGE_BASE.md), not necessarily repeated in
 the short current handoff. Do not invent an owner field or padding from
@@ -72,8 +77,11 @@ negative searches. Ghidra function bodies can omit valid listing
 instructions; only the complete original PE control flow/tables establish
 whole native extents.
 
-The whole game links and runs headless to Stage 1 gameplay; see
-[GAME_LINK.md](GAME_LINK.md). Historical
-semantic fixtures describe dated investigations; that portable suite is retired.
-Current validation uses affected native comparisons and the retained oracle/tool
-checks, with startup, resource lifetime and runtime integration still open.
+The whole game links, is position independent (a reordered link behaves the
+same) and replays a full Lunatic all-clear frame by frame identically to the
+original; see [GAME_LINK.md](GAME_LINK.md),
+[POSITION_INDEPENDENCE.md](POSITION_INDEPENDENCE.md) and
+[REPLAY_TESTING.md](REPLAY_TESTING.md). The current phase is semantic
+readability ([SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md)).
+Function-level evidence documents are dated records and use the class names
+of their time; [ORIGINAL_NAMES.md](ORIGINAL_NAMES.md) maps old names to current ones.

@@ -1,0 +1,88 @@
+class	old	new	rung	evidence
+Configuration	value_7e	music_volume	4	src/OptionTaskUpdate.cpp:44,86,140 menu row 1 steps it by 5 in 0..100, default 100; src/SoundLevels.cpp:13 copies it to SoundInf::music_level; src/OptionTaskDraw.cpp:52 prints it as "%d%%"
+Configuration	value_7f	effect_volume	4	src/OptionTaskUpdate.cpp:51,92,141 menu row 2 steps it by 5 in 0..100, default 80; src/SoundLevels.cpp:14 copies it to SoundInf::effect_level; src/OptionTaskDraw.cpp:55
+Configuration	value_75	music_mode	4	src/SoundLoading.cpp:74 load_track refuses when 0; src/SoundPoll.cpp:154,166 pause/resume the music stream only when 1; src/GraphicsConfigurationFile.cpp:36 valid 0..2, default 1 (src/ConfigurationValue.cpp:5); matches older Touhou musicMode
+Configuration	value_76	sound_effects_enabled	4	src/SoundPoll.cpp:196 effect requests are skipped when 0; src/GraphicsConfigurationFile.cpp:37 valid 0..1, default 1
+Configuration	value_70	pad_axis_threshold_x	4	src/InputDeviceFrame.cpp:130-131 joystick lX beyond +/-value sets the right/left bits; default 600 (src/ConfigurationValue.cpp:5)
+Configuration	value_72	pad_axis_threshold_y	4	src/InputDeviceFrame.cpp:132-133 joystick lY beyond +/-value sets the down/up bits; default 600
+Configuration	values_68	saved_view_devices	3	src/InputInfDeviceInitialization.cpp:23,35 restores and stores InputInf::routing_2e24[0]; src/KeyConfigModes.cpp:110-111 saves routing_for_view(0/1) after key config
+ConfigurationFlags	bit0	force_16bit_textures	3	src/GraphicsDeviceStartup.cpp:223 set when A8R8G8B8 textures are unsupported, logged as reduced-color operation; matches the "force 16-bit textures" log of texture_format_mode (src/GraphicsConfigurationFile.cpp:49)
+ConfigurationFlags	bit7	show_startup_dialog	4	src/StartupDialog.cpp:26-28 mirrors dialog checkbox 202; src/StartupDialog.cpp:97 the startup dialog opens when set (or Shift/Ctrl held); src/StartupDialog.cpp:42 initializes the checkbox
+ConfigurationFlags	bit8	hold_shot_to_focus	4	src/ReplayFrameCallbacks.cpp:85-91 when set, shot (bit 1) held for 10+ frames adds input bit 8, which src/PlayerMainFrame.cpp:116-121 reads as focused movement
+Graphics	field_b08	current_scene	4	src/GraphicsScenes.cpp:76,93,219 compared with the requested scene, switched on as the scene being left, then updated to it; logged "scene %d -> %d" (line 79)
+Graphics	field_b0c	next_scene	4	src/GameControllerFrame.cpp:112 request_scene and src/GraphicsSceneOperations.cpp:10 set_next_scene write it; src/GraphicsScenes.cpp:81 update_scene switches on it
+Graphics	field_b10	previous_scene	4	src/GraphicsScenes.cpp:78 receives current_scene before each scene change; constructor -2
+Graphics	field_b0c_value	next_scene_value	4	src/Graphics.cpp:35 returns next_scene; callers test scene ids 4/7/8/12/15/16 (src/GameControllerLifetime.cpp:38-60, src/FPSInf.cpp:68); _value suffix follows reset_delay_value/playfield_width_value
+Graphics	object_00	instance	3	src/GraphicsInstance.cpp:6 set_instance_handle stores the module instance here
+Graphics	field_dbc	depth_write_state	3	src/GraphicsEnableDepthWrites.cpp:12-15 and src/GraphicsDrawRenderStates.cpp:33-36 cache of D3DRS_ZWRITEENABLE (1/0), same pattern as fog_enable_state
+Graphics	field_db4	loading_transition_state	3	src/GraphicsLoadTransitions.cpp:11-31 fail_load/finish_load act only while 1, interrupt the three loading_transition_handles, then store 2 (failed) or 0 (finished)
+Graphics	field_db0	scene_update_block	3	src/GraphicsScenes.cpp:246-251 graphics_update skips update_scene while nonzero and stops the frame loop (returns 4) when 2; no writer in source besides construction
+ViewportState	vector_00	position	4	src/GraphicsViewportSelect285.cpp:23 eye = vector_3c + vector_00; src/StageResourceScript.cpp:45-53 stage camera position commands and position_interpolation
+ViewportState	vector_0c	facing	4	src/StageResourceScript.cpp:59-66 direction commands and direction_interpolation; src/StageResourceUpdate.cpp:18-19 normalized (plus vector_48) into vector_24
+ViewportState	vector_18	up	4	src/GraphicsViewportSelect285.cpp:28 up vector of D3DXMatrixLookAtLH; src/StageResourceScript.cpp:72-79 up_interpolation; src/GraphicsViewports.cpp:37 default (0,1,0)
+ViewportState	vector_24	view_direction	4	src/StageResourceUpdate.cpp:19 normalize(facing + facing_offset); src/GraphicsViewportSelect285.cpp:22-24 look-at target = eye + vector_24; src/AnimationOperands.cpp:96-98 exposed to scripts
+ViewportState	vector_30	right	3	src/GraphicsViewportSelect285.cpp:40-41 normalized cross(view_direction, up); src/AnimationDrawMode6Setup.cpp:44 billboard axis
+ViewportState	vector_3c	position_offset	3	src/GraphicsViewportSelect285.cpp:23 added to position for the eye; src/StageResourceScript.cpp:141,228,254 camera sway offsets
+ViewportState	vector_48	facing_offset	3	src/StageResourceUpdate.cpp:18 added to facing before normalizing; src/StageResourceScript.cpp:232,339 sway offsets; zeroed at src/StageResourceInitialize.cpp:36
+ViewportState	bounds_11c	clip_min	3	src/GraphicsViewports.cpp:26-27 adjusted_viewport x/y as floats; src/AnimationQuadSubmit.cpp:108-111 quads entirely left/above it are culled
+ViewportState	bounds_124	clip_max	3	src/GraphicsViewports.cpp:28-31 adjusted_viewport x+width/y+height; paired culling bound in src/AnimationQuadSubmit.cpp
+WindowState	retained_28	playfield_left	3	src/WindowLayout.cpp:145-146 compute_layout stores offset_x+32 for both entries (left edge of the 384-wide playfield in the centered 640x480 frame); no reader
+WindowState	retained_30	playfield_top	3	src/WindowLayout.cpp:147-148 stores offset_x+16, the top-margin pair of retained_28 (mesh_offset_y uses offset_y+16; the offset_x base looks like an original slip); no reader
+WindowState	retained_48	scaled_playfield_left	3	src/WindowLayout.cpp:149-150 stores 32*scale; no reader
+WindowState	retained_50	scaled_playfield_top	3	src/WindowLayout.cpp:151-152 stores 16*scale; no reader
+WindowState	field_0058	centered_playfield_origin_x	3	src/WindowLayout.cpp:157 scaled_width/2; src/AnimationGeometry.cpp:30 anchor for viewport_placement_mode 1; src/PlayerShotFrameBounds.cpp:8-9 playfield x range origin+/-192
+WindowState	field_005c	centered_playfield_origin_y	3	src/WindowLayout.cpp:158 (scaled_height-448)/2; src/AnimationGeometry.cpp:31; src/PlayerShotFrameBounds.cpp:10-11 playfield y range origin..origin+448
+WindowState	field_0060	scaled_playfield_origin_x	3	src/WindowLayout.cpp:159 scaled_width/2; src/AnimationGeometry.cpp:33 anchor for viewport_placement_mode 2
+WindowState	field_0064	scaled_playfield_origin_y	3	src/WindowLayout.cpp:160 16*scale (scaled playfield top); src/AnimationGeometry.cpp:34 anchor for viewport_placement_mode 2
+WindowState	field_0058_value	centered_playfield_origin_x_value	3	src/WindowAnimation.cpp:4 getter of field_0058
+WindowState	field_005c_value	centered_playfield_origin_y_value	3	src/WindowAnimation.cpp:5 getter of field_005c
+WindowState	field_0060_value	scaled_playfield_origin_x_value	3	src/WindowAnimation.cpp:6 getter of field_0060
+WindowState	field_0064_value	scaled_playfield_origin_y_value	3	src/WindowAnimation.cpp:7 getter of field_0064
+WindowState	set_field_0058	set_centered_playfield_origin_x	3	src/WindowLayout.cpp:45 setter of field_0058
+WindowState	set_field_005c	set_centered_playfield_origin_y	3	src/WindowLayout.cpp:46 setter of field_005c
+WindowState	set_field_0060	set_scaled_playfield_origin_x	3	src/WindowLayout.cpp:47 setter of field_0060
+WindowState	set_field_0064	set_scaled_playfield_origin_y	3	src/WindowLayout.cpp:48 setter of field_0064
+WindowState	set_retained_28	set_playfield_left	3	src/WindowLayout.cpp:21-23 indexed setter of retained_28
+WindowState	set_retained_30	set_playfield_top	3	src/WindowLayout.cpp:25-27 indexed setter of retained_30
+WindowState	set_retained_48	set_scaled_playfield_left	3	src/WindowLayout.cpp:37-39 indexed setter of retained_48
+WindowState	set_retained_50	set_scaled_playfield_top	3	src/WindowLayout.cpp:41-43 indexed setter of retained_50
+WindowState	field_0088	force_disable_vsync	3	src/GraphicsDeviceStartup.cpp:162-163 when nonzero, initialize_graphics_device sets Graphics::disable_vsync; no writer in source besides construction
+WindowFlags	field_3_4	startup_dialog_state	4	src/StartupDialog.cpp:46 2 while the dialog is open, :73/:154 0 when confirmed, :83-84 1 when closed; src/MainStartup.cpp:69 startup aborts when nonzero
+InputInf	state_10	poll_count	3	src/InputFrame.cpp:55 incremented at the end of each poll_frame; src/InputInfStart.cpp:13 cleared by start
+InputInf	state_14	num_devices	3	src/InputInfDeviceInitialization.cpp:17-19,49-50 counts keyboard/XInput devices; src/InputFrame.cpp:27 polls that many; returned by device_count() (src/KeyConfigBindings.cpp:24), so the method name is taken
+InputInf	state_18	last_input_kind	3	src/InputInf.cpp:11 set_last_input_kind stores it; src/InputFrame.cpp:48-49 copied to process_button_states[3].last_input_kind
+InputInf	direct_input_1c	direct_input	3	src/InputInfShutdown.cpp:12-14 IDirectInput8 interface released at shutdown; getters at src/InputInf.cpp:44-52 (direct_input_handle)
+InputInf	direct_device_2e10	keyboard_input_device	3	src/InputInfDirectInputDiscovery.cpp:28 created for GUID_SysKeyboard; returned by keyboard_device() (src/InputInf.cpp:56), so the method name is taken
+InputInf	routing_2e24	view_devices	3	src/InputInf.cpp:20 routing_for_view; src/KeyConfigBindings.cpp:12-16 selected_device/set_routing index devices[] by it; src/InputFrame.cpp:38 view 0 reads device_buttons(routing[0])
+InputInf	view_indices_2e30	logical_views	3	src/InputInf.cpp:15 for_view(logical_index) returns the process_input_views index stored here
+InputButtonState	retained_118	replay_repeat8_count	3	src/InputState.cpp:108-116 update_replay counts held replay bits like repeat8_count (>=26 sets replay_repeat, then -8)
+InputButtonState	retained_218	replay_held_frames	3	src/InputState.cpp:109,117 held-frame count per replay bit; src/DialogueFrameAccess.cpp:18 replay_held_frame_count returns it
+InputButtonState	retained_2b4	replay_held8	3	src/InputState.cpp:105,110 update_replay sets the bit after 8 held frames, the replay counterpart of held8
+CStreamingSound	field_98	end_reached	3	src/SoundNotification.cpp:63 set to 1 when a non-repeating stream hit end of file; :49-57 afterwards notifications write silence instead of reading; cleared by reset (src/SoundStreamIO.cpp:160)
+Context	object_04	player_task	3	src/Context.cpp:9 player() and src/PlayerInitialize.cpp:16 set_player; src/ContextRelease.cpp:19-21 releases it as Player
+Context	object_0c	items	3	src/Item.cpp:54-55 item_controller()/set_item_controller; src/ContextRelease.cpp:61-63 (follows enemies/hits naming)
+Context	object_14	lasers	3	src/Context.cpp:15,26 laser_controller()/set_laser_controller; src/ContextRelease.cpp:67-69
+Context	object_18	bombs	3	src/Context.cpp:24-25 bomb_controller()/set_bomb_controller; src/BombCreation.cpp:6 release
+Context	object_1c	reward_popups	3	src/Context.cpp:7-8 item_reward_popup_queue()/setter (SmallScoreInf); src/ContextRelease.cpp:25-27
+Context	object_20	effects	3	src/ItemLifecycleAccess.cpp:11 effect_info() and src/EffectStartup.cpp:12 setter; src/ContextRelease.cpp:43-45
+GameInf	field_10c	finish_frames	3	src/GameControllerConclusion.cpp:16 and src/StageClear.cpp:138 cleared when the stage finish/clear flag is set; src/GameControllerFrame.cpp:25-33 counted each finished frame: 120 replay result, 180 fade, 240 ending scene
+ScreenInf	mode_10	mode	3	src/ScreenInitialize637.cpp:72 stores the effect mode that selected the update/draw callbacks
+ScreenInf	alpha_18	alpha	3	src/ScreenDrawFade105.cpp:11 and src/ScreenDrawFlash202.cpp:18 shifted into the colour alpha byte; set by the fade/flash/hold updates
+ScreenInf	field_1c	param1	3	src/ScreenInitialize637.cpp:73 stores initializer argument p1 (duration for fade/shake/flash/hold/solid, amplitude for the envelope)
+ScreenInf	field_20	param2	3	src/ScreenInitialize637.cpp:74 stores p2 (colour for fades, start amplitude for shake, repeat count for flash)
+ScreenInf	field_24	param3	3	src/ScreenInitialize637.cpp:75 stores p3 (flash colour, end amplitude for shake)
+ScreenInf	field_28	param4	3	src/ScreenInitialize637.cpp:76 stores p4 (envelope timing in src/ScreenEnvelopeUpdate1318.cpp:41-47)
+ScreenInf	timer_30	timer	3	src/ScreenInitialize637.cpp:71 reset at initialization; advanced by every update callback (src/ScreenShakeUpdate1040.cpp:14)
+ScreenInf	view_40	point_index	3	src/ScreenEffectFactory81.cpp:17 factory view argument; src/ScreenShakeUpdate1040.cpp:29-72 indexes viewports[n].points[] for the shake offset
+ScreenInf	initialize_423bf0	initialize	3	src/ScreenInitialize637.cpp:24-77 registers mode callbacks and stores mode/p1..p4; only caller src/ScreenEffectFactory81.cpp:18; TaskInf has no initialize member
+PauseInf	field_e4	skip_name_entry	4	src/PauseResultPreparation.cpp:30-59 prepare_name_entry sets 0 only when the score ranks; src/PauseInfMenu.cpp:95 and src/PauseInfDraw.cpp:148 skip name entry when nonzero
+PauseInf	field_e0	stage_cleared	4	src/PauseTransitions.cpp:134 open_practice_result (practice stage completed) sets 1; :80 open_stage_result (lives below zero) sets 0; src/PauseInfMenu.cpp:541 quitting a cleared result requests scene 10
+PauseInf	field_e8	replay_end_menu	3	src/PauseInfMenu.cpp:83 set 1 for substate 1 (open_replay_result, src/ReplayResult.cpp:63) and 0 for the ordinary pause menu (:69); src/PauseInfMenu.cpp:206 the 0x200000 quick-quit shortcut works only when 0
+OptionTaskInf	field_9c	opened_from_pause	4	src/PauseInfMenu.cpp:518-519 the pause menu sets it after create_option_task; src/OptionTaskUpdate.cpp:135 then button 0x100 also closes the options
+OptionTaskInf	set_field_9c	set_opened_from_pause	4	src/PauseMenuAccess.cpp:32-34 setter of field_9c; only caller src/PauseInfMenu.cpp:519
+TitleInf	cursor_24	menu_cursor	3	shared primary cursor for every title mode: src/TitleInf.cpp:381,452,526,724,899 set_count per menu; src/TitleReplaySave.cpp:27 replay slots
+TitleInf	cursor_bc	difficulty_cursor	4	src/TitlePlayerData.cpp:64-69 five entries spawning handle 0x40+value; src/TitleInf.cpp:1125 read as difficulty for profile->scores[difficulty]
+TitleInf	cursor_108	page_cursor	3	src/TitlePlayerData.cpp:57 count = spell pages of 10; src/TitleInf.cpp:1313-1314 replay list shows slots page*25..+25
+TitleInf	handle_474	demo_animation	4	src/TitleInf.cpp:1887-1888 spawned from animation_file_v after 120 idle main-menu frames; cancelled on every selection (lines 1931-1961); header comment already calls it the demo animation
+TitleInf	handle_390	submenu_animation	3	ascii script 19 spawned on entering submenus (src/TitleInf.cpp:379-380, src/TitleAchievements.cpp:38-39, src/TitleScoreEntry.cpp:51-52) and cancelled on return (src/TitleInf.cpp:438, src/TitleReplaySave.cpp:146)
+TitleInf	field_573c	replay_start_stage	4	src/TitleReplayList.cpp:159 stage cursor value confirmed in the replay stage list; :179 session.set_stage(field_573c + 1) before scene 13 plays the replay

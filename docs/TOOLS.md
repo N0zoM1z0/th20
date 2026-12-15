@@ -78,3 +78,9 @@ proof. See [Animation binding evidence](ANIMATION_BINDING_RECONSTRUCTION.md).
 treats an extra source as stale when its source or any recorded header
 changed. Parsed TOML is cached under `build/.toml-cache`, keyed by content
 hash, which cuts a per-unit comparison from about 7 s to under 1 s.
+
+## Semantic batch tools
+
+`scripts/semantic/` contains the rename, view-folding and verification tools
+of the semantic phase; [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md#tools)
+describes each one. Their scratch output goes to `build/semantic/`.

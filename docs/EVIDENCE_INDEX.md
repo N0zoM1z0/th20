@@ -5,7 +5,10 @@ For live repository status, **first read the [current handoff](RE_HANDOFF.md)**,
 [strict unit graph](../config/match-units.toml). The following detailed
 investigations preserve their **original dated checkpoint observations**;
 earlier `NONEXACT`, missing-source, object-count or scope claims are
-not current facts when newer canonical units supersede them.
+not current facts when newer canonical units supersede them. They also use
+the class names of their time (Animation, GameController, AnimationPoolOwner
+and others); [ORIGINAL_NAMES.md](ORIGINAL_NAMES.md) maps them to the current
+original names.
 
 ## Start here: current state and remaining bosses
 
@@ -13,6 +16,12 @@ not current facts when newer canonical units supersede them.
   work queue and compiler/evidence blockers.
 - [Whole-game link](GAME_LINK.md): link procedure, view binding and the
   headless runtime smoke that reaches Stage 1 gameplay.
+- [Position independence](POSITION_INDEPENDENCE.md) and
+  [replay testing](REPLAY_TESTING.md): the reordered link and the frame-by-frame
+  Lunatic all-clear comparison with the original.
+- [Semantic reconstruction](SEMANTIC_RECONSTRUCTION.md),
+  [batch history](SEMANTIC_HISTORY.md), [original names](ORIGINAL_NAMES.md)
+  and the [member-name proposals](semantic-name-proposals/).
 - [Position independence](POSITION_INDEPENDENCE.md): reference, storage and
   demo-replay checks for the regular and reordered game links.
 - [Replay comparison](REPLAY_TESTING.md): frame-exact capture of a full

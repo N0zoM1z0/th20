@@ -46,7 +46,9 @@ focused semantic evidence: [child traversal](ANIMATION_CHILDREN_RECONSTRUCTION.m
 The report is a work selector, not a completion metric. Its categories are
 offset-named members, address-named identifiers, `Native*View` overlays,
 constant byte offsets, numeric address casts and the names the game link still
-binds by address (`build/game/bindings.json`). Baseline on 2026-12-15: 6,069
+binds by address (`build/game/bindings.json`). For current numbers run the
+report; [RE_HANDOFF.md](RE_HANDOFF.md) records them at each handoff. Baseline
+at the start of the phase (2026-12-15): 6,069
 offset-named member uses (476 distinct names), 3,350 address-named uses (492
 distinct), 628 overlay uses (65 types), 150 constant byte offsets, no numeric
 address casts and 180 link-time bindings.
@@ -102,11 +104,35 @@ access as the former separate global.
 | Private rename or expression in one source | Replay that source's units. | Not needed. |
 | Shared header, layout or member type | Replay the header's include closure. | Relink; `verify-game-pi.py`. |
 | Storage owner, view or alias removal | Replay the closure and every manifest relocation renamed. | Relink; `verify-game-pi.py`; demo or replay trace when behavior can change. |
+| Rename of a widely used class, method or member | `scripts/semantic/verify_graph.sh`: rebuild stale objects, compare all units. | Included (link and PI). |
 
 Manifest relocations that named a removed view move to the owning symbol and
 its base address; the object's addend carries the member offset. Exact credit
 and the replay comparison (see [REPLAY_TESTING.md](REPLAY_TESTING.md)) remain
 the acceptance evidence; a name is supported by its evidence record.
+
+## Tools
+
+`scripts/semantic/` holds the batch tools used so far:
+- `verify_graph.sh` rebuilds stale objects in parallel, links, compares every
+  unit and runs the PI verifier.
+- `compare_all_units.py` and `recheck_units.py` compare units, rebuilding
+  stale objects when needed.
+- `fold_view.py VIEW=OWNER` moves a view's methods into its owner, removes the
+  casts and renames the ledgers.
+- `rename_classes.py OLD=NEW` renames classes in sources and decorated names.
+- `apply_names.py TSV...` applies class-scoped member renames, and
+  `fix_member_errors.py` finishes them from compiler errors.
+- `sync_names.py LOG PATTERN` copies compiler-emitted spellings of renamed
+  decorated names into the manifest.
+- `drop_address_suffix.py` drops free address suffixes.
+- `literalize_constants.py` replaces named pooled constants with literals
+  file by file, keeping only exact results.
+- `member_offsets.py HEADER CLASS` prints compiler member offsets.
+- `include_closure.py` and `replay_sources.py` select and replay a header's
+  include closure.
+
+`scripts/rename-symbols.py` renames or moves single symbols in the ledgers.
 
 ## Batch record
 

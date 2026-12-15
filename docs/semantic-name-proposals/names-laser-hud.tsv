@@ -1,0 +1,98 @@
+class	old	new	rung	evidence
+LaserDataInf	field_24	kind	3	src/LaserLineInitialize.cpp:19, src/LaserInfiniteInitialize.cpp:19, src/LaserCurveInitialize.cpp:21, src/LaserBeamInitialize.cpp:10 store 0/1/2/3, the same family index create_laser(type) uses; this, not +0x6E4, is the family discriminator
+LaserDataInf	timer_38	graze_timer	4	src/LaserLinePlayerCollision.cpp:36,51 (also Infinite:35,52 and Curve:43,51): advanced while grazing; graze is recorded every 8 frames
+LaserDataInf	timer_48	path_time	3	src/LaserCurveInitialize.cpp:98 seeds it from parameters.time; src/LaserCurveUpdate.cpp:11 advances it by the time scale; sample i is evaluated at timer_48-i (LaserCurveRebuildSamples.cpp:65); Line increments it per frame (LaserLinearUpdates.cpp:30)
+LaserDataInf	speed	width	4	currently misnamed: src/LaserLineInitialize.cpp:77 and LaserCurveInitialize.cpp:87 store parameters.width; used as the half-width source in LaserLineHitRecords.cpp:14 and as the offscreen margin in LaserLineAdvance.cpp:75; Beam sets 1.0f
+LaserDataInf	field_7c	speed	4	src/LaserLineInitialize.cpp:78 stores parameters.speed and polar(velocity, angle, field_7c); advances length/offset in LaserLineAdvance.cpp:59,63; ECL 706 sets it (EnemyStateExecuteOpcode.cpp:1880). Requires the speed->width rename first
+LaserDataInf	field_74	length	3	src/LaserLineAdvance.cpp:58-61 grows it toward parameters.length; LaserLinearUpdates.cpp:25 scales the sprite Y by it; Beam seeds it from parameters length (LaserBeamInitialize.cpp:13); hit records center at length/2
+LaserDataInf	field_80	start_offset	3	src/LaserLineAdvance.cpp:63-66: distance the laser start has travelled once fully extended, bounded with length by length_limit; segment cancel sets cursor*16 (LaserLineSegmentCancellation.cpp:23); source glow animates only while 0 (LaserLinearUpdates.cpp:14)
+LaserDataInf	field_84_real	frame_time_scale	3	src/LaserLineAdvance.cpp:59-64 and LaserCurveUpdate.cpp:11 multiply all motion by it; reset to 1.0f every frame in LaserLinePlayerCollision.cpp:19 and LaserCurveHitRecords.cpp:14
+LaserDataInf	field_88_real	time_scale	3	src/LaserLineAdvance.cpp:59-64 and LaserCurveUpdate.cpp:11 multiply all motion by it; set to 1.0f only at initialization (LaserLineInitialize.cpp:86, LaserCurveInitialize.cpp:148)
+LaserDataInf	field_6a8	loop_counter	3	src/LaserLineRunCommands.cpp:179-190: command 16 loads operand_14 as a repeat count, decrements it per jump back and clears it when exhausted
+LaserDataInf	timer_6ac	offscreen_grace_timer	4	src/LaserLineAdvance.cpp:71-80 and LaserCurveRebuildSamples.cpp:89-100: offscreen retirement is skipped while it is positive; 30 frames at spawn (LaserLineInitialize.cpp:62); reset_all_lasers zeroes it (LaserParameters.cpp:114)
+LaserDataInf	timer_6bc	offscreen_hold_timer	3	src/LaserLineAdvance.cpp:71,81-82: second countdown gating Line offscreen retirement; 3 at spawn (LaserLineInitialize.cpp:63), set by laser command 8 (LaserLineRunCommands.cpp:124)
+LaserDataInf	field_6cc	cancel_protection_frames	4	src/LaserCurveCancelCircle.cpp:13 and Infinite/Curve cancel paths reject cancellation with argument!=0 while nonzero; decremented per frame (LaserLineAdvance.cpp:52-53); set by laser command 7 (LaserCurveRunCommands.cpp:218); cleared by reset_all_lasers (LaserParameters.cpp:115)
+LaserDataInf	field_6d0	graze_color	4	src/LaserLineInitialize.cpp:24-29 loads BulletColorStyle graze_color_index (default 0xffd08080); passed to record_bullet_graze (LaserLinePlayerCollision.cpp:40)
+LaserDataInf	field_6d4	graze_frames	4	src/LaserLinePlayerCollision.cpp:35,43,53: consecutive grazing frames, darkens the tint (0xd0-2n), cleared when not grazing
+LaserDataInf	runtime_state_6d8	hit_data	3	src/LaserLineHitRecords.cpp:8 and LaserCurveHitRecords.cpp:9 fill this LaserHitDataInf array; allocated in LaserCurveInitialize.cpp:151 with field_6dc entries; released in LaserBase.cpp:21-23
+LaserDataInf	field_6dc	hit_capacity	3	src/LaserCurveInitialize.cpp:150-152 sizes the hit_data allocation as field_6dc*0x3c (count-1 for Curve, 1 for Line/Infinite: LaserLineInitialize.cpp:90)
+LaserDataInf	field_6e0	hit_count	3	src/LaserCurveHitRecords.cpp:40 stores the number of built records; LaserCurvePlayerCollision.cpp:19,25 iterates over it
+LaserDataInf	field_6e4	bullet_type	3	src/LaserLineInitialize.cpp:20 stores parameters.type; indexes bullet_style()/bullet_styles (LaserLineInitialize.cpp:25, LaserInfiniteAnimationCallback.cpp:11) and type_to_script; mirrors Bullet::bullet_type. The header comment calling it a family discriminator is wrong (see field_24)
+LaserDataInf	field_6e8	color_index	3	src/LaserLineInitialize.cpp:21 stores parameters.color; indexes BulletColorStyle colors (LaserLineInitialize.cpp:28, LaserInfiniteAnimationCallback.cpp:13) and the Curve script base (LaserCurveAnimationCallback.cpp:8); mirrors Bullet::bullet_color_index
+LaserDataInf	set_field_7c	set_speed	4	src/LaserCommandMethods.cpp:10 writes field_7c (speed); ECL 706 (EnemyStateExecuteOpcode.cpp:1880). Requires set_speed->set_width first
+LaserDataInf	set_speed	set_width	4	src/LaserCommandMethods.cpp:9 writes the +0x78 width member; ECL 707 (EnemyStateExecuteOpcode.cpp:1887)
+LaserDataInf	set_parameter_vector_704	set_infinite_velocity	3	src/LaserCommandMethods.cpp:11-13 writes parameters+0x0c, which is LaserType1Parameters::velocity (static_assert LaserParameters.hpp:153); ECL 705 (EnemyStateExecuteOpcode.cpp:1872) passes an x/y vector; same lane LaserInfiniteInf::set_parameter_velocity writes
+LaserDataInf	set_parameter_field_714	set_infinite_angular_velocity	3	src/LaserCommandMethods.cpp:14-16 writes parameters+0x1c, which is LaserType1Parameters::angular_velocity (static_assert LaserParameters.hpp:157); ECL 709 (EnemyStateExecuteOpcode.cpp:1901)
+LaserDataInf	slot_08	run_commands	3	src/LaserLineRunCommands.cpp:33, LaserCurveRunCommands.cpp:23 and LaserInfiniteRunCommands.cpp:7 implement it as the per-laser command interpreter; called first in each advance pass (LaserLineAdvance.cpp:16)
+LaserDataInf	slot_18	advance	3	src/LaserLineAdvance.cpp:9 and LaserInfiniteAdvance.cpp:11: runs commands, moves/grows the laser and returns 1 when it leaves the screen; update() retires on nonzero (LaserLinearUpdates.cpp:8)
+LaserDataInf	slot_24	release_resources	3	src/LaserCurveLifetime.cpp:10-22 frees path nodes, vertices and point data; base detaches the link (LaserBase.cpp:48); LaserControllerFrame.cpp:23,30,40 calls it immediately before unlink and release
+LaserLineInf	slot_6c	reflect_at_bounds	4	src/LaserLineBoundaryReflection.cpp:15-25: reflects the line endpoint off the screen edges selected by command 4 flags; dispatched for active command bit 6 (LaserLineAdvance.cpp:41)
+LaserType3Parameters	field_20	length	3	src/EnemyStateExecuteOpcode.cpp:1800 takes record position.z; LaserBeamInitialize.cpp:13 copies it into the laser length (field_74)
+LaserType3Parameters	field_24	width	3	src/EnemyStateExecuteOpcode.cpp:1799 takes metadata->field_14, the source every other laser type stores as width (lines 1733, 1764)
+LaserType3Parameters	field_2c	color	3	src/EnemyStateExecuteOpcode.cpp:1796 takes record parameters.color; LaserBeamInitialize.cpp:15 copies it into the color index (field_6e8)
+LaserType3Parameters	field_30	radial_offset	3	src/EnemyStateExecuteOpcode.cpp:1801 takes metadata->radial_spawn_offset, stored as radial_offset by the other laser types (lines 1738, 1773)
+LaserType2Parameters	field_54	trail_mode	3	src/LaserCurveInitialize.cpp:59 copies it into LaserCurveInf::field_1324, which selects trail-following samples over path evaluation
+LaserCurveInf	field_131c	hit_width_scale	4	src/LaserCurveHitRecords.cpp:28 multiplies the hit half-width by it; LaserCurveInitialize.cpp:31-39 picks 1.1f or 0.55f by sprite type
+LaserCurveInf	field_1324	trail_mode	3	src/LaserCurveRebuildSamples.cpp:61,79-84: when nonzero, samples shift down and the head moves by velocity instead of re-evaluating the path; command 31 sets it (LaserCurveRunCommands.cpp:222); split lasers are only spawned when zero (LaserCurveSegmentCancellation.cpp:52)
+LaserCurveInf	field_132c	vertices	3	src/LaserCurveInitialize.cpp:66-76 allocates count*2 sprtVERTEXC; LaserDrawParents.cpp:12,58 draws them; freed in LaserCurveLifetime.cpp:20
+CurveEquationInf	field_08	start_time	3	src/LaserCurvePathAppend.cpp:17 sets it to the append time; LaserCurvePathEvaluate.cpp:10 subtracts it; LaserCurvePathLookup.cpp:11 selects the node with start_time<=t<end_time
+CurveEquationInf	field_0c	end_time	3	src/LaserCurvePathAppend.cpp:16 closes the previous tail at the new node's time; 999999.0f for the open head node (LaserCurveInitialize.cpp:125); LaserCurvePathLookup.cpp:11
+CurveEquationInf	field_10	equation	3	src/LaserCurvePathEvaluate.cpp:11 switches on it: 0 linear, 1 accelerated, 2 stepwise turning
+CurveEquationInf	vector_14	direction	3	src/LaserCurveInitialize.cpp:120 sets polar(angle,1.0f); LaserCurvePathEvaluate.cpp:13 scales it by elapsed time and speed
+CurveEquationInf	vector_20	origin	3	src/LaserCurveInitialize.cpp:124 stores the laser position; every equation in LaserCurvePathEvaluate.cpp:13,19,25,40 starts from it
+CurveEquationInf	angle_2c	angle	3	src/LaserCurveInitialize.cpp:119 stores the laser angle; returned as direction in LaserCurvePathEvaluate.cpp:15 and used as the initial heading at :30,:43
+CurveEquationInf	field_30	speed	3	src/LaserCurveInitialize.cpp:118 stores the laser speed; returned as speed in LaserCurvePathEvaluate.cpp:14 and used as the initial magnitude at :44
+CurveEquationInf	field_34	acceleration	3	src/LaserCurvePathEvaluate.cpp:19-22 adds field_34*time to the speed; :31 polar acceleration; :48 adds it per step
+LaserHitDataInf	vector_00	center	3	src/LaserLineHitRecords.cpp:20 stores the segment midpoint; LaserLinePlayerCollision.cpp:23-25 uses it as the collision rectangle center
+LaserHitDataInf	vector_18	size	3	src/LaserLineHitRecords.cpp:28-29 stores x=length, y=half width; LaserLinePlayerCollision.cpp:25 and LaserCurvePlayerCollision.cpp:28 pass them as the rectangle extents
+LaserHitDataInf	field_24	angle	3	src/LaserLineHitRecords.cpp:21 and LaserCurveHitRecords.cpp:29 store the segment direction; LaserLinePlayerCollision.cpp:25 passes it as the rectangle angle
+LaserHitDataInf	field_2c	speed	3	src/LaserLineHitRecords.cpp:27 stores field_7c (laser speed), LaserCurveHitRecords.cpp:34 the point speed, Infinite stores 0 (LaserInfiniteHitRecords.cpp:28); no reader in reconstructed code
+LaserInf	field_4c	hit_weight	3	src/LaserLineRectangleHits.cpp:66-83 (also Curve:72, Infinite:75) adds a per-segment weight scaled by laser speed and width for each rectangle hit
+HitInf	value_20	radius_growth	4	src/DamageRegion.cpp:111 adds it to radius_a every frame; configure_circle sets it (DamageRegion.cpp:94)
+HitInf	value_90	shot_id	3	src/DamageQueryProtocol.cpp:40 looks up the player shot with it (player_shot()); set from the shot identifier state_14 in PlayerShotInitialize.cpp:135
+HitInf	value_98	accumulated_damage	4	src/HitCtrlDamageQuery.cpp:85 adds each applied damage; compared to value_9c at :79; read through ReimuDamageRegionView::accumulated_damage (ReimuBombNativeViews.cpp:12)
+HitInf	value_9c	damage_limit	4	src/HitCtrlDamageQuery.cpp:78-81 retires the region once accumulated damage reaches it; 9999999 means unlimited (DamageRegion.cpp:77)
+HitInf	value_a0	hit_interval	4	src/HitCtrlDamageQuery.cpp:56 applies damage only when timer.every(value_a0); default 1 (DamageRegion.cpp:78); shots set 1-4 (PlayerShotSpreadInitialization.cpp:17)
+HitInf	value_b4	callback_index	3	src/HitCtrlDamageQuery.cpp:86-88 indexes damage_callbacks[] (HitCtrlDamageQuery.cpp:33) when nonzero; reset to 0 by configure_* (DamageRegion.cpp:79)
+HitInf	value_bc	view_index	3	src/DamageRegionLifetime.cpp:5 select_context stores the context index and resolves session.context(value_bc), as LaserInf::view_index does (LaserParameters.cpp:98)
+HitInf	set_value_90	set_shot_id	3	src/PlayerShotInitializationHelpers.cpp:43 writes value_90; PlayerShotInitialize.cpp:135 passes the shot identifier
+HitInf	set_value_9c	set_damage_limit	4	src/StoneYellowFirstOptions.cpp:13 writes value_9c; StoneYellowFirstOptions.inc:14 passes 9999999
+HitInf	set_value_a0	set_hit_interval	4	src/PlayerShotHitInterfaces.cpp:4 writes value_a0; shots pass 1-4 frame intervals
+HitInf	set_value_b4	set_callback_index	3	src/PlayerShotInitializationHelpers.cpp:42 writes value_b4; PlayerShotInitialize.cpp:134 selects callback 1 (apply_shot_hit)
+FrontInf	handles_10	life_icon_handles	5	src/FrontEnable.cpp:43 spawns front scripts 32+i whose SprtInf pointers fill progress_handles_50 (life icons, see below)
+FrontInf	progress_handles_50	life_icons	5	src/HudGaugeProgress.cpp:14-34 lays out 7 icons from (count,pieces,max); fed by PlayerRecord::advance_progress_b8/tick_progress_c0 (PlayerRecordItemProgress.cpp:48,73), the extend path with sound 0x11
+FrontInf	handles_2c	bomb_icon_handles	5	src/FrontEnable.cpp:46 spawns front scripts 40+i whose SprtInf pointers fill progress_handles_6c (bomb icons)
+FrontInf	progress_handles_6c	bomb_icons	5	src/HudGaugeProgress.cpp:35-57; refreshed by PlayerRecord::consume_bomb (BombControllerStart.cpp:35) and bomb-piece ticks (PlayerRecordItemProgress.cpp:20)
+FrontInf	update_progress_handles_50	update_life_icons	5	src/HudGaugeProgress.cpp:14; callers pass the PlayerRecord life count, life pieces and life cap (PlayerRecordItemProgress.cpp:48)
+FrontInf	update_progress_handles_6c	update_bomb_icons	5	src/HudGaugeProgress.cpp:35; consume_bomb calls it after decrementing the bomb count (BombControllerStart.cpp:28-36)
+FrontInf	handles_48	timer_digit_handles	5	src/FrontEnable.cpp:49-50 spawns two ascii scripts whose SprtInf pointers fill animations_88 (boss timer digits)
+FrontInf	animations_88	timer_digits	5	src/FrontFrame.cpp:114-115 show field_1c4/10 and %10 digit sprites; warning interrupts and sounds below 5/2 seconds (FrontFrame.cpp:101-110); FrontDraw.cpp:167 positions the hundredths text from slot 0
+FrontInf	field_1c4	timer_seconds	4	src/FrontPhaseTime.cpp:5 stores min(seconds,99); -1 hides the timer (FrontStageLoading.cpp:38, FrontDraw.cpp:163); drives the digit sprites (FrontFrame.cpp:114)
+FrontInf	field_1c8	timer_hundredths	4	src/FrontPhaseTime.cpp:6 stores the hundredths; FrontDraw.cpp:176 renders it with %.2d
+FrontInf	field_1cc	shown_timer_seconds	4	src/FrontFrame.cpp:100-117 compares with field_1c4 to trigger tick sounds and digit updates, then stores field_1c4
+FrontInf	handle_90	enemy_marker_handle	5	src/FrontFrame.cpp:233-275 places the front script 100 sprite under the boss x at the screen bottom (y=960), fades it near the player and interrupts it at phase-health thresholds
+FrontInf	handle_cc	boss_profile_marker	5	src/FrontProfileMarker.cpp:9-24 ensure_boss_profile_marker spawns it from the stage profile_marker script; retired when boss 0 disappears (FrontFrame.cpp:138)
+FrontInf	handle_104	dialogue_marker_handle	5	src/DialogueFrameAccess.cpp:54 spawn_dialogue_marker stores front script 48; cleared by clear_handle_104 (FrontEnable.cpp:29-33)
+FrontInf	clear_handle_104	clear_dialogue_marker	5	src/FrontEnable.cpp:29-33 cancels and clears handle_104 (the dialogue marker)
+FrontInf	handles_94	bonus_digit_handles	5	src/CardHudResult1522.cpp:26-47: eight capture-bonus digit sprites (0xEF+digit) plus two separators shown for >=1,000,000 and >=1,000
+FrontInf	handles_bc	result_banner_handles	5	src/CardHudResult1522.cpp:21-75 spawns spell result banners (front 0x31 bonus, 0x32 failed, 0x33-0x36); mode 3 is the high-score banner from FrontScoreAdvance.cpp:29
+FrontInf	handle_114	spell_time_handle	5	src/CardHudResult1522.cpp:50,58 spawns front script 0x54 with each spell result; FrontDraw.cpp:25-58 renders the spell time and saved time with its alpha
+FrontInf	field_138	spell_time_visible	4	src/CardHudResult1522.cpp:49,57 set it with the result; FrontDraw.cpp:23-30 draws the spell time only while set and clears it when handle_114 is gone
+FrontInf	field_160	displayed_score	5	src/FrontScoreAdvance.cpp:9-20 rolls it toward session.current_score(); FrontDraw.cpp:86 renders it; snapshot_score copies the live score (PauseMenuAccess.cpp:22)
+FrontInf	field_168	score_roll_step	4	src/FrontScoreAdvance.cpp:12-20: per-frame increment, at least 1/32 of the remaining difference, capped at 0x8d55e
+FrontInf	field_150	secondary_draw_node	3	src/FrontCreation.cpp:42 registers draw_secondary as this funcChainInf node; enabled in FrontEnable.cpp:38, removed in FrontDestruction.cpp:28; mirrors ItemInf::second_draw_node
+FrontInf	timer_140	stage_timer	3	src/FrontFrame.cpp:281 increments it every update; reset in load_stage_resources (FrontStageLoading.cpp:36)
+FrontInf	field_180	boss_icon_count	3	src/FrontFrame.cpp:216-225 keeps handles_d0[i] spawned (front 0x3a+i) for i<field_180, up to 10; set by boss ECL opcode 534 (EnemyStateExecuteOpcode.cpp:1983-1985); cleared on enable/transition
+FrontInf	handles_d0	boss_icon_handles	5	src/FrontFrame.cpp:218-223 spawns/cancels front scripts 0x3a+i to show field_180 icons
+FrontInf	set_field_180	set_boss_icon_count	3	src/HudGauge.cpp:52 writes field_180; called by ECL opcode 534 (EnemyStateExecuteOpcode.cpp:1985)
+FrontBossPanel	field_00	displayed_health	5	src/FrontFrame.cpp:152-155 eases it toward field_04 by 0.025 per frame; rotates the gauge sprite (FrontFrame.cpp:168) and hides markers above it
+FrontBossPanel	field_04	health_fraction	4	src/FrontFrame.cpp:151 stores current health / initial health
+FrontBossPanel	field_08	health	3	src/FrontFrame.cpp:150 stores the boss's current health as an integer
+FrontBossPanel	field_4c	handles_spawned	3	src/FrontFrame.cpp:156-164 spawns the 7 panel handles once and sets it; cleared after retiring them (FrontFrame.cpp:134-136, FrontEnable.cpp:89-91)
+FrontBossPanel	field_50	faded_near_player	4	src/FrontFrame.cpp:197-212 set when the player comes within 80 units of the boss (handles faded with mode 3), cleared beyond 96 units
+FrontFlags	field_1	enemy_marker_level	4	src/FrontFrame.cpp:236-268 steps 0-3 as boss phase health falls below thresholds, interrupting the enemy marker 7/8/9 and resetting with 10
+FrontFlags	field_9	timer_digits_state	4	src/FrontFrame.cpp:70-94: 0 shown, 1 hidden because the player is near the top edge, 2 disabled (restart animation on return)
+SmallScoreInf	animation_1c	digit_animation	5	src/ItemRewardPopupRuntime.cpp:81-105 reuses it to draw each popup digit (sprites 289/300/310 + digit) at the entry position; initialized in :139
+CardInf	elapsed_4887d0	bonus_grace_elapsed	4	src/CardCaptureTimeout35.cpp:6-8 returns age.at_least(60); CardCaptureRefresh123.cpp:8-11 voids the bonus when a bomb happens after it
+CardInf	update_486f60	update	3	src/CardTickBoss875.cpp:22 per-frame card tick; registered through CardCallbackBridges13.cpp:9 as the update callback
+CardInf	draw_487590	draw	3	src/CardDrawBoss797.cpp:21 card HUD draw; registered through CardCallbackBridges13.cpp:12 as the draw callback

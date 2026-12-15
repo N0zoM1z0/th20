@@ -1,0 +1,275 @@
+class	old	new	rung	evidence
+PlayerRecord	field_08	character	4	src/PlayerInitialize.cpp:63 builds pl{:02}.anm from it; src/BombControllerStart.cpp:18 indexes bomb_factories; src/TitleInf.cpp:1032 player_full_names[field_08]
+PlayerRecord	field_0c	main_stone	4	src/WeaponStoneConfiguration.cpp:46 configure_main_weapon stores the resolved main stone choice; src/StoneMenuUpdate.cpp:172 stone color table index
+PlayerRecord	field_10	focused_stone	4	src/WeaponStoneConfiguration.cpp:74 configure_focused_weapon stores resolved choice; src/PlayerDamageCap.cpp:13 focused damage cap row
+PlayerRecord	field_14	unfocused_stone	4	src/WeaponStoneConfiguration.cpp:60 configure_unfocused_weapon stores resolved choice; src/PlayerDamageCap.cpp:14 unfocused damage cap row
+PlayerRecord	field_18	passive_stone	4	src/WeaponStoneConfiguration.cpp:88 configure_passive_weapon stores resolved choice (role 3)
+PlayerRecord	field_1c	main_stone_choice	4	src/GameControllerLoading.cpp:82 loaded from configuration_choice(0,character); src/WeaponStoneConfiguration.cpp:37 feeds configure_main_weapon; replay summary shot[0]
+PlayerRecord	field_20	focused_stone_choice	4	src/GameControllerLoading.cpp:86 configuration_choice(2,..); src/WeaponStoneConfiguration.cpp:39 feeds configure_focused_weapon (choice 8 = copy main)
+PlayerRecord	field_24	unfocused_stone_choice	4	src/GameControllerLoading.cpp:84 configuration_choice(1,..); src/WeaponStoneConfiguration.cpp:38 feeds configure_unfocused_weapon
+PlayerRecord	field_28	passive_stone_choice	4	src/GameControllerLoading.cpp:88 configuration_choice(3,..); src/WeaponStoneConfiguration.cpp:40 feeds configure_passive_weapon
+PlayerRecord	field_2c	main_component_state	3	src/WeaponStoneActivation.cpp:16 component 0 slot of set_component_state restored from replay; read by component_state(0) for replay summary/menu markers
+PlayerRecord	field_2d	focused_uses_main_stone	4	src/WeaponStoneConfiguration.cpp:72 set to 1 when focused choice is 8 and resolves to the main stone
+PlayerRecord	field_2e	unfocused_uses_main_stone	4	src/WeaponStoneConfiguration.cpp:58 set to 1 when unfocused choice is 8 and resolves to the main stone
+PlayerRecord	field_2f	passive_uses_main_stone	4	src/WeaponStoneConfiguration.cpp:86 set when passive choice is 8; src/WeaponStoneItemDrop.cpp:16 and src/StoneRed.cpp:37 change passive strength when set
+PlayerRecord	field_30	power	4	src/ItemRewardHelpers.cpp:17 power item adds to it; src/FrontDraw.cpp:128 HUD shows it divided by power_per_level; src/PlayerStateFrame4043.cpp:112 death consumes it
+PlayerRecord	field_34	max_power	4	src/PlayerInitialize.cpp:94 set to level_count*per_level; src/PlayerRecordItemUpdateAccessors.cpp:25 add caps at it and reports full power; src/FrontDraw.cpp:132 HUD denominator
+PlayerRecord	field_38	power_per_level	4	src/PlayerInitialize.cpp:95 set from shot_data per-level word (100); src/PlayerRecordOptionCounts.cpp:15 option count = power/field_38
+PlayerRecord	field_3c	point_items_collected	4	src/ItemRewardHelpers.cpp:43 incremented once per point-item award (score from point_item_value and collection line)
+PlayerRecord	field_40	point_item_value	4	src/ItemRewardHelpers.cpp:26 base score of point item; clamp 10000..1000000; full value at collection line
+PlayerRecord	field_44	point_value_bonus	4	src/ItemRewardHelpers.cpp:27 scales point item value by field_44/field_48; src/PlayerGrazeFeedback.cpp:42 and src/ItemInfUpdateMain.cpp:168 increment it; src/FrontDraw.cpp:146 HUD shows ratio
+PlayerRecord	field_48	point_value_bonus_scale	3	src/ItemRewardHelpers.cpp:28 divisor of point_value_bonus; src/FrontDraw.cpp:146 HUD fixed-point divisor; clamp 5000..10000
+PlayerRecord	field_4c	weapon_gauge	4	src/WeaponStoneItemDrop.cpp:29 item pickups add to it; reaching weapon_gauge_max calls complete_item_progress; src/StoneMenuUpdate.cpp:274 gauge fill fraction
+PlayerRecord	field_50	weapon_gauge_max	4	src/WeaponStoneStageReset.cpp:44 per-main-stone gauge size table; src/WeaponStoneItemDrop.cpp:23 completion threshold
+PlayerRecord	field_54	weapon_phase_length	4	src/WeaponBehavior.cpp:16 phase duration = field_54*1200/100 frames; src/WeaponStoneStageReset.cpp:40 per-main-stone table
+PlayerRecord	field_58	unread_58	2	src/PlayerRecord.cpp:32 constructor-cleared only; no reader or setter in src
+PlayerRecord	field_5c	stone_gauge	4	src/StoneEnemyUpdate.cpp:51 stone enemy spawns when it reaches stone_gauge_threshold; src/ItemInfUpdateMain.cpp:171 item pickups add; src/BombControllerStart.cpp:24 bomb subtracts 200
+PlayerRecord	field_60	stone_gauge_threshold	4	src/StoneEnemyUpdate.cpp:51 spawn threshold for stone_gauge; src/WeaponStoneStageReset.cpp:48 per-stage table; src/StoneMenuUpdate.cpp:260 gauge length vs 5000 limit
+PlayerRecord	field_64	red_stone_charge	4	src/StoneEnemyUpdate.cpp:72 highest charge selects red stone enemy; src/ItemInfUpdateMain.cpp:172 red item adds 10; reaching 1000 sets pending color 0 (src/PlayerRecord.cpp:293)
+PlayerRecord	field_68	blue_stone_charge	4	src/StoneEnemyUpdate.cpp:77 selects blue stone enemy; src/PlayerRecord.cpp:301 reaching 1000 sets pending color 1
+PlayerRecord	field_6c	yellow_stone_charge	4	src/StoneEnemyUpdate.cpp:82 selects yellow stone enemy; src/PlayerRecord.cpp:309 reaching 1000 sets pending color 2
+PlayerRecord	field_70	green_stone_charge	4	src/StoneEnemyUpdate.cpp:87 selects green stone enemy; src/PlayerRecord.cpp:317 reaching 1000 sets pending color 3
+PlayerRecord	field_74	red_stone_level	4	src/StoneAttackInitialize.cpp:107 +1 on red stone enemy defeat; src/PlayerDeathProtocol.cpp:91 -3 on death; returned by stone_level_red() for stone health/script choice
+PlayerRecord	field_78	blue_stone_level	4	src/StoneAttackInitialize.cpp:108 +1 on blue stone defeat; src/PlayerDeathProtocol.cpp:92 -3 on death; stone_level_blue()
+PlayerRecord	field_7c	yellow_stone_level	4	src/StoneAttackInitialize.cpp:109 +1 on yellow stone defeat; src/PlayerDeathProtocol.cpp:93 -3 on death; stone_level_yellow()
+PlayerRecord	field_80	green_stone_level	4	src/StoneAttackInitialize.cpp:110 +1 on green stone defeat; src/PlayerDeathProtocol.cpp:94 -3 on death; stone_level_green()
+PlayerRecord	field_84	red_stones_summoned	4	src/StoneAttackInitialize.cpp:97 add_stone_red(1) per red stone enemy created; src/StageClear.cpp:221 printed as red level line
+PlayerRecord	field_88	blue_stones_summoned	4	src/StoneAttackInitialize.cpp:97 add_stone_blue per blue stone created; src/StageClear.cpp:223 stage clear line
+PlayerRecord	field_8c	yellow_stones_summoned	4	src/StoneAttackInitialize.cpp:97 add_stone_yellow per yellow stone created; src/StageClear.cpp:225 stage clear line
+PlayerRecord	field_90	green_stones_summoned	4	src/StoneAttackInitialize.cpp:97 add_stone_green per green stone created; src/StageClear.cpp:227 stage clear line
+PlayerRecord	field_94	stones_summoned	4	src/StoneAttackInitialize.cpp:102 add_stone_total(1) per stone enemy; src/StoneAttackInitialize.cpp:62 total%3 picks pattern variant
+PlayerRecord	field_98	pending_stone_color	4	src/PlayerRecord.cpp:293 set to color when that charge first fills; src/StoneEnemyUpdate.cpp:55 forces next stone enemy color then resets to -1
+PlayerRecord	field_9c	focused_shot_damage_bonus	4	src/PlayerShotInitialize.cpp:39 percent added to focused option-shot damage; src/StoneRed.cpp:38 red passive sets 7/12
+PlayerRecord	field_a0	unfocused_shot_damage_bonus	4	src/PlayerShotInitialize.cpp:41 percent added to unfocused option-shot damage; src/StoneBlueFirstBehavior.inc:23 blue passive sets 7/12
+PlayerRecord	field_a4	item_gauge_bonus_enabled	4	src/StoneRed.cpp:50 red-2 passive sets 1; src/WeaponStoneItemDrop.cpp:17 enables extra weapon gauge every N items
+PlayerRecord	field_a5	item_drop_bonus_enabled	4	src/StoneBlueSecondBehavior.inc:16 blue-2 passive sets 1; src/ItemSpawn.cpp:22 enables periodic extra item spawn
+PlayerRecord	field_a8	weapon_phase_bonus	4	src/StoneGreenSecondBehavior.inc:23 green-2 passive sets 10/15; src/WeaponBehavior.cpp:17 percent added to weapon phase duration
+PlayerRecord	field_ac	enemy_damage_bonus_percent	4	src/StoneGreenSecondBehavior.inc:17 green-2 passive sets 20/30; src/EnemyDamageFrame.cpp:92 percent added to damage dealt to enemies
+PlayerRecord	field_b0	graze_passive_enabled	4	src/StoneYellowFirstBehavior.inc:51 yellow passive sets 1; src/BulletCollision.cpp:91 gates graze passive counter
+PlayerRecord	field_b4	graze_passive_counter	4	src/BulletCollision.cpp:92 +1 per graze; above 22 triggers passive weapon and is reseeded randomly (line 98)
+PlayerRecord	field_b8	lives	4	src/PlayerDeathProtocol.cpp:89 -1 on death; src/PlayerStateFrame4043.cpp:135 below 0 opens game over result; src/PauseInfMenu.cpp:547 continue resets to 2
+PlayerRecord	field_bc	max_lives	4	src/PlayerRecordItemProgress.cpp:43 caps lives; src/GameControllerLoading.cpp:135 set to 7; HUD life slot count
+PlayerRecord	field_c0	life_pieces	4	src/PlayerRecordItemProgress.cpp:58 life piece item adds; wraps at threshold into an extend; src/FrontDraw.cpp:100 shown as pieces/threshold
+PlayerRecord	field_c4	extend_count	4	src/PlayerRecordItemProgress.cpp:84 incremented per extend; src/PlayerRecordItemProgress.cpp:61 indexes the piece threshold table
+PlayerRecord	field_c8	miss_count	4	src/PlayerDeathProtocol.cpp:90 +1 in enter_death_state; clamp 0..999
+PlayerRecord	field_cc	bombs	4	src/BombControllerStart.cpp:29 consume_bomb decrements; src/BombControllerCanStart.cpp:9 bomb allowed when >0; src/PlayerStateFrame4043.cpp:148 refill on respawn
+PlayerRecord	field_d0	bomb_pieces	4	src/PlayerRecordItemProgress.cpp:28 bomb piece item adds; 3 pieces give a bomb; src/FrontDraw.cpp:112 shown as N/3
+PlayerRecord	field_d4	default_bombs	4	src/PlayerStateFrame4043.cpp:149 respawn refills bombs to this when below 2; src/SessionLoadState.cpp:15 initial bombs; clamp 2..10
+PlayerRecord	field_d8	max_bombs	4	src/PlayerStateNativeAccessors.cpp:64 caps bombs; src/GameControllerLoading.cpp:136 set to 7; HUD bomb slot count
+PlayerRecord	field_dc	phase_bonus_declared	3	src/EnemyStateExecuteOpcode.cpp:1024 ECL 500/563 add the enemy bonus value when declared; clamp 0..999999
+PlayerRecord	field_e0	phase_bonus_earned	3	src/EnemyStateExecuteOpcode.cpp:1051 and src/EnemyPhaseTransitions.cpp:59 add the declared bonus when the session counter is unchanged at phase end
+PlayerRecord	field_e4	graze_count	4	src/PlayerGrazeFeedback.cpp:23 record_bullet_graze adds 1; reset at game start src/GameControllerLoading.cpp:126; clamp 0..99999999
+PlayerRecord	field_e8	hitbox_scale_percent	4	src/PlayerCollisionCircle.cpp:37 and src/PlayerRotatedCollision.cpp:26 scale the player hit radius by field/100
+PlayerRecord	field_ec	record_index	3	src/SessionLoadState.cpp:10 reset_for_load stores the table slot index (0/1); no reader
+PlayerRecord	set_field_08	set_character	4	src/Session.cpp:87 Session::set_player_field_08 forwards the selected character
+PlayerRecord	field_08_value	character_value	4	src/SessionPrimaryRecord.cpp:5 getter for character; src/BombControllerStart.cpp:18 bomb factory index
+PlayerRecord	set_field_0c	set_main_stone	4	src/WeaponStoneConfiguration.cpp:46 store resolved main stone
+PlayerRecord	field_0c_value	main_stone_value	4	src/ItemLifecycleAccess.cpp:58 getter; src/EnemyReadInteger.cpp:181 ECL var -9880 main stone color
+PlayerRecord	set_field_10	set_focused_stone	4	src/WeaponStoneConfiguration.cpp:74 store resolved focused stone
+PlayerRecord	field_10_value	focused_stone_value	4	src/PlayerDamageCap.cpp:11 focused damage cap row
+PlayerRecord	set_field_14	set_unfocused_stone	4	src/WeaponStoneConfiguration.cpp:60 store resolved unfocused stone
+PlayerRecord	field_14_value	unfocused_stone_value	4	src/PlayerDamageCap.cpp:14 unfocused damage cap row
+PlayerRecord	set_field_18	set_passive_stone	4	src/WeaponStoneConfiguration.cpp:88 store resolved passive stone
+PlayerRecord	field_18_value	passive_stone_value	4	src/ItemLifecycleAccess.cpp:52 starting_configuration(3)
+PlayerRecord	set_field_1c	set_main_stone_choice	4	src/GameControllerLoading.cpp:82 load configured main choice
+PlayerRecord	field_1c_value	main_stone_choice_value	4	src/WeaponStoneConfiguration.cpp:37 feeds configure_main_weapon
+PlayerRecord	set_field_20	set_focused_stone_choice	4	src/GameControllerLoading.cpp:86 load configured focused choice
+PlayerRecord	field_20_value	focused_stone_choice_value	4	src/WeaponStoneConfiguration.cpp:39 feeds configure_focused_weapon
+PlayerRecord	set_field_24	set_unfocused_stone_choice	4	src/GameControllerLoading.cpp:84 load configured unfocused choice
+PlayerRecord	field_24_value	unfocused_stone_choice_value	4	src/WeaponStoneConfiguration.cpp:38 feeds configure_unfocused_weapon
+PlayerRecord	set_field_28	set_passive_stone_choice	4	src/GameControllerLoading.cpp:88 load configured passive choice
+PlayerRecord	field_28_value	passive_stone_choice_value	4	src/WeaponStoneConfiguration.cpp:40 feeds configure_passive_weapon
+PlayerRecord	set_field_2c	set_main_component_state	3	src/WeaponStoneActivation.cpp:16 component 0 of set_component_state
+PlayerRecord	field_2c_value	main_component_state_value	3	src/WeaponStoneActivation.cpp:29 component 0 of component_state
+PlayerRecord	set_field_2d	set_focused_uses_main_stone	4	src/WeaponStoneConfiguration.cpp:72 set when focused choice 8 resolves to main
+PlayerRecord	field_2d_value	focused_uses_main_stone_value	4	src/WeaponStoneActivation.cpp:31 component 2 state
+PlayerRecord	set_field_2e	set_unfocused_uses_main_stone	4	src/WeaponStoneConfiguration.cpp:58 set when unfocused choice 8 resolves to main
+PlayerRecord	field_2e_value	unfocused_uses_main_stone_value	4	src/WeaponStoneActivation.cpp:30 component 1 state
+PlayerRecord	set_field_2f	set_passive_uses_main_stone	4	src/WeaponStoneConfiguration.cpp:86 set when passive choice 8 resolves to main
+PlayerRecord	field_2f_value	passive_uses_main_stone_value	4	src/WeaponStoneItemDrop.cpp:16 doubled passive changes item interval
+PlayerRecord	set_field_30	set_power	4	src/GameControllerLoading.cpp:156 starting power at game start
+PlayerRecord	add_field_30_and_check	add_power_and_check_level	4	src/ItemRewardHelpers.cpp:63 power item; returns whether a power level boundary was crossed (option rebuild)
+PlayerRecord	set_field_34	set_max_power	4	src/PlayerInitialize.cpp:94 level_count*per_level
+PlayerRecord	set_field_38	set_power_per_level	4	src/PlayerInitialize.cpp:95 shot_data per-level power
+PlayerRecord	set_field_3c	set_point_items_collected	4	src/SessionLoadState.cpp:30 reset to 0
+PlayerRecord	add_field_3c_clamped	add_point_items_collected	4	src/ItemRewardHelpers.cpp:43 +1 per point item
+PlayerRecord	set_field_40	set_point_item_value	4	src/SessionLoadState.cpp:31 reset to 10000
+PlayerRecord	clamped_field_40	clamped_point_item_value	4	src/ItemRewardHelpers.cpp:26 point item base score
+PlayerRecord	set_field_44	set_point_value_bonus	4	src/SessionLoadState.cpp:29 reset to 0
+PlayerRecord	add_field_44	add_point_value_bonus	4	src/PlayerGrazeFeedback.cpp:42 graze adds 10/50
+PlayerRecord	clamped_field_44	clamped_point_value_bonus	4	src/FrontDraw.cpp:146 HUD value display
+PlayerRecord	set_field_48	set_point_value_bonus_scale	3	src/SessionLoadState.cpp:32 reset to 5000
+PlayerRecord	clamped_field_48	clamped_point_value_bonus_scale	3	src/ItemRewardHelpers.cpp:28 bonus divisor
+PlayerRecord	set_field_4c	set_weapon_gauge	4	src/WeaponStoneItemDrop.cpp:25 clamp to max on completion
+PlayerRecord	clamped_field_4c	clamped_weapon_gauge	4	src/WeaponStoneItemDrop.cpp:23 completion check
+PlayerRecord	add_field_4c_clamped	add_weapon_gauge	4	src/WeaponStoneItemDrop.cpp:29 item pickup adds
+PlayerRecord	set_field_50	set_weapon_gauge_max	4	src/WeaponStoneStageReset.cpp:44 per-main-stone size
+PlayerRecord	clamped_field_50	clamped_weapon_gauge_max	4	src/WeaponStoneItemDrop.cpp:23 completion threshold
+PlayerRecord	set_field_54	set_weapon_phase_length	4	src/WeaponStoneStageReset.cpp:40 per-main-stone length
+PlayerRecord	clamped_field_54	clamped_weapon_phase_length	4	src/WeaponBehavior.cpp:16 phase duration
+PlayerRecord	set_field_5c	set_stone_gauge	4	src/StoneEnemyUpdate.cpp:128 gauge drains while stone enemy is active
+PlayerRecord	add_field_5c	add_stone_gauge	4	src/ItemInfUpdateMain.cpp:171 item pickup adds 1
+PlayerRecord	clamped_field_5c	clamped_stone_gauge	4	src/StoneEnemyUpdate.cpp:51 spawn check
+PlayerRecord	set_field_60	set_stone_gauge_threshold	4	src/WeaponStoneStageReset.cpp:48 per-stage threshold
+PlayerRecord	clamped_field_60	clamped_stone_gauge_threshold	4	src/StoneEnemyUpdate.cpp:51 spawn threshold
+PlayerRecord	set_field_64	set_red_stone_charge	4	src/StoneEnemyUpdate.cpp:99 cleared after red stone spawn
+PlayerRecord	add_field_64	add_red_stone_charge	4	src/ItemInfUpdateMain.cpp:172 red item adds 10
+PlayerRecord	clamped_field_64	clamped_red_stone_charge	4	src/StoneEnemyUpdate.cpp:72 color selection
+PlayerRecord	set_field_68	set_blue_stone_charge	4	src/StoneEnemyUpdate.cpp:100 cleared after blue stone spawn
+PlayerRecord	add_field_68	add_blue_stone_charge	4	src/ItemInfUpdateMain.cpp:182 blue item adds 10
+PlayerRecord	clamped_field_68	clamped_blue_stone_charge	4	src/StoneEnemyUpdate.cpp:77 color selection
+PlayerRecord	set_field_6c	set_yellow_stone_charge	4	src/StoneEnemyUpdate.cpp:101 cleared after yellow stone spawn
+PlayerRecord	add_field_6c	add_yellow_stone_charge	4	src/ItemInfUpdateMain.cpp:192 yellow item adds 10
+PlayerRecord	clamped_field_6c	clamped_yellow_stone_charge	4	src/StoneEnemyUpdate.cpp:82 color selection
+PlayerRecord	set_field_70	set_green_stone_charge	4	src/StoneEnemyUpdate.cpp:102 cleared after green stone spawn
+PlayerRecord	add_field_70	add_green_stone_charge	4	src/ItemInfUpdateMain.cpp:202 green item adds 10
+PlayerRecord	clamped_field_70	clamped_green_stone_charge	4	src/StoneEnemyUpdate.cpp:87 color selection
+PlayerRecord	set_field_74	set_red_stone_level	4	src/SessionLoadState.cpp:40 reset to 0
+PlayerRecord	add_field_74_clamped	add_red_stone_level	4	src/StoneAttackInitialize.cpp:107 +1 on defeat
+PlayerRecord	set_field_78	set_blue_stone_level	4	src/SessionLoadState.cpp:41 reset to 0
+PlayerRecord	add_field_78_clamped	add_blue_stone_level	4	src/StoneAttackInitialize.cpp:108 +1 on defeat
+PlayerRecord	set_field_7c	set_yellow_stone_level	4	src/SessionLoadState.cpp:42 reset to 0
+PlayerRecord	add_field_7c_clamped	add_yellow_stone_level	4	src/StoneAttackInitialize.cpp:109 +1 on defeat
+PlayerRecord	set_field_80	set_green_stone_level	4	src/SessionLoadState.cpp:43 reset to 0
+PlayerRecord	add_field_80_clamped	add_green_stone_level	4	src/StoneAttackInitialize.cpp:110 +1 on defeat
+PlayerRecord	set_field_84	set_red_stones_summoned	4	src/SessionLoadState.cpp:44 reset to 0
+PlayerRecord	set_field_88	set_blue_stones_summoned	4	src/SessionLoadState.cpp:45 reset to 0
+PlayerRecord	set_field_8c	set_yellow_stones_summoned	4	src/SessionLoadState.cpp:46 reset to 0
+PlayerRecord	set_field_90	set_green_stones_summoned	4	src/SessionLoadState.cpp:47 reset to 0
+PlayerRecord	set_field_94	set_stones_summoned	4	src/SessionLoadState.cpp:48 reset to 0
+PlayerRecord	set_field_9c	set_focused_shot_damage_bonus	4	src/StoneRed.cpp:38 red passive
+PlayerRecord	clamped_field_9c	clamped_focused_shot_damage_bonus	4	src/PlayerShotInitialize.cpp:39 focused damage percent
+PlayerRecord	set_field_a0	set_unfocused_shot_damage_bonus	4	src/StoneBlueFirstBehavior.inc:23 blue passive
+PlayerRecord	clamped_field_a0	clamped_unfocused_shot_damage_bonus	4	src/PlayerShotInitialize.cpp:41 unfocused damage percent
+PlayerRecord	set_field_a4	set_item_gauge_bonus_enabled	4	src/StoneRed.cpp:50 red-2 passive
+PlayerRecord	field_a4_value	item_gauge_bonus_enabled_value	4	src/WeaponStoneItemDrop.cpp:17 gate
+PlayerRecord	set_field_a5	set_item_drop_bonus_enabled	4	src/StoneBlueSecondBehavior.inc:16 blue-2 passive
+PlayerRecord	field_a5_value	item_drop_bonus_enabled_value	4	src/ItemSpawn.cpp:22 gate
+PlayerRecord	set_field_a8	set_weapon_phase_bonus	4	src/StoneGreenSecondBehavior.inc:23 green-2 passive
+PlayerRecord	set_field_ac	set_enemy_damage_bonus	4	src/StoneGreenSecondBehavior.inc:17 green-2 passive; getter is enemy_damage_bonus()
+PlayerRecord	set_field_b0	set_graze_passive_enabled	4	src/StoneYellowFirstBehavior.inc:51 yellow passive; getter is graze_enabled()
+PlayerRecord	set_field_b8	set_lives	4	src/PauseInfMenu.cpp:547 continue sets 2
+PlayerRecord	clamped_field_b8	clamped_lives	4	src/PlayerStateFrame4043.cpp:135 game-over check
+PlayerRecord	advance_progress_b8	add_lives	4	src/PlayerDeathProtocol.cpp:89 death passes -1; caps at max_lives and updates life HUD
+PlayerRecord	set_field_bc	set_max_lives	4	src/GameControllerLoading.cpp:135 set to 7
+PlayerRecord	clamped_field_bc	clamped_max_lives	4	src/FrontEnable.cpp:58 HUD slot count
+PlayerRecord	set_field_c0	set_life_pieces	4	src/PauseInfMenu.cpp:548 continue clears
+PlayerRecord	clamped_field_c0	clamped_life_pieces	4	src/FrontDraw.cpp:100 HUD pieces
+PlayerRecord	tick_progress_c0	add_life_pieces	4	src/ItemInfUpdateMain.cpp:159 life piece item
+PlayerRecord	set_field_c4	set_extend_count	4	src/SessionLoadState.cpp:18 reset to 0
+PlayerRecord	clamped_field_c4	clamped_extend_count	4	src/FrontDrawSupport.cpp:138 selects next piece threshold
+PlayerRecord	advance_progress_c4	award_extend	4	src/ItemInfUpdateMain.cpp:162 full life item; adds a life, plays sound 0x11, increments extend_count
+PlayerRecord	add_field_c8_clamped	add_miss	4	src/PlayerDeathProtocol.cpp:90 death
+PlayerRecord	set_field_cc_clamped	set_bombs	4	src/PlayerStateFrame4043.cpp:152 respawn refill; updates bomb HUD
+PlayerRecord	clamped_field_cc	clamped_bombs	4	src/BombControllerCanStart.cpp:9 bomb availability
+PlayerRecord	advance_progress_cc	add_bombs	4	src/ItemInfUpdateMain.cpp:156 full bomb item
+PlayerRecord	set_field_d0	set_bomb_pieces	4	src/PauseInfMenu.cpp:550 continue clears
+PlayerRecord	clamped_field_d0	clamped_bomb_pieces	4	src/FrontDraw.cpp:112 HUD N/3
+PlayerRecord	tick_progress_d0	add_bomb_pieces	4	src/ItemInfUpdateMain.cpp:153 bomb piece item
+PlayerRecord	set_field_d4	set_default_bombs	4	src/SessionLoadState.cpp:14 reset to 2
+PlayerRecord	clamped_field_d4	clamped_default_bombs	4	src/PlayerStateFrame4043.cpp:149 respawn refill
+PlayerRecord	set_field_d8	set_max_bombs	4	src/GameControllerLoading.cpp:136 set to 7
+PlayerRecord	clamped_field_d8	clamped_max_bombs	4	src/PlayerStateNativeAccessors.cpp:64 bomb cap
+PlayerRecord	add_field_dc	add_phase_bonus_declared	3	src/EnemyStateExecuteOpcode.cpp:1024 ECL 500/563
+PlayerRecord	add_field_e0	add_phase_bonus_earned	3	src/EnemyPhaseTransitions.cpp:59 phase end award
+PlayerRecord	set_field_e4	set_graze_count	4	src/GameControllerLoading.cpp:126 reset at game start
+PlayerRecord	add_field_e4	add_graze_count	4	src/PlayerGrazeFeedback.cpp:23 per graze
+PlayerRecord	set_field_ec	set_record_index	3	src/SessionLoadState.cpp:10 reset_for_load(index)
+PlayerInf	field_20	unread_20	2	src/Player.cpp:7 constructor-cleared only; no reader in src
+PlayerInf	handle_60c	focus_effect	5	src/PlayerMainFrame.cpp:145 spawns effect script 19 while focused, scaled by collision expansion, follows player, interrupted when unfocused (line 173)
+PlayerInf	handle_610	unread_handle	2	src/PlayerResetInitial.cpp:30 retired and cleared on reset only; never spawned or read
+PlayerInf	point_630	focus_toggle_position	3	src/PlayerMainFrame.cpp:117 snapshot of fixed_position when focus state changes; src/StoneGreenFirst.cpp:22 green option anchors to it
+PlayerInf	vector_638	death_position	4	src/PlayerStateFrame4043.cpp:153 saved before respawn teleport; line 69 respawn laser-cancel circle centered there
+PlayerInf	timer_644	state_timer	3	src/PlayerStateFrame4043.cpp:39 reset on each state change; drives respawn/death/deathbomb phases (lines 59,93,110)
+PlayerInf	timer_654	age	3	src/PlayerResetInitial.cpp:25 reset; src/PlayerStateFrame4043.cpp:214 +1 each frame; src/PlayerMainFrame.cpp:110 focus allowed after 4 frames
+PlayerInf	field_674	last_move_x	3	src/PlayerMainFrame.cpp:219 stores this frame dx; lines 210-217 compare against new dx to pick left/right/center animation
+PlayerInf	field_678	last_move_y	3	src/PlayerMainFrame.cpp:220 stores this frame dy
+PlayerInf	field_67c	input_direction	3	src/PlayerMainFrame.cpp:73-95 decoded from direction input bits (0..8); line 137 indexes direction table; >=5 selects diagonal speed
+PlayerInf	field_680	option_count	3	src/PlayerOptionRebuild.cpp:106 set to available option count; src/PlayerOptionManagement.cpp:8 active_option_count() returns it
+PlayerInf	timer_2050	invulnerability_timer	4	src/PlayerHit.cpp:15 set_invulnerability writes it; src/PlayerCollisionCircle.cpp:52 hits ignored while >0; src/PlayerStateFrame4043.cpp:181 flicker countdown
+PlayerInf	timer_2060	unused_countdown	2	src/PlayerInitialize.cpp:98 cleared; src/PlayerStateFrame4043.cpp:180 only decremented when positive; never set positive in src
+PlayerInf	timer_2070	movement_mode_timer	3	src/PlayerOptionManagement.cpp:47 reset by set_movement_mode; src/PlayerMainFrame.cpp:40 times the 16-frame special movement
+PlayerInf	speed_20b4	normal_speed	4	src/PlayerInitialize.cpp:89 shot_data normal_speed*128; src/PlayerMainFrame.cpp:178 unfocused straight speed
+PlayerInf	speed_20b8	focused_speed	4	src/PlayerInitialize.cpp:90 shot_data focused_speed*128; src/PlayerMainFrame.cpp:163 focused straight speed
+PlayerInf	speed_20bc	normal_diagonal_speed	4	src/PlayerInitialize.cpp:91 shot_data lateral_speed*128; src/PlayerMainFrame.cpp:177 unfocused diagonal (direction>=5)
+PlayerInf	speed_20c0	focused_diagonal_speed	4	src/PlayerInitialize.cpp:92 shot_data diagonal_speed*128; src/PlayerMainFrame.cpp:162 focused diagonal (direction>=5)
+PlayerInf	vector_20c4	frame_velocity	3	src/PlayerMovement.cpp:15 move delta times clock; src/PlayerShotPositionInitialization.cpp:103 shot angle biased by its x
+PlayerInf	vector_20d0	last_input_velocity	3	src/PlayerMovement.cpp:18 copy of frame_velocity kept only while a direction is held
+PlayerInf	point_20dc	fixed_frame_delta	3	src/PlayerMovement.cpp:20 integer frame_velocity added to fixed_position (lines 23,29)
+PlayerInf	field_20e4	option_follow_percent	3	src/PlayerOptionFrame.cpp:85 options ease toward target by this percent; src/PlayerMainFrame.cpp:124 set to 30
+PlayerInf	field_20e8	option_suspend_frames	3	src/PlayerMainFrame.cpp:238 counts frames while option-suspend bit 1 is set; reset in src/PlayerOptionClear.cpp:25; >=30 drops options (src/PlayerOptionFrame.cpp:74)
+PlayerInf	field_20ec	movement_scale	4	src/PlayerMainFrame.cpp:201 scales dx/dy; src/EnemyStateBulletClearOpcode.cpp:42 ECL sets it; reset to 1 each frame (src/PlayerStateFrame4043.cpp:204)
+PlayerInf	vector_20f0	extra_motion	3	src/PlayerStateNativeAccessors.cpp:44 set_extra_motion writes; src/PlayerMainFrame.cpp:195 added to movement delta
+PlayerInf	points_20fc	position_history	3	src/PlayerMainFrame.cpp:231-235 shifts 33 previous fixed positions when moving; src/PlayerReplayState.cpp:23 refill
+PlayerInf	field_2204	deathbomb_window	4	src/PlayerStateFrame4043.cpp:93 frames in hit state 4 before enter_death_state, bomb input accepted meanwhile; src/PlayerHit.cpp:43 set to 8
+PlayerInf	field_2240	unread_2240	2	src/Player.cpp:11 constructor-cleared only; no reader in src
+PlayerInf	vector_20c4_ref	frame_velocity_ref	3	src/PlayerShotPositionInitialization.cpp:13 returns frame_velocity
+PlayerInf	set_field_20ec	set_movement_scale	4	src/EnemyStateBulletClearOpcode.cpp:42 ECL movement slowdown
+PlayerInf	set_field_2204	set_deathbomb_window	4	src/PlayerHit.cpp:43 sets 8 frames on hit
+PlayerInf	motion_parameter_00_value	item_attract_speed_value	4	src/ItemInfUpdateMain.cpp:56 attraction_speed of collected items
+PlayerInf	motion_parameter_04_value	item_collect_radius_value	4	src/ItemInfUpdateMain.cpp:135 pickup distance
+PlayerInf	motion_parameter_08_value	item_attract_radius_value	4	src/ItemInfUpdateMain.cpp:213 attract distance
+PlayerInf	motion_parameter_10_value	collection_line_y_value	4	src/ItemInfUpdateMain.cpp:54 auto-collect above this y; src/ItemRewardHelpers.cpp:30 full point value line
+PlayerInf	set_option_field_fc	set_option_snap_frames	3	src/PlayerOptionManagement.cpp:22 writes PlayerOption snap frames on both option groups
+PlayerInf	set_secondary_option_field_fc	set_secondary_option_snap_frames	3	src/PlayerMainFrame.cpp:48 secondary options only
+PlayerInf	set_invulnerability_479060	set_bomb_invulnerability	4	src/BombPulsePlayerInvulnerability32.cpp:5 writes invulnerability timer; src/ReimuBombUpdate.cpp:18 bomb caller (name embeds address)
+PlayerOption	direction_d4	orbit_angle	4	src/StoneBlueOptionMotion.cpp:12 polar orbit around offset; set_orbit_angle writes it (line 7)
+PlayerOption	field_d8	unread_d8	2	src/PlayerStorage.cpp:5 constructor-cleared only
+PlayerOption	handle_dc	body_animation	3	src/PlayerOptionRebuild.cpp:93 option sprite spawned from shot_data script table +0x88, positioned each frame (src/PlayerOptionFrame.cpp:98)
+PlayerOption	handle_e0	full_power_animation	4	src/PlayerOptionRebuild.cpp:34-48 spawned from table +0xA8 only when power>=max_power, else cancelled
+PlayerOption	timer_e4	motion_timer	3	src/PlayerOptionYellowReimu2Motion.cpp:8 zero picks random orbit start; +1 per motion frame (line 24)
+PlayerOption	field_f4	unread_f4	2	src/PlayerStorage.cpp:5 constructor-cleared only
+PlayerOption	field_f8	option_index	3	src/PlayerOptionRebuild.cpp:66 set to slot i; src/PlayerShotBeamInterfaces.cpp:10 slot_index(); beam record lookup uses it
+PlayerOption	field_fc	snap_frames	3	src/PlayerOptionFrame.cpp:93 when nonzero, decrement and snap displayed position to target instead of easing
+PlayerOption	field_108	unread_108	2	src/PlayerOptionRebuild.cpp:96 cleared on rebuild/constructor only; never read
+PlayerOption	field_10c	unread_10c	2	src/PlayerOptionRebuild.cpp:98 cleared on rebuild/constructor only; never read
+PlayerOption	field_110	unread_110	2	src/PlayerStorage.cpp:6 constructor-cleared only
+PlayerOption	field_118	unread_118	2	src/PlayerStorage.cpp:6 constructor-cleared only
+PlayerOption	field_11c	focused_motion	3	src/PlayerOptionFrame.cpp:68 member callback run while focused; src/StoneBlueFirstBehavior.inc:6 stone installs it
+PlayerOption	field_120	unfocused_motion	3	src/PlayerOptionFrame.cpp:63 member callback run while unfocused; src/StoneBlueFirstBehavior.inc:14 stone installs it
+PlayerFeedback	timer_10	combo_display_timer	4	src/FrontDrawSupport.cpp:150 set to 120 when hit count shown; src/PlayerFeedbackUpdate.cpp:13 clears displayed count at 0; blink at line 157
+PlayerFeedback	timer_20	unused_countdown	2	src/PlayerInitialize.cpp:44 cleared; src/PlayerFeedbackUpdate.cpp:21 decremented when nonzero; never set positive in src
+PlayerFeedback	field_30	latest_combo	3	src/PlayerStorage.cpp:27 copy of combo count on each hit; src/FrontDrawSupport.cpp:146 promotes into displayed count
+PlayerFeedback	field_34	displayed_combo	4	src/FrontDrawSupport.cpp:166 rendered as N hit/hits; cleared when display timer ends
+PlayerFeedback	field_38	combo_count	4	src/PlayerStorage.cpp:26 +1 per enemy hit; src/EnemySpawnApplication.cpp:104 selects reward multiplier; cleared when combo timer runs out (src/PlayerFeedbackUpdate.cpp:43)
+PlayerFeedback	field_3c	max_combo	4	src/PlayerStorage.cpp:28 running maximum of combo count
+PlayerFeedback	handle_4c	combo_gauge	5	src/PlayerInitialize.cpp:47 stone script 14; src/PlayerFeedbackUpdate.cpp:46 x-scale = combo timer/30
+PlayerMotionParameters	field_00	item_attract_speed	4	src/PlayerResetInitial.cpp:53 =5; src/ItemInfUpdateMain.cpp:56 attraction speed of auto-collected items
+PlayerMotionParameters	field_04	item_collect_radius	4	src/PlayerResetInitial.cpp:54 =30; src/ItemInfUpdateMain.cpp:135 pickup distance
+PlayerMotionParameters	field_08	item_attract_radius	4	src/PlayerResetInitial.cpp:55 =70; src/ItemInfUpdateMain.cpp:213 attract distance (speed/3)
+PlayerMotionParameters	field_0c	unread_0c	2	src/PlayerResetInitial.cpp:56 =70 on reset; no reader in src
+PlayerMotionParameters	field_10	collection_line_y	4	src/PlayerResetInitial.cpp:57 =128; src/ItemInfUpdateMain.cpp:54 auto-collect when player above it; src/ItemRewardHelpers.cpp:30 full point value line
+ShotInf	state_14	identifier	3	src/PlayerShotAcquisition.cpp:18 assigned controller identifier (bit 24 marks heap allocation, line 29); src/PlayerShotInitialize.cpp:135 passed to damage region
+ShotInf	handle_18	animation	3	src/PlayerShotInitialize.cpp:90 spawned shot sprite; src/PlayerShotBeamInterfaces.cpp:11 animation_handle() returns it
+ShotInf	timer_1c	age	3	src/PlayerShotInitialize.cpp:29 reset; src/PlayerShotFrame.cpp:82 +1 per frame; compared to record animation_end/cancellation/beam_lifetime frames
+ShotInf	timer_2c	secondary_timer	3	src/PlayerShotSweepInterfaces.cpp:4 secondary_timer_ref/set/advance accessors
+ShotInf	flags_3c	flags	3	src/PlayerShotInitialize.cpp:36 focus bit; src/PlayerShotTargetedSweep.cpp:7 target mode bits; bit0 damage gate (src/PlayerShotFrame.cpp:40)
+ShotInf	field_40	initialize_callback	3	src/PlayerShotInitialize.cpp:44 from record initialize_callback; called at line 139
+ShotInf	field_44	update_callback	3	src/PlayerShotInitialize.cpp:45 from record update_callback; src/PlayerShotFrame.cpp:18 called each frame
+ShotInf	field_48	auxiliary_callback	3	src/PlayerShotInitialize.cpp:46 from record callback_50 via shot_auxiliary_callbacks; never called in src
+ShotInf	field_4c	hit_callback	3	src/PlayerShotInitialize.cpp:47 from record hit_callback; src/HitCtrlDamageQuery.cpp:14 called on hit and returns damage
+ShotInf	angle_98	beam_record_angle	2	src/PlayerShotInitialize.cpp:59 written from record angle for kind-2 (beam) shots only; no reader
+ShotInf	field_9c	state	3	src/PlayerShotInitialize.cpp:27 =1 active; src/PlayerShotHitCompletion.cpp:9 =2 finishing; src/PlayerShotReset.cpp:47 =0 retired; gates callbacks
+ShotInf	handle_a0	target	3	src/PlayerShotHoming.cpp:16 nearest enemy for homing; cleared when the enemy vanishes
+ShotInf	field_a4	hit_this_frame	3	src/PlayerShotBeamHit.cpp:22 set on beam/continuous hit; src/PlayerShotFollowBeam.cpp:80 cleared at end of frame
+ShotInf	field_a8	contact_active	3	src/PlayerShotBeamHit.cpp:23 set on first contact (animation mode 2); src/PlayerShotFollowBeam.cpp:50 cleared when no hit this frame (mode 3)
+ShotInf	field_ac	damage_amount	4	src/PlayerShotInitialize.cpp:30 record damage plus passive bonuses; line 132 creates damage region with it; returned by hit callbacks
+ShotInf	parameters_b8	motion_parameters	3	src/PlayerShotMotionCallbacks.cpp:57 wandering shot angular step and acceleration
+ShotInf	vector_100	sweep_target_position	3	src/PlayerShotTargetedSweep.cpp:26 stores chosen enemy position; line 38 compares shot x against it
+ShotInf	field_10c	animation_file	3	src/PlayerShotInitialize.cpp:89 player shot animation file; src/PlayerShotBeamHit.cpp:71 spawns hit effects from it
+ShotInf	field_110	source_option	3	src/PlayerShotInitialize.cpp:33 emitting PlayerOption; src/PlayerShotFollowBeam.cpp:17 beam follows its position
+ShotInf	byte_114	piercing	4	src/PlayerShotHitCompletion.cpp:5 finish_hit stops/slows the shot only when zero; set by initialize_flag_114 and wandering init (src/PlayerShotPositionInitialization.cpp:96)
+ShotInf	initialize_flag_114	initialize_piercing	4	src/PlayerShotPositionInitialization.cpp:95 only sets piercing flag
+PlayerShotRecord	word_2e	hit_effect_script	4	src/PlayerShotBeamHit.cpp:71 script spawned as beam hit effect every 2 frames
+PlayerShotRecord	callback_50	auxiliary_callback	3	src/PlayerShotInitialize.cpp:46 index into shot_auxiliary_callbacks, parallel to initialize/update/hit_callback
+PlayerShotData	field_20	power_level_count	4	src/PlayerInitialize.cpp:94 max power = field_20 * field_24
+PlayerShotData	field_24	power_per_level	4	src/PlayerInitialize.cpp:93 forced to 100; line 95 becomes PlayerRecord power per level
+BombBaseInf	field_04	unread_04	2	src/Bomb.cpp:6 constructor-cleared only
+BombBaseInf	handle_70	unused_animation	2	src/Bomb.cpp:8 retired in destructor only; never spawned or read
+BombBaseInf	handle_74	bomb_animation	3	src/ReimuBombStart.cpp:18 main bomb sprite spawned at start; src/ReimuBombUpdate.cpp:21 follows player; cancelled on finish
+BombBaseInf	field_78	unread_78	2	src/Bomb.cpp:6 constructor-cleared only
+BombBaseInf	field_7c	unread_7c	2	src/Bomb.cpp:6 constructor-cleared only
+BombBaseInf	handle_ac	unread_ac	2	src/BombBaseStart.cpp:12 cleared on start only; never read
+BombInf	field_10	unread_10	2	src/Bomb.cpp:20 constructor-cleared only
+BombInf	field_2c	unread_2c	2	src/Bomb.cpp:20 constructor-cleared only
+BombInf	field_30	unread_30	2	src/Bomb.cpp:20 constructor-cleared only

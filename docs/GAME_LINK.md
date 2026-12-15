@@ -46,7 +46,8 @@ views. `build-game.py` binds them at link time from the address evidence in
 `config/match-units.toml` and records the result in `build/game/bindings.json`:
 
 - A name with no definition that shares its native address with a defined
-  symbol becomes `/ALTERNATENAME:name=definition` (158 names, including
+  symbol becomes `/ALTERNATENAME:name=definition` (158 names at the first link,
+  105 after the semantic batches, including
   folded getters, register views and literal-pool constants).
 - A name inside `window_state`, `process_sound` or `process_graphics` would
   be a member view: the link copy of each referencing object retargets its

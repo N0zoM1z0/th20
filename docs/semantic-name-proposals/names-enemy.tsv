@@ -1,0 +1,155 @@
+class	old	new	rung	evidence
+EnemyState	field_1c	animation_file_index	4	src/EnemyStateExecuteOpcode.cpp:118 opcode 302 stores it; src/EnemyStateAnimationCreateOpcode.cpp:22 every enemy animation spawn selects EnemyCtrlInf::animation_file(field_1c)
+EnemyState	field_20	main_animation_file	3	src/EnemyStateAnimationCreateOpcode.cpp:30 copies field_1c when slot 0 is created; src/EnemyMovementUpdate.cpp:47 respawns the directional slot-0 animation from this file
+EnemyState	field_24	main_animation_script	4	src/EnemyStateAnimationCreateOpcode.cpp:29 records the slot-0 script; src/EnemySpawnApplication.cpp:51 picks the default defeat effect from it
+EnemyState	field_28	base_animation_script	4	src/EnemyStateExecuteOpcode.cpp:318 opcode 306 sets it; src/EnemyMovementUpdate.cpp:52 adds the 1..4 direction transition and src/EnemyStateExecuteOpcode.cpp:352 adds 5 for variants; bomb swap at src/EnemyDamageFrame.cpp:28
+EnemyState	field_2c	horizontal_direction	3	src/EnemyMovementUpdate.cpp:38 compares the -1/0/1 sign of combined motion x with it and stores the new direction at :54
+EnemyState	field_30	clear_group	4	src/EnemyStateExecuteOpcode.cpp:2067 opcode 544 sets it; src/EnemySpawning.cpp:68 clear_matching (opcode 545) defeats only enemies whose value matches
+EnemyState	field_34	animation_layer	3	src/EnemyStateExecuteOpcode.cpp:131 opcode 546 sets it; src/EnemyStateAnimationCreateOpcode.cpp:24 spawn layer is field_34 + 7; default 1 at src/EnemyState.cpp:51
+EnemyState	field_38	collision_rotation	4	src/EnemyDamageFrame.cpp:62 and :164 rotation of the rectangular hurtbox/hitbox tests; copied from animation rotation at src/EnemyStateFrame.cpp:30 and set by opcode 558 at src/EnemyStateExecuteOpcode.cpp:1059
+EnemyState	field_3c	slowdown	4	src/EnemyTick.cpp:18 reduces the timer clock by clock*field_3c and :24 passes it to SprtInf::set_slowdown
+EnemyState	field_40	unread_40	2	src/EnemyState.cpp:54 initialize() resets it; no reader in src
+EnemyState	field_44	movement_slot	3	src/EnemyStateExecuteOpcode.cpp:414 opcode 448 stores it; :417 and the other 400-series cases index movements[field_44]
+EnemyState	field_48	pending_damage	3	src/EnemyDamageFrame.cpp:98 added to the frame damage and cleared at :100
+EnemyState	field_4c	bomb_damage_scale	4	src/EnemyDamageFrame.cpp:114 multiplies damage while a bomb is active; opcode 559 at src/EnemyStateExecuteOpcode.cpp:1062; default 1.0 at src/EnemyState.cpp:59
+EnemyState	field_50	difficulty	4	src/EnemySpawnApplication.cpp:31 copied from session.mode() and :33 sets main.rank = 1 << value; ECL variable -9959 at src/EnemyReadInteger.cpp:91; opcode 529 switches on it at src/EnemyStateExecuteOpcode.cpp:1214
+EnemyState	field_54	bomb_animation_script	4	src/EnemyStateExecuteOpcode.cpp:1993 opcode 540 argument 1; src/EnemyDamageFrame.cpp:28 rebinds the slot-0 animation to it while a bomb is active
+EnemyState	field_58	saved_animation_script	3	src/EnemyStateExecuteOpcode.cpp:1994 opcode 540 saves field_28 here; src/EnemyDamageFrame.cpp:36 restores field_28 from it when the bomb ends
+EnemyState	bounds_5c	hurtbox_size	4	src/EnemyStateExecuteOpcode.cpp:1018 opcode 500; src/EnemyDamageFrame.cpp:82 shot-damage query circle/rectangle; default 24x24 at src/EnemyState.cpp:40
+EnemyState	bounds_64	hitbox_size	4	src/EnemyStateExecuteOpcode.cpp:1028 opcode 501; src/EnemyDamageFrame.cpp:155 player collision circle and :164 rectangle
+EnemyState	vector_6c	damage_source	4	src/EnemyDamageFrame.cpp:83 out-parameter of HitCtrlInf::query_damage; src/EnemySpawnApplication.cpp:84 defeat effect direction runs from it to the enemy
+EnemyState	timer_a8	phase_timer	4	src/EnemyPhaseTransitions.cpp:22 compared with phase.time and reset at :25 on every phase change; opcode 513 resets it at src/EnemyStateExecuteOpcode.cpp:1543; ECL -9988 at src/EnemyReadInteger.cpp:70
+EnemyState	timer_b8	lifetime_timer	3	src/EnemyStateFrame.cpp:68 incremented every tick; reset at src/EnemyState.cpp:48; no reader
+EnemyState	motion_c8	previous_motion	3	src/EnemyMovementUpdate.cpp:8 snapshot of motion_110 before movement update; src/EnemyReadInteger.cpp:72 per-frame delta for ECL -9977/-9976
+EnemyState	motion_110	combined_motion	3	src/EnemyState.cpp:69 combine_movements sums all movement positions into it; src/Enemy.cpp:13 EnemyInf::position_ref returns its position
+EnemyState	vector_170	main_animation_extent	3	src/EnemyMovementUpdate.cpp:59 absolute slot-0 animation height/width; :62 off-screen culling test
+EnemyState	bounds_178	movement_limit	4	src/EnemyStateExecuteOpcode.cpp:979 opcode 504 sets the rectangle (505 clears the enable bit); src/EnemyState.cpp:72 clamps the combined position to it
+EnemyState	identifier_188	spawn_identifier	2	src/EnemySpawnApplication.cpp:21 copied from EnemySpawn::identifier; no reader in src
+EnemyState	identifier_04	parent_identifier	4	src/EnemySpawnApplication.cpp:39 copied from EnemySpawn::field_50, which src/EnemyStateSpawnOpcode.cpp:42 fills with the spawning enemy's identifier; ECL -9909 at src/EnemyReadInteger.cpp:132
+EnemyState	field_250	defeat_sound	4	src/EnemySpawnApplication.cpp:48 default (identifier & 1) + 3; :78 requested as a sound effect on defeat
+EnemyState	field_254	defeat_effect_script	4	src/EnemyStateExecuteOpcode.cpp:168 opcode 323 argument 1; src/EnemySpawnApplication.cpp:89 spawned as the defeat effect
+EnemyState	field_258	defeat_effect_file	4	src/EnemyStateExecuteOpcode.cpp:167 opcode 323 argument 0; src/EnemySpawnApplication.cpp:87 animation_file(field_258) for the defeat effect
+EnemyState	field_25c	damage_flash_timer	3	src/EnemyDamageFrame.cpp:184 set to 4 when the red damage flash starts, decremented at :212, gates flashing at :172
+EnemyState	field_260	unread_260	2	src/EnemyState.cpp:20 constructor-cleared; no other reference in src
+EnemyState	field_264	damage_sound	4	src/EnemyStateExecuteOpcode.cpp:134 opcode 547; src/EnemyDamageFrame.cpp:195 played on hit, negative selects default 0x22/0x23
+EnemyState	field_268	hit_feedback_amount	3	src/EnemyDamageFrame.cpp:120 passed to PlayerFeedback::extend_enemy_hit_feedback on each damaging hit; default 20 at src/EnemyState.cpp:34
+EnemyState	field_26c	defeat_feedback_amount	3	src/EnemySpawnApplication.cpp:101 passed to PlayerFeedback::record_hit on a damage-marked defeat; default 3 at src/EnemyState.cpp:35
+EnemyState	field_270	boss_index	4	src/EnemyStateExecuteOpcode.cpp:1186 opcode 512 stores the EnemyCtrlInf selected slot; :996 boss gauge index; src/EnemyLifetime.cpp:41 clears that slot on destruction
+EnemyState	field_274	shot_safe_distance_squared	4	src/EnemyStateExecuteOpcode.cpp:988 opcode 526 squares its argument; :1391 installs it via BulletInf::set_scalar_48 during fire, and src/BulletEmitter.cpp:327 removes new bullets closer than that to the player
+EnemyState	field_278	defeat_reward	4	src/EnemySpawnApplication.cpp:106 base reward scaled by the feedback multiplier on defeat; opcode 1003 at src/EnemyStateExecuteOpcode.cpp:2169; default 10
+EnemyState	field_27c	defeat_subroutine	4	src/EnemyStateExecuteOpcode.cpp:1610 opcode 550 stores a subroutine index; src/EnemySpawnApplication.cpp:134 selected on defeat, then reset to -1
+EnemyState	field_280	section	3	src/EnemySpawnApplication.cpp:41 snapshot of session.clamped_field_1fc(); opcode 524 at src/EnemyStateExecuteOpcode.cpp:1979 sets both it and that session value; src/EnemyPhaseTransitions.cpp:58 pays credit only in the same section
+EnemyState	field_284	section_credit	3	src/EnemyStateExecuteOpcode.cpp:1021 armed value added to PlayerRecord::add_field_dc; src/EnemyPhaseTransitions.cpp:59 paid to add_field_e0 on a same-section phase clear, then zeroed
+EnemyState	timer_288	invulnerable_timer	4	src/EnemyDamageFrame.cpp:123 health only decreases when it is <= 0; opcode 515 at src/EnemyStateExecuteOpcode.cpp:1191; spawn sets 2 at src/EnemySpawnApplication.cpp:36; counts down at src/EnemyStateFrame.cpp:66
+EnemyState	timer_298	hitbox_disabled_timer	4	src/EnemyDamageFrame.cpp:147 player collision only when it is <= 0; opcode 535 at src/EnemyStateExecuteOpcode.cpp:1194; counts down at src/EnemyStateFrame.cpp:67
+EnemyState	timer_2a8	recent_damage_timer	3	src/EnemyDamageFrame.cpp:128 set to 30 on damage and decremented at :215; no other reader
+EnemyState	field_2d8	update_callback_mode	2	src/EnemyStateExecuteOpcode.cpp:1002 opcode 624 stores 0 and :1006 opcode 631 stores 1 together with update_callback; no reader in src
+EnemyState	field_2e8	view_index	3	src/EnemyInitialization.cpp:9 select_context stores the player/view index; src/EnemyMesh.cpp:37 mesh view offset and laser view_index at src/EnemyStateExecuteOpcode.cpp:1739
+EnemyState	flag_04_bit_30()	is_stone_enemy	4	src/EnemyStateExecuteOpcode.cpp:2156 opcode 1001 sets bit 30 while registering with StoneEnemyCtrlInf; src/EnemyDamageFrame.cpp:90 applies the stone damage bonus; src/EnemySpawning.cpp:119 exempts it from clear_variant_573
+EnemyState	flag_00_bit_0()	is_hurtbox_disabled	4	src/EnemyDamageFrame.cpp:77 bit 0 skips shot damage (ECL flag 1 via opcode 502); bomb shield sets it at :33; targeting filter at src/PlayerShotHorizontalInitialization.cpp:21
+EnemyState	flag_00_bit_5()	is_intangible	4	src/EnemyDamageFrame.cpp:77 and :147 bit 5 skips both shot damage and player collision; src/EnemyStateExecuteOpcode.cpp:1082 hides animations when set
+EnemyState	flag_04_bit_10()	is_viewport_relative	4	src/EnemyState.hpp:65 bit 10 is fields_04.viewport_relative, set at src/EnemySpawnApplication.cpp:37; consumer src/PlayerShotHorizontalInitialization.cpp:24
+EnemyStateFlags	word_00	script_word	3	src/EnemyStateExecuteOpcode.cpp:1064 opcode 502 ORs and :1086 opcode 503 clears bits 0..13 from the ECL mask argument
+EnemyStateFlags	fields_00	script_bits	3	src/EnemyStateExecuteOpcode.cpp:1064 bit-field view written by opcodes 502/503; consumers in src/EnemyDamageFrame.cpp:77
+EnemyQueuedRecord	field_30	command_cursor	3	src/EnemyStateExecuteOpcode.cpp:1500 incremented after appending an extended bullet command at that index; opcode 633 decrements at :1508; opcode 600 resets at :1361
+EnemyQueuedRecord	vector_34	offset	4	src/EnemyStateExecuteOpcode.cpp:1406 opcode 603 (and polar opcode 618) sets it; :1383 added to the enemy or origin position when firing
+EnemyQueuedRecord	vector_40	absolute_origin	4	src/EnemyStateExecuteOpcode.cpp:1430 opcode 620 sets x/y and z as an enable flag; :1383 z > 0.9 selects it as the fire origin
+EnemyData	field_38	miss_count	4	src/PlayerDeathProtocol.cpp:121 player death calls add_field_48(1), which increments it at :30; ECL -9949 at src/EnemyReadInteger.cpp:98
+EnemyData	field_3c	bomb_count	4	src/BombPulseEnemyCounter28.cpp:6 incremented by advance_477f40, called from bomb start at src/BombPulseStart500.cpp:38 and src/ReimuBombStart.cpp:16; ECL -9948
+EnemyData	field_40	capture_eligible	4	src/PlayerDeathProtocol.cpp:122 cleared on player death and src/EnemyPhaseTransitions.cpp:30 on a timed-out non-survival card; script-writable ECL -9947 at src/EnemyVariables.cpp:13
+EnemyData	field_84	hud_flags	4	src/FrontFrameSupport.cpp:23 bit 0 is hud_disabled(), which hides boss HUD at src/FrontFrame.cpp:65; opcode 623 sets it at src/EnemyStateExecuteOpcode.cpp:127
+EnemyData	field_88	spawn_limit	4	src/EnemyStateSpawnOpcode.cpp:18 spawning stops when count() >= capacity(); default 99999 at src/EnemyControllerStartup.cpp:68; opcode 553 at src/EnemyStateExecuteOpcode.cpp:2002
+EnemyData	field_9c	frame_secondary_damage	3	src/EnemyDamageFrame.cpp:109 accumulates secondary-hit damage credit; reset every frame at src/EnemyControllerFrame.cpp:28
+EnemyData	field_a0	frame_damage	3	src/EnemyDamageFrame.cpp:111 accumulates primary damage; reset every frame at src/EnemyControllerFrame.cpp:29
+EnemyCtrlInf	field_c4	unread_c4	2	src/EnemyControllerConstruction.cpp:7 constructor-cleared; no other reference in src
+EnemyCtrlInf	field_c8	nonboss_collision_disabled	3	src/EnemyDamageFrame.cpp:149 player collision proceeds only when it is zero or the enemy is a boss (word_04 bit 7); reset at src/EnemyControllerStartup.cpp:69
+EnemyCtrlInf	field_cc	countdown_active	3	src/EnemyControllerFrame.cpp:30 positive value runs timer_d0 down and clears itself at :34; reset at src/EnemyControllerTransition.cpp:25
+EnemyCtrlInf	timer_d0	countdown_timer	3	src/EnemyControllerFrame.cpp:32 decremented while countdown_active and :38 shown through current_front->set_phase_time
+EnemyCtrlInf	field_e0	script_shared_word	3	src/EnemyStateExecuteOpcode.cpp:2164 opcode 1002 writes it; src/EnemyReadInteger.cpp:166 ECL -9896 reads it
+EnemyCtrlInf	field_120	iteration_cursor	3	src/EnemyLifetime.cpp:17 forget() advances it past the removed controller_link, the safe-iteration cursor pattern
+EnemyCtrlInf	field_124	enemy_count	4	src/EnemySpawning.cpp:29 incremented by create; src/EnemyLifetime.cpp:22 decremented by forget; src/EnemySpawning.cpp:14 returned by count()
+EnemyCtrlInf	angle_128	last_defeat_direction	3	src/EnemySpawnApplication.cpp:94 defeat stores the effect direction through set_angle_128; no reader in src
+EnemyCtrlInf	data_field_38_value()	miss_count_value	4	src/EnemyReadFloat.cpp:32 returns data.field_38 (miss_count)
+EnemyCtrlInf	data_field_3c_value()	bomb_count_value	4	src/EnemyReadFloat.cpp:34 returns data.field_3c (bomb_count)
+EnemyCtrlInf	data_field_40_value()	capture_eligible_value	4	src/EnemyReadFloat.cpp:36 returns data.field_40 (capture_eligible)
+EnemyCtrlInf	add_field_48()	add_miss_count	4	src/PlayerDeathProtocol.cpp:29 adds to data.field_38; caller src/PlayerDeathProtocol.cpp:121
+EnemyCtrlInf	set_field_50()	set_capture_eligible	4	src/PlayerDeathProtocol.cpp:33 writes data.field_40; callers src/PlayerDeathProtocol.cpp:122 and src/EnemyPhaseTransitions.cpp:30
+EnemyCtrlInf	advance_477f40()	add_bomb_count	4	src/BombPulseEnemyCounter28.cpp:5 adds to data.field_3c; callers src/BombPulseStart500.cpp:38 and src/ReimuBombStart.cpp:16
+EnemyCtrlInf	set_field_84_bit_0()	set_hud_disabled	4	src/EnemyData.cpp:19 writes data.field_84 bit 0 read by hud_disabled(); callers src/EnemyStateExecuteOpcode.cpp:127 and :1172
+EnemyCtrlInf	set_field_88()	set_spawn_limit	4	src/EnemyData.cpp:23 writes data.field_88; caller opcode 553 at src/EnemyStateExecuteOpcode.cpp:2002
+EnemyCtrlInf	set_angle_128()	set_last_defeat_direction	3	src/EnemySpawning.cpp:134 writes angle_128; caller src/EnemySpawnApplication.cpp:94
+EtamaArgInf	field_14	laser_width	4	src/EnemyStateExecuteOpcode.cpp:1529 opcode 700 argument 4; read as laser width at :1733 and :1764
+EtamaArgInf	field_24	laser_delay	4	src/EnemyStateExecuteOpcode.cpp:1535 opcode 701 first timing; :1765 infinite-laser delay (line 1827 reuses it as a count for another laser kind)
+EtamaArgInf	field_28	laser_grow_time	4	src/EnemyStateExecuteOpcode.cpp:1536 opcode 701; :1766 infinite-laser grow_time
+EtamaArgInf	field_2c	laser_sustain_time	4	src/EnemyStateExecuteOpcode.cpp:1537 opcode 701; :1767 infinite-laser sustain_time
+EtamaArgInf	field_30	laser_shrink_time	4	src/EnemyStateExecuteOpcode.cpp:1538 opcode 701; :1768 infinite-laser shrink_time
+EtamaArgInf	field_34	laser_flags	4	src/EnemyStateExecuteOpcode.cpp:1539 opcode 701; :1734 and :1769 become LaserParameters::flags
+EtamaArgInf	field_18	unread_18	2	src/ShotMetadata.cpp:4 constructor-cleared; no other reference in src
+EtamaArgInf	field_1c	unread_1c	2	src/ShotMetadata.cpp:4 constructor-cleared; no other reference in src
+EtamaArgInf	field_20	unread_20	2	src/ShotMetadata.cpp:4 constructor-cleared; no other reference in src
+EtamaArgInf	field_3a	unread_3a	2	src/ShotMetadata.cpp:6 constructor-cleared; no other reference in src
+EtamaArgInf	field_48	unread_48	2	src/ShotMetadata.cpp:7 constructor-cleared; no other reference in src
+EtamaArgInf	field_49	unread_49	2	src/ShotMetadata.cpp:7 constructor-cleared; no other reference in src
+Bullet	field_24	initial_speed	3	src/BulletEmitter.cpp:84 stores the emitted row speed; no reader in src
+Bullet	field_54	unread_54	2	src/BulletEmitter.cpp:226 and src/BulletLifecycle.cpp:24 reset only; no reader
+Bullet	field_4d0	graze_interval	4	src/BulletEmitter.cpp:230 set to 60; src/BulletCollision.cpp:85 graze is recorded every field_4d0 frames
+Bullet	field_4d4	graze_charges	4	src/BulletEmitter.cpp:234 set to 3; src/BulletCollision.cpp:90 decremented per recorded graze, refilled at :55 after 60 frames without contact
+Bullet	timer_4a0	graze_timer	4	src/BulletCollision.cpp:85 every(graze_interval) gate, reset at :89 after each recorded graze
+Bullet	timer_4b0	graze_contact_timer	4	src/BulletCollision.cpp:110 counts consecutive graze frames and :114 drives the graze tint alpha; reset at :126
+Bullet	timer_4c0	graze_absence_timer	4	src/BulletCollision.cpp:53 counts frames without contact; :54 refills graze charges at 60; reset at :111
+Bullet	timer_4d8	time_scale	4	src/BulletPhysics.cpp:24 its fraction scales default_timer_clock for the bullet; src/EnemyStateBulletClearOpcode.cpp:29 slow field writes it
+Bullet	timer_4e8	secondary_time_scale	3	src/BulletPhysics.cpp:24 second factor of the bullet clock; only reset to 1.0 (src/BulletCancel.cpp:47)
+Bullet	timer_4f8	state_timer	3	src/BulletActiveLoop.cpp:44 increments per frame, reset at emission (src/BulletEmitter.cpp:218) and cancel (src/BulletCancel.cpp:48); src/BulletStep.cpp:11 collision waits 8 frames
+Bullet	timer_508	lifetime_timer	3	src/BulletPhysics.cpp:17 incremented each physics update; reset at src/BulletEmitter.cpp:219; no reader
+Bullet	field_518	unread_518	2	src/Bullet.cpp:11 constructor-cleared; no other reference in src
+Bullet	interpolation_420	position_interpolation	4	src/BulletRunExtendedCommands.cpp:697 configured from the position-interpolation command slot; src/BulletCommand8.cpp:21 velocity follows its sample
+Bullet	interpolation_474	scale_interpolation	4	src/BulletRunExtendedCommands.cpp:742 configured from command operands; src/BulletPhysics.cpp:27 scale = sample()
+Bullet	set_timer_4d8()	set_time_scale	4	src/BulletTimer4D8.cpp:5 writes timer_4d8; callers src/EnemyStateBulletClearOpcode.cpp:29 and :55
+BulletInf	field_48	safe_distance_squared	4	src/BulletEmitter.cpp:327 deactivates a new bullet whose squared distance to the player is below it; set around fire at src/EnemyStateExecuteOpcode.cpp:1391
+BulletInf	vector_4c	reflection_bounds	4	src/BulletReflection.cpp:11 positive values override the reflection rectangle; src/BulletBoundary.cpp:12; opcode 554 at src/EnemyStateExecuteOpcode.cpp:2138
+BulletInf	vector_54	unread_54	2	src/Bullet.hpp:137 declared next to vector_4c; no reference in src
+BulletInf	field_286d84	unread_286d84	2	src/BulletController.cpp:8 constructor-cleared; no other reference in src
+BulletInf	field_286d90	unread_286d90	2	src/BulletController.cpp:9 constructor-cleared; no other reference in src
+BulletInf	field_286d94	unread_286d94	2	src/BulletController.cpp:9 constructor-cleared; no other reference in src
+BulletInf	field_286d98	unread_286d98	2	src/BulletController.cpp:9 constructor-cleared; no other reference in src
+BulletInf	set_scalar_48()	set_safe_distance_squared	4	src/BulletController.cpp:31 writes field_48; caller src/EnemyStateExecuteOpcode.cpp:1391
+BulletInf	set_vector_4c()	set_reflection_bounds	4	src/BulletController.cpp:27 writes vector_4c; caller opcode 554 at src/EnemyStateExecuteOpcode.cpp:2138
+BulletInf	vector_4c_ref()	reflection_bounds_ref	4	src/BulletReflection.cpp:27 returns vector_4c; consumers src/BulletBoundary.cpp:12 and src/BulletReflection.cpp:11
+EnemySpawn	flags_18	mirrored	4	src/EnemyStateSpawnOpcode.cpp:32 set by mirrored spawn opcodes 304/305/311/312 and toggled at :35; src/EnemySpawnApplication.cpp:30 copied to spawn_mirrored
+EnemySpawn	flags_1c	flags	3	src/EnemySpawnApplication.cpp:37 bit 0 becomes EnemyStateFlags viewport_relative; only flags word in EnemySpawn
+EnemySpawn	field_50	parent_identifier	4	src/EnemyStateSpawnOpcode.cpp:42 filled with the spawning enemy's identifier; src/StoneAttackInitialize.cpp:55 origin enemy; consumed at src/EnemySpawnApplication.cpp:39
+EnemyMovement	scalar_ac	angle_interpolation	4	src/EnemyMovementUpdate.cpp:14 sample feeds Motion::set_angle; configured as heading at src/EnemyStateExecuteOpcode.cpp:566
+EnemyMovement	scalar_d8	speed_interpolation	4	src/EnemyMovementUpdate.cpp:16 sample feeds Motion::set_speed; configured at src/EnemyStateExecuteOpcode.cpp:567
+EnemyMovement	vector_104	orbit_interpolation	4	src/EnemyMovementUpdate.cpp:18 sample feeds orbit radius and radial speed; configured from orbit_radius/radial_speed at src/EnemyStateExecuteOpcode.cpp:824
+EnemyMovement	vector_144	ellipse_interpolation	3	src/EnemyStateExecuteOpcode.cpp:813 opcodes 421/423 interpolate ellipse angle/ratio into it; no sample consumer in src/EnemyMovementUpdate.cpp
+Motion	value_18	move_speed	4	src/MotionConfiguration.cpp:10 set_speed and src/PlayerShotHomingInterfaces.cpp:4 speed(); src/MotionUpdates.cpp:13 polar step length (angular step in orbit modes at :26)
+Motion	angle_1c	angle	4	src/MotionConfiguration.cpp:9 set_angle and src/PlayerShotFrameInterfaces.cpp:13 angle_ref; src/MotionUpdates.cpp:13 movement direction
+Motion	value_20	radius	4	src/MotionOrbitAccess.cpp:5 orbit_radius(); src/MotionUpdates.cpp:51 orbit step length and :69 wave amplitude
+Motion	value_24	radial_rate	4	src/MotionOrbitAccess.cpp:6 radial_speed(); src/MotionUpdates.cpp:25 grows the orbit radius, :16 spins the direction in mode 0, :31 advances the wave phase
+Motion	angle_28	ellipse_rotation	4	src/MotionOrbitAccess.cpp:8 ellipse_angle(); src/MotionUpdates.cpp:58 rotates the ellipse step and :67 is the wave base heading
+Motion	value_2c	ellipse_aspect	4	src/MotionOrbitAccess.cpp:7 ellipse_ratio(); src/MotionUpdates.cpp:57 scales the ellipse step x
+Motion	angle_30	wave_phase	4	src/MotionUpdates.cpp:31 advanced in wave mode 4; :69 sine(angle_30) scales the wave displacement
+Motion	value_34	damping	3	src/MotionUpdates.cpp:14 motion vector -= motion vector * value_34 and :25 delta - delta * value_34 in every mode
+Motion	vector_38_x()	motion_x	3	src/EnemyReadFloat.cpp:24 returns vector_38.x, the counterpart of set_motion_x (src/MotionOrbitAccess.cpp:12)
+Motion	vector_38_y()	motion_y	3	src/EnemyReadFloat.cpp:25 returns vector_38.y, the counterpart of set_motion_y (src/MotionOrbitAccess.cpp:13)
+Motion	set_parameter_20()	set_orbit_radius	4	src/Motion.cpp:30 writes value_20 read by orbit_radius(); caller src/EnemyMovementUpdate.cpp:19
+Motion	set_parameter_24()	set_radial_speed	4	src/Motion.cpp:31 writes value_24 read by radial_speed(); caller src/EnemyMovementUpdate.cpp:20
+SptInf	field_04	unread_04	2	src/EclRuntimeLifetime.cpp:10 constructor-cleared; no other reference in src
+SptInf	field_08	unread_08	2	src/EclRuntimeLifetime.cpp:10 constructor-cleared; no other reference in src
+EclInstruction	field_0d	unread_0d	2	src/EclRuntime.hpp:24 instruction-header byte after stack_drop; EclArguments.cpp reads only references/argument fields; no reference in src
+EclInstruction	field_0e	unread_0e	2	src/EclRuntime.hpp:25 instruction-header word; no reference in src
+EnemyHealth	field_04	initial_health	4	src/EnemyHealth.cpp:53 set_initial writes it from spawn health (src/EnemySpawnApplication.cpp:25); src/FrontFrameSupport.cpp:41 initial_health_value() returns it for boss gauges
+EnemyMeshOwner	field_04	unread_04	2	src/RenderMesh.hpp:34 default-initialized; opcode 621 at src/EnemyStateExecuteOpcode.cpp:2033 sets every other member but not this one; no reader
+BulletStyle	word_150	unread_150	2	src/BulletStyleData.cpp:42 supplied only by the static style initializer; no reader in src
+StoneEnemyCtrlInf	timer_18	appearance_timer	4	src/StoneEnemyUpdate.cpp:105 reset when the stone enemy spawns, :129 incremented, :133 ends the episode at 1800; src/StoneEnemyAnnouncement.cpp:15 announcement for 200 frames
+StoneEnemyCtrlInf	timer_28	gauge_fill_timer	3	src/StoneEnemyUpdate.cpp:47 adds one stone gauge point on two of every three frames while the graze reward is active, incremented at :48
+StoneEnemyCtrlInf	scalar_38	announcement_scale	5	src/StoneEnemyUpdate.cpp:106 begins 1 -> 0 over 60 frames; src/StoneEnemyAnnouncement.cpp:36 scales the Wonder Stone text
+StoneEnemyCtrlInf	scalar_64	announcement_alpha	5	src/StoneEnemyUpdate.cpp:107 begins 255 -> 0 over 120 frames; src/StoneEnemyAnnouncement.cpp:39 text alpha
+StoneEnemyCtrlInf	scalar_84	gauge_drain	4	src/StoneEnemyUpdate.cpp:108 begins 1 -> 0 over 1320 frames; :128 gauge = maximum * value; :133 episode ends when it finishes
+StoneEnemyCtrlInf	byte_b0	stone_active	4	src/StoneEnemyUpdate.cpp:96 set when the stone enemy spawns and cleared at :122/:127/:135; gates spawning, announcement and gauge fill
+StoneEnemyCtrlInf	byte_b0_value()	stone_active_value	4	src/WeaponStoneInfo.cpp:9 returns byte_b0; consumers src/StoneEnemyUpdate.cpp:46 and src/EnemySpawnApplication.cpp:110
+StoneEnemyInf	enemy_14	enemy_handle	4	src/StoneAttackInitialize.cpp:32 stores the origin enemy; src/StoneEnemyRecordUpdate.cpp:25 record ends when it no longer resolves; accessor enemy_handle_ref at src/StoneEnemyAnnouncement.cpp:10
+StoneEnemyInf	handle_18	marker_animation	3	src/StoneAttackInitialize.cpp:35 spawns script color + 319 that follows the enemy (:47); retired at src/StoneEnemyRecordUpdate.cpp:41
+StoneEnemyInf	timer_1c	effect_timer	3	src/StoneAttackInitialize.cpp:33 reset at start; src/StoneEnemyRecordUpdate.cpp:26 emits particle effects after 60 frames and increments at :35
+StoneEnemyInf	field_2c	stone_class	4	src/StoneAttackInitialize.cpp:34 stores the color/class argument; src/StoneEnemyDominant.cpp:10 dominant_stone_class() returns it; src/StoneEnemyAnnouncement.cpp:21 text color
+StoneEnemyInf	field_30	level	5	src/StoneAttackInitialize.cpp:60 the player's stone level for the class selects the attack script; src/StoneEnemyAnnouncement.cpp:33 renders "Level" field_30 + 1
